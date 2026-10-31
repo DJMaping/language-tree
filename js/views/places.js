@@ -222,7 +222,35 @@ export async function render(el, ctx) {
               <td class="hint">${esc(scriptName(lang) ?? (SCRIPTS ? 'unwritten' : ''))}</td><td>${s.cities.length}</td>
               <td>${s.cities.length ? Math.round((100 * own) / s.cities.length) : 0}%</td><td>${s.cities.length ? Math.round((100 * native) / s.cities.length) : 0}%</td><td>${s.cities.length ? Math.round((100 * ordinary) / s.cities.length) : 0}%</td></tr>`;
         });
+        /**
+         * Where the names and the languages part: per language, the letters
+         * its countries' names need that it never writes. A letter that
+         * recurs is a sound the canon names have and the language lost or
+         * never had.
+         */
+        const byLang = new Map();
+        for (const s of Object.values(GAZ.states)) {
+            const L = s.official[0];
+            if (!L) continue;
+            const e = byLang.get(L) || { names: 0, foreign: 0, letters: new Map() };
+            for (const c of s.cities) {
+                const r = c.read[L];
+                if (!r) continue;
+                e.names += 1;
+                if (r.foreign?.length) e.foreign += 1;
+                for (const l of new Set(r.foreign || [])) e.letters.set(l, (e.letters.get(l) || 0) + 1);
+            }
+            byLang.set(L, e);
+        }
+        const gaps = [...byLang].filter(([, e]) => e.names >= 8).sort((a, b) => b[1].names - a[1].names).map(([L, e]) => {
+            const top = [...e.letters].sort((a, b) => b[1] - a[1]).slice(0, 5);
+            return `<tr><td><button class="linklike" data-focus-lang="${esc(L)}">${esc(nameOf(L))}</button></td><td class="hint">${esc(famOf(L))}</td><td>${e.names}</td><td>${Math.round((100 * e.foreign) / e.names)}%</td>
+              <td>${top.map(([l, n]) => `<b>${esc(l)}</b> <span class="hint">${n}</span>`).join(' · ')}</td></tr>`;
+        });
         out.innerHTML = `<div class="hint">Names that look most like a language of their own country's family: ${fam}.</div>
+          <h4 class="ty-head">Where the names and the languages part <span class="hint">letters a language's countries' names need that the language never writes, in how many names</span></h4>
+          <table class="views-table compact"><tr><th>Language</th><th>Family</th><th>Names</th><th>With such a letter</th><th>The letters</th></tr>${gaps.join('')}</table>
+          <h4 class="ty-head">Every country</h4>
           <table class="views-table"><tr><th>Country</th><th>Continent</th><th>Official languages</th><th>Script (1765)</th><th>Cities</th><th>Look like its family</th><th>Every letter its own</th><th title="once read, an ordinary word of the language by its sounds">Ordinary as its words</th></tr>${rows.join('')}</table>`;
         out.querySelectorAll('[data-country]').forEach((b) => b.addEventListener('click', () => { state.country = b.dataset.country; state.find = ''; again(); }));
         return;
