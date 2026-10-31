@@ -21,7 +21,8 @@ import { spellEntry } from '../phonology/romanise.js';
 import { classFor, shortGloss, englishPast, englishPlural } from './translate.js';
 import { monthNames } from '../lexicon/calendar.js';
 
-const lower = (s) => s.toLocaleLowerCase();
+// (one way of writing each accented letter: ë typed as e and a diaeresis is the ë the spelling has)
+const lower = (s) => s.normalize('NFC').toLocaleLowerCase();
 
 /**
  * Which of a spelling's readings comes first: the grammar's own words (an
@@ -150,7 +151,7 @@ export function readBack(state, text) {
     for (const part of String(text).match(/[^.!?]+[.!?]?/g) || []) {
         const trimmed = part.trim();
         if (!trimmed) continue;
-        const tokens = trimmed.match(/[\p{L}\p{M}'’ʼ]+(?:-[\p{L}\p{M}'’ʼ]+)*|,/gu) || [];
+        const tokens = trimmed.normalize('NFC').match(/[\p{L}\p{M}'’ʼ]+(?:-[\p{L}\p{M}'’ʼ]+)*|,/gu) || [];
         const words = [];
         let clause = 0;
         for (const word of tokens) {
