@@ -39,7 +39,7 @@ const marker = (e) => !!(e.article || e.mood || e.evidential || e.classifier || 
 const COMMONEST = new Set(['be', 'have', 'do', 'say', 'go', 'come', 'make', 'give', 'take', 'see', 'know', 'become', 'can', 'want', 'live', 'find', 'hold', 'win']);
 function likelihood(r) {
     const e = r.entry;
-    return (marker(e) ? 4 : 0) + (GRAMMAR_POS.has(e.pos) ? 2 : 0) + (e.core ? 1 : 0) + (e.pos === 'v' && COMMONEST.has(e.gloss) ? 1.5 : 0)
+    return (marker(e) ? 4 : 0) + (GRAMMAR_POS.has(e.pos) ? 2 : 0) + (e.core ? 1 : 0) + (e.pos === 'v' && COMMONEST.has(e.gloss) ? (e.gloss === 'be' ? 3 : 1.5) : 0)
         // (a shared form read in the third person, as most of a text is about someone else)
         + (r.inflected ? 1 : 0) + (!r.inflected ? (r.cell ? -0.1 : 0) : /3SG$/.test(r.cell ?? '') ? 0.2 : /3PL$/.test(r.cell ?? '') ? 0.15 : 0) + Math.min(0.6, (e.zipf ?? 0) * 100) - (e.derivedFrom || /\+/.test(e.id) ? 1 : 0) - (/^loan:/.test(e.id) ? 0.5 : 0) - (e.wider ? 0.2 : 0);
 }
@@ -265,7 +265,10 @@ export function readBack(state, text) {
             const v = mine.find((w) => finite(w.readings[0]));
             if (!v) continue;
             const side = verbFirst ? mine.slice(mine.indexOf(v) + 1) : mine.slice(0, mine.indexOf(v));
-            const subj = side.find((w) => nominal(w.readings[0]) && !w.join && (!w.readings[0].cell || /^(NOM|ABS|ERG)\.|^(SG|PL)$/.test(w.readings[0].cell)));
+            // (only one plainly the subject: a pronoun, a noun in the subject's own case, or the noun right beside the verb; not one far off in a phrase)
+            const beside = verbFirst ? side[0] : side[side.length - 1];
+            const subj = side.find((w) => nominal(w.readings[0]) && !w.join && (w.readings[0].entry.pos === 'pron' || /^(NOM|ABS|ERG)\./.test(w.readings[0].cell ?? '')
+                || (w === beside && (!w.readings[0].cell || /^(SG|PL)$|^DEF\./.test(w.readings[0].cell)))));
             const person = subj && personOf(subj.readings[0]);
             const top = v.readings[0];
             if (!person || top.cell.endsWith(person)) continue;
