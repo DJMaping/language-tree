@@ -2234,6 +2234,7 @@ function handleAction(action, btn) {
         case 'reroll': rerollLanguage(btn.getAttribute('data-id') ?? lid, 1); break;
         case 'reroll-back': rerollLanguage(btn.getAttribute('data-id') ?? lid, 0); break;
         case 'reroll-preview': openViews('reroll', { lang: btn.getAttribute('data-id') ?? lid }); break;
+        case 'open-view': openViews(btn.getAttribute('data-view'), { lang: btn.getAttribute('data-id') ?? lid }); break;
         case 'vowels-through-time': openViews('sounds', { tab: 'vowels', a: btn.getAttribute('data-id') ?? lid }); break;
         case 'word-biography': openViews('biography', { lang: btn.getAttribute('data-id') ?? lid, gloss: btn.getAttribute('data-gloss') }); break;
         case 'manage-groups': openGroupsForm(app); break;

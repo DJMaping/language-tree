@@ -902,7 +902,7 @@ function vowelSpaceHtml(project, model, langId) {
         ? `Faint dots are the ${chain.length - 1} ancestor stage${chain.length === 2 ? '' : 's'}; arrows show movement since ${esc(parent.node?.name ?? 'the parent')}.
        ${moved ? 'A vowel moving into the space another has just left is a chain shift.' : 'No vowel moved on this edge.'}`
         : 'The reconstructed root — nothing behind it yet.'}
-    ${chain.length > 1 ? `<button class="linklike" data-action="vowels-through-time" data-id="${esc(langId)}" title="Views › Sounds › Vowels through time: every vowel of the line moving as its words' vowels did">Play it through time</button>` : ''}</div>`;
+    ${chain.length > 1 ? `<button class="linklike" data-action="vowels-through-time" data-id="${esc(langId)}" title="Views › One language › Sounds › Vowels through time: every vowel of the line moving as its words' vowels did">Play it through time</button>` : ''}</div>`;
 }
 
 // ---------------------------------------------------------------------------
@@ -1089,7 +1089,7 @@ function etymologyHtml(state, entry) {
     ${senseHtml}
     <div class="etym-chain">${chain.map(esc).join(' → ')}</div>
     <ol class="etym-steps">${steps}</ol>
-    <button class="linklike" data-action="word-biography" data-id="${esc(state.langId)}" data-gloss="${esc(entry.gloss)}" title="Views › Word biography: the word through time, written as each age wrote it">Watch it change</button>
+    <button class="linklike" data-action="word-biography" data-id="${esc(state.langId)}" data-gloss="${esc(entry.gloss)}" title="Views › One language › Word biography: the word through time, written as each age wrote it">Watch it change</button>
     ${escaped.length ? `<div class="hint">Escaped ${escaped.length} change${escaped.length === 1 ? '' : 's'} that reached other words (lexical diffusion) — which is why it looks irregular.</div>` : ''}
     ${provenance}
   </div>`;

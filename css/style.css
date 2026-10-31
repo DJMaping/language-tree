@@ -1633,3 +1633,5 @@ kbd { font: 600 10.5px/1 var(--sans); color: var(--muted); background: #2a2d33; 
 .views-card span { font-size: 12px; line-height: 1.35; }
 .views-card:hover { border-color: var(--accent); }
 .views-card:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
+/* the language panel's buttons in three rows: the chart, its sounds, the language in the Views (js/panel.js) */
+.btn-label { margin: 12px 0 -4px; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }

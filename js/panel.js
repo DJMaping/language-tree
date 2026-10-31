@@ -294,6 +294,7 @@ function detailHtml(model, l, config) {
         ${notes}
         ${polyglot}
         ${langSections}
+        <div class="btn-label">The chart</div>
         <div class="btn-row">
             <button class="btn" data-action="rename" title="Rename in place (F2)">Rename</button>
             <button class="btn" data-action="edit">Edit</button>
@@ -302,14 +303,28 @@ function detailHtml(model, l, config) {
             ${l.died != null ? `<button class="btn" data-action="add-daughter-at-death" title="Branch a daughter at ${esc(String(l.died))}, the year this language ends">Add daughter at end (${esc(String(l.died))})</button>` : ''}
             <button class="btn" data-action="add-borrowing">Add borrowing</button>
             ${collapseBtn}
-            <button class="btn" data-action="show-on-map" data-id="${esc(l.id)}" title="Views › Through time: the year nearest now in which this language is spoken, selected and zoomed in">On the yearly map</button>
+            <button class="btn danger" data-action="delete">Delete</button>
+        </div>
+        <div class="btn-label">Its sounds</div>
+        <div class="btn-row">
             <button class="btn" data-action="reroll" data-id="${esc(l.id)}" title="${l.parentId ? 'Roll its own sound changes anew (and so its descendants\'); nothing else moves. Ctrl+Z goes back.' : 'Roll the whole family anew, the proto-language too. Ctrl+Z goes back.'}">${l.parentId ? 'Reroll its sounds' : 'Reroll the family'}</button>
             ${l.reroll ? `<button class="btn" data-action="reroll-back" data-id="${esc(l.id)}" title="Rolled ${l.reroll} time${l.reroll > 1 ? 's' : ''}">Back to the first roll</button>` : ''}
-            <button class="btn" data-action="reroll-preview" data-id="${esc(l.id)}" title="Hear the next few rolls side by side before keeping one (Views > Languages > Reroll preview)">Preview rolls</button>
-            <button class="btn danger" data-action="delete">Delete</button>
+            <button class="btn" data-action="reroll-preview" data-id="${esc(l.id)}" title="Hear the next few rolls side by side before keeping one (Views › One language › Reroll preview)">Preview rolls</button>
+        </div>
+        <div class="btn-label">In the Views</div>
+        <div class="btn-row">
+            <button class="btn" data-action="show-on-map" data-id="${esc(l.id)}" title="Views › Maps › Through time: the year nearest now in which this language is spoken, selected and zoomed in">On the yearly map</button>
+            ${l.died == null ? VIEW_LINKS.map(([view, label, where]) => `<button class="btn" data-action="open-view" data-view="${view}" data-id="${esc(l.id)}" title="Views › ${where}, open on this language">${label}</button>`).join('') : ''}
         </div>
         <p class="hint" style="margin-top:8px"><button class="linklike" data-action="deselect">← Back to overview</button></p>`;
 }
+
+/** The views of one language the panel opens on it (views.js SHARES_LANG): [view, button, where it is]. */
+const VIEW_LINKS = [
+    ['profile', 'Profile sheet', 'One language › Profile sheet'], ['dictionary', 'Dictionary', 'One language › Dictionary'],
+    ['dialects', 'Dialects', 'One language › Living dialects'], ['translator', 'Translator', 'Texts & writing › Translator'],
+    ['phrasebook', 'Phrasebook', 'Texts & writing › Phrasebook'], ['names', 'Name forge', 'Words & names › Name forge'],
+];
 
 function borrowingDetailHtml(model, b) {
     const kind = b.kind ?? 'loan';
