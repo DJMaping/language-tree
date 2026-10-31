@@ -11,7 +11,8 @@
 
 import { esc } from '../views.js';
 import { configFor } from '../lang-project.js';
-import { sayButton } from '../speech.js';
+import { sayButton, say } from '../speech.js';
+import { speak, RATE } from '../engine/speech/synth.js';
 
 const GLOSSES = ['water', 'fire', 'sun', 'moon', 'star', 'man (human)', 'woman', 'child', 'mother', 'father', 'eye', 'hand', 'head', 'heart', 'house', 'tree',
     'stone', 'river', 'mountain', 'one', 'two', 'three', 'eat', 'drink', 'see', 'come', 'good', 'big', 'new', 'name'];
@@ -29,12 +30,22 @@ export function render(el, ctx) {
         <datalist id="rr-langs">${langs.map((l) => `<option value="${esc(l.name)}">`).join('')}</datalist>
         <label>Rolls to try <input id="rr-count" type="number" min="1" max="5" value="${state.count}" style="width:4em"></label>
         <button class="btn" id="rr-go">Roll</button>
+        <button class="btn" id="rr-hear" title="The sample sentence in each roll, one after another">Hear them in turn</button>
       </div>
       <div class="hint">${lang ? `${esc(lang.name)} as it is${now ? ` (rolled ${now} time${now > 1 ? 's' : ''})` : ''} beside the next rolls it could have. ${lang.parentId ? 'A roll redraws its own sound changes, and so its descendants\'; nothing else moves.' : 'On a proto-language a roll redraws the whole family.'} Each takes a few seconds to work out, off the page. "Keep this roll" saves it on the box; Ctrl+Z on the chart takes it back.` : ''}</div>
       <div id="rr-out"></div>`;
     el.querySelector('#rr-lang').addEventListener('change', (e) => { const l = langs.find((x) => x.name.toLowerCase() === e.target.value.trim().toLowerCase()); if (l) { state.lang = l.id; render(el, ctx); } });
     el.querySelector('#rr-count').addEventListener('change', (e) => { state.count = Math.max(1, Math.min(5, Math.round(+e.target.value || 3))); render(el, ctx); });
     el.querySelector('#rr-go').addEventListener('click', () => roll());
+    // each roll's sentence in turn, a pause between, to compare by ear
+    el.querySelector('#rr-hear').addEventListener('click', async () => {
+        for (const r of rolls) {
+            const x = results.get(r);
+            if (!x?.sentence?.ipa || !el.isConnected) continue;
+            say(x.sentence.ipa);
+            await new Promise((res) => setTimeout(res, (speak(x.sentence.ipa).length / RATE) * 1000 + 600));
+        }
+    });
     if (!lang) return;
     const out = el.querySelector('#rr-out');
     const rolls = [now, ...Array.from({ length: state.count }, (_, k) => now + k + 1)];
