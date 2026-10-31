@@ -339,6 +339,80 @@ export const WIDER = [
     ['bedroom', 'n', 'dwelling'], ['stairs', 'n', 'dwelling'], ['ceiling', 'n', 'dwelling'], ['oven', 'n', 'dwelling'],
     // tool
     ['bell', 'n', 'tool'], ['scissors', 'n', 'tool'], ['pan', 'n', 'tool'],
+    // and a third wave (DJ, 31 Oct 2026, "Yes, add the wave"): the words of the Andah wiki itself that no meaning could say, its
+    // countries' censuses, economies and governments, their lands and their wars, the tournaments' qualifiers and bids
+    // society
+    ['census', 'n', 'society'], ['population', 'n', 'society'], ['inhabitant', 'n', 'society'], ['settler', 'n', 'society'], ['homeland', 'n', 'society'], ['territory', 'n', 'society'],
+    ['frontier', 'n', 'society'], ['countryside', 'n', 'society'], ['rural', 'adj', 'society'], ['urban', 'adj', 'society'], ['municipal', 'adj', 'society'], ['provincial', 'adj', 'society'],
+    ['metropolitan', 'adj', 'society'], ['governor', 'n', 'society'], ['administration', 'n', 'society'], ['administrative', 'adj', 'society'], ['legislative', 'adj', 'society'], ['presidential', 'adj', 'society'],
+    ['diplomacy', 'n', 'society'], ['diplomat', 'n', 'society'], ['diplomatic', 'adj', 'society'], ['democratic', 'adj', 'society'], ['dictator', 'n', 'society'], ['dictatorship', 'n', 'society'],
+    ['coup', 'n', 'society'], ['revolution', 'n', 'society'], ['uprising', 'n', 'society'], ['riot', 'n', 'society'], ['protest (n)', 'n', 'society'], ['protest', 'v', 'society'],
+    ['referendum', 'n', 'society'], ['candidate', 'n', 'society'], ['membership', 'n', 'society'], ['representative', 'n', 'society'], ['delegate', 'n', 'society'], ['politician', 'n', 'society'],
+    ['councillor', 'n', 'society'], ['jurisdiction', 'n', 'society'], ['succession', 'n', 'society'], ['successor', 'n', 'society'], ['predecessor', 'n', 'society'], ['corruption', 'n', 'society'],
+    ['corrupt', 'adj', 'society'], ['persecution', 'n', 'society'], ['genocide', 'n', 'society'], ['massacre', 'n', 'society'], ['neutrality', 'n', 'society'], ['neutral', 'adj', 'society'],
+    ['independence', 'n', 'society'], ['sovereignty', 'n', 'society'], ['protectorate', 'n', 'society'], ['dominion', 'n', 'society'], ['vassal', 'n', 'society'], ['colonialism', 'n', 'society'],
+    ['partnership', 'n', 'society'], ['sponsor', 'n', 'society'], ['recognition', 'n', 'society'], ['regulation', 'n', 'society'], ['regulate', 'v', 'society'], ['abolish', 'v', 'society'],
+    ['equality', 'n', 'society'], ['inequality', 'n', 'society'], ['unequal', 'adj', 'society'], ['ethnic', 'adj', 'society'], ['indigenous', 'adj', 'society'], ['nomad', 'n', 'society'],
+    ['nomadic', 'adj', 'society'], ['migration', 'n', 'society'], ['migrate', 'v', 'society'], ['migrant', 'n', 'society'], ['immigration', 'n', 'society'], ['diaspora', 'n', 'society'],
+    ['minority', 'n', 'society'], ['majority', 'n', 'society'], ['imperial', 'adj', 'society'], ['secular', 'adj', 'society'], ['liberal', 'adj', 'society'], ['socialist', 'adj', 'society'],
+    ['communist', 'adj', 'society'], ['nationalist', 'adj', 'society'], ['authoritarian', 'adj', 'society'], ['federal', 'adj', 'society'], ['international', 'adj', 'society'], ['global', 'adj', 'society'],
+    ['gender', 'n', 'society'], ['terrorist', 'n', 'society'], ['insurgency', 'n', 'society'], ['mob', 'n', 'society'], ['conflict', 'n', 'society'], ['cooperation', 'n', 'society'],
+    ['unrest', 'n', 'society'],
+    // trade
+    ['economy', 'n', 'trade'], ['economic', 'adj', 'trade'], ['agriculture', 'n', 'trade'], ['mining', 'n', 'trade'], ['mine (pit)', 'n', 'trade'], ['refine', 'v', 'trade'],
+    ['refinery', 'n', 'trade'], ['extract', 'v', 'trade'], ['export', 'v', 'trade'], ['export (n)', 'n', 'trade'], ['import', 'v', 'trade'], ['import (n)', 'n', 'trade'],
+    ['finance', 'n', 'trade'], ['financial', 'adj', 'trade'], ['surplus', 'n', 'trade'], ['deficit', 'n', 'trade'], ['subsidy', 'n', 'trade'], ['wage', 'n', 'trade'],
+    ['income', 'n', 'trade'], ['growth', 'n', 'trade'], ['decline', 'n', 'trade'], ['crisis', 'n', 'trade'], ['boom', 'n', 'trade'], ['prosperity', 'n', 'trade'],
+    ['prosperous', 'adj', 'trade'], ['competition', 'n', 'trade'], ['competitive', 'adj', 'trade'], ['compete', 'v', 'trade'], ['monopoly', 'n', 'trade'], ['consumption', 'n', 'trade'],
+    ['shortage', 'n', 'trade'], ['abundance', 'n', 'trade'], ['abundant', 'adj', 'trade'], ['distribution', 'n', 'trade'], ['ownership', 'n', 'trade'], ['shipbuilding', 'n', 'trade'],
+    ['foundry', 'n', 'trade'],
+    // quantity
+    ['percent', 'n', 'quantity'], ['trillion', 'num', 'quantity'], ['gross', 'adj', 'quantity'], ['nominal', 'adj', 'quantity'], ['density', 'n', 'quantity'], ['dense', 'adj', 'quantity'],
+    ['sparse', 'adj', 'quantity'], ['volume', 'n', 'quantity'], ['mass', 'n', 'quantity'], ['radius', 'n', 'quantity'], ['index', 'n', 'quantity'], ['minimum', 'n', 'quantity'],
+    ['maximum', 'n', 'quantity'], ['range', 'n', 'quantity'], ['extent', 'n', 'quantity'], ['proportion', 'n', 'quantity'], ['rate', 'n', 'quantity'], ['quantity', 'n', 'quantity'],
+    ['statistic', 'n', 'quantity'],
+    // cognition
+    ['difference', 'n', 'cognition'], ['differ', 'v', 'cognition'], ['contrast', 'n', 'cognition'], ['comparison', 'n', 'cognition'], ['character (nature)', 'n', 'cognition'], ['characteristic', 'n', 'cognition'],
+    ['aspect', 'n', 'cognition'], ['feature', 'n', 'cognition'], ['stability', 'n', 'cognition'], ['instability', 'n', 'cognition'], ['presence', 'n', 'cognition'], ['absence', 'n', 'cognition'],
+    ['emphasis', 'n', 'cognition'], ['context', 'n', 'cognition'], ['classification', 'n', 'cognition'], ['category', 'n', 'cognition'], ['framework', 'n', 'cognition'], ['structure', 'n', 'cognition'],
+    ['assessment', 'n', 'cognition'], ['innovation', 'n', 'cognition'], ['merit', 'n', 'cognition'], ['ideal', 'n', 'cognition'], ['ideology', 'n', 'cognition'], ['geography', 'n', 'cognition'],
+    ['geographical', 'adj', 'cognition'], ['scientific', 'adj', 'cognition'], ['technical', 'adj', 'cognition'], ['linguistic', 'adj', 'cognition'], ['deliberate', 'adj', 'cognition'],
+    // quality
+    ['stable (steady)', 'adj', 'quality'], ['efficiency', 'n', 'quality'], ['efficient', 'adj', 'quality'], ['sustainable', 'adj', 'quality'], ['transparent', 'adj', 'quality'], ['distinctive', 'adj', 'quality'],
+    ['comparable', 'adj', 'quality'], ['dependent', 'adj', 'quality'], ['independent', 'adj', 'quality'], ['related', 'adj', 'quality'], ['fundamental', 'adj', 'quality'], ['legitimate', 'adj', 'quality'],
+    ['radical', 'adj', 'quality'], ['artificial', 'adj', 'quality'], ['automatic', 'adj', 'quality'], ['notable', 'adj', 'quality'], ['predominant', 'adj', 'quality'], ['widespread', 'adj', 'quality'],
+    ['vulnerable', 'adj', 'quality'], ['uncertain', 'adj', 'quality'], ['viable', 'adj', 'quality'], ['ethical', 'adj', 'quality'], ['irregular', 'adj', 'quality'], ['unprecedented', 'adj', 'quality'],
+    // time
+    ['era', 'n', 'time'], ['antiquity', 'n', 'time'], ['aftermath', 'n', 'time'], ['interval', 'n', 'time'], ['deadline', 'n', 'time'], ['contemporary', 'adj', 'time'],
+    ['consecutive', 'adj', 'time'], ['preliminary', 'adj', 'time'], ['inaugural', 'adj', 'time'], ['eventual', 'adj', 'time'], ['ongoing', 'adj', 'time'], ['recurring', 'adj', 'time'],
+    // nature
+    ['mineral', 'n', 'nature'], ['deposit', 'n', 'nature'], ['fossil', 'n', 'nature'], ['limestone', 'n', 'nature'], ['chalk', 'n', 'nature'], ['vegetation', 'n', 'nature'],
+    ['habitat', 'n', 'nature'], ['endemic', 'adj', 'nature'], ['terrestrial', 'adj', 'nature'], ['maritime', 'adj', 'nature'], ['inland', 'adj', 'nature'], ['landlocked', 'adj', 'nature'],
+    ['offshore', 'adj', 'nature'], ['savanna', 'n', 'nature'], ['tundra', 'n', 'nature'], ['wetland', 'n', 'nature'], ['grassland', 'n', 'nature'], ['continent', 'n', 'nature'],
+    ['equator', 'n', 'nature'], ['latitude', 'n', 'nature'], ['pollution', 'n', 'nature'], ['erosion', 'n', 'nature'], ['emission', 'n', 'nature'], ['eruption', 'n', 'nature'],
+    ['erupt', 'v', 'nature'], ['volcanic', 'adj', 'nature'], ['canal', 'n', 'nature'], ['channel', 'n', 'nature'], ['chemical', 'adj', 'nature'], ['chemical (n)', 'n', 'nature'],
+    // weather
+    ['temperate', 'adj', 'weather'], ['tropical', 'adj', 'weather'], ['arid', 'adj', 'weather'], ['monsoon', 'n', 'weather'], ['moisture', 'n', 'weather'],
+    // war
+    ['bomb', 'n', 'war'], ['explosion', 'n', 'war'], ['explode', 'v', 'war'], ['nuclear', 'adj', 'war'], ['invasion', 'n', 'war'], ['invade', 'v', 'war'],
+    ['occupation (military)', 'n', 'war'], ['armistice', 'n', 'war'], ['guerrilla', 'n', 'war'], ['casualty', 'n', 'war'], ['conscription', 'n', 'war'], ['defence', 'n', 'war'],
+    ['defensive', 'adj', 'war'], ['tactic', 'n', 'war'], ['tactical', 'adj', 'war'], ['deterrent', 'n', 'war'], ['battlefield', 'n', 'war'], ['execute', 'v', 'war'],
+    ['execution', 'n', 'war'], ['naval', 'adj', 'war'],
+    // action: the tournaments
+    ['qualification', 'n', 'action'], ['qualify', 'v', 'action'], ['bid', 'n', 'action'], ['bid (v)', 'v', 'action'], ['rivalry', 'n', 'action'], ['substitute', 'n', 'action'],
+    ['substitute (v)', 'v', 'action'], ['elimination', 'n', 'action'], ['eliminate', 'v', 'action'], ['equalise', 'v', 'action'], ['unbeaten', 'adj', 'action'], ['consolation', 'n', 'action'],
+    // speech
+    ['accent', 'n', 'speech'], ['writing', 'n', 'speech'], ['literacy', 'n', 'speech'], ['literate', 'adj', 'speech'], ['publication', 'n', 'speech'], ['archive', 'n', 'speech'],
+    ['bilingual', 'adj', 'speech'], ['translation', 'n', 'speech'], ['complaint', 'n', 'speech'], ['propaganda', 'n', 'speech'],
+    // religion
+    ['cathedral', 'n', 'religion'], ['chapel', 'n', 'religion'], ['pagan', 'adj', 'religion'],
+    // dwelling
+    ['monument', 'n', 'dwelling'], ['dome', 'n', 'dwelling'], ['suburb', 'n', 'dwelling'], ['outskirts', 'n', 'dwelling'], ['pavement', 'n', 'dwelling'], ['tunnel', 'n', 'dwelling'],
+    ['dock', 'n', 'dwelling'], ['platform', 'n', 'dwelling'], ['slum', 'n', 'dwelling'],
+    // food
+    ['cuisine', 'n', 'food'], ['pastry', 'n', 'food'], ['dessert', 'n', 'food'], ['dumpling', 'n', 'food'], ['dish (food)', 'n', 'food'],
+    // body
+    ['medical', 'adj', 'body'], ['chronic', 'adj', 'body'], ['sanitation', 'n', 'body'], ['mortality', 'n', 'body'], ['nutrition', 'n', 'body'],
 ];
 
 /**

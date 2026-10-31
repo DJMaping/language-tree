@@ -311,8 +311,26 @@ export function selectLoans(donorState, kind, rng, count, strength = 1, coreWant
 
     const chosen = [];
     const seen = new Set();
-    for (let i = 0; i < count * 8 && chosen.length < count; i++) {
-        const e = rng.pickWeighted(pool, (x) => (BORROWABILITY[x.pos] ?? 0.05) * byField(x));
+    const weight = (x) => (BORROWABILITY[x.pos] ?? 0.05) * byField(x);
+    if (opts.stable) {
+        /**
+         * Each meaning by a draw of its own (`stable`, the wider pass of
+         * makeLoans): borrowed where its own number falls under its share of
+         * the `count`, so as many come as a weighted draw would bring, and a
+         * meaning added to the dictionary later (a new wave of wider.js)
+         * moves no loan the language already had. One draw over the whole
+         * pool chose anew among all of them each time (DJ, 31 Oct 2026, the
+         * third wave).
+         */
+        const total = pool.reduce((s, x) => s + weight(x), 0);
+        for (const e of pool) {
+            if (seen.has(e.id)) continue;
+            if (derive(opts.stable, e.gloss, e.pos).float(0, 1) >= Math.min(0.95, (count * weight(e)) / total)) continue;
+            seen.add(e.id);
+            chosen.push(e);
+        }
+    } else for (let i = 0; i < count * 8 && chosen.length < count; i++) {
+        const e = rng.pickWeighted(pool, weight);
         if (!e || seen.has(e.id)) continue;
         seen.add(e.id);
         chosen.push(e);
@@ -369,7 +387,8 @@ export function makeLoans(donorState, recipientState, borrowing, rng) {
     if (!wd.entries.length || !wr.entries.length) return older;
     // and none for a meaning the borrower has among its older words: the wider pass fills the wider meanings only
     const held = new Set(recipientState.entries.filter((e) => !e.wider && !e.retired).map((e) => `${e.gloss}|${e.pos}`));
-    const wider = loansFrom(wd, wr, borrowing, derive(String(borrowing.id), 'wider-loans'), { wold: true }).filter((l) => !held.has(`${l.gloss}|${l.pos}`));
+    // (each wider meaning by a draw of its own: a later wave of meanings moves none of these either; selectLoans `stable`)
+    const wider = loansFrom(wd, wr, borrowing, derive(String(borrowing.id), 'wider-loans'), { wold: true, stable: `${borrowing.id}:wider-loan` }).filter((l) => !held.has(`${l.gloss}|${l.pos}`));
     // a tamed animal or crop the donor has and the borrower lacks travels with the contact (lexicon/species.js):
     // the commonest loans of all are for new things, as Nahuatl tomatl and Taino maiz went round the world
     const lacks = new Set(recipientState.entries.filter((e) => !e.retired && !e.paradigm).map((e) => e.gloss));

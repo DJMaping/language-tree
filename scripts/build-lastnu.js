@@ -136,12 +136,41 @@ const byGlossOf = new Map(sources.map((s) => { const m = new Map(); for (const e
 const glosses = [...byGlossOf.get(base.id).keys()];
 for (const s of others) for (const gl of byGlossOf.get(s.id).keys()) if (!byGlossOf.get(base.id).has(gl) && !glosses.includes(gl)) glosses.push(gl);
 
+/**
+ * A rebuild keeps the words it made before (DJ, 31 Oct 2026, a third wave of
+ * meanings: the words a language has stay as they are). Each meaning the last
+ * build had is made first, in that build's order, and keeps its root while its
+ * source word is the same; the new meanings come after, from the roots left.
+ * Without this a new meaning early in the lexifier's list took a root an old
+ * one had, and one in eight of Lastnu's words moved.
+ */
+const indexOf = (id) => +String(id).replace(/^lastnu:/, '');
+const before = new Map((previous.language?.entries || []).filter((e) => /^lastnu:\d+$/.test(String(e.id))).map((e) => [e.gloss, e]));
+const rank = (gl) => (before.has(gl) ? indexOf(before.get(gl).id) : Infinity);
+const ordered = [...glosses].map((gl, k) => [gl, k]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(([gl]) => gl);
+let nextId = before.size ? Math.max(...[...before.values()].map((e) => indexOf(e.id))) + 1 : 0;
+let kept = 0;
+
 const takenRoots = new Map();   // root ipa -> gloss
 const entries = [];
 const roots = {};
 let fromBase = 0;
-for (const [i, gloss] of glosses.entries()) {
+for (const gloss of ordered) {
+    const i = before.has(gloss) ? indexOf(before.get(gloss).id) : nextId++;
     const rng = derive('lastnu', 'root', gloss);
+    // (the last build's word, where its source still says the same)
+    const was = before.get(gloss);
+    const wasSource = was && sources.find((s) => s.id === was.from);
+    const wasWord = wasSource && byGlossOf.get(wasSource.id).get(gloss);
+    let keep = null;
+    if (wasWord && wasWord.ipa === was.sourceIpa && !takenRoots.has(was.ipa)) {
+        const pos = wasWord.pos || 'n';
+        for (const n of wasSource === base ? [2, 3, 4] : [2]) {
+            const r = CONTENT.has(pos) ? rootOf(wasWord.form, n) : single(clip(adapt(wasWord.form, lastnu), n));
+            if (r.length && ipaOf(formOf(pos, r)) === was.ipa) { keep = { s: wasSource, e: wasWord, pos, r }; break; }
+        }
+    }
+    if (keep) kept += 1;
     // the sources in the order this meaning tries them: the lexifier eight times in ten, else the others by weight
     const order = [];
     const pool = [...others];
@@ -149,8 +178,8 @@ for (const [i, gloss] of glosses.entries()) {
     if (baseFirst) order.push(base);
     while (pool.length) { const s = rng.pickWeighted(pool, (x) => x.weight); order.push(s); pool.splice(pool.indexOf(s), 1); }
     if (!baseFirst) order.push(base);
-    let chosen = null, fallback = null;
-    for (const s of order) {
+    let chosen = keep, fallback = null;
+    for (const s of keep ? [] : order) {
         const e = byGlossOf.get(s.id).get(gloss);
         if (!e) continue;
         const pos = e.pos || 'n';
@@ -259,7 +288,7 @@ const out = {
 fs.writeFileSync(path.join(root, 'data/lastnu.json'), `${JSON.stringify(out, null, 1)}\n`);
 const born2 = Object.values(words).filter((w) => w.from !== 'lastnu').length;
 const baseHas = glosses.filter((gl) => byGlossOf.get(base.id).has(gl)).length;
-console.log(`Wrote data/lastnu.json: ${entries.length} words; of the ${baseHas} meanings ${base.id} has, ${Math.round((100 * fromBase) / Math.max(1, baseHas))}% from it (the rest of the ${glosses.length} from the other sources); ${Object.keys(words).length} modern words, ${born2} born in another language.`);
+console.log(`Wrote data/lastnu.json: ${entries.length} words; of the ${baseHas} meanings ${base.id} has, ${Math.round((100 * fromBase) / Math.max(1, baseHas))}% from it (the rest of the ${glosses.length} from the other sources); ${Object.keys(words).length} modern words, ${born2} born in another language; ${kept} of the last build's ${before.size} words kept.`);
 console.log(`Endings: noun -${ENDINGS.n}, adjective -${ENDINGS.adj}, adverb -${ENDINGS.adv}, plural -${ENDINGS.PL}, present -${ENDINGS.PRS}, past -${ENDINGS.PST}, future -${ENDINGS.FUT}, command -${ENDINGS.IMP}.`);
 for (const gl of ['water', 'house', 'internet', 'railway', 'car', 'telephone']) if (words[gl] || roots[gl]) console.log(`  ${gl.padEnd(12)} ${(words[gl] || entries.find((e) => e.gloss === gl))?.ipa}  ${words[gl] ? `(${words[gl].road.join(' > ')})` : ''}`);
 

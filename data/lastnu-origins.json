@@ -61,6 +61,16 @@
     "rocket": { "from": "lycroan", "earth": "Germany: the V-2" },
     "spaceship": { "from": "estijan", "earth": "Russia: Vostok, 1961" },
     "satellite": { "from": "estijan", "earth": "Russia: Sputnik, 1957" },
-    "banknote": { "from": "dahen", "earth": "China: the Song's paper money" }
+    "banknote": { "from": "dahen", "earth": "China: the Song's paper money" },
+    "hydrogen": { "from": "emaran", "earth": "France: Lavoisier named it, 1783" },
+    "aluminium": { "from": "easuhuran", "earth": "Britain: Davy named it, 1808" },
+    "tourist": { "from": "easuhuran", "earth": "Britain: the Grand Tour" },
+    "tourism": { "from": "easuhuran", "earth": "Britain: the Grand Tour" },
+    "infrastructure": { "from": "emaran", "earth": "France: the railways' word, 1875" },
+    "skyscraper": { "from": "emaran", "earth": "the United States: Chicago, 1885" },
+    "ecosystem": { "from": "easuhuran", "earth": "Britain: Tansley, 1935" },
+    "fission": { "from": "lycroan", "earth": "Germany: Hahn and Strassmann, 1938" },
+    "reactor": { "from": "emaran", "earth": "the United States: Chicago Pile-1, 1942" },
+    "biodiversity": { "from": "emaran", "earth": "the United States: the Washington forum, 1986" }
   }
 }

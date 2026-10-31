@@ -142,6 +142,24 @@ export const MODERN = [
     {"gloss": "hospital", "year": 1100, "calque": ["sick", "house"], "analogue": "German Krankenhaus \"sick-house\"; Chinese 医院 \"healing court\""},
     {"gloss": "doctor (physician)", "year": 1100, "calque": ["heal", "man (male)"], "analogue": "German Arzt; Chinese 医生 \"healing scholar\""},
     {"gloss": "tank (vehicle)", "year": 1666, "calque": ["iron", "cart"], "analogue": "English tank, a code word; Chinese 坦克, a loan"},
+    // and the modern things of the wiki's own pages (DJ, 31 Oct 2026, "Yes, add the wave"): its economies, its sciences, its towers
+    {"gloss": "gas", "year": 1400, "calque": ["air", "body"], "extend": "air", "analogue": "Dutch gas, van Helmont's word from Greek chaos; Chinese 气体 \"air body\""},
+    {"gloss": "hydrogen", "year": 1533, "calque": ["water", "material"], "analogue": "French hydrogène \"water-maker\"; German Wasserstoff \"water stuff\""},
+    {"gloss": "silicon", "year": 1574, "calque": ["sand", "material"], "analogue": "Latin silex \"flint\"; Japanese 珪素 \"silica element\""},
+    {"gloss": "aluminium", "year": 1575, "calque": ["light (weight)", "metal"], "analogue": "Davy's word from Latin alumen \"alum\"; Japanese アルミ, a loan"},
+    {"gloss": "technology", "year": 1579, "calque": ["skill", "knowledge"], "analogue": "Greek tekhnologia \"craft-telling\"; Chinese 技术 \"skill art\""},
+    {"gloss": "tourist", "year": 1530, "calque": ["journey", "guest"], "analogue": "English tourist, from the Grand Tour; Chinese 游客 \"roaming guest\""},
+    {"gloss": "tourism", "year": 1561, "calque": ["stranger", "journey"], "analogue": "German Fremdenverkehr \"strangers' traffic\"; Chinese 旅游 \"journey-roam\""},
+    {"gloss": "inflation", "year": 1610, "calque": ["price", "rise"], "analogue": "Latin inflatio \"blowing up\"; German Teuerung \"dearness\""},
+    {"gloss": "infrastructure", "year": 1625, "calque": ["ground", "building"], "analogue": "French infrastructure \"under-structure\"; Chinese 基础设施 \"foundation works\""},
+    {"gloss": "skyscraper", "year": 1635, "calque": ["cloud", "tower"], "analogue": "German Wolkenkratzer \"cloud-scratcher\"; Chinese 摩天大楼 \"sky-rubbing building\""},
+    {"gloss": "unemployment", "year": 1638, "calque": ["work", "loss"], "analogue": "German Arbeitslosigkeit \"work-less-ness\"; Chinese 失业 \"losing work\""},
+    {"gloss": "electronics", "year": 1660, "calque": ["lightning", "seed"], "analogue": "Greek elektron \"amber\"; Chinese 电子 \"electric seed\""},
+    {"gloss": "ecosystem", "year": 1685, "calque": ["life", "net"], "analogue": "Tansley's word from Greek oikos \"house\"; Chinese 生态系统 \"life-state system\""},
+    {"gloss": "fission", "year": 1689, "calque": ["kernel", "split"], "analogue": "German Kernspaltung \"kernel splitting\"; Chinese 核裂变 \"kernel split\""},
+    {"gloss": "healthcare", "year": 1690, "calque": ["health", "care"], "analogue": "German Gesundheitswesen \"health system\"; Chinese 医疗 \"heal-treat\""},
+    {"gloss": "reactor", "year": 1692, "calque": ["fire", "oven"], "analogue": "German Reaktor, a loan; Chinese 反应堆 \"reaction pile\""},
+    {"gloss": "biodiversity", "year": 1736, "calque": ["life", "kind (type)"], "analogue": "English biodiversity, clipped from biological diversity; Chinese 生物多样性 \"many kinds of life\""},
 ];
 
 /** Every gloss a modern word is built from: what Lastnu needs roots for. */

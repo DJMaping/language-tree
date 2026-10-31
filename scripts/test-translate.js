@@ -202,6 +202,24 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         && one('The top two teams advanced.').subject?.adjs.includes('top') && one('In the final Arten beat Emara.').subject?.proper === 'arten');
 }
 
+// ── The third wave of concepts (31 Oct 2026, DJ: "Yes, add the wave"): the wiki's own words ──
+console.log('── The wiki\'s censuses, economies and governments arrive whole ──');
+{
+    const WAVE = ['The 1760 census counted the population of the territory.', 'Agricultural exports and tourism support the economy.',
+        'The coup ended the dictatorship, and a democratic government was elected.', 'Irrigation and mining are important, and the infrastructure is technological.',
+        'The gross domestic product is 2,400,000,000,000.', 'The sparsely populated interior has an ethnic minority and the tallest skyscraper.', 'With consumption expenditures, it has the largest market.'];
+    for (const id of ['ukhdari', 'lycroan', 'kutone']) {
+        const st = stateInWorld(id, 1765);
+        const lost = [];
+        for (const s of WAVE) {
+            const r = translate(st, s);
+            for (const m of r.missing || []) lost.push(`${m} in "${s}"`);
+            for (const sen of r.sentences) for (const w of sen.words || []) if (w.missing) lost.push(`${w.gloss} in "${s}"`);
+        }
+        if (lost.length) { failed++; console.log(`  FAIL ${id}: ${lost.slice(0, 5).join('; ')}`); } else passed++;
+    }
+}
+
 // ── Reading back (31 Oct 2026): a translation read back word by word ──
 console.log('── A translation reads back to its words ──');
 {

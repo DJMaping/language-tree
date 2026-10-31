@@ -391,7 +391,9 @@ section('Doublets — in the families');
         found += sets.length;
         for (const s of sets) {
             const forms = new Set(s.members.map((m) => m.ipa));
-            const routes = new Set(s.members.map((m) => m.route.kind));
+            // (a route is its kind and where it came from: one root borrowed from two donors is two routes, as Norman and Parisian
+            // French gave English warden and guardian; Kaalsite's pottery from Proto-Ukhdari in -556 and Classical Ealdorii in -180)
+            const routes = new Set(s.members.map((m) => `${m.route.kind}:${m.route.from ?? ''}`));
             if (forms.size >= 2 && routes.size >= 2) wellFormed += 1;
         }
     }
