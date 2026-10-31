@@ -137,6 +137,7 @@ export async function render(el, ctx) {
         <datalist id="pl-countries">${countries.map((c) => `<option value="${esc(c)}">${esc(GAZ.states[c].continent)}</option>`).join('')}</datalist>
         ${country ? '<button class="btn" id="pl-all">All countries</button>' : ''}
         <label>Find a city <input id="pl-find" value="${esc(state.find)}" placeholder="any canon city" style="width:150px"></label>
+        <button class="btn" id="pl-csv" title="every city in every language it is read in (the country's shown, or all)">Download CSV</button>
       </div>
       <div id="pl-out"></div>
       <h4 class="ty-head">Read any name</h4>
@@ -151,6 +152,22 @@ export async function render(el, ctx) {
     el.querySelector('#pl-country').addEventListener('change', (e) => { const v = countries.find((c) => c.toLowerCase() === e.target.value.trim().toLowerCase()); state.country = v ?? null; state.find = ''; again(); });
     el.querySelector('#pl-all')?.addEventListener('click', () => { state.country = null; again(); });
     el.querySelector('#pl-find').addEventListener('change', (e) => { state.find = e.target.value; again(); });
+    // the gazetteer as a table to take elsewhere (the wiki's city lists): the country shown, or every one
+    el.querySelector('#pl-csv').addEventListener('click', () => {
+        const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+        const lines = ['country,continent,city,population (millions),capital,language,said (IPA),letters the language never writes,as a word of it,looks most like'];
+        for (const c of country ? [country] : countries) {
+            const s = GAZ.states[c];
+            for (const city of s.cities) for (const [id, r] of Object.entries(city.read)) {
+                lines.push([c, s.continent, city.name, city.pop ?? '', city.capital ? 'yes' : '', nameOf(id), r.ipa, (r.foreign || []).join(' '), asWord(r.typical), city.best.map(([b]) => nameOf(b)).join('; ')].map(q).join(','));
+            }
+        }
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([`﻿${lines.join('\n')}`], { type: 'text/csv;charset=utf-8' }));
+        a.download = `${country ? country.replace(/[^\p{L}\p{N}]+/gu, '-') : 'andah'}-place-names.csv`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    });
 
     // a name typed by hand, read live in the chosen language
     const typedOut = el.querySelector('#pl-typed-out');
