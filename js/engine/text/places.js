@@ -332,3 +332,16 @@ export function modelFromJson(j) {
     for (const [k, v] of bi) { const c = k.slice(0, k.indexOf(SEP)); ctx1.set(c, (ctx1.get(c) || 0) + v); }
     return { tri, bi, uni, ctx2, ctx1, total: j.total, ...(j.own ? { own: j.own } : {}) };
 }
+
+/**
+ * A translation's words with each name read in the language's sounds, for
+ * the script (translate.js gives a name no sounds of its own): the words to
+ * hand to script/use.js writePassage. Readers are made once per state.
+ */
+const READERS = new WeakMap();
+export function wordsWithNames(state, words) {
+    if (!words.some((w) => w.proper)) return words;
+    if (!READERS.has(state)) READERS.set(state, readerFrom(readerJson(state)));
+    const reader = READERS.get(state);
+    return words.flatMap((w) => (w.proper ? readName(w.spelling, reader).parts.filter((p) => p.form.length).map((p) => ({ ...w, form: p.form })) : [w]));
+}

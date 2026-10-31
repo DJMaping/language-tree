@@ -90,11 +90,14 @@ export function scriptOf(data, langId, year, parentOf) {
 /**
  * Translated words (translate.js: each with its form and the entry it
  * came from) written in a stage: one written word per word, the entry's
- * gloss naming the word-sign where the script has them.
+ * gloss naming the word-sign where the script has them. A word with no
+ * sounds (a name as the translator gives it, or a word the language lacks,
+ * in angle brackets) is left out: a caller that wants a name written reads
+ * it in the language's sounds first (text/places.js readName).
  */
 export function writePassage(stage, state, words) {
     const byId = new Map(state.entries.map((e) => [e.id, e]));
-    return words.map((w, i) => writeWord(stage, w.form, byId.get(w.entryId)?.gloss ?? null, state.phonotactics, { capital: i === 0 && !!stage.bicameral, domain: byId.get(w.entryId)?.domain ?? null }))
+    return words.filter((w) => w.form?.length).map((w, i) => writeWord(stage, w.form, byId.get(w.entryId)?.gloss ?? null, state.phonotactics, { capital: i === 0 && !!stage.bicameral, domain: byId.get(w.entryId)?.domain ?? null }))
         .filter((x) => x.length);
 }
 

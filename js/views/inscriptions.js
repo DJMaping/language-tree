@@ -13,6 +13,7 @@
 import { esc } from '../views.js';
 import { projectFor, configFor, stateAtYear } from '../lang-project.js';
 import { loadScripts, scriptOf, writePassage, SCRIPTS_CHANGED } from '../engine/script/use.js';
+import { wordsWithNames } from '../engine/text/places.js';
 import { wordSvg } from '../engine/script/write.js';
 import { translate } from '../engine/text/translate.js';
 import { sayButton } from '../speech.js';
@@ -87,7 +88,7 @@ export async function render(el, ctx) {
         }
         const stage = sc.stage;
         const medium = MEDIA[stage.ductus] || MEDIA.pen;
-        const words = t.sentences.flatMap((x) => writePassage(stage, st, x.words));
+        const words = t.sentences.flatMap((x) => writePassage(stage, st, wordsWithNames(st, x.words)));
         // lines of a few words, each set as the script runs
         const vertical = stage.direction === 'ttb';
         const size = vertical ? 40 : 44, maxRun = vertical ? 420 : 560;

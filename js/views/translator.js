@@ -13,14 +13,13 @@ import { esc } from '../views.js';
 import { projectFor, configFor, stateAtYear } from '../lang-project.js';
 import { translate, analyseEnglish, grammarNotes } from '../engine/text/translate.js';
 import { readBack } from '../engine/text/readback.js';
-import { readerJson, readerFrom, readName } from '../engine/text/places.js';
+import { wordsWithNames } from '../engine/text/places.js';
 import { NEGATION, QUESTION } from '../engine/syntax/parameters.js';
 import { loadScripts, scriptOf, writePassage, wordSvg, SCRIPTS_CHANGED } from '../engine/script/use.js';
 import { shownGloss } from '../engine/lexicon/relabel.js';
 import { sayButton } from '../speech.js';
 
 let scripts = null;   // data/scripts.json, once loaded
-const READERS = new WeakMap();   // each language's reading of names, made once
 window.addEventListener(SCRIPTS_CHANGED, () => { scripts = null; });
 
 const SAMPLE = 'The old man came to the river at night. He saw a white bird on a stone. The bird said: I know your name. Do you know my name? We will not go to your house tomorrow.';
@@ -106,10 +105,7 @@ export function render(el, ctx) {
         const sc = scriptOf(scripts, id, year ?? presentYear, (x) => model.byId.get(x)?.parentId);
         if (!sc) return '';
         // a name is written by its sounds, read the language's way (Place names); a word it has none for is left out
-        if (!READERS.has(st)) READERS.set(st, readerFrom(readerJson(st)));
-        const reader = READERS.get(st);
-        const words = writePassage(sc.stage, st, sentence.words.flatMap((w) => (w.proper ? readName(w.spelling, reader).parts.filter((p) => p.form.length).map((p) => ({ ...w, form: p.form }))
-            : w.form?.length ? [w] : [])));
+        const words = writePassage(sc.stage, st, wordsWithNames(st, sentence.words));
         if (!words.length) return '';
         const vertical = sc.stage.direction === 'ttb';
         const who = model.byId.get(sc.via)?.name ?? sc.via;

@@ -10,6 +10,7 @@ import { projectFor, stateAtYear } from '../lang-project.js';
 import { writeWord, wordSvg } from '../engine/script/write.js';
 import { translate, analyseEnglish } from '../engine/text/translate.js';
 import { writePassage, SCRIPTS_CHANGED } from '../engine/script/use.js';
+import { wordsWithNames } from '../engine/text/places.js';
 import { hydrate } from '../engine/script/strokes.js';
 import { renderEditor } from './glyph-editor.js';
 import { renderHands } from './script-hands.js';
@@ -201,7 +202,7 @@ export async function render(el, ctx) {
         if (state.sentence.trim()) {
             try {
                 const t = translate(st, analyseEnglish(state.sentence));
-                const lines = t.sentences.map((x) => ({ x, w: writePassage(stage, st, x.words) })).filter((l) => l.w.length);
+                const lines = t.sentences.map((x) => ({ x, w: writePassage(stage, st, wordsWithNames(st, x.words)) })).filter((l) => l.w.length);
                 passage = lines.map(({ x, w }) => `<div class="sc-word" style="overflow-x:auto">${wordSvg(stage, w, 40)}</div><div class="hint">${esc(x.spelling)} · /${esc(x.ipa)}/</div>`).join('');
             } catch (err) { passage = `<div class="hint">The sentence could not be translated: ${esc(err.message)}</div>`; }
         }
