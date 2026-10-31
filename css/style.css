@@ -1567,3 +1567,8 @@ kbd { font: 600 10.5px/1 var(--sans); color: var(--muted); background: #2a2d33; 
 /* Hearing the languages: the ▶ beside a pronunciation (js/speech.js) */
 .say { border: none; background: none; color: var(--link); cursor: pointer; padding: 0 3px; font-size: 0.85em; line-height: 1; vertical-align: baseline; }
 .say:hover { color: var(--link-hover); }
+
+/* Watch it written (views/watch-writing.js): the finished word unless it is being written */
+.ws .ws-ghost { opacity: .12; }
+.ws .ws-ink { opacity: 0; }
+.ws .ws-final { opacity: 1; }

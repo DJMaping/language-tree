@@ -11,11 +11,11 @@ import { writeWord, wordSvg } from '../engine/script/write.js';
 import { translate, analyseEnglish } from '../engine/text/translate.js';
 import { writePassage, SCRIPTS_CHANGED } from '../engine/script/use.js';
 import { hydrate } from '../engine/script/strokes.js';
-import { parseWord } from '../engine/features.js';
 import { renderEditor } from './glyph-editor.js';
 import { renderHands } from './script-hands.js';
 import { renderSwitches } from './script-switches.js';
 import { renderSpecimens } from './script-specimens.js';
+import { writingSvg, playWriting } from './watch-writing.js';
 
 let data = null;
 const lab = (y) => (y < 0 ? `${-y} BFA` : `${y} AFA`);
@@ -180,7 +180,8 @@ export async function render(el, ctx) {
     body.querySelector('#sc-sentence').addEventListener('change', (e) => { state.sentence = e.target.value; render(el, ctx); });
     const out = body.querySelector('#sc-written');
     try {
-        const st = state.lang === 'lastnu' ? await lastnuState() : (() => {
+        // (Lastnu too: js/lang-project.js opens it as it was built, its whole dictionary and grammar)
+        const st = (() => {
             const project = projectFor(model, state.lang, ctx.presentYear);
             if (!project) throw new Error(`${name(state.lang)}: this family has no engine configuration.`);
             const node = model.byId.get(state.lang);
@@ -197,14 +198,18 @@ export async function render(el, ctx) {
         const written = writeWord(stage, e.form, g, st.phonotactics, { capital: !!stage.bicameral, domain: e.domain ?? null });
         // the sentence, translated into the language as it stood then and written in this script
         let passage = '';
-        if (state.sentence.trim() && state.lang !== 'lastnu') {
+        if (state.sentence.trim()) {
             try {
                 const t = translate(st, analyseEnglish(state.sentence));
                 const lines = t.sentences.map((x) => ({ x, w: writePassage(stage, st, x.words) })).filter((l) => l.w.length);
                 passage = lines.map(({ x, w }) => `<div class="sc-word" style="overflow-x:auto">${wordSvg(stage, w, 40)}</div><div class="hint">${esc(x.spelling)} · /${esc(x.ipa)}/</div>`).join('');
             } catch (err) { passage = `<div class="hint">The sentence could not be translated: ${esc(err.message)}</div>`; }
         }
-        out.innerHTML = `${passage}<div class="sc-word">${wordSvg(stage, written, 64)}</div><div class="hint">${esc(e.ipa)} · ${written.map((w) => `${esc(valueOf(w.sign))}${w.mark ? `+${esc(w.mark)}` : ''}${w.bare ? ' (bare)' : ''}`).join(' ')}${stage.type === 'abugida' ? ` · the built-in vowel is ${esc(stage.inherent ?? '')}` : ''}${stage.type === 'abjad' ? ' · the vowels are not written' : ''}</div>`;
+        // the word writes itself, stroke by stroke in the script's own hand (views/watch-writing.js)
+        out.innerHTML = `${passage}<div class="sc-word" id="sc-watching">${writingSvg(stage, written, 64)}</div><button class="btn" id="sc-watch" title="the word drawn stroke by stroke, as a scribe writes it">Watch it written</button><div class="hint">${esc(e.ipa)} · ${written.map((w) => `${esc(valueOf(w.sign))}${w.mark ? `+${esc(w.mark)}` : ''}${w.bare ? ' (bare)' : ''}`).join(' ')}${stage.type === 'abugida' ? ` · the built-in vowel is ${esc(stage.inherent ?? '')}` : ''}${stage.type === 'abjad' ? ' · the vowels are not written' : ''}</div>`;
+        const watching = out.querySelector('#sc-watching svg');
+        playWriting(watching);
+        out.querySelector('#sc-watch').addEventListener('click', () => playWriting(watching));
     } catch (err) { out.innerHTML = `<div class="views-empty">${esc(err.message)}</div>`; }
 }
 
@@ -326,14 +331,3 @@ async function renderType(body, stage, stages, state, name) {
 
 const dirLabel = (d) => ({ ltr: 'left to right', rtl: 'right to left', ttb: 'top to bottom', boustrophedon: 'as the ox ploughs (each line the other way)' })[d] || d;
 
-/** Lastnu's words (data/lastnu.json, scripts/build-lastnu.js) as something the writer can read. */
-let lastnu = null;
-async function lastnuState() {
-    if (!lastnu) {
-        const res = await fetch('data/lastnu.json', { cache: 'no-store' });
-        if (!res.ok) throw new Error('data/lastnu.json is missing: run npm run lastnu.');
-        const l = await res.json();
-        lastnu = { entries: [...Object.entries(l.roots || {}), ...Object.entries(l.words || {})].map(([gloss, w]) => ({ gloss, ipa: w.ipa, form: parseWord(w.ipa), core: true })), phonotactics: null };
-    }
-    return lastnu;
-}

@@ -154,6 +154,22 @@ function nearestBy(key, map) {
  * is one word's signs, or an array of words.
  */
 export function wordSvg(stage, written, size = 48, gap = 0.08) {
+    const { items, headlines, place, k, w, h } = layoutWritten(stage, written, size, gap);
+    const parts = items.map((it) => {
+        if (it.dot) return `<circle cx="${place(it).x}" cy="${place(it).y}" r="${size * 0.05}"/>`;
+        const { x, y } = place(it);
+        return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${k})"><path d="${it.path}"/>${markPath(stage, it.w, stage.direction === 'ttb')}</g>`;
+    });
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w.toFixed(0)} ${h.toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" fill="currentColor">${parts.join('')}${headlines.join('')}</svg>`;
+}
+
+/**
+ * Where each sign of a written word or phrase goes (wordSvg draws them there,
+ * writingSvg writes them there stroke by stroke): the items in writing order,
+ * the headlines and joining strokes, `place(item)` its top-left corner, the
+ * scale and the size of the whole.
+ */
+export function layoutWritten(stage, written, size = 48, gap = 0.08) {
     const words = Array.isArray(written[0]) ? written : [written];
     const vertical = stage.direction === 'ttb';
     const rtl = stage.direction === 'rtl';
@@ -219,15 +235,13 @@ export function wordSvg(stage, written, size = 48, gap = 0.08) {
         }
         for (const [, [a, b]] of spans) headlines.push(`<rect x="${(rtl ? total - b : a).toFixed(1)}" y="${(size * 0.66).toFixed(1)}" width="${(b - a).toFixed(1)}" height="${(size * 0.045).toFixed(1)}"/>`);
     }
-    const parts = items.map((it) => {
-        if (it.dot) return `<circle cx="${vertical ? size / 2 : it.at}" cy="${vertical ? it.at : size * 0.5}" r="${size * 0.05}"/>`;
+    const place = (it) => {
+        if (it.dot) return { x: vertical ? size / 2 : it.at, y: vertical ? it.at : size * 0.5 };
         const bx = it.box || it.w.sign.box;
         const pos = rtl ? total - it.at - (bx ? (bx.x1 + bx.x0) * size : size) : it.at;
-        const x = vertical ? 0 : pos, y = vertical ? it.at : 0;
-        return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${k})"><path d="${it.path}"/>${markPath(stage, it.w, vertical)}</g>`;
-    });
-    const w = vertical ? size : total, h = vertical ? total : size;
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w.toFixed(0)} ${h.toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" fill="currentColor">${parts.join('')}${headlines.join('')}</svg>`;
+        return { x: vertical ? 0 : pos, y: vertical ? it.at : 0 };
+    };
+    return { items, headlines, place, k, w: vertical ? size : total, h: vertical ? total : size };
 }
 
 /** The vowel mark in its place (the stage's own, else a small stroke above); a bar below a bare consonant. */

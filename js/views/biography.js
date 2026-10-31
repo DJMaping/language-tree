@@ -16,8 +16,9 @@ import { esc } from '../views.js';
 import { projectFor, configFor } from '../lang-project.js';
 import { shownGloss } from '../engine/lexicon/relabel.js';
 import { parseWord } from '../engine/features.js';
-import { loadScripts, scriptOf, wordSvg, SCRIPTS_CHANGED } from '../engine/script/use.js';
+import { loadScripts, scriptOf, SCRIPTS_CHANGED } from '../engine/script/use.js';
 import { writeWord } from '../engine/script/write.js';
+import { writingSvg, playWriting } from './watch-writing.js';
 import { spellEntry } from '../engine/phonology/romanise.js';
 
 let SCRIPTS = null;
@@ -109,7 +110,7 @@ function biography(out, el, ctx, lang) {
         if (!sc) return '<div class="hint">not yet written</div>';
         try {
             const w = writeWord(sc.stage, parseWord(formAt(y)), entry.gloss, st.phonotactics, { domain: entry.domain });
-            return w.length ? `<div class="wb-script">${wordSvg(sc.stage, w, 56)}</div><div class="hint">${esc(sc.stage.name)}</div>` : '';
+            return w.length ? `<div class="wb-script" title="click to watch it written">${writingSvg(sc.stage, w, 56)}</div><div class="hint">${esc(sc.stage.name)} · click the word to watch it written</div>` : '';
         } catch { return ''; }
     };
 
@@ -151,6 +152,8 @@ function biography(out, el, ctx, lang) {
         out.querySelectorAll('#wb-steps li[data-i]').forEach((li) => li.classList.toggle('on', +li.dataset.i < done.length));
     };
     slider.addEventListener('input', () => { state.wy = +slider.value; frame(); });
+    // the word in the script of the year, written stroke by stroke when clicked
+    out.querySelector('#wb-written').addEventListener('click', (e) => { const svg = e.currentTarget.querySelector('svg.ws'); if (svg) playWriting(svg); });
     out.querySelectorAll('[data-find]').forEach((btn) => btn.addEventListener('click', () => {
         const slot = out.querySelector(`[data-cog="${btn.dataset.find}"]`);
         slot.innerHTML = '<span class="hint">Deriving…</span>';
