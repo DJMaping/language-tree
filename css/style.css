@@ -1587,3 +1587,18 @@ kbd { font: 600 10.5px/1 var(--sans); color: var(--muted); background: #2a2d33; 
 /* Calendar and numbers */
 .ca-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .ca-w { display: inline-block; color: var(--text); max-width: 260px; overflow: hidden; vertical-align: middle; }
+.tx-art { margin: 8px 0; overflow: auto; }
+.tx-art svg { max-width: 100%; height: auto; }
+.tx-para { margin: 10px 0; max-width: 900px; }
+.ed-entry { margin: 8px 0; padding-bottom: 6px; border-bottom: 1px solid var(--border, #333); }
+.ed-reflexes { margin-top: 3px; }
+.ed-r { display: inline-block; margin: 0 14px 2px 0; }
+.ed-laws ol { columns: 2; font-size: 12px; }
+.ed-lawlist { margin: 6px 0; }
+.ed-pager { margin: 8px 0; }
+.dl-top { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; }
+.dl-map { max-width: 100%; height: auto; color: var(--text); }
+.dl-diff { color: var(--accent, #f28e2b); }
+.dl-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; vertical-align: middle; }
+.dl-changes { font-size: 13px; }
+.nm-wiki { font-size: 12px; max-width: 420px; }

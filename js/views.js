@@ -38,6 +38,10 @@ import { render as renderArtefacts } from './views/artefacts.js';
 import { render as renderInscriptions } from './views/inscriptions.js';
 import { render as renderPeople } from './views/people.js';
 import { render as renderCalendar } from './views/calendar.js';
+import { render as renderTexts } from './views/texts.js';
+import { render as renderEtymDict } from './views/etymdict.js';
+import { render as renderDialects } from './views/dialects.js';
+import { render as renderNameMeanings } from './views/name-meanings.js';
 
 /** The views fall into four groups, shown as a first row; a group's views as the second. */
 export const GROUPS = ['Maps', 'Languages', 'Families', 'Contact'];
@@ -50,11 +54,14 @@ export const TABS = [
     { id: 'relatedness', label: 'Measured relatedness', group: 'Families', render: renderRelatedness, needs: ['views'] },
     { id: 'distances', label: 'Distance plots', group: 'Families', render: renderDistances, needs: ['views'] },
     { id: 'shapes', label: 'Tree shapes', group: 'Families', render: renderShapes, needs: [] },
+    { id: 'etymdict', label: 'Etymological dictionary', group: 'Families', render: renderEtymDict, needs: [] },
     { id: 'words', label: 'Word across the tree', group: 'Languages', render: renderWords, needs: ['views'] },
     { id: 'biography', label: 'Word biography', group: 'Languages', render: renderBiography, needs: [] },
     { id: 'names', label: 'Name forge', group: 'Languages', render: renderNames, needs: [] },
     { id: 'people', label: "People's names", group: 'Languages', render: renderPeople, needs: [] },
     { id: 'calendar', label: 'Calendar & numbers', group: 'Languages', render: renderCalendar, needs: [] },
+    { id: 'texts', label: 'Longer texts', group: 'Languages', render: renderTexts, needs: [] },
+    { id: 'dialects', label: 'Living dialects', group: 'Languages', render: renderDialects, needs: [] },
     { id: 'dictionary', label: 'Dictionary', group: 'Languages', render: renderDictionary, needs: [] },
     { id: 'translator', label: 'Translator', group: 'Languages', render: renderTranslator, needs: [] },
     { id: 'contact', label: 'Contact web', group: 'Contact', render: renderContact, needs: [] },
@@ -63,6 +70,7 @@ export const TABS = [
     { id: 'sounds', label: 'Sounds', group: 'Languages', render: renderSounds, needs: [] },
     { id: 'scripts', label: 'Scripts', group: 'Languages', render: renderScripts, needs: [] },
     { id: 'places', label: 'Place names', group: 'Languages', render: renderPlaces, needs: [] },
+    { id: 'name-meanings', label: 'Name meanings', group: 'Languages', render: renderNameMeanings, needs: [] },
     { id: 'profile', label: 'Profile sheet', group: 'Languages', render: renderProfile, needs: [] },
     { id: 'eras', label: 'Era snapshots', group: 'Maps', render: renderEras, needs: [] },
     { id: 'artefacts', label: 'Artefacts', group: 'Maps', render: renderArtefacts, needs: [] },

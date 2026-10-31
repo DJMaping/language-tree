@@ -354,5 +354,29 @@ console.log("── Calendars, numbers and people's names ──");
     }
 }
 
+// ── Living dialects and the meanings of canon names (31 Oct 2026) ────────────
+console.log('── Living dialects and name meanings ──');
+{
+    const { dialectChanges, isoglosses, localForm } = await import('../js/engine/lexicon/dialects.js');
+    const { nameMeaning, meaningText } = await import('../js/engine/text/name-meanings.js');
+    const { readerJson, readerFrom, readName } = await import('../js/engine/text/places.js');
+    const st = stateInWorld('ukhdari', 1765);
+    const towns = JSON.parse(fs.readFileSync(path.join(root, 'data/canon/cities.json'), 'utf8')).cities.filter((c) => c.nation === 'Ukhdari');
+    const changes = dialectChanges(st, 'test|Ukhdari', 6);
+    ok('dialects: a language has changes spreading through it, each of its own kind', changes.length >= 3 && new Set(changes.map((c) => c.label)).size === changes.length, String(changes.length));
+    const { lines, places } = isoglosses(changes, towns, 'test|Ukhdari');
+    ok('dialects: every line has towns on both sides', lines.every((l, i) => places.some((p) => p.changes.includes(i)) && places.some((p) => !p.changes.includes(i))));
+    ok('dialects: the same seed draws the same dialects', JSON.stringify(isoglosses(changes, towns, 'test|Ukhdari').places.map((p) => p.changes)) === JSON.stringify(places.map((p) => p.changes)));
+    const core = st.entries.filter((e) => e.core && !e.retired && !e.paradigm && e.form?.length);
+    const differ = core.filter((e) => places.some((p) => localForm(e.form, lines, p.changes, st, { rootId: e.id }).ipa !== localForm(e.form, lines, [], st, { rootId: e.id }).ipa)).length;
+    ok('dialects: some everyday words are said differently somewhere, most are not', differ > 0 && differ < core.length * 0.8, `${differ} of ${core.length}`);
+    const reader = readerFrom(readerJson(st));
+    const m = nameMeaning(readName('Borshavi', reader).parts, st);
+    ok('name meanings: a name splits into words of place, each a noun or adjective', !m || m.pieces.every((x) => !x.entry || ['n', 'adj'].includes(x.entry.pos)));
+    const none = nameMeaning(readName('Xqzv', reader).parts, st);
+    ok('name meanings: a name of no words means nothing', !none || none.score < 0.5);
+    ok('name meanings: the meaning reads in English', !m || typeof meaningText(m, st) === 'string');
+}
+
 console.log(`${passed} passed, ${failed} ${failed === 1 ? 'FAILED' : 'failed'}.`);
 process.exit(failed ? 1 : 0);

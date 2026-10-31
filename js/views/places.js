@@ -39,7 +39,7 @@ async function staleness() {
 }
 
 /** data/gazetteer.json, read once; null when it has not been built. */
-async function loadGazetteer() {
+export async function loadGazetteer() {
     if (!GAZ) {
         const res = await fetch('data/gazetteer.json', { cache: 'no-store' });
         if (!res.ok) return null;
