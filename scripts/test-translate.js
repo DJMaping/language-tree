@@ -67,7 +67,10 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         'He went to the market to buy bread.', 'If it rains, we will stay at home.', 'She is as tall as her brother.', 'The water is too cold to drink.',
         'Swimming in the river is dangerous.', 'How many children do you have?', 'We must leave before the sun sets.', 'Give me the book, please.',
         'Nobody knows where the treasure is.', 'He is the man I saw yesterday.', 'The road to the capital is long and dangerous.', 'Neither the king nor the queen came.',
-        'The boy who found the gold became rich.', 'I have never seen such a beautiful sunset.'];
+        'The boy who found the gold became rich.', 'I have never seen such a beautiful sunset.',
+        'Whose house is this?', 'Which road leads to the city?', 'The first king was wise.', 'He used to live in the mountains.', 'They kept walking until night.',
+        'It began to rain.', 'What a beautiful day!', 'How beautiful the river is!', 'Nothing happened.', 'How old are you?', 'It is cold, isn\'t it?',
+        'This bread is the best.', 'The rich man gave half of his money to the poor.', 'Bring me a cup of water.'];
     for (const id of ['ukhdari', 'arten', 'kutone']) {
         const st = stateInWorld(id, 1765);
         const lost = [];
@@ -98,6 +101,13 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
     check('"the man I saw" is a relative clause, "one day he went" is not', one('He is the man I saw yesterday.').predicate?.np?.rel?.gap === 'object' && !JSON.stringify(clauses('One day he went into the forest.')).includes('"rel"'));
     check('"neither the king nor the queen came": both, not', one('Neither the king nor the queen came.').neg && one('Neither the king nor the queen came.').subject.and?.head === 'queen');
     check('"nobody knows where the treasure is": a question within', one('Nobody knows where the treasure is.').said?.wh === 'where');
+    check('"whose house is this?" asks of the owner', one('Whose house is this?').whNP?.possessor?.head === 'who');
+    check('"how old are you?" keeps its quality', one('How old are you?').wh === 'how' && one('How old are you?').predicate?.adj === 'old');
+    check('"he used to live" is the past', one('He used to live in the mountains.').verb === 'live' && one('He used to live in the mountains.').tense === 'PST');
+    check('"they kept walking", "it began to rain": the second verb', one('They kept walking until night.').complement === 'walk' && one('It began to rain.').complement === 'rain (v)');
+    check('"it is cold, isn\'t it?" is one question', clauses('It is cold, isn\'t it?').length === 1 && one('It is cold, isn\'t it?').question);
+    check('"better", "the best": good, with more and most', one('It is better than nothing.').adverbs.includes('more') && one('This bread is the best.').predicate?.np?.adjs.join(' ') === 'most good');
+    check('"a cup of water", "the poor"', one('Bring me a cup of water.').object?.possessor?.head === 'water' && one('Give bread to the poor.').obliques[0]?.np.head === 'people');
     check('"the road to the capital is long and dangerous"', one('The road to the capital is long and dangerous.').subject.pp?.np.head === 'capital (city)' && one('The road to the capital is long and dangerous.').predicate.more?.length === 1);
 }
 

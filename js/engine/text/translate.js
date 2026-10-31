@@ -111,6 +111,8 @@ const IRREGULAR_VERBS = {
     sprang: ['jump', 'PST'], strode: ['walk', 'PST'], crept: ['crawl', 'PST'], knelt: ['kneel', 'PST'],
     // "I was born": a verb of its own, not a passive
     born: ['be born', 'PST'],
+    // "how long did the war last?": go on
+    last: ['continue', 'PRS'], lasts: ['continue', 'PRS'], lasted: ['continue', 'PST'],
     sped: ['hurry', 'PST'], dove: ['dive', 'PST'], weaved: ['weave', 'PST'], wove: ['weave', 'PST'], woven: ['weave', 'PRF'], sewn: ['sew', 'PRF'],
 };
 const IRREGULAR_PLURALS = {
@@ -119,6 +121,10 @@ const IRREGULAR_PLURALS = {
     oxen: 'cow', thieves: 'thief', shelves: 'shelf', hooves: 'hoof',
 };
 const SAME_PLURAL = new Set(['sheep', 'deer', 'fish', 'people']);
+/** The ordinals: the lexicon's first three, and from the fourth the number itself, as many languages say them (Chinese di-si, Swahili wa nne "of four"). */
+const ORDINALS = { first: 'first', second: 'second (ordinal)', third: 'third', fourth: 'four', fifth: 'five', sixth: 'six', seventh: 'seven', eighth: 'eight', ninth: 'nine', tenth: 'ten' };
+/** "The poor", "the rich", "the dead": people of that kind. */
+const PEOPLE_ADJS = new Set(['poor', 'rich', 'old', 'young', 'sick', 'dead', 'living', 'wise', 'brave', 'strong', 'weak', 'blind', 'deaf', 'hungry', 'innocent', 'guilty', 'free', 'faithful', 'wicked']);
 const PRONOUNS = {
     i: ['I', '1SG', 'subj'], me: ['I', '1SG', 'obj'], my: ['I', '1SG', 'poss'], mine: ['I', '1SG', 'poss'],
     you: ['you (sg)', '2SG', 'any'], your: ['you (sg)', '2SG', 'poss'], yours: ['you (sg)', '2SG', 'poss'],
@@ -199,7 +205,7 @@ function numberGlosses(w) {
     const n = +w, th = Math.floor(n / 1000);
     return [...(th ? [...(th > 1 ? below(th) : []), 'thousand'] : []), ...below(n % 1000)];
 }
-const QUANT = { any: 'some', all: 'all', every: 'every', each: 'each', some: 'some', many: 'many', few: 'few', much: 'much', more: 'more', most: 'most', less: 'less', both: 'both', no: 'none', none: 'none', enough: 'enough' };
+const QUANT = { any: 'some', all: 'all', every: 'every', each: 'each', some: 'some', many: 'many', few: 'few', much: 'much', more: 'more', most: 'most', less: 'less', both: 'both', no: 'none', none: 'none', enough: 'enough', half: 'half' };
 const INTERJ = { hello: 'hello', hi: 'hello', thanks: 'thanks', thank: 'thanks', 'thank you': 'thanks', please: 'please', goodbye: 'goodbye', bye: 'goodbye', yes: 'yes', no: 'no' };
 
 let LEX = null;
@@ -335,6 +341,10 @@ const adjOf = (w) => ofPos(w, 'adj')?.gloss ?? degreeOf(w)?.gloss ?? null;
  * adjective and "more" or "most", as most languages say them (French plus
  * grand, Spanish el más grande).
  */
+/** English's irregular comparatives and superlatives. */
+const IRREGULAR_DEGREE = { better: ['good', 'more'], best: ['good', 'most'], worse: ['bad', 'more'], worst: ['bad', 'most'], further: ['far', 'more'], farther: ['far', 'more'], furthest: ['far', 'most'] };
+/** The degree a word says ("bigger": more; "best": most), where it is a comparative or superlative and not a word of its own. */
+const degreeIn = (w) => (IRREGULAR_DEGREE[w] ? { gloss: ofPos(IRREGULAR_DEGREE[w][0], 'adj')?.gloss ?? IRREGULAR_DEGREE[w][0], degree: IRREGULAR_DEGREE[w][1] } : !ofPos(w, 'adj') && degreeOf(w));
 function degreeOf(w) {
     const m = /^(.{2,}?)(er|est)$/.exec(w);
     if (!m || ['never', 'over', 'under', 'after', 'other', 'rather', 'either', 'neither', 'whether', 'ever', 'river', 'water', 'number'].includes(w)) return null;
@@ -387,6 +397,8 @@ function tokenise(sentence) {
         .replace(/[’']m\b/g, ' am')
         .replace(/[’']ve\b/g, ' have')
         .replace(/[’']d\b/g, ' would');
+    // "he used to live": he did live, the past (not "is used to", a passive)
+    s = s.replace(/(\S+) used to ([a-z]+)/g, (m, before, v) => (verbOf(v) && !AUX.has(v) && !['is', 'are', 'was', 'were', 'be', 'been', 'am'].includes(before) ? `${before} did ${v}` : m));
     // "too cold", "so early", "such a fine day": very (before the senses make "too" "also" and "so" "thus")
     const quality = (w) => !!(adjOf(w) || advOf(w) || lyAdverb(w) || QUANT[w]);
     s = s.replace(/\b(too|so) ([a-z]+)/g, (m, w, next) => (quality(next) ? `very ${next}` : m)).replace(/\bsuch (an?) /g, '$1 very ');
@@ -661,6 +673,10 @@ function readNP(toks, i, missing) {
             np.det = w === 'the' ? 'def' : 'indef'; any = true; continue;
         }
         if ((w === 'this' || w === 'that' || w === 'these' || w === 'those') && !np.head) { np.dem = w === 'this' || w === 'these' ? 'this' : 'that'; if (w === 'these' || w === 'those') np.plural = true; any = true; continue; }
+        // "the first king", "the fifth day": an ordinal, the language's own where it has one, else its number standing by the noun
+        if (ORDINALS[w] && !np.head && toks[i + 1] && (nounOf(toks[i + 1].w) || adjOf(toks[i + 1].w))) { np.adjs.push(ORDINALS[w]); any = true; continue; }
+        // "nothing", "something", "someone": its own word where the lexicon has one, else "some person"
+        if (['nothing', 'something', 'someone'].includes(w) && !np.head && !np.pron) { if (w === 'someone') { np.quant ??= 'some'; np.head = 'person'; } else np.head = w; any = true; continue; }
         const ng = numberGlosses(w);
         if (ng && !np.head) { np.num = ng.join(' '); np.numParts = ng; np.figure = /^\d+$/.test(w) ? +w : null; if (np.num !== 'one') np.plural = true; any = true; continue; }
         // a month (markMonths), as the calendar names it: "in June", "11 June 1760" (the number before it its day, the one after its year)
@@ -694,13 +710,13 @@ function readNP(toks, i, missing) {
         }
         // "a very beautiful sunset": "very" with its adjective
         if (w === 'very' && !np.head && adjOf(toks[i + 1]?.w ?? '')) { np.adjs.push('very'); any = true; continue; }
-        if (adjOf(w) && !np.head && !(nounOf(w) && !(toks[i + 1] && (nounOf(toks[i + 1].w) || adjOf(toks[i + 1].w))))) { const dg = !ofPos(w, 'adj') && degreeOf(w); if (dg) np.adjs.push(dg.degree); np.adjs.push(adjOf(w)); any = true; continue; }
+        if (adjOf(w) && !np.head && !(nounOf(w) && !(toks[i + 1] && (nounOf(toks[i + 1].w) || adjOf(toks[i + 1].w))))) { const dg = degreeIn(w); if (dg) np.adjs.push(dg.degree); np.adjs.push(adjOf(w)); any = true; continue; }
         const n = nounOf(w);
         if (n && !np.head) {
             np.head = n.gloss; if (n.plural) np.plural = true; any = true;
             if (toks[i].rel) np.rel = toks[i].rel;
             // "a house of stone", "the king of Emara"
-            if (toks[i + 1]?.w === 'of' && toks[i + 2] && !verbOf(toks[i + 2].w)) {
+            if (toks[i + 1]?.w === 'of' && toks[i + 2] && !(verbOf(toks[i + 2].w) && !nounOf(toks[i + 2].w))) {
                 const [owner, j] = readNP(toks, i + 2, missing);
                 if (owner) { np.possessor = owner; i = j - 1; }
             }
@@ -720,6 +736,8 @@ function readNP(toks, i, missing) {
         break;
     }
     if (!any) return [null, i];
+    // "the poor", "the dead": people of that kind
+    if (np.det === 'def' && np.adjs.length && !np.head && !np.pron && !np.proper && !np.unknown && PEOPLE_ADJS.has(np.adjs[np.adjs.length - 1])) { np.head = 'people'; np.plural = true; }
     // a figure of a thousand or more standing alone is a year ("in 1765"): the year 1765
     if (np.figure >= 1000 && !np.head && !np.pron && !np.proper && !np.unknown) { np.year = np.numParts; np.num = null; np.numParts = null; np.head = 'year'; np.plural = false; }
     // "salt and oil"; "land and water", though "water" is a verb too, where nothing follows it
@@ -784,6 +802,17 @@ function readClause(toks, missing, sentenceQuestion) {
         const [np, j] = readNP(toks, i + 1, missing);
         if (np) { np.howMany = true; c.wh = 'how'; c.whNP = np; i = j; }
     }
+    // "whose house is this?", "which road leads to the city?", "what time is it?": the wh-word within a noun phrase
+    if (!c.verb && !c.wh && ['whose', 'which', 'what'].includes(toks[i]?.w) && toks[i + 1] && (nounOf(toks[i + 1].w) || adjOf(toks[i + 1].w)) && !AUX.has(toks[i + 1].w)) {
+        const [np, j] = readNP(toks, i + 1, missing);
+        if (np && (np.head || np.proper)) {
+            if (toks[i].w === 'whose') np.possessor = { det: null, num: null, quant: null, adjs: [], head: 'who', pron: null, possessor: null, plural: false, and: null, proper: null, relPronoun: true };
+            else np.whDet = toks[i].w;
+            c.wh = WH[toks[i].w] ?? 'who'; c.whNP = np; i = j;
+        }
+    }
+    // "how old are you?", "how long did the war last?": "how" with a quality
+    if (!c.verb && !c.wh && toks[i]?.w === 'how' && adjOf(toks[i + 1]?.w ?? '') && isAux(toks[i + 2]?.w ?? '')) { c.wh = 'how'; c.whAdj = adjOf(toks[i + 1].w); i += 2; }
     // wh-word first
     if (!c.verb && !c.wh && toks[i] && WH[toks[i].w]) { c.wh = WH[toks[i].w]; i++; }
     // inverted auxiliary: "do you...?", "is he...?", "will they...?"
@@ -810,7 +839,9 @@ function readClause(toks, missing, sentenceQuestion) {
     }
     // auxiliaries and negation before the main verb ("be", "been" and "being" too, before a verb: "will be built", "has been killed")
     const beAux = (k) => ['be', 'been', 'being'].includes(toks[k]?.w) && !!verbOf(toks[k + 1]?.w ?? '') && !isAux(toks[k + 1].w) && !['be', 'been', 'being'].includes(toks[k + 1].w);
-    while (toks[i] && (isAux(toks[i].w) || beAux(i) || toks[i].w === 'not' || TIME_WORDS.has(toks[i].w) || advOf(toks[i].w) || toks[i].w === 'going')) {
+    // ("very" before a quality is the quality's: "is very cold")
+    const veryQuality = (k) => toks[k]?.w === 'very' && !!adjOf(toks[k + 1]?.w ?? '');
+    while (toks[i] && (isAux(toks[i].w) || beAux(i) || toks[i].w === 'not' || (TIME_WORDS.has(toks[i].w) && !veryQuality(i)) || advOf(toks[i].w) || toks[i].w === 'going')) {
         const w = toks[i].w;
         if (w === 'not') c.neg = true;
         else if (TIME_WORDS.has(w)) c.adverbs.push(w);
@@ -872,6 +903,10 @@ function readClause(toks, missing, sentenceQuestion) {
     if (!c.subject && c.verb && !c.wh && !c.question) c.imperative = true;
     // "I want to go": a second verb
     if (toks[i]?.w === 'to' && toks[i + 1] && verbOf(toks[i + 1].w)) { c.complement = verbOf(toks[i + 1].w).gloss; i += 2; }
+    // "it began to rain", "they want to work": a noun used as the second verb, where nothing follows it
+    else if (toks[i]?.w === 'to' && c.verb && !MOTION.has(c.verb) && convertedVerb(toks[i + 1]?.w ?? '') && atBoundary(toks[i + 2])) { c.complement = convertedVerb(toks[i + 1].w).gloss; i += 2; }
+    // "they kept walking", "she stopped talking", "I like swimming": a verb in -ing as the second verb
+    else if (c.verb && !COPULAR.has(c.verb) && /ing$/.test(toks[i]?.w ?? '') && verbOf(toks[i].w)?.tense === 'PROG' && !c.complement) { c.complement = verbOf(toks[i].w).gloss; i += 1; }
     else if (c.modal && c.verb) { c.complement = c.verb; c.verb = c.modal; }
     // what follows the verb
     while (i < toks.length) {
@@ -906,13 +941,13 @@ function readClause(toks, missing, sentenceQuestion) {
         if (INTERJ[w] && !['no', 'yes', 'hello', 'hi'].includes(w) && !nounOf(w) && !verbOf(w)) { c.interjections.push(INTERJ[w]); i++; continue; }
         // "leave early", "arrived late": a quality after a verb that says no state is how it was done
         if (c.verb && !COPULAR.has(c.verb) && adjOf(w) && !nounOf(w) && !numberGlosses(w) && (atBoundary(toks[i + 1]) || PREPS[toks[i + 1].w] || CONJ.has(toks[i + 1].w) || TIME_WORDS.has(toks[i + 1].w))) {
-            c.adverbs.push(adjOf(w)); const dg = !ofPos(w, 'adj') && degreeOf(w); if (dg) c.adverbs.push(dg.degree); i++; continue;
+            c.adverbs.push(adjOf(w)); const dg = degreeIn(w); if (dg) c.adverbs.push(dg.degree); i++; continue;
         }
         if (COPULAR.has(c.verb) && !c.predicate) {
             const a = adjOf(w);
             // (a word that is a noun too is the quality where no noun follows it: "is cold to drink", "was gold")
             if (a && !(nounOf(w) && toks[i + 1] && (nounOf(toks[i + 1].w) || adjOf(toks[i + 1].w)) && !PREPS[toks[i + 1].w])) {
-                c.predicate = { adj: a }; const dg = !ofPos(w, 'adj') && degreeOf(w); if (dg) c.adverbs.push(dg.degree); i++;
+                c.predicate = { adj: a }; const dg = degreeIn(w); if (dg) c.adverbs.push(dg.degree); i++;
                 // "long and dangerous": more qualities joined to it
                 while (['and', 'or'].includes(toks[i]?.w) && adjOf(toks[i + 1]?.w ?? '') && !nounOf(toks[i + 2]?.w ?? '')) { (c.predicate.more ??= []).push({ link: toks[i].w, adj: adjOf(toks[i + 1].w) }); i += 2; }
                 continue;
@@ -939,6 +974,7 @@ function readClause(toks, missing, sentenceQuestion) {
         if (!/^[.,!?]$/.test(w) && /^[a-z]/.test(w)) missing.add(w);
         i++;
     }
+    if (c.whAdj) { if (COPULAR.has(c.verb) && !c.predicate) c.predicate = { adj: c.whAdj }; else c.adverbs.unshift(c.whAdj); }
     // "how many people came?" asks of the subject, "how many children do you have?" of the object
     if (c.whNP) {
         if (!c.subject && !inverted) c.subject = c.whNP;
@@ -972,6 +1008,10 @@ export function analyseEnglish(text) {
         const question = trimmed.endsWith('?');
         // "They say the king died": the frame says how the speaker knows
         let evidence = null, body = trimmed;
+        // "it is cold, isn't it?": the tag only asks, so the sentence is the question
+        body = body.replace(/,\s*(is|are|was|were|do|does|did|will|would|can|could|has|have|had|should|must)(n[’']t| not)?\s+(it|he|she|they|you|we|i|there)\s*\?$/i, '?');
+        // "What a beautiful day!": a very beautiful day; "How beautiful the river is!": the river is very beautiful
+        if (trimmed.endsWith('!')) body = body.replace(/^what (an?) /i, '$1 very ').replace(/^how ([a-z]+) (.+?) (is|are|was|were)!$/i, (m, a, rest, cop) => `${rest} ${cop} very ${a}!`);
         for (const [re, kind] of EVIDENCE_FRAMES) {
             const m = body.match(re);
             if (m && body.length > m[0].length + 2) { evidence = kind; body = body.slice(m[0].length); break; }
@@ -1417,6 +1457,7 @@ function renderNP(state, np, role, opts) {
     let demGroup = [];
     if (!defByClf && defArt === 'word') { const a = articleWord('DEF'); if (a) demGroup = [a]; }
     else if (!defByClf && defArt === 'demonstrative') { const e = lookup(state, 'that'); if (e) demGroup = [makeWord(state, e, null, 'DEF')]; }
+    if (np.whDet) demGroup = [word(np.whDet)];
     if (np.dem) {
         const d = word(np.dem);
         // with "this" and "that" too where the language does so: Mandarin
@@ -1741,13 +1782,16 @@ function renderClause(state, c, opts) {
     // a wh-word: at the front where questions front it (syntax.question
     // 'initial'), else in its place
     if (c.wh && c.whNP) {
-        // "how many children": the whole phrase first where questions put their wh-word first
-        if (syntax.question !== 'final' && c.object === c.whNP && O.length) words = [...O, ...words.filter((w) => !O.includes(w))];
+        // "how many children", "whose house": the whole phrase first where questions put their wh-word first
+        const front = c.object === c.whNP ? O : c.predicate?.np === c.whNP ? P : [];
+        if (syntax.question !== 'final' && front.length) words = [...front, ...words.filter((w) => !front.includes(w))];
     } else if (c.wh) {
         const whE = lookup(state, c.wh);
         const wh = whE ? makeWord(state, whE, null, c.wh) : (opts.missing.add(c.wh), foreign(c.wh));
+        // "how old": the quality goes with it
+        const withAdj = c.whAdj && c.predicate?.adj === c.whAdj ? P : [];
         if (syntax.question === 'final') words = [...words, wh];
-        else words = [wh, ...words];
+        else words = [wh, ...withAdj, ...words.filter((w) => !withAdj.includes(w))];
     }
     words = [...adverbs, ...words];
     // an evidential particle: at the end, after the first word, or first (Tibetan, Quechua)
