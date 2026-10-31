@@ -34,7 +34,7 @@ import { createProject } from '../js/engine/project.js';
 import { familyInputs } from './world.js';
 import { spellEntry } from '../js/engine/phonology/romanise.js';
 import { syllabify } from '../js/engine/phonology/phonotactics.js';
-import { readerJson, readerFrom, readName, syllableBreaks, trigramModel, bitsPerLetter, soundModel, typicality, ENGLISH, STATE_ALIAS } from '../js/engine/text/places.js';
+import { readerJson, readerFrom, readName, syllableBreaks, trigramModel, bitsPerLetter, soundModel, typicality, pairsJson, ENGLISH, STATE_ALIAS } from '../js/engine/text/places.js';
 import { parseWord } from '../js/engine/features.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -155,6 +155,8 @@ const out = {
     // how many living languages each name was set against
     candidates: langs.size,
     languages, states, families,
+    // every living language's letter pairs, so a name typed in the window can be set against them all
+    pairs: Object.fromEntries([...langs.values()].map((L) => [L.id, { name: L.name, family: L.family, ...pairsJson(L.model) }])),
 };
 fs.writeFileSync(path.join(root, 'data/gazetteer.json'), `${JSON.stringify(out)}\n`);
 

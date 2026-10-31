@@ -14,7 +14,7 @@ import { esc, openViews } from '../views.js';
 import { loadScripts, scriptOf, wordSvg, SCRIPTS_CHANGED } from '../engine/script/use.js';
 import { writeWord } from '../engine/script/write.js';
 import { parseWord } from '../engine/features.js';
-import { readerFrom, readName, STATE_ALIAS } from '../engine/text/places.js';
+import { readerFrom, readName, pairBits, STATE_ALIAS } from '../engine/text/places.js';
 
 let GAZ = null;       // data/gazetteer.json, once loaded
 let SCRIPTS = null;   // data/scripts.json, once loaded
@@ -176,7 +176,9 @@ export async function render(el, ctx) {
         if (!text) { typedOut.textContent = 'Type a name to hear how a language says it and see it in the language\'s script.'; return; }
         try {
             const r = readName(text, readerOf(state.typedLang));
-            typedOut.innerHTML = `${written(state.typedLang, r.ipa, null, 28)} <span class="ipa">/${esc(r.ipa)}/</span> in ${esc(nameOf(state.typedLang))}${scriptName(state.typedLang) ? `, written in the ${esc(scriptName(state.typedLang))} script` : ', which writes no script in 1765'}${r.foreign.length ? ` · letters it never writes: ${esc(r.foreign.join(', '))}` : ' · every letter is one the language writes'}`;
+            // which living languages the name looks most like, by their letter pairs (the gazetteer's `pairs`)
+            const like = GAZ.pairs ? Object.entries(GAZ.pairs).map(([id, m]) => [id, m, pairBits(m, text)]).filter(([, , x]) => x != null).sort((a, b) => a[2] - b[2]).slice(0, 3) : [];
+            typedOut.innerHTML = `${written(state.typedLang, r.ipa, null, 28)} <span class="ipa">/${esc(r.ipa)}/</span> in ${esc(nameOf(state.typedLang))}${scriptName(state.typedLang) ? `, written in the ${esc(scriptName(state.typedLang))} script` : ', which writes no script in 1765'}${r.foreign.length ? ` · letters it never writes: ${esc(r.foreign.join(', '))}` : ' · every letter is one the language writes'}${like.length ? `<br>It looks most like ${like.map(([, m, x]) => `<span title="${esc(m.family)}, ${x.toFixed(2)} bits a letter">${esc(m.name)}</span> <span class="hint">(${esc(m.family)})</span>`).join(', ')}.` : ''}`;
         } catch (err) { typedOut.textContent = err.message; }
     };
     el.querySelector('#pl-typed').addEventListener('input', (e) => { state.typed = e.target.value; readTyped(); });

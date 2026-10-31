@@ -288,3 +288,31 @@ export function typicality(model, parts) {
     while (lo < hi) { const mid = (lo + hi) >> 1; if (model.own[mid] <= bits) lo = mid + 1; else hi = mid; }
     return { bits, share: (model.own.length - lo) / model.own.length };
 }
+
+/**
+ * A language's letter pairs, small enough to send to the browser (its
+ * trigrams are ten times the size), so a name typed by hand can be set
+ * against every language as the canon names are in the build.
+ */
+export function pairsJson(model) {
+    const b = {};
+    for (const [k, v] of model.bi) b[k.replace(SEP, '')] = v;
+    return { b, u: Object.fromEntries(model.uni), t: model.total };
+}
+
+/** Bits per letter of a name under a language's letter pairs (`pairsJson`), as `bitsPerLetter` does with trigrams. */
+export function pairBits(pairs, name) {
+    const words = nameWords(name).filter((w, _, all) => !(ENGLISH[plain(w).replace(/[^a-z]/g, '')] && all.length > 1));
+    let bits = 0, n = 0;
+    const ctx = pairs.ctx || (pairs.ctx = (() => { const m = {}; for (const [k, v] of Object.entries(pairs.b)) { const a = [...k][0]; m[a] = (m[a] || 0) + v; } return m; })());
+    for (const w of words) {
+        const cs = ['^', ...lettersOf(w), '$'];
+        for (let i = 1; i < cs.length; i++) {
+            const p2 = (pairs.b[cs[i - 1] + cs[i]] || 0) / (ctx[cs[i - 1]] || Infinity);
+            const p1 = (pairs.u[cs[i]] || 0) / (pairs.t || Infinity);
+            bits -= Math.log2(0.7 * p2 + 0.25 * p1 + 0.05 / 40);
+            n += 1;
+        }
+    }
+    return n ? bits / n : null;
+}
