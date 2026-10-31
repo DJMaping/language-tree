@@ -257,7 +257,31 @@ const SYNONYMS = {
 };
 /** The synonyms above first, then the longer list (english.js). */
 const synonymOf = (w) => SYNONYMS[w] ?? MORE_SYNONYMS[w] ?? null;
-const candidates = (w) => lexicon().get(w) || (synonymOf(w) ? lexicon().get(synonymOf(w)) : null) || derivedCandidates(w) || [];
+/** A synonym may name a sense ("class": "kind (type)"), not only a plain word. */
+let BY_GLOSS = null;
+const ofGloss = (g) => {
+    if (!BY_GLOSS) { BY_GLOSS = new Map(); for (const c of conceptList(5000)) if (!BY_GLOSS.has(c.gloss)) BY_GLOSS.set(c.gloss, [{ gloss: c.gloss, pos: c.pos }]); }
+    return BY_GLOSS.get(g) ?? null;
+};
+const viaSynonym = (w) => { const syn = synonymOf(w); return syn ? lexicon().get(syn) || ofGloss(syn) : null; };
+/**
+ * The British spelling of an American one, as the lexicon's glosses are
+ * British (colour, centre, honour, defence, realise): "color" is "colour".
+ */
+function britishOf(w) {
+    const tries = [];
+    if (/[^aeiou]or(s|ed|ing)?$/.test(w)) tries.push(w.replace(/or(s|ed|ing)?$/, 'our$1'));
+    if (/[^aeiou]er(s)?$/.test(w)) tries.push(w.replace(/er(s)?$/, 're$1'));
+    if (/iz(e|es|ed|ing|ation)$/.test(w)) tries.push(w.replace(/iz(e|es|ed|ing|ation)$/, 'is$1'));
+    if (/ense$/.test(w)) tries.push(w.replace(/ense$/, 'ence'));
+    if (/^gray/.test(w)) tries.push(w.replace(/^gray/, 'grey'));
+    if (/og$/.test(w)) tries.push(`${w}ue`);
+    // "favorite", "behavior": one "or" inside the word
+    for (let k = w.indexOf('or'); k > 0; k = w.indexOf('or', k + 1)) if (!/[aeiou]/.test(w[k - 1])) tries.push(`${w.slice(0, k)}our${w.slice(k + 2)}`);
+    return tries.find((t) => lexicon().has(t) || synonymOf(t)) ?? null;
+}
+const candidates = (w) => lexicon().get(w) || viaSynonym(w) || derivedCandidates(w)
+    || (britishOf(w) ? candidates(britishOf(w)) : null) || [];
 const ofPos = (w, pos) => candidates(w).find((c) => c.pos === pos) || null;
 
 /**
@@ -274,7 +298,7 @@ function derivedCandidates(w) {
         const stem = w.replace(rule.re, '');
         if (stem.length < (rule.minStem ?? 2)) continue;
         for (const base of rule.bases(stem)) {
-            const c = (lexicon().get(base) || (synonymOf(base) ? lexicon().get(synonymOf(base)) : null) || []).find((x) => x.pos === rule.from);
+            const c = (lexicon().get(base) || viaSynonym(base) || []).find((x) => x.pos === rule.from);
             if (!c) continue;
             const gloss = DERIVATION_OF.get(rule.affix).gloss(c.gloss, c.pos);
             if (!DERIVED.has(gloss)) DERIVED.set(gloss, { base: c.gloss, affix: rule.affix, pos: rule.to });
@@ -423,6 +447,8 @@ function tokenise(sentence) {
 export function englishWord(w) {
     return !!(candidates(w).length || nounOf(w) || verbOf(w) || adjOf(w) || PRONOUNS[w] || PREPS[w] || numberGlosses(w) || QUANT[w] || INTERJ[w] || WH[w]
         || CONJ.has(w) || TIME_WORDS.has(w) || SENSES[w] != null || lyAdverb(w)
+        // the months (markMonths), "whose", "nothing", and a noun English uses as a verb ("ended", "worked": convertedVerb)
+        || ENGLISH_MONTHS.some((m) => m.toLowerCase() === w) || ['whose', 'nothing', 'something', 'someone', 'used'].includes(w) || ORDINALS[w] || IRREGULAR_DEGREE[w] || convertedVerb(w)
         || ['the', 'a', 'an', 'this', 'that', 'these', 'those', 'not', 'will', 'do', 'does', 'did', 'can', 'could', 'should', 'would', 'shall', 'may', 'ought', 'must', 'to', 'there', 'is', 'are', 'was', 'were', 'am', 'been', 'being', 'have', 'has', 'had'].includes(w));
 }
 
