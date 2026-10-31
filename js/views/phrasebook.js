@@ -69,7 +69,9 @@ export async function render(el, ctx) {
                 for (const m of r.missing) missing.add(m);
                 const spelling = r.sentences.map((x) => x.spelling).join(' ');
                 const ipa = r.sentences.map((x) => x.ipa).join(' ‖ ');
-                return `<tr><td>${esc(english)}</td><td><b>${esc(spelling)}</b> ${sayButton(ipa)}<div class="pb-script">${script(r.sentences.flatMap((x) => x.words))}</div><div class="ipa hint">/${esc(ipa)}/</div></td></tr>`;
+                // (a question said rising)
+                const said = r.sentences.map((x) => `${x.ipa}${x.spelling.endsWith('?') ? '?' : ''}`).join(' ‖ ');
+                return `<tr><td>${esc(english)}</td><td><b>${esc(spelling)}</b> ${sayButton(said)}<div class="pb-script">${script(r.sentences.flatMap((x) => x.words))}</div><div class="ipa hint">/${esc(ipa)}/</div></td></tr>`;
             }).join('');
             return `<h3>${esc(sec.title)}</h3><table class="views-table compact pb-table">${rows}</table>`;
         });

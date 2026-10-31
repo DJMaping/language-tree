@@ -18,7 +18,8 @@
  *                beating at 25 a second), glides as their vowels;
  *   prosody      stress raises the pitch and lengthens the vowel, a tone
  *                (Chao's five levels) sets it, the pitch falls slowly over a
- *                sentence, and a pause comes between words and sentences;
+ *                sentence (each sentence afresh), a question ("?") rises at its
+ *                end, and a pause comes between words and sentences;
  *   the voice    never quite steady, as a throat is not: the pitch wanders
  *                about one per cent and the loudness a few (jitter and
  *                shimmer), with a little breath in it, and a fourth and
@@ -124,7 +125,9 @@ class Resonator {
 export function speak(text, { pitch = 120, rate = 1 } = {}) {
     // the sounds in order, with the pauses between words and sentences
     const units = [];
-    const sentences = String(text).split(/[‖|.!?]+/).map((x) => x.trim()).filter(Boolean);
+    // each sentence with what ends it: a question rises at its end
+    const parts = (String(text).match(/[^‖|.!?]+[‖|.!?]*/g) || []).map((x) => ({ text: x.replace(/[‖|.!?]+$/, '').trim(), question: /\?/.test(x) })).filter((x) => x.text);
+    const sentences = parts.map((x) => x.text);
     sentences.forEach((sen, si) => {
         const words = sen.split(/\s+/).filter(Boolean);
         words.forEach((w, wi) => {
@@ -136,10 +139,13 @@ export function speak(text, { pitch = 120, rate = 1 } = {}) {
                 if (v >= 0) segs[v] = { ...segs[v], f: { ...segs[v].f, stress: 1 } };
             }
             segs.forEach((p, i) => units.push({ ...targets(p, segs[i + 1], segs[i - 1]), sentence: si, of: sentences.length }));
-            if (wi < words.length - 1) units.push({ kind: 'gap', ms: 70 });
+            if (wi < words.length - 1) units.push({ kind: 'gap', ms: 70, sentence: si });
         });
-        if (si < sentences.length - 1) units.push({ kind: 'gap', ms: 320 });
+        if (si < sentences.length - 1) units.push({ kind: 'gap', ms: 320, sentence: si });
     });
+    // how long each sentence lasts, for its own fall (and a question's rise)
+    const lasts = sentences.map((_, si) => units.filter((u) => u.sentence === si).reduce((n, u) => n + u.ms / rate, 0));
+    const began = lasts.map((_, si) => lasts.slice(0, si).reduce((a, b) => a + b, 0));
     if (!units.length) return new Float32Array(0);
 
     // the frames: every 5 ms, each parameter moving toward the unit it is in, gliding over the first 30 ms
@@ -154,9 +160,11 @@ export function speak(text, { pitch = 120, rate = 1 } = {}) {
         for (let i = 0; i < n; i++) {
             const glide = Math.min(1, (i + 1) / 6);
             const cur = from.map((x, k) => x + (to[k] - x) * glide);
-            const progress = (t + i * 5) / total;
-            // the pitch: the speaker's, falling over the sentence, raised on a stressed vowel, set by a tone
+            const si = u.sentence ?? 0;
+            const progress = Math.max(0, Math.min(1, (t + i * 5 - began[si]) / (lasts[si] || total)));
+            // the pitch: the speaker's, falling over the sentence, raised on a stressed vowel, set by a tone; a question rises over its last fifth
             let f0 = pitch * (1.08 - 0.2 * progress);
+            if (parts[si]?.question && progress > 0.8) f0 = pitch * (0.92 + 1.6 * (progress - 0.8));
             if (u.stressed) f0 *= 1.12;
             if (u.tone) f0 = pitch * (0.72 + 0.14 * (u.tone - 1));
             let av = 0, af = 0, ah = 0, band = null, burst = 0;

@@ -330,6 +330,9 @@ console.log('── Hearing the languages ──');
     ok('speech: a sentence of every kind of sound, tones and a pause, comes out whole', sentence.length > RATE && !sentence.some(Number.isNaN));
     const w = wav(speak('pa'));
     ok('speech: a WAV file comes out of it', String.fromCharCode(...w.slice(0, 4)) === 'RIFF' && w.length > 1000);
+    // the pitch at the end, by the voice's crossings: a question rises where a statement falls (31 Oct 2026)
+    const f0end = (x) => { const tail = x.slice(Math.floor(x.length * 0.82), Math.floor(x.length * 0.95)); let z = 0; for (let k = 1; k < tail.length; k++) if (tail[k - 1] < 0 && tail[k] >= 0) z++; return z / (tail.length / RATE); };
+    ok('speech: a question ends higher than the same words said as a statement', f0end(speak('ˈmalaːna ˈsulama?')) > f0end(speak('ˈmalaːna ˈsulama')));
 }
 
 // ── Calendars, numbers and people's names (js/engine/lexicon) ─────────────

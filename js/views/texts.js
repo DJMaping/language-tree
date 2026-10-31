@@ -202,7 +202,7 @@ export async function render(el, ctx) {
         const where = names.country ? ` The names are ${esc(names.country)}${names.city ? ` and its largest city, ${esc(names.city)}` : ''}, read in its sounds.` : '';
         out.innerHTML = `<div class="hint">${esc(node.name)} as it stood in ${yr(year)}, ${sc ? `printed in the ${esc(sc.stage.name)}${sc.stage.direction === 'rtl' ? ', right to left' : sc.stage.direction === 'ttb' ? ', in columns from the right' : sc.stage.direction === 'boustrophedon' ? ', its lines turning as the ox ploughs' : ''}` : 'not yet written: no script had reached it'}.${where}</div>
           ${art}
-          <div class="tx-notes">${[title, ...paras].filter(Boolean).map((p, i) => `<div class="tx-para">${p.sentences.map((x) => `<b>${esc(x.spelling)}</b>`).join(' ')} ${sayButton(p.sentences.map((x) => x.ipa).join(' ‖ '))}
+          <div class="tx-notes">${[title, ...paras].filter(Boolean).map((p, i) => `<div class="tx-para">${p.sentences.map((x) => `<b>${esc(x.spelling)}</b>`).join(' ')} ${sayButton(p.sentences.map((x) => `${x.ipa}${x.spelling.endsWith('?') ? '?' : ''}`).join(' ‖ '))}
             <div class="ipa hint">/${esc(p.sentences.map((x) => x.ipa).join(' ‖ '))}/</div><div class="hint">${i === 0 && title ? '<i>Headline:</i> ' : ''}${esc(p.english)}</div></div>`).join('')}
           ${missing.length ? `<div class="hint">No word yet for: ${esc(missing.join(', '))} (left in English, in angle brackets).</div>` : ''}</div>`;
     } catch (err) {
