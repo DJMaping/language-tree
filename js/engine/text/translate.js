@@ -957,6 +957,17 @@ function nounAhead(toks, k) {
     while (toks[j] && (quality(toks[j]) || (['and', 'or'].includes(toks[j].w) && quality(toks[j + 1]))) && !nounOf(toks[j].w)) j++;
     return (!!toks[j] && !!nounOf(toks[j].w)) || (j > k && !englishWord(toks[j - 1].w));
 }
+/** Words that say how near a number is ("over 62 million", "about 3,000"), and the word the languages say it with. */
+const APPROX = { over: 'more', under: 'less', about: 'almost', around: 'almost', approximately: 'almost', roughly: 'almost', nearly: 'nearly', almost: 'almost' };
+/** How many words at k say how near the number after them is: one ("over"), two ("more than"), or none. */
+function approxAt(toks, k) {
+    const num = (t) => !!t && (!!numberGlosses(t.w) || !!t.decimal);
+    // (not a year: "about 1700 the king died", "over 1700" with no noun after it)
+    const year = (k2) => /^\d{4}$/.test(toks[k2]?.w ?? '') && !toks[k2].grouped && !nounOf(toks[k2 + 1]?.w ?? '') && !numberGlosses(toks[k2 + 1]?.w ?? '');
+    if (APPROX[toks[k]?.w] && num(toks[k + 1]) && !year(k + 1)) return 1;
+    if (['more', 'less', 'fewer'].includes(toks[k]?.w) && toks[k + 1]?.w === 'than' && num(toks[k + 2])) return 2;
+    return 0;
+}
 /** One noun phrase, from position i: -> [np, next index]. */
 function readNP(toks, i, missing, { compound = true } = {}) {
     const start = i;
@@ -981,6 +992,9 @@ function readNP(toks, i, missing, { compound = true } = {}) {
         if (['nothing', 'something', 'someone'].includes(w) && !np.head && !np.pron) { if (w === 'someone') { np.quant ??= 'some'; np.head = 'person'; } else np.head = w; any = true; continue; }
         // "the top two teams", "the bottom two": where they stand, a quality before the number
         if (['top', 'bottom'].includes(w) && !np.head && numberGlosses(toks[i + 1]?.w ?? '') && nounOf(w)) { np.adjs.push(nounOf(w).gloss); any = true; continue; }
+        // "a population of over 62 million", "about 3,000", "more than 300": how near the number is, a word before it
+        const near = approxAt(toks, i);
+        if (near && !np.head && !np.num) { np.approx = APPROX[w] ?? (w === 'more' ? 'more' : 'less'); i += near - 1; any = true; continue; }
         const ng = numberGlosses(w);
         if (ng && !np.head) {
             if (toks[i].grouped) np.grouped = true;
@@ -1178,7 +1192,8 @@ function readClauseBody(toks, missing, sentenceQuestion) {
         if (!w || c.wh) break;
         if (TIME_WORDS.has(w) && !(w === 'there' && isAux(toks[i + 1]?.w ?? ''))) { c.adverbs.push(w); i++; continue; }
         if (advOf(w)) { c.adverbs.push(advOf(w)); i++; continue; }
-        if (PREPS[w] && w !== 'to' && toks[i + 1]) {
+        // (not "About 3,000 people came", which says how many)
+        if (PREPS[w] && w !== 'to' && toks[i + 1] && !approxAt(toks, i)) {
             const [np, j] = readNP(toks, i + 1, missing);
             if (np) { c.obliques.push({ prep: w, np }); i = j; continue; }
         }
@@ -1349,7 +1364,8 @@ function readClauseBody(toks, missing, sentenceQuestion) {
             c.purpose = sub; c.purposeKind = COPULAR.has(c.verb) ? 'complement' : 'purpose';
             break;
         }
-        if (PREPS[w] || w === 'out of') {
+        // (not "over" or "about" before a number, which say how near it is: "has over 62 million people")
+        if ((PREPS[w] || w === 'out of') && !approxAt(toks, i)) {
             const prep = w === 'out of' ? 'from' : w;
             const [np, j] = readNP(toks, i + 1, missing);
             if (np) { c.obliques.push({ prep, np }); i = j; continue; }
@@ -1889,6 +1905,7 @@ function renderNP(state, np, role, opts) {
         }
     }
     if (np.howMany) numGroup.push(word('how'));
+    if (np.approx) numGroup.push(word(np.approx));
     if (np.quant) numGroup.push(word(np.quant));
     // a number of several words ("ten one" for eleven), unless the language has a word of its own for it
     const numWords = (parts) => (parts.length > 1 && !lookup(state, parts.join(' ')) ? parts.map(word) : [word(parts.join(' '))]);

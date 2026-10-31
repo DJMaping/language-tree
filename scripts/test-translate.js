@@ -170,6 +170,8 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         && one('It was the largest city the king had built.').predicate?.np?.rel?.gap === 'object');
     check('"the old and wise king", "suffered great and long wars": two qualities joined before their noun', one('The old and wise king died.').subject?.adjs.length === 2
         && one('Aetintio suffered great and long wars.').object?.adjs.length === 2);
+    check('"over 62 million", "more than 300 villages", "About 3000 people came", but "about 1700" a year', one('It has more than 300 villages.').object?.approx === 'more'
+        && one('About 3000 people came.').subject?.approx === 'almost' && one('With a population of over 62 million, it is big.').verb === 'be' && one('About 1700 the king died.').verb === 'die');
     check('"the hosts Lycroa", "Group B", "the top two teams"', one('The hosts Lycroa beat Raledria.').subject?.proper === 'lycroa' && one('Raledria won Group B.').object?.label === 'B'
         && one('The top two teams advanced.').subject?.adjs.includes('top') && one('In the final Arten beat Emara.').subject?.proper === 'arten');
 }
