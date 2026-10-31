@@ -1,12 +1,13 @@
 /**
  * Sounds: a language's consonants and vowels laid out as the IPA charts lay
- * them out, side by side with a second language if wanted, and the line's
+ * them out, side by side with a second language if wanted; the line's
  * sound changes on a timeline from the proto-language down, each with words
- * before and after.
+ * before and after; and its vowels moving on the chart through time, so a
+ * chain shift is seen as one (the roadmap's vowel-space animation).
  */
 
 import { esc } from '../views.js';
-import { projectFor } from '../lang-project.js';
+import { projectFor, stateAtYear } from '../lang-project.js';
 import { applyRule } from '../engine/soundchange/rule.js';
 
 const PLACES = ['bilabial', 'labiodental', 'dental', 'alveolar', 'postalveolar', 'retroflex', 'alveolopalatal', 'palatal', 'velar', 'labiovelar', 'uvular', 'pharyngeal', 'glottal'];
@@ -34,6 +35,7 @@ export async function render(el, ctx) {
         <datalist id="sn-langs">${names.map((n) => `<option value="${esc(n)}">`).join('')}</datalist>
         <button class="views-tab${state.tab === 'charts' ? ' on' : ''}" data-tab="charts">IPA charts</button>
         <button class="views-tab${state.tab === 'changes' ? ' on' : ''}" data-tab="changes">Sound changes through time</button>
+        <button class="views-tab${state.tab === 'vowels' ? ' on' : ''}" data-tab="vowels">Vowels through time</button>
       </div>
       <div id="sn-body"><div class="hint">Working out the sounds…</div></div>`;
     const pickId = (v) => { const m = /\(([^()]+)\)$/.exec(v); return m && model.byId.has(m[1]) ? m[1] : null; };
@@ -44,6 +46,7 @@ export async function render(el, ctx) {
     const body = el.querySelector('#sn-body');
     try {
         if (state.tab === 'charts') charts(body, ctx);
+        else if (state.tab === 'vowels') vowels(body, ctx);
         else changes(body, ctx);
     } catch (e) {
         body.innerHTML = `<div class="views-empty">${esc(e.message)}</div>`;
@@ -176,4 +179,152 @@ function changes(body, ctx) {
         const c = e.target.closest('[data-i]');
         if (c) body.querySelector(`#sn-${c.dataset.i}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
+}
+
+// --- vowels through time ----------------------------------------------------------------
+
+/**
+ * The vowels of every stage on the line, on the chart, and where each went
+ * (the roadmap: "scrub the timeline, and a chain shift becomes visible
+ * motion"). Where a vowel went is read off the words: every word two stages
+ * share, its vowels paired in order where it kept as many, counted. A vowel
+ * moves to what it most often became, and splits where another outcome took
+ * a quarter or more of its words. Height, backness and rounding only: length,
+ * nasality and tone are drawn as the same vowel.
+ */
+const quality = (v) => `${v.f.height}|${v.f.back}|${v.f.round ? 1 : 0}`;
+const qf = (q) => { const [h, b, r] = q.split('|').map(Number); return { height: h, back: b, round: !!r }; };
+const VW = 420, VH = 300, VPAD = 40;
+function vowelPos(f) {
+    const t = ((f.height ?? 3) - 1) / 4;
+    const left = VPAD + t * 110, right = VW - VPAD;
+    const x = left + (((f.back ?? 2) - 1) / 2) * (right - left);
+    return [x + (f.round ? 14 : -14), VPAD + t * (VH - 2 * VPAD)];
+}
+
+function vowelLine(ctx) {
+    const { model, state, presentYear } = ctx;
+    const { project } = derive(ctx, state.a);
+    const line = [];
+    for (let n = model.byId.get(state.a); n; n = n.parentId ? model.byId.get(n.parentId) : null) line.unshift(n);
+    /**
+     * The line as it stood each time it changed hands: every language at its
+     * own beginning (a branch is its mother as she was the year it split off,
+     * mid-way through her life, not at her end), then the last at its end.
+     */
+    const end = Math.min(line.at(-1).died ?? presentYear, presentYear);
+    const points = [...line.map((node) => ({ node, year: node.born ?? 0 })), { node: line.at(-1), year: end, end: true }];
+    const stages = [];
+    for (const { node, year } of points) {
+        let st;
+        try { st = stateAtYear(project, node.id, year) || (year >= end ? project.stateOf(node.id) : null); } catch { continue; }
+        if (!st) continue;
+        const words = new Map();
+        for (const e of st.entries) if (!e.retired && !e.paradigm && e.form?.length) words.set(e.id, e.form.filter((p) => p.type === 'V').map(quality));
+        const count = new Map();
+        let total = 0;
+        for (const vs of words.values()) for (const q of vs) { count.set(q, (count.get(q) || 0) + 1); total += 1; }
+        // each quality's own symbol: its plainest vowel in the inventory
+        const symbol = new Map();
+        for (const v of [...st.inventory.vowels].sort((a, b) => (a.f.long || a.f.nasal || a.f.tone ? 1 : 0) - (b.f.long || b.f.nasal || b.f.tone ? 1 : 0))) {
+            if (!symbol.has(quality(v))) symbol.set(quality(v), v.ipa.replace(/[ː˥-˩̃]/gu, ''));
+        }
+        stages.push({ node, words, count, total, symbol, year });
+    }
+    for (let i = 0; i + 1 < stages.length; i++) {
+        const a = stages[i], b = stages[i + 1];
+        const pairs = new Map();
+        for (const [id, va] of a.words) {
+            const vb = b.words.get(id);
+            if (!vb || vb.length !== va.length) continue;
+            va.forEach((q, k) => { const m = pairs.get(q) || new Map(); m.set(vb[k], (m.get(vb[k]) || 0) + 1); pairs.set(q, m); });
+        }
+        a.moves = new Map();
+        for (const [q, m] of pairs) {
+            const n = [...m.values()].reduce((x, y) => x + y, 0);
+            const outs = [...m].sort((x, y) => y[1] - x[1]).filter(([, c], j) => j === 0 || c / n >= 0.25).map(([to, c]) => ({ to, share: c / n }));
+            a.moves.set(q, { n, outs });
+        }
+        // a chain: a vowel moving into the place another leaves on the same step (the Great Vowel Shift's e: > i:, a: > e:)
+        const main = new Map([...a.moves].map(([q, mv]) => [q, mv.outs[0].to]));
+        a.chain = [...main].filter(([q, to]) => to !== q && main.has(to) && main.get(to) !== to).map(([q]) => q);
+    }
+    return stages;
+}
+
+function vowels(body, ctx) {
+    const { state } = ctx;
+    const stages = vowelLine(ctx);
+    if (stages.length < 2) { body.innerHTML = '<div class="views-empty">This language has no earlier stage to move from.</div>'; return; }
+    const t0 = stages[0].year, t1 = stages.at(-1).year;
+    if (state.vfor !== state.a) { state.vy = t0; state.vfor = state.a; }
+    state.vy = Math.max(t0, Math.min(t1, state.vy ?? t0));
+    const shown = (st, q) => st.total && (st.count.get(q) || 0) / st.total >= 0.005;
+    const sym = (q, ...sts) => sts.map((s) => s?.symbol.get(q)).find(Boolean) ?? '?';
+    const hue = (q) => { const f = qf(q); return Math.round((((f.height - 1) * 3 + (f.back - 1)) * 47 + (f.round ? 180 : 0)) % 360); };
+
+    const frame = () => {
+        const y = state.vy;
+        let i = stages.findIndex((s, k) => k + 1 < stages.length && y < stages[k + 1].year);
+        if (i < 0) i = stages.length - 1;
+        const a = stages[i], b = stages[i + 1];
+        const f = b ? Math.max(0, Math.min(1, (y - a.year) / Math.max(1, b.year - a.year))) : 0;
+        const ease = f * f * (3 - 2 * f);
+        const marks = [], trails = [];
+        for (const q of [...a.count.keys()].filter((x) => shown(a, x))) {
+            const share = a.count.get(q) / a.total;
+            const outs = (b && a.moves?.get(q)?.outs) || [{ to: q, share: 1 }];
+            for (const o of outs) {
+                const [x0, y0] = vowelPos(qf(q)), [x1, y1] = vowelPos(qf(o.to));
+                const x = x0 + (x1 - x0) * ease, yy = y0 + (y1 - y0) * ease;
+                if (o.to !== q) trails.push(`<line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" class="vw-trail" style="stroke:hsl(${hue(q)} 55% 50%)" marker-end="url(#vw-arrow)"/>`);
+                const r = 6 + Math.sqrt(share * o.share) * 30;
+                const label = ease > 0.5 ? sym(o.to, b, a) : sym(q, a);
+                marks.push(`<g><circle cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" r="${r.toFixed(1)}" class="vw-dot" style="fill:hsl(${hue(q)} 55% 50% / .35);stroke:hsl(${hue(q)} 55% 45%)"><title>${esc(`${sym(q, a)}: ${(share * 100).toFixed(0)}% of the vowels in ${a.node.name}${o.to !== q ? `; ${(o.share * 100).toFixed(0)}% of its words have ${sym(o.to, b, a)} in ${b.node.name}` : ''}`)}</title></circle><text x="${x.toFixed(1)}" y="${(yy + 6).toFixed(1)}" text-anchor="middle" class="ph">${esc(label)}</text></g>`);
+            }
+        }
+        const tl = [VPAD, VPAD], tr = [VW - VPAD, VPAD], br = [VW - VPAD, VH - VPAD], bl = [VPAD + 110, VH - VPAD];
+        const moved = b ? [...a.moves].filter(([q, mv]) => shown(a, q) && mv.outs.some((o) => o.to !== q)) : [];
+        body.querySelector('#vw-chart').innerHTML = `<svg class="ipa-v" viewBox="0 0 ${VW} ${VH}">
+          <defs><marker id="vw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="vw-head"/></marker></defs>
+          <polygon points="${[tl, tr, br, bl].map((p) => p.join(',')).join(' ')}" class="trap"/>
+          ${[1, 2, 3].map((k) => { const t = k / 4; const l = VPAD + t * 110; return `<line x1="${l}" x2="${VW - VPAD}" y1="${VPAD + t * (VH - 2 * VPAD)}" y2="${VPAD + t * (VH - 2 * VPAD)}" class="grid"/>`; }).join('')}
+          ${HEIGHTS.map((h, k) => `<text x="4" y="${VPAD + (k / 4) * (VH - 2 * VPAD) + 4}" class="axis">${h}</text>`).join('')}
+          <text x="${VPAD}" y="20" class="axis">Front</text><text x="${VW / 2}" y="20" class="axis" text-anchor="middle">Central</text><text x="${VW - VPAD}" y="20" class="axis" text-anchor="end">Back</text>
+          ${trails.join('')}${marks.join('')}</svg>`;
+        body.querySelector('#vw-year').textContent = `${lab(Math.round(y))} · ${!b ? a.node.name : a.node === b.node ? `${a.node.name} to ${lab(b.year)}` : `${a.node.name} becoming ${b.node.name}`}`;
+        body.querySelector('#vw-moves').innerHTML = !b ? '<div class="hint">The end of the line.</div>'
+            : !moved.length ? `<div class="hint">No vowel moves between ${esc(a.node.name)} and ${esc(b.node.name)}.</div>`
+                : `<div class="hint">Between ${esc(a.node.name)} (${lab(a.year)}) and ${esc(b.node.name)} (${lab(b.year)}), read off ${a.words.size} words:</div><ul class="vw-list">${moved.map(([q, mv]) => `<li><span class="ipa">${esc(sym(q, a))}</span> → ${mv.outs.map((o) => `<span class="ipa">${esc(sym(o.to, b, a))}</span> <small class="hint">${(o.share * 100).toFixed(0)}%</small>`).join(', ')} <small class="hint">of ${mv.n} vowels${a.chain?.includes(q) ? ' · in a chain: it moves into the place another vowel leaves' : ''}</small></li>`).join('')}</ul>`;
+    };
+
+    const ticks = stages.map((s) => `<option value="${s.year}" label="${esc(s.node.name)}"></option>`).join('');
+    body.innerHTML = `<div class="hint">Every vowel of the line from ${esc(stages[0].node.name)} to ${esc(stages.at(-1).node.name)}, sized by its share of the vowels in the words, moving to what its words' vowels became at the next stage (a split where a quarter or more went another way). Drag the year or play.</div>
+      <div class="views-controls"><button class="btn" id="vw-play">${state.vplay ? 'Pause' : 'Play'}</button>
+        <input type="range" id="vw-slider" min="${t0}" max="${t1}" step="1" value="${state.vy}" list="vw-stages" style="width:420px">
+        <datalist id="vw-stages">${ticks}</datalist>
+        <span id="vw-year"></span></div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start"><div id="vw-chart" style="flex:0 0 520px"></div><div id="vw-moves" style="flex:1 1 260px"></div></div>`;
+    const slider = body.querySelector('#vw-slider');
+    slider.addEventListener('input', () => { state.vy = +slider.value; frame(); });
+    let raf = null;
+    const play = () => {
+        const span = Math.max(1, t1 - t0), began = performance.now(), from = state.vy >= t1 ? t0 : state.vy;
+        const step = (now) => {
+            if (!state.vplay || !body.isConnected) { state.vplay = false; return; }
+            state.vy = Math.min(t1, from + ((now - began) / 16000) * span);
+            slider.value = state.vy;
+            frame();
+            if (state.vy >= t1) { state.vplay = false; body.querySelector('#vw-play').textContent = 'Play'; return; }
+            raf = requestAnimationFrame(step);
+        };
+        raf = requestAnimationFrame(step);
+    };
+    body.querySelector('#vw-play').addEventListener('click', (e) => {
+        state.vplay = !state.vplay;
+        e.target.textContent = state.vplay ? 'Pause' : 'Play';
+        if (state.vplay) play(); else if (raf) cancelAnimationFrame(raf);
+    });
+    frame();
+    if (state.vplay) play();
 }
