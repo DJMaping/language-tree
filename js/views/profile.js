@@ -18,7 +18,7 @@ import { loadScripts, scriptOf, writePassage, wordSvg, SCRIPTS_CHANGED } from '.
 import { writeWord } from '../engine/script/write.js';
 import { languagePlaces } from './places.js';
 import { sayButton } from '../speech.js';
-import { translate } from '../engine/text/translate.js';
+import { translate, grammarNotes } from '../engine/text/translate.js';
 import { wordsWithNames } from '../engine/text/places.js';
 
 let SCRIPTS = null;
@@ -48,6 +48,7 @@ export function render(el, ctx) {
         <label>Language <input id="pf-lang" list="pf-langs" value="${esc(lang?.name ?? '')}"></label>
         <datalist id="pf-langs">${langs.map((l) => `<option value="${esc(l.name)}">`).join('')}</datalist>
         <button class="btn" id="pf-print">Print</button>
+        <button class="btn" id="pf-wiki" title="The sheet as a draft wiki article (wikitext), to paste and edit; nothing is sent to the wiki">Copy as wikitext</button>
         <span class="hint">One page on the language: where it is spoken, how it is written and sounds, its grammar, its core words and its places.</span>
       </div>
       <div id="pf-sheet" class="pf-sheet"><div class="hint">Deriving…</div></div>`;
@@ -56,6 +57,12 @@ export function render(el, ctx) {
         if (l) { state.lang = l.id; render(el, ctx); }
     });
     el.querySelector('#pf-print').addEventListener('click', () => printSheet(el.querySelector('#pf-sheet'), lang?.name ?? ''));
+    el.querySelector('#pf-wiki').addEventListener('click', (e) => {
+        if (!lang) return;
+        let text = '';
+        try { text = sheetWikitext(lang, model, presentYear, familyOf); } catch (err) { e.target.textContent = `Could not: ${err.message}`; return; }
+        navigator.clipboard?.writeText(text).then(() => { e.target.textContent = 'Copied'; }).catch(() => {});
+    });
     if (!lang) return;
     if (!SCRIPTS) { loadScripts().then((d) => { if (d) { SCRIPTS = d; if (el.isConnected) render(el, ctx); } }); return; }
 
@@ -153,6 +160,60 @@ function sheetHtml(lang, model, presentYear, familyOf) {
       <h3>Sentences</h3>${sentences.join('')}
       <h3>Phrases</h3>${phrases.join('')}
       <h3>Places</h3><div id="pf-places"><div class="hint">Reading the gazetteer…</div></div>`;
+}
+
+/**
+ * The sheet as a draft wiki article, in the wiki's own style (British
+ * spelling, no long dashes): a lead, its classification, sounds, grammar,
+ * twenty everyday words and a sample sentence. The language's own words are
+ * in <i>...</i>, as its apostrophes would read as wiki italics. A draft to
+ * paste and edit; the app sends nothing to the wiki.
+ */
+function sheetWikitext(lang, model, presentYear, familyOf) {
+    const st = projectFor(model, lang.id, presentYear).stateOf(lang.id);
+    const year = Math.min(presentYear ?? 1765, lang.died ?? presentYear ?? 1765);
+    const sc = SCRIPTS ? scriptOf(SCRIPTS, lang.id, year, (x) => model.byId.get(x)?.parentId) : null;
+    const live = st.entries.filter((e) => !e.retired && !e.paradigm && e.form?.length);
+    const line = [];
+    for (let n = lang; n; n = n.parentId ? model.byId.get(n.parentId) : null) line.unshift(n.name);
+    const official = (lang.areas || []).filter((a) => !a.role || a.role === 'official').map((a) => `[[${a.state}]]`);
+    const others = (lang.areas || []).filter((a) => a.role && a.role !== 'official').map((a) => `[[${a.state}]]`);
+    const list = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}` : xs[0] ?? '');
+    const sp = lang.speakers;
+    const family = familyOf(lang.id);
+    const W = [];
+    let lead = `'''${lang.name}''' is a language${family ? ` of the ${family} family` : ''}`;
+    if (official.length) lead += `, official in ${list(official)}`;
+    if (others.length) lead += `${official.length ? ' and' : ','} spoken in ${list(others)}`;
+    lead += lang.died == null ? '.' : `, spoken from ${yr(lang.born)} to ${yr(lang.died)}.`;
+    if (sp?.l1 != null) lead += ` It had about ${sp.l1} million first-language speakers${sp.l2 ? ` and ${sp.l2} million second-language speakers` : ''} in ${sp.year}.`;
+    if (sc) lead += ` It is written in the ${sc.stage.name}${sc.since != null ? ` (since ${yr(sc.since)})` : ''}, ${TYPE[sc.stage.type] ?? sc.stage.type}, ${DIRECTION[sc.stage.direction] ?? sc.stage.direction}.`;
+    W.push(lead, '');
+    W.push('== Classification ==', `${line.join(' → ')}`, '');
+    let description = '';
+    try { description = describeLanguage(st); } catch { /* left out */ }
+    W.push('== Phonology ==');
+    if (description) W.push(`${description}.`, '');
+    W.push('{| class="wikitable"', `! Consonants`, `| ${st.inventory.consonants.map((c) => c.ipa).join(' ')}`, '|-', '! Vowels', `| ${[...new Set(st.inventory.vowels.map((v) => v.ipa))].join(' ')}`, '|}');
+    if (st.phonotactics?.syllable) W.push(`Syllables are ${st.phonotactics.syllable}${st.phonotactics?.stress?.label ? `, with ${st.phonotactics.stress.label} stress` : ''}.`);
+    W.push('');
+    let notes = [];
+    try { notes = grammarNotes(st); } catch { /* none */ }
+    if (notes.length) W.push('== Grammar ==', ...notes.map((n) => `* ${n[0].toUpperCase()}${n.slice(1)}.`), '');
+    const byGloss = new Map();
+    for (const e of live) if (!byGloss.has(e.gloss) || (e.core && !byGloss.get(e.gloss).core)) byGloss.set(e.gloss, e);
+    const words = ['water', 'fire', 'sun', 'moon', 'man (human)', 'woman', 'child', 'mother', 'father', 'house', 'tree', 'stone', 'one', 'two', 'three', 'eat', 'drink', 'see', 'good', 'big']
+        .map((g) => byGloss.get(g)).filter(Boolean);
+    W.push('== Vocabulary ==', '{| class="wikitable"', `! English !! ${lang.name} !! Pronunciation`);
+    for (const e of words) W.push('|-', `| ${shownGloss(e.gloss).replace(/\s*\(.*\)$/, '')} || <i>${spellEntry(st, e)}</i> || /${e.form.map((p) => p.ipa).join('')}/`);
+    W.push('|}', '');
+    const sample = SENTENCES.slice(0, 2).map((x) => { try { return renderSentence(st, x); } catch { return null; } }).filter(Boolean);
+    if (sample.length) {
+        W.push('== Sample text ==');
+        for (const r of sample) W.push(`: <i>${r.spelling}</i>`, `: /${r.ipa}/`, `: "${r.english}"`, '');
+    }
+    // the wiki's rule: no long dashes
+    return W.join('\n').replace(/—/g, ', ');
 }
 
 /** The sheet alone on a white page, and the print dialog. */
