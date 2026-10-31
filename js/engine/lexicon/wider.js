@@ -280,6 +280,65 @@ export const WIDER = [
     ['visit', 'v', 'motion'], ['reach', 'v', 'motion'],
     // perception
     ['appear', 'v', 'perception'], ['disappear', 'v', 'perception'],
+    // and a second wave the same night: the 1,500th to 6,000th commonest English words with no meaning yet (people at their trades,
+    // the feelings, the house and its things, the senses and measures)
+    // space
+    ['apart', 'adv', 'space'], ['opposite', 'adj', 'space'], ['broad', 'adj', 'space'], ['tall', 'adj', 'space'], ['square', 'adj', 'space'],
+    // cognition
+    ['aware', 'adj', 'cognition'], ['familiar', 'adj', 'cognition'], ['desperate', 'adj', 'cognition'], ['jealous', 'adj', 'cognition'], ['nervous', 'adj', 'cognition'], ['lonely', 'adj', 'cognition'],
+    ['scholar', 'n', 'cognition'], ['scientist', 'n', 'cognition'], ['surprise', 'n', 'cognition'], ['comfort', 'n', 'cognition'], ['pride', 'n', 'cognition'], ['mood', 'n', 'cognition'],
+    ['shock', 'n', 'cognition'], ['sadness', 'n', 'cognition'], ['happiness', 'n', 'cognition'], ['love (n)', 'n', 'cognition'], ['hate (n)', 'n', 'cognition'], ['guilt', 'n', 'cognition'],
+    ['fortune', 'n', 'cognition'], ['trick', 'n', 'cognition'], ['puzzle', 'n', 'cognition'], ['clue', 'n', 'cognition'], ['proof', 'n', 'cognition'], ['evidence', 'n', 'cognition'],
+    ['surprise (v)', 'v', 'cognition'], ['pretend', 'v', 'cognition'], ['investigate', 'v', 'cognition'], ['dare', 'v', 'cognition'],
+    // quality
+    ['friendly', 'adj', 'quality'], ['helpful', 'adj', 'quality'], ['hidden', 'adj', 'quality'], ['steady', 'adj', 'quality'], ['intense', 'adj', 'quality'], ['quick', 'adj', 'quality'],
+    ['beauty', 'n', 'quality'],
+    // trade
+    ['precious', 'adj', 'trade'], ['seller', 'n', 'trade'], ['buyer', 'n', 'trade'], ['ticket', 'n', 'trade'],
+    // craft
+    ['creative', 'adj', 'craft'], ['miner', 'n', 'craft'], ['painter', 'n', 'craft'], ['musician', 'n', 'craft'], ['poetry', 'n', 'craft'], ['novel', 'n', 'craft'],
+    ['dance (n)', 'n', 'craft'], ['theatre', 'n', 'craft'], ['jacket', 'n', 'craft'], ['boot', 'n', 'craft'], ['uniform', 'n', 'craft'], ['glove', 'n', 'craft'],
+    ['pocket', 'n', 'craft'], ['button', 'n', 'craft'], ['string', 'n', 'craft'], ['sheet', 'n', 'craft'], ['diamond', 'n', 'craft'],
+    // body
+    ['asleep', 'adj', 'body'], ['awake', 'adj', 'body'], ['shiver', 'v', 'body'], ['blink', 'v', 'body'], ['nod', 'v', 'body'], ['point', 'v', 'body'],
+    ['whistle', 'v', 'body'],
+    // weather
+    ['frozen', 'adj', 'weather'],
+    // nature
+    ['liquid', 'adj', 'nature'], ['acid', 'n', 'nature'], ['steam', 'n', 'nature'],
+    // quantity
+    ['huge', 'adj', 'quantity'], ['tiny', 'adj', 'quantity'], ['height', 'n', 'quantity'], ['depth', 'n', 'quantity'], ['width', 'n', 'quantity'], ['length', 'n', 'quantity'],
+    ['speed', 'n', 'quantity'],
+    // time
+    ['sudden', 'adj', 'time'], ['regular', 'adj', 'time'], ['childhood', 'n', 'time'], ['old age', 'n', 'time'],
+    // food
+    ['salty', 'adj', 'food'], ['delicious', 'adj', 'food'], ['baker', 'n', 'food'], ['butcher', 'n', 'food'], ['pie', 'n', 'food'],
+    // society
+    ['visitor', 'n', 'society'], ['audience', 'n', 'society'], ['victim', 'n', 'society'], ['lawyer', 'n', 'society'], ['mayor', 'n', 'society'], ['officer', 'n', 'society'],
+    ['clerk', 'n', 'society'], ['party', 'n', 'society'], ['crown', 'n', 'society'], ['rally', 'v', 'society'], ['govern', 'v', 'society'], ['elect', 'v', 'society'],
+    ['arrest', 'v', 'society'], ['judge (v)', 'v', 'society'], ['accuse', 'v', 'society'],
+    // war
+    ['knight', 'n', 'war'],
+    // person
+    ['genius', 'n', 'person'], ['expert', 'n', 'person'], ['beginner', 'n', 'person'],
+    // motion
+    ['traveller', 'n', 'motion'], ['passenger', 'n', 'motion'], ['explore', 'v', 'motion'], ['swing', 'v', 'motion'],
+    // kinship
+    ['niece', 'n', 'kinship'], ['grandparent', 'n', 'kinship'], ['foster', 'v', 'kinship'],
+    // action
+    ['race', 'n', 'action'], ['prize', 'n', 'action'], ['ease', 'v', 'action'], ['commit', 'v', 'action'], ['punch', 'v', 'action'], ['blast', 'v', 'action'],
+    ['bang', 'v', 'action'], ['smash', 'v', 'action'], ['crack', 'v', 'action'], ['burst', 'v', 'action'], ['ring (v)', 'v', 'action'], ['rescue', 'v', 'action'],
+    // speech
+    ['explanation', 'n', 'speech'], ['description', 'n', 'speech'], ['argument', 'n', 'speech'], ['discussion', 'n', 'speech'], ['conversation', 'n', 'speech'], ['sentence', 'n', 'speech'],
+    ['phrase', 'n', 'speech'], ['spelling', 'n', 'speech'], ['grammar', 'n', 'speech'], ['envelope', 'n', 'speech'], ['stamp', 'n', 'speech'], ['define', 'v', 'speech'],
+    ['edit', 'v', 'speech'], ['scream', 'v', 'speech'], ['mutter', 'v', 'speech'], ['threaten', 'v', 'speech'], ['beg', 'v', 'speech'], ['confess', 'v', 'speech'],
+    // perception
+    ['sight', 'n', 'perception'], ['smell (n)', 'n', 'perception'], ['touch (n)', 'n', 'perception'],
+    // dwelling
+    ['blanket', 'n', 'dwelling'], ['pillow', 'n', 'dwelling'], ['bench', 'n', 'dwelling'], ['bath', 'n', 'dwelling'], ['toilet', 'n', 'dwelling'], ['bathroom', 'n', 'dwelling'],
+    ['bedroom', 'n', 'dwelling'], ['stairs', 'n', 'dwelling'], ['ceiling', 'n', 'dwelling'], ['oven', 'n', 'dwelling'],
+    // tool
+    ['bell', 'n', 'tool'], ['scissors', 'n', 'tool'], ['pan', 'n', 'tool'],
 ];
 
 /**
