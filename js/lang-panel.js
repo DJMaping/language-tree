@@ -871,7 +871,8 @@ function vowelSpaceHtml(project, model, langId) {
   <div class="hint">${chain.length > 1
         ? `Faint dots are the ${chain.length - 1} ancestor stage${chain.length === 2 ? '' : 's'}; arrows show movement since ${esc(parent.node?.name ?? 'the parent')}.
        ${moved ? 'A vowel moving into the space another has just left is a chain shift.' : 'No vowel moved on this edge.'}`
-        : 'The reconstructed root — nothing behind it yet.'}</div>`;
+        : 'The reconstructed root — nothing behind it yet.'}
+    ${chain.length > 1 ? `<button class="linklike" data-action="vowels-through-time" data-id="${esc(langId)}" title="Views › Sounds › Vowels through time: every vowel of the line moving as its words' vowels did">Play it through time</button>` : ''}</div>`;
 }
 
 // ---------------------------------------------------------------------------
