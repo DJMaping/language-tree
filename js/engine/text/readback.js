@@ -173,14 +173,15 @@ export function readBack(state, text) {
     for (const part of String(text).match(/(?:[^.!?]|\.(?=\d))+[.!?]?/g) || []) {
         const trimmed = part.trim();
         if (!trimmed) continue;
-        const tokens = trimmed.normalize('NFC').match(/[\p{L}\p{M}'’ʼ]+(?:-[\p{L}\p{M}'’ʼ]+)*|,/gu) || [];
+        // (a figure, a score or a year as written, "2.72", "3–2", is read as it stands)
+        const tokens = trimmed.normalize('NFC').match(/[\p{L}\p{M}'’ʼ]+(?:-[\p{L}\p{M}'’ʼ]+)*|\d[\d.,–-]*\d|\d|,/gu) || [];
         const words = [];
         let clause = 0;
         for (const word of tokens) {
             if (word === ',') { clause++; continue; }
             const readings = readWord(word.replace(/’/g, '\''), index);
             // a capital that reads as nothing is a name
-            words.push({ word, readings, name: !readings.length && /^\p{Lu}/u.test(word), clause });
+            words.push({ word, readings, name: !readings.length && /^[\p{Lu}\d]/u.test(word), clause });
         }
         // the word on the noun's side of an article is of its noun phrase, not a verb ("eryii khi": the people, not "the rests")
         const artAfter = state.syntax?.demonstrative === 'NDem';

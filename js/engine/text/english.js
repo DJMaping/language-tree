@@ -244,7 +244,7 @@ export const NOUN_SENSES = { win: 'victory', record: 'result', control: 'power' 
  * "awarded": given): the verb each is said with, where the word is a verb.
  */
 export const VERB_SENSES = {
-    claim: 'take', defeat: 'win', beat: 'win', concede: 'give', score: 'make', hold: 'hold', stage: 'hold', place: 'put', list: 'write', captain: 'lead', rank: 'order', name: 'call', dress: 'wear',
+    claim: 'take', defeat: 'win', beat: 'win', concede: 'give', score: 'make', hold: 'hold', stage: 'hold', average: 'make', place: 'put', list: 'write', captain: 'lead', rank: 'order', name: 'call', dress: 'wear',
     award: 'give', present: 'give', allocate: 'give', grant: 'give', emerge: 'appear', commission: 'order', border: 'touch', base: 'build', involve: 'join',
     feature: 'show', mark: 'show', title: 'call', field: 'send', top: 'lead', head: 'lead', house: 'hold', land: 'arrive', ship: 'send', permit: 'allow',
 };
