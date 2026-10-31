@@ -53,6 +53,8 @@ export const SENSES = {
 
 /** English words for a meaning the lexicon has under another word. */
 export const MORE_SYNONYMS = {
+    // the sky's times (31 Oct 2026)
+    sunset: 'evening', sundown: 'evening', dusk: 'evening', nightfall: 'night', sunrise: 'dawn', daybreak: 'dawn',
     // people
     leader: 'chief', ruler: 'king', boss: 'chief', master: 'lord', servant: 'slave', fellow: 'friend', mate: 'friend', comrade: 'friend', neighbor: 'neighbour',
     folk: 'people', public: 'people', crowd: 'people', citizen: 'person', human: 'person', individual: 'person', adult: 'man (human)', male: 'man (human)',

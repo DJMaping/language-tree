@@ -63,7 +63,11 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
     const GRAMMAR = ['The king, who was old, died.', 'I saw the man who stole the horse.', 'The book that I read was old.', 'The town where I was born is small.',
         'The man whose son died wept.', 'The house in which I live is big.', 'The people who live in the city work hard.', 'He said that the king died.',
         'She told the king that the city fell.', 'I think the war is over.', 'The city was built by the king.', 'The king was killed in March.',
-        'Eleven soldiers came on 11 June 1760.', 'Twenty-one ships sailed to the island in 1765.'];
+        'Eleven soldiers came on 11 June 1760.', 'Twenty-one ships sailed to the island in 1765.',
+        'He went to the market to buy bread.', 'If it rains, we will stay at home.', 'She is as tall as her brother.', 'The water is too cold to drink.',
+        'Swimming in the river is dangerous.', 'How many children do you have?', 'We must leave before the sun sets.', 'Give me the book, please.',
+        'Nobody knows where the treasure is.', 'He is the man I saw yesterday.', 'The road to the capital is long and dangerous.', 'Neither the king nor the queen came.',
+        'The boy who found the gold became rich.', 'I have never seen such a beautiful sunset.'];
     for (const id of ['ukhdari', 'arten', 'kutone']) {
         const st = stateInWorld(id, 1765);
         const lost = [];
@@ -87,6 +91,14 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
     check('"I was born" is no passive', !one('I was born in the city.').passive && one('I was born in the city.').verb === 'be born');
     check('"in March" is the month, "May you live long" a wish', one('The king was killed in March.').obliques.some((o) => o.np.month === 3) && one('May you live long!').mood === 'OPT');
     check('"eleven" is "ten one"', one('Eleven soldiers came.').subject.numParts?.join(' ') === 'ten one');
+    check('"to buy bread" says what for', one('He went to the market to buy bread.').purpose?.verb === 'buy' && one('He went to the market to buy bread.').purpose?.object?.head === 'bread');
+    check('"if it rains, we will stay" is two clauses', clauses('If it rains, we will stay at home.').length === 2);
+    check('"before the sun sets" is a clause, "before the war" a place in time', clauses('We must leave before the sun sets.')[1]?.link === 'before' && clauses('We left before the war.').length === 1);
+    check('"how many children do you have?" asks of the object', one('How many children do you have?').object?.howMany === true);
+    check('"the man I saw" is a relative clause, "one day he went" is not', one('He is the man I saw yesterday.').predicate?.np?.rel?.gap === 'object' && !JSON.stringify(clauses('One day he went into the forest.')).includes('"rel"'));
+    check('"neither the king nor the queen came": both, not', one('Neither the king nor the queen came.').neg && one('Neither the king nor the queen came.').subject.and?.head === 'queen');
+    check('"nobody knows where the treasure is": a question within', one('Nobody knows where the treasure is.').said?.wh === 'where');
+    check('"the road to the capital is long and dangerous"', one('The road to the capital is long and dangerous.').subject.pp?.np.head === 'capital (city)' && one('The road to the capital is long and dangerous.').predicate.more?.length === 1);
 }
 
 console.log(`${passed} passed, ${failed} ${failed === 1 ? 'FAILED' : 'failed'}.`);
