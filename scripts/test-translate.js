@@ -70,7 +70,11 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         'The boy who found the gold became rich.', 'I have never seen such a beautiful sunset.',
         'Whose house is this?', 'Which road leads to the city?', 'The first king was wise.', 'He used to live in the mountains.', 'They kept walking until night.',
         'It began to rain.', 'What a beautiful day!', 'How beautiful the river is!', 'Nothing happened.', 'How old are you?', 'It is cold, isn\'t it?',
-        'This bread is the best.', 'The rich man gave half of his money to the poor.', 'Bring me a cup of water.'];
+        'This bread is the best.', 'The rich man gave half of his money to the poor.', 'Bring me a cup of water.',
+        'In 1695 the treaty divided the country into four parts.', 'The empire collapsed after the death of its last emperor.', 'Trade between the two nations grew rapidly.',
+        'Borshavi, the capital of Ukhdari, lies on the coast.', 'The army, led by the king, crossed the mountains.', 'Having crossed the river, the soldiers rested.',
+        'The temple, built in 800, is the oldest building in the city.', 'The country has a population of three million people.', 'The government built roads, schools and hospitals.',
+        'The people of the island are farmers and fishermen.'];
     for (const id of ['ukhdari', 'arten', 'kutone']) {
         const st = stateInWorld(id, 1765);
         const lost = [];
@@ -78,7 +82,8 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
             let r;
             try { r = translate(st, s); } catch (e) { lost.push(`${s} (${e.message})`); continue; }
             for (const m of r.missing || []) lost.push(`${m} in "${s}"`);
-            for (const sen of r.sentences) for (const w of sen.words || []) if (w.missing || w.proper) lost.push(`${w.gloss} in "${s}"`);
+            // (a name only where the sentence has one: "Eleven" is no name)
+            for (const sen of r.sentences) for (const w of sen.words || []) if (w.missing || (w.proper && !['Borshavi', 'Ukhdari'].includes(w.gloss))) lost.push(`${w.gloss} in "${s}"`);
         }
         if (lost.length) { failed++; console.log(`  FAIL ${id}: ${lost.slice(0, 6).join('; ')}`); } else passed++;
     }
@@ -108,6 +113,13 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
     check('"it is cold, isn\'t it?" is one question', clauses('It is cold, isn\'t it?').length === 1 && one('It is cold, isn\'t it?').question);
     check('"better", "the best": good, with more and most', one('It is better than nothing.').adverbs.includes('more') && one('This bread is the best.').predicate?.np?.adjs.join(' ') === 'most good');
     check('"a cup of water", "the poor"', one('Bring me a cup of water.').object?.possessor?.head === 'water' && one('Give bread to the poor.').obliques[0]?.np.head === 'people');
+    check('"In 1695 the treaty...": the year, then the subject', one('In 1695 the treaty divided the country into four parts.').subject?.head === 'treaty');
+    check('"after the death of its last emperor" stays a time, not a clause', clauses('The empire collapsed after the death of its last emperor.').length === 1);
+    check('"Borshavi, the capital of Ukhdari, lies...": the same thing said again', one('Borshavi, the capital of Ukhdari, lies on the coast.').subject?.appos?.head === 'capital (city)');
+    check('"the army, led by the king, crossed": a participle between commas', one('The army, led by the king, crossed the mountains.').subject?.rel?.clause.subject?.head === 'king');
+    check('"Having crossed the river, the soldiers rested": the soldiers crossed it first', one('Having crossed the river, the soldiers rested.').subject?.head === 'soldier' && one('Having crossed the river, the soldiers rested.').link === 'after');
+    check('"roads, schools and hospitals" is one list', one('The government built roads, schools and hospitals.').object?.and?.and?.head === 'hospital');
+    check('"three million" is one number', one('Three million people live there.').subject?.numParts?.join(' ') === 'three million');
     check('"the road to the capital is long and dangerous"', one('The road to the capital is long and dangerous.').subject.pp?.np.head === 'capital (city)' && one('The road to the capital is long and dangerous.').predicate.more?.length === 1);
 }
 

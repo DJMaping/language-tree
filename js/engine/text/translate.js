@@ -315,6 +315,7 @@ function nounOf(w) {
     if (IRREGULAR_PLURALS[w] && ofPos(IRREGULAR_PLURALS[w], 'n')) return { gloss: ofPos(IRREGULAR_PLURALS[w], 'n').gloss, plural: true };
     const tries = [];
     if (w.endsWith('ies')) tries.push(`${w.slice(0, -3)}y`);
+    if (w.endsWith('men')) tries.push(`${w.slice(0, -3)}man`);
     if (w.endsWith('ves')) tries.push(`${w.slice(0, -3)}f`, `${w.slice(0, -3)}fe`);
     if (w.endsWith('es')) tries.push(w.slice(0, -2));
     if (w.endsWith('s')) tries.push(w.slice(0, -1));
@@ -468,7 +469,8 @@ function splitClauses(tokens) {
     // a verb or an auxiliary; or, opening the sentence, a noun standing as a command's verb ("Work together, and...")
     // (a noun after a subject pronoun is a verb too: "if it rains, ...")
     const afterSubject = (toks, k) => k > 0 && (SUBJECT_PRONOUNS.has(toks[k - 1].w) || toks[k - 1].w === 'it');
-    const hasVerb = (toks, opening = false) => toks.some((t, k) => verbOf(t.w) || ['will', 'can', 'must'].includes(t.w) || (afterSubject(toks, k) && !!convertedVerb(t.w)))
+    // (not a word after "the" or "its": "the death of its last emperor")
+    const hasVerb = (toks, opening = false) => toks.some((t, k) => (verbOf(t.w) && !(k > 0 && DETS.has(toks[k - 1].w))) || ['will', 'can', 'must'].includes(t.w) || (afterSubject(toks, k) && !!convertedVerb(t.w)))
         || (opening && toks.length > 1 && nounCommand(toks, 0));
     for (let i = 0; i < tokens.length; i++) {
         const t = tokens[i];
@@ -497,6 +499,13 @@ function splitClauses(tokens) {
             const next = until < 0 ? rest : rest.slice(0, until);
             if (next.length && !hasVerb(next) && (nounOf(next[next.length - 1].w) || ['the', 'a', 'an', 'my', 'his', 'her', 'our', 'their'].includes(next[0].w))
                 && (nounOf(cur[cur.length - 1].w) || cur[cur.length - 1].proper) && !TIME_WORDS.has(cur[0].w) && !PREPS[cur[0].w]) { cur.push({ w: 'and', proper: false }); continue; }
+        }
+        // "the government built roads, schools and hospitals": a comma in a list after the verb is "and" too
+        if (t.w === ',' && cur.length && hasVerb(cur) && (nounOf(cur[cur.length - 1].w) || cur[cur.length - 1].proper)) {
+            const rest = tokens.slice(i + 1);
+            const until = rest.findIndex((x) => CONJ.has(x.w) || [',', ':', ';', '.', '!', '?'].includes(x.w));
+            const next = until < 0 ? rest : rest.slice(0, until);
+            if (next.length && !hasVerb(next) && (nounOf(next[next.length - 1].w) || next[next.length - 1].proper) && ([',', 'and', 'or'].includes(rest[until]?.w))) { cur.push({ w: 'and', proper: false }); continue; }
         }
         if (![',', ':', ';'].includes(t.w)) cur.push(t);
     }
@@ -629,7 +638,10 @@ function extractRelatives(toks, missing) {
         const w = toks[r].w;
         // "the man I saw", "the day we met": a relative clause with no word to say it is one
         const zero = SUBJECT_PRONOUNS.has(w) && isVerbish(toks[r + 1]);
-        if ((!REL_WORDS.has(w) && !zero) || (toks[r].proper && !zero)) continue;
+        // "the army, led by the king, crossed", "the temple, built in 800, is old": a participle between commas, "which was led..."
+        const vw = verbOf(w);
+        const participle = !zero && !REL_WORDS.has(w) && toks[r - 1].w === ',' && !!vw && ['PST', 'PRF'].includes(vw.tense) && !AUX.has(w);
+        if ((!REL_WORDS.has(w) && !zero && !participle) || (toks[r].proper && !zero)) continue;
         // "the house in which I live": the preposition goes with the gap
         const prep = !zero && PREPS[toks[r - 1].w] && ['which', 'whom'].includes(w) ? toks[r - 1].w : null;
         const comma = !zero && !prep && toks[r - 1].w === ',';
@@ -641,7 +653,9 @@ function extractRelatives(toks, missing) {
         if (stop < 0) stop = toks.length;
         // (the words it lacks counted only once it is taken as one)
         const lacking = new Set();
-        const rel = readRelative(zero ? 'that' : w, toks.slice(zero ? r : r + 1, stop), head, prep, lacking);
+        if (participle && !(toks[stop]?.w === ',' && isVerbish(toks[stop + 1]))) continue;
+        const rel = participle ? readRelative('which', [{ w: 'was', proper: false }, ...toks.slice(r, stop)], head, null, lacking)
+            : readRelative(zero ? 'that' : w, toks.slice(zero ? r : r + 1, stop), head, prep, lacking);
         if (!rel) continue;
         // with no word to mark it, only where its own clause keeps a verb ("in the morning we eat", "one day he went" are no relative clauses)
         if (zero) {
@@ -661,15 +675,36 @@ function extractRelatives(toks, missing) {
     return toks;
 }
 
+/**
+ * "Borshavi, the capital of Ukhdari, lies on the coast": a noun phrase
+ * between commas after a name or a noun, with the verb after it, is the
+ * same thing said again (np.appos), said beside it.
+ */
+function extractAppositions(toks, missing) {
+    for (let k = 1; k < toks.length - 2; k++) {
+        if (toks[k].w !== ',') continue;
+        const head = toks[k - 1];
+        if (!(head.proper || (nounOf(head.w) && !PRONOUNS[head.w]))) continue;
+        const lacking = new Set();
+        const [np, j] = readNP(toks, k + 1, lacking);
+        if (!np || np.pron || !(np.head || np.proper) || !(np.det || np.proper || np.possessor) || toks[j]?.w !== ',' || !isVerbish(toks[j + 1])) continue;
+        toks[k - 1] = { ...head, appos: np };
+        toks.splice(k, j + 1 - k);
+        for (const m of lacking) missing.add(m);
+    }
+    return toks;
+}
+
 /** One noun phrase, from position i: -> [np, next index]. */
 function readNP(toks, i, missing) {
+    const start = i;
     const np = { det: null, num: null, quant: null, adjs: [], head: null, pron: null, possessor: null, plural: false, and: null, proper: null };
     let any = false;
     for (; i < toks.length; i++) {
         const { w, proper } = toks[i];
         // a determiner after the head starts the next noun phrase ("gave the child a knife")
         if (w === 'the' || w === 'a' || w === 'an') {
-            if (np.head || np.pron || np.proper || np.unknown) break;
+            if (np.head || np.pron || np.proper || np.unknown || np.figure != null) break;
             np.det = w === 'the' ? 'def' : 'indef'; any = true; continue;
         }
         if ((w === 'this' || w === 'that' || w === 'these' || w === 'those') && !np.head) { np.dem = w === 'this' || w === 'these' ? 'this' : 'that'; if (w === 'these' || w === 'those') np.plural = true; any = true; continue; }
@@ -678,7 +713,11 @@ function readNP(toks, i, missing) {
         // "nothing", "something", "someone": its own word where the lexicon has one, else "some person"
         if (['nothing', 'something', 'someone'].includes(w) && !np.head && !np.pron) { if (w === 'someone') { np.quant ??= 'some'; np.head = 'person'; } else np.head = w; any = true; continue; }
         const ng = numberGlosses(w);
-        if (ng && !np.head) { np.num = ng.join(' '); np.numParts = ng; np.figure = /^\d+$/.test(w) ? +w : null; if (np.num !== 'one') np.plural = true; any = true; continue; }
+        if (ng && !np.head) {
+            // "three million", "two hundred": a multiplier after a number joins it
+            np.numParts = np.numParts && ['hundred', 'thousand', 'million', 'billion'].includes(ng[0]) ? [...np.numParts, ...ng] : ng;
+            np.num = np.numParts.join(' '); np.figure = /^\d+$/.test(w) ? +w : null; if (np.num !== 'one') np.plural = true; any = true; continue;
+        }
         // a month (markMonths), as the calendar names it: "in June", "11 June 1760" (the number before it its day, the one after its year)
         const mo = /^month (\d+)$/.exec(w);
         if (mo && !np.head && !np.pron) {
@@ -712,9 +751,11 @@ function readNP(toks, i, missing) {
         if (w === 'very' && !np.head && adjOf(toks[i + 1]?.w ?? '')) { np.adjs.push('very'); any = true; continue; }
         if (adjOf(w) && !np.head && !(nounOf(w) && !(toks[i + 1] && (nounOf(toks[i + 1].w) || adjOf(toks[i + 1].w))))) { const dg = degreeIn(w); if (dg) np.adjs.push(dg.degree); np.adjs.push(adjOf(w)); any = true; continue; }
         const n = nounOf(w);
-        if (n && !np.head) {
+        // (a name is a whole noun phrase: "Borshavi lies on the coast")
+        if (n && !np.head && !np.proper) {
             np.head = n.gloss; if (n.plural) np.plural = true; any = true;
             if (toks[i].rel) np.rel = toks[i].rel;
+            if (toks[i].appos) np.appos = toks[i].appos;
             // "a house of stone", "the king of Emara"
             if (toks[i + 1]?.w === 'of' && toks[i + 2] && !(verbOf(toks[i + 2].w) && !nounOf(toks[i + 2].w))) {
                 const [owner, j] = readNP(toks, i + 2, missing);
@@ -724,7 +765,7 @@ function readNP(toks, i, missing) {
         }
         // a verb where a noun must stand, after "the", "his", "a great" ("a fight", "his love", "the killing")
         if (!np.head && !np.pron && (np.det || np.possessor || np.adjs.length || np.dem || np.quant) && !nounOf(w) && !AUX.has(w) && convertedNoun(w)) { np.head = convertedNoun(w); any = true; continue; }
-        if (proper && !np.head && !np.pron) { np.proper = toks[i].w; np.head = null; any = true; if (toks[i].rel) np.rel = toks[i].rel; continue; }
+        if (proper && !np.head && !np.pron) { np.proper = toks[i].w; np.head = null; any = true; if (toks[i].rel) np.rel = toks[i].rel; if (toks[i].appos) np.appos = toks[i].appos; continue; }
         if (!np.head && !np.pron && !np.proper && /^[a-z]+$/.test(w) && !verbOf(w) && !PREPS[w] && !TIME_WORDS.has(w) && !CONJ.has(w) && !WH[w] && !INTERJ[w] && !['not', 'will', 'do', 'does', 'did', 'can', 'must', 'to'].includes(w) && (any || toks[i + 1]?.w === undefined || verbOf(toks[i + 1]?.w ?? '') || PREPS[toks[i + 1]?.w])) {
             // an English word with no meaning in the lexicon: before a noun a
             // modifier, else in the noun's place
@@ -739,7 +780,7 @@ function readNP(toks, i, missing) {
     // "the poor", "the dead": people of that kind
     if (np.det === 'def' && np.adjs.length && !np.head && !np.pron && !np.proper && !np.unknown && PEOPLE_ADJS.has(np.adjs[np.adjs.length - 1])) { np.head = 'people'; np.plural = true; }
     // a figure of a thousand or more standing alone is a year ("in 1765"): the year 1765
-    if (np.figure >= 1000 && !np.head && !np.pron && !np.proper && !np.unknown) { np.year = np.numParts; np.num = null; np.numParts = null; np.head = 'year'; np.plural = false; }
+    if ((np.figure >= 1000 || (np.figure >= 100 && PREPS[toks[start - 1]?.w])) && !np.head && !np.pron && !np.proper && !np.unknown) { np.year = np.numParts; np.num = null; np.numParts = null; np.head = 'year'; np.plural = false; }
     // "salt and oil"; "land and water", though "water" is a verb too, where nothing follows it
     const lastNoun = (k) => nounOf(toks[k].w) && (!toks[k + 1] || ['.', '!', '?', ',', 'and', 'or'].includes(toks[k + 1].w));
     if (toks[i]?.w === 'and' && toks[i + 1] && (!verbOf(toks[i + 1].w) || lastNoun(i + 1))) {
@@ -756,8 +797,8 @@ function readClause(toks, missing, sentenceQuestion) {
     const c = { link: null, subject: null, object: null, recipient: null, predicate: null, obliques: [], adverbs: [], verb: null, tense: 'PRS', neg: false, question: false, wh: null, imperative: false, interjections: [], complement: null };
     let i = 0;
     // a linking word; one that is a preposition too only where a clause follows it ("before the sun sets", not "before the war")
-    const linkHere = () => { if (!PREPS[toks[0].w]) return true; const [np, j] = readNP(toks, 1, new Set()); return !!np && isVerbish(toks[j]); };
-    if (toks[0] && CONJ.has(toks[0].w) && linkHere()) { c.link = toks[0].w; i = 1; }
+    const linkHere = () => { if (!PREPS[toks[0].w] || toks[0].participle) return true; const [np, j] = readNP(toks, 1, new Set()); return !!np && isVerbish(toks[j]); };
+    if (toks[0] && CONJ.has(toks[0].w) && linkHere()) { c.link = toks[0].w; c.participle = !!toks[0].participle; i = 1; }
     else if (toks[0]?.comp) { c.link = 'that'; c.comp = true; i = 1; }
     while (toks[i] && INTERJ[toks[i].w] && !(toks[i].w === 'no' && toks[i + 1] && nounOf(toks[i + 1].w))) { c.interjections.push(INTERJ[toks[i].w]); i++; }
     // "let's go": we, you and I, go
@@ -821,7 +862,12 @@ function readClause(toks, missing, sentenceQuestion) {
     if (toks[i]?.w === 'not') { c.neg = true; i++; }
     // the subject, unless the clause starts with its verb (a command). A word
     // that is both ("rain", "fear") is a subject when a verb follows it.
-    const verbNext = toks[i + 1] && (verbOf(toks[i + 1].w) || isAux(toks[i + 1].w));
+    const verbNext = toks[i + 1] && (verbOf(toks[i + 1].w) || isAux(toks[i + 1].w) || (() => {
+        // (or a phrase on it first: "trade between the two nations grew")
+        if (!PREPS[toks[i + 1].w] || !nounOf(toks[i].w)) return false;
+        const [pp, j] = readNP(toks, i + 2, new Set());
+        return !!pp && isVerbish(toks[j]);
+    })());
     // a command with a noun for its verb ("Work together", "Trade with them"): what follows is no verb, so the first word is
     const commandNoun = !c.subject && !c.wh && !auxes.length && nounCommand(toks, i);
     // "Swimming in the river is dangerous": a verb in -ing first, with "is" to come, is the doing of it
@@ -1020,8 +1066,12 @@ export function analyseEnglish(text) {
         const cue = toks.find((t) => EVIDENCE_WORDS[t.w]);
         if (cue) { evidence ??= EVIDENCE_WORDS[cue.w]; toks = toks.filter((t) => !EVIDENCE_WORDS[t.w]); }
         // "the king, who was old, died": the relative clause hangs on "king", and the sentence is "the king died"
-        toks = extractRelatives(toks, missing);
+        toks = extractAppositions(extractRelatives(toks, missing), missing);
         // "neither the king nor the queen came": the king and the queen did not come
+        // "Having crossed the river, the soldiers rested": after they crossed it; "Seeing the enemy, they fled": when they saw it
+        const firstComma = toks.findIndex((t) => t.w === ',');
+        if (firstComma > 1 && toks[0]?.w === 'having' && verbOf(toks[1]?.w ?? '')) toks = [{ w: 'after', proper: false, participle: true }, ...toks.slice(1)];
+        else if (firstComma > 1 && /ing$/.test(toks[0]?.w ?? '') && verbOf(toks[0].w)?.tense === 'PROG' && toks.slice(firstComma + 1).some(isVerbish)) toks = [{ w: 'when', proper: false, participle: true }, ...toks];
         const nor = toks.some((t) => t.w === 'neither nor');
         if (nor) toks = toks.filter((t) => t.w !== 'neither nor');
         /**
@@ -1044,6 +1094,8 @@ export function analyseEnglish(text) {
         }
         const clauses = splitClauses(toks).map((t, k) => readClause(t, missing, question && k === 0));
         if (nor && clauses.length) clauses[0].neg = true;
+        // a participle's doer is the main clause's subject, and its time the main clause's
+        if (clauses[0]?.participle && clauses[1]?.subject) Object.assign(clauses[0], { subject: clauses[1].subject, subjectShared: true, imperative: false, mood: null, tense: clauses[0].tense === 'PROG' ? clauses[1].tense : clauses[0].tense });
         // what is said or thought stands where the verb's object would (renderClause), so a verb-final language says it before its verb
         for (let k = clauses.length - 1; k > 0; k--) if (clauses[k].comp && !clauses[k - 1].said) { clauses[k - 1].said = clauses[k]; clauses.splice(k, 1); }
         if (vocative && (vocative.plural || vocative.and)) for (const c of clauses) if (c.imperative) c.addressee ??= 'PL';
@@ -1501,6 +1553,8 @@ function renderNP(state, np, role, opts) {
         const rc = renderRelative(state, np, opts);
         words = relativeStrategy(state).before ? [...rc, ...words] : [...words, ...rc];
     }
+    // the same thing said again ("Borshavi, the capital of Ukhdari"), in the same case
+    if (np.appos) words = [...words, ...renderNP(state, np.appos, role, { ...opts, adp: null })];
     if (np.and) {
         const andE = lookup(state, 'and');
         // one adposition covers the pair ("with the man and the woman")
