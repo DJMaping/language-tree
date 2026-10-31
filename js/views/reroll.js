@@ -82,8 +82,8 @@ export function render(el, ctx) {
         }
         worker.onmessage = (e) => {
             const m = e.data;
-            // (the view left: stop working)
-            if (!el.isConnected) { worker?.terminate(); worker = null; return; }
+            // (the view left or the window closed: stop working)
+            if (!el.isConnected || el.closest('[hidden]')) { worker?.terminate(); worker = null; return; }
             if (m.id !== lang.id) return;
             if (m.done) { worker.terminate(); worker = null; return; }
             if (m.roll == null) { out.insertAdjacentHTML('afterbegin', `<div class="views-empty">${esc(m.error ?? 'failed')}</div>`); return; }
