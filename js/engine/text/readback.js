@@ -194,6 +194,16 @@ export function readBack(state, text) {
             // a capital that reads as nothing is a name
             words.push({ word, readings, name: !readings.length && /^[\p{Lu}\d]/u.test(word), clause });
         }
+        // a number's word beside another: "thousand 'il hundred" is "thousand seven hundred", not "thousand I have hundred" (twice over, for runs of them)
+        for (let pass = 0; pass < 2; pass++) {
+            words.forEach((w, i) => {
+                if (w.readings[0]?.entry.pos === 'num' || !w.readings.some((r) => r.entry.pos === 'num' && !r.affix)) return;
+                const near = [words[i - 1], words[i + 1]].some((x) => x && x.clause === w.clause && (x.readings[0]?.entry.pos === 'num' || /^\d/.test(x.word)));
+                if (!near) return;
+                const r = w.readings.find((x) => x.entry.pos === 'num' && !x.affix);
+                w.readings = [r, ...w.readings.filter((x) => x !== r)];
+            });
+        }
         // a question's word only in a question, or opening the sentence ("in", not "what", mid-statement); a classifier only beside a number
         const asking = /\?$/.test(trimmed);
         const numberNear = (i) => [words[i - 1], words[i + 1]].some((x) => x?.readings[0]?.entry.pos === 'num' || /^\d/.test(x?.word ?? ''));
