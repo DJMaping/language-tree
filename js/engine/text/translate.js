@@ -47,6 +47,8 @@ import { orderOf } from '../syntax/parameters.js';
 import { reduce } from '../morphology/grammaticalisation.js';
 import { subjectAgreement } from '../morphology/type-measure.js';
 import { readGloss } from '../lexicon/relabel.js';
+import { DERIVATIONS } from '../lexicon/derivation.js';
+import { SENSES, MORE_SYNONYMS, SUFFIXES } from './english.js';
 
 /**
  * How the speaker knows (morphology/evidentials.js), read off the English:
@@ -91,6 +93,19 @@ const IRREGULAR_VERBS = {
     understood: ['understand', 'PST'], killed: ['kill', 'PST'], caught: ['catch', 'PST'], read: ['read', 'PRS'],
     cut: ['cut', 'PRS'], hit: ['hit', 'PRS'], put: ['put', 'PRS'], split: ['split', 'PRS'], wept: ['weep', 'PST'],
     taught_: ['teach', 'PST'], swelled: ['swell', 'PST'], dreamt: ['dream', 'PST'], learnt: ['learn', 'PST'], burnt: ['burn', 'PST'],
+    // and the rest of English's strong and irregular verbs a text meets (31 Oct 2026)
+    spent: ['spend', 'PST'], meant: ['mean', 'PST'], drew: ['draw', 'PST'], drawn: ['draw', 'PRF'], drove: ['drive (animals)', 'PST'], driven: ['drive (animals)', 'PRF'],
+    fed: ['feed', 'PST'], stuck: ['stick', 'PST'], got: ['get', 'PST'], gotten: ['get', 'PRF'], stolen: ['steal', 'PRF'], laid: ['put', 'PST'], shown: ['show', 'PRF'],
+    shot: ['shoot', 'PST'], lit: ['kindle', 'PST'], hung: ['hang', 'PST'], bent: ['bend', 'PST'], shook: ['shake', 'PST'], shaken: ['shake', 'PRF'],
+    swore: ['swear', 'PST'], sworn: ['swear', 'PRF'], wore: ['wear', 'PST'], worn: ['wear', 'PRF'], tore: ['tear (rip)', 'PST'], torn: ['tear (rip)', 'PRF'],
+    beaten: ['defeat', 'PRF'], bound: ['tie', 'PST'], sank: ['sink', 'PST'], sunk: ['sink', 'PRF'], dealt: ['deal (v)', 'PST'], fled: ['flee', 'PST'],
+    slid: ['slide', 'PST'], spun: ['spin (thread)', 'PST'], leapt: ['jump', 'PST'], lent: ['lend', 'PST'], bled: ['bleed', 'PST'], bred: ['breed', 'PST'],
+    rode: ['ride', 'PST'], ridden: ['ride', 'PRF'], rang: ['ring', 'PST'], shone: ['shine', 'PST'], forgave: ['forgive', 'PST'], forgiven: ['forgive', 'PRF'],
+    forbade: ['forbid', 'PST'], forbidden: ['forbid', 'PRF'], arose: ['rise', 'PST'], arisen: ['rise', 'PRF'], fit: ['fit', 'PRS'], hurt: ['hurt', 'PRS'],
+    shut: ['close', 'PRS'], spread: ['spread', 'PRS'], set: ['set', 'PRS'], let: ['let', 'PRS'], cost: ['cost', 'PRS'], quit: ['stop', 'PRS'],
+    overcame: ['defeat', 'PST'], withdrew: ['retreat', 'PST'], undertook: ['begin', 'PST'], mistook: ['mistake', 'PST'],
+    sprang: ['jump', 'PST'], strode: ['walk', 'PST'], crept: ['crawl', 'PST'], knelt: ['kneel', 'PST'],
+    sped: ['hurry', 'PST'], dove: ['dive', 'PST'], weaved: ['weave', 'PST'], wove: ['weave', 'PST'], woven: ['weave', 'PRF'], sewn: ['sew', 'PRF'],
 };
 const IRREGULAR_PLURALS = {
     men: 'man', women: 'woman', children: 'child', feet: 'foot', teeth: 'tooth', mice: 'mouse', geese: 'goose',
@@ -107,6 +122,8 @@ const PRONOUNS = {
     we: ['we', '1PL', 'subj'], us: ['we', '1PL', 'obj'], our: ['we', '1PL', 'poss'], ours: ['we', '1PL', 'poss'],
     they: ['they', '3PL', 'subj'], them: ['they', '3PL', 'obj'], their: ['they', '3PL', 'poss'], theirs: ['they', '3PL', 'poss'],
     yall: ['you (pl)', '2PL', 'any'],
+    // "himself", "together" (english.js SENSES): the reflexive and the reciprocal
+    self: ['self', '3SG', 'any'], 'each other': ['each other', '3PL', 'any'],
 };
 /** English prepositions: the case that does the job, else the language's adposition for it. */
 const PREPS = {
@@ -130,15 +147,28 @@ const PREPS = {
     between: { cases: [], adp: 'between' }, around: { cases: [], adp: 'around' }, across: { cases: [], adp: 'through' },
     behind: { cases: [], adp: 'behind' }, before: { cases: [], adp: 'before' }, after: { cases: [], adp: 'behind' },
     outside: { cases: [], adp: 'outside' }, near: { cases: ['LOC'], adp: 'near' },
+    // after a verb with nothing to govern, a particle the verb's own meaning carries ("sit down", "go away")
+    up: { cases: [], adp: 'above' }, down: { cases: [], adp: 'below' }, off: { cases: ['ABL', 'ELA'], adp: 'from' },
+    // the wider vocabulary's adpositions (lexicon/wider.js): a case where the language has one for it (the abessive, Finnish -tta; the
+    // semblative "like"), else the word
+    without: { cases: ['ABE', 'CAR'], adp: 'without' }, like: { cases: ['SEMB', 'EQU'], adp: 'like (as)' }, as: { cases: ['ESS', 'SEMB'], adp: 'like (as)' },
+    // the standard of a comparison: the ablative where there is one, as Turkish -den and Japanese yori say "bigger from", else the word "than"
+    than: { cases: ['ABL', 'ELA'], adp: 'than' },
+    except: { cases: [], adp: 'except' }, despite: { cases: [], adp: 'despite' }, 'instead of': { cases: [], adp: 'instead of' },
 };
 const MOTION = new Set(['go', 'come', 'walk', 'run', 'fly', 'swim', 'travel', 'return', 'send', 'bring', 'carry', 'flee', 'climb', 'arrive', 'enter', 'move', 'throw', 'fall', 'lead', 'follow']);
 const SPEECH_TO = new Set(['give', 'say', 'tell', 'speak', 'talk', 'show', 'send', 'pay', 'sell', 'teach', 'call', 'answer', 'bring', 'write', 'sing']);
-const TIME_WORDS = new Set(['later', 'recently', 'sometimes', 'seldom', 'forever', 'ahead', 'upstream', 'downstream', 'today', 'tomorrow', 'yesterday', 'now', 'always', 'never', 'often', 'soon', 'again', 'already', 'still', 'here', 'there', 'then', 'also', 'only', 'very', 'perhaps']);
-const CONJ = new Set(['and', 'but', 'or', 'because', 'if', 'when', 'then']);
+const TIME_WORDS = new Set(['last year', 'next year', 'thus', 'later', 'recently', 'sometimes', 'seldom', 'forever', 'ahead', 'upstream', 'downstream', 'today', 'tomorrow', 'yesterday', 'now', 'always', 'never', 'often', 'soon', 'again', 'already', 'still', 'here', 'there', 'then', 'also', 'only', 'very', 'perhaps']);
+/** Nouns of time, and the words that make them say when ("every day", "one night", "this year"). */
+const TIME_NOUNS = new Set(['day', 'night', 'morning', 'evening', 'year', 'week', 'month', 'time', 'summer', 'winter', 'spring (season)', 'autumn', 'hour', 'age']);
+const TIME_LEAD = new Set(['one', 'every', 'each', 'this', 'that', 'some', 'all', 'many', 'last', 'next']);
+/** Verbs that take a second, bare verb after their object ("let him go", "make them work"). */
+const CAUSE_VERBS = new Set(['allow', 'let', 'make', 'see', 'hear', 'help', 'feel', 'watch']);
+const CONJ = new Set(['and', 'but', 'or', 'because', 'if', 'when', 'then', 'although', 'unless']);
 const WH = { who: 'who', whom: 'who', what: 'what', where: 'where', when: 'when', how: 'how', why: 'why', which: 'which' };
 const NUMBERS = { one: 'one', two: 'two', three: 'three', four: 'four', five: 'five', six: 'six', seven: 'seven', eight: 'eight', nine: 'nine', ten: 'ten',
-    twenty: 'twenty', thirty: 'thirty', forty: 'forty', fifty: 'fifty', sixty: 'sixty', seventy: 'seventy', eighty: 'eighty', ninety: 'ninety', hundred: 'hundred', thousand: 'thousand' };
-const QUANT = { all: 'all', every: 'every', each: 'each', some: 'some', many: 'many', few: 'few', much: 'much', more: 'more', less: 'less', both: 'both', no: 'none', none: 'none', enough: 'enough' };
+    twenty: 'twenty', thirty: 'thirty', forty: 'forty', fifty: 'fifty', sixty: 'sixty', seventy: 'seventy', eighty: 'eighty', ninety: 'ninety', hundred: 'hundred', thousand: 'thousand', million: 'million', billion: 'billion' };
+const QUANT = { any: 'some', all: 'all', every: 'every', each: 'each', some: 'some', many: 'many', few: 'few', much: 'much', more: 'more', less: 'less', both: 'both', no: 'none', none: 'none', enough: 'enough' };
 const INTERJ = { hello: 'hello', hi: 'hello', thanks: 'thanks', thank: 'thanks', 'thank you': 'thanks', please: 'please', goodbye: 'goodbye', bye: 'goodbye', yes: 'yes', no: 'no' };
 
 let LEX = null;
@@ -166,7 +196,7 @@ function lexicon() {
     return LEX;
 }
 /** Words of more than one English word, read as one (multi-word modern things, "thank you"). */
-const PHRASES = () => [...MODERN.map((m) => m.gloss.replace(/\s*\(.*\)$/, '')).filter((g) => /\s/.test(g)), 'thank you', 'out of', 'each other'];
+const PHRASES = () => [...MODERN.map((m) => m.gloss.replace(/\s*\(.*\)$/, '')).filter((g) => /\s/.test(g)), 'thank you', 'out of', 'each other', 'instead of'];
 
 /**
  * English words with no concept of their own, read as the nearest one: the
@@ -188,8 +218,59 @@ const SYNONYMS = {
     // a goal is made or put in most languages (Spanish meter un gol, French marquer "mark", Chinese 进球 "enter ball")
     score: 'make',
 };
-const candidates = (w) => lexicon().get(w) || (SYNONYMS[w] ? lexicon().get(SYNONYMS[w]) : null) || [];
+/** The synonyms above first, then the longer list (english.js). */
+const synonymOf = (w) => SYNONYMS[w] ?? MORE_SYNONYMS[w] ?? null;
+const candidates = (w) => lexicon().get(w) || (synonymOf(w) ? lexicon().get(synonymOf(w)) : null) || derivedCandidates(w) || [];
 const ofPos = (w, pos) => candidates(w).find((c) => c.pos === pos) || null;
+
+/**
+ * A derived meaning read off an English suffix, by the gloss the language's
+ * own derivation gives it ("leader": "one who leads"), with what it is made
+ * of, so a language that never made the word can coin it (coinDerived).
+ */
+const DERIVED = new Map();
+const DERIVATION_OF = new Map(DERIVATIONS.map((d) => [d.key, d]));
+function derivedCandidates(w) {
+    if (w.length < 5) return null;
+    for (const rule of SUFFIXES) {
+        if (!rule.re.test(w)) continue;
+        const stem = w.replace(rule.re, '');
+        if (stem.length < (rule.minStem ?? 2)) continue;
+        for (const base of rule.bases(stem)) {
+            const c = (lexicon().get(base) || (synonymOf(base) ? lexicon().get(synonymOf(base)) : null) || []).find((x) => x.pos === rule.from);
+            if (!c) continue;
+            const gloss = DERIVATION_OF.get(rule.affix).gloss(c.gloss, c.pos);
+            if (!DERIVED.has(gloss)) DERIVED.set(gloss, { base: c.gloss, affix: rule.affix, pos: rule.to });
+            return [{ gloss, pos: rule.to }];
+        }
+    }
+    return null;
+}
+
+/**
+ * A noun used as a verb, as English uses "work" and "rain" ("they work in
+ * the fields", "it rains"): its tense from the ending, the word made by
+ * coinDerived. Only where a verb must stand, never to read a sentence.
+ */
+function convertedVerb(w) {
+    for (const [t, tense] of [[w, 'PRS'], [w.replace(/s$/, ''), 'PRS'], [w.replace(/ed$/, ''), 'PST'], [w.replace(/d$/, ''), 'PST'], [w.replace(/ing$/, ''), 'PROG'], [w.replace(/ing$/, 'e'), 'PROG']]) {
+        if (t.length < 3) continue;
+        const n = ofPos(t, 'n');
+        if (!n) continue;
+        const gloss = `${n.gloss.replace(/\s*\(.*\)$/, '')} (v)`;
+        if (!DERIVED.has(gloss)) DERIVED.set(gloss, { base: n.gloss, affix: 'CONV', pos: 'v' });
+        return { gloss, tense };
+    }
+    return null;
+}
+/** A verb used as a noun ("a fight", "his love"): the language's abstract noun of it. */
+function convertedNoun(w) {
+    const v = verbOf(w);
+    if (!v || (v.tense !== 'PRS' && v.tense !== 'PROG')) return null;
+    const gloss = DERIVATION_OF.get('ABSTRACT').gloss(v.gloss.replace(/\s*\(.*\)$/, ''), 'v');
+    if (!DERIVED.has(gloss)) DERIVED.set(gloss, { base: v.gloss, affix: 'ABSTRACT', pos: 'n' });
+    return gloss;
+}
 
 /** A noun's lemma and number. */
 function nounOf(w) {
@@ -217,7 +298,30 @@ function verbOf(w) {
     for (const [t, tense] of tries) if (ofPos(t, 'v')) return { gloss: ofPos(t, 'v').gloss, tense };
     return null;
 }
-const adjOf = (w) => ofPos(w, 'adj')?.gloss ?? null;
+const adjOf = (w) => ofPos(w, 'adj')?.gloss ?? degreeOf(w)?.gloss ?? null;
+/**
+ * A comparative or superlative ("bigger", "oldest", "happier"): the
+ * adjective and "more" or "most", as most languages say them (French plus
+ * grand, Spanish el más grande).
+ */
+function degreeOf(w) {
+    const m = /^(.{2,}?)(er|est)$/.exec(w);
+    if (!m || ['never', 'over', 'under', 'after', 'other', 'rather', 'either', 'neither', 'whether', 'ever', 'river', 'water', 'number'].includes(w)) return null;
+    const degree = m[2] === 'er' ? 'more' : 'most';
+    for (const b of [m[1], `${m[1]}e`, m[1].replace(/(.)\1$/, '$1'), m[1].replace(/i$/, 'y')]) {
+        const a = ofPos(b, 'adj');
+        if (a) return { gloss: a.gloss, degree };
+    }
+    return null;
+}
+/** An adverb of the lexicon ("almost", "abroad", "suddenly"), where the word is nothing else. */
+const advOf = (w) => (TIME_WORDS.has(w) ? null : ofPos(w, 'adv') && !nounOf(w) && !verbOf(w) && !adjOf(w) ? ofPos(w, 'adv').gloss : null);
+/** An adverb in -ly said with its adjective, as most languages say one ("quickly": "fast"). */
+const lyAdverb = (w) => (/ly$/.test(w) && w.length > 4 ? [w.slice(0, -2), `${w.slice(0, -3)}y`, `${w.slice(0, -2)}e`, w.slice(0, -4)].map(adjOf).find(Boolean) ?? null : null);
+
+/** The senses (english.js), longest first, as one pass over the sentence. */
+let SENSE_RE = null;
+const senseRe = () => (SENSE_RE ??= new RegExp(`\\b(${Object.keys(SENSES).sort((a, b) => b.length - a.length).map((k) => k.replace(/\s+/g, '\\s+')).join('|')})\\b`, 'g'));
 
 // ---------------------------------------------------------------------------
 // English: the analysis
@@ -239,34 +343,68 @@ function tokenise(sentence) {
         .replace(/[’']m\b/g, ' am')
         .replace(/[’']ve\b/g, ' have')
         .replace(/[’']d\b/g, ' would');
+    // what English says with words the lexicon has no meaning for, said with ones it has ("everyone": "all people")
+    s = s.replace(senseRe(), (m) => SENSES[m.replace(/\s+/g, ' ')] ?? m).replace(/ {2,}/g, ' ');
     for (const p of PHRASES()) s = s.replace(new RegExp(`\\b${p}\\b`, 'g'), p.replace(/\s/g, '_'));
     const raw = sentence.match(/[A-Za-zÀ-ɏ'’-]+|[.,!?;:]/g) || [];
-    const caps = new Set(raw.filter((t, i) => i > 0 && /^[A-Z]/.test(t)).map((t) => t.toLowerCase()));
+    // a capital mid-sentence is a name; so is one at the start that is no English word ("Borshavi is big")
+    const caps = new Set(raw.filter((t, i) => /^\p{Lu}/u.test(t) && (i > 0 || !englishWord(t.toLowerCase()))).map((t) => t.toLowerCase()));
+    // a name of two words, joined by the caller ("Port_Kahina"), is one name
+    const isName = (t) => caps.has(t) || (t.includes('_') && t.split('_').every((p) => caps.has(p)));
     // Andah's own farm species are words, not names, though written with a capital (lexicon/relabel.js): "Farl" is the old "dog"
-    return s.match(/[a-zÀ-ɏ_'-]+|[.,!?;:]/g)?.map((t) => (readGloss(t) ? { w: readGloss(t), proper: false } : { w: t.replace(/_/g, ' '), proper: caps.has(t) })) || [];
+    return s.match(/[a-zÀ-ɏ_'-]+|[.,!?;:]/g)?.map((t) => (readGloss(t) ? { w: readGloss(t), proper: false } : { w: t.replace(/_/g, ' '), proper: isName(t) })) || [];
+}
+
+/** Whether a word is English the analyser knows: a word of the lexicon, any form of one, or a word of the grammar. */
+export function englishWord(w) {
+    return !!(candidates(w).length || nounOf(w) || verbOf(w) || adjOf(w) || PRONOUNS[w] || PREPS[w] || NUMBERS[w] || QUANT[w] || INTERJ[w] || WH[w]
+        || CONJ.has(w) || TIME_WORDS.has(w) || SENSES[w] != null || lyAdverb(w)
+        || ['the', 'a', 'an', 'this', 'that', 'these', 'those', 'not', 'will', 'do', 'does', 'did', 'can', 'could', 'should', 'would', 'shall', 'may', 'ought', 'must', 'to', 'there', 'is', 'are', 'was', 'were', 'am', 'been', 'being', 'have', 'has', 'had'].includes(w));
 }
 
 /** Split a sentence into clauses at a conjunction or comma that starts a new subject and verb. */
 function splitClauses(tokens) {
     const out = [];
     let cur = [];
-    const hasVerb = (toks) => toks.some((t) => verbOf(t.w) || ['will', 'can', 'must'].includes(t.w));
+    // a verb or an auxiliary; or, opening the sentence, a noun standing as a command's verb ("Work together, and...")
+    const hasVerb = (toks, opening = false) => toks.some((t) => verbOf(t.w) || ['will', 'can', 'must'].includes(t.w)) || (opening && toks.length > 1 && nounCommand(toks, 0));
     for (let i = 0; i < tokens.length; i++) {
         const t = tokens[i];
-        if ((CONJ.has(t.w) || t.w === ',' || t.w === ':' || t.w === ';') && hasVerb(cur)) {
+        if ((CONJ.has(t.w) || t.w === ',' || t.w === ':' || t.w === ';') && hasVerb(cur, !out.length)) {
             const rest = tokens.slice(i + 1);
             const until = rest.findIndex((x) => CONJ.has(x.w) || [',', ':', ';'].includes(x.w));
             const next = until < 0 ? rest : rest.slice(0, until);
-            if (hasVerb(next.filter((x) => !CONJ.has(x.w)))) {
+            // "land and water": one noun after "and" is a second thing, though "water" is a verb too
+            const rest1 = next.filter((x) => !CONJ.has(x.w) && !['.', '!', '?'].includes(x.w));
+            if (hasVerb(rest1) && !(rest1.length === 1 && nounOf(rest1[0].w))) {
                 out.push(cur);
                 cur = CONJ.has(t.w) ? [t] : [];
                 continue;
             }
         }
+        // "the man, the woman and the child came": a comma between things not yet said anything of is "and"
+        if (t.w === ',' && cur.length && !hasVerb(cur)) {
+            const rest = tokens.slice(i + 1);
+            const until = rest.findIndex((x) => CONJ.has(x.w) || [',', ':', ';'].includes(x.w));
+            const next = until < 0 ? rest : rest.slice(0, until);
+            if (next.length && !hasVerb(next) && (nounOf(next[next.length - 1].w) || ['the', 'a', 'an', 'my', 'his', 'her', 'our', 'their'].includes(next[0].w))
+                && (nounOf(cur[cur.length - 1].w) || cur[cur.length - 1].proper) && !TIME_WORDS.has(cur[0].w) && !PREPS[cur[0].w]) { cur.push({ w: 'and', proper: false }); continue; }
+        }
         if (![',', ':', ';'].includes(t.w)) cur.push(t);
     }
     if (cur.length) out.push(cur);
     return out;
+}
+
+/**
+ * A command with a noun for its verb ("Work together", "Trade with them"):
+ * the first word is a noun the lexicon has no verb for, and what follows it
+ * is no verb but a preposition, an adverb, a pronoun, a determiner or the end.
+ */
+function nounCommand(toks, i) {
+    const w = toks[i]?.w, after = toks[i + 1]?.w;
+    if (!w || verbOf(w) || PRONOUNS[w] || TIME_WORDS.has(w) || ['the', 'a', 'an'].includes(w) || !convertedVerb(w)) return false;
+    return !after || !!PREPS[after] || !!PRONOUNS[after] || !!advOf(after) || TIME_WORDS.has(after) || ['the', 'a', 'an', 'this', 'that', '.', '!'].includes(after);
 }
 
 /** One noun phrase, from position i: -> [np, next index]. */
@@ -297,7 +435,7 @@ function readNP(toks, i, missing) {
             Object.assign(np, { det: null, num: null, quant: null, adjs: [], head: null, pron: null, possessor: owner, plural: false, proper: null });
             continue;
         }
-        if (adjOf(w) && !np.head && !(nounOf(w) && !(toks[i + 1] && (nounOf(toks[i + 1].w) || adjOf(toks[i + 1].w))))) { np.adjs.push(adjOf(w)); any = true; continue; }
+        if (adjOf(w) && !np.head && !(nounOf(w) && !(toks[i + 1] && (nounOf(toks[i + 1].w) || adjOf(toks[i + 1].w))))) { const dg = !ofPos(w, 'adj') && degreeOf(w); if (dg) np.adjs.push(dg.degree); np.adjs.push(adjOf(w)); any = true; continue; }
         const n = nounOf(w);
         if (n && !np.head) {
             np.head = n.gloss; if (n.plural) np.plural = true; any = true;
@@ -308,6 +446,8 @@ function readNP(toks, i, missing) {
             }
             continue;
         }
+        // a verb where a noun must stand, after "the", "his", "a great" ("a fight", "his love", "the killing")
+        if (!np.head && !np.pron && (np.det || np.possessor || np.adjs.length || np.dem || np.quant) && !nounOf(w) && convertedNoun(w)) { np.head = convertedNoun(w); any = true; continue; }
         if (proper && !np.head && !np.pron) { np.proper = toks[i].w; np.head = null; any = true; continue; }
         if (!np.head && !np.pron && !np.proper && /^[a-z]+$/.test(w) && !verbOf(w) && !PREPS[w] && !TIME_WORDS.has(w) && !CONJ.has(w) && !WH[w] && !INTERJ[w] && !['not', 'will', 'do', 'does', 'did', 'can', 'must', 'to'].includes(w) && (any || toks[i + 1]?.w === undefined || verbOf(toks[i + 1]?.w ?? '') || PREPS[toks[i + 1]?.w])) {
             // an English word with no meaning in the lexicon: before a noun a
@@ -320,7 +460,9 @@ function readNP(toks, i, missing) {
         break;
     }
     if (!any) return [null, i];
-    if (toks[i]?.w === 'and' && toks[i + 1] && !verbOf(toks[i + 1].w)) {
+    // "salt and oil"; "land and water", though "water" is a verb too, where nothing follows it
+    const lastNoun = (k) => nounOf(toks[k].w) && (!toks[k + 1] || ['.', '!', '?', ',', 'and', 'or'].includes(toks[k + 1].w));
+    if (toks[i]?.w === 'and' && toks[i + 1] && (!verbOf(toks[i + 1].w) || lastNoun(i + 1))) {
         const [other, j] = readNP(toks, i + 1, missing);
         // the pair is plural for the verb; each noun keeps its own number
         // (a new clause after "and" was split off already by splitClauses)
@@ -346,48 +488,88 @@ function readClause(toks, missing, sentenceQuestion) {
         if (np && toks[j] && verbOf(toks[j].w)) { c.mood = toks[i].w === 'let' ? 'JUSS' : 'OPT'; c.subject = np; i = j; }
     }
     const auxes = [];
+    const isAux = (w) => ['do', 'does', 'did', 'will', 'shall', 'can', 'could', 'should', 'ought', 'may', 'must', 'would', 'am', 'is', 'are', 'was', 'were', 'have', 'has', 'had'].includes(w);
+    // a time or place said first: "Yesterday we ate", "In the evening I sleep", "One day he went"
+    for (;;) {
+        const w = toks[i]?.w;
+        if (!w || c.wh) break;
+        if (TIME_WORDS.has(w) && !(w === 'there' && isAux(toks[i + 1]?.w ?? ''))) { c.adverbs.push(w); i++; continue; }
+        if (advOf(w)) { c.adverbs.push(advOf(w)); i++; continue; }
+        if (PREPS[w] && w !== 'to' && toks[i + 1]) {
+            const [np, j] = readNP(toks, i + 1, missing);
+            if (np) { c.obliques.push({ prep: w, np }); i = j; continue; }
+        }
+        if (TIME_LEAD.has(w) || NUMBERS[w]) {
+            const [np, j] = readNP(toks, i, missing);
+            if (np && TIME_NOUNS.has(np.head) && toks[j] && !verbOf(toks[j].w) && !isAux(toks[j].w)) {
+                const ago = toks[j].w === 'ago';
+                c.obliques.push({ prep: ago ? 'before' : 'at', np }); i = ago ? j + 1 : j; continue;
+            }
+        }
+        break;
+    }
+    // "there is a house in the forest": a house is in the forest
+    if (toks[i]?.w === 'there' && isAux(toks[i + 1]?.w ?? '') && !sentenceQuestion) {
+        const cop = toks[i + 1].w;
+        const [np, j] = readNP(toks, i + 2, missing);
+        if (np) { c.subject = np; c.verb = 'be'; c.existential = true; c.tense = ['was', 'were'].includes(cop) ? 'PST' : cop === 'will' ? 'FUT' : 'PRS'; i = j; }
+    }
     // wh-word first
-    if (toks[i] && WH[toks[i].w]) { c.wh = WH[toks[i].w]; i++; }
+    if (!c.verb && toks[i] && WH[toks[i].w]) { c.wh = WH[toks[i].w]; i++; }
     // inverted auxiliary: "do you...?", "is he...?", "will they...?"
-    const isAux = (w) => ['do', 'does', 'did', 'will', 'shall', 'can', 'must', 'would', 'am', 'is', 'are', 'was', 'were', 'have', 'has', 'had'].includes(w);
-    if (toks[i] && isAux(toks[i].w) && (sentenceQuestion || c.wh)) { auxes.push(toks[i].w); i++; c.question = !c.wh; }
+    if (!c.verb && toks[i] && isAux(toks[i].w) && (sentenceQuestion || c.wh)) { auxes.push(toks[i].w); i++; c.question = !c.wh; }
     if (toks[i]?.w === 'not') { c.neg = true; i++; }
     // the subject, unless the clause starts with its verb (a command). A word
     // that is both ("rain", "fear") is a subject when a verb follows it.
     const verbNext = toks[i + 1] && (verbOf(toks[i + 1].w) || isAux(toks[i + 1].w));
-    if (toks[i] && (!verbOf(toks[i].w) || PRONOUNS[toks[i].w] || (nounOf(toks[i].w) && verbNext))) {
+    // a command with a noun for its verb ("Work together", "Trade with them"): what follows is no verb, so the first word is
+    const commandNoun = !c.subject && !c.wh && !auxes.length && nounCommand(toks, i);
+    if (!c.existential && !commandNoun && toks[i] && (!verbOf(toks[i].w) || PRONOUNS[toks[i].w] || (nounOf(toks[i].w) && verbNext))) {
         const [np, j] = readNP(toks, i, missing);
         if (np) { c.subject = np; i = j; }
     }
     // auxiliaries and negation before the main verb
-    while (toks[i] && (isAux(toks[i].w) || toks[i].w === 'not' || TIME_WORDS.has(toks[i].w) || toks[i].w === 'going')) {
+    while (toks[i] && (isAux(toks[i].w) || toks[i].w === 'not' || TIME_WORDS.has(toks[i].w) || advOf(toks[i].w) || toks[i].w === 'going')) {
         const w = toks[i].w;
         if (w === 'not') c.neg = true;
         else if (TIME_WORDS.has(w)) c.adverbs.push(w);
+        else if (advOf(w)) c.adverbs.push(advOf(w));
         else if (w === 'going' && toks[i + 1]?.w === 'to') { auxes.push('will'); i++; }
         else auxes.push(w);
         i++;
     }
     // the main verb
-    let v = toks[i] ? verbOf(toks[i].w) : null;
-    if (v) { c.verb = v.gloss; c.tense = v.tense; i++; }
+    let v = toks[i] && !c.existential ? verbOf(toks[i].w) : null;
+    // where a verb must stand and English has used a noun ("they work", "it rains")
+    // (not after "is": "I am well", "it was gold" say what something is)
+    const copula = auxes.some((a) => ['am', 'is', 'are', 'was', 'were'].includes(a));
+    if (!v && toks[i] && !c.existential && !copula && (c.subject || commandNoun) && !PREPS[toks[i].w] && !TIME_WORDS.has(toks[i].w) && !['the', 'a', 'an', 'well'].includes(toks[i].w)) v = convertedVerb(toks[i].w);
+    if (v) {
+        c.verb = v.gloss; c.tense = v.tense; i++;
+        // "get" before a quality is "become" ("we got old"), before a thing "take"
+        if (/^(get|gets|got|gotten|getting)$/.test(toks[i - 1].w) && toks[i] && adjOf(toks[i].w) && !nounOf(toks[i + 1]?.w ?? '')) c.verb = 'become';
+    }
     // tense from the auxiliaries
     const has = (...ws) => auxes.some((a) => ws.includes(a));
     if (has('will', 'shall')) c.tense = 'FUT';
     else if (has('did')) c.tense = 'PST';
     else if (has('do', 'does')) c.tense = 'PRS';
     else if (has('have', 'has') && v && (v.tense === 'PST' || v.tense === 'PRF')) c.tense = 'PRF';
+    // "will have land": "have" is the verb, and what follows its object, though "land" can be a verb too
+    if (v && auxes.some((a) => ['have', 'has', 'had'].includes(a)) && v.tense === 'PRS' && nounOf(toks[i - 1].w)) { v = null; c.verb = null; i -= 1; if (!has('will', 'shall')) c.tense = 'PRS'; }
     else if (has('had') && v) c.tense = 'PST';
     else if (has('was', 'were') && v?.tense === 'PROG') c.tense = 'PST';
     else if (has('am', 'is', 'are') && v?.tense === 'PROG') c.tense = 'PROG';
     else if (v?.tense === 'PRF') c.tense = 'PST';
-    if (has('can')) { c.modal = 'can'; }
-    if (has('must')) { c.modal = 'must'; }
+    if (has('can', 'may')) { c.modal = 'can'; }
+    // "could" is "can" in the past; "should" and "ought" are a weaker "must", said with it
+    if (has('could')) { c.modal = 'can'; if (!has('will')) c.tense = 'PST'; }
+    if (has('must', 'should', 'ought')) { c.modal = 'must'; }
     // a copula: "the man is old", "she was a queen", "where is the river?"
     if (!c.verb) {
         const cop = auxes.find((a) => ['am', 'is', 'are', 'was', 'were'].includes(a));
         if (cop) { c.verb = 'be'; c.tense = ['was', 'were'].includes(cop) ? 'PST' : c.tense === 'FUT' ? 'FUT' : 'PRS'; }
-        else if (auxes.includes('have') || auxes.includes('has') || auxes.includes('had')) { c.verb = 'have'; c.tense = auxes.includes('had') ? 'PST' : 'PRS'; }
+        else if (auxes.includes('have') || auxes.includes('has') || auxes.includes('had')) { c.verb = 'have'; c.tense = auxes.includes('had') ? 'PST' : has('will', 'shall') ? 'FUT' : 'PRS'; }
         else if (auxes.includes('do') || auxes.includes('did') || auxes.includes('does')) { c.verb = 'do'; }
     }
     if (!c.subject && c.verb && !c.wh && !c.question) c.imperative = true;
@@ -402,6 +584,11 @@ function readClause(toks, missing, sentenceQuestion) {
         if (c.imperative && w === 'yall') { c.addressee = 'PL'; i++; continue; }
         if (w === 'not') { c.neg = true; i++; continue; }
         if (TIME_WORDS.has(w)) { c.adverbs.push(w); i++; continue; }
+        if (advOf(w)) { c.adverbs.push(advOf(w)); i++; continue; }
+        // "I am well" (healthy), "she sings well" (good); "come back"; an adverb in -ly said with its adjective
+        if (w === 'well' && !nounOf(toks[i + 1]?.w ?? '')) { if (c.verb === 'be' && !c.predicate) c.predicate = { adj: 'healthy' }; else c.adverbs.push('good'); i++; continue; }
+        if (w === 'back' && !(toks[i + 1] && (nounOf(toks[i + 1].w) || ['the', 'a', 'my', 'his', 'her'].includes(toks[i + 1].w)))) { c.adverbs.push('back (adv)'); i++; continue; }
+        if (lyAdverb(w) && !nounOf(w) && !adjOf(w)) { if (c.verb === 'be' && !c.predicate) c.predicate = { adj: lyAdverb(w) }; else c.adverbs.push(lyAdverb(w)); i++; continue; }
         if (PREPS[w] || w === 'out of') {
             const prep = w === 'out of' ? 'from' : w;
             const [np, j] = readNP(toks, i + 1, missing);
@@ -410,9 +597,15 @@ function readClause(toks, missing, sentenceQuestion) {
         }
         if (c.verb === 'be' && !c.predicate) {
             const a = adjOf(w);
-            if (a && !(nounOf(w) && toks[i + 1] && !['.', '!', '?'].includes(toks[i + 1].w))) { c.predicate = { adj: a }; i++; continue; }
+            if (a && !(nounOf(w) && toks[i + 1] && !['.', '!', '?'].includes(toks[i + 1].w))) { c.predicate = { adj: a }; const dg = !ofPos(w, 'adj') && degreeOf(w); if (dg) c.adverbs.push(dg.degree); i++; continue; }
         }
         const [np, j] = readNP(toks, i, missing);
+        // "let the bird go", "made him laugh", "saw them fall": the second verb, with the first's object for its doer
+        if (c.object && !c.complement && CAUSE_VERBS.has(c.verb) && verbOf(w)?.tense === 'PRS' && !nounOf(w)) { c.complement = verbOf(w).gloss; i++; continue; }
+        // "three days ago": before three days
+        if (np && toks[j]?.w === 'ago') { c.obliques.push({ prep: 'before', np }); i = j + 1; continue; }
+        // "every day", "this year", "one night": when, not what
+        if (np && TIME_NOUNS.has(np.head) && (np.quant || np.dem || np.num) && !(c.verb === 'be' && !c.predicate)) { c.obliques.push({ prep: 'at', np }); i = j; continue; }
         if (np) {
             if (c.verb === 'be' && !c.predicate) c.predicate = { np };
             else if (!c.object) c.object = np;
@@ -461,8 +654,11 @@ export function analyseEnglish(text) {
         // a pronoun is not a call ("come, all of you!" says who, and is read in the clause)
         const fullNP = (part) => { const [np, j] = readNP(part, 0, new Set()); return np && !np.pron && j >= part.filter((t) => !['.', '!', '?'].includes(t.w)).length && !part.some((t) => verbOf(t.w)) ? np : null; };
         const commandStart = (part) => !!part[0] && (!!verbOf(part[0].w) || ['do', 'let', 'let us', 'never'].includes(part[0].w));
+        // a letter's "My dear mother, I am well": one's own or a dear one, or a name, called before a statement
+        const calledBy = (np) => !!np && (np.possessor?.pron?.person === '1SG' || np.adjs.includes('dear') || !!np.proper);
+        const statementStart = (part) => part.some((t) => verbOf(t.w) || ['am', 'is', 'are', 'was', 'were', 'will'].includes(t.w));
         const first = toks.findIndex((t) => t.w === ','), last = toks.map((t) => t.w).lastIndexOf(',');
-        if (first > 0 && commandStart(toks.slice(first + 1)) && fullNP(toks.slice(0, first))) {
+        if (first > 0 && (commandStart(toks.slice(first + 1)) || (statementStart(toks.slice(first + 1)) && calledBy(fullNP(toks.slice(0, first))))) && fullNP(toks.slice(0, first))) {
             vocative = fullNP(toks.slice(0, first)); vocativeAt = 'start'; toks = toks.slice(first + 1);
         } else if (last > 0 && commandStart(toks) && fullNP(toks.slice(last + 1))) {
             vocative = fullNP(toks.slice(last + 1)); vocativeAt = 'end'; toks = toks.slice(0, last);
@@ -475,6 +671,9 @@ export function analyseEnglish(text) {
             const c = clauses[k], prev = clauses[k - 1];
             if (c.imperative && c.link && prev.subject && !prev.imperative) {
                 c.imperative = false; c.subject = prev.subject; c.subjectShared = true;
+                // and its tense and mood: "they will learn to read and write" is "will write" too
+                if (c.mood === 'IMP' || c.mood === 'PROH') c.mood = prev.mood ?? null;
+                if (c.tense === 'PRS' && prev.tense !== 'PRS') c.tense = prev.tense;
             }
         }
         // a question mark makes the last clause the question when nothing else did
@@ -523,7 +722,64 @@ function lookup(state, gloss) {
     return state.entries.find((e) => e.gloss === gloss && e.core && !e.retired && !e.paradigm)
         || state.entries.find((e) => e.gloss === gloss && !e.retired && !e.paradigm)
         || state.entries.find((e) => e.gloss === gloss && !e.paradigm)
-        || null;
+        || coinDerived(state, gloss);
+}
+
+/**
+ * The shape an affix has in the language now: the ending (or beginning) its
+ * own derivatives of that kind share with their bases most often, as sound
+ * change left it. -> { position, segs } or null where it made none.
+ */
+const SHAPES = new WeakMap();
+function affixShape(state, key) {
+    if (!SHAPES.has(state)) SHAPES.set(state, new Map());
+    const cache = SHAPES.get(state);
+    if (cache.has(key)) return cache.get(key);
+    const byId = new Map(state.entries.map((e) => [e.id, e]));
+    const tally = new Map();
+    for (const d of state.entries) {
+        if (d.derivedFrom?.affix !== key || d.retired || d.paradigm || !d.form?.length) continue;
+        const b = byId.get(d.derivedFrom.base);
+        if (!b?.form?.length || b.form.length >= d.form.length) continue;
+        const ipa = (xs) => xs.map((p) => p.ipa).join('|');
+        let shape = null;
+        if (ipa(d.form.slice(0, b.form.length)) === ipa(b.form)) shape = { position: 'suffix', segs: d.form.slice(b.form.length) };
+        else if (ipa(d.form.slice(d.form.length - b.form.length)) === ipa(b.form)) shape = { position: 'prefix', segs: d.form.slice(0, d.form.length - b.form.length) };
+        if (!shape) continue;
+        const k = `${shape.position}:${ipa(shape.segs)}`;
+        tally.set(k, { shape, n: (tally.get(k)?.n ?? 0) + 1 });
+    }
+    const best = [...tally.values()].sort((a, b) => b.n - a.n)[0]?.shape ?? null;
+    cache.set(key, best);
+    return best;
+}
+
+/**
+ * A word the language never made, made now as it makes such words (english.js
+ * SUFFIXES): a derived meaning with the affix as its other derivatives of
+ * that kind wear it today ("leader" from its "lead"), or a noun used as a
+ * verb as it stands. Where the language has no such affix left, the bare
+ * base serves, as English uses "gold" for "golden" in "gold ring". Kept per
+ * state, so each is made once.
+ */
+const COINED = new WeakMap();
+function coinDerived(state, gloss) {
+    const how = DERIVED.get(gloss);
+    if (!how) return null;
+    if (!COINED.has(state)) COINED.set(state, new Map());
+    const cache = COINED.get(state);
+    if (cache.has(gloss)) return cache.get(gloss);
+    cache.set(gloss, null);
+    const base = lookup(state, how.base);
+    let made = null;
+    if (base?.form?.length) {
+        const shape = how.affix === 'CONV' ? null : affixShape(state, how.affix);
+        const form = !shape ? base.form
+            : repairHiatus(shape.position === 'prefix' ? [...shape.segs, ...base.form] : [...base.form, ...shape.segs], state.phonotactics);
+        made = { ...base, id: `coined:${gloss}`, gloss, pos: how.pos, form, ipa: wordToIpa(form), class: undefined, core: false, coined: true, derivedFrom: { base: base.id, affix: how.affix } };
+    }
+    cache.set(gloss, made);
+    return made;
 }
 
 /**

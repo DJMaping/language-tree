@@ -1,0 +1,199 @@
+/**
+ * More of English for the translator (DJ, 31 Oct 2026: "I want to basically
+ * be able to type a sentence and have it in that language and in that text,
+ * like a proper translator"). Measured against the 12,000 commonest English
+ * words (wordfreq), the translator knew 58% of the first thousand and a third
+ * of the first five thousand. Three things here close most of the gap
+ * without a single new word in any language:
+ *
+ *   SENSES    English words with no meaning of their own in the lexicon,
+ *             said with the ones it has, as a translator would: "maybe" is
+ *             "perhaps", "everyone" is "all people", "together" is "with
+ *             each other", "during" is "in";
+ *   SYNONYMS  English words for a meaning the lexicon already has under
+ *             another word ("permit" is "allow", "leader" is "chief");
+ *   SUFFIXES  English derivation read back to its base: "leader" is the
+ *             language's "one who leads", "golden" its "of or like gold",
+ *             "darkness" its "darkness" (lexicon/derivation.js), coined
+ *             afresh with the language's own affix where it has not made
+ *             that word (translate.js coinDerived).
+ *
+ * The rest (words the world needs and the lexicon has no root for) are new
+ * concepts (lexicon/wider.js).
+ */
+
+/**
+ * Words and phrases said with others the analyser reads (applied to the
+ * lower-cased sentence, longest first). An empty string drops the word.
+ */
+export const SENSES = {
+    'long ago': 'in the old days', 'once upon a time': 'in the old days', 'a long time ago': 'in the old days',
+    'no one': 'no person', 'nobody': 'no person', 'everyone': 'all people', 'everybody': 'all people', 'everything': 'all things',
+    'anyone': 'someone', 'anybody': 'someone', 'somebody': 'someone', 'anything': 'something', 'others': 'other people',
+    'another': 'an other', 'else': 'other',
+    'myself': 'self', 'yourself': 'self', 'himself': 'self', 'herself': 'self', 'itself': 'self', 'ourselves': 'self', 'yourselves': 'self', 'themselves': 'self', 'oneself': 'self',
+    'one another': 'each other',
+    'maybe': 'perhaps', 'probably': 'perhaps', 'possibly': 'perhaps', 'might': 'perhaps',
+    'really': 'very', 'truly': 'very', 'extremely': 'very', 'highly': 'very', 'so very': 'very',
+    'too': 'also', 'as well': 'also', 'besides': 'also',
+    'just': 'only', 'merely': 'only', 'simply': 'only',
+    'though': 'although', 'nevertheless': 'however', 'yet': 'but', 'not yet': 'still not',
+    'whether': 'if', 'since': 'because', 'so that': 'because', 'therefore': 'thus', 'so': 'thus', 'such': 'thus', 'hence': 'thus',
+    'ever': '', 'indeed': '', 'actually': '', 'certainly': '', 'surely': '', 'of course': '', 'anyway': '',
+    'during': 'in', 'within': 'inside', 'upon': 'on', 'onto': 'on', 'among': 'between', 'amongst': 'between', 'along': 'through', 'via': 'through',
+    'against': 'with', 'until': 'before', 'till': 'before', 'toward': 'towards', 'per': 'for', 'beyond': 'behind', 'beside': 'near', 'next to': 'near',
+    'twice': 'two times', 'is over': 'finished', 'was over': 'finished', 'are over': 'finished', 'were over': 'finished',
+    'cannot': 'can not', 'dont': 'do not', 'gonna': 'going to', 'wanna': 'want to', 'gotta': 'must', 'at least': '', 'either': '', 'neither': 'not', 'nor': 'and not',
+    'due to': 'from', 'because of': 'from', 'according to': 'like', 'further': 'more', 'furthermore': 'also', 'moreover': 'also', 'plus': 'and', 'throughout': 'through',
+    'whatever': 'what', 'whoever': 'who', 'whenever': 'when', 'wherever': 'where', 'currently': 'now', 'nowadays': 'now', 'daily': 'every day', 'eventually': 'later',
+    'afterwards': 'later', 'meanwhile': 'then', 'otherwise': 'or', 'completely': '', 'absolutely': '', 'definitely': '', 'literally': '', 'fully': '', 'directly': '',
+    'mostly': '', 'mainly': '', 'largely': '', 'exactly': '', 'basically': '', 'essentially': '', 'obviously': '', 'clearly': '', 'honestly': '', 'seriously': '',
+    // Andah's months by what the year does (lexicon/calendar.js); not March and May, which are a verb and a modal more often
+    'january': 'snow moon', 'february': 'frost moon', 'april': 'rain moon', 'june': 'grass moon',
+    'july': 'hot moon', 'august': 'harvest moon', 'september': 'fruit moon', 'october': 'leaf moon', 'november': 'fog moon', 'december': 'dark moon',
+    'last year': 'last_year', 'next year': 'next_year',
+};
+
+/** English words for a meaning the lexicon has under another word. */
+export const MORE_SYNONYMS = {
+    // people
+    leader: 'chief', ruler: 'king', boss: 'chief', master: 'lord', servant: 'slave', fellow: 'friend', mate: 'friend', comrade: 'friend', neighbor: 'neighbour',
+    folk: 'people', public: 'people', crowd: 'people', citizen: 'person', human: 'person', individual: 'person', adult: 'man (human)', male: 'man (human)',
+    female: 'woman', youth: 'child', youngster: 'child', baby: 'child', boy: 'son', girl: 'daughter', papa: 'father', mama: 'mother', granny: 'grandmother',
+    husband: 'husband', wife: 'wife', bride: 'wife', groom: 'husband', fiance: 'husband', spouse: 'husband',
+    // the world
+    earth: 'earth', globe: 'world', planet: 'world', area: 'place', region: 'land', territory: 'land', zone: 'place', spot: 'place', site: 'place', location: 'place',
+    position: 'place', ground: 'earth', soil: 'earth', dirt: 'earth', rock: 'stone', pebble: 'stone', hill: 'hill', peak: 'mountain', summit: 'mountain',
+    stream: 'river', creek: 'river', brook: 'river', pond: 'lake', pool: 'lake', coast: 'shore', beach: 'shore', bank: 'shore', woods: 'forest', wood: 'tree',
+    storm: 'storm', breeze: 'wind', sky: 'sky', heaven: 'sky', light: 'light', sunshine: 'sun', moonlight: 'moon', darkness: 'dark',
+    // time
+    era: 'age', period: 'time', moment: 'time', occasion: 'time', instant: 'time', season: 'time', minute: 'hour', minutes: 'hour', seconds: 'hour',
+    tonight: 'tonight', dusk: 'evening', dawn: 'morning', noon: 'day', midday: 'day', midnight: 'night', weekend: 'week', future: 'tomorrow',
+    // things
+    stuff: 'thing', object: 'thing', item: 'thing', matter: 'thing', affair: 'thing', business: 'work', job: 'work', labour: 'work', labor: 'work', task: 'work', duty: 'work',
+    service: 'work', career: 'work', employment: 'work', effort: 'work', toil: 'work', path: 'road', street: 'road', route: 'road', track: 'road', lane: 'road', way: 'road',
+    gift: 'gift', present: 'gift', reward: 'gift', price: 'price', cost: 'price', fee: 'price', wage: 'money', wages: 'money', salary: 'money', income: 'money', funds: 'money', fund: 'money', cash: 'money', wealth: 'wealth',
+    rule: 'law', rules: 'law', order: 'law', justice: 'law', right: 'law', rights: 'law', power: 'strength', force: 'strength', energy: 'strength',
+    tale: 'story', myth: 'story', legend: 'story', news: 'word', message: 'word', report: 'word', speech: 'word', language: 'language', tongue: 'language',
+    book: 'book', letter: 'letter', paper: 'paper', page: 'paper', note: 'letter', mark: 'sign', symbol: 'sign', signal: 'sign',
+    building: 'house', home: 'home', hut: 'house', hall: 'house', palace: 'house', room: 'room', chamber: 'room', door: 'door', gate: 'door', entrance: 'door',
+    meal: 'meal', dish: 'food', supper: 'meal', feast: 'feast', drink: 'drink', beverage: 'drink', clothing: 'clothes', clothes: 'clothes', garment: 'clothes', dress: 'clothes',
+    vessel: 'ship', boat: 'boat', ship: 'ship', cart: 'cart', wagon: 'cart', carriage: 'cart',
+    // qualities
+    huge: 'big', vast: 'big', enormous: 'big', giant: 'big', major: 'big', grand: 'big', massive: 'big', mighty: 'strong', powerful: 'strong', tough: 'strong',
+    tiny: 'small', minor: 'small', slight: 'small', petty: 'small', ancient: 'old', aged: 'old', elderly: 'old', former: 'old', modern: 'new', fresh: 'new', recent: 'new', latest: 'new',
+    correct: 'true', real: 'true', actual: 'true', genuine: 'true', accurate: 'true', false: 'false', fake: 'false', wrong: 'bad', evil: 'bad', wicked: 'bad', poor: 'poor',
+    excellent: 'good', great: 'good', wonderful: 'good', fine: 'good', okay: 'good', ok: 'good', perfect: 'good', best: 'good', better: 'good', worse: 'bad', worst: 'bad',
+    awesome: 'good', amazing: 'good', brilliant: 'good', pleasant: 'good', kindly: 'kind', gentle: 'kind', generous: 'kind', fierce: 'angry', furious: 'angry', mad: 'angry',
+    afraid: 'afraid', scared: 'afraid', frightened: 'afraid', fearful: 'afraid', brave: 'brave', bold: 'brave', courageous: 'brave', calm: 'quiet', silent: 'quiet', loud: 'loud',
+    easy: 'easy', simple: 'easy', difficult: 'hard', hard: 'hard', sure: 'true', certain: 'true', clear: 'clear', obvious: 'clear', plain: 'clear',
+    main: 'first', primary: 'first', principal: 'first', final: 'last', ultimate: 'last', single: 'one', sole: 'one', lone: 'alone', lonely: 'alone',
+    entire: 'whole', complete: 'whole', total: 'whole', full: 'full', empty: 'empty', bare: 'empty', healthy: 'healthy', sick: 'sick', ill: 'sick', unwell: 'sick',
+    ready: 'ready', able: 'can', likely: 'perhaps', various: 'many', several: 'several', numerous: 'many', countless: 'many', multiple: 'many', plenty: 'many', lots: 'many', lot: 'many',
+    common: 'common', usual: 'common', normal: 'common', ordinary: 'common', regular: 'common', typical: 'common', rare: 'rare', special: 'rare', unique: 'rare', strange: 'strange', weird: 'strange', odd: 'strange',
+    similar: 'same', equal: 'same', identical: 'same', different: 'other', separate: 'other', distinct: 'other', foreign: 'foreign', alien: 'foreign', native: 'own', personal: 'own', private: 'own',
+    important: 'big', significant: 'big', serious: 'heavy', grave: 'heavy', glad: 'happy', pleased: 'happy', cheerful: 'happy', merry: 'happy', sorry: 'sad', upset: 'sad', miserable: 'sad',
+    dear: 'dear', darling: 'dear', beloved: 'dear', cute: 'beautiful', fair: 'beautiful', ugly: 'ugly', nasty: 'bad', dirty: 'dirty', filthy: 'dirty', clean: 'clean', pure: 'clean',
+    // doing
+    permit: 'allow', let: 'allow', start: 'begin', commence: 'begin', continue: 'continue', proceed: 'go', finish: 'finish', end: 'finish', stop: 'stop', cease: 'stop', quit: 'stop',
+    happen: 'happen', occur: 'happen', receive: 'take', obtain: 'take', gain: 'take', acquire: 'take', earn: 'take', get: 'take', fetch: 'bring', deliver: 'bring', provide: 'give', supply: 'give', offer: 'give', grant: 'give', donate: 'give',
+    attempt: 'try', seek: 'seek', search: 'seek', hunt: 'hunt', locate: 'find', discover: 'find', notice: 'see', observe: 'see', view: 'see', witness: 'see', recognise: 'know', recognize: 'know', realise: 'know', realize: 'know', understand: 'understand',
+    suppose: 'think', guess: 'think', consider: 'think', imagine: 'think', expect: 'hope', reckon: 'think', believe: 'believe', trust: 'trust', doubt: 'doubt',
+    reply: 'answer', respond: 'answer', inform: 'tell', explain: 'tell', describe: 'tell', mention: 'say', declare: 'say', announce: 'say', claim: 'say', shout: 'shout', cry: 'weep', sob: 'weep', scream: 'shout',
+    travel: 'travel', journey: 'travel', wander: 'walk', march: 'walk', hurry: 'run', rush: 'run', race: 'run', chase: 'follow', pursue: 'follow', depart: 'leave', exit: 'leave', escape: 'flee', arrive: 'arrive', reach: 'arrive', enter: 'enter',
+    rise: 'rise', climb: 'climb', descend: 'fall', drop: 'fall', sink: 'sink', lift: 'lift', raise: 'lift', carry: 'carry', bear: 'carry', haul: 'pull', drag: 'pull', push: 'push', press: 'push',
+    construct: 'build', erect: 'build', create: 'make', produce: 'make', form: 'make', craft: 'make', shape: 'make', prepare: 'make', fix: 'repair', mend: 'repair', destroy: 'break', ruin: 'break', smash: 'break', damage: 'break', harm: 'hurt', injure: 'hurt', wound: 'hurt',
+    battle: 'fight', combat: 'fight', attack: 'attack', defend: 'defend', protect: 'defend', guard: 'guard', save: 'save', rescue: 'save', murder: 'kill', slay: 'kill',
+    purchase: 'buy', trade: 'trade', sell: 'sell', spend: 'pay', owe: 'owe', lend: 'lend', borrow: 'borrow', steal: 'steal', rob: 'steal',
+    wish: 'want', desire: 'want', need: 'need', require: 'need', like: 'like', enjoy: 'like', adore: 'love', hate: 'hate', despise: 'hate', fear: 'fear', dread: 'fear', worry: 'fear',
+    rest: 'rest', relax: 'rest', nap: 'sleep', dream: 'dream', wake: 'wake', awake: 'wake', dine: 'eat', feed: 'feed', consume: 'eat',
+    talk: 'speak', chat: 'speak', discuss: 'speak', converse: 'speak', argue: 'argue', quarrel: 'argue', agree: 'agree', refuse: 'refuse', deny: 'refuse', reject: 'refuse', accept: 'take',
+    command: 'command', instruct: 'teach', educate: 'teach', train: 'teach', study: 'learn', practise: 'learn', practice: 'learn', remember: 'remember', recall: 'remember', forget: 'forget',
+    keep: 'keep', hold: 'hold', grab: 'take', seize: 'take', grasp: 'hold', catch: 'catch', throw: 'throw', toss: 'throw', hurl: 'throw', cast: 'throw', shoot: 'shoot',
+    stay: 'stay', remain: 'stay', wait: 'wait', await: 'wait', dwell: 'live', reside: 'live', inhabit: 'live', settle: 'live',
+    grow: 'grow', develop: 'grow', increase: 'grow', expand: 'grow', spread: 'spread', shrink: 'reduce', decrease: 'reduce', reduce: 'reduce', lose: 'lose', win: 'win', defeat: 'defeat', beat: 'defeat',
+    change: 'change', alter: 'change', turn: 'turn', move: 'move', shift: 'move', open: 'open', close: 'close', shut: 'close', lock: 'close',
+    show: 'show', display: 'show', reveal: 'show', hide: 'hide', conceal: 'hide', cover: 'cover', wrap: 'cover', wear: 'wear',
+    write: 'write', record: 'write', print: 'write', draw: 'draw', paint: 'paint', sing: 'sing', dance: 'dance', play: 'play', laugh: 'laugh', smile: 'smile',
+    pray: 'pray', worship: 'pray', bless: 'bless', curse: 'curse', marry: 'marry', wed: 'marry', bury: 'bury', mourn: 'weep',
+    use: 'use', employ: 'use', apply: 'use', serve: 'serve', obey: 'obey', govern: 'rule', reign: 'rule', lead: 'lead', guide: 'lead', direct: 'lead', manage: 'lead', control: 'rule',
+    help: 'help', aid: 'help', assist: 'help', support: 'help', join: 'join', unite: 'join', gather: 'gather', collect: 'gather', meet: 'meet', visit: 'visit', welcome: 'greet', greet: 'greet',
+    send: 'send', post: 'send', mail: 'send', call: 'call', name: 'name', ask: 'ask', question: 'ask', beg: 'ask', request: 'ask', demand: 'ask', invite: 'call',
+    yearn: 'miss',
+    // the long tail of the commonest 4,000 (wordfreq), each to the nearest meaning the lexicon has; Earth's modern things to the
+    // modern words (lexicon/modern.js)
+    phone: 'telephone', phones: 'telephone', mobile: 'mobile phone', tv: 'television', movie: 'cinema', movies: 'cinema', film: 'cinema', films: 'cinema',
+    plane: 'aeroplane', airplane: 'aeroplane', aircraft: 'aeroplane', truck: 'car', vehicle: 'cart', bike: 'bicycle', auto: 'car', web: 'internet', online: 'internet',
+    media: 'newspaper', journal: 'newspaper', magazine: 'magazine', network: 'net', data: 'knowledge', info: 'information', technology: 'science', tech: 'science',
+    college: 'university', academy: 'school', committee: 'council', congress: 'assembly', senate: 'council', parliament: 'parliament', cabinet: 'council', commission: 'council',
+    officer: 'official', staff: 'worker', employee: 'worker', employees: 'worker', crew: 'troop', squad: 'team', band: 'group', gang: 'group', firm: 'company (business)',
+    corporation: 'company (business)', enterprise: 'company (business)', agency: 'office (post)', bureau: 'office (post)', store: 'shop', retail: 'sell',
+    economy: 'trade', commerce: 'trade', currency: 'money', revenue: 'profit', savings: 'wealth', luxury: 'wealth', assets: 'property', possession: 'property',
+    course: 'way (route)', class: 'kind (type)', sort: 'kind (type)', category: 'kind (type)', variety: 'kind (type)', style: 'method', manner: 'method',
+    behaviour: 'custom', behavior: 'custom', routine: 'custom', habit: 'habit', act: 'work', action: 'work', actions: 'work', activity: 'work', activities: 'work', operation: 'work',
+    event: 'thing', incident: 'thing', series: 'line', term: 'word', statement: 'word', text: 'word', script: 'word', document: 'paper', documents: 'paper', ticket: 'paper', file: 'paper',
+    board: 'beam', model: 'picture', figure: 'shape', pattern: 'shape', version: 'form (shape)', copy: 'picture', photo: 'picture', photos: 'picture', image: 'picture', chart: 'map',
+    stage: 'step', phase: 'step', step: 'step', access: 'way (route)', entry: 'door', district: 'quarter (town)', neighbourhood: 'quarter (town)', neighborhood: 'quarter (town)', county: 'province',
+    growth: 'increase', response: 'answer', reaction: 'answer', solution: 'answer', standard: 'law', regulation: 'law', regulations: 'law', legislation: 'law', principle: 'law',
+    association: 'union', alliance: 'union', conference: 'meeting', convention: 'meeting', session: 'meeting', population: 'people', residents: 'people', resident: 'people', audience: 'crowd',
+    pressure: 'force', violence: 'force', capacity: 'strength', content: 'thing', credit: 'loan', focus: 'attention', section: 'part', portion: 'part', division: 'part', unit: 'part', sector: 'part',
+    element: 'part', elements: 'part', chapter: 'part', degree: 'level', grade: 'rank', status: 'rank', contact: 'touch', tour: 'journey', trip: 'journey', adventure: 'journey',
+    flight: 'journey', scene: 'picture', opportunity: 'chance', feature: 'sign', features: 'sign', brand: 'sign', label: 'sign', administration: 'government', defence: 'defend', defense: 'defend',
+    stock: 'goods', impact: 'effect', outcome: 'result', consequence: 'result', consequences: 'result', lack: 'need (n)', organisation: 'group', organization: 'group', institution: 'group',
+    address: 'place', analysis: 'study (n)', competition: 'game', contest: 'fight', professor: 'teacher', advice: 'opinion', award: 'gift', prize: 'gift', reward: 'gift', block: 'stone',
+    equipment: 'tool', device: 'tool', theory: 'idea', concept: 'idea', notion: 'idea', cell: 'room', bedroom: 'room', apartment: 'house', housing: 'house', drug: 'medicine', drugs: 'medicine',
+    environment: 'nature', executive: 'chief', mayor: 'chief', chairman: 'chief', director: 'chief', manager: 'chief', commander: 'general (n)', colonel: 'general (n)', application: 'use (n)',
+    function: 'use (n)', source: 'spring', origin: 'beginning', structure: 'building', facility: 'building', facilities: 'building', target: 'aim', goal: 'aim', agent: 'servant', basis: 'ground',
+    foundation: 'ground', option: 'choice', alternative: 'choice', influence: 'power (rule)', leadership: 'power (rule)', progress: 'increase', length: 'distance', balance: 'scales (weighing)',
+    connection: 'tie', bond: 'tie', criminal: 'thief', farm: 'field', investigation: 'search', responsibility: 'duty', religion: 'faith', strategy: 'plan (n)', scheme: 'plan (n)',
+    plot: 'plan (n)', core: 'heart', description: 'story', assistant: 'servant', emergency: 'danger', crisis: 'danger', threat: 'danger', accident: 'trouble', disaster: 'trouble', intelligence: 'wisdom',
+    limit: 'border', proof: 'sign', suit: 'clothes', lawyer: 'judge', attorney: 'judge', exercise: 'work', appeal: 'ask', drama: 'play', relations: 'friendship', relationship: 'friendship',
+    studio: 'workshop', actor: 'player', confidence: 'faith', identity: 'name', conflict: 'war', struggle: 'fight', fault: 'mistake', error: 'mistake', talent: 'skill',
+    temperature: 'heat', jail: 'prison', literature: 'book', theme: 'subject', alcohol: 'liquor', cycle: 'wheel', entertainment: 'game', universe: 'world', attitude: 'opinion',
+    definition: 'meaning', independence: 'freedom', liberty: 'freedom', load: 'weight', diet: 'food', navy: 'fleet', pleasure: 'joy', storage: 'storehouse', expert: 'master', grace: 'mercy',
+    revolution: 'rebellion', client: 'customer', clients: 'customer', sample: 'example', license: 'permission', consent: 'permission', pilot: 'driver', theatre: 'play', theater: 'play',
+    childhood: 'youth', comedy: 'joke', engineer: 'craftsman', highway: 'road', avenue: 'road', jury: 'council', monster: 'demon', philosophy: 'wisdom', tone: 'sound', pocket: 'bag',
+    gap: 'hole', atmosphere: 'air', anxiety: 'fear (n)', horror: 'fear (n)', angel: 'spirit', duke: 'lord', penalty: 'punishment', assault: 'attack', fiction: 'story', desk: 'table',
+    output: 'product', welfare: 'health', wire: 'rope', deck: 'floor', dragon: 'snake', conclusion: 'end', crystal: 'jewel', idiot: 'fool', lifetime: 'life', medal: 'coin',
+    bishop: 'priest', pope: 'priest', forum: 'square (town)', journalist: 'writer', fraud: 'lie (untruth)', legacy: 'inheritance', heritage: 'inheritance',
+    glory: 'fame', landscape: 'land', logic: 'reason', ambassador: 'envoy', poll: 'vote (n)', sequence: 'order (arrangement)', column: 'pillar', sum: 'total', emotions: 'heart', emotion: 'heart',
+    // qualities and the rest
+    international: 'foreign', average: 'common', original: 'first', initial: 'first', primary: 'first', prime: 'first', cool: 'cold', federal: 'national', professional: 'able',
+    specific: 'special', particular: 'special', limited: 'small', potential: 'possible', positive: 'good', negative: 'bad', previous: 'former', prior: 'former', extra: 'more', additional: 'more',
+    active: 'busy', independent: 'free', commercial: 'trade', financial: 'trade', economic: 'trade', basic: 'simple', complex: 'difficult', complicated: 'difficult',
+    critical: 'serious', severe: 'serious', extreme: 'serious', essential: 'necessary', vital: 'necessary', crucial: 'necessary', relevant: 'important', significant: 'important', major: 'important',
+    senior: 'old', junior: 'young', civil: 'public', domestic: 'local', internal: 'inner', external: 'outer', urban: 'city', rural: 'field', religious: 'holy', spiritual: 'holy', sacred: 'holy',
+    crazy: 'foolish', insane: 'foolish', silly: 'foolish', dumb: 'foolish', ridiculous: 'foolish', fantastic: 'excellent', incredible: 'excellent', outstanding: 'excellent', impressive: 'excellent',
+    horrible: 'terrible', scary: 'terrible', violent: 'cruel', guilty: 'bad', innocent: 'clean', unknown: 'strange', unusual: 'strange', random: 'strange', curious: 'strange',
+    comfortable: 'pleasant', delicious: 'sweet', attractive: 'beautiful', romantic: 'beautiful', exciting: 'interesting', interested: 'interesting', annoying: 'boring', tall: 'high', broad: 'wide',
+    brief: 'short', immediate: 'fast', sudden: 'fast', willing: 'ready', careful: 'wise', capable: 'able', unable: 'weak',
+    grateful: 'glad', excited: 'glad', disappointed: 'sad', confident: 'brave', moral: 'good', decent: 'good', visible: 'clear',
+    nearby: 'near', remote: 'far', upcoming: 'next', subsequent: 'next', latter: 'last', alright: 'good',
+    // doing
+    add: 'join', added: 'join', adding: 'join', designed: 'make', design: 'make', create: 'make', created: 'make', established: 'build', establish: 'build', founded: 'build',
+    remove: 'take', removed: 'take', charge: 'ask', charged: 'ask', project: 'plan', review: 'test', identify: 'recognise', determine: 'decide', confirm: 'agree', approve: 'agree',
+    ensure: 'make', maintain: 'keep', secure: 'protect', switch: 'change', transfer: 'move', transport: 'carry', launch: 'begin', introduce: 'bring', recommend: 'advise', encourage: 'help',
+    promote: 'help', participate: 'join', compete: 'fight', contribute: 'give', reflect: 'think', remind: 'warn', indicate: 'show', refer: 'mention', regard: 'think', tend: 'care',
+    arrest: 'imprison', ban: 'forbid', crash: 'fall', strike: 'hit', solve: 'answer', operate: 'work', perform: 'do', conduct: 'lead', engage: 'join', extend: 'grow', stretch: 'pull',
+    repeat: 'say', quote: 'say', swear: 'promise', suspect: 'doubt', register: 'write', update: 'change', download: 'take', click: 'push', pack: 'gather', reserve: 'keep', recover: 'heal',
+    bother: 'trouble', appreciate: 'thank', excuse: 'forgive', favor: 'help', favour: 'help', abuse: 'hurt', protest: 'complain', capture: 'catch', captured: 'catch', delay: 'wait',
+    decline: 'refuse', boost: 'lift', associate: 'join', connect: 'join', link: 'join', mount: 'climb', retire: 'rest', graduate: 'finish', schedule: 'plan', guarantee: 'promise',
+};
+
+/**
+ * English suffixes read back to the base and the language's own derivation
+ * (lexicon/derivation.js DERIVATIONS): which affix, from what part of
+ * speech, and the base spellings to try (lead-er, writ-er from write,
+ * happi-ness from happy, gold-en).
+ */
+export const SUFFIXES = [
+    { re: /(?:er|or|ar)$/, affix: 'AGENT', from: 'v', to: 'n', bases: (s) => [s, `${s}e`, s.replace(/(.)\1$/, '$1'), s.replace(/i$/, 'y')] },
+    { re: /ist$/, affix: 'AGENT', from: 'v', to: 'n', bases: (s) => [s, `${s}e`] },
+    { re: /(?:ness|ity|ty)$/, affix: 'ABSTRACT', from: 'adj', to: 'n', bases: (s) => [s, s.replace(/i$/, 'y'), `${s}e`, s.replace(/il$/, 'le')] },
+    { re: /(?:ment|ion|ation|ition|ance|ence|al|age)$/, affix: 'ABSTRACT', from: 'v', to: 'n', bases: (s) => [s, `${s}e`, s.replace(/at$/, ''), s.replace(/s$/, 'd'), s.replace(/(.)\1$/, '$1')] },
+    { re: /(?:en|al|ic|ical|ous|ful|ish|ern|ary|ive|ian)$/, affix: 'ADJZ', from: 'n', to: 'adj', bases: (s) => [s, `${s}e`, s.replace(/(.)\1$/, '$1'), s.replace(/i$/, 'y'), s.replace(/at$/, 'e'), s.replace(/iv$/, 'e')] },
+    // rainy, windy, rocky, sunny: the weather and the ground, where English makes most of them
+    { re: /y$/, affix: 'ADJZ', from: 'n', to: 'adj', bases: (s) => [s, s.replace(/(.)\1$/, '$1'), `${s}e`], minStem: 3 },
+    { re: /less$/, affix: 'PRIV', from: 'n', to: 'adj', bases: (s) => [s, s.replace(/i$/, 'y')] },
+    { re: /(?:let|ling|ette)$/, affix: 'DIM', from: 'n', to: 'n', bases: (s) => [s] },
+];

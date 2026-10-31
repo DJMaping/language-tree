@@ -81,7 +81,8 @@ export const DEFAULT_CONFIG = {
     seed: 'default/0000',
     vowelLength: false,
     // no default stress: a family that does not declare one draws it from Earth's spread (character.js)
-    lexiconSize: 1600,
+    // reaches the whole concept list (1,909 on 31 Oct 2026, with the translator's everyday words: lexicon/wider.js)
+    lexiconSize: 2400,
     marginalCutoff: 2,
     withhold: [],
     deriveFrom: {},

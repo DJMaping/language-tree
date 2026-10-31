@@ -181,6 +181,105 @@ export const WIDER = [
     ['north', 'n', 'space'], ['south', 'n', 'space'], ['east', 'n', 'space'], ['west', 'n', 'space'], ['front', 'n', 'space'], ['surface', 'n', 'space'],
     ['distance', 'n', 'space'], ['direction', 'n', 'space'], ['region', 'n', 'space'], ['crossroads', 'n', 'space'], ['way (route)', 'n', 'space'], ['far side', 'n', 'space'],
     ['upstream', 'adv', 'space'], ['downstream', 'adv', 'space'], ['ahead', 'adv', 'space'], ['back (adv)', 'adv', 'space'],
+    // the everyday words a translator meets (DJ, 31 Oct 2026: "expand the dictionary to like huge proportions"): the commonest
+    // English words (wordfreq's 12,000) that no meaning above could say, as concepts of their own, grouped by domain
+    // society
+    ['government', 'n', 'society'], ['state (polity)', 'n', 'society'], ['group', 'n', 'society'], ['society', 'n', 'society'], ['community', 'n', 'society'], ['member', 'n', 'society'],
+    ['public (n)', 'n', 'society'], ['public', 'adj', 'society'], ['official (adj)', 'adj', 'society'], ['office (post)', 'n', 'society'], ['authority', 'n', 'society'], ['policy', 'n', 'society'],
+    ['politics', 'n', 'society'], ['power (rule)', 'n', 'society'], ['leader', 'n', 'society'], ['friendship', 'n', 'society'], ['marriage', 'n', 'society'], ['partner', 'n', 'society'],
+    ['trial', 'n', 'society'], ['witness', 'n', 'society'], ['justice', 'n', 'society'], ['right (entitlement)', 'n', 'society'], ['order (command)', 'n', 'society'], ['rank', 'n', 'society'],
+    ['title', 'n', 'society'], ['master', 'n', 'society'], ['union', 'n', 'society'], ['meeting', 'n', 'society'], ['agreement', 'n', 'society'], ['permission', 'n', 'society'],
+    ['fame', 'n', 'society'], ['reputation', 'n', 'society'], ['tradition', 'n', 'society'], ['culture', 'n', 'society'], ['role', 'n', 'society'], ['foreign', 'adj', 'society'],
+    ['national', 'adj', 'society'], ['private', 'adj', 'society'], ['personal', 'adj', 'society'], ['social', 'adj', 'society'], ['political', 'adj', 'society'], ['legal', 'adj', 'society'],
+    ['royal', 'adj', 'society'], ['popular', 'adj', 'society'], ['represent', 'v', 'society'], ['celebrate', 'v', 'society'], ['deserve', 'v', 'society'], ['vote (n)', 'n', 'society'],
+    ['campaign', 'n', 'society'], ['department', 'n', 'society'],
+    // cognition
+    ['order (arrangement)', 'n', 'cognition'], ['thought', 'n', 'cognition'], ['fact', 'n', 'cognition'], ['mistake', 'n', 'cognition'], ['problem', 'n', 'cognition'], ['cause', 'n', 'cognition'],
+    ['effect', 'n', 'cognition'], ['result', 'n', 'cognition'], ['example', 'n', 'cognition'], ['experience', 'n', 'cognition'], ['history', 'n', 'cognition'], ['information', 'n', 'cognition'],
+    ['skill', 'n', 'cognition'], ['study (n)', 'n', 'cognition'], ['lesson', 'n', 'cognition'], ['education', 'n', 'cognition'], ['learning', 'n', 'cognition'], ['hope (n)', 'n', 'cognition'],
+    ['wish (n)', 'n', 'cognition'], ['fear (n)', 'n', 'cognition'], ['doubt (n)', 'n', 'cognition'], ['belief', 'n', 'cognition'], ['view (opinion)', 'n', 'cognition'], ['point (idea)', 'n', 'cognition'],
+    ['sense (meaning)', 'n', 'cognition'], ['meaning', 'n', 'cognition'], ['interest', 'n', 'cognition'], ['plan (n)', 'n', 'cognition'], ['aim', 'n', 'cognition'], ['choice', 'n', 'cognition'],
+    ['decision', 'n', 'cognition'], ['chance', 'n', 'cognition'], ['risk', 'n', 'cognition'], ['safety', 'n', 'cognition'], ['trouble', 'n', 'cognition'], ['difficulty', 'n', 'cognition'],
+    ['success', 'n', 'cognition'], ['failure', 'n', 'cognition'], ['advantage', 'n', 'cognition'], ['benefit', 'n', 'cognition'], ['need (n)', 'n', 'cognition'], ['method', 'n', 'cognition'],
+    ['kind (type)', 'n', 'cognition'], ['type', 'n', 'cognition'], ['case', 'n', 'cognition'], ['situation', 'n', 'cognition'], ['condition', 'n', 'cognition'], ['state (condition)', 'n', 'cognition'],
+    ['matter', 'n', 'cognition'], ['issue', 'n', 'cognition'], ['subject', 'n', 'cognition'], ['detail', 'n', 'cognition'], ['system', 'n', 'cognition'], ['process', 'n', 'cognition'],
+    ['dream (v)', 'v', 'cognition'], ['mental', 'adj', 'cognition'], ['interesting', 'adj', 'cognition'], ['boring', 'adj', 'cognition'], ['funny', 'adj', 'cognition'], ['lucky', 'adj', 'cognition'],
+    ['surprised', 'adj', 'cognition'], ['worried', 'adj', 'cognition'], ['glad', 'adj', 'cognition'], ['sorry', 'adj', 'cognition'], ['mean', 'v', 'cognition'], ['care', 'v', 'cognition'],
+    ['check', 'v', 'cognition'], ['miss (long for)', 'v', 'cognition'], ['prove', 'v', 'cognition'], ['assume', 'v', 'cognition'], ['compare', 'v', 'cognition'], ['discover', 'v', 'cognition'],
+    ['enjoy', 'v', 'cognition'], ['prefer', 'v', 'cognition'], ['realise', 'v', 'cognition'], ['select', 'v', 'cognition'], ['suppose', 'v', 'cognition'], ['test', 'v', 'cognition'],
+    ['research', 'n', 'cognition'],
+    // trade
+    ['owner', 'n', 'trade'], ['worker', 'n', 'trade'], ['employer', 'n', 'trade'], ['job', 'n', 'trade'], ['business', 'n', 'trade'], ['salary', 'n', 'trade'],
+    ['sale', 'n', 'trade'], ['deal', 'n', 'trade'], ['trade (n)', 'n', 'trade'], ['industry', 'n', 'trade'], ['production', 'n', 'trade'], ['product', 'n', 'trade'],
+    ['service', 'n', 'trade'], ['supply', 'n', 'trade'], ['demand', 'n', 'trade'], ['value', 'n', 'trade'], ['account', 'n', 'trade'], ['budget', 'n', 'trade'],
+    ['fund', 'n', 'trade'], ['property', 'n', 'trade'], ['estate', 'n', 'trade'], ['rent (v)', 'v', 'trade'], ['afford', 'v', 'trade'], ['invest', 'v', 'trade'],
+    ['supply (v)', 'v', 'trade'], ['deliver', 'v', 'trade'], ['order (v)', 'v', 'trade'], ['offer', 'v', 'trade'], ['offer (n)', 'n', 'trade'], ['sailor', 'n', 'trade'],
+    ['driver', 'n', 'trade'],
+    // action
+    ['use (n)', 'n', 'action'], ['sport', 'n', 'action'], ['happen', 'v', 'action'], ['continue', 'v', 'action'], ['cause (v)', 'v', 'action'], ['include', 'v', 'action'],
+    ['set', 'v', 'action'], ['deal (v)', 'v', 'action'], ['miss (fail to hit)', 'v', 'action'], ['join', 'v', 'action'], ['spread', 'v', 'action'], ['improve', 'v', 'action'],
+    ['prevent', 'v', 'action'], ['avoid', 'v', 'action'], ['remain', 'v', 'action'], ['reduce', 'v', 'action'], ['increase', 'v', 'action'], ['replace', 'v', 'action'],
+    ['achieve', 'v', 'action'], ['attend', 'v', 'action'], ['complete', 'v', 'action'], ['contain', 'v', 'action'], ['depend', 'v', 'action'], ['develop', 'v', 'action'],
+    ['fail', 'v', 'action'], ['fit', 'v', 'action'], ['force', 'v', 'action'], ['manage', 'v', 'action'], ['pick', 'v', 'action'], ['provide', 'v', 'action'],
+    ['receive', 'v', 'action'], ['relax', 'v', 'action'], ['require', 'v', 'action'], ['search', 'v', 'action'], ['support', 'v', 'action'], ['treat', 'v', 'action'],
+    ['let', 'v', 'action'], ['start', 'v', 'action'],
+    // quantity
+    ['level', 'n', 'quantity'], ['size', 'n', 'quantity'], ['total', 'n', 'quantity'], ['rest (remainder)', 'n', 'quantity'], ['bit', 'n', 'quantity'], ['lot (many)', 'n', 'quantity'],
+    ['couple', 'n', 'quantity'], ['million', 'num', 'quantity'], ['billion', 'num', 'quantity'], ['zero', 'num', 'quantity'], ['second (ordinal)', 'adj', 'quantity'], ['third', 'adj', 'quantity'],
+    ['fourth', 'adj', 'quantity'], ['fifth', 'adj', 'quantity'], ['next', 'adj', 'quantity'], ['almost', 'adv', 'quantity'], ['nearly', 'adv', 'quantity'], ['quite', 'adv', 'quantity'],
+    ['rather', 'adv', 'quantity'], ['especially', 'adv', 'quantity'],
+    // quality
+    ['quality', 'n', 'quality'], ['shape', 'n', 'quality'], ['form (shape)', 'n', 'quality'], ['possible', 'adj', 'quality'], ['impossible', 'adj', 'quality'], ['able', 'adj', 'quality'],
+    ['available', 'adj', 'quality'], ['necessary', 'adj', 'quality'], ['simple', 'adj', 'quality'], ['certain', 'adj', 'quality'], ['sure', 'adj', 'quality'], ['real', 'adj', 'quality'],
+    ['wrong', 'adj', 'quality'], ['fair', 'adj', 'quality'], ['proper', 'adj', 'quality'], ['normal', 'adj', 'quality'], ['usual', 'adj', 'quality'], ['special', 'adj', 'quality'],
+    ['general', 'adj', 'quality'], ['main', 'adj', 'quality'], ['similar', 'adj', 'quality'], ['entire', 'adj', 'quality'], ['single', 'adj', 'quality'], ['final', 'adj', 'quality'],
+    ['total', 'adj', 'quality'], ['serious', 'adj', 'quality'], ['nice', 'adj', 'quality'], ['pleasant', 'adj', 'quality'], ['terrible', 'adj', 'quality'], ['perfect', 'adj', 'quality'],
+    ['excellent', 'adj', 'quality'],
+    // time
+    ['minute', 'n', 'time'], ['second (time)', 'n', 'time'], ['weekend', 'n', 'time'], ['afternoon', 'n', 'time'], ['tonight', 'adv', 'time'], ['period', 'n', 'time'],
+    ['birthday', 'n', 'time'], ['start', 'n', 'time'], ['beginning', 'n', 'time'], ['recent', 'adj', 'time'], ['former', 'adj', 'time'], ['ago', 'adv', 'time'],
+    ['usually', 'adv', 'time'], ['suddenly', 'adv', 'time'], ['finally', 'adv', 'time'], ['once', 'adv', 'time'], ['traditional', 'adj', 'time'],
+    // space
+    ['together', 'adv', 'space'], ['away', 'adv', 'space'], ['abroad', 'adv', 'space'], ['everywhere', 'adv', 'space'], ['somewhere', 'adv', 'space'], ['anywhere', 'adv', 'space'],
+    ['nowhere', 'adv', 'space'], ['area', 'n', 'space'], ['space', 'n', 'space'], ['centre', 'n', 'space'], ['line', 'n', 'space'], ['point (place)', 'n', 'space'],
+    ['circle', 'n', 'space'], ['local', 'adj', 'space'], ['inner', 'adj', 'space'], ['outer', 'adj', 'space'], ['upper', 'adj', 'space'], ['lower', 'adj', 'space'],
+    ['central', 'adj', 'space'], ['northern', 'adj', 'space'], ['southern', 'adj', 'space'], ['eastern', 'adj', 'space'], ['western', 'adj', 'space'],
+    // grammar
+    ['instead', 'adv', 'grammar'], ['even', 'adv', 'grammar'], ['however', 'adv', 'grammar'], ['exist', 'v', 'grammar'], ['without', 'adp', 'grammar'], ['like (as)', 'adp', 'grammar'],
+    ['except', 'adp', 'grammar'], ['despite', 'adp', 'grammar'], ['instead of', 'adp', 'grammar'], ['until', 'conj', 'grammar'], ['although', 'conj', 'grammar'], ['unless', 'conj', 'grammar'],
+    // person
+    ['adult', 'n', 'person'], ['youth', 'n', 'person'], ['hero', 'n', 'person'], ['fool', 'n', 'person'], ['nurse', 'n', 'person'], ['patient', 'n', 'person'],
+    ['human', 'adj', 'person'], ['dear', 'adj', 'person'],
+    // craft
+    ['artist', 'n', 'craft'], ['writer', 'n', 'craft'], ['dancer', 'n', 'craft'], ['material', 'n', 'craft'], ['painting', 'n', 'craft'], ['image', 'n', 'craft'],
+    ['card', 'n', 'craft'], ['clothes', 'n', 'craft'], ['dress', 'n', 'craft'], ['coat', 'n', 'craft'], ['shirt', 'n', 'craft'], ['hat', 'n', 'craft'],
+    ['metal', 'n', 'craft'], ['wear', 'v', 'craft'], ['draw', 'v', 'craft'], ['produce', 'v', 'craft'],
+    // body
+    ['health', 'n', 'body'], ['illness', 'n', 'body'], ['disease', 'n', 'body'], ['injury', 'n', 'body'], ['cure', 'n', 'body'], ['birth', 'n', 'body'],
+    ['sleep (n)', 'n', 'body'], ['smile', 'v', 'body'], ['laugh (n)', 'n', 'body'], ['physical', 'adj', 'body'], ['healthy', 'adj', 'body'], ['ill', 'adj', 'body'],
+    ['hurt', 'v', 'body'], ['survive', 'v', 'body'], ['suffer', 'v', 'body'], ['cry', 'v', 'body'],
+    // speech
+    ['cry (shout)', 'n', 'speech'], ['note', 'n', 'speech'], ['list', 'n', 'speech'], ['polite', 'adj', 'speech'], ['rude', 'adj', 'speech'], ['suggest', 'v', 'speech'],
+    ['express', 'v', 'speech'], ['mention', 'v', 'speech'], ['publish', 'v', 'speech'], ['record', 'v', 'speech'], ['report', 'v', 'speech'], ['reveal', 'v', 'speech'],
+    ['thank', 'v', 'speech'], ['discuss', 'v', 'speech'], ['order (command)', 'v', 'speech'], ['welcome', 'v', 'speech'], ['report (n)', 'n', 'speech'], ['article', 'n', 'speech'],
+    // dwelling
+    ['shelf', 'n', 'dwelling'], ['building', 'n', 'dwelling'], ['office (room)', 'n', 'dwelling'], ['station', 'n', 'dwelling'], ['park', 'n', 'dwelling'], ['settle', 'v', 'dwelling'],
+    // religion
+    ['church', 'n', 'religion'],
+    // nature
+    ['dark (n)', 'n', 'nature'], ['air', 'n', 'nature'], ['ground', 'n', 'nature'], ['nature', 'n', 'nature'], ['natural', 'adj', 'nature'],
+    // weather
+    ['cold (n)', 'n', 'weather'],
+    // tool
+    ['object', 'n', 'tool'], ['toy', 'n', 'tool'], ['ball', 'n', 'tool'], ['bottle', 'n', 'tool'], ['screen', 'n', 'tool'],
+    // food
+    ['dinner', 'n', 'food'], ['lunch', 'n', 'food'], ['vegetable', 'n', 'food'], ['feed', 'v', 'food'],
+    // war
+    ['military', 'adj', 'war'], ['shoot', 'v', 'war'],
+    // motion
+    ['visit', 'v', 'motion'], ['reach', 'v', 'motion'],
+    // perception
+    ['appear', 'v', 'perception'], ['disappear', 'v', 'perception'],
 ];
 
 /**

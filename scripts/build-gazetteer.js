@@ -60,6 +60,7 @@ const LANG_ALIAS = { uularini: 'Uularin' };
 const byName = new Map(doc.languages.map((l) => [l.name.toLowerCase(), l]));
 const areasOf = new Map();
 for (const l of doc.languages) for (const a of l.areas || []) { if (!areasOf.has(a.state)) areasOf.set(a.state, []); areasOf.get(a.state).push({ id: l.id, role: a.role }); }
+const isUnder = (id, anc) => { for (let c = byId.get(id); c; c = byId.get(c.parentId)) if (c.id === anc) return true; return false; };
 const langOf = (name) => byName.get(String(name).toLowerCase()) || byName.get(String(LANG_ALIAS[String(name).toLowerCase()] || '').toLowerCase()) || null;
 
 /**
@@ -147,7 +148,9 @@ for (const [state, sheet] of Object.entries(sheets).sort(([a], [b]) => a.localeC
     const at = atlas[state] || atlas[STATE_ALIAS[state]];
     // the chart's own official languages first (as the Language map shows them), the atlas's after, then a colonial one
     const chart = (role) => (areasOf.get(state) || areasOf.get(STATE_ALIAS[state]) || []).filter((a) => a.role === role).map((a) => a.id);
-    const official = [...new Set([...chart('official'), ...(at?.off || []).map(([n]) => langOf(n)?.id)].filter((id) => id && langs.has(id)))];
+    // an atlas language that is now a family of its own speech (Dahen: its dialects and its standard) is read in its standard
+    const living = (id) => (langs.has(id) ? id : [...langs.keys()].find((x) => byId.get(x)?.name === `Standard ${byId.get(id)?.name}` && isUnder(x, id)) ?? id);
+    const official = [...new Set([...chart('official'), ...(at?.off || []).map(([n]) => langOf(n)?.id)].filter(Boolean).map(living).filter((id) => langs.has(id)))];
     if (!official.length) official.push(...new Set(chart('colonial').filter((id) => langs.has(id))));
     const cities = [];
     for (const name of sheet.cities) {
