@@ -71,7 +71,14 @@ export async function render(el, ctx) {
                 const ipa = r.sentences.map((x) => x.ipa).join(' ‖ ');
                 // (a question said rising)
                 const said = r.sentences.map((x) => `${x.ipa}${x.spelling.endsWith('?') ? '?' : ''}`).join(' ‖ ');
-                return `<tr><td>${esc(english)}</td><td><b>${esc(spelling)}</b> ${sayButton(said)}<div class="pb-script">${script(r.sentences.flatMap((x) => x.words))}</div><div class="ipa hint">/${esc(ipa)}/</div></td></tr>`;
+                // to a stranger, where the language has a polite "you" (French vous, German Sie) and the phrase says "you"
+                let polite = '';
+                if (/\byou\b/i.test(english) && st.paradigm?.categories?.pronouns?.polite) {
+                    const p = set(english, { polite: true });
+                    const ps = p.sentences.map((x) => x.spelling).join(' ');
+                    if (ps !== spelling) polite = `<div class="hint">to a stranger: <b>${esc(ps)}</b> ${sayButton(p.sentences.map((x) => `${x.ipa}${x.spelling.endsWith('?') ? '?' : ''}`).join(' ‖ '))}</div>`;
+                }
+                return `<tr><td>${esc(english)}</td><td><b>${esc(spelling)}</b> ${sayButton(said)}<div class="pb-script">${script(r.sentences.flatMap((x) => x.words))}</div><div class="ipa hint">/${esc(ipa)}/</div>${polite}</td></tr>`;
             }).join('');
             return `<h3>${esc(sec.title)}</h3><table class="views-table compact pb-table">${rows}</table>`;
         });

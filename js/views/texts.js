@@ -40,8 +40,9 @@ export function setterFor(st, names) {
         const r = readName(name, reader);
         return r.parts.filter((p) => p.form.length).map((p, i) => ({ ...w, form: p.form, ipa: p.form.map((ph) => ph.ipa).join(''), spelling: i ? '' : name }));
     };
-    return (english) => {
-        const t = translate(st, joined(english));
+    // (options for the translator: { polite } for the polite "you")
+    return (english, options = {}) => {
+        const t = translate(st, joined(english), options);
         const sentences = t.sentences.map((x) => {
             const words = x.words.flatMap((w) => (w.proper ? nameWords(w) : [w]));
             // the canon spelling of a name, never the translator's lower-cased one
