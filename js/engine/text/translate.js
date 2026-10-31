@@ -50,7 +50,7 @@ import { reduce } from '../morphology/grammaticalisation.js';
 import { subjectAgreement } from '../morphology/type-measure.js';
 import { readGloss } from '../lexicon/relabel.js';
 import { DERIVATIONS } from '../lexicon/derivation.js';
-import { SENSES, MORE_SYNONYMS, SUFFIXES } from './english.js';
+import { SENSES, MORE_SYNONYMS, SUFFIXES, VERB_SENSES } from './english.js';
 import { ENGLISH_MONTHS, monthNames } from '../lexicon/calendar.js';
 import { derive } from '../rng.js';
 
@@ -217,7 +217,7 @@ function numberGlosses(w) {
     const n = +w, th = Math.floor(n / 1000);
     return [...(th ? [...(th > 1 ? below(th) : []), 'thousand'] : []), ...below(n % 1000)];
 }
-const QUANT = { any: 'some', all: 'all', every: 'every', each: 'each', some: 'some', many: 'many', few: 'few', much: 'much', more: 'more', most: 'most', less: 'less', both: 'both', no: 'none', none: 'none', enough: 'enough', half: 'half' };
+const QUANT = { any: 'some', all: 'all', every: 'every', each: 'each', some: 'some', many: 'many', few: 'few', much: 'much', more: 'more', most: 'most', less: 'less', both: 'both', no: 'none', none: 'none', enough: 'enough', half: 'half', several: 'some', various: 'many', numerous: 'many' };
 const INTERJ = { hello: 'hello', hi: 'hello', thanks: 'thanks', thank: 'thanks', 'thank you': 'thanks', please: 'please', goodbye: 'goodbye', bye: 'goodbye', yes: 'yes', no: 'no' };
 
 let LEX = null;
@@ -296,7 +296,9 @@ let NO_DERIVE = false;
 const candidates = (w) => lexicon().get(w) || viaSynonym(w) || (NO_DERIVE ? null : derivedCandidates(w))
     || (britishOf(w) ? candidates(britishOf(w)) : null) || [];
 // (a word the lexicon has in one part of speech may have a synonym in another: "host" the crowd, "host" the verb "receive")
-const ofPos = (w, pos) => candidates(w).find((c) => c.pos === pos) || (lexicon().has(w) ? (viaSynonym(w) || []).find((c) => c.pos === pos) : null) || null;
+const ofPos = (w, pos) => candidates(w).find((c) => c.pos === pos) || (lexicon().has(w) ? (viaSynonym(w) || []).find((c) => c.pos === pos) : null)
+    // ("awarded": given, where "award" is a gift as a noun)
+    || (pos === 'v' && VERB_SENSES[w] ? (lexicon().get(VERB_SENSES[w]) || []).find((c) => c.pos === 'v') : null) || null;
 
 /**
  * A derived meaning read off an English suffix, by the gloss the language's
@@ -363,7 +365,10 @@ function nounOf(w) {
 /** A verb's lemma and the tense its form says. */
 function verbOf(w) {
     if (IRREGULAR_VERBS[w]) return { gloss: ofPos(IRREGULAR_VERBS[w][0], 'v')?.gloss ?? IRREGULAR_VERBS[w][0], tense: IRREGULAR_VERBS[w][1] };
-    if (ofPos(w, 'v')) return { gloss: ofPos(w, 'v').gloss, tense: 'PRS' };
+    // a verb of the lexicon as it stands; a word known only by a synonym or a suffix is tried as an inflected form first ("established": establish, past)
+    const own = (lexicon().get(w) || []).find((c) => c.pos === 'v');
+    if (own) return { gloss: own.gloss, tense: 'PRS' };
+    const whole = ofPos(w, 'v');
     const tries = [];
     if (w.endsWith('ies')) tries.push([`${w.slice(0, -3)}y`, 'PRS']);
     if (w.endsWith('es')) tries.push([w.slice(0, -2), 'PRS']);
@@ -372,7 +377,7 @@ function verbOf(w) {
     if (w.endsWith('ed')) tries.push([w.slice(0, -2), 'PST'], [w.slice(0, -1), 'PST'], [w.slice(0, -3), 'PST']);
     if (w.endsWith('ing')) tries.push([w.slice(0, -3), 'PROG'], [`${w.slice(0, -3)}e`, 'PROG'], [w.slice(0, -4), 'PROG']);
     for (const [t, tense] of tries) if (ofPos(t, 'v')) return { gloss: ofPos(t, 'v').gloss, tense };
-    return null;
+    return whole ? { gloss: whole.gloss, tense: 'PRS' } : null;
 }
 const adjOf = (w) => ofPos(w, 'adj')?.gloss ?? degreeOf(w)?.gloss ?? null;
 /**
@@ -744,7 +749,7 @@ function extractAppositions(toks, missing) {
 }
 
 /** One noun phrase, from position i: -> [np, next index]. */
-function readNP(toks, i, missing) {
+function readNP(toks, i, missing, { compound = true } = {}) {
     const start = i;
     const np = { det: null, num: null, quant: null, adjs: [], head: null, pron: null, possessor: null, plural: false, and: null, proper: null };
     let any = false;
@@ -801,10 +806,20 @@ function readNP(toks, i, missing) {
             continue;
         }
         if (toks[i].name && !np.head && !np.pron && !np.proper) { np.proper = w; any = true; if (toks[i].rel) np.rel = toks[i].rel; if (toks[i].appos) np.appos = toks[i].appos; continue; }
+        // "the opening match", "the remaining fixtures", "the entered teams": a participle before a noun is a quality of it, said with its verb
+        const pv = !np.head && !np.pron && !np.proper && /(ing|ed|en)$/.test(w) && !adjOf(w) && !nounOf(w) ? verbOf(w) : null;
+        if (pv && ['PROG', 'PST', 'PRF'].includes(pv.tense) && toks[i + 1] && nounOf(toks[i + 1].w) && !verbOf(toks[i + 1].w)?.tense?.match(/PST|PRF/) && !AUX.has(toks[i + 1].w)) { np.adjs.push(pv.gloss); any = true; continue; }
         // "a very beautiful sunset": "very" with its adjective
         if (w === 'very' && !np.head && adjOf(toks[i + 1]?.w ?? '')) { np.adjs.push('very'); any = true; continue; }
         if (adjOf(w) && !np.head && !(nounOf(w) && !(toks[i + 1] && (nounOf(toks[i + 1].w) || adjOf(toks[i + 1].w))))) { const dg = degreeIn(w); if (dg) np.adjs.push(dg.degree); np.adjs.push(adjOf(w)); any = true; continue; }
         const n = nounOf(w);
+        // "the group stage", "the home forward", "tournament revenue": a noun before another is a quality of it (not after a verb, where it may be
+        // a second object: "gave the child water"), where the second is plainly a noun and ends the phrase
+        const n2 = toks[i + 1] && nounOf(toks[i + 1].w);
+        const after2 = toks[i + 2];
+        // (a verb in -s or -ed after a noun is its verb: "the road leads", "nobody lives")
+        if (compound && n && !np.head && !np.proper && !n.plural && n2 && !PRONOUNS[toks[i + 1].w] && !(verbOf(toks[i + 1].w) && (!nounOf(toks[i + 1].w) || /(s|ed)$/.test(toks[i + 1].w)))
+            && (atBoundary(after2) || AUX.has(after2.w) || !!PREPS[after2.w] || CONJ.has(after2.w) || (verbOf(after2.w) && !nounOf(after2.w)))) { np.adjs.push(n.gloss); any = true; continue; }
         // (a name is a whole noun phrase: "Borshavi lies on the coast")
         if (n && !np.head && !np.proper) {
             np.head = n.gloss; if (n.plural) np.plural = true; any = true;
@@ -1081,7 +1096,7 @@ function readClause(toks, missing, sentenceQuestion) {
                 continue;
             }
         }
-        const [np, j] = readNP(toks, i, missing);
+        const [np, j] = readNP(toks, i, missing, { compound: !!c.object || COPULAR.has(c.verb) });
         // "let the bird go", "made him laugh", "saw them fall": the second verb, with the first's object for its doer
         // (after "can" too: "can you help me carry this?")
         if (c.object && !(c.modal ? c.complement2 : c.complement) && CAUSE_VERBS.has(c.modal ? c.complement : c.verb) && verbOf(w)?.tense === 'PRS' && !nounOf(w)) { c[c.modal ? 'complement2' : 'complement'] = verbOf(w).gloss; i++; continue; }

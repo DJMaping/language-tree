@@ -127,6 +127,10 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         && one('Arten beat Emara 3–1 in the final.').scores?.[0] === '3–1' && one('Arten beat Emara 3–1 in the final.').obliques[0]?.np.head === 'match (game)');
     check('"was hosted by Dahe": Dahe received it', one('The tournament was hosted by Dahe.').subject?.proper === 'dahe' && one('The tournament was hosted by Dahe.').verb === 'receive');
     check('"until 1765" is until, "450,000" no year', one('His son ruled until 1765.').obliques[0]?.prep === 'until' && one('The city has 450,000 people.').object?.numParts?.join(' ') === 'four hundred fifty thousand');
+    check('"the group stage", "the opening match": a noun or a participle before a noun is its quality', one('The group stage was played in June.').object?.adjs.includes('group')
+        && one('The opening match was held in Borshavi.').object?.adjs.length === 1);
+    check('"the road leads", "nobody lives": a verb in -s after a noun is its verb', one('Which road leads to the city?').verb === 'lead' && one('Nobody lives on the island.').verb === 'live');
+    check('"was contested by several teams": several is some', one('It was contested by several teams.').subject?.quant === 'some');
     check('"the road to the capital is long and dangerous"', one('The road to the capital is long and dangerous.').subject.pp?.np.head === 'capital (city)' && one('The road to the capital is long and dangerous.').predicate.more?.length === 1);
 }
 
