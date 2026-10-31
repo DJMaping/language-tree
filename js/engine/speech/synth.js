@@ -18,7 +18,12 @@
  *                beating at 25 a second), glides as their vowels;
  *   prosody      stress raises the pitch and lengthens the vowel, a tone
  *                (Chao's five levels) sets it, the pitch falls slowly over a
- *                sentence, and a pause comes between words and sentences.
+ *                sentence, and a pause comes between words and sentences;
+ *   the voice    never quite steady, as a throat is not: the pitch wanders
+ *                about one per cent and the loudness a few (jitter and
+ *                shimmer), with a little breath in it, and a fourth and
+ *                fifth formant for the voice's own colour (31 Oct 2026: a
+ *                perfectly steady pulse is most of what sounds mechanical).
  *
  * It sounds like a 1980s speaking machine, which is the honest ceiling of a
  * formant synthesizer; it says every sound the engine makes, tones and
@@ -184,29 +189,35 @@ export function speak(text, { pitch = 120, rate = 1 } = {}) {
 
     // the sound: a pulse train and noise through the resonators, frame by frame
     const out = new Float32Array(frames.length * FRAME + RATE / 10);
-    const r1 = new Resonator(), r2 = new Resonator(), r3 = new Resonator(), r4 = new Resonator(), rn = new Resonator(), rf = new Resonator();
+    const r1 = new Resonator(), r2 = new Resonator(), r3 = new Resonator(), r4 = new Resonator(), r5 = new Resonator(), rn = new Resonator(), rf = new Resonator();
     r4.set(3500, 250);
+    r5.set(4500, 300);
     let phase = 0, lp = 0, seed = 12345, idx = 0;
     const noise = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return (seed / 0x3fffffff) - 1; };
     let av = 0, af = 0, ah = 0, burst = 0;
+    // the throat's unsteadiness: a slow wander in pitch and loudness, new each frame, eased
+    let jitter = 0, shimmer = 0;
     for (const fr of frames) {
+        jitter += (noise() * 0.012 - jitter) * 0.3;
+        shimmer += (noise() * 0.05 - shimmer) * 0.3;
         r1.set(fr.F[0], fr.nasal ? 140 : 70); r2.set(fr.F[1], 90); r3.set(fr.F[2], 150);
         rn.set(270, 100);
         if (fr.band) rf.set(fr.band[0], fr.band[1]);
         for (let i = 0; i < FRAME; i++) {
             // amplitudes eased, so nothing clicks
             av += (fr.av - av) * 0.02; af += (fr.af - af) * 0.05; ah += (fr.ah - ah) * 0.05; burst += (fr.burst - burst) * 0.3;
-            phase += fr.f0 / RATE;
+            phase += (fr.f0 * (1 + jitter)) / RATE;
             if (phase >= 1) phase -= 1;
             // a glottal pulse: a rise and a sharp close, smoothed (Rosenberg 1971)
             const g = phase < 0.6 ? 0.5 - 0.5 * Math.cos(Math.PI * phase / 0.6) : Math.cos(Math.PI * (phase - 0.6) / 0.8);
             lp += (g - lp) * 0.25;
-            const voice = (g - lp) * av * 2.2;
+            const voice = (g - lp) * av * 2.2 * (1 + shimmer);
             const n = noise();
-            let x = voice + n * ah * 0.35;
+            // breath through the voice, as through any throat
+            let x = voice + n * (ah * 0.35 + av * 0.012);
             x = r3.step(r2.step(r1.step(x)));
             if (fr.nasal) x = 0.6 * x + 0.5 * rn.step(voice);
-            x = r4.step(x) * 0.5 + x * 0.5;
+            x = r4.step(x) * 0.4 + r5.step(x) * 0.15 + x * 0.45;
             const fric = (af > 0.001 || burst > 0.001) ? rf.step(n) * (af + burst * 2.5) : 0;
             out[idx++] = x + fric * 0.6;
         }
