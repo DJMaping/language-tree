@@ -11,8 +11,7 @@
 
 import { esc } from '../views.js';
 import { configFor } from '../lang-project.js';
-import { sayButton, say } from '../speech.js';
-import { speak, RATE } from '../engine/speech/synth.js';
+import { sayButton, say, saidSeconds } from '../speech.js';
 
 const GLOSSES = ['water', 'fire', 'sun', 'moon', 'star', 'man (human)', 'woman', 'child', 'mother', 'father', 'eye', 'hand', 'head', 'heart', 'house', 'tree',
     'stone', 'river', 'mountain', 'one', 'two', 'three', 'eat', 'drink', 'see', 'come', 'good', 'big', 'new', 'name'];
@@ -43,7 +42,7 @@ export function render(el, ctx) {
             const x = results.get(r);
             if (!x?.sentence?.ipa || !el.isConnected) continue;
             say(x.sentence.ipa);
-            await new Promise((res) => setTimeout(res, (speak(x.sentence.ipa).length / RATE) * 1000 + 600));
+            await new Promise((res) => setTimeout(res, saidSeconds(x.sentence.ipa) * 1000 + 600));
         }
     });
     if (!lang) return;

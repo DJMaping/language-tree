@@ -18,13 +18,19 @@ let playing = null;
 export const VOICES = { low: { pitch: 120, scale: 1 }, high: { pitch: 210, scale: 1.17 } };
 export function voice() { try { return localStorage.getItem('lt-voice') === 'high' ? 'high' : 'low'; } catch { return 'low'; } }
 export function setVoice(v) { try { localStorage.setItem('lt-voice', v); } catch { /* kept for this visit only */ } }
+/** How fast: at speaking speed, or slower, to hear each sound (a rate of 0.7). */
+export function speed() { try { return localStorage.getItem('lt-speed') === 'slow' ? 'slow' : 'normal'; } catch { return 'normal'; } }
+export function setSpeed(v) { try { localStorage.setItem('lt-speed', v); } catch { /* kept for this visit only */ } }
+
+/** How long an IPA text takes to say, in seconds, in the chosen voice and speed. */
+export function saidSeconds(ipa) { return speak(ipa, { ...VOICES[voice()], rate: speed() === 'slow' ? 0.7 : 1 }).length / RATE; }
 
 export function say(ipa, opts = {}) {
     if (!ipa) return;
     try {
         ctx ??= new (window.AudioContext || window.webkitAudioContext)();
         if (ctx.state === 'suspended') ctx.resume();
-        const samples = speak(ipa, { ...VOICES[voice()], ...opts });
+        const samples = speak(ipa, { ...VOICES[voice()], rate: speed() === 'slow' ? 0.7 : 1, ...opts });
         if (!samples.length) return;
         const buf = ctx.createBuffer(1, samples.length, RATE);
         buf.copyToChannel(samples, 0);
