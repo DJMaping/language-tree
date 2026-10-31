@@ -176,6 +176,19 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         && one('The name is first recorded in texts.').adverbs.includes('first'));
     check('"the 1660 edition was": a year before its noun counts nothing, "the 1,700 soldiers" do', !one('The 1660 edition was the second.').subject?.plural && !!one('The 1660 edition was the second.').subject?.year
         && one('The 1,700 soldiers came.').subject?.plural === true);
+    check('"were either newly built or extensively redeveloped", "was later recognised", "rebuilt"', clauses('The venues were either newly built or extensively redeveloped.').length === 2
+        && clauses('The venues were either newly built or extensively redeveloped.')[0].passive && one('He was widely praised.').passive && one('The road was rebuilt.').verb === 'build');
+    check('"With consumption expenditures, it has...": a phrase of words with no meaning after a preposition', one('With consumption expenditures, it has the largest market.').subject?.pron?.gloss === 'it'
+        && one('With consumption expenditures, it has the largest market.').verb === 'have');
+    check('"the Estadio Federal Jungui", "matches level after 90 minutes were extended", "Two teams - A and B - were"', one('The Estadio Federal Jungui was big.').subject?.proper === 'estadio federal jungui'
+        && one('Knockout matches level after 90 minutes were extended.').object?.rel?.clause.verb === 'be' && one('Two teams - Iainoa and Astye - were eliminated.').passive);
+    check('", the tournament contested by the national teams" after a noun; "every final has been contested"; "is descended from"', one('It was the 8th edition of the Cup, the international tournament contested by the national teams.').verb === 'be'
+        && one('Every final has been contested on a Saturday.').object?.quant === 'every' && one('The group is descended from the northern peoples.').verb === 'come'
+        && clauses('When the king died, the soldiers fought by the river.')[1]?.verb === 'fight');
+    check('"this would invoke a period", "the only title the union would win"', one('This would invoke a period of war.').verb === 'bring'
+        && one('It was the only title the union would win.').predicate?.np?.rel?.clause.verb === 'win');
+    check('"the only city", "the only tie to require extra time", "the goal average of 3.41 was"', one('It was the only city.').predicate?.np?.adjs.includes('single')
+        && one('The only tie to require extra time was the final.').subject?.rel?.clause.verb === 'require' && one('The overall goal average of 3.41 was the highest.').verb === 'be');
     check('"the hosts Lycroa", "Group B", "the top two teams"', one('The hosts Lycroa beat Raledria.').subject?.proper === 'lycroa' && one('Raledria won Group B.').object?.label === 'B'
         && one('The top two teams advanced.').subject?.adjs.includes('top') && one('In the final Arten beat Emara.').subject?.proper === 'arten');
 }

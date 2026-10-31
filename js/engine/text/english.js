@@ -49,7 +49,7 @@ export const SENSES = {
     'afterwards': 'later', 'meanwhile': 'then', 'otherwise': 'or', 'completely': '', 'absolutely': '', 'definitely': '', 'literally': '', 'fully': '', 'directly': '',
     'mostly': '', 'mainly': '', 'largely': '', 'exactly': '', 'basically': '', 'essentially': '', 'obviously': '', 'clearly': '', 'honestly': '', 'seriously': '',
     'last year': 'last_year', 'next year': 'next_year',
-    'quadrennial': 'every four years', 'biennial': 'every two years', 'annual': 'every year', 'the finals': 'the last matches', 'runners-up': 'second', 'runner-up': 'second', 'second-placed': 'second', 'third-placed': 'third', 'fourth-placed': 'fourth', 'last-placed': 'last', 'extra time': 'more time', 'mountain range': 'mountains', 'worldwide': 'in all the world', 'yellows': 'yellow cards', 'reds': 'red cards', 'per capita': 'for each person', 'as of': 'in', 'hat-trick': 'three goals', 'third-place': 'third',
+    'quadrennial': 'every four years', 'biennial': 'every two years', 'annual': 'every year', 'the finals': 'the last matches', 'runners-up': 'second', 'runner-up': 'second', 'in perpetuity': 'forever', 'second-placed': 'second', 'third-placed': 'third', 'fourth-placed': 'fourth', 'last-placed': 'last', 'extra time': 'more time', 'mountain range': 'mountains', 'worldwide': 'in all the world', 'yellows': 'yellow cards', 'reds': 'red cards', 'per capita': 'for each person', 'as of': 'in', 'hat-trick': 'three goals', 'third-place': 'third',
     // "I am lost": I lost the way, as most languages say it; "excuse me": forgive me
     'i am lost': 'i lost the road', 'we are lost': 'we lost the road', 'excuse me': 'forgive me', 'straight on': 'straight',
 };
@@ -57,7 +57,7 @@ export const SENSES = {
 /** English words for a meaning the lexicon has under another word. */
 export const MORE_SYNONYMS = {
     // a third pass (31 Oct 2026, morning): the commonest words still unknown, to the nearest meaning the languages have
-    'round-robin': 'league (sport)', format: 'form', berth: 'place', populous: 'big', denomination: 'faith', organise: 'order', organize: 'order', characterise: 'show', characterize: 'show', steppe: 'plain', audit: 'count', endure: 'suffer', prevail: 'win', headquarters: 'centre', broadcast: 'send', inaugurate: 'open', refurbish: 'repair', rename: 'call', relaunch: 'begin', restore: 'return', constitute: 'make', hub: 'centre', 'sub-continent': 'land', subcontinent: 'land', administer: 'rule', sovereign: 'free', manufacture: 'make', nuclear: 'atom', finals: 'match', current: 'modern', absent: 'away', cancel: 'stop', bespoke: 'special', landmass: 'land', jersey: 'shirt', mascot: 'sign (symbol)', emblem: 'sign (symbol)', arable: 'rich', 'kick-off': 'start', 'match-up': 'match', resume: 'continue', arrange: 'order', rail: 'road',
+    'round-robin': 'league (sport)', format: 'form', berth: 'place', populous: 'big', denomination: 'faith', organise: 'order', organize: 'order', characterise: 'show', characterize: 'show', goldsmith: 'smith', silversmith: 'smith', blacksmith: 'smith', invoke: 'bring', 'semi-finalist': 'team', 'quarter-finalist': 'team', finalist: 'team', permanent: 'steady', cumulative: 'total', dominate: 'rule', steppe: 'plain', audit: 'count', endure: 'suffer', prevail: 'win', headquarters: 'centre', broadcast: 'send', inaugurate: 'open', refurbish: 'repair', rename: 'call', relaunch: 'begin', restore: 'return', constitute: 'make', hub: 'centre', 'sub-continent': 'land', subcontinent: 'land', administer: 'rule', sovereign: 'free', manufacture: 'make', nuclear: 'atom', finals: 'match', current: 'modern', absent: 'away', cancel: 'stop', bespoke: 'special', landmass: 'land', jersey: 'shirt', mascot: 'sign (symbol)', emblem: 'sign (symbol)', arable: 'rich', 'kick-off': 'start', 'match-up': 'match', resume: 'continue', arrange: 'order', rail: 'road',
     goalkeeper: 'guard (n)', keeper: 'guard (n)', enlarge: 'grow', widen: 'grow', opt: 'choose', rotate: 'turn', retain: 'keep', restart: 'begin', subside: 'fall', dormant: 'asleep',
     fun: 'joy', program: 'plan (n)', programme: 'plan (n)', author: 'writer', propose: 'suggest', historical: 'old', historic: 'old', ray: 'beam',
     debate: 'argument', mode: 'way (route)', vision: 'sight', estimate: 'guess', affect: 'change', aside: 'away', instance: 'example', reasonable: 'fair',
@@ -237,9 +237,9 @@ export const SUFFIXES = [
 ];
 
 /** Qualities English says with a verb's word, where the languages have a quality of their own: "the mean age" (the common one), "live commentary". */
-export const ADJ_SENSES = { mean: 'common', live: 'alive' };
+export const ADJ_SENSES = { mean: 'common', live: 'alive', overall: 'whole' };
 /** Nouns English makes of its verbs, where the languages have a noun of their own: "a 3–2 win", a victory. */
-export const NOUN_SENSES = { win: 'victory', record: 'result', control: 'power', tie: 'match' };
+export const NOUN_SENSES = { win: 'victory', record: 'result', control: 'power', tie: 'match', average: 'middle' };
 
 /**
  * Verbs English makes of nouns whose synonym above is a noun ("award": a gift;
