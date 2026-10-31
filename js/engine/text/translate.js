@@ -1091,7 +1091,9 @@ function readNP(toks, i, missing, { compound = true } = {}) {
         if (toks[i].name && np.figure >= 1000 && np.figure < 10000 && !np.grouped && !np.det && !np.head && !['afa', 'bfa'].includes(w) && !UNITS.has(w.split(' ')[0])) break;
         if (toks[i].name && !np.head && !np.pron && !np.proper) { np.proper = w; any = true; if (toks[i].rel) np.rel = toks[i].rel; if (toks[i].appos) np.appos = toks[i].appos; continue; }
         // "the hosts Lycroa", "Lycroan forward Halvor Marzeti": a name after the title or part it holds, the name with its kind (a name before them, whose it is)
-        if (ROLE_WORDS.has(w) && toks[i + 1]?.name && !np.head && !np.pron) {
+        if (ROLE_WORDS.has(w) && toks[i + 1]?.name && !np.pron && !(np.head && np.proper)) {
+            // (a noun before it is a quality of the part: "the home forward Joren Khaldari")
+            if (np.head) { np.adjs.push(np.head); np.head = null; }
             const n = nounOf(w);
             np.head = n?.gloss ?? 'player (sport)'; if (n?.plural) np.plural = true;
             if (np.proper) np.possessor ??= { proper: np.proper, adjs: [] };
@@ -1103,7 +1105,8 @@ function readNP(toks, i, missing, { compound = true } = {}) {
         // (not before a noun it is a quality of: "of hosting rights", "in shipping containers")
         if (i === start && !!PREPS[toks[i - 1]?.w] && verbOf(w)?.tense === 'PROG' && !nounOf(w) && !nounOf(toks[i + 1]?.w ?? '') && convertedNoun(w)) { np.head = convertedNoun(w); any = true; continue; }
         // "the mean age", "live commentary": a verb's word before a noun, said with the quality the languages have for it (english.js ADJ_SENSES)
-        const adjSense = ADJ_SENSES[w] && !np.head && !np.pron && toks[i + 1] && nounOf(toks[i + 1].w) && !AUX.has(toks[i + 1].w) ? (lexicon().get(ADJ_SENSES[w]) || []).find((c) => c.pos === 'adj') : null;
+        const adjSense = ADJ_SENSES[w] && !np.head && !np.pron && toks[i + 1] && (nounOf(toks[i + 1].w) || !!adjOf(toks[i + 1].w) || (/^[a-z]+$/.test(toks[i + 1].w) && !englishWord(toks[i + 1].w))) && !AUX.has(toks[i + 1].w)
+            ? (lexicon().get(ADJ_SENSES[w]) || []).find((c) => c.pos === 'adj') : null;
         if (adjSense) { np.adjs.push(adjSense.gloss); any = true; continue; }
         // (or before a quality and its noun: "each participating national association")
         const nounNext = !!toks[i + 1] && (!!nounOf(toks[i + 1].w) || (!!adjOf(toks[i + 1].w) && !nounOf(toks[i + 1].w) && !!nounOf(toks[i + 2]?.w ?? '')));
@@ -1319,7 +1322,8 @@ function readClauseBody(toks, missing, sentenceQuestion) {
     }
     // "Defending champions United Delet were eliminated", "Rising prices were a problem": an -ing before a noun, the clause's verb still to come, is a quality of the noun
     const ingQuality = !c.subject && !c.wh && !auxes.length && /ing$/.test(toks[i]?.w ?? '') && verbOf(toks[i].w)?.tense === 'PROG' && !!nounOf(toks[i + 1]?.w ?? '') && toks.slice(i + 2).some(isVerbish);
-    if (!c.subject && !c.existential && !commandNoun && toks[i] && (!verbOf(toks[i].w) || PRONOUNS[toks[i].w] || (nounOf(toks[i].w) && verbNext) || ingQuality)) {
+    const senseQuality = !c.subject && !auxes.length && !!ADJ_SENSES[toks[i]?.w] && toks.slice(i + 2).some((t) => AUX.has(t.w));
+    if (!c.subject && !c.existential && !commandNoun && toks[i] && (!verbOf(toks[i].w) || PRONOUNS[toks[i].w] || (nounOf(toks[i].w) && verbNext) || ingQuality || senseQuality)) {
         const [np, j] = readNP(toks, i, missing);
         if (np) { c.subject = np; i = j; }
     }
