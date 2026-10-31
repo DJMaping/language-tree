@@ -1059,6 +1059,7 @@ function etymologyHtml(state, entry) {
     ${senseHtml}
     <div class="etym-chain">${chain.map(esc).join(' → ')}</div>
     <ol class="etym-steps">${steps}</ol>
+    <button class="linklike" data-action="word-biography" data-id="${esc(state.langId)}" data-gloss="${esc(entry.gloss)}" title="Views › Word biography: the word through time, written as each age wrote it">Watch it change</button>
     ${escaped.length ? `<div class="hint">Escaped ${escaped.length} change${escaped.length === 1 ? '' : 's'} that reached other words (lexical diffusion) — which is why it looks irregular.</div>` : ''}
     ${provenance}
   </div>`;

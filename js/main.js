@@ -2197,6 +2197,7 @@ function handleAction(action, btn) {
         case 'open-polyglot': doOpenPolyglot(btn.getAttribute('data-id') ?? lid); break;
         case 'show-on-map': openViews('history', { find: btn.getAttribute('data-id') ?? lid }); break;
         case 'vowels-through-time': openViews('sounds', { tab: 'vowels', a: btn.getAttribute('data-id') ?? lid }); break;
+        case 'word-biography': openViews('biography', { lang: btn.getAttribute('data-id') ?? lid, gloss: btn.getAttribute('data-gloss') }); break;
         case 'manage-groups': openGroupsForm(app); break;
         case 'export': openExportChoice(); break;
         case 'help': openHelp(); break;
