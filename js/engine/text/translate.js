@@ -517,10 +517,12 @@ function tokenise(sentence) {
     s = s.replace(/\bfollowing (?=(?:the|a|an|his|her|their|its|this|that|these|those)\b|\d)/g, 'after ')
         .replace(/\bthe following (day|week|month|year|season|summer|winter|spring|autumn)\b/g, 'after a $1').replace(/\bthe following\b/g, 'the next');
     // "the name is derived from Verstian": comes from it; "it is bounded by the steppe": touches it; "is reflected in": shows in; "is first recorded": recorded first
+    s = s.replace(/\b(is|are|was|were) responsible for\b/g, (m, b) => ({ is: 'leads', are: 'lead' })[b] ?? 'led')
+        .replace(/\b(is|are|was|were) ([a-z]+ly) (derived from|descended from|bounded by|reflected in)\b/g, '$1 $3 $2');
     s = s.replace(/\b(is|are|was|were) (derived from|descended from|bounded by|reflected in)\b/g, (m, b, what) => {
         const verb = { 'derived from': ['comes', 'come', 'came', 'from'], 'descended from': ['comes', 'come', 'came', 'from'], 'bounded by': ['touches', 'touch', 'touched', ''], 'reflected in': ['shows', 'show', 'showed', 'in'] }[what];
         return `${b === 'is' ? verb[0] : b === 'are' ? verb[1] : verb[2]}${verb[3] ? ` ${verb[3]}` : ''}`;
-    }).replace(/\b(is|are|was|were) first ([a-z]+ed)\b/g, '$1 $2 first');
+    }).replace(/\b(is|are|was|were) (first|last) ([a-z]+ed)\b/g, '$1 $3 $2');
     // "knockout matches level after 90 minutes were extended", "a tie still level after extra time": the ones that were level
     s = s.replace(/\b([a-z]+) ((?:still )?level) (?=(?:after|on|at|with)\b)/g, (m, n, lev) => (nounOf(n) && !AUX.has(n) && !['were', 'was', 'are', 'is', 'finished', 'remained', 'stayed', 'ended'].includes(n) ? `${n} that ${nounOf(n).plural ? 'were' : 'was'} ${lev} ` : m));
     // "an estimated 11 million people": about 11 million
@@ -532,7 +534,8 @@ function tokenise(sentence) {
         .replace(/\bconsist(s|ed|ing)? of\b/g, (m, e) => ({ s: 'has', ed: 'had', ing: 'having' })[e] ?? 'have')
         .replace(/\bcompris(es|ed|ing|e)\b/g, (m, e) => ({ es: 'has', ed: 'had', ing: 'having' })[e] ?? 'have');
     // "18 players, two of whom were goalkeepers", "all three of which were won": a clause of its own, "and two of them..."
-    s = s.replace(/, ((?:(?:all|most|some|none|both|each|many|several|few|half|one|two|three|four|five|six|seven|eight|nine|ten|\d+) ){1,2})of (?:whom|which)\b/g, ', and $1of them');
+    s = s.replace(/, ((?:(?:all|most|some|none|both|each|many|several|few|half|one|two|three|four|five|six|seven|eight|nine|ten|\d+) ){1,2})of (?:whom|which)\b/g, ', and $1of them')
+        .replace(/, the (first|last|second|third) of (?:whom|which)\b/g, ', and the $1 of them');
     // what English says with words the lexicon has no meaning for, said with ones it has ("everyone": "all people")
     s = s.replace(senseRe(), (m) => SENSES[m.replace(/\s+/g, ' ')] ?? m).replace(/ {2,}/g, ' ');
     // "in or around the host cities", "during and after the war": the second of two prepositions said of the one thing (not "with or without")
@@ -993,7 +996,7 @@ const quality = (t) => !!t && /^[a-z]+$/.test(t.w) && (!!adjOf(t.w) || !englishW
 /** Whether qualities from k run on to a noun ("economic | instability", "forested | hills"); a word with no meaning last may be the noun. */
 function nounAhead(toks, k) {
     let j = k;
-    while (toks[j] && (quality(toks[j]) || (['and', 'or'].includes(toks[j].w) && quality(toks[j + 1]))) && !nounOf(toks[j].w)) j++;
+    while (toks[j] && (quality(toks[j]) || (['and', 'or', 'but'].includes(toks[j].w) && quality(toks[j + 1]))) && !nounOf(toks[j].w)) j++;
     return (!!toks[j] && !!nounOf(toks[j].w)) || (j > k && !englishWord(toks[j - 1].w));
 }
 /** Words that say how near a number is ("over 62 million", "about 3,000"), and the word the languages say it with. */
@@ -1096,6 +1099,9 @@ function readNP(toks, i, missing, { compound = true } = {}) {
         }
         // "the opening match", "the remaining fixtures", "the entered teams": a participle before a noun is a quality of it, said with its verb
         // (after a name too, "the MAFVL qualifying tournament"; an -ing English also makes a noun of, before a noun)
+        // "a standard of living", "without conceding a goal": a doing in -ing opening a phrase after a preposition is the doing
+        // (not before a noun it is a quality of: "of hosting rights", "in shipping containers")
+        if (i === start && !!PREPS[toks[i - 1]?.w] && verbOf(w)?.tense === 'PROG' && !nounOf(w) && !nounOf(toks[i + 1]?.w ?? '') && convertedNoun(w)) { np.head = convertedNoun(w); any = true; continue; }
         // "the mean age", "live commentary": a verb's word before a noun, said with the quality the languages have for it (english.js ADJ_SENSES)
         const adjSense = ADJ_SENSES[w] && !np.head && !np.pron && toks[i + 1] && nounOf(toks[i + 1].w) && !AUX.has(toks[i + 1].w) ? (lexicon().get(ADJ_SENSES[w]) || []).find((c) => c.pos === 'adj') : null;
         if (adjSense) { np.adjs.push(adjSense.gloss); any = true; continue; }
@@ -1105,7 +1111,7 @@ function readNP(toks, i, missing, { compound = true } = {}) {
         if (pv && ['PROG', 'PST', 'PRF'].includes(pv.tense) && nounNext && !verbOf(toks[i + 1].w)?.tense?.match(/PST|PRF/) && !AUX.has(toks[i + 1].w)) { np.adjs.push(pv.gloss); any = true; continue; }
         // "a very beautiful sunset": "very" with its adjective
         if (w === 'very' && !np.head && adjOf(toks[i + 1]?.w ?? '')) { np.adjs.push('very'); any = true; continue; }
-        if (['and', 'or'].includes(w) && np.adjs.length && !np.head && !np.pron && !np.proper && !np.unknown && quality(toks[i + 1]) && nounAhead(toks, i + 1)) continue;
+        if (['and', 'or', 'but'].includes(w) && np.adjs.length && !np.head && !np.pron && !np.proper && !np.unknown && quality(toks[i + 1]) && nounAhead(toks, i + 1)) continue;
         if (adjOf(w) && !np.head && !(nounOf(w) && !(toks[i + 1] && (toks[i + 1].name || nounOf(toks[i + 1].w) || adjOf(toks[i + 1].w))))) { const dg = degreeIn(w); if (dg) np.adjs.push(dg.degree); np.adjs.push(adjOf(w)); if (toks[i].rel) np.rel ??= toks[i].rel; any = true; continue; }
         const n = nounOf(w);
         // "the group stage", "the home forward", "tournament revenue": a noun before another is a quality of it (not after a verb, where it may be
@@ -1138,7 +1144,8 @@ function readNP(toks, i, missing, { compound = true } = {}) {
             if (toks[i].appos) np.appos = toks[i].appos;
             // "a house of stone", "the king of Emara"
             // (and "of registered players": a participle there is a quality of the owner)
-            if (toks[i + 1]?.w === 'of' && toks[i + 2] && !(verbOf(toks[i + 2].w) && !nounOf(toks[i + 2].w) && !(/(ed|ing|en)$/.test(toks[i + 2].w) && !!nounOf(toks[i + 3]?.w ?? '')))) {
+            if (toks[i + 1]?.w === 'of' && toks[i + 2] && (!(verbOf(toks[i + 2].w) && !nounOf(toks[i + 2].w) && !(/(ed|ing|en)$/.test(toks[i + 2].w) && !!nounOf(toks[i + 3]?.w ?? '')))
+                || (verbOf(toks[i + 2].w)?.tense === 'PROG' && !!convertedNoun(toks[i + 2].w) && !nounOf(toks[i + 3]?.w ?? '')))) {
                 const [owner, j] = readNP(toks, i + 2, missing);
                 // (with an owner already, "his fourth goal of the tournament", it is a phrase on the noun, in the genitive still)
                 if (owner) { if (np.possessor) np.pp ??= { prep: 'of', np: owner }; else np.possessor = owner; i = j - 1; }
@@ -1147,7 +1154,7 @@ function readNP(toks, i, missing, { compound = true } = {}) {
         }
         // a verb where a noun must stand, after "the", "his", "a great" ("a fight", "his love", "the killing")
         // (not after "this" or "that" alone: "what does this mean?")
-        if (!np.head && !np.pron && (np.det || np.possessor || np.adjs.length || np.dem || np.quant) && !(np.dem && !np.det && !np.possessor && !np.adjs.length && !np.quant) && !nounOf(w) && !AUX.has(w) && convertedNoun(w)) { np.head = convertedNoun(w); any = true; continue; }
+        if (!np.head && !np.pron && !(np.unknown && /[^s]s$/.test(np.unknown)) && (np.det || np.possessor || np.adjs.length || np.dem || np.quant) && !(np.dem && !np.det && !np.possessor && !np.adjs.length && !np.quant) && !nounOf(w) && !AUX.has(w) && convertedNoun(w)) { np.head = convertedNoun(w); any = true; continue; }
         // "a 3–2 win over Verusa": the score, as written, with the noun it is of
         if (toks[i].score && any && !np.head && toks[i + 1] && nounOf(toks[i + 1].w)) { np.score = w; continue; }
         if (toks[i].score && any) break;
@@ -1160,7 +1167,7 @@ function readNP(toks, i, missing, { compound = true } = {}) {
             // (before a noun, past other unknown words and qualities, it is one of the noun's qualities)
             let k = i + 1;
             while (toks[k] && ((/^[a-z]+$/.test(toks[k].w) && !nounOf(toks[k].w) && !verbOf(toks[k].w) && !PREPS[toks[k].w] && !CONJ.has(toks[k].w) && !AUX.has(toks[k].w) && !DETS.has(toks[k].w))
-                || (['and', 'or'].includes(toks[k].w) && quality(toks[k + 1])))) k++;
+                || (['and', 'or', 'but'].includes(toks[k].w) && quality(toks[k + 1])))) k++;
             if (toks[k] && nounOf(toks[k].w) && k > i) { np.adjs.push(w); continue; }
             // (a second such word after one: the first a quality of it, "consumption expenditures")
             if (np.unknown) np.adjs.push(np.unknown);
@@ -1442,7 +1449,7 @@ function readClauseBody(toks, missing, sentenceQuestion) {
         // "leave early", "arrived late": a quality after a verb that says no state is how it was done
         // (not one of two qualities of the object: "suffered great and long instability")
         if (c.verb && !COPULAR.has(c.verb) && adjOf(w) && !nounOf(w) && !numberGlosses(w) && (atBoundary(toks[i + 1]) || PREPS[toks[i + 1].w] || CONJ.has(toks[i + 1].w) || TIME_WORDS.has(toks[i + 1].w))
-            && !(['and', 'or'].includes(toks[i + 1]?.w) && quality(toks[i + 2]) && nounAhead(toks, i + 2))) {
+            && !(['and', 'or', 'but'].includes(toks[i + 1]?.w) && quality(toks[i + 2]) && nounAhead(toks, i + 2))) {
             c.adverbs.push(adjOf(w)); const dg = degreeIn(w); if (dg) c.adverbs.push(dg.degree); i++; continue;
         }
         if (COPULAR.has(c.verb) && !c.predicate) {
@@ -1451,7 +1458,7 @@ function readClauseBody(toks, missing, sentenceQuestion) {
             if (a && !(nounOf(w) && toks[i + 1] && (nounOf(toks[i + 1].w) || adjOf(toks[i + 1].w)) && !PREPS[toks[i + 1].w])) {
                 c.predicate = { adj: a }; const dg = degreeIn(w); if (dg) c.adverbs.push(dg.degree); i++;
                 // "long and dangerous": more qualities joined to it
-                while (['and', 'or'].includes(toks[i]?.w) && adjOf(toks[i + 1]?.w ?? '') && !nounOf(toks[i + 2]?.w ?? '')) { (c.predicate.more ??= []).push({ link: toks[i].w, adj: adjOf(toks[i + 1].w) }); i += 2; }
+                while (['and', 'or', 'but'].includes(toks[i]?.w) && adjOf(toks[i + 1]?.w ?? '') && !nounOf(toks[i + 2]?.w ?? '')) { (c.predicate.more ??= []).push({ link: toks[i].w, adj: adjOf(toks[i + 1].w) }); i += 2; }
                 continue;
             }
         }

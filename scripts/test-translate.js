@@ -189,6 +189,11 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         && one('It was the only title the union would win.').predicate?.np?.rel?.clause.verb === 'win');
     check('"the only city", "the only tie to require extra time", "the goal average of 3.41 was"', one('It was the only city.').predicate?.np?.adjs.includes('single')
         && one('The only tie to require extra time was the final.').subject?.rel?.clause.verb === 'require' && one('The overall goal average of 3.41 was the highest.').verb === 'be');
+    check('"is responsible for", "are largely derived from"', one('The Department is responsible for business.').verb === 'lead' && one('The protocols are largely derived from the old laws.').verb === 'come');
+    check('"small but strong armies", "old but wise", "the protocols come from"', one('They kept small but strong armies.').object?.adjs.length === 2
+        && one('The king was old but wise.').predicate?.more?.[0]?.link === 'but' && one('The protocols come from the old laws.').verb === 'come');
+    check('"a standard of living and a safety net", "without conceding a goal", but "of hosting rights"', JSON.stringify(one('The nation has a high standard of living and a strong safety net.').object).includes('net')
+        && one('Eldjo reached a final without conceding a goal.').obliques.some((o) => o.prep === 'without') && one('They won the award of hosting rights.').object?.possessor?.head !== undefined);
     check('"the hosts Lycroa", "Group B", "the top two teams"', one('The hosts Lycroa beat Raledria.').subject?.proper === 'lycroa' && one('Raledria won Group B.').object?.label === 'B'
         && one('The top two teams advanced.').subject?.adjs.includes('top') && one('In the final Arten beat Emara.').subject?.proper === 'arten');
 }
