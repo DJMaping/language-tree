@@ -1,0 +1,998 @@
+{
+ "_source": "DJ's wiki (miraheze-local pages/Main/<Country>.wiki): each country's infobox currency (name, symbol, code), capital and long name. Written by scripts/build-canon-currencies.js; canon only.",
+ "countries": {
+  "Acetoa": {
+   "currency": "Acetoan Araik",
+   "code": "AAI",
+   "capital": "Yezhito",
+   "longName": "Republic of Acetoa"
+  },
+  "Acrana": {
+   "currency": "Kimoro",
+   "code": "KIM",
+   "capital": "Samaru",
+   "longName": "Federal Republic of Acrana"
+  },
+  "Aetintio": {
+   "currency": "Aetintine Nie",
+   "code": "AEN",
+   "capital": "Elora",
+   "longName": "Federal Republic of Aetintio"
+  },
+  "Ahokini": {
+   "currency": "Ahokini Mejit",
+   "code": "AMJ",
+   "capital": "Ribash",
+   "longName": "Republic of Ahokini"
+  },
+  "Amcha": {
+   "currency": "Clenta",
+   "code": "CKE",
+   "capital": "Harnuk",
+   "longName": "Federal Republic of Amcha"
+  },
+  "Andsaudare": {
+   "currency": "Curono",
+   "code": "ACU",
+   "capital": "Ravalor",
+   "longName": "Federal Republic of Andsaudare"
+  },
+  "Anymna": {
+   "currency": "Anymnan Islatan",
+   "code": "YAC",
+   "capital": "Khureldai",
+   "longName": "Federal Republic of Anymna"
+  },
+  "Aplasia": {
+   "currency": "Aplasian Islatan",
+   "code": "API",
+   "capital": "Yondhu",
+   "longName": "Republic of Aplasia"
+  },
+  "Arbiya": {
+   "currency": "Rassew",
+   "code": "RSS",
+   "capital": "Karevu",
+   "longName": "Republic of Arbiya"
+  },
+  "Areoix Lie": {
+   "currency": "Arten Araik",
+   "code": "AAR",
+   "capital": "Vurahi",
+   "longName": "Areoix Lie"
+  },
+  "Ashain": {
+   "currency": "Ashaini Mejit",
+   "code": "AME",
+   "capital": "Sjoran",
+   "longName": "Republic of Ashain"
+  },
+  "Astye": {
+   "currency": "Astyen Nie",
+   "code": "YAC",
+   "capital": "Kavirro",
+   "longName": "Federal Republic of Astye"
+  },
+  "Baluyde": {
+   "currency": "Baluydan Att",
+   "code": "BTT",
+   "capital": "Kirotu",
+   "longName": "Republic of Baluyde"
+  },
+  "Byllu": {
+   "currency": "Kiesian  Oran",
+   "code": "KOR",
+   "capital": "Dundryan",
+   "longName": "Republic of Byllu"
+  },
+  "Candenat": {
+   "currency": "Candenati Rixim",
+   "code": "CRX",
+   "capital": "Pavrette",
+   "longName": "Republic of Candenat"
+  },
+  "Canldives": {
+   "currency": "Canldives Lahn",
+   "code": "CLH",
+   "capital": "Maranthulo",
+   "longName": "Republic of Canldives"
+  },
+  "Chaenia": {
+   "currency": "Ryhte",
+   "code": "RHY",
+   "capital": "Lutur",
+   "longName": "Chaenia"
+  },
+  "Cloja": {
+   "currency": "Clojan Lahn",
+   "code": "CJN",
+   "capital": "Kezapi",
+   "longName": "Republic of Cloja"
+  },
+  "Crila Republic": {
+   "currency": "Sigin",
+   "code": "SIG",
+   "capital": "Risavo",
+   "longName": "Crila Republic"
+  },
+  "Cruthi Anoso": {
+   "capital": "Lunarev",
+   "longName": "Republic of Cruthi Anoso"
+  },
+  "Curata": {
+   "currency": "Curatan Kasare",
+   "code": "YAC",
+   "capital": "Hulong",
+   "longName": "Republic of Curata"
+  },
+  "Dahe": {
+   "currency": "Dahen Lahn",
+   "code": "LND",
+   "capital": "Fekunza",
+   "longName": "Republic of Dahe"
+  },
+  "Danocia": {
+   "currency": "Danocian Zundetra",
+   "code": "DZU",
+   "capital": "Tazmirak",
+   "longName": "Republic of Danocia"
+  },
+  "Darewa": {
+   "currency": "Wanin",
+   "code": "WAN",
+   "capital": "Shamarin",
+   "longName": "Republic of Darewa"
+  },
+  "Desaki": {
+   "currency": "Desakian Soreo",
+   "code": "DSR",
+   "capital": "Olmurra",
+   "longName": "Republic of Desaki"
+  },
+  "Deschon": {
+   "currency": "Deschonian Islatan",
+   "code": "DIS",
+   "capital": "Obelinti",
+   "longName": "United Republic of Deschon"
+  },
+  "Disal Nila": {
+   "currency": "Disali Oran",
+   "code": "ORD",
+   "capital": "Naliti",
+   "longName": "Federal Republic of Disal Nila"
+  },
+  "Dual Cenryia": {
+   "currency": "Cenryi Eccea",
+   "code": "CEC",
+   "capital": "Vrandig",
+   "longName": "Federal Republic of Dual Cenryia"
+  },
+  "Ealdorii": {
+   "currency": "Ealdorii Anasu",
+   "code": "EAN",
+   "capital": "Shurqan",
+   "longName": "Republic of Ealdorii"
+  },
+  "Easuhura": {
+   "currency": "Easuhura Oran",
+   "code": "EOR",
+   "capital": "Tanbai",
+   "longName": "Kingdom of Easuhura"
+  },
+  "Eldavpir": {
+   "currency": "Eldavpir Nytta",
+   "code": "NYT",
+   "capital": "Lunfrix",
+   "longName": "Republic of Eldavpir"
+  },
+  "Eldjo": {
+   "currency": "Eldjan Biecoh",
+   "code": "EIE",
+   "capital": "Shorakim",
+   "longName": "Eldjo"
+  },
+  "Elja and Munusia": {
+   "currency": "Ayren Oran",
+   "code": "AOR",
+   "capital": "Su HitanMishig",
+   "longName": "Federal Republic of Elja and Munusia"
+  },
+  "Emara": {
+   "currency": "Emaran Islatan",
+   "code": "EIS",
+   "capital": "Rivostan",
+   "longName": "Emaran Republic"
+  },
+  "Enina": {
+   "currency": "Eninan Zundetra",
+   "code": "EZU",
+   "capital": "Ementav",
+   "longName": "Republic of Enina"
+  },
+  "Eparia": {
+   "currency": "Eparian Oran",
+   "code": "EPO",
+   "capital": "Tarimav",
+   "longName": "Republic of Eparia"
+  },
+  "Erkizil": {
+   "currency": "Erkizilian Ichali",
+   "code": "EIC",
+   "capital": "Tiraqsi",
+   "longName": "Republic of Erkizil"
+  },
+  "Estijan": {
+   "currency": "Estijan Zundetra",
+   "code": "EZD",
+   "capital": "Shabiran",
+   "longName": "Federal Estijan Republic"
+  },
+  "Etirha": {
+   "currency": "Etirhan Kasare",
+   "code": "EKA",
+   "capital": "Albiran",
+   "longName": "United Provinces of Etirha"
+  },
+  "Exilium": {
+   "currency": "Exilian Iscali",
+   "code": "EIS",
+   "capital": "Dulvasra",
+   "longName": "Exilium Republic"
+  },
+  "Far Lands": {
+   "currency": "Soreo",
+   "code": "SOR",
+   "capital": "Ueente",
+   "longName": "Far Lands"
+  },
+  "Feio Lie": {
+   "currency": "Feian Araik",
+   "code": "FAK",
+   "capital": "Keliaro",
+   "longName": "Republic of Feio Lie"
+  },
+  "Fermori": {
+   "currency": "Cytraph",
+   "code": "CYT",
+   "capital": "Khalviro",
+   "longName": "Republic of Fermori"
+  },
+  "Finae": {
+   "currency": "Oren",
+   "code": "ORE",
+   "capital": "Hishara",
+   "longName": "Republic of Finae"
+  },
+  "Fincen": {
+   "currency": "Fincense Kasare",
+   "code": "FKS",
+   "capital": "Tiyomi",
+   "longName": "Federal Republic of Fincen"
+  },
+  "Fire Coast": {
+   "currency": "Fyran",
+   "code": "FYR",
+   "capital": "Kamoraya",
+   "longName": "Fire Coast"
+  },
+  "Gaeiya": {
+   "currency": "Gaeiyan Kasare",
+   "code": "YAC",
+   "capital": "Tsyanka",
+   "longName": "Federal Republic of Gaeiya"
+  },
+  "Galca": {
+   "currency": "Galcan Frundin",
+   "code": "GFR",
+   "capital": "Dherkiv",
+   "longName": "State of Galca"
+  },
+  "Genaire": {
+   "currency": "Genaire Kasare",
+   "code": "GKA",
+   "capital": "Lishka",
+   "longName": "Republic of Genaire"
+  },
+  "Grazail": {
+   "currency": "Grazailite Kasare",
+   "code": "GZK",
+   "capital": "Mushira",
+   "longName": "Republic of Grazail"
+  },
+  "Guise": {
+   "currency": "Emaran Islatan",
+   "code": "EIS",
+   "capital": "Tosakaa",
+   "longName": "Republic of Guise"
+  },
+  "Haiza": {
+   "currency": "Haizan Norite",
+   "code": "HNO",
+   "capital": "Chavira",
+   "longName": "United Republic of Haiza"
+  },
+  "Heiso": {
+   "currency": "Wratte",
+   "code": "WAR",
+   "capital": "Mivlo",
+   "longName": "Heisan Republic"
+  },
+  "Hiwush": {
+   "currency": "Hiwushi  Islatan",
+   "code": "HIS",
+   "capital": "Egatsute",
+   "longName": "Republic of Hiwush"
+  },
+  "Hkuqo": {
+   "currency": "Hkuqoan Rall",
+   "code": "HRL",
+   "capital": "Tanshiva",
+   "longName": "Federal Republic of Hkuqo"
+  },
+  "Hyelen": {
+   "currency": "Hyelenian Rdlisti",
+   "code": "RDL",
+   "capital": "PrajuleD",
+   "longName": "Republic of Hyelen"
+  },
+  "Iainoa": {
+   "currency": "Dynac",
+   "code": "DYN",
+   "capital": "Evue",
+   "longName": "Republic of Iainoa"
+  },
+  "Iareva": {
+   "currency": "Iarevan Soreo",
+   "code": "ISR",
+   "capital": "Droskaneth",
+   "longName": "Iareva"
+  },
+  "Ihner": {
+   "currency": "Ihnerian Norite",
+   "code": "INO",
+   "capital": "Talmeera",
+   "longName": "Republic of Ihner"
+  },
+  "Ikzen": {
+   "currency": "Ikzener Zundetra",
+   "code": "IZD",
+   "capital": "Velotha",
+   "longName": "Republic of Ikzen"
+  },
+  "Ilicuhe": {
+   "currency": "Ilicuhan Oran",
+   "code": "IOR",
+   "capital": "Sakhen",
+   "longName": "Ilicuhe Republic"
+  },
+  "Inania": {
+   "currency": "Inanian Oran",
+   "code": "IOR",
+   "capital": "Fashti",
+   "longName": "Kingdom of Inania"
+  },
+  "Inrea": {
+   "currency": "Inrean Iscali",
+   "code": "IIS",
+   "capital": "Dalsjiv",
+   "longName": "Federal Republic of Inrea"
+  },
+  "Iquir": {
+   "currency": "Qekinin",
+   "code": "QEK",
+   "capital": "Chavillar",
+   "longName": "Republic of Iquir"
+  },
+  "Isari": {
+   "currency": "Isarian Nie",
+   "code": "INI",
+   "capital": "Isarian",
+   "longName": "Republic of Isari"
+  },
+  "Isnti": {
+   "currency": "Isnti Frundin",
+   "code": "IFR",
+   "capital": "Mahsira",
+   "longName": "Federal Republic of Isnti"
+  },
+  "Jathua": {
+   "currency": "Jathuan Rixim",
+   "code": "JRX",
+   "capital": "Nyvek",
+   "longName": "Federal Republic of Jathua"
+  },
+  "Jau": {
+   "currency": "Jauan Araik",
+   "code": "JAK",
+   "capital": "Muntai",
+   "longName": "Republic of Jau"
+  },
+  "Jshain": {
+   "currency": "Jshainian Rall",
+   "code": "JRL",
+   "capital": "Savyan",
+   "longName": "Federal Republic of Jshain"
+  },
+  "Kaastini": {
+   "currency": "Kzuhri",
+   "code": "ZHU",
+   "capital": "Suharimti",
+   "longName": "Republic of Kaastini"
+  },
+  "Koruch": {
+   "currency": "Koruchi Zundetra",
+   "code": "KZD",
+   "capital": "Suharimti",
+   "longName": "Koruchi Republic"
+  },
+  "Kusierna": {
+   "currency": "Kusiernian Oran",
+   "code": "KRN",
+   "capital": "Mikavasi",
+   "longName": "Federal Republic of Kusierna"
+  },
+  "Laselteh": {
+   "currency": "Laseltshen Kasare",
+   "code": "LKA",
+   "capital": "Dariya",
+   "longName": "Republic of Laselteh"
+  },
+  "Lasri": {
+   "currency": "Lasrian Nie",
+   "code": "LNI",
+   "capital": "Rukara",
+   "longName": "Republic of Lasri"
+  },
+  "Letan": {
+   "currency": "Llocha",
+   "code": "LLO",
+   "capital": "Actilica",
+   "longName": "Republic of Letan"
+  },
+  "Lieri": {
+   "currency": "Seytinemas Velleci",
+   "code": "SVE",
+   "capital": "Nabruik",
+   "longName": "Republic of Lieri"
+  },
+  "Lycroa": {
+   "currency": "Lycroan Shie",
+   "code": "LYS",
+   "capital": "Jungui",
+   "longName": "Federal Republic of Lycroa"
+  },
+  "Lydroa": {
+   "currency": "Fameran",
+   "code": "FAM",
+   "capital": "Zarfan",
+   "longName": "Republic of Lydroa"
+  },
+  "Maalle": {
+   "currency": "Maallean Nie",
+   "code": "MAN",
+   "capital": "Rudeka",
+   "longName": "Republic of Maalle"
+  },
+  "Mendereide": {
+   "currency": "Mendereidan Nie",
+   "code": "MEI",
+   "capital": "Tovani",
+   "longName": "Republic of Mendereide"
+  },
+  "Merela Sta": {
+   "currency": "Merelan Kund",
+   "code": "MKU",
+   "capital": "Talung",
+   "longName": "Federal Republic of Merela Sta"
+  },
+  "Mesjan Hyaa": {
+   "currency": "Hyian Soreo",
+   "code": "HSR",
+   "capital": "Ythrenak",
+   "longName": "Mesjan Hyaa"
+  },
+  "Metndria": {
+   "currency": "Metndria Nie",
+   "code": "YAC",
+   "capital": "Hidoro",
+   "longName": "Federal Republic of Metndria"
+  },
+  "Migoku": {
+   "currency": "Migokan Islatan",
+   "code": "MIS",
+   "capital": "Trisande",
+   "longName": "Republic of Migoku"
+  },
+  "Myla": {
+   "currency": "Mylanese Urusur",
+   "code": "MUR",
+   "capital": "Erkadu",
+   "longName": "Republic of Myla"
+  },
+  "New Kizura": {
+   "currency": "Wealdi",
+   "code": "WEA",
+   "capital": "New Kizura",
+   "longName": "Republic of New Kizura"
+  },
+  "New Misos": {
+   "currency": "Misoan Nie",
+   "code": "MIE",
+   "capital": "Lunava",
+   "longName": "Republic of New Misos"
+  },
+  "Nheyes Si": {
+   "currency": "Nheyesian Rdlisti",
+   "code": "NRD",
+   "capital": "MavagaT",
+   "longName": "Republic of Nheyes Si"
+  },
+  "Nia": {
+   "currency": "Nian Nie",
+   "code": "NNI",
+   "capital": "Kovasi",
+   "longName": "Republic of Nia"
+  },
+  "Niretui and Anulan": {
+   "currency": "Estijan Zundetra",
+   "code": "EZD",
+   "capital": "Tarneshi",
+   "longName": "Federal Republic of Niretui and Anulan"
+  },
+  "Niul Spijan": {
+   "currency": "Estijan Zundetra",
+   "code": "EZD",
+   "capital": "Chludu Ura",
+   "longName": "Federal Republic of Niul Spijan"
+  },
+  "North Ayre": {
+   "currency": "Ayrean Oran",
+   "code": "AOR",
+   "capital": "Kokema",
+   "longName": "Soai Republic of North Ayre"
+  },
+  "Ocaun": {
+   "currency": "Mandgi",
+   "code": "MDG",
+   "capital": "Kejira",
+   "longName": "Grand State of Ocaun"
+  },
+  "Ohtina": {
+   "currency": "Haachas",
+   "capital": "Fenavo",
+   "longName": "Republic of Ohtina"
+  },
+  "Onphello": {
+   "currency": "Onphellan Islatan",
+   "code": "OIS",
+   "capital": "Khazor",
+   "longName": "Republic of Onphello"
+  },
+  "Oscairia": {
+   "currency": "Oscairian Oran",
+   "code": "OOR",
+   "capital": "Morzelka",
+   "longName": "Federal Republic of Oscairia"
+  },
+  "Othya": {
+   "currency": "Duxim",
+   "code": "DUX",
+   "capital": "Harlitak",
+   "longName": "Republic of Othya"
+  },
+  "Otiiric": {
+   "currency": "Otiirican Eccea",
+   "code": "OEC",
+   "capital": "Fyntek",
+   "longName": "Republic of Otiiric"
+  },
+  "Ozinia": {
+   "currency": "Ozinian Oran",
+   "code": "OZO",
+   "capital": "Nuswi",
+   "longName": "State of Ozinia"
+  },
+  "Palina": {
+   "currency": "Vimon",
+   "code": "VIM",
+   "capital": "Lahzhao",
+   "longName": "Kingdom of Palina"
+  },
+  "Peka": {
+   "currency": "Pekan Fitet",
+   "code": "PFT",
+   "capital": "Kerefa",
+   "longName": "Republic of Peka"
+  },
+  "Pelan": {
+   "currency": "Pelani Kasare",
+   "code": "PKA",
+   "capital": "Taoqu",
+   "longName": "Republic of Pelan"
+  },
+  "Pelines": {
+   "currency": "Pelines Khorin",
+   "code": "PKH",
+   "capital": "Dalyar",
+   "longName": "Republic of Pelines"
+  },
+  "Pelugrotoa": {
+   "currency": "Pelugrotoan Oran",
+   "code": "POR",
+   "capital": "Thavrin",
+   "longName": "Republic of Pelugrotoa"
+  },
+  "Pha Hii": {
+   "currency": "Hiian Islatan",
+   "code": "HII",
+   "capital": "Pha Hii",
+   "longName": "Pha Hii"
+  },
+  "Phuris": {
+   "currency": "Remon",
+   "code": "REM",
+   "capital": "City of Dauris",
+   "longName": "Federal Republic of Phuris"
+  },
+  "Prstreula": {
+   "currency": "Prstreulan Nie",
+   "code": "YAC",
+   "capital": "Kavani",
+   "longName": "Republic of Prstreula"
+  },
+  "Pruim Fijan": {
+   "currency": "Fijani Lahn",
+   "code": "DLH",
+   "capital": "Senkowari",
+   "longName": "Republic of Pruim Fijan"
+  },
+  "Prystr Hii": {
+   "currency": "Prystr Islatan",
+   "code": "PIS",
+   "capital": "Prystr Hii",
+   "longName": "Prystr Hii"
+  },
+  "Quidic": {
+   "currency": "Soreo",
+   "code": "SOR",
+   "capital": "Talvani",
+   "longName": "Republic of Quidic"
+  },
+  "Raledria": {
+   "currency": "Raledrian Kasare",
+   "code": "RKA",
+   "capital": "Tirna",
+   "longName": "Republic of Raledria"
+  },
+  "Reerica": {
+   "currency": "Palama",
+   "code": "YAC",
+   "capital": "Halumbaro",
+   "longName": "Republic of Reerica"
+  },
+  "Rethern": {
+   "currency": "Rethernian Shie",
+   "code": "RSH",
+   "capital": "Xxvii",
+   "longName": "Republic of Rethern"
+  },
+  "Rijan bu": {
+   "currency": "Buan Mejit",
+   "code": "BMJ",
+   "capital": "Maphinde",
+   "longName": "Federal Republic of Rijan bu"
+  },
+  "Rinew": {
+   "currency": "Rinewan Islatan",
+   "code": "RIS",
+   "capital": "Hujbei",
+   "longName": "Federal Republic of Rinew"
+  },
+  "Rkmepuia": {
+   "currency": "Rkmepuii Islatan",
+   "code": "RKI",
+   "capital": "Somari",
+   "longName": "Republic of Rkmepuia"
+  },
+  "Rtesania": {
+   "currency": "Rtesanian Oran",
+   "code": "RTO",
+   "capital": "Bardin",
+   "longName": "Republic of Rtesania"
+  },
+  "Ruylku": {
+   "currency": "Taysol",
+   "code": "TAY",
+   "capital": "Kelvizu",
+   "longName": "Republic of Ruylku"
+  },
+  "Saa": {
+   "currency": "Saa Zundetra",
+   "code": "SZD",
+   "capital": "Suvallor",
+   "longName": "Republic of Saa"
+  },
+  "Sadain": {
+   "currency": "Anfl",
+   "code": "ANF",
+   "capital": "Sivona",
+   "longName": "Republic of Sadain"
+  },
+  "Sanagara": {
+   "currency": "Osa",
+   "code": "OSA",
+   "capital": "Koyaya",
+   "longName": "Sanagara"
+  },
+  "Sattle": {
+   "currency": "Sattlean Qekinin",
+   "code": "SQE",
+   "capital": "Espralit",
+   "longName": "Sattle"
+  },
+  "Selaja": {
+   "currency": "Selajan Hucico",
+   "code": "SHU",
+   "capital": "Selja",
+   "longName": "Republic of Selaja"
+  },
+  "Seytinemas": {
+   "currency": "Seytinemas Velleci",
+   "code": "SVE",
+   "capital": "Vulna",
+   "longName": "Republic of Seytinemas"
+  },
+  "Shinam": {
+   "currency": "Myones",
+   "code": "MYO",
+   "capital": "Mirzulek",
+   "longName": "Federal Republic of Shinam"
+  },
+  "Shomjind": {
+   "currency": "Sicarw",
+   "code": "SIZ",
+   "capital": "City 1",
+   "longName": "United Republic of Shomjind"
+  },
+  "Siana": {
+   "currency": "Fanzu",
+   "code": "FNZ",
+   "capital": "Wadika",
+   "longName": "Republic of Siana"
+  },
+  "Sivoso": {
+   "currency": "Zarund",
+   "code": "ZAR",
+   "capital": "Amrata",
+   "longName": "Republic of Sivoso"
+  },
+  "Stinebar": {
+   "currency": "Stinebarian Oran",
+   "code": "STO",
+   "capital": "Laphaai",
+   "longName": "Republic of Stinebar"
+  },
+  "Suenan": {
+   "currency": "Suenan Kudai Yagok",
+   "code": "SKT",
+   "capital": "Daspuru",
+   "longName": "Kingdom of Suenan"
+  },
+  "Sunsokua": {
+   "currency": "Sunsokuan Mejit",
+   "code": "SMJ",
+   "capital": "Mikalu",
+   "longName": "Republic of Sunsokua"
+  },
+  "Taing": {
+   "currency": "Taingesez Eccea",
+   "code": "TEC",
+   "capital": "Kanrido",
+   "longName": "Republic of Taing"
+  },
+  "Taniduna": {
+   "currency": "Soobasa",
+   "code": "SOO",
+   "capital": "Zolittique",
+   "longName": "Republic of Taniduna"
+  },
+  "Taoisia": {
+   "currency": "Ikasa",
+   "code": "YAC",
+   "capital": "Kumazi",
+   "longName": "Federal Republic of Taoisia"
+  },
+  "Taval": {
+   "currency": "Oshikin",
+   "code": "OSH",
+   "capital": "Suraspa",
+   "longName": "Federal Republic of Taval"
+  },
+  "Terressin": {
+   "currency": "Terressin Araik",
+   "code": "TAR",
+   "capital": "Veloro",
+   "longName": "Republic of Terressin"
+  },
+  "Tomscilus": {
+   "currency": "Tomscilian Nie",
+   "code": "YAC",
+   "capital": "Ternyu",
+   "longName": "Republic of Tomscilus"
+  },
+  "Tonder": {
+   "currency": "Tonderian Zundetra",
+   "code": "TZU",
+   "capital": "Tonder",
+   "longName": "Republic of Tonder"
+  },
+  "Trevilla": {
+   "currency": "Trevillian Oran",
+   "code": "TRR",
+   "capital": "City Tirnsch",
+   "longName": "Republic of Trevilla"
+  },
+  "Trian": {
+   "currency": "Trian Velleci",
+   "code": "YAC",
+   "capital": "Treka",
+   "longName": "Republic of Trian"
+  },
+  "Tvecoca": {
+   "currency": "Oshikin",
+   "code": "OSH",
+   "capital": "Lurvani",
+   "longName": "Republic of Tvecoca"
+  },
+  "Ucrua": {
+   "currency": "Niehr",
+   "code": "NIE",
+   "capital": "Frevinta",
+   "longName": "Republic of Ucrua"
+  },
+  "Ukhdari": {
+   "currency": "Ukhdari Anasu",
+   "code": "UAN",
+   "capital": "Faramozan",
+   "longName": "Federal Republic of Ukhdari"
+  },
+  "Umarcia": {
+   "currency": "Umarcian Nie",
+   "code": "UMN",
+   "capital": "Hirvani",
+   "longName": "Federal Republic of Umarcia"
+  },
+  "Umendel": {
+   "currency": "Umendelite",
+   "code": "YAC",
+   "capital": "Vireptan",
+   "longName": "Republic of Umendel"
+  },
+  "United Delet": {
+   "currency": "Deletn Nie",
+   "code": "DNE",
+   "capital": "Mantraal",
+   "longName": "United Provinces of Delet"
+  },
+  "United Mihili": {
+   "currency": "Scyton",
+   "code": "SCY",
+   "capital": "Talashi",
+   "longName": "Federal Republic of United Mihili"
+  },
+  "Urbiqu": {
+   "currency": "Urbiquan Zundetra",
+   "code": "UZD",
+   "capital": "Alshira",
+   "longName": "Republic of Urbiqu"
+  },
+  "Uularin": {
+   "currency": "Yanden",
+   "code": "YAN",
+   "capital": "Zahlim",
+   "longName": "Republic of Uularin"
+  },
+  "Vayvele": {
+   "currency": "Vayvelean Hucico",
+   "code": "VHU",
+   "capital": "Talvani",
+   "longName": "Federal Republic of Vayvele"
+  },
+  "Veelmit": {
+   "currency": "Veelmitian Oran",
+   "code": "VOR",
+   "capital": "Anohan",
+   "longName": "Federal Republic of Veelmit"
+  },
+  "Verste": {
+   "currency": "Soreo",
+   "code": "SOR",
+   "capital": "Kaimlo",
+   "longName": "Federal Republic of Verste"
+  },
+  "Verusa": {
+   "currency": "Yachirar",
+   "code": "YAC",
+   "capital": "Huifarn",
+   "longName": "Federal Republic of Verusa"
+  },
+  "Vesozata": {
+   "currency": "Vesozata Oran",
+   "code": "VOR",
+   "capital": "Korvani",
+   "longName": "Federal Republic of Vesozata"
+  },
+  "Viussi": {
+   "currency": "Xinni",
+   "code": "XIN",
+   "capital": "Zambhori",
+   "longName": "Republic of Viussi"
+  },
+  "Volver": {
+   "currency": "Volvern Dwal",
+   "code": "VDW",
+   "capital": "Drolmukhazin",
+   "longName": "Republic of Volver"
+  },
+  "Walporein": {
+   "currency": "Walporei Oran",
+   "code": "WOR",
+   "capital": "City",
+   "longName": "Republic of Walporein"
+  },
+  "Welenu Fana": {
+   "currency": "Fanian Lahn",
+   "code": "YAC",
+   "capital": "Skalvira",
+   "longName": "Republic of Welenu Fana"
+  },
+  "Western Migoku": {
+   "currency": "Western Migokan Islatan",
+   "code": "MIS",
+   "capital": "Jemlosta",
+   "longName": "Republic of Western Migoku"
+  },
+  "Wundry": {
+   "currency": "Andgi",
+   "code": "AND",
+   "capital": "Teveme",
+   "longName": "Kritta Republic of Wundry"
+  },
+  "Yaxuto": {
+   "currency": "Ilessande",
+   "code": "ILE",
+   "capital": "Khorin",
+   "longName": "Great Yaxutan Republic"
+  },
+  "Yoprioq": {
+   "currency": "Yoprioqan Mejit",
+   "code": "YMJ",
+   "capital": "Tufariyan",
+   "longName": "Republic of Yoprioq"
+  },
+  "Yutnitu": {
+   "currency": "Xysuo",
+   "code": "XYS",
+   "capital": "Teroc",
+   "longName": "Republic of Yutnitu"
+  },
+  "Zenashan": {
+   "currency": "Chelli",
+   "code": "CHL",
+   "capital": "Zirafu",
+   "longName": "Federal Republic of Zenashan"
+  },
+  "Zhanshe": {
+   "currency": "Urusur Zhanshean",
+   "code": "UZH",
+   "capital": "Tumnar",
+   "longName": "Republic of Zhanshe"
+  },
+  "Ztesh": {
+   "currency": "Soreo",
+   "code": "SOR",
+   "capital": "Nakos",
+   "longName": "Federal Republic of Ztesh"
+  }
+ }
+}
