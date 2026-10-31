@@ -169,7 +169,8 @@ const nominal = (r) => !!r && ['n', 'pron'].includes(r.entry.pos);
 export function readBack(state, text) {
     const index = formIndex(state);
     const sentences = [];
-    for (const part of String(text).match(/[^.!?]+[.!?]?/g) || []) {
+    // (a point between digits is a decimal's: "2.72")
+    for (const part of String(text).match(/(?:[^.!?]|\.(?=\d))+[.!?]?/g) || []) {
         const trimmed = part.trim();
         if (!trimmed) continue;
         const tokens = trimmed.normalize('NFC').match(/[\p{L}\p{M}'’ʼ]+(?:-[\p{L}\p{M}'’ʼ]+)*|,/gu) || [];

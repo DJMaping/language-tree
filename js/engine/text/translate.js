@@ -212,12 +212,13 @@ function numberGlosses(w) {
     if (TEENS[w]) return ['ten', UNIT_WORDS[TEENS[w]]];
     const m = /^([a-z]+ty)-([a-z]+)$/.exec(w);
     if (m && TEN_WORDS.includes(m[1]) && UNIT_WORDS.includes(m[2])) return [m[1], m[2]];
-    if (!/^\d+$/.test(w) || +w === 0 || +w >= 1e6) return null;
+    // (to the billions: "7,491,042 square kilometres", seven million four hundred ninety one thousand forty two)
+    if (!/^\d+$/.test(w) || +w === 0 || +w >= 1e12) return null;
     const below = (n) => [...(n >= 100 ? [...(n >= 200 ? [UNIT_WORDS[Math.floor(n / 100)]] : []), 'hundred'] : []), TEN_WORDS[Math.floor((n % 100) / 10)], UNIT_WORDS[n % 10]].filter(Boolean);
-    const n = +w, th = Math.floor(n / 1000);
-    return [...(th ? [...(th > 1 ? below(th) : []), 'thousand'] : []), ...below(n % 1000)];
+    const n = +w, bn = Math.floor(n / 1e9), mn = Math.floor((n % 1e9) / 1e6), th = Math.floor((n % 1e6) / 1000);
+    return [...(bn ? [...below(bn), 'billion'] : []), ...(mn ? [...below(mn), 'million'] : []), ...(th ? [...(th > 1 || n >= 1e6 ? below(th) : []), 'thousand'] : []), ...below(n % 1000)];
 }
-const QUANT = { any: 'some', all: 'all', every: 'every', each: 'every', some: 'some', many: 'many', few: 'few', much: 'much', more: 'more', most: 'most', less: 'less', both: 'both', no: 'none', none: 'none', enough: 'enough', half: 'half', several: 'some', various: 'many', numerous: 'many' };
+const QUANT = { any: 'some', all: 'all', every: 'every', each: 'every', some: 'some', many: 'many', few: 'few', much: 'much', more: 'more', most: 'most', less: 'less', both: 'both', no: 'none', none: 'none', enough: 'enough', half: 'half', several: 'some', various: 'many', numerous: 'many', additional: 'more', multiple: 'many', extra: 'more' };
 const INTERJ = { hello: 'hello', hi: 'hello', thanks: 'thanks', thank: 'thanks', 'thank you': 'thanks', please: 'please', goodbye: 'goodbye', bye: 'goodbye', yes: 'yes', no: 'no' };
 
 let LEX = null;
@@ -429,8 +430,16 @@ function markMonths(sentence) {
 function tokenise(sentence) {
     // "the 5th", "1st May": the number; "450,000": one figure; "3–1": a score, kept as written (a word of letters till it is read)
     const letters = (n) => String(n).replace(/\d/g, (d) => 'abcdefghij'[d]);
+    // (the wiki's own spaces and dashes: "61&nbsp;million", "3&ndash;1")
+    sentence = sentence.replace(/&nbsp;/g, ' ').replace(/&ndash;/g, '–').replace(/&mdash;/g, ', ').replace(/&amp;/g, ' and ')
+        // (a measure given again in another unit, in brackets, "7,491,042 square kilometres (4,654,717 sq mi)", said once)
+        .replace(/\s*\(\s*[\d,.]+\s*(?:sq\.?\s*|square\s+)?(?:mi|km|km2|km²|miles|kilometres|kilometers|metres|meters|ft|acres)\s*\)/gi, '');
     sentence = markMonths(sentence).replace(/\b(\d+)(st|nd|rd|th)\b/g, '$1').replace(/(\d),(?=\d{3}\b)/g, '$1§')
-        .replace(/\b(\d+)\s*[–-]\s*(\d+)\b/g, (m, a, b) => `scorez${letters(a)}z${letters(b)}`);
+        .replace(/\b(\d+)\s*[–-]\s*(\d+)\b/g, (m, a, b) => `scorez${letters(a)}z${letters(b)}`)
+        // "2.72 goals", "13.3 million": a decimal, kept as written as a score is
+        .replace(/\b(\d+)\.(\d+)\b/g, (m, a, b) => `decimalz${letters(a)}z${letters(b)}`)
+        // "the 1730s": the decade, as written
+        .replace(/\b(\d{3}0)s\b/g, (m, a) => `decadez${letters(a)}`);
     let s = ` ${sentence.toLowerCase()} `
         .replace(/\b(it|he|she|that|what|where|who|there|here|how|this)[’']s\b/g, '$1 is')
         // "you all", "all of you", "both of you": the plural "you"
@@ -457,6 +466,44 @@ function tokenise(sentence) {
     s = s.replace(/\bneither (.+?) nor /g, 'neither_nor $1 and ');
     // "since the war", "since 1700", "since its founding": from then, a preposition (before a clause, "since I was a child", it is "because")
     s = s.replace(/\b(?:ever )?since (?=(?:the|its|their|his|her|our|my|your|a|an|this|these|those)\b|\d|month_)/g, 'from ');
+    // "the first to be hosted by Etirha", "she is the first woman to win the prize": the one that was (or has been) so, a relative clause as the
+    // languages say it (after "is", the one that has; else the one that did)
+    s = s.replace(/\b(?:(is|are) )?(the (?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|last|next)(?: [a-z'-]+){0,6}?) to (be )?([a-z]+)\b/g, (m, cop, np, be, v) => {
+        const lead = cop ? `${cop} ${np}` : np;
+        if (be) return `${lead} that ${cop ? 'has been' : 'was'} ${v}`;
+        const vv = verbOf(v);
+        if (!vv || vv.tense !== 'PRS' || AUX.has(v)) return m;
+        return `${lead} that ${cop ? 'has ' : ''}${englishPast(v)}`;
+    });
+    // "first by goal difference and then by goals scored": then, which says the "and" too (and "and although", "and when": the second word)
+    s = s.replace(/\band then\b/g, 'then').replace(/\band (?=(?:although|though|when|if|because|while|after|before|until|unless)\b)/g, '');
+    // "the first time the trophy was awarded", "the last time they met": the time when it was
+    s = s.replace(/\b(the (?:first|second|third|last|only|next) time) (?=(?:the|a|an|his|her|their|its|our|my|he|she|they|we|i|you|it)\b)/g, '$1 when ');
+    // "500 square kilometres": the measure as written ("sq kilometres"), not a town's square
+    s = s.replace(/\bsquare (kilomet(?:re|er)s?|miles?|met(?:re|er)s?)\b/g, 'sq $1');
+    // "the region known as the Demeeri": the region that is called so (not "he is known as the king", nor between commas, a participle there)
+    // (nor after a word that says how it is known, ", commonly known as Amchan,", which is the participle)
+    const ADV_KNOWN = 'commonly|also|locally|widely|popularly|often|sometimes|historically|formerly|officially|usually|generally';
+    s = s.replace(new RegExp(`(?<!\\b(?:is|are|was|were|be|been|being|became|become|${ADV_KNOWN}|,)) (?:(?:${ADV_KNOWN}) )?known as `, 'g'), ' that is called ')
+        // (", commonly known as Amchan,": the participle between commas, its "commonly" said by the participle alone)
+        .replace(new RegExp(`, (?:${ADV_KNOWN}) known as `, 'g'), ', known as ');
+    // "the 1664 tournament having been awarded but abandoned": it had been; ", having been suspended from the competition": because it had been
+    // (not opening the sentence, "Having been crowned, the king...", a participle there)
+    s = s.replace(/, having been /g, ', because had been ').replace(/(?<=[a-z0-9§] )having been\b/g, 'had been');
+    // "with each team playing the other three sides in its group": while each team was playing them
+    s = s.replace(/\bwith ((?:each|every|one|the|all|both|two|three|four|its|their|his|her)(?: [a-z'-]+){1,3}?) ([a-z]+ing)\b/g, (m, np, ing) => {
+        const words = np.split(' '), last = words[words.length - 1];
+        if (verbOf(ing)?.tense !== 'PROG' || words.some((x) => AUX.has(x) || CONJ.has(x) || PREPS[x]) || !nounOf(last)) return m;
+        const plural = /^(all|both|two|three|four)$/.test(words[0]) || nounOf(last).plural;
+        return `while ${np} ${plural ? 'were' : 'was'} ${ing}`;
+    });
+    // "following the war": after it; "the following year": after a year; "the following edition": the next
+    s = s.replace(/\bfollowing (?=(?:the|a|an|his|her|their|its|this|that|these|those)\b|\d)/g, 'after ')
+        .replace(/\bthe following (day|week|month|year|season|summer|winter|spring|autumn)\b/g, 'after a $1').replace(/\bthe following\b/g, 'the next');
+    // "an estimated 11 million people": about 11 million
+    s = s.replace(/\ban estimated (?=\d)/g, 'about ');
+    // "it is located in the north": it lies there
+    s = s.replace(/\b(is|are|was|were) (?:located|situated)\b/g, (m, b) => ({ is: 'lies', are: 'lie' })[b] ?? 'lay');
     // "the squad consisted of 18 players", "is made up of": had 18 players
     s = s.replace(/\b(is|are|was|were) (?:comprised|composed|made up) of\b/g, (m, b) => ({ is: 'has', are: 'have' })[b] ?? 'had')
         .replace(/\bconsist(s|ed|ing)? of\b/g, (m, e) => ({ s: 'has', ed: 'had', ing: 'having' })[e] ?? 'have')
@@ -469,6 +516,19 @@ function tokenise(sentence) {
     const pw = Object.keys(PREPS).filter((x) => !/\s|without|except/.test(x)).join('|');
     s = s.replace(new RegExp(`\\b(?:${pw}) (?:or|and) (${pw}) `, 'g'), '$1 ');
     for (const p of PHRASES()) s = s.replace(new RegExp(`\\b${p}\\b`, 'g'), p.replace(/\s/g, '_'));
+    // "the group-stage fixtures", "the second-largest city", "a twenty-four-team field": a compound of words English knows, read as its words
+    // (not a name, "Areoix-Lie", nor one ending in a verb's form, "short-lived", "city-states", which would read as a verb)
+    const named = new Set((sentence.match(/\p{Lu}\p{L}*(?:-\p{L}+)+/gu) || []).map((x) => x.toLowerCase()));
+    const known = (p, last) => p.length > 1 && englishWord(p) && !(last && verbOf(p) && /(s|ed|ing)$/.test(p));
+    const allKnown = (ps) => ps.every((p, k) => known(p, k === ps.length - 1));
+    s = s.replace(/[a-z]+(?:-[a-z]+)+/g, (m) => {
+        if (named.has(m) || englishWord(m)) return m;
+        const parts = m.split('-');
+        // (nor one ending in a particle, "kick-off", "shoot-out", a noun English made of a verb and its particle)
+        if (PREPS[parts[parts.length - 1]]) return m;
+        for (let k = parts.length - 1; k >= 1; k--) if (numberGlosses(parts.slice(0, k).join('-')) && allKnown(parts.slice(k))) return `${parts.slice(0, k).join('-')} ${parts.slice(k).join(' ')}`;
+        return allKnown(parts) ? parts.join(' ') : m;
+    });
     // (a name's 's is not part of it: "Ukhdari's capital")
     const raw = (sentence.match(/[A-Za-zÀ-ɏ'’-]+|[.,!?;:]/g) || []).map((t) => t.replace(/['’]s?$/, ''));
     // a capital mid-sentence is a name; so is one at the start that is no English word ("Borshavi is big")
@@ -479,12 +539,29 @@ function tokenise(sentence) {
     const isName = (t) => caps.has(t) || (t.includes('_') && t.split('_').every((p) => caps.has(p)));
     // Andah's own farm species are words, not names, though written with a capital (lexicon/relabel.js): "Farl" is the old "dog"
     const score = (t) => { const m = /^scorez([a-j]+)z([a-j]+)$/.exec(t); return m ? m.slice(1).map((x) => x.replace(/[a-j]/g, (c) => 'abcdefghij'.indexOf(c))).join('–') : null; };
+    const decimal = (t) => { const m = /^decimalz([a-j]+)z([a-j]+)$/.exec(t); return m ? m.slice(1).map((x) => x.replace(/[a-j]/g, (c) => 'abcdefghij'.indexOf(c))).join('.') : null; };
+    const decade = (t) => { const m = /^decadez([a-j]+)$/.exec(t); return m ? `${m[1].replace(/[a-j]/g, (c) => 'abcdefghij'.indexOf(c))}s` : null; };
     const toks = s.match(/[a-zÀ-ɏ_'-]+\d*|\d+(?:§\d{3})*|[.,!?;:]/g)?.map((t) => (score(t) ? { w: score(t), proper: true, score: true }
+        : decimal(t) ? { w: decimal(t), proper: true, decimal: true } : decade(t) ? { w: decade(t), proper: true, decimal: true }
+            // the measures the world borrows as they are written ("kilometres", "sq mi"), kept as names are
+            : UNITS.has(t) ? { w: t, proper: true, name: true }
         : /§/.test(t) ? { w: t.replace(/§/g, ''), proper: false, grouped: true }
             // (a name English has no plain word for is only a name, however its ending reads: "Arten")
             : readGloss(t) ? { w: readGloss(t), proper: false } : { w: t.replace(/_/g, ' '), proper: isName(t), name: isName(t) && !plainEnglish(t.replace(/_/g, ' ')) })) || [];
+    // "United Delet", "New Ayre", "Port Kahina": an English word that begins names, written with a capital before a name, is part of it
+    for (let k = toks.length - 2; k >= 0; k--) {
+        if (!toks[k + 1].name || !NAME_LEADS.has(toks[k].w) || toks[k].name || !(toks[k].proper || k === 0)) continue;
+        toks[k + 1] = { ...toks[k + 1], w: `${toks[k].w} ${toks[k + 1].w}` };
+        toks.splice(k, 1);
+    }
     // "Halvik Sorent scored twice": two names side by side, neither an English word, are one name (a person's own name and the family's)
     for (let k = toks.length - 1; k > 0; k--) if (toks[k].name && toks[k - 1].name) { toks[k - 1] = { ...toks[k - 1], w: `${toks[k - 1].w} ${toks[k].w}` }; toks.splice(k, 1); }
+    // "the groups were each contested", "they all came": a quantifier floated off its noun, kept on the verb for readClause to put back
+    for (let k = toks.length - 2; k > 0; k--) {
+        if (!['each', 'all', 'both'].includes(toks[k].w) || !isVerbish(toks[k + 1]) || DETS.has(toks[k + 1].w)) continue;
+        const before = toks[k - 1];
+        if (AUX.has(before.w) || SUBJECT_PRONOUNS.has(before.w) || nounOf(before.w)?.plural) { toks[k + 1] = { ...toks[k + 1], float: QUANT[toks[k].w] }; toks.splice(k, 1); }
+    }
     return toks;
 }
 
@@ -541,7 +618,9 @@ function splitClauses(tokens) {
     // (a noun after a subject pronoun is a verb too: "if it rains, ...")
     const afterSubject = (toks, k) => k > 0 && (SUBJECT_PRONOUNS.has(toks[k - 1].w) || toks[k - 1].w === 'it');
     // (not a word after "the" or "its": "the death of its last emperor")
-    const hasVerb = (toks, opening = false) => toks.some((t, k) => (verbOf(t.w) && !(k > 0 && DETS.has(toks[k - 1].w))) || ['will', 'can', 'must'].includes(t.w) || (afterSubject(toks, k) && !!convertedVerb(t.w)))
+    // (and a noun's verb in its past after a noun: "the group worked, while...", "work" a noun the language makes a verb of)
+    const pastAfterNoun = (toks, k) => k > 0 && /ed$/.test(toks[k].w) && (!!nounOf(toks[k - 1].w) || toks[k - 1].proper) && !DETS.has(toks[k - 1].w) && !!convertedVerb(toks[k].w);
+    const hasVerb = (toks, opening = false) => toks.some((t, k) => (verbOf(t.w) && !(k > 0 && DETS.has(toks[k - 1].w))) || ['will', 'can', 'must'].includes(t.w) || ((afterSubject(toks, k) || pastAfterNoun(toks, k)) && !!convertedVerb(t.w)))
         || (opening && toks.length > 1 && nounCommand(toks, 0));
     for (let i = 0; i < tokens.length; i++) {
         const t = tokens[i];
@@ -616,7 +695,8 @@ const TELL_VERBS = new Set(['tell', 'show', 'teach', 'warn', 'promise', 'remind'
 const isVerbish = (t) => !!t && (AUX.has(t.w) || !!verbOf(t.w) || (/[^e]ed$/.test(t.w) && t.w.length > 5 && !nounOf(t.w) && !!(nounOf(t.w.slice(0, -2)) || nounOf(t.w.slice(0, -1)))));
 const atBoundary = (t) => !t || [',', ';', ':', '.', '!', '?'].includes(t.w);
 /** Whether "no" at k counts what follows it ("no man", "no bespoke trophy") rather than answering ("No, I will not go"). */
-const noCounts = (toks, k) => { const n = toks[k + 1]; return !atBoundary(n) && !PRONOUNS[n.w] && !AUX.has(n.w) && !(verbOf(n.w) && !nounOf(n.w)) && !CONJ.has(n.w); };
+// (a participle before a noun is of what it counts too: "no rotating cup was awarded", "no opening match")
+const noCounts = (toks, k) => { const n = toks[k + 1]; return !atBoundary(n) && !PRONOUNS[n.w] && !AUX.has(n.w) && !(verbOf(n.w) && !nounOf(n.w) && !(/(ing|ed|en)$/.test(n.w) && !!nounOf(toks[k + 2]?.w ?? ''))) && !CONJ.has(n.w); };
 /** Whether a word, after the one before it, still belongs to a noun phrase ("the horse", "drink water"), so a noun that is a verb too is the noun. */
 const inNP = (prev) => !!prev && (DETS.has(prev) || !!PREPS[prev] || !!numberGlosses(prev) || !!QUANT[prev] || (!!adjOf(prev) && !nounOf(prev)) || (!!verbOf(prev) && !AUX.has(prev)));
 
@@ -652,6 +732,8 @@ function relativeEnd(toks, s, h) {
     for (let k = j; k < toks.length; k++) {
         const t = toks[k];
         if (stop(t)) { end = k; break; }
+        // ("who built the city and who ruled it died": a second relative clause starts at the "and", read as one of its own by extractRelatives)
+        if (['and', 'or', 'but'].includes(t.w) && ['who', 'which', 'that'].includes(toks[k + 1]?.w) && isVerbish(toks[k + 2])) return k;
         if (CONJ.has(t.w)) {
             const after = toks.slice(k + 1);
             const until = after.findIndex(atBoundary);
@@ -699,13 +781,15 @@ function readRelative(w, body, head, prep, missing) {
     const subjectGap = !p && (isVerbish(body[0]) || body[0].w === 'not' || ((advOf(body[0].w) || TIME_WORDS.has(body[0].w)) && isVerbish(body[1])));
     if (subjectGap) {
         // "which staged the opening match and was the only ground": a second verb of the same one, after "and", "but" or "or"
-        const cut = body.findIndex((t, k) => k > 0 && ['and', 'but', 'or'].includes(t.w) && (isVerbish(body[k + 1]) || body[k + 1]?.w === 'not'));
+        // (or "... and which was presented": the relative word said again)
+        const again = (k) => ['which', 'who', 'that'].includes(body[k + 1]?.w) && isVerbish(body[k + 2]);
+        const cut = body.findIndex((t, k) => k > 0 && ['and', 'but', 'or'].includes(t.w) && (isVerbish(body[k + 1]) || body[k + 1]?.w === 'not' || again(k)));
         const first = cut > 0 ? body.slice(0, cut) : body;
         const c = readClause([gapPron, ...first], missing, false);
         if (!c.verb) return null;
         const more = [];
         if (cut > 0) {
-            const m = readClause([gapPron, ...body.slice(cut + 1)], missing, false);
+            const m = readClause([gapPron, ...body.slice(cut + (again(cut) ? 2 : 1))], missing, false);
             if (m.verb) more.push({ link: body[cut].w, clause: m, gap: m.passive ? 'object' : 'subject' });
         }
         // "the city that was built by the king": a passive's subject is the one done to, which readClause has made the object
@@ -719,6 +803,35 @@ function readRelative(w, body, head, prep, missing) {
     return { gap: 'object', clause: c, word: w, human };
 }
 
+/**
+ * Whether the clause (or, `whole`, the sentence) has a finite verb before position h ("was an international tournament | contested by"),
+ * not a word a determiner makes a noun of, nor one used as a quality ("the reigning champions").
+ */
+function finiteIn(toks, h, whole = false) {
+    let from = whole ? 0 : h;
+    while (from > 0 && !atBoundary(toks[from - 1]) && !CONJ.has(toks[from - 1].w)) from--;
+    for (let k = from; k < h; k++) if (AUX.has(toks[k].w) || (['PST', 'PRS'].includes(verbOf(toks[k].w)?.tense) && !nounOf(toks[k].w) && !DETS.has(toks[k - 1]?.w))) return true;
+    return false;
+}
+
+/**
+ * Whether a past form is the participle too ("held", "built", "known", "contested"), so it can stand after its noun as "which was held";
+ * not a past only ("went", "came", "saw"), which after a noun is the clause's verb.
+ */
+const PURE_PAST = new Set(['came', 'became', 'ran', 'overcame']);
+function participleForm(w) {
+    const irr = IRREGULAR_VERBS[w];
+    if (!irr) return /(ed|en|wn|lt)$/.test(w);
+    if (irr[1] === 'PRF') return true;
+    if (irr[1] !== 'PST' || PURE_PAST.has(w)) return false;
+    return !Object.values(IRREGULAR_VERBS).some(([l, t]) => l === irr[0] && t === 'PRF');
+}
+/** Whether an auxiliary comes later in the clause ("teams eliminated at the same stage | are ranked"): the participle before it is no verb of the clause. */
+function auxAfter(toks, s) {
+    for (let k = s; k < toks.length && !atBoundary(toks[k]) && !CONJ.has(toks[k].w); k++) if (['is', 'are', 'was', 'were', 'has', 'have', 'had', 'will'].includes(toks[k].w)) return true;
+    return false;
+}
+
 /** Take each relative clause out of the sentence and hang it on its noun. */
 const SUBJECT_PRONOUNS = new Set(['i', 'you', 'he', 'she', 'we', 'they']);
 function extractRelatives(toks, missing) {
@@ -729,7 +842,26 @@ function extractRelatives(toks, missing) {
         // "the army, led by the king, crossed", "the temple, built in 800, is old": a participle between commas, "which was led..."
         const vw = verbOf(w);
         const participle = !zero && !REL_WORDS.has(w) && toks[r - 1].w === ',' && !!vw && ['PST', 'PRF'].includes(vw.tense) && !AUX.has(w);
-        if ((!REL_WORDS.has(w) && !zero && !participle) || (toks[r].proper && !zero)) continue;
+        // "an international tournament contested by the national teams", "the last edition contested for eight years": a participle right after its noun,
+        // a preposition after it and the clause's own verb before (not "the soldiers fought by the river", where it is the clause's verb)
+        const reduced = !zero && !participle && !REL_WORDS.has(w) && !!vw && ['PST', 'PRF'].includes(vw.tense) && participleForm(w) && !AUX.has(w) && !!PREPS[toks[r + 1]?.w]
+            && (toks[r - 1].proper || (!!nounOf(toks[r - 1].w) && !PRONOUNS[toks[r - 1].w])) && (finiteIn(toks, r - 1) || auxAfter(toks, r + 1));
+        if ((!REL_WORDS.has(w) && !zero && !participle && !reduced) || (toks[r].proper && !zero)) continue;
+        // "the cup, which had been awarded since 1668 and which was presented to the winners": a second one on the same noun, after "and"
+        if (['who', 'which', 'that'].includes(w) && ['and', 'but', 'or'].includes(toks[r - 1]?.w) && toks[r - 2]?.rel) {
+            const owner = toks[r - 2];
+            let end = relativeEnd(toks, r + 1, r - 2);
+            if (end < 0) end = toks.length;
+            const lacking = new Set();
+            const rel2 = readRelative(w, toks.slice(r + 1, end), owner, null, lacking);
+            if (rel2 && ['subject', 'object'].includes(rel2.gap)) {
+                for (const m of lacking) missing.add(m);
+                toks[r - 2] = { ...owner, rel: { ...owner.rel, more: [...(owner.rel.more || []), { link: toks[r - 1].w, clause: rel2.clause, gap: rel2.gap }] } };
+                toks.splice(r - 1, end - r + 1);
+                r = r - 2;
+                continue;
+            }
+        }
         // "the house in which I live": the preposition goes with the gap
         const prep = !zero && PREPS[toks[r - 1].w] && ['which', 'whom'].includes(w) ? toks[r - 1].w : null;
         // (", in which ...": the comma before the preposition makes it one between commas too)
@@ -737,15 +869,22 @@ function extractRelatives(toks, missing) {
         const h = r - 1 - (prep ? 1 : 0) - (comma ? 1 : 0);
         const head = toks[h];
         // (or "the first", "the last", "the only": "the first for which the cup was played")
-        const standing = (ORDINALS[head?.w] || ['last', 'only', 'same'].includes(head?.w)) && toks[h - 1]?.w === 'the';
-        if (!head || !(head.proper || standing || (nounOf(head.w) && !PRONOUNS[head.w] && !TIME_WORDS.has(head.w) && !numberGlosses(head.w)))) continue;
+        const standing = ((ORDINALS[head?.w] || ['last', 'only', 'same'].includes(head?.w)) && toks[h - 1]?.w === 'the') || head?.w === 'final';
+        // (and a word English has no meaning for after a determiner or a quality: "a bicameral legislature that is called the National Diet")
+        const unknownNoun = /^[a-z]+$/.test(head?.w ?? '') && !englishWord(head.w) && !!toks[h - 1] && (DETS.has(toks[h - 1].w) || !!adjOf(toks[h - 1].w) || (/^[a-z]+$/.test(toks[h - 1].w) && !englishWord(toks[h - 1].w)));
+        if (!head || !(head.proper || standing || unknownNoun || (nounOf(head.w) && !PRONOUNS[head.w] && !TIME_WORDS.has(head.w) && !numberGlosses(head.w)))) continue;
         if ((w === 'that' || zero) && (CONTENT_NOUNS.has(head.w) || tellBefore(toks, h))) continue;
-        let stop = comma ? toks.findIndex((t, k) => k > r && atBoundary(t)) : relativeEnd(toks, zero ? r : r + 1, h);
+        // (one with no word to open it runs to the clause's end, a conjunction or another verb)
+        let stop = reduced ? toks.findIndex((t, k) => k > r && (atBoundary(t) || CONJ.has(t.w) || (isVerbish(t) && !PREPS[t.w] && !nounOf(t.w))))
+            : comma ? toks.findIndex((t, k) => k > r && atBoundary(t)) : relativeEnd(toks, zero ? r : r + 1, h);
         if (stop < 0) stop = toks.length;
         // (the words it lacks counted only once it is taken as one)
         const lacking = new Set();
-        if (participle && !(toks[stop]?.w === ',' && isVerbish(toks[stop + 1]))) continue;
-        const rel = participle ? readRelative('which', [{ w: 'was', proper: false }, ...toks.slice(r, stop)], head, null, lacking)
+        // (or at the sentence's end, after its verb: "a trophy, the Wulfen, commissioned by the federation.")
+        // (a finite verb before it, not one used as a quality: "the reigning champions Verusa, winners of the cup, qualified" has its verb still to come)
+        const atEnd = (!toks[stop] || ['.', '!', '?', ';'].includes(toks[stop].w)) && finiteIn(toks, h, true);
+        if (participle && !((toks[stop]?.w === ',' && isVerbish(toks[stop + 1])) || atEnd)) continue;
+        const rel = participle || reduced ? readRelative('which', [{ w: 'was', proper: false }, ...toks.slice(r, stop)], head, null, lacking)
             : readRelative(zero ? 'that' : w, toks.slice(zero ? r : r + 1, stop), head, prep, lacking);
         if (!rel) continue;
         // with no word to mark it, only where its own clause keeps a verb ("in the morning we eat", "one day he went" are no relative clauses)
@@ -789,6 +928,14 @@ function extractAppositions(toks, missing) {
     return toks;
 }
 
+/** English words that begin a place's name, before the name itself ("United Delet", "New Ayre", "Port Kahina", "North Raverian"). */
+const NAME_LEADS = new Set(['united', 'new', 'north', 'south', 'east', 'west', 'northern', 'southern', 'eastern', 'western', 'upper', 'lower', 'great', 'greater',
+    'grand', 'old', 'saint', 'st', 'port', 'mount', 'lake', 'cape', 'fort', 'san', 'santa']);
+/** Measures written as the world writes them, kept as written (the languages have no word of their own for a kilometre). */
+const UNITS = new Set(['km', 'km2', 'kilometre', 'kilometres', 'kilometer', 'kilometers', 'mi', 'mile', 'miles', 'sq', 'metre', 'metres', 'meter', 'meters', 'hectare', 'hectares', 'km²', 'm²']);
+/** Titles and parts a person or a side holds, said before the name ("the hosts Lycroa", "forward Halvor Marzeti"). */
+const ROLE_WORDS = new Set(['host', 'hosts', 'holder', 'holders', 'champion', 'champions', 'winner', 'winners', 'forward', 'midfielder', 'defender', 'goalkeeper', 'captain', 'striker', 'winger',
+    'player', 'coach', 'manager', 'king', 'queen', 'emperor', 'empress', 'prince', 'princess', 'president', 'chancellor', 'minister', 'general', 'admiral', 'vocalist', 'singer', 'poet', 'composer', 'architect', 'sculptor']);
 /** One noun phrase, from position i: -> [np, next index]. */
 function readNP(toks, i, missing, { compound = true } = {}) {
     const start = i;
@@ -805,11 +952,14 @@ function readNP(toks, i, missing, { compound = true } = {}) {
         // "the first king", "the fifth day": an ordinal, the language's own where it has one, else its number standing by the noun
         if (ORDINALS[w] && !np.head && toks[i + 1] && (nounOf(toks[i + 1].w) || adjOf(toks[i + 1].w) || QUANT[toks[i + 1].w])) { np.adjs.push(ORDINALS[w]); any = true; continue; }
         // ("she was the first", "the first for which the cup was played": the ordinal standing for what it counts)
-        if (ORDINALS[w] && np.det && !np.head) { np.adjs.push(ORDINALS[w]); if (toks[i].rel) np.rel = toks[i].rel; any = true; continue; }
+        if (ORDINALS[w] && (np.det || np.possessor) && !np.head) { np.adjs.push(ORDINALS[w]); if (toks[i].rel) np.rel = toks[i].rel; any = true; continue; }
         // "the final", "in the final": the last match
-        if (w === 'final' && np.det && !np.head && !(toks[i + 1] && (nounOf(toks[i + 1].w) || adjOf(toks[i + 1].w)))) { np.adjs.push(adjOf('last') ?? 'last'); np.head = 'match (game)'; any = true; continue; }
+        // (not before a name: "in the final Arten beat Emara")
+        if (w === 'final' && np.det && !np.head && !(toks[i + 1] && !toks[i + 1].name && (nounOf(toks[i + 1].w) || adjOf(toks[i + 1].w) || (verbOf(toks[i + 1].w)?.tense === 'PRS' && !/s$/.test(toks[i + 1].w) && !AUX.has(toks[i + 1].w))))) { np.adjs.push(adjOf('last') ?? 'last'); np.head = 'match (game)'; if (toks[i].rel) np.rel = toks[i].rel; any = true; continue; }
         // "nothing", "something", "someone": its own word where the lexicon has one, else "some person"
         if (['nothing', 'something', 'someone'].includes(w) && !np.head && !np.pron) { if (w === 'someone') { np.quant ??= 'some'; np.head = 'person'; } else np.head = w; any = true; continue; }
+        // "the top two teams", "the bottom two": where they stand, a quality before the number
+        if (['top', 'bottom'].includes(w) && !np.head && numberGlosses(toks[i + 1]?.w ?? '') && nounOf(w)) { np.adjs.push(nounOf(w).gloss); any = true; continue; }
         const ng = numberGlosses(w);
         if (ng && !np.head) {
             if (toks[i].grouped) np.grouped = true;
@@ -855,23 +1005,45 @@ function readNP(toks, i, missing, { compound = true } = {}) {
             Object.assign(np, { det: null, num: null, quant: null, adjs: [], head: null, pron: null, possessor: owner, plural: false, proper: null });
             continue;
         }
+        // ("In 1765 Acetoa had...": a year standing alone ends before a name, but for the calendar's own era, "1765 AFA")
+        if (toks[i].name && np.figure >= 1000 && np.figure < 10000 && !np.grouped && !np.det && !np.head && !['afa', 'bfa'].includes(w) && !UNITS.has(w.split(' ')[0])) break;
         if (toks[i].name && !np.head && !np.pron && !np.proper) { np.proper = w; any = true; if (toks[i].rel) np.rel = toks[i].rel; if (toks[i].appos) np.appos = toks[i].appos; continue; }
+        // "the hosts Lycroa", "Lycroan forward Halvor Marzeti": a name after the title or part it holds, the name with its kind (a name before them, whose it is)
+        if (ROLE_WORDS.has(w) && toks[i + 1]?.name && !np.head && !np.pron) {
+            const n = nounOf(w);
+            np.head = n?.gloss ?? 'player (sport)'; if (n?.plural) np.plural = true;
+            if (np.proper) np.possessor ??= { proper: np.proper, adjs: [] };
+            i++; np.proper = toks[i].w; if (toks[i].rel) np.rel = toks[i].rel; if (toks[i].appos) np.appos = toks[i].appos; any = true; continue;
+        }
         // "the opening match", "the remaining fixtures", "the entered teams": a participle before a noun is a quality of it, said with its verb
-        const pv = !np.head && !np.pron && !np.proper && /(ing|ed|en)$/.test(w) && !adjOf(w) && !nounOf(w) ? verbOf(w) : null;
+        // (after a name too, "the MAFVL qualifying tournament"; an -ing English also makes a noun of, before a noun)
+        const pv = !np.head && !np.pron && /(ing|ed|en)$/.test(w) && !adjOf(w) && (!nounOf(w) || (/ing$/.test(w) && !!nounOf(toks[i + 1]?.w ?? ''))) ? verbOf(w) : null;
         if (pv && ['PROG', 'PST', 'PRF'].includes(pv.tense) && toks[i + 1] && nounOf(toks[i + 1].w) && !verbOf(toks[i + 1].w)?.tense?.match(/PST|PRF/) && !AUX.has(toks[i + 1].w)) { np.adjs.push(pv.gloss); any = true; continue; }
         // "a very beautiful sunset": "very" with its adjective
         if (w === 'very' && !np.head && adjOf(toks[i + 1]?.w ?? '')) { np.adjs.push('very'); any = true; continue; }
-        if (adjOf(w) && !np.head && !(nounOf(w) && !(toks[i + 1] && (nounOf(toks[i + 1].w) || adjOf(toks[i + 1].w))))) { const dg = degreeIn(w); if (dg) np.adjs.push(dg.degree); np.adjs.push(adjOf(w)); if (toks[i].rel) np.rel ??= toks[i].rel; any = true; continue; }
+        if (adjOf(w) && !np.head && !(nounOf(w) && !(toks[i + 1] && (toks[i + 1].name || nounOf(toks[i + 1].w) || adjOf(toks[i + 1].w))))) { const dg = degreeIn(w); if (dg) np.adjs.push(dg.degree); np.adjs.push(adjOf(w)); if (toks[i].rel) np.rel ??= toks[i].rel; any = true; continue; }
         const n = nounOf(w);
         // "the group stage", "the home forward", "tournament revenue": a noun before another is a quality of it (not after a verb, where it may be
         // a second object: "gave the child water"), where the second is plainly a noun and ends the phrase
         const n2 = toks[i + 1] && nounOf(toks[i + 1].w);
         const after2 = toks[i + 2];
+        // (where the phrase ends: a boundary, an auxiliary, a preposition, a conjunction, a verb; or, a third noun between, after it: "the group stage fixtures were")
+        const ends = (t) => atBoundary(t) || AUX.has(t.w) || !!PREPS[t.w] || CONJ.has(t.w) || (!!verbOf(t.w) && !nounOf(t.w));
+        // "a replacement rotating trophy was introduced": a noun, a participle in -ing, and the noun they are both qualities of (not one in -ed, "the island gained independence")
+        if (compound && n && !np.head && !np.proper && !n.plural && /ing$/.test(toks[i + 1]?.w ?? '') && verbOf(toks[i + 1].w)?.tense === 'PROG'
+            && toks[i + 2] && nounOf(toks[i + 2].w) && ends(toks[i + 3])) { np.adjs.push(n.gloss); any = true; continue; }
+        // "Group B", "the Group C winners": a noun with the letter that names it, the letter as written after the noun (before another noun, a quality of it; "I" is no letter)
+        if (n && !np.head && !np.proper && /^[a-hj-z]$/.test(toks[i + 1]?.w ?? '') && toks[i + 1].proper) {
+            if (toks[i + 2] && nounOf(toks[i + 2].w) && !atBoundary(toks[i + 2])) np.adjs.push(n.gloss);
+            else { np.head = n.gloss; if (n.plural) np.plural = true; }
+            np.label = toks[i + 1].w.toUpperCase(); i++; any = true; continue;
+        }
         // (a verb in -s or -ed after a noun is its verb: "the road leads", "nobody lives")
         if (compound && n && !np.head && !np.proper && !n.plural && n2 && !PRONOUNS[toks[i + 1].w] && !(verbOf(toks[i + 1].w) && (!nounOf(toks[i + 1].w) || /(s|ed)$/.test(toks[i + 1].w)))
-            && (atBoundary(after2) || AUX.has(after2.w) || !!PREPS[after2.w] || CONJ.has(after2.w) || (verbOf(after2.w) && !nounOf(after2.w)))) { np.adjs.push(n.gloss); any = true; continue; }
+            && (ends(after2) || (nounOf(after2.w) && !PRONOUNS[after2.w] && !(verbOf(after2.w) && /(s|ed)$/.test(after2.w) && !nounOf(after2.w)?.plural) && ends(toks[i + 3])))) { np.adjs.push(n.gloss); any = true; continue; }
         // "the Bagusil Grand Stadium", "Velsar Park": a name with the kind of thing it names after it (not a verb: "Borshavi lies on the coast")
-        if (n && !np.head && np.proper && !verbOf(w)) { np.head = n.gloss; if (n.plural) np.plural = true; any = true; continue; }
+        // (a word that is a verb too only with a quality between, "the MAFVL qualifying tournament was contested", and no verb ending)
+        if (n && !np.head && np.proper && (!verbOf(w) || (np.adjs.length && !/(s|ed)$/.test(w) && (isVerbish(toks[i + 1]) || atBoundary(toks[i + 1]) || !!PREPS[toks[i + 1]?.w])))) { np.head = n.gloss; if (n.plural) np.plural = true; if (toks[i].rel) np.rel = toks[i].rel; any = true; continue; }
         // (a name is a whole noun phrase: "Borshavi lies on the coast")
         if (n && !np.head && !np.proper) {
             np.head = n.gloss; if (n.plural) np.plural = true; any = true;
@@ -900,7 +1072,7 @@ function readNP(toks, i, missing, { compound = true } = {}) {
             let k = i + 1;
             while (toks[k] && /^[a-z]+$/.test(toks[k].w) && !nounOf(toks[k].w) && !verbOf(toks[k].w) && !PREPS[toks[k].w] && !CONJ.has(toks[k].w) && !AUX.has(toks[k].w) && !DETS.has(toks[k].w)) k++;
             if (toks[k] && nounOf(toks[k].w) && k > i) { np.adjs.push(w); continue; }
-            np.head = null; np.unknown = w; continue;
+            np.head = null; np.unknown = w; if (toks[i].rel) np.rel = toks[i].rel; continue;
         }
         break;
     }
@@ -923,6 +1095,14 @@ function readNP(toks, i, missing, { compound = true } = {}) {
 
 /** One clause: -> { verb, tense, neg, question, subject, object, recipient, obliques, adverbs, link }. */
 function readClause(toks, missing, sentenceQuestion) {
+    // (the quantifier floated off the subject, put back on it: "the groups were each contested", every group was)
+    const float = toks.find((t) => t.float)?.float;
+    const c = readClauseBody(toks, missing, sentenceQuestion);
+    const np = c.surfaceSubject ?? c.subject;
+    if (float && np && !np.quant) np.quant = float;
+    return c;
+}
+function readClauseBody(toks, missing, sentenceQuestion) {
     const c = { link: null, subject: null, object: null, recipient: null, predicate: null, obliques: [], adverbs: [], verb: null, tense: 'PRS', neg: false, question: false, wh: null, imperative: false, interjections: [], complement: null };
     let i = 0;
     // a linking word; one that is a preposition too only where a clause follows it ("before the sun sets", not "before the war")
@@ -1021,8 +1201,20 @@ function readClause(toks, missing, sentenceQuestion) {
     // "Swimming in the river is dangerous": a verb in -ing first, with "is" to come, is the doing of it
     if (!c.subject && !c.wh && !auxes.length && /ing$/.test(toks[i]?.w ?? '') && verbOf(toks[i].w)?.tense === 'PROG' && toks.slice(i + 1).some((t) => ['is', 'was'].includes(t.w)) && convertedNoun(toks[i].w)) {
         c.subject = { det: null, num: null, quant: null, adjs: [], head: convertedNoun(toks[i].w), pron: null, possessor: null, plural: false, and: null, proper: null }; i++;
+        // ("Playing football was fun": what is done, right before "is" or "was", said as the doing's owner, "the playing of football")
+        if (toks[i] && !PREPS[toks[i].w] && !AUX.has(toks[i].w)) {
+            const [what, j] = readNP(toks, i, missing, { compound: false });
+            if (what && (what.head || what.proper || what.pron) && ['is', 'was'].includes(toks[j]?.w)) { c.subject.possessor = what; i = j; }
+        }
     }
-    if (!c.subject && !c.existential && !commandNoun && toks[i] && (!verbOf(toks[i].w) || PRONOUNS[toks[i].w] || (nounOf(toks[i].w) && verbNext))) {
+    if (!c.subject && !c.wh && !auxes.length && toks[i] && !nounOf(toks[i].w) && verbOf(toks[i].w)?.tense === 'PRS' && PREPS[toks[i + 1]?.w] && convertedNoun(toks[i].w)) {
+        // "Travel between venues was arranged by rail": a verb with a phrase on it, and "was" after that, is the doing of it
+        const [pp, j] = readNP(toks, i + 2, new Set());
+        if (pp && AUX.has(toks[j]?.w ?? '')) { c.subject = { det: null, num: null, quant: null, adjs: [], head: convertedNoun(toks[i].w), pron: null, possessor: null, plural: false, and: null, proper: null }; i++; }
+    }
+    // "Defending champions United Delet were eliminated", "Rising prices were a problem": an -ing before a noun, the clause's verb still to come, is a quality of the noun
+    const ingQuality = !c.subject && !c.wh && !auxes.length && /ing$/.test(toks[i]?.w ?? '') && verbOf(toks[i].w)?.tense === 'PROG' && !!nounOf(toks[i + 1]?.w ?? '') && toks.slice(i + 2).some(isVerbish);
+    if (!c.subject && !c.existential && !commandNoun && toks[i] && (!verbOf(toks[i].w) || PRONOUNS[toks[i].w] || (nounOf(toks[i].w) && verbNext) || ingQuality)) {
         const [np, j] = readNP(toks, i, missing);
         if (np) { c.subject = np; i = j; }
     }
@@ -1209,7 +1401,8 @@ function readClause(toks, missing, sentenceQuestion) {
 export function analyseEnglish(text) {
     const missing = new Set();
     const sentences = [];
-    const parts = String(text).match(/[^.!?]+[.!?]?/g) || [];
+    // (a point between digits is a decimal's, not a sentence's end: "2.72 goals per match")
+    const parts = String(text).match(/(?:[^.!?]|\.(?=\d))+[.!?]?/g) || [];
     for (const part of parts) {
         const trimmed = part.trim();
         if (!trimmed) continue;
@@ -1731,6 +1924,7 @@ function renderNP(state, np, role, opts) {
         words = relativeStrategy(state).before ? [...rc, ...words] : [...words, ...rc];
     }
     if (np.score) words = [...words, proper(np.score)];
+    if (np.label) words = [...words, proper(np.label)];
     // the same thing said again ("Borshavi, the capital of Ukhdari"), in the same case
     if (np.appos) words = [...words, ...renderNP(state, np.appos, role, { ...opts, adp: null })];
     if (np.and) {

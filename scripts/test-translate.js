@@ -143,6 +143,31 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
     check('"the first for which the cup was contested", "a 3–2 win"', one('It was the first for which the cup was contested.').predicate?.np?.rel?.prep === 'for'
         && one('They opened with a 3–2 win over Verusa.').obliques[0]?.np.score === '3–2' && one('They opened with a 3–2 win over Verusa.').obliques[0]?.np.head === 'victory');
     check('"the squad consisted of 18 players": had them', one('The squad consisted of 18 players.').verb === 'have' && one('The squad consisted of 18 players.').tense === 'PST');
+    check('"the groups were each contested", "they all came": the quantifier back on its noun', one('The three groups were each contested.').object?.quant === 'every' && one('The three groups were each contested.').passive
+        && one('They all came.').subject?.quant === 'all' && one('They all came.').verb === 'come');
+    check('"the first to be hosted by Etirha", "the first woman to win": the one that was', one('It was the first to be hosted by Etirha.').predicate?.np?.rel?.clause.passive
+        && one('She was the first woman to win the prize.').predicate?.np?.rel?.clause.verb === 'win');
+    check('"Travel between venues was arranged by rail", "the final draw was held": the doing of it, the draw', /travel/.test(one('Travel between venues was arranged by rail.').object?.head ?? '')
+        && one('The final draw for the group stage was held at the hall.').verb === 'hold' && one('The MAFVL qualifying tournament was contested by five teams.').object?.proper === 'mafvl');
+    check('"2.72 goals per match", "the 1730s", "4,200 sq mi", "61&nbsp;million": figures and measures as written, one sentence', analyseEnglish('The average was 2.72 goals per match.').sentences.length === 1
+        && one('The average was 2.72 goals per match.').predicate?.np?.proper === '2.72' && one('In the 1730s the city grew.').obliques[0]?.np.proper === '1730s'
+        && one('It covers 4,200 sq mi.').object?.proper === 'sq mi' && one('Revenue was 61&nbsp;million.').predicate?.np?.numParts?.join(' ') === 'sixty one million');
+    check('"7,491,042 square kilometres (4,654,717 sq mi), it is...", "the group-stage fixtures were shared", "known as", "As of 1765"',
+        one('With an area of 7,491,042 square kilometres (4,654,717 sq mi), it is the largest desert.').verb === 'be' && one('The remaining group-stage fixtures were shared between the grounds.').verb === 'share'
+        && one('The region known as the Demeeri is dry.').subject?.rel?.clause.passive && one('Amchan, commonly known as Amchan, is a republic.').verb === 'be' &&one('As of 1765, Acetoa has a population of 11 million people.').subject?.proper === 'acetoa');
+    check('"who built the city and who ruled it", "which had been awarded... and which was presented": two relative clauses on one noun', one('The king who built the city and who ruled it died.').verb === 'die'
+        && one('The king who built the city and who ruled it died.').subject?.rel?.more?.length === 1 && one('The cup, which had been awarded since 1668 and which was presented to the winners, was old.').subject?.rel?.more?.length === 1);
+    check('"a tournament contested by the national teams", "with each team playing the others", "having been suspended"', one('It was a tournament contested by the national teams.').predicate?.np?.rel?.clause.passive
+        && clauses('The group worked, with each team playing the other sides.')[1]?.verb === 'play' && clauses('Estijan was absent, having been suspended from the competition.')[1]?.object?.proper === 'estijan');
+    check('"a meeting held at the headquarters", "teams eliminated at the same stage are ranked", "no rotating cup was awarded"', !!one('The bid was confirmed at a meeting held at the hall.').obliques.find((o) => o.np.rel)
+        && one('Teams eliminated at the same stage are ranked by their record.').object?.rel?.clause.passive && one('No rotating cup was awarded.').object?.quant === 'none'
+        && one('The king went to the city where he was crowned.').verb === 'go');
+    check('"following the war", "the following year", "including the hosts"', one('Following the war, the city grew.').obliques[0]?.prep === 'after' && one('The following year the king died.').verb === 'die'
+        && one('Twelve teams took part, including the hosts.').obliques.some((o) => o.prep === 'with'));
+    check('"United Delet", "New Ayre", "Defending champions ... were", "Playing football was fun"', one('Defending champions United Delet were eliminated.').object?.proper === 'united delet'
+        && one('New Ayre is a continent.').subject?.proper === 'new ayre' && one('Playing football was fun.').subject?.possessor?.head === 'football' && one('The new king came.').subject?.head === 'king');
+    check('"the hosts Lycroa", "Group B", "the top two teams"', one('The hosts Lycroa beat Raledria.').subject?.proper === 'lycroa' && one('Raledria won Group B.').object?.label === 'B'
+        && one('The top two teams advanced.').subject?.adjs.includes('top') && one('In the final Arten beat Emara.').subject?.proper === 'arten');
 }
 
 // ── Reading back (31 Oct 2026): a translation read back word by word ──

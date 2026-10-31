@@ -41,7 +41,7 @@ export const SENSES = {
     'whether': 'if', 'since': 'because', 'so that': 'because', 'therefore': 'thus', 'so': 'thus', 'such': 'thus', 'hence': 'thus',
     'ever': '', 'indeed': '', 'actually': '', 'certainly': '', 'surely': '', 'of course': '', 'anyway': '',
     'during': 'in', 'within': 'inside', 'upon': 'on', 'onto': 'on', 'among': 'between', 'amongst': 'between', 'along': 'through', 'via': 'through',
-    'against': 'with', 'till': 'until', 'toward': 'towards', 'per': 'for', 'beyond': 'behind', 'beside': 'near', 'next to': 'near',
+    'against': 'with', 'till': 'until', 'toward': 'towards', 'per': 'for', 'beyond': 'behind', 'beside': 'near', 'next to': 'near', 'including': 'with', 'alongside': 'with',
     'twice': 'two times', 'is over': 'finished', 'was over': 'finished', 'are over': 'finished', 'were over': 'finished',
     'cannot': 'can not', 'dont': 'do not', 'gonna': 'going to', 'wanna': 'want to', 'gotta': 'must', 'at least': '', 'either': '', 'neither': 'not', 'nor': 'and not',
     'due to': 'from', 'because of': 'from', 'according to': 'like', 'further': 'more', 'furthermore': 'also', 'moreover': 'also', 'plus': 'and', 'throughout': 'through',
@@ -49,7 +49,7 @@ export const SENSES = {
     'afterwards': 'later', 'meanwhile': 'then', 'otherwise': 'or', 'completely': '', 'absolutely': '', 'definitely': '', 'literally': '', 'fully': '', 'directly': '',
     'mostly': '', 'mainly': '', 'largely': '', 'exactly': '', 'basically': '', 'essentially': '', 'obviously': '', 'clearly': '', 'honestly': '', 'seriously': '',
     'last year': 'last_year', 'next year': 'next_year',
-    'quadrennial': 'every four years', 'biennial': 'every two years', 'annual': 'every year', 'the finals': 'the last matches', 'runners-up': 'second', 'runner-up': 'second', 'third-place': 'third',
+    'quadrennial': 'every four years', 'biennial': 'every two years', 'annual': 'every year', 'the finals': 'the last matches', 'runners-up': 'second', 'runner-up': 'second', 'second-placed': 'second', 'third-placed': 'third', 'fourth-placed': 'fourth', 'last-placed': 'last', 'extra time': 'more time', 'mountain range': 'mountains', 'worldwide': 'in all the world', 'yellows': 'yellow cards', 'reds': 'red cards', 'per capita': 'for each person', 'as of': 'in', 'hat-trick': 'three goals', 'third-place': 'third',
     // "I am lost": I lost the way, as most languages say it; "excuse me": forgive me
     'i am lost': 'i lost the road', 'we are lost': 'we lost the road', 'excuse me': 'forgive me', 'straight on': 'straight',
 };
@@ -57,6 +57,7 @@ export const SENSES = {
 /** English words for a meaning the lexicon has under another word. */
 export const MORE_SYNONYMS = {
     // a third pass (31 Oct 2026, morning): the commonest words still unknown, to the nearest meaning the languages have
+    'round-robin': 'league (sport)', format: 'form', berth: 'place', populous: 'big', denomination: 'faith', organise: 'order', organize: 'order', characterise: 'show', characterize: 'show', headquarters: 'centre', broadcast: 'send', inaugurate: 'open', refurbish: 'repair', rename: 'call', relaunch: 'begin', restore: 'return', constitute: 'make', hub: 'centre', 'sub-continent': 'land', subcontinent: 'land', administer: 'rule', sovereign: 'free', manufacture: 'make', nuclear: 'atom', finals: 'match', current: 'modern', absent: 'away', cancel: 'stop', bespoke: 'special', landmass: 'land', jersey: 'shirt', mascot: 'sign (symbol)', emblem: 'sign (symbol)', arable: 'rich', 'kick-off': 'start', 'match-up': 'match', resume: 'continue', arrange: 'order', rail: 'road',
     goalkeeper: 'guard (n)', keeper: 'guard (n)', enlarge: 'grow', widen: 'grow', opt: 'choose', rotate: 'turn', retain: 'keep', restart: 'begin', subside: 'fall', dormant: 'asleep',
     fun: 'joy', program: 'plan (n)', programme: 'plan (n)', author: 'writer', propose: 'suggest', historical: 'old', historic: 'old', ray: 'beam',
     debate: 'argument', mode: 'way (route)', vision: 'sight', estimate: 'guess', affect: 'change', aside: 'away', instance: 'example', reasonable: 'fair',
@@ -80,7 +81,7 @@ export const MORE_SYNONYMS = {
     offensive: 'attack', qualified: 'able', sensitive: 'soft', superior: 'high', transition: 'change', bonus: 'gift', flash: 'light', trail: 'path',
     abandon: 'leave', bid: 'offer (n)', elite: 'noble', participant: 'member', cleaning: 'clean', increasingly: 'more', incredibly: 'very', suitable: 'fit',
     valid: 'true', exhibition: 'show', immigrant: 'stranger', monitor: 'watch', reverse: 'back', comprehensive: 'whole', extraordinary: 'strange',
-    epic: 'story', absence: 'need (n)', compensation: 'pay', expense: 'cost', infection: 'disease', teen: 'youth', aggressive: 'fierce', suspend: 'hang',
+    epic: 'story', absence: 'need (n)', compensation: 'pay', expense: 'cost', infection: 'disease', teen: 'youth', aggressive: 'fierce', suspend: 'stop',
     partly: 'part', collective: 'common', cooperation: 'help', intellectual: 'wise', candy: 'sweet', integrate: 'join', loop: 'ring', remarkable: 'strange',
     mature: 'adult', acceptable: 'good', challenging: 'hard', hilarious: 'funny', quest: 'search', stunning: 'beautiful', encounter: 'meet', exam: 'test',
     examination: 'test', consistently: 'always', diverse: 'different', divine: 'holy', isolated: 'alone', modify: 'change', unexpected: 'sudden', chef: 'cook',
@@ -124,7 +125,7 @@ export const MORE_SYNONYMS = {
     awesome: 'good', amazing: 'good', brilliant: 'good', pleasant: 'good', kindly: 'kind', gentle: 'kind', generous: 'kind', fierce: 'angry', furious: 'angry', mad: 'angry',
     afraid: 'afraid', scared: 'afraid', frightened: 'afraid', fearful: 'afraid', brave: 'brave', bold: 'brave', courageous: 'brave', calm: 'quiet', silent: 'quiet', loud: 'loud',
     easy: 'easy', simple: 'easy', difficult: 'hard', hard: 'hard', sure: 'true', certain: 'true', clear: 'clear', obvious: 'clear', plain: 'clear',
-    main: 'first', primary: 'first', principal: 'main', final: 'last', ultimate: 'last', single: 'one', sole: 'one', lone: 'alone', lonely: 'alone',
+    main: 'first', primary: 'main', principal: 'main', final: 'last', ultimate: 'last', single: 'one', sole: 'one', lone: 'alone', lonely: 'alone',
     entire: 'whole', complete: 'whole', total: 'whole', full: 'full', empty: 'empty', bare: 'empty', healthy: 'healthy', sick: 'sick', ill: 'sick', unwell: 'sick',
     ready: 'ready', able: 'can', likely: 'perhaps', various: 'many', several: 'some', numerous: 'many', countless: 'many', multiple: 'many', plenty: 'many', lots: 'many', lot: 'many',
     common: 'common', usual: 'common', normal: 'common', ordinary: 'common', regular: 'common', typical: 'common', rare: 'rare', special: 'rare', unique: 'rare', strange: 'strange', weird: 'strange', odd: 'strange',
@@ -195,7 +196,7 @@ export const MORE_SYNONYMS = {
     bishop: 'priest', pope: 'priest', forum: 'square (town)', journalist: 'writer', fraud: 'lie (untruth)', legacy: 'inheritance', heritage: 'inheritance',
     glory: 'fame', landscape: 'land', logic: 'reason', ambassador: 'envoy', poll: 'vote (n)', sequence: 'order (arrangement)', column: 'pillar', sum: 'total', emotions: 'heart', emotion: 'heart',
     // qualities and the rest
-    international: 'foreign', average: 'common', original: 'old', initial: 'first', primary: 'first', prime: 'first', cool: 'cold', federal: 'national', professional: 'able',
+    international: 'foreign', average: 'common', original: 'old', initial: 'first', prime: 'main', cool: 'cold', federal: 'national', professional: 'able',
     specific: 'special', particular: 'special', limited: 'small', potential: 'possible', positive: 'good', negative: 'bad', previous: 'former', prior: 'former', extra: 'more', additional: 'more',
     active: 'busy', independent: 'free', commercial: 'trade', financial: 'trade', economic: 'trade', basic: 'simple', complex: 'difficult', complicated: 'difficult',
     critical: 'serious', severe: 'serious', extreme: 'serious', essential: 'necessary', vital: 'necessary', crucial: 'necessary', relevant: 'important', significant: 'important', major: 'important',
@@ -236,14 +237,14 @@ export const SUFFIXES = [
 ];
 
 /** Nouns English makes of its verbs, where the languages have a noun of their own: "a 3–2 win", a victory. */
-export const NOUN_SENSES = { win: 'victory' };
+export const NOUN_SENSES = { win: 'victory', record: 'result', control: 'power' };
 
 /**
  * Verbs English makes of nouns whose synonym above is a noun ("award": a gift;
  * "awarded": given): the verb each is said with, where the word is a verb.
  */
 export const VERB_SENSES = {
-    claim: 'take', defeat: 'win', beat: 'win', concede: 'give', score: 'make', hold: 'hold',
+    claim: 'take', defeat: 'win', beat: 'win', concede: 'give', score: 'make', hold: 'hold', stage: 'hold', place: 'put', list: 'write', captain: 'lead', rank: 'order', name: 'call', dress: 'wear',
     award: 'give', present: 'give', allocate: 'give', grant: 'give', emerge: 'appear', commission: 'order', border: 'touch', base: 'build', involve: 'join',
     feature: 'show', mark: 'show', title: 'call', field: 'send', top: 'lead', head: 'lead', house: 'hold', land: 'arrive', ship: 'send', permit: 'allow',
 };
