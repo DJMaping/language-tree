@@ -212,7 +212,8 @@ function vowelLine(ctx) {
      * own beginning (a branch is its mother as she was the year it split off,
      * mid-way through her life, not at her end), then the last at its end.
      */
-    const end = Math.min(line.at(-1).died ?? presentYear, presentYear);
+    const last = line.at(-1);
+    const end = Math.min(presentYear, model.diedOf?.(last) ?? model.languages.find((x) => x.parentId === last.id && x.relation === 'stage')?.born ?? presentYear);
     const points = [...line.map((node) => ({ node, year: node.born ?? 0 })), { node: line.at(-1), year: end, end: true }];
     const stages = [];
     for (const { node, year } of points) {
