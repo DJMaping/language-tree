@@ -1884,19 +1884,21 @@ function renderClause(state, c, opts) {
     for (const k of order) words.push(...slot[k]);
     // a wh-word: at the front where questions front it (syntax.question
     // 'initial'), else in its place
+    // (a fronted wh-word goes before the clause's adverbs too: "why did you leave so early?")
+    let whFront = [];
     if (c.wh && c.whNP) {
         // "how many children", "whose house": the whole phrase first where questions put their wh-word first
-        const front = c.object === c.whNP ? O : c.predicate?.np === c.whNP ? P : [];
-        if (syntax.question !== 'final' && front.length) words = [...front, ...words.filter((w) => !front.includes(w))];
+        const front = c.object === c.whNP ? O : c.predicate?.np === c.whNP ? P : c.subject === c.whNP ? S : [];
+        if (syntax.question !== 'final' && front.length) { whFront = front; words = words.filter((w) => !front.includes(w)); }
     } else if (c.wh) {
         const whE = lookup(state, c.wh);
         const wh = whE ? makeWord(state, whE, null, c.wh) : (opts.missing.add(c.wh), foreign(c.wh));
         // "how old": the quality goes with it
         const withAdj = c.whAdj && c.predicate?.adj === c.whAdj ? P : [];
         if (syntax.question === 'final') words = [...words, wh];
-        else words = [wh, ...withAdj, ...words.filter((w) => !withAdj.includes(w))];
+        else { whFront = [wh, ...withAdj]; words = words.filter((w) => !withAdj.includes(w)); }
     }
-    words = [...adverbs, ...words];
+    words = [...whFront, ...adverbs, ...words];
     // an evidential particle: at the end, after the first word, or first (Tibetan, Quechua)
     if (v.evidParticle) {
         const { word, position } = v.evidParticle;
@@ -2012,7 +2014,7 @@ export function grammarNotes(state) {
     notes.push(`word order ${s.dominant === false ? `free (${s.order} commonest)` : s.order}`);
     notes.push(s.adjective === 'mixed' ? 'adjectives before or after the noun' : s.adjective === 'NAdj' ? 'adjectives after the noun' : 'adjectives before the noun');
     notes.push(s.genitive === 'mixed' ? 'possessor before or after the noun' : s.genitive === 'NGen' ? 'possessor after the noun' : 'possessor before the noun');
-    notes.push(cats.cases?.length ? `${cats.cases.length} cases (${cats.cases.join(', ')})` : 'no cases');
+    notes.push(cats.cases?.length ? `${cats.cases.length === 1 ? 'one case' : `${cats.cases.length} cases`} (${cats.cases.join(', ')})` : 'no cases');
     notes.push(s.adposition === 'mixed' ? 'adpositions before and after' : s.adposition === 'postposition' ? 'postpositions' : 'prepositions');
     if (cats.tenses?.length) notes.push(`verb forms: ${cats.tenses.join(', ')}`);
     else notes.push('no verb endings');
