@@ -218,7 +218,7 @@ export async function render(el, ctx) {
             const native = s.cities.filter((x) => !x.read[lang]?.foreign).length;
             const ordinary = s.cities.filter((x) => x.read[lang]?.typical >= 0.25).length;
             return `<tr><td><button class="linklike" data-country="${esc(c)}">${esc(c)}</button></td><td class="hint">${esc(s.continent)}</td>
-              <td>${s.official.map((id) => esc(nameOf(id))).join(', ') || `<span class="hint">none in the atlas: read as ${esc(nameOf(lang))}</span>`}</td>
+              <td>${s.official.map((id) => esc(nameOf(id))).join(', ') || `<span class="hint">none the engine has: read as ${esc(nameOf(lang))}</span>`}</td>
               <td class="hint">${esc(scriptName(lang) ?? (SCRIPTS ? 'unwritten' : ''))}</td><td>${s.cities.length}</td>
               <td>${s.cities.length ? Math.round((100 * own) / s.cities.length) : 0}%</td><td>${s.cities.length ? Math.round((100 * native) / s.cities.length) : 0}%</td><td>${s.cities.length ? Math.round((100 * ordinary) / s.cities.length) : 0}%</td></tr>`;
         });
@@ -237,7 +237,7 @@ export async function render(el, ctx) {
     const own = s.cities.filter((x) => x.best[0] && famOf(x.best[0][0]) === famOf(L)).length;
     out.innerHTML = `<div class="views-controls">
         <b>${esc(country)}</b> <span class="hint">${esc(s.continent)} · ${s.cities.length} cities</span>
-        ${langs.length > 1 ? `<label>Read in <select id="pl-readin">${langs.map((id) => `<option value="${esc(id)}"${id === L ? ' selected' : ''}>${esc(nameOf(id))}</option>`).join('')}</select></label>` : `<span>Read in <button class="linklike" data-focus-lang="${esc(L)}">${esc(nameOf(L))}</button>${s.guessed ? ' <span class="hint">(the atlas names no official language: the one its names look most like)</span>' : ''}</span>`}
+        ${langs.length > 1 ? `<label>Read in <select id="pl-readin">${langs.map((id) => `<option value="${esc(id)}"${id === L ? ' selected' : ''}>${esc(nameOf(id))}</option>`).join('')}</select></label>` : `<span>Read in <button class="linklike" data-focus-lang="${esc(L)}">${esc(nameOf(L))}</button>${s.guessed ? ' <span class="hint">(neither the chart nor the atlas names an official language the engine has: the one its names look most like)</span>' : ''}</span>`}
         <span class="hint">${sc ? `written in the ${esc(scriptName(L))} script${sc.reason && sc.reason !== 'own' ? `, ${esc({ rule: 'its rulers\'', colony: 'its colonisers\'', religion: 'its faith\'s', state: 'a fellow official language\'s', family: 'its mother\'s', neighbour: 'a neighbour\'s' }[sc.reason] ?? sc.reason)}` : ''}${sc.since != null ? ` since ${sc.since < 0 ? `${-sc.since} BFA` : `${sc.since} AFA`}` : ''}` : SCRIPTS ? 'unwritten in 1765' : 'loading the scripts…'}</span>
         <span class="hint">${Math.round((100 * own) / Math.max(1, s.cities.length))}% of the names look most like a ${esc(famOf(L))} language</span>
       </div>
