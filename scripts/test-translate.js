@@ -58,6 +58,35 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
     check('"could" is "can" in the past', clauses('You could help me.')[0].modal === 'can' && clauses('You could help me.')[0].tense === 'PST');
     check('"three days ago" is before three days', clauses('Three days ago the king died.')[0].obliques.some((o) => o.prep === 'before'));
     check('"let the bird go" has its second verb', clauses('The man let the bird go.')[0].complement === 'go');
+
+    // ── Relative clauses, what is said, the passive, months and numbers (31 Oct 2026) ──
+    const GRAMMAR = ['The king, who was old, died.', 'I saw the man who stole the horse.', 'The book that I read was old.', 'The town where I was born is small.',
+        'The man whose son died wept.', 'The house in which I live is big.', 'The people who live in the city work hard.', 'He said that the king died.',
+        'She told the king that the city fell.', 'I think the war is over.', 'The city was built by the king.', 'The king was killed in March.',
+        'Eleven soldiers came on 11 June 1760.', 'Twenty-one ships sailed to the island in 1765.'];
+    for (const id of ['ukhdari', 'arten', 'kutone']) {
+        const st = stateInWorld(id, 1765);
+        const lost = [];
+        for (const s of GRAMMAR) {
+            let r;
+            try { r = translate(st, s); } catch (e) { lost.push(`${s} (${e.message})`); continue; }
+            for (const m of r.missing || []) lost.push(`${m} in "${s}"`);
+            for (const sen of r.sentences) for (const w of sen.words || []) if (w.missing || w.proper) lost.push(`${w.gloss} in "${s}"`);
+        }
+        if (lost.length) { failed++; console.log(`  FAIL ${id}: ${lost.slice(0, 6).join('; ')}`); } else passed++;
+    }
+    const one = (s) => clauses(s)[0];
+    check('"the king, who was old, died": the king died, and a relative clause on "king"', one('The king, who was old, died.').verb === 'die' && one('The king, who was old, died.').subject.rel?.gap === 'subject');
+    check('"the book that I read": an object gap', one('The book that I read was old.').subject.rel?.gap === 'object' && one('The book that I read was old.').verb === 'be');
+    check('"the town where I was born": a gap "in" it', one('The town where I was born is small.').subject.rel?.prep === 'in');
+    check('"the man who stole the horse" runs to the end', one('I saw the man who stole the horse.').object.rel?.clause.object?.head === 'horse');
+    check('"he told the king that the city fell": what was told is a clause', one('She told the king that the city fell.').said?.verb === 'fall');
+    check('"I saw the king die" keeps its bare verb', one('I saw the king die.').complement === 'die' && !one('I saw the king die.').said);
+    check('"the city was built by the king": the king built the city', one('The city was built by the king.').subject.head === 'king' && one('The city was built by the king.').object.head === 'city');
+    check('"the king was killed": they killed the king', one('The king was killed.').subject.pron?.gloss === 'they' && one('The king was killed.').object.head === 'king');
+    check('"I was born" is no passive', !one('I was born in the city.').passive && one('I was born in the city.').verb === 'be born');
+    check('"in March" is the month, "May you live long" a wish', one('The king was killed in March.').obliques.some((o) => o.np.month === 3) && one('May you live long!').mood === 'OPT');
+    check('"eleven" is "ten one"', one('Eleven soldiers came.').subject.numParts?.join(' ') === 'ten one');
 }
 
 console.log(`${passed} passed, ${failed} ${failed === 1 ? 'FAILED' : 'failed'}.`);

@@ -55,7 +55,7 @@ export function render(el, ctx) {
           <option value="reported"${state.evidence === 'reported' ? ' selected' : ''}>being told</option>
           <option value="inferred"${state.evidence === 'inferred' ? ' selected' : ''}>working it out</option></select></label>
         <button class="btn" id="t-go">Translate</button>
-        <span class="hint">Ctrl+Enter translates. A word in ⟨angle brackets⟩ is one the language has no word for. Small English only: plain sentences, questions, commands ("Don't go!", "Come, all of you!"), "let's", "let him...", "may you...", "would", "they say...", "apparently...", "not", the tenses.</span>
+        <span class="hint">Ctrl+Enter translates. A word in ⟨angle brackets⟩ is one the language has no word for. Small English only: plain sentences, questions, commands ("Don't go!", "Come, all of you!"), "let's", "let him...", "may you...", "would", "they say...", "apparently...", "not", the tenses, "the man who...", "he said that...", "was built by...", months, dates and numbers.</span>
       </div>
       <textarea id="t-text" rows="3" style="width:100%;box-sizing:border-box;font:inherit;padding:6px">${esc(state.text)}</textarea>
       <div id="t-out" style="margin-top:10px"></div>`;

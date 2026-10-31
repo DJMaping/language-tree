@@ -48,9 +48,6 @@ export const SENSES = {
     'whatever': 'what', 'whoever': 'who', 'whenever': 'when', 'wherever': 'where', 'currently': 'now', 'nowadays': 'now', 'daily': 'every day', 'eventually': 'later',
     'afterwards': 'later', 'meanwhile': 'then', 'otherwise': 'or', 'completely': '', 'absolutely': '', 'definitely': '', 'literally': '', 'fully': '', 'directly': '',
     'mostly': '', 'mainly': '', 'largely': '', 'exactly': '', 'basically': '', 'essentially': '', 'obviously': '', 'clearly': '', 'honestly': '', 'seriously': '',
-    // Andah's months by what the year does (lexicon/calendar.js); not March and May, which are a verb and a modal more often
-    'january': 'snow moon', 'february': 'frost moon', 'april': 'rain moon', 'june': 'grass moon',
-    'july': 'hot moon', 'august': 'harvest moon', 'september': 'fruit moon', 'october': 'leaf moon', 'november': 'fog moon', 'december': 'dark moon',
     'last year': 'last_year', 'next year': 'next_year',
 };
 

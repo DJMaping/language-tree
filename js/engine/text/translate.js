@@ -27,8 +27,10 @@
  *
  * Deliberately a small grammar of English: simple and compound sentences,
  * statements, yes-no and wh-questions, commands, negation, the tenses with
- * their auxiliaries, copulas, possessives, numerals, coordination. No
- * relative clauses or reported speech beyond "X said: ...".
+ * their auxiliaries, copulas, possessives, numerals, coordination; and
+ * since 31 Oct 2026 relative clauses ("the man who stole the horse"), what
+ * is said or thought ("he said that the king died"), the passive (said as
+ * the active), months, dates and numbers of several words.
  */
 
 import { conceptList } from '../lexicon/swadesh.js';
@@ -49,6 +51,8 @@ import { subjectAgreement } from '../morphology/type-measure.js';
 import { readGloss } from '../lexicon/relabel.js';
 import { DERIVATIONS } from '../lexicon/derivation.js';
 import { SENSES, MORE_SYNONYMS, SUFFIXES } from './english.js';
+import { ENGLISH_MONTHS, monthNames } from '../lexicon/calendar.js';
+import { derive } from '../rng.js';
 
 /**
  * How the speaker knows (morphology/evidentials.js), read off the English:
@@ -105,6 +109,8 @@ const IRREGULAR_VERBS = {
     shut: ['close', 'PRS'], spread: ['spread', 'PRS'], set: ['set', 'PRS'], let: ['let', 'PRS'], cost: ['cost', 'PRS'], quit: ['stop', 'PRS'],
     overcame: ['defeat', 'PST'], withdrew: ['retreat', 'PST'], undertook: ['begin', 'PST'], mistook: ['mistake', 'PST'],
     sprang: ['jump', 'PST'], strode: ['walk', 'PST'], crept: ['crawl', 'PST'], knelt: ['kneel', 'PST'],
+    // "I was born": a verb of its own, not a passive
+    born: ['be born', 'PST'],
     sped: ['hurry', 'PST'], dove: ['dive', 'PST'], weaved: ['weave', 'PST'], wove: ['weave', 'PST'], woven: ['weave', 'PRF'], sewn: ['sew', 'PRF'],
 };
 const IRREGULAR_PLURALS = {
@@ -168,6 +174,26 @@ const CONJ = new Set(['and', 'but', 'or', 'because', 'if', 'when', 'then', 'alth
 const WH = { who: 'who', whom: 'who', what: 'what', where: 'where', when: 'when', how: 'how', why: 'why', which: 'which' };
 const NUMBERS = { one: 'one', two: 'two', three: 'three', four: 'four', five: 'five', six: 'six', seven: 'seven', eight: 'eight', nine: 'nine', ten: 'ten',
     twenty: 'twenty', thirty: 'thirty', forty: 'forty', fifty: 'fifty', sixty: 'sixty', seventy: 'seventy', eighty: 'eighty', ninety: 'ninety', hundred: 'hundred', thousand: 'thousand', million: 'million', billion: 'billion' };
+const UNIT_WORDS = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+const TEN_WORDS = ['', 'ten', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+const TEENS = { eleven: 1, twelve: 2, thirteen: 3, fourteen: 4, fifteen: 5, sixteen: 6, seventeen: 7, eighteen: 8, nineteen: 9 };
+/**
+ * A number English writes, as a word, a compound or a figure ("eleven",
+ * "twenty-one", "1765") -> the meanings the language says it with, the
+ * largest part first, as the calendar says them (lexicon/calendar.js
+ * numberWords: eleven is "ten one", as Chinese shí-yī and Swahili kumi na
+ * moja build theirs); null where it is no number.
+ */
+function numberGlosses(w) {
+    if (NUMBERS[w]) return [NUMBERS[w]];
+    if (TEENS[w]) return ['ten', UNIT_WORDS[TEENS[w]]];
+    const m = /^([a-z]+ty)-([a-z]+)$/.exec(w);
+    if (m && TEN_WORDS.includes(m[1]) && UNIT_WORDS.includes(m[2])) return [m[1], m[2]];
+    if (!/^\d+$/.test(w) || +w === 0 || +w >= 1e6) return null;
+    const below = (n) => [...(n >= 100 ? [...(n >= 200 ? [UNIT_WORDS[Math.floor(n / 100)]] : []), 'hundred'] : []), TEN_WORDS[Math.floor((n % 100) / 10)], UNIT_WORDS[n % 10]].filter(Boolean);
+    const n = +w, th = Math.floor(n / 1000);
+    return [...(th ? [...(th > 1 ? below(th) : []), 'thousand'] : []), ...below(n % 1000)];
+}
 const QUANT = { any: 'some', all: 'all', every: 'every', each: 'each', some: 'some', many: 'many', few: 'few', much: 'much', more: 'more', less: 'less', both: 'both', no: 'none', none: 'none', enough: 'enough' };
 const INTERJ = { hello: 'hello', hi: 'hello', thanks: 'thanks', thank: 'thanks', 'thank you': 'thanks', please: 'please', goodbye: 'goodbye', bye: 'goodbye', yes: 'yes', no: 'no' };
 
@@ -327,7 +353,20 @@ const senseRe = () => (SENSE_RE ??= new RegExp(`\\b(${Object.keys(SENSES).sort((
 // English: the analysis
 // ---------------------------------------------------------------------------
 
+/**
+ * The months, as the calendar names them (lexicon/calendar.js: the snow
+ * moon, the frost moon...), read as one word each. March and May only
+ * written with a capital and not first, as they are a verb and a modal
+ * otherwise ("March to the city!", "May you live long").
+ */
+const MONTH_RE = /\b(January|February|March|April|May|June|July|August|September|October|November|December|january|february|april|june|july|august|september|october|november|december)\b/g;
+function markMonths(sentence) {
+    return sentence.replace(MONTH_RE, (m, w, off) => (/^(March|May)$/.test(w) && !sentence.slice(0, off).trim() ? m : `month_${ENGLISH_MONTHS.findIndex((x) => x.toLowerCase() === w.toLowerCase()) + 1}`));
+}
+
 function tokenise(sentence) {
+    // "the 5th", "1st May": the number
+    sentence = markMonths(sentence).replace(/\b(\d+)(st|nd|rd|th)\b/g, '$1');
     let s = ` ${sentence.toLowerCase()} `
         .replace(/\b(it|he|she|that|what|where|who|there|here|how|this)[’']s\b/g, '$1 is')
         // "you all", "all of you", "both of you": the plural "you"
@@ -352,14 +391,44 @@ function tokenise(sentence) {
     // a name of two words, joined by the caller ("Port_Kahina"), is one name
     const isName = (t) => caps.has(t) || (t.includes('_') && t.split('_').every((p) => caps.has(p)));
     // Andah's own farm species are words, not names, though written with a capital (lexicon/relabel.js): "Farl" is the old "dog"
-    return s.match(/[a-zÀ-ɏ_'-]+|[.,!?;:]/g)?.map((t) => (readGloss(t) ? { w: readGloss(t), proper: false } : { w: t.replace(/_/g, ' '), proper: isName(t) })) || [];
+    return s.match(/[a-zÀ-ɏ_'-]+\d*|\d+|[.,!?;:]/g)?.map((t) => (readGloss(t) ? { w: readGloss(t), proper: false } : { w: t.replace(/_/g, ' '), proper: isName(t) })) || [];
 }
 
 /** Whether a word is English the analyser knows: a word of the lexicon, any form of one, or a word of the grammar. */
 export function englishWord(w) {
-    return !!(candidates(w).length || nounOf(w) || verbOf(w) || adjOf(w) || PRONOUNS[w] || PREPS[w] || NUMBERS[w] || QUANT[w] || INTERJ[w] || WH[w]
+    return !!(candidates(w).length || nounOf(w) || verbOf(w) || adjOf(w) || PRONOUNS[w] || PREPS[w] || numberGlosses(w) || QUANT[w] || INTERJ[w] || WH[w]
         || CONJ.has(w) || TIME_WORDS.has(w) || SENSES[w] != null || lyAdverb(w)
         || ['the', 'a', 'an', 'this', 'that', 'these', 'those', 'not', 'will', 'do', 'does', 'did', 'can', 'could', 'should', 'would', 'shall', 'may', 'ought', 'must', 'to', 'there', 'is', 'are', 'was', 'were', 'am', 'been', 'being', 'have', 'has', 'had'].includes(w));
+}
+
+/**
+ * Verbs that take what is said, known or thought as a clause of its own
+ * (31 Oct 2026): "he said that the king died", "I think the war is over".
+ */
+const COMP_VERBS = new Set(['say', 'tell', 'know', 'think', 'believe', 'hope', 'fear', 'feel', 'expect', 'wish', 'remember', 'forget', 'see', 'hear', 'learn', 'understand', 'notice', 'dream',
+    'promise', 'decide', 'mean', 'doubt', 'imagine', 'pretend', 'show', 'teach', 'warn', 'remind', 'agree', 'guess', 'suppose', 'admit', 'deny', 'explain', 'announce', 'claim', 'report', 'answer', 'write', 'find', 'prove', 'swear']);
+const compVerb = (t) => { const v = t && verbOf(t.w); return !!v && COMP_VERBS.has(v.gloss.replace(/\s*\(.*\)$/, '')); };
+
+/**
+ * Whether what starts at i is a clause said or thought after the verb
+ * before it: "that" and a clause, or a clause with no "that" ("I think the
+ * war is over"), whose verb shows it is a clause of its own (after "see",
+ * "hear" and the like a bare verb is theirs: "I saw the king die").
+ */
+function complementAt(tokens, i, cur) {
+    const lastVerb = [...cur].reverse().find((t) => verbOf(t.w) && !AUX.has(t.w));
+    if (!lastVerb || !compVerb(lastVerb)) return false;
+    // nothing after the verb but the one told ("told the king")
+    const after = cur.slice(cur.lastIndexOf(lastVerb) + 1);
+    if (after.some((t) => verbOf(t.w) || PREPS[t.w])) return false;
+    const that = tokens[i].w === 'that';
+    if (!that && after.length) return false;
+    const [np, j] = readNP(tokens, that ? i + 1 : i, new Set());
+    const v = tokens[j];
+    if (!np || !v) return false;
+    if (AUX.has(v.w)) return true;
+    const vv = verbOf(v.w);
+    return !!vv && (that || !CAUSE_VERBS.has(verbOf(lastVerb.w).gloss) || vv.tense !== 'PRS');
 }
 
 /** Split a sentence into clauses at a conjunction or comma that starts a new subject and verb. */
@@ -370,6 +439,12 @@ function splitClauses(tokens) {
     const hasVerb = (toks, opening = false) => toks.some((t) => verbOf(t.w) || ['will', 'can', 'must'].includes(t.w)) || (opening && toks.length > 1 && nounCommand(toks, 0));
     for (let i = 0; i < tokens.length; i++) {
         const t = tokens[i];
+        // "he said that the king died", "I think the war is over": what is said, a clause of its own marked as such
+        if (cur.length && !CONJ.has(t.w) && ![',', ':', ';', '.', '!', '?'].includes(t.w) && complementAt(tokens, i, cur)) {
+            out.push(cur);
+            cur = [{ w: 'that', proper: false, comp: true }];
+            if (t.w === 'that') continue;
+        }
         if ((CONJ.has(t.w) || t.w === ',' || t.w === ':' || t.w === ';') && hasVerb(cur, !out.length)) {
             const rest = tokens.slice(i + 1);
             const until = rest.findIndex((x) => CONJ.has(x.w) || [',', ':', ';'].includes(x.w));
@@ -407,6 +482,138 @@ function nounCommand(toks, i) {
     return !after || !!PREPS[after] || !!PRONOUNS[after] || !!advOf(after) || TIME_WORDS.has(after) || ['the', 'a', 'an', 'this', 'that', '.', '!'].includes(after);
 }
 
+/**
+ * Relative clauses (31 Oct 2026): "the king, who was old, died", "the man
+ * who stole the horse", "the house that Jack built", "the house I live in"
+ * is not read (it has no word to say it is one), "the town where I was
+ * born", "the man whose son died", "the day that he came". Each is taken
+ * out of the sentence before it is split into clauses, read as a clause of
+ * its own with a gap where the noun it is about would stand, and hung on
+ * that noun (np.rel), so the sentence around it reads as if it were not
+ * there: "the king died".
+ */
+const REL_WORDS = new Set(['who', 'whom', 'which', 'that', 'whose', 'where', 'when']);
+const AUX = new Set(['do', 'does', 'did', 'will', 'shall', 'can', 'could', 'should', 'ought', 'may', 'might', 'must', 'would', 'am', 'is', 'are', 'was', 'were', 'have', 'has', 'had', 'be', 'been', 'being']);
+const DETS = new Set(['the', 'a', 'an', 'this', 'that', 'these', 'those', 'my', 'your', 'his', 'her', 'its', 'our', 'their']);
+/** Nouns whose "that" says what they hold ("the news that the king died"), not which one is meant. */
+const CONTENT_NOUNS = new Set(['news', 'fact', 'idea', 'hope', 'belief', 'rumour', 'rumor', 'sign', 'proof', 'story', 'word', 'thought', 'fear', 'chance', 'feeling', 'promise', 'claim', 'report', 'message', 'truth']);
+/** Verbs whose "that" after a person is what is told them ("he told the king that the city fell"). */
+const TELL_VERBS = new Set(['tell', 'show', 'teach', 'warn', 'promise', 'remind', 'ask', 'answer']);
+const isVerbish = (t) => !!t && (AUX.has(t.w) || !!verbOf(t.w));
+const atBoundary = (t) => !t || [',', ';', ':', '.', '!', '?'].includes(t.w);
+/** Whether a word, after the one before it, still belongs to a noun phrase ("the horse", "drink water"), so a noun that is a verb too is the noun. */
+const inNP = (prev) => !!prev && (DETS.has(prev) || !!PREPS[prev] || !!numberGlosses(prev) || !!QUANT[prev] || (!!adjOf(prev) && !nounOf(prev)) || (!!verbOf(prev) && !AUX.has(prev)));
+
+function tellBefore(toks, h) {
+    let k = h - 1;
+    while (k >= 0 && (DETS.has(toks[k].w) || (adjOf(toks[k].w) && !verbOf(toks[k].w)))) k--;
+    const v = k >= 0 ? verbOf(toks[k].w) : null;
+    return !!v && TELL_VERBS.has(v.gloss.replace(/\s*\(.*\)$/, ''));
+}
+
+/**
+ * Where a relative clause without commas ends: past its own verb and what
+ * that verb governs, at the main clause's verb ("the man who sold the horse
+ * | died", "the book that I read | was old"), or at the clause's end where
+ * the main verb came first ("I saw the man who stole the horse |.").
+ */
+function relativeEnd(toks, s, h) {
+    const stop = (t) => atBoundary(t) || (CONJ.has(t.w) && !['and', 'or'].includes(t.w));
+    let v = -1;
+    for (let j = s; j < toks.length && !stop(toks[j]); j++) if (isVerbish(toks[j]) && !(nounOf(toks[j].w) && j > s && inNP(toks[j - 1].w))) { v = j; break; }
+    if (v < 0) return s;
+    // its verb: auxiliaries, "not", adverbs, the verb, and a "to" and a second verb
+    let j = v;
+    while (toks[j] && (AUX.has(toks[j].w) || toks[j].w === 'not' || TIME_WORDS.has(toks[j].w) || advOf(toks[j].w))) j++;
+    // (the verb itself, after any auxiliaries; not a noun after "has": "who has horses")
+    if (j === v || (toks[j] && verbOf(toks[j].w) && !nounOf(toks[j].w))) j++;
+    while (toks[j]?.w === 'to' && verbOf(toks[j + 1]?.w ?? '')) j += 2;
+    // the main clause's own verb came before the noun: the relative runs to the clause's end (or an "and" that starts another clause)
+    let from = h;
+    while (from > 0 && !atBoundary(toks[from - 1]) && !CONJ.has(toks[from - 1].w)) from--;
+    const mainBefore = toks.slice(from, h).some(isVerbish);
+    let end = toks.length;
+    for (let k = j; k < toks.length; k++) {
+        const t = toks[k];
+        if (stop(t)) { end = k; break; }
+        if (CONJ.has(t.w)) {
+            const after = toks.slice(k + 1);
+            const until = after.findIndex(atBoundary);
+            if (mainBefore && (until < 0 ? after : after.slice(0, until)).some(isVerbish)) return k;
+            continue;
+        }
+        if (!mainBefore && (AUX.has(t.w) || (verbOf(t.w) && (!nounOf(t.w) || !inNP(toks[k - 1]?.w))))) return k;
+    }
+    // no verb of the main clause found, and it has none before the noun: a noun used as its verb ("the people who live in the city work hard")
+    if (!mainBefore) for (let k = j + 1; k < end; k++) if (convertedVerb(toks[k].w) && (nounOf(toks[k - 1].w) || toks[k - 1].proper) && !inNP(toks[k - 1].w)) return k;
+    return end;
+}
+
+/** The relative clause's own clause, and where its gap is: -> { gap, prep, clause, word, human } or null where it is none. */
+function readRelative(w, body, head, prep, missing) {
+    body = body.filter((t) => !['.', '!', '?'].includes(t.w));
+    if (!body.length || !body.some((t) => isVerbish(t) || convertedVerb(t.w))) return null;
+    const plural = !!nounOf(head.w)?.plural;
+    const human = ['who', 'whom', 'whose'].includes(w) ? true : w === 'which' ? false : null;
+    const gapPron = { w: plural ? 'they' : human ? 'he' : 'it', proper: false };
+    // a preposition left at the end ("the house that I live in") belongs to the gap
+    let trailing = null;
+    if (!prep && body.length > 1 && PREPS[body[body.length - 1].w]) { trailing = body[body.length - 1].w; body = body.slice(0, -1); }
+    const timeHead = TIME_NOUNS.has(nounOf(head.w)?.gloss);
+    const p = prep || trailing || (w === 'where' ? 'in' : w === 'when' || (w === 'that' && timeHead) ? 'at' : null);
+    if (w === 'when' && !timeHead) return null;
+    if (w === 'whose') {
+        // "whose son died", "whose horse I bought": what it owns is the clause's subject or its object
+        const owned = [{ w: plural ? 'their' : 'his', proper: false }, ...body];
+        const [np, j] = readNP(owned, 0, missing);
+        if (!np) return null;
+        const rest = owned.slice(j);
+        if (isVerbish(rest[0]) || rest[0]?.w === 'not') return { gap: 'possessor', owned: 'subject', clause: readClause(owned, missing, false), word: w, human: true };
+        const c = readClause(rest, missing, false);
+        if (!c.verb || c.object || !c.subject) return null;
+        c.object = np;
+        return { gap: 'possessor', owned: 'object', clause: c, word: w, human: true };
+    }
+    const subjectGap = !p && (isVerbish(body[0]) || body[0].w === 'not' || ((advOf(body[0].w) || TIME_WORDS.has(body[0].w)) && isVerbish(body[1])));
+    if (subjectGap) {
+        const c = readClause([gapPron, ...body], missing, false);
+        if (!c.verb) return null;
+        // "the city that was built by the king": a passive's subject is the one done to, which readClause has made the object
+        return { gap: c.passive ? 'object' : 'subject', clause: c, word: w, human };
+    }
+    const c = readClause(body, missing, false);
+    if (!c.verb || !c.subject || c.imperative) return null;
+    if (p) return { gap: 'oblique', prep: p, clause: c, word: w, human };
+    // the object's place empty: "the horse that I sold"; with an object there, the one given to ("the man whom I gave the bread")
+    if (c.object || c.predicate) return w === 'that' ? null : { gap: 'oblique', prep: 'to', clause: c, word: w, human };
+    return { gap: 'object', clause: c, word: w, human };
+}
+
+/** Take each relative clause out of the sentence and hang it on its noun. */
+function extractRelatives(toks, missing) {
+    for (let r = 1; r < toks.length; r++) {
+        const w = toks[r].w;
+        if (!REL_WORDS.has(w) || toks[r].proper) continue;
+        // "the house in which I live": the preposition goes with the gap
+        const prep = PREPS[toks[r - 1].w] && ['which', 'whom'].includes(w) ? toks[r - 1].w : null;
+        const comma = !prep && toks[r - 1].w === ',';
+        const h = r - 1 - (comma || prep ? 1 : 0);
+        const head = toks[h];
+        if (!head || !(head.proper || (nounOf(head.w) && !PRONOUNS[head.w] && !TIME_WORDS.has(head.w) && !numberGlosses(head.w)))) continue;
+        if (w === 'that' && (CONTENT_NOUNS.has(head.w) || tellBefore(toks, h))) continue;
+        let stop = comma ? toks.findIndex((t, k) => k > r && atBoundary(t)) : relativeEnd(toks, r + 1, h);
+        if (stop < 0) stop = toks.length;
+        const rel = readRelative(w, toks.slice(r + 1, stop), head, prep, missing);
+        if (!rel) continue;
+        rel.restrictive = !comma;
+        toks[h] = { ...head, rel };
+        const to = comma && toks[stop]?.w === ',' ? stop + 1 : stop;
+        toks.splice(h + 1, to - h - 1);
+        r = h;
+    }
+    return toks;
+}
+
 /** One noun phrase, from position i: -> [np, next index]. */
 function readNP(toks, i, missing) {
     const np = { det: null, num: null, quant: null, adjs: [], head: null, pron: null, possessor: null, plural: false, and: null, proper: null };
@@ -419,7 +626,17 @@ function readNP(toks, i, missing) {
             np.det = w === 'the' ? 'def' : 'indef'; any = true; continue;
         }
         if ((w === 'this' || w === 'that' || w === 'these' || w === 'those') && !np.head) { np.dem = w === 'this' || w === 'these' ? 'this' : 'that'; if (w === 'these' || w === 'those') np.plural = true; any = true; continue; }
-        if (NUMBERS[w] && !np.head) { np.num = NUMBERS[w]; if (w !== 'one') np.plural = true; any = true; continue; }
+        const ng = numberGlosses(w);
+        if (ng && !np.head) { np.num = ng.join(' '); np.numParts = ng; np.figure = /^\d+$/.test(w) ? +w : null; if (np.num !== 'one') np.plural = true; any = true; continue; }
+        // a month (markMonths), as the calendar names it: "in June", "11 June 1760" (the number before it its day, the one after its year)
+        const mo = /^month (\d+)$/.exec(w);
+        if (mo && !np.head && !np.pron) {
+            np.head = 'moon'; np.month = +mo[1]; any = true;
+            if (np.num) { np.day = np.numParts; np.num = null; np.numParts = null; np.plural = false; }
+            const yr = numberGlosses(toks[i + 1]?.w ?? '');
+            if (yr && /^\d+$/.test(toks[i + 1].w)) { np.year = yr; i++; }
+            continue;
+        }
         if (QUANT[w] && !np.head && !(w === 'no' && !any && toks[i + 1] && !nounOf(toks[i + 1].w))) { np.quant = QUANT[w]; any = true; continue; }
         if (PRONOUNS[w] && !np.head && !np.pron) {
             const [gloss, person, kind] = PRONOUNS[w];
@@ -439,6 +656,7 @@ function readNP(toks, i, missing) {
         const n = nounOf(w);
         if (n && !np.head) {
             np.head = n.gloss; if (n.plural) np.plural = true; any = true;
+            if (toks[i].rel) np.rel = toks[i].rel;
             // "a house of stone", "the king of Emara"
             if (toks[i + 1]?.w === 'of' && toks[i + 2] && !verbOf(toks[i + 2].w)) {
                 const [owner, j] = readNP(toks, i + 2, missing);
@@ -448,7 +666,7 @@ function readNP(toks, i, missing) {
         }
         // a verb where a noun must stand, after "the", "his", "a great" ("a fight", "his love", "the killing")
         if (!np.head && !np.pron && (np.det || np.possessor || np.adjs.length || np.dem || np.quant) && !nounOf(w) && convertedNoun(w)) { np.head = convertedNoun(w); any = true; continue; }
-        if (proper && !np.head && !np.pron) { np.proper = toks[i].w; np.head = null; any = true; continue; }
+        if (proper && !np.head && !np.pron) { np.proper = toks[i].w; np.head = null; any = true; if (toks[i].rel) np.rel = toks[i].rel; continue; }
         if (!np.head && !np.pron && !np.proper && /^[a-z]+$/.test(w) && !verbOf(w) && !PREPS[w] && !TIME_WORDS.has(w) && !CONJ.has(w) && !WH[w] && !INTERJ[w] && !['not', 'will', 'do', 'does', 'did', 'can', 'must', 'to'].includes(w) && (any || toks[i + 1]?.w === undefined || verbOf(toks[i + 1]?.w ?? '') || PREPS[toks[i + 1]?.w])) {
             // an English word with no meaning in the lexicon: before a noun a
             // modifier, else in the noun's place
@@ -460,6 +678,8 @@ function readNP(toks, i, missing) {
         break;
     }
     if (!any) return [null, i];
+    // a figure of a thousand or more standing alone is a year ("in 1765"): the year 1765
+    if (np.figure >= 1000 && !np.head && !np.pron && !np.proper && !np.unknown) { np.year = np.numParts; np.num = null; np.numParts = null; np.head = 'year'; np.plural = false; }
     // "salt and oil"; "land and water", though "water" is a verb too, where nothing follows it
     const lastNoun = (k) => nounOf(toks[k].w) && (!toks[k + 1] || ['.', '!', '?', ',', 'and', 'or'].includes(toks[k + 1].w));
     if (toks[i]?.w === 'and' && toks[i + 1] && (!verbOf(toks[i + 1].w) || lastNoun(i + 1))) {
@@ -476,6 +696,7 @@ function readClause(toks, missing, sentenceQuestion) {
     const c = { link: null, subject: null, object: null, recipient: null, predicate: null, obliques: [], adverbs: [], verb: null, tense: 'PRS', neg: false, question: false, wh: null, imperative: false, interjections: [], complement: null };
     let i = 0;
     if (toks[0] && CONJ.has(toks[0].w)) { c.link = toks[0].w; i = 1; }
+    else if (toks[0]?.comp) { c.link = 'that'; c.comp = true; i = 1; }
     while (toks[i] && INTERJ[toks[i].w] && !(toks[i].w === 'no' && toks[i + 1] && nounOf(toks[i + 1].w))) { c.interjections.push(INTERJ[toks[i].w]); i++; }
     // "let's go": we, you and I, go
     if (toks[i]?.w === 'let us') {
@@ -499,7 +720,7 @@ function readClause(toks, missing, sentenceQuestion) {
             const [np, j] = readNP(toks, i + 1, missing);
             if (np) { c.obliques.push({ prep: w, np }); i = j; continue; }
         }
-        if (TIME_LEAD.has(w) || NUMBERS[w]) {
+        if (TIME_LEAD.has(w) || numberGlosses(w)) {
             const [np, j] = readNP(toks, i, missing);
             if (np && TIME_NOUNS.has(np.head) && toks[j] && !verbOf(toks[j].w) && !isAux(toks[j].w)) {
                 const ago = toks[j].w === 'ago';
@@ -528,8 +749,9 @@ function readClause(toks, missing, sentenceQuestion) {
         const [np, j] = readNP(toks, i, missing);
         if (np) { c.subject = np; i = j; }
     }
-    // auxiliaries and negation before the main verb
-    while (toks[i] && (isAux(toks[i].w) || toks[i].w === 'not' || TIME_WORDS.has(toks[i].w) || advOf(toks[i].w) || toks[i].w === 'going')) {
+    // auxiliaries and negation before the main verb ("be", "been" and "being" too, before a verb: "will be built", "has been killed")
+    const beAux = (k) => ['be', 'been', 'being'].includes(toks[k]?.w) && !!verbOf(toks[k + 1]?.w ?? '') && !isAux(toks[k + 1].w) && !['be', 'been', 'being'].includes(toks[k + 1].w);
+    while (toks[i] && (isAux(toks[i].w) || beAux(i) || toks[i].w === 'not' || TIME_WORDS.has(toks[i].w) || advOf(toks[i].w) || toks[i].w === 'going')) {
         const w = toks[i].w;
         if (w === 'not') c.neg = true;
         else if (TIME_WORDS.has(w)) c.adverbs.push(w);
@@ -544,6 +766,9 @@ function readClause(toks, missing, sentenceQuestion) {
     // (not after "is": "I am well", "it was gold" say what something is)
     const copula = auxes.some((a) => ['am', 'is', 'are', 'was', 'were'].includes(a));
     if (!v && toks[i] && !c.existential && !copula && (c.subject || commandNoun) && !PREPS[toks[i].w] && !TIME_WORDS.has(toks[i].w) && !['the', 'a', 'an', 'well'].includes(toks[i].w)) v = convertedVerb(toks[i].w);
+    // after "is", a participle that is an adjective too says what something is ("I was tired"), unless "by" says who did it
+    const beForm = (a) => ['am', 'is', 'are', 'was', 'were', 'be', 'been', 'being'].includes(a);
+    if (v && auxes.some(beForm) && (v.tense === 'PST' || v.tense === 'PRF') && ofPos(toks[i].w, 'adj') && toks[i + 1]?.w !== 'by') v = null;
     if (v) {
         c.verb = v.gloss; c.tense = v.tense; i++;
         // "get" before a quality is "become" ("we got old"), before a thing "take"
@@ -561,6 +786,19 @@ function readClause(toks, missing, sentenceQuestion) {
     else if (has('was', 'were') && v?.tense === 'PROG') c.tense = 'PST';
     else if (has('am', 'is', 'are') && v?.tense === 'PROG') c.tense = 'PROG';
     else if (v?.tense === 'PRF') c.tense = 'PST';
+    /**
+     * The passive (31 Oct 2026): "the king was killed", "the city will be
+     * built by the king". The engine grows no passive voice, and most of
+     * Earth's languages have none (WALS 107A: 211 of 373), saying it as the
+     * active: who did it, from "by", as the subject, else "they", anyone
+     * at all (as Russian and Swahili do: "they killed the king"). Its tense
+     * is the "be" auxiliary's. Swapped at the end of the clause, once "by"
+     * is read.
+     */
+    if (v && auxes.some(beForm) && (v.tense === 'PST' || v.tense === 'PRF') && c.verb !== 'be born') {
+        c.passive = true;
+        c.tense = has('will', 'shall') ? 'FUT' : has('have', 'has') ? 'PRF' : has('had', 'was', 'were') ? 'PST' : has('being') ? 'PROG' : 'PRS';
+    }
     if (has('can', 'may')) { c.modal = 'can'; }
     // "could" is "can" in the past; "should" and "ought" are a weaker "must", said with it
     if (has('could')) { c.modal = 'can'; if (!has('will')) c.tense = 'PST'; }
@@ -619,7 +857,15 @@ function readClause(toks, missing, sentenceQuestion) {
         if (!/^[.,!?]$/.test(w) && /^[a-z]/.test(w)) missing.add(w);
         i++;
     }
-    if (c.recipient && !SPEECH_TO.has(c.verb)) { c.obliques.unshift({ prep: 'to', np: c.recipient }); c.recipient = null; }
+    if (c.passive) {
+        const by = c.obliques.findIndex((o) => o.prep === 'by');
+        const agent = by >= 0 ? c.obliques.splice(by, 1)[0].np : null;
+        // "I was given a book": the one given to, where something else was given
+        if (c.object) c.recipient = c.subject; else c.object = c.subject;
+        c.subject = agent ?? { det: null, num: null, quant: null, adjs: [], head: null, pron: { gloss: 'they', person: '3PL' }, possessor: null, plural: false, and: null, proper: null, impersonal: true };
+        c.imperative = false;
+    }
+    if (c.recipient && !SPEECH_TO.has(c.modal ? c.complement : c.verb)) { c.obliques.unshift({ prep: 'to', np: c.recipient }); c.recipient = null; }
     // the mood (morphology/moods.js): a command, "don't", "let's", a wish, "would"
     if (c.hortative) c.mood = 'HORT';
     if (!c.mood && c.imperative) c.mood = c.neg ? 'PROH' : 'IMP';
@@ -645,6 +891,8 @@ export function analyseEnglish(text) {
         let toks = tokenise(body);
         const cue = toks.find((t) => EVIDENCE_WORDS[t.w]);
         if (cue) { evidence ??= EVIDENCE_WORDS[cue.w]; toks = toks.filter((t) => !EVIDENCE_WORDS[t.w]); }
+        // "the king, who was old, died": the relative clause hangs on "king", and the sentence is "the king died"
+        toks = extractRelatives(toks, missing);
         /**
          * The person spoken to: "Children, eat!", "Come here, children!" A
          * noun phrase alone beside a command is called, not talked about, and
@@ -664,6 +912,8 @@ export function analyseEnglish(text) {
             vocative = fullNP(toks.slice(last + 1)); vocativeAt = 'end'; toks = toks.slice(0, last);
         }
         const clauses = splitClauses(toks).map((t, k) => readClause(t, missing, question && k === 0));
+        // what is said or thought stands where the verb's object would (renderClause), so a verb-final language says it before its verb
+        for (let k = clauses.length - 1; k > 0; k--) if (clauses[k].comp && !clauses[k - 1].said) { clauses[k - 1].said = clauses[k]; clauses.splice(k, 1); }
         if (vocative && (vocative.plural || vocative.and)) for (const c of clauses) if (c.imperative) c.addressee ??= 'PL';
         if (evidence) for (const c of clauses) if (!c.question && !c.imperative && !c.mood) c.evidence = evidence;
         // "I eat meat and drink water": the second verb shares the first's subject
@@ -868,6 +1118,99 @@ function classifierFor(state, entry, opts) {
     };
 }
 
+/**
+ * How a language makes a relative clause, from what it is like, as Earth's
+ * split (WALS 90A and 122A-123A; Keenan and Comrie 1977):
+ *
+ *   before the noun (Japanese, Turkish, Korean, Mandarin): the clause with
+ *            a gap and nothing more where the verb takes endings (Japanese
+ *            kinō kita hito "yesterday came person"), else a linking word
+ *            after it, from "that" (Mandarin lái de rén);
+ *   after the noun, with cases: a relative pronoun, its "who" or "which",
+ *            in the gap's case, first in the clause (Latin quem vīdī,
+ *            German den ich sah, Russian kotorogo);
+ *   after the noun, without: an unchanging word first in the clause, from
+ *            "that" (English that, Arabic alladhī, Indonesian yang), "where"
+ *            (Modern Greek pou), "place" (Thai thîi) or "which" (Persian
+ *            ke, Hindi jo); and where the verb comes first (Arabic, Irish,
+ *            Welsh) and in some others (Hebrew), a pronoun in the gap of an
+ *            object ("the book that I read it").
+ *
+ * The choice among the words is the language's own (drawn from its id), so
+ * sisters may differ, as relativisers are often renewed.
+ */
+const REL_STRATEGY = new WeakMap();
+function relativeStrategy(state) {
+    if (REL_STRATEGY.has(state)) return REL_STRATEGY.get(state);
+    const s = state.syntax || {};
+    const cats = state.paradigm?.categories || {};
+    const before = orderOf(s, 'relative') === 'RelN';
+    const r = derive(`${state.langId}`, 'relative-clause');
+    const x = r.float(0, 1), y = r.float(0, 1);
+    const has = (g) => !!lookup(state, g);
+    let how;
+    if (before) how = { before, marker: (cats.cases?.length || cats.tenses?.length) && x < 0.75 ? null : has('that') ? 'that' : null };
+    else if ((cats.cases?.length ?? 0) >= 2 && has('who') && has('which')) how = { before, marker: 'pronoun' };
+    else {
+        const src = x < 0.55 ? 'that' : x < 0.7 ? 'where' : x < 0.8 ? 'place' : 'which';
+        how = { before, marker: has(src) ? src : has('that') ? 'that' : null, resumptive: ['VSO', 'VOS'].includes(s.order) || y < 0.25 };
+    }
+    REL_STRATEGY.set(state, how);
+    return how;
+}
+
+/** People, for "who" against "which" and "he" against "it" where English said "that". */
+const PEOPLE_DOMAINS = new Set(['person', 'kinship']);
+const PEOPLE = new Set(['king', 'queen', 'soldier', 'merchant', 'priest', 'friend', 'farmer', 'teacher', 'neighbour', 'people', 'person', 'enemy', 'god', 'leader', 'warrior',
+    'chief', 'lord', 'servant', 'slave', 'guest', 'stranger', 'thief', 'doctor', 'judge', 'hunter', 'sailor', 'smith', 'visitor', 'owner', 'captain', 'guard', 'hero', 'poet', 'scholar']);
+function isPerson(state, np) {
+    if (np.pron) return !['it', 'they'].includes(np.pron.gloss);
+    if (np.proper) return false;
+    const e = lookup(state, np.head);
+    return PEOPLE.has(np.head) || PEOPLE_DOMAINS.has(e?.domain) || /^one who /.test(np.head ?? '');
+}
+
+/** A relative clause in the language: -> its words, with its relative word, on the side of the noun they go. */
+function renderRelative(state, np, outer) {
+    // the clause's own words take none of the noun's case or adposition
+    const opts = { ...outer, discourse: null, adp: null, cases: null, transitive: undefined };
+    const r = np.rel;
+    const how = relativeStrategy(state);
+    const c = { ...r.clause, obliques: [...r.clause.obliques], interjections: [], link: null };
+    const human = r.human ?? isPerson(state, np);
+    const empty = { det: null, num: null, quant: null, adjs: [], head: null, pron: null, possessor: null, plural: false, and: null, proper: null };
+    // the noun itself, standing in the gap for the verb's agreement but not said
+    const stand = { ...empty, head: np.head, pron: np.pron, proper: np.proper, plural: np.plural };
+    // a pronoun said in the gap (Arabic alladhī qara'tu-hu "that I read it")
+    const back = { ...empty, pron: np.plural ? { gloss: 'they', person: '3PL' } : { gloss: human ? 'he' : 'it', person: '3SG' } };
+    const pronoun = how.marker === 'pronoun';
+    const relGloss = r.word === 'where' ? 'where' : human ? 'who' : 'which';
+    const relNP = { ...empty, head: relGloss, plural: np.plural, relPronoun: true };
+    let marker = [];
+    const asRel = (ws) => ws.map((m) => ({ ...m, gloss: m.gloss.replace(/^(who|which|where)/, 'REL') }));
+    if (r.gap === 'subject') { c.subject = stand; c.subjectShared = true; }
+    else if (r.gap === 'object') { if (how.resumptive && !pronoun) c.object = back; else { c.object = stand; c.objectGap = true; } }
+    else if (r.gap === 'oblique' && how.resumptive && !pronoun) c.obliques.push({ prep: r.prep, np: back });
+    else if (r.gap === 'possessor' && pronoun) {
+        // "whose son died": the owned noun with the relative pronoun as its owner, first in the clause (German dessen Sohn starb)
+        const owned = { ...c[r.owned], possessor: relNP };
+        marker = asRel(renderNP(state, owned, r.owned, { ...opts, transitive: r.owned === 'subject' && !!c.object }));
+        if (r.owned === 'subject') { c.subject = owned; c.subjectShared = true; } else { c.object = owned; c.objectGap = true; }
+    }
+    const words = renderClause(state, c, opts);
+    if (pronoun && r.gap !== 'possessor') {
+        if (r.gap === 'subject') marker = renderNP(state, relNP, 'subject', { ...opts, transitive: !!c.object });
+        else if (r.gap === 'object') marker = renderNP(state, relNP, 'object', opts);
+        else if (relGloss === 'where') { const e = lookup(state, 'where'); marker = e ? [makeWord(state, e, null, 'REL')] : []; }
+        else { const p = PREPS[r.prep] || { cases: [], adp: r.prep }; marker = renderNP(state, relNP, 'oblique', { ...opts, cases: p.cases, adp: p.adp }); }
+        marker = asRel(marker);
+    } else if (!pronoun && how.marker) {
+        const e = lookup(state, how.marker);
+        if (e) marker = [makeWord(state, e, null, 'REL')];
+    }
+    return how.before ? [...words, ...marker] : [...marker, ...words];
+}
+
 /** A noun phrase in a role: -> words, in order. */
 function renderNP(state, np, role, opts) {
     const syntax = state.syntax || {};
@@ -900,7 +1243,12 @@ function renderNP(state, np, role, opts) {
     } else if (np.unknown) {
         words.push(foreign(np.unknown));
     } else if (headGloss) {
-        const e = lookup(state, headGloss);
+        let e = lookup(state, headGloss);
+        // a relative pronoun is declined as the pronouns are (Latin quī, quem, cuius; German der, den, dessen)
+        if (e && np.relPronoun) e = { ...e, pos: 'pron' };
+        // a month: the calendar's own name for it (lexicon/calendar.js), declined as "moon" is
+        const month = e && np.month ? monthNames(state)[np.month - 1] : null;
+        if (month && !month.missing) e = { ...e, id: `month:${np.month}`, form: month.form, ipa: month.ipa, gloss: month.meaning.replace(/ /g, '.') };
         if (!e) { missing.add(headGloss); words.push(foreign(headGloss)); }
         else {
             let cell = caseFor(state, e, wanted, headNumber);
@@ -912,7 +1260,7 @@ function renderNP(state, np, role, opts) {
                 const def = cellsOf(state, e).has(`DEF.${headNumber}`) ? `DEF.${headNumber}` : null;
                 if (def) cell = def;
             }
-            words.push({ ...makeWord(state, e, cell, pr ? pr.shown : headGloss), head: true, adpNeeded });
+            words.push({ ...makeWord(state, e, cell, pr ? pr.shown : month && !month.missing ? e.gloss : headGloss), head: true, adpNeeded });
         }
     }
     const head = words[0];
@@ -956,14 +1304,17 @@ function renderNP(state, np, role, opts) {
         }
     }
     if (np.quant) numGroup.push(word(np.quant));
+    // a number of several words ("ten one" for eleven), unless the language has a word of its own for it
+    const numWords = (parts) => (parts.length > 1 && !lookup(state, parts.join(' ')) ? parts.map(word) : [word(parts.join(' '))]);
     if (num) {
-        const n = word(num);
-        if (!clf) numGroup.push(n);
-        // an ending on the numeral (Japanese san-bon), or a word beside it
+        const ns = numWords(np.num === num && np.numParts ? np.numParts : [num]);
+        const n = ns[ns.length - 1], lead = ns.slice(0, -1);
+        if (!clf) numGroup.push(...ns);
+        // an ending on the numeral (Japanese san-bon, jū-ni-hon), or a word beside it
         else if (sys.bound && n.form && clf.form) {
-            numGroup.push(sys.order === 'clf-num' ? fuse(state, clf, n, `${clf.gloss}-${n.gloss}`) : fuse(state, n, clf, `${n.gloss}-${clf.gloss}`));
+            numGroup.push(...(sys.order === 'clf-num' ? [fuse(state, clf, ns[0], `${clf.gloss}-${ns[0].gloss}`), ...ns.slice(1)] : [...lead, fuse(state, n, clf, `${n.gloss}-${clf.gloss}`)]));
         }
-        else numGroup.push(...(sys.order === 'clf-num' ? [clf, n] : [n, clf]));
+        else numGroup.push(...(sys.order === 'clf-num' ? [clf, ...ns] : [...ns, clf]));
     }
     const demAfter = syntax.demonstrative === 'NDem';
     const numAfter = syntax.numeral === 'NNum';
@@ -992,10 +1343,23 @@ function renderNP(state, np, role, opts) {
         head,
         ...(adjAfter ? mods : []), ...(numAfter ? numGroup : []), ...(demAfter ? demGroup : []),
     ].filter(Boolean);
+    // a date: the day's number on the numerals' side of the month, then the year, said with the word "year" as a number is
+    // with its noun (Chinese 一七六〇年, "1760 year"), so the day's number and the year's do not run together ("11 June 1760")
+    if (np.day) { const d = numWords(np.day); words = numAfter ? [...words, ...d] : [...d, ...words]; }
+    if (np.year) {
+        const n = numWords(np.year);
+        if (np.head === 'year') words = numAfter ? [...words, ...n] : [...n, ...words];
+        else { const y = word('year'); words = [...words, ...(numAfter ? [y, ...n] : [...n, y])]; }
+    }
     // the possessor: before the noun or after it, as the language orders them
     if (np.possessor) {
         const owner = renderNP(state, np.possessor, 'possessor', { ...opts, adp: false });
         words = orderOf(syntax, 'genitive') === 'NGen' ? [...words, ...owner] : [...owner, ...words];
+    }
+    // a relative clause: before the noun or after it, as the language orders them (syntax/parameters.js)
+    if (np.rel) {
+        const rc = renderRelative(state, np, opts);
+        words = relativeStrategy(state).before ? [...rc, ...words] : [...words, ...rc];
     }
     if (np.and) {
         const andE = lookup(state, 'and');
@@ -1003,8 +1367,8 @@ function renderNP(state, np, role, opts) {
         const other = renderNP(state, np.and, role, { ...opts, adp: false });
         words = [...words, ...(andE ? [makeWord(state, andE, null, 'and')] : []), ...other];
     }
-    // an adposition where no case did the job
-    if (head?.adpNeeded && opts.adp) {
+    // an adposition where no case did the job (and before a number standing alone, "in 1765")
+    if ((head?.adpNeeded || (!np.head && !np.pron && !np.proper && !np.unknown && np.num)) && opts.adp) {
         const e = lookup(state, opts.adp);
         if (e) {
             const adp = makeWord(state, e, null, opts.adp);
@@ -1040,7 +1404,7 @@ function renderVerb(state, c, opts) {
     let e = lookup(state, gloss);
     // a polysynthetic language says "eat meat" in one verb where it has one
     let incorporated = false;
-    if (e && c.object?.head && !c.object.adjs.length && !c.object.possessor && !c.object.num) {
+    if (e && c.object?.head && !c.objectGap && !c.object.adjs.length && !c.object.possessor && !c.object.num) {
         const objE = lookup(state, c.object.head);
         const inc = objE && state.entries.find((x) => x.compoundOf?.incorporated && x.compoundOf.head === e.id && x.compoundOf.modifier === objE.id && !x.retired);
         if (inc) { e = inc; gloss = inc.gloss.replace(/\s+/g, '.'); incorporated = true; }
@@ -1239,7 +1603,7 @@ function renderClause(state, c, opts) {
         if (sub.host === 'second') { secondPosition = cl; S = []; } else S = [cl];
     }
     // an object built into the verb is not said again
-    const O = v.incorporated ? [] : renderNP(state, c.object, 'object', opts);
+    const O = v.incorporated || c.objectGap ? [] : renderNP(state, c.object, 'object', opts);
     let P = [];
     if (c.predicate?.adj) {
         const e = lookup(state, c.predicate.adj);
@@ -1252,6 +1616,8 @@ function renderClause(state, c, opts) {
         const cases = prep === 'to' && MOTION.has(c.verb) ? p.motionCases : prep === 'with' && np.pron ? ['COM', 'INS'] : p.cases;
         X.push(...renderNP(state, np, 'oblique', { ...opts, cases, adp: p.adp }));
     }
+    // what is said or thought, after the rest of what the verb governs (and so, in a verb-final language, before the verb: Japanese ... to itta)
+    if (c.said) X.push(...renderClause(state, c.said, opts));
     const adverbs = c.adverbs.map((w) => {
         const e = lookup(state, w);
         return e ? makeWord(state, e, null, w) : (opts.missing.add(w), foreign(w));
@@ -1297,7 +1663,13 @@ function renderClause(state, c, opts) {
         const e = lookup(state, g);
         pre.push(e ? makeWord(state, e, null, g) : (opts.missing.add(g), foreign(g)));
     }
-    if (c.link) {
+    const post = [];
+    if (c.comp) {
+        // the word that says a clause is what was said (complementiserFor), first in it or last
+        const how = complementiserFor(state);
+        const e = how.word ? lookup(state, how.word) : null;
+        if (e) (how.final ? post : pre).push(makeWord(state, e, null, 'COMP'));
+    } else if (c.link) {
         const e = lookup(state, c.link === 'then' ? 'then' : c.link);
         if (e) pre.push(makeWord(state, e, null, c.link));
     }
@@ -1305,7 +1677,28 @@ function renderClause(state, c, opts) {
     if (secondPosition) words = words.length ? [words[0], secondPosition, ...words.slice(1)] : [secondPosition];
     // the next clause's pronoun is left unsaid if it is about the same one
     if (opts.discourse && !c.imperative) opts.discourse.last = subjectKey(c);
-    return [...pre, ...words];
+    return [...pre, ...words, ...post];
+}
+
+/**
+ * How a language marks what is said or thought (31 Oct 2026): first in the
+ * clause where its complementisers open their clauses (English that,
+ * German dass, Arabic anna), last where they close them (Japanese to,
+ * Korean -ko; syntax/parameters.js). The word is "that" (English, German,
+ * from the demonstrative), or "say" (Ewe bé, Thai wâa, Korean -ko, Japanese
+ * to as a quotative: the commonest source in Africa and Asia), or none, the
+ * clause set beside the verb (Mandarin, and English "I think he came").
+ * Which is the language's own, drawn from its id.
+ */
+const COMP_STRATEGY = new WeakMap();
+function complementiserFor(state) {
+    if (COMP_STRATEGY.has(state)) return COMP_STRATEGY.get(state);
+    const final = orderOf(state.syntax || {}, 'complementiser') === 'final';
+    const x = derive(`${state.langId}`, 'complementiser').float(0, 1);
+    const word = final ? (x < 0.5 ? 'say' : x < 0.8 ? 'that' : null) : (x < 0.55 ? 'that' : x < 0.8 ? 'say' : null);
+    const how = { final, word: word && lookup(state, word) ? word : null };
+    COMP_STRATEGY.set(state, how);
+    return how;
 }
 
 /**
@@ -1368,6 +1761,13 @@ export function grammarNotes(state) {
     if (cats.personPosition === 'prefix') notes.push(`person markers before the verb stem${cats.tensePosition === 'prefix' ? ', tense after them' : ', tense after the stem'}`);
     if (cats.agreement === 'absolutive') notes.push('the verb agrees with the absolutive: an intransitive verb with its subject, a transitive one with its object');
     if (subjectAgreement(state).rich && !cats.pronouns?.subject && cats.agreement !== 'absolutive') notes.push('a pronoun subject the verb already names is left unsaid');
+    const rel = relativeStrategy(state);
+    const relWord = (g) => { const e = lookup(state, g); return e ? `"${spellEntry(state, e)}" (its ${g === 'place' ? 'word for "place"' : `"${g}"`})` : ''; };
+    notes.push(`relative clauses ${rel.before ? 'before' : 'after'} the noun, ${rel.marker === 'pronoun' ? 'with a relative pronoun in the case of its gap (its "who" and "which")'
+        : rel.marker ? `with ${relWord(rel.marker)}${rel.before ? ' after them' : ' first'}${rel.resumptive ? ' and a pronoun where an object is left' : ''}` : 'with nothing to mark them but the gap'}`);
+    const comp = complementiserFor(state);
+    notes.push(`what is said or thought ${comp.word ? `${comp.final ? 'closed' : 'opened'} by ${relWord(comp.word)}` : 'set beside the verb with no word to mark it'}`);
+    notes.push('no passive: "the king was killed" is said "they killed the king"');
     if (s.numeral === 'NNum') notes.push('numerals after the noun');
     if (s.demonstrative === 'NDem') notes.push('"this" and "that" after the noun');
     notes.push(describeArticles(cats));
