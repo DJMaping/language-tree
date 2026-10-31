@@ -1576,3 +1576,7 @@ kbd { font: 600 10.5px/1 var(--sans); color: var(--muted); background: #2a2d33; 
 /* Artefacts: a country's banknote, coin, stamp, passport and street sign */
 .ar-out { margin: 8px 0; overflow-x: auto; }
 .ar-out svg { max-width: 100%; height: auto; }
+
+/* Inscriptions through time */
+.in-art { margin: 8px 0; overflow: auto; }
+.in-art svg { max-width: 100%; height: auto; }

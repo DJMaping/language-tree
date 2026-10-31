@@ -35,6 +35,7 @@ import { render as renderPlaces } from './views/places.js';
 import { render as renderProfile } from './views/profile.js';
 import { render as renderBiography } from './views/biography.js';
 import { render as renderArtefacts } from './views/artefacts.js';
+import { render as renderInscriptions } from './views/inscriptions.js';
 
 /** The views fall into four groups, shown as a first row; a group's views as the second. */
 export const GROUPS = ['Maps', 'Languages', 'Families', 'Contact'];
@@ -61,6 +62,7 @@ export const TABS = [
     { id: 'profile', label: 'Profile sheet', group: 'Languages', render: renderProfile, needs: [] },
     { id: 'eras', label: 'Era snapshots', group: 'Maps', render: renderEras, needs: [] },
     { id: 'artefacts', label: 'Artefacts', group: 'Maps', render: renderArtefacts, needs: [] },
+    { id: 'inscriptions', label: 'Inscriptions', group: 'Maps', render: renderInscriptions, needs: [] },
 ];
 
 let app = null;
