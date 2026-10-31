@@ -489,7 +489,7 @@ function tokenise(sentence) {
         .replace(new RegExp(`, (?:${ADV_KNOWN}) known as `, 'g'), ', known as ');
     // "the 1664 tournament having been awarded but abandoned": it had been; ", having been suspended from the competition": because it had been
     // (not opening the sentence, "Having been crowned, the king...", a participle there)
-    s = s.replace(/, having been /g, ', because had been ').replace(/(?<=[a-z0-9§] )having been\b/g, 'had been');
+    s = s.replace(/, having been /g, ', because had been ').replace(/(?<=[a-z0-9§)] )having been\b/g, 'had been');
     // "with each team playing the other three sides in its group": while each team was playing them
     s = s.replace(/\bwith ((?:each|every|one|the|all|both|two|three|four|its|their|his|her)(?: [a-z'-]+){1,3}?) ([a-z]+ing)\b/g, (m, np, ing) => {
         const words = np.split(' '), last = words[words.length - 1];
@@ -556,6 +556,17 @@ function tokenise(sentence) {
     }
     // "Halvik Sorent scored twice": two names side by side, neither an English word, are one name (a person's own name and the family's)
     for (let k = toks.length - 1; k > 0; k--) if (toks[k].name && toks[k - 1].name) { toks[k - 1] = { ...toks[k - 1], w: `${toks[k - 1].w} ${toks[k].w}` }; toks.splice(k, 1); }
+    // "the most one-sided final the competition has produced", "the largest city the country had built": a relative clause with no word to
+    // open it, after a superlative, an ordinal or "only", whose subject is a noun (with a pronoun, "the man I saw", extractRelatives finds it)
+    for (let k = toks.length - 4; k > 1; k--) {
+        const head = toks[k];
+        if ((!nounOf(head.w) && head.w !== 'final') || head.proper || !['the', 'his', 'her', 'its', 'their', 'our', 'my', 'your'].includes(toks[k + 1].w) || !nounOf(toks[k + 2].w)) continue;
+        const after = toks[k + 3];
+        if (!(['has', 'had', 'have', 'was', 'were', 'is', 'are', 'had'].includes(after?.w) || (verbOf(after?.w ?? '')?.tense === 'PST' && !nounOf(after.w)))) continue;
+        const lead = toks.slice(Math.max(0, k - 4), k).map((t) => t.w);
+        if (!lead.some((x) => x === 'most' || x === 'only' || ORDINALS[x] || x === 'last' || /[^e]est$/.test(x))) continue;
+        toks.splice(k + 1, 0, { w: 'that', proper: false });
+    }
     // "the groups were each contested", "they all came": a quantifier floated off its noun, kept on the verb for readClause to put back
     for (let k = toks.length - 2; k > 0; k--) {
         if (!['each', 'all', 'both'].includes(toks[k].w) || !isVerbish(toks[k + 1]) || DETS.has(toks[k + 1].w)) continue;
@@ -844,7 +855,8 @@ function extractRelatives(toks, missing) {
         const participle = !zero && !REL_WORDS.has(w) && toks[r - 1].w === ',' && !!vw && ['PST', 'PRF'].includes(vw.tense) && !AUX.has(w);
         // "an international tournament contested by the national teams", "the last edition contested for eight years": a participle right after its noun,
         // a preposition after it and the clause's own verb before (not "the soldiers fought by the river", where it is the clause's verb)
-        const reduced = !zero && !participle && !REL_WORDS.has(w) && !!vw && ['PST', 'PRF'].includes(vw.tense) && participleForm(w) && !AUX.has(w) && !!PREPS[toks[r + 1]?.w]
+        const reduced = !zero && !participle && !REL_WORDS.has(w) && !!vw && ['PST', 'PRF'].includes(vw.tense) && participleForm(w) && !AUX.has(w)
+            && (!!PREPS[toks[r + 1]?.w] || ['is', 'are', 'was', 'were'].includes(toks[r + 1]?.w))
             && (toks[r - 1].proper || (!!nounOf(toks[r - 1].w) && !PRONOUNS[toks[r - 1].w])) && (finiteIn(toks, r - 1) || auxAfter(toks, r + 1));
         if ((!REL_WORDS.has(w) && !zero && !participle && !reduced) || (toks[r].proper && !zero)) continue;
         // "the cup, which had been awarded since 1668 and which was presented to the winners": a second one on the same noun, after "and"
@@ -871,7 +883,7 @@ function extractRelatives(toks, missing) {
         // (or "the first", "the last", "the only": "the first for which the cup was played")
         const standing = ((ORDINALS[head?.w] || ['last', 'only', 'same'].includes(head?.w)) && toks[h - 1]?.w === 'the') || head?.w === 'final';
         // (and a word English has no meaning for after a determiner or a quality: "a bicameral legislature that is called the National Diet")
-        const unknownNoun = /^[a-z]+$/.test(head?.w ?? '') && !englishWord(head.w) && !!toks[h - 1] && (DETS.has(toks[h - 1].w) || !!adjOf(toks[h - 1].w) || (/^[a-z]+$/.test(toks[h - 1].w) && !englishWord(toks[h - 1].w)));
+        const unknownNoun = /^[a-z][a-z-]*$/.test(head?.w ?? '') && !englishWord(head.w) && !!toks[h - 1] && (DETS.has(toks[h - 1].w) || !!adjOf(toks[h - 1].w) || !!nounOf(toks[h - 1].w) || (/^[a-z]+$/.test(toks[h - 1].w) && !englishWord(toks[h - 1].w)));
         if (!head || !(head.proper || standing || unknownNoun || (nounOf(head.w) && !PRONOUNS[head.w] && !TIME_WORDS.has(head.w) && !numberGlosses(head.w)))) continue;
         if ((w === 'that' || zero) && (CONTENT_NOUNS.has(head.w) || tellBefore(toks, h))) continue;
         // (one with no word to open it runs to the clause's end, a conjunction or another verb)

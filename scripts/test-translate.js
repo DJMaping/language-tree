@@ -166,6 +166,8 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         && one('Twelve teams took part, including the hosts.').obliques.some((o) => o.prep === 'with'));
     check('"United Delet", "New Ayre", "Defending champions ... were", "Playing football was fun"', one('Defending champions United Delet were eliminated.').object?.proper === 'united delet'
         && one('New Ayre is a continent.').subject?.proper === 'new ayre' && one('Playing football was fun.').subject?.possessor?.head === 'football' && one('The new king came.').subject?.head === 'king');
+    check('"all times listed are...", "the largest city the king had built": no word to open the relative clause', one('All times listed are local.').subject?.rel?.clause.passive
+        && one('It was the largest city the king had built.').predicate?.np?.rel?.gap === 'object');
     check('"the hosts Lycroa", "Group B", "the top two teams"', one('The hosts Lycroa beat Raledria.').subject?.proper === 'lycroa' && one('Raledria won Group B.').object?.label === 'B'
         && one('The top two teams advanced.').subject?.adjs.includes('top') && one('In the final Arten beat Emara.').subject?.proper === 'arten');
 }
