@@ -183,6 +183,17 @@ export function readBack(state, text) {
             // a capital that reads as nothing is a name
             words.push({ word, readings, name: !readings.length && /^[\p{Lu}\d]/u.test(word), clause });
         }
+        // a question's word only in a question, or opening the sentence ("in", not "what", mid-statement); a classifier only beside a number
+        const asking = /\?$/.test(trimmed);
+        const numberNear = (i) => [words[i - 1], words[i + 1]].some((x) => x?.readings[0]?.entry.pos === 'num' || /^\d/.test(x?.word ?? ''));
+        // (the language's relative or complementiser word stays itself: "which" opens Arten's relative clauses)
+        const marks = joiners(state);
+        const unlikely = (r, i) => (r.entry.pos === 'interrog' && !asking && i > 0 && !marks.has(r.entry.gloss)) || (!!r.entry.classifier && !numberNear(i));
+        words.forEach((w, i) => {
+            if (w.readings.length < 2 || !unlikely(w.readings[0], i)) return;
+            const r = w.readings.find((x) => !unlikely(x, i));
+            if (r) w.readings = [r, ...w.readings.filter((x) => x !== r)];
+        });
         // the word on the noun's side of an article is of its noun phrase, not a verb ("eryii khi": the people, not "the rests")
         const artAfter = state.syntax?.demonstrative === 'NDem';
         words.forEach((w, i) => {
@@ -229,7 +240,9 @@ export function readBack(state, text) {
             const opening = (w) => w === mine[0] && w.readings[0]?.entry.pos === 'conj';
             // (a word read first as something likelier than a verb, "seven" before "I have", gives it up only so far)
             const giving = (w, r) => (r === w.readings[0] ? 0 : 0.5 * Math.max(0, likelihood(w.readings[0]) - likelihood(r)));
-            const weigh = (w, r) => likelihood(r) + (r.entry.id === w.readings[0].entry.id ? 0.5 : 0) + place(w) - (opening(w) ? 10 : 0) - giving(w, r);
+            // (nor, but at a cost, a word read first as one of the grammar's, "and", "in", "from": "and" is no "seeks")
+            const grammar = (w, r) => (r !== w.readings[0] && GRAMMAR_POS.has(w.readings[0]?.entry.pos) ? 1.5 : 0);
+            const weigh = (w, r) => likelihood(r) + (r.entry.id === w.readings[0].entry.id ? 0.5 : 0) + place(w) - (opening(w) ? 10 : 0) - giving(w, r) - grammar(w, r);
             const best = mine.filter((w) => !w.join && !w.nominal && !(w.readings[0] && marker(w.readings[0].entry))).map((w) => ({ w, r: w.readings.filter((r) => finite(r) || (r === w.readings[0] && r.entry.pos === 'v')).sort((a, b) => weigh(w, b) - weigh(w, a))[0] }))
                 .filter((x) => x.r).sort((a, b) => weigh(b.w, b.r) - weigh(a.w, a.r))[0];
             if (best) best.w.readings = [best.r, ...best.w.readings.filter((r) => r !== best.r)];
