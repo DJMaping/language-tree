@@ -42,6 +42,7 @@ export function render(el, ctx) {
         `<div class="share"><span class="share-label">${esc(s.f.name)}</span><span class="share-bar"><i style="width:${(100 * s.total / maxN).toFixed(1)}%;background:${s.color};opacity:.45"></i><i style="width:${(100 * s.living / maxN).toFixed(1)}%;background:${s.color};margin-left:-${(100 * s.total / maxN).toFixed(1)}%"></i></span><span class="share-n">${s.living} / ${s.total}</span></div>`).join('');
 
     el.innerHTML = `
+      <div class="views-controls"><button class="btn" id="fam-wiki" title="Every family with its living languages, as a draft of the wiki's List of language families (wikitext); nothing is sent to the wiki">Copy as wikitext</button></div>
       <div class="views-cols">
         <div><h3>People in each family, 1765 <span class="hint">(DJ's map shares x population)</span></h3>${bars}</div>
         <div><h3>Languages <span class="hint">(living / all in the chart)</span></h3>${nbars}</div>
@@ -49,6 +50,43 @@ export function render(el, ctx) {
       <h3>The families</h3>
       <div class="fam-cards">${stats.map(card).join('')}</div>
       <div class="hint">Radar: the living languages' averages against generous Earth ranges (consonants to 35, vowels to 10, 3 syllables a word, 8 cases; tone and aspiration as the share of languages that have them). Dates are placeholders until Phase 5.</div>`;
+    el.querySelector('#fam-wiki').addEventListener('click', (e) => {
+        navigator.clipboard?.writeText(familiesWikitext(stats, model)).then(() => { e.target.textContent = 'Copied'; }).catch(() => {});
+    });
+}
+
+/**
+ * Every family as a draft of the wiki's List of language families (31 Oct
+ * 2026; the page is under construction there): a table of the families by
+ * their speakers in 1765, then each family's living languages with their
+ * branch, first-language speakers and the countries they are official in.
+ * In the wiki's style (British spelling, no long dashes, &nbsp; before
+ * "million"). A draft to paste and edit: nothing is sent to the wiki.
+ */
+function familiesWikitext(stats, model) {
+    const millions = (n) => `${Number(n).toLocaleString('en-GB', { maximumFractionDigits: 1 })}&nbsp;million`;
+    const branchOf = (l, rootId) => { let c = l; while (c?.parentId && c.parentId !== rootId) c = model.byId.get(c.parentId); return c && c.id !== l.id ? c.name : '-'; };
+    const families = [...stats].sort((a, b) => (b.f.population1765 || 0) - (a.f.population1765 || 0));
+    const W = ['This is a list of the language families of Andah, by the number of their speakers in 1765.', '',
+        '{| class="wikitable sortable"', '! Family !! Speakers (1765) !! Living languages !! Branches !! Largest languages'];
+    for (const s of families) {
+        const top = s.ranked.filter((l) => l.died == null).slice(0, 3).map((l) => `${l.name} (${millions(l.speakers.l1)})`).join(', ');
+        W.push('|-', `| [[#${s.f.name}|${s.f.name}]] || ${s.f.population1765 >= 0.5 ? millions(Math.round(s.f.population1765)) : '-'} || ${s.living} || ${(s.f.branches || []).map((b) => b.name).join(', ') || '-'} || ${top || '-'}`);
+    }
+    W.push('|}', '');
+    for (const s of families) {
+        const living = model.languages.filter((l) => model.familyRootOf.get(l.id) === s.f.rootId && l.died == null && !l.diverged && !model.languages.some((x) => x.parentId === l.id))
+            .sort((a, b) => (b.speakers?.l1 ?? -1) - (a.speakers?.l1 ?? -1) || a.name.localeCompare(b.name));
+        W.push(`== ${s.f.name} ==`, `The ${s.f.name} family has ${s.living} living language${s.living === 1 ? '' : 's'} of the ${s.total} in its history, descended from ${s.root?.name ?? 'its proto-language'}.`, '');
+        if (!living.length) continue;
+        W.push('{| class="wikitable sortable"', '! Language !! Branch !! First-language speakers (1765) !! Official in');
+        for (const l of living) {
+            const official = (l.areas || []).filter((a) => !a.role || a.role === 'official').map((a) => `[[${a.state}]]`).join(', ');
+            W.push('|-', `| ${l.name} || ${branchOf(l, s.f.rootId)} || ${l.speakers?.l1 != null ? millions(l.speakers.l1) : '-'} || ${official || '-'}`);
+        }
+        W.push('|}', '');
+    }
+    return W.join('\n').replace(/—/g, ', ');
 }
 
 function radar(profile, color) {
