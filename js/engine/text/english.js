@@ -239,6 +239,7 @@ export const SUFFIXES = [
  * "awarded": given): the verb each is said with, where the word is a verb.
  */
 export const VERB_SENSES = {
+    claim: 'take', defeat: 'win', beat: 'win', concede: 'give', score: 'make', hold: 'hold',
     award: 'give', present: 'give', allocate: 'give', grant: 'give', emerge: 'appear', commission: 'order', border: 'touch', base: 'build', involve: 'join',
     feature: 'show', mark: 'show', title: 'call', field: 'send', top: 'lead', head: 'lead', house: 'hold', land: 'arrive', ship: 'send', permit: 'allow',
 };

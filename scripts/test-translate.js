@@ -131,6 +131,10 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         && one('The opening match was held in Borshavi.').object?.adjs.length === 1);
     check('"the road leads", "nobody lives": a verb in -s after a noun is its verb', one('Which road leads to the city?').verb === 'lead' && one('Nobody lives on the island.').verb === 'live');
     check('"was contested by several teams": several is some', one('It was contested by several teams.').subject?.quant === 'some');
+    check('"Ukhdari\'s capital": a name with its \'s is still a name', one('The army reached Ukhdari\'s capital.').object?.possessor?.proper === 'ukhdari');
+    check('"No bespoke trophy", "No, I will not go": none of, and the answer', one('No man came.').subject?.quant === 'none' && one('No, I will not go.').interjections.includes('no') && one('No, I will not go.').verb === 'go');
+    check('"and was won by Estijan": what was won is the clause before\'s subject', clauses('It was held in Siana, and was won by Estijan.')[1]?.object?.pron?.gloss === 'it');
+    check('"who sold the horse and bought a cow died": two verbs in the relative clause, the sentence\'s after', one('The man who sold the horse and bought a cow died.').verb === 'die' && one('The man who sold the horse and bought a cow died.').subject?.rel?.more?.length === 1);
     check('"the road to the capital is long and dangerous"', one('The road to the capital is long and dangerous.').subject.pp?.np.head === 'capital (city)' && one('The road to the capital is long and dangerous.').predicate.more?.length === 1);
 }
 
