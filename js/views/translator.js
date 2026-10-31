@@ -12,6 +12,7 @@
 import { esc } from '../views.js';
 import { projectFor, configFor, stateAtYear } from '../lang-project.js';
 import { translate, analyseEnglish, grammarNotes } from '../engine/text/translate.js';
+import { readBack } from '../engine/text/readback.js';
 import { NEGATION, QUESTION } from '../engine/syntax/parameters.js';
 import { loadScripts, scriptOf, writePassage, wordSvg, SCRIPTS_CHANGED } from '../engine/script/use.js';
 import { shownGloss } from '../engine/lexicon/relabel.js';
@@ -33,12 +34,20 @@ export function render(el, ctx) {
     state.we ??= 'auto';
     state.addressee ??= 'auto';
     state.evidence ??= 'auto';
+    // the other way round (text/readback.js): text in the language, read word by word
+    state.dir ??= 'to';
+    state.back ??= '';
+    const back = state.dir === 'from';
 
     el.innerHTML = `
       <div class="views-controls">
+        <label title="Translate English into the language, or read text in the language back into English">Way <select id="t-dir">
+          <option value="to"${back ? '' : ' selected'}>English into the language</option>
+          <option value="from"${back ? ' selected' : ''}>the language read back</option></select></label>
         <label>Language <input id="t-lang" list="t-langs" value="${esc(model.byId.get(state.lang)?.name ?? '')}"></label>
         <datalist id="t-langs">${langs.map((l) => `<option value="${esc(l.name)}">`).join('')}</datalist>
         <label title="Leave empty for the language as it last stood (1765 for a living one)">Year <input id="t-year" type="number" style="width:6em" value="${esc(state.year)}" placeholder="${presentYear}"></label>
+        <span style="display:${back ? 'none' : 'contents'}">
         <label><input type="checkbox" id="t-sis" ${state.sisters ? 'checked' : ''}> beside its sisters</label>
         <label title="Use the polite &quot;you&quot; where the language has one (French vous, German Sie)"><input type="checkbox" id="t-pol" ${state.polite ? 'checked' : ''}> polite</label>
         <label title="Where a language has two words for &quot;we&quot;, which one: with the listener (&quot;you and I&quot;) or without">"we" <select id="t-we">
@@ -54,10 +63,12 @@ export function render(el, ctx) {
           <option value="seen"${state.evidence === 'seen' ? ' selected' : ''}>seeing it</option>
           <option value="reported"${state.evidence === 'reported' ? ' selected' : ''}>being told</option>
           <option value="inferred"${state.evidence === 'inferred' ? ' selected' : ''}>working it out</option></select></label>
-        <button class="btn" id="t-go">Translate</button>
-        <span class="hint">Ctrl+Enter translates. A word in ⟨angle brackets⟩ is one the language has no word for. Small English only: plain sentences, questions, commands ("Don't go!", "Come, all of you!"), "let's", "let him...", "may you...", "would", "they say...", "apparently...", "not", the tenses, "the man who...", "he said that...", "was built by...", months, dates and numbers.</span>
+        </span>
+        <button class="btn" id="t-go">${back ? 'Read' : 'Translate'}</button>
+        <span class="hint"${back ? ' hidden' : ''}>Ctrl+Enter translates. A word in ⟨angle brackets⟩ is one the language has no word for. Small English only: plain sentences, questions, commands ("Don't go!", "Come, all of you!"), "let's", "let him...", "may you...", "would", "they say...", "apparently...", "not", the tenses, "the man who...", "he said that...", "was built by...", months, dates and numbers.</span>
       </div>
-      <textarea id="t-text" rows="3" style="width:100%;box-sizing:border-box;font:inherit;padding:6px">${esc(state.text)}</textarea>
+      ${back ? '<div class="hint">Text in the language, as its spelling writes it. Each word is read as the word it is and the form it stands in, with the other words it could be on hover; then the sentence word by word in English, in the language\'s own order. A word it cannot read stays as written, one with a capital as a name.</div>' : ''}
+      <textarea id="t-text" rows="3" style="width:100%;box-sizing:border-box;font:inherit;padding:6px" placeholder="${back ? 'Text in the language' : 'English'}">${esc(back ? state.back : state.text)}</textarea>
       <div id="t-out" style="margin-top:10px"></div>`;
 
     const lookup = (name) => langs.find((l) => l.name.toLowerCase() === String(name).trim().toLowerCase());
@@ -70,7 +81,8 @@ export function render(el, ctx) {
     el.querySelector('#t-evid').addEventListener('change', (e) => { state.evidence = e.target.value; go(); });
     el.querySelector('#t-go').addEventListener('click', () => go());
     const ta = el.querySelector('#t-text');
-    ta.addEventListener('input', () => { state.text = ta.value; });
+    ta.addEventListener('input', () => { if (state.dir === 'from') state.back = ta.value; else state.text = ta.value; });
+    el.querySelector('#t-dir').addEventListener('change', (e) => { state.dir = e.target.value; render(el, ctx); });
     ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); go(); } });
 
     /** The living languages nearest the chosen one in the tree, for comparison. */
@@ -118,14 +130,46 @@ export function render(el, ctx) {
           </div>`).join('')}
           ${out.t.missing.length ? `<div class="hint">No word for: ${out.t.missing.map(esc).join(', ')}</div>` : ''}
           <div class="hint">${esc(notes.join(' · '))}</div>
+          <button class="btn tr-back" data-id="${esc(id)}" data-text="${esc(out.t.sentences.map((x) => x.spelling).join(' '))}" title="Read this translation back into English, word by word">Read it back</button>
+        </div>`;
+    };
+
+    /** Text in the language read back: each word over what it is, and the sentence word by word in English. */
+    const readCard = (id, year, st, r) => {
+        const node = model.byId.get(id);
+        const unread = r.sentences.flatMap((x) => x.words.filter((w) => !w.readings.length && !w.name).map((w) => w.word));
+        return `<div style="border:1px solid var(--border-soft);border-radius:6px;padding:8px 10px;margin-bottom:10px">
+          <div><b>${esc(node?.name ?? id)}</b> <span class="hint">read back${year != null ? `, as of ${year}` : ''}</span></div>
+          ${r.sentences.map((x) => `<div style="margin:8px 0">
+            <div class="rb-line">${x.words.map((w) => {
+                const top = w.readings[0];
+                const others = w.readings.slice(1, 8).map((o) => o.gloss);
+                return `<span class="rb-word${top ? '' : ' rb-unread'}"${others.length ? ` title="${esc(`could also be: ${others.join(', ')}`)}"` : ''}><span class="rb-form">${esc(w.word)}</span><span class="rb-gloss">${esc(top ? shownGloss(top.gloss) : w.name ? 'a name' : '?')}${others.length ? ' …' : ''}</span></span>`;
+            }).join('')}</div>
+            <div>“${esc(x.english)}”</div>
+          </div>`).join('')}
+          ${unread.length ? `<div class="hint">Not words of ${esc(node?.name ?? id)} as it stands: ${unread.map(esc).join(', ')} (a word the translator made on the spot, from another year, or misspelt)</div>` : ''}
         </div>`;
     };
 
     if (!scripts) loadScripts().then((d) => { if (d) { scripts = d; if (el.isConnected) go(); } });
     const go = () => {
         const out = el.querySelector('#t-out');
-        out.innerHTML = '<div class="hint">Translating…</div>';
+        out.innerHTML = `<div class="hint">${state.dir === 'from' ? 'Reading…' : 'Translating…'}</div>`;
         setTimeout(() => {
+            if (state.dir === 'from') {
+                try {
+                    const year = state.year === '' ? null : Number(state.year);
+                    const project = projectFor(model, state.lang, presentYear);
+                    const st = project && (year != null ? stateAtYear(project, state.lang, year) : project.stateOf(state.lang));
+                    out.innerHTML = !st ? '<div class="views-empty">No language to read.</div>'
+                        : !state.back.trim() ? '<div class="views-empty">Type or paste text in the language, or translate English and press "Read it back".</div>'
+                            : readCard(state.lang, year, st, readBack(st, state.back));
+                } catch (err) {
+                    out.innerHTML = `<div class="views-empty">Could not read it: ${esc(err.message)}</div>`;
+                }
+                return;
+            }
             try {
                 const analysis = analyseEnglish(state.text);
                 const year = state.year === '' ? null : Number(state.year);
@@ -141,6 +185,7 @@ export function render(el, ctx) {
                 const english = analysis.missing.length
                     ? `<div class="hint">English words the translator does not know: ${analysis.missing.map(esc).join(', ')}</div>` : '';
                 out.innerHTML = english + (html.join('') || '<div class="views-empty">No language to translate into.</div>');
+                for (const b of out.querySelectorAll('.tr-back')) b.addEventListener('click', () => { state.dir = 'from'; state.lang = b.dataset.id; state.back = b.dataset.text; render(el, ctx); });
             } catch (err) {
                 out.innerHTML = `<div class="views-empty">Could not translate: ${esc(err.message)}</div>`;
             }

@@ -121,6 +121,18 @@ const IRREGULAR_PLURALS = {
     oxen: 'cow', thieves: 'thief', shelves: 'shelf', hooves: 'hoof',
 };
 const SAME_PLURAL = new Set(['sheep', 'deer', 'fish', 'people']);
+/** English said back (text/readback.js): a verb's past ("went", "walked") and a noun's plural ("men", "birds"). */
+export function englishPast(v) {
+    const irr = Object.entries(IRREGULAR_VERBS).find(([form, [lemma, tense]]) => lemma === v && tense === 'PST' && !form.endsWith('_'));
+    if (irr) return irr[0];
+    return /e$/.test(v) ? `${v}d` : /[^aeiou]y$/.test(v) ? `${v.slice(0, -1)}ied` : `${v}ed`;
+}
+export function englishPlural(n) {
+    const irr = Object.entries(IRREGULAR_PLURALS).find(([, sg]) => sg === n);
+    if (irr) return irr[0];
+    if (SAME_PLURAL.has(n)) return n;
+    return /(s|x|z|ch|sh)$/.test(n) ? `${n}es` : /[^aeiou]y$/.test(n) ? `${n.slice(0, -1)}ies` : `${n}s`;
+}
 /** The ordinals: the lexicon's first three, and from the fourth the number itself, as many languages say them (Chinese di-si, Swahili wa nne "of four"). */
 const ORDINALS = { first: 'first', second: 'second (ordinal)', third: 'third', fourth: 'four', fifth: 'five', sixth: 'six', seventh: 'seven', eighth: 'eight', ninth: 'nine', tenth: 'ten' };
 /** "The poor", "the rich", "the dead": people of that kind. */
@@ -1176,7 +1188,7 @@ const PERSON_OF = { I: '1SG', 'you (sg)': '2SG', he: '3SG', she: '3SG', it: '3SG
  * not "man (human)".
  */
 const SHORT = { 'you (sg)': 'you.SG', 'you (pl)': 'you.PL', 'you (polite)': 'you.POL', 'we (inclusive)': 'we.INCL' };
-const shortGloss = (g) => SHORT[g] ?? String(g).replace(/\s*\([^)]*\)$/, '');
+export const shortGloss = (g) => SHORT[g] ?? String(g).replace(/\s*\([^)]*\)$/, '');
 
 /**
  * Which pronoun the language uses (morphology/pronouns.js): "we" with or
@@ -1270,7 +1282,7 @@ function coinDerived(state, gloss) {
  * word into its productive declension (English -s, German -s for loans); a
  * pronoun, where the language has cases at all, takes the noun endings.
  */
-function classFor(state, entry) {
+export function classFor(state, entry) {
     const classes = state.paradigm?.classes || {};
     if (!entry) return null;
     if (classes[entry.class]) return entry.class;

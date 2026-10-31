@@ -127,5 +127,28 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
     check('"the road to the capital is long and dangerous"', one('The road to the capital is long and dangerous.').subject.pp?.np.head === 'capital (city)' && one('The road to the capital is long and dangerous.').predicate.more?.length === 1);
 }
 
+// ── Reading back (31 Oct 2026): a translation read back word by word ──
+console.log('── A translation reads back to its words ──');
+{
+    const { readBack } = await import('../js/engine/text/readback.js');
+    const { TEXTS, fillText } = await import('../js/engine/text/texts.js');
+    const lines = TEXTS.flatMap((t) => { const f = fillText(t, { country: 'Ukhdari', city: 'Borshavi' }); return [f.title, ...f.paragraphs]; });
+    for (const id of ['ukhdari', 'arten', 'kutone']) {
+        const st = stateInWorld(id, 1765);
+        let words = 0, read = 0;
+        for (const s of lines) {
+            const t = translate(st, s);
+            for (const x of readBack(st, t.sentences.map((y) => y.spelling).join(' ')).sentences) for (const w of x.words) { words++; if (w.readings.length || w.name) read++; }
+        }
+        // the words the translator made on the spot (a derived word the language never had) are the only ones it may not read
+        if (read / words >= 0.95) passed++; else { failed++; console.log(`  FAIL ${id}: read back ${read} of ${words} words`); }
+    }
+    const st = stateInWorld('ukhdari', 1765);
+    const back = (s) => readBack(st, translate(st, s).sentences.map((y) => y.spelling).join(' ')).sentences.map((x) => x.english).join(' ');
+    const check = (name, cond) => { if (cond) passed++; else { failed++; console.log(`  FAIL ${name}`); } };
+    check('"He went to the market to buy bread." reads back with "went" and "bread"', /\bwent\b/.test(back('He went to the market to buy bread.')) && /\bbread\b/.test(back('He went to the market to buy bread.')));
+    check('"The war began in March." reads back with its month', /\bMarch\b/.test(back('The war began in March.')) && /\bwar\b/.test(back('The war began in March.')));
+}
+
 console.log(`${passed} passed, ${failed} ${failed === 1 ? 'FAILED' : 'failed'}.`);
 process.exit(failed ? 1 : 0);
