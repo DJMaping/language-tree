@@ -78,6 +78,16 @@ export const TEXTS = [
             'These laws were made by the council of {city}.',
         ],
     },
+    {
+        id: 'market', name: 'At the market', title: 'At the market of {city}',
+        paragraphs: [
+            'Good morning, friend. How much is this fish?',
+            'Three coins. It came from the sea this morning.',
+            'That is too expensive. I will give you two coins.',
+            'Then take the small fish. It is good too.',
+            'Thank you, and goodbye!',
+        ],
+    },
 ];
 
 /** A text with its names filled: { title, paragraphs } or null where a name it needs is missing. */

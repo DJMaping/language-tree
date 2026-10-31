@@ -262,7 +262,7 @@ const SYNONYMS = {
     sprint: 'run', stroll: 'walk', journey: 'travel', voyage: 'travel', wed: 'marry', infant: 'baby',
     nation: 'country', kingdom: 'country', realm: 'country', capital: 'city',
     boulder: 'stone', seat: 'chair', couch: 'chair', supper: 'meal', dinner: 'meal', breakfast: 'meal',
-    lunch: 'meal', cash: 'money', coin: 'money', coins: 'money', ruler: 'king', emperor: 'king', empress: 'queen', princess: 'daughter',
+    lunch: 'meal', cash: 'money', ruler: 'king', emperor: 'king', empress: 'queen', princess: 'daughter',
     prince: 'son', fighter: 'warrior', battle: 'war',
     // a goal is made or put in most languages (Spanish meter un gol, French marquer "mark", Chinese 进球 "enter ball")
     score: 'make',
@@ -431,7 +431,7 @@ function tokenise(sentence) {
     let s = ` ${sentence.toLowerCase()} `
         .replace(/\b(it|he|she|that|what|where|who|there|here|how|this)[’']s\b/g, '$1 is')
         // "you all", "all of you", "both of you": the plural "you"
-        .replace(/\byou all\b/g, 'yall').replace(/\b(all|both) of you\b/g, 'yall').replace(/\byou two\b/g, 'yall')
+        .replace(/\byou all\b/g, 'yall').replace(/\b(all|both) of you\b/g, 'yall').replace(/\byou two\b(?!\s+[a-z]+s\b)/g, 'yall')
         // "let's go": the hortative, a "we" that takes in the listener
         .replace(/\blet[’']s\b/g, 'let_us').replace(/\blet us\b/g, 'let_us')
         .replace(/[’']s\b/g, ' \'s')
@@ -872,7 +872,11 @@ function readClause(toks, missing, sentenceQuestion) {
     // ("when does the ship leave?" asks: "when" before an auxiliary in a question is the question word)
     if (toks[0] && CONJ.has(toks[0].w) && linkHere() && !(sentenceQuestion && WH[toks[0].w] && AUX.has(toks[1]?.w ?? ''))) { c.link = toks[0].w; c.participle = !!toks[0].participle; i = 1; }
     else if (toks[0]?.comp) { c.link = 'that'; c.comp = true; i = 1; }
-    while (toks[i] && INTERJ[toks[i].w] && !(toks[i].w === 'no' && toks[i + 1] && nounOf(toks[i + 1].w))) { c.interjections.push(INTERJ[toks[i].w]); i++; }
+    while (toks[i] && INTERJ[toks[i].w] && !(toks[i].w === 'no' && toks[i + 1] && nounOf(toks[i + 1].w))) {
+        c.interjections.push(INTERJ[toks[i].w]); i++;
+        // ("thank you, and goodbye": an "and" between greetings joins them)
+        if (toks[i]?.w === 'and' && INTERJ[toks[i + 1]?.w ?? '']) i++;
+    }
     // "let's go": we, you and I, go
     if (toks[i]?.w === 'let us') {
         c.hortative = true; i++;
