@@ -348,3 +348,10 @@ the scorecard gets better.
 6. **Measurement bugs are worse than output bugs.** The syllabifier silently
    dropped segments in 1799 words, and every statistic taken of the engine was
    computed off it. Fix the ruler before trusting the reading.
+7. **The builds derive exactly what the app derives.** The scripts, the views
+   and the gazetteer are built in Node (`scripts/world.js`) and shown beside
+   what the app derives (`js/lang-project.js`). From 29 to 31 Oct 2026 the
+   builds gave a donor from another family its own foreign contact and the
+   app did not: 3,088 of Ukhdari's 4,318 words differed, and its script was
+   built for sounds the app's Ukhdari did not have. `test-panel.js` now
+   derives a language both ways and requires the same words.

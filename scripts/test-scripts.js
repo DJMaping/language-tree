@@ -291,12 +291,14 @@ console.log('── Place names ──');
         const cities = Object.values(gaz.states).flatMap((s) => s.cities);
         ok('places: the gazetteer reads every canon city', cities.length === Object.values(JSON.parse(fs.readFileSync(path.join(root, 'data/canon/cities-by-state.json'), 'utf8')).states).reduce((n, s) => n + s.cities.length, 0));
         let unread = 0, unwritten = 0;
+        // the script each language writes in 1765 found as the app finds it: by the script history
+        const withHistory = { ...data, history: JSON.parse(fs.readFileSync(path.join(root, 'data/history/script-history.json'), 'utf8')) };
         for (const [, s] of Object.entries(gaz.states)) {
             for (const c of s.cities) for (const [id, r] of Object.entries(c.read)) {
                 if (!r.ipa || !gaz.languages[id]) { unread += 1; continue; }
                 // every reading parses, and a written language writes it
                 let form; try { form = r.ipa.split(' ').filter(Boolean).map((w) => parseWord(w)); } catch { unread += 1; continue; }
-                const sc = scriptOf(data, id, 1765, (x) => langs.get(x)?.parentId);
+                const sc = scriptOf(withHistory, id, 1765, (x) => langs.get(x)?.parentId);
                 if (sc && form.some((w) => !writeWord(sc.stage, w, null, gaz.languages[id].reader.pt).length)) unwritten += 1;
             }
         }

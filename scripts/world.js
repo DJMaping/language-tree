@@ -33,48 +33,82 @@ function sidecarOf(familyKey) {
  * `resolveExternal` so contact between families delivers words. Each family's
  * project is built once, on first use.
  *
- * ONE STEP of contact only: a donor from another family is derived with its
- * own family's history but without ITS foreign contact. Following every chain
- * (Seljan's donor Estijan has donors of its own, and theirs) took 36 seconds to
- * open one language in the app. The cost is small and named: a borrowed word
- * arrives without the foreign layer its donor itself had picked up.
+ * ONE STEP of contact only, exactly as the app has it (js/lang-project.js): a
+ * family's own project asks its donors of the world, and a donor from another
+ * family is derived with its own family's history but without ITS foreign
+ * contact. Following every chain (Seljan's donor Estijan has donors of its
+ * own, and theirs) took 36 seconds to open one language in the app. The cost
+ * is small and named: a borrowed word arrives without the foreign layer its
+ * donor itself had picked up.
+ *
+ * So two kinds of project are kept: the full one, a family as the app
+ * derives it (`stateInWorld`, and every script's own project through
+ * `familyInputs`), and the donor one, the same family without its foreign
+ * contact. From 29 Oct to 31 Oct 2026 the scripts asked their donors of full
+ * projects, so every build (the views, the scripts, the gazetteer) derived
+ * languages a little unlike the app's: Ukhdari's woman was illus in the
+ * builds and hillus in the app.
  */
 let world = null;
 const inFlight = new Set();
-function resolveExternal(langId, year) {
+function worldOf() {
     if (!world) {
         const doc = readJson('data/languages.json', { languages: [] });
         const configs = readJson('data/lang-config.json', {});
         const byId = new Map(doc.languages.map((l) => [l.id, l]));
         const rootOf = (l) => { let c = l; while (c.parentId && byId.has(c.parentId)) c = byId.get(c.parentId); return c; };
-        world = { doc, configs, byId, rootOf, projects: new Map() };
+        world = { doc, configs, byId, rootOf, full: new Map(), donors: new Map() };
     }
-    const node = world.byId.get(langId);
+    return world;
+}
+
+/** A language's family: its root and its config key (a renamed root keeps its old id as `uid`). */
+function familyOfLang(langId) {
+    const w = worldOf();
+    const node = w.byId.get(langId);
     if (!node) return null;
-    const rootNode = world.rootOf(node);
-    const key = world.configs[rootNode.id] ? rootNode.id : world.configs[rootNode.uid] ? rootNode.uid : null;
-    if (!key) return null;
-    const flight = `${langId}@${year}`;
-    if (inFlight.has(flight)) return null;
-    inFlight.add(flight);
-    try {
-        if (!world.projects.has(key)) {
-            const tree = world.doc.languages.filter((l) => world.rootOf(l).id === rootNode.id);
-            world.projects.set(key, createProject({
-                tree, names: tree.map((l) => l.name),
-                config: { ...world.configs[key], rootId: rootNode.id, presentYear: world.doc.config.presentYear },
-                borrowings: world.doc.borrowings || [],
-                evidenceNames: EVIDENCE[key]?.cities || [], sidecar: sidecarOf(key),
-                // as the app derives a donor (js/lang-project.js): Lastnu and the contact weights too
-                lastnu: LASTNU, contact: CONTACT, contactTypology: CONTACT_TYPOLOGY, domestication: DOMESTICATION, environment: ENVIRONMENT, faiths: FAITHS,
-                // a donor in another family is asked of the world too: without this every loan across families came back empty
-                resolveExternal,
-            }));
-        }
-        return stateAtYear(world.projects.get(key), langId, year);
-    } finally {
-        inFlight.delete(flight);
+    const rootNode = w.rootOf(node);
+    const key = w.configs[rootNode.id] ? rootNode.id : w.configs[rootNode.uid] ? rootNode.uid : null;
+    return key ? { key, rootNode } : null;
+}
+
+/** A family's project: full (its donors asked of the world) or as a donor (no foreign contact). */
+function projectOfFamily({ key, rootNode }, full) {
+    const w = worldOf();
+    const cache = full ? w.full : w.donors;
+    if (!cache.has(key)) {
+        const tree = w.doc.languages.filter((l) => w.rootOf(l).id === rootNode.id);
+        cache.set(key, createProject({
+            tree, names: tree.map((l) => l.name),
+            config: { ...w.configs[key], rootId: rootNode.id, presentYear: w.doc.config.presentYear },
+            borrowings: w.doc.borrowings || [],
+            evidenceNames: EVIDENCE[key]?.cities || [], sidecar: sidecarOf(key),
+            // as the app derives a donor (js/lang-project.js): Lastnu and the contact weights too
+            lastnu: LASTNU, contact: CONTACT, contactTypology: CONTACT_TYPOLOGY, domestication: DOMESTICATION, environment: ENVIRONMENT, faiths: FAITHS,
+            resolveExternal: full ? donorsFor(rootNode.id) : null,
+        }));
     }
+    return cache.get(key);
+}
+
+/**
+ * How a family asks for a donor: any language of another family, as it
+ * stood in the year, derived without its own foreign contact. A language of
+ * the family itself is the engine's own business (null), as in the app.
+ */
+function donorsFor(rootId) {
+    return (langId, year) => {
+        const fam = familyOfLang(langId);
+        if (!fam || fam.rootNode.id === rootId) return null;
+        const flight = `${langId}@${year}`;
+        if (inFlight.has(flight)) return null;
+        inFlight.add(flight);
+        try {
+            return stateAtYear(projectOfFamily(fam, false), langId, year);
+        } finally {
+            inFlight.delete(flight);
+        }
+    };
 }
 
 /** Lastnu's words (scripts/build-lastnu.js), lent to every family. */
@@ -91,10 +125,12 @@ const ENVIRONMENT = readJson('data/canon/environment.json', null);
 const FAITHS = readJson('data/history/script-history.json', null)?.faiths || null;
 
 export function familyInputs(familyKey) {
+    const w = worldOf();
+    const rootNode = w.byId.get(familyKey) || w.doc.languages.find((l) => l.uid === familyKey);
     return {
         evidenceNames: EVIDENCE[familyKey]?.cities || [],
         sidecar: sidecarOf(familyKey),
-        resolveExternal,
+        resolveExternal: donorsFor(rootNode ? w.rootOf(rootNode).id : familyKey),
         lastnu: LASTNU,
         contact: CONTACT,
         contactTypology: CONTACT_TYPOLOGY,
@@ -104,5 +140,8 @@ export function familyInputs(familyKey) {
     };
 }
 
-/** Any language as it stood in a year, from whatever family (for scripts). */
-export const stateInWorld = (langId, year) => resolveExternal(langId, year);
+/** Any language as it stood in a year, from whatever family, as the app derives it (for scripts). */
+export function stateInWorld(langId, year) {
+    const fam = familyOfLang(langId);
+    return fam ? stateAtYear(projectOfFamily(fam, true), langId, year) : null;
+}

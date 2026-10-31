@@ -244,6 +244,28 @@ section('Sample text is pronounceable by an IPA reader');
             : '');
 }
 
+/**
+ * The app and the builds derive the same language. The scripts, the views and
+ * the gazetteer are built in Node (scripts/world.js) and shown beside what the
+ * app derives (js/lang-project.js); from 29 to 31 Oct 2026 the builds gave
+ * donors from other families their own foreign contact and the app did not,
+ * and 3,088 of Ukhdari's 4,318 words differed between them.
+ */
+section('The app and the builds derive the same words');
+{
+    const { stateInWorld } = await import('./world.js');
+    for (const id of ['ukhdari']) {
+        if (!byId.has(id)) continue;
+        const app = projectFor(model, id, doc.config.presentYear).stateOf(id);
+        const build = stateInWorld(id, doc.config.presentYear);
+        const forms = (st) => new Map(st.entries.filter((e) => !e.retired).map((e) => [e.id, e.ipa]));
+        const a = forms(app), b = forms(build);
+        const differ = [...a].filter(([k, v]) => b.get(k) !== v).length;
+        ok(`${id}: the same words in the app and the builds`, a.size === b.size && differ === 0, `${a.size} and ${b.size} words, ${differ} different`);
+        ok(`${id}: the same sounds in the app and the builds`, app.inventory.consonants.map((c) => c.ipa).join() === build.inventory.consonants.map((c) => c.ipa).join());
+    }
+}
+
 console.log('\n' + '='.repeat(64));
 if (failures.length) console.log(failures.join('\n'));
 console.log(`${passed} passed, ${failed} ${failed === 1 ? 'FAILED' : 'failed'}.`);
