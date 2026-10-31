@@ -1190,7 +1190,8 @@ export function analyseEnglish(text) {
         const first = toks.findIndex((t) => t.w === ','), last = toks.map((t) => t.w).lastIndexOf(',');
         if (first > 0 && (commandStart(toks.slice(first + 1)) || (statementStart(toks.slice(first + 1)) && calledBy(fullNP(toks.slice(0, first))))) && fullNP(toks.slice(0, first))) {
             vocative = fullNP(toks.slice(0, first)); vocativeAt = 'start'; toks = toks.slice(first + 1);
-        } else if (last > 0 && commandStart(toks) && fullNP(toks.slice(last + 1))) {
+        // ("Good morning, friend", "Thank you, mother": a greeting, then the one greeted)
+        } else if (last > 0 && (commandStart(toks) || !!INTERJ[toks[0]?.w] || (toks[0]?.w === 'good' && ['morning', 'evening', 'night', 'day', 'afternoon'].includes(toks[1]?.w))) && fullNP(toks.slice(last + 1))) {
             vocative = fullNP(toks.slice(last + 1)); vocativeAt = 'end'; toks = toks.slice(0, last);
         }
         const clauses = splitClauses(toks).map((t, k) => readClause(t, missing, question && k === 0));
