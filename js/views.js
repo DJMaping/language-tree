@@ -4,7 +4,8 @@
  * The chart and the panel look at one language at a time. These views compare
  * them all: maps of who speaks what and of typological features, a dashboard
  * of the families, relatedness measured from the words, a word across the
- * whole tree, a name forge, a dictionary, the web of contact, and snapshots of
+ * whole tree, a name forge, a dictionary, the canon's place names in their
+ * own languages and scripts, the web of contact, and snapshots of
  * any year. Opened from the top bar (or V), closed with Esc.
  *
  * Views that compare every language read data/views.json, precomputed by
@@ -30,6 +31,8 @@ import { render as renderSounds } from './views/sounds.js';
 import { render as renderShapes } from './views/shapes.js';
 import { render as renderDistances } from './views/distances.js';
 import { render as renderScripts } from './views/scripts.js';
+import { render as renderPlaces } from './views/places.js';
+import { render as renderProfile } from './views/profile.js';
 
 /** The views fall into four groups, shown as a first row; a group's views as the second. */
 export const GROUPS = ['Maps', 'Languages', 'Families', 'Contact'];
@@ -51,6 +54,8 @@ export const TABS = [
     { id: 'origins', label: 'Word origins', group: 'Languages', render: renderOrigins, needs: ['views'] },
     { id: 'sounds', label: 'Sounds', group: 'Languages', render: renderSounds, needs: [] },
     { id: 'scripts', label: 'Scripts', group: 'Languages', render: renderScripts, needs: [] },
+    { id: 'places', label: 'Place names', group: 'Languages', render: renderPlaces, needs: [] },
+    { id: 'profile', label: 'Profile sheet', group: 'Languages', render: renderProfile, needs: [] },
     { id: 'eras', label: 'Era snapshots', group: 'Maps', render: renderEras, needs: [] },
 ];
 

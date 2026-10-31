@@ -1,12 +1,13 @@
 /**
  * Language map: the 172 countries coloured by family, branch, or the family of
  * the official language, from DJ's map shares. Click a country for who speaks
- * what there.
+ * what there, and its chief cities in its own language and script.
  */
 
 import { esc, keyColor } from '../views.js';
 import { makeZoomable } from './zoom.js';
 import { countryMap, legend, majorityFamily, majorityBranch } from './geo.js';
+import { countryCities } from './places.js';
 
 const MODES = { family: 'Majority family', branch: 'Majority branch', official: 'Family of the official language' };
 
@@ -54,6 +55,9 @@ export function render(el, ctx) {
         <div class="views-side" id="map-side">${state.selected ? countryInfo(state.selected, S[state.selected], officialIn.get(state.selected) || [], palette, ctx) : '<div class="hint">No country selected.</div>'}</div>
       </div>`;
     el.querySelector('#map-mode').addEventListener('change', (e) => { state.mode = e.target.value; render(el, ctx); });
+    // the country's chief cities in its own language and script (views/places.js)
+    const cities = el.querySelector('#map-cities');
+    if (cities && state.selected) countryCities(cities, state.selected, ctx);
     makeZoomable(el.querySelector('.views-map'), state, 'map');
     el.querySelector('.views-map').addEventListener('click', (e) => {
         const c = e.target.closest('[data-country]');
@@ -77,5 +81,6 @@ function countryInfo(name, s, officials, palette, ctx) {
       <div class="kv"><b>Continent:</b> ${esc(s.c)} · <b>Population 1765:</b> ${s.pop1765 != null ? `${s.pop1765.toFixed(1)}M` : '?'}</div>
       <h4>Families on the map</h4>${fams.map(([f, v]) => bar(f, v, palette.get(f) || 'var(--muted)')).join('')}
       <h4>Branches</h4>${brs.map(([b, v]) => bar(b, v, keyColor(b, 55, 55))).join('')}
-      <h4>Official and colonial languages</h4>${langRows ? `<ul class="plain">${langRows}</ul>` : '<div class="hint">None named on the wiki.</div>'}`;
+      <h4>Official and colonial languages</h4>${langRows ? `<ul class="plain">${langRows}</ul>` : '<div class="hint">None named on the wiki.</div>'}
+      <div id="map-cities"></div>`;
 }

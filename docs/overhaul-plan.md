@@ -324,6 +324,9 @@ Ideas, each a view inside the local app (DJ: local app only, no wiki export or p
     how transparent they still are (the toponym engine already does this per language).
 11. **Language profile sheets.** A one-page printable fact sheet per language: family, speakers, countries,
     sound inventory, grammar sketch, 100 core words, sample text, place names.
+    *Built 31 Oct 2026:* Views > Languages > Profile sheet (`js/views/profile.js`), with the language's script
+    and letters, every core word and sentence written in it, and its countries' canon cities from the
+    gazetteer; Print opens it alone on a white page.
 12. **Era snapshots.** "Andah in 500 BFA / 1000 AFA / 1765": which languages were spoken, how many families, a
     sample of each, so a historical setting has the right languages.
 

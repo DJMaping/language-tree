@@ -145,7 +145,7 @@ function distance(a, b) {
 }
 
 /** The nearest segment the recipient language actually has. */
-function nearest(ph, inventory) {
+export function nearest(ph, inventory) {
     const pool = ph.type === 'V' ? inventory.vowels : inventory.consonants;
     if (!pool.length) return ph;
     let best = pool[0], bestD = Infinity;

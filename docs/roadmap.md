@@ -213,10 +213,19 @@ something the app already has.
    Include the reverse: given a canon name from `data/*.xlsx`, say which language
    it looks like it came from, how it would be pronounced, and whether it is
    derivable at all or must be a loan.
+   *The reverse built 31 Oct 2026:* Views > Languages > Place names
+   (`npm run gazetteer`): every canon city read in its country's languages,
+   written in their scripts, with how ordinary a word of the language its
+   sounds would be and which living language its letters look most like.
 4. **Vowel-space animation** — vowel height and backness are stored as NUMBERS,
    so a vowel system is already a scatter plot. Plot it, scrub the timeline, and
    a chain shift becomes visible motion: vowels rotating, one sliding into the
    gap another vacated. The Great Vowel Shift as an animation.
+   *Built 31 Oct 2026:* Views > Sounds > Vowels through time. The line's
+   languages are each taken as they stood the year the next began, a vowel
+   moves to what its words' vowels most often became (a split where a
+   quarter or more went another way), and a vowel moving into the place
+   another left on the same step is named as a chain.
 
 The full ranked ideation output is in workflow `wf_5c8a5860-2fa` — six lenses,
 each sifted by a pragmatist told to kill anything shiny but uninformative.

@@ -261,5 +261,46 @@ console.log('── Your own hand ──');
     }
 }
 
+// ── Place names (js/engine/text/places.js, data/gazetteer.json) ───────────
+console.log('── Place names ──');
+{
+    const { readerFrom, readName, trigramModel, bitsPerLetter } = await import('../js/engine/text/places.js');
+    const { parseWord } = await import('../js/engine/features.js');
+    const toy = readerFrom({ letters: [['th', 'θ'], ['a', 'a'], ['n', 'n'], ['r', 'r'], ['i', 'i'], ['x', 'ʃ'], ['p', 'p'], ['u', 'u']], sounds: ['θ', 'n', 'r', 'ʃ', 'p', 'a', 'i', 'u'], pt: { onset: { max: 1 }, coda: { max: 1 } }, adjective: 'NAdj' });
+    const r1 = readName('Thanra', toy);
+    ok('places: a name in the language\'s own letters is read by them, longest first', r1.ipa === 'θanra' && !r1.foreign.length, r1.ipa);
+    const r2 = readName('Kana', toy);
+    ok('places: a letter the language never writes is named and heard as a sound it has', r2.foreign.join() === 'k' && r2.parts[0].form.every((ph) => toy.byIpa.has(ph.ipa)), `${r2.ipa} ${r2.foreign}`);
+    ok('places: accents fall back to the plain letter', readName('Thánra', toy).ipa === 'θanra');
+    ok('places: a parenthetical note is not read', readName('Thanra (Ov)', toy).ipa === 'θanra');
+    const r3 = readName('New Thanra', toy, (g) => (g === 'new' ? parseWord('pui') : null));
+    ok('places: an English word is put into the language\'s own, after the noun where adjectives follow it', r3.ipa === 'θanra pui' && r3.parts[1].translated === 'new', r3.ipa);
+    const m = trigramModel(['thanra', 'nari', 'pura', 'xanni', 'ranu', 'thipa', 'anra']);
+    ok('places: a name of the language\'s letters looks more like it than a foreign one', bitsPerLetter(m, 'Thanri') < bitsPerLetter(m, 'Zbigniew') - 3);
+    const { soundModel, typicality } = await import('../js/engine/text/places.js');
+    const syl = ['θa', 'na', 'ri', 'pu', 'ra', 'ʃa', 'ni', 'nu', 'pi'];
+    const sm = soundModel(Array.from({ length: 140 }, (_, i) => parseWord(syl[i % 9] + syl[(i * 4 + 1) % 9] + (i % 3 ? syl[(i * 7 + 2) % 9] : ''))));
+    const tn = typicality(sm, [{ form: parseWord('naʃaθa') }]), tf = typicality(sm, [{ form: parseWord('ʃʃpʃʃ') }]);
+    ok('places: a name of the language\'s sounds is an ordinary word of it, a heap of consonants is not', tn.share > 0.2 && tf.share < 0.05, `${tn.share} ${tf.share}`);
+    const gazFile = path.join(root, 'data/gazetteer.json');
+    if (fs.existsSync(gazFile)) {
+        const gaz = JSON.parse(fs.readFileSync(gazFile, 'utf8'));
+        const cities = Object.values(gaz.states).flatMap((s) => s.cities);
+        ok('places: the gazetteer reads every canon city', cities.length === Object.values(JSON.parse(fs.readFileSync(path.join(root, 'data/canon/cities-by-state.json'), 'utf8')).states).reduce((n, s) => n + s.cities.length, 0));
+        let unread = 0, unwritten = 0;
+        for (const [, s] of Object.entries(gaz.states)) {
+            for (const c of s.cities) for (const [id, r] of Object.entries(c.read)) {
+                if (!r.ipa || !gaz.languages[id]) { unread += 1; continue; }
+                // every reading parses, and a written language writes it
+                let form; try { form = r.ipa.split(' ').filter(Boolean).map((w) => parseWord(w)); } catch { unread += 1; continue; }
+                const sc = scriptOf(data, id, 1765, (x) => langs.get(x)?.parentId);
+                if (sc && form.some((w) => !writeWord(sc.stage, w, null, gaz.languages[id].reader.pt).length)) unwritten += 1;
+            }
+        }
+        ok('places: every reading is a word of sounds', unread === 0, `${unread} unread`);
+        ok('places: every reading in a written language can be written', unwritten === 0, `${unwritten} unwritten`);
+    }
+}
+
 console.log(`${passed} passed, ${failed} ${failed === 1 ? 'FAILED' : 'failed'}.`);
 process.exit(failed ? 1 : 0);

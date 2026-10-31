@@ -23,6 +23,7 @@
     "pin": "node scripts/lang-pin.js",
     "character": "node scripts/lang-character.js",
     "views": "node scripts/build-views.js",
+    "gazetteer": "node --max-old-space-size=8000 scripts/build-gazetteer.js",
     "lastnu": "node scripts/build-lastnu.js",
     "typology": "node scripts/typology-score.js",
     "report": "node scripts/lang-report.js",
