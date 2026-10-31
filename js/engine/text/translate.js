@@ -50,7 +50,7 @@ import { reduce } from '../morphology/grammaticalisation.js';
 import { subjectAgreement } from '../morphology/type-measure.js';
 import { readGloss } from '../lexicon/relabel.js';
 import { DERIVATIONS } from '../lexicon/derivation.js';
-import { SENSES, MORE_SYNONYMS, SUFFIXES, VERB_SENSES, NOUN_SENSES } from './english.js';
+import { SENSES, MORE_SYNONYMS, SUFFIXES, VERB_SENSES, NOUN_SENSES, ADJ_SENSES } from './english.js';
 import { ENGLISH_MONTHS, monthNames } from '../lexicon/calendar.js';
 import { derive } from '../rng.js';
 
@@ -600,7 +600,8 @@ const compVerb = (t) => { const v = t && verbOf(t.w); return !!v && COMP_VERBS.h
  * "hear" and the like a bare verb is theirs: "I saw the king die").
  */
 function complementAt(tokens, i, cur) {
-    const lastVerb = [...cur].reverse().find((t) => verbOf(t.w) && !AUX.has(t.w));
+    // (not a word after "the", "this": "the mean age of the players was", where "mean" says no thought)
+    const lastVerb = [...cur].reverse().find((t, k, rev) => verbOf(t.w) && !AUX.has(t.w) && !DETS.has(rev[k + 1]?.w));
     if (!lastVerb || !compVerb(lastVerb)) return false;
     // nothing after the verb but the one told ("told the king")
     const after = cur.slice(cur.lastIndexOf(lastVerb) + 1);
@@ -1037,8 +1038,13 @@ function readNP(toks, i, missing, { compound = true } = {}) {
         }
         // "the opening match", "the remaining fixtures", "the entered teams": a participle before a noun is a quality of it, said with its verb
         // (after a name too, "the MAFVL qualifying tournament"; an -ing English also makes a noun of, before a noun)
-        const pv = !np.head && !np.pron && /(ing|ed|en)$/.test(w) && !adjOf(w) && (!nounOf(w) || (/ing$/.test(w) && !!nounOf(toks[i + 1]?.w ?? ''))) ? verbOf(w) : null;
-        if (pv && ['PROG', 'PST', 'PRF'].includes(pv.tense) && toks[i + 1] && nounOf(toks[i + 1].w) && !verbOf(toks[i + 1].w)?.tense?.match(/PST|PRF/) && !AUX.has(toks[i + 1].w)) { np.adjs.push(pv.gloss); any = true; continue; }
+        // "the mean age", "live commentary": a verb's word before a noun, said with the quality the languages have for it (english.js ADJ_SENSES)
+        const adjSense = ADJ_SENSES[w] && !np.head && !np.pron && toks[i + 1] && nounOf(toks[i + 1].w) && !AUX.has(toks[i + 1].w) ? (lexicon().get(ADJ_SENSES[w]) || []).find((c) => c.pos === 'adj') : null;
+        if (adjSense) { np.adjs.push(adjSense.gloss); any = true; continue; }
+        // (or before a quality and its noun: "each participating national association")
+        const nounNext = !!toks[i + 1] && (!!nounOf(toks[i + 1].w) || (!!adjOf(toks[i + 1].w) && !nounOf(toks[i + 1].w) && !!nounOf(toks[i + 2]?.w ?? '')));
+        const pv = !np.head && !np.pron && /(ing|ed|en)$/.test(w) && !adjOf(w) && (!nounOf(w) || (/ing$/.test(w) && nounNext)) ? verbOf(w) : null;
+        if (pv && ['PROG', 'PST', 'PRF'].includes(pv.tense) && nounNext && !verbOf(toks[i + 1].w)?.tense?.match(/PST|PRF/) && !AUX.has(toks[i + 1].w)) { np.adjs.push(pv.gloss); any = true; continue; }
         // "a very beautiful sunset": "very" with its adjective
         if (w === 'very' && !np.head && adjOf(toks[i + 1]?.w ?? '')) { np.adjs.push('very'); any = true; continue; }
         if (['and', 'or'].includes(w) && np.adjs.length && !np.head && !np.pron && !np.proper && !np.unknown && quality(toks[i + 1]) && nounAhead(toks, i + 1)) continue;
@@ -1050,6 +1056,8 @@ function readNP(toks, i, missing, { compound = true } = {}) {
         const after2 = toks[i + 2];
         // (where the phrase ends: a boundary, an auxiliary, a preposition, a conjunction, a verb; or, a third noun between, after it: "the group stage fixtures were")
         const ends = (t) => atBoundary(t) || AUX.has(t.w) || !!PREPS[t.w] || CONJ.has(t.w) || (!!verbOf(t.w) && !nounOf(t.w));
+        // "the studio recording was released": a noun before a doing in -ing that ends the phrase is a quality of it
+        if (compound && n && !np.head && !np.proper && !n.plural && /ing$/.test(toks[i + 1]?.w ?? '') && !n2 && !!convertedNoun(toks[i + 1].w) && ends(toks[i + 2])) { np.adjs.push(n.gloss); any = true; continue; }
         // "a replacement rotating trophy was introduced": a noun, a participle in -ing, and the noun they are both qualities of (not one in -ed, "the island gained independence")
         if (compound && n && !np.head && !np.proper && !n.plural && /ing$/.test(toks[i + 1]?.w ?? '') && verbOf(toks[i + 1].w)?.tense === 'PROG'
             && toks[i + 2] && nounOf(toks[i + 2].w) && ends(toks[i + 3])) { np.adjs.push(n.gloss); any = true; continue; }
@@ -1071,7 +1079,8 @@ function readNP(toks, i, missing, { compound = true } = {}) {
             if (toks[i].rel) np.rel = toks[i].rel;
             if (toks[i].appos) np.appos = toks[i].appos;
             // "a house of stone", "the king of Emara"
-            if (toks[i + 1]?.w === 'of' && toks[i + 2] && !(verbOf(toks[i + 2].w) && !nounOf(toks[i + 2].w))) {
+            // (and "of registered players": a participle there is a quality of the owner)
+            if (toks[i + 1]?.w === 'of' && toks[i + 2] && !(verbOf(toks[i + 2].w) && !nounOf(toks[i + 2].w) && !(/(ed|ing|en)$/.test(toks[i + 2].w) && !!nounOf(toks[i + 3]?.w ?? '')))) {
                 const [owner, j] = readNP(toks, i + 2, missing);
                 // (with an owner already, "his fourth goal of the tournament", it is a phrase on the noun, in the genitive still)
                 if (owner) { if (np.possessor) np.pp ??= { prep: 'of', np: owner }; else np.possessor = owner; i = j - 1; }
