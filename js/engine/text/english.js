@@ -49,7 +49,7 @@ export const SENSES = {
     'afterwards': 'later', 'meanwhile': 'then', 'otherwise': 'or', 'completely': '', 'absolutely': '', 'definitely': '', 'literally': '', 'fully': '', 'directly': '',
     'mostly': '', 'mainly': '', 'largely': '', 'exactly': '', 'basically': '', 'essentially': '', 'obviously': '', 'clearly': '', 'honestly': '', 'seriously': '',
     'last year': 'last_year', 'next year': 'next_year',
-    'quadrennial': 'every four years', 'biennial': 'every two years', 'annual': 'every year', 'the finals': 'the last matches', 'runners-up': 'second', 'runner-up': 'second', 'as at': 'in', 'in perpetuity': 'forever', 'second-placed': 'second', 'third-placed': 'third', 'fourth-placed': 'fourth', 'last-placed': 'last', 'extra time': 'more time', 'mountain range': 'mountains', 'worldwide': 'in all the world', 'yellows': 'yellow cards', 'reds': 'red cards', 'per capita': 'for each person', 'as of': 'in', 'hat-trick': 'three goals', 'third-place': 'third',
+    'quadrennial': 'every four years', 'biennial': 'every two years', 'annual': 'every year', 'the finals': 'the last matches', 'runners-up': 'second', 'runner-up': 'second', 'jointly': 'together', 'annually': 'every year', 'respectively': '', 'northwest': 'north west', 'northeast': 'north east', 'southwest': 'south west', 'southeast': 'south east', 'as at': 'in', 'in perpetuity': 'forever', 'second-placed': 'second', 'third-placed': 'third', 'fourth-placed': 'fourth', 'last-placed': 'last', 'extra time': 'more time', 'mountain range': 'mountains', 'worldwide': 'in all the world', 'yellows': 'yellow cards', 'reds': 'red cards', 'per capita': 'for each person', 'as of': 'in', 'hat-trick': 'three goals', 'third-place': 'third',
     // "I am lost": I lost the way, as most languages say it; "excuse me": forgive me
     'i am lost': 'i lost the road', 'we are lost': 'we lost the road', 'excuse me': 'forgive me', 'straight on': 'straight',
 };
@@ -57,7 +57,16 @@ export const SENSES = {
 /** English words for a meaning the lexicon has under another word. */
 export const MORE_SYNONYMS = {
     // a third pass (31 Oct 2026, morning): the commonest words still unknown, to the nearest meaning the languages have
-    'round-robin': 'league (sport)', format: 'form', berth: 'place', populous: 'big', denomination: 'faith', organise: 'order', organize: 'order', characterise: 'show', characterize: 'show', replay: 'match', invade: 'attack', stabilise: 'keep', stabilize: 'keep', trigger: 'cause', uphold: 'keep', encompass: 'contain', highland: 'hill', grassland: 'field', goldsmith: 'smith', silversmith: 'smith', blacksmith: 'smith', invoke: 'bring', 'semi-finalist': 'team', 'quarter-finalist': 'team', finalist: 'team', permanent: 'steady', cumulative: 'total', dominate: 'rule', steppe: 'plain', audit: 'count', endure: 'suffer', prevail: 'win', headquarters: 'centre', broadcast: 'send', inaugurate: 'open', refurbish: 'repair', rename: 'call', relaunch: 'begin', restore: 'return', constitute: 'make', hub: 'centre', 'sub-continent': 'land', subcontinent: 'land', administer: 'rule', sovereign: 'free', manufacture: 'make', nuclear: 'atom', finals: 'match', current: 'modern', absent: 'away', cancel: 'stop', bespoke: 'special', landmass: 'land', jersey: 'shirt', mascot: 'sign (symbol)', emblem: 'sign (symbol)', arable: 'rich', 'kick-off': 'start', 'match-up': 'match', resume: 'continue', arrange: 'order', rail: 'road',
+    'round-robin': 'league (sport)', format: 'form', berth: 'place', populous: 'big', denomination: 'faith', organise: 'order', organize: 'order', characterise: 'show', characterize: 'show',
+    // a wave from the wiki's commonest unknown words (31 Oct 2026, afternoon), each to the nearest meaning the languages have
+    deploy: 'send', unify: 'join', officiate: 'judge (v)', unveil: 'show', yield: 'give', depict: 'show', annex: 'take', occupy: 'hold', incorporate: 'join',
+    spectator: 'crowd', inhabitant: 'people', tourist: 'visitor', monarch: 'king', monarchy: 'kingdom', panel: 'group', standings: 'rank', personnel: 'worker',
+    notable: 'important', basin: 'valley', rainfall: 'rain', arid: 'dry', cuisine: 'food', dispute: 'argument', span: 'cover', compile: 'gather',
+    outbreak: 'beginning', warhead: 'weapon', bomb: 'weapon', neighbouring: 'near', neighboring: 'near',
+    summarise: 'say', summarize: 'say', proclaim: 'say', coastline: 'coast', dissolve: 'finish', reform: 'change', transform: 'change', circulate: 'send', relay: 'send',
+    machinery: 'machine', mild: 'soft', dismantle: 'break', colonise: 'conquer', colonize: 'conquer', dune: 'hill', fertile: 'rich',
+    proportion: 'part', medieval: 'old', missile: 'weapon', ore: 'stone', evoke: 'bring', televise: 'show', sporting: 'sport', shrub: 'bush', faction: 'group',
+    autonomy: 'freedom', terrain: 'land', dominance: 'power', initiate: 'begin', remainder: 'rest (remainder)', prestigious: 'important', arena: 'stadium', coliseum: 'stadium', replay: 'match', invade: 'attack', stabilise: 'keep', stabilize: 'keep', trigger: 'cause', uphold: 'keep', encompass: 'contain', highland: 'hill', grassland: 'field', goldsmith: 'smith', silversmith: 'smith', blacksmith: 'smith', invoke: 'bring', 'semi-finalist': 'team', 'quarter-finalist': 'team', finalist: 'team', permanent: 'steady', cumulative: 'total', dominate: 'rule', steppe: 'plain', audit: 'count', endure: 'suffer', prevail: 'win', headquarters: 'centre', broadcast: 'send', inaugurate: 'open', refurbish: 'repair', rename: 'call', relaunch: 'begin', restore: 'return', constitute: 'make', hub: 'centre', 'sub-continent': 'land', subcontinent: 'land', administer: 'rule', sovereign: 'free', manufacture: 'make', nuclear: 'atom', finals: 'match', current: 'modern', absent: 'away', cancel: 'stop', bespoke: 'special', landmass: 'land', jersey: 'shirt', mascot: 'sign (symbol)', emblem: 'sign (symbol)', arable: 'rich', 'kick-off': 'start', 'match-up': 'match', resume: 'continue', arrange: 'order', rail: 'road',
     goalkeeper: 'guard (n)', keeper: 'guard (n)', enlarge: 'grow', widen: 'grow', opt: 'choose', rotate: 'turn', retain: 'keep', restart: 'begin', subside: 'fall', dormant: 'asleep',
     fun: 'joy', program: 'plan (n)', programme: 'plan (n)', author: 'writer', propose: 'suggest', historical: 'old', historic: 'old', ray: 'beam',
     debate: 'argument', mode: 'way (route)', vision: 'sight', estimate: 'guess', affect: 'change', aside: 'away', instance: 'example', reasonable: 'fair',
@@ -93,7 +102,7 @@ export const MORE_SYNONYMS = {
     sign: 'write', cheat: 'betray', deceive: 'betray', host: 'receive', 'semi-final': 'match', semifinal: 'match', quarterfinal: 'match', 'quarter-final': 'match', tournament: 'match', import: 'trade', goddess: 'god', nun: 'monk', dynasty: 'family', throne: 'chair', serf: 'slave', guild: 'union',
     // the sky's times (31 Oct 2026)
     collapse: 'fall', continent: 'land', mainland: 'land',
-    sunset: 'evening', sundown: 'evening', dusk: 'evening', nightfall: 'night', sunrise: 'dawn', daybreak: 'dawn',
+    sunset: 'evening', sundown: 'evening', nightfall: 'night', sunrise: 'dawn', daybreak: 'dawn',
     // people
     leader: 'chief', ruler: 'king', boss: 'chief', master: 'lord', servant: 'slave', fellow: 'friend', mate: 'friend', comrade: 'friend', neighbor: 'neighbour',
     folk: 'people', public: 'people', crowd: 'people', citizen: 'person', human: 'person', individual: 'person', adult: 'man (human)', male: 'man (human)',
@@ -110,7 +119,7 @@ export const MORE_SYNONYMS = {
     // things
     stuff: 'thing', object: 'thing', item: 'thing', matter: 'thing', affair: 'thing', business: 'work', job: 'work', labour: 'work', labor: 'work', task: 'work', duty: 'work',
     service: 'work', career: 'work', employment: 'work', effort: 'work', toil: 'work', path: 'road', street: 'road', route: 'road', track: 'road', lane: 'road', way: 'road',
-    gift: 'gift', present: 'gift', reward: 'gift', price: 'price', cost: 'price', fee: 'price', wage: 'money', wages: 'money', salary: 'money', income: 'money', funds: 'money', fund: 'money', cash: 'money', wealth: 'wealth',
+    gift: 'gift', present: 'gift', price: 'price', cost: 'price', fee: 'price', wage: 'money', wages: 'money', salary: 'money', income: 'money', funds: 'money', fund: 'money', cash: 'money', wealth: 'wealth',
     rule: 'law', rules: 'law', order: 'law', justice: 'law', right: 'law', rights: 'law', power: 'strength', force: 'strength', energy: 'strength',
     tale: 'story', myth: 'story', legend: 'story', news: 'word', message: 'word', report: 'word', speech: 'word', language: 'language', tongue: 'language',
     book: 'book', letter: 'letter', paper: 'paper', page: 'paper', note: 'letter', mark: 'sign', symbol: 'sign', signal: 'sign',
@@ -118,7 +127,7 @@ export const MORE_SYNONYMS = {
     meal: 'meal', dish: 'food', supper: 'meal', feast: 'feast', drink: 'drink', beverage: 'drink', clothing: 'clothes', clothes: 'clothes', garment: 'clothes', dress: 'clothes',
     vessel: 'ship', boat: 'boat', ship: 'ship', cart: 'cart', wagon: 'cart', carriage: 'cart',
     // qualities
-    huge: 'big', vast: 'big', enormous: 'big', giant: 'big', major: 'big', grand: 'big', massive: 'big', mighty: 'strong', powerful: 'strong', tough: 'strong',
+    huge: 'big', vast: 'big', enormous: 'big', giant: 'big', grand: 'big', massive: 'big', mighty: 'strong', powerful: 'strong', tough: 'strong',
     tiny: 'small', minor: 'small', slight: 'small', petty: 'small', ancient: 'old', aged: 'old', elderly: 'old', former: 'old', modern: 'new', fresh: 'new', recent: 'new', latest: 'new',
     correct: 'true', real: 'true', actual: 'true', genuine: 'true', accurate: 'true', false: 'false', fake: 'false', wrong: 'bad', evil: 'bad', wicked: 'bad', poor: 'poor',
     excellent: 'good', great: 'good', wonderful: 'good', fine: 'good', okay: 'good', ok: 'good', perfect: 'good', best: 'good', better: 'good', worse: 'bad', worst: 'bad',
@@ -130,7 +139,7 @@ export const MORE_SYNONYMS = {
     ready: 'ready', able: 'can', likely: 'perhaps', various: 'many', several: 'some', numerous: 'many', countless: 'many', multiple: 'many', plenty: 'many', lots: 'many', lot: 'many',
     common: 'common', usual: 'common', normal: 'common', ordinary: 'common', regular: 'common', typical: 'common', rare: 'rare', special: 'rare', unique: 'rare', strange: 'strange', weird: 'strange', odd: 'strange',
     similar: 'same', equal: 'same', identical: 'same', different: 'other', separate: 'other', distinct: 'other', foreign: 'foreign', alien: 'foreign', native: 'own', personal: 'own', private: 'own',
-    important: 'big', significant: 'big', serious: 'heavy', grave: 'heavy', glad: 'happy', pleased: 'happy', cheerful: 'happy', merry: 'happy', sorry: 'sad', upset: 'sad', miserable: 'sad',
+    important: 'big', serious: 'heavy', grave: 'heavy', glad: 'happy', pleased: 'happy', cheerful: 'happy', merry: 'happy', sorry: 'sad', upset: 'sad', miserable: 'sad',
     dear: 'dear', darling: 'dear', beloved: 'dear', cute: 'beautiful', fair: 'beautiful', ugly: 'ugly', nasty: 'bad', dirty: 'dirty', filthy: 'dirty', clean: 'clean', pure: 'clean',
     // doing
     permit: 'allow', let: 'allow', start: 'begin', commence: 'begin', continue: 'continue', proceed: 'go', finish: 'finish', end: 'finish', stop: 'stop', cease: 'stop', quit: 'stop',
@@ -140,7 +149,7 @@ export const MORE_SYNONYMS = {
     reply: 'answer', respond: 'answer', inform: 'tell', explain: 'tell', describe: 'tell', mention: 'say', declare: 'say', announce: 'say', claim: 'say', shout: 'shout', cry: 'weep', sob: 'weep', scream: 'shout',
     travel: 'travel', journey: 'travel', wander: 'walk', march: 'walk', hurry: 'run', rush: 'run', race: 'run', chase: 'follow', pursue: 'follow', depart: 'leave', exit: 'leave', escape: 'flee', arrive: 'arrive', reach: 'arrive', enter: 'enter',
     rise: 'rise', climb: 'climb', descend: 'fall', drop: 'fall', sink: 'sink', lift: 'lift', raise: 'lift', carry: 'carry', bear: 'carry', haul: 'pull', drag: 'pull', push: 'push', press: 'push',
-    construct: 'build', erect: 'build', create: 'make', produce: 'make', form: 'make', craft: 'make', shape: 'make', prepare: 'make', fix: 'repair', mend: 'repair', destroy: 'break', ruin: 'break', smash: 'break', damage: 'break', harm: 'hurt', injure: 'hurt', wound: 'hurt',
+    construct: 'build', erect: 'build', produce: 'make', form: 'make', craft: 'make', shape: 'make', prepare: 'make', fix: 'repair', mend: 'repair', destroy: 'break', ruin: 'break', smash: 'break', damage: 'break', harm: 'hurt', injure: 'hurt', wound: 'hurt',
     battle: 'fight', combat: 'fight', attack: 'attack', defend: 'defend', protect: 'defend', guard: 'guard', save: 'save', rescue: 'save', murder: 'kill', slay: 'kill',
     purchase: 'buy', trade: 'trade', sell: 'sell', spend: 'pay', owe: 'owe', lend: 'lend', borrow: 'borrow', steal: 'steal', rob: 'steal',
     wish: 'want', desire: 'want', need: 'need', require: 'need', like: 'like', enjoy: 'like', adore: 'love', hate: 'hate', despise: 'hate', fear: 'fear', dread: 'fear', worry: 'fear',
@@ -246,7 +255,7 @@ export const NOUN_SENSES = { win: 'victory', record: 'result', control: 'power',
  * "awarded": given): the verb each is said with, where the word is a verb.
  */
 export const VERB_SENSES = {
-    claim: 'take', defeat: 'win', beat: 'win', concede: 'give', score: 'make', hold: 'hold', stage: 'hold', average: 'make', place: 'put', list: 'write', captain: 'lead', rank: 'order', name: 'call', dress: 'wear',
+    claim: 'take', defeat: 'win', beat: 'win', concede: 'give', score: 'make', hold: 'hold', stage: 'hold', state: 'say', average: 'make', place: 'put', list: 'write', captain: 'lead', rank: 'order', name: 'call', dress: 'wear',
     award: 'give', present: 'give', allocate: 'give', grant: 'give', emerge: 'appear', commission: 'order', border: 'touch', base: 'build', involve: 'join',
     feature: 'show', mark: 'show', title: 'call', field: 'send', top: 'lead', head: 'lead', house: 'hold', land: 'arrive', ship: 'send', permit: 'allow',
 };
