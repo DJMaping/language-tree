@@ -1,6 +1,6 @@
 /**
- * Longer texts (DJ, 31 Oct 2026): a news report, a letter home, a folk tale
- * and a proclamation, in plain English the translator reads (one clause or
+ * Longer texts (DJ, 31 Oct 2026): a news report, a letter home, a folk tale,
+ * a proclamation, a treaty, a match report and a law of the market, in plain English the translator reads (one clause or
  * two to a sentence, as text/translate.js takes them), to be set in any
  * language and script as a printed page.
  *
@@ -45,6 +45,37 @@ export const TEXTS = [
             'Every child will learn to read and write. Every family will have land and water.',
             'We will build roads and schools, and the ships of {city} will carry our goods across the sea.',
             'Work together, and the land will be rich. May {country} live forever!',
+        ],
+    },
+    // the translator reads relative clauses, purposes and the passive since the morning of 31 Oct 2026
+    {
+        id: 'treaty', name: 'A treaty of peace', title: 'A treaty of peace',
+        paragraphs: [
+            'The people of {country} and their neighbours make this treaty.',
+            'The war, which lasted seven years, is over. Neither side will attack the other.',
+            'The prisoners will go home, and merchants may travel between the two lands.',
+            'The river will be the border. A king who breaks this treaty will pay in gold.',
+            'This treaty was signed in {city} in the spring.',
+        ],
+    },
+    {
+        id: 'match', name: 'A match report', title: 'A great victory for {country}',
+        paragraphs: [
+            '{country} won the match 2–1 before forty thousand people in {city}.',
+            'The visitors scored first, but our team did not stop.',
+            'In the second half our captain scored two goals.',
+            'After the match, the players thanked the people who had come to watch them.',
+            'The next match will be played in a month.',
+        ],
+    },
+    {
+        id: 'law', name: 'A law of the market', title: 'The laws of the market of {city}',
+        paragraphs: [
+            'Every merchant who sells in the market must pay a tax to the city.',
+            'Bread and salt must be sold at a fair price.',
+            'A merchant who cheats his buyers will lose his place in the market.',
+            'Nobody may sell meat after the sun sets.',
+            'These laws were made by the council of {city}.',
         ],
     },
 ];

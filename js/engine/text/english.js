@@ -82,7 +82,7 @@ export const MORE_SYNONYMS = {
     examination: 'test', consistently: 'always', diverse: 'different', divine: 'holy', isolated: 'alone', modify: 'change', unexpected: 'sudden', chef: 'cook',
     dominant: 'strong', invasion: 'attack', strict: 'hard', slavery: 'slave', gradually: 'slow', repeatedly: 'again', viewer: 'audience',
     // the wiki's own topics: tournaments, dynasties, thrones
-    host: 'receive', 'semi-final': 'match', semifinal: 'match', quarterfinal: 'match', 'quarter-final': 'match', tournament: 'match', import: 'trade', goddess: 'god', nun: 'monk', dynasty: 'family', throne: 'chair', serf: 'slave', guild: 'union',
+    sign: 'write', cheat: 'betray', deceive: 'betray', host: 'receive', 'semi-final': 'match', semifinal: 'match', quarterfinal: 'match', 'quarter-final': 'match', tournament: 'match', import: 'trade', goddess: 'god', nun: 'monk', dynasty: 'family', throne: 'chair', serf: 'slave', guild: 'union',
     // the sky's times (31 Oct 2026)
     collapse: 'fall', continent: 'land', mainland: 'land',
     sunset: 'evening', sundown: 'evening', dusk: 'evening', nightfall: 'night', sunrise: 'dawn', daybreak: 'dawn',

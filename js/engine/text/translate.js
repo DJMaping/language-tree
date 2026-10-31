@@ -767,6 +767,8 @@ function readNP(toks, i, missing) {
             continue;
         }
         if (QUANT[w] && !np.head && !(w === 'no' && !any && toks[i + 1] && !nounOf(toks[i + 1].w))) {
+            // "the second half": half as a thing, after "the" or a quality
+            if (w === 'half' && (np.det || np.adjs.length) && !np.quant) { np.head = 'half'; any = true; continue; }
             np.quant = QUANT[w]; any = true;
             // "each of the soldiers", "some of them": the quantity of what follows
             if (toks[i + 1]?.w === 'of') { i++; np.quantOf = true; }
@@ -1029,6 +1031,8 @@ function readClause(toks, missing, sentenceQuestion) {
         if (toks[i].score) { (c.scores ??= []).push(w); i++; continue; }
         // "please", "thanks", anywhere in the clause
         if (INTERJ[w] && !['no', 'yes', 'hello', 'hi'].includes(w) && !nounOf(w) && !verbOf(w)) { c.interjections.push(INTERJ[w]); i++; continue; }
+        // "scored first", "came third": an ordinal after the verb says when, or in what place
+        if (c.verb && ORDINALS[w] && (atBoundary(toks[i + 1]) || CONJ.has(toks[i + 1].w) || PREPS[toks[i + 1].w])) { c.adverbs.push(ORDINALS[w]); i++; continue; }
         // "leave early", "arrived late": a quality after a verb that says no state is how it was done
         if (c.verb && !COPULAR.has(c.verb) && adjOf(w) && !nounOf(w) && !numberGlosses(w) && (atBoundary(toks[i + 1]) || PREPS[toks[i + 1].w] || CONJ.has(toks[i + 1].w) || TIME_WORDS.has(toks[i + 1].w))) {
             c.adverbs.push(adjOf(w)); const dg = degreeIn(w); if (dg) c.adverbs.push(dg.degree); i++; continue;
