@@ -73,7 +73,7 @@ export async function render(el, ctx) {
                 const said = r.sentences.map((x) => `${x.ipa}${x.spelling.endsWith('?') ? '?' : ''}`).join(' ‖ ');
                 // to a stranger, where the language has a polite "you" (French vous, German Sie) and the phrase says "you"
                 let polite = '';
-                if (/\byou\b/i.test(english) && st.paradigm?.categories?.pronouns?.polite) {
+                if (/\byou(r|rs)?\b/i.test(english) && st.paradigm?.categories?.pronouns?.polite) {
                     const p = set(english, { polite: true });
                     const ps = p.sentences.map((x) => x.spelling).join(' ');
                     if (ps !== spelling) polite = `<div class="hint">to a stranger: <b>${esc(ps)}</b> ${sayButton(p.sentences.map((x) => `${x.ipa}${x.spelling.endsWith('?') ? '?' : ''}`).join(' ‖ '))}</div>`;
