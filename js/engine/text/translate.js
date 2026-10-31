@@ -500,6 +500,11 @@ function tokenise(sentence) {
     // "following the war": after it; "the following year": after a year; "the following edition": the next
     s = s.replace(/\bfollowing (?=(?:the|a|an|his|her|their|its|this|that|these|those)\b|\d)/g, 'after ')
         .replace(/\bthe following (day|week|month|year|season|summer|winter|spring|autumn)\b/g, 'after a $1').replace(/\bthe following\b/g, 'the next');
+    // "the name is derived from Verstian": comes from it; "it is bounded by the steppe": touches it; "is reflected in": shows in; "is first recorded": recorded first
+    s = s.replace(/\b(is|are|was|were) (derived from|bounded by|reflected in)\b/g, (m, b, what) => {
+        const verb = { 'derived from': ['comes', 'come', 'came', 'from'], 'bounded by': ['touches', 'touch', 'touched', ''], 'reflected in': ['shows', 'show', 'showed', 'in'] }[what];
+        return `${b === 'is' ? verb[0] : b === 'are' ? verb[1] : verb[2]}${verb[3] ? ` ${verb[3]}` : ''}`;
+    }).replace(/\b(is|are|was|were) first ([a-z]+ed)\b/g, '$1 $2 first');
     // "an estimated 11 million people": about 11 million
     s = s.replace(/\ban estimated (?=\d)/g, 'about ');
     // "it is located in the north": it lies there
