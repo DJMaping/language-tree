@@ -37,6 +37,7 @@ import { render as renderBiography } from './views/biography.js';
 import { render as renderArtefacts } from './views/artefacts.js';
 import { render as renderInscriptions } from './views/inscriptions.js';
 import { render as renderPeople } from './views/people.js';
+import { render as renderCalendar } from './views/calendar.js';
 
 /** The views fall into four groups, shown as a first row; a group's views as the second. */
 export const GROUPS = ['Maps', 'Languages', 'Families', 'Contact'];
@@ -53,6 +54,7 @@ export const TABS = [
     { id: 'biography', label: 'Word biography', group: 'Languages', render: renderBiography, needs: [] },
     { id: 'names', label: 'Name forge', group: 'Languages', render: renderNames, needs: [] },
     { id: 'people', label: "People's names", group: 'Languages', render: renderPeople, needs: [] },
+    { id: 'calendar', label: 'Calendar & numbers', group: 'Languages', render: renderCalendar, needs: [] },
     { id: 'dictionary', label: 'Dictionary', group: 'Languages', render: renderDictionary, needs: [] },
     { id: 'translator', label: 'Translator', group: 'Languages', render: renderTranslator, needs: [] },
     { id: 'contact', label: 'Contact web', group: 'Contact', render: renderContact, needs: [] },

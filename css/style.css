@@ -1583,3 +1583,7 @@ kbd { font: 600 10.5px/1 var(--sans); color: var(--muted); background: #2a2d33; 
 
 /* People's names */
 .pp-w { display: inline-block; color: var(--text); max-width: 240px; overflow: hidden; vertical-align: middle; }
+
+/* Calendar and numbers */
+.ca-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.ca-w { display: inline-block; color: var(--text); max-width: 260px; overflow: hidden; vertical-align: middle; }

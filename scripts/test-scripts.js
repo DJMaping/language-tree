@@ -332,5 +332,27 @@ console.log('── Hearing the languages ──');
     ok('speech: a WAV file comes out of it', String.fromCharCode(...w.slice(0, 4)) === 'RIFF' && w.length > 1000);
 }
 
+// ── Calendars, numbers and people's names (js/engine/lexicon) ─────────────
+console.log("── Calendars, numbers and people's names ──");
+{
+    const { numberWords, monthNames, weekdayNames, dateWords, calendarCustoms } = await import('../js/engine/lexicon/calendar.js');
+    const { namingCustoms, makePeople } = await import('../js/engine/lexicon/people.js');
+    for (const id of ['standard-dahen', 'ukhdari']) {
+        let st;
+        try { st = stateInWorld(id, 1765); } catch { st = null; }
+        if (!st) { ok(`calendar: ${id} derives`, false); continue; }
+        const customs = calendarCustoms(id);
+        const n = numberWords(st, 1765);
+        ok(`calendar: ${id} says 1765 (thousand, seven hundred, sixty, five)`, n && n.glosses.join(' ') === 'thousand seven hundred sixty five' && n.signs.length === 5, n?.glosses.join(' '));
+        const months = monthNames(st), days = weekdayNames(st, customs);
+        ok(`calendar: ${id} names twelve different months and seven different days`, months.filter((m) => !m.missing).length === 12 && new Set(months.map((m) => m.spelling)).size === 12
+            && days.filter((d) => !d.missing).length === 7 && new Set(days.map((d) => d.spelling)).size === 7);
+        const date = dateWords(st, customs, { day: 11, month: 6, year: 1760 });
+        ok(`calendar: ${id} writes a date out`, date && date.spelling.split(' ').length >= 4 && date.signs.length >= 4);
+        const people = makePeople(st, namingCustoms(id, id, st), { count: 20, year: 1765, seed: 'test' });
+        ok(`people: ${id} gives twenty different people, each with a meaning`, people.length === 20 && new Set(people.map((p) => p.full)).size === 20 && people.every((p) => p.given.meaning && p.ipa));
+    }
+}
+
 console.log(`${passed} passed, ${failed} ${failed === 1 ? 'FAILED' : 'failed'}.`);
 process.exit(failed ? 1 : 0);
