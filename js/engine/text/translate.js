@@ -442,6 +442,8 @@ function tokenise(sentence) {
     const letters = (n) => String(n).replace(/\d/g, (d) => 'abcdefghij'[d]);
     // (the wiki's own spaces and dashes: "61&nbsp;million", "3&ndash;1")
     sentence = sentence.replace(/&nbsp;/g, ' ').replace(/&ndash;/g, '–').replace(/&mdash;/g, ', ').replace(/&amp;/g, ' and ')
+        // (an address on the web is no English: "https://en.wikipedia.org/...")
+        .replace(/\s*\(?https?:\/\/\S+\)?/g, '')
         // (a dash standing between words, "Two teams - Iainoa and Astye - were eliminated", is a comma)
         .replace(/\s[-–—]\s/g, ', ')
         // (a measure given again in another unit, in brackets, "7,491,042 square kilometres (4,654,717 sq mi)", said once)
