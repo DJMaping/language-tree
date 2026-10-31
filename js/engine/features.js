@@ -513,12 +513,22 @@ export function matches(ph, m) {
     }
     if (m.type !== undefined && ph.type !== m.type) return false;
 
-    for (const [key, want] of Object.entries(m)) {
-        if (key === 'type' || key === 'is' || key === 'class' || key === 'any') continue;
+    for (const [key, want] of featureEntries(m)) {
         const have = ph.f[key];
         if (!valueMatches(have, want)) return false;
     }
     return true;
+}
+
+/** A matcher's feature tests (all but type, is, class and any), listed once per matcher and kept. */
+const ENTRIES = new WeakMap();
+function featureEntries(m) {
+    let list = ENTRIES.get(m);
+    if (!list) {
+        list = Object.entries(m).filter(([key]) => key !== 'type' && key !== 'is' && key !== 'class' && key !== 'any');
+        ENTRIES.set(m, list);
+    }
+    return list;
 }
 
 function valueMatches(have, want) {

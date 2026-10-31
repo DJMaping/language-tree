@@ -84,10 +84,27 @@ export function segmentMatches(seg, m) {
         if (m.stress === 'unstressed' && s !== 0) return false;
         if (typeof m.stress === 'number' && s !== m.stress) return false;
     }
-    const rest = { ...m };
-    delete rest.boundary; delete rest.stress; delete rest.optional;
-    if (Object.keys(rest).length === 0) return true;
-    return matches(seg, rest);
+    const rest = featuresOf(m);
+    return rest ? matches(seg, rest) : true;
+}
+
+/**
+ * The feature part of a matcher (without boundary, stress and optional),
+ * made once per matcher and kept: it was made afresh on every call, a copy
+ * and three deletes for each segment of each word under each rule, and was
+ * a quarter of the time a language took to derive. Null when nothing is
+ * left. Matchers are not changed once a rule is made.
+ */
+const FEATURES = new WeakMap();
+function featuresOf(m) {
+    let rest = FEATURES.get(m);
+    if (rest === undefined) {
+        rest = { ...m };
+        delete rest.boundary; delete rest.stress; delete rest.optional;
+        if (Object.keys(rest).length === 0) rest = null;
+        FEATURES.set(m, rest);
+    }
+    return rest;
 }
 
 /**
@@ -252,8 +269,29 @@ export function applyRule(segments, rule, ctx = {}) {
     return result;
 }
 
+/**
+ * Whether a rule has anywhere to apply in a word: the scan below, without
+ * building anything. Most rules touch most words nowhere, and building the
+ * word again for each of them was most of a derivation's work; a word with
+ * no site comes back as it was (callers use the segments only when a rule
+ * applied).
+ */
+function anySite(padded, rule) {
+    const insertion = isEmpty(rule.a);
+    for (let i = 0; i < padded.length; i++) {
+        if (padded[i] === BOUNDARY) {
+            if (insertion && matchBefore(padded, i, rule.env?.before) && matchAfter(padded, i, rule.env?.after)) return true;
+            continue;
+        }
+        const len = matchTarget(padded, i, rule.a);
+        if (len >= 0 && (insertion || len > 0) && matchBefore(padded, i, rule.env?.before) && matchAfter(padded, i + Math.max(len, 0), rule.env?.after)) return true;
+    }
+    return false;
+}
+
 function matchAndTransform(segments, rule, ctx) {
     const padded = [BOUNDARY, ...segments, BOUNDARY];
+    if (!anySite(padded, rule)) return { segments, applied: false, sites: 0 };
     const out = [];
     let sites = 0;
     let i = 0;
