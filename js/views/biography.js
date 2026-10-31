@@ -68,7 +68,8 @@ function biography(out, el, ctx, lang) {
     const line = [];
     for (let n = lang; n; n = n.parentId ? model.byId.get(n.parentId) : null) line.unshift(n);
     const startNode = model.byId.get(history?.protoStage) ?? line[0];
-    const t0 = entry.loan?.year ?? startNode.born ?? line[0].born, t1 = presentYear ?? 1765;
+    // to the language's end: 1765 for a living one, the year an older stage handed over or died
+    const t0 = entry.loan?.year ?? startNode.born ?? line[0].born, t1 = Math.min(presentYear ?? 1765, model.diedOf?.(lang) ?? model.languages.find((x) => x.parentId === lang.id && x.relation === 'stage')?.born ?? presentYear ?? 1765);
     const steps = (history?.steps || []).filter((s) => s.applied).map((s) => ({ ...s, year: s.year ?? t0 }));
     const formAt = (y) => { let f = history?.protoForm ?? entry.ipa; for (const s of steps) if (s.year <= y) f = s.to; return f; };
     const nodeAt = (y) => [...line].reverse().find((n) => (n.born ?? -Infinity) <= y) ?? line[0];
