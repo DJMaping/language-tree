@@ -1139,7 +1139,7 @@ function readNP(toks, i, missing, { compound = true } = {}) {
             && (ends(after2) || (nounOf(after2.w) && !PRONOUNS[after2.w] && !(verbOf(after2.w) && /(s|ed)$/.test(after2.w) && !nounOf(after2.w)?.plural) && ends(toks[i + 3])))) { np.adjs.push(n.gloss); any = true; continue; }
         // "the Bagusil Grand Stadium", "Velsar Park": a name with the kind of thing it names after it (not a verb: "Borshavi lies on the coast")
         // (a word that is a verb too only with a quality between, "the MAFVL qualifying tournament was contested", and no verb ending)
-        if (n && !np.head && np.proper && (!verbOf(w) || (np.adjs.length && !/(s|ed)$/.test(w) && (isVerbish(toks[i + 1]) || atBoundary(toks[i + 1]) || !!PREPS[toks[i + 1]?.w])))) { np.head = n.gloss; if (n.plural) np.plural = true; if (toks[i].rel) np.rel = toks[i].rel; any = true; continue; }
+        if (n && !np.head && np.proper && (!verbOf(w) || ((np.adjs.length || np.det) && !/(s|ed)$/.test(w) && (isVerbish(toks[i + 1]) || atBoundary(toks[i + 1]) || !!PREPS[toks[i + 1]?.w] || !!PRONOUNS[toks[i + 1]?.w])))) { np.head = n.gloss; if (n.plural) np.plural = true; if (toks[i].rel) np.rel = toks[i].rel; any = true; continue; }
         // (a name is a whole noun phrase: "Borshavi lies on the coast")
         if (n && !np.head && !np.proper) {
             np.head = n.gloss; if (n.plural) np.plural = true; any = true;
@@ -1321,7 +1321,8 @@ function readClauseBody(toks, missing, sentenceQuestion) {
         if (pp && AUX.has(toks[j]?.w ?? '')) { c.subject = { det: null, num: null, quant: null, adjs: [], head: convertedNoun(toks[i].w), pron: null, possessor: null, plural: false, and: null, proper: null }; i++; }
     }
     // "Defending champions United Delet were eliminated", "Rising prices were a problem": an -ing before a noun, the clause's verb still to come, is a quality of the noun
-    const ingQuality = !c.subject && !c.wh && !auxes.length && /ing$/.test(toks[i]?.w ?? '') && verbOf(toks[i].w)?.tense === 'PROG' && !!nounOf(toks[i + 1]?.w ?? '') && toks.slice(i + 2).some(isVerbish);
+    const ingQuality = !c.subject && !c.wh && !auxes.length && /ing$/.test(toks[i]?.w ?? '') && verbOf(toks[i].w)?.tense === 'PROG'
+        && (!!nounOf(toks[i + 1]?.w ?? '') || (!!adjOf(toks[i + 1]?.w ?? '') && !!nounOf(toks[i + 2]?.w ?? ''))) && toks.slice(i + 2).some(isVerbish);
     const senseQuality = !c.subject && !auxes.length && !!ADJ_SENSES[toks[i]?.w] && toks.slice(i + 2).some((t) => AUX.has(t.w));
     if (!c.subject && !c.existential && !commandNoun && toks[i] && (!verbOf(toks[i].w) || PRONOUNS[toks[i].w] || (nounOf(toks[i].w) && verbNext) || ingQuality || senseQuality)) {
         const [np, j] = readNP(toks, i, missing);

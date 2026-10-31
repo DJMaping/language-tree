@@ -196,6 +196,8 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         && one('Eldjo reached a final without conceding a goal.').obliques.some((o) => o.prep === 'without') && one('They won the award of hosting rights.').object?.possessor?.head !== undefined);
     check('"the home forward Joren Khaldari", "Live commentary was not provided", "the sole senior award", "no replay"', one('The home forward Joren Khaldari was recognised.').object?.proper === 'joren khaldari'
         && one('Live commentary was not yet provided.').passive && one('The sole senior award was a trophy.').verb === 'be' && one('No replay was needed.').object?.head === 'match (game)');
+    check('"Following the Alzurian win it remained", "Attending dignitaries included"', one('Following the Alzurian win it remained in the union.').verb === 'remain'
+        && one('Attending dignitaries included the head of state.').verb === 'include' && one('The Arten won the cup.').verb === 'win');
     check('"the hosts Lycroa", "Group B", "the top two teams"', one('The hosts Lycroa beat Raledria.').subject?.proper === 'lycroa' && one('Raledria won Group B.').object?.label === 'B'
         && one('The top two teams advanced.').subject?.adjs.includes('top') && one('In the final Arten beat Emara.').subject?.proper === 'arten');
 }
