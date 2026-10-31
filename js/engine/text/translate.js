@@ -1005,7 +1005,10 @@ function readNP(toks, i, missing, { compound = true } = {}) {
             if (toks[i].grouped) np.grouped = true;
             // "three million", "two hundred": a multiplier after a number joins it
             np.numParts = np.numParts && ['hundred', 'thousand', 'million', 'billion'].includes(ng[0]) ? [...np.numParts, ...ng] : ng;
-            np.num = np.numParts.join(' '); np.figure = /^\d+$/.test(w) ? +w : null; if (np.num !== 'one') np.plural = true; any = true;
+            np.num = np.numParts.join(' '); np.figure = /^\d+$/.test(w) ? +w : null; any = true;
+            // ("the 1660 edition": a year after "the", before its noun, counts nothing; the noun says its own number)
+            np.yearLike = np.det === 'def' && np.figure >= 1000 && np.figure < 2100 && !toks[i].grouped && !np.quant && !np.adjs.length;
+            if (np.num !== 'one' && !np.yearLike) np.plural = true;
             // ("two of the men", "one of the largest cities": the number out of what follows, said as its owner, the partitive genitive of Latin and Russian)
             if (toks[i + 1]?.w === 'of' && (DETS.has(toks[i + 2]?.w) || PRONOUNS[toks[i + 2]?.w])) {
                 const [whole, j] = readNP(toks, i + 2, missing);
@@ -1129,6 +1132,9 @@ function readNP(toks, i, missing, { compound = true } = {}) {
     if (!any) return [null, i];
     // "the poor", "the dead": people of that kind
     if (np.det === 'def' && np.adjs.length && !np.head && !np.pron && !np.proper && !np.unknown && PEOPLE_ADJS.has(np.adjs[np.adjs.length - 1])) { np.head = 'people'; np.plural = true; }
+    // "the 1660 edition": the year the thing is of, said as the year
+    if (np.yearLike && np.head && !np.pron && !np.proper) { np.year = np.numParts; np.num = null; np.numParts = null; np.figure = null; }
+    delete np.yearLike;
     // a figure of a thousand or more standing alone is a year ("in 1765"): the year 1765
     if ((np.figure >= 1000 || (np.figure >= 100 && PREPS[toks[start - 1]?.w])) && np.figure < 10000 && !np.grouped && !np.head && !np.pron && !np.proper && !np.unknown) { np.year = np.numParts; np.num = null; np.numParts = null; np.head = 'year'; np.plural = false; }
     // "salt and oil"; "land and water", though "water" is a verb too, where nothing follows it

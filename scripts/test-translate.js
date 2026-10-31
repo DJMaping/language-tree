@@ -174,6 +174,8 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         && one('About 3000 people came.').subject?.approx === 'almost' && one('With a population of over 62 million, it is big.').verb === 'be' && one('About 1700 the king died.').verb === 'die');
     check('"is derived from", "is bounded by", "is first recorded"', one('The name is derived from Verstian.').verb === 'come' && one('It is bounded by the steppe.').verb === 'touch'
         && one('The name is first recorded in texts.').adverbs.includes('first'));
+    check('"the 1660 edition was": a year before its noun counts nothing, "the 1,700 soldiers" do', !one('The 1660 edition was the second.').subject?.plural && !!one('The 1660 edition was the second.').subject?.year
+        && one('The 1,700 soldiers came.').subject?.plural === true);
     check('"the hosts Lycroa", "Group B", "the top two teams"', one('The hosts Lycroa beat Raledria.').subject?.proper === 'lycroa' && one('Raledria won Group B.').object?.label === 'B'
         && one('The top two teams advanced.').subject?.adjs.includes('top') && one('In the final Arten beat Emara.').subject?.proper === 'arten');
 }
