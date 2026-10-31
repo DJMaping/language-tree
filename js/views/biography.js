@@ -86,7 +86,8 @@ function biography(out, el, ctx, lang) {
     // only from where the word began: a branch off an older stage never had it
     for (const n of line.slice(Math.max(0, line.indexOf(startNode)))) {
         for (const k of model.languages.filter((x) => x.parentId === n.id && !onLine.has(x.id) && !x.generated)) {
-            if ((k.born ?? 0) < t0) continue;
+            // (an older stage's own successor is the language going on, and a branch after its end is not on its timeline)
+            if ((k.born ?? 0) < t0 || (k.born ?? 0) > t1 || (n.id === lang.id && k.relation === 'stage')) continue;
             const ls = leaves(k.id);
             if (ls.length) branches.push({ year: k.born, from: n, branch: k, leaves: ls });
         }
