@@ -6,7 +6,8 @@
  * of the families, relatedness measured from the words, a word across the
  * whole tree, a name forge, a dictionary, the canon's place names in their
  * own languages and scripts, the web of contact, and snapshots of
- * any year. Opened from the top bar (or V), closed with Esc.
+ * any year. Opened from the top bar (or V) on All views, every view by its
+ * group with what it shows; closed with Esc.
  *
  * Views that compare every language read data/views.json, precomputed by
  * `npm run views` because deriving all families takes half a minute; the
@@ -46,45 +47,69 @@ import { render as renderEtymDict } from './views/etymdict.js';
 import { render as renderDialects } from './views/dialects.js';
 import { render as renderNameMeanings } from './views/name-meanings.js';
 
-/** The views fall into four groups, shown as a first row; a group's views as the second. */
-export const GROUPS = ['Maps', 'Languages', 'Families', 'Contact'];
+/**
+ * The views by what they are for (DJ, 31 Oct 2026: "there's so many pages and
+ * little places everywhere, but it's no longer organized"): the world on maps,
+ * the families, the contact between them, one language at a time, its words
+ * and names, and its texts and writing. A group's views are its second row;
+ * "All views" is a page of every view with what it shows, to find one by.
+ */
+export const GROUPS = ['Maps', 'Families', 'Contact', 'One language', 'Words & names', 'Texts & writing'];
+/** What each group is for, on the All views page. */
+const GROUP_ABOUT = {
+    Maps: 'The whole world on the map, in 1765 or any year.',
+    Families: 'The families side by side, and how their languages are related.',
+    Contact: 'Which languages took words from which.',
+    'One language': 'Everything about the language you choose, from its sounds to its dialects.',
+    'Words & names': 'Names for people and places, and the calendar, made from a language\u2019s own words.',
+    'Texts & writing': 'Translating, longer texts and phrasebooks, and the scripts they are written in.',
+};
 
 export const TABS = [
-    { id: 'history', label: 'Through time', group: 'Maps', render: renderHistory, needs: ['views'] },
-    { id: 'map', label: 'Language map', group: 'Maps', render: renderMap, needs: ['shapes', 'atlas'] },
-    { id: 'typology', label: 'Typology maps', group: 'Maps', render: renderTypology, needs: ['shapes', 'atlas', 'views', 'earthShapes', 'earth'] },
-    { id: 'families', label: 'Families', group: 'Families', render: renderFamilies, needs: ['views'] },
-    { id: 'relatedness', label: 'Measured relatedness', group: 'Families', render: renderRelatedness, needs: ['views'] },
-    { id: 'distances', label: 'Distance plots', group: 'Families', render: renderDistances, needs: ['views'] },
-    { id: 'shapes', label: 'Tree shapes', group: 'Families', render: renderShapes, needs: [] },
-    { id: 'etymdict', label: 'Etymological dictionary', group: 'Families', render: renderEtymDict, needs: [] },
-    { id: 'words', label: 'Word across the tree', group: 'Languages', render: renderWords, needs: ['views'] },
-    { id: 'biography', label: 'Word biography', group: 'Languages', render: renderBiography, needs: [] },
-    { id: 'names', label: 'Name forge', group: 'Languages', render: renderNames, needs: [] },
-    { id: 'people', label: "People's names", group: 'Languages', render: renderPeople, needs: [] },
-    { id: 'calendar', label: 'Calendar & numbers', group: 'Languages', render: renderCalendar, needs: [] },
-    { id: 'texts', label: 'Longer texts', group: 'Languages', render: renderTexts, needs: [] },
-    { id: 'phrasebook', label: 'Phrasebook', group: 'Languages', render: renderPhrasebook, needs: [] },
-    { id: 'reroll', label: 'Reroll preview', group: 'Languages', render: renderReroll, needs: [] },
-    { id: 'dialects', label: 'Living dialects', group: 'Languages', render: renderDialects, needs: [] },
-    { id: 'dictionary', label: 'Dictionary', group: 'Languages', render: renderDictionary, needs: [] },
-    { id: 'translator', label: 'Translator', group: 'Languages', render: renderTranslator, needs: [] },
-    { id: 'contact', label: 'Contact web', group: 'Contact', render: renderContact, needs: [] },
-    { id: 'matrix', label: 'Contact matrix', group: 'Contact', render: renderMatrix, needs: ['views'] },
-    { id: 'origins', label: 'Word origins', group: 'Languages', render: renderOrigins, needs: ['views'] },
-    { id: 'sounds', label: 'Sounds', group: 'Languages', render: renderSounds, needs: [] },
-    { id: 'scripts', label: 'Scripts', group: 'Languages', render: renderScripts, needs: [] },
-    { id: 'places', label: 'Place names', group: 'Languages', render: renderPlaces, needs: [] },
-    { id: 'name-meanings', label: 'Name meanings', group: 'Languages', render: renderNameMeanings, needs: [] },
-    { id: 'profile', label: 'Profile sheet', group: 'Languages', render: renderProfile, needs: [] },
-    { id: 'eras', label: 'Era snapshots', group: 'Maps', render: renderEras, needs: [] },
-    { id: 'artefacts', label: 'Artefacts', group: 'Maps', render: renderArtefacts, needs: [] },
-    { id: 'inscriptions', label: 'Inscriptions', group: 'Maps', render: renderInscriptions, needs: [] },
+    { id: 'history', label: 'Through time', group: 'Maps', render: renderHistory, needs: ['views'], about: 'Every language on the map year by year, from DJ\u2019s yearly civilisation maps.' },
+    { id: 'map', label: 'Language map', group: 'Maps', render: renderMap, needs: ['shapes', 'atlas'], about: 'Who speaks what in each country in 1765, and its chief cities in its own language.' },
+    { id: 'typology', label: 'Typology maps', group: 'Maps', render: renderTypology, needs: ['shapes', 'atlas', 'views', 'earthShapes', 'earth'], about: 'Word order, cases, tone and more across Andah, with Earth beneath on the same scale.' },
+    { id: 'eras', label: 'Era snapshots', group: 'Maps', render: renderEras, needs: [], about: 'The languages and families of any year, and a few of their words as they then stood.' },
+    { id: 'families', label: 'Families', group: 'Families', render: renderFamilies, needs: ['views'], about: 'Every family side by side: speakers, languages living and dead, and its character.' },
+    { id: 'relatedness', label: 'Measured relatedness', group: 'Families', render: renderRelatedness, needs: ['views'], about: 'What the words say about who is related to whom, beside the tree as drawn.' },
+    { id: 'distances', label: 'Distance plots', group: 'Families', render: renderDistances, needs: ['views'], about: 'The languages placed by how alike their words are, and the network of their splits.' },
+    { id: 'shapes', label: 'Tree shapes', group: 'Families', render: renderShapes, needs: [], about: 'A family drawn as a radial tree, a sunburst and a treemap of its speakers.' },
+    { id: 'words', label: 'Word across the tree', group: 'Families', render: renderWords, needs: ['views'], about: 'One meaning in every language, coloured by the word each descends from.' },
+    { id: 'etymdict', label: 'Etymological dictionary', group: 'Families', render: renderEtymDict, needs: [], about: 'Each root of a proto-language and what it became in every daughter, with the sound laws.' },
+    { id: 'contact', label: 'Contact web', group: 'Contact', render: renderContact, needs: [], about: 'Every borrowing, substrate, superstrate and creole parent, drawn on a circle.' },
+    { id: 'matrix', label: 'Contact matrix', group: 'Contact', render: renderMatrix, needs: ['views'], about: 'Every borrower against every donor, by how much basic vocabulary passed between them.' },
+    { id: 'origins', label: 'Word origins', group: 'Contact', render: renderOrigins, needs: ['views'], about: 'One language\u2019s vocabulary through time: its inherited words and each layer of loans.' },
+    { id: 'profile', label: 'Profile sheet', group: 'One language', render: renderProfile, needs: [], about: 'A printable page: speakers, countries, script, sounds, grammar and its commonest words.' },
+    { id: 'dictionary', label: 'Dictionary', group: 'One language', render: renderDictionary, needs: [], about: 'The whole dictionary, searchable, printable, in the language\u2019s letters and script.' },
+    { id: 'sounds', label: 'Sounds', group: 'One language', render: renderSounds, needs: [], about: 'Its consonants and vowels as the IPA charts lay them out, and the sound changes behind them.' },
+    { id: 'biography', label: 'Word biography', group: 'One language', render: renderBiography, needs: [], about: 'One word on the language\u2019s line, every sound change dated, in each age\u2019s script.' },
+    { id: 'dialects', label: 'Living dialects', group: 'One language', render: renderDialects, needs: [], about: 'The language across its country\u2019s towns, and the lines between its dialects.' },
+    { id: 'reroll', label: 'Reroll preview', group: 'One language', render: renderReroll, needs: [], about: 'The language beside its next few rolls of sounds, to keep the one that sounds best.' },
+    { id: 'names', label: 'Name forge', group: 'Words & names', render: renderNames, needs: [], about: 'Place and personal names coined in a language\u2019s own sounds, for worldbuilding.' },
+    { id: 'people', label: "People's names", group: 'Words & names', render: renderPeople, needs: [], about: 'Given and family names by the family\u2019s customs, with what they mean, or a whole squad.' },
+    { id: 'places', label: 'Place names', group: 'Words & names', render: renderPlaces, needs: [], about: 'Every canon city read in its country\u2019s languages and written in their scripts.' },
+    { id: 'name-meanings', label: 'Name meanings', group: 'Words & names', render: renderNameMeanings, needs: [], about: 'A country\u2019s canon town names split into a language\u2019s words of place, with wiki lines.' },
+    { id: 'calendar', label: 'Calendar & numbers', group: 'Words & names', render: renderCalendar, needs: [], about: 'Months, days, dates and any number, said and written in the language.' },
+    { id: 'translator', label: 'Translator', group: 'Texts & writing', render: renderTranslator, needs: [], about: 'English into any language, in its own words, order and script, and read back again.' },
+    { id: 'texts', label: 'Longer texts', group: 'Texts & writing', render: renderTexts, needs: [], about: 'A news report, a letter, a folk tale or your own English, printed as a page in the script.' },
+    { id: 'phrasebook', label: 'Phrasebook', group: 'Texts & writing', render: renderPhrasebook, needs: [], about: 'A traveller\u2019s phrasebook of any language, with the numbers, ready to print.' },
+    { id: 'scripts', label: 'Scripts', group: 'Texts & writing', render: renderScripts, needs: [], about: 'The writing systems as a tree over time: each stage\u2019s signs and where they came from.' },
+    { id: 'inscriptions', label: 'Inscriptions', group: 'Texts & writing', render: renderInscriptions, needs: [], about: 'A sentence as a people would have set it down in a given year, in that year\u2019s script.' },
+    { id: 'artefacts', label: 'Artefacts', group: 'Texts & writing', render: renderArtefacts, needs: [], about: 'A country\u2019s banknote, coin, stamp, passport and street sign in its own language.' },
 ];
+
+/**
+ * The views that show one language at a time share the one you chose: pick
+ * Arten in the Dictionary and the Translator, the Phrasebook and the rest open
+ * on Arten too, where it is spoken today (each view's own first pick stands
+ * until a language is chosen).
+ */
+const SHARES_LANG = new Set(['profile', 'dictionary', 'biography', 'dialects', 'reroll', 'names', 'people', 'name-meanings', 'calendar', 'translator', 'texts', 'phrasebook', 'inscriptions', 'origins']);
+let sharedLang = null;
 
 let app = null;
 let host = null;
-let current = 'history';
+let current = 'home';
 const data = {};
 const tabState = {}; // per-tab remembered choices while the window is open
 const lastInGroup = {}; // the view last open in each group, for the group buttons
@@ -148,6 +173,29 @@ async function staleness() {
     } catch { return null; }
 }
 
+/**
+ * A view's remembered choices. For a view of one language its `lang` is the
+ * language chosen in any of them: a choice made in a view (a change, not the
+ * view's own first pick) becomes everyone's, and a view opens on it where the
+ * language is spoken today.
+ */
+function stateOf(tab) {
+    const st = (tabState[tab.id] ??= {});
+    if (!SHARES_LANG.has(tab.id)) return st;
+    if (!Object.getOwnPropertyDescriptor(st, 'lang')?.get) {
+        let own = st.lang ?? null;
+        Object.defineProperty(st, 'lang', {
+            enumerable: true, configurable: true,
+            get: () => own,
+            set: (v) => { const was = own; own = v; if (was != null && v != null && v !== was) sharedLang = v; },
+        });
+    }
+    const model = app?.getModel?.();
+    const l = sharedLang && model?.byId.get(sharedLang);
+    if (l && l.died == null && st.lang !== sharedLang) { const keep = sharedLang; st.lang = keep; sharedLang = keep; }
+    return st;
+}
+
 export function initViews(appApi) {
     app = appApi;
     host = document.getElementById('views');
@@ -166,17 +214,52 @@ export function openViews(tab, set = null) {
     if (!host) return;
     if (tab) current = tab;
     if (tab && set) Object.assign((tabState[tab] ??= {}), set);
+    if (set?.lang && SHARES_LANG.has(tab)) sharedLang = set.lang;
     host.hidden = false;
     draw();
 }
 export function closeViews() { if (host) host.hidden = true; }
 
+/** The All views page: every group with what it is for, and each view with what it shows. */
+function renderHome(body) {
+    const st = (tabState.home ??= {});
+    const q = (st.q || '').trim().toLowerCase();
+    const hit = (t) => !q || `${t.label} ${t.about} ${t.group}`.toLowerCase().includes(q);
+    const groups = GROUPS.map((g) => [g, TABS.filter((t) => t.group === g && hit(t))]).filter(([, ts]) => ts.length);
+    body.innerHTML = `<div class="views-home">
+      <div class="views-home-find"><input id="vh-find" type="search" placeholder="Find a view: map, names, dictionary, script…" value="${esc(st.q || '')}" aria-label="Find a view"></div>
+      ${groups.length ? groups.map(([g, ts]) => `<section class="views-home-group">
+        <h3>${esc(g)} <span class="hint">${esc(GROUP_ABOUT[g] || '')}</span></h3>
+        <div class="views-home-cards">${ts.map((t) => `<button class="views-card" data-view-tab="${t.id}"><b>${esc(t.label)}</b><span>${esc(t.about || '')}</span></button>`).join('')}</div>
+      </section>`).join('') : '<div class="views-empty">No view matches that.</div>'}
+    </div>`;
+    const find = body.querySelector('#vh-find');
+    find.addEventListener('input', () => { st.q = find.value; const at = find.selectionStart; renderHome(body); const f = body.querySelector('#vh-find'); f.focus(); f.setSelectionRange(at, at); });
+    find.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const first = body.querySelector('.views-card'); if (first) first.click(); } });
+    if (!q) setTimeout(() => find.focus(), 0);
+}
+
 async function draw() {
+    if (current === 'home') {
+        host.innerHTML = `<div class="views-window">
+      <div class="views-bar">
+        <b class="views-title">Views</b>
+        <button class="views-group on" data-view-tab="home">All views</button>
+        ${GROUPS.map((g) => `<button class="views-group" data-view-tab="${lastInGroup[g] ?? TABS.find((t) => t.group === g).id}">${esc(g)}</button>`).join('')}
+        <span class="views-stamp"></span>
+        <button class="btn btn-icon" data-view-close title="Close (Esc)" aria-label="Close">×</button>
+      </div>
+      <div class="views-body" id="views-body"></div>
+    </div>`;
+        renderHome(host.querySelector('#views-body'));
+        return;
+    }
     const tab = TABS.find((t) => t.id === current) || TABS[0];
     lastInGroup[tab.group] = tab.id;
     host.innerHTML = `<div class="views-window">
       <div class="views-bar">
         <b class="views-title">Views</b>
+        <button class="views-group" data-view-tab="home" title="Every view, with what it shows">All views</button>
         ${GROUPS.map((g) => `<button class="views-group${g === tab.group ? ' on' : ''}" data-view-tab="${lastInGroup[g] ?? TABS.find((t) => t.group === g).id}">${esc(g)}</button>`).join('')}
         <span class="views-stamp" id="views-stamp"></span>
         <label class="views-voice" title="The voice ▶ speaks in">voice <select id="views-voice"><option value="low"${voice() === 'low' ? ' selected' : ''}>low</option><option value="high"${voice() === 'high' ? ' selected' : ''}>high</option></select>
@@ -198,10 +281,10 @@ async function draw() {
     const model = app.getModel();
     const doc = app.getDoc();
     if (!model || !doc) { body.innerHTML = '<div class="views-empty">The chart has not loaded yet.</div>'; return; }
-    tabState[tab.id] ??= {};
+    const state = stateOf(tab);
     try {
         await tab.render(body, {
-            model, doc, presentYear: doc.config.presentYear, state: tabState[tab.id],
+            model, doc, presentYear: doc.config.presentYear, state,
             shapes: data.shapes, atlas: data.atlas, views: data.views, earthShapes: data.earthShapes, earth: data.earth,
             palette: familyPalette(doc), familyOf: familyIndex(doc, model), saveDoc: (d) => app.saveDoc?.(d),
             rerender: () => draw(),

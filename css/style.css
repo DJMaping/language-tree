@@ -1619,3 +1619,17 @@ kbd { font: 600 10.5px/1 var(--sans); color: var(--muted); background: #2a2d33; 
 .rr-table .rr-keep { margin-left: 6px; font-size: 11px; }
 /* the voice ▶ speaks in (js/speech.js VOICES), in the Views bar */
 .views-voice { font-size: 12px; margin-left: 8px; opacity: 0.8; }
+/* the All views page (js/views.js renderHome): every view by its group, with what it shows */
+.views-home { max-width: 1180px; margin: 0 auto; }
+.views-home-find { margin: 2px 0 14px; }
+.views-home-find input { width: min(420px, 100%); padding: 6px 10px; font: inherit; font-size: 13px; color: var(--text); background: var(--bg-soft); border: 1px solid var(--border-soft); border-radius: 6px; }
+.views-home-find input:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+.views-home-group { margin: 0 0 16px; }
+.views-home-group h3 { margin: 0 0 6px; font: 600 13px var(--sans); color: var(--text); }
+.views-home-group h3 .hint { font-weight: 400; margin-left: 8px; }
+.views-home-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.views-card { display: flex; flex-direction: column; gap: 3px; text-align: left; padding: 9px 11px; font: inherit; color: var(--muted); background: var(--bg-soft); border: 1px solid var(--border-soft); border-radius: 6px; cursor: pointer; }
+.views-card b { color: var(--text); font-size: 13px; font-weight: 600; }
+.views-card span { font-size: 12px; line-height: 1.35; }
+.views-card:hover { border-color: var(--accent); }
+.views-card:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
