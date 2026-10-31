@@ -55,12 +55,12 @@ export async function render(el, ctx) {
         const strength = (s) => (s >= 0.75 ? 'reads well' : s >= 0.5 ? 'might be' : 'no clear meaning');
         // a clipped word as much of it as the name keeps (alos- of alosane "bull")
         const piecesOf = (m) => m.pieces.filter((x) => x.entry).map((x) => ({ word: x.whole ? spellEntry(st, x.entry) : st.romanisation.spell(x.entry.form.slice(0, x.len)), full: spellEntry(st, x.entry), whole: x.whole, gloss: x.entry.gloss.replace(/\s*\(.*\)$/, '') }));
-        // a line for the wiki, in its style (British spelling, no long dashes)
+        // a line for the wiki, in its style (British spelling, no long dashes); <i> for italics, as the languages' apostrophes would read as wiki markup
         const wiki = (row) => {
             const ps = piecesOf(row.m);
-            const parts = ps.map((p) => (p.whole ? `''${p.word}'' "${p.gloss}"` : `''${p.word}-'' (from ''${p.full}'') "${p.gloss}"`));
+            const parts = ps.map((p) => (p.whole ? `<i>${p.word}</i> "${p.gloss}"` : `<i>${p.word}-</i> (from <i>${p.full}</i>) "${p.gloss}"`));
             const list = parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}` : parts[0];
-            return `The name ''${row.name}'' is read in ${lang.name} as ${list}${ps.length > 1 ? `, "${meaningText(row.m, st)}"` : ''}.`;
+            return `The name <i>${row.name}</i> is read in ${lang.name} as ${list}${ps.length > 1 ? `, "${meaningText(row.m, st)}"` : ''}.`;
         };
         const shown = rows.filter((r) => state.all || r.score >= 0.5);
         const good = rows.filter((r) => r.score >= 0.75).length, maybe = rows.filter((r) => r.score >= 0.5 && r.score < 0.75).length;

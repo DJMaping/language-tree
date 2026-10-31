@@ -13,12 +13,14 @@ import { esc } from '../views.js';
 import { projectFor, configFor, stateAtYear } from '../lang-project.js';
 import { translate, analyseEnglish, grammarNotes } from '../engine/text/translate.js';
 import { readBack } from '../engine/text/readback.js';
+import { readerJson, readerFrom, readName } from '../engine/text/places.js';
 import { NEGATION, QUESTION } from '../engine/syntax/parameters.js';
 import { loadScripts, scriptOf, writePassage, wordSvg, SCRIPTS_CHANGED } from '../engine/script/use.js';
 import { shownGloss } from '../engine/lexicon/relabel.js';
 import { sayButton } from '../speech.js';
 
 let scripts = null;   // data/scripts.json, once loaded
+const READERS = new WeakMap();   // each language's reading of names, made once
 window.addEventListener(SCRIPTS_CHANGED, () => { scripts = null; });
 
 const SAMPLE = 'The old man came to the river at night. He saw a white bird on a stone. The bird said: I know your name. Do you know my name? We will not go to your house tomorrow.';
@@ -103,7 +105,11 @@ export function render(el, ctx) {
         if (!scripts) return '';
         const sc = scriptOf(scripts, id, year ?? presentYear, (x) => model.byId.get(x)?.parentId);
         if (!sc) return '';
-        const words = writePassage(sc.stage, st, sentence.words);
+        // a name is written by its sounds, read the language's way (Place names); a word it has none for is left out
+        if (!READERS.has(st)) READERS.set(st, readerFrom(readerJson(st)));
+        const reader = READERS.get(st);
+        const words = writePassage(sc.stage, st, sentence.words.flatMap((w) => (w.proper ? readName(w.spelling, reader).parts.filter((p) => p.form.length).map((p) => ({ ...w, form: p.form }))
+            : w.form?.length ? [w] : [])));
         if (!words.length) return '';
         const vertical = sc.stage.direction === 'ttb';
         const who = model.byId.get(sc.via)?.name ?? sc.via;
@@ -131,6 +137,7 @@ export function render(el, ctx) {
           ${out.t.missing.length ? `<div class="hint">No word for: ${out.t.missing.map(esc).join(', ')}</div>` : ''}
           <div class="hint">${esc(notes.join(' · '))}</div>
           <button class="btn tr-back" data-id="${esc(id)}" data-text="${esc(out.t.sentences.map((x) => x.spelling).join(' '))}" title="Read this translation back into English, word by word">Read it back</button>
+          <button class="btn tr-wiki" data-text="${esc(out.t.sentences.map((x) => `In ${node?.name ?? id}: <i>${x.spelling}</i> (/${x.ipa.replace(/ \| /g, ' ')}/), "${x.english}"`).join('\n'))}" title="Copy each sentence as a line of wikitext: the language in italics (as &lt;i&gt;, since its apostrophes would read as wiki italics), its IPA, and the English">Copy for the wiki</button>
         </div>`;
     };
 
@@ -186,6 +193,7 @@ export function render(el, ctx) {
                     ? `<div class="hint">English words the translator does not know: ${analysis.missing.map(esc).join(', ')}</div>` : '';
                 out.innerHTML = english + (html.join('') || '<div class="views-empty">No language to translate into.</div>');
                 for (const b of out.querySelectorAll('.tr-back')) b.addEventListener('click', () => { state.dir = 'from'; state.lang = b.dataset.id; state.back = b.dataset.text; render(el, ctx); });
+                for (const b of out.querySelectorAll('.tr-wiki')) b.addEventListener('click', () => { navigator.clipboard?.writeText(b.dataset.text).then(() => { b.textContent = 'Copied'; }).catch(() => {}); });
             } catch (err) {
                 out.innerHTML = `<div class="views-empty">Could not translate: ${esc(err.message)}</div>`;
             }
