@@ -948,6 +948,14 @@ const UNITS = new Set(['km', 'km2', 'kilometre', 'kilometres', 'kilometer', 'kil
 /** Titles and parts a person or a side holds, said before the name ("the hosts Lycroa", "forward Halvor Marzeti"). */
 const ROLE_WORDS = new Set(['host', 'hosts', 'holder', 'holders', 'champion', 'champions', 'winner', 'winners', 'forward', 'midfielder', 'defender', 'goalkeeper', 'captain', 'striker', 'winger',
     'player', 'coach', 'manager', 'king', 'queen', 'emperor', 'empress', 'prince', 'princess', 'president', 'chancellor', 'minister', 'general', 'admiral', 'vocalist', 'singer', 'poet', 'composer', 'architect', 'sculptor']);
+/** A quality before a noun: an adjective, or a word English has no meaning for ("political", "forested"). */
+const quality = (t) => !!t && /^[a-z]+$/.test(t.w) && (!!adjOf(t.w) || !englishWord(t.w)) && !CONJ.has(t.w) && !DETS.has(t.w);
+/** Whether qualities from k run on to a noun ("economic | instability", "forested | hills"); a word with no meaning last may be the noun. */
+function nounAhead(toks, k) {
+    let j = k;
+    while (toks[j] && (quality(toks[j]) || (['and', 'or'].includes(toks[j].w) && quality(toks[j + 1]))) && !nounOf(toks[j].w)) j++;
+    return (!!toks[j] && !!nounOf(toks[j].w)) || (j > k && !englishWord(toks[j - 1].w));
+}
 /** One noun phrase, from position i: -> [np, next index]. */
 function readNP(toks, i, missing, { compound = true } = {}) {
     const start = i;
@@ -1033,6 +1041,7 @@ function readNP(toks, i, missing, { compound = true } = {}) {
         if (pv && ['PROG', 'PST', 'PRF'].includes(pv.tense) && toks[i + 1] && nounOf(toks[i + 1].w) && !verbOf(toks[i + 1].w)?.tense?.match(/PST|PRF/) && !AUX.has(toks[i + 1].w)) { np.adjs.push(pv.gloss); any = true; continue; }
         // "a very beautiful sunset": "very" with its adjective
         if (w === 'very' && !np.head && adjOf(toks[i + 1]?.w ?? '')) { np.adjs.push('very'); any = true; continue; }
+        if (['and', 'or'].includes(w) && np.adjs.length && !np.head && !np.pron && !np.proper && !np.unknown && quality(toks[i + 1]) && nounAhead(toks, i + 1)) continue;
         if (adjOf(w) && !np.head && !(nounOf(w) && !(toks[i + 1] && (toks[i + 1].name || nounOf(toks[i + 1].w) || adjOf(toks[i + 1].w))))) { const dg = degreeIn(w); if (dg) np.adjs.push(dg.degree); np.adjs.push(adjOf(w)); if (toks[i].rel) np.rel ??= toks[i].rel; any = true; continue; }
         const n = nounOf(w);
         // "the group stage", "the home forward", "tournament revenue": a noun before another is a quality of it (not after a verb, where it may be
@@ -1082,7 +1091,8 @@ function readNP(toks, i, missing, { compound = true } = {}) {
             missing.add(w); any = true;
             // (before a noun, past other unknown words and qualities, it is one of the noun's qualities)
             let k = i + 1;
-            while (toks[k] && /^[a-z]+$/.test(toks[k].w) && !nounOf(toks[k].w) && !verbOf(toks[k].w) && !PREPS[toks[k].w] && !CONJ.has(toks[k].w) && !AUX.has(toks[k].w) && !DETS.has(toks[k].w)) k++;
+            while (toks[k] && ((/^[a-z]+$/.test(toks[k].w) && !nounOf(toks[k].w) && !verbOf(toks[k].w) && !PREPS[toks[k].w] && !CONJ.has(toks[k].w) && !AUX.has(toks[k].w) && !DETS.has(toks[k].w))
+                || (['and', 'or'].includes(toks[k].w) && quality(toks[k + 1])))) k++;
             if (toks[k] && nounOf(toks[k].w) && k > i) { np.adjs.push(w); continue; }
             np.head = null; np.unknown = w; if (toks[i].rel) np.rel = toks[i].rel; continue;
         }
@@ -1096,7 +1106,7 @@ function readNP(toks, i, missing, { compound = true } = {}) {
     // "salt and oil"; "land and water", though "water" is a verb too, where nothing follows it
     const lastNoun = (k) => nounOf(toks[k].w) && (!toks[k + 1] || ['.', '!', '?', ',', 'and', 'or'].includes(toks[k + 1].w));
     // ("bread or fish": "or" joins two things too, said with its own word)
-    if (['and', 'or'].includes(toks[i]?.w) && toks[i + 1] && (!verbOf(toks[i + 1].w) || lastNoun(i + 1))) {
+    if (['and', 'or'].includes(toks[i]?.w) && toks[i + 1] && (!verbOf(toks[i + 1].w) || lastNoun(i + 1) || (quality(toks[i + 1]) && nounAhead(toks, i + 1)))) {
         const [other, j] = readNP(toks, i + 1, missing);
         // the pair is plural for the verb; each noun keeps its own number
         // (a new clause after "and" was split off already by splitClauses)
@@ -1349,7 +1359,9 @@ function readClauseBody(toks, missing, sentenceQuestion) {
         // "scored first", "came third": an ordinal after the verb says when, or in what place
         if (c.verb && ORDINALS[w] && (atBoundary(toks[i + 1]) || CONJ.has(toks[i + 1].w) || PREPS[toks[i + 1].w])) { c.adverbs.push(ORDINALS[w]); i++; continue; }
         // "leave early", "arrived late": a quality after a verb that says no state is how it was done
-        if (c.verb && !COPULAR.has(c.verb) && adjOf(w) && !nounOf(w) && !numberGlosses(w) && (atBoundary(toks[i + 1]) || PREPS[toks[i + 1].w] || CONJ.has(toks[i + 1].w) || TIME_WORDS.has(toks[i + 1].w))) {
+        // (not one of two qualities of the object: "suffered great and long instability")
+        if (c.verb && !COPULAR.has(c.verb) && adjOf(w) && !nounOf(w) && !numberGlosses(w) && (atBoundary(toks[i + 1]) || PREPS[toks[i + 1].w] || CONJ.has(toks[i + 1].w) || TIME_WORDS.has(toks[i + 1].w))
+            && !(['and', 'or'].includes(toks[i + 1]?.w) && quality(toks[i + 2]) && nounAhead(toks, i + 2))) {
             c.adverbs.push(adjOf(w)); const dg = degreeIn(w); if (dg) c.adverbs.push(dg.degree); i++; continue;
         }
         if (COPULAR.has(c.verb) && !c.predicate) {
