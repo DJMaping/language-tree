@@ -17,6 +17,7 @@
  */
 
 import { inflect } from './sentence.js';
+import { reduce } from '../morphology/grammaticalisation.js';
 import { spellEntry } from '../phonology/romanise.js';
 import { classFor, shortGloss, englishPast, englishPlural, relativeStrategy, complementiserFor } from './translate.js';
 import { monthNames } from '../lexicon/calendar.js';
@@ -57,6 +58,8 @@ export function formIndex(state) {
     const exemplars = Object.values(classes).map((c) => state.entries.find((e) => e.id === c.exemplarId)).filter(Boolean);
     const lite = { ...state, entries: exemplars };
     const forms = new Map();
+    // (a subject pronoun worn down to a clitic, as the translator wears it: "ùx", they)
+    const clitic = state.paradigm?.categories?.pronouns?.subject?.stage === 'clitic';
     const add = (spelling, reading) => {
         if (!spelling) return;
         const k = lower(spelling);
@@ -75,7 +78,9 @@ export function formIndex(state) {
             if (!f?.length) continue;
             const sp = state.romanisation.spell(f);
             add(sp, { entry: e, cell, inflected: lower(sp) !== lower(base) });
+            if (clitic && e.pos === 'pron' && /^(NOM|ABS)\./.test(cell) && f.length > 1) add(state.romanisation.spell(reduce(f, state.phonotactics, 'prefix')), { entry: e, cell, inflected: true });
         }
+        if (clitic && e.pos === 'pron' && e.form.length > 1) add(state.romanisation.spell(reduce(e.form, state.phonotactics, 'prefix')), { entry: e, cell: null, inflected: true });
     }
     // the months, as the calendar names them and the translator declines them (as "moon" is)
     const moon = state.entries.find((e) => e.gloss === 'moon' && !e.retired && !e.paradigm);
@@ -137,12 +142,18 @@ function readWord(word, index) {
     const whole = index.forms.get(k);
     if (whole) return whole.map((r) => ({ ...r, gloss: readingGloss(r), english: plainEnglish(r) }));
     // a "not", an article, a question ending fused on (fuse() in translate.js)
+    // (and one whose vowel the join wore away, as fuse() repairs two vowels meeting: "xrrò" + "ashahei'ew" is "xrrashahei'ew")
+    const lastVowel = (s) => s.normalize('NFD').replace(/[aeiouy]\p{M}*$/iu, '').normalize('NFC');
+    const firstVowel = (s) => s.normalize('NFD').replace(/^[aeiouy]\p{M}*/iu, '').normalize('NFC');
     for (const b of index.bound) {
         if (k.length <= b.spelling.length + 1) continue;
-        const pre = k.startsWith(b.spelling) ? index.forms.get(k.slice(b.spelling.length)) : null;
-        const post = k.endsWith(b.spelling) ? index.forms.get(k.slice(0, -b.spelling.length)) : null;
+        const pres = [...new Set([b.spelling, lastVowel(b.spelling)])].filter((p) => p.length);
+        const posts = [...new Set([b.spelling, firstVowel(b.spelling)])].filter((p) => p.length);
+        const pre = pres.map((p) => (k.startsWith(p) ? index.forms.get(k.slice(p.length)) : null)).find(Boolean);
+        const post = posts.map((p) => (k.endsWith(p) ? index.forms.get(k.slice(0, -p.length)) : null)).find(Boolean);
         const bg = readingGloss({ entry: b.entry, cell: null });
-        const be = plainEnglish({ entry: b.entry, cell: null });
+        // (a mood or an evidential worn on the word is said in brackets, as how it is said: "(I saw) stole")
+        const be = b.entry.evidential || b.entry.mood ? `(${plainEnglish({ entry: b.entry, cell: null })})` : plainEnglish({ entry: b.entry, cell: null });
         if (pre) return pre.map((r) => ({ ...r, gloss: `${bg}-${readingGloss(r)}`, english: `${be} ${plainEnglish(r)}`, affix: b.entry }));
         if (post) return post.map((r) => ({ ...r, gloss: `${readingGloss(r)}-${bg}`, english: `${plainEnglish(r)} ${be}`, affix: b.entry }));
     }
