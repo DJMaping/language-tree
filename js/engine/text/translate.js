@@ -987,7 +987,7 @@ function extractAppositions(toks, missing) {
 const NAME_LEADS = new Set(['united', 'new', 'north', 'south', 'east', 'west', 'northern', 'southern', 'eastern', 'western', 'upper', 'lower', 'great', 'greater',
     'grand', 'old', 'saint', 'st', 'port', 'mount', 'lake', 'cape', 'fort', 'san', 'santa']);
 /** Measures written as the world writes them, kept as written (the languages have no word of their own for a kilometre). */
-const UNITS = new Set(['tonne', 'tonnes', 'km', 'km2', 'kilometre', 'kilometres', 'kilometer', 'kilometers', 'mi', 'mile', 'miles', 'sq', 'metre', 'metres', 'meter', 'meters', 'hectare', 'hectares', 'km²', 'm²']);
+const UNITS = new Set(['tonne', 'tonnes', 'tons', 'mm', 'cm', 'km', 'km2', 'kilometre', 'kilometres', 'kilometer', 'kilometers', 'mi', 'mile', 'miles', 'sq', 'metre', 'metres', 'meter', 'meters', 'hectare', 'hectares', 'km²', 'm²']);
 /** Titles and parts a person or a side holds, said before the name ("the hosts Lycroa", "forward Halvor Marzeti"). */
 const ROLE_WORDS = new Set(['host', 'hosts', 'holder', 'holders', 'champion', 'champions', 'winner', 'winners', 'forward', 'midfielder', 'defender', 'goalkeeper', 'captain', 'striker', 'winger',
     'player', 'coach', 'manager', 'king', 'queen', 'emperor', 'empress', 'prince', 'princess', 'president', 'chancellor', 'minister', 'general', 'admiral', 'vocalist', 'singer', 'poet', 'composer', 'architect', 'sculptor']);
