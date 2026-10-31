@@ -305,6 +305,7 @@ function detailHtml(model, l, config) {
             <button class="btn" data-action="show-on-map" data-id="${esc(l.id)}" title="Views › Through time: the year nearest now in which this language is spoken, selected and zoomed in">On the yearly map</button>
             <button class="btn" data-action="reroll" data-id="${esc(l.id)}" title="${l.parentId ? 'Roll its own sound changes anew (and so its descendants\'); nothing else moves. Ctrl+Z goes back.' : 'Roll the whole family anew, the proto-language too. Ctrl+Z goes back.'}">${l.parentId ? 'Reroll its sounds' : 'Reroll the family'}</button>
             ${l.reroll ? `<button class="btn" data-action="reroll-back" data-id="${esc(l.id)}" title="Rolled ${l.reroll} time${l.reroll > 1 ? 's' : ''}">Back to the first roll</button>` : ''}
+            <button class="btn" data-action="reroll-preview" data-id="${esc(l.id)}" title="Hear the next few rolls side by side before keeping one (Views > Languages > Reroll preview)">Preview rolls</button>
             <button class="btn danger" data-action="delete">Delete</button>
         </div>
         <p class="hint" style="margin-top:8px"><button class="linklike" data-action="deselect">← Back to overview</button></p>`;

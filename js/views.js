@@ -40,6 +40,7 @@ import { render as renderPeople } from './views/people.js';
 import { render as renderCalendar } from './views/calendar.js';
 import { render as renderTexts } from './views/texts.js';
 import { render as renderPhrasebook } from './views/phrasebook.js';
+import { render as renderReroll } from './views/reroll.js';
 import { render as renderEtymDict } from './views/etymdict.js';
 import { render as renderDialects } from './views/dialects.js';
 import { render as renderNameMeanings } from './views/name-meanings.js';
@@ -63,6 +64,7 @@ export const TABS = [
     { id: 'calendar', label: 'Calendar & numbers', group: 'Languages', render: renderCalendar, needs: [] },
     { id: 'texts', label: 'Longer texts', group: 'Languages', render: renderTexts, needs: [] },
     { id: 'phrasebook', label: 'Phrasebook', group: 'Languages', render: renderPhrasebook, needs: [] },
+    { id: 'reroll', label: 'Reroll preview', group: 'Languages', render: renderReroll, needs: [] },
     { id: 'dialects', label: 'Living dialects', group: 'Languages', render: renderDialects, needs: [] },
     { id: 'dictionary', label: 'Dictionary', group: 'Languages', render: renderDictionary, needs: [] },
     { id: 'translator', label: 'Translator', group: 'Languages', render: renderTranslator, needs: [] },

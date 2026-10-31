@@ -1614,3 +1614,6 @@ kbd { font: 600 10.5px/1 var(--sans); color: var(--muted); background: #2a2d33; 
 .pb-script { margin: 3px 0; overflow-x: auto; }
 .pb-script svg { vertical-align: middle; max-width: 100%; height: auto; }
 .pb-title { margin: 6px 0 2px; }
+/* the reroll preview (js/views/reroll.js) */
+.rr-table td, .rr-table th { vertical-align: top; }
+.rr-table .rr-keep { margin-left: 6px; font-size: 11px; }
