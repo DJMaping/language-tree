@@ -15,6 +15,7 @@ import { translate, analyseEnglish, grammarNotes } from '../engine/text/translat
 import { NEGATION, QUESTION } from '../engine/syntax/parameters.js';
 import { loadScripts, scriptOf, writePassage, wordSvg, SCRIPTS_CHANGED } from '../engine/script/use.js';
 import { shownGloss } from '../engine/lexicon/relabel.js';
+import { sayButton } from '../speech.js';
 
 let scripts = null;   // data/scripts.json, once loaded
 window.addEventListener(SCRIPTS_CHANGED, () => { scripts = null; });
@@ -112,7 +113,7 @@ export function render(el, ctx) {
           ${out.t.sentences.map((x) => `<div style="margin:6px 0">
             <div style="font-size:16px">${esc(x.spelling)}</div>
             ${written(id, year, st, x)}
-            <div class="ipa">/${esc(x.ipa)}/</div>
+            <div class="ipa">/${esc(x.ipa)}/ ${sayButton(x.ipa, 'Hear the sentence')}</div>
             <div class="hint" style="font-family:var(--mono, monospace)">${esc(shownGloss(x.gloss))}</div>
           </div>`).join('')}
           ${out.t.missing.length ? `<div class="hint">No word for: ${out.t.missing.map(esc).join(', ')}</div>` : ''}

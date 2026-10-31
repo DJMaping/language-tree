@@ -11,6 +11,15 @@ DJ asked for the scope to grow ("you aren't really expanding the scope very much
 - **Everything new is live**: names, calendars, inscriptions, artefacts and texts are worked out in the app from the language as it now is, never stored, so a reroll changes them at once.
 - **Names follow the languages**: DJ renames cities and people to fit; the tools propose names in the language, and the canon spelling is what changes, not the language.
 
+## Done so far (31 Oct 2026, overnight)
+
+- **Rerolls are cheap**: the Reroll on every box, fingerprints, `npm run refresh`, the server's own refresh after a change (above).
+- **A faster panel** (item 1): the sound-change matcher no longer rebuilds its matchers on every call; the same words, about a quarter faster (Ukhdari's panel derives in 16 s here, from 21). Most of what is left is deriving the languages a family borrows from (a dozen families for some); preparing the scripts takes 19 ms and was not the cause.
+- **The dictionary in script** (item 2): its printable page has the script column, its CSV the words as text in the script's font (data/fonts), which shows as the script wherever the font is installed.
+- **The grammar sketch** (item 3): `npm run export` (scripts/lang-export.js) ends with Writing (the script, every sign with its sound and code point, sentences in the font) and Place names.
+- **Lastnu, a full language** (item 4): 5,899 words, Lycroan its lexifier (58% of the meanings Lycroan has come from it; Esperanto's roots are about three quarters Romance), the rest from its seven other sources; one ending for each thing and no exceptions (noun -o, adjective -e, adverb -a, plural -n, present -ur, past -ir, future -or, command -e; drawn once from its own sounds), no case, gender or agreement, subject verb object, five vowels and plain syllables, no doubled consonants. It opens in the dictionary, the translator, the profile sheet and the panel like any language (`js/lang-project.js` reads it as built), and the gazetteer reads it where it is official. 59 of its 87 modern words were born elsewhere (`data/lastnu-origins.json`): internet in Emaran, railway in Easuhuran, car in Lycroan, and their birthplaces keep their own words.
+- **Hear the languages** (item 5): `js/engine/speech/synth.js`, a Klatt-style formant synthesizer from the IPA; a ▶ beside every pronunciation in the dictionary, the translator, Place names (and a typed name), the profile sheet, the word biography and the panel's sample sentence (`js/speech.js`).
+
 ## DJ's picks
 
 **Small, first**

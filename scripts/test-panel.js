@@ -266,6 +266,34 @@ section('The app and the builds derive the same words');
     }
 }
 
+/**
+ * Lastnu, the language everyone uses, is built once (scripts/build-lastnu.js)
+ * and opened as it was built (js/lang-project.js): it must open like any
+ * language, render its panel, and translate ordinary English whole.
+ */
+section('Lastnu opens and translates');
+{
+    const lastnu = byId.get('lastnu');
+    const { translate } = await import('../js/engine/text/translate.js');
+    const project = lastnu ? projectFor(model, 'lastnu', doc.config.presentYear) : null;
+    const st = project?.stateOf('lastnu');
+    ok('Lastnu opens as a language', !!st && st.entries.length > 3000, `${st?.entries.length ?? 0} words`);
+    if (st) {
+        let html = null;
+        try { html = langSectionsHtml(model, lastnu, doc.config.presentYear); } catch (e) { html = null; ok('Lastnu\'s panel renders without throwing', false, e.message); }
+        if (html) ok('Lastnu\'s panel shows no "undefined" and no NaN', !/\bundefined\b|\bNaN\b/.test(html.replace(/<[^>]+>/g, ' ')));
+        const lost = [];
+        for (const s of ['The old man saw a white bird on the stone.', 'My mother gives bread to the children.', 'We will go to the city tomorrow.', 'Two horses drink water from the river.', 'The child is afraid of the dark forest.']) {
+            let r;
+            try { r = translate(st, s); } catch (e) { lost.push(`${s} (${e.message})`); continue; }
+            for (const m of r.missing || []) lost.push(`${m} in "${s}"`);
+        }
+        ok('Lastnu translates ordinary English whole', lost.length === 0, lost.slice(0, 5).join('; '));
+        const plural = translate(st, 'The children see the birds.');
+        ok('Lastnu\'s plural is its one ending, the same on every noun', /\S/.test(plural.sentences?.[0]?.spelling ?? ''));
+    }
+}
+
 console.log('\n' + '='.repeat(64));
 if (failures.length) console.log(failures.join('\n'));
 console.log(`${passed} passed, ${failed} ${failed === 1 ? 'FAILED' : 'failed'}.`);

@@ -127,7 +127,7 @@ function biography(out, el, ctx, lang) {
         <span class="hint">${steps.length} change${steps.length === 1 ? '' : 's'} since *${esc(history?.protoForm ?? entry.ipa)} (${esc(startNode.name)}, ${yr(t0)})${entry.loan ? `; borrowed from ${esc(model.byId.get(entry.loan.from)?.name ?? entry.loan.from)}` : ''}</span></div>
       <div class="views-controls"><button class="btn" id="wb-play">Play</button>
         <input type="range" id="wb-slider" min="${t0}" max="${t1}" step="1" value="${state.wy}" style="width:520px"><span id="wb-year"></span></div>
-      <div class="wb-now"><div id="wb-written"></div><div><div id="wb-form" class="wb-form"></div><div id="wb-said" class="hint"></div></div></div>
+      <div class="wb-now"><div id="wb-written"></div><div><div class="wb-form"><span id="wb-form"></span> <button type="button" class="say" id="wb-say" data-say="" title="Hear it as it was then said">▶</button></div><div id="wb-said" class="hint"></div></div></div>
       <svg class="sn-time wb-time" viewBox="0 0 ${W} 100">${bands}${ticks}${splits}<line id="wb-cursor" x1="0" x2="0" y1="22" y2="92" class="wb-cursor"/>
         <text x="20" y="98" class="axis">${yr(t0)}</text><text x="${W - 20}" y="98" class="axis" text-anchor="end">${yr(t1)}</text></svg>
       <div class="wb-cols"><div><h4 class="ty-head">Every change</h4><ol class="etym-steps" id="wb-steps">${steps.map((s, i) => `<li data-i="${i}"><span class="etym-form">${esc(s.from)} › ${esc(s.to)}</span> <span class="etym-rule">${esc(s.label)}</span> <span class="hint">c. ${yr(s.year)}, ${esc(nodeAt(s.year).name)}</span></li>`).join('') || '<li class="hint">No sound change has touched it.</li>'}</ol></div>
@@ -144,6 +144,7 @@ function biography(out, el, ctx, lang) {
         if (f === last) return;
         last = f;
         out.querySelector('#wb-form').textContent = `/${f}/`;
+        out.querySelector('#wb-say').setAttribute('data-say', f);
         const done = steps.filter((s) => s.year <= y);
         out.querySelector('#wb-said').textContent = done.length ? `after ${done.at(-1).label}, c. ${yr(done.at(-1).year)}` : 'as first said';
         out.querySelector('#wb-written').innerHTML = writtenAt(y);

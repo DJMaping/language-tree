@@ -17,6 +17,7 @@ import { shownGloss } from '../engine/lexicon/relabel.js';
 import { loadScripts, scriptOf, writePassage, wordSvg, SCRIPTS_CHANGED } from '../engine/script/use.js';
 import { writeWord } from '../engine/script/write.js';
 import { languagePlaces } from './places.js';
+import { sayButton } from '../speech.js';
 
 let SCRIPTS = null;
 window.addEventListener(SCRIPTS_CHANGED, () => { SCRIPTS = null; });
@@ -124,7 +125,7 @@ function sheetHtml(lang, model, presentYear, familyOf) {
     const sentences = SENTENCES.slice(0, 4).map((s) => { try { return renderSentence(st, s); } catch { return null; } }).filter(Boolean).map((r) => {
         let written = '';
         if (sc) { try { const w = writePassage(sc.stage, st, r.words); if (w.length) written = `<div class="pf-w">${wordSvg(sc.stage, w, 22)}</div>`; } catch { /* left out */ } }
-        return `<div class="pf-sent">${written}<b>${esc(r.spelling)}</b> <span class="ipa">/${esc(r.ipa)}/</span><br><span class="hint">${esc(r.english)}</span></div>`;
+        return `<div class="pf-sent">${written}<b>${esc(r.spelling)}</b> <span class="ipa">/${esc(r.ipa)}/</span> ${sayButton(r.ipa)}<br><span class="hint">${esc(r.english)}</span></div>`;
     });
 
     return `${who}

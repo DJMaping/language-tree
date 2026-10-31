@@ -31,6 +31,8 @@ import { initViews, openViews, isViewsOpen, closeViews } from './views.js';
 import { exportSvg, exportPng } from './export.js';
 import { handleLangAction } from './lang-panel.js';
 import { SCRIPTS_CHANGED } from './engine/script/use.js';
+// every ▶ in the app says its IPA (js/speech.js, the built-in synthesizer)
+import './speech.js';
 import { BUILDS_CHANGED } from './views.js';
 import { loadLangConfigs } from './lang-project.js';
 

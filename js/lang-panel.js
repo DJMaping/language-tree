@@ -29,6 +29,7 @@ import { coinArchaicLayer } from './engine/lexicon/toponyms.js';
 import { derive } from './engine/rng.js';
 import { loadScripts, scriptOf, writePassage, wordSvg, forgetScripts, SCRIPTS_CHANGED } from './engine/script/use.js';
 import { shownGloss } from './engine/lexicon/relabel.js';
+import { sayButton } from './speech.js';
 import { sayingsOf } from './engine/lexicon/idioms.js';
 
 /**
@@ -421,7 +422,7 @@ function snapshotHtml(state, model, lang, presentYear) {
         .map((g) => state.entries.find((e) => e.gloss === g && !e.retired && !e.paradigm))
         .filter(Boolean)
         .map((e) => `<span class="snap-word"><b>${esc(spellEntry(state, e))}</b>
-      <span class="snap-ipa">/${esc(e.ipa)}/</span> <span class="hint">${esc(shownGloss(e.gloss))}</span></span>`)
+      <span class="snap-ipa">/${esc(e.ipa)}/</span>${sayButton(e.ipa)} <span class="hint">${esc(shownGloss(e.gloss))}</span></span>`)
         .join('');
 
     let description = '';
@@ -435,7 +436,7 @@ function snapshotHtml(state, model, lang, presentYear) {
     ${rendered ? `<div class="snap-sentence${rendered.long ? ' snap-long' : ''}">
       ${scriptPreview(state, model, lang, presentYear, rendered)}
       <div class="snap-target">${esc(rendered.spelling)}</div>
-      <div class="snap-ipa-line">/${esc(rendered.ipa)}/</div>
+      <div class="snap-ipa-line">/${esc(rendered.ipa)}/ ${sayButton(rendered.ipa, 'Hear the sentence')}</div>
       <div class="hint">${esc(rendered.english)}</div>
       <div class="snap-reader">
         <div class="hint">Hear it — paste into <a href="https://ipa-reader.com/" target="_blank" rel="noopener">ipa-reader.com</a>.

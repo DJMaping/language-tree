@@ -32,7 +32,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { createProject } from '../js/engine/project.js';
 import { familyInputs } from './world.js';
-import { spellEntry } from '../js/engine/phonology/romanise.js';
+import { spellEntry, buildRomanisation } from '../js/engine/phonology/romanise.js';
 import { syllabify } from '../js/engine/phonology/phonotactics.js';
 import { readerJson, readerFrom, readName, syllableBreaks, trigramModel, bitsPerLetter, soundModel, typicality, pairsJson, modelToJson, modelFromJson, ENGLISH, STATE_ALIAS } from '../js/engine/text/places.js';
 import { parseWord } from '../js/engine/features.js';
@@ -118,6 +118,26 @@ for (const fam of Object.keys(configs).filter((k) => !k.startsWith('_'))) {
     process.stdout.write(`${(familyName.get(fam) ?? fam).padEnd(18)} ${String(tree.filter(living).length).padStart(3)} living\n`);
 }
 console.log(`${derivedFamilies} famil${derivedFamilies === 1 ? 'y' : 'ies'} derived, the rest from the cache.`);
+
+/**
+ * Lastnu, the language everyone uses, official in a score of countries: read
+ * as it was built (data/lastnu.json, scripts/build-lastnu.js), no derivation.
+ */
+{
+    const L = (() => { try { return JSON.parse(fs.readFileSync(path.join(root, 'data/lastnu.json'), 'utf8')).language; } catch { return null; } })();
+    if (L && byId.has('lastnu')) {
+        const inventory = { consonants: L.consonants.flatMap((x) => parseWord(x)), vowels: L.vowels.flatMap((x) => parseWord(x)) };
+        const romanisation = buildRomanisation(inventory);
+        const st = { inventory, phonotactics: L.phonotactics, syntax: L.syntax, romanisation, phonemicRomanisation: romanisation, spellings: null };
+        const live = L.entries.map((e) => ({ ...e, form: parseWord(e.ipa) }));
+        const words = {};
+        for (const g of NAME_GLOSSES) { const e = live.find((x) => x.gloss === g && x.core) || live.find((x) => x.gloss === g); if (e) words[g] = e.ipa; }
+        const json = JSON.parse(JSON.stringify(readerJson(st)));
+        langs.set('lastnu', toLang({ id: 'lastnu', name: 'Lastnu', family: 'Lastnu', json, words,
+            model: modelToJson(trigramModel(live.map((e) => romanisation.spell(e.form)))), sounds: modelToJson(soundModel(live.map((e) => e.form))) }));
+        console.log('Lastnu read from data/lastnu.json.');
+    }
+}
 
 const pos = new Map(positioned.map((c) => [`${c.nation}|${c.name}`, c]));
 const states = {};

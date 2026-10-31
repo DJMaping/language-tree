@@ -96,6 +96,8 @@ const LATIN = [['tch', 't͡ʃ'], ['sch', 'ʃ'], ['sh', 'ʃ'], ['ch', 't͡ʃ'], [
     ['l', 'l'], ['m', 'm'], ['n', 'n'], ['o', 'o'], ['p', 'p'], ['q', 'q'], ['r', 'r'], ['s', 's'], ['t', 't'], ['u', 'u'], ['v', 'v'],
     ['w', 'w'], ['x', 'x'], ['z', 'z'], ['ø', 'ø'], ['æ', 'æ'], ['œ', 'œ'], ['ð', 'ð'], ['þ', 'θ'], ['ß', 's'], ['ł', 'w'], ["'", 'ʔ']];
 const VOWEL_LETTERS = /[aeiouyøæœ]/;
+/** Latin digraphs that are one sound however the language spells (not ng, ny or ts, which may be two). */
+const ONE_SOUND = new Set(['sh', 'ch', 'zh', 'th', 'dh', 'kh', 'gh', 'ph']);
 
 /** One letter group read by its Latin value, each sound heard as the nearest the language has. */
 function latinSounds(chunk, next, reader) {
@@ -123,7 +125,10 @@ export function readWord(word, reader) {
     const src = same ? chars : flatChars;
     while (i < src.length) {
         let hit = null;
-        for (let n = Math.min(reader.longest, src.length - i); n >= 1 && !hit; n--) {
+        // sh, ch, th and the like are one sound to any reader of a Latin spelling, even where the language writes s and h apart
+        const pair = (same ? flatChars : src).slice(i, i + 2).join('');
+        const oneSound = ONE_SOUND.has(pair) && !reader.letters.has(pair);
+        for (let n = Math.min(reader.longest, src.length - i); n >= 1 && !hit && !oneSound; n--) {
             const chunk = src.slice(i, i + n).join('');
             const flatChunk = same ? flatChars.slice(i, i + n).join('') : chunk;
             const ipa = reader.letters.get(chunk) ?? reader.letters.get(flatChunk);

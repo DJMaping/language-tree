@@ -191,7 +191,8 @@ export function coinModern(m, state, node, { open, lastnu, rng, year = m.year, i
                 from: 'lastnu', borrowingId: 'modern', kind: 'loan', strength: 1, year,
                 label: 'the world language', donorForm: fromLastnu.ipa, adapted: wordToIpa(form) !== fromLastnu.ipa,
             },
-            modern: { year, strategy: 'loan', analogue: m.analogue },
+            // where Lastnu had the word from, if it was born elsewhere (data/lastnu-origins.json)
+            modern: { year, strategy: 'loan', analogue: m.analogue, ...(fromLastnu.from && fromLastnu.from !== 'lastnu' ? { born: fromLastnu.from } : {}) },
             enteredAt: year,
         });
     }
@@ -203,7 +204,7 @@ export function coinModern(m, state, node, { open, lastnu, rng, year = m.year, i
         return base(old.form, {
             id: `modern:${m.gloss}:extended`,
             compoundOf: null,
-            modern: { year, strategy: 'extension', from: old.id, fromGloss: old.gloss, analogue: m.analogue },
+            modern: { year, strategy: 'extension', from: old.id, fromGloss: old.gloss, analogue: m.analogue, ...(isOrigin ? { birthplace: true } : {}) },
             // the same word, so it has worn as its source has
             enteredAt: node.born,
         });
@@ -222,7 +223,7 @@ export function coinModern(m, state, node, { open, lastnu, rng, year = m.year, i
     return base(form, {
         id: `modern:${m.gloss}:calque`,
         compoundOf: { head: b.id, headGloss: b.gloss, modifier: a.id, modifierGloss: a.gloss, year },
-        modern: { year, strategy: 'calque', analogue: m.analogue },
+        modern: { year, strategy: 'calque', analogue: m.analogue, ...(isOrigin ? { birthplace: true } : {}) },
         // Coined from the parts as they then stood: entered at the start of
         // the lifetime it is built in, it wears as its parts wear, so a
         // compound coined in 1575 and a word of 1765 are made of the same

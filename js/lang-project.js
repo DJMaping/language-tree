@@ -11,6 +11,8 @@
  */
 
 import { createProject, stateAtYear, cognateSet, diffStages } from './engine/project.js';
+import { parseWord } from './engine/features.js';
+import { buildRomanisation } from './engine/phonology/romanise.js';
 
 // data/ as the page sees it; from the panel's worker (js/lang-worker.js),
 // whose own address is js/, found from this file instead
@@ -142,7 +144,46 @@ export const configsAreLoaded = () => configsLoaded;
  * keeps as `uid`; so a rename no longer disconnects the family from its config.
  */
 const keyOfRoot = (model, rootId) => model?.byId?.get(rootId)?.uid ?? rootId;
-export const configFor = (rootId, model) => CONFIGS[keyOfRoot(model, rootId)] || CONFIGS[rootId] || null;
+export const configFor = (rootId, model) => CONFIGS[keyOfRoot(model, rootId)] || CONFIGS[rootId] || (rootId === 'lastnu' && LASTNU?.language ? LASTNU_CONFIG : null);
+
+/**
+ * Lastnu, the language everyone uses, is built once from its sources
+ * (scripts/build-lastnu.js) and shown as it was built: its dictionary, its
+ * regular grammar and its spelling, nothing derived. The windows that open a
+ * language (the dictionary, the translator, the profile sheet, the panel)
+ * open it like any other.
+ */
+const LASTNU_CONFIG = { name: 'Lastnu', constructed: true };
+let lastnuProject = null;
+function lastnuState(L, node) {
+    const parse = (ipa) => { try { return parseWord(ipa); } catch { return []; } };
+    const inventory = { consonants: L.consonants.flatMap(parse), vowels: L.vowels.flatMap(parse) };
+    const romanisation = buildRomanisation(inventory);
+    const nameOf = (id) => node?.model?.byId?.get(id)?.name ?? id;
+    const entries = L.entries.map((e) => ({
+        ...e, form: parse(e.ipa), retired: false, paradigm: false, wider: false, irregular: false, derivedFrom: null,
+        originText: e.road?.length > 1 ? `born in ${nameOf(e.road[0])}, taken into Lastnu` : e.domain === 'modern' ? 'coined in Lastnu from its own roots' : `from ${nameOf(e.from)}${e.sourceIpa ? ` /${e.sourceIpa}/` : ''}`,
+    }));
+    // each class as the panel and the translator read one: its example word, and each cell's form and sound
+    const byId = new Map(entries.map((e) => [e.id, e]));
+    const classes = Object.fromEntries(Object.entries(L.paradigm.classes).map(([k, c]) => [k, {
+        ...c, exemplarGloss: byId.get(c.exemplarId)?.gloss ?? '', exemplarForm: byId.get(c.exemplarId)?.ipa ?? '',
+        cells: Object.fromEntries(Object.entries(c.cells).map(([cell, ipa]) => [cell, { form: parse(ipa), ipa }])),
+    }]));
+    return {
+        langId: 'lastnu', isProto: false, parentId: null, node: node?.lang ?? null, inventory, phonotactics: L.phonotactics, romanisation, phonemicRomanisation: romanisation,
+        spellings: null, orthographyFrozen: false, entries, histories: new Map(), paradigm: { categories: L.paradigm.categories, classes }, syntax: L.syntax,
+        changeSet: null, stats: null, constructed: true,
+    };
+}
+function lastnuProjectFor(model) {
+    if (!LASTNU?.language) return null;
+    if (!lastnuProject || lastnuProject.model !== model) {
+        const state = lastnuState(LASTNU.language, { model, lang: model?.byId?.get('lastnu') });
+        lastnuProject = { model, constructed: true, stateOf: () => state, lineageAtYear: () => state, foundingOf: () => state, changeSetOf: () => null, setChangeSet() {}, nodeOf: (id) => model?.byId?.get(id) ?? null };
+    }
+    return lastnuProject;
+}
 export const configuredFamilies = () => Object.keys(CONFIGS);
 
 /** Walk to the family root of a language. (model.familyRootOf is a Map of the same.) */
@@ -165,6 +206,7 @@ export function familyRootOf(model, langId) {
 export function projectFor(model, langId, presentYear, { shallow = false } = {}) {
     const rootId = familyRootOf(model, langId);
     if (!rootId) return null;
+    if (rootId === 'lastnu') return lastnuProjectFor(model);
     const config = configFor(rootId, model);
     if (!config) return null;
 

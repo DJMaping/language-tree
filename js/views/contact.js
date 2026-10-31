@@ -26,7 +26,7 @@ export function render(el, ctx) {
     for (const b of doc.borrowings || []) edges.push({ from: b.fromId, to: b.toId, kind: b.kind || 'loan', year: b.year, label: b.label });
     for (const l of doc.languages) {
         if (l.secondaryParentId) edges.push({ from: l.secondaryParentId, to: l.id, kind: 'creole', year: l.born });
-        for (const ep of l.extraParents || []) edges.push({ from: ep.id, to: l.id, kind: ep.role === 'source' ? 'source' : 'creole', year: l.born, label: ep.role });
+        for (const ep of l.extraParents || []) edges.push({ from: ep.id, to: l.id, kind: ep.role === 'source' || ep.role === 'lexifier' ? 'source' : 'creole', year: l.born, label: ep.role });
     }
     // A family's classical stratum: its source lends learned words to the family's later languages.
     for (const r of model.languages.filter((l) => !l.parentId)) {

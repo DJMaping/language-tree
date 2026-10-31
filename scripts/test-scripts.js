@@ -307,5 +307,30 @@ console.log('── Place names ──');
     }
 }
 
+// ── Hearing the languages (js/engine/speech/synth.js) ─────────────────────
+console.log('── Hearing the languages ──');
+{
+    const { speak, wav, RATE } = await import('../js/engine/speech/synth.js');
+    const band = (x, lo, hi) => {
+        const N = 1024, s0 = (x.length >> 1) - N / 2;
+        let e = 0;
+        for (let k = Math.round((lo * N) / RATE); k <= Math.round((hi * N) / RATE); k++) {
+            let re = 0, im = 0;
+            for (let n = 0; n < N; n++) { const w = 0.5 - 0.5 * Math.cos((2 * Math.PI * n) / N); re += x[s0 + n] * w * Math.cos((2 * Math.PI * k * n) / N); im -= x[s0 + n] * w * Math.sin((2 * Math.PI * k * n) / N); }
+            e += re * re + im * im;
+        }
+        return e;
+    };
+    const i = speak('iː'), u = speak('uː'), a = speak('aː');
+    ok('speech: a vowel sounds, at its loudest 0.8, with no broken samples', i.length > RATE * 0.2 && !i.some(Number.isNaN) && Math.abs(Math.max(...i.map(Math.abs)) - 0.8) < 0.01);
+    const ratio = (x) => band(x, 1800, 2700) / band(x, 600, 1100);
+    ok('speech: i has the high second formant u lacks', ratio(i) > ratio(u) * 1000, `${ratio(i)} ${ratio(u)}`);
+    ok('speech: a has the high first formant i lacks', band(a, 600, 900) / band(a, 200, 400) > band(i, 600, 900) / band(i, 200, 400) * 100);
+    const sentence = speak('ˈhoho ˈtalhoho ‖ θiffəl kʰatʼa ˈma˥ ma˩');
+    ok('speech: a sentence of every kind of sound, tones and a pause, comes out whole', sentence.length > RATE && !sentence.some(Number.isNaN));
+    const w = wav(speak('pa'));
+    ok('speech: a WAV file comes out of it', String.fromCharCode(...w.slice(0, 4)) === 'RIFF' && w.length > 1000);
+}
+
 console.log(`${passed} passed, ${failed} ${failed === 1 ? 'FAILED' : 'failed'}.`);
 process.exit(failed ? 1 : 0);

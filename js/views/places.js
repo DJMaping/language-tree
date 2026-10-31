@@ -15,6 +15,7 @@ import { loadScripts, scriptOf, wordSvg, SCRIPTS_CHANGED } from '../engine/scrip
 import { writeWord } from '../engine/script/write.js';
 import { parseWord } from '../engine/features.js';
 import { readerFrom, readName, pairBits, STATE_ALIAS } from '../engine/text/places.js';
+import { sayButton } from '../speech.js';
 
 let GAZ = null;       // data/gazetteer.json, once loaded
 let SCRIPTS = null;   // data/scripts.json, once loaded
@@ -179,7 +180,7 @@ export async function render(el, ctx) {
             const r = readName(text, readerOf(state.typedLang));
             // which living languages the name looks most like, by their letter pairs (the gazetteer's `pairs`)
             const like = GAZ.pairs ? Object.entries(GAZ.pairs).map(([id, m]) => [id, m, pairBits(m, text)]).filter(([, , x]) => x != null).sort((a, b) => a[2] - b[2]).slice(0, 3) : [];
-            typedOut.innerHTML = `${written(state.typedLang, r.ipa, null, 28)} <span class="ipa">/${esc(r.ipa)}/</span> in ${esc(nameOf(state.typedLang))}${scriptName(state.typedLang) ? `, written in the ${esc(scriptName(state.typedLang))} script` : ', which writes no script in 1765'}${r.foreign.length ? ` · letters it never writes: ${esc(r.foreign.join(', '))}` : ' · every letter is one the language writes'}${like.length ? `<br>It looks most like ${like.map(([, m, x]) => `<span title="${esc(m.family)}, ${x.toFixed(2)} bits a letter">${esc(m.name)}</span> <span class="hint">(${esc(m.family)})</span>`).join(', ')}.` : ''}`;
+            typedOut.innerHTML = `${written(state.typedLang, r.ipa, null, 28)} <span class="ipa">/${esc(r.ipa)}/</span> ${sayButton(r.ipa)} in ${esc(nameOf(state.typedLang))}${scriptName(state.typedLang) ? `, written in the ${esc(scriptName(state.typedLang))} script` : ', which writes no script in 1765'}${r.foreign.length ? ` · letters it never writes: ${esc(r.foreign.join(', '))}` : ' · every letter is one the language writes'}${like.length ? `<br>It looks most like ${like.map(([, m, x]) => `<span title="${esc(m.family)}, ${x.toFixed(2)} bits a letter">${esc(m.name)}</span> <span class="hint">(${esc(m.family)})</span>`).join(', ')}.` : ''}`;
         } catch (err) { typedOut.textContent = err.message; }
     };
     el.querySelector('#pl-typed').addEventListener('input', (e) => { state.typed = e.target.value; readTyped(); });
@@ -194,7 +195,7 @@ export async function render(el, ctx) {
         const like = c.best.map(([id, b]) => `<span${famOf(id) === famOf(langId) ? '' : ' class="warn"'} title="${esc(famOf(id))}, ${b} bits a letter">${esc(nameOf(id))}</span>`).join(', ');
         return `<tr><td><b>${esc(c.name)}</b>${c.capital ? ' <span class="hint" title="capital">★</span>' : ''}${c.pop ? ` <small class="hint">${popLabel(c.pop)}</small>` : ''}${withCountry ? `<br><small class="hint">${esc(withCountry)}</small>` : ''}</td>
           <td>${r ? written(langId, r.ipa, r.glosses) : ''}</td>
-          <td class="ipa">${r ? `/${esc(r.ipa)}/` : ''}${withCountry ? `<br><small class="hint">${esc(nameOf(langId))}</small>` : ''}</td>
+          <td class="ipa">${r ? `/${esc(r.ipa)}/ ${sayButton(r.ipa)}` : ''}${withCountry ? `<br><small class="hint">${esc(nameOf(langId))}</small>` : ''}</td>
           <td class="hint">${r?.foreign ? esc(r.foreign.join(', ')) : ''}${r?.breaks ? `${r.foreign ? '; ' : ''}${r.breaks} syllable${r.breaks > 1 ? 's' : ''} it does not allow` : ''}${r?.glosses ? `${r.foreign || r.breaks ? '; ' : ''}${r.glosses.filter(Boolean).map((g) => `"${esc(g)}" in its own word`).join(', ')}` : ''}</td>
           <td title="${r?.typical != null ? `${Math.round(r.typical * 100)}% of ${esc(nameOf(langId))}'s own words are stranger` : ''}"${r?.typical != null && r.typical < 0.05 ? ' class="warn"' : ''}>${r ? asWord(r.typical) : ''}</td>
           <td>${like}${own ? '' : ' <span class="hint">· not its own family</span>'}</td>

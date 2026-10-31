@@ -12,6 +12,7 @@ import { classifierOf, classifierWord, CLASSIFIER_CLASSES } from '../engine/morp
 import { loadScripts, scriptOf, wordSvg, SCRIPTS_CHANGED } from '../engine/script/use.js';
 import { writeWord } from '../engine/script/write.js';
 import { shownGloss } from '../engine/lexicon/relabel.js';
+import { sayButton } from '../speech.js';
 
 let SCRIPTS = null;   // data/scripts.json, once loaded
 window.addEventListener(SCRIPTS_CHANGED, () => { SCRIPTS = null; });
@@ -28,11 +29,14 @@ function originOf(e, state, model) {
     if ((e.mood || e.article || e.evidential) && e.grammaticalisedFrom) return `from “${e.grammaticalisedFrom.gloss}”${e.grammaticalisedFrom.year != null ? `, c. ${e.grammaticalisedFrom.year}` : ', inherited'}`;
     // a numeral classifier: the noun it grew from (morphology/classifiers.js)
     if (e.classifier && e.grammaticalisedFrom) return `the word “${e.grammaticalisedFrom.gloss}”, a counting word for ${CLASSIFIER_CLASSES[e.classifier]?.label ?? e.classifier}${e.grammaticalisedFrom.year != null ? ` since c. ${e.grammaticalisedFrom.year}` : ''}`;
+    // Lastnu's own words (scripts/build-lastnu.js): the source each root came from, or the road a modern word took
+    if (e.originText) return e.originText;
     const m = e.modern;
-    if (m?.strategy === 'calque') return `calque: “${shownGloss(e.compoundOf.modifierGloss)}” + “${shownGloss(e.compoundOf.headGloss)}”, coined c. ${m.year}`;
-    if (m?.strategy === 'extension') return `the word for “${m.fromGloss}”, given this sense c. ${m.year}`;
+    const firstHere = m?.birthplace ? '; first said here, and Lastnu and the world took it from this language' : '';
+    if (m?.strategy === 'calque') return `calque: “${shownGloss(e.compoundOf.modifierGloss)}” + “${shownGloss(e.compoundOf.headGloss)}”, coined c. ${m.year}${firstHere}`;
+    if (m?.strategy === 'extension') return `the word for “${m.fromGloss}”, given this sense c. ${m.year}${firstHere}`;
     if (m?.strategy === 'internationalism') return `loan from Lastnu c. ${m.year}, beside the native word`;
-    if (m?.strategy === 'loan') return `loan from Lastnu, the world language, c. ${m.year}`;
+    if (m?.strategy === 'loan') return `loan from Lastnu, the world language, c. ${m.year}${m.born ? `; Lastnu had it from ${model.byId.get(m.born)?.name ?? m.born}` : ''}`;
     // a faith's word from its sacred language, a tamed species' word, a word of the land (lexicon/faith.js, species.js, environment.js)
     if (e.faith) return `from ${model.byId.get(e.faith.sacred)?.name ?? e.faith.sacred}, the language of the ${e.faith.name} scriptures, c. ${yr(e.faith.year)}`;
     if (e.species && !e.loan) return e.species.how === 'native' ? `native: the ${e.species.kind} was first tamed by its speakers c. ${yr(e.species.year)}` : e.species.how === 'named' ? `named on its arrival c. ${yr(e.species.year)}` : `an old loan, from before the proto (the ${e.species.kind} reached it c. ${yr(e.species.year)})`;
@@ -88,7 +92,7 @@ export function render(el, ctx) {
         const slice = hits.slice(state.page * PAGE, state.page * PAGE + PAGE);
         out.innerHTML = `<div class="hint">${hits.length} of ${rows.length} words${pages > 1 ? ` · page ${state.page + 1} of ${pages} <button class="linklike" id="d-prev">‹</button> <button class="linklike" id="d-next">›</button>` : ''}</div>
           <table class="views-table"><thead><tr><th>Word</th>${script ? `<th>${esc(script.stage.name.replace(/ script( in print)?$/, ''))}</th>` : ''}<th>IPA</th><th>Meaning</th><th>Part of speech</th><th>Origin</th></tr></thead><tbody>
-          ${slice.map((r) => `<tr><td><b>${esc(r.spelling)}</b></td>${script ? `<td style="color:var(--text)">${written(r)}</td>` : ''}<td class="ipa">/${esc(r.ipa)}/</td><td>${esc(r.gloss)}${r.register ? ` <span class="hint">(${esc(r.register)})</span>` : ''}</td><td>${esc(r.pos)}</td><td class="hint">${esc(r.origin)}</td></tr>`).join('')}
+          ${slice.map((r) => `<tr><td><b>${esc(r.spelling)}</b></td>${script ? `<td style="color:var(--text)">${written(r)}</td>` : ''}<td class="ipa">/${esc(r.ipa)}/ ${sayButton(r.ipa)}</td><td>${esc(r.gloss)}${r.register ? ` <span class="hint">(${esc(r.register)})</span>` : ''}</td><td>${esc(r.pos)}</td><td class="hint">${esc(r.origin)}</td></tr>`).join('')}
           </tbody></table>`;
         out.querySelector('#d-prev')?.addEventListener('click', () => { state.page = Math.max(0, state.page - 1); fill(); });
         out.querySelector('#d-next')?.addEventListener('click', () => { state.page += 1; fill(); });
@@ -130,9 +134,44 @@ export function render(el, ctx) {
     }, 30);
 
     const name = () => model.byId.get(state.lang)?.name ?? 'language';
-    el.querySelector('#d-csv').addEventListener('click', () => {
+    /**
+     * A word as text in the script's font (data/fonts, scripts/build-fonts.js):
+     * each sign's code point, its capital's, its vowel mark's, so a CSV opened
+     * where the font is installed shows the words in the script. The joined
+     * forms come from the font itself (its init, medi and fina). Only the
+     * modern faces have fonts.
+     */
+    const fontText = async () => {
+        if (!script) return null;
+        let index;
+        try { index = await (await fetch('data/fonts/index.json', { cache: 'no-store' })).json(); } catch { return null; }
+        const f = index.fonts.find((x) => x.stage === script.stage.id && !x.hand);
+        if (!f) return null;
+        const cps = new Map();
+        for (const m of f.map) {
+            const k = /^(sign|cap)_.*_(\d+)$/.exec(m.name);
+            if (k) cps.set(`${k[1]}:${k[2]}`, m.cp);
+            else if (m.kind === 'mark' && m.value?.mark) cps.set(`mark:${m.value.mark}`, m.cp);
+        }
+        const at = new Map(script.stage.signs.map((x, i) => [x, i]));
+        return {
+            family: f.family,
+            of: (r) => {
+                let w = [];
+                try { w = writeWord(script.stage, r.entry.form, r.entry.gloss, wstate.phonotactics, { domain: r.entry.domain }); } catch { return ''; }
+                return w.map((x) => {
+                    const cp = cps.get(`${x.capital ? 'cap' : 'sign'}:${at.get(x.sign)}`) ?? cps.get(`sign:${at.get(x.sign)}`);
+                    const mk = x.mark ? cps.get(`mark:${x.mark}`) : null;
+                    return `${cp ? String.fromCodePoint(cp) : ''}${mk ? String.fromCodePoint(mk) : ''}`;
+                }).join('');
+            },
+        };
+    };
+    el.querySelector('#d-csv').addEventListener('click', async () => {
         const q = (s) => `"${String(s).replace(/"/g, '""')}"`;
-        const csv = ['word,ipa,meaning,part of speech,register,origin', ...rows.map((r) => [r.spelling, r.ipa, r.gloss, r.pos, r.register, r.origin].map(q).join(','))].join('\n');
+        const ft = await fontText();
+        const head = `word,${ft ? `${q(`in script (font: ${ft.family})`)},` : ''}ipa,meaning,part of speech,register,origin`;
+        const csv = [head, ...rows.map((r) => [r.spelling, ...(ft ? [ft.of(r)] : []), r.ipa, r.gloss, r.pos, r.register, r.origin].map(q).join(','))].join('\n');
         const a = document.createElement('a');
         a.href = URL.createObjectURL(new Blob([`﻿${csv}`], { type: 'text/csv;charset=utf-8' }));
         a.download = `${name().replace(/[^\p{L}\p{N}]+/gu, '-')}-dictionary.csv`;
@@ -142,10 +181,12 @@ export function render(el, ctx) {
     el.querySelector('#d-print').addEventListener('click', () => {
         const w = window.open('', '_blank');
         if (!w) return;
+        // every word in the script too, as the table on screen has it (the page is printed on white, so the signs are black)
+        const sc = script ? `<th>${esc(script.stage.name.replace(/ script( in print)?$/, ''))}</th>` : '';
         w.document.write(`<!doctype html><meta charset="utf-8"><title>${esc(name())} dictionary</title>
-          <style>body{font:12px Georgia,serif;margin:2em}h1{font-size:20px}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ccc;padding:2px 6px;text-align:left;vertical-align:top}.i{font-family:sans-serif;color:#555}</style>
-          <h1>${esc(name())}: dictionary</h1><table><tr><th>Word</th><th>IPA</th><th>Meaning</th><th>Part of speech</th><th>Origin</th></tr>
-          ${rows.map((r) => `<tr><td><b>${esc(r.spelling)}</b></td><td class="i">/${esc(r.ipa)}/</td><td>${esc(r.gloss)}</td><td>${esc(r.pos)}</td><td class="i">${esc(r.origin)}</td></tr>`).join('')}</table>`);
+          <style>body{font:12px Georgia,serif;margin:2em;color:#111}h1{font-size:20px}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ccc;padding:2px 6px;text-align:left;vertical-align:top}.i{font-family:sans-serif;color:#555}td span{color:#111 !important}svg{fill:currentColor}</style>
+          <h1>${esc(name())}: dictionary</h1>${script ? `<p class="i">Written in the ${esc(script.stage.name)}.</p>` : ''}<table><tr><th>Word</th>${sc}<th>IPA</th><th>Meaning</th><th>Part of speech</th><th>Origin</th></tr>
+          ${rows.map((r) => `<tr><td><b>${esc(r.spelling)}</b></td>${script ? `<td>${written(r)}</td>` : ''}<td class="i">/${esc(r.ipa)}/</td><td>${esc(r.gloss)}</td><td>${esc(r.pos)}</td><td class="i">${esc(r.origin)}</td></tr>`).join('')}</table>`);
         w.document.close();
         w.focus();
         w.print();
