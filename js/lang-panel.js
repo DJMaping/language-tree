@@ -29,6 +29,7 @@ import { coinArchaicLayer } from './engine/lexicon/toponyms.js';
 import { derive } from './engine/rng.js';
 import { loadScripts, scriptOf, writePassage, wordSvg, forgetScripts, SCRIPTS_CHANGED } from './engine/script/use.js';
 import { shownGloss } from './engine/lexicon/relabel.js';
+import { translate, grammarNotes } from './engine/text/translate.js';
 import { sayButton } from './speech.js';
 import { sayingsOf } from './engine/lexicon/idioms.js';
 
@@ -214,7 +215,35 @@ function syntaxHtml(state) {
     <div class="hint">${c.score != null ? `${Math.round(c.score * 100)}% consistent with a head-${s.headFinal ? 'final' : 'initial'} grammar.` : ''}
       No real language is perfectly consistent — German is verb-final in subordinate
       clauses and verb-second in main ones, and Mandarin is SVO with postpositions.</div>
-    ${history}`);
+    ${history}
+    ${view.open.has('syntax') ? sentencesHtml(state) : ''}`);
+}
+
+/**
+ * The grammar in sentences (31 Oct 2026): how this language makes the
+ * clauses English builds with "who", "that" and "was ...ed", by its type
+ * (text/translate.js), each with a sentence in it as it now stands.
+ */
+const IN_SENTENCES = [
+    ['a relative clause', 'The woman who sold the horse came home.', /^relative clauses/],
+    ['what is said', 'He said that the war was over.', /^what is said/],
+    ['the passive', 'The city was built by the king.', /^no passive/],
+    ['a purpose', 'They went to the market to buy salt.', null],
+    ['a question', 'Where does your brother live?', null],
+];
+function sentencesHtml(state) {
+    let notes = [];
+    try { notes = grammarNotes(state); } catch { /* none */ }
+    const rows = IN_SENTENCES.map(([what, english, note]) => {
+        let t = null;
+        try { t = translate(state, english); } catch { return ''; }
+        const x = t?.sentences?.[0];
+        if (!x) return '';
+        const how = note ? notes.find((n) => note.test(n)) : null;
+        return `<li><b>${esc(what)}</b>${how ? ` <span class="hint">(${esc(how)})</span>` : ''}
+          <div><b>${esc(x.spelling)}</b></div><div class="hint" style="font-family:var(--mono, monospace)">${esc(shownGloss(x.gloss))}</div><div class="hint">‘${esc(english)}’</div></li>`;
+    }).join('');
+    return rows ? `<h4>In sentences</h4><ul class="lang-list">${rows}</ul>` : '';
 }
 
 // ---------------------------------------------------------------------------
