@@ -18,7 +18,7 @@ import { translate } from '../engine/text/translate.js';
 import { TEXTS, fillText } from '../engine/text/texts.js';
 import { readerJson, readerFrom, readName } from '../engine/text/places.js';
 import { loadGazetteer } from './places.js';
-import { sayButton } from '../speech.js';
+import { sayButton, say } from '../speech.js';
 
 let SCRIPTS = null;
 window.addEventListener(SCRIPTS_CHANGED, () => { SCRIPTS = null; });
@@ -140,7 +140,7 @@ export async function render(el, ctx) {
         <label>Text <select id="tx-kind">${TEXTS.map((t) => `<option value="${t.id}"${t.id === state.kind ? ' selected' : ''}>${esc(t.name)}</option>`).join('')}<option value="own"${state.kind === 'own' ? ' selected' : ''}>your own</option></select></label>
         <label>Country <input id="tx-country" list="tx-states" value="${esc(state.country ?? '')}" placeholder="the language's own" style="width:12em"></label>
         <datalist id="tx-states">${states.map((s) => `<option value="${esc(s)}">`).join('')}</datalist>
-        <button class="btn" id="tx-print">Print</button> <button class="btn" id="tx-save">Download SVG</button>
+        <button class="btn" id="tx-print">Print</button> <button class="btn" id="tx-save">Download SVG</button> <button class="btn" id="tx-hear" title="The whole text read aloud, a pause between its sentences">Hear it all</button>
       </div>
       ${state.kind === 'own' ? `<textarea id="tx-own" rows="4" style="width:100%;max-width:760px" title="a blank line starts a new paragraph">${esc(state.own)}</textarea><br><button class="btn" id="tx-set">Set it</button>` : ''}
       <div id="tx-out"><div class="hint">Working it out…</div></div>`;
@@ -158,6 +158,11 @@ export async function render(el, ctx) {
         a.download = `${(lang?.name ?? 'text').replace(/\W+/g, '-')}-${state.kind}.svg`;
         a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    });
+    // the whole page aloud: every paragraph's sentences in turn (each ▶ under the page says one)
+    el.querySelector('#tx-hear').addEventListener('click', () => {
+        const all = [...el.querySelectorAll('#tx-out .tx-para [data-say]')].map((b) => b.getAttribute('data-say')).join(' ‖ ');
+        if (all) say(all);
     });
     el.querySelector('#tx-print').addEventListener('click', () => {
         const page = el.querySelector('#tx-out .tx-art')?.innerHTML, notes = el.querySelector('#tx-out .tx-notes')?.innerHTML;
