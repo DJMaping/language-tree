@@ -50,7 +50,7 @@ import { reduce } from '../morphology/grammaticalisation.js';
 import { subjectAgreement } from '../morphology/type-measure.js';
 import { readGloss } from '../lexicon/relabel.js';
 import { DERIVATIONS } from '../lexicon/derivation.js';
-import { SENSES, MORE_SYNONYMS, SUFFIXES, VERB_SENSES } from './english.js';
+import { SENSES, MORE_SYNONYMS, SUFFIXES, VERB_SENSES, NOUN_SENSES } from './english.js';
 import { ENGLISH_MONTHS, monthNames } from '../lexicon/calendar.js';
 import { derive } from '../rng.js';
 
@@ -217,7 +217,7 @@ function numberGlosses(w) {
     const n = +w, th = Math.floor(n / 1000);
     return [...(th ? [...(th > 1 ? below(th) : []), 'thousand'] : []), ...below(n % 1000)];
 }
-const QUANT = { any: 'some', all: 'all', every: 'every', each: 'each', some: 'some', many: 'many', few: 'few', much: 'much', more: 'more', most: 'most', less: 'less', both: 'both', no: 'none', none: 'none', enough: 'enough', half: 'half', several: 'some', various: 'many', numerous: 'many' };
+const QUANT = { any: 'some', all: 'all', every: 'every', each: 'every', some: 'some', many: 'many', few: 'few', much: 'much', more: 'more', most: 'most', less: 'less', both: 'both', no: 'none', none: 'none', enough: 'enough', half: 'half', several: 'some', various: 'many', numerous: 'many' };
 const INTERJ = { hello: 'hello', hi: 'hello', thanks: 'thanks', thank: 'thanks', 'thank you': 'thanks', please: 'please', goodbye: 'goodbye', bye: 'goodbye', yes: 'yes', no: 'no' };
 
 let LEX = null;
@@ -298,7 +298,9 @@ const candidates = (w) => lexicon().get(w) || viaSynonym(w) || (NO_DERIVE ? null
 // (a word the lexicon has in one part of speech may have a synonym in another: "host" the crowd, "host" the verb "receive")
 const ofPos = (w, pos) => candidates(w).find((c) => c.pos === pos) || (lexicon().has(w) ? (viaSynonym(w) || []).find((c) => c.pos === pos) : null)
     // ("awarded": given, where "award" is a gift as a noun)
-    || (pos === 'v' && VERB_SENSES[w] ? (lexicon().get(VERB_SENSES[w]) || []).find((c) => c.pos === 'v') : null) || null;
+    || (pos === 'v' && VERB_SENSES[w] ? (lexicon().get(VERB_SENSES[w]) || []).find((c) => c.pos === 'v') : null)
+    // ("a 3–2 win": a victory, where "win" is only a verb)
+    || (pos === 'n' && NOUN_SENSES[w] ? (lexicon().get(NOUN_SENSES[w]) || []).find((c) => c.pos === 'n') : null) || null;
 
 /**
  * A derived meaning read off an English suffix, by the gloss the language's
@@ -406,7 +408,8 @@ const lyAdverb = (w) => (/ly$/.test(w) && w.length > 4 ? [w.slice(0, -2), `${w.s
 
 /** The senses (english.js), longest first, as one pass over the sentence. */
 let SENSE_RE = null;
-const senseRe = () => (SENSE_RE ??= new RegExp(`\\b(${Object.keys(SENSES).sort((a, b) => b.length - a.length).map((k) => k.replace(/\s+/g, '\\s+')).join('|')})\\b`, 'g'));
+// (a whole word, not part of one joined by a hyphen: "per-venue" is no "for-venue")
+const senseRe = () => (SENSE_RE ??= new RegExp(`(?<![\\w-])(${Object.keys(SENSES).sort((a, b) => b.length - a.length).map((k) => k.replace(/\s+/g, '\\s+')).join('|')})(?![\\w-])`, 'g'));
 
 // ---------------------------------------------------------------------------
 // English: the analysis
@@ -452,8 +455,19 @@ function tokenise(sentence) {
     s = s.replace(/\bas soon as\b/g, 'when').replace(/\bas ([a-z]+) as\b/g, (m, a) => (quality(a) ? `${a} like` : m));
     // "neither the king nor the queen came": the king and the queen, and the clause said with "not" (analyseEnglish)
     s = s.replace(/\bneither (.+?) nor /g, 'neither_nor $1 and ');
+    // "since the war", "since 1700", "since its founding": from then, a preposition (before a clause, "since I was a child", it is "because")
+    s = s.replace(/\b(?:ever )?since (?=(?:the|its|their|his|her|our|my|your|a|an|this|these|those)\b|\d|month_)/g, 'from ');
+    // "the squad consisted of 18 players", "is made up of": had 18 players
+    s = s.replace(/\b(is|are|was|were) (?:comprised|composed|made up) of\b/g, (m, b) => ({ is: 'has', are: 'have' })[b] ?? 'had')
+        .replace(/\bconsist(s|ed|ing)? of\b/g, (m, e) => ({ s: 'has', ed: 'had', ing: 'having' })[e] ?? 'have')
+        .replace(/\bcompris(es|ed|ing|e)\b/g, (m, e) => ({ es: 'has', ed: 'had', ing: 'having' })[e] ?? 'have');
+    // "18 players, two of whom were goalkeepers", "all three of which were won": a clause of its own, "and two of them..."
+    s = s.replace(/, ((?:(?:all|most|some|none|both|each|many|several|few|half|one|two|three|four|five|six|seven|eight|nine|ten|\d+) ){1,2})of (?:whom|which)\b/g, ', and $1of them');
     // what English says with words the lexicon has no meaning for, said with ones it has ("everyone": "all people")
     s = s.replace(senseRe(), (m) => SENSES[m.replace(/\s+/g, ' ')] ?? m).replace(/ {2,}/g, ' ');
+    // "in or around the host cities", "during and after the war": the second of two prepositions said of the one thing (not "with or without")
+    const pw = Object.keys(PREPS).filter((x) => !/\s|without|except/.test(x)).join('|');
+    s = s.replace(new RegExp(`\\b(?:${pw}) (?:or|and) (${pw}) `, 'g'), '$1 ');
     for (const p of PHRASES()) s = s.replace(new RegExp(`\\b${p}\\b`, 'g'), p.replace(/\s/g, '_'));
     // (a name's 's is not part of it: "Ukhdari's capital")
     const raw = (sentence.match(/[A-Za-zÀ-ɏ'’-]+|[.,!?;:]/g) || []).map((t) => t.replace(/['’]s?$/, ''));
@@ -465,10 +479,13 @@ function tokenise(sentence) {
     const isName = (t) => caps.has(t) || (t.includes('_') && t.split('_').every((p) => caps.has(p)));
     // Andah's own farm species are words, not names, though written with a capital (lexicon/relabel.js): "Farl" is the old "dog"
     const score = (t) => { const m = /^scorez([a-j]+)z([a-j]+)$/.exec(t); return m ? m.slice(1).map((x) => x.replace(/[a-j]/g, (c) => 'abcdefghij'.indexOf(c))).join('–') : null; };
-    return s.match(/[a-zÀ-ɏ_'-]+\d*|\d+(?:§\d{3})*|[.,!?;:]/g)?.map((t) => (score(t) ? { w: score(t), proper: true, score: true }
+    const toks = s.match(/[a-zÀ-ɏ_'-]+\d*|\d+(?:§\d{3})*|[.,!?;:]/g)?.map((t) => (score(t) ? { w: score(t), proper: true, score: true }
         : /§/.test(t) ? { w: t.replace(/§/g, ''), proper: false, grouped: true }
             // (a name English has no plain word for is only a name, however its ending reads: "Arten")
             : readGloss(t) ? { w: readGloss(t), proper: false } : { w: t.replace(/_/g, ' '), proper: isName(t), name: isName(t) && !plainEnglish(t.replace(/_/g, ' ')) })) || [];
+    // "Halvik Sorent scored twice": two names side by side, neither an English word, are one name (a person's own name and the family's)
+    for (let k = toks.length - 1; k > 0; k--) if (toks[k].name && toks[k - 1].name) { toks[k - 1] = { ...toks[k - 1], w: `${toks[k - 1].w} ${toks[k].w}` }; toks.splice(k, 1); }
+    return toks;
 }
 
 /** Whether a word is English the analyser knows: a word of the lexicon, any form of one, or a word of the grammar. */
@@ -719,7 +736,9 @@ function extractRelatives(toks, missing) {
         const comma = !zero && (prep ? toks[r - 2]?.w === ',' : toks[r - 1].w === ',');
         const h = r - 1 - (prep ? 1 : 0) - (comma ? 1 : 0);
         const head = toks[h];
-        if (!head || !(head.proper || (nounOf(head.w) && !PRONOUNS[head.w] && !TIME_WORDS.has(head.w) && !numberGlosses(head.w)))) continue;
+        // (or "the first", "the last", "the only": "the first for which the cup was played")
+        const standing = (ORDINALS[head?.w] || ['last', 'only', 'same'].includes(head?.w)) && toks[h - 1]?.w === 'the';
+        if (!head || !(head.proper || standing || (nounOf(head.w) && !PRONOUNS[head.w] && !TIME_WORDS.has(head.w) && !numberGlosses(head.w)))) continue;
         if ((w === 'that' || zero) && (CONTENT_NOUNS.has(head.w) || tellBefore(toks, h))) continue;
         let stop = comma ? toks.findIndex((t, k) => k > r && atBoundary(t)) : relativeEnd(toks, zero ? r : r + 1, h);
         if (stop < 0) stop = toks.length;
@@ -760,9 +779,11 @@ function extractAppositions(toks, missing) {
         if (!(head.proper || (nounOf(head.w) && !PRONOUNS[head.w]))) continue;
         const lacking = new Set();
         const [np, j] = readNP(toks, k + 1, lacking);
-        if (!np || np.pron || !(np.head || np.proper) || !(np.det || np.proper || np.possessor) || toks[j]?.w !== ',' || !isVerbish(toks[j + 1])) continue;
+        // (or at the sentence's end, after its verb: "... by Halvor Marzeti, his fourth goal of the tournament.")
+        const last = (!toks[j] || ['.', '!', '?'].includes(toks[j].w)) && toks.slice(0, k).some(isVerbish);
+        if (!np || np.pron || !(np.head || np.proper) || !(np.det || np.proper || np.possessor) || !((toks[j]?.w === ',' && isVerbish(toks[j + 1])) || last)) continue;
         toks[k - 1] = { ...head, appos: np };
-        toks.splice(k, j + 1 - k);
+        toks.splice(k, (last ? j : j + 1) - k);
         for (const m of lacking) missing.add(m);
     }
     return toks;
@@ -783,6 +804,8 @@ function readNP(toks, i, missing, { compound = true } = {}) {
         if ((w === 'this' || w === 'that' || w === 'these' || w === 'those') && !np.head) { np.dem = w === 'this' || w === 'these' ? 'this' : 'that'; if (w === 'these' || w === 'those') np.plural = true; any = true; continue; }
         // "the first king", "the fifth day": an ordinal, the language's own where it has one, else its number standing by the noun
         if (ORDINALS[w] && !np.head && toks[i + 1] && (nounOf(toks[i + 1].w) || adjOf(toks[i + 1].w) || QUANT[toks[i + 1].w])) { np.adjs.push(ORDINALS[w]); any = true; continue; }
+        // ("she was the first", "the first for which the cup was played": the ordinal standing for what it counts)
+        if (ORDINALS[w] && np.det && !np.head) { np.adjs.push(ORDINALS[w]); if (toks[i].rel) np.rel = toks[i].rel; any = true; continue; }
         // "the final", "in the final": the last match
         if (w === 'final' && np.det && !np.head && !(toks[i + 1] && (nounOf(toks[i + 1].w) || adjOf(toks[i + 1].w)))) { np.adjs.push(adjOf('last') ?? 'last'); np.head = 'match (game)'; any = true; continue; }
         // "nothing", "something", "someone": its own word where the lexicon has one, else "some person"
@@ -792,7 +815,13 @@ function readNP(toks, i, missing, { compound = true } = {}) {
             if (toks[i].grouped) np.grouped = true;
             // "three million", "two hundred": a multiplier after a number joins it
             np.numParts = np.numParts && ['hundred', 'thousand', 'million', 'billion'].includes(ng[0]) ? [...np.numParts, ...ng] : ng;
-            np.num = np.numParts.join(' '); np.figure = /^\d+$/.test(w) ? +w : null; if (np.num !== 'one') np.plural = true; any = true; continue;
+            np.num = np.numParts.join(' '); np.figure = /^\d+$/.test(w) ? +w : null; if (np.num !== 'one') np.plural = true; any = true;
+            // ("two of the men", "one of the largest cities": the number out of what follows, said as its owner, the partitive genitive of Latin and Russian)
+            if (toks[i + 1]?.w === 'of' && (DETS.has(toks[i + 2]?.w) || PRONOUNS[toks[i + 2]?.w])) {
+                const [whole, j] = readNP(toks, i + 2, missing);
+                if (whole) { np.possessor = whole; i = j - 1; }
+            }
+            continue;
         }
         // a month (markMonths), as the calendar names it: "in June", "11 June 1760" (the number before it its day, the one after its year)
         const mo = /^month (\d+)$/.exec(w);
@@ -832,7 +861,7 @@ function readNP(toks, i, missing, { compound = true } = {}) {
         if (pv && ['PROG', 'PST', 'PRF'].includes(pv.tense) && toks[i + 1] && nounOf(toks[i + 1].w) && !verbOf(toks[i + 1].w)?.tense?.match(/PST|PRF/) && !AUX.has(toks[i + 1].w)) { np.adjs.push(pv.gloss); any = true; continue; }
         // "a very beautiful sunset": "very" with its adjective
         if (w === 'very' && !np.head && adjOf(toks[i + 1]?.w ?? '')) { np.adjs.push('very'); any = true; continue; }
-        if (adjOf(w) && !np.head && !(nounOf(w) && !(toks[i + 1] && (nounOf(toks[i + 1].w) || adjOf(toks[i + 1].w))))) { const dg = degreeIn(w); if (dg) np.adjs.push(dg.degree); np.adjs.push(adjOf(w)); any = true; continue; }
+        if (adjOf(w) && !np.head && !(nounOf(w) && !(toks[i + 1] && (nounOf(toks[i + 1].w) || adjOf(toks[i + 1].w))))) { const dg = degreeIn(w); if (dg) np.adjs.push(dg.degree); np.adjs.push(adjOf(w)); if (toks[i].rel) np.rel ??= toks[i].rel; any = true; continue; }
         const n = nounOf(w);
         // "the group stage", "the home forward", "tournament revenue": a noun before another is a quality of it (not after a verb, where it may be
         // a second object: "gave the child water"), where the second is plainly a noun and ends the phrase
@@ -851,13 +880,16 @@ function readNP(toks, i, missing, { compound = true } = {}) {
             // "a house of stone", "the king of Emara"
             if (toks[i + 1]?.w === 'of' && toks[i + 2] && !(verbOf(toks[i + 2].w) && !nounOf(toks[i + 2].w))) {
                 const [owner, j] = readNP(toks, i + 2, missing);
-                if (owner) { np.possessor = owner; i = j - 1; }
+                // (with an owner already, "his fourth goal of the tournament", it is a phrase on the noun, in the genitive still)
+                if (owner) { if (np.possessor) np.pp ??= { prep: 'of', np: owner }; else np.possessor = owner; i = j - 1; }
             }
             continue;
         }
         // a verb where a noun must stand, after "the", "his", "a great" ("a fight", "his love", "the killing")
         // (not after "this" or "that" alone: "what does this mean?")
         if (!np.head && !np.pron && (np.det || np.possessor || np.adjs.length || np.dem || np.quant) && !(np.dem && !np.det && !np.possessor && !np.adjs.length && !np.quant) && !nounOf(w) && !AUX.has(w) && convertedNoun(w)) { np.head = convertedNoun(w); any = true; continue; }
+        // "a 3–2 win over Verusa": the score, as written, with the noun it is of
+        if (toks[i].score && any && !np.head && toks[i + 1] && nounOf(toks[i + 1].w)) { np.score = w; continue; }
         if (toks[i].score && any) break;
         if (proper && !np.head && !np.pron && !np.proper) { np.proper = toks[i].w; np.head = null; any = true; if (toks[i].rel) np.rel = toks[i].rel; if (toks[i].appos) np.appos = toks[i].appos; continue; }
         if (!np.head && !np.pron && !np.proper && /^[a-z]+$/.test(w) && !verbOf(w) && !PREPS[w] && !TIME_WORDS.has(w) && !CONJ.has(w) && !WH[w] && !INTERJ[w] && !['not', 'will', 'do', 'does', 'did', 'can', 'must', 'to'].includes(w) && (any || toks[i + 1]?.w === undefined || verbOf(toks[i + 1]?.w ?? '') || PREPS[toks[i + 1]?.w])) {
@@ -879,11 +911,12 @@ function readNP(toks, i, missing, { compound = true } = {}) {
     if ((np.figure >= 1000 || (np.figure >= 100 && PREPS[toks[start - 1]?.w])) && np.figure < 10000 && !np.grouped && !np.head && !np.pron && !np.proper && !np.unknown) { np.year = np.numParts; np.num = null; np.numParts = null; np.head = 'year'; np.plural = false; }
     // "salt and oil"; "land and water", though "water" is a verb too, where nothing follows it
     const lastNoun = (k) => nounOf(toks[k].w) && (!toks[k + 1] || ['.', '!', '?', ',', 'and', 'or'].includes(toks[k + 1].w));
-    if (toks[i]?.w === 'and' && toks[i + 1] && (!verbOf(toks[i + 1].w) || lastNoun(i + 1))) {
+    // ("bread or fish": "or" joins two things too, said with its own word)
+    if (['and', 'or'].includes(toks[i]?.w) && toks[i + 1] && (!verbOf(toks[i + 1].w) || lastNoun(i + 1))) {
         const [other, j] = readNP(toks, i + 1, missing);
         // the pair is plural for the verb; each noun keeps its own number
         // (a new clause after "and" was split off already by splitClauses)
-        if (other) { np.and = other; return [np, j]; }
+        if (other && (toks[i].w === 'and' || other.head || other.pron || other.proper || other.unknown || other.num)) { np.and = other; if (toks[i].w === 'or') np.andLink = 'or'; return [np, j]; }
     }
     return [np, i];
 }
@@ -1397,7 +1430,9 @@ function makeWord(state, entry, cell, gloss, extra = {}) {
     };
 }
 const foreign = (w) => ({ form: null, ipa: `⟨${w}⟩`, spelling: `⟨${w}⟩`, gloss: `⟨${w}⟩`, missing: true });
-const proper = (w) => ({ form: null, ipa: w, spelling: w[0].toUpperCase() + w.slice(1), gloss: w[0].toUpperCase() + w.slice(1), proper: true });
+// (each word of a name of two: "Halvik Sorent", "Port Kahina")
+const capitalised = (w) => w.replace(/(^|\s)(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
+const proper = (w) => ({ form: null, ipa: w, spelling: capitalised(w), gloss: capitalised(w), proper: true });
 
 /** Fuse two forms into one word (an affix): "not" + verb, verb + question. */
 function fuse(state, a, b, gloss) {
@@ -1457,7 +1492,7 @@ function classifierFor(state, entry, opts) {
  * sisters may differ, as relativisers are often renewed.
  */
 const REL_STRATEGY = new WeakMap();
-function relativeStrategy(state) {
+export function relativeStrategy(state) {
     if (REL_STRATEGY.has(state)) return REL_STRATEGY.get(state);
     const s = state.syntax || {};
     const cats = state.paradigm?.categories || {};
@@ -1695,13 +1730,14 @@ function renderNP(state, np, role, opts) {
         const rc = renderRelative(state, np, opts);
         words = relativeStrategy(state).before ? [...rc, ...words] : [...words, ...rc];
     }
+    if (np.score) words = [...words, proper(np.score)];
     // the same thing said again ("Borshavi, the capital of Ukhdari"), in the same case
     if (np.appos) words = [...words, ...renderNP(state, np.appos, role, { ...opts, adp: null })];
     if (np.and) {
-        const andE = lookup(state, 'and');
+        const andE = lookup(state, np.andLink ?? 'and');
         // one adposition covers the pair ("with the man and the woman")
         const other = renderNP(state, np.and, role, { ...opts, adp: false });
-        words = [...words, ...(andE ? [makeWord(state, andE, null, 'and')] : []), ...other];
+        words = [...words, ...(andE ? [makeWord(state, andE, null, np.andLink ?? 'and')] : []), ...other];
     }
     // an adposition where no case did the job (and before a number standing alone, "in 1765")
     // (and a name, which takes no case of its own: "to Borshavi", "in Siana")
@@ -2047,7 +2083,7 @@ function renderClause(state, c, opts) {
  * Which is the language's own, drawn from its id.
  */
 const COMP_STRATEGY = new WeakMap();
-function complementiserFor(state) {
+export function complementiserFor(state) {
     if (COMP_STRATEGY.has(state)) return COMP_STRATEGY.get(state);
     const final = orderOf(state.syntax || {}, 'complementiser') === 'final';
     const x = derive(`${state.langId}`, 'complementiser').float(0, 1);

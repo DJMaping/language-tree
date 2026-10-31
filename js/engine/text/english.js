@@ -57,6 +57,7 @@ export const SENSES = {
 /** English words for a meaning the lexicon has under another word. */
 export const MORE_SYNONYMS = {
     // a third pass (31 Oct 2026, morning): the commonest words still unknown, to the nearest meaning the languages have
+    goalkeeper: 'guard (n)', keeper: 'guard (n)', enlarge: 'grow', widen: 'grow', opt: 'choose', rotate: 'turn', retain: 'keep', restart: 'begin', subside: 'fall', dormant: 'asleep',
     fun: 'joy', program: 'plan (n)', programme: 'plan (n)', author: 'writer', propose: 'suggest', historical: 'old', historic: 'old', ray: 'beam',
     debate: 'argument', mode: 'way (route)', vision: 'sight', estimate: 'guess', affect: 'change', aside: 'away', instance: 'example', reasonable: 'fair',
     bunch: 'group', frequently: 'often', perspective: 'view (opinion)', bible: 'book', cable: 'rope', closely: 'near', constantly: 'always', musical: 'music',
@@ -233,6 +234,9 @@ export const SUFFIXES = [
     { re: /less$/, affix: 'PRIV', from: 'n', to: 'adj', bases: (s) => [s, s.replace(/i$/, 'y')] },
     { re: /(?:let|ling|ette)$/, affix: 'DIM', from: 'n', to: 'n', bases: (s) => [s] },
 ];
+
+/** Nouns English makes of its verbs, where the languages have a noun of their own: "a 3–2 win", a victory. */
+export const NOUN_SENSES = { win: 'victory' };
 
 /**
  * Verbs English makes of nouns whose synonym above is a noun ("award": a gift;

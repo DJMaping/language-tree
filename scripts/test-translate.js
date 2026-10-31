@@ -136,6 +136,13 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
     check('"and was won by Estijan": what was won is the clause before\'s subject', clauses('It was held in Siana, and was won by Estijan.')[1]?.object?.pron?.gloss === 'it');
     check('"who sold the horse and bought a cow died": two verbs in the relative clause, the sentence\'s after', one('The man who sold the horse and bought a cow died.').verb === 'die' && one('The man who sold the horse and bought a cow died.').subject?.rel?.more?.length === 1);
     check('"the road to the capital is long and dangerous"', one('The road to the capital is long and dangerous.').subject.pp?.np.head === 'capital (city)' && one('The road to the capital is long and dangerous.').predicate.more?.length === 1);
+    check('"since the war" is from it, "since I was a child" a clause', one('The city has grown since the war.').obliques[0]?.prep === 'from' && clauses('I have lived here since I was a child.')[1]?.link === 'because');
+    check('"bread or fish", "in or around the city": "or" joins two things', one('He ate bread or fish.').object?.andLink === 'or' && one('They lived in or around the city.').obliques[0]?.prep === 'around');
+    check('"Halvik Sorent scored twice": two names side by side are one', one('Halvik Sorent scored twice.').subject?.proper === 'halvik sorent' && one('Halvik Sorent scored twice.').verb === 'make');
+    check('"two of whom were goalkeepers": a clause of its own, two of them', clauses('Each squad had 22 players, two of whom were goalkeepers.')[1]?.subject?.possessor?.pron?.gloss === 'they');
+    check('"the first for which the cup was contested", "a 3–2 win"', one('It was the first for which the cup was contested.').predicate?.np?.rel?.prep === 'for'
+        && one('They opened with a 3–2 win over Verusa.').obliques[0]?.np.score === '3–2' && one('They opened with a 3–2 win over Verusa.').obliques[0]?.np.head === 'victory');
+    check('"the squad consisted of 18 players": had them', one('The squad consisted of 18 players.').verb === 'have' && one('The squad consisted of 18 players.').tense === 'PST');
 }
 
 // ── Reading back (31 Oct 2026): a translation read back word by word ──
@@ -159,6 +166,8 @@ console.log('── A translation reads back to its words ──');
     const check = (name, cond) => { if (cond) passed++; else { failed++; console.log(`  FAIL ${name}`); } };
     check('"He went to the market to buy bread." reads back with "went" and "bread"', /\bwent\b/.test(back('He went to the market to buy bread.')) && /\bbread\b/.test(back('He went to the market to buy bread.')));
     check('"The war began in March." reads back with its month', /\bMarch\b/.test(back('The war began in March.')) && /\bwar\b/.test(back('The war began in March.')));
+    check('"The king came and the people wept." reads back with both verbs and its "and"', /\bcame and\b/.test(back('The king came and the people wept.')) && /\bwept\b/.test(back('The king came and the people wept.')));
+    check('"He said that the king died." reads back with "that"', /\bthat the king died\b/.test(back('He said that the king died.')));
 }
 
 console.log(`${passed} passed, ${failed} ${failed === 1 ? 'FAILED' : 'failed'}.`);

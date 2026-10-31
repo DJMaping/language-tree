@@ -18,7 +18,7 @@
 
 import { inflect } from './sentence.js';
 import { spellEntry } from '../phonology/romanise.js';
-import { classFor, shortGloss, englishPast, englishPlural } from './translate.js';
+import { classFor, shortGloss, englishPast, englishPlural, relativeStrategy, complementiserFor } from './translate.js';
 import { monthNames } from '../lexicon/calendar.js';
 
 // (one way of writing each accented letter: ë typed as e and a diaeresis is the ë the spelling has)
@@ -34,12 +34,17 @@ const lower = (s) => s.normalize('NFC').toLocaleLowerCase();
 const GRAMMAR_POS = new Set(['pron', 'dem', 'conj', 'adp', 'part', 'interrog', 'quant', 'num', 'art', 'neg', 'clf']);
 /** The grammar's markers: articles, classifiers, moods, evidentials, "not" and the question ending. */
 const marker = (e) => !!(e.article || e.mood || e.evidential || e.classifier || ['not', 'question particle'].includes(e.gloss));
+/** The verbs any text is fullest of, likelier than a rarer one of the same spelling ("'ĩ" is "is" before it is "spits"). */
+const COMMONEST = new Set(['be', 'have', 'do', 'say', 'go', 'come', 'make', 'give', 'take', 'see', 'know', 'become', 'can', 'want', 'live', 'find', 'hold', 'win']);
 function likelihood(r) {
     const e = r.entry;
-    return (marker(e) ? 4 : 0) + (GRAMMAR_POS.has(e.pos) ? 2 : 0) + (e.core ? 1 : 0)
+    return (marker(e) ? 4 : 0) + (GRAMMAR_POS.has(e.pos) ? 2 : 0) + (e.core ? 1 : 0) + (e.pos === 'v' && COMMONEST.has(e.gloss) ? 1.5 : 0)
         // (a shared form read in the third person, as most of a text is about someone else)
         + (r.inflected ? 1 : 0) + (!r.inflected ? (r.cell ? -0.1 : 0) : /3SG$/.test(r.cell ?? '') ? 0.2 : /3PL$/.test(r.cell ?? '') ? 0.15 : 0) + Math.min(0.6, (e.zipf ?? 0) * 100) - (e.derivedFrom || /\+/.test(e.id) ? 1 : 0) - (/^loan:/.test(e.id) ? 0.5 : 0) - (e.wider ? 0.2 : 0);
 }
+/** The person and number a reading of a noun or pronoun stands in, as a verb agrees with it ("king.NOM.SG": 3SG). */
+const PERSONS = { I: '1SG', we: '1PL', 'we (inclusive)': '1PL', 'you (sg)': '2SG', 'you (polite)': '2SG', 'you (pl)': '2PL', he: '3SG', she: '3SG', it: '3SG', they: '3PL' };
+const personOf = (r) => (r.entry.pos === 'pron' ? PERSONS[r.entry.gloss] ?? null : r.entry.pos === 'n' ? (/(^|\.)PL$/.test(r.cell ?? '') ? '3PL' : '3SG') : null);
 /** A verb in a form that says who and when ("see-PST.3SG"): a clause has one. */
 const finite = (r) => r?.entry.pos === 'v' && /\d(SG|PL)|^IMP|^PROH/.test(r.cell ?? '');
 
@@ -144,6 +149,22 @@ function readWord(word, index) {
     return [];
 }
 
+/**
+ * The words that open a clause within a sentence's clause, or close one said
+ * before what it is of: the relative clause's marker (after its noun, or before
+ * it where the language puts the clause first) and the complementiser (after
+ * the verb that says, or at the end of what was said), as the translator chose
+ * them for the language.
+ */
+function joiners(state) {
+    const rel = relativeStrategy(state), comp = complementiserFor(state);
+    const out = new Map();
+    for (const g of rel.marker === 'pronoun' ? ['who', 'which'] : rel.marker ? [rel.marker] : []) out.set(g, { side: rel.before ? 'ends' : 'starts', after: 'n', english: g === 'who' ? 'who' : g === 'where' || g === 'place' ? 'where' : 'which' });
+    if (comp.word) out.set(comp.word, { side: comp.final ? 'ends' : 'starts', after: 'v', english: 'that', comp: true });
+    return out;
+}
+const nominal = (r) => !!r && ['n', 'pron'].includes(r.entry.pos);
+
 /** Text in the language -> its sentences read word by word. */
 export function readBack(state, text) {
     const index = formIndex(state);
@@ -160,20 +181,71 @@ export function readBack(state, text) {
             // a capital that reads as nothing is a name
             words.push({ word, readings, name: !readings.length && /^\p{Lu}/u.test(word), clause });
         }
+        // the word on the noun's side of an article is of its noun phrase, not a verb ("eryii khi": the people, not "the rests")
+        const artAfter = state.syntax?.demonstrative === 'NDem';
+        words.forEach((w, i) => {
+            if (!w.readings[0]?.entry.article) return;
+            const n = words[artAfter ? i - 1 : i + 1];
+            if (!n || n.clause !== w.clause || !finite(n.readings[0])) return;
+            const r = n.readings.find((x) => x.entry.pos !== 'v');
+            if (r) { n.readings = [r, ...n.readings.filter((x) => x !== r)]; n.nominal = true; }
+        });
+        // the relative clause's marker and the complementiser, where the words beside them show they are ones (after a noun, after a verb that says)
+        const joins = joiners(state);
+        words.forEach((w, i) => {
+            const j = w.readings.map((r) => joins.get(r.entry.gloss)).find(Boolean);
+            if (!j) return;
+            const beside = words[j.side === 'starts' ? i - 1 : i + 1];
+            if (!beside || beside.clause !== w.clause) return;
+            const top = beside.readings[0];
+            if (j.after === 'n' ? !nominal(top) : !(finite(top) || (top?.entry.pos === 'v'))) return;
+            const r = w.readings.find((x) => joins.get(x.entry.gloss) === j);
+            w.join = j.side;
+            w.readings = [{ ...r, cell: j.comp ? null : r.cell, gloss: j.comp ? 'COMP' : readingGloss(r), english: j.english }, ...w.readings.filter((x) => x !== r)];
+        });
         // each clause has a verb: where the likeliest readings gave it none, the word with the likeliest verb reading is read as one ("fù": went, not "and")
+        // (and each clause within it, a relative clause or what is said, opened or closed by its word)
+        const order = state.syntax?.order ?? 'SVO';
+        const parts = [];
         for (let k = 0; k <= clause; k++) {
-            const mine = words.filter((w) => w.clause === k);
+            let cur = [];
+            for (const w of words.filter((x) => x.clause === k)) {
+                if (w.join === 'starts' && cur.length) { parts.push(cur); cur = []; }
+                cur.push(w);
+                if (w.join === 'ends') { parts.push(cur); cur = []; }
+            }
+            if (cur.length) parts.push(cur);
+        }
+        for (const mine of parts) {
             // (a verb counts as found where its form is one only an ending makes; one the same as the bare word may be the bare word, "to buy")
             if (mine.some((w) => finite(w.readings[0]) && w.readings[0].inflected)) continue;
-            // the likeliest verb reading, a verb already read as one a little likelier ("grow" that is "grew"), but never a marker read as one ("the")
+            // the likeliest verb reading, a verb already read as one a little likelier ("grow" that is "grew", or a bare verb as it stands), but never a marker read as one ("the"),
+            // nor, unless nothing else can be, the word that joins the clause on ("fù" opening a clause is "and")
             // (and where the language puts its verb: first, last, or after the subject)
-            const order = state.syntax?.order ?? 'SVO';
             const at = (w) => (mine.length > 1 ? mine.indexOf(w) / (mine.length - 1) : 0);
             const place = (w) => 0.6 * (/^(SOV|OSV|OVS)$/.test(order) ? at(w) : 1 - at(w));
-            const weigh = (w, r) => likelihood(r) + (r.entry.id === w.readings[0].entry.id ? 0.5 : 0) + place(w);
-            const best = mine.filter((w) => !(w.readings[0] && marker(w.readings[0].entry))).map((w) => ({ w, r: w.readings.filter(finite).sort((a, b) => weigh(w, b) - weigh(w, a))[0] }))
+            const opening = (w) => w === mine[0] && w.readings[0]?.entry.pos === 'conj';
+            // (a word read first as something likelier than a verb, "seven" before "I have", gives it up only so far)
+            const giving = (w, r) => (r === w.readings[0] ? 0 : 0.5 * Math.max(0, likelihood(w.readings[0]) - likelihood(r)));
+            const weigh = (w, r) => likelihood(r) + (r.entry.id === w.readings[0].entry.id ? 0.5 : 0) + place(w) - (opening(w) ? 10 : 0) - giving(w, r);
+            const best = mine.filter((w) => !w.join && !w.nominal && !(w.readings[0] && marker(w.readings[0].entry))).map((w) => ({ w, r: w.readings.filter((r) => finite(r) || (r === w.readings[0] && r.entry.pos === 'v')).sort((a, b) => weigh(w, b) - weigh(w, a))[0] }))
                 .filter((x) => x.r).sort((a, b) => weigh(b.w, b.r) - weigh(a.w, a.r))[0];
             if (best) best.w.readings = [best.r, ...best.w.readings.filter((r) => r !== best.r)];
+        }
+        // a verb agrees with its subject: where the verb's reading is in another person or number, the reading that agrees, of the same verb first
+        // ("'yẽ" after "the king" is "was", not "had" of many); the subject the first noun or pronoun not in an oblique case, after the verb where it comes first
+        const verbFirst = /^V/.test(order);
+        for (const mine of parts) {
+            const v = mine.find((w) => finite(w.readings[0]));
+            if (!v) continue;
+            const side = verbFirst ? mine.slice(mine.indexOf(v) + 1) : mine.slice(0, mine.indexOf(v));
+            const subj = side.find((w) => nominal(w.readings[0]) && !w.join && (!w.readings[0].cell || /^(NOM|ABS|ERG)\.|^(SG|PL)$/.test(w.readings[0].cell)));
+            const person = subj && personOf(subj.readings[0]);
+            const top = v.readings[0];
+            if (!person || top.cell.endsWith(person)) continue;
+            const agree = v.readings.filter((r) => finite(r) && r.cell.endsWith(person));
+            const pick = agree.find((r) => r.entry.id === top.entry.id) ?? agree.find((r) => likelihood(top) - likelihood(r) < 3);
+            if (pick) v.readings = [pick, ...v.readings.filter((r) => r !== pick)];
         }
         const english = words.map((w) => (w.readings.length ? w.readings[0].english : w.name ? w.word : `⟨${w.word}⟩`)).filter(Boolean).join(' ').replace(/ \?$/, '?');
         sentences.push({ text: trimmed, words, english: `${english.replace(/\s+/g, ' ').trim()}${/[!?]$/.test(trimmed) && !/[!?]$/.test(english) ? trimmed.slice(-1) : ''}` });
