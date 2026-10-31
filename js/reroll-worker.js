@@ -35,7 +35,17 @@ self.onmessage = async (e) => {
             let sentence = null;
             try { const r = renderSentence(st, SENTENCES[0]); if (r) sentence = { spelling: r.spelling, ipa: r.ipa, english: r.english }; } catch { /* none */ }
             const inventory = { consonants: st.inventory.consonants.map((p) => p.ipa), vowels: st.inventory.vowels.map((p) => p.ipa) };
-            self.postMessage({ id, roll, words, sentence, inventory });
+            // how its words sound, over the basic vocabulary: how long, how open, how clustered
+            const core = live.filter((x) => x.core);
+            const vowels = (f) => f.filter((p) => p.type === 'V').length;
+            let pairs = 0, clusters = 0;
+            for (const x of core) for (let i = 1; i < x.form.length; i++) { pairs++; if (x.form[i].type === 'C' && x.form[i - 1].type === 'C') clusters++; }
+            const feel = core.length ? {
+                syllables: core.reduce((a, x) => a + vowels(x.form), 0) / core.length,
+                open: core.filter((x) => x.form[x.form.length - 1].type === 'V').length / core.length,
+                clusters: pairs ? clusters / pairs : 0,
+            } : null;
+            self.postMessage({ id, roll, words, sentence, inventory, feel });
         }
     } catch (err) {
         self.postMessage({ id, error: err.message });

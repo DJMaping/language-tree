@@ -33,7 +33,7 @@ export function render(el, ctx) {
       <div class="hint">${lang ? `${esc(lang.name)} as it is${now ? ` (rolled ${now} time${now > 1 ? 's' : ''})` : ''} beside the next rolls it could have. ${lang.parentId ? 'A roll redraws its own sound changes, and so its descendants\'; nothing else moves.' : 'On a proto-language a roll redraws the whole family.'} Each takes a few seconds to work out, off the page. "Keep this roll" saves it on the box; Ctrl+Z on the chart takes it back.` : ''}</div>
       <div id="rr-out"></div>`;
     el.querySelector('#rr-lang').addEventListener('change', (e) => { const l = langs.find((x) => x.name.toLowerCase() === e.target.value.trim().toLowerCase()); if (l) { state.lang = l.id; render(el, ctx); } });
-    el.querySelector('#rr-count').addEventListener('change', (e) => { state.count = Math.max(1, Math.min(5, Math.round(+e.target.value || 3))); });
+    el.querySelector('#rr-count').addEventListener('change', (e) => { state.count = Math.max(1, Math.min(5, Math.round(+e.target.value || 3))); render(el, ctx); });
     el.querySelector('#rr-go').addEventListener('click', () => roll());
     if (!lang) return;
     const out = el.querySelector('#rr-out');
@@ -45,6 +45,8 @@ export function render(el, ctx) {
         const head = rolls.map((r) => `<th>${r === now ? 'As it is' : `Roll ${r}`}${r !== now && results.get(r)?.words ? ` <button class="btn rr-keep" data-roll="${r}">Keep this roll</button>` : ''}</th>`).join('');
         const cell = (r, f) => { const x = results.get(r); return x ? (x.error ? `<td class="hint">${esc(x.error)}</td>` : f(x)) : '<td class="hint">working it out…</td>'; };
         const sounds = rolls.map((r) => cell(r, (x) => `<td class="ipa">${x.inventory.consonants.length} consonants, ${x.inventory.vowels.length} vowels<div class="hint">${esc(x.inventory.consonants.join(' '))}<br>${esc(x.inventory.vowels.join(' '))}</div></td>`)).join('');
+        // how it sounds, in three numbers over its basic words
+        const feel = rolls.map((r) => cell(r, (x) => (x.feel ? `<td class="hint">${x.feel.syllables.toFixed(1)} syllables a word · ${Math.round(x.feel.open * 100)}% end in a vowel · ${Math.round(x.feel.clusters * 100)}% of sounds in a cluster</td>` : '<td></td>'))).join('');
         const sentence = rolls.map((r) => cell(r, (x) => (x.sentence ? `<td><b>${esc(x.sentence.spelling)}</b> ${sayButton(x.sentence.ipa)}<div class="ipa hint">/${esc(x.sentence.ipa)}/</div></td>` : '<td></td>'))).join('');
         const rows = GLOSSES.map((g, i) => `<tr><td class="hint">${esc(g.replace(/\s*\(.*\)$/, ''))}</td>${rolls.map((r) => cell(r, (x) => {
             const w = x.words[i];
@@ -55,6 +57,7 @@ export function render(el, ctx) {
         const first = SENTENCE_ENGLISH(results);
         out.innerHTML = `<table class="views-table compact rr-table"><tr><th></th>${head}</tr>
           <tr><td class="hint">sounds</td>${sounds}</tr>
+          <tr><td class="hint">its words</td>${feel}</tr>
           <tr><td class="hint">${esc(first ?? 'sentence')}</td>${sentence}</tr>${rows}</table>`;
         for (const b of out.querySelectorAll('.rr-keep')) b.addEventListener('click', () => keep(+b.dataset.roll));
     };
