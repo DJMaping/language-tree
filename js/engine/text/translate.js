@@ -442,8 +442,10 @@ function tokenise(sentence) {
     const letters = (n) => String(n).replace(/\d/g, (d) => 'abcdefghij'[d]);
     // (the wiki's own spaces and dashes: "61&nbsp;million", "3&ndash;1")
     sentence = sentence.replace(/&nbsp;/g, ' ').replace(/&ndash;/g, '–').replace(/&mdash;/g, ', ').replace(/&amp;/g, ' and ')
-        // (an address on the web is no English: "https://en.wikipedia.org/...")
-        .replace(/\s*\(?https?:\/\/\S+\)?/g, '')
+        // (an address on the web is no English: "https://en.wikipedia.org/..."; a link written [text](address "title") is its text;
+        // "wikipedia:developing_country" is the words after the prefix)
+        .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\s*\(?https?:\/\/\S+\)?/g, '')
+        .replace(/\bwikipedia:(\S+)/gi, (m, w) => w.replace(/_/g, ' '))
         // (a dash standing between words, "Two teams - Iainoa and Astye - were eliminated", is a comma)
         .replace(/\s[-–—]\s/g, ', ')
         // (a measure given again in another unit, in brackets, "7,491,042 square kilometres (4,654,717 sq mi)", said once)
@@ -1520,6 +1522,8 @@ function readClauseBody(toks, missing, sentenceQuestion) {
 export function analyseEnglish(text) {
     const missing = new Set();
     const sentences = [];
+    // (a link or an address on the web is taken out first, its dots no sentence's end: [text](https://...) is its text)
+    text = String(text).replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\s*\(?https?:\/\/\S+\)?/g, '');
     // (a point between digits is a decimal's, not a sentence's end: "2.72 goals per match")
     const parts = String(text).match(/(?:[^.!?]|\.(?=\d))+[.!?]?/g) || [];
     for (const part of parts) {
