@@ -1580,3 +1580,6 @@ kbd { font: 600 10.5px/1 var(--sans); color: var(--muted); background: #2a2d33; 
 /* Inscriptions through time */
 .in-art { margin: 8px 0; overflow: auto; }
 .in-art svg { max-width: 100%; height: auto; }
+
+/* People's names */
+.pp-w { display: inline-block; color: var(--text); max-width: 240px; overflow: hidden; vertical-align: middle; }

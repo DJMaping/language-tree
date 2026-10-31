@@ -5,6 +5,8 @@
  *
  *   node scripts/refresh.js          (npm run refresh)
  *   node scripts/refresh.js --dry    say what would be rebuilt, and stop
+ *   node scripts/refresh.js --stamp  take the builds as up to date as they are: only after a change that
+ *                                    cannot touch the words or the signs (code outside the derivation)
  *
  * Each family's fingerprint (scripts/fingerprint.js) says whether anything
  * it is derived from has changed. Then:
@@ -50,6 +52,25 @@ const scriptsStale = (() => { try { return fs.readFileSync(SCRIPTS_STAMP, 'utf8'
 console.log(changed.length ? `Changed: ${changed.join(', ')}` : 'No family has changed since the views were built.');
 if (scriptsStale) console.log('The scripts are out of date.');
 if (process.argv.includes('--dry')) process.exit(0);
+if (process.argv.includes('--stamp')) {
+    const file = path.join(root, 'data/views.json');
+    const v = JSON.parse(fs.readFileSync(file, 'utf8'));
+    v.fingerprints = now;
+    fs.writeFileSync(file, JSON.stringify(v));
+    const cache = path.join(root, 'data/cache/builds/gazetteer');
+    for (const f of fs.existsSync(cache) ? fs.readdirSync(cache) : []) {
+        const fam = f.replace(/\.json$/, '');
+        if (!now[fam]) continue;
+        const c = JSON.parse(fs.readFileSync(path.join(cache, f), 'utf8'));
+        c.fingerprint = now[fam];
+        fs.writeFileSync(path.join(cache, f), JSON.stringify(c));
+    }
+    fs.mkdirSync(path.dirname(SCRIPTS_STAMP), { recursive: true });
+    fs.writeFileSync(SCRIPTS_STAMP, `${scriptsPrint}
+`);
+    console.log('Stamped: the views, the gazetteer cache and the scripts are taken as up to date.');
+    process.exit(0);
+}
 
 const run = (label, args) => {
     const t = Date.now();

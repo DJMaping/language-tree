@@ -25,12 +25,22 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sha = (text) => crypto.createHash('sha1').update(text).digest('hex').slice(0, 16);
 const readText = (rel) => { try { return fs.readFileSync(path.join(root, rel), 'utf8'); } catch { return ''; } };
 
-/** Every file of the engine (js/engine), hashed together: a change to the engine rebuilds everything. */
+/**
+ * The files that make the words: js/engine/project.js and everything it
+ * imports, followed through their own imports. A change to any of them
+ * rebuilds everything; a file the derivation never reads (the scripts'
+ * drawing, the speech, the people's names) changes nothing.
+ */
 export function engineFingerprint() {
-    const files = [];
-    const walk = (dir) => { for (const e of fs.readdirSync(dir, { withFileTypes: true })) { const p = path.join(dir, e.name); if (e.isDirectory()) walk(p); else if (e.name.endsWith('.js')) files.push(p); } };
-    walk(path.join(root, 'js/engine'));
-    return sha(files.sort().map((f) => `${path.relative(root, f)}\n${fs.readFileSync(f, 'utf8')}`).join('\n'));
+    const seen = new Set();
+    const visit = (file) => {
+        if (seen.has(file) || !fs.existsSync(file)) return;
+        seen.add(file);
+        const text = fs.readFileSync(file, 'utf8');
+        for (const m of text.matchAll(/(?:import|export)[^'"`;]*?from\s*['"](\.{1,2}\/[^'"]+)['"]|import\(\s*['"](\.{1,2}\/[^'"]+)['"]\s*\)/g)) visit(path.resolve(path.dirname(file), m[1] || m[2]));
+    };
+    visit(path.join(root, 'js/engine/project.js'));
+    return sha([...seen].sort().map((f) => `${path.relative(root, f)}\n${fs.readFileSync(f, 'utf8')}`).join('\n'));
 }
 
 /** The data every family reads, hashed together. */
