@@ -18,6 +18,8 @@ import { loadScripts, scriptOf, writePassage, wordSvg, SCRIPTS_CHANGED } from '.
 import { writeWord } from '../engine/script/write.js';
 import { languagePlaces } from './places.js';
 import { sayButton } from '../speech.js';
+import { translate } from '../engine/text/translate.js';
+import { wordsWithNames } from '../engine/text/places.js';
 
 let SCRIPTS = null;
 window.addEventListener(SCRIPTS_CHANGED, () => { SCRIPTS = null; });
@@ -108,7 +110,7 @@ function sheetHtml(lang, model, presentYear, familyOf) {
     const syn = st.syntax || {};
     const grammar = [
         syn.order && `word order ${syn.order}${syn.freedom === 'free' ? ' (free)' : ''}`,
-        cat.cases?.length ? `${cat.cases.length} cases (${cat.cases.join(', ')})` : 'no cases',
+        cat.cases?.length ? `${cat.cases.length === 1 ? 'one case' : `${cat.cases.length} cases`} (${cat.cases.join(', ')})` : 'no cases',
         cat.genders?.length ? `${cat.genders.length} genders` : null,
         cat.classifiers?.use && cat.classifiers.use !== 'none' ? `counting words (${cat.classifiers.use})` : null,
         syn.adposition && `${syn.adposition}s`,
@@ -128,6 +130,16 @@ function sheetHtml(lang, model, presentYear, familyOf) {
         return `<div class="pf-sent">${written}<b>${esc(r.spelling)}</b> <span class="ipa">/${esc(r.ipa)}/</span> ${sayButton(r.ipa)}<br><span class="hint">${esc(r.english)}</span></div>`;
     });
 
+    // a few phrases a visitor needs (views/phrasebook.js has the rest), each translated as it now stands
+    const phrases = ['Hello.', 'Thank you.', 'What is your name?', 'Where is the market?', 'Goodbye.'].map((english) => {
+        let x = null;
+        try { x = translate(st, english).sentences[0]; } catch { return ''; }
+        if (!x) return '';
+        let written = '';
+        if (sc) { try { const w = writePassage(sc.stage, st, wordsWithNames(st, x.words)); if (w.length) written = `<div class="pf-w">${wordSvg(sc.stage, w, 18)}</div>`; } catch { /* left out */ } }
+        return `<div class="pf-sent">${written}<b>${esc(x.spelling)}</b> ${sayButton(`${x.ipa}${x.spelling.endsWith('?') ? '?' : ''}`)} <span class="hint">${esc(english)}</span></div>`;
+    });
+
     return `${who}
       <div class="pf-cols">
         <section><h3>Writing</h3>${writing}</section>
@@ -139,6 +151,7 @@ function sheetHtml(lang, model, presentYear, familyOf) {
       <h3>Core words <span class="hint">${core.length} of Swadesh's hundred</span></h3>
       <div class="pf-core">${core.map((e) => `<div>${inScript(e)}<b>${esc(spellEntry(st, e))}</b> <span class="hint">${esc(shownGloss(e.gloss))}</span></div>`).join('')}</div>
       <h3>Sentences</h3>${sentences.join('')}
+      <h3>Phrases</h3>${phrases.join('')}
       <h3>Places</h3><div id="pf-places"><div class="hint">Reading the gazetteer…</div></div>`;
 }
 
