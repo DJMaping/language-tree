@@ -280,9 +280,11 @@ function britishOf(w) {
     for (let k = w.indexOf('or'); k > 0; k = w.indexOf('or', k + 1)) if (!/[aeiou]/.test(w[k - 1])) tries.push(`${w.slice(0, k)}our${w.slice(k + 2)}`);
     return tries.find((t) => lexicon().has(t) || synonymOf(t)) ?? null;
 }
-const candidates = (w) => lexicon().get(w) || viaSynonym(w) || derivedCandidates(w)
+let NO_DERIVE = false;
+const candidates = (w) => lexicon().get(w) || viaSynonym(w) || (NO_DERIVE ? null : derivedCandidates(w))
     || (britishOf(w) ? candidates(britishOf(w)) : null) || [];
-const ofPos = (w, pos) => candidates(w).find((c) => c.pos === pos) || null;
+// (a word the lexicon has in one part of speech may have a synonym in another: "host" the crowd, "host" the verb "receive")
+const ofPos = (w, pos) => candidates(w).find((c) => c.pos === pos) || (lexicon().has(w) ? (viaSynonym(w) || []).find((c) => c.pos === pos) : null) || null;
 
 /**
  * A derived meaning read off an English suffix, by the gloss the language's
@@ -405,8 +407,10 @@ function markMonths(sentence) {
 }
 
 function tokenise(sentence) {
-    // "the 5th", "1st May": the number
-    sentence = markMonths(sentence).replace(/\b(\d+)(st|nd|rd|th)\b/g, '$1');
+    // "the 5th", "1st May": the number; "450,000": one figure; "3–1": a score, kept as written (a word of letters till it is read)
+    const letters = (n) => String(n).replace(/\d/g, (d) => 'abcdefghij'[d]);
+    sentence = markMonths(sentence).replace(/\b(\d+)(st|nd|rd|th)\b/g, '$1').replace(/(\d),(?=\d{3}\b)/g, '$1§')
+        .replace(/\b(\d+)\s*[–-]\s*(\d+)\b/g, (m, a, b) => `scorez${letters(a)}z${letters(b)}`);
     let s = ` ${sentence.toLowerCase()} `
         .replace(/\b(it|he|she|that|what|where|who|there|here|how|this)[’']s\b/g, '$1 is')
         // "you all", "all of you", "both of you": the plural "you"
@@ -436,11 +440,17 @@ function tokenise(sentence) {
     for (const p of PHRASES()) s = s.replace(new RegExp(`\\b${p}\\b`, 'g'), p.replace(/\s/g, '_'));
     const raw = sentence.match(/[A-Za-zÀ-ɏ'’-]+|[.,!?;:]/g) || [];
     // a capital mid-sentence is a name; so is one at the start that is no English word ("Borshavi is big")
-    const caps = new Set(raw.filter((t, i) => /^\p{Lu}/u.test(t) && (i > 0 || !englishWord(t.toLowerCase()))).map((t) => t.toLowerCase()));
+    // (one English knows only by reading a suffix off it is a name: "Arten" is no "art-en")
+    const plainEnglish = (w) => { NO_DERIVE = true; try { return englishWord(w); } finally { NO_DERIVE = false; } };
+    const caps = new Set(raw.filter((t, i) => /^\p{Lu}/u.test(t) && (i > 0 || !plainEnglish(t.toLowerCase()))).map((t) => t.toLowerCase()));
     // a name of two words, joined by the caller ("Port_Kahina"), is one name
     const isName = (t) => caps.has(t) || (t.includes('_') && t.split('_').every((p) => caps.has(p)));
     // Andah's own farm species are words, not names, though written with a capital (lexicon/relabel.js): "Farl" is the old "dog"
-    return s.match(/[a-zÀ-ɏ_'-]+\d*|\d+|[.,!?;:]/g)?.map((t) => (readGloss(t) ? { w: readGloss(t), proper: false } : { w: t.replace(/_/g, ' '), proper: isName(t) })) || [];
+    const score = (t) => { const m = /^scorez([a-j]+)z([a-j]+)$/.exec(t); return m ? m.slice(1).map((x) => x.replace(/[a-j]/g, (c) => 'abcdefghij'.indexOf(c))).join('–') : null; };
+    return s.match(/[a-zÀ-ɏ_'-]+\d*|\d+(?:§\d{3})*|[.,!?;:]/g)?.map((t) => (score(t) ? { w: score(t), proper: true, score: true }
+        : /§/.test(t) ? { w: t.replace(/§/g, ''), proper: false, grouped: true }
+            // (a name English has no plain word for is only a name, however its ending reads: "Arten")
+            : readGloss(t) ? { w: readGloss(t), proper: false } : { w: t.replace(/_/g, ' '), proper: isName(t), name: isName(t) && !plainEnglish(t.replace(/_/g, ' ')) })) || [];
 }
 
 /** Whether a word is English the analyser knows: a word of the lexicon, any form of one, or a word of the grammar. */
@@ -735,11 +745,14 @@ function readNP(toks, i, missing) {
         }
         if ((w === 'this' || w === 'that' || w === 'these' || w === 'those') && !np.head) { np.dem = w === 'this' || w === 'these' ? 'this' : 'that'; if (w === 'these' || w === 'those') np.plural = true; any = true; continue; }
         // "the first king", "the fifth day": an ordinal, the language's own where it has one, else its number standing by the noun
-        if (ORDINALS[w] && !np.head && toks[i + 1] && (nounOf(toks[i + 1].w) || adjOf(toks[i + 1].w))) { np.adjs.push(ORDINALS[w]); any = true; continue; }
+        if (ORDINALS[w] && !np.head && toks[i + 1] && (nounOf(toks[i + 1].w) || adjOf(toks[i + 1].w) || QUANT[toks[i + 1].w])) { np.adjs.push(ORDINALS[w]); any = true; continue; }
+        // "the final", "in the final": the last match
+        if (w === 'final' && np.det && !np.head && !(toks[i + 1] && (nounOf(toks[i + 1].w) || adjOf(toks[i + 1].w)))) { np.adjs.push(adjOf('last') ?? 'last'); np.head = 'match (game)'; any = true; continue; }
         // "nothing", "something", "someone": its own word where the lexicon has one, else "some person"
         if (['nothing', 'something', 'someone'].includes(w) && !np.head && !np.pron) { if (w === 'someone') { np.quant ??= 'some'; np.head = 'person'; } else np.head = w; any = true; continue; }
         const ng = numberGlosses(w);
         if (ng && !np.head) {
+            if (toks[i].grouped) np.grouped = true;
             // "three million", "two hundred": a multiplier after a number joins it
             np.numParts = np.numParts && ['hundred', 'thousand', 'million', 'billion'].includes(ng[0]) ? [...np.numParts, ...ng] : ng;
             np.num = np.numParts.join(' '); np.figure = /^\d+$/.test(w) ? +w : null; if (np.num !== 'one') np.plural = true; any = true; continue;
@@ -773,6 +786,7 @@ function readNP(toks, i, missing) {
             Object.assign(np, { det: null, num: null, quant: null, adjs: [], head: null, pron: null, possessor: owner, plural: false, proper: null });
             continue;
         }
+        if (toks[i].name && !np.head && !np.pron && !np.proper) { np.proper = w; any = true; if (toks[i].rel) np.rel = toks[i].rel; if (toks[i].appos) np.appos = toks[i].appos; continue; }
         // "a very beautiful sunset": "very" with its adjective
         if (w === 'very' && !np.head && adjOf(toks[i + 1]?.w ?? '')) { np.adjs.push('very'); any = true; continue; }
         if (adjOf(w) && !np.head && !(nounOf(w) && !(toks[i + 1] && (nounOf(toks[i + 1].w) || adjOf(toks[i + 1].w))))) { const dg = degreeIn(w); if (dg) np.adjs.push(dg.degree); np.adjs.push(adjOf(w)); any = true; continue; }
@@ -791,7 +805,8 @@ function readNP(toks, i, missing) {
         }
         // a verb where a noun must stand, after "the", "his", "a great" ("a fight", "his love", "the killing")
         if (!np.head && !np.pron && (np.det || np.possessor || np.adjs.length || np.dem || np.quant) && !nounOf(w) && !AUX.has(w) && convertedNoun(w)) { np.head = convertedNoun(w); any = true; continue; }
-        if (proper && !np.head && !np.pron) { np.proper = toks[i].w; np.head = null; any = true; if (toks[i].rel) np.rel = toks[i].rel; if (toks[i].appos) np.appos = toks[i].appos; continue; }
+        if (toks[i].score && any) break;
+        if (proper && !np.head && !np.pron && !np.proper) { np.proper = toks[i].w; np.head = null; any = true; if (toks[i].rel) np.rel = toks[i].rel; if (toks[i].appos) np.appos = toks[i].appos; continue; }
         if (!np.head && !np.pron && !np.proper && /^[a-z]+$/.test(w) && !verbOf(w) && !PREPS[w] && !TIME_WORDS.has(w) && !CONJ.has(w) && !WH[w] && !INTERJ[w] && !['not', 'will', 'do', 'does', 'did', 'can', 'must', 'to'].includes(w) && (any || toks[i + 1]?.w === undefined || verbOf(toks[i + 1]?.w ?? '') || PREPS[toks[i + 1]?.w])) {
             // an English word with no meaning in the lexicon: before a noun a
             // modifier, else in the noun's place
@@ -806,7 +821,7 @@ function readNP(toks, i, missing) {
     // "the poor", "the dead": people of that kind
     if (np.det === 'def' && np.adjs.length && !np.head && !np.pron && !np.proper && !np.unknown && PEOPLE_ADJS.has(np.adjs[np.adjs.length - 1])) { np.head = 'people'; np.plural = true; }
     // a figure of a thousand or more standing alone is a year ("in 1765"): the year 1765
-    if ((np.figure >= 1000 || (np.figure >= 100 && PREPS[toks[start - 1]?.w])) && !np.head && !np.pron && !np.proper && !np.unknown) { np.year = np.numParts; np.num = null; np.numParts = null; np.head = 'year'; np.plural = false; }
+    if ((np.figure >= 1000 || (np.figure >= 100 && PREPS[toks[start - 1]?.w])) && np.figure < 10000 && !np.grouped && !np.head && !np.pron && !np.proper && !np.unknown) { np.year = np.numParts; np.num = null; np.numParts = null; np.head = 'year'; np.plural = false; }
     // "salt and oil"; "land and water", though "water" is a verb too, where nothing follows it
     const lastNoun = (k) => nounOf(toks[k].w) && (!toks[k + 1] || ['.', '!', '?', ',', 'and', 'or'].includes(toks[k + 1].w));
     if (toks[i]?.w === 'and' && toks[i + 1] && (!verbOf(toks[i + 1].w) || lastNoun(i + 1))) {
@@ -930,7 +945,8 @@ function readClause(toks, missing, sentenceQuestion) {
     if (!v && toks[i] && !c.existential && !copula && (c.subject || commandNoun) && !PREPS[toks[i].w] && !TIME_WORDS.has(toks[i].w) && !['the', 'a', 'an', 'well'].includes(toks[i].w)) v = convertedVerb(toks[i].w);
     // after "is", a participle that is an adjective too says what something is ("I was tired"), unless "by" says who did it
     const beForm = (a) => ['am', 'is', 'are', 'was', 'were', 'be', 'been', 'being'].includes(a);
-    if (v && auxes.some(beForm) && (v.tense === 'PST' || v.tense === 'PRF') && ofPos(toks[i].w, 'adj') && toks[i + 1]?.w !== 'by') v = null;
+    // (an adjective of its own, not one read off "-ed": "was hosted" is done to)
+    if (v && auxes.some(beForm) && (v.tense === 'PST' || v.tense === 'PRF') && (lexicon().get(toks[i].w) || viaSynonym(toks[i].w) || []).some((x) => x.pos === 'adj') && toks[i + 1]?.w !== 'by') v = null;
     if (v) {
         c.verb = v.gloss; c.tense = v.tense; i++;
         // "get" before a quality is "become" ("we got old"), before a thing "take"
@@ -1009,6 +1025,8 @@ function readClause(toks, missing, sentenceQuestion) {
             if (np) { c.obliques.push({ prep, np }); i = j; continue; }
             i++; continue;
         }
+        // "beat Emara 3–1": the score, as written
+        if (toks[i].score) { (c.scores ??= []).push(w); i++; continue; }
         // "please", "thanks", anywhere in the clause
         if (INTERJ[w] && !['no', 'yes', 'hello', 'hi'].includes(w) && !nounOf(w) && !verbOf(w)) { c.interjections.push(INTERJ[w]); i++; continue; }
         // "leave early", "arrived late": a quality after a verb that says no state is how it was done
@@ -1841,6 +1859,7 @@ function renderClause(state, c, opts) {
     }
     // what is said or thought, after the rest of what the verb governs (and so, in a verb-final language, before the verb: Japanese ... to itta)
     if (c.said) X.push(...renderClause(state, c.said, opts));
+    for (const sc of c.scores || []) X.push(proper(sc));
     // "to buy bread": the second verb bare, with what it governs; a purpose with the language's "for" on its adpositions' side (Latin ad, Japanese tame ni)
     if (c.purpose) {
         const pw = renderClause(state, c.purpose, opts);

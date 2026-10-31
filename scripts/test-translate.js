@@ -120,6 +120,10 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
     check('"Having crossed the river, the soldiers rested": the soldiers crossed it first', one('Having crossed the river, the soldiers rested.').subject?.head === 'soldier' && one('Having crossed the river, the soldiers rested.').link === 'after');
     check('"roads, schools and hospitals" is one list', one('The government built roads, schools and hospitals.').object?.and?.and?.head === 'hospital');
     check('"three million" is one number', one('Three million people live there.').subject?.numParts?.join(' ') === 'three million');
+    check('"Arten beat Emara 3–1 in the final": names, the score as written, the last match', one('Arten beat Emara 3–1 in the final.').subject?.proper === 'arten' && one('Arten beat Emara 3–1 in the final.').object?.proper === 'emara'
+        && one('Arten beat Emara 3–1 in the final.').scores?.[0] === '3–1' && one('Arten beat Emara 3–1 in the final.').obliques[0]?.np.head === 'match (game)');
+    check('"was hosted by Dahe": Dahe received it', one('The tournament was hosted by Dahe.').subject?.proper === 'dahe' && one('The tournament was hosted by Dahe.').verb === 'receive');
+    check('"until 1765" is until, "450,000" no year', one('His son ruled until 1765.').obliques[0]?.prep === 'until' && one('The city has 450,000 people.').object?.numParts?.join(' ') === 'four hundred fifty thousand');
     check('"the road to the capital is long and dangerous"', one('The road to the capital is long and dangerous.').subject.pp?.np.head === 'capital (city)' && one('The road to the capital is long and dangerous.').predicate.more?.length === 1);
 }
 

@@ -41,7 +41,7 @@ export const SENSES = {
     'whether': 'if', 'since': 'because', 'so that': 'because', 'therefore': 'thus', 'so': 'thus', 'such': 'thus', 'hence': 'thus',
     'ever': '', 'indeed': '', 'actually': '', 'certainly': '', 'surely': '', 'of course': '', 'anyway': '',
     'during': 'in', 'within': 'inside', 'upon': 'on', 'onto': 'on', 'among': 'between', 'amongst': 'between', 'along': 'through', 'via': 'through',
-    'against': 'with', 'until': 'before', 'till': 'before', 'toward': 'towards', 'per': 'for', 'beyond': 'behind', 'beside': 'near', 'next to': 'near',
+    'against': 'with', 'till': 'until', 'toward': 'towards', 'per': 'for', 'beyond': 'behind', 'beside': 'near', 'next to': 'near',
     'twice': 'two times', 'is over': 'finished', 'was over': 'finished', 'are over': 'finished', 'were over': 'finished',
     'cannot': 'can not', 'dont': 'do not', 'gonna': 'going to', 'wanna': 'want to', 'gotta': 'must', 'at least': '', 'either': '', 'neither': 'not', 'nor': 'and not',
     'due to': 'from', 'because of': 'from', 'according to': 'like', 'further': 'more', 'furthermore': 'also', 'moreover': 'also', 'plus': 'and', 'throughout': 'through',
@@ -81,6 +81,8 @@ export const MORE_SYNONYMS = {
     mature: 'adult', acceptable: 'good', challenging: 'hard', hilarious: 'funny', quest: 'search', stunning: 'beautiful', encounter: 'meet', exam: 'test',
     examination: 'test', consistently: 'always', diverse: 'different', divine: 'holy', isolated: 'alone', modify: 'change', unexpected: 'sudden', chef: 'cook',
     dominant: 'strong', invasion: 'attack', strict: 'hard', slavery: 'slave', gradually: 'slow', repeatedly: 'again', viewer: 'audience',
+    // the wiki's own topics: tournaments, dynasties, thrones
+    host: 'receive', 'semi-final': 'match', semifinal: 'match', quarterfinal: 'match', 'quarter-final': 'match', tournament: 'match', import: 'trade', goddess: 'god', nun: 'monk', dynasty: 'family', throne: 'chair', serf: 'slave', guild: 'union',
     // the sky's times (31 Oct 2026)
     collapse: 'fall', continent: 'land', mainland: 'land',
     sunset: 'evening', sundown: 'evening', dusk: 'evening', nightfall: 'night', sunrise: 'dawn', daybreak: 'dawn',
