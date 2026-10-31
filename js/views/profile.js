@@ -22,14 +22,14 @@ let SCRIPTS = null;
 window.addEventListener(SCRIPTS_CHANGED, () => { SCRIPTS = null; });
 
 const yr = (y) => (y < 0 ? `${-y} BFA` : `${y} AFA`);
-/** The core words, Swadesh's hundred less those the engine names otherwise: what a sheet shows of a vocabulary. */
-const CORE = ['I', 'you', 'we', 'this', 'that', 'who', 'what', 'not', 'all', 'many', 'one', 'two', 'big', 'long', 'small',
-    'woman', 'man', 'person', 'fish', 'bird', 'dog', 'louse', 'tree', 'seed', 'leaf', 'root', 'bark', 'skin', 'flesh', 'blood',
-    'bone', 'grease', 'egg', 'horn', 'tail', 'feather', 'hair', 'head', 'ear', 'eye', 'nose', 'mouth', 'tooth', 'tongue', 'claw',
+/** The core words, Swadesh's hundred by the engine's own names for them (you (sg), man (human), road): what a sheet shows of a vocabulary. */
+const CORE = ['I', 'you (sg)', 'we', 'this', 'that', 'who', 'what', 'not', 'all', 'many', 'one', 'two', 'big', 'long', 'small',
+    'woman', 'man (male)', 'man (human)', 'fish', 'bird', 'dog', 'louse', 'tree', 'seed', 'leaf', 'root', 'bark', 'skin', 'meat', 'blood',
+    'bone', 'fat', 'egg', 'horn', 'tail', 'feather', 'hair', 'head', 'ear', 'eye', 'nose', 'mouth', 'tooth', 'tongue', 'fingernail',
     'foot', 'knee', 'hand', 'belly', 'neck', 'breast', 'heart', 'liver', 'drink', 'eat', 'bite', 'see', 'hear', 'know', 'sleep',
-    'die', 'kill', 'swim', 'fly', 'walk', 'come', 'lie', 'sit', 'stand', 'give', 'say', 'sun', 'moon', 'star', 'water', 'rain',
-    'stone', 'sand', 'earth', 'cloud', 'smoke', 'fire', 'ash', 'burn', 'path', 'mountain', 'red', 'green', 'yellow', 'white',
-    'black', 'night', 'hot', 'cold', 'full', 'new', 'good', 'round', 'dry', 'name'];
+    'die', 'kill', 'swim', 'fly', 'walk', 'come', 'lie (down)', 'sit', 'stand', 'give', 'say', 'sun', 'moon', 'star', 'water', 'rain',
+    'stone', 'sand', 'earth', 'cloud', 'smoke', 'fire', 'ash', 'burn', 'road', 'mountain', 'red', 'green', 'yellow', 'white',
+    'black', 'night', 'warm', 'cold', 'full', 'new', 'good', 'round', 'dry', 'name'];
 const REASON = { rule: 'its rulers\'', colony: 'its colonisers\'', religion: 'its faith\'s', state: 'a fellow official language\'s', family: 'its mother\'s', neighbour: 'a neighbour\'s' };
 const TYPE = { alphabet: 'an alphabet', abjad: 'an abjad (consonants only)', abugida: 'an abugida (consonants carrying vowels)', logographic: 'word-signs', logosyllabic: 'word-signs and syllables', hieroglyphic: 'hieroglyphs', syllabary: 'a syllabary', pictographic: 'pictures' };
 const DIRECTION = { ltr: 'left to right', rtl: 'right to left', ttb: 'top to bottom', boustrophedon: 'as the ox ploughs' };
