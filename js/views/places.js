@@ -21,6 +21,7 @@ let SCRIPTS = null;   // data/scripts.json, once loaded
 let STALE = null;     // has the chart changed since the gazetteer was built?
 const readers = new Map();
 window.addEventListener(SCRIPTS_CHANGED, () => { SCRIPTS = null; });
+window.addEventListener('andah:builds-changed', () => { GAZ = null; readers.clear(); });
 
 const readerOf = (id) => { if (!readers.has(id)) readers.set(id, readerFrom(GAZ.languages[id].reader)); return readers.get(id); };
 /** A read name as a word of its language, by the share of the language's own words less like its words (places.js typicality). */

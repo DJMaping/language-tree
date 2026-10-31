@@ -175,6 +175,7 @@ function onMaybeChanged() {
         lastHash = hash;
         rev += 1;
         broadcast({ rev, source: 'external' });
+        scheduleRefresh();
         console.log(`[watch] external change -> rev ${rev}`);
     }, 300);
 }
@@ -221,7 +222,12 @@ const server = http.createServer(async (req, res) => {
         catch (e) { return sendJson(res, 500, { error: `Write failed: ${e.message}` }); }
         rev += 1;
         broadcast({ rev, source: 'save' });
+        scheduleRefresh();
         return sendJson(res, 200, { rev });
+    }
+
+    if (pathname === '/api/refresh' && req.method === 'GET') {
+        return sendJson(res, 200, { running: !!refreshJob, scheduled: !!refreshTimer, last: lastRefresh });
     }
 
     if (pathname === '/api/version' && req.method === 'GET') {
@@ -408,6 +414,35 @@ async function historyApi(pathname, req, res) {
 // written here by the Scripts window's editor and pick-one sheet; then the
 // scripts and fonts are rebuilt. One rebuild at a time.
 
+/**
+ * The builds catch up by themselves (DJ, 31 Oct 2026: a reroll must not mean
+ * hours of regenerating). A minute and a half after the last change to the
+ * chart, scripts/refresh.js redoes only what changed (the views, the place
+ * names and the scripts of the changed families) at low priority, one at a
+ * time and never beside a scripts save; when it is done the app is told
+ * ({ built: 'refresh' }) and its windows read the new builds. --no-refresh
+ * (or ANDAH_NO_REFRESH=1) turns it off.
+ */
+const AUTO_REFRESH = !process.argv.includes('--no-refresh') && !process.env.ANDAH_NO_REFRESH;
+let refreshTimer = null, refreshJob = null, refreshAgain = false, lastRefresh = null;
+function scheduleRefresh(delay = 90_000) {
+    if (!AUTO_REFRESH) return;
+    clearTimeout(refreshTimer);
+    refreshTimer = setTimeout(startRefresh, delay);
+}
+function startRefresh() {
+    refreshTimer = null;
+    if (scriptsJob) { scheduleRefresh(60_000); return; }   // a scripts save is writing the same files: after it
+    if (refreshJob) { refreshAgain = true; return; }
+    broadcast({ building: 'refresh' });
+    refreshJob = runNode('refresh.js').then((r) => {
+        refreshJob = null;
+        lastRefresh = { at: new Date().toISOString(), ok: r.code === 0, log: String(r.out || '').trim().split('\n').slice(-8).join('\n') };
+        broadcast({ built: 'refresh', ok: r.code === 0, log: lastRefresh.log });
+        if (refreshAgain) { refreshAgain = false; scheduleRefresh(5_000); }
+    });
+}
+
 const OWN_FILE = path.join(ROOT, 'data', 'scripts-own.json');
 const LOCK_FILE = path.join(ROOT, 'data', 'scripts-lock.json');
 let scriptsJob = null;
@@ -443,6 +478,7 @@ async function scriptsApi(pathname, req, res) {
     //   release: lock entries dropped so the engine redraws them (a drawing carried down); locked again after.
     if (pathname === '/api/scripts/own' && req.method === 'POST') {
         if (scriptsJob) return sendJson(res, 409, { error: 'The scripts are already being rebuilt.' });
+        if (refreshJob) return sendJson(res, 409, { error: 'The builds are catching up with a change to the chart; try again in a few minutes.' });
         let body;
         try { body = JSON.parse((await readBody(req)) || '{}'); } catch { return sendJson(res, 400, { error: 'Body must be JSON.' }); }
         const own = readOwn();
@@ -537,6 +573,7 @@ async function scriptsApi(pathname, req, res) {
     }
     if (pathname === '/api/scripts/vetoes' && req.method === 'PUT') {
         if (scriptsJob) return sendJson(res, 409, { error: 'The scripts are being rebuilt; try again when that is done.' });
+        if (refreshJob) return sendJson(res, 409, { error: 'The builds are catching up with a change to the chart; try again in a few minutes.' });
         let body;
         try { body = JSON.parse((await readBody(req)) || '{}'); } catch { return sendJson(res, 400, { error: 'Body must be JSON.' }); }
         if (!Array.isArray(body.vetoes) || !body.vetoes.every((v) => typeof v?.lang === 'string' && Number.isInteger(v.year))) return sendJson(res, 400, { error: 'vetoes must be [{ lang, year }].' });

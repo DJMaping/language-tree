@@ -30,6 +30,8 @@ import { initSearch, openSearch, isSearchOpen, closeSearch } from './search.js';
 import { initViews, openViews, isViewsOpen, closeViews } from './views.js';
 import { exportSvg, exportPng } from './export.js';
 import { handleLangAction } from './lang-panel.js';
+import { SCRIPTS_CHANGED } from './engine/script/use.js';
+import { BUILDS_CHANGED } from './views.js';
 import { loadLangConfigs } from './lang-project.js';
 
 const els = {
@@ -316,6 +318,13 @@ let savingInFlight = false;
 let deferredEventRev = 0;
 
 function onServerEvent(ev) {
+    // the builds caught up with a change (server.js scheduleRefresh): every window reads them again
+    if (ev.built === 'refresh') {
+        window.dispatchEvent(new Event(BUILDS_CHANGED));
+        window.dispatchEvent(new Event(SCRIPTS_CHANGED));
+        toast(ev.ok ? 'The views, place names and scripts have caught up with your change.' : 'The builds could not catch up: run npm run refresh to see why.', ev.ok ? 'ok' : 'err');
+        return;
+    }
     if (!Number.isInteger(ev.rev)) return;
     if (savingInFlight) { deferredEventRev = Math.max(deferredEventRev, ev.rev); return; }
     if (ev.rev <= state.rev) return;
@@ -358,6 +367,23 @@ async function saveFromUi(newDoc, { record = true } = {}) {
         if (deferred > state.rev) reload('external');
     }
     return out;
+}
+
+/**
+ * Roll a language's sounds anew (DJ, 31 Oct 2026: "I will reroll the language
+ * to try and get sounds that sound better to me"). `step` 1 adds a roll, 0
+ * goes back to the first. The count is kept on the box (`reroll`), and the
+ * engine mixes it into every draw for that language (on a root, the family's
+ * seed), so the app re-derives at once; it is one edit, so Ctrl+Z takes it back.
+ */
+async function rerollLanguage(id, step) {
+    const res = await applyEdit((doc) => {
+        const l = doc.languages.find((x) => x.id === id);
+        if (!l) return;
+        if (step) l.reroll = (l.reroll || 0) + 1;
+        else delete l.reroll;
+    });
+    if (res.ok) toast(step ? `${state.model.byId.get(id)?.name ?? id}: rolled anew. Ctrl+Z goes back. The views, scripts and place names catch up with npm run refresh.` : 'Back to the first roll.');
 }
 
 // Clone-mutate-save helper for all direct-manipulation edits. `fn` mutates the
@@ -1940,6 +1966,13 @@ function openBoxMenu(id, cx, cy) {
         },
         { label: 'Borrowing into this…', run: () => startLink(id) },
         'sep',
+        {
+            label: l.parentId ? 'Reroll its sounds' : 'Reroll the whole family',
+            hint: l.parentId ? 'Its own sound changes rolled anew, and so its descendants; nothing else moves' : 'Every language of the family rolled anew, the proto-language too',
+            run: () => rerollLanguage(id, 1),
+        },
+        ...(l.reroll ? [{ label: `Back to the first roll${l.reroll > 1 ? ` (rolled ${l.reroll} times)` : ''}`, run: () => rerollLanguage(id, 0) }] : []),
+        'sep',
         { label: 'Delete…', kbd: 'Del', danger: true, run: () => confirmDeleteLanguage(appApi(), id) },
     ]);
 }
@@ -2196,6 +2229,8 @@ function handleAction(action, btn) {
         case 'focus-region': focusRegion(btn.getAttribute('data-region')); break;
         case 'open-polyglot': doOpenPolyglot(btn.getAttribute('data-id') ?? lid); break;
         case 'show-on-map': openViews('history', { find: btn.getAttribute('data-id') ?? lid }); break;
+        case 'reroll': rerollLanguage(btn.getAttribute('data-id') ?? lid, 1); break;
+        case 'reroll-back': rerollLanguage(btn.getAttribute('data-id') ?? lid, 0); break;
         case 'vowels-through-time': openViews('sounds', { tab: 'vowels', a: btn.getAttribute('data-id') ?? lid }); break;
         case 'word-biography': openViews('biography', { lang: btn.getAttribute('data-id') ?? lid, gloss: btn.getAttribute('data-gloss') }); break;
         case 'manage-groups': openGroupsForm(app); break;

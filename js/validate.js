@@ -113,6 +113,7 @@ export function validateDoc(doc) {
         if (l.order != null && !Number.isInteger(l.order)) err(`${p}.order`, 'order must be an integer.');
         if (l.polyglotFile != null && typeof l.polyglotFile !== 'string') err(`${p}.polyglotFile`, 'polyglotFile must be a string path.');
         if (l.uid != null && typeof l.uid !== 'string') err(`${p}.uid`, 'uid must be a string (the id the language had before it was first renamed).');
+        if (l.reroll != null && (!Number.isInteger(l.reroll) || l.reroll < 1)) err(`${p}.reroll`, 'reroll must be a whole number from 1 (how many times its sounds have been rolled anew; leave it out for the first roll).');
         if (l.kind != null && !LANGUAGE_KINDS.includes(l.kind)) err(`${p}.kind`, `kind must be one of ${LANGUAGE_KINDS.join(', ')}.`);
         if (l.status != null && !['language', 'macrolanguage', 'dialect', 'standard'].includes(l.status)) err(`${p}.status`, 'status must be language, macrolanguage, dialect or standard.');
         if (l.canonName != null && typeof l.canonName !== 'string') err(`${p}.canonName`, 'canonName must be a string.');

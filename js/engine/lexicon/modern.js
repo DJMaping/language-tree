@@ -30,6 +30,14 @@
  * open language borrows Lastnu's word for anything new, and may take Lastnu's
  * word for an older thing too, beside its own (German has both Fernsprecher
  * and Telefon).
+ *
+ * A word has a road (DJ, 31 Oct 2026: "many things will go into that language
+ * and then back out into others, like the word for Internet"): the people who
+ * first made or named a thing (data/lastnu-origins.json: Raledria's Emaran for
+ * the internet, Easuhuran for the railway) coin their own word and never
+ * borrow it back; Lastnu takes theirs (scripts/build-lastnu.js, `from` on the
+ * word), and everyone else takes Lastnu's, as sushi went from Japanese into
+ * English and out to the world.
  */
 
 import { parseWord, wordToIpa } from '../features.js';
@@ -149,7 +157,7 @@ const word = (byGloss, g) => byGloss.get(g) ?? null;
  * @param node     the language's chart node
  * @param opts     { open: 0-1, how readily it borrows; lastnu: data/lastnu.json; rng }
  */
-export function coinModern(m, state, node, { open, lastnu, rng, year = m.year }) {
+export function coinModern(m, state, node, { open, lastnu, rng, year = m.year, isOrigin = false }) {
     const pt = state.phonotactics;
     const byGloss = new Map();
     for (const e of state.entries) if (!e.retired && !e.paradigm && !byGloss.has(e.gloss)) byGloss.set(e.gloss, e);
@@ -173,9 +181,9 @@ export function coinModern(m, state, node, { open, lastnu, rng, year = m.year })
         ...extra,
     });
 
-    // A Lastnu loan, for an open language once Lastnu exists.
+    // A Lastnu loan, for an open language once Lastnu exists; never for the people the word was born with (Lastnu took it from them)
     const fromLastnu = lastnu?.words?.[m.gloss];
-    if (year >= LASTNU_FROM && fromLastnu && rng.bool(open)) {
+    if (year >= LASTNU_FROM && fromLastnu && !isOrigin && rng.bool(open)) {
         const form = adapt(parseWord(fromLastnu.ipa), state);
         return base(form, {
             id: `modern:${m.gloss}:lastnu`,

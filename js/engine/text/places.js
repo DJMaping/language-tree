@@ -316,3 +316,14 @@ export function pairBits(pairs, name) {
     }
     return n ? bits / n : null;
 }
+
+/** A trigram model (letters or sounds) as plain JSON, for the build's cache; the contexts are counted again on loading. */
+export function modelToJson(model) {
+    return { tri: [...model.tri], bi: [...model.bi], uni: [...model.uni], total: model.total, ...(model.own ? { own: model.own } : {}) };
+}
+export function modelFromJson(j) {
+    const tri = new Map(j.tri), bi = new Map(j.bi), uni = new Map(j.uni), ctx2 = new Map(), ctx1 = new Map();
+    for (const [k, v] of tri) { const c = k.slice(0, k.lastIndexOf(SEP)); ctx2.set(c, (ctx2.get(c) || 0) + v); }
+    for (const [k, v] of bi) { const c = k.slice(0, k.indexOf(SEP)); ctx1.set(c, (ctx1.get(c) || 0) + v); }
+    return { tri, bi, uni, ctx2, ctx1, total: j.total, ...(j.own ? { own: j.own } : {}) };
+}

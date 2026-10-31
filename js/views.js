@@ -68,6 +68,14 @@ const data = {};
 const tabState = {}; // per-tab remembered choices while the window is open
 const lastInGroup = {}; // the view last open in each group, for the group buttons
 
+/**
+ * The builds were brought up to date (scripts/refresh.js, run by the server
+ * after a change): every view reads views.json, the gazetteer and the rest
+ * again when next drawn.
+ */
+export const BUILDS_CHANGED = 'andah:builds-changed';
+window.addEventListener(BUILDS_CHANGED, () => { for (const k of Object.keys(data)) delete data[k]; if (host && !host.hidden) draw(); });
+
 export const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 /**

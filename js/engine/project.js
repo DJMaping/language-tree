@@ -815,6 +815,8 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
     const cfg = { ...DEFAULT_CONFIG, ...config, species: speciesOfFamily(domestication, config?.rootId ?? rootNode?.id, rootNode?.uid),
         // where the family's root lived (scripts/build-environment.js)
         environment: environment?.languages?.[config?.rootId ?? rootNode?.id] ?? null };
+    // the family rolled anew from its root (a `reroll` on the root box): every draw in it, the proto's too, comes out afresh
+    if (rootNode?.reroll) cfg.seed = `${cfg.seed}~r${rootNode.reroll}`;
     /**
      * A STABLE KEY for every random stream and every pinned edge.
      *
@@ -825,6 +827,14 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
      * key survives any number of renames. A language never renamed has none.
      */
     const keyOf = (node) => node.uid ?? node.id;
+    /**
+     * A language rolled anew (DJ, 31 Oct 2026: "I will reroll the language to
+     * try and get sounds that sound better to me"): its `reroll` count joins
+     * the key of every draw made for it, so its own changes (and through them
+     * its descendants') come out afresh and nothing else moves. `keyOf`
+     * stays the language's identity (pins, change sets); `rollOf` keys draws.
+     */
+    const rollOf = (node) => (node.reroll ? `${keyOf(node)}~r${node.reroll}` : keyOf(node));
     /**
      * The FROZEN EVIDENCE, when the family has been pinned.
      *
@@ -952,7 +962,7 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
         let r;
         if (explicit != null) r = explicit;
         else if (!node.parentId) r = 1;
-        else r = Math.max(0.4, Math.min(2.2, rateOfNode(byId.get(node.parentId)) * derive(cfg.seed, keyOf(node), 'rate').lognormal(0.30)));
+        else r = Math.max(0.4, Math.min(2.2, rateOfNode(byId.get(node.parentId)) * derive(cfg.seed, rollOf(node), 'rate').lognormal(0.30)));
         rateCache.set(node.id, r);
         return r;
     }
@@ -983,7 +993,7 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
             const p = targetsOf(byId.get(node.parentId));
             t = { ...p };
             if (node.relation !== 'stage') {
-                const r = derive(cfg.seed, keyOf(node), 'size-targets');
+                const r = derive(cfg.seed, rollOf(node), 'size-targets');
                 /**
                  * The consonant size a branch is drawn to drifts from its
                  * parent's in PROPORTION (whole series double or collapse:
@@ -1092,7 +1102,7 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
             }
         } else {
             const parent = driftOf(byId.get(node.parentId));
-            for (const [id, m] of Object.entries(parent)) out[id] = m * derive(cfg.seed, keyOf(node), `drift:${id}`).lognormal(0.25);
+            for (const [id, m] of Object.entries(parent)) out[id] = m * derive(cfg.seed, rollOf(node), `drift:${id}`).lognormal(0.25);
         }
         driftCache.set(node.id, out);
         return out;
@@ -1181,7 +1191,7 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
         if (reformismCache.has(node.id)) return reformismCache.get(node.id);
         const parent = node.parentId ? byId.get(node.parentId) : null;
         const v = parent
-            ? reformismOf(parent) * derive(cfg.seed, keyOf(node), 'reformism').lognormal(0.35)
+            ? reformismOf(parent) * derive(cfg.seed, rollOf(node), 'reformism').lognormal(0.35)
             : derive(cfg.seed, 'reformism').lognormal(0.9);
         reformismCache.set(node.id, v);
         return v;
@@ -1192,7 +1202,7 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
         const from = Math.max(node.born, standardisedAt ?? node.born);
         const years = cs.to - from;
         if (years <= 0) return null;
-        const r = derive(cfg.seed, keyOf(node), 'spelling-reform');
+        const r = derive(cfg.seed, rollOf(node), 'spelling-reform');
         // The modern centuries count double: printing, nation states and
         // schooling made most of Earth's reforms (after 1700 there; 1450 here).
         const modern = Math.max(0, cs.to - Math.max(from, MODERN_ERA));
@@ -1223,7 +1233,7 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
     const SHIFT_TO = { moraicTrochee: 0.29, iambic: 0.15, penultimate: 0.22, initial: 0.18, final: 0.10, antepenultimate: 0.03 };
     function stressShiftOf(node, from) {
         if (!from || cfg.stressShifts === false) return null;
-        const r = derive(cfg.seed, keyOf(node), 'stress-shift');
+        const r = derive(cfg.seed, rollOf(node), 'stress-shift');
         if (!r.bool(node.relation === 'stage' ? 0.05 : 0.1)) return null;
         const options = Object.keys(SHIFT_TO).filter((k) => k !== from && STRESS_RULES[k]);
         if (!options.length) return null;
@@ -1349,13 +1359,13 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
             const pressure = contactPressureOf(node, end);
             const edge = {
                 childId: node.id, parentId: node.parentId ?? null, from: node.born, to: end,
-                rate: rateOfNode(node), drift: contactDrift(driftOf(node), pressure), ruleKey: keyOf(node), keepIsolating: isolatingLine.has(node.id),
+                rate: rateOfNode(node), drift: contactDrift(driftOf(node), pressure), ruleKey: rollOf(node), keepIsolating: isolatingLine.has(node.id),
                 contact: pressure,
                 consonantTarget: targetsOf(node).c, vowelTarget: targetsOf(node).v, openSyllables: targetsOf(node).open, closedSyllables: targetsOf(node).closed,
             };
             cs = changeSets.get(keyOf(node));
             if (!cs) {
-                cs = generateChangeSet(edge, foundingOf(node), derive(cfg.seed, keyOf(node), 'lifetime'));
+                cs = generateChangeSet(edge, foundingOf(node), derive(cfg.seed, rollOf(node), 'lifetime'));
                 changeSets.set(keyOf(node), cs);
             } else if (cs.from !== edge.from || cs.to !== edge.to) {
                 cs = retime(cs, edge.from, edge.to);
@@ -1452,7 +1462,7 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
         resolving.delete(node.id);
         const out = { b, year: yearOf(b), loans: [], areal: [], arealSyntax: null };
         if (donorState) {
-            const rng = derive(cfg.seed, keyOf(node), `contact:${b.id}`);
+            const rng = derive(cfg.seed, rollOf(node), `contact:${b.id}`);
             const dated = { ...b, year: out.year };
             if ((b.kind || 'loan') === 'areal') {
                 out.areal = arealFeatures(donorState, founding).map((f) => ({ ...f, from: b.fromId, year: dated.year }));
@@ -1519,6 +1529,14 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
         return res;
     }
 
+    /** Whether `id` is `langId` or one of its ancestors in this family (a stage the language was once). */
+    const lineCache = new Map();
+    function onLineOf(langId, id) {
+        if (!byId.has(langId)) return false;
+        if (!lineCache.has(langId)) { const line = new Set(); for (let n = byId.get(langId); n && !line.has(n.id); n = byId.get(n.parentId)) line.add(n.id); lineCache.set(langId, line); }
+        return lineCache.get(langId).has(id);
+    }
+
     /**
      * Words for modern things (lexicon/modern.js), coined or borrowed in the
      * year each thing arrives, if the language is spoken then. How readily it
@@ -1526,15 +1544,18 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
      */
     function modernOf(node, cs, founding, upTo) {
         const out = [];
-        const open = derive(cfg.seed, keyOf(node), 'modern-openness').float(0, 1);
+        const open = derive(cfg.seed, rollOf(node), 'modern-openness').float(0, 1);
         for (const m of MODERN) {
-            const rng = derive(cfg.seed, keyOf(node), 'modern', m.gloss);
+            const rng = derive(cfg.seed, rollOf(node), 'modern', m.gloss);
             const now = { ...founding, entries: [...founding.entries, ...out] };
+            // the people who first made or named the thing name it themselves; Lastnu takes their word, and the rest take Lastnu's
+            const origin = lastnu?.words?.[m.gloss]?.from;
+            const isOrigin = !!origin && onLineOf(origin, node.id);
             if (m.year > node.born && m.year <= cs.to && m.year <= upTo) {
-                const w = coinModern(m, now, node, { open, lastnu, rng });
+                const w = coinModern(m, now, node, { open, lastnu, rng, isOrigin });
                 if (w) { out.push(w); continue; }
             }
-            const w = internationalism(m, now, node, { open, lastnu, rng, end: cs.to });
+            const w = isOrigin ? null : internationalism(m, now, node, { open, lastnu, rng, end: cs.to });
             if (w && w.enteredAt <= upTo) out.push(w);
         }
         return out;
@@ -1554,7 +1575,7 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
         for (const s of cfg.species?.later || []) {
             if (has.has(s.gloss) || s.year <= node.born || s.year > cs.to || s.year > upTo) continue;
             if (s.how === 'native' && s.coiners?.length && !s.coiners.includes(node.id)) continue;
-            const rng = derive(cfg.seed, keyOf(node), 'species', s.gloss);
+            const rng = derive(cfg.seed, rollOf(node), 'species', s.gloss);
             const now = soundsAt(node, founding, s.year);
             let w = null;
             if (s.how !== 'native' && resolveExternal) {
@@ -1583,7 +1604,7 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
         if (founding.entries.some((e) => e.faith?.name === f.faith)) return [];
         const sacredNode = byId.get(S.lang);
         const sacred = sacredNode ? lineageAt(sacredNode, S.year) : resolveExternal ? resolveExternal(S.lang, S.year) : null;
-        return faithLoans(f.faith, sacred, soundsAt(node, founding, f.year), f.year, (g) => derive(cfg.seed, keyOf(node), 'faith', g));
+        return faithLoans(f.faith, sacred, soundsAt(node, founding, f.year), f.year, (g) => derive(cfg.seed, rollOf(node), 'faith', g));
     }
 
     /** The fine words of the land the language lives in, coined at its birth where it lacks them (lexicon/environment.js). */
@@ -1591,7 +1612,7 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
         const flags = environment?.languages?.[node.id];
         if (!flags || !node.parentId) return [];
         const now = { ...founding, entries: [...founding.entries, ...already] };
-        return coinEnvironment(flags, now, (g) => derive(cfg.seed, keyOf(node), 'environment', g), node.born);
+        return coinEnvironment(flags, now, (g) => derive(cfg.seed, rollOf(node), 'environment', g), node.born);
     }
 
     /** One language part-way through its own lifetime. */
@@ -1608,7 +1629,7 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
             standardisedAt,
             loans: L.loans.filter((e) => (e.enteredAt ?? -Infinity) <= year),
             arealFeatures: L.areal.filter((x) => x.year == null || x.year <= year),
-            syntaxRng: derive(cfg.seed, keyOf(node), 'syntax-lifetime'),
+            syntaxRng: derive(cfg.seed, rollOf(node), 'syntax-lifetime'),
             arealSyntax: L.arealSyntax.filter((x) => x.year == null || x.year <= year),
         });
         st.langId = node.id; st.parentId = node.parentId; st.node = node; st.rate = cs.rate;
@@ -1630,7 +1651,7 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
                 standardisedAt,
                 loans: L.loans,
                 arealFeatures: L.areal,
-                syntaxRng: derive(cfg.seed, keyOf(node), 'syntax-lifetime'),
+                syntaxRng: derive(cfg.seed, rollOf(node), 'syntax-lifetime'),
                 arealSyntax: L.arealSyntax,
             });
             state = {

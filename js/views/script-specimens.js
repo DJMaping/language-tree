@@ -18,6 +18,7 @@ const WORDS = ['water', 'fire', 'sun', 'moon', 'mountain', 'mother', 'name', 'bi
 const TYPE = { alphabet: 'alphabet', abjad: 'abjad', abugida: 'abugida', logographic: 'word-signs', logosyllabic: 'word-signs and syllables', hieroglyphic: 'hieroglyphs', syllabary: 'syllabary' };
 const DIRECTION = { ltr: 'left to right', rtl: 'right to left', ttb: 'top to bottom', boustrophedon: 'boustrophedon' };
 let VIEWS = null;
+window.addEventListener('andah:builds-changed', () => { VIEWS = null; });
 
 export async function renderSpecimens(body, { stages, model, state, open }) {
     if (!VIEWS) {

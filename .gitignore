@@ -20,3 +20,6 @@ data/cache/years/ocr/
 # Keyframes as arrays for the build's workers (scripts/build_years_languages.py)
 data/cache/years/kf/
 __pycache__/
+
+# What the builds keep between runs so a reroll rebuilds only what changed (scripts/fingerprint.js)
+data/cache/builds/

@@ -34,8 +34,9 @@ import { createProject } from '../js/engine/project.js';
 import { familyInputs } from './world.js';
 import { spellEntry } from '../js/engine/phonology/romanise.js';
 import { syllabify } from '../js/engine/phonology/phonotactics.js';
-import { readerJson, readerFrom, readName, syllableBreaks, trigramModel, bitsPerLetter, soundModel, typicality, pairsJson, ENGLISH, STATE_ALIAS } from '../js/engine/text/places.js';
+import { readerJson, readerFrom, readName, syllableBreaks, trigramModel, bitsPerLetter, soundModel, typicality, pairsJson, modelToJson, modelFromJson, ENGLISH, STATE_ALIAS } from '../js/engine/text/places.js';
 import { parseWord } from '../js/engine/features.js';
+import { familyFingerprints } from './fingerprint.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8'));
@@ -61,11 +62,36 @@ const areasOf = new Map();
 for (const l of doc.languages) for (const a of l.areas || []) { if (!areasOf.has(a.state)) areasOf.set(a.state, []); areasOf.get(a.state).push({ id: l.id, role: a.role }); }
 const langOf = (name) => byName.get(String(name).toLowerCase()) || byName.get(String(LANG_ALIAS[String(name).toLowerCase()] || '').toLowerCase()) || null;
 
+/**
+ * Each family's languages are kept in data/cache/builds/gazetteer/ with the
+ * family's fingerprint (scripts/fingerprint.js), so after a reroll only that
+ * family, and the families that borrow from it, are derived again; the
+ * names are then read and ranked against every language from the cache, in
+ * seconds. --all derives every family afresh.
+ */
+const FINGERPRINTS = familyFingerprints(doc, configs);
+const CACHE = path.join(root, 'data/cache/builds/gazetteer');
+fs.mkdirSync(CACHE, { recursive: true });
+const ALL = process.argv.includes('--all');
+const fromCache = (fam) => {
+    if (ALL) return null;
+    try { const c = JSON.parse(fs.readFileSync(path.join(CACHE, `${fam}.json`), 'utf8')); return c.fingerprint === FINGERPRINTS[fam] ? c : null; } catch { return null; }
+};
+const toLang = (x) => ({ ...x, reader: readerFrom(x.json), model: modelFromJson(x.model), sounds: modelFromJson(x.sounds), wordFor: (g) => (x.words[g] ? parseWord(x.words[g]) : null) });
+let derivedFamilies = 0;
+
 // every living language with an engine: its reader, its trigrams, its words for the English parts of names
 const langs = new Map();
 for (const fam of Object.keys(configs).filter((k) => !k.startsWith('_'))) {
     const tree = doc.languages.filter((l) => rootOf(l) === fam);
     if (!tree.length) continue;
+    const cached = fromCache(fam);
+    if (cached) {
+        for (const x of cached.languages) langs.set(x.id, toLang(x));
+        continue;
+    }
+    derivedFamilies += 1;
+    const forCache = [];
     const project = createProject({
         tree, names: tree.map((l) => l.name),
         config: { ...configs[fam], rootId: fam, presentYear: doc.config.presentYear },
@@ -83,15 +109,15 @@ for (const fam of Object.keys(configs).filter((k) => !k.startsWith('_'))) {
             if (e) words[g] = e.form.map((ph) => ph.ipa).join('');
         }
         const json = JSON.parse(JSON.stringify(readerJson(st)));
-        langs.set(l.id, {
-            id: l.id, name: l.name, family: familyName.get(fam) ?? fam, json, reader: readerFrom(json),
-            model: trigramModel(live.map((e) => spellEntry(st, e))),
-            sounds: soundModel(live.map((e) => e.form || [])),
-            wordFor: (g) => (words[g] ? parseWord(words[g]) : null),
-        });
+        const x = { id: l.id, name: l.name, family: familyName.get(fam) ?? fam, json, words,
+            model: modelToJson(trigramModel(live.map((e) => spellEntry(st, e)))), sounds: modelToJson(soundModel(live.map((e) => e.form || []))) };
+        forCache.push(x);
+        langs.set(l.id, toLang(x));
     }
+    fs.writeFileSync(path.join(CACHE, `${fam}.json`), JSON.stringify({ fingerprint: FINGERPRINTS[fam], languages: forCache }));
     process.stdout.write(`${(familyName.get(fam) ?? fam).padEnd(18)} ${String(tree.filter(living).length).padStart(3)} living\n`);
 }
+console.log(`${derivedFamilies} famil${derivedFamilies === 1 ? 'y' : 'ies'} derived, the rest from the cache.`);
 
 const pos = new Map(positioned.map((c) => [`${c.nation}|${c.name}`, c]));
 const states = {};

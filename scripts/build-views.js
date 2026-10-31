@@ -2,6 +2,10 @@
  * Precompute what the Views window shows about every language at once.
  *
  *   node scripts/build-views.js        (npm run views; about a minute and a half)
+ *   node scripts/build-views.js --changed
+ *                                       only the families whose fingerprint changed since the
+ *                                       last build (a reroll, a moved box: scripts/fingerprint.js),
+ *                                       merged into the views as they are; npm run refresh uses it
  *   node scripts/build-views.js --seed=2 --out=views-2.json
  *                                       every family re-rolled with another seed, written
  *                                       elsewhere: for judging an engine change over
@@ -30,6 +34,7 @@ import { fileURLToPath } from 'node:url';
 import { createProject } from '../js/engine/project.js';
 import { SWADESH_207 } from '../js/engine/lexicon/swadesh.js';
 import { familyInputs } from './world.js';
+import { familyFingerprints } from './fingerprint.js';
 import { inventoryCounts, seriesOf, vowelCount, soundTypology } from './measures.js';
 import { hasSuppletion } from '../js/engine/morphology/irregular.js';
 import { articleValues } from '../js/engine/morphology/articles.js';
@@ -84,6 +89,19 @@ function upgma(ids, dist) {
 const arg = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
 const SEED = arg('seed'), OUT = arg('out') || 'data/views.json';
 
+/**
+ * Only what changed (--changed): each family's fingerprint is kept in the
+ * views, and a family whose fingerprint is the same is left as it was.
+ */
+const FINGERPRINTS = SEED ? null : familyFingerprints(doc, configs);
+let PREVIOUS = null;
+if (process.argv.includes('--changed') && !SEED) {
+    try { PREVIOUS = JSON.parse(fs.readFileSync(path.resolve(root, OUT), 'utf8')); } catch { PREVIOUS = null; }
+    if (!PREVIOUS?.fingerprints) PREVIOUS = null;   // built before fingerprints: everything
+}
+const ONLY = PREVIOUS ? new Set(Object.keys(FINGERPRINTS).filter((f) => PREVIOUS.fingerprints[f] !== FINGERPRINTS[f])) : null;
+if (ONLY) console.log(ONLY.size ? `Changed since the last build: ${[...ONLY].join(', ')}` : 'No family has changed since the last build.');
+
 const languages = {};
 const families = {};
 /**
@@ -112,6 +130,7 @@ function soundFlags(inv) {
     return out;
 }
 for (const fam of Object.keys(configs).filter((k) => !k.startsWith('_'))) {
+    if (ONLY && !ONLY.has(fam)) continue;
     const cfg = configs[fam];
     const tree = doc.languages.filter((l) => rootOf(l) === fam);
     if (!tree.length) continue;
@@ -225,10 +244,17 @@ for (const fam of Object.keys(configs).filter((k) => !k.startsWith('_'))) {
     console.log(`${String(cfg.name).padEnd(16)} ${tree.length} languages`);
 }
 
+// with --changed, the families left alone keep what the last build found for them
+if (PREVIOUS) {
+    for (const [id, l] of Object.entries(PREVIOUS.languages)) if (!ONLY.has(l.family) && !languages[id]) languages[id] = l;
+    for (const [f, v] of Object.entries(PREVIOUS.families)) if (!ONLY.has(f) && !families[f]) families[f] = v;
+}
 const out = {
     _readme: 'Built by scripts/build-views.js (npm run views) for the Views window. Regenerate after editing the chart; the window warns when it is stale.',
     generatedAt: new Date().toISOString(),
     docHash: crypto.createHash('sha1').update(raw).digest('hex').slice(0, 12),
+    // what each family was built from (scripts/fingerprint.js), so the next build can leave the unchanged ones alone
+    ...(FINGERPRINTS ? { fingerprints: FINGERPRINTS } : {}),
     glosses: GLOSSES,
     languages,
     families,
@@ -248,7 +274,7 @@ console.log(`Wrote ${OUT} (${Math.round(fs.statSync(path.resolve(root, OUT)).siz
  */
 // Only with --settle (30 Oct 2026): the engine is so sensitive to its donors' typology that rewriting it after a
 // build re-rolled 96% of the words of every language (.probe/churn.mjs), so a plain rebuild leaves it as it is
-if (!SEED && !arg('out') && process.argv.includes('--settle')) {
+if (!SEED && !arg('out') && !ONLY && process.argv.includes('--settle')) {
     const typ = {};
     for (const [id, l] of Object.entries(languages)) {
         const f = l.features || {};
