@@ -12,7 +12,7 @@ import { projectFor, configFor, stateAtYear } from '../lang-project.js';
 import { loadScripts, scriptOf, writePassage, SCRIPTS_CHANGED } from '../engine/script/use.js';
 import { writeWord, wordSvg } from '../engine/script/write.js';
 import { parseWord } from '../engine/features.js';
-import { numberWords } from '../engine/lexicon/calendar.js';
+import { numberWords, monthNames, weekdayNames, calendarCustoms } from '../engine/lexicon/calendar.js';
 import { PHRASEBOOK, PHRASEBOOK_NUMBERS } from '../engine/text/phrasebook.js';
 import { loadGazetteer } from './places.js';
 import { namesFor, setterFor } from './texts.js';
@@ -86,9 +86,9 @@ export async function render(el, ctx) {
             const parts = signs.map((s) => { const b = s.box || { x0: 0.2, x1: 0.8 }; const g = `<g transform="translate(${(x - b.x0 * size).toFixed(1)},0) scale(${k})"><path d="${s.path}"/></g>`; x += Math.max(0.08, b.x1 - b.x0) * size + size * 0.12; return g; });
             return `<svg viewBox="0 0 ${Math.max(1, x).toFixed(0)} ${size}" width="${Math.max(1, x).toFixed(0)}" height="${size}" fill="currentColor">${parts.join('')}</svg>`;
         };
-        const numberRows = PHRASEBOOK_NUMBERS.map((n) => {
-            const w = numberWords(st, n);
-            if (!w) return `<tr><td>${n}</td><td class="hint">no word</td></tr>`;
+        // a word of the calendar (lexicon/calendar.js): a word-sign script writes each part by its meaning, the others by sound
+        const calendarRow = (label, w, extra = '', meaning = '') => {
+            if (!w || w.missing) return `<tr><td>${esc(label)}</td><td class="hint">no word</td></tr>`;
             let inScript = '';
             if (sc) {
                 try {
@@ -97,13 +97,22 @@ export async function render(el, ctx) {
                     inScript = ws.filter((x) => x.length).length ? wordSvg(sc.stage, ws.filter((x) => x.length), 20) : '';
                 } catch { inScript = ''; }
             }
-            return `<tr><td>${n}</td><td><b>${esc(w.spelling)}</b> ${sayButton(w.ipa)}<div class="pb-script">${inScript} ${numerals(n)}</div><div class="ipa hint">/${esc(w.ipa)}/</div></td></tr>`;
-        }).join('');
+            return `<tr><td>${esc(label)}${meaning ? ` <span class="hint">(${esc(meaning)})</span>` : ''}</td><td><b>${esc(w.spelling)}</b> ${sayButton(w.ipa)}<div class="pb-script">${inScript} ${extra}</div><div class="ipa hint">/${esc(w.ipa)}/</div></td></tr>`;
+        };
+        const numberRows = PHRASEBOOK_NUMBERS.map((n) => calendarRow(String(n), numberWords(st, n), numerals(n))).join('');
+        // the days, by the family's custom (for the sun, the moon and the elements, or numbered, from Sunday as both count), and the months
+        const rootId = model.familyRootOf.get(lang.id);
+        const customs = calendarCustoms(configFor(rootId, model)?.seed ?? rootId);
+        const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+        const dayRows = weekdayNames(st, customs).map((d, i) => calendarRow(DAYS[i], d, '', d.meaning)).join('');
+        const monthRows = monthNames(st).map((m) => calendarRow(m.english, m, '', m.meaning)).join('');
         const where = names.country ? ` The names in it are ${esc(names.country)}${names.city ? ` and its largest city, ${esc(names.city)}` : ''}, read in its sounds.` : '';
         out.innerHTML = `<h2 class="pb-title">${esc(lang.name)} phrasebook</h2>
           <div class="hint">${esc(lang.name)} as it is spoken in ${presentYear} AFA${sc ? `, written in the ${esc(sc.stage.name)}` : ', not yet written'}.${where} ▶ says each phrase.</div>
           ${sections.join('')}
           <h3>Numbers</h3><table class="views-table compact pb-table">${numberRows}</table>
+          <h3>Days of the week</h3><table class="views-table compact pb-table">${dayRows}</table>
+          <h3>Months</h3><table class="views-table compact pb-table">${monthRows}</table>
           ${missing.size ? `<div class="hint">No word yet for: ${esc([...missing].join(', '))} (left in English, in angle brackets).</div>` : ''}`;
     } catch (err) {
         out.innerHTML = `<div class="views-empty">${esc(err.message)}</div>`;
