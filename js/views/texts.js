@@ -25,8 +25,36 @@ window.addEventListener(SCRIPTS_CHANGED, () => { SCRIPTS = null; });
 const yr = (y) => (y < 0 ? `${-y} BFA` : `${y} AFA`);
 const PAGE = { bg: '#f3eddc', edge: '#cdbf9c', ink: '#1d1a15' };
 
+/**
+ * English set in a language with canon names in it: the names joined into
+ * one word for the translator (Port_Kahina), read in the language's sounds
+ * for the script, and spelt as the canon spells them. -> (english) =>
+ * { english, sentences, missing }.
+ */
+export function setterFor(st, names) {
+    const canon = new Map(names.filter(Boolean).map((n) => [n.toLowerCase(), n]));
+    const joined = (s) => { let t = s; for (const n of canon.values()) if (/\s/.test(n)) t = t.split(n).join(n.replace(/\s+/g, '_')); return t; };
+    const reader = readerFrom(readerJson(st));
+    const nameWords = (w) => {
+        const name = canon.get(w.ipa) ?? w.spelling;
+        const r = readName(name, reader);
+        return r.parts.filter((p) => p.form.length).map((p, i) => ({ ...w, form: p.form, ipa: p.form.map((ph) => ph.ipa).join(''), spelling: i ? '' : name }));
+    };
+    return (english) => {
+        const t = translate(st, joined(english));
+        const sentences = t.sentences.map((x) => {
+            const words = x.words.flatMap((w) => (w.proper ? nameWords(w) : [w]));
+            // the canon spelling of a name, never the translator's lower-cased one
+            let spelling = x.spelling;
+            for (const n of canon.values()) spelling = spelling.replace(new RegExp(n.replace(/\s+/g, '[ _]'), 'ig'), n);
+            return { ...x, words, spelling, ipa: words.map((w) => w.ipa).join(' ') };
+        });
+        return { english, sentences, missing: t.missing };
+    };
+}
+
 /** The country that speaks a language (its own, else one of its family's), and that country's largest city. */
-function namesFor(gaz, model, langId, country) {
+export function namesFor(gaz, model, langId, country) {
     const states = gaz?.states || {};
     const rootOf = (id) => model.familyRootOf.get(id);
     // of several, the most populous (Standard Dahen is Dahe's before Cloja's)
@@ -157,26 +185,7 @@ export async function render(el, ctx) {
         const text = state.kind === 'own'
             ? { title: null, paragraphs: state.own.split(/\n\s*\n/).map((p) => p.replace(/\s+/g, ' ').trim()).filter(Boolean) }
             : fillText(TEXTS.find((t) => t.id === state.kind) || TEXTS[0], { country: names.country, city: names.city });
-        // the names joined into one word for the translator (Port_Kahina), and read in the language's sounds
-        const canon = new Map([names.country, names.city].filter(Boolean).map((n) => [n.toLowerCase(), n]));
-        const joined = (s) => { let t = s; for (const n of canon.values()) if (/\s/.test(n)) t = t.split(n).join(n.replace(/\s+/g, '_')); return t; };
-        const reader = readerFrom(readerJson(st));
-        const nameWords = (w) => {
-            const name = canon.get(w.ipa) ?? w.spelling;
-            const r = readName(name, reader);
-            return r.parts.filter((p) => p.form.length).map((p, i) => ({ ...w, form: p.form, ipa: p.form.map((ph) => ph.ipa).join(''), spelling: i ? '' : name }));
-        };
-        const setOne = (english) => {
-            const t = translate(st, joined(english));
-            const sentences = t.sentences.map((x) => {
-                const words = x.words.flatMap((w) => (w.proper ? nameWords(w) : [w]));
-                // the canon spelling of a name, never the translator's lower-cased one
-                let spelling = x.spelling;
-                for (const n of canon.values()) spelling = spelling.replace(new RegExp(n.replace(/\s+/g, '[ _]'), 'ig'), n);
-                return { ...x, words, spelling, ipa: words.map((w) => w.ipa).join(' ') };
-            });
-            return { english, sentences, missing: t.missing };
-        };
+        const setOne = setterFor(st, [names.country, names.city]);
         const title = text.title ? setOne(text.title) : null;
         const paras = text.paragraphs.map(setOne);
         const missing = [...new Set([title, ...paras].filter(Boolean).flatMap((p) => p.missing))];

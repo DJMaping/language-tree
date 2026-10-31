@@ -818,7 +818,8 @@ function readNP(toks, i, missing) {
             continue;
         }
         // a verb where a noun must stand, after "the", "his", "a great" ("a fight", "his love", "the killing")
-        if (!np.head && !np.pron && (np.det || np.possessor || np.adjs.length || np.dem || np.quant) && !nounOf(w) && !AUX.has(w) && convertedNoun(w)) { np.head = convertedNoun(w); any = true; continue; }
+        // (not after "this" or "that" alone: "what does this mean?")
+        if (!np.head && !np.pron && (np.det || np.possessor || np.adjs.length || np.dem || np.quant) && !(np.dem && !np.det && !np.possessor && !np.adjs.length && !np.quant) && !nounOf(w) && !AUX.has(w) && convertedNoun(w)) { np.head = convertedNoun(w); any = true; continue; }
         if (toks[i].score && any) break;
         if (proper && !np.head && !np.pron && !np.proper) { np.proper = toks[i].w; np.head = null; any = true; if (toks[i].rel) np.rel = toks[i].rel; if (toks[i].appos) np.appos = toks[i].appos; continue; }
         if (!np.head && !np.pron && !np.proper && /^[a-z]+$/.test(w) && !verbOf(w) && !PREPS[w] && !TIME_WORDS.has(w) && !CONJ.has(w) && !WH[w] && !INTERJ[w] && !['not', 'will', 'do', 'does', 'did', 'can', 'must', 'to'].includes(w) && (any || toks[i + 1]?.w === undefined || verbOf(toks[i + 1]?.w ?? '') || PREPS[toks[i + 1]?.w])) {
@@ -853,7 +854,8 @@ function readClause(toks, missing, sentenceQuestion) {
     let i = 0;
     // a linking word; one that is a preposition too only where a clause follows it ("before the sun sets", not "before the war")
     const linkHere = () => { if (!PREPS[toks[0].w] || toks[0].participle) return true; const [np, j] = readNP(toks, 1, new Set()); return !!np && isVerbish(toks[j]); };
-    if (toks[0] && CONJ.has(toks[0].w) && linkHere()) { c.link = toks[0].w; c.participle = !!toks[0].participle; i = 1; }
+    // ("when does the ship leave?" asks: "when" before an auxiliary in a question is the question word)
+    if (toks[0] && CONJ.has(toks[0].w) && linkHere() && !(sentenceQuestion && WH[toks[0].w] && AUX.has(toks[1]?.w ?? ''))) { c.link = toks[0].w; c.participle = !!toks[0].participle; i = 1; }
     else if (toks[0]?.comp) { c.link = 'that'; c.comp = true; i = 1; }
     while (toks[i] && INTERJ[toks[i].w] && !(toks[i].w === 'no' && toks[i + 1] && nounOf(toks[i + 1].w))) { c.interjections.push(INTERJ[toks[i].w]); i++; }
     // "let's go": we, you and I, go
@@ -865,6 +867,20 @@ function readClause(toks, missing, sentenceQuestion) {
         // live long!": a wish (morphology/moods.js). "May I...?" asks leave.
         const [np, j] = readNP(toks, i + 1, missing);
         if (np && toks[j] && verbOf(toks[j].w)) { c.mood = toks[i].w === 'let' ? 'JUSS' : 'OPT'; c.subject = np; i = j; }
+    }
+    // "Water, please.", "Fire!", "Thief!": a thing named alone is said as the thing, not a command to do it (a noun used as a verb is no verb here)
+    {
+        const rest = toks.slice(i).filter((t) => !['.', '!', '?', ','].includes(t.w) && !(INTERJ[t.w] && !nounOf(t.w)));
+        const v0 = rest.length ? verbOf(rest[0].w) : null;
+        if (rest.length && !c.link && (!v0 || /\(v\)$/.test(v0.gloss)) && nounOf(rest[0].w)) {
+            const [np, j] = readNP(rest, 0, new Set());
+            if (np && j >= rest.length && (np.head || np.and)) {
+                for (const t of toks.slice(i)) if (INTERJ[t.w] && !nounOf(t.w)) c.interjections.push(INTERJ[t.w]);
+                c.subject = readNP(rest, 0, missing)[0];
+                c.utterance = true;
+                return c;
+            }
+        }
     }
     const auxes = [];
     const isAux = (w) => ['do', 'does', 'did', 'will', 'shall', 'can', 'could', 'should', 'ought', 'may', 'must', 'would', 'am', 'is', 'are', 'was', 'were', 'have', 'has', 'had'].includes(w);
@@ -1037,12 +1053,18 @@ function readClause(toks, missing, sentenceQuestion) {
             const prep = w === 'out of' ? 'from' : w;
             const [np, j] = readNP(toks, i + 1, missing);
             if (np) { c.obliques.push({ prep, np }); i = j; continue; }
+            // "it is near", "come near": with nothing after it, the word says where, as its quality or its adverb
+            const a = adjOf(w) ?? advOf(w);
+            if (a && COPULAR.has(c.verb) && !c.predicate) c.predicate = { adj: a };
+            else if (a && atBoundary(toks[i + 1])) c.adverbs.push(a);
             i++; continue;
         }
         // "beat Emara 3–1": the score, as written
         if (toks[i].score) { (c.scores ??= []).push(w); i++; continue; }
         // "please", "thanks", anywhere in the clause
         if (INTERJ[w] && !['no', 'yes', 'hello', 'hi'].includes(w) && !nounOf(w) && !verbOf(w)) { c.interjections.push(INTERJ[w]); i++; continue; }
+        // "go left", "turn right": the side, after a verb of going
+        if (['left', 'right'].includes(w) && c.verb && (MOTION.has(c.verb) || ['turn', 'look', 'see'].includes(c.verb)) && (atBoundary(toks[i + 1]) || CONJ.has(toks[i + 1]?.w))) { c.adverbs.push(`${w} (side)`); i++; continue; }
         // "scored first", "came third": an ordinal after the verb says when, or in what place
         if (c.verb && ORDINALS[w] && (atBoundary(toks[i + 1]) || CONJ.has(toks[i + 1].w) || PREPS[toks[i + 1].w])) { c.adverbs.push(ORDINALS[w]); i++; continue; }
         // "leave early", "arrived late": a quality after a verb that says no state is how it was done

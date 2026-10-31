@@ -41,7 +41,10 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         const st = stateInWorld(id, 1765);
         const lost = [];
         const texts = TEXTS.flatMap((t) => { const f = fillText(t, { country: 'Ukhdari', city: 'Borshavi' }); return [f.title, ...f.paragraphs]; });
-        for (const s of [...texts, ...EVERYDAY]) {
+        // and the phrasebook (js/engine/text/phrasebook.js)
+        const { PHRASEBOOK } = await import('../js/engine/text/phrasebook.js');
+        const phrases = PHRASEBOOK.flatMap((sec) => sec.phrases.map((p) => p.replace('{country}', 'Ukhdari').replace('{city}', 'Borshavi')));
+        for (const s of [...texts, ...EVERYDAY, ...phrases]) {
             let r;
             try { r = translate(st, s); } catch (e) { lost.push(`${s} (${e.message})`); continue; }
             for (const m of r.missing || []) lost.push(`${m} in "${s}"`);

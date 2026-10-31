@@ -45,8 +45,11 @@ export function dialectChanges(state, seed, count = 8) {
 }
 
 /**
- * Where each change is heard: a line across the country at a random angle
- * through its middle half, the change on one side. `places` are
+ * Where each change is heard: a line across the country at a random angle,
+ * the change on one side. The line falls anywhere from an eighth of the
+ * places in to an eighth from the far side, not only through the middle, so
+ * the lines do not all cross at one point but bundle and fan as Europe's do
+ * (31 Oct 2026: through the middle half they made a star of tiny dialects). `places` are
  * { name, lat, lon }; returns the changes with their line ({ angle, cut })
  * and, for each place, which changes it has.
  */
@@ -57,9 +60,10 @@ export function isoglosses(changes, places, seed) {
         const r = derive(seed, 'isogloss', i);
         const angle = r.float(0, Math.PI);
         const along = places.map((p) => (p.lon - cx) * Math.cos(angle) + (p.lat - cy) * Math.sin(angle)).sort((a, b) => a - b);
-        // the line falls between the quarter and three-quarter places, so both sides have towns
-        const lo = along[Math.floor(along.length * 0.25)] ?? 0, hi = along[Math.min(along.length - 1, Math.ceil(along.length * 0.75))] ?? 0;
-        const cut = lo + (hi - lo) * r.float(0, 1);
+        // the line falls at a place between the eighth and the seven-eighths, half way to the next, so both sides have places
+        const q = r.float(0.125, 0.875) * (along.length - 1);
+        const k = Math.min(along.length - 2, Math.max(0, Math.floor(q)));
+        const cut = along.length > 1 ? (along[k] + along[k + 1]) / 2 : 0;
         const side = r.bool(0.5) ? 1 : -1;
         return { ...c, angle, cut, side, cx, cy };
     });

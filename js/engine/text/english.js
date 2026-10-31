@@ -49,6 +49,8 @@ export const SENSES = {
     'afterwards': 'later', 'meanwhile': 'then', 'otherwise': 'or', 'completely': '', 'absolutely': '', 'definitely': '', 'literally': '', 'fully': '', 'directly': '',
     'mostly': '', 'mainly': '', 'largely': '', 'exactly': '', 'basically': '', 'essentially': '', 'obviously': '', 'clearly': '', 'honestly': '', 'seriously': '',
     'last year': 'last_year', 'next year': 'next_year',
+    // "I am lost": I lost the way, as most languages say it; "excuse me": forgive me
+    'i am lost': 'i lost the road', 'we are lost': 'we lost the road', 'excuse me': 'forgive me', 'straight on': 'straight',
 };
 
 /** English words for a meaning the lexicon has under another word. */
