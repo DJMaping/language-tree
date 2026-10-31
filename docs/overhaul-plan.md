@@ -305,6 +305,9 @@ Ideas, each a view inside the local app (DJ: local app only, no wiki export or p
    the chart, coloured by cognate set; replacements and loans stand out.
 4. **Word biography.** One word's journey as an animated timeline: each sound change, date and rule, from the proto to
    today, with its cognates branching off. The derivation data already exists; this makes it watchable.
+   *Built 31 Oct 2026:* Views > Languages > Word biography (`js/views/biography.js`): drag the year or play, and the
+   word is shown as it was then said, written in the script its speakers used that year; every branch that split
+   off the line after the word began, with the word in its living languages (derived when asked for).
 5. **Parallel text (a Babel view).** The same sentence in every living language of a family side by side, with
    gloss lines; shows word order, morphology and drift in one screen.
 6. **Dictionary and phrasebook.** A browsable, searchable dictionary per language (etymology, register,

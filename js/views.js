@@ -33,6 +33,7 @@ import { render as renderDistances } from './views/distances.js';
 import { render as renderScripts } from './views/scripts.js';
 import { render as renderPlaces } from './views/places.js';
 import { render as renderProfile } from './views/profile.js';
+import { render as renderBiography } from './views/biography.js';
 
 /** The views fall into four groups, shown as a first row; a group's views as the second. */
 export const GROUPS = ['Maps', 'Languages', 'Families', 'Contact'];
@@ -46,6 +47,7 @@ export const TABS = [
     { id: 'distances', label: 'Distance plots', group: 'Families', render: renderDistances, needs: ['views'] },
     { id: 'shapes', label: 'Tree shapes', group: 'Families', render: renderShapes, needs: [] },
     { id: 'words', label: 'Word across the tree', group: 'Languages', render: renderWords, needs: ['views'] },
+    { id: 'biography', label: 'Word biography', group: 'Languages', render: renderBiography, needs: [] },
     { id: 'names', label: 'Name forge', group: 'Languages', render: renderNames, needs: [] },
     { id: 'dictionary', label: 'Dictionary', group: 'Languages', render: renderDictionary, needs: [] },
     { id: 'translator', label: 'Translator', group: 'Languages', render: renderTranslator, needs: [] },

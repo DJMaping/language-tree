@@ -1542,3 +1542,16 @@ kbd { font: 600 10.5px/1 var(--sans); color: var(--muted); background: #2a2d33; 
 .pf-core { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 2px 12px; }
 .pf-w { display: inline-block; margin-right: 4px; vertical-align: middle; color: var(--text); }
 .pf-sent { margin: 6px 0; }
+
+/* Word biography */
+.wb-head { margin: 4px 0 6px; font-size: 15px; }
+.wb-now { display: flex; gap: 24px; align-items: center; min-height: 90px; margin: 6px 0; }
+.wb-script { color: var(--text); }
+.wb-form { font-size: 28px; font-family: var(--serif); color: var(--text); }
+.wb-time .wb-tick { fill: var(--link); cursor: pointer; }
+.wb-time .wb-split { stroke: var(--muted); stroke-width: 2; }
+.wb-time .wb-cursor { stroke: var(--text); stroke-width: 1.5; }
+.wb-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.wb-branch { margin: 4px 0 8px; }
+#wb-steps li { opacity: .55; }
+#wb-steps li.on { opacity: 1; }
