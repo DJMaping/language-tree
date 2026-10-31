@@ -10,12 +10,21 @@ import { speak, RATE } from './engine/speech/synth.js';
 let ctx = null;
 let playing = null;
 
+/**
+ * The voice the languages are heard in: a lower one (pitch 120 Hz) or a
+ * higher one (210 Hz, every formant a sixth higher, as a shorter throat
+ * makes them), kept in the browser between visits.
+ */
+export const VOICES = { low: { pitch: 120, scale: 1 }, high: { pitch: 210, scale: 1.17 } };
+export function voice() { try { return localStorage.getItem('lt-voice') === 'high' ? 'high' : 'low'; } catch { return 'low'; } }
+export function setVoice(v) { try { localStorage.setItem('lt-voice', v); } catch { /* kept for this visit only */ } }
+
 export function say(ipa, opts = {}) {
     if (!ipa) return;
     try {
         ctx ??= new (window.AudioContext || window.webkitAudioContext)();
         if (ctx.state === 'suspended') ctx.resume();
-        const samples = speak(ipa, opts);
+        const samples = speak(ipa, { ...VOICES[voice()], ...opts });
         if (!samples.length) return;
         const buf = ctx.createBuffer(1, samples.length, RATE);
         buf.copyToChannel(samples, 0);

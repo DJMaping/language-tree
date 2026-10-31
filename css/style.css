@@ -1617,3 +1617,5 @@ kbd { font: 600 10.5px/1 var(--sans); color: var(--muted); background: #2a2d33; 
 /* the reroll preview (js/views/reroll.js) */
 .rr-table td, .rr-table th { vertical-align: top; }
 .rr-table .rr-keep { margin-left: 6px; font-size: 11px; }
+/* the voice ▶ speaks in (js/speech.js VOICES), in the Views bar */
+.views-voice { font-size: 12px; margin-left: 8px; opacity: 0.8; }

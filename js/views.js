@@ -14,6 +14,7 @@
  * The name forge and the dictionary derive the one language you pick, live.
  */
 
+import { voice, setVoice } from './speech.js';
 import { render as renderMap } from './views/map.js';
 import { render as renderTypology } from './views/typology.js';
 import { render as renderFamilies } from './views/families.js';
@@ -178,11 +179,13 @@ async function draw() {
         <b class="views-title">Views</b>
         ${GROUPS.map((g) => `<button class="views-group${g === tab.group ? ' on' : ''}" data-view-tab="${lastInGroup[g] ?? TABS.find((t) => t.group === g).id}">${esc(g)}</button>`).join('')}
         <span class="views-stamp" id="views-stamp"></span>
+        <label class="views-voice" title="The voice ▶ speaks in">voice <select id="views-voice"><option value="low"${voice() === 'low' ? ' selected' : ''}>low</option><option value="high"${voice() === 'high' ? ' selected' : ''}>high</option></select></label>
         <button class="btn btn-icon" data-view-close title="Close (Esc)" aria-label="Close">×</button>
       </div>
       <div class="views-subbar">${TABS.filter((t) => t.group === tab.group).map((t) => `<button class="views-tab${t.id === tab.id ? ' on' : ''}" data-view-tab="${t.id}">${esc(t.label)}</button>`).join('')}</div>
       <div class="views-body" id="views-body"><div class="hint">Loading…</div></div>
     </div>`;
+    host.querySelector('#views-voice')?.addEventListener('change', (e) => setVoice(e.target.value));
     const body = host.querySelector('#views-body');
     try {
         for (const need of tab.needs) await load(need);

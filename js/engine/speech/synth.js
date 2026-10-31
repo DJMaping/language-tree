@@ -31,6 +31,7 @@
  * clicks of breath included, which no outside reader could.
  *
  *   speak('ˈkantur ʔa', { pitch: 120 }) -> Float32Array at RATE samples a second
+ *   speak(text, { pitch: 210, scale: 1.17 })   a higher voice: a shorter vocal tract lifts every formant
  */
 
 import { parseWord } from '../features.js';
@@ -122,7 +123,7 @@ class Resonator {
  * Speak an IPA text: words apart by spaces, a sentence break as ‖ or a full
  * stop. Returns the samples, at RATE a second, peaking at 0.8.
  */
-export function speak(text, { pitch = 120, rate = 1 } = {}) {
+export function speak(text, { pitch = 120, rate = 1, scale = 1 } = {}) {
     // the sounds in order, with the pauses between words and sentences
     const units = [];
     // each sentence with what ends it: a question rises at its end
@@ -156,7 +157,7 @@ export function speak(text, { pitch = 120, rate = 1 } = {}) {
     for (const u of units) {
         const n = Math.max(1, Math.round(u.ms / rate / 5));
         const from = [...F];
-        const to = u.F || F;
+        const to = u.F ? u.F.map((x) => x * scale) : F;
         for (let i = 0; i < n; i++) {
             const glide = Math.min(1, (i + 1) / 6);
             const cur = from.map((x, k) => x + (to[k] - x) * glide);
