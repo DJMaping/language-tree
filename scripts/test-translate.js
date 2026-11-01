@@ -337,6 +337,12 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         && one('The final took place at the stadium.').verb === 'happen'
         && one('Attempts at reform failed.').verb === 'fail' && one('Attempts at a settlement happened over the century.').verb === 'happen'
         && one('I will give you whatever you wish.').object?.rel?.gap === 'object');
+    check('"there lived an old shepherd" he lived, "the eldest son", "whom everyone called a fool" what he was called, "whoever brings me water will have my house"',
+        one('In a village there lived an old shepherd.').subject?.head === 'shepherd' && one('In a village there lived an old shepherd.').verb === 'live'
+        && one('The eldest son was lazy.').subject?.adjs.includes('old')
+        && one('The boy, whom everyone called a fool, was kind.').subject?.rel?.gap === 'object' && one('The boy, whom everyone called a fool, was kind.').subject?.rel?.clause?.predicate?.np?.head === 'fool'
+        && one('The youngest, whom everyone called a fool, was gentle.').subject?.rel?.gap === 'object'
+        && one('Whoever brings me water will have my house.').verb === 'have' && one('Whoever brings me water will have my house.').subject?.rel?.clause?.object?.head === 'water');
     check('"anyone who steals will be punished" a relative on "someone", "a village called Bero lies on the coast" a name, "put the book back on the shelf"',
         one('Anyone who steals will be punished.').object?.rel?.gap === 'subject'
         && one('A village called Bero lies on the coast.').verb === 'lie (down)' && !!one('A village called Bero lies on the coast.').subject?.rel

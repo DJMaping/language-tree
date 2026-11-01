@@ -30,7 +30,7 @@ export const SENSES = {
     'long ago': 'in the old days', 'once upon a time': 'in the old days', 'a long time ago': 'in the old days',
     'no one': 'no person', 'nobody': 'no person', 'everyone': 'all people', 'everybody': 'all people', 'everything': 'all things',
     'anyone': 'someone', 'anybody': 'someone', 'somebody': 'someone', 'anything': 'something', 'others': 'other people',
-    'at last': 'finally', 'at first': 'in the beginning', 'in turn': 'then',
+    'at last': 'finally', 'at first': 'in the beginning', 'in turn': 'then', 'at once': 'soon',
     'take place': 'happen', 'takes place': 'happens', 'took place': 'happened', 'taking place': 'happening', 'taken place': 'happened',
     'another': 'an other', 'else': 'other',
     'myself': 'self', 'yourself': 'self', 'himself': 'self', 'herself': 'self', 'itself': 'self', 'ourselves': 'self', 'yourselves': 'self', 'themselves': 'self', 'oneself': 'self',
@@ -72,6 +72,7 @@ export const SENSES = {
 /** English words for a meaning the lexicon has under another word. */
 export const MORE_SYNONYMS = {
     // a third pass (31 Oct 2026, morning): the commonest words still unknown, to the nearest meaning the languages have
+    flask: 'bottle', immediately: 'soon',
     'round-robin': 'league (sport)', format: 'form', berth: 'place', massif: 'mountain', consequently: 'thus', classed: 'call', classified: 'call', indices: 'index', 'city-state': 'state', 'city-states': 'state', populous: 'big', denomination: 'faith', organise: 'order', organize: 'order', characterise: 'show', characterize: 'show',
     // a wave from the wiki's commonest unknown words (31 Oct 2026, afternoon), each to the nearest meaning the languages have
     deploy: 'send', unify: 'join', officiate: 'judge (v)', unveil: 'show', yield: 'give', depict: 'show', annex: 'take', occupy: 'hold', incorporate: 'join',

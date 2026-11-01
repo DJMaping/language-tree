@@ -199,6 +199,8 @@ const SPEECH_TO = new Set(['give', 'say', 'tell', 'speak', 'talk', 'show', 'send
 const TIME_WORDS = new Set(['last year', 'next year', 'thus', 'later', 'recently', 'sometimes', 'seldom', 'forever', 'ahead', 'upstream', 'downstream', 'today', 'tomorrow', 'yesterday', 'now', 'always', 'never', 'often', 'soon', 'again', 'already', 'still', 'here', 'there', 'then', 'also', 'only', 'very', 'perhaps']);
 /** Nouns of time, and the words that make them say when ("every day", "one night", "this year"). */
 const TIME_NOUNS = new Set(['day', 'night', 'morning', 'evening', 'year', 'week', 'month', 'time', 'summer', 'winter', 'spring (season)', 'autumn', 'hour', 'age']);
+/** Verbs of being somewhere that "there" opens before what is there ("there lived an old shepherd"). */
+const THERE_VERBS = new Set(['lived', 'stood', 'lay', 'remained', 'existed', 'dwelt', 'came', 'arose', 'appeared', 'lives', 'stands', 'lies', 'remains', 'exists']);
 const TIME_LEAD = new Set(['one', 'every', 'each', 'this', 'that', 'some', 'all', 'many', 'last', 'next']);
 /** Verbs that take a second, bare verb after their object ("let him go", "make them work"). */
 const CAUSE_VERBS = new Set(['allow', 'let', 'make', 'see', 'hear', 'help', 'feel', 'watch']);
@@ -418,7 +420,7 @@ const adjOf = (w) => ofPos(w, 'adj')?.gloss ?? degreeOf(w)?.gloss ?? null;
  * grand, Spanish el más grande).
  */
 /** English's irregular comparatives and superlatives. */
-const IRREGULAR_DEGREE = { better: ['good', 'more'], best: ['good', 'most'], worse: ['bad', 'more'], worst: ['bad', 'most'], further: ['far', 'more'], farther: ['far', 'more'], furthest: ['far', 'most'], farthest: ['far', 'most'], closer: ['near', 'more'], closest: ['near', 'most'] };
+const IRREGULAR_DEGREE = { better: ['good', 'more'], best: ['good', 'most'], worse: ['bad', 'more'], worst: ['bad', 'most'], further: ['far', 'more'], farther: ['far', 'more'], furthest: ['far', 'most'], farthest: ['far', 'most'], closer: ['near', 'more'], closest: ['near', 'most'], elder: ['old', 'more'], eldest: ['old', 'most'] };
 /** The degree a word says ("bigger": more; "best": most), where it is a comparative or superlative and not a word of its own. */
 const degreeIn = (w) => (IRREGULAR_DEGREE[w] ? { gloss: ofPos(IRREGULAR_DEGREE[w][0], 'adj')?.gloss ?? IRREGULAR_DEGREE[w][0], degree: IRREGULAR_DEGREE[w][1] } : !ofPos(w, 'adj') && degreeOf(w));
 function degreeOf(w) {
@@ -1066,7 +1068,8 @@ function relativeEnd(toks, s, h) {
             }
             continue;
         }
-        if (!mainBefore && (AUX.has(t.w) || (verbOf(t.w) && (!nounOf(t.w) || !inNP(toks[k - 1]?.w))))) return k;
+        // (a noun after "me", "him", "them" is the thing given them: "who brings me water | will have")
+        if (!mainBefore && (AUX.has(t.w) || (verbOf(t.w) && (!nounOf(t.w) || !(inNP(toks[k - 1]?.w) || ['me', 'him', 'us', 'them'].includes(toks[k - 1]?.w)))))) return k;
     }
     // no verb of the main clause found, and it has none before the noun: a noun used as its verb ("the people who live in the city work hard")
     if (!mainBefore) for (let k = j + 1; k < end; k++) if (convertedVerb(toks[k].w) && (nounOf(toks[k - 1].w) || toks[k - 1].proper) && !inNP(toks[k - 1].w)) return k;
@@ -1119,6 +1122,8 @@ function readRelative(w, body, head, prep, missing) {
     if (!c.verb || !c.subject || c.imperative) return null;
     if (p) return { gap: 'oblique', prep: p, clause: c, word: w, human };
     // the object's place empty: "the horse that I sold"; with an object there, the one given to ("the man whom I gave the bread")
+    // (but after a verb that makes or names, the thing there is what the gap was made: "the boy, whom everyone called a fool")
+    if (c.object && !c.predicate && !c.recipient && !c.passive && MAKES_INTO.test(c.verbForm ?? '')) { c.predicate = { np: c.object }; c.object = null; return { gap: 'object', clause: c, word: w, human }; }
     if (c.object || c.predicate) return w === 'that' ? null : { gap: 'oblique', prep: 'to', clause: c, word: w, human };
     return { gap: 'object', clause: c, word: w, human };
 }
@@ -1225,7 +1230,8 @@ function extractRelatives(toks, missing) {
         const h = r - 1 - (prep ? 1 : 0) - (comma ? 1 : 0);
         const head = toks[h];
         // (or "the first", "the last", "the only": "the first for which the cup was played")
-        const standing = ((ORDINALS[head?.w] || ['last', 'only', 'same'].includes(head?.w)) && toks[h - 1]?.w === 'the') || head?.w === 'final';
+        // (or a superlative or a kind of people after "the": "the youngest, whom everyone called a fool", "the poor, who")
+        const standing = ((ORDINALS[head?.w] || ['last', 'only', 'same'].includes(head?.w) || degreeOf(head?.w ?? '')?.degree === 'most' || PEOPLE_ADJS.has(adjOf(head?.w ?? ''))) && toks[h - 1]?.w === 'the') || head?.w === 'final';
         // (and a word English has no meaning for after a determiner or a quality: "a bicameral legislature that is called the National Diet")
         const unknownNoun = /^[a-z][a-z-]*$/.test(head?.w ?? '') && !englishWord(head.w) && !!toks[h - 1] && (DETS.has(toks[h - 1].w) || !!adjOf(toks[h - 1].w) || !!nounOf(toks[h - 1].w) || (/^[a-z]+$/.test(toks[h - 1].w) && !englishWord(toks[h - 1].w)));
         // (or a doing in -ing after its article or quality: "decided by a penalty kicking, in which Verusa prevailed")
@@ -1637,7 +1643,8 @@ function readNP(toks, i, missing, { compound = true, objectAt = false } = {}) {
     if (!any) return [null, i];
 
     // "the poor", "the dead": people of that kind
-    if (np.det === 'def' && np.adjs.length && !np.head && !np.pron && !np.proper && !np.unknown && PEOPLE_ADJS.has(np.adjs[np.adjs.length - 1])) { np.head = 'people'; np.plural = true; }
+    // (not "the youngest", "the poorest in the world": the one most so, said with the quality alone)
+    if (np.det === 'def' && np.adjs.length && !np.head && !np.pron && !np.proper && !np.unknown && PEOPLE_ADJS.has(np.adjs[np.adjs.length - 1]) && np.adjs[np.adjs.length - 2] !== 'most') { np.head = 'people'; np.plural = true; }
     // "the 1660 edition": the year the thing is of, said as the year
     if (np.yearLike && np.head && !np.pron && !np.proper) { np.year = np.numParts; np.num = null; np.numParts = null; np.figure = null; }
     delete np.yearLike;
@@ -1720,7 +1727,7 @@ function readClauseBody(toks, missing, sentenceQuestion) {
     for (;;) {
         const w = toks[i]?.w;
         if (!w || c.wh) break;
-        if (TIME_WORDS.has(w) && !(w === 'there' && isAux(toks[i + 1]?.w ?? ''))) { c.adverbs.push(w); i++; continue; }
+        if (TIME_WORDS.has(w) && !(w === 'there' && (isAux(toks[i + 1]?.w ?? '') || THERE_VERBS.has(toks[i + 1]?.w)))) { c.adverbs.push(w); i++; continue; }
         if (advOf(w)) { c.adverbs.push(advOf(w)); i++; continue; }
         // ("or extensively redeveloped": an adverb in -ly opening the clause, before its verb)
         if (lyAdverb(w) && !nounOf(w) && !adjOf(w) && !!verbOf(toks[i + 1]?.w ?? '')) { c.adverbs.push(lyAdverb(w)); i++; continue; }
@@ -1739,6 +1746,15 @@ function readClauseBody(toks, missing, sentenceQuestion) {
             }
         }
         break;
+    }
+    // ("In a village there lived an old shepherd", "there stood a temple": a verb of being somewhere after "there", before what was there)
+    if (toks[i]?.w === 'there' && THERE_VERBS.has(toks[i + 1]?.w) && !sentenceQuestion) {
+        const [np, j] = readNP(toks, i + 2, missing);
+        if (np && (np.head || np.proper || np.unknown) && !np.pron) {
+            const v = verbOf(toks[i + 1].w);
+            c.subject = np; c.verb = v.gloss; c.verbForm = toks[i + 1].w; c.tense = v.tense; c.adverbs.push('there'); c.thereVerb = true;
+            i = j;
+        }
     }
     // "there is a house in the forest": a house is in the forest
     if (toks[i]?.w === 'there' && isAux(toks[i + 1]?.w ?? '') && !sentenceQuestion) {
