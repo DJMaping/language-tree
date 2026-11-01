@@ -363,6 +363,11 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         one('She has lived here since she was a child.').obliques.some((o) => o.prep === 'from' && o.np?.head === 'time' && !!o.np?.rel)
         && one('Since you are tired, you should rest.').link === 'because'
         && one('A short-lived republic was established.').object?.adjs.includes('short'));
+    check('"after Taval, Emara, and Praesyu demanded its independence", "while Siana and Jshain drew": the clause a linking word opens takes the whole list of names',
+        clauses('Etretes declared independence after Taval, Emara, and Praesyu demanded its independence.')[1]?.link === 'after'
+        && clauses('Etretes declared independence after Taval, Emara, and Praesyu demanded its independence.')[1]?.subject?.and?.and?.proper === 'praesyu'
+        && clauses('Finae eliminated Chaenia 2–1, while Siana and Jshain drew 2–2.')[1]?.link === 'while'
+        && clauses('After the Kaastini Invasion of Alzuria, Hkuqo and the rest of the empire were fragmented.').length === 1);
     check('"anyone who steals will be punished" a relative on "someone", "a village called Bero lies on the coast" a name, "put the book back on the shelf"',
         one('Anyone who steals will be punished.').object?.rel?.gap === 'subject'
         && one('A village called Bero lies on the coast.').verb === 'lie (down)' && !!one('A village called Bero lies on the coast.').subject?.rel

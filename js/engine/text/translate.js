@@ -969,6 +969,18 @@ function splitClauses(tokens) {
                 && rest1.slice(0, -2).every((x) => DETS.has(x.w) || (quality(x) && !verbOf(x.w) && !nounOf(x.w)));
             // (nor the next of a list after a comma: "responsible for business, international trade, and enterprise")
             const listNext = t.w === ',' && nounSeg(rest1) && ['and', 'or', ','].includes(rest[until]?.w) && (!!nounOf(cur[cur.length - 1]?.w ?? '') || !!cur[cur.length - 1]?.proper);
+            // ("after Taval, Emara, and Praesyu demanded its independence": the last of names a linking word opened, their verb to come, no clause)
+            let li = cur.length - 1;
+            while (li >= 0 && (cur[li].proper || cur[li].name || [',', 'and'].includes(cur[li].w))) li--;
+            const namesOpened = t.w === 'and' && !!next[0]?.proper && li < cur.length - 3 && (li < 0 || ['after', 'before', 'until', 'when', 'while', 'because', 'since', 'as', 'if', 'although', 'though', 'once'].includes(cur[li].w))
+                && cur.slice(li + 1).some((x) => [',', 'and'].includes(x.w)) && isVerbish(next[1]);
+            if (namesOpened) { cur.push(t); continue; }
+            // (and the linking word's clause runs past that list to its verb)
+            if (CONJ.has(t.w) && !['and', 'or', 'but'].includes(t.w) && rest[0]?.proper) {
+                let k = 0;
+                while (rest[k] && (rest[k].proper || rest[k].name || [',', 'and'].includes(rest[k].w))) k++;
+                if (k > 2 && isVerbish(rest[k]) && !nounOf(rest[k].w)) { out.push(cur); cur = [t]; continue; }
+            }
             // (its full stop kept, so a noun ending the sentence is seen to end it: "and cultural centre of the Etirhan state.")
             if (hasVerb([...next.filter((x) => !CONJ.has(x.w)), ...(CONJ.has(rest[until]?.w) ? [{ w: rest[until].w, ends: true }] : [])]) && !(rest1.length === 1 && nounOf(rest1[0].w)) && !nounPair && !listNext) {
                 out.push(cur);
@@ -990,7 +1002,7 @@ function splitClauses(tokens) {
             const listAfterOpening = names && !!PREPS[cur[0].w] && !!cur[cur.length - 1].afterComma;
             // (not a phrase on what came before: "A third dispute, of an administrative rather than sporting character, arose")
             if (next.length && !PREPS[next[0].w] && thingList(next) && (nounOf(next[next.length - 1].w) || next[next.length - 1].kinds || names || ['the', 'a', 'an', 'my', 'his', 'her', 'our', 'their'].includes(next[0].w))
-                && (nounOf(cur[cur.length - 1].w) || cur[cur.length - 1].proper) && !TIME_WORDS.has(cur[0].w) && (!PREPS[cur[0].w] || listAfterOpening)) { cur.push({ w: 'and', proper: false }); continue; }
+                && (nounOf(cur[cur.length - 1].w) || cur[cur.length - 1].proper) && !TIME_WORDS.has(cur[0].w) && (!PREPS[cur[0].w] || listAfterOpening || (names && CONJ.has(cur[0].w) && cur.slice(1).every((x) => x.proper || x.name || x.w === 'and')))) { cur.push({ w: 'and', proper: false }); continue; }
         }
         // "the government built roads, schools and hospitals": a comma in a list after the verb is "and" too
         if (t.w === ',' && cur.length && hasVerb(cur) && (nounOf(cur[cur.length - 1].w) || cur[cur.length - 1].proper)) {
@@ -1717,7 +1729,9 @@ function readClauseBody(toks, missing, sentenceQuestion) {
     // a linking word; one that is a preposition too only where a clause follows it ("before the sun sets", not "before the war")
     // ("but after 1719 it surged": a linking word and then a phrase of its own opens a clause too)
     // (past an adverb in -ly before that verb: "until the Ashani ultimately established control")
-    const linkHere = () => { if (!PREPS[toks[0].w] || toks[0].participle || (PREPS[toks[1]?.w] && toks[1].w !== 'of')) return true; const [np, j] = readNP(toks, 1, new Set()); let k = j; while (toks[k] && /ly$/.test(toks[k].w) && !!lyAdverb(toks[k].w) && !nounOf(toks[k].w)) k++; return !!np && isVerbish(toks[k]); };
+    const linkHere = () => { if (!PREPS[toks[0].w] || toks[0].participle || (PREPS[toks[1]?.w] && toks[1].w !== 'of')) return true; const [np, j] = readNP(toks, 1, new Set()); let k = j; while (toks[k] && /ly$/.test(toks[k].w) && !!lyAdverb(toks[k].w) && !nounOf(toks[k].w)) k++; if (!!np && isVerbish(toks[k])) return true;
+        // (or past a list of names: "after Taval, Emara, and Praesyu demanded")
+        let n = 1; while (toks[n] && (toks[n].proper || toks[n].name || [',', 'and'].includes(toks[n].w))) n++; return n > 3 && isVerbish(toks[n]) && !nounOf(toks[n].w); };
     // ("when does the ship leave?" asks: "when" before an auxiliary in a question is the question word)
     // ("Additionally, if any laws are passed", "However, when the king died": an adverb before the linking word, said with the clause)
     if (toks[1] && !CONJ.has(toks[0].w) && (advOf(toks[0].w) || lyAdverb(toks[0].w)) && !nounOf(toks[0].w) && !adjOf(toks[0].w) && CONJ.has(toks[1].w) && !PREPS[toks[1].w] && !['and', 'or', 'but'].includes(toks[1].w)) {
