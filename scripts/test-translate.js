@@ -330,6 +330,13 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         && analyseEnglish('"Come here," said the old man.').sentences.flatMap((x) => x.clauses)[1]?.subject?.head === 'man (human)'
         && analyseEnglish('"Where are you going?" asked the boy.').sentences.flatMap((x) => x.clauses)[1]?.subject?.head === 'boy'
         && one('He told his wife what had happened.').said?.verb === 'happen');
+    check('"Does the road lead to the sea?", "Did the war end?" the verb after the subject, "A week ago, a stranger arrived", "took place" happened, "Attempts at reform failed"',
+        one('Does the road lead to the sea?').verb === 'lead' && one('Does the road lead to the sea?').subject?.head === 'road' && one('Did the war end?').tense === 'PST' && one('Did the war end?').subject?.head === 'war'
+        && one('How much does the bread cost?').verb === 'cost'
+        && one('A week ago, a stranger arrived in the town.').verb === 'arrive' && one('A week ago, a stranger arrived in the town.').subject?.head === 'stranger'
+        && one('The final took place at the stadium.').verb === 'happen'
+        && one('Attempts at reform failed.').verb === 'fail' && one('Attempts at a settlement happened over the century.').verb === 'happen'
+        && one('I will give you whatever you wish.').object?.rel?.gap === 'object');
     check('"anyone who steals will be punished" a relative on "someone", "a village called Bero lies on the coast" a name, "put the book back on the shelf"',
         one('Anyone who steals will be punished.').object?.rel?.gap === 'subject'
         && one('A village called Bero lies on the coast.').verb === 'lie (down)' && !!one('A village called Bero lies on the coast.').subject?.rel

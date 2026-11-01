@@ -550,6 +550,8 @@ function tokenise(sentence) {
         .replace(/\s*\((?=[A-Za-z0-9]*[A-Z0-9][a-z]*[A-Z0-9])[A-Z][A-Za-z0-9]{1,6}\)/g, '')
         // ("By late-1689", "in mid-1720": the time and its year)
         .replace(/\b(late|early|mid)-(\d)/gi, '$1 $2')
+        // ("as big as yours", "different from mine", "the horse is hers": a possessive standing for its thing, "your one")
+        .replace(/\b(as|than|from|like|is|was|are|were|and|or) (mine|yours|ours|theirs|hers)\b/g, (m, w, p) => `${w} ${{ mine: 'my', yours: 'your', ours: 'our', theirs: 'their', hers: 'her' }[p]} one`)
         // ("The award was, at the time, presented as recognition": the phrase between commas after its auxiliary goes after the verb)
         .replace(/\b(is|are|was|were), ((?:at|in|on|by|for|during|after|before|from)\s[^,]{1,40}), ([a-z]+(?:ed|en))\b/g, '$1 $3 $2');
     sentence = ordinalWords(bordersEach(sentence.replace(/^\s*(?:Note|NB|N\.B\.)\s*:\s*/i, '').replace(/, bounded by\b/g, ', bordered by')))
@@ -1128,7 +1130,9 @@ function readRelative(w, body, head, prep, missing) {
 function finiteIn(toks, h, whole = false) {
     let from = whole ? 0 : h;
     while (from > 0 && !atBoundary(toks[from - 1]) && !CONJ.has(toks[from - 1].w)) from--;
-    for (let k = from; k < h; k++) if (AUX.has(toks[k].w) || (['PST', 'PRS'].includes(verbOf(toks[k].w)?.tense) && !nounOf(toks[k].w) && !DETS.has(toks[k - 1]?.w))) return true;
+    // (not a verb in -s opening the clause before a preposition, a doing named: "Attempts at a settlement happened over the century")
+    for (let k = from; k < h; k++) if (AUX.has(toks[k].w) || (['PST', 'PRS'].includes(verbOf(toks[k].w)?.tense) && !nounOf(toks[k].w) && !DETS.has(toks[k - 1]?.w)
+        && !(k === 0 && /[^s]s$/.test(toks[k].w) && !!PREPS[toks[k + 1]?.w]))) return true;
     return false;
 }
 
@@ -1526,6 +1530,10 @@ function readNP(toks, i, missing, { compound = true, objectAt = false } = {}) {
         // (not before a noun it is a quality of: "of hosting rights", "in shipping containers")
         // (or as a verb's object before a comma or "and": "include mining, tourism and services")
         if (i === start && (!!PREPS[toks[i - 1]?.w] || (objectAt && [',', 'and', 'or'].includes(toks[i + 1]?.w))) && verbOf(w)?.tense === 'PROG' && !nounOf(w) && !nounOf(toks[i + 1]?.w ?? '') && convertedNoun(w)) { np.head = convertedNoun(w); any = true; continue; }
+        // ("Attempts at reform failed", "calls for change": a bare verb alone after a preposition, but "to", is the doing)
+        // (not after one that opens a clause too: "in the days before surrender was reduced")
+        if (i === start && !!PREPS[toks[i - 1]?.w] && !['to', 'than', 'as', 'like'].includes(toks[i - 1].w) && !CONJ.has(toks[i - 1].w) && verbOf(w)?.tense === 'PRS' && !/s$/.test(w) && !nounOf(w) && !adjOf(w) && !PRONOUNS[w] && !AUX.has(w)
+            && (!toks[i + 1] || atBoundary(toks[i + 1]) || CONJ.has(toks[i + 1].w) || (['PST'].includes(verbOf(toks[i + 1].w)?.tense) && !nounOf(toks[i + 1].w))) && convertedNoun(w)) { np.head = convertedNoun(w); any = true; continue; }
         // "the mean age", "live commentary": a verb's word before a noun, said with the quality the languages have for it (english.js ADJ_SENSES)
         const adjSense = ADJ_SENSES[w] && !np.head && !np.pron && toks[i + 1] && (nounOf(toks[i + 1].w) || !!adjOf(toks[i + 1].w) || (/^[a-z]+$/.test(toks[i + 1].w) && !englishWord(toks[i + 1].w))) && !AUX.has(toks[i + 1].w)
             ? (lexicon().get(ADJ_SENSES[w]) || []).find((c) => c.pos === 'adj') : null;
@@ -1722,7 +1730,8 @@ function readClauseBody(toks, missing, sentenceQuestion) {
             const [np, j] = readNP(toks, i + 1, missing);
             if (np) { c.obliques.push({ prep: w, np }); i = j; continue; }
         }
-        if (TIME_LEAD.has(w) || numberGlosses(w)) {
+        // ("A week ago, a stranger arrived", "a day later": the article too, before the time and "ago" or "later")
+        if (TIME_LEAD.has(w) || numberGlosses(w) || (['a', 'an'].includes(w) && TIME_NOUNS.has(nounOf(toks[i + 1]?.w ?? '')?.gloss) && ['ago', 'later', 'earlier'].includes(toks[i + 2]?.w))) {
             const [np, j] = readNP(toks, i, missing);
             if (np && TIME_NOUNS.has(np.head) && toks[j] && !verbOf(toks[j].w) && !isAux(toks[j].w)) {
                 const ago = toks[j].w === 'ago';
@@ -1796,8 +1805,11 @@ function readClauseBody(toks, missing, sentenceQuestion) {
     }
     if (!c.subject && !c.wh && !auxes.length && toks[i] && !nounOf(toks[i].w) && verbOf(toks[i].w)?.tense === 'PRS' && PREPS[toks[i + 1]?.w] && convertedNoun(toks[i].w)) {
         // "Travel between venues was arranged by rail": a verb with a phrase on it, and "was" after that, is the doing of it
+        // ("Attempts at a settlement failed": or a past that is no noun, the doing plural where English gives it an -s)
         const [pp, j] = readNP(toks, i + 2, new Set());
-        if (pp && AUX.has(toks[j]?.w ?? '')) { c.subject = { det: null, num: null, quant: null, adjs: [], head: convertedNoun(toks[i].w), pron: null, possessor: null, plural: false, and: null, proper: null }; i++; }
+        if (pp && (AUX.has(toks[j]?.w ?? '') || (verbOf(toks[j]?.w ?? '')?.tense === 'PST' && !nounOf(toks[j].w) && /[^s]s$/.test(toks[i].w)))) {
+            c.subject = { det: null, num: null, quant: null, adjs: [], head: convertedNoun(toks[i].w), pron: null, possessor: null, plural: /[^s]s$/.test(toks[i].w), and: null, proper: null }; i++;
+        }
     }
     // "Defending champions United Delet were eliminated", "Rising prices were a problem": an -ing before a noun, the clause's verb still to come, is a quality of the noun
     // (past any qualities: "descending warm, dry air suppresses cloud")
@@ -1813,7 +1825,13 @@ function readClauseBody(toks, missing, sentenceQuestion) {
     const pairSubject = !c.subject && !c.wh && !auxes.length && !!nounOf(toks[i]?.w ?? '') && ['and', 'or'].includes(toks[i + 1]?.w) && !!nounOf(toks[i + 2]?.w ?? '')
         && ['are', 'were'].includes(toks[i + 3]?.w);
     if (!c.subject && !c.existential && (!commandNoun || pairSubject) && toks[i] && (!verbOf(toks[i].w) || PRONOUNS[toks[i].w] || (nounOf(toks[i].w) && verbNext) || ingQuality || senseQuality || pairSubject)) {
-        const [np, j] = readNP(toks, i, missing);
+        let [np, j] = readNP(toks, i, missing);
+        // ("Does the road lead to the sea?", "Did the war end?", "How much does the bread cost?": after an inverted "do" or a modal the verb is
+        // still to come, so a last noun of the subject that is a bare verb too is that verb, no compound)
+        if (np && inverted && ['do', 'does', 'did', 'will', 'would', 'can', 'could', 'shall', 'should', 'may', 'might', 'must'].includes(auxes[0]) && !isVerbish(toks[j]) && j - 1 > i && verbOf(toks[j - 1].w)?.tense === 'PRS') {
+            const [bare, j2] = readNP(toks, i, new Set(), { compound: false });
+            if (bare && j2 < j && verbOf(toks[j2]?.w ?? '')) { np = bare; j = j2; }
+        }
         if (np) { c.subject = np; i = j; }
     }
     // "the road to the capital is long", "the man in the house": a phrase on the subject, where its verb is still to come
