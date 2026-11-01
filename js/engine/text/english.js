@@ -58,7 +58,7 @@ export const SENSES = {
     // "the empire stretched from the sea to the mountains": reached; "referred to as Cesen": called
     'stretched from': 'reached from', 'stretches from': 'reaches from', 'stretch from': 'reach from', 'stretching from': 'reaching from',
     'referred to as': 'called', 'refer to as': 'call', 'refers to as': 'calls',
-    'in support of': 'for', 'goals scored': 'goals', 'wherein': 'where', 'net zero': 'zero', 'in accordance with': 'like', 'despite having': 'despite', 'until recently': 'recently', 'semi-desert': 'dry', 'semi-arid': 'dry', 'one-sided': 'unequal', 'globally': 'in the world', 'armed forces': 'army', 'metric tons': 'tonnes', 'metric tonnes': 'tonnes',
+    'in support of': 'for', 'goals scored': 'goals', 'wherein': 'where', 'net zero': 'zero', 'in accordance with': 'like', 'despite having': 'despite', 'until recently': 'recently', 'semi-desert': 'dry', 'semi-arid': 'dry', 'one-sided': 'unequal', 'superpower': 'great power', 'superpowers': 'great powers', 'globally': 'in the world', 'armed forces': 'army', 'metric tons': 'tonnes', 'metric tonnes': 'tonnes',
     'in advance': 'earlier', 'pre-tournament': 'earlier', 'urban agglomeration': 'urban area', 'agglomeration': 'area',
     'checkered': 'harmed', 'chequered': 'harmed',
     // the World Cup pages' own: a shoot-out is kicking from the spot; a ball "branded" is called; "the table below" this one
@@ -252,7 +252,7 @@ export const MORE_SYNONYMS = {
     bother: 'trouble', appreciate: 'thank', excuse: 'forgive', favor: 'help', favour: 'help', abuse: 'hurt', capture: 'catch', captured: 'catch', delay: 'wait',
     dismiss: 'refuse', secretary: 'clerk', tied: 'level', disciplinary: 'hard', refereeing: 'referee', trio: 'group', pairing: 'pair', fishing: 'fish',
     marketing: 'trade (n)', stitch: 'sew', undertake: 'do', recycle: 'use', hike: 'walk', precise: 'true', uneasy: 'hard', exhausted: 'tired', demoralised: 'sad', demoralized: 'sad', periphery: 'edge', herder: 'shepherd', utilise: 'use', utilize: 'use', stunt: 'stop', treasury: 'storehouse', mobilise: 'gather', mobilize: 'gather',
-    alternate: 'change', harvesting: 'harvest', assemble: 'gather', entrant: 'member', draft: 'write', urbanised: 'urban', urbanized: 'urban', prefecture: 'province', assert: 'hold', preserve: 'keep',
+    alternate: 'change', harvesting: 'harvest', tension: 'trouble', assemble: 'gather', entrant: 'member', draft: 'write', urbanised: 'urban', urbanized: 'urban', prefecture: 'province', assert: 'hold', preserve: 'keep',
     boost: 'lift', associate: 'join', connect: 'join', link: 'join', mount: 'climb', retire: 'rest', graduate: 'finish', schedule: 'plan', guarantee: 'promise',
     // the third wave's neighbours (31 Oct 2026): the wiki's words read as its new concepts or the nearest older ones
     allocation: 'distribution', provision: 'supply', anthropomorphic: 'human', sponsorship: 'sponsor', destruction: 'ruin', endorsement: 'agreement',

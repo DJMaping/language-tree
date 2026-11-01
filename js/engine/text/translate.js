@@ -528,7 +528,11 @@ function tokenise(sentence) {
         .replace(/\s*\(\s*[\d,.]+\s*(?:sq\.?\s*|square\s+)?(?:mi|km|km2|km²|miles|kilometres|kilometers|metres|meters|ft|acres)\s*\)/gi, '')
         // ("The Best Player award (the FLLA Vairan Ball) was given", "Areoix Lie (representing the ACFVL)": an aside in brackets that is a thing
         // or a participle is said between commas, as the same thing said again; any other, "(Ayuma)", "(Group C)", loses only its brackets)
-        .replace(/\s*\(((?:the|a|an|his|her|its|their|[a-z]+ing|[a-z]+ed)\s[^(),;]{1,70})\)/gi, ', $1,').replace(/,\s*(?=[.!?;:,])/g, '');
+        .replace(/\s*\(((?:the|a|an|his|her|its|their|[a-z]+ing|[a-z]+ed)\s[^(),;]{1,70})\)/gi, ', $1,').replace(/,\s*(?=[.!?;:,])/g, '')
+        // ("The Central Business district (CBD) has": an abbreviation in brackets is the name said again, left out)
+        .replace(/\s*\([A-Z]{2,6}\)/g, '')
+        // ("The award was, at the time, presented as recognition": the phrase between commas after its auxiliary goes after the verb)
+        .replace(/\b(is|are|was|were), ((?:at|in|on|by|for|during|after|before|from)\s[^,]{1,40}), ([a-z]+(?:ed|en))\b/g, '$1 $3 $2');
     sentence = ordinalWords(bordersEach(sentence.replace(/^\s*(?:Note|NB|N\.B\.)\s*:\s*/i, '')))
         // ("an island country in west Quia": the quarter of a place named after it, "western Quia")
         .replace(/\b(north|south|east|west)\s+(?=\p{Lu}\p{Ll})/gu, (m, q) => `${q}ern `);
@@ -1441,7 +1445,9 @@ function readNP(toks, i, missing, { compound = true, objectAt = false } = {}) {
             && (ends(after2) || inPP || (nounOf(after2.w) && !PRONOUNS[after2.w] && !(verbOf(after2.w) && /(s|ed)$/.test(after2.w) && !nounOf(after2.w)?.plural) && !n2.plural && ends(toks[i + 3])) || runEnds(i + 1))) { np.adjs.push(n.gloss); any = true; continue; }
         // "the Bagusil Grand Stadium", "Velsar Park": a name with the kind of thing it names after it (not a verb: "Borshavi lies on the coast")
         // (a word that is a verb too only with a quality between, "the MAFVL qualifying tournament was contested", and no verb ending)
-        if (n && !np.head && np.proper && (!verbOf(w) || ((np.adjs.length || np.det) && !/(s|ed)$/.test(w) && (isVerbish(toks[i + 1]) || atBoundary(toks[i + 1]) || !!PREPS[toks[i + 1]?.w] || !!PRONOUNS[toks[i + 1]?.w])))) { np.head = n.gloss; if (n.plural) np.plural = true; if (toks[i].rel) np.rel = toks[i].rel; if (toks[i].appos) np.appos = toks[i].appos; if (toks[i].ppAside) np.pp ??= toks[i].ppAside; any = true; continue; }
+        if (n && !np.head && np.proper && (!verbOf(w) || ((np.adjs.length || np.det) && !/(s|ed)$/.test(w) && (isVerbish(toks[i + 1]) || atBoundary(toks[i + 1]) || !!PREPS[toks[i + 1]?.w] || !!PRONOUNS[toks[i + 1]?.w]))
+            // (or right before a past that is no noun: "New Ayuman contact began in 1240")
+            || (!/(s|ed)$/.test(w) && ['PST', 'PRF'].includes(verbOf(toks[i + 1]?.w ?? '')?.tense) && !nounOf(toks[i + 1].w)))) { np.head = n.gloss; if (n.plural) np.plural = true; if (toks[i].rel) np.rel = toks[i].rel; if (toks[i].appos) np.appos = toks[i].appos; if (toks[i].ppAside) np.pp ??= toks[i].ppAside; any = true; continue; }
         // (a name is a whole noun phrase: "Borshavi lies on the coast")
         if (n && !np.head && !np.proper) {
             np.head = n.gloss; if (n.plural) np.plural = true; any = true;
@@ -1616,7 +1622,11 @@ function readClauseBody(toks, missing, sentenceQuestion) {
     if (!c.verb && toks[i] && isAux(toks[i].w) && (sentenceQuestion || c.wh)) { auxes.push(toks[i].w); i++; c.question = !c.wh; inverted = true; }
     if (toks[i]?.w === 'not') { c.neg = true; i++; }
     // ("and officially became a republic": an adverb in -ly right before the clause's verb is how it was done)
-    while (!c.subject && toks[i] && /ly$/.test(toks[i].w) && !!lyAdverb(toks[i].w) && !nounOf(toks[i].w) && isVerbish(toks[i + 1]) && !nounOf(toks[i + 1].w)) { c.adverbs.push(lyAdverb(toks[i].w)); i++; }
+    // (one English has no meaning for is lost, not the subject: "and disputedly includes")
+    while (!c.subject && toks[i] && /ly$/.test(toks[i].w) && !nounOf(toks[i].w) && (!!lyAdverb(toks[i].w) || !englishWord(toks[i].w)) && isVerbish(toks[i + 1]) && !nounOf(toks[i + 1].w)) {
+        if (lyAdverb(toks[i].w)) c.adverbs.push(lyAdverb(toks[i].w)); else missing.add(toks[i].w);
+        i++;
+    }
     // the subject, unless the clause starts with its verb (a command). A word
     // that is both ("rain", "fear") is a subject when a verb follows it.
     const verbNext = toks[i + 1] && (verbOf(toks[i + 1].w) || isAux(toks[i + 1].w) || (() => {
@@ -1687,9 +1697,12 @@ function readClauseBody(toks, missing, sentenceQuestion) {
     const veryQuality = (k) => toks[k]?.w === 'very' && !!adjOf(toks[k + 1]?.w ?? '');
     // (and an adverb in -ly between an auxiliary and its verb: "were newly built", "was widely recognised")
     const lyBetween = (k) => auxes.length > 0 && !!lyAdverb(toks[k]?.w ?? '') && !nounOf(toks[k].w) && !adjOf(toks[k].w) && !!verbOf(toks[k + 1]?.w ?? '');
-    while (toks[i] && (isAux(toks[i].w) || beAux(i) || toks[i].w === 'not' || (TIME_WORDS.has(toks[i].w) && !veryQuality(i)) || advOf(toks[i].w) || lyBetween(i) || toks[i].w === 'going')) {
+    // (and an -ly word English has no meaning for before the verb: "It disputedly includes the reclaimed land")
+    const lyUnknown = (k) => /^[a-z]+ly$/.test(toks[k]?.w ?? '') && !englishWord(toks[k].w) && isVerbish(toks[k + 1]);
+    while (toks[i] && (isAux(toks[i].w) || beAux(i) || toks[i].w === 'not' || (TIME_WORDS.has(toks[i].w) && !veryQuality(i)) || advOf(toks[i].w) || lyBetween(i) || lyUnknown(i) || toks[i].w === 'going')) {
         const w = toks[i].w;
-        if (w === 'not') c.neg = true;
+        if (lyUnknown(i)) missing.add(w);
+        else if (w === 'not') c.neg = true;
         else if (lyBetween(i)) c.adverbs.push(lyAdverb(w));
         else if (TIME_WORDS.has(w)) c.adverbs.push(w);
         else if (advOf(w)) c.adverbs.push(advOf(w));
