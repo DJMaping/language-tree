@@ -1217,7 +1217,7 @@ function extractAppositions(toks, missing) {
         }
         // (or at the sentence's end, after its verb: "... by Halvor Marzeti, his fourth goal of the tournament.")
         const last = (!toks[j] || ['.', '!', '?'].includes(toks[j].w)) && toks.slice(0, k).some(isVerbish);
-        if (!np || np.pron || !(np.head || np.proper) || !(np.det || np.proper || np.possessor || np.label) || !((toks[j]?.w === ',' && isVerbish(toks[j + 1])) || last)) continue;
+        if (!np || np.pron || !(np.head || np.proper) || !(np.det || np.proper || np.possessor || np.label) || (last && !np.det && !np.possessor) || !((toks[j]?.w === ',' && isVerbish(toks[j + 1])) || last)) continue;
         toks[k - 1] = { ...head, appos: np };
         toks.splice(k, (last ? j : j + 1) - k);
         for (const m of lacking) missing.add(m);
@@ -1449,7 +1449,9 @@ function readNP(toks, i, missing, { compound = true, objectAt = false } = {}) {
         if (toks[i].score && any) break;
         if (proper && !np.head && !np.pron && !np.proper) { np.proper = toks[i].w; np.head = null; any = true; if (toks[i].rel) np.rel = toks[i].rel; if (toks[i].appos) np.appos = toks[i].appos; continue; }
         if (!np.head && !np.pron && !np.proper && /^[a-z][a-z-]*[a-z]$/.test(w) && !verbOf(w) && !PREPS[w] && !TIME_WORDS.has(w) && !CONJ.has(w) && !WH[w] && !INTERJ[w] && !['not', 'to'].includes(w) && !AUX.has(w)
-            && (any || toks[i + 1]?.w === undefined || verbOf(toks[i + 1]?.w ?? '') || PREPS[toks[i + 1]?.w] || (i === start && !!PREPS[toks[i - 1]?.w]))) {
+            && (any || toks[i + 1]?.w === undefined || verbOf(toks[i + 1]?.w ?? '') || PREPS[toks[i + 1]?.w] || (i === start && !!PREPS[toks[i - 1]?.w])
+                // (or before the noun it is a quality of: "abject poverty still exists")
+                || (!!nounOf(toks[i + 1]?.w ?? '') && !verbOf(toks[i + 1].w) && !/ly$/.test(w)))) {
             // an English word with no meaning in the lexicon: before a noun a
             // modifier, else in the noun's place
             missing.add(w); any = true;
@@ -1905,7 +1907,7 @@ export function analyseEnglish(text) {
         const statementStart = (part) => part.some((t) => verbOf(t.w) || ['am', 'is', 'are', 'was', 'were', 'will'].includes(t.w));
         const first = toks.findIndex((t) => t.w === ','), last = toks.map((t) => t.w).lastIndexOf(',');
         // (not a name opening a list of them: "Lycroa, Ohtina and Emara border it", another name, then "and" or a comma before any verb)
-        const after = toks.slice(first + 1), verbAt = after.findIndex(isVerbish), joinAt = after.findIndex((t) => t.w === 'and' || t.w === ',');
+        const after = toks.slice(first + 1), verbAt = after.findIndex(isVerbish), joinAt = after.findIndex((t) => t.w === 'and' || t.w === 'or' || t.w === ',');
         const listGoesOn = !!after[0]?.name && joinAt >= 0 && (verbAt < 0 || joinAt < verbAt);
         if (first > 0 && !listGoesOn && (commandStart(toks.slice(first + 1)) || (statementStart(toks.slice(first + 1)) && calledBy(fullNP(toks.slice(0, first))))) && fullNP(toks.slice(0, first))) {
             vocative = fullNP(toks.slice(0, first)); vocativeAt = 'start'; toks = toks.slice(first + 1);

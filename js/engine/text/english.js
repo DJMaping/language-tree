@@ -58,7 +58,7 @@ export const SENSES = {
     // "the empire stretched from the sea to the mountains": reached; "referred to as Cesen": called
     'stretched from': 'reached from', 'stretches from': 'reaches from', 'stretch from': 'reach from', 'stretching from': 'reaching from',
     'referred to as': 'called', 'refer to as': 'call', 'refers to as': 'calls',
-    'in support of': 'for', 'goals scored': 'goals', 'wherein': 'where', 'net zero': 'zero', 'globally': 'in the world', 'armed forces': 'army', 'metric tons': 'tonnes', 'metric tonnes': 'tonnes',
+    'in support of': 'for', 'goals scored': 'goals', 'wherein': 'where', 'net zero': 'zero', 'in accordance with': 'like', 'globally': 'in the world', 'armed forces': 'army', 'metric tons': 'tonnes', 'metric tonnes': 'tonnes',
     'in advance': 'earlier', 'pre-tournament': 'earlier', 'urban agglomeration': 'urban area', 'agglomeration': 'area',
     'checkered': 'harmed', 'chequered': 'harmed',
     // the World Cup pages' own: a shoot-out is kicking from the spot; a ball "branded" is called; "the table below" this one
@@ -251,7 +251,7 @@ export const MORE_SYNONYMS = {
     repeat: 'say', quote: 'say', swear: 'promise', suspect: 'doubt', register: 'write', update: 'change', download: 'take', click: 'push', pack: 'gather', reserve: 'keep', recover: 'heal',
     bother: 'trouble', appreciate: 'thank', excuse: 'forgive', favor: 'help', favour: 'help', abuse: 'hurt', capture: 'catch', captured: 'catch', delay: 'wait',
     dismiss: 'refuse', secretary: 'clerk', tied: 'level', disciplinary: 'hard', refereeing: 'referee', trio: 'group', pairing: 'pair', fishing: 'fish',
-    marketing: 'trade (n)', stitch: 'sew', undertake: 'do', recycle: 'use', hike: 'walk', assemble: 'gather', entrant: 'member', draft: 'write', urbanised: 'urban', urbanized: 'urban', prefecture: 'province', assert: 'hold', preserve: 'keep',
+    marketing: 'trade (n)', stitch: 'sew', undertake: 'do', recycle: 'use', hike: 'walk', annex: 'take', precise: 'true', uneasy: 'hard', assemble: 'gather', entrant: 'member', draft: 'write', urbanised: 'urban', urbanized: 'urban', prefecture: 'province', assert: 'hold', preserve: 'keep',
     boost: 'lift', associate: 'join', connect: 'join', link: 'join', mount: 'climb', retire: 'rest', graduate: 'finish', schedule: 'plan', guarantee: 'promise',
     // the third wave's neighbours (31 Oct 2026): the wiki's words read as its new concepts or the nearest older ones
     allocation: 'distribution', provision: 'supply', anthropomorphic: 'human', sponsorship: 'sponsor', destruction: 'ruin', endorsement: 'agreement',
@@ -311,7 +311,7 @@ export const NOUN_SENSES = { reserve: 'supply', score: 'result', preserve: 'park
  */
 export const VERB_SENSES = {
     // ("styled as the Ayuman Continental Tournament": called so; "has experienced stable growth": has seen it)
-    style: 'call', experience: 'see', frame: 'show',
+    style: 'call', experience: 'see', frame: 'show', store: 'keep',
     claim: 'take', defeat: 'win', beat: 'win', concede: 'give', score: 'make', hold: 'hold', stage: 'hold', separate: 'divide', state: 'say', average: 'make', place: 'put', list: 'write', captain: 'lead', rank: 'order', name: 'call', dress: 'wear',
     award: 'give', present: 'give', allocate: 'give', grant: 'give', emerge: 'appear', commission: 'order', border: 'touch', base: 'build', involve: 'join',
     feature: 'show', mark: 'show', title: 'call', field: 'send', top: 'lead', head: 'lead', house: 'hold', land: 'arrive', ship: 'send', permit: 'allow',
