@@ -552,6 +552,8 @@ function tokenise(sentence) {
         .replace(/\s*\((?=[A-Za-z0-9]*[A-Z0-9][a-z]*[A-Z0-9])[A-Z][A-Za-z0-9]{1,6}\)/g, '')
         // ("By late-1689", "in mid-1720": the time and its year)
         .replace(/\b(late|early|mid)-(\d)/gi, '$1 $2')
+        // ("Alzuria, and specifically Ealdorii, holds religious significance": the one singled out between commas is the second of a pair)
+        .replace(/, and (?:specifically|especially|particularly|notably|above all) ([^,]{1,40}), /g, ' and $1 ')
         // ("as big as yours", "different from mine", "the horse is hers": a possessive standing for its thing, "your one")
         .replace(/\b(as|than|from|like|is|was|are|were|and|or) (mine|yours|ours|theirs|hers)\b/g, (m, w, p) => `${w} ${{ mine: 'my', yours: 'your', ours: 'our', theirs: 'their', hers: 'her' }[p]} one`)
         // ("The award was, at the time, presented as recognition": the phrase between commas after its auxiliary goes after the verb)
