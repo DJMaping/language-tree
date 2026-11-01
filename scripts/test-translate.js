@@ -235,9 +235,9 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
     check('"it borders A to the east, B to the south...", "bordered on the northeast by A, on the northwest by B", "to the south and east" one side',
         clauses(SIANA).length === 4 && clauses(SIANA)[3].object?.proper === 'rianian' && clauses(FINCEN).length === 3 && clauses(FINCEN)[1].subject?.proper === 'lake uterri'
         && clauses('Elja is bordered by the ocean to the north, and Maalle to the south and east.').length === 2);
-    check('"stretched from the sea to the mountains" reached, "referred to as Cesen" called, "include Ralut and Zelvori, the holiest city"',
+    check('"stretched from the sea to the mountains" reached, "referred to as Cesen" called, "include Ralut and Zelvori, the holiest city" Zelvori said again',
         one('The empire stretched from the sea to the mountains.').verb === 'reach' && one('They are referred to as Cesen.').verb === 'call'
-        && one('Other cities include Ralut and Zelvori, the holiest city in the land.').object?.and?.and?.adjs.includes('holy'));
+        && one('Other cities include Ralut and Zelvori, the holiest city in the land.').object?.and?.appos?.adjs.includes('holy'));
     // a participle after a comma is no command
     const DRAWN = clauses('Thirty-two nations qualified for the tournament, drawn from the seven confederations, and contested 64 matches.');
     const SHARING = clauses('It spans three time zones, sharing land borders with nine other countries.');
@@ -295,6 +295,17 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
     check('"The country\'s capital and largest city is Sjoran" one thing, "The king and the queen were old" two, "Located between the oceans, it is bordered" done to it',
         one("The country's capital and largest city is Sjoran.").subject?.oneThing === true && !one('The king and the queen were old.').subject?.oneThing
         && one('Located between the oceans, it is bordered to the east by the sea.').object?.pron?.gloss === 'it');
+    check('"Verusa beat Raledria 2-1" past, "ranking it the largest city" what it ranked as, "the political and cultural centre of the Etirhan state" one thing',
+        one('Verusa beat Raledria 2–1 in the final.').tense === 'PST' && one('They beat the drum.').tense === 'PRS'
+        && clauses('The city had a population of 10,000, ranking it the largest city in the world.')[1]?.predicate?.np?.head === 'city'
+        && one('Albiran is the political and cultural centre of the Etirhan state.').predicate?.np?.head === 'centre');
+    check('"bounded by the mountains to the south and the ocean to the north" each, "To the east, the desert transitions", "gradually merge"',
+        clauses('The desert lies within Jathua, bounded by the mountains to the south and the ocean to the north.').length === 3
+        && one('To the east, the desert transitions into the Coroa.').subject?.head === 'desert' && one('Its southern parts gradually merge into the mountains.').verb === 'join');
+    check('"also known as the Dyrswo Steppe" now, "formerly known as" then; "Etirha, an Atirhan economy ... in the world" said again; "the seat of", "a desert spanning across Quia"',
+        one('The Dyrswo Desert, also known as the Dyrswo Steppe, is large.').subject?.rel?.clause?.tense === 'PRS' && one('The Dyrswo Desert, formerly known as the Dyrswo Steppe, is large.').subject?.rel?.clause?.tense === 'PST'
+        && !!one('Albiran is the capital of Etirha, an Atirhan economy and the sixth-largest economy by GDP in the world.').predicate?.np?.possessor?.appos
+        && one('It is the seat of the association.').predicate?.np?.head === 'centre' && one('It is a desert spanning across Quia.').predicate?.np?.rel?.clause?.verb === 'cover');
     check('"the king quickly built a wall", "Iainoa formally proclaimed independence": an adverb in -ly between the subject and its verb leaves the verb a verb',
         one('The king quickly built a wall.').verb === 'build' && one('The king quickly built a wall.').adverbs.includes('quick')
         && one('Iainoa formally proclaimed independence.').object?.head === 'independence' && one('She slowly walks to the river.').verb === 'walk');

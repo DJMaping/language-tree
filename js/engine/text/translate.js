@@ -138,7 +138,9 @@ export function englishPlural(n) {
 /** The ordinals: the lexicon's first three, and from the fourth the number itself, as many languages say them (Chinese di-si, Swahili wa nne "of four"). */
 const ORDINALS = { first: 'first', second: 'second (ordinal)', third: 'third', fourth: 'four', fifth: 'five', sixth: 'six', seventh: 'seven', eighth: 'eight', ninth: 'nine', tenth: 'ten' };
 /** The English verbs whose second thing is what the first became or is called ("made them champions", "was judged a success"). */
-const MAKES_INTO = /^(?:make|makes|made|making|call|calls|called|calling|name|names|named|naming|elect|elects|elected|crown|crowned|consider|considers|considered|judge|judged|deem|deemed|declare|declared|appoint|appointed)$/;
+/** Verbs whose past is their bare form ("beat", "put"): after a singular subject, with no "-s", English means the past. */
+const SAME_PAST = new Set(['beat', 'put', 'set', 'cut', 'hit', 'let', 'cast', 'spread', 'shed', 'hurt', 'cost', 'quit', 'bid', 'burst', 'split', 'shut', 'upset', 'broadcast', 'forecast']);
+const MAKES_INTO = /^(?:make|makes|made|making|call|calls|called|calling|name|names|named|naming|elect|elects|elected|crown|crowned|consider|considers|considered|judge|judged|deem|deemed|declare|declared|appoint|appointed|rank|ranks|ranked|ranking)$/;
 /** The verbs that take two objects, a receiver and a thing ("gave the child water") or a thing and what it is made ("named him king"). */
 // (not "write" or "read": "the table lists the leading nations" is one thing listed, as most of the wiki's are)
 const TWO_OBJECTS = new Set(['give', 'send', 'show', 'tell', 'offer', 'bring', 'teach', 'lend', 'pay', 'sell', 'buy', 'promise', 'owe', 'ask', 'wish', 'make', 'call',
@@ -530,7 +532,7 @@ function tokenise(sentence) {
         // (a dash standing between words, "Two teams - Iainoa and Astye - were eliminated", is a comma)
         .replace(/\s[-–—]\s/g, ', ')
         // (a measure given again in another unit, in brackets, "7,491,042 square kilometres (4,654,717 sq mi)", said once)
-        .replace(/\s*\(\s*[−-]?[\d,.]+\s*(?:sq\.?\s*|square\s+)?(?:mi|km|km2|km²|miles|kilometres|kilometers|metres|meters|ft|acres|in|inches|°\s*[CF])\s*\)/gi, '')
+        .replace(/\s*\(\s*(?:(?:around|about|approximately|roughly|nearly|over|c\.|ca\.)\s*)?[−-]?[\d,.]+\s*(?:sq\.?\s*|square\s+)?(?:mi²|mi2|mi|km|km2|km²|miles|kilometres|kilometers|metres|meters|ft|acres|in|inches|°\s*[CF])\s*\)/gi, '')
         // ("The Best Player award (the FLLA Vairan Ball) was given", "Areoix Lie (representing the ACFVL)": an aside in brackets that is a thing
         // or a participle is said between commas, as the same thing said again; any other, "(Ayuma)", "(Group C)", loses only its brackets)
         // ("its three largest metropolitan areas (excluding Albiran) are": one that leaves out or takes in is a phrase on its noun, no aside)
@@ -543,7 +545,7 @@ function tokenise(sentence) {
         .replace(/\b(late|early|mid)-(\d)/gi, '$1 $2')
         // ("The award was, at the time, presented as recognition": the phrase between commas after its auxiliary goes after the verb)
         .replace(/\b(is|are|was|were), ((?:at|in|on|by|for|during|after|before|from)\s[^,]{1,40}), ([a-z]+(?:ed|en))\b/g, '$1 $3 $2');
-    sentence = ordinalWords(bordersEach(sentence.replace(/^\s*(?:Note|NB|N\.B\.)\s*:\s*/i, '')))
+    sentence = ordinalWords(bordersEach(sentence.replace(/^\s*(?:Note|NB|N\.B\.)\s*:\s*/i, '').replace(/, bounded by\b/g, ', bordered by')))
         // ("an island country in west Quia": the quarter of a place named after it, "western Quia")
         .replace(/\b(north|south|east|west)\s+(?=\p{Lu}\p{Ll})/gu, (m, q) => `${q}ern `);
     // ("from 4 to 26 June 1720", "between 1 and 29 June": each day with its month)
@@ -585,6 +587,8 @@ function tokenise(sentence) {
     s = s.replace(/\bas soon as\b/g, 'when').replace(/\bas ([a-z]+) as\b/g, (m, a) => (quality(a) ? `${a} like` : m));
     // ("a biodiversity hotspot as well as the unique Virauza Region": and, before "as well" becomes "also")
     s = s.replace(/\bas well as\b/g, 'and');
+    // ("is the seat of the Ukhdari Arraby Association": where it sits, its centre, no chair; ", bounded by the mountains": bordered)
+    s = s.replace(/\bthe seat of\b/g, 'the centre of');
     // (", as it is not possible to devise", ", as it accounts for 9%": "as" before a clause of its own is because)
     s = s.replace(/, as (it|they|he|she|we|this|there) (is|are|was|were|has|have|had|does|did|can|could|will|would|[a-z]+s)\b/g, (m, who, v) => (AUX.has(v) || verbOf(v)?.tense === 'PRS' || (convertedVerb(v) && !verbOf(v)) ? `, because ${who} ${v}` : m));
     // "neither the king nor the queen came": the king and the queen, and the clause said with "not" (analyseEnglish)
@@ -626,6 +630,8 @@ function tokenise(sentence) {
     s = s.replace(/\bsquare (kilomet(?:re|er)s?|miles?|met(?:re|er)s?)\b/g, 'sq $1');
     // "the region known as the Demeeri": the region that is called so (not "he is known as the king", nor between commas, a participle there)
     // (nor after a word that says how it is known, ", commonly known as Amchan,", which is the participle)
+    // ("formerly known as Esduna", "and historically known as the Caldiev Islands": a name it had, said as one)
+    s = s.replace(/,? (?:and )?(?:formerly|historically|once|originally|previously|initially) known as /g, ', which was known as ');
     const ADV_KNOWN = 'commonly|also|locally|widely|popularly|often|sometimes|historically|formerly|officially|usually|generally';
     s = s.replace(new RegExp(`(?<!\\b(?:is|are|was|were|be|been|being|became|become|${ADV_KNOWN}|,)) (?:(?:${ADV_KNOWN}) )?known as `, 'g'), ' that is called ')
         // (", commonly known as Amchan,": the participle between commas, its "commonly" said by the participle alone)
@@ -724,7 +730,9 @@ function tokenise(sentence) {
     // a capital mid-sentence is a name; so is one at the start that is no English word ("Borshavi is big")
     // (one English knows only by reading a suffix off it is a name: "Arten" is no "art-en")
     const plainEnglish = (w) => { NO_DERIVE = true; try { return englishWord(w); } finally { NO_DERIVE = false; } };
-    const caps = new Set(raw.filter((t, i) => /^\p{Lu}/u.test(t) && (i > 0 || !plainEnglish(t.toLowerCase()))).map((t) => t.toLowerCase()));
+    // (nor an adverb English builds, opening the sentence before its comma: "Topographically, the desert")
+    const adverbFirst = (t, i) => i === 0 && raw[1] === ',' && /^\p{Lu}[a-z]{3,}(?:ically|ally|ously|ively|fully|lessly|ently|antly|arly|ably|ibly)$/u.test(t);
+    const caps = new Set(raw.filter((t, i) => /^\p{Lu}/u.test(t) && (i > 0 || !(plainEnglish(t.toLowerCase()) || adverbFirst(t, i)))).map((t) => t.toLowerCase()));
     // a name of two words, joined by the caller ("Port_Kahina"), is one name
     const isName = (t) => caps.has(t) || (t.includes('_') && t.split('_').every((p) => caps.has(p)));
     // Andah's own farm species are words, not names, though written with a capital (lexicon/relabel.js): "Farl" is the old "dog"
@@ -844,7 +852,19 @@ function splitClauses(tokens) {
     // (and a noun's verb in its past after a noun: "the group worked, while...", "work" a noun the language makes a verb of)
     const pastAfterNoun = (toks, k) => k > 0 && /ed$/.test(toks[k].w) && (!!nounOf(toks[k - 1].w) || toks[k - 1].proper) && !DETS.has(toks[k - 1].w) && !!convertedVerb(toks[k].w);
     // (an auxiliary after "this" or "that" is a verb still: "This is wrong because...")
-    const hasVerb = (toks, opening = false) => toks.some((t, k) => (verbOf(t.w) && !(k > 0 && DETS.has(toks[k - 1].w) && !AUX.has(t.w))) || ['will', 'can', 'must'].includes(t.w) || ((afterSubject(toks, k) || pastAfterNoun(toks, k)) && !!convertedVerb(t.w)))
+    // (or opening what follows "and", before the thing it was done to: "and issued a clarification", "issue" a noun the language makes a verb of)
+    const pastOpening = (toks, k) => (k === 0 || (k === 1 && CONJ.has(toks[0].w))) && /ed$/.test(toks[k].w) && !!toks[k + 1] && (DETS.has(toks[k + 1].w) || !!PRONOUNS[toks[k + 1].w]);
+    // (nor a noun after "the" and the names or qualities on it: "the centre of the Etirhan state", "a large state")
+    const detThrough = (toks, k) => {
+        let j = k - 1;
+        while (j >= 0 && (toks[j].proper || toks[j].name || (!!adjOf(toks[j].w) && !verbOf(toks[j].w)))) j--;
+        // (where it ends its phrase: "the Knac Steppe lies to its south", "the Pashal Elunt state splintered" keep their verbs)
+        // (a stretch cut at a comma ends there too, but is no sign: "Under the Dahlii rule, Dahe experienced")
+        // (or before the "and" that ends the stretch: "and cultural centre of the Etirhan state | and was the host city")
+        const ends = !!toks[k + 1] && (!!toks[k + 1].ends || ['.', '!', '?', 'of'].includes(toks[k + 1].w));
+        return j < k - 1 && j >= 0 && DETS.has(toks[j].w) && ends && !/(?:s|ed)$/.test(toks[k].w);
+    };
+    const hasVerb = (toks, opening = false) => toks.some((t, k) => (verbOf(t.w) && !(k > 0 && DETS.has(toks[k - 1].w) && !AUX.has(t.w)) && !(!!nounOf(t.w) && !AUX.has(t.w) && detThrough(toks, k))) || ['will', 'can', 'must'].includes(t.w) || ((afterSubject(toks, k) || pastAfterNoun(toks, k) || pastOpening(toks, k)) && !!convertedVerb(t.w)))
         || (opening && toks.length > 1 && nounCommand(toks, 0));
     // (a part of a list whose only verb is an -ing before the noun it ends on is a thing: ", broadcasting infrastructure and the volunteers")
     // (or each word that is a verb too is a noun after an article, a quality or a noun: "international trade", "the rule of law";
@@ -893,11 +913,12 @@ function splitClauses(tokens) {
             const lastW = rest1[rest1.length - 1]?.w ?? '', prevW = rest1[rest1.length - 2]?.w ?? '';
             // (only that noun phrase: what comes before the two nouns is its article and qualities)
             // (after "and" or "or" only: after "when" or "because" the clause runs on past the next "and")
-            const nounPair = ['and', 'or'].includes(t.w) && rest1.length >= 2 && !!nounOf(lastW) && !/s$/.test(lastW) && !!nounOf(prevW) && !nounOf(prevW).plural && prevW !== 'people'
+            const nounPair = ['and', 'or'].includes(t.w) && rest1.length >= 2 && !!nounOf(lastW) && (!/s$/.test(lastW) || ['species', 'series'].includes(lastW)) && !!nounOf(prevW) && !nounOf(prevW).plural && prevW !== 'people'
                 && rest1.slice(0, -2).every((x) => DETS.has(x.w) || (quality(x) && !verbOf(x.w) && !nounOf(x.w)));
             // (nor the next of a list after a comma: "responsible for business, international trade, and enterprise")
             const listNext = t.w === ',' && nounSeg(rest1) && ['and', 'or', ','].includes(rest[until]?.w) && (!!nounOf(cur[cur.length - 1]?.w ?? '') || !!cur[cur.length - 1]?.proper);
-            if (hasVerb(rest1) && !(rest1.length === 1 && nounOf(rest1[0].w)) && !nounPair && !listNext) {
+            // (its full stop kept, so a noun ending the sentence is seen to end it: "and cultural centre of the Etirhan state.")
+            if (hasVerb([...next.filter((x) => !CONJ.has(x.w)), ...(CONJ.has(rest[until]?.w) ? [{ w: rest[until].w, ends: true }] : [])]) && !(rest1.length === 1 && nounOf(rest1[0].w)) && !nounPair && !listNext) {
                 out.push(cur);
                 cur = CONJ.has(t.w) ? [t] : [];
                 if (t.w === ',' && tokens[i + 1]) tokens[i + 1] = { ...tokens[i + 1], afterComma: true };
@@ -914,7 +935,8 @@ function splitClauses(tokens) {
             const names = next.length === 1 && next[0].name && cur[cur.length - 1].name && ['and', 'or', ','].includes(rest[until]?.w);
             // (after an opening phrase too, where the first name had a comma before it: "In 1384, Athnul, Ethana and...")
             const listAfterOpening = names && !!PREPS[cur[0].w] && !!cur[cur.length - 1].afterComma;
-            if (next.length && thingList(next) && (nounOf(next[next.length - 1].w) || next[next.length - 1].kinds || names || ['the', 'a', 'an', 'my', 'his', 'her', 'our', 'their'].includes(next[0].w))
+            // (not a phrase on what came before: "A third dispute, of an administrative rather than sporting character, arose")
+            if (next.length && !PREPS[next[0].w] && thingList(next) && (nounOf(next[next.length - 1].w) || next[next.length - 1].kinds || names || ['the', 'a', 'an', 'my', 'his', 'her', 'our', 'their'].includes(next[0].w))
                 && (nounOf(cur[cur.length - 1].w) || cur[cur.length - 1].proper) && !TIME_WORDS.has(cur[0].w) && (!PREPS[cur[0].w] || listAfterOpening)) { cur.push({ w: 'and', proper: false }); continue; }
         }
         // "the government built roads, schools and hospitals": a comma in a list after the verb is "and" too
@@ -1089,6 +1111,9 @@ function finiteIn(toks, h, whole = false) {
  * Whether a past form is the participle too ("held", "built", "known", "contested"), so it can stand after its noun as "which was held";
  * not a past only ("went", "came", "saw"), which after a noun is the clause's verb.
  */
+/** Participles that say a state ("known as", "situated in"), true when the clause around them is, not something done once. */
+const STATE_PARTICIPLES = new Set(['known', 'called', 'named', 'nicknamed', 'situated', 'located', 'considered', 'regarded', 'owned', 'governed', 'ruled', 'bordered',
+    'surrounded', 'inhabited', 'populated', 'dominated', 'covered', 'based', 'centred', 'centered', 'headquartered', 'recognised', 'recognized', 'listed', 'ranked', 'linked', 'connected', 'divided']);
 const PURE_PAST = new Set(['came', 'became', 'ran', 'overcame']);
 function participleForm(w) {
     const irr = IRREGULAR_VERBS[w];
@@ -1137,8 +1162,11 @@ function extractRelatives(toks, missing) {
         // trophy", the -ing a quality before its noun; nor a verb's own -ing, "were governing")
         const ingReduced = !zero && !participle && !reduced && /ing$/.test(w) && vw?.tense === 'PROG' && !AUX.has(toks[r - 2]?.w ?? '')
             && !!nounOf(toks[r - 1].w) && !PRONOUNS[toks[r - 1].w] && !toks[r - 1].proper && !AUX.has(toks[r + 1]?.w ?? '')
-            && (DETS.has(toks[r + 1]?.w) || !!toks[r + 1]?.proper || (!!adjOf(toks[r + 1]?.w ?? '') && !nounOf(toks[r + 1].w) && !!nounOf(toks[r + 2]?.w ?? '')))
-            && auxAfter(toks, r + 1);
+            && (((DETS.has(toks[r + 1]?.w) || !!toks[r + 1]?.proper || (!!adjOf(toks[r + 1]?.w ?? '') && !nounOf(toks[r + 1].w) && !!nounOf(toks[r + 2]?.w ?? '')))
+            && auxAfter(toks, r + 1))
+                // (or after the clause's own verb, a preposition next: "it is a desert spanning across Quia", not a time, "spent years fighting")
+                // (nor "the second penalty kicking in history", a shoot-out, the -ing the end of the noun)
+                || (!!PREPS[toks[r + 1]?.w] && toks[r + 1].w !== 'of' && !TIME_NOUNS.has(nounOf(toks[r - 1].w)?.gloss) && toks[r - 1].w !== 'penalty' && finiteIn(toks, r - 1)));
         if ((!REL_WORDS.has(w) && !zero && !participle && !reduced && !ingReduced) || (toks[r].proper && !zero)) continue;
         // "the cup, which had been awarded since 1668 and which was presented to the winners": a second one on the same noun, after "and"
         if (['who', 'which', 'that'].includes(w) && ['and', 'but', 'or'].includes(toks[r - 1]?.w) && toks[r - 2]?.rel) {
@@ -1171,7 +1199,9 @@ function extractRelatives(toks, missing) {
         if ((w === 'that' || zero) && (CONTENT_NOUNS.has(head.w) || tellBefore(toks, h))) continue;
         // (one with no word to open it runs to the clause's end, a conjunction or another verb)
         // (an auxiliary ends it though a noun too: "the material contained in the warheads can then be recycled")
-        let stop = reduced || ingReduced ? toks.findIndex((t, k) => k > r && (atBoundary(t) || CONJ.has(t.w) || (isVerbish(t) && !PREPS[t.w] && (!nounOf(t.w) || AUX.has(t.w)))))
+        // (not a participle that is a quality after its article: "rising from a stylised coastal landscape")
+        let stop = reduced || ingReduced ? toks.findIndex((t, k) => k > r && (atBoundary(t) || CONJ.has(t.w) || (isVerbish(t) && !PREPS[t.w] && (!nounOf(t.w) || AUX.has(t.w))
+            && !(['the', 'a', 'an', 'its', 'their', 'his', 'her', 'our', 'my', 'your'].includes(toks[k - 1].w) && ['PST', 'PRF', 'PROG'].includes(verbOf(t.w)?.tense) && !AUX.has(t.w)))))
             : comma ? toks.findIndex((t, k) => k > r && atBoundary(t)) : relativeEnd(toks, zero ? r : r + 1, h);
         if (stop < 0) stop = toks.length;
         // ("the budget allocated by the federation and the federal government of Lycroa was 760 million": "and" another of its doers,
@@ -1204,9 +1234,12 @@ function extractRelatives(toks, missing) {
         const atEnd = (!toks[stop] || ['.', '!', '?', ';'].includes(toks[stop].w)) && finiteIn(toks, h, true);
         if (participle && !((toks[stop]?.w === ',' && isVerbish(toks[stop + 1])) || atEnd)) continue;
         // (the doing in -ing as the time of the clause around it: "were changed", which governed; "are", which govern)
-        const ingAux = () => (['was', 'were', 'had'].includes(toks.slice(stop).find((t) => AUX.has(t.w))?.w) ? 'was' : 'is');
+        // (or before it, where none follows: "It was a river flowing into the sea")
+        const ingAux = () => (['was', 'were', 'had'].includes((toks.slice(stop).find((t) => AUX.has(t.w)) ?? toks.slice(0, r).reverse().find((t) => AUX.has(t.w)))?.w) ? 'was' : 'is');
+        // ("The Dyrswo Desert, also known as the Dyrswo Steppe, is": a participle that says a state, not a happening, holds when its clause does)
+        const stateAux = () => (STATE_PARTICIPLES.has(w) ? ingAux() : 'was');
         const rel = ingReduced ? readRelative('which', [{ w: ingAux(), proper: false }, ...toks.slice(r, stop)], head, null, lacking)
-            : participle || reduced ? readRelative('which', [{ w: 'was', proper: false }, ...toks.slice(r, stop)], head, null, lacking)
+            : participle || reduced ? readRelative('which', [{ w: stateAux(), proper: false }, ...toks.slice(r, stop)], head, null, lacking)
             : readRelative(zero ? 'that' : w, toks.slice(zero ? r : r + 1, stop), head, prep, lacking);
         if (!rel) continue;
         // with no word to mark it, only where its own clause keeps a verb ("in the morning we eat", "one day he went" are no relative clauses)
@@ -1219,7 +1252,8 @@ function extractRelatives(toks, missing) {
         }
         for (const m of lacking) missing.add(m);
         rel.restrictive = !comma;
-        toks[h] = { ...head, rel };
+        // (a second on a noun that has one already is said with it, "and": "a trophy rising from a coastal landscape, framed by seven bands")
+        toks[h] = head.rel && participle && ['subject', 'object'].includes(rel.gap) ? { ...head, rel: { ...head.rel, more: [...(head.rel.more || []), { link: 'and', clause: rel.clause, gap: rel.gap }] } } : { ...head, rel };
         // (the closing comma goes with it; the opening one, before a preposition too)
         const to = comma && toks[stop]?.w === ',' ? stop + 1 : stop;
         toks.splice(h + 1, to - h - 1);
@@ -1264,8 +1298,20 @@ function extractAppositions(toks, missing) {
             tail.and = more; j = j2;
         }
         // (or at the sentence's end, after its verb: "... by Halvor Marzeti, his fourth goal of the tournament.")
+        // (after a name, with phrases of its own to the end: "the capital of Etirha, an Atirhan economy and the sixth-largest national
+        // economy by nominal GDP in the world.")
+        const pps = [];
+        if (np && head.proper && (np.det || np.possessor) && !toks.slice(k + 1, j).some((t) => /ing$/.test(t.w) && verbOf(t.w)?.tense === 'PROG')) {
+            let jj = j;
+            while (toks[jj] && PREPS[toks[jj].w] && toks[jj].w !== 'to') { const [pp, j3] = readNP(toks, jj + 1, lacking); if (!pp) break; pps.push({ prep: toks[jj].w, np: pp }); jj = j3; }
+            if (pps.length && (!toks[jj] || ['.', '!', '?'].includes(toks[jj].w))) j = jj; else pps.length = 0;
+        }
         const last = (!toks[j] || ['.', '!', '?'].includes(toks[j].w)) && toks.slice(0, k).some(isVerbish);
         if (!np || np.pron || !(np.head || np.proper) || !(np.det || np.proper || np.possessor || np.label) || (last && !np.det && !np.possessor && !!np.and) || !((toks[j]?.w === ',' && isVerbish(toks[j + 1])) || last)) continue;
+        if (pps.length) {
+            let tail = np; while (tail.and) tail = tail.and;
+            tail.pp = pps[0]; for (let q = 1; q < pps.length; q++) pps[q - 1].np.pp ??= pps[q];
+        }
         toks[k - 1] = { ...head, appos: np };
         toks.splice(k, (last ? j : j + 1) - k);
         for (const m of lacking) missing.add(m);
@@ -1435,7 +1481,8 @@ function readNP(toks, i, missing, { compound = true, objectAt = false } = {}) {
         // (or before a quality and its noun: "each participating national association")
         const nounNext = !!toks[i + 1] && (!!nounOf(toks[i + 1].w) || (!!adjOf(toks[i + 1].w) && !nounOf(toks[i + 1].w) && (!!nounOf(toks[i + 2]?.w ?? '') || !!toks[i + 2]?.proper)));
         // (not a past after a name, which is its verb: "Delet suffered political turmoil")
-        const pv = !np.head && !np.pron && /(ing|ed|en)$/.test(w) && !adjOf(w) && (!nounOf(w) || (/ing$/.test(w) && nounNext)) && !(np.proper && !np.det && /ed$/.test(w)) ? verbOf(w) : null;
+        // (and "drawn", "grown", "known": "a drawn coastal landscape")
+        const pv = !np.head && !np.pron && /(ing|ed|en|wn)$/.test(w) && !adjOf(w) && (!nounOf(w) || (/ing$/.test(w) && nounNext)) && !(np.proper && !np.det && /ed$/.test(w)) ? verbOf(w) : null;
         if (pv && ['PROG', 'PST', 'PRF'].includes(pv.tense) && nounNext && !verbOf(toks[i + 1].w)?.tense?.match(/PST|PRF/) && !AUX.has(toks[i + 1].w)) { np.adjs.push(pv.gloss); any = true; continue; }
         // "a very beautiful sunset": "very" with its adjective
         if (w === 'very' && !np.head && adjOf(toks[i + 1]?.w ?? '')) { np.adjs.push('very'); any = true; continue; }
@@ -1615,7 +1662,8 @@ function readClauseBody(toks, missing, sentenceQuestion) {
         // ("or extensively redeveloped": an adverb in -ly opening the clause, before its verb)
         if (lyAdverb(w) && !nounOf(w) && !adjOf(w) && !!verbOf(toks[i + 1]?.w ?? '')) { c.adverbs.push(lyAdverb(w)); i++; continue; }
         // (not "About 3,000 people came", which says how many)
-        if (PREPS[w] && w !== 'to' && toks[i + 1] && !approxAt(toks, i)) {
+        // ("To the east, the desert transitions into the Coroa": "to" too, before an article, where it is no purpose)
+        if (PREPS[w] && (w !== 'to' || DETS.has(toks[i + 1]?.w)) && toks[i + 1] && !approxAt(toks, i)) {
             const [np, j] = readNP(toks, i + 1, missing);
             if (np) { c.obliques.push({ prep: w, np }); i = j; continue; }
         }
@@ -1735,14 +1783,18 @@ function readClauseBody(toks, missing, sentenceQuestion) {
     // (or between the subject and its verb, "the king quickly built a wall", "Iainoa formally proclaimed independence", where the next word is
     // no thing, or is a verb's past: "quickly saw")
     const lyBetween = (k) => (auxes.length > 0 || (!!c.subject && (!nounOf(toks[k + 1]?.w ?? '') || verbOf(toks[k + 1].w)?.tense === 'PST')))
-        && !!lyAdverb(toks[k]?.w ?? '') && !nounOf(toks[k].w) && !adjOf(toks[k].w) && !!verbOf(toks[k + 1]?.w ?? '');
+        // (or one in -ly the translator knows as a quality's synonym, "gradually", slow: "its southern parts gradually merge")
+        && ((!!lyAdverb(toks[k]?.w ?? '') && !adjOf(toks[k].w)) || (/[a-z]{4}ly$/.test(toks[k]?.w ?? '') && !!adjOf(toks[k].w) && !adjOf(toks[k].w.slice(0, -2)) && !auxes.length))
+        && !nounOf(toks[k].w) && !!verbOf(toks[k + 1]?.w ?? '');
     // (and an -ly word English has no meaning for before the verb: "It disputedly includes the reclaimed land")
     const lyUnknown = (k) => /^[a-z]+ly$/.test(toks[k]?.w ?? '') && !englishWord(toks[k].w) && isVerbish(toks[k + 1]);
-    while (toks[i] && (isAux(toks[i].w) || beAux(i) || toks[i].w === 'not' || (TIME_WORDS.has(toks[i].w) && !veryQuality(i)) || advOf(toks[i].w) || lyBetween(i) || lyUnknown(i) || toks[i].w === 'going')) {
+    // ("the desert has alternating plateaus": "has" before an -ing that is a quality of its noun is the verb itself)
+    const hasThing = (k) => ['has', 'have', 'had'].includes(toks[k]?.w) && /ing$/.test(toks[k + 1]?.w ?? '') && !['being', 'been'].includes(toks[k + 1].w) && !!nounAhead(toks, k + 2) && !!nounOf(toks[k + 2]?.w ?? '');
+    while (toks[i] && !hasThing(i) && (isAux(toks[i].w) || beAux(i) || toks[i].w === 'not' || (TIME_WORDS.has(toks[i].w) && !veryQuality(i)) || advOf(toks[i].w) || lyBetween(i) || lyUnknown(i) || toks[i].w === 'going')) {
         const w = toks[i].w;
         if (lyUnknown(i)) missing.add(w);
         else if (w === 'not') c.neg = true;
-        else if (lyBetween(i)) c.adverbs.push(lyAdverb(w));
+        else if (lyBetween(i)) c.adverbs.push(lyAdverb(w) ?? adjOf(w));
         else if (TIME_WORDS.has(w)) c.adverbs.push(w);
         else if (advOf(w)) c.adverbs.push(advOf(w));
         else if (w === 'going' && toks[i + 1]?.w === 'to') { auxes.push('will'); i++; }
@@ -1761,7 +1813,10 @@ function readClauseBody(toks, missing, sentenceQuestion) {
     if (v && auxes.some(beForm) && (v.tense === 'PST' || v.tense === 'PRF') && (lexicon().get(toks[i].w) || viaSynonym(toks[i].w) || []).some((x) => x.pos === 'adj') && toks[i + 1]?.w !== 'by') v = null;
     if (v) {
         // (the English form kept out of sight, for the participles after a comma in analyseEnglish)
-        c.verb = v.gloss; c.tense = v.tense; Object.defineProperty(c, 'verbForm', { value: toks[i].w, enumerable: false }); i++;
+        c.verb = v.gloss; c.tense = v.tense; Object.defineProperty(c, 'verbForm', { value: toks[i].w, enumerable: false });
+        // ("where Verusa beat Raledria 2–1": a verb whose past is its bare form, after one thing and no "-s", is the past)
+        if (!auxes.length && c.tense === 'PRS' && SAME_PAST.has(toks[i].w) && c.subject && !c.subject.plural && !c.subject.and && (!c.subject.pron || ['he', 'she', 'it'].includes(c.subject.pron.gloss))) c.tense = 'PST';
+        i++;
         // "get" before a quality is "become" ("we got old"), before a thing "take"
         if (/^(get|gets|got|gotten|getting)$/.test(toks[i - 1].w) && toks[i] && adjOf(toks[i].w) && !nounOf(toks[i + 1]?.w ?? '')) c.verb = 'become';
     }
@@ -1817,7 +1872,8 @@ function readClauseBody(toks, missing, sentenceQuestion) {
     else if (toks[i]?.w === 'to' && c.verb && !MOTION.has(c.verb) && !TWO_OBJECTS.has(c.verb) && convertedVerb(toks[i + 1]?.w ?? '') && atBoundary(toks[i + 2])) { c.complement = convertedVerb(toks[i + 1].w).gloss; i += 2; }
     // "they kept walking", "she stopped talking", "I like swimming": a verb in -ing as the second verb
     // (not one in a list: "other industries include mining, tourism and services" is what they include)
-    else if (c.verb && !COPULAR.has(c.verb) && /ing$/.test(toks[i]?.w ?? '') && verbOf(toks[i].w)?.tense === 'PROG' && !c.complement
+    // (not "has alternating plateaus", the -ing a quality of the thing had)
+    else if (c.verb && !COPULAR.has(c.verb) && /ing$/.test(toks[i]?.w ?? '') && verbOf(toks[i].w)?.tense === 'PROG' && !c.complement && !(c.verb === 'have' && !!nounOf(toks[i + 1]?.w ?? ''))
         && !([',', 'and', 'or'].includes(toks[i + 1]?.w) && !!convertedNoun(toks[i].w))) { c.complement = verbOf(toks[i].w).gloss; i += 1; }
     else if (c.modal && c.verb) { c.complement = c.verb; c.verb = c.modal; }
     // what follows the verb (and which of its things was read last, the object or a phrase, for an "and" that joins another to it)
@@ -2067,7 +2123,8 @@ export function analyseEnglish(text) {
                 c.imperative = false; c.subject = prevSubject; c.subjectShared = true;
                 // and its tense and mood: "they will learn to read and write" is "will write" too
                 if (c.mood === 'IMP' || c.mood === 'PROH') c.mood = prev.mood ?? null;
-                if (c.tense === 'PRS' && prev.tense !== 'PRS') c.tense = prev.tense;
+                // (not one English said in the present itself: "hosted the final ..., and is the seat of the association")
+                if (c.tense === 'PRS' && prev.tense !== 'PRS' && !c.finite) c.tense = prev.tense;
             }
         }
         // a question mark makes the last clause the question when nothing else did
