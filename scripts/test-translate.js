@@ -281,6 +281,7 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
     const RECYCLED = one('The fissile material contained in the warheads can then be recycled for use in reactors.');
     check('"the material contained in the warheads can then be recycled" (a relative and a passive), "House Un Lie would become powerful"',
         RECYCLED.passive && !!RECYCLED.object?.rel && RECYCLED.adverbs.includes('then') && one('House Un Lie would become extremely powerful.').subject?.proper === 'house un lie');
+    check('a pasted heading and a "Main article:" line end their own sentences', analyseEnglish('== History ==\nMain article: History of Vurahi\nThe city was founded in 800.').sentences.length === 3);
     check('"was branded the Lanara", "the table below lists the leading nations"',
         one('The ball was branded the Lanara.').verb === 'call' && one('The table below lists the leading goalscoring nations.').object?.head === 'nation');
 }

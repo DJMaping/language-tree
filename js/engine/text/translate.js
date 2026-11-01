@@ -1861,8 +1861,10 @@ export function analyseEnglish(text) {
     const sentences = [];
     // (a link or an address on the web is taken out first, its dots no sentence's end: [text](https://...) is its text)
     text = String(text).replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\s*\(?https?:\/\/\S+\)?/g, '');
-    // (a point between digits is a decimal's, not a sentence's end: "2.72 goals per match")
-    const parts = String(text).match(/(?:[^.!?]|\.(?=\d))+[.!?]?/g) || [];
+    // (a point between digits is a decimal's, not a sentence's end: "2.72 goals per match"; and a line ends one, so a pasted heading,
+    // "== History ==", or "Main article: Vurahi" is no part of the sentence under it)
+    const parts = String(text).split(/\r?\n/).map((line) => line.replace(/^\s*=+\s*(.*?)\s*=+\s*$/, '$1'))
+        .flatMap((line) => line.match(/(?:[^.!?]|\.(?=\d))+[.!?]?/g) || []);
     for (const part of parts) {
         const trimmed = part.trim();
         if (!trimmed) continue;
