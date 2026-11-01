@@ -1086,7 +1086,8 @@ function inApposition(toks, h) {
 function auxAfter(toks, s) {
     const AUXES = ['is', 'are', 'was', 'were', 'has', 'have', 'had', 'will', 'can', 'could', 'would', 'may', 'might', 'must', 'should', 'shall'];
     let k = s;
-    for (; k < toks.length && !atBoundary(toks[k]) && !CONJ.has(toks[k].w); k++) if (AUXES.includes(toks[k].w)) return true;
+    // (past "and" another thing too: "the budget allocated by the federation and the government of Lycroa | was")
+    for (; k < toks.length && !atBoundary(toks[k]) && !(CONJ.has(toks[k].w) && !(toks[k].w === 'and' && DETS.has(toks[k + 1]?.w ?? ''))); k++) if (AUXES.includes(toks[k].w)) return true;
     // (or right after the comma that ends the phrase: "The Solana, the trophy commissioned by the association, was presented")
     return toks[k]?.w === ',' && AUXES.includes(toks[k + 1]?.w);
 }
@@ -1148,6 +1149,12 @@ function extractRelatives(toks, missing) {
         let stop = reduced || ingReduced ? toks.findIndex((t, k) => k > r && (atBoundary(t) || CONJ.has(t.w) || (isVerbish(t) && !PREPS[t.w] && (!nounOf(t.w) || AUX.has(t.w)))))
             : comma ? toks.findIndex((t, k) => k > r && atBoundary(t)) : relativeEnd(toks, zero ? r : r + 1, h);
         if (stop < 0) stop = toks.length;
+        // ("the budget allocated by the federation and the federal government of Lycroa was 760 million": "and" another of its doers,
+        // the clause's own auxiliary straight after)
+        if (reduced && toks[stop]?.w === 'and' && toks.slice(r, stop).some((t) => t.w === 'by') && DETS.has(toks[stop + 1]?.w ?? '')) {
+            const [pair, j2] = readNP(toks, stop + 1, new Set());
+            if (pair && AUX.has(toks[j2]?.w ?? '')) stop = j2;
+        }
         // (one between commas with a list in it runs on to the comma before the sentence's verb: "four of the venues, which had the Estadio
         // Mantraal, the Vairana Arena and the Lurimah Field, were built", ", comprising Dy Sports Complex, Ezrum Coliseum and ..., were")
         if ((comma || ((reduced || ingReduced || participle) && toks[r - 1]?.w === ',')) && toks[stop]?.w === ',' && toks[stop + 1] && !isVerbish(toks[stop + 1])) {
@@ -1230,7 +1237,7 @@ function extractAppositions(toks, missing) {
         }
         // (or at the sentence's end, after its verb: "... by Halvor Marzeti, his fourth goal of the tournament.")
         const last = (!toks[j] || ['.', '!', '?'].includes(toks[j].w)) && toks.slice(0, k).some(isVerbish);
-        if (!np || np.pron || !(np.head || np.proper) || !(np.det || np.proper || np.possessor || np.label) || (last && !np.det && !np.possessor) || !((toks[j]?.w === ',' && isVerbish(toks[j + 1])) || last)) continue;
+        if (!np || np.pron || !(np.head || np.proper) || !(np.det || np.proper || np.possessor || np.label) || (last && !np.det && !np.possessor && !!np.and) || !((toks[j]?.w === ',' && isVerbish(toks[j + 1])) || last)) continue;
         toks[k - 1] = { ...head, appos: np };
         toks.splice(k, (last ? j : j + 1) - k);
         for (const m of lacking) missing.add(m);
@@ -1949,6 +1956,16 @@ export function analyseEnglish(text) {
         const clauses = splitClauses(toks).map((t, k) => readClause(t, missing, question && k === 0));
         if (nor && clauses.length) clauses[0].neg = true;
         // a participle's doer is the main clause's subject, and its time the main clause's
+        // ("Called the Escarail, it travels": an opening past participle is done to the next clause's subject, by someone unsaid)
+        // (a participle in -ed or -en, with nothing done to of its own: not "As the power began to wane, ...")
+        if (clauses.length > 1 && clauses[0].imperative && !clauses[0].link && ['PST', 'PRF'].includes(clauses[0].tense) && clauses[1].subject && !clauses[1].subject.impersonal
+            && (!clauses[0].object || ['call', 'name'].includes(clauses[0].verb)) && (/ed$/.test(clauses[0].verbForm ?? '') || IRREGULAR_VERBS[clauses[0].verbForm]?.[1] === 'PRF')) {
+            const c0 = clauses[0];
+            if (c0.object && !c0.recipient && TWO_OBJECTS.has(c0.verb)) { c0.recipient = c0.object; }
+            Object.assign(c0, { object: clauses[1].subject, objectShared: true, passive: true, imperative: false, mood: null, tense: clauses[1].tense,
+                subject: { det: null, num: null, quant: null, adjs: [], head: null, pron: { gloss: 'they', person: '3PL' }, possessor: null, plural: false, and: null, proper: null, impersonal: true } });
+            if (c0.recipient) { const thing = c0.recipient; c0.recipient = null; c0.predicate = { np: thing }; }
+        }
         if (clauses[0]?.participle && clauses[1]?.subject) Object.assign(clauses[0], { subject: clauses[1].subject, subjectShared: true, imperative: false, mood: null, tense: clauses[0].tense === 'PROG' ? clauses[1].tense : clauses[0].tense });
         // what is said or thought stands where the verb's object would (renderClause), so a verb-final language says it before its verb
         for (let k = clauses.length - 1; k > 0; k--) if (clauses[k].comp && !clauses[k - 1].said) { clauses[k - 1].said = clauses[k]; clauses.splice(k, 1); }

@@ -288,6 +288,10 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         && one('Until recently Zirhou was an independent city state.').subject?.proper === 'zirhou'
         && one('Despite having one of the highest levels of inequality, Easuhura has a high ranking.').subject?.proper === 'easuhura'
         && FIVE.verb === 'lie (down)' && FIVE.subject?.possessor?.possessor?.pp?.np?.appos?.proper === 'shabiran');
+    const BUDGET = one('The total budget allocated to the 1744 FLLA World Cup by the Lycroan Arraby Federation and the federal government of Lycroa was 760 million.');
+    check('"The total budget allocated to the World Cup by the federation and the government of Lycroa was 760 million", "Called the Escarail, it travels"',
+        BUDGET.verb === 'be' && BUDGET.subject?.head === 'budget' && JSON.stringify(BUDGET.subject.rel).includes('lycroa')
+        && one('Called the Escarail, it travels through the tunnel.').verb === 'call' && one('Called the Escarail, it travels through the tunnel.').predicate?.np?.proper === 'escarail');
     check('"was branded the Lanara", "the table below lists the leading nations"',
         one('The ball was branded the Lanara.').verb === 'call' && one('The table below lists the leading goalscoring nations.').object?.head === 'nation');
 }
