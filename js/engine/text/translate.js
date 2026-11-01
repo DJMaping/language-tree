@@ -488,7 +488,7 @@ function bordersEach(sentence) {
     if (active && !/\b(?:is|are|was|were)\s+bordered\b/i.test(active[1])) {
         const ps = sideParts(active[2]);
         const verb = /(\S+)\s+$/.exec(active[1])[1];
-        if (ps) return `${active[1]}${ps.map(([, who, side], k) => `${k ? `${verb} ` : ''}${who} to the ${side}`).join(', and ')}${active[3] ?? '.'}`;
+        if (ps) return `${active[1]}${ps.map(([, who, side], k) => `${k ? `${verb} ` : ''}${who} to the ${side}`).join(ps.some(([, who]) => /\sand\s/i.test(who)) ? '; and ' : ', and ')}${active[3] ?? '.'}`;
     }
     const m = /^(.+?)\s+(is|are|was|were)\s+bordered\s+(.+?)\s*([.!?])?$/i.exec(sentence.trim());
     if (!m) return sentence;
@@ -498,7 +498,8 @@ function bordersEach(sentence) {
     if (!sides) return sentence;
     const obj = /^it$/i.test(subj) ? 'it' : /^they$/i.test(subj) ? 'them' : subj.replace(/^The\b/, 'the');
     const verb = /^(was|were)$/i.test(be) ? 'bordered' : 'borders';
-    return `${sides.map(([, who, side], k) => `${k === 0 ? who : who.replace(/^The\b/, 'the')} ${verb} ${obj} to the ${side}`).join(', and ')}${end ?? '.'}`;
+    const pairs = sides.some(([, who]) => /\sand\s/i.test(who));
+    return `${sides.map(([, who, side], k) => `${k === 0 ? who : who.replace(/^The\b/, 'the')} ${/\sand\s/i.test(who) && verb === 'borders' ? 'border' : verb} ${obj} to the ${side}`).join(pairs ? '; and ' : ', and ')}${end ?? '.'}`;
 }
 /**
  * "the twelfth-largest country", "the thirty-third", "the fortieth": an ordinal
@@ -828,7 +829,8 @@ function splitClauses(tokens) {
     // (not a word after "the" or "its": "the death of its last emperor")
     // (and a noun's verb in its past after a noun: "the group worked, while...", "work" a noun the language makes a verb of)
     const pastAfterNoun = (toks, k) => k > 0 && /ed$/.test(toks[k].w) && (!!nounOf(toks[k - 1].w) || toks[k - 1].proper) && !DETS.has(toks[k - 1].w) && !!convertedVerb(toks[k].w);
-    const hasVerb = (toks, opening = false) => toks.some((t, k) => (verbOf(t.w) && !(k > 0 && DETS.has(toks[k - 1].w))) || ['will', 'can', 'must'].includes(t.w) || ((afterSubject(toks, k) || pastAfterNoun(toks, k)) && !!convertedVerb(t.w)))
+    // (an auxiliary after "this" or "that" is a verb still: "This is wrong because...")
+    const hasVerb = (toks, opening = false) => toks.some((t, k) => (verbOf(t.w) && !(k > 0 && DETS.has(toks[k - 1].w) && !AUX.has(t.w))) || ['will', 'can', 'must'].includes(t.w) || ((afterSubject(toks, k) || pastAfterNoun(toks, k)) && !!convertedVerb(t.w)))
         || (opening && toks.length > 1 && nounCommand(toks, 0));
     // (a part of a list whose only verb is an -ing before the noun it ends on is a thing: ", broadcasting infrastructure and the volunteers")
     // (or each word that is a verb too is a noun after an article, a quality or a noun: "international trade", "the rule of law";
@@ -859,6 +861,12 @@ function splitClauses(tokens) {
             && ['are', 'were'].includes(tokens[i + 2]?.w);
         // ("can then be recycled": "then" between an auxiliary and its verb is when, no new clause)
         const thenWithin = t.w === 'then' && AUX.has(cur[cur.length - 1]?.w ?? '') && !!tokens[i + 1] && (isVerbish(tokens[i + 1]) || ['be', 'been'].includes(tokens[i + 1].w));
+        // (a semicolon after a clause with its verb always ends it: "...to the south; and the Vihsanna Ocean and Nasuanian Sea border it")
+        // (where what follows opens with "and" or has a verb before its next comma)
+        if (t.w === ';' && hasVerb(cur, !out.length)) {
+            const after = tokens.slice(i + 1), cut = after.findIndex((x) => [',', ';', ':'].includes(x.w));
+            if (CONJ.has(after[0]?.w) || hasVerb(cut < 0 ? after : after.slice(0, cut))) { out.push(cur); cur = []; continue; }
+        }
         if ((CONJ.has(t.w) || t.w === ',' || t.w === ':' || t.w === ';') && !pair && !thenWithin && hasVerb(cur, !out.length)) {
             const rest = tokens.slice(i + 1);
             // (past a linking word that is a preposition too, opening a phrase: "but after 1719 it surged")
@@ -1633,7 +1641,8 @@ function readClauseBody(toks, missing, sentenceQuestion) {
     if (toks[i]?.w === 'not') { c.neg = true; i++; }
     // ("and officially became a republic": an adverb in -ly right before the clause's verb is how it was done)
     // (one English has no meaning for is lost, not the subject: "and disputedly includes")
-    while (!c.subject && toks[i] && /ly$/.test(toks[i].w) && !nounOf(toks[i].w) && (!!lyAdverb(toks[i].w) || !englishWord(toks[i].w)) && isVerbish(toks[i + 1]) && !nounOf(toks[i + 1].w)) {
+    // (or before the comma that set it off: "proportionally, its populations are among the largest")
+    while (!c.subject && toks[i] && /ly$/.test(toks[i].w) && !nounOf(toks[i].w) && (!!lyAdverb(toks[i].w) || !englishWord(toks[i].w)) && ((isVerbish(toks[i + 1]) && !nounOf(toks[i + 1].w)) || !!toks[i + 1]?.afterComma || toks[i + 1]?.w === 'to')) {
         if (lyAdverb(toks[i].w)) c.adverbs.push(lyAdverb(toks[i].w)); else missing.add(toks[i].w);
         i++;
     }
