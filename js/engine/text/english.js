@@ -266,7 +266,7 @@ export const MORE_SYNONYMS = {
     variation: 'difference', civilisation: 'culture', median: 'middle', startup: 'company (business)', perceive: 'see', bulk: 'mass', bentonite: 'clay', bracket: 'group',
     renovation: 'repair', maximise: 'increase', showcase: 'show', inauguration: 'beginning', electronic: 'electronics', acknowledge: 'admit', stagnation: 'decline', facilitate: 'help',
     revolt: 'rebellion', arguably: 'perhaps', wadi: 'valley', expanse: 'area', junta: 'council', dependency: 'territory', geopolitical: 'political', secession: 'independence',
-    nationalistic: 'nationalist', flourish: 'grow', turmoil: 'unrest', bauxite: 'mineral', gypsum: 'mineral', reinsurance: 'insurance', advertising: 'advertisement', guideline: 'rule',
+    nationalistic: 'nationalist', flourish: 'grow', turmoil: 'unrest', bauxite: 'mineral', gypsum: 'mineral', reinsurance: 'insurance', advertising: 'advertisement', guideline: 'law',
     icon: 'image', practically: 'almost', reliant: 'dependent', taxation: 'tax', calculate: 'count', highlight: 'show', supercontinent: 'continent', malnutrition: 'hunger', bloc: 'union',
     flora: 'vegetation', fauna: 'animal', bismuth: 'metal', manganese: 'metal', lithium: 'metal', nickel: 'metal', palladium: 'metal', reduction: 'decline', foremost: 'first',
     integral: 'necessary', construction: 'building', reconstruction: 'building', contender: 'rival', interruption: 'break', resort: 'town', aggregate: 'total',
@@ -316,6 +316,9 @@ export const NOUN_SENSES = { plant: 'herb', reserve: 'supply', score: 'result', 
 export const VERB_SENSES = {
     // ("styled as the Ayuman Continental Tournament": called so; "has experienced stable growth": has seen it)
     style: 'call', experience: 'see', frame: 'show', store: 'keep', fragment: 'break', block: 'close',
+    // (the wiki's commonest verbs after "was" with no meaning of their own, 1 Nov 2026: "was expelled from", "were issued", "was crowned")
+    expel: 'throw', derive: 'take', exclude: 'leave', accompany: 'follow', confer: 'give', distribute: 'divide', install: 'put', deem: 'think', assassinate: 'kill', halt: 'stop',
+    issue: 'give', honour: 'praise', honor: 'praise', crown: 'make', brand: 'call', rebrand: 'call', situate: 'find', supersede: 'replace',
     claim: 'take', defeat: 'win', beat: 'win', concede: 'give', score: 'make', hold: 'hold', stage: 'hold', separate: 'divide', state: 'say', average: 'make', place: 'put', list: 'write', captain: 'lead', rank: 'order', name: 'call', dress: 'wear',
     award: 'give', present: 'give', allocate: 'give', grant: 'give', emerge: 'appear', commission: 'order', border: 'touch', base: 'build', involve: 'join',
     feature: 'show', mark: 'show', title: 'call', field: 'send', top: 'lead', head: 'lead', house: 'hold', land: 'arrive', ship: 'send', permit: 'allow',

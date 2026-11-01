@@ -348,6 +348,10 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         && one('Verusa topped a tightly contested group.').object?.adjs.length >= 2
         && clauses('Three individual awards and one prize were presented.').length === 1 && one('Three individual awards and one prize were presented.').verb === 'give'
         && one('Until the Ashani ultimately established control of the coast, the king ruled.').link === 'until' && one('Until the Ashani ultimately established control of the coast, the king ruled.').subject?.proper === 'ashani');
+    check('"was assassinated", "were issued", "are excluded", "were crowned champions": verbs the wiki uses after "was" said with the nearest the languages have',
+        one('The king was assassinated in 1700.').verb === 'kill' && one('The king was assassinated in 1700.').passive === true
+        && one('New coins were issued in 1760.').verb === 'give' && one('Lycroa were crowned champions.').predicate?.np?.head === 'champion'
+        && one('They are excluded from the table.').verb === 'leave' && one('The office issues guidelines.').object?.head === 'law');
     check('"anyone who steals will be punished" a relative on "someone", "a village called Bero lies on the coast" a name, "put the book back on the shelf"',
         one('Anyone who steals will be punished.').object?.rel?.gap === 'subject'
         && one('A village called Bero lies on the coast.').verb === 'lie (down)' && !!one('A village called Bero lies on the coast.').subject?.rel
