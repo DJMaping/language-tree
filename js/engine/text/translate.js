@@ -498,6 +498,19 @@ function bordersEach(sentence) {
     const verb = /^(was|were)$/i.test(be) ? 'bordered' : 'borders';
     return `${sides.map(([, who, side], k) => `${k === 0 ? who : who.replace(/^The\b/, 'the')} ${verb} ${obj} to the ${side}`).join(', and ')}${end ?? '.'}`;
 }
+/**
+ * "the twelfth-largest country", "the thirty-third", "the fortieth": an ordinal
+ * past "tenth" written as its figure's ("12th"), so it is read as one
+ * (ORDINALS has the first ten as words).
+ */
+const ORD_UNITS = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9 };
+const ORD_TEENS = { eleventh: 11, twelfth: 12, thirteenth: 13, fourteenth: 14, fifteenth: 15, sixteenth: 16, seventeenth: 17, eighteenth: 18, nineteenth: 19 };
+const TENS = { twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
+const ORD_TENS = { twentieth: 20, thirtieth: 30, fortieth: 40, fiftieth: 50, sixtieth: 60, seventieth: 70, eightieth: 80, ninetieth: 90 };
+function ordinalWords(sentence) {
+    return sentence.replace(/\b(?:(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)-(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth)|(eleventh|twelfth|thirteenth|fourteenth|fifteenth|sixteenth|seventeenth|eighteenth|nineteenth)|(twentieth|thirtieth|fortieth|fiftieth|sixtieth|seventieth|eightieth|ninetieth))\b/gi,
+        (m, tens, unit, teen, tenth) => `${tens ? TENS[tens.toLowerCase()] + ORD_UNITS[unit.toLowerCase()] : teen ? ORD_TEENS[teen.toLowerCase()] : ORD_TENS[tenth.toLowerCase()]}th`);
+}
 function tokenise(sentence) {
     // "the 5th", "1st May": the number; "450,000": one figure; "3–1": a score, kept as written (a word of letters till it is read)
     const letters = (n) => String(n).replace(/\d/g, (d) => 'abcdefghij'[d]);
@@ -514,17 +527,17 @@ function tokenise(sentence) {
         // ("The Best Player award (the FLLA Vairan Ball) was given", "Areoix Lie (representing the ACFVL)": an aside in brackets that is a thing
         // or a participle is said between commas, as the same thing said again; any other, "(Ayuma)", "(Group C)", loses only its brackets)
         .replace(/\s*\(((?:the|a|an|his|her|its|their|[a-z]+ing|[a-z]+ed)\s[^(),;]{1,70})\)/gi, ', $1,').replace(/,\s*(?=[.!?;:,])/g, '');
-    sentence = bordersEach(sentence)
+    sentence = ordinalWords(bordersEach(sentence.replace(/^\s*(?:Note|NB|N\.B\.)\s*:\s*/i, '')))
         // ("an island country in west Quia": the quarter of a place named after it, "western Quia")
         .replace(/\b(north|south|east|west)\s+(?=\p{Lu}\p{Ll})/gu, (m, q) => `${q}ern `);
     // ("from 4 to 26 June 1720", "between 1 and 29 June": each day with its month)
     sentence = markMonths(sentence).replace(/\b(\d{1,2})\s+(to|and)\s+(\d{1,2})\s+(month_\d+)/g, '$1 $4 $2 $3 $4')
-        .replace(/\b(\d+)(?:st|nd|rd|th)(?:\b|-)(?!\s*(?:of\s+)?month_)/g, (m, n) => `ordinalz${letters(n)} `).replace(/\b(\d+)(st|nd|rd|th)\b/g, '$1').replace(/(\d),(?=\d{3}\b)/g, '$1§')
+        .replace(/\b(\d+)(?:st|nd|rd|th)(?:-|\b)(?!\s*(?:of\s+)?month_)/g, (m, n) => `ordinalz${letters(n)} `).replace(/\b(\d+)(st|nd|rd|th)\b/g, '$1').replace(/(\d),(?=\d{3}\b)/g, '$1§')
         .replace(/\b(\d+)\s*[–-]\s*(\d+)\b/g, (m, a, b) => `scorez${letters(a)}z${letters(b)}`)
         // "2.72 goals", "13.3 million": a decimal, kept as written as a score is
         .replace(/\b(\d+)\.(\d+)\b/g, (m, a, b) => `decimalz${letters(a)}z${letters(b)}`)
-        // "the 1730s": the decade, as written
-        .replace(/\b(\d{3}0)s\b/g, (m, a) => `decadez${letters(a)}`);
+        // "the 1730s", "the 50s": the decade, as written
+        .replace(/\b(\d{3}0|\d0)s\b/g, (m, a) => `decadez${letters(a)}`);
     let s = ` ${sentence.toLowerCase()} `
         .replace(/\b(it|he|she|that|what|where|who|there|here|how|this)[’']s\b/g, '$1 is')
         // "you all", "all of you", "both of you": the plural "you"
@@ -637,14 +650,17 @@ function tokenise(sentence) {
     for (const p of PHRASES()) s = s.replace(new RegExp(`\\b${p}\\b`, 'g'), p.replace(/\s/g, '_'));
     // "the 300-seat parliament", "a 16-team tournament": a figure and a noun before another noun is that noun "of 300 seats"
     // (before two nouns, "the 22-player squad rule", the second is the head: "the squad rule of 22 players"; not before three)
-    s = s.replace(/\b(\d[\d,]*)-([a-z]+) ([a-z]+)(?: ([a-z]+))?\b/g, (m, n, x, y, z, at, all) => {
+    // (a figure in thousands too, "a 48,000-seat venue"; not before a word hyphened to the next, "the 32-panel hand-stitched construction")
+    s = s.replace(/\b(\d[\d,§]*)-([a-z]+) ([a-z]+)(?![\w-])(?: ([a-z]+)(?![\w-]))?/g, (m, n, x, y, z, at, all) => {
         if (!nounOf(x) || !nounOf(y) || verbOf(y) && !nounOf(y)) return m;
         if (z && nounOf(z) && !PREPS[z]) {
             const third = /^\s+([a-z]+)/.exec(all.slice(at + m.length))?.[1];
             return third && nounOf(third) && !PREPS[third] && !AUX.has(third) ? m : `${y} ${z} of ${n} ${englishPlural(x)}`;
         }
         return `${y} of ${n} ${englishPlural(x)}${z ? ` ${z}` : ''}`;
-    });
+    })
+        // (any other figure hyphened to a word is the figure and the word: "the 32-panel hand-stitched construction")
+        .replace(/\b(\d[\d§]*)-([a-z]+)\b/g, '$1 $2');
     // "the group-stage fixtures", "the second-largest city", "a twenty-four-team field": a compound of words English knows, read as its words
     // (not a name, "Areoix-Lie", nor one ending in a verb's form, "short-lived", "city-states", which would read as a verb)
     // ("a gold-coloured ball", "silver-coloured": of that colour, said with the colour)
@@ -1152,6 +1168,17 @@ function extractAppositions(toks, missing) {
         const head = toks[k - 1];
         if (!(head.proper || (nounOf(head.w) && !PRONOUNS[head.w]))) continue;
         const lacking = new Set();
+        // ("The Lunava National Stadium, in the host capital Lunava, was": a phrase between commas, the verb after it, said on the noun)
+        if (PREPS[toks[k + 1]?.w] && toks[k + 1].w !== 'of') {
+            const [pp, j2] = readNP(toks, k + 2, lacking);
+            // (only on a subject before its verb, and not before an -ing: "was 5.91 billion, against costs of 4.05 billion, yielding a surplus")
+            if (pp && (pp.head || pp.proper) && toks[j2]?.w === ',' && isVerbish(toks[j2 + 1]) && !/ing$/.test(toks[j2 + 1].w) && !toks.slice(0, k).some(isVerbish)) {
+                toks[k - 1] = { ...head, ppAside: { prep: toks[k + 1].w, np: pp } };
+                toks.splice(k, j2 + 1 - k);
+                for (const m of lacking) missing.add(m);
+                continue;
+            }
+        }
         // (", or the Federal Estijan Republic,": another name for it, after "or")
         const orName = toks[k + 1]?.w === 'or' && DETS.has(toks[k + 2]?.w) ? 1 : 0;
         let [np, j] = readNP(toks, k + 1 + orName, lacking);
@@ -1165,7 +1192,7 @@ function extractAppositions(toks, missing) {
         }
         // (or at the sentence's end, after its verb: "... by Halvor Marzeti, his fourth goal of the tournament.")
         const last = (!toks[j] || ['.', '!', '?'].includes(toks[j].w)) && toks.slice(0, k).some(isVerbish);
-        if (!np || np.pron || !(np.head || np.proper) || !(np.det || np.proper || np.possessor) || !((toks[j]?.w === ',' && isVerbish(toks[j + 1])) || last)) continue;
+        if (!np || np.pron || !(np.head || np.proper) || !(np.det || np.proper || np.possessor || np.label) || !((toks[j]?.w === ',' && isVerbish(toks[j + 1])) || last)) continue;
         toks[k - 1] = { ...head, appos: np };
         toks.splice(k, (last ? j : j + 1) - k);
         for (const m of lacking) missing.add(m);
@@ -1188,7 +1215,7 @@ const NAME_KINDS = new Set(['arena', 'stadium', 'field', 'park', 'ground', 'grou
 const UNITS = new Set(['tonne', 'tonnes', 'tons', 'mm', 'cm', 'km', 'km2', 'kilometre', 'kilometres', 'kilometer', 'kilometers', 'mi', 'mile', 'miles', 'sq', 'metre', 'metres', 'meter', 'meters', 'hectare', 'hectares', 'km²', 'm²']);
 /** Titles and parts a person or a side holds, said before the name ("the hosts Lycroa", "forward Halvor Marzeti"). */
 const ROLE_WORDS = new Set(['host', 'hosts', 'holder', 'holders', 'champion', 'champions', 'winner', 'winners', 'forward', 'midfielder', 'defender', 'goalkeeper', 'captain', 'striker', 'winger',
-    'player', 'coach', 'manager', 'secretary', 'king', 'queen', 'emperor', 'empress', 'prince', 'princess', 'president', 'chancellor', 'minister', 'general', 'admiral', 'vocalist', 'singer', 'poet', 'composer', 'architect', 'sculptor']);
+    'player', 'coach', 'manager', 'secretary', 'capital', 'city', 'town', 'port', 'king', 'queen', 'emperor', 'empress', 'prince', 'princess', 'president', 'chancellor', 'minister', 'general', 'admiral', 'vocalist', 'singer', 'poet', 'composer', 'architect', 'sculptor']);
 /** A quality before a noun: an adjective, or a word English has no meaning for ("political", "forested"). */
 const quality = (t) => !!t && /^[a-z]+$/.test(t.w) && (!!adjOf(t.w) || !englishWord(t.w)) && !CONJ.has(t.w) && !DETS.has(t.w);
 /** Whether qualities from k run on to a noun ("economic | instability", "forested | hills"); a word with no meaning last may be the noun. */
@@ -1358,8 +1385,17 @@ function readNP(toks, i, missing, { compound = true, objectAt = false } = {}) {
         const inPP = !!nounOf(toks[i + 1]?.w ?? '')?.plural && (AUX.has(after2?.w ?? '') || (!!PREPS[toks[start - 1]?.w]
             && (atBoundary(after2) || ((SUBJECT_PRONOUNS.has(after2?.w) || after2?.w === 'it') && isVerbish(toks[i + 3])))));
         // (nor where the phrase is a verb's object, which has no verb of its own: "sharing land borders with nine countries")
+        // (or a longer run of nouns and qualities to the noun that ends the phrase: "the match public transport provision introduced for...")
+        const runEnds = (k) => {
+            let q = k;
+            while (toks[q] && !toks[q].afterComma && (!!nounOf(toks[q].w) || (!!adjOf(toks[q].w) && !verbOf(toks[q].w))) && !PRONOUNS[toks[q].w] && !AUX.has(toks[q].w) && !toks[q].proper) q++;
+            // (no plural before its last word, which would be the verb: "the country faces significant risks")
+            return q > k + 1 && !!nounOf(toks[q - 1].w) && (!toks[q] || ends(toks[q]) || !!toks[q - 1].rel) && !toks.slice(k, q - 1).some((t) => nounOf(t.w)?.plural && !adjOf(t.w));
+        };
+        // ("the 32 panel hand-stitched construction": a noun before a word English has no meaning for and the noun after it)
+        if (compound && n && !np.head && !n.plural && toks[i + 1] && /^[a-z][a-z-]*[a-z]$/.test(toks[i + 1].w) && !englishWord(toks[i + 1].w) && !!nounOf(toks[i + 2]?.w ?? '') && (ends(toks[i + 3]) || !!toks[i + 2].rel)) { np.adjs.push(n.gloss); any = true; continue; }
         if (compound && n && !np.head && !n.plural && n2 && !toks[i + 1].afterComma && !PRONOUNS[toks[i + 1].w] && !(verbOf(toks[i + 1].w) && (!nounOf(toks[i + 1].w) || (/(s|ed)$/.test(toks[i + 1].w) && !inPP && !(objectAt && i === start && /s$/.test(toks[i + 1].w)))))
-            && (ends(after2) || inPP || (nounOf(after2.w) && !PRONOUNS[after2.w] && !(verbOf(after2.w) && /(s|ed)$/.test(after2.w) && !nounOf(after2.w)?.plural) && ends(toks[i + 3])))) { np.adjs.push(n.gloss); any = true; continue; }
+            && (ends(after2) || inPP || (nounOf(after2.w) && !PRONOUNS[after2.w] && !(verbOf(after2.w) && /(s|ed)$/.test(after2.w) && !nounOf(after2.w)?.plural) && !n2.plural && ends(toks[i + 3])) || runEnds(i + 1))) { np.adjs.push(n.gloss); any = true; continue; }
         // "the Bagusil Grand Stadium", "Velsar Park": a name with the kind of thing it names after it (not a verb: "Borshavi lies on the coast")
         // (a word that is a verb too only with a quality between, "the MAFVL qualifying tournament was contested", and no verb ending)
         if (n && !np.head && np.proper && (!verbOf(w) || ((np.adjs.length || np.det) && !/(s|ed)$/.test(w) && (isVerbish(toks[i + 1]) || atBoundary(toks[i + 1]) || !!PREPS[toks[i + 1]?.w] || !!PRONOUNS[toks[i + 1]?.w])))) { np.head = n.gloss; if (n.plural) np.plural = true; if (toks[i].rel) np.rel = toks[i].rel; if (toks[i].appos) np.appos = toks[i].appos; any = true; continue; }
@@ -1385,7 +1421,7 @@ function readNP(toks, i, missing, { compound = true, objectAt = false } = {}) {
         if (toks[i].score && any && !np.head && toks[i + 1] && nounOf(toks[i + 1].w)) { np.score = w; continue; }
         if (toks[i].score && any) break;
         if (proper && !np.head && !np.pron && !np.proper) { np.proper = toks[i].w; np.head = null; any = true; if (toks[i].rel) np.rel = toks[i].rel; if (toks[i].appos) np.appos = toks[i].appos; continue; }
-        if (!np.head && !np.pron && !np.proper && /^[a-z]+$/.test(w) && !verbOf(w) && !PREPS[w] && !TIME_WORDS.has(w) && !CONJ.has(w) && !WH[w] && !INTERJ[w] && !['not', 'to'].includes(w) && !AUX.has(w)
+        if (!np.head && !np.pron && !np.proper && /^[a-z][a-z-]*[a-z]$/.test(w) && !verbOf(w) && !PREPS[w] && !TIME_WORDS.has(w) && !CONJ.has(w) && !WH[w] && !INTERJ[w] && !['not', 'to'].includes(w) && !AUX.has(w)
             && (any || toks[i + 1]?.w === undefined || verbOf(toks[i + 1]?.w ?? '') || PREPS[toks[i + 1]?.w] || (i === start && !!PREPS[toks[i - 1]?.w]))) {
             // an English word with no meaning in the lexicon: before a noun a
             // modifier, else in the noun's place
@@ -1402,6 +1438,9 @@ function readNP(toks, i, missing, { compound = true, objectAt = false } = {}) {
         break;
     }
     if (!any) return [null, i];
+    // (a phrase said between commas on one of its words: extractAppositions)
+    const aside = toks.slice(start, i).find((t) => t.ppAside)?.ppAside;
+    if (aside) np.pp ??= aside;
     // "the poor", "the dead": people of that kind
     if (np.det === 'def' && np.adjs.length && !np.head && !np.pron && !np.proper && !np.unknown && PEOPLE_ADJS.has(np.adjs[np.adjs.length - 1])) { np.head = 'people'; np.plural = true; }
     // "the 1660 edition": the year the thing is of, said as the year
@@ -1549,6 +1588,11 @@ function readClauseBody(toks, missing, sentenceQuestion) {
             const [what, j] = readNP(toks, i, missing, { compound: false });
             if (what && (what.head || what.proper || what.pron) && ['is', 'was'].includes(toks[j]?.w)) { c.subject.possessor = what; i = j; }
         }
+    }
+    // ("Play was suspended for thirty-six minutes": a verb first with "was" right after it is the doing of it)
+    if (!c.subject && !c.wh && !auxes.length && toks[i] && !nounOf(toks[i].w) && verbOf(toks[i].w)?.tense === 'PRS' && ['was', 'is', 'were', 'are'].includes(toks[i + 1]?.w)
+        && !/s$/.test(toks[i].w) && convertedNoun(toks[i].w) && !sentenceQuestion) {
+        c.subject = { det: null, num: null, quant: null, adjs: [], head: convertedNoun(toks[i].w), pron: null, possessor: null, plural: false, and: null, proper: null }; i++;
     }
     if (!c.subject && !c.wh && !auxes.length && toks[i] && !nounOf(toks[i].w) && verbOf(toks[i].w)?.tense === 'PRS' && PREPS[toks[i + 1]?.w] && convertedNoun(toks[i].w)) {
         // "Travel between venues was arranged by rail": a verb with a phrase on it, and "was" after that, is the doing of it

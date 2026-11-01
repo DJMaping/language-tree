@@ -264,6 +264,13 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
     check('"responsible for business, international trade, and enterprise", "include mining, tourism, and services": one list each',
         clauses('The Department is responsible for business, international trade, and enterprise.').length === 1
         && len2(one('Other major industries include mining, tourism, and services.').object) === 3);
+    const TRANSPORT = one('The matchday public transport provision introduced for the tournament was retained on a permanent basis by the municipal authorities.');
+    check('"the matchday public transport provision ... was retained", "Play was suspended", "the Lunava National Stadium, in the host capital Lunava, was"',
+        TRANSPORT.passive && TRANSPORT.verb === 'keep' && TRANSPORT.object?.adjs.includes('public') && one('Play was suspended for thirty-six minutes.').passive
+        && one('The Lunava National Stadium, in the host capital Lunava, was the largest venue.').subject?.pp?.prep === 'in');
+    check('"the twelfth-largest", "the 33rd-largest", "the host group, Group C, was", "the 32-panel hand-stitched construction was retained"',
+        one('It is the twelfth-largest country.').predicate?.np?.adjs.slice(0, 2).join(' ') === 'ten two' && one('It is the 33rd-largest country.').predicate?.np?.adjs.includes('three')
+        && one('The host group, Group C, was the most closely contested.').verb === 'be' && one('The 32-panel hand-stitched construction was retained.').passive);
     check('"was branded the Lanara", "the table below lists the leading nations"',
         one('The ball was branded the Lanara.').verb === 'call' && one('The table below lists the leading goalscoring nations.').object?.head === 'nation');
 }
