@@ -626,6 +626,11 @@ function tokenise(sentence) {
     s = s.replace(/\bneither (.+?) nor /g, 'neither_nor $1 and ');
     // "were either newly built or extensively redeveloped": the "or" says the choice, "either" goes
     s = s.replace(/\beither (?=.+?\bor\b)/g, '');
+    // ("She has lived here since she was a child", "the town has grown since the war ended": before a clause, after a perfect, the time
+    // from which, "from the time when"; else "because")
+    if (/\b(?:has|have|had)\s+(?:not\s+|never\s+|always\s+)?(?:been|[a-z]+(?:ed|en|wn|ght|ung|ne))\b/.test(s)) {
+        s = s.replace(/\b(?:ever )?since (?=((?:i|you|he|she|it|we|they|(?:the|its|their|his|her|our|my|a|an)(?: [a-z]+){1,3})) ([a-z]+)\b)/g, (m, subj, v) => (AUX.has(v) || (verbOf(v)?.tense === 'PST' && !nounOf(v)) ? 'from the time when ' : m));
+    }
     // "since the war", "since 1700", "since its founding": from then, a preposition (before a clause, "since I was a child", it is "because")
     s = s.replace(/\b(?:ever )?since (?=(?:the|its|their|his|her|our|my|your|a|an|this|these|those)\b|\d|month_)/g, 'from ');
     // ("has since been a republic", "have since grown": has been a republic since then, not "because")

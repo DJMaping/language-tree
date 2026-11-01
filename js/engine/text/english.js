@@ -30,7 +30,7 @@ export const SENSES = {
     'long ago': 'in the old days', 'once upon a time': 'in the old days', 'a long time ago': 'in the old days',
     'no one': 'no person', 'nobody': 'no person', 'everyone': 'all people', 'everybody': 'all people', 'everything': 'all things',
     'anyone': 'someone', 'anybody': 'someone', 'somebody': 'someone', 'anything': 'something', 'others': 'other people',
-    'at last': 'finally', 'at first': 'in the beginning', 'in turn': 'then', 'at once': 'soon', 'far away': 'far', 'make up': 'make', 'makes up': 'makes', 'made up': 'made', 'making up': 'making',
+    'at last': 'finally', 'at first': 'in the beginning', 'in turn': 'then', 'at once': 'soon', 'short-lived': 'short', 'long-lived': 'long', 'far away': 'far', 'make up': 'make', 'makes up': 'makes', 'made up': 'made', 'making up': 'making',
     'take place': 'happen', 'takes place': 'happens', 'took place': 'happened', 'taking place': 'happening', 'taken place': 'happened',
     'another': 'an other', 'else': 'other',
     'myself': 'self', 'yourself': 'self', 'himself': 'self', 'herself': 'self', 'itself': 'self', 'ourselves': 'self', 'yourselves': 'self', 'themselves': 'self', 'oneself': 'self',

@@ -136,7 +136,7 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
     check('"and was won by Estijan": what was won is the clause before\'s subject', clauses('It was held in Siana, and was won by Estijan.')[1]?.object?.pron?.gloss === 'it');
     check('"who sold the horse and bought a cow died": two verbs in the relative clause, the sentence\'s after', one('The man who sold the horse and bought a cow died.').verb === 'die' && one('The man who sold the horse and bought a cow died.').subject?.rel?.more?.length === 1);
     check('"the road to the capital is long and dangerous"', one('The road to the capital is long and dangerous.').subject.pp?.np.head === 'capital (city)' && one('The road to the capital is long and dangerous.').predicate.more?.length === 1);
-    check('"since the war" is from it, "since I was a child" a clause', one('The city has grown since the war.').obliques[0]?.prep === 'from' && clauses('I have lived here since I was a child.')[1]?.link === 'because');
+    check('"since the war" is from it, "since I was a child" after a perfect the time from which', one('The city has grown since the war.').obliques[0]?.prep === 'from' && one('I have lived here since I was a child.').obliques.some((o) => o.prep === 'from' && !!o.np?.rel));
     check('"bread or fish", "in or around the city": "or" joins two things', one('He ate bread or fish.').object?.andLink === 'or' && one('They lived in or around the city.').obliques[0]?.prep === 'around');
     check('"Halvik Sorent scored twice": two names side by side are one', one('Halvik Sorent scored twice.').subject?.proper === 'halvik sorent' && one('Halvik Sorent scored twice.').verb === 'make');
     check('"two of whom were goalkeepers": a clause of its own, two of them', clauses('Each squad had 22 players, two of whom were goalkeepers.')[1]?.subject?.possessor?.pron?.gloss === 'they');
@@ -359,6 +359,10 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         && one('The bridge that the soldiers built last winter has collapsed.').verb === 'fall'
         && clauses('The temple was so beautiful that people came to see it.')[1]?.verb === 'come'
         && clauses('Nobody believed the boy, because he had lied before.')[1]?.object?.head === 'lie (untruth)');
+    check('"has lived here since she was a child" the time from which, "Since you are tired, rest" because, "a short-lived republic"',
+        one('She has lived here since she was a child.').obliques.some((o) => o.prep === 'from' && o.np?.head === 'time' && !!o.np?.rel)
+        && one('Since you are tired, you should rest.').link === 'because'
+        && one('A short-lived republic was established.').object?.adjs.includes('short'));
     check('"anyone who steals will be punished" a relative on "someone", "a village called Bero lies on the coast" a name, "put the book back on the shelf"',
         one('Anyone who steals will be punished.').object?.rel?.gap === 'subject'
         && one('A village called Bero lies on the coast.').verb === 'lie (down)' && !!one('A village called Bero lies on the coast.').subject?.rel
