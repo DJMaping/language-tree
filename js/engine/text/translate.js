@@ -474,7 +474,7 @@ function sidesFirst(rest) {
 }
 function bordersEach(sentence) {
     // ("Lycroa, officially the Federal Republic of Lycroa is a country": the commas the wiki left out, so its other name is said beside it)
-    sentence = sentence.replace(/^([^,]+?),?\s+officially\s+(the\s+[^,]+?),?\s+(is|was|are|were)\b/, '$1, officially $2, $3');
+    sentence = sentence.replace(/^([^,]+?),?\s+(?:officially|formally)\s+(the\s+[^,]+?),?\s+(is|was|are|were)\b/, '$1, officially $2, $3');
     // ("Curata is a country in Atirha, bordered by Raledria on the north, Fincen to the east...": the country is "it" of each clause)
     const tail = /^(.+?),\s+bordered\s+by\s+(.+?)\s*([.!?])?$/i.exec(sentence.trim());
     if (tail && !/\bbordered\s+by\b/i.test(tail[1])) {
@@ -534,6 +534,7 @@ function tokenise(sentence) {
         .replace(/\b([a-z]+)-most\b/g, '$1 most')
         // ("the quadrennial international tournament": before its noun a regular one, so the phrase stays whole; said of it, "every four years")
         .replace(/\b(?:quadrennial|biennial)\s+(?!(?:is|was|are|were|and|or|in|of)\b)(?=[a-z])/g, 'regular ')
+        .replace(/([a-z]s)[’'](?=\s+[a-z])/g, (m, w, at, all) => (/(^|\s)['‘][a-z]/.test(all) ? m : `${w} 's`))
         .replace(/[’']s\b/g, ' \'s')
         .replace(/n[’']t\b/g, ' not')
         .replace(/\bcan not\b/g, 'can not')
@@ -558,6 +559,8 @@ function tokenise(sentence) {
     s = s.replace(/\b(?:ever )?since (?=(?:the|its|their|his|her|our|my|your|a|an|this|these|those)\b|\d|month_)/g, 'from ');
     // ("has since been a republic", "have since grown": has been a republic since then, not "because")
     s = s.replace(/\b(has|have|had) since ((?:been|become|[a-z]+ed|grown|risen|fallen|gone)\b[^,.;!?]*?)(?=\s*(?:[,.;!?]|\band\b|\bbut\b|\bthough\b|\balthough\b|$))/g, '$1 $2 since then');
+    // ("has generally experienced": usually, between an auxiliary and its verb; before a quality, "generally warm", it stays)
+    s = s.replace(/\b(has|have|had|is|are|was|were) generally (?=[a-z]+(?:ed|en)\b)/g, '$1 usually ');
     // ("since then": from that time)
     s = s.replace(/\b(?:ever )?since then\b/g, 'from that time');
     // (and before anything else with no verb of its own before the next comma: "since Halric Ostley in 1748", "since prehistoric times")
@@ -647,6 +650,8 @@ function tokenise(sentence) {
     // ("a gold-coloured ball", "silver-coloured": of that colour, said with the colour)
     s = s.replace(/\b([a-z]+)-colou?red\b/g, '$1');
     const named = new Set((sentence.match(/\p{Lu}\p{L}*(?:-\p{L}+)+/gu) || []).map((x) => x.toLowerCase()));
+    // ("Anymna's post-independence history", "the pre-war period": the noun after or before the thing, "history after independence"; not a name, "the Pre-History Period")
+    s = s.replace(/\b(pre|post)-([a-z]+) ([a-z]+)\b/g, (m, when, what, noun) => (!named.has(`${when}-${what}`) && nounOf(what) && nounOf(noun) && !verbOf(noun) ? `${noun} ${when === 'pre' ? 'before' : 'after'} ${what}` : m));
     const known = (p, last) => p.length > 1 && englishWord(p) && !(last && verbOf(p) && /(s|ed|ing)$/.test(p));
     const allKnown = (ps) => ps.every((p, k) => known(p, k === ps.length - 1));
     s = s.replace(/[a-z]+(?:-[a-z]+)+/g, (m, at, all) => {

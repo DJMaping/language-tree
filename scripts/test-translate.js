@@ -255,6 +255,11 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
     check('"arrivals across Dahe over the period reached", "the road to the capital is long", "if scores remained tied", "of whom 32 were goalkeepers"',
         ARRIVALS.verb === 'reach' && ARRIVALS.subject?.pp?.np?.pp?.prep === 'over' && one('The road to the capital is long.').subject?.pp?.prep === 'to'
         && TIED[0].verb === 'remain' && TIED[0].subject?.head === 'result' && clauses('A total of 288 players were registered, of whom 32 were goalkeepers.').length === 2);
+    const ANYMNA = one("Anymna's post-independence history has been checkered by continuing unrest.");
+    check('"post-independence history" history after independence, "Far Lands\' economy has generally experienced", "formally the Exilium Republic"',
+        ANYMNA.passive && ANYMNA.object?.head === 'history' && ANYMNA.object?.pp?.prep === 'after'
+        && one("Far Lands' economy has generally experienced stable growth.").object?.head === 'growth' && one("Far Lands' economy has generally experienced stable growth.").adverbs.some((x) => /usual/.test(x))
+        && one('Exilium, formally the Exilium Republic, is a country.').subject?.proper === 'exilium');
     check('"was branded the Lanara", "the table below lists the leading nations"',
         one('The ball was branded the Lanara.').verb === 'call' && one('The table below lists the leading goalscoring nations.').object?.head === 'nation');
 }
