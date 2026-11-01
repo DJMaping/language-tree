@@ -137,6 +137,8 @@ export function englishPlural(n) {
 }
 /** The ordinals: the lexicon's first three, and from the fourth the number itself, as many languages say them (Chinese di-si, Swahili wa nne "of four"). */
 const ORDINALS = { first: 'first', second: 'second (ordinal)', third: 'third', fourth: 'four', fifth: 'five', sixth: 'six', seventh: 'seven', eighth: 'eight', ninth: 'nine', tenth: 'ten' };
+/** The English verbs whose second thing is what the first became or is called ("made them champions", "was judged a success"). */
+const MAKES_INTO = /^(?:make|makes|made|making|call|calls|called|calling|name|names|named|naming|elect|elects|elected|crown|crowned|consider|considers|considered|judge|judged|deem|deemed|declare|declared|appoint|appointed)$/;
 /** The verbs that take two objects, a receiver and a thing ("gave the child water") or a thing and what it is made ("named him king"). */
 // (not "write" or "read": "the table lists the leading nations" is one thing listed, as most of the wiki's are)
 const TWO_OBJECTS = new Set(['give', 'send', 'show', 'tell', 'offer', 'bring', 'teach', 'lend', 'pay', 'sell', 'buy', 'promise', 'owe', 'ask', 'wish', 'make', 'call',
@@ -1878,6 +1880,9 @@ function readClauseBody(toks, missing, sentenceQuestion) {
             // (a second thing after a comma, after a verb that takes one, is another of the list the comma was in: "it borders the continents of
             // Acrola, Ayuma, Mahea, Massir, Quia", "include Ralut and Zelvori, the holiest city")
             else if (!c.recipient && !np.pron && toks[i]?.afterComma && !TWO_OBJECTS.has(c.modal ? c.complement : c.verb)) { let tail = c.object; while (tail.and) tail = tail.and; tail.and = np; }
+            // ("made them the first nation", "elected him president", "named the city Tanbai": after a verb that makes or calls, the second
+            // thing is what the first became, not a thing given to it)
+            else if (!c.recipient && !c.predicate && !np.pron && MAKES_INTO.test(c.verbForm ?? '')) c.predicate = { np };
             else if (!c.recipient) { c.recipient = c.object; c.object = np; }   // "give the child water"
             else c.obliques.push({ prep: 'with', np });
             i = j;
@@ -1900,7 +1905,10 @@ function readClauseBody(toks, missing, sentenceQuestion) {
         const agent = by >= 0 ? c.obliques.splice(by, 1)[0].np : null;
         // "I was given a book": the one given to, where something else was given
         c.surfaceSubject = c.subject;
-        if (c.object) c.recipient = c.subject; else c.object = c.subject;
+        // ("the tournament was judged a success", "it is considered a major power": after a verb that makes or calls, what was named is
+        // the thing it became, and the subject what was named so)
+        if (c.object && !c.predicate && MAKES_INTO.test(c.verbForm ?? '')) { c.predicate = { np: c.object }; c.object = c.subject; }
+        else if (c.object) c.recipient = c.subject; else c.object = c.subject;
         // ("and was won by Estijan": what was won is the clause before's subject, filled in by analyseEnglish)
         if (!c.surfaceSubject && c.link) c.needsObject = true;
         c.subject = agent ?? { det: null, num: null, quant: null, adjs: [], head: null, pron: { gloss: 'they', person: '3PL' }, possessor: null, plural: false, and: null, proper: null, impersonal: true };

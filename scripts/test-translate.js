@@ -295,6 +295,10 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
     check('"The country\'s capital and largest city is Sjoran" one thing, "The king and the queen were old" two, "Located between the oceans, it is bordered" done to it',
         one("The country's capital and largest city is Sjoran.").subject?.oneThing === true && !one('The king and the queen were old.').subject?.oneThing
         && one('Located between the oceans, it is bordered to the east by the sea.').object?.pron?.gloss === 'it');
+    check('"made them the first nation", "elected him president", "was judged a success", "is considered a major power": the second thing what the first became',
+        one('It made them the first nation to retain the competition.').predicate?.np?.head === 'nation' && one('They elected him president.').object?.pron?.gloss === 'he'
+        && one('The tournament was judged a success.').predicate?.np?.head === 'success' && one('It is considered an emerging major power.').object?.pron?.gloss === 'it'
+        && one('She gave the child water.').recipient?.head === 'child');
     check('"was branded the Lanara", "the table below lists the leading nations"',
         one('The ball was branded the Lanara.').verb === 'call' && one('The table below lists the leading goalscoring nations.').object?.head === 'nation');
 }
