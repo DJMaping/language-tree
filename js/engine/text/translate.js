@@ -587,6 +587,10 @@ function tokenise(sentence) {
     s = s.replace(/\bas soon as\b/g, 'when').replace(/\bas ([a-z]+) as\b/g, (m, a) => (quality(a) ? `${a} like` : m));
     // ("a biodiversity hotspot as well as the unique Virauza Region": and, before "as well" becomes "also")
     s = s.replace(/\bas well as\b/g, 'and');
+    // ("albeit being classed as a Flawed Democracy": although)
+    s = s.replace(/\balbeit\b/g, 'although');
+    // ("through the 1672, 1676, 1680 and 1684 editions": years in a list, each its own, joined)
+    s = s.replace(/\b(\d{3,4}), (?=\d{3,4}\b(?!,\d))/g, '$1 and ');
     // ("is the seat of the Ukhdari Arraby Association": where it sits, its centre, no chair; ", bounded by the mountains": bordered)
     s = s.replace(/\bthe seat of\b/g, 'the centre of');
     // (", as it is not possible to devise", ", as it accounts for 9%": "as" before a clause of its own is because)
@@ -648,6 +652,10 @@ function tokenise(sentence) {
         const plural = /^(all|both|two|three|four)$/.test(words[0]) || nounOf(last).plural;
         return `while ${np} ${plural ? 'were' : 'was'} ${ing}`;
     });
+    // (a name before the -ing too: "The competition resumed in 1668 with Eldjo hosting twelve teams")
+    // (in the clause's own time, "Arbiya is a nation, with Lycroan serving as..."; not "with Alqiran trading posts", the -ing a quality of a noun)
+    s = s.replace(/\bwith ([a-z][a-z'-]*) ([a-z]+ing)\b(?! [a-z]+s\b(?! (?:the|a|an)\b))/g, (m, name, ing, at, all) => (new RegExp(`\\bwith ${name.charAt(0).toUpperCase()}${name.slice(1)} ${ing}\\b`).test(sentence) && verbOf(ing)?.tense === 'PROG' && !englishWord(name)
+        ? `while ${name} ${/\b(?:is|are|has|have)\b/.test(all.slice(0, at)) && !/\b(?:was|were|had)\b/.test(all.slice(0, at)) ? 'is' : 'was'} ${ing}` : m));
     // "following the war": after it; "the following year": after a year; "the following edition": the next
     s = s.replace(/\bfollowing (?=(?:the|a|an|his|her|their|its|this|that|these|those)\b|\d)/g, 'after ')
         .replace(/\bthe following (day|week|month|year|season|summer|winter|spring|autumn)\b/g, 'after a $1').replace(/\bthe following\b/g, 'the next');
@@ -932,7 +940,8 @@ function splitClauses(tokens) {
             const next = until < 0 ? rest : rest.slice(0, until);
             // (a name with its kind is a noun so: "the venues, Birska Memorial Stadium, Fryokar City Stadium and...")
             // (and names in a row, the list going on: "Prstreula, Ohtina and United Delet border it"; not "the king, Halric, died")
-            const names = next.length === 1 && next[0].name && cur[cur.length - 1].name && ['and', 'or', ','].includes(rest[until]?.w);
+            // (or a name after a thing with its kind, inside a phrase: "including the famous Iuntega archipelago, Espirm and Malumil")
+            const names = next.length === 1 && next[0].name && (cur[cur.length - 1].name || (!!nounOf(cur[cur.length - 1].w) && cur.some((t) => t.w === 'with'))) && ['and', 'or', ','].includes(rest[until]?.w);
             // (after an opening phrase too, where the first name had a comma before it: "In 1384, Athnul, Ethana and...")
             const listAfterOpening = names && !!PREPS[cur[0].w] && !!cur[cur.length - 1].afterComma;
             // (not a phrase on what came before: "A third dispute, of an administrative rather than sporting character, arose")
@@ -1307,6 +1316,10 @@ function extractAppositions(toks, missing) {
             if (pps.length && (!toks[jj] || ['.', '!', '?'].includes(toks[jj].w))) j = jj; else pps.length = 0;
         }
         const last = (!toks[j] || ['.', '!', '?'].includes(toks[j].w)) && toks.slice(0, k).some(isVerbish);
+        // (names after a name, "the famous Iuntega archipelago, Espirm and Malumil,", are the list going on, not the first said again)
+        // (in a list a word opened: "including", "such as"; not "the two qualifiers from Group C, Lycroa and Eldjo,", the two said again)
+        const listOpened = (() => { for (let q = k - 1; q >= 0 && toks[q].w !== ','; q--) if (['with', 'like', 'include', 'includes', 'included'].includes(toks[q].w)) return true; return false; })();
+        if (np && listOpened && (head.proper || (!!nounOf(head.w) && !!toks[k - 2]?.proper)) && np.proper && !np.det && !!np.and) continue;
         if (!np || np.pron || !(np.head || np.proper) || !(np.det || np.proper || np.possessor || np.label) || (last && !np.det && !np.possessor && !!np.and) || !((toks[j]?.w === ',' && isVerbish(toks[j + 1])) || last)) continue;
         if (pps.length) {
             let tail = np; while (tail.and) tail = tail.and;
@@ -1362,6 +1375,10 @@ function readNP(toks, i, missing, { compound = true, objectAt = false } = {}) {
     let any = false;
     for (; i < toks.length; i++) {
         const { w, proper } = toks[i];
+        // ("the throne of Easuhura, while Lycroa was regaining": "while" after a name opens a clause, no noun of time)
+        if (w === 'while' && (np.proper || np.head) && !np.det) break;
+        // ("Espirm and Malumil lie in the northwest": "lie" after a name, before where, is the verb, the place where they lie)
+        if (['lie', 'lies'].includes(w) && np.proper && !np.head && !!PREPS[toks[i + 1]?.w]) break;
         // (a name after a dropped comma starts a phrase of its own once this one has its noun or number: "Despite having one of the
         // highest levels, Easuhura has")
         if (toks[i].afterComma && (toks[i].name || toks[i].proper) && (np.head || np.num || np.possessor || np.dem || np.pron)) break;
@@ -1790,7 +1807,9 @@ function readClauseBody(toks, missing, sentenceQuestion) {
     const lyUnknown = (k) => /^[a-z]+ly$/.test(toks[k]?.w ?? '') && !englishWord(toks[k].w) && isVerbish(toks[k + 1]);
     // ("the desert has alternating plateaus": "has" before an -ing that is a quality of its noun is the verb itself)
     const hasThing = (k) => ['has', 'have', 'had'].includes(toks[k]?.w) && /ing$/.test(toks[k + 1]?.w ?? '') && !['being', 'been'].includes(toks[k + 1].w) && !!nounAhead(toks, k + 2) && !!nounOf(toks[k + 2]?.w ?? '');
-    while (toks[i] && !hasThing(i) && (isAux(toks[i].w) || beAux(i) || toks[i].w === 'not' || (TIME_WORDS.has(toks[i].w) && !veryQuality(i)) || advOf(toks[i].w) || lyBetween(i) || lyUnknown(i) || toks[i].w === 'going')) {
+    // ("going to" a verb is the future; "was going ahead" goes on, a verb of its own)
+    const goingTo = (k) => toks[k]?.w === 'going' && toks[k + 1]?.w === 'to' && !!verbOf(toks[k + 2]?.w ?? '') && !DETS.has(toks[k + 2].w);
+    while (toks[i] && !hasThing(i) && (isAux(toks[i].w) || beAux(i) || toks[i].w === 'not' || (TIME_WORDS.has(toks[i].w) && !veryQuality(i)) || advOf(toks[i].w) || lyBetween(i) || lyUnknown(i) || goingTo(i))) {
         const w = toks[i].w;
         if (lyUnknown(i)) missing.add(w);
         else if (w === 'not') c.neg = true;
@@ -2090,7 +2109,9 @@ export function analyseEnglish(text) {
             const c = clauses[k], prev = clauses[k - 1];
             // (a passive clause's subject is the one done to: "the city was built in 800 and grew", the city grew)
             const prevSubject = prev.surfaceSubject ?? prev.subject;
-            if (c.needsObject && prevSubject && !c.object) { c.object = prevSubject; c.objectShared = true; continue; }
+            // (said again bare, its apposition and relative said once already: "The Porvuka, Vurahi's trade area, ... and was inhabited by butchers")
+            const again = (np) => { const { appos, rel, ppAside, ...rest } = np; return rest; };
+            if (c.needsObject && prevSubject && !c.object) { c.object = again(prevSubject); c.objectShared = true; continue; }
             // ("Thirty-two nations qualified, drawn from the confederations,", "it gained independence, sharing a border with..."): a participle
             // after a comma, with no subject, is no command; in -ing its doer is the clause before's subject, in -en (or in -ed with "by", and no
             // object of its own) that subject is what was done to, the doer the "by" or unsaid
@@ -2100,7 +2121,7 @@ export function analyseEnglish(text) {
                 c.imperative = false;
                 if (c.mood === 'IMP' || c.mood === 'PROH') c.mood = prev.mood ?? null;
                 if (done) {
-                    c.object = prevSubject; c.objectShared = true; c.passive = true; c.surfaceSubject = prevSubject;
+                    c.object = again(prevSubject); c.objectShared = true; c.passive = true; c.surfaceSubject = prevSubject;
                     c.subject = by >= 0 ? c.obliques.splice(by, 1)[0].np : { det: null, num: null, quant: null, adjs: [], head: null, pron: { gloss: 'they', person: '3PL' }, possessor: null, plural: false, and: null, proper: null, impersonal: true };
                     c.tense = prev.tense;
                 } else {

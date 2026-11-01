@@ -306,6 +306,13 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         one('The Dyrswo Desert, also known as the Dyrswo Steppe, is large.').subject?.rel?.clause?.tense === 'PRS' && one('The Dyrswo Desert, formerly known as the Dyrswo Steppe, is large.').subject?.rel?.clause?.tense === 'PST'
         && !!one('Albiran is the capital of Etirha, an Atirhan economy and the sixth-largest economy by GDP in the world.').predicate?.np?.possessor?.appos
         && one('It is the seat of the association.').predicate?.np?.head === 'centre' && one('It is a desert spanning across Quia.').predicate?.np?.rel?.clause?.verb === 'cover');
+    check('"with Eldjo hosting twelve teams" while Eldjo hosted them, "the 1672, 1676 and 1680 editions" each, "was going to the market" went',
+        clauses('The competition resumed in 1668 with Eldjo hosting twelve teams.')[1]?.subject?.proper === 'eldjo'
+        && !!one('The cycle continued through the 1672, 1676 and 1680 editions.').obliques[0]?.np?.and?.and && one('She was going to the market.').verb === 'go');
+    check('"The Porvuka, Vurahi\'s trade area, ... and was inhabited" said again bare; "including the Iuntega archipelago, Espirm and Malumil" a list; "albeit" although',
+        !clauses("The Porvuka, Vurahi's trade area, was known as the belly of Vurahi, and was inhabited by butchers.")[1]?.object?.appos
+        && one('Most of the islands, including the Iuntega archipelago, Espirm and Malumil, are situated in the lake.').subject?.pp?.np?.and?.proper === 'espirm'
+        && clauses('Dahe is rich, albeit being classed as a democracy.')[1]?.link === 'although');
     check('"the king quickly built a wall", "Iainoa formally proclaimed independence": an adverb in -ly between the subject and its verb leaves the verb a verb',
         one('The king quickly built a wall.').verb === 'build' && one('The king quickly built a wall.').adverbs.includes('quick')
         && one('Iainoa formally proclaimed independence.').object?.head === 'independence' && one('She slowly walks to the river.').verb === 'walk');

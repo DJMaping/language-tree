@@ -70,7 +70,7 @@ export const SENSES = {
 /** English words for a meaning the lexicon has under another word. */
 export const MORE_SYNONYMS = {
     // a third pass (31 Oct 2026, morning): the commonest words still unknown, to the nearest meaning the languages have
-    'round-robin': 'league (sport)', format: 'form', berth: 'place', massif: 'mountain', consequently: 'thus', populous: 'big', denomination: 'faith', organise: 'order', organize: 'order', characterise: 'show', characterize: 'show',
+    'round-robin': 'league (sport)', format: 'form', berth: 'place', massif: 'mountain', consequently: 'thus', classed: 'call', classified: 'call', populous: 'big', denomination: 'faith', organise: 'order', organize: 'order', characterise: 'show', characterize: 'show',
     // a wave from the wiki's commonest unknown words (31 Oct 2026, afternoon), each to the nearest meaning the languages have
     deploy: 'send', unify: 'join', officiate: 'judge (v)', unveil: 'show', yield: 'give', depict: 'show', annex: 'take', occupy: 'hold', incorporate: 'join',
     spectator: 'crowd', monarch: 'king', monarchy: 'kingdom', panel: 'group', standings: 'rank', personnel: 'worker',
@@ -317,5 +317,5 @@ export const VERB_SENSES = {
     award: 'give', present: 'give', allocate: 'give', grant: 'give', emerge: 'appear', commission: 'order', border: 'touch', base: 'build', involve: 'join',
     feature: 'show', mark: 'show', title: 'call', field: 'send', top: 'lead', head: 'lead', house: 'hold', land: 'arrive', ship: 'send', permit: 'allow',
     mine: 'dig', sack: 'drive', decline: 'fall', bomb: 'attack', massacre: 'kill', dispute: 'argue',
-    merge: 'join',
+    merge: 'join', inherit: 'receive',
 };
