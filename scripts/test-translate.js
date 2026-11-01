@@ -278,6 +278,9 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
     check('"a centralised, unitary state wherein...", "the average annual household income in the Virauzau is", "With an estimated nominal GDP of 747 billion, it is"',
         clauses('It is a centralised, unitary state wherein the Parliament is sovereign.').length === 1
         && one('The average annual household income in the Virauzau is the highest.').verb === 'be' && one('With an estimated nominal GDP of 747 billion, it is the eighteenth-largest economy.').verb === 'be');
+    const RECYCLED = one('The fissile material contained in the warheads can then be recycled for use in reactors.');
+    check('"the material contained in the warheads can then be recycled" (a relative and a passive), "House Un Lie would become powerful"',
+        RECYCLED.passive && !!RECYCLED.object?.rel && RECYCLED.adverbs.includes('then') && one('House Un Lie would become extremely powerful.').subject?.proper === 'house un lie');
     check('"was branded the Lanara", "the table below lists the leading nations"',
         one('The ball was branded the Lanara.').verb === 'call' && one('The table below lists the leading goalscoring nations.').object?.head === 'nation');
 }

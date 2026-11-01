@@ -848,7 +848,9 @@ function splitClauses(tokens) {
         // not a command and a clause, though "land" and "trade" are verbs too)
         const pair = ['and', 'or'].includes(t.w) && !out.length && cur.length === 1 && !!nounOf(cur[0].w) && !!nounOf(tokens[i + 1]?.w ?? '')
             && ['are', 'were'].includes(tokens[i + 2]?.w);
-        if ((CONJ.has(t.w) || t.w === ',' || t.w === ':' || t.w === ';') && !pair && hasVerb(cur, !out.length)) {
+        // ("can then be recycled": "then" between an auxiliary and its verb is when, no new clause)
+        const thenWithin = t.w === 'then' && AUX.has(cur[cur.length - 1]?.w ?? '') && !!tokens[i + 1] && (isVerbish(tokens[i + 1]) || ['be', 'been'].includes(tokens[i + 1].w));
+        if ((CONJ.has(t.w) || t.w === ',' || t.w === ':' || t.w === ';') && !pair && !thenWithin && hasVerb(cur, !out.length)) {
             const rest = tokens.slice(i + 1);
             // (past a linking word that is a preposition too, opening a phrase: "but after 1719 it surged")
             const lead = CONJ.has(t.w) && CONJ.has(rest[0]?.w) && PREPS[rest[0].w] ? 1 : 0;
@@ -1074,7 +1076,7 @@ function inApposition(toks, h) {
 }
 /** Whether an auxiliary comes later in the clause ("teams eliminated at the same stage | are ranked"): the participle before it is no verb of the clause. */
 function auxAfter(toks, s) {
-    for (let k = s; k < toks.length && !atBoundary(toks[k]) && !CONJ.has(toks[k].w); k++) if (['is', 'are', 'was', 'were', 'has', 'have', 'had', 'will'].includes(toks[k].w)) return true;
+    for (let k = s; k < toks.length && !atBoundary(toks[k]) && !CONJ.has(toks[k].w); k++) if (['is', 'are', 'was', 'were', 'has', 'have', 'had', 'will', 'can', 'could', 'would', 'may', 'might', 'must', 'should', 'shall'].includes(toks[k].w)) return true;
     return false;
 }
 
@@ -1131,7 +1133,8 @@ function extractRelatives(toks, missing) {
         if (!head || !(head.proper || standing || unknownNoun || doingHead || (nounOf(head.w) && !PRONOUNS[head.w] && !TIME_WORDS.has(head.w) && !numberGlosses(head.w)))) continue;
         if ((w === 'that' || zero) && (CONTENT_NOUNS.has(head.w) || tellBefore(toks, h))) continue;
         // (one with no word to open it runs to the clause's end, a conjunction or another verb)
-        let stop = reduced || ingReduced ? toks.findIndex((t, k) => k > r && (atBoundary(t) || CONJ.has(t.w) || (isVerbish(t) && !PREPS[t.w] && !nounOf(t.w))))
+        // (an auxiliary ends it though a noun too: "the material contained in the warheads can then be recycled")
+        let stop = reduced || ingReduced ? toks.findIndex((t, k) => k > r && (atBoundary(t) || CONJ.has(t.w) || (isVerbish(t) && !PREPS[t.w] && (!nounOf(t.w) || AUX.has(t.w)))))
             : comma ? toks.findIndex((t, k) => k > r && atBoundary(t)) : relativeEnd(toks, zero ? r : r + 1, h);
         if (stop < 0) stop = toks.length;
         // (one between commas with a list in it runs on to the comma before the sentence's verb: "four of the venues, which had the Estadio
@@ -1224,7 +1227,7 @@ function extractAppositions(toks, missing) {
 
 /** English words that begin a place's name, before the name itself ("United Delet", "New Ayre", "Port Kahina", "North Raverian"). */
 const NAME_LEADS = new Set(['united', 'new', 'north', 'south', 'east', 'west', 'northern', 'southern', 'eastern', 'western', 'upper', 'lower', 'great', 'greater',
-    'grand', 'old', 'saint', 'st', 'port', 'mount', 'lake', 'cape', 'fort', 'san', 'santa']);
+    'grand', 'old', 'saint', 'st', 'port', 'mount', 'lake', 'cape', 'fort', 'san', 'santa', 'house']);
 /** The kinds of place and body English names with a word after the name ("the Lurimah Field", "the Zoekal Desert", "the FLLA Council"). */
 const NAME_KINDS = new Set(['arena', 'stadium', 'field', 'park', 'ground', 'grounds', 'complex', 'coliseum', 'hall', 'palace', 'square', 'street', 'road', 'avenue', 'bridge',
     'gate', 'tower', 'castle', 'fortress', 'cathedral', 'church', 'temple', 'shrine', 'monastery', 'abbey', 'university', 'college', 'school', 'academy', 'library', 'museum',
