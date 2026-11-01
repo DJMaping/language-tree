@@ -404,7 +404,8 @@ function verbOf(w) {
     if (w.endsWith('ied')) tries.push([`${w.slice(0, -3)}y`, 'PST']);
     if (w.endsWith('ed')) tries.push([w.slice(0, -2), 'PST'], [w.slice(0, -1), 'PST'], [w.slice(0, -3), 'PST']);
     if (w.endsWith('ing')) tries.push([w.slice(0, -3), 'PROG'], [`${w.slice(0, -3)}e`, 'PROG'], [w.slice(0, -4), 'PROG']);
-    for (const [t, tense] of tries) if (ofPos(t, 'v')) return { gloss: ofPos(t, 'v').gloss, tense };
+    // (not a verb whose past is a word of its own: "bed" is no "be" in the past, "seed" no "see")
+    for (const [t, tense] of tries) if (ofPos(t, 'v') && !(tense === 'PST' && ['be', 'see', 'go', 'do', 'have'].includes(t))) return { gloss: ofPos(t, 'v').gloss, tense };
     // ("founded", "established", "adding": a form English inflects, said with a synonym's verb, keeps its tense; not "need", "exceed", "sing")
     return whole ? { gloss: whole.gloss, tense: /[^e]ed$/.test(w) ? 'PST' : /.{3}ing$/.test(w) ? 'PROG' : 'PRS' } : null;
 }
@@ -1302,9 +1303,20 @@ function extractAppositions(toks, missing) {
                 continue;
             }
         }
+        // ("The wolves, hungry and cold, came down": qualities between commas on the subject, said as its qualities)
+        if (!!adjOf(toks[k + 1]?.w ?? '') && !verbOf(toks[k + 1].w) && !toks.slice(0, k).some(isVerbish)) {
+            let q = k + 1;
+            const qualities = [];
+            const quality1 = (t) => !!t && !!adjOf(t.w) && !verbOf(t.w);
+            while (toks[q] && (quality1(toks[q]) || (['and', 'or', 'but'].includes(toks[q].w) && qualities.length) || (toks[q].w === ',' && qualities.length && quality1(toks[q + 1])))) { if (quality1(toks[q])) qualities.push(toks[q]); q++; }
+            if (toks[q]?.w === ',' && isVerbish(toks[q + 1])) { toks.splice(k, q + 1 - k); toks.splice(k - 1, 0, ...qualities); k += qualities.length - 1; continue; }
+        }
         // (", or the Federal Estijan Republic,": another name for it, after "or")
         const orName = toks[k + 1]?.w === 'or' && DETS.has(toks[k + 2]?.w) ? 1 : 0;
-        let [np, j] = readNP(toks, k + 1 + orName, lacking);
+        // (", formerly a soldier,": what it was, said again with "former")
+        const once = !orName && ['formerly', 'previously', 'once', 'originally'].includes(toks[k + 1]?.w) && DETS.has(toks[k + 2]?.w) ? 1 : 0;
+        let [np, j] = readNP(toks, k + 1 + orName + once, lacking);
+        if (np && once) np.adjs = [adjOf('former') ?? 'former', ...np.adjs];
         // (a list said again: "the venues, Birska Memorial Stadium, Fryokar City Stadium and Komiros Field, were built")
         // (only after a plural noun: after a name, "A, B, C and D, were", the commas are the list's own)
         for (let tail = np; np && !head.proper && !!nounOf(head.w)?.plural && toks[j]?.w === ',' && toks[j + 1] && !isVerbish(toks[j + 1]);) {
@@ -1655,7 +1667,8 @@ function readClauseBody(toks, missing, sentenceQuestion) {
     if (toks[i]?.w === 'let us') {
         c.hortative = true; i++;
         c.subject = { det: null, num: null, quant: null, adjs: [], head: null, pron: { gloss: 'we', person: '1PL', inclusive: true }, possessor: null, plural: false, and: null, proper: null };
-    } else if ((toks[i]?.w === 'let' || (toks[i]?.w === 'may' && !sentenceQuestion)) && toks[i + 1]) {
+    // (not after "and": "He cut the rope and let the horse go", he let it, "let" the verb)
+    } else if (((toks[i]?.w === 'let' && !['and', 'but', 'or', 'then'].includes(c.link)) || (toks[i]?.w === 'may' && !sentenceQuestion)) && toks[i + 1]) {
         // "let him go": a command about someone else (a jussive); "may you
         // live long!": a wish (morphology/moods.js). "May I...?" asks leave.
         const [np, j] = readNP(toks, i + 1, missing);
@@ -2154,7 +2167,7 @@ export function analyseEnglish(text) {
             }
             // ("was calculated and published by the GTU": after a clause done to its subject, a bare past is done to it too, its doer the "by")
             // (not a verb that takes nothing, "were drawn from the confederations and travelled to Etirha by sea"; nor "by sea" its doer)
-            if (c.imperative && c.link && prevSubject && !prev.imperative && prev.passive && !prevSubject.impersonal && !c.object && ['PST', 'PRF'].includes(c.tense) && /ed$/.test(c.verbForm ?? '')
+            if (c.imperative && c.link && prevSubject && !prev.imperative && prev.passive && !prevSubject.impersonal && !c.object && ['PST', 'PRF'].includes(c.tense) && participleForm(c.verbForm ?? '')
                 && !UNDONE.has(c.verb)) {
                 const by = c.obliques.findIndex((o) => o.prep === 'by' && (o.np.det || o.np.proper || o.np.possessor || o.np.pron || o.np.num || o.np.and));
                 Object.assign(c, { imperative: false, mood: prev.mood ?? null, passive: true, object: again(prevSubject), objectShared: true, surfaceSubject: prevSubject, tense: prev.tense,

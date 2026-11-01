@@ -317,5 +317,5 @@ export const VERB_SENSES = {
     award: 'give', present: 'give', allocate: 'give', grant: 'give', emerge: 'appear', commission: 'order', border: 'touch', base: 'build', involve: 'join',
     feature: 'show', mark: 'show', title: 'call', field: 'send', top: 'lead', head: 'lead', house: 'hold', land: 'arrive', ship: 'send', permit: 'allow',
     mine: 'dig', sack: 'drive', decline: 'fall', bomb: 'attack', massacre: 'kill', dispute: 'argue',
-    merge: 'join', inherit: 'receive', cluster: 'gather', disintegrate: 'break',
+    merge: 'join', inherit: 'receive', cluster: 'gather', disintegrate: 'break', seed: 'order',
 };

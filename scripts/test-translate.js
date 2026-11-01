@@ -323,6 +323,11 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         && clauses('The officials were drawn from the confederations and travelled to Etirha by sea.')[1]?.subject?.head === 'official'
         && clauses('The population was sold into slavery, killed, or died of disease.')[1]?.passive === true
         && clauses('The economy stands at 256 billion, placing it 56th worldwide, with a GDP of 12,467.')[1]?.object?.pron?.gloss === 'it');
+    check('"and let the horse go" he let it, "sold by my brother" the brother sold it, "The king, formerly a soldier, ruled", "The wolves, hungry and cold, came"',
+        clauses('He cut the rope and let the horse go.')[1]?.subject?.pron?.gloss === 'he'
+        && clauses('The house was built by my father and sold by my brother.')[1]?.subject?.head === 'brother'
+        && one('The king, formerly a soldier, ruled for ten years.').verb === 'rule' && one('The king, formerly a soldier, ruled for ten years.').subject?.appos?.head === 'soldier'
+        && one('The wolves, hungry and cold, came down from the hills.').verb === 'come' && one('The wolves, hungry and cold, came down from the hills.').subject?.adjs.includes('hungry'));
     check('"the king quickly built a wall", "Iainoa formally proclaimed independence": an adverb in -ly between the subject and its verb leaves the verb a verb',
         one('The king quickly built a wall.').verb === 'build' && one('The king quickly built a wall.').adverbs.includes('quick')
         && one('Iainoa formally proclaimed independence.').object?.head === 'independence' && one('She slowly walks to the river.').verb === 'walk');
