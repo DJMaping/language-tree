@@ -624,7 +624,15 @@ function tokenise(sentence) {
     s = s.replace(/\b(is|are|was|were) (derived from|descended from|bounded by|reflected in)\b/g, (m, b, what) => {
         const verb = { 'derived from': ['comes', 'come', 'came', 'from'], 'descended from': ['comes', 'come', 'came', 'from'], 'bounded by': ['touches', 'touch', 'touched', ''], 'reflected in': ['shows', 'show', 'showed', 'in'] }[what];
         return `${b === 'is' ? verb[0] : b === 'are' ? verb[1] : verb[2]}${verb[3] ? ` ${verb[3]}` : ''}`;
-    }).replace(/\b(is|are|was|were) (first|last) ([a-z]+ed)\b/g, '$1 $3 $2');
+    }).replace(/\b(is|are|was|were) (first|last) ([a-z]+ed)\b/g, '$1 $3 $2')
+        // ("the radio communication first used at the 1708 tournament", "not first awarded until": first after its participle; not "the first
+        // awarded", nor one before its noun, "its first published report")
+        .replace(/\b(?<!the )first ([a-z]+(?:ed|en))\b/g, (m, v, at, all) => {
+            const next = /^\s+([a-z]+)/.exec(all.slice(at + m.length))?.[1];
+            return verbOf(v) && !nounOf(v) && !(next && nounOf(next) && !PREPS[next]) ? `${v} first` : m;
+        })
+        // ("as published by the FLLA on 14 July": as the FLLA published it)
+        .replace(/\bas (published|reported|announced|recorded|confirmed|stated|noted|defined) by ((?:the )?[a-z][a-z-]*(?: [a-z][a-z-]*)??)(?= on\b| in\b|[,.;]|$)/g, 'as $2 $1 it');
     // "knockout matches level after 90 minutes were extended", "a tie still level after extra time": the ones that were level
     s = s.replace(/\b([a-z]+) ((?:still )?level) (?=(?:after|on|at|with)\b)/g, (m, n, lev) => (nounOf(n) && !AUX.has(n) && !['were', 'was', 'are', 'is', 'finished', 'remained', 'stayed', 'ended'].includes(n) ? `${n} that ${nounOf(n).plural ? 'were' : 'was'} ${lev} ` : m));
     // "an estimated 11 million people": about 11 million

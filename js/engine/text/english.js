@@ -58,7 +58,8 @@ export const SENSES = {
     // "the empire stretched from the sea to the mountains": reached; "referred to as Cesen": called
     'stretched from': 'reached from', 'stretches from': 'reaches from', 'stretch from': 'reach from', 'stretching from': 'reaching from',
     'referred to as': 'called', 'refer to as': 'call', 'refers to as': 'calls',
-    'in support of': 'for', 'goals scored': 'goals', 'urban agglomeration': 'urban area', 'agglomeration': 'area',
+    'in support of': 'for', 'goals scored': 'goals', 'globally': 'in the world', 'armed forces': 'army', 'metric tons': 'tonnes', 'metric tonnes': 'tonnes',
+    'in advance': 'earlier', 'pre-tournament': 'earlier', 'urban agglomeration': 'urban area', 'agglomeration': 'area',
     'checkered': 'harmed', 'chequered': 'harmed',
     // the World Cup pages' own: a shoot-out is kicking from the spot; a ball "branded" is called; "the table below" this one
     'penalty shoot-out': 'penalty kicking', 'penalty shoot-outs': 'penalty kicking', 'shoot-out': 'penalty kicking', 'shoot-outs': 'penalty kicking', 'penalty kicks': 'penalty kicking',
@@ -249,7 +250,8 @@ export const MORE_SYNONYMS = {
     arrest: 'imprison', ban: 'forbid', crash: 'fall', strike: 'hit', solve: 'answer', operate: 'work', perform: 'do', conduct: 'lead', engage: 'join', extend: 'grow', stretch: 'pull',
     repeat: 'say', quote: 'say', swear: 'promise', suspect: 'doubt', register: 'write', update: 'change', download: 'take', click: 'push', pack: 'gather', reserve: 'keep', recover: 'heal',
     bother: 'trouble', appreciate: 'thank', excuse: 'forgive', favor: 'help', favour: 'help', abuse: 'hurt', capture: 'catch', captured: 'catch', delay: 'wait',
-    dismiss: 'refuse', secretary: 'clerk', tied: 'level', assemble: 'gather', entrant: 'member', draft: 'write', urbanised: 'urban', urbanized: 'urban', prefecture: 'province', assert: 'hold', preserve: 'keep',
+    dismiss: 'refuse', secretary: 'clerk', tied: 'level', disciplinary: 'hard', refereeing: 'referee', trio: 'group', pairing: 'pair', fishing: 'fish',
+    marketing: 'trade (n)', stitch: 'sew', assemble: 'gather', entrant: 'member', draft: 'write', urbanised: 'urban', urbanized: 'urban', prefecture: 'province', assert: 'hold', preserve: 'keep',
     boost: 'lift', associate: 'join', connect: 'join', link: 'join', mount: 'climb', retire: 'rest', graduate: 'finish', schedule: 'plan', guarantee: 'promise',
     // the third wave's neighbours (31 Oct 2026): the wiki's words read as its new concepts or the nearest older ones
     allocation: 'distribution', provision: 'supply', anthropomorphic: 'human', sponsorship: 'sponsor', destruction: 'ruin', endorsement: 'agreement',
@@ -301,7 +303,7 @@ export const SUFFIXES = [
 /** Qualities English says with a verb's word, where the languages have a quality of their own: "the mean age" (the common one), "live commentary". */
 export const ADJ_SENSES = { mean: 'common', live: 'alive', overall: 'whole', sole: 'single', direct: 'straight' };
 /** Nouns English makes of its verbs, where the languages have a noun of their own: "a 3–2 win", a victory. */
-export const NOUN_SENSES = { score: 'result', preserve: 'park', transport: 'journey', upset: 'surprise', win: 'victory', record: 'result', control: 'power', tie: 'match', average: 'middle', round: 'part', change: 'difference' };
+export const NOUN_SENSES = { reserve: 'supply', score: 'result', preserve: 'park', transport: 'journey', upset: 'surprise', win: 'victory', record: 'result', control: 'power', tie: 'match', average: 'middle', round: 'part', change: 'difference' };
 
 /**
  * Verbs English makes of nouns whose synonym above is a noun ("award": a gift;
@@ -309,7 +311,7 @@ export const NOUN_SENSES = { score: 'result', preserve: 'park', transport: 'jour
  */
 export const VERB_SENSES = {
     // ("styled as the Ayuman Continental Tournament": called so; "has experienced stable growth": has seen it)
-    style: 'call', experience: 'see',
+    style: 'call', experience: 'see', frame: 'show',
     claim: 'take', defeat: 'win', beat: 'win', concede: 'give', score: 'make', hold: 'hold', stage: 'hold', separate: 'divide', state: 'say', average: 'make', place: 'put', list: 'write', captain: 'lead', rank: 'order', name: 'call', dress: 'wear',
     award: 'give', present: 'give', allocate: 'give', grant: 'give', emerge: 'appear', commission: 'order', border: 'touch', base: 'build', involve: 'join',
     feature: 'show', mark: 'show', title: 'call', field: 'send', top: 'lead', head: 'lead', house: 'hold', land: 'arrive', ship: 'send', permit: 'allow',
