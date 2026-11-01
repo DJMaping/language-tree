@@ -230,6 +230,14 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
     check('"in west Quia", "in northwestern Central Atirha", "a country in Atirha, bordered by A on the north and B to the east"',
         one('Ashain is an island country in west Quia.').obliques[0]?.np?.adjs.includes('western') && one('Curata is a country in northwestern Central Atirha.').obliques[0]?.np?.adjs.includes('northern')
         && clauses('Curata is a country in Atirha, bordered by Raledria on the north and Fincen to the east.').length === 3);
+    const SIANA = 'Siana consists of 39 provinces; it borders Darewa and Lycroa to the east, Emara to the south, and the Rianian Ocean to the west.';
+    const FINCEN = 'It is bordered on the northeast by Raledria, on the northwest by Lake Uterri, and to the west by Curata.';
+    check('"it borders A to the east, B to the south...", "bordered on the northeast by A, on the northwest by B", "to the south and east" one side',
+        clauses(SIANA).length === 4 && clauses(SIANA)[3].object?.proper === 'rianian' && clauses(FINCEN).length === 3 && clauses(FINCEN)[1].subject?.proper === 'lake uterri'
+        && clauses('Elja is bordered by the ocean to the north, and Maalle to the south and east.').length === 2);
+    check('"stretched from the sea to the mountains" reached, "referred to as Cesen" called, "include Ralut and Zelvori, the holiest city"',
+        one('The empire stretched from the sea to the mountains.').verb === 'reach' && one('They are referred to as Cesen.').verb === 'call'
+        && one('Other cities include Ralut and Zelvori, the holiest city in the land.').object?.and?.and?.adjs.includes('holy'));
 }
 
 // ── The third wave of concepts (31 Oct 2026, DJ: "Yes, add the wave"): the wiki's own words ──

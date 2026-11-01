@@ -83,7 +83,7 @@ const IRREGULAR_VERBS = {
     went: ['go', 'PST'], gone: ['go', 'PRF'], came: ['come', 'PST'], saw: ['see', 'PST'], seen: ['see', 'PRF'],
     gave: ['give', 'PST'], given: ['give', 'PRF'], took: ['take', 'PST'], taken: ['take', 'PRF'], made: ['make', 'PST'],
     said: ['say', 'PST'], knew: ['know', 'PST'], known: ['know', 'PRF'], thought: ['think', 'PST'], told: ['tell', 'PST'],
-    found: ['find', 'PST'], ate: ['eat', 'PST'], eaten: ['eat', 'PRF'], drank: ['drink', 'PST'], drunk: ['drink', 'PRF'],
+    found: ['find', 'PST'], bore: ['carry', 'PST'], borne: ['carry', 'PRF'], ate: ['eat', 'PST'], eaten: ['eat', 'PRF'], drank: ['drink', 'PST'], drunk: ['drink', 'PRF'],
     slept: ['sleep', 'PST'], fell: ['fall', 'PST'], fallen: ['fall', 'PRF'], flew: ['fly', 'PST'], flown: ['fly', 'PRF'],
     swam: ['swim', 'PST'], sang: ['sing', 'PST'], sung: ['sing', 'PRF'], ran: ['run', 'PST'], sat: ['sit', 'PST'],
     stood: ['stand', 'PST'], lay: ['lie', 'PST'], brought: ['bring', 'PST'], bought: ['buy', 'PST'], fought: ['fight', 'PST'],
@@ -140,7 +140,7 @@ const ORDINALS = { first: 'first', second: 'second (ordinal)', third: 'third', f
 /** The verbs that take two objects, a receiver and a thing ("gave the child water") or a thing and what it is made ("named him king"). */
 const TWO_OBJECTS = new Set(['give', 'send', 'show', 'tell', 'offer', 'bring', 'teach', 'lend', 'pay', 'sell', 'buy', 'promise', 'owe', 'ask', 'wish', 'make', 'call',
     'name', 'choose', 'leave', 'cook', 'find', 'get', 'throw', 'write', 'read', 'sing', 'build', 'pour', 'feed', 'serve', 'cut', 'win', 'cost', 'judge (v)', 'consider',
-    'crown', 'save', 'keep', 'hand', 'grant', 'deny', 'refuse', 'forgive', 'allow']);
+    'crown', 'save', 'keep', 'hand', 'grant', 'deny', 'refuse', 'forgive', 'allow', 'elect', 'say', 'think', 'want', 'see', 'hear', 'let', 'help']);
 /** "The poor", "the rich", "the dead": people of that kind. */
 const PEOPLE_ADJS = new Set(['poor', 'rich', 'old', 'young', 'sick', 'dead', 'living', 'wise', 'brave', 'strong', 'weak', 'blind', 'deaf', 'hungry', 'innocent', 'guilty', 'free', 'faithful', 'wicked']);
 const PRONOUNS = {
@@ -454,6 +454,23 @@ function markMonths(sentence) {
  */
 const QUARTER = String.raw`(?:north|south|east|west)(?:-?(?:east|west))?`;
 const SIDE_RE = new RegExp(String.raw`^(.+?)\s+(?:(?:to|on|in)\s+the\s+|)(${QUARTER}(?:\s+and\s+${QUARTER})*)$`, 'i');
+/** "A to the west, B and C to the north, and D to the south and east": [, who, side] for each part, or null where one has no side. */
+function sideParts(rest) {
+    // (split after each quarter, at a comma, a semicolon or an "and" that does not join two quarters)
+    const parts = rest.split(new RegExp(String.raw`(?<=\b${QUARTER})\s*(?:[,;]\s*(?:and\s+)?|\s+and\s+(?!(?:the\s+)?${QUARTER}\b))`, 'i')).map((x) => x.trim()).filter(Boolean);
+    const sides = parts.map((x) => SIDE_RE.exec(x));
+    // (each a few words naming who, no clause: not "shares borders with A to the north; also borders B, and has...")
+    return parts.length < 2 || sides.some((x) => !x || /\bborders?\b|^with\b/i.test(x[1]) || x[1].split(/\s+/).length > 10) ? null : sides;
+}
+/** "on the northeast by Raledria, on the northwest by Lake Uterri, the south by the ocean": the same, the side said first. */
+function sidesFirst(rest) {
+    const lead = String.raw`(?:(?:to|on|in)\s+)?the\s+(${QUARTER}(?:\s+and\s+${QUARTER})*)\s+by\s+`;
+    // (split before each side; the lookahead without its capture, or split would keep the quarter as a part)
+    const next = String.raw`(?:(?:to|on|in)\s+)?the\s+${QUARTER}(?:\s+and\s+${QUARTER})*\s+by\s+`;
+    const parts = rest.split(new RegExp(String.raw`\s*(?:[,;]\s*(?:and\s+)?|\s+and\s+)(?=${next})`, 'i')).map((x) => x.trim()).filter(Boolean);
+    const sides = parts.map((x) => { const q = new RegExp(String.raw`^${lead}(.+)$`, 'i').exec(x); return q ? [x, q[2], q[1]] : null; });
+    return parts.length < 2 || sides.some((x) => !x) ? null : sides;
+}
 function bordersEach(sentence) {
     // ("Lycroa, officially the Federal Republic of Lycroa is a country": the commas the wiki left out, so its other name is said beside it)
     sentence = sentence.replace(/^([^,]+?),?\s+officially\s+(the\s+[^,]+?),?\s+(is|was|are|were)\b/, '$1, officially $2, $3');
@@ -463,13 +480,19 @@ function bordersEach(sentence) {
         const each = bordersEach(`It is bordered by ${tail[2]}${tail[3] ?? '.'}`);
         if (!/^It is bordered/.test(each)) return `${tail[1]}; ${each.replace(/^The\b/, 'the')}`;
     }
-    const m = /^(.+?)\s+(is|are|was|were)\s+bordered\s+by\s+(.+?)\s*([.!?])?$/i.exec(sentence.trim());
+    // ("it borders Darewa and Lycroa to the east, Emara to the south...": the verb said again for each, "and borders Emara to the south")
+    const active = /^(.*?\b(?:borders|border|bordered)\s+)(?!by\b)(.+?)\s*([.!?])?$/i.exec(sentence.trim());
+    if (active && !/\b(?:is|are|was|were)\s+bordered\b/i.test(active[1])) {
+        const ps = sideParts(active[2]);
+        const verb = /(\S+)\s+$/.exec(active[1])[1];
+        if (ps) return `${active[1]}${ps.map(([, who, side], k) => `${k ? `${verb} ` : ''}${who} to the ${side}`).join(', and ')}${active[3] ?? '.'}`;
+    }
+    const m = /^(.+?)\s+(is|are|was|were)\s+bordered\s+(.+?)\s*([.!?])?$/i.exec(sentence.trim());
     if (!m) return sentence;
-    const [, subj, be, rest, end] = m;
-    // (the parts: "A to the west", "B and C to the north"; split after each quarter, at a comma, a semicolon or "and")
-    const parts = rest.split(new RegExp(String.raw`(?<=\b${QUARTER})\s*(?:[,;]\s*(?:and\s+)?|\s+and\s+)`, 'i')).map((x) => x.trim()).filter(Boolean);
-    const sides = parts.map((x) => SIDE_RE.exec(x));
-    if (parts.length < 2 || sides.some((x) => !x)) return sentence;
+    const [, subj, be, after, end] = m;
+    // ("bordered on the northeast by Raledria, on the northwest by Lake Uterri": the side first, then who)
+    const sides = /^by\s+/i.test(after) ? sideParts(after.replace(/^by\s+/i, '')) : sidesFirst(after);
+    if (!sides) return sentence;
     const obj = /^it$/i.test(subj) ? 'it' : /^they$/i.test(subj) ? 'them' : subj.replace(/^The\b/, 'the');
     const verb = /^(was|were)$/i.test(be) ? 'bordered' : 'borders';
     return `${sides.map(([, who, side], k) => `${k === 0 ? who : who.replace(/^The\b/, 'the')} ${verb} ${obj} to the ${side}`).join(', and ')}${end ?? '.'}`;
@@ -1674,6 +1697,9 @@ function readClauseBody(toks, missing, sentenceQuestion) {
         if (np) {
             if (COPULAR.has(c.verb) && !c.predicate) c.predicate = { np };
             else if (!c.object) c.object = np;
+            // (a second thing after a comma, after a verb that takes one, is another of the list the comma was in: "it borders the continents of
+            // Acrola, Ayuma, Mahea, Massir, Quia", "include Ralut and Zelvori, the holiest city")
+            else if (!c.recipient && !np.pron && toks[i]?.afterComma && !TWO_OBJECTS.has(c.modal ? c.complement : c.verb)) { let tail = c.object; while (tail.and) tail = tail.and; tail.and = np; }
             else if (!c.recipient) { c.recipient = c.object; c.object = np; }   // "give the child water"
             else c.obliques.push({ prep: 'with', np });
             i = j;
