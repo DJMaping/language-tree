@@ -392,7 +392,8 @@ function verbOf(w) {
     if (w.endsWith('ed')) tries.push([w.slice(0, -2), 'PST'], [w.slice(0, -1), 'PST'], [w.slice(0, -3), 'PST']);
     if (w.endsWith('ing')) tries.push([w.slice(0, -3), 'PROG'], [`${w.slice(0, -3)}e`, 'PROG'], [w.slice(0, -4), 'PROG']);
     for (const [t, tense] of tries) if (ofPos(t, 'v')) return { gloss: ofPos(t, 'v').gloss, tense };
-    return whole ? { gloss: whole.gloss, tense: 'PRS' } : null;
+    // ("founded", "established", "adding": a form English inflects, said with a synonym's verb, keeps its tense; not "need", "exceed", "sing")
+    return whole ? { gloss: whole.gloss, tense: /[^e]ed$/.test(w) ? 'PST' : /.{3}ing$/.test(w) ? 'PROG' : 'PRS' } : null;
 }
 const adjOf = (w) => ofPos(w, 'adj')?.gloss ?? degreeOf(w)?.gloss ?? null;
 /**
@@ -545,6 +546,8 @@ function tokenise(sentence) {
     // "it is located in the north": it lies there
     s = s.replace(/\b(is|are|was|were) (?:located|situated)\b/g, (m, b) => ({ is: 'lies', are: 'lie' })[b] ?? 'lay');
     // "the squad consisted of 18 players", "is made up of": had 18 players
+    // (", comprising the A, the B and the C, were built": which had them, a relative clause between commas)
+    s = s.replace(/, comprising\b/g, `, which ${/\b(?:was|were|had)\b/.test(s) ? 'had' : 'have'}`);
     s = s.replace(/\b(is|are|was|were) (?:comprised|composed|made up) of\b/g, (m, b) => ({ is: 'has', are: 'have' })[b] ?? 'had')
         .replace(/\bconsist(s|ed|ing)? of\b/g, (m, e) => ({ s: 'has', ed: 'had', ing: 'having' })[e] ?? 'have')
         .replace(/\bcompris(es|ed|ing|e)\b/g, (m, e) => ({ es: 'has', ed: 'had', ing: 'having' })[e] ?? 'have');
@@ -611,6 +614,20 @@ function tokenise(sentence) {
     }
     // "Halvik Sorent scored twice": two names side by side, neither an English word, are one name (a person's own name and the family's)
     for (let k = toks.length - 1; k > 0; k--) if (toks[k].name && toks[k - 1].name) { toks[k - 1] = { ...toks[k - 1], w: `${toks[k - 1].w} ${toks[k].w}` }; toks.splice(k, 1); }
+    // "the Lurimah Field", "Dy Sports Complex", "the FLLA Council": English words written with a capital after a name, the last a kind of place
+    // or body names are given, are the name's own nouns, read so though they are verbs too ("Field", "Park"); any other such run is part of the
+    // name ("Areoix Lie", "Vury Brandy Pudding")
+    const titled = (t) => !!t && t.proper && !t.name && !t.score && !t.decimal && /^[a-z]+$/.test(t.w) && !UNITS.has(t.w)
+        && !DETS.has(t.w) && !PREPS[t.w] && !CONJ.has(t.w) && !AUX.has(t.w) && !PRONOUNS[t.w] && t.w !== 'i';
+    for (let k = toks.length - 1; k > 0; k--) {
+        if (!toks[k - 1].name || toks[k - 1].kinds || !titled(toks[k])) continue;
+        let j = k;
+        while (titled(toks[j])) j++;
+        const run = toks.slice(k, j).map((t) => t.w);
+        if (NAME_KINDS.has(run[run.length - 1]) && nounOf(run[run.length - 1]) && run.every((x) => nounOf(x) || adjOf(x) || verbOf(x))) toks[k - 1] = { ...toks[k - 1], kinds: run };
+        else toks[k - 1] = { ...toks[k - 1], w: `${toks[k - 1].w} ${run.join(' ')}` };
+        toks.splice(k, j - k);
+    }
     // "the most one-sided final the competition has produced", "the largest city the country had built": a relative clause with no word to
     // open it, after a superlative, an ordinal or "only", whose subject is a noun (with a pronoun, "the man I saw", extractRelatives finds it)
     for (let k = toks.length - 4; k > 1; k--) {
@@ -709,7 +726,13 @@ function splitClauses(tokens) {
             const next = until < 0 ? rest : rest.slice(0, until);
             // "land and water": one noun after "and" is a second thing, though "water" is a verb too
             const rest1 = next.filter((x) => !CONJ.has(x.w) && !['.', '!', '?'].includes(x.w));
-            if (hasVerb(rest1) && !(rest1.length === 1 && nounOf(rest1[0].w))) {
+            // ("and universal health care", "and water supply": a singular noun before a verb's bare form that is a noun too is one thing, no clause)
+            const lastW = rest1[rest1.length - 1]?.w ?? '', prevW = rest1[rest1.length - 2]?.w ?? '';
+            // (only that noun phrase: what comes before the two nouns is its article and qualities)
+            // (after "and" or "or" only: after "when" or "because" the clause runs on past the next "and")
+            const nounPair = ['and', 'or'].includes(t.w) && rest1.length >= 2 && !!nounOf(lastW) && !/s$/.test(lastW) && !!nounOf(prevW) && !nounOf(prevW).plural && prevW !== 'people'
+                && rest1.slice(0, -2).every((x) => DETS.has(x.w) || (quality(x) && !verbOf(x.w) && !nounOf(x.w)));
+            if (hasVerb(rest1) && !(rest1.length === 1 && nounOf(rest1[0].w)) && !nounPair) {
                 out.push(cur);
                 cur = CONJ.has(t.w) ? [t] : [];
                 continue;
@@ -720,7 +743,8 @@ function splitClauses(tokens) {
             const rest = tokens.slice(i + 1);
             const until = rest.findIndex((x) => CONJ.has(x.w) || [',', ':', ';'].includes(x.w));
             const next = until < 0 ? rest : rest.slice(0, until);
-            if (next.length && !hasVerb(next) && (nounOf(next[next.length - 1].w) || ['the', 'a', 'an', 'my', 'his', 'her', 'our', 'their'].includes(next[0].w))
+            // (a name with its kind is a noun so: "the venues, Birska Memorial Stadium, Fryokar City Stadium and...")
+            if (next.length && !hasVerb(next) && (nounOf(next[next.length - 1].w) || next[next.length - 1].kinds || ['the', 'a', 'an', 'my', 'his', 'her', 'our', 'their'].includes(next[0].w))
                 && (nounOf(cur[cur.length - 1].w) || cur[cur.length - 1].proper) && !TIME_WORDS.has(cur[0].w) && !PREPS[cur[0].w]) { cur.push({ w: 'and', proper: false }); continue; }
         }
         // "the government built roads, schools and hospitals": a comma in a list after the verb is "and" too
@@ -971,6 +995,20 @@ function extractRelatives(toks, missing) {
         let stop = reduced || ingReduced ? toks.findIndex((t, k) => k > r && (atBoundary(t) || CONJ.has(t.w) || (isVerbish(t) && !PREPS[t.w] && !nounOf(t.w))))
             : comma ? toks.findIndex((t, k) => k > r && atBoundary(t)) : relativeEnd(toks, zero ? r : r + 1, h);
         if (stop < 0) stop = toks.length;
+        // (one between commas with a list in it runs on to the comma before the sentence's verb: "four of the venues, which had the Estadio
+        // Mantraal, the Vairana Arena and the Lurimah Field, were built", ", comprising Dy Sports Complex, Ezrum Coliseum and ..., were")
+        if ((comma || ((reduced || ingReduced || participle) && toks[r - 1]?.w === ',')) && toks[stop]?.w === ',' && toks[stop + 1] && !isVerbish(toks[stop + 1])) {
+            let k = stop;
+            while (toks[k]?.w === ',' && toks[k + 1] && !isVerbish(toks[k + 1])) { const n = toks.findIndex((t, k2) => k2 > k && atBoundary(t)); if (n < 0) break; k = n; }
+            const span = toks.slice(stop + 1, k);
+            // (each part between its commas a thing: no phrase on a preposition, no "while", no verb)
+            const things = span.every((t, q) => (!CONJ.has(t.w) || ['and', 'or'].includes(t.w)) && !(PREPS[t.w] && (q === 0 || span[q - 1].w === ',')));
+            // (its commas the list's "and")
+            if (toks[k]?.w === ',' && isVerbish(toks[k + 1]) && things && span.some((t) => t.w === 'and') && !span.some((t) => isVerbish(t) && !nounOf(t.w) && !t.proper)) {
+                for (let q = stop; q < k; q++) if (toks[q].w === ',') toks[q] = { w: 'and', proper: false };
+                stop = k;
+            }
+        }
         // (the words it lacks counted only once it is taken as one)
         const lacking = new Set();
         // (or at the sentence's end, after its verb: "a trophy, the Wulfen, commissioned by the federation.")
@@ -1013,7 +1051,15 @@ function extractAppositions(toks, missing) {
         const head = toks[k - 1];
         if (!(head.proper || (nounOf(head.w) && !PRONOUNS[head.w]))) continue;
         const lacking = new Set();
-        const [np, j] = readNP(toks, k + 1, lacking);
+        let [np, j] = readNP(toks, k + 1, lacking);
+        // (a list said again: "the venues, Birska Memorial Stadium, Fryokar City Stadium and Komiros Field, were built")
+        // (only after a plural noun: after a name, "A, B, C and D, were", the commas are the list's own)
+        for (let tail = np; np && !head.proper && !!nounOf(head.w)?.plural && toks[j]?.w === ',' && toks[j + 1] && !isVerbish(toks[j + 1]);) {
+            const [more, j2] = readNP(toks, j + 1, lacking);
+            if (!more || !(more.head || more.proper)) break;
+            while (tail.and) tail = tail.and;
+            tail.and = more; j = j2;
+        }
         // (or at the sentence's end, after its verb: "... by Halvor Marzeti, his fourth goal of the tournament.")
         const last = (!toks[j] || ['.', '!', '?'].includes(toks[j].w)) && toks.slice(0, k).some(isVerbish);
         if (!np || np.pron || !(np.head || np.proper) || !(np.det || np.proper || np.possessor) || !((toks[j]?.w === ',' && isVerbish(toks[j + 1])) || last)) continue;
@@ -1027,6 +1073,14 @@ function extractAppositions(toks, missing) {
 /** English words that begin a place's name, before the name itself ("United Delet", "New Ayre", "Port Kahina", "North Raverian"). */
 const NAME_LEADS = new Set(['united', 'new', 'north', 'south', 'east', 'west', 'northern', 'southern', 'eastern', 'western', 'upper', 'lower', 'great', 'greater',
     'grand', 'old', 'saint', 'st', 'port', 'mount', 'lake', 'cape', 'fort', 'san', 'santa']);
+/** The kinds of place and body English names with a word after the name ("the Lurimah Field", "the Zoekal Desert", "the FLLA Council"). */
+const NAME_KINDS = new Set(['arena', 'stadium', 'field', 'park', 'ground', 'grounds', 'complex', 'coliseum', 'hall', 'palace', 'square', 'street', 'road', 'avenue', 'bridge',
+    'gate', 'tower', 'castle', 'fortress', 'cathedral', 'church', 'temple', 'shrine', 'monastery', 'abbey', 'university', 'college', 'school', 'academy', 'library', 'museum',
+    'theatre', 'hospital', 'airport', 'station', 'harbour', 'bay', 'gulf', 'sea', 'ocean', 'strait', 'channel', 'lake', 'river', 'falls', 'mountains', 'mountain', 'hills',
+    'hill', 'range', 'plateau', 'plain', 'plains', 'valley', 'desert', 'forest', 'island', 'islands', 'peninsula', 'coast', 'delta', 'basin', 'canal', 'dam', 'federation',
+    'confederation', 'union', 'league', 'council', 'committee', 'assembly', 'parliament', 'party', 'army', 'navy', 'company', 'bank', 'republic', 'kingdom', 'empire',
+    'cup', 'trophy', 'award', 'prize', 'games', 'championship', 'tournament', 'treaty', 'war', 'revolution', 'dynasty', 'province', 'region', 'state', 'county',
+    'district', 'city', 'town', 'village', 'centre', 'market', 'garden', 'gardens', 'wall', 'mine', 'port', 'reef', 'marsh', 'swamp', 'glacier', 'volcano', 'canyon', 'group']);
 /** Measures written as the world writes them, kept as written (the languages have no word of their own for a kilometre). */
 const UNITS = new Set(['tonne', 'tonnes', 'tons', 'mm', 'cm', 'km', 'km2', 'kilometre', 'kilometres', 'kilometer', 'kilometers', 'mi', 'mile', 'miles', 'sq', 'metre', 'metres', 'meter', 'meters', 'hectare', 'hectares', 'km²', 'm²']);
 /** Titles and parts a person or a side holds, said before the name ("the hosts Lycroa", "forward Halvor Marzeti"). */
@@ -1130,7 +1184,23 @@ function readNP(toks, i, missing, { compound = true } = {}) {
         }
         // ("In 1765 Acetoa had...": a year standing alone ends before a name, but for the calendar's own era, "1765 AFA")
         if (toks[i].name && np.figure >= 1000 && np.figure < 10000 && !np.grouped && !np.det && !np.head && !['afa', 'bfa'].includes(w) && !UNITS.has(w.split(' ')[0])) break;
-        if (toks[i].name && !np.head && !np.pron && !np.proper) { np.proper = w; any = true; if (toks[i].rel) np.rel = toks[i].rel; if (toks[i].appos) np.appos = toks[i].appos; continue; }
+        if (toks[i].name && !np.head && !np.pron && !np.proper) {
+            np.proper = w; any = true; if (toks[i].rel) np.rel = toks[i].rel; if (toks[i].appos) np.appos = toks[i].appos;
+            // ("the Ravohni Sports Park": the park named Ravohni, "sports" a quality of it)
+            if (toks[i].kinds) {
+                const ks = toks[i].kinds, last = nounOf(ks[ks.length - 1]);
+                for (const x of ks.slice(0, -1)) np.adjs.push(nounOf(x)?.gloss ?? adjOf(x) ?? verbOf(x).gloss);
+                np.head = last.gloss; if (last.plural) np.plural = true;
+                // (and a noun after them that ends the phrase, "the FLLA Council meeting of 18 March": the meeting, the council a quality of it)
+                const endsAt = (t) => atBoundary(t) || AUX.has(t.w) || !!PREPS[t.w] || CONJ.has(t.w) || isVerbish(t);
+                while (toks[i + 1] && !toks[i + 1].proper && nounOf(toks[i + 1].w) && !PRONOUNS[toks[i + 1].w] && !AUX.has(toks[i + 1].w)
+                    && !(verbOf(toks[i + 1].w) && /(s|ed)$/.test(toks[i + 1].w) && !nounOf(toks[i + 1].w).plural) && endsAt(toks[i + 2])) {
+                    const nn = nounOf(toks[++i].w);
+                    np.adjs.push(np.head); np.head = nn.gloss; np.plural = nn.plural;
+                }
+            }
+            continue;
+        }
         // "the hosts Lycroa", "Lycroan forward Halvor Marzeti": a name after the title or part it holds, the name with its kind (a name before them, whose it is)
         if (ROLE_WORDS.has(w) && toks[i + 1]?.name && !np.pron && !(np.head && np.proper)) {
             // (a noun before it is a quality of the part: "the home forward Joren Khaldari")

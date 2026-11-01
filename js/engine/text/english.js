@@ -52,6 +52,11 @@ export const SENSES = {
     'quadrennial': 'every four years', 'biennial': 'every two years', 'annual': 'every year', 'the finals': 'the last matches', 'runners-up': 'second', 'runner-up': 'second', 'elsewhere': 'in other places', 'whilst': 'while', 'sufficient': 'enough', 'hundreds of': 'many', 'initially': 'at first', 'amid': 'between', 'dignitaries': 'important people', 'onwards': '', 'respective': '', 'millennium': 'thousand years', 'matchday': 'match day', 'excluding': 'without', 'thousands of': 'many', 'jointly': 'together', 'annually': 'every year', 'respectively': '', 'northwest': 'north west', 'northeast': 'north east', 'southwest': 'south west', 'southeast': 'south east', 'as at': 'in', 'in perpetuity': 'forever', 'second-placed': 'second', 'third-placed': 'third', 'fourth-placed': 'fourth', 'last-placed': 'last', 'extra time': 'more time', 'mountain range': 'mountains', 'worldwide': 'in all the world', 'yellows': 'yellow cards', 'reds': 'red cards', 'per capita': 'for each person', 'as of': 'in', 'hat-trick': 'three goals', 'third-place': 'third', 'goalscoring': 'goal', 'densely populated': 'dense', 'sparsely populated': 'sparse', 'most populous': 'largest', 'populous': 'large', 'populated': 'settled', 'octagonal': 'with eight sides', 'stylised': 'drawn', 'de facto': 'real', 'de jure': 'legal', 'internationals': 'international matches', 'friendlies': 'friendly matches', 'overseen': 'led', 'oversaw': 'led', 'bicameral': 'of two houses', 'unicameral': 'of one house', 'industrialised': 'industrial', 'centralised': 'central', 'underwent': 'suffered', 'undergone': 'suffered', 'withdrawn': 'left', 'overthrew': 'drove out', 'overthrown': 'driven out', 'endangered': 'threatened', 'underground': 'under the ground', 'northwestern': 'north western', 'northeastern': 'north eastern', 'southwestern': 'south western', 'southeastern': 'south eastern', 'per cent': 'percent', 'life expectancy': 'length of life', 'apiece': 'each', 'thermonuclear': 'nuclear', 'intercontinental': 'international', 'peacekeeping': 'keeping the peace', 'savana': 'savanna', 'savanas': 'savannas', 'overran': 'conquered', 'overrun': 'conquered', 'warring': 'fighting', 'freshwater': 'fresh water', 'expelled': 'drove out', 'situated': 'located', 'took charge of': 'led', 'take charge of': 'lead', 'takes charge of': 'leads', 'taking charge of': 'leading', 'taken charge of': 'led', 'modern-day': 'modern', 'present-day': 'modern', 'normalised': 'made normal', 'normalising': 'making normal', 'normalized': 'made normal', 'totalled': 'reached', 'totalling': 'reaching', 'totaled': 'reached', 'centralized': 'central', 'industrialized': 'industrial', 'derived from': 'coming from', 'economics': 'economy',
     // "I am lost": I lost the way, as most languages say it; "excuse me": forgive me
     'i am lost': 'i lost the road', 'we are lost': 'we lost the road', 'excuse me': 'forgive me', 'straight on': 'straight',
+    // "took the lead" in a match is going ahead, not the metal; "health care" the modern word; a military base an army's camp
+    'took the lead': 'went ahead', 'take the lead': 'go ahead', 'takes the lead': 'goes ahead', 'taking the lead': 'going ahead', 'taken the lead': 'gone ahead',
+    // "goals scored" in a table of tiebreakers is the goals; "tends to be" usually is; "as with other cities" like them
+    'goals scored': 'goals', 'tends to be': 'is usually', 'tend to be': 'are usually', 'tended to be': 'was usually', 'as with': 'like',
+    'head-to-head record': 'results between the teams', 'head-to-head records': 'results between the teams', 'health care': 'healthcare', 'military bases': 'military camps', 'military base': 'military camp',
 };
 
 /** English words for a meaning the lexicon has under another word. */
@@ -237,7 +242,7 @@ export const MORE_SYNONYMS = {
     arrest: 'imprison', ban: 'forbid', crash: 'fall', strike: 'hit', solve: 'answer', operate: 'work', perform: 'do', conduct: 'lead', engage: 'join', extend: 'grow', stretch: 'pull',
     repeat: 'say', quote: 'say', swear: 'promise', suspect: 'doubt', register: 'write', update: 'change', download: 'take', click: 'push', pack: 'gather', reserve: 'keep', recover: 'heal',
     bother: 'trouble', appreciate: 'thank', excuse: 'forgive', favor: 'help', favour: 'help', abuse: 'hurt', capture: 'catch', captured: 'catch', delay: 'wait',
-    boost: 'lift', associate: 'join', connect: 'join', link: 'join', mount: 'climb', retire: 'rest', graduate: 'finish', schedule: 'plan', guarantee: 'promise',
+    dismiss: 'refuse', boost: 'lift', associate: 'join', connect: 'join', link: 'join', mount: 'climb', retire: 'rest', graduate: 'finish', schedule: 'plan', guarantee: 'promise',
     // the third wave's neighbours (31 Oct 2026): the wiki's words read as its new concepts or the nearest older ones
     allocation: 'distribution', provision: 'supply', anthropomorphic: 'human', sponsorship: 'sponsor', destruction: 'ruin', endorsement: 'agreement',
     consultation: 'discussion', regulatory: 'official (adj)', geographic: 'geographical', entity: 'thing', retrospectively: 'later', participation: 'presence', stockpile: 'storehouse',
@@ -286,7 +291,7 @@ export const SUFFIXES = [
 ];
 
 /** Qualities English says with a verb's word, where the languages have a quality of their own: "the mean age" (the common one), "live commentary". */
-export const ADJ_SENSES = { mean: 'common', live: 'alive', overall: 'whole', sole: 'single' };
+export const ADJ_SENSES = { mean: 'common', live: 'alive', overall: 'whole', sole: 'single', direct: 'straight' };
 /** Nouns English makes of its verbs, where the languages have a noun of their own: "a 3–2 win", a victory. */
 export const NOUN_SENSES = { win: 'victory', record: 'result', control: 'power', tie: 'match', average: 'middle', round: 'part', change: 'difference' };
 

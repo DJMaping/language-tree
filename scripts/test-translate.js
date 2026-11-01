@@ -200,6 +200,16 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         && one('Attending dignitaries included the head of state.').verb === 'include' && one('The Arten won the cup.').verb === 'win');
     check('"the hosts Lycroa", "Group B", "the top two teams"', one('The hosts Lycroa beat Raledria.').subject?.proper === 'lycroa' && one('Raledria won Group B.').object?.label === 'B'
         && one('The top two teams advanced.').subject?.adjs.includes('top') && one('In the final Arten beat Emara.').subject?.proper === 'arten');
+    // (1 Nov 2026) a name and the English words after it; a past known by a synonym; lists between commas
+    const len = (np) => (np ? 1 + len(np.and) : 0);
+    check('"Areoix Lie took the lead", "the Ravohni Sports Park", "the FLLA Council meeting of 18 March"', one('Areoix Lie took the lead in the 34th minute.').subject?.proper === 'areoix lie'
+        && one('Areoix Lie took the lead in the 34th minute.').verb === 'go' && one('They played at the Ravohni Sports Park.').obliques[0]?.np?.head === 'park'
+        && one('They played at the Ravohni Sports Park.').obliques[0].np.proper === 'ravohni' && one('It was awarded at the FLLA Council meeting of 18 March 1730.').obliques.some((o) => o.np?.head === 'meeting'));
+    check('"was founded in 1700" a past, "and universal health care" no clause', one('The Ayuman Football Confederation was founded in 1700.').tense === 'PST'
+        && one('The Ayuman Football Confederation was founded in 1700.').passive && clauses('They have free schools and universal health care.').length === 1);
+    check('"four of the venues, comprising A, B, C and D, were built", "the venues, A, B and C, were built"',
+        len(one('Four of the ten venues, comprising the Estadio Mantraal, the Vairana Arena, the Lurimah Field and the Ravohni Sports Park, were newly built.').object?.possessor?.rel?.clause.object) === 4
+        && len(one('The venues, Birska Memorial Stadium, Fryokar City Stadium and Komiros Field, were newly built.').object?.appos) === 3);
 }
 
 // ── The third wave of concepts (31 Oct 2026, DJ: "Yes, add the wave"): the wiki's own words ──
