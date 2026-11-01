@@ -323,6 +323,18 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         && clauses('The officials were drawn from the confederations and travelled to Etirha by sea.')[1]?.subject?.head === 'official'
         && clauses('The population was sold into slavery, killed, or died of disease.')[1]?.passive === true
         && clauses('The economy stands at 256 billion, placing it 56th worldwide, with a GDP of 12,467.')[1]?.object?.pron?.gloss === 'it');
+    check('"warned the people not to eat the fish" the eating is not, "ran faster" a comparative, "There was once a king", "said the old man" the speaker, "told his wife what had happened"',
+        one('The priest warned the people not to eat the fish.').neg === false && one('The priest warned the people not to eat the fish.').purpose?.neg === true
+        && one('The boy ran faster than his brother.').adverbs.includes('fast')
+        && one('There was once a king who had seven daughters.').existential === true && one('There was once a king who had seven daughters.').subject?.head === 'king'
+        && analyseEnglish('"Come here," said the old man.').sentences.flatMap((x) => x.clauses)[1]?.subject?.head === 'man (human)'
+        && analyseEnglish('"Where are you going?" asked the boy.').sentences.flatMap((x) => x.clauses)[1]?.subject?.head === 'boy'
+        && one('He told his wife what had happened.').said?.verb === 'happen');
+    check('"anyone who steals will be punished" a relative on "someone", "a village called Bero lies on the coast" a name, "put the book back on the shelf"',
+        one('Anyone who steals will be punished.').object?.rel?.gap === 'subject'
+        && one('A village called Bero lies on the coast.').verb === 'lie (down)' && !!one('A village called Bero lies on the coast.').subject?.rel
+        && one('The king called Verusa to war.').verb === 'call'
+        && one('He put the book back on the shelf.').object?.head === 'book' && one('He put the book back on the shelf.').adverbs.includes('back (adv)'));
     check('"and let the horse go" he let it, "sold by my brother" the brother sold it, "The king, formerly a soldier, ruled", "The wolves, hungry and cold, came"',
         clauses('He cut the rope and let the horse go.')[1]?.subject?.pron?.gloss === 'he'
         && clauses('The house was built by my father and sold by my brother.')[1]?.subject?.head === 'brother'

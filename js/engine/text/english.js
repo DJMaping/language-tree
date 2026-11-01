@@ -30,6 +30,7 @@ export const SENSES = {
     'long ago': 'in the old days', 'once upon a time': 'in the old days', 'a long time ago': 'in the old days',
     'no one': 'no person', 'nobody': 'no person', 'everyone': 'all people', 'everybody': 'all people', 'everything': 'all things',
     'anyone': 'someone', 'anybody': 'someone', 'somebody': 'someone', 'anything': 'something', 'others': 'other people',
+    'whatever': 'something that', 'whoever': 'someone who', 'at last': 'finally', 'at first': 'in the beginning',
     'another': 'an other', 'else': 'other',
     'myself': 'self', 'yourself': 'self', 'himself': 'self', 'herself': 'self', 'itself': 'self', 'ourselves': 'self', 'yourselves': 'self', 'themselves': 'self', 'oneself': 'self',
     'one another': 'each other',
@@ -312,7 +313,7 @@ export const NOUN_SENSES = { plant: 'herb', reserve: 'supply', score: 'result', 
  */
 export const VERB_SENSES = {
     // ("styled as the Ayuman Continental Tournament": called so; "has experienced stable growth": has seen it)
-    style: 'call', experience: 'see', frame: 'show', store: 'keep', fragment: 'break',
+    style: 'call', experience: 'see', frame: 'show', store: 'keep', fragment: 'break', block: 'close',
     claim: 'take', defeat: 'win', beat: 'win', concede: 'give', score: 'make', hold: 'hold', stage: 'hold', separate: 'divide', state: 'say', average: 'make', place: 'put', list: 'write', captain: 'lead', rank: 'order', name: 'call', dress: 'wear',
     award: 'give', present: 'give', allocate: 'give', grant: 'give', emerge: 'appear', commission: 'order', border: 'touch', base: 'build', involve: 'join',
     feature: 'show', mark: 'show', title: 'call', field: 'send', top: 'lead', head: 'lead', house: 'hold', land: 'arrive', ship: 'send', permit: 'allow',
