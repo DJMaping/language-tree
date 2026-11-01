@@ -295,6 +295,19 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
     check('"The country\'s capital and largest city is Sjoran" one thing, "The king and the queen were old" two, "Located between the oceans, it is bordered" done to it',
         one("The country's capital and largest city is Sjoran.").subject?.oneThing === true && !one('The king and the queen were old.').subject?.oneThing
         && one('Located between the oceans, it is bordered to the east by the sea.').object?.pron?.gloss === 'it');
+    check('"the king quickly built a wall", "Iainoa formally proclaimed independence": an adverb in -ly between the subject and its verb leaves the verb a verb',
+        one('The king quickly built a wall.').verb === 'build' && one('The king quickly built a wall.').adverbs.includes('quick')
+        && one('Iainoa formally proclaimed independence.').object?.head === 'independence' && one('She slowly walks to the river.').verb === 'walk');
+    check('"The river rises in the hills, flows through the capital, and reaches the sea": each verb after a comma the river\'s, no command',
+        clauses('The river rises in the hills, flows through the capital, and reaches the sea.').every((c) => c.subject?.head === 'river' && !c.imperative)
+        && clauses('Cruthi Anoso is situated in the ocean, is part of South Mahea, and is inhabited by farmers.')[1].subject?.proper === 'cruthi anoso');
+    check('"a hotspot as well as the Virauza Region", "pursued industrialisation, and the decisive battle": "and" joins the thing to the one before, not a second object',
+        one('It has a port as well as an airport.').object?.and?.head === 'airport'
+        && one('They won after the long campaign, and the decisive battle.').obliques.some((o) => o.np.and?.head === 'battle'));
+    check('"its three largest areas (excluding Albiran) are", ", as it is not possible", "Finae, officially the Republic of Finae, and formerly known as Esduna, is"',
+        clauses("Etirha's capital is Albiran, and its three largest areas (excluding Albiran) are Lunru and Dazmir.")[1]?.subject?.head === 'area'
+        && clauses('It should be used with caution, as it is not possible to be sure.')[1]?.link === 'because'
+        && clauses('Finae, officially the Republic of Finae, and formerly known as Esduna, is a country.').some((c) => c.verb === 'be' && c.subject && !c.imperative));
     check('"made them the first nation", "elected him president", "was judged a success", "is considered a major power": the second thing what the first became',
         one('It made them the first nation to retain the competition.').predicate?.np?.head === 'nation' && one('They elected him president.').object?.pron?.gloss === 'he'
         && one('The tournament was judged a success.').predicate?.np?.head === 'success' && one('It is considered an emerging major power.').object?.pron?.gloss === 'it'

@@ -199,6 +199,8 @@ const TIME_LEAD = new Set(['one', 'every', 'each', 'this', 'that', 'some', 'all'
 /** Verbs that take a second, bare verb after their object ("let him go", "make them work"). */
 const CAUSE_VERBS = new Set(['allow', 'let', 'make', 'see', 'hear', 'help', 'feel', 'watch']);
 const CONJ = new Set(['and', 'but', 'or', 'because', 'if', 'when', 'then', 'although', 'unless', 'before', 'after', 'until', 'while']);
+// (the links that make a clause part of another, not one said beside it)
+const SUBORDINATE = new Set(['because', 'if', 'when', 'although', 'unless', 'before', 'after', 'until', 'while']);
 /** A linking word said with another meaning where the language has no word of its own for it: "after" is "behind" (Latin post), "while" is "when". */
 const LINK_WORDS = { after: 'behind', while: 'when' };
 /** Verbs that say what something is or becomes, with a quality or a noun after them, not an object. */
@@ -531,6 +533,8 @@ function tokenise(sentence) {
         .replace(/\s*\(\s*[−-]?[\d,.]+\s*(?:sq\.?\s*|square\s+)?(?:mi|km|km2|km²|miles|kilometres|kilometers|metres|meters|ft|acres|in|inches|°\s*[CF])\s*\)/gi, '')
         // ("The Best Player award (the FLLA Vairan Ball) was given", "Areoix Lie (representing the ACFVL)": an aside in brackets that is a thing
         // or a participle is said between commas, as the same thing said again; any other, "(Ayuma)", "(Group C)", loses only its brackets)
+        // ("its three largest metropolitan areas (excluding Albiran) are": one that leaves out or takes in is a phrase on its noun, no aside)
+        .replace(/\s*\(((?:excluding|including|except|besides|without)\s[^(),;]{1,70})\)/gi, ' $1')
         .replace(/\s*\(((?:the|a|an|his|her|its|their|[a-z]+ing|[a-z]+ed)\s[^(),;]{1,70})\)/gi, ', $1,').replace(/,\s*(?=[.!?;:,])/g, '')
         // ("The Central Business district (CBD) has": an abbreviation in brackets is the name said again, left out)
         // (two capitals or a figure: "(CBD)", "(SiO2)"; not a name, "(Ayuma)")
@@ -579,6 +583,10 @@ function tokenise(sentence) {
     s = s.replace(/\b(too|so) ([a-z]+)/g, (m, w, next) => (quality(next) ? `very ${next}` : m)).replace(/\bsuch (an?) /g, '$1 very ');
     // "as soon as": when; "as tall as her brother": tall like her brother (the equative, as most languages say it: Japanese ani to onaji kurai, "like")
     s = s.replace(/\bas soon as\b/g, 'when').replace(/\bas ([a-z]+) as\b/g, (m, a) => (quality(a) ? `${a} like` : m));
+    // ("a biodiversity hotspot as well as the unique Virauza Region": and, before "as well" becomes "also")
+    s = s.replace(/\bas well as\b/g, 'and');
+    // (", as it is not possible to devise", ", as it accounts for 9%": "as" before a clause of its own is because)
+    s = s.replace(/, as (it|they|he|she|we|this|there) (is|are|was|were|has|have|had|does|did|can|could|will|would|[a-z]+s)\b/g, (m, who, v) => (AUX.has(v) || verbOf(v)?.tense === 'PRS' || (convertedVerb(v) && !verbOf(v)) ? `, because ${who} ${v}` : m));
     // "neither the king nor the queen came": the king and the queen, and the clause said with "not" (analyseEnglish)
     s = s.replace(/\bneither (.+?) nor /g, 'neither_nor $1 and ');
     // "were either newly built or extensively redeveloped": the "or" says the choice, "either" goes
@@ -622,6 +630,8 @@ function tokenise(sentence) {
     s = s.replace(new RegExp(`(?<!\\b(?:is|are|was|were|be|been|being|became|become|${ADV_KNOWN}|,)) (?:(?:${ADV_KNOWN}) )?known as `, 'g'), ' that is called ')
         // (", commonly known as Amchan,": the participle between commas, its "commonly" said by the participle alone)
         .replace(new RegExp(`, (?:${ADV_KNOWN}) known as `, 'g'), ', known as ');
+    // ("Finae, officially the Republic of Finae, and formerly known as Esduna until 1640, is a country": a second name between commas)
+    s = s.replace(new RegExp(`, and (?:(?:${ADV_KNOWN}) )?(?:that is called|known as) `, 'g'), ', known as ');
     // "the 1664 tournament having been awarded but abandoned": it had been; ", having been suspended from the competition": because it had been
     // (not opening the sentence, "Having been crowned, the king...", a participle there)
     s = s.replace(/, having been /g, ', because had been ').replace(/(?<=[a-z0-9§)] )having been\b/g, 'had been');
@@ -1722,7 +1732,10 @@ function readClauseBody(toks, missing, sentenceQuestion) {
     // ("very" before a quality is the quality's: "is very cold")
     const veryQuality = (k) => toks[k]?.w === 'very' && !!adjOf(toks[k + 1]?.w ?? '');
     // (and an adverb in -ly between an auxiliary and its verb: "were newly built", "was widely recognised")
-    const lyBetween = (k) => auxes.length > 0 && !!lyAdverb(toks[k]?.w ?? '') && !nounOf(toks[k].w) && !adjOf(toks[k].w) && !!verbOf(toks[k + 1]?.w ?? '');
+    // (or between the subject and its verb, "the king quickly built a wall", "Iainoa formally proclaimed independence", where the next word is
+    // no thing, or is a verb's past: "quickly saw")
+    const lyBetween = (k) => (auxes.length > 0 || (!!c.subject && (!nounOf(toks[k + 1]?.w ?? '') || verbOf(toks[k + 1].w)?.tense === 'PST')))
+        && !!lyAdverb(toks[k]?.w ?? '') && !nounOf(toks[k].w) && !adjOf(toks[k].w) && !!verbOf(toks[k + 1]?.w ?? '');
     // (and an -ly word English has no meaning for before the verb: "It disputedly includes the reclaimed land")
     const lyUnknown = (k) => /^[a-z]+ly$/.test(toks[k]?.w ?? '') && !englishWord(toks[k].w) && isVerbish(toks[k + 1]);
     while (toks[i] && (isAux(toks[i].w) || beAux(i) || toks[i].w === 'not' || (TIME_WORDS.has(toks[i].w) && !veryQuality(i)) || advOf(toks[i].w) || lyBetween(i) || lyUnknown(i) || toks[i].w === 'going')) {
@@ -1789,6 +1802,12 @@ function readClauseBody(toks, missing, sentenceQuestion) {
         else if (auxes.includes('do') || auxes.includes('did') || auxes.includes('does')) { c.verb = 'do'; }
     }
     if (!c.subject && c.verb && !c.wh && !c.question) c.imperative = true;
+    // (", is part of South Mahea", ", flows through the capital": a verb said for a person, so no command; it shares a subject before it)
+    // (an "-s" verb only first in its clause: ", efforts at democratic reform", "in the Mii lands" are things)
+    if (c.imperative) {
+        const finite = auxes.some((a) => ['am', 'is', 'are', 'was', 'were', 'has', 'had', 'does', 'did'].includes(a)) ? 'aux' : /[^su]s$/.test(c.verbForm ?? '') && !c.obliques.length ? 's' : null;
+        if (finite) Object.defineProperty(c, 'finite', { value: finite, enumerable: false });
+    }
     // ("The country's capital and largest city is Sjoran": a pair English gives a singular "is" is one thing, its verb singular too)
     if (c.subject?.and && (auxes.some((a) => ['is', 'was', 'has', 'does'].includes(a)) || /[^s]s$/.test(c.verbForm ?? ''))) c.subject.oneThing = true;
     // "I want to go": a second verb
@@ -1801,10 +1820,13 @@ function readClauseBody(toks, missing, sentenceQuestion) {
     else if (c.verb && !COPULAR.has(c.verb) && /ing$/.test(toks[i]?.w ?? '') && verbOf(toks[i].w)?.tense === 'PROG' && !c.complement
         && !([',', 'and', 'or'].includes(toks[i + 1]?.w) && !!convertedNoun(toks[i].w))) { c.complement = verbOf(toks[i].w).gloss; i += 1; }
     else if (c.modal && c.verb) { c.complement = c.verb; c.verb = c.modal; }
-    // what follows the verb
+    // what follows the verb (and which of its things was read last, the object or a phrase, for an "and" that joins another to it)
+    let lastSlot = null;
     while (i < toks.length) {
         const w = toks[i].w;
         if (['.', '!', '?'].includes(w)) { i++; continue; }
+        // (an "and" before another thing for what was read last, which the thing joins below)
+        if ((w === 'and' || w === 'or') && lastSlot && c.object && !PREPS[toks[i + 1]?.w] && !isVerbish(toks[i + 1]) && readNP(toks, i + 1, new Set())[0] && !readNP(toks, i + 1, new Set())[0].pron) { i++; continue; }
         // "come, all of you!": said to several
         if (c.imperative && w === 'yall') { c.addressee = 'PL'; i++; continue; }
         if (w === 'not') { c.neg = true; i++; continue; }
@@ -1833,7 +1855,7 @@ function readClauseBody(toks, missing, sentenceQuestion) {
         if ((PREPS[w] || w === 'out of') && !approxAt(toks, i)) {
             const prep = w === 'out of' ? 'from' : w;
             const [np, j] = readNP(toks, i + 1, missing);
-            if (np) { c.obliques.push({ prep, np, ...(c.joinNext ? { join: c.joinNext } : {}) }); delete c.joinNext; i = j; continue; }
+            if (np) { c.obliques.push({ prep, np, ...(c.joinNext ? { join: c.joinNext } : {}) }); delete c.joinNext; lastSlot = 'oblique'; i = j; continue; }
             // "it is near", "come near": with nothing after it, the word says where, as its quality or its adverb
             const a = adjOf(w) ?? advOf(w);
             if (a && COPULAR.has(c.verb) && !c.predicate) c.predicate = { adj: a };
@@ -1876,7 +1898,14 @@ function readClauseBody(toks, missing, sentenceQuestion) {
         if (np && TIME_NOUNS.has(np.head) && (np.quant || np.dem || np.num) && !(COPULAR.has(c.verb) && !c.predicate)) { c.obliques.push({ prep: 'at', np }); i = j; continue; }
         if (np) {
             if (COPULAR.has(c.verb) && !c.predicate) c.predicate = { np };
-            else if (!c.object) c.object = np;
+            else if (!c.object) { c.object = np; lastSlot = 'object'; }
+            // ("pursued industrialisation and modernisation and militarism", "after the campaigns of Inarin, and the decisive battle": a thing
+            // right after "and" or "or" is another of what was read last, not a second object)
+            else if (!np.pron && ['and', 'or'].includes(toks[i - 1]?.w) && lastSlot) {
+                let tail = lastSlot === 'oblique' ? c.obliques[c.obliques.length - 1].np : c.object;
+                while (tail.and) tail = tail.and;
+                tail.and = np; if (toks[i - 1].w === 'or') tail.andLink = 'or';
+            }
             // (a second thing after a comma, after a verb that takes one, is another of the list the comma was in: "it borders the continents of
             // Acrola, Ayuma, Mahea, Massir, Quia", "include Ralut and Zelvori, the holiest city")
             else if (!c.recipient && !np.pron && toks[i]?.afterComma && !TWO_OBJECTS.has(c.modal ? c.complement : c.verb)) { let tail = c.object; while (tail.and) tail = tail.and; tail.and = np; }
@@ -2022,6 +2051,16 @@ export function analyseEnglish(text) {
                     c.subject = prevSubject; c.subjectShared = true;
                     if (c.tense === 'PROG') c.tense = prev.tense;
                 }
+                continue;
+            }
+            // ("The river rises in the hills, flows through the capital, and reaches the sea": a finite verb after a comma, the same subject)
+            // (past a clause said inside "while", "when" or "because": "the sector is the second largest, and, with the oil industry, is the only")
+            let main = k - 1;
+            while (main > 0 && SUBORDINATE.has(clauses[main].link)) main--;
+            const mainSubject = clauses[main].surfaceSubject ?? clauses[main].subject;
+            if (c.imperative && !c.link && (c.finite === 'aux' || (c.finite === 's' && clauses[main].tense === 'PRS')) && mainSubject && !clauses[main].imperative) {
+                c.imperative = false; c.subject = mainSubject; c.subjectShared = true;
+                if (c.mood === 'IMP' || c.mood === 'PROH') c.mood = clauses[main].mood ?? null;
                 continue;
             }
             if (c.imperative && c.link && prevSubject && !prev.imperative) {
