@@ -555,6 +555,8 @@ function tokenise(sentence) {
         // "let's go": the hortative, a "we" that takes in the listener
         .replace(/\blet[’']s\b/g, 'let_us').replace(/\blet us\b/g, 'let_us')
         .replace(/\b([a-z]+)-most\b/g, '$1 most')
+        // ("Today's Republic of Acrana became independent": the modern one)
+        .replace(/\btoday[’']s\b/g, 'the modern')
         // ("the quadrennial international tournament": before its noun a regular one, so the phrase stays whole; said of it, "every four years")
         .replace(/\b(?:quadrennial|biennial)\s+(?!(?:is|was|are|were|and|or|in|of)\b)(?=[a-z])/g, 'regular ')
         .replace(/\bannual\s+(?!(?:is|was|are|were|and|or|in|of)\b)(?=[a-z])/g, 'year ')
