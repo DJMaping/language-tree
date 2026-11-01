@@ -792,8 +792,13 @@ function splitClauses(tokens) {
     const hasVerb = (toks, opening = false) => toks.some((t, k) => (verbOf(t.w) && !(k > 0 && DETS.has(toks[k - 1].w))) || ['will', 'can', 'must'].includes(t.w) || ((afterSubject(toks, k) || pastAfterNoun(toks, k)) && !!convertedVerb(t.w)))
         || (opening && toks.length > 1 && nounCommand(toks, 0));
     // (a part of a list whose only verb is an -ing before the noun it ends on is a thing: ", broadcasting infrastructure and the volunteers")
+    // (or each word that is a verb too is a noun after an article, a quality or a noun: "international trade", "the rule of law";
+    // not one in -ed or -ing, nor a verb in -s after a noun, "the road leads")
+    const nounSeg = (seg) => seg.length > 0 && !PREPS[seg[0].w] && !CONJ.has(seg[0].w)
+        && (DETS.has(seg[0].w) || !!QUANT[seg[0].w] || !!numberGlosses(seg[0].w) || !!adjOf(seg[0].w) || !!nounOf(seg[0].w) || !!seg[0].proper) && !!nounOf(seg[seg.length - 1].w) && seg.every((t, k) => !verbOf(t.w) || (!!nounOf(t.w) && k > 0 && !/(ed|ing)$/.test(t.w)
+        && (DETS.has(seg[k - 1].w) || !!adjOf(seg[k - 1].w) || !!nounOf(seg[k - 1].w)) && !(/s$/.test(t.w) && !!nounOf(seg[k - 1].w) && !nounOf(seg[k - 1].w).plural)));
     // (the -ing right before a noun or a quality, and no "being" or "having": ", being both the extraction and..." is a participle)
-    const thingList = (seg) => !hasVerb(seg) || (seg.length >= 2 && /ing$/.test(seg[0].w) && !['being', 'having', 'doing', 'getting'].includes(seg[0].w)
+    const thingList = (seg) => !hasVerb(seg) || nounSeg(seg) || (seg.length >= 2 && /ing$/.test(seg[0].w) && !['being', 'having', 'doing', 'getting'].includes(seg[0].w)
         && (!!nounOf(seg[1].w) || !!adjOf(seg[1].w)) && !!nounOf(seg[seg.length - 1].w) && !seg.slice(1).some((t) => isVerbish(t) && !nounOf(t.w)));
     for (let i = 0; i < tokens.length; i++) {
         const t = tokens[i];
@@ -821,7 +826,9 @@ function splitClauses(tokens) {
             // (after "and" or "or" only: after "when" or "because" the clause runs on past the next "and")
             const nounPair = ['and', 'or'].includes(t.w) && rest1.length >= 2 && !!nounOf(lastW) && !/s$/.test(lastW) && !!nounOf(prevW) && !nounOf(prevW).plural && prevW !== 'people'
                 && rest1.slice(0, -2).every((x) => DETS.has(x.w) || (quality(x) && !verbOf(x.w) && !nounOf(x.w)));
-            if (hasVerb(rest1) && !(rest1.length === 1 && nounOf(rest1[0].w)) && !nounPair) {
+            // (nor the next of a list after a comma: "responsible for business, international trade, and enterprise")
+            const listNext = t.w === ',' && nounSeg(rest1) && ['and', 'or', ','].includes(rest[until]?.w) && (!!nounOf(cur[cur.length - 1]?.w ?? '') || !!cur[cur.length - 1]?.proper);
+            if (hasVerb(rest1) && !(rest1.length === 1 && nounOf(rest1[0].w)) && !nounPair && !listNext) {
                 out.push(cur);
                 cur = CONJ.has(t.w) ? [t] : [];
                 if (t.w === ',' && tokens[i + 1]) tokens[i + 1] = { ...tokens[i + 1], afterComma: true };
@@ -1313,7 +1320,8 @@ function readNP(toks, i, missing, { compound = true, objectAt = false } = {}) {
         // (after a name too, "the MAFVL qualifying tournament"; an -ing English also makes a noun of, before a noun)
         // "a standard of living", "without conceding a goal": a doing in -ing opening a phrase after a preposition is the doing
         // (not before a noun it is a quality of: "of hosting rights", "in shipping containers")
-        if (i === start && !!PREPS[toks[i - 1]?.w] && verbOf(w)?.tense === 'PROG' && !nounOf(w) && !nounOf(toks[i + 1]?.w ?? '') && convertedNoun(w)) { np.head = convertedNoun(w); any = true; continue; }
+        // (or as a verb's object before a comma or "and": "include mining, tourism and services")
+        if (i === start && (!!PREPS[toks[i - 1]?.w] || (objectAt && [',', 'and', 'or'].includes(toks[i + 1]?.w))) && verbOf(w)?.tense === 'PROG' && !nounOf(w) && !nounOf(toks[i + 1]?.w ?? '') && convertedNoun(w)) { np.head = convertedNoun(w); any = true; continue; }
         // "the mean age", "live commentary": a verb's word before a noun, said with the quality the languages have for it (english.js ADJ_SENSES)
         const adjSense = ADJ_SENSES[w] && !np.head && !np.pron && toks[i + 1] && (nounOf(toks[i + 1].w) || !!adjOf(toks[i + 1].w) || (/^[a-z]+$/.test(toks[i + 1].w) && !englishWord(toks[i + 1].w))) && !AUX.has(toks[i + 1].w)
             ? (lexicon().get(ADJ_SENSES[w]) || []).find((c) => c.pos === 'adj') : null;
@@ -1653,7 +1661,9 @@ function readClauseBody(toks, missing, sentenceQuestion) {
     // (not after a verb that gives: "allocated to security, broadcasting and the volunteers")
     else if (toks[i]?.w === 'to' && c.verb && !MOTION.has(c.verb) && !TWO_OBJECTS.has(c.verb) && convertedVerb(toks[i + 1]?.w ?? '') && atBoundary(toks[i + 2])) { c.complement = convertedVerb(toks[i + 1].w).gloss; i += 2; }
     // "they kept walking", "she stopped talking", "I like swimming": a verb in -ing as the second verb
-    else if (c.verb && !COPULAR.has(c.verb) && /ing$/.test(toks[i]?.w ?? '') && verbOf(toks[i].w)?.tense === 'PROG' && !c.complement) { c.complement = verbOf(toks[i].w).gloss; i += 1; }
+    // (not one in a list: "other industries include mining, tourism and services" is what they include)
+    else if (c.verb && !COPULAR.has(c.verb) && /ing$/.test(toks[i]?.w ?? '') && verbOf(toks[i].w)?.tense === 'PROG' && !c.complement
+        && !([',', 'and', 'or'].includes(toks[i + 1]?.w) && !!convertedNoun(toks[i].w))) { c.complement = verbOf(toks[i].w).gloss; i += 1; }
     else if (c.modal && c.verb) { c.complement = c.verb; c.verb = c.modal; }
     // what follows the verb
     while (i < toks.length) {

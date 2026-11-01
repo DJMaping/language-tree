@@ -260,6 +260,10 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         ANYMNA.passive && ANYMNA.object?.head === 'history' && ANYMNA.object?.pp?.prep === 'after'
         && one("Far Lands' economy has generally experienced stable growth.").object?.head === 'growth' && one("Far Lands' economy has generally experienced stable growth.").adverbs.some((x) => /usual/.test(x))
         && one('Exilium, formally the Exilium Republic, is a country.').subject?.proper === 'exilium');
+    const len2 = (np) => (np ? 1 + len2(np.and) : 0);
+    check('"responsible for business, international trade, and enterprise", "include mining, tourism, and services": one list each',
+        clauses('The Department is responsible for business, international trade, and enterprise.').length === 1
+        && len2(one('Other major industries include mining, tourism, and services.').object) === 3);
     check('"was branded the Lanara", "the table below lists the leading nations"',
         one('The ball was branded the Lanara.').verb === 'call' && one('The table below lists the leading goalscoring nations.').object?.head === 'nation');
 }
