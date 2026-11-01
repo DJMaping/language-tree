@@ -1175,10 +1175,13 @@ function extractRelatives(toks, missing) {
             while (toks[k]?.w === ',' && toks[k + 1] && !isVerbish(toks[k + 1])) { const n = toks.findIndex((t, k2) => k2 > k && atBoundary(t)); if (n < 0) break; k = n; }
             const span = toks.slice(stop + 1, k);
             // (each part between its commas a thing: no phrase on a preposition, no "while", no verb)
-            const things = span.every((t, q) => (!CONJ.has(t.w) || ['and', 'or'].includes(t.w)) && !(PREPS[t.w] && (q === 0 || span[q - 1].w === ',')));
+            const things = span.every((t, q) => (!CONJ.has(t.w) || ['and', 'or'].includes(t.w)) && !(PREPS[t.w] && (q === 0 || span[q - 1].w === ',')) && !['who', 'whom', 'whose', 'which', 'that'].includes(t.w));
             // (its commas the list's "and")
-            if (toks[k]?.w === ',' && isVerbish(toks[k + 1]) && things && span.some((t) => t.w === 'and') && !span.some((t) => isVerbish(t) && !nounOf(t.w) && !t.proper)) {
-                for (let q = stop; q < k; q++) if (toks[q].w === ',') toks[q] = { w: 'and', proper: false };
+            // (or, for one marked by its word, to the sentence's end: ", which serves as the hub for its political, cultural, and economic activities.")
+            const toEnd = comma && ['which', 'who', 'whom', 'whose'].includes(w) && (!toks[k] || ['.', '!', '?'].includes(toks[k].w));
+            if (((toks[k]?.w === ',' && isVerbish(toks[k + 1])) || toEnd) && things && span.some((t) => t.w === 'and') && !span.some((t) => isVerbish(t) && !nounOf(t.w) && !t.proper)) {
+                // (a comma before the list's own "and" goes: "cultural, and economic")
+                for (let q = k - 1; q >= stop; q--) if (toks[q].w === ',') { if (['and', 'or'].includes(toks[q + 1]?.w)) { toks.splice(q, 1); k--; } else toks[q] = { w: 'and', proper: false }; }
                 stop = k;
             }
         }
