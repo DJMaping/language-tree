@@ -343,6 +343,11 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         && one('The boy, whom everyone called a fool, was kind.').subject?.rel?.gap === 'object' && one('The boy, whom everyone called a fool, was kind.').subject?.rel?.clause?.predicate?.np?.head === 'fool'
         && one('The youngest, whom everyone called a fool, was gentle.').subject?.rel?.gap === 'object'
         && one('Whoever brings me water will have my house.').verb === 'have' && one('Whoever brings me water will have my house.').subject?.rel?.clause?.object?.head === 'water');
+    check('"a widely spoken language", "a tightly contested group": the -ly word a quality of the noun; "Three individual awards and one prize were presented" one subject',
+        one('It is a widely spoken language.').predicate?.np?.adjs.includes('wide')
+        && one('Verusa topped a tightly contested group.').object?.adjs.length >= 2
+        && clauses('Three individual awards and one prize were presented.').length === 1 && one('Three individual awards and one prize were presented.').verb === 'give'
+        && one('Until the Ashani ultimately established control of the coast, the king ruled.').link === 'until' && one('Until the Ashani ultimately established control of the coast, the king ruled.').subject?.proper === 'ashani');
     check('"anyone who steals will be punished" a relative on "someone", "a village called Bero lies on the coast" a name, "put the book back on the shelf"',
         one('Anyone who steals will be punished.').object?.rel?.gap === 'subject'
         && one('A village called Bero lies on the coast.').verb === 'lie (down)' && !!one('A village called Bero lies on the coast.').subject?.rel

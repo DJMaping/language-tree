@@ -117,7 +117,7 @@ export const MORE_SYNONYMS = {
     absolute: 'whole', constant: 'steady', marine: 'sea', solar: 'sun', fantasy: 'dream', therapy: 'medicine', exact: 'true', expose: 'show',
     valuable: 'precious', visual: 'sight', criticism: 'blame', surrounding: 'around', temporary: 'short', gear: 'tool',
     offensive: 'attack', qualified: 'able', sensitive: 'soft', superior: 'high', transition: 'change', bonus: 'gift', flash: 'light', trail: 'path',
-    abandon: 'leave', elite: 'noble', participant: 'member', cleaning: 'clean', increasingly: 'more', incredibly: 'very', suitable: 'fit',
+    abandon: 'leave', elite: 'noble', participant: 'member', cleaning: 'clean', increasingly: 'more', incredibly: 'very', suitable: 'proper', desirable: 'good',
     valid: 'true', exhibition: 'show', immigrant: 'stranger', monitor: 'watch', reverse: 'back', comprehensive: 'whole', extraordinary: 'strange',
     epic: 'story', compensation: 'pay', expense: 'cost', infection: 'disease', teen: 'youth', aggressive: 'fierce', suspend: 'stop',
     partly: 'part', collective: 'common', intellectual: 'wise', candy: 'sweet', integrate: 'join', loop: 'ring', remarkable: 'strange',
@@ -305,7 +305,7 @@ export const SUFFIXES = [
 ];
 
 /** Qualities English says with a verb's word, where the languages have a quality of their own: "the mean age" (the common one), "live commentary". */
-export const ADJ_SENSES = { mean: 'common', live: 'alive', overall: 'whole', sole: 'single', direct: 'straight', average: 'common' };
+export const ADJ_SENSES = { individual: 'single', mean: 'common', live: 'alive', overall: 'whole', sole: 'single', direct: 'straight', average: 'common' };
 /** Nouns English makes of its verbs, where the languages have a noun of their own: "a 3–2 win", a victory. */
 export const NOUN_SENSES = { plant: 'herb', reserve: 'supply', score: 'result', preserve: 'park', transport: 'journey', upset: 'surprise', win: 'victory', record: 'result', control: 'power', tie: 'match', average: 'middle', round: 'part', change: 'difference', mean: 'middle', figure: 'number', means: 'way' };
 

@@ -892,14 +892,22 @@ function splitClauses(tokens) {
         const ends = !!toks[k + 1] && (!!toks[k + 1].ends || ['.', '!', '?', 'of'].includes(toks[k + 1].w));
         return j < k - 1 && j >= 0 && DETS.has(toks[j].w) && ends && !/(?:s|ed)$/.test(toks[k].w);
     };
-    const hasVerb = (toks, opening = false) => toks.some((t, k) => (verbOf(t.w) && !(k > 0 && DETS.has(toks[k - 1].w) && !AUX.has(t.w)) && !(!!nounOf(t.w) && !AUX.has(t.w) && detThrough(toks, k))) || ['will', 'can', 'must'].includes(t.w) || ((afterSubject(toks, k) || pastAfterNoun(toks, k) || pastOpening(toks, k)) && !!convertedVerb(t.w)))
+    // (nor a noun after a number, not a year: "Three awards and one prize were presented")
+    // (or a plural after qualities that follow an article or a number: "Three individual awards and one prize were presented")
+    const pluralAfterQualities = (toks, k) => {
+        if (!/[^s]s$/.test(toks[k].w) || !nounOf(toks[k].w)?.plural || AUX.has(toks[k].w)) return false;
+        let j = k - 1;
+        while (j >= 0 && ((!!adjOf(toks[j].w) && !verbOf(toks[j].w)) || !!ADJ_SENSES[toks[j].w])) j--;
+        return j < k - 1 && j >= 0 && (DETS.has(toks[j].w) || (!!numberGlosses(toks[j].w) && !/^\d{4}$/.test(toks[j].w)));
+    };
+    const hasVerb = (toks, opening = false) => toks.some((t, k) => (verbOf(t.w) && !(k > 0 && DETS.has(toks[k - 1].w) && !AUX.has(t.w)) && !(k > 0 && !!numberGlosses(toks[k - 1].w) && !/^\d{4}$/.test(toks[k - 1].w) && !!nounOf(t.w) && !AUX.has(t.w)) && !pluralAfterQualities(toks, k) && !(!!nounOf(t.w) && !AUX.has(t.w) && detThrough(toks, k))) || ['will', 'can', 'must'].includes(t.w) || ((afterSubject(toks, k) || pastAfterNoun(toks, k) || pastOpening(toks, k)) && !!convertedVerb(t.w)))
         || (opening && toks.length > 1 && nounCommand(toks, 0));
     // (a part of a list whose only verb is an -ing before the noun it ends on is a thing: ", broadcasting infrastructure and the volunteers")
     // (or each word that is a verb too is a noun after an article, a quality or a noun: "international trade", "the rule of law";
     // not one in -ed or -ing, nor a verb in -s after a noun, "the road leads")
     const nounSeg = (seg) => seg.length > 0 && !PREPS[seg[0].w] && !CONJ.has(seg[0].w)
         && (DETS.has(seg[0].w) || !!QUANT[seg[0].w] || !!numberGlosses(seg[0].w) || !!adjOf(seg[0].w) || !!nounOf(seg[0].w) || !!seg[0].proper) && !!nounOf(seg[seg.length - 1].w) && seg.every((t, k) => !verbOf(t.w) || (!!nounOf(t.w) && k > 0 && !/(ed|ing)$/.test(t.w)
-        && (DETS.has(seg[k - 1].w) || !!adjOf(seg[k - 1].w) || !!nounOf(seg[k - 1].w)) && !(/s$/.test(t.w) && !!nounOf(seg[k - 1].w) && !nounOf(seg[k - 1].w).plural)));
+        && (DETS.has(seg[k - 1].w) || !!adjOf(seg[k - 1].w) || !!nounOf(seg[k - 1].w)) && !(/s$/.test(t.w) && !!nounOf(seg[k - 1].w) && !nounOf(seg[k - 1].w).plural && !ADJ_SENSES[seg[k - 1].w])));
     // (the -ing right before a noun or a quality, and no "being" or "having": ", being both the extraction and..." is a participle)
     const thingList = (seg) => !hasVerb(seg) || nounSeg(seg) || (seg.length >= 2 && /ing$/.test(seg[0].w) && !['being', 'having', 'doing', 'getting'].includes(seg[0].w)
         && (!!nounOf(seg[1].w) || !!adjOf(seg[1].w)) && !!nounOf(seg[seg.length - 1].w) && !seg.slice(1).some((t) => isVerbish(t) && !nounOf(t.w)));
@@ -1552,6 +1560,10 @@ function readNP(toks, i, missing, { compound = true, objectAt = false } = {}) {
         if (pv && ['PROG', 'PST', 'PRF'].includes(pv.tense) && nounNext && !verbOf(toks[i + 1].w)?.tense?.match(/PST|PRF/) && !AUX.has(toks[i + 1].w)) { np.adjs.push(pv.gloss); any = true; continue; }
         // "a very beautiful sunset": "very" with its adjective
         if (w === 'very' && !np.head && adjOf(toks[i + 1]?.w ?? '')) { np.adjs.push('very'); any = true; continue; }
+        // ("a widely spoken language", "the most widely used": an adverb in -ly before a quality or a participle and the noun, said with its adjective)
+        // (not after a name, whose verb it is how: "until the Ashani ultimately established control")
+        if (!np.head && !np.pron && !np.proper && !np.unknown && /ly$/.test(w) && lyAdverb(w) && !nounOf(w) && !adjOf(w) && toks[i + 1] && (adjOf(toks[i + 1].w) || ['PST', 'PRF', 'PROG'].includes(verbOf(toks[i + 1].w)?.tense))
+            && (nounAhead(toks, i + 1) || !!nounOf(toks[i + 2]?.w ?? ''))) { np.adjs.push(lyAdverb(w)); any = true; continue; }
         if (['and', 'or', 'but'].includes(w) && np.adjs.length && !np.head && !np.pron && !np.proper && !np.unknown && quality(toks[i + 1]) && nounAhead(toks, i + 1)) continue;
         if (adjOf(w) && !np.head && !(nounOf(w) && !(toks[i + 1] && (toks[i + 1].name || nounOf(toks[i + 1].w) || adjOf(toks[i + 1].w))))) { const dg = degreeIn(w); if (dg) np.adjs.push(dg.degree); np.adjs.push(adjOf(w)); if (toks[i].rel) np.rel ??= toks[i].rel; any = true; continue; }
         const n = nounOf(w);
@@ -1684,7 +1696,8 @@ function readClauseBody(toks, missing, sentenceQuestion) {
     let i = 0;
     // a linking word; one that is a preposition too only where a clause follows it ("before the sun sets", not "before the war")
     // ("but after 1719 it surged": a linking word and then a phrase of its own opens a clause too)
-    const linkHere = () => { if (!PREPS[toks[0].w] || toks[0].participle || (PREPS[toks[1]?.w] && toks[1].w !== 'of')) return true; const [np, j] = readNP(toks, 1, new Set()); return !!np && isVerbish(toks[j]); };
+    // (past an adverb in -ly before that verb: "until the Ashani ultimately established control")
+    const linkHere = () => { if (!PREPS[toks[0].w] || toks[0].participle || (PREPS[toks[1]?.w] && toks[1].w !== 'of')) return true; const [np, j] = readNP(toks, 1, new Set()); let k = j; while (toks[k] && /ly$/.test(toks[k].w) && !!lyAdverb(toks[k].w) && !nounOf(toks[k].w)) k++; return !!np && isVerbish(toks[k]); };
     // ("when does the ship leave?" asks: "when" before an auxiliary in a question is the question word)
     // ("Additionally, if any laws are passed", "However, when the king died": an adverb before the linking word, said with the clause)
     if (toks[1] && !CONJ.has(toks[0].w) && (advOf(toks[0].w) || lyAdverb(toks[0].w)) && !nounOf(toks[0].w) && !adjOf(toks[0].w) && CONJ.has(toks[1].w) && !PREPS[toks[1].w] && !['and', 'or', 'but'].includes(toks[1].w)) {
