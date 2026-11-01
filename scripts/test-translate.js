@@ -249,6 +249,14 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
     const HELD = one('It was held in Etirha from 4 to 26 June 1720.');
     check('"the 13th edition of the FLLA World Cup, the quadrennial international Arraby tournament contested by..." said again of the cup, "from 4 to 26 June" two dates',
         !WC.object && WC.predicate?.np?.possessor?.appos?.proper === 'arraby' && HELD.obliques.filter((o) => o.np?.month === 6).length === 2);
+    // and the sentences the World Cup pages share
+    const ARRIVALS = one('International visitor arrivals across Dahe over the tournament period reached 280,000.');
+    const TIED = clauses('If scores remained tied after extra time, the tie was decided by a penalty shoot-out.');
+    check('"arrivals across Dahe over the period reached", "the road to the capital is long", "if scores remained tied", "of whom 32 were goalkeepers"',
+        ARRIVALS.verb === 'reach' && ARRIVALS.subject?.pp?.np?.pp?.prep === 'over' && one('The road to the capital is long.').subject?.pp?.prep === 'to'
+        && TIED[0].verb === 'remain' && TIED[0].subject?.head === 'result' && clauses('A total of 288 players were registered, of whom 32 were goalkeepers.').length === 2);
+    check('"was branded the Lanara", "the table below lists the leading nations"',
+        one('The ball was branded the Lanara.').verb === 'call' && one('The table below lists the leading goalscoring nations.').object?.head === 'nation');
 }
 
 // ── The third wave of concepts (31 Oct 2026, DJ: "Yes, add the wave"): the wiki's own words ──

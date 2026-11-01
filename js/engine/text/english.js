@@ -58,7 +58,10 @@ export const SENSES = {
     // "the empire stretched from the sea to the mountains": reached; "referred to as Cesen": called
     'stretched from': 'reached from', 'stretches from': 'reaches from', 'stretch from': 'reach from', 'stretching from': 'reaching from',
     'referred to as': 'called', 'refer to as': 'call', 'refers to as': 'calls',
-    'in support of': 'for', 'goals scored': 'goals', 'tends to be': 'is usually', 'tend to be': 'are usually', 'tended to be': 'was usually', 'as with': 'like',
+    'in support of': 'for', 'goals scored': 'goals',
+    // the World Cup pages' own: a shoot-out is kicking from the spot; a ball "branded" is called; "the table below" this one
+    'penalty shoot-out': 'penalty kicking', 'penalty shoot-outs': 'penalty kicking', 'shoot-out': 'penalty kicking', 'shoot-outs': 'penalty kicking', 'penalty kicks': 'penalty kicking',
+    'was branded': 'was called', 'were branded': 'were called', 'is branded': 'is called', 'the table below': 'this table', 'the tables below': 'these tables', 'tends to be': 'is usually', 'tend to be': 'are usually', 'tended to be': 'was usually', 'as with': 'like',
     'head-to-head record': 'results between the teams', 'head-to-head records': 'results between the teams', 'health care': 'healthcare', 'military bases': 'military camps', 'military base': 'military camp',
 };
 
@@ -245,7 +248,7 @@ export const MORE_SYNONYMS = {
     arrest: 'imprison', ban: 'forbid', crash: 'fall', strike: 'hit', solve: 'answer', operate: 'work', perform: 'do', conduct: 'lead', engage: 'join', extend: 'grow', stretch: 'pull',
     repeat: 'say', quote: 'say', swear: 'promise', suspect: 'doubt', register: 'write', update: 'change', download: 'take', click: 'push', pack: 'gather', reserve: 'keep', recover: 'heal',
     bother: 'trouble', appreciate: 'thank', excuse: 'forgive', favor: 'help', favour: 'help', abuse: 'hurt', capture: 'catch', captured: 'catch', delay: 'wait',
-    dismiss: 'refuse', assemble: 'gather', entrant: 'member', draft: 'write', urbanised: 'urban', urbanized: 'urban', prefecture: 'province', assert: 'hold', preserve: 'keep',
+    dismiss: 'refuse', secretary: 'clerk', tied: 'level', assemble: 'gather', entrant: 'member', draft: 'write', urbanised: 'urban', urbanized: 'urban', prefecture: 'province', assert: 'hold', preserve: 'keep',
     boost: 'lift', associate: 'join', connect: 'join', link: 'join', mount: 'climb', retire: 'rest', graduate: 'finish', schedule: 'plan', guarantee: 'promise',
     // the third wave's neighbours (31 Oct 2026): the wiki's words read as its new concepts or the nearest older ones
     allocation: 'distribution', provision: 'supply', anthropomorphic: 'human', sponsorship: 'sponsor', destruction: 'ruin', endorsement: 'agreement',
@@ -297,7 +300,7 @@ export const SUFFIXES = [
 /** Qualities English says with a verb's word, where the languages have a quality of their own: "the mean age" (the common one), "live commentary". */
 export const ADJ_SENSES = { mean: 'common', live: 'alive', overall: 'whole', sole: 'single', direct: 'straight' };
 /** Nouns English makes of its verbs, where the languages have a noun of their own: "a 3–2 win", a victory. */
-export const NOUN_SENSES = { preserve: 'park', win: 'victory', record: 'result', control: 'power', tie: 'match', average: 'middle', round: 'part', change: 'difference' };
+export const NOUN_SENSES = { score: 'result', preserve: 'park', win: 'victory', record: 'result', control: 'power', tie: 'match', average: 'middle', round: 'part', change: 'difference' };
 
 /**
  * Verbs English makes of nouns whose synonym above is a noun ("award": a gift;
