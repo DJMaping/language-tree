@@ -282,6 +282,12 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
     check('"the material contained in the warheads can then be recycled" (a relative and a passive), "House Un Lie would become powerful"',
         RECYCLED.passive && !!RECYCLED.object?.rel && RECYCLED.adverbs.includes('then') && one('House Un Lie would become extremely powerful.').subject?.proper === 'house un lie');
     check('a pasted heading and a "Main article:" line end their own sentences', analyseEnglish('== History ==\nMain article: History of Vurahi\nThe city was founded in 800.').sentences.length === 3);
+    const FIVE = one("Five of the ten largest cities of Estijan, including the nation's capital, Shabiran, are located in the basin.");
+    check('"and officially became a republic", "Until recently Zirhou was", "Despite having one of the highest levels...", "Five of the cities, including the capital, Shabiran, are located"',
+        clauses('It gained independence in 1718 and officially became a republic.')[1].subject?.pron?.gloss === 'it'
+        && one('Until recently Zirhou was an independent city state.').subject?.proper === 'zirhou'
+        && one('Despite having one of the highest levels of inequality, Easuhura has a high ranking.').subject?.proper === 'easuhura'
+        && FIVE.verb === 'lie (down)' && FIVE.subject?.possessor?.possessor?.pp?.np?.appos?.proper === 'shabiran');
     check('"was branded the Lanara", "the table below lists the leading nations"',
         one('The ball was branded the Lanara.').verb === 'call' && one('The table below lists the leading goalscoring nations.').object?.head === 'nation');
 }
