@@ -577,6 +577,8 @@ function tokenise(sentence) {
     s = s.replace(/\b(has|have|had) since ((?:been|become|[a-z]+ed|grown|risen|fallen|gone)\b[^,.;!?]*?)(?=\s*(?:[,.;!?]|\band\b|\bbut\b|\bthough\b|\balthough\b|$))/g, '$1 $2 since then');
     // ("has generally experienced": usually, between an auxiliary and its verb; before a quality, "generally warm", it stays)
     s = s.replace(/\b(has|have|had|is|are|was|were) generally (?=[a-z]+(?:ed|en)\b)/g, '$1 usually ');
+    // ("a total of 58 cautions and 3 dismissals": in a match's counts, yellow and red cards)
+    s = s.replace(/\b(\d[\d§]*|decimalz[a-j]+z[a-j]+) cautions\b/g, '$1 yellow cards').replace(/\b(\d[\d§]*) dismissals\b/g, '$1 red cards');
     // ("since then": from that time)
     s = s.replace(/\b(?:ever )?since then\b/g, 'from that time');
     // (and before anything else with no verb of its own before the next comma: "since Halric Ostley in 1748", "since prehistoric times")
@@ -1078,8 +1080,11 @@ function inApposition(toks, h) {
 }
 /** Whether an auxiliary comes later in the clause ("teams eliminated at the same stage | are ranked"): the participle before it is no verb of the clause. */
 function auxAfter(toks, s) {
-    for (let k = s; k < toks.length && !atBoundary(toks[k]) && !CONJ.has(toks[k].w); k++) if (['is', 'are', 'was', 'were', 'has', 'have', 'had', 'will', 'can', 'could', 'would', 'may', 'might', 'must', 'should', 'shall'].includes(toks[k].w)) return true;
-    return false;
+    const AUXES = ['is', 'are', 'was', 'were', 'has', 'have', 'had', 'will', 'can', 'could', 'would', 'may', 'might', 'must', 'should', 'shall'];
+    let k = s;
+    for (; k < toks.length && !atBoundary(toks[k]) && !CONJ.has(toks[k].w); k++) if (AUXES.includes(toks[k].w)) return true;
+    // (or right after the comma that ends the phrase: "The Solana, the trophy commissioned by the association, was presented")
+    return toks[k]?.w === ',' && AUXES.includes(toks[k + 1]?.w);
 }
 
 /** Take each relative clause out of the sentence and hang it on its noun. */
@@ -1274,7 +1279,7 @@ function readNP(toks, i, missing, { compound = true, objectAt = false } = {}) {
         const { w, proper } = toks[i];
         // (a name after a dropped comma starts a phrase of its own once this one has its noun or number: "Despite having one of the
         // highest levels, Easuhura has")
-        if (toks[i].afterComma && toks[i].name && (np.head || np.num || np.possessor)) break;
+        if (toks[i].afterComma && (toks[i].name || toks[i].proper) && (np.head || np.num || np.possessor || np.dem || np.pron)) break;
         // a determiner after the head starts the next noun phrase ("gave the child a knife")
         if (w === 'the' || w === 'a' || w === 'an') {
             if (np.head || np.pron || np.proper || np.unknown || np.figure != null) break;
@@ -1390,7 +1395,8 @@ function readNP(toks, i, missing, { compound = true, objectAt = false } = {}) {
         if (adjSense) { np.adjs.push(adjSense.gloss); any = true; continue; }
         // (or before a quality and its noun: "each participating national association")
         const nounNext = !!toks[i + 1] && (!!nounOf(toks[i + 1].w) || (!!adjOf(toks[i + 1].w) && !nounOf(toks[i + 1].w) && (!!nounOf(toks[i + 2]?.w ?? '') || !!toks[i + 2]?.proper)));
-        const pv = !np.head && !np.pron && /(ing|ed|en)$/.test(w) && !adjOf(w) && (!nounOf(w) || (/ing$/.test(w) && nounNext)) ? verbOf(w) : null;
+        // (not a past after a name, which is its verb: "Delet suffered political turmoil")
+        const pv = !np.head && !np.pron && /(ing|ed|en)$/.test(w) && !adjOf(w) && (!nounOf(w) || (/ing$/.test(w) && nounNext)) && !(np.proper && !np.det && /ed$/.test(w)) ? verbOf(w) : null;
         if (pv && ['PROG', 'PST', 'PRF'].includes(pv.tense) && nounNext && !verbOf(toks[i + 1].w)?.tense?.match(/PST|PRF/) && !AUX.has(toks[i + 1].w)) { np.adjs.push(pv.gloss); any = true; continue; }
         // "a very beautiful sunset": "very" with its adjective
         if (w === 'very' && !np.head && adjOf(toks[i + 1]?.w ?? '')) { np.adjs.push('very'); any = true; continue; }
@@ -1460,6 +1466,8 @@ function readNP(toks, i, missing, { compound = true, objectAt = false } = {}) {
         if (proper && !np.head && !np.pron && !np.proper) { np.proper = toks[i].w; np.head = null; any = true; if (toks[i].rel) np.rel = toks[i].rel; if (toks[i].appos) np.appos = toks[i].appos; if (toks[i].ppAside) np.pp ??= toks[i].ppAside; continue; }
         if (!np.head && !np.pron && !np.proper && /^[a-z][a-z-]*[a-z]$/.test(w) && !verbOf(w) && !PREPS[w] && !TIME_WORDS.has(w) && !CONJ.has(w) && !WH[w] && !INTERJ[w] && !['not', 'to'].includes(w) && !AUX.has(w)
             && (any || toks[i + 1]?.w === undefined || verbOf(toks[i + 1]?.w ?? '') || PREPS[toks[i + 1]?.w] || (i === start && !!PREPS[toks[i - 1]?.w])
+                // (or last before the sentence's end: "Other resources include salt, and potash.")
+                || (i === start && toks[i - 1]?.w === 'and' && (!toks[i + 1] || ['.', '!', '?'].includes(toks[i + 1].w)))
                 // (or before the noun it is a quality of: "abject poverty still exists")
                 || (!!nounOf(toks[i + 1]?.w ?? '') && !verbOf(toks[i + 1].w) && !/ly$/.test(w)))) {
             // an English word with no meaning in the lexicon: before a noun a
