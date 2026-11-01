@@ -516,7 +516,9 @@ function tokenise(sentence) {
     sentence = bordersEach(sentence)
         // ("an island country in west Quia": the quarter of a place named after it, "western Quia")
         .replace(/\b(north|south|east|west)\s+(?=\p{Lu}\p{Ll})/gu, (m, q) => `${q}ern `);
-    sentence = markMonths(sentence).replace(/\b(\d+)(?:st|nd|rd|th)(?:\b|-)(?!\s*(?:of\s+)?month_)/g, (m, n) => `ordinalz${letters(n)} `).replace(/\b(\d+)(st|nd|rd|th)\b/g, '$1').replace(/(\d),(?=\d{3}\b)/g, '$1§')
+    // ("from 4 to 26 June 1720", "between 1 and 29 June": each day with its month)
+    sentence = markMonths(sentence).replace(/\b(\d{1,2})\s+(to|and)\s+(\d{1,2})\s+(month_\d+)/g, '$1 $4 $2 $3 $4')
+        .replace(/\b(\d+)(?:st|nd|rd|th)(?:\b|-)(?!\s*(?:of\s+)?month_)/g, (m, n) => `ordinalz${letters(n)} `).replace(/\b(\d+)(st|nd|rd|th)\b/g, '$1').replace(/(\d),(?=\d{3}\b)/g, '$1§')
         .replace(/\b(\d+)\s*[–-]\s*(\d+)\b/g, (m, a, b) => `scorez${letters(a)}z${letters(b)}`)
         // "2.72 goals", "13.3 million": a decimal, kept as written as a score is
         .replace(/\b(\d+)\.(\d+)\b/g, (m, a, b) => `decimalz${letters(a)}z${letters(b)}`)
@@ -529,6 +531,8 @@ function tokenise(sentence) {
         // "let's go": the hortative, a "we" that takes in the listener
         .replace(/\blet[’']s\b/g, 'let_us').replace(/\blet us\b/g, 'let_us')
         .replace(/\b([a-z]+)-most\b/g, '$1 most')
+        // ("the quadrennial international tournament": before its noun a regular one, so the phrase stays whole; said of it, "every four years")
+        .replace(/\b(?:quadrennial|biennial)\s+(?!(?:is|was|are|were|and|or|in|of)\b)(?=[a-z])/g, 'regular ')
         .replace(/[’']s\b/g, ' \'s')
         .replace(/n[’']t\b/g, ' not')
         .replace(/\bcan not\b/g, 'can not')
@@ -1339,7 +1343,7 @@ function readNP(toks, i, missing, { compound = true, objectAt = false } = {}) {
             && (ends(after2) || inPP || (nounOf(after2.w) && !PRONOUNS[after2.w] && !(verbOf(after2.w) && /(s|ed)$/.test(after2.w) && !nounOf(after2.w)?.plural) && ends(toks[i + 3])))) { np.adjs.push(n.gloss); any = true; continue; }
         // "the Bagusil Grand Stadium", "Velsar Park": a name with the kind of thing it names after it (not a verb: "Borshavi lies on the coast")
         // (a word that is a verb too only with a quality between, "the MAFVL qualifying tournament was contested", and no verb ending)
-        if (n && !np.head && np.proper && (!verbOf(w) || ((np.adjs.length || np.det) && !/(s|ed)$/.test(w) && (isVerbish(toks[i + 1]) || atBoundary(toks[i + 1]) || !!PREPS[toks[i + 1]?.w] || !!PRONOUNS[toks[i + 1]?.w])))) { np.head = n.gloss; if (n.plural) np.plural = true; if (toks[i].rel) np.rel = toks[i].rel; any = true; continue; }
+        if (n && !np.head && np.proper && (!verbOf(w) || ((np.adjs.length || np.det) && !/(s|ed)$/.test(w) && (isVerbish(toks[i + 1]) || atBoundary(toks[i + 1]) || !!PREPS[toks[i + 1]?.w] || !!PRONOUNS[toks[i + 1]?.w])))) { np.head = n.gloss; if (n.plural) np.plural = true; if (toks[i].rel) np.rel = toks[i].rel; if (toks[i].appos) np.appos = toks[i].appos; any = true; continue; }
         // (a name is a whole noun phrase: "Borshavi lies on the coast")
         if (n && !np.head && !np.proper) {
             np.head = n.gloss; if (n.plural) np.plural = true; any = true;

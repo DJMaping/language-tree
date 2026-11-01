@@ -58,7 +58,7 @@ export const SENSES = {
     // "the empire stretched from the sea to the mountains": reached; "referred to as Cesen": called
     'stretched from': 'reached from', 'stretches from': 'reaches from', 'stretch from': 'reach from', 'stretching from': 'reaching from',
     'referred to as': 'called', 'refer to as': 'call', 'refers to as': 'calls',
-    'goals scored': 'goals', 'tends to be': 'is usually', 'tend to be': 'are usually', 'tended to be': 'was usually', 'as with': 'like',
+    'in support of': 'for', 'goals scored': 'goals', 'tends to be': 'is usually', 'tend to be': 'are usually', 'tended to be': 'was usually', 'as with': 'like',
     'head-to-head record': 'results between the teams', 'head-to-head records': 'results between the teams', 'health care': 'healthcare', 'military bases': 'military camps', 'military base': 'military camp',
 };
 

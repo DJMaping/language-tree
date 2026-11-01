@@ -244,6 +244,11 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
     check('", drawn from the confederations," done to the nations, ", sharing land borders" done by the subject, neither a command',
         DRAWN.every((c) => !c.imperative) && DRAWN[1].object?.head === 'nation' && DRAWN[2].subject?.head === 'nation'
         && !SHARING[1].imperative && SHARING[1].subject?.pron?.gloss === 'it' && SHARING[1].object?.adjs.includes('land'));
+    // the World Cup pages' opening sentence
+    const WC = one('The 1720 FLLA World Cup was the 13th edition of the FLLA World Cup, the quadrennial international Arraby tournament contested by the senior national teams.');
+    const HELD = one('It was held in Etirha from 4 to 26 June 1720.');
+    check('"the 13th edition of the FLLA World Cup, the quadrennial international Arraby tournament contested by..." said again of the cup, "from 4 to 26 June" two dates',
+        !WC.object && WC.predicate?.np?.possessor?.appos?.proper === 'arraby' && HELD.obliques.filter((o) => o.np?.month === 6).length === 2);
 }
 
 // ── The third wave of concepts (31 Oct 2026, DJ: "Yes, add the wave"): the wiki's own words ──
