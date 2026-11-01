@@ -210,6 +210,14 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
     check('"four of the venues, comprising A, B, C and D, were built", "the venues, A, B and C, were built"',
         len(one('Four of the ten venues, comprising the Estadio Mantraal, the Vairana Arena, the Lurimah Field and the Ravohni Sports Park, were newly built.').object?.possessor?.rel?.clause.object) === 4
         && len(one('The venues, Birska Memorial Stadium, Fryokar City Stadium and Komiros Field, were newly built.').object?.appos) === 3);
+    const AMCHA = 'Amcha is bordered by Inrea to the west, Ocaun to the north, and the Haanian Ocean to the east.';
+    check('"bordered by A to the west, B to the north and C to the east": a clause for each neighbour, "Prstreula, Ohtina and United Delet" one list',
+        clauses(AMCHA).length === 3 && clauses(AMCHA).every((c) => c.object?.proper === 'amcha' && c.obliques[0]?.np?.head)
+        && JSON.stringify(one('Prstreula, Ohtina and United Delet border Andsaudare.').subject).includes('prstreula'));
+    check('"the award (the FLLA Vairan Ball) was given", "gold-coloured", "the 22-player squad rule", "the highest-scoring fixture", "Across the host nation,"',
+        one('The Best Player award (the FLLA Vairan Ball) was given to Sahel Mavari.').passive && one('A gold-coloured ball was used in the final.').object?.adjs.includes('gold')
+        && one('The 22-player squad rule was used for the last time.').object?.head === 'law' && one('The highest-scoring fixture of the round was Emara 3–2 Ohtina.').verb === 'be'
+        && one('Across the host nation, the tournament was judged a success.').verb === 'judge (v)');
 }
 
 // ── The third wave of concepts (31 Oct 2026, DJ: "Yes, add the wave"): the wiki's own words ──

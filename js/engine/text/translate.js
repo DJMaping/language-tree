@@ -441,6 +441,27 @@ function markMonths(sentence) {
     return sentence.replace(MONTH_RE, (m, w, off) => (/^(March|May)$/.test(w) && !sentence.slice(0, off).trim() ? m : `month_${ENGLISH_MONTHS.findIndex((x) => x.toLowerCase() === w.toLowerCase()) + 1}`));
 }
 
+/**
+ * "Amcha is bordered by Inrea to the west, Ocaun to the north, and the
+ * Haanian Ocean to the east": each neighbour with its own side, said as a
+ * clause of its own ("Inrea borders Amcha to the west, Ocaun borders Amcha
+ * to the north..."), as the passive's one agent cannot hold a quarter each.
+ * Only where every part ends in its quarter of the sky.
+ */
+const QUARTER = String.raw`(?:north|south|east|west)(?:-?(?:east|west))?`;
+const SIDE_RE = new RegExp(String.raw`^(.+?)\s+(?:(?:to|on|in)\s+the\s+|)(${QUARTER}(?:\s+and\s+${QUARTER})*)$`, 'i');
+function bordersEach(sentence) {
+    const m = /^(.+?)\s+(is|are|was|were)\s+bordered\s+by\s+(.+?)\s*([.!?])?$/i.exec(sentence.trim());
+    if (!m) return sentence;
+    const [, subj, be, rest, end] = m;
+    // (the parts: "A to the west", "B and C to the north"; split after each quarter, at a comma, a semicolon or "and")
+    const parts = rest.split(new RegExp(String.raw`(?<=\b${QUARTER})\s*(?:[,;]\s*(?:and\s+)?|\s+and\s+)`, 'i')).map((x) => x.trim()).filter(Boolean);
+    const sides = parts.map((x) => SIDE_RE.exec(x));
+    if (parts.length < 2 || sides.some((x) => !x)) return sentence;
+    const obj = /^it$/i.test(subj) ? 'it' : /^they$/i.test(subj) ? 'them' : subj.replace(/^The\b/, 'the');
+    const verb = /^(was|were)$/i.test(be) ? 'bordered' : 'borders';
+    return `${sides.map(([, who, side], k) => `${k === 0 ? who : who.replace(/^The\b/, 'the')} ${verb} ${obj} to the ${side}`).join(', and ')}${end ?? '.'}`;
+}
 function tokenise(sentence) {
     // "the 5th", "1st May": the number; "450,000": one figure; "3–1": a score, kept as written (a word of letters till it is read)
     const letters = (n) => String(n).replace(/\d/g, (d) => 'abcdefghij'[d]);
@@ -453,7 +474,11 @@ function tokenise(sentence) {
         // (a dash standing between words, "Two teams - Iainoa and Astye - were eliminated", is a comma)
         .replace(/\s[-–—]\s/g, ', ')
         // (a measure given again in another unit, in brackets, "7,491,042 square kilometres (4,654,717 sq mi)", said once)
-        .replace(/\s*\(\s*[\d,.]+\s*(?:sq\.?\s*|square\s+)?(?:mi|km|km2|km²|miles|kilometres|kilometers|metres|meters|ft|acres)\s*\)/gi, '');
+        .replace(/\s*\(\s*[\d,.]+\s*(?:sq\.?\s*|square\s+)?(?:mi|km|km2|km²|miles|kilometres|kilometers|metres|meters|ft|acres)\s*\)/gi, '')
+        // ("The Best Player award (the FLLA Vairan Ball) was given", "Areoix Lie (representing the ACFVL)": an aside in brackets that is a thing
+        // or a participle is said between commas, as the same thing said again; any other, "(Ayuma)", "(Group C)", loses only its brackets)
+        .replace(/\s*\(((?:the|a|an|his|her|its|their|[a-z]+ing|[a-z]+ed)\s[^(),;]{1,70})\)/gi, ', $1,').replace(/,\s*(?=[.!?;:,])/g, '');
+    sentence = bordersEach(sentence);
     sentence = markMonths(sentence).replace(/\b(\d+)(st|nd|rd|th)\b/g, '$1').replace(/(\d),(?=\d{3}\b)/g, '$1§')
         .replace(/\b(\d+)\s*[–-]\s*(\d+)\b/g, (m, a, b) => `scorez${letters(a)}z${letters(b)}`)
         // "2.72 goals", "13.3 million": a decimal, kept as written as a score is
@@ -562,20 +587,28 @@ function tokenise(sentence) {
     s = s.replace(new RegExp(`\\b(?:${pw}) (?:or|and) (${pw}) `, 'g'), '$1 ');
     for (const p of PHRASES()) s = s.replace(new RegExp(`\\b${p}\\b`, 'g'), p.replace(/\s/g, '_'));
     // "the 300-seat parliament", "a 16-team tournament": a figure and a noun before another noun is that noun "of 300 seats"
-    // (not before two nouns, "the 22-player squad rule", whose noun is not plain)
-    s = s.replace(/\b(\d[\d,]*)-([a-z]+) ([a-z]+)\b/g, (m, n, x, y, at, all) => {
-        const after = /^\s+([a-z]+)/.exec(all.slice(at + m.length))?.[1];
-        if (!nounOf(x) || !nounOf(y) || verbOf(y) && !nounOf(y) || (after && nounOf(after) && !PREPS[after])) return m;
-        return `${y} of ${n} ${englishPlural(x)}`;
+    // (before two nouns, "the 22-player squad rule", the second is the head: "the squad rule of 22 players"; not before three)
+    s = s.replace(/\b(\d[\d,]*)-([a-z]+) ([a-z]+)(?: ([a-z]+))?\b/g, (m, n, x, y, z, at, all) => {
+        if (!nounOf(x) || !nounOf(y) || verbOf(y) && !nounOf(y)) return m;
+        if (z && nounOf(z) && !PREPS[z]) {
+            const third = /^\s+([a-z]+)/.exec(all.slice(at + m.length))?.[1];
+            return third && nounOf(third) && !PREPS[third] && !AUX.has(third) ? m : `${y} ${z} of ${n} ${englishPlural(x)}`;
+        }
+        return `${y} of ${n} ${englishPlural(x)}${z ? ` ${z}` : ''}`;
     });
     // "the group-stage fixtures", "the second-largest city", "a twenty-four-team field": a compound of words English knows, read as its words
     // (not a name, "Areoix-Lie", nor one ending in a verb's form, "short-lived", "city-states", which would read as a verb)
+    // ("a gold-coloured ball", "silver-coloured": of that colour, said with the colour)
+    s = s.replace(/\b([a-z]+)-colou?red\b/g, '$1');
     const named = new Set((sentence.match(/\p{Lu}\p{L}*(?:-\p{L}+)+/gu) || []).map((x) => x.toLowerCase()));
     const known = (p, last) => p.length > 1 && englishWord(p) && !(last && verbOf(p) && /(s|ed|ing)$/.test(p));
     const allKnown = (ps) => ps.every((p, k) => known(p, k === ps.length - 1));
-    s = s.replace(/[a-z]+(?:-[a-z]+)+/g, (m) => {
+    s = s.replace(/[a-z]+(?:-[a-z]+)+/g, (m, at, all) => {
         if (named.has(m) || englishWord(m)) return m;
         const parts = m.split('-');
+        // (one ending in -ing before a noun is a quality of it: "the highest-scoring fixture", "a long-running dispute")
+        const nextWord = /^\s+([a-z]+)/.exec(all.slice(at + m.length))?.[1];
+        if (/ing$/.test(parts[parts.length - 1]) && nextWord && nounOf(nextWord) && !verbOf(nextWord) && parts.every((p) => englishWord(p))) return parts.join(' ');
         // (nor one ending in a particle, "kick-off", "shoot-out", a noun English made of a verb and its particle)
         if (PREPS[parts[parts.length - 1]]) return m;
         for (let k = parts.length - 1; k >= 1; k--) if (numberGlosses(parts.slice(0, k).join('-')) && allKnown(parts.slice(k))) return `${parts.slice(0, k).join('-')} ${parts.slice(k).join(' ')}`;
@@ -744,7 +777,9 @@ function splitClauses(tokens) {
             const until = rest.findIndex((x) => CONJ.has(x.w) || [',', ':', ';'].includes(x.w));
             const next = until < 0 ? rest : rest.slice(0, until);
             // (a name with its kind is a noun so: "the venues, Birska Memorial Stadium, Fryokar City Stadium and...")
-            if (next.length && !hasVerb(next) && (nounOf(next[next.length - 1].w) || next[next.length - 1].kinds || ['the', 'a', 'an', 'my', 'his', 'her', 'our', 'their'].includes(next[0].w))
+            // (and names in a row, the list going on: "Prstreula, Ohtina and United Delet border it"; not "the king, Halric, died")
+            const names = next.length === 1 && next[0].name && cur[cur.length - 1].name && ['and', 'or', ','].includes(rest[until]?.w);
+            if (next.length && !hasVerb(next) && (nounOf(next[next.length - 1].w) || next[next.length - 1].kinds || names || ['the', 'a', 'an', 'my', 'his', 'her', 'our', 'their'].includes(next[0].w))
                 && (nounOf(cur[cur.length - 1].w) || cur[cur.length - 1].proper) && !TIME_WORDS.has(cur[0].w) && !PREPS[cur[0].w]) { cur.push({ w: 'and', proper: false }); continue; }
         }
         // "the government built roads, schools and hospitals": a comma in a list after the verb is "and" too
@@ -755,6 +790,8 @@ function splitClauses(tokens) {
             if (next.length && !hasVerb(next) && !PREPS[next[0].w] && (nounOf(next[next.length - 1].w) || next[next.length - 1].proper) && ([',', 'and', 'or'].includes(rest[until]?.w))) { cur.push({ w: 'and', proper: false }); continue; }
         }
         if (![',', ':', ';'].includes(t.w)) cur.push(t);
+        // (the comma dropped, the word after it still ends a noun phrase before it: "Across the host nation, the tournament was")
+        else if (tokens[i + 1]) tokens[i + 1] = { ...tokens[i + 1], afterComma: true };
     }
     if (cur.length) out.push(cur);
     return out;
@@ -1233,7 +1270,7 @@ function readNP(toks, i, missing, { compound = true } = {}) {
         const n2 = toks[i + 1] && nounOf(toks[i + 1].w);
         const after2 = toks[i + 2];
         // (where the phrase ends: a boundary, an auxiliary, a preposition, a conjunction, a verb; or, a third noun between, after it: "the group stage fixtures were")
-        const ends = (t) => atBoundary(t) || AUX.has(t.w) || !!PREPS[t.w] || CONJ.has(t.w) || (!!verbOf(t.w) && !nounOf(t.w));
+        const ends = (t) => atBoundary(t) || t.afterComma || AUX.has(t.w) || !!PREPS[t.w] || CONJ.has(t.w) || (!!verbOf(t.w) && !nounOf(t.w));
         // "the studio recording was released": a noun before a doing in -ing that ends the phrase is a quality of it
         if (compound && n && !np.head && !np.proper && !n.plural && /ing$/.test(toks[i + 1]?.w ?? '') && !n2 && !!convertedNoun(toks[i + 1].w) && ends(toks[i + 2])) { np.adjs.push(n.gloss); any = true; continue; }
         // "a replacement rotating trophy was introduced": a noun, a participle in -ing, and the noun they are both qualities of (not one in -ed, "the island gained independence")
@@ -1695,7 +1732,10 @@ export function analyseEnglish(text) {
         const calledBy = (np) => !!np && (np.possessor?.pron?.person === '1SG' || np.adjs.includes('dear') || !!np.proper);
         const statementStart = (part) => part.some((t) => verbOf(t.w) || ['am', 'is', 'are', 'was', 'were', 'will'].includes(t.w));
         const first = toks.findIndex((t) => t.w === ','), last = toks.map((t) => t.w).lastIndexOf(',');
-        if (first > 0 && (commandStart(toks.slice(first + 1)) || (statementStart(toks.slice(first + 1)) && calledBy(fullNP(toks.slice(0, first))))) && fullNP(toks.slice(0, first))) {
+        // (not a name opening a list of them: "Lycroa, Ohtina and Emara border it", another name, then "and" or a comma before any verb)
+        const after = toks.slice(first + 1), verbAt = after.findIndex(isVerbish), joinAt = after.findIndex((t) => t.w === 'and' || t.w === ',');
+        const listGoesOn = !!after[0]?.name && joinAt >= 0 && (verbAt < 0 || joinAt < verbAt);
+        if (first > 0 && !listGoesOn && (commandStart(toks.slice(first + 1)) || (statementStart(toks.slice(first + 1)) && calledBy(fullNP(toks.slice(0, first))))) && fullNP(toks.slice(0, first))) {
             vocative = fullNP(toks.slice(0, first)); vocativeAt = 'start'; toks = toks.slice(first + 1);
         // ("Good morning, friend", "Thank you, mother": a greeting, then the one greeted)
         } else if (last > 0 && (commandStart(toks) || !!INTERJ[toks[0]?.w] || (toks[0]?.w === 'good' && ['morning', 'evening', 'night', 'day', 'afternoon'].includes(toks[1]?.w))) && fullNP(toks.slice(last + 1))) {
