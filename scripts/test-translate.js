@@ -271,6 +271,13 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
     check('"the twelfth-largest", "the 33rd-largest", "the host group, Group C, was", "the 32-panel hand-stitched construction was retained"',
         one('It is the twelfth-largest country.').predicate?.np?.adjs.slice(0, 2).join(' ') === 'ten two' && one('It is the 33rd-largest country.').predicate?.np?.adjs.includes('three')
         && one('The host group, Group C, was the most closely contested.').verb === 'be' && one('The 32-panel hand-stitched construction was retained.').passive);
+    check('"the name Anymna is first recorded ... from the explorer Breturside", "A federal parliamentary republic, Ealdorii is", "or simply the Amnants, are"',
+        one('The name Anymna is first recorded in texts from the explorer Breturside in 1333.').object?.proper === 'anymna'
+        && one('A federal parliamentary republic, Ealdorii is considered an emerging major power.').verb === 'think'
+        && one('The Amnant Mountains or simply the Amnants, are a mountain range in Ayuma.').verb === 'be');
+    check('"a centralised, unitary state wherein...", "the average annual household income in the Virauzau is", "With an estimated nominal GDP of 747 billion, it is"',
+        clauses('It is a centralised, unitary state wherein the Parliament is sovereign.').length === 1
+        && one('The average annual household income in the Virauzau is the highest.').verb === 'be' && one('With an estimated nominal GDP of 747 billion, it is the eighteenth-largest economy.').verb === 'be');
     check('"was branded the Lanara", "the table below lists the leading nations"',
         one('The ball was branded the Lanara.').verb === 'call' && one('The table below lists the leading goalscoring nations.').object?.head === 'nation');
 }

@@ -58,7 +58,7 @@ export const SENSES = {
     // "the empire stretched from the sea to the mountains": reached; "referred to as Cesen": called
     'stretched from': 'reached from', 'stretches from': 'reaches from', 'stretch from': 'reach from', 'stretching from': 'reaching from',
     'referred to as': 'called', 'refer to as': 'call', 'refers to as': 'calls',
-    'in support of': 'for', 'goals scored': 'goals', 'globally': 'in the world', 'armed forces': 'army', 'metric tons': 'tonnes', 'metric tonnes': 'tonnes',
+    'in support of': 'for', 'goals scored': 'goals', 'wherein': 'where', 'globally': 'in the world', 'armed forces': 'army', 'metric tons': 'tonnes', 'metric tonnes': 'tonnes',
     'in advance': 'earlier', 'pre-tournament': 'earlier', 'urban agglomeration': 'urban area', 'agglomeration': 'area',
     'checkered': 'harmed', 'chequered': 'harmed',
     // the World Cup pages' own: a shoot-out is kicking from the spot; a ball "branded" is called; "the table below" this one
@@ -301,7 +301,7 @@ export const SUFFIXES = [
 ];
 
 /** Qualities English says with a verb's word, where the languages have a quality of their own: "the mean age" (the common one), "live commentary". */
-export const ADJ_SENSES = { mean: 'common', live: 'alive', overall: 'whole', sole: 'single', direct: 'straight' };
+export const ADJ_SENSES = { mean: 'common', live: 'alive', overall: 'whole', sole: 'single', direct: 'straight', average: 'common' };
 /** Nouns English makes of its verbs, where the languages have a noun of their own: "a 3–2 win", a victory. */
 export const NOUN_SENSES = { reserve: 'supply', score: 'result', preserve: 'park', transport: 'journey', upset: 'surprise', win: 'victory', record: 'result', control: 'power', tie: 'match', average: 'middle', round: 'part', change: 'difference' };
 

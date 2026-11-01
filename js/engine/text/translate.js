@@ -475,6 +475,8 @@ function sidesFirst(rest) {
 function bordersEach(sentence) {
     // ("Lycroa, officially the Federal Republic of Lycroa is a country": the commas the wiki left out, so its other name is said beside it)
     sentence = sentence.replace(/^([^,]+?),?\s+(?:officially|formally)\s+(the\s+[^,]+?),?\s+(is|was|are|were)\b/, '$1, officially $2, $3');
+    sentence = sentence.replace(/^([^,]+?)\s+or\s+(?:simply\s+)?(the\s+[^,]+?),\s+(is|was|are|were)\b/, '$1, or $2, $3')
+        .replace(/^(An? [^,]{3,60}), ((?:\p{Lu}[\p{L}'-]*)(?: \p{Lu}[\p{L}'-]*)*) (is|was|are|were|has|had)\b/u, '$2, $1, $3');
     // ("Curata is a country in Atirha, bordered by Raledria on the north, Fincen to the east...": the country is "it" of each clause)
     const tail = /^(.+?),\s+bordered\s+by\s+(.+?)\s*([.!?])?$/i.exec(sentence.trim());
     if (tail && !/\bbordered\s+by\b/i.test(tail[1])) {
@@ -547,6 +549,7 @@ function tokenise(sentence) {
         .replace(/\b([a-z]+)-most\b/g, '$1 most')
         // ("the quadrennial international tournament": before its noun a regular one, so the phrase stays whole; said of it, "every four years")
         .replace(/\b(?:quadrennial|biennial)\s+(?!(?:is|was|are|were|and|or|in|of)\b)(?=[a-z])/g, 'regular ')
+        .replace(/\bannual\s+(?!(?:is|was|are|were|and|or|in|of)\b)(?=[a-z])/g, 'year ')
         .replace(/([a-z]s)[’'](?=\s+[a-z])/g, (m, w, at, all) => (/(^|\s)['‘][a-z]/.test(all) ? m : `${w} 's`))
         .replace(/[’']s\b/g, ' \'s')
         .replace(/n[’']t\b/g, ' not')
@@ -835,6 +838,12 @@ function splitClauses(tokens) {
             cur = [{ w: 'that', proper: false, comp: true }];
             if (t.w === 'that') continue;
         }
+        // ("a centralised, unitary state", "a large, densely populated city": a comma between two qualities of the noun after them is nothing)
+        // (the first quality after an article, a number or another quality: not "where descending warm, dry air")
+        const qBefore = cur[cur.length - 2];
+        if (t.w === ',' && cur.length && !!adjOf(cur[cur.length - 1].w) && !nounOf(cur[cur.length - 1].w) && !cur[cur.length - 1].proper && tokens[i + 1] && !tokens[i + 1].proper
+            && !!qBefore && (DETS.has(qBefore.w) || !!QUANT[qBefore.w] || !!numberGlosses(qBefore.w) || (!!adjOf(qBefore.w) && !verbOf(qBefore.w)) || PRONOUNS[qBefore.w]?.[2] === 'poss') && (!!adjOf(tokens[i + 1].w) || (/^[a-z]+$/.test(tokens[i + 1].w) && !englishWord(tokens[i + 1].w)))
+            && !nounOf(tokens[i + 1].w) && [tokens[i + 2], tokens[i + 3]].some((x) => x && !!nounOf(x.w) && !verbOf(x.w)?.tense?.match(/PST/))) continue;
         // ("Land and water are important", "Trade and mining were": two things opening the sentence, their "are" to come, are one subject,
         // not a command and a clause, though "land" and "trade" are verbs too)
         const pair = ['and', 'or'].includes(t.w) && !out.length && cur.length === 1 && !!nounOf(cur[0].w) && !!nounOf(tokens[i + 1]?.w ?? '')
@@ -1228,7 +1237,8 @@ const NAME_KINDS = new Set(['arena', 'stadium', 'field', 'park', 'ground', 'grou
 const UNITS = new Set(['tonne', 'tonnes', 'tons', 'mm', 'cm', 'km', 'km2', 'kilometre', 'kilometres', 'kilometer', 'kilometers', 'mi', 'mile', 'miles', 'sq', 'metre', 'metres', 'meter', 'meters', 'hectare', 'hectares', 'km²', 'm²']);
 /** Titles and parts a person or a side holds, said before the name ("the hosts Lycroa", "forward Halvor Marzeti"). */
 const ROLE_WORDS = new Set(['host', 'hosts', 'holder', 'holders', 'champion', 'champions', 'winner', 'winners', 'forward', 'midfielder', 'defender', 'goalkeeper', 'captain', 'striker', 'winger',
-    'player', 'coach', 'manager', 'secretary', 'capital', 'city', 'town', 'port', 'king', 'queen', 'emperor', 'empress', 'prince', 'princess', 'president', 'chancellor', 'minister', 'general', 'admiral', 'vocalist', 'singer', 'poet', 'composer', 'architect', 'sculptor']);
+    'player', 'coach', 'manager', 'secretary', 'capital', 'city', 'town', 'port', 'name', 'term', 'word', 'title', 'river', 'island', 'province', 'ship',
+    'king', 'queen', 'emperor', 'empress', 'prince', 'princess', 'president', 'chancellor', 'minister', 'general', 'admiral', 'vocalist', 'singer', 'poet', 'composer', 'architect', 'sculptor']);
 /** A quality before a noun: an adjective, or a word English has no meaning for ("political", "forested"). */
 const quality = (t) => !!t && /^[a-z]+$/.test(t.w) && (!!adjOf(t.w) || !englishWord(t.w)) && !CONJ.has(t.w) && !DETS.has(t.w);
 /** Whether qualities from k run on to a noun ("economic | instability", "forested | hills"); a word with no meaning last may be the noun. */
@@ -1348,7 +1358,8 @@ function readNP(toks, i, missing, { compound = true, objectAt = false } = {}) {
             continue;
         }
         // "the hosts Lycroa", "Lycroan forward Halvor Marzeti": a name after the title or part it holds, the name with its kind (a name before them, whose it is)
-        if (ROLE_WORDS.has(w) && toks[i + 1]?.name && !np.pron && !(np.head && np.proper)) {
+        // (or a doer's noun, "the explorer Breturside", "broadcaster Pelai Mwenza")
+        if ((ROLE_WORDS.has(w) || (/(?:er|or|ist)$/.test(w) && !!nounOf(w) && !verbOf(w))) && toks[i + 1]?.name && !np.pron && !(np.head && np.proper)) {
             // (a noun before it is a quality of the part: "the home forward Joren Khaldari")
             if (np.head) { np.adjs.push(np.head); np.head = null; }
             const n = nounOf(w);
@@ -1367,7 +1378,7 @@ function readNP(toks, i, missing, { compound = true, objectAt = false } = {}) {
             ? (lexicon().get(ADJ_SENSES[w]) || []).find((c) => c.pos === 'adj') : null;
         if (adjSense) { np.adjs.push(adjSense.gloss); any = true; continue; }
         // (or before a quality and its noun: "each participating national association")
-        const nounNext = !!toks[i + 1] && (!!nounOf(toks[i + 1].w) || (!!adjOf(toks[i + 1].w) && !nounOf(toks[i + 1].w) && !!nounOf(toks[i + 2]?.w ?? '')));
+        const nounNext = !!toks[i + 1] && (!!nounOf(toks[i + 1].w) || (!!adjOf(toks[i + 1].w) && !nounOf(toks[i + 1].w) && (!!nounOf(toks[i + 2]?.w ?? '') || !!toks[i + 2]?.proper)));
         const pv = !np.head && !np.pron && /(ing|ed|en)$/.test(w) && !adjOf(w) && (!nounOf(w) || (/ing$/.test(w) && nounNext)) ? verbOf(w) : null;
         if (pv && ['PROG', 'PST', 'PRF'].includes(pv.tense) && nounNext && !verbOf(toks[i + 1].w)?.tense?.match(/PST|PRF/) && !AUX.has(toks[i + 1].w)) { np.adjs.push(pv.gloss); any = true; continue; }
         // "a very beautiful sunset": "very" with its adjective
@@ -1613,8 +1624,12 @@ function readClauseBody(toks, missing, sentenceQuestion) {
         if (pp && AUX.has(toks[j]?.w ?? '')) { c.subject = { det: null, num: null, quant: null, adjs: [], head: convertedNoun(toks[i].w), pron: null, possessor: null, plural: false, and: null, proper: null }; i++; }
     }
     // "Defending champions United Delet were eliminated", "Rising prices were a problem": an -ing before a noun, the clause's verb still to come, is a quality of the noun
-    const ingQuality = !c.subject && !c.wh && !auxes.length && /ing$/.test(toks[i]?.w ?? '') && verbOf(toks[i].w)?.tense === 'PROG'
-        && (!!nounOf(toks[i + 1]?.w ?? '') || (!!adjOf(toks[i + 1]?.w ?? '') && !!nounOf(toks[i + 2]?.w ?? ''))) && toks.slice(i + 2).some(isVerbish)
+    // (past any qualities: "descending warm, dry air suppresses cloud")
+    let qEnd = i + 1;
+    while (toks[qEnd] && !!adjOf(toks[qEnd].w) && !nounOf(toks[qEnd].w)) qEnd++;
+    // (after "where" too: "the ridge, where descending warm, dry air suppresses cloud")
+    const ingQuality = !c.subject && (!c.wh || ['where', 'when'].includes(toks[i - 1]?.w)) && !auxes.length && /ing$/.test(toks[i]?.w ?? '') && verbOf(toks[i].w)?.tense === 'PROG'
+        && !!nounOf(toks[qEnd]?.w ?? '') && toks.slice(qEnd + 1).some(isVerbish)
         // (after a comma only with an auxiliary to come: ", rising prices were a problem"; ", sharing land borders with nine countries" is a participle)
         && (!toks[i].afterComma || toks.slice(i + 2).some((t) => AUX.has(t.w)));
     const senseQuality = !c.subject && !auxes.length && !!ADJ_SENSES[toks[i]?.w] && toks.slice(i + 2).some((t) => AUX.has(t.w));
