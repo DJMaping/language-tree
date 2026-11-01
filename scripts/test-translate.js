@@ -238,6 +238,12 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
     check('"stretched from the sea to the mountains" reached, "referred to as Cesen" called, "include Ralut and Zelvori, the holiest city"',
         one('The empire stretched from the sea to the mountains.').verb === 'reach' && one('They are referred to as Cesen.').verb === 'call'
         && one('Other cities include Ralut and Zelvori, the holiest city in the land.').object?.and?.and?.adjs.includes('holy'));
+    // a participle after a comma is no command
+    const DRAWN = clauses('Thirty-two nations qualified for the tournament, drawn from the seven confederations, and contested 64 matches.');
+    const SHARING = clauses('It spans three time zones, sharing land borders with nine other countries.');
+    check('", drawn from the confederations," done to the nations, ", sharing land borders" done by the subject, neither a command',
+        DRAWN.every((c) => !c.imperative) && DRAWN[1].object?.head === 'nation' && DRAWN[2].subject?.head === 'nation'
+        && !SHARING[1].imperative && SHARING[1].subject?.pron?.gloss === 'it' && SHARING[1].object?.adjs.includes('land'));
 }
 
 // ── The third wave of concepts (31 Oct 2026, DJ: "Yes, add the wave"): the wiki's own words ──

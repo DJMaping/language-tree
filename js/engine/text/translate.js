@@ -809,6 +809,7 @@ function splitClauses(tokens) {
             if (hasVerb(rest1) && !(rest1.length === 1 && nounOf(rest1[0].w)) && !nounPair) {
                 out.push(cur);
                 cur = CONJ.has(t.w) ? [t] : [];
+                if (t.w === ',' && tokens[i + 1]) tokens[i + 1] = { ...tokens[i + 1], afterComma: true };
                 continue;
             }
         }
@@ -1186,7 +1187,7 @@ function approxAt(toks, k) {
     return 0;
 }
 /** One noun phrase, from position i: -> [np, next index]. */
-function readNP(toks, i, missing, { compound = true } = {}) {
+function readNP(toks, i, missing, { compound = true, objectAt = false } = {}) {
     const start = i;
     const np = { det: null, num: null, quant: null, adjs: [], head: null, pron: null, possessor: null, plural: false, and: null, proper: null };
     let any = false;
@@ -1333,7 +1334,8 @@ function readNP(toks, i, missing, { compound = true } = {}) {
         // (the comma gone, the clause's own subject and verb after it: "expenditures, it has")
         const inPP = !!nounOf(toks[i + 1]?.w ?? '')?.plural && (AUX.has(after2?.w ?? '') || (!!PREPS[toks[start - 1]?.w]
             && (atBoundary(after2) || ((SUBJECT_PRONOUNS.has(after2?.w) || after2?.w === 'it') && isVerbish(toks[i + 3])))));
-        if (compound && n && !np.head && !n.plural && n2 && !PRONOUNS[toks[i + 1].w] && !(verbOf(toks[i + 1].w) && (!nounOf(toks[i + 1].w) || (/(s|ed)$/.test(toks[i + 1].w) && !inPP)))
+        // (nor where the phrase is a verb's object, which has no verb of its own: "sharing land borders with nine countries")
+        if (compound && n && !np.head && !n.plural && n2 && !PRONOUNS[toks[i + 1].w] && !(verbOf(toks[i + 1].w) && (!nounOf(toks[i + 1].w) || (/(s|ed)$/.test(toks[i + 1].w) && !inPP && !(objectAt && i === start && /s$/.test(toks[i + 1].w)))))
             && (ends(after2) || inPP || (nounOf(after2.w) && !PRONOUNS[after2.w] && !(verbOf(after2.w) && /(s|ed)$/.test(after2.w) && !nounOf(after2.w)?.plural) && ends(toks[i + 3])))) { np.adjs.push(n.gloss); any = true; continue; }
         // "the Bagusil Grand Stadium", "Velsar Park": a name with the kind of thing it names after it (not a verb: "Borshavi lies on the coast")
         // (a word that is a verb too only with a quality between, "the MAFVL qualifying tournament was contested", and no verb ending)
@@ -1532,7 +1534,9 @@ function readClauseBody(toks, missing, sentenceQuestion) {
     }
     // "Defending champions United Delet were eliminated", "Rising prices were a problem": an -ing before a noun, the clause's verb still to come, is a quality of the noun
     const ingQuality = !c.subject && !c.wh && !auxes.length && /ing$/.test(toks[i]?.w ?? '') && verbOf(toks[i].w)?.tense === 'PROG'
-        && (!!nounOf(toks[i + 1]?.w ?? '') || (!!adjOf(toks[i + 1]?.w ?? '') && !!nounOf(toks[i + 2]?.w ?? ''))) && toks.slice(i + 2).some(isVerbish);
+        && (!!nounOf(toks[i + 1]?.w ?? '') || (!!adjOf(toks[i + 1]?.w ?? '') && !!nounOf(toks[i + 2]?.w ?? ''))) && toks.slice(i + 2).some(isVerbish)
+        // (after a comma only with an auxiliary to come: ", rising prices were a problem"; ", sharing land borders with nine countries" is a participle)
+        && (!toks[i].afterComma || toks.slice(i + 2).some((t) => AUX.has(t.w)));
     const senseQuality = !c.subject && !auxes.length && !!ADJ_SENSES[toks[i]?.w] && toks.slice(i + 2).some((t) => AUX.has(t.w));
     // ("Land and water are important": two things and their "are", though the first is a verb too; splitClauses `pair`)
     const pairSubject = !c.subject && !c.wh && !auxes.length && !!nounOf(toks[i]?.w ?? '') && ['and', 'or'].includes(toks[i + 1]?.w) && !!nounOf(toks[i + 2]?.w ?? '')
@@ -1573,7 +1577,8 @@ function readClauseBody(toks, missing, sentenceQuestion) {
     // (an adjective of its own, not one read off "-ed": "was hosted" is done to)
     if (v && auxes.some(beForm) && (v.tense === 'PST' || v.tense === 'PRF') && (lexicon().get(toks[i].w) || viaSynonym(toks[i].w) || []).some((x) => x.pos === 'adj') && toks[i + 1]?.w !== 'by') v = null;
     if (v) {
-        c.verb = v.gloss; c.tense = v.tense; i++;
+        // (the English form kept out of sight, for the participles after a comma in analyseEnglish)
+        c.verb = v.gloss; c.tense = v.tense; Object.defineProperty(c, 'verbForm', { value: toks[i].w, enumerable: false }); i++;
         // "get" before a quality is "become" ("we got old"), before a thing "take"
         if (/^(get|gets|got|gotten|getting)$/.test(toks[i - 1].w) && toks[i] && adjOf(toks[i].w) && !nounOf(toks[i + 1]?.w ?? '')) c.verb = 'become';
     }
@@ -1686,7 +1691,7 @@ function readClauseBody(toks, missing, sentenceQuestion) {
         }
         // (two objects only after a verb that takes two, "gave the child water", "judged it a success"; after any other the nouns are one,
         // "has a tundra climate", "spans three time zones")
-        const [np, j] = readNP(toks, i, missing, { compound: !!c.object || COPULAR.has(c.verb) || !TWO_OBJECTS.has(c.modal ? c.complement : c.verb) });
+        const [np, j] = readNP(toks, i, missing, { compound: !!c.object || COPULAR.has(c.verb) || !TWO_OBJECTS.has(c.modal ? c.complement : c.verb), objectAt: !c.object && !COPULAR.has(c.verb) && !!c.verb && !COMP_VERBS.has(c.verb) });
         // "let the bird go", "made him laugh", "saw them fall": the second verb, with the first's object for its doer
         // (after "can" too: "can you help me carry this?")
         if (c.object && !(c.modal ? c.complement2 : c.complement) && CAUSE_VERBS.has(c.modal ? c.complement : c.verb) && verbOf(w)?.tense === 'PRS' && !nounOf(w)) { c[c.modal ? 'complement2' : 'complement'] = verbOf(w).gloss; i++; continue; }
@@ -1806,6 +1811,24 @@ export function analyseEnglish(text) {
             // (a passive clause's subject is the one done to: "the city was built in 800 and grew", the city grew)
             const prevSubject = prev.surfaceSubject ?? prev.subject;
             if (c.needsObject && prevSubject && !c.object) { c.object = prevSubject; c.objectShared = true; continue; }
+            // ("Thirty-two nations qualified, drawn from the confederations,", "it gained independence, sharing a border with..."): a participle
+            // after a comma, with no subject, is no command; in -ing its doer is the clause before's subject, in -en (or in -ed with "by", and no
+            // object of its own) that subject is what was done to, the doer the "by" or unsaid
+            if (c.imperative && !c.link && prevSubject && !prev.imperative && ['PROG', 'PST', 'PRF'].includes(c.tense)) {
+                const by = c.obliques.findIndex((o) => o.prep === 'by');
+                const done = c.tense !== 'PROG' && !c.object && (IRREGULAR_VERBS[c.verbForm]?.[1] === 'PRF' || by >= 0);
+                c.imperative = false;
+                if (c.mood === 'IMP' || c.mood === 'PROH') c.mood = prev.mood ?? null;
+                if (done) {
+                    c.object = prevSubject; c.objectShared = true; c.passive = true; c.surfaceSubject = prevSubject;
+                    c.subject = by >= 0 ? c.obliques.splice(by, 1)[0].np : { det: null, num: null, quant: null, adjs: [], head: null, pron: { gloss: 'they', person: '3PL' }, possessor: null, plural: false, and: null, proper: null, impersonal: true };
+                    c.tense = prev.tense;
+                } else {
+                    c.subject = prevSubject; c.subjectShared = true;
+                    if (c.tense === 'PROG') c.tense = prev.tense;
+                }
+                continue;
+            }
             if (c.imperative && c.link && prevSubject && !prev.imperative) {
                 c.imperative = false; c.subject = prevSubject; c.subjectShared = true;
                 // and its tense and mood: "they will learn to read and write" is "will write" too
