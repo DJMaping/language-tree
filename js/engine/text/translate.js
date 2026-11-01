@@ -200,7 +200,7 @@ const TIME_WORDS = new Set(['last year', 'next year', 'thus', 'later', 'recently
 /** Nouns of time, and the words that make them say when ("every day", "one night", "this year"). */
 const TIME_NOUNS = new Set(['day', 'night', 'morning', 'evening', 'year', 'week', 'month', 'time', 'summer', 'winter', 'spring (season)', 'autumn', 'hour', 'age']);
 /** Verbs of being somewhere that "there" opens before what is there ("there lived an old shepherd"). */
-const THERE_VERBS = new Set(['lived', 'stood', 'lay', 'remained', 'existed', 'dwelt', 'came', 'arose', 'appeared', 'lives', 'stands', 'lies', 'remains', 'exists']);
+const THERE_VERBS = new Set(['lived', 'stood', 'lay', 'sat', 'hung', 'remained', 'existed', 'dwelt', 'came', 'arose', 'appeared', 'lives', 'stands', 'lies', 'sits', 'remains', 'exists']);
 const TIME_LEAD = new Set(['one', 'every', 'each', 'this', 'that', 'some', 'all', 'many', 'last', 'next']);
 /** Verbs that take a second, bare verb after their object ("let him go", "make them work"). */
 const CAUSE_VERBS = new Set(['allow', 'let', 'make', 'see', 'hear', 'help', 'feel', 'watch']);
@@ -458,7 +458,8 @@ const senseRe = () => (SENSE_RE ??= new RegExp(`(?<![\\w-])(${Object.keys(SENSES
  */
 const MONTH_RE = /\b(January|February|March|April|May|June|July|August|September|October|November|December|january|february|april|june|july|august|september|october|november|december)\b/g;
 function markMonths(sentence) {
-    return sentence.replace(MONTH_RE, (m, w, off) => (/^(March|May)$/.test(w) && !sentence.slice(0, off).trim() ? m : `month_${ENGLISH_MONTHS.findIndex((x) => x.toLowerCase() === w.toLowerCase()) + 1}`));
+    // ('"May I come in?"', "May you live long": "May" opening the sentence, past a quotation mark, or before a pronoun is the verb)
+    return sentence.replace(MONTH_RE, (m, w, off) => (/^(March|May)$/.test(w) && (!sentence.slice(0, off).replace(/["\u201c\u201d'\u2018\u2019(]/g, '').trim() || (w === 'May' && /^\s+(?:I|you|he|she|it|we|they|not)\b/.test(sentence.slice(off + w.length)))) ? m : `month_${ENGLISH_MONTHS.findIndex((x) => x.toLowerCase() === w.toLowerCase()) + 1}`));
 }
 
 /**
@@ -552,6 +553,14 @@ function tokenise(sentence) {
         .replace(/\s*\((?=[A-Za-z0-9]*[A-Z0-9][a-z]*[A-Z0-9])[A-Z][A-Za-z0-9]{1,6}\)/g, '')
         // ("By late-1689", "in mid-1720": the time and its year)
         .replace(/\b(late|early|mid)-(\d)/gi, '$1 $2')
+        // ("the soldiers built last winter", "they will leave next week": a time, with a preposition, not "last" the verb or the object;
+        // not "the last winter of the war", the final one)
+        .replace(/(?<!\b(?:the|this|that|its|his|her|their|our|my|your|a|an) )\b([Ll]ast|[Nn]ext) (week|month|winter|summer|spring|autumn|night|century|decade|season|morning|evening)\b/g,
+            (m, w, t) => `${w[0] === w[0].toUpperCase() ? 'In' : 'in'} the ${/^l/i.test(w) ? 'previous' : 'next'} ${t}`)
+        // ("The temple was so beautiful that people came": very beautiful, so they came)
+        .replace(/\bso ([a-z]+) that (?=(?:the|a|an|he|she|it|they|we|i|you|people|many|nobody|no|everyone|some|his|her|its|their|our|my)\b)/g, (m, a) => (adjOf(a) || ['much', 'many'].includes(a) ? `very ${a}, so ` : m))
+        // ("he had lied before": told lies, not lay down)
+        .replace(/\blied\b/g, 'told lies')
         // ("Alzuria, and specifically Ealdorii, holds religious significance": the one singled out between commas is the second of a pair)
         .replace(/, and (?:specifically|especially|particularly|notably|above all) ([^,]{1,40}), /g, ' and $1 ')
         // ("as big as yours", "different from mine", "the horse is hers": a possessive standing for its thing, "your one")
@@ -1001,6 +1010,8 @@ function splitClauses(tokens) {
 function nounCommand(toks, i) {
     const w = toks[i]?.w, after = toks[i + 1]?.w;
     if (!w || verbOf(w) || PRONOUNS[w] || TIME_WORDS.has(w) || ['the', 'a', 'an'].includes(w) || !convertedVerb(w)) return false;
+    // (nor a time before "later" or "ago": "Years later, a carriage stopped")
+    if (TIME_NOUNS.has(nounOf(w)?.gloss) && ['later', 'ago', 'earlier'].includes(after)) return false;
     // (not a noun with a phrase on it and then its own verb: "Qualification for the World Cup begins")
     if (PREPS[after]) { const [pp, j] = readNP(toks, i + 2, new Set()); if (pp && isVerbish(toks[j])) return false; }
     return !after || !!PREPS[after] || !!PRONOUNS[after] || !!advOf(after) || TIME_WORDS.has(after) || ['the', 'a', 'an', 'this', 'that', '.', '!'].includes(after);
@@ -1192,7 +1203,8 @@ function extractRelatives(toks, missing) {
     for (let r = 1; r < toks.length; r++) {
         const w = toks[r].w;
         // "the man I saw", "the day we met": a relative clause with no word to say it is one
-        const zero = SUBJECT_PRONOUNS.has(w) && isVerbish(toks[r + 1]);
+        // (not after a phrase opening the sentence, its noun the last word before them: "In the morning he thanked her")
+        const zero = SUBJECT_PRONOUNS.has(w) && isVerbish(toks[r + 1]) && !(!!PREPS[toks[0]?.w] && !toks.slice(1, r).some((t) => (isVerbish(t) && !nounOf(t.w)) || t.w === ','));
         // "the army, led by the king, crossed", "the temple, built in 800, is old": a participle between commas, "which was led..."
         const vw = verbOf(w);
         const participle = !zero && !REL_WORDS.has(w) && toks[r - 1].w === ',' && !!vw && ['PST', 'PRF'].includes(vw.tense) && !AUX.has(w);
@@ -1350,9 +1362,10 @@ function extractAppositions(toks, missing) {
         // (", or the Federal Estijan Republic,": another name for it, after "or")
         const orName = toks[k + 1]?.w === 'or' && DETS.has(toks[k + 2]?.w) ? 1 : 0;
         // (", formerly a soldier,": what it was, said again with "former")
-        const once = !orName && ['formerly', 'previously', 'once', 'originally'].includes(toks[k + 1]?.w) && DETS.has(toks[k + 2]?.w) ? 1 : 0;
+        // (", now a general,": what it is now, said again)
+        const once = !orName && ['formerly', 'previously', 'once', 'originally', 'now'].includes(toks[k + 1]?.w) && DETS.has(toks[k + 2]?.w) ? 1 : 0;
         let [np, j] = readNP(toks, k + 1 + orName + once, lacking);
-        if (np && once) np.adjs = [adjOf('former') ?? 'former', ...np.adjs];
+        if (np && once && toks[k + 1].w !== 'now') np.adjs = [adjOf('former') ?? 'former', ...np.adjs];
         // (a list said again: "the venues, Birska Memorial Stadium, Fryokar City Stadium and Komiros Field, were built")
         // (only after a plural noun: after a name, "A, B, C and D, were", the commas are the list's own)
         for (let tail = np; np && !head.proper && !!nounOf(head.w)?.plural && toks[j]?.w === ',' && toks[j + 1] && !isVerbish(toks[j + 1]);) {
@@ -1753,7 +1766,9 @@ function readClauseBody(toks, missing, sentenceQuestion) {
             if (np) { c.obliques.push({ prep: w, np }); i = j; continue; }
         }
         // ("A week ago, a stranger arrived", "a day later": the article too, before the time and "ago" or "later")
-        if (TIME_LEAD.has(w) || numberGlosses(w) || (['a', 'an'].includes(w) && TIME_NOUNS.has(nounOf(toks[i + 1]?.w ?? '')?.gloss) && ['ago', 'later', 'earlier'].includes(toks[i + 2]?.w))) {
+        // ("Years later, a carriage stopped": the time alone too)
+        if (TIME_LEAD.has(w) || numberGlosses(w) || (['a', 'an'].includes(w) && TIME_NOUNS.has(nounOf(toks[i + 1]?.w ?? '')?.gloss) && ['ago', 'later', 'earlier'].includes(toks[i + 2]?.w))
+            || (TIME_NOUNS.has(nounOf(w)?.gloss) && ['ago', 'later', 'earlier'].includes(toks[i + 1]?.w))) {
             const [np, j] = readNP(toks, i, missing);
             if (np && TIME_NOUNS.has(np.head) && toks[j] && !verbOf(toks[j].w) && !isAux(toks[j].w)) {
                 const ago = toks[j].w === 'ago';
@@ -1763,11 +1778,16 @@ function readClauseBody(toks, missing, sentenceQuestion) {
         break;
     }
     // ("In a village there lived an old shepherd", "there stood a temple": a verb of being somewhere after "there", before what was there)
-    if (toks[i]?.w === 'there' && THERE_VERBS.has(toks[i + 1]?.w) && !sentenceQuestion) {
+    // ("Outside stood a young soldier", "In the corner sat an old man": the same after where, before an article)
+    const whereFirst = (c.obliques.length || ['outside', 'inside', 'nearby', 'above', 'below', 'beyond', 'behind', 'here'].includes(toks[i]?.w)) && THERE_VERBS.has(toks[i + (c.obliques.length ? 0 : 1)]?.w)
+        && DETS.has(toks[i + (c.obliques.length ? 1 : 2)]?.w ?? '') && !c.subject && !sentenceQuestion;
+    if (whereFirst && !c.obliques.length) { c.adverbs.push(advOf(toks[i].w) ?? adjOf(toks[i].w) ?? toks[i].w); i++; }
+    if ((toks[i]?.w === 'there' || whereFirst) && THERE_VERBS.has(toks[i + (whereFirst ? 0 : 1)]?.w) && !sentenceQuestion) {
+        if (whereFirst) i--;
         const [np, j] = readNP(toks, i + 2, missing);
         if (np && (np.head || np.proper || np.unknown) && !np.pron) {
             const v = verbOf(toks[i + 1].w);
-            c.subject = np; c.verb = v.gloss; c.verbForm = toks[i + 1].w; c.tense = v.tense; c.adverbs.push('there'); c.thereVerb = true;
+            c.subject = np; c.verb = v.gloss; c.verbForm = toks[i + 1].w; c.tense = v.tense; if (!whereFirst) c.adverbs.push('there'); c.thereVerb = true;
             i = j;
         }
     }

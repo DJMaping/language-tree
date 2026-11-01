@@ -352,6 +352,13 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         one('The king was assassinated in 1700.').verb === 'kill' && one('The king was assassinated in 1700.').passive === true
         && one('New coins were issued in 1760.').verb === 'give' && one('Lycroa were crowned champions.').predicate?.np?.head === 'champion'
         && one('They are excluded from the table.').verb === 'leave' && one('The office issues guidelines.').object?.head === 'law');
+    check('A story read whole: "Outside stood a young soldier", "May I come in?", "In the morning he thanked her", "Years later", "now a general", "built last winter", "so beautiful that"',
+        one('Outside stood a young soldier.').subject?.head === 'soldier' && one('In the corner sat an old man.').verb === 'sit'
+        && one('"May I come in?" he asked.').modal === 'can' && one('In the morning he thanked her.').subject?.pron?.gloss === 'he'
+        && one('Years later, a carriage stopped outside her house.').verb === 'stop' && one('The soldier, now a general, had come.').subject?.appos?.head === 'general (n)'
+        && one('The bridge that the soldiers built last winter has collapsed.').verb === 'fall'
+        && clauses('The temple was so beautiful that people came to see it.')[1]?.verb === 'come'
+        && clauses('Nobody believed the boy, because he had lied before.')[1]?.object?.head === 'lie (untruth)');
     check('"anyone who steals will be punished" a relative on "someone", "a village called Bero lies on the coast" a name, "put the book back on the shelf"',
         one('Anyone who steals will be punished.').object?.rel?.gap === 'subject'
         && one('A village called Bero lies on the coast.').verb === 'lie (down)' && !!one('A village called Bero lies on the coast.').subject?.rel
