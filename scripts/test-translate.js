@@ -313,6 +313,11 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         !clauses("The Porvuka, Vurahi's trade area, was known as the belly of Vurahi, and was inhabited by butchers.")[1]?.object?.appos
         && one('Most of the islands, including the Iuntega archipelago, Espirm and Malumil, are situated in the lake.').subject?.pp?.np?.and?.proper === 'espirm'
         && clauses('Dahe is rich, albeit being classed as a democracy.')[1]?.link === 'although');
+    check('"Widely considered a great power, Lycroa" what Lycroa is thought; "Inhabited by Jaintl people, the island" who did it; "resulting in instability" causing it',
+        one('Widely considered a great power, Lycroa is part of many groups.').predicate?.np?.head === 'power (rule)'
+        && one('Inhabited by Jaintl people since the 10th century, the island was named Siroaim.').subject?.proper === 'jaintl'
+        && clauses('Hkuqo endured occupation during the war, resulting in prolonged instability.')[1]?.object?.head === 'instability'
+        && one('Dual Cenryia finished third, the best result in their history.').verb === 'finish' && one('It was used as a means to spread the currency.').obliques[0]?.np?.head === 'way (route)');
     check('"the king quickly built a wall", "Iainoa formally proclaimed independence": an adverb in -ly between the subject and its verb leaves the verb a verb',
         one('The king quickly built a wall.').verb === 'build' && one('The king quickly built a wall.').adverbs.includes('quick')
         && one('Iainoa formally proclaimed independence.').object?.head === 'independence' && one('She slowly walks to the river.').verb === 'walk');

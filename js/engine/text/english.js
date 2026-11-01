@@ -70,7 +70,7 @@ export const SENSES = {
 /** English words for a meaning the lexicon has under another word. */
 export const MORE_SYNONYMS = {
     // a third pass (31 Oct 2026, morning): the commonest words still unknown, to the nearest meaning the languages have
-    'round-robin': 'league (sport)', format: 'form', berth: 'place', massif: 'mountain', consequently: 'thus', classed: 'call', classified: 'call', populous: 'big', denomination: 'faith', organise: 'order', organize: 'order', characterise: 'show', characterize: 'show',
+    'round-robin': 'league (sport)', format: 'form', berth: 'place', massif: 'mountain', consequently: 'thus', classed: 'call', classified: 'call', indices: 'index', 'city-state': 'state', 'city-states': 'state', populous: 'big', denomination: 'faith', organise: 'order', organize: 'order', characterise: 'show', characterize: 'show',
     // a wave from the wiki's commonest unknown words (31 Oct 2026, afternoon), each to the nearest meaning the languages have
     deploy: 'send', unify: 'join', officiate: 'judge (v)', unveil: 'show', yield: 'give', depict: 'show', annex: 'take', occupy: 'hold', incorporate: 'join',
     spectator: 'crowd', monarch: 'king', monarchy: 'kingdom', panel: 'group', standings: 'rank', personnel: 'worker',
@@ -304,7 +304,7 @@ export const SUFFIXES = [
 /** Qualities English says with a verb's word, where the languages have a quality of their own: "the mean age" (the common one), "live commentary". */
 export const ADJ_SENSES = { mean: 'common', live: 'alive', overall: 'whole', sole: 'single', direct: 'straight', average: 'common' };
 /** Nouns English makes of its verbs, where the languages have a noun of their own: "a 3–2 win", a victory. */
-export const NOUN_SENSES = { plant: 'herb', reserve: 'supply', score: 'result', preserve: 'park', transport: 'journey', upset: 'surprise', win: 'victory', record: 'result', control: 'power', tie: 'match', average: 'middle', round: 'part', change: 'difference' };
+export const NOUN_SENSES = { plant: 'herb', reserve: 'supply', score: 'result', preserve: 'park', transport: 'journey', upset: 'surprise', win: 'victory', record: 'result', control: 'power', tie: 'match', average: 'middle', round: 'part', change: 'difference', mean: 'middle', figure: 'number', means: 'way' };
 
 /**
  * Verbs English makes of nouns whose synonym above is a noun ("award": a gift;
@@ -317,5 +317,5 @@ export const VERB_SENSES = {
     award: 'give', present: 'give', allocate: 'give', grant: 'give', emerge: 'appear', commission: 'order', border: 'touch', base: 'build', involve: 'join',
     feature: 'show', mark: 'show', title: 'call', field: 'send', top: 'lead', head: 'lead', house: 'hold', land: 'arrive', ship: 'send', permit: 'allow',
     mine: 'dig', sack: 'drive', decline: 'fall', bomb: 'attack', massacre: 'kill', dispute: 'argue',
-    merge: 'join', inherit: 'receive',
+    merge: 'join', inherit: 'receive', cluster: 'gather',
 };

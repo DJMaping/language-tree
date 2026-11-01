@@ -587,6 +587,11 @@ function tokenise(sentence) {
     s = s.replace(/\bas soon as\b/g, 'when').replace(/\bas ([a-z]+) as\b/g, (m, a) => (quality(a) ? `${a} like` : m));
     // ("a biodiversity hotspot as well as the unique Virauza Region": and, before "as well" becomes "also")
     s = s.replace(/\bas well as\b/g, 'and');
+    // ("resulting in prolonged political instability": causing it, not "the result in the final", a noun)
+    // (the verb only: "resulted in", "resulting in", "would result in"; not "the best result in their history")
+    s = s.replace(/\bresulted in\b/g, 'caused').replace(/\bresulting in\b/g, 'causing').replace(/\b(would|will|could|can|may|might|to|did|does|do) result in\b/g, '$1 cause');
+    // ("the highest figure recorded by any FLLA World Cup to date": until now)
+    s = s.replace(/\bto date\b(?! (?:the|a|an|of|from)\b)/g, 'until now');
     // ("albeit being classed as a Flawed Democracy": although)
     s = s.replace(/\balbeit\b/g, 'although');
     // ("through the 1672, 1676, 1680 and 1684 editions": years in a list, each its own, joined)
@@ -2092,11 +2097,13 @@ export function analyseEnglish(text) {
         // (the next clause's subject as English said it, before a passive turned it: "Located between the oceans, it is bordered by the sea")
         const said1 = clauses[1]?.surfaceSubject ?? clauses[1]?.subject;
         if (clauses.length > 1 && clauses[0].imperative && !clauses[0].link && ['PST', 'PRF'].includes(clauses[0].tense) && said1 && !said1.impersonal
-            && (!clauses[0].object || ['call', 'name'].includes(clauses[0].verb)) && (/ed$/.test(clauses[0].verbForm ?? '') || IRREGULAR_VERBS[clauses[0].verbForm]?.[1] === 'PRF')) {
+            && (!clauses[0].object || ['call', 'name'].includes(clauses[0].verb) || MAKES_INTO.test(clauses[0].verbForm ?? '')) && (/ed$/.test(clauses[0].verbForm ?? '') || IRREGULAR_VERBS[clauses[0].verbForm]?.[1] === 'PRF')) {
             const c0 = clauses[0];
-            if (c0.object && !c0.recipient && TWO_OBJECTS.has(c0.verb)) { c0.recipient = c0.object; }
+            // ("Widely considered a great power, Lycroa is": what it is considered, as "named"; "Inhabited by Jaintl people, the island": the doer)
+            if (c0.object && !c0.recipient && (TWO_OBJECTS.has(c0.verb) || MAKES_INTO.test(c0.verbForm ?? ''))) { c0.recipient = c0.object; }
+            const by = c0.obliques.findIndex((o) => o.prep === 'by');
             Object.assign(c0, { object: said1, objectShared: true, passive: true, imperative: false, mood: null, tense: clauses[1].tense,
-                subject: { det: null, num: null, quant: null, adjs: [], head: null, pron: { gloss: 'they', person: '3PL' }, possessor: null, plural: false, and: null, proper: null, impersonal: true } });
+                subject: by >= 0 ? c0.obliques.splice(by, 1)[0].np : { det: null, num: null, quant: null, adjs: [], head: null, pron: { gloss: 'they', person: '3PL' }, possessor: null, plural: false, and: null, proper: null, impersonal: true } });
             if (c0.recipient) { const thing = c0.recipient; c0.recipient = null; c0.predicate = { np: thing }; }
         }
         if (clauses[0]?.participle && clauses[1]?.subject) Object.assign(clauses[0], { subject: clauses[1].subject, subjectShared: true, imperative: false, mood: null, tense: clauses[0].tense === 'PROG' ? clauses[1].tense : clauses[0].tense });
