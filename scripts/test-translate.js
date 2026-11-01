@@ -368,6 +368,10 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         && clauses('Etretes declared independence after Taval, Emara, and Praesyu demanded its independence.')[1]?.subject?.and?.and?.proper === 'praesyu'
         && clauses('Finae eliminated Chaenia 2–1, while Siana and Jshain drew 2–2.')[1]?.link === 'while'
         && clauses('After the Kaastini Invasion of Alzuria, Hkuqo and the rest of the empire were fragmented.').length === 1);
+    check('"marked the beginning of Iainoan rule" a noun, no clause; "in the mid 14th century" the middle of it; "decimated and depopulated"',
+        !one('The wars marked the beginning of Iainoan rule in the mountains.').said && one('The wars marked the beginning of Iainoan rule in the mountains.').object?.possessor?.head === 'law'
+        && one('It was claimed in the mid 14th century.').obliques.some((o) => o.np?.head === 'middle')
+        && clauses('The country was decimated and depopulated.')[1]?.verb === 'empty');
     check('"anyone who steals will be punished" a relative on "someone", "a village called Bero lies on the coast" a name, "put the book back on the shelf"',
         one('Anyone who steals will be punished.').object?.rel?.gap === 'subject'
         && one('A village called Bero lies on the coast.').verb === 'lie (down)' && !!one('A village called Bero lies on the coast.').subject?.rel

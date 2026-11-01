@@ -553,6 +553,8 @@ function tokenise(sentence) {
         .replace(/\s*\((?=[A-Za-z0-9]*[A-Z0-9][a-z]*[A-Z0-9])[A-Z][A-Za-z0-9]{1,6}\)/g, '')
         // ("By late-1689", "in mid-1720": the time and its year)
         .replace(/\b(late|early|mid)-(\d)/gi, '$1 $2')
+        // ("in the mid 14th century", "in mid 1720": in the middle of it)
+        .replace(/\b(in|by|until|from|since|during) (?:the )?mid (?=\d|the\b|[a-z]+(?:th|st|nd|rd) century)/g, '$1 the middle of ')
         // ("the soldiers built last winter", "they will leave next week": a time, with a preposition, not "last" the verb or the object;
         // not "the last winter of the war", the final one)
         .replace(/(?<!\b(?:the|this|that|its|his|her|their|our|my|your|a|an) )\b([Ll]ast|[Nn]ext) (week|month|winter|summer|spring|autumn|night|century|decade|season|morning|evening)\b/g,
@@ -881,6 +883,8 @@ function complementAt(tokens, i, cur) {
     const v = tokens[j];
     if (!np || !v) return false;
     if (AUX.has(v.w)) return true;
+    // (not a noun after a quality or a name, with no "that": "marked the beginning of Iainoan rule" is no clause "Iainoan rule")
+    if (!that && !!nounOf(v.w) && !!tokens[j - 1] && ((!!adjOf(tokens[j - 1].w) && !nounOf(tokens[j - 1].w)) || tokens[j - 1].proper || tokens[j - 1].name)) return false;
     const vv = verbOf(v.w);
     return !!vv && (that || !CAUSE_VERBS.has(verbOf(lastVerb.w).gloss) || vv.tense !== 'PRS');
 }
@@ -1639,7 +1643,8 @@ function readNP(toks, i, missing, { compound = true, objectAt = false } = {}) {
             && (ends(after2) || inPP || (nounOf(after2.w) && !PRONOUNS[after2.w] && !(verbOf(after2.w) && /(s|ed)$/.test(after2.w) && !nounOf(after2.w)?.plural) && !n2.plural && ends(toks[i + 3])) || runEnds(i + 1))) { np.adjs.push(n.gloss); any = true; continue; }
         // "the Bagusil Grand Stadium", "Velsar Park": a name with the kind of thing it names after it (not a verb: "Borshavi lies on the coast")
         // (a word that is a verb too only with a quality between, "the MAFVL qualifying tournament was contested", and no verb ending)
-        if (n && !np.head && np.proper && (!verbOf(w) || ((np.adjs.length || np.det) && !/(s|ed)$/.test(w) && (isVerbish(toks[i + 1]) || atBoundary(toks[i + 1]) || !!PREPS[toks[i + 1]?.w] || !!PRONOUNS[toks[i + 1]?.w]))
+        // (or after a people's name, before a phrase or the end: "the beginning of Iainoan rule in the mountains")
+        if (n && !np.head && np.proper && (!verbOf(w) || ((np.adjs.length || np.det || (/(?:an|ese|ish)$/.test(np.proper) && !/ing$/.test(w))) && !/(s|ed)$/.test(w) && (isVerbish(toks[i + 1]) || atBoundary(toks[i + 1]) || !!PREPS[toks[i + 1]?.w] || !!PRONOUNS[toks[i + 1]?.w]))
             // (or right before a past that is no noun: "New Ayuman contact began in 1240")
             || (!/(s|ed)$/.test(w) && ['PST', 'PRF'].includes(verbOf(toks[i + 1]?.w ?? '')?.tense) && !nounOf(toks[i + 1].w)))) { np.head = n.gloss; if (n.plural) np.plural = true; if (toks[i].rel) np.rel = toks[i].rel; if (toks[i].appos) np.appos = toks[i].appos; if (toks[i].ppAside) np.pp ??= toks[i].ppAside; any = true; continue; }
         // (a name is a whole noun phrase: "Borshavi lies on the coast")
