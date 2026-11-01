@@ -318,6 +318,11 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         && one('Inhabited by Jaintl people since the 10th century, the island was named Siroaim.').subject?.proper === 'jaintl'
         && clauses('Hkuqo endured occupation during the war, resulting in prolonged instability.')[1]?.object?.head === 'instability'
         && one('Dual Cenryia finished third, the best result in their history.').verb === 'finish' && one('It was used as a means to spread the currency.').obliques[0]?.np?.head === 'way (route)');
+    check('"was calculated and published by the GTU" the GTU published it, "were drawn ... and travelled by sea" they travelled, "was sold, killed, or died" killed done to it',
+        clauses('The data was calculated and published by the GTU in 1765.')[1]?.subject?.proper === 'gtu'
+        && clauses('The officials were drawn from the confederations and travelled to Etirha by sea.')[1]?.subject?.head === 'official'
+        && clauses('The population was sold into slavery, killed, or died of disease.')[1]?.passive === true
+        && clauses('The economy stands at 256 billion, placing it 56th worldwide, with a GDP of 12,467.')[1]?.object?.pron?.gloss === 'it');
     check('"the king quickly built a wall", "Iainoa formally proclaimed independence": an adverb in -ly between the subject and its verb leaves the verb a verb',
         one('The king quickly built a wall.').verb === 'build' && one('The king quickly built a wall.').adverbs.includes('quick')
         && one('Iainoa formally proclaimed independence.').object?.head === 'independence' && one('She slowly walks to the river.').verb === 'walk');

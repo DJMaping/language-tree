@@ -138,9 +138,11 @@ export function englishPlural(n) {
 /** The ordinals: the lexicon's first three, and from the fourth the number itself, as many languages say them (Chinese di-si, Swahili wa nne "of four"). */
 const ORDINALS = { first: 'first', second: 'second (ordinal)', third: 'third', fourth: 'four', fifth: 'five', sixth: 'six', seventh: 'seven', eighth: 'eight', ninth: 'nine', tenth: 'ten' };
 /** The English verbs whose second thing is what the first became or is called ("made them champions", "was judged a success"). */
+/** Verbs nothing is done to ("remained", "died", "travelled"): a bare past of one after a clause done to its subject is still the subject's own. */
+const UNDONE = new Set(['remain', 'exist', 'survive', 'appear', 'happen', 'live', 'die', 'stay', 'rise', 'fall', 'compete', 'qualify', 'retire', 'travel', 'arrive', 'return', 'succeed', 'fail', 'agree', 'belong', 'continue', 'finish', 'end', 'grow', 'last (v)']);
 /** Verbs whose past is their bare form ("beat", "put"): after a singular subject, with no "-s", English means the past. */
 const SAME_PAST = new Set(['beat', 'put', 'set', 'cut', 'hit', 'let', 'cast', 'spread', 'shed', 'hurt', 'cost', 'quit', 'bid', 'burst', 'split', 'shut', 'upset', 'broadcast', 'forecast']);
-const MAKES_INTO = /^(?:make|makes|made|making|call|calls|called|calling|name|names|named|naming|elect|elects|elected|crown|crowned|consider|considers|considered|judge|judged|deem|deemed|declare|declared|appoint|appointed|rank|ranks|ranked|ranking)$/;
+const MAKES_INTO = /^(?:make|makes|made|making|call|calls|called|calling|name|names|named|naming|elect|elects|elected|crown|crowned|consider|considers|considered|judge|judged|deem|deemed|declare|declared|appoint|appointed|rank|ranks|ranked|ranking|placing)$/;
 /** The verbs that take two objects, a receiver and a thing ("gave the child water") or a thing and what it is made ("named him king"). */
 // (not "write" or "read": "the table lists the leading nations" is one thing listed, as most of the wiki's are)
 const TWO_OBJECTS = new Set(['give', 'send', 'show', 'tell', 'offer', 'bring', 'teach', 'lend', 'pay', 'sell', 'buy', 'promise', 'owe', 'ask', 'wish', 'make', 'call',
@@ -1992,7 +1994,8 @@ function readClauseBody(toks, missing, sentenceQuestion) {
             // ("made them the first nation", "elected him president", "named the city Tanbai": after a verb that makes or calls, the second
             // thing is what the first became, not a thing given to it)
             else if (!c.recipient && !c.predicate && !np.pron && MAKES_INTO.test(c.verbForm ?? '')) c.predicate = { np };
-            else if (!c.recipient) { c.recipient = c.object; c.object = np; }   // "give the child water"
+            // (not once what it became is said: "placing it 56th worldwide, with a per capita GDP of 12,467")
+            else if (!c.recipient && !(c.predicate && !COPULAR.has(c.verb))) { c.recipient = c.object; c.object = np; }   // "give the child water"
             else c.obliques.push({ prep: 'with', np });
             i = j;
             continue;
@@ -2118,13 +2121,15 @@ export function analyseEnglish(text) {
             const prevSubject = prev.surfaceSubject ?? prev.subject;
             // (said again bare, its apposition and relative said once already: "The Porvuka, Vurahi's trade area, ... and was inhabited by butchers")
             const again = (np) => { const { appos, rel, ppAside, ...rest } = np; return rest; };
-            if (c.needsObject && prevSubject && !c.object) { c.object = again(prevSubject); c.objectShared = true; continue; }
+            // (and what was done to stays the one the next clause speaks of: "and was destroyed there ..., with the edition abandoned")
+            if (c.needsObject && prevSubject && !c.object) { c.object = again(prevSubject); c.objectShared = true; c.surfaceSubject ??= prevSubject; continue; }
             // ("Thirty-two nations qualified, drawn from the confederations,", "it gained independence, sharing a border with..."): a participle
             // after a comma, with no subject, is no command; in -ing its doer is the clause before's subject, in -en (or in -ed with "by", and no
             // object of its own) that subject is what was done to, the doer the "by" or unsaid
             if (c.imperative && !c.link && prevSubject && !prev.imperative && ['PROG', 'PST', 'PRF'].includes(c.tense)) {
                 const by = c.obliques.findIndex((o) => o.prep === 'by');
-                const done = c.tense !== 'PROG' && !c.object && (IRREGULAR_VERBS[c.verbForm]?.[1] === 'PRF' || by >= 0);
+                // (or after a clause done to its subject, a list of what was done: "was sold into slavery, killed, or died")
+                const done = c.tense !== 'PROG' && !c.object && (IRREGULAR_VERBS[c.verbForm]?.[1] === 'PRF' || by >= 0 || (!!prev.passive && /ed$/.test(c.verbForm ?? '') && !prevSubject.impersonal));
                 c.imperative = false;
                 if (c.mood === 'IMP' || c.mood === 'PROH') c.mood = prev.mood ?? null;
                 if (done) {
@@ -2145,6 +2150,15 @@ export function analyseEnglish(text) {
             if (c.imperative && !c.link && (c.finite === 'aux' || (c.finite === 's' && clauses[main].tense === 'PRS')) && mainSubject && !clauses[main].imperative) {
                 c.imperative = false; c.subject = mainSubject; c.subjectShared = true;
                 if (c.mood === 'IMP' || c.mood === 'PROH') c.mood = clauses[main].mood ?? null;
+                continue;
+            }
+            // ("was calculated and published by the GTU": after a clause done to its subject, a bare past is done to it too, its doer the "by")
+            // (not a verb that takes nothing, "were drawn from the confederations and travelled to Etirha by sea"; nor "by sea" its doer)
+            if (c.imperative && c.link && prevSubject && !prev.imperative && prev.passive && !prevSubject.impersonal && !c.object && ['PST', 'PRF'].includes(c.tense) && /ed$/.test(c.verbForm ?? '')
+                && !UNDONE.has(c.verb)) {
+                const by = c.obliques.findIndex((o) => o.prep === 'by' && (o.np.det || o.np.proper || o.np.possessor || o.np.pron || o.np.num || o.np.and));
+                Object.assign(c, { imperative: false, mood: prev.mood ?? null, passive: true, object: again(prevSubject), objectShared: true, surfaceSubject: prevSubject, tense: prev.tense,
+                    subject: by >= 0 ? c.obliques.splice(by, 1)[0].np : { det: null, num: null, quant: null, adjs: [], head: null, pron: { gloss: 'they', person: '3PL' }, possessor: null, plural: false, and: null, proper: null, impersonal: true } });
                 continue;
             }
             if (c.imperative && c.link && prevSubject && !prev.imperative) {
