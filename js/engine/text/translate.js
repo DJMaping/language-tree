@@ -1787,6 +1787,8 @@ function readClauseBody(toks, missing, sentenceQuestion) {
         else if (auxes.includes('do') || auxes.includes('did') || auxes.includes('does')) { c.verb = 'do'; }
     }
     if (!c.subject && c.verb && !c.wh && !c.question) c.imperative = true;
+    // ("The country's capital and largest city is Sjoran": a pair English gives a singular "is" is one thing, its verb singular too)
+    if (c.subject?.and && (auxes.some((a) => ['is', 'was', 'has', 'does'].includes(a)) || /[^s]s$/.test(c.verbForm ?? ''))) c.subject.oneThing = true;
     // "I want to go": a second verb
     if (toks[i]?.w === 'to' && toks[i + 1] && verbOf(toks[i + 1].w)) { c.complement = verbOf(toks[i + 1].w).gloss; i += 2; }
     // "it began to rain", "they want to work": a noun used as the second verb, where nothing follows it
@@ -1975,11 +1977,13 @@ export function analyseEnglish(text) {
         // a participle's doer is the main clause's subject, and its time the main clause's
         // ("Called the Escarail, it travels": an opening past participle is done to the next clause's subject, by someone unsaid)
         // (a participle in -ed or -en, with nothing done to of its own: not "As the power began to wane, ...")
-        if (clauses.length > 1 && clauses[0].imperative && !clauses[0].link && ['PST', 'PRF'].includes(clauses[0].tense) && clauses[1].subject && !clauses[1].subject.impersonal
+        // (the next clause's subject as English said it, before a passive turned it: "Located between the oceans, it is bordered by the sea")
+        const said1 = clauses[1]?.surfaceSubject ?? clauses[1]?.subject;
+        if (clauses.length > 1 && clauses[0].imperative && !clauses[0].link && ['PST', 'PRF'].includes(clauses[0].tense) && said1 && !said1.impersonal
             && (!clauses[0].object || ['call', 'name'].includes(clauses[0].verb)) && (/ed$/.test(clauses[0].verbForm ?? '') || IRREGULAR_VERBS[clauses[0].verbForm]?.[1] === 'PRF')) {
             const c0 = clauses[0];
             if (c0.object && !c0.recipient && TWO_OBJECTS.has(c0.verb)) { c0.recipient = c0.object; }
-            Object.assign(c0, { object: clauses[1].subject, objectShared: true, passive: true, imperative: false, mood: null, tense: clauses[1].tense,
+            Object.assign(c0, { object: said1, objectShared: true, passive: true, imperative: false, mood: null, tense: clauses[1].tense,
                 subject: { det: null, num: null, quant: null, adjs: [], head: null, pron: { gloss: 'they', person: '3PL' }, possessor: null, plural: false, and: null, proper: null, impersonal: true } });
             if (c0.recipient) { const thing = c0.recipient; c0.recipient = null; c0.predicate = { np: thing }; }
         }
@@ -2537,7 +2541,7 @@ function renderVerb(state, c, opts) {
                 : c.tense === 'PST' ? (tenses.has('PST') ? 'PST' : tenses.has('REM') ? 'REM' : tenses.has('PFV') ? 'PFV' : tenses.has('PRF') ? 'PRF' : 'PRS') : 'PRS';
     const polite = opts.polite ? state.paradigm?.categories?.pronouns?.polite : null;
     const subjPerson = c.imperative ? (polite?.person ?? '2SG')
-        : c.subject?.and ? coordinatedPerson(state, c.subject, opts)
+        : c.subject?.and && !c.subject.oneThing ? coordinatedPerson(state, c.subject, opts)
             : c.subject?.pron ? pronounFor(state, c.subject.pron, opts).person
                 : c.subject?.plural ? '3PL' : '3SG';
     const objPerson = c.object?.pron ? pronounFor(state, c.object.pron, opts).person : c.object ? '3SG' : null;

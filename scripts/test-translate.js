@@ -292,6 +292,9 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
     check('"The total budget allocated to the World Cup by the federation and the government of Lycroa was 760 million", "Called the Escarail, it travels"',
         BUDGET.verb === 'be' && BUDGET.subject?.head === 'budget' && JSON.stringify(BUDGET.subject.rel).includes('lycroa')
         && one('Called the Escarail, it travels through the tunnel.').verb === 'call' && one('Called the Escarail, it travels through the tunnel.').predicate?.np?.proper === 'escarail');
+    check('"The country\'s capital and largest city is Sjoran" one thing, "The king and the queen were old" two, "Located between the oceans, it is bordered" done to it',
+        one("The country's capital and largest city is Sjoran.").subject?.oneThing === true && !one('The king and the queen were old.').subject?.oneThing
+        && one('Located between the oceans, it is bordered to the east by the sea.').object?.pron?.gloss === 'it');
     check('"was branded the Lanara", "the table below lists the leading nations"',
         one('The ball was branded the Lanara.').verb === 'call' && one('The table below lists the leading goalscoring nations.').object?.head === 'nation');
 }
