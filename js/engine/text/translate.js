@@ -648,7 +648,10 @@ function tokenise(sentence) {
     // "18 players, two of whom were goalkeepers", "all three of which were won": a clause of its own, "and two of them..."
     s = s.replace(/, ((?:(?:all|most|some|none|both|each|many|several|few|half|one|two|three|four|five|six|seven|eight|nine|ten|\d+) ){1,2})of (?:whom|which)\b/g, ', and $1of them')
         .replace(/, the (first|last|second|third) of (?:whom|which)\b/g, ', and the $1 of them')
-        .replace(/, of (?:whom|which) ((?:all|most|some|none|both|each|many|several|few|half|one|two|three|four|five|six|seven|eight|nine|ten|\d+))\b/g, ', and $1 of them');
+        .replace(/, of (?:whom|which) ((?:all|most|some|none|both|each|many|several|few|half|one|two|three|four|five|six|seven|eight|nine|ten|\d+))\b/g, ', and $1 of them')
+        .replace(/, ((?:decimalz[a-j]+z[a-j]+|\d+|much|more|less|part|parts|half)(?: (?:hundred|thousand|million|billion))?) of (?:whom|which)\b/g, ', and $1 of them')
+        // (", which, before the invasions, was estimated": the phrase within the relative clause, its commas gone)
+        .replace(/, (which|who), ((?:before|after|in|during|by|on|at|from|under|with|for|since|until)\b[^,]{1,60}), /g, ', $1 $2 ');
     // what English says with words the lexicon has no meaning for, said with ones it has ("everyone": "all people")
     s = s.replace(/\bworldwide\s+([a-z]+)/g, (m, w2) => ((nounOf(w2) || adjOf(w2)) && !verbOf(w2) ? `global ${w2}` : m));
     s = s.replace(senseRe(), (m) => SENSES[m.replace(/\s+/g, ' ')] ?? m).replace(/ {2,}/g, ' ');
@@ -1114,7 +1117,9 @@ function extractRelatives(toks, missing) {
         const standing = ((ORDINALS[head?.w] || ['last', 'only', 'same'].includes(head?.w)) && toks[h - 1]?.w === 'the') || head?.w === 'final';
         // (and a word English has no meaning for after a determiner or a quality: "a bicameral legislature that is called the National Diet")
         const unknownNoun = /^[a-z][a-z-]*$/.test(head?.w ?? '') && !englishWord(head.w) && !!toks[h - 1] && (DETS.has(toks[h - 1].w) || !!adjOf(toks[h - 1].w) || !!nounOf(toks[h - 1].w) || (/^[a-z]+$/.test(toks[h - 1].w) && !englishWord(toks[h - 1].w)));
-        if (!head || !(head.proper || standing || unknownNoun || (nounOf(head.w) && !PRONOUNS[head.w] && !TIME_WORDS.has(head.w) && !numberGlosses(head.w)))) continue;
+        // (or a doing in -ing after its article or quality: "decided by a penalty kicking, in which Verusa prevailed")
+        const doingHead = /ing$/.test(head?.w ?? '') && !!convertedNoun(head.w) && !!toks[h - 1] && (DETS.has(toks[h - 1].w) || !!nounOf(toks[h - 1].w) || !!adjOf(toks[h - 1].w));
+        if (!head || !(head.proper || standing || unknownNoun || doingHead || (nounOf(head.w) && !PRONOUNS[head.w] && !TIME_WORDS.has(head.w) && !numberGlosses(head.w)))) continue;
         if ((w === 'that' || zero) && (CONTENT_NOUNS.has(head.w) || tellBefore(toks, h))) continue;
         // (one with no word to open it runs to the clause's end, a conjunction or another verb)
         let stop = reduced || ingReduced ? toks.findIndex((t, k) => k > r && (atBoundary(t) || CONJ.has(t.w) || (isVerbish(t) && !PREPS[t.w] && !nounOf(t.w))))
@@ -1424,7 +1429,7 @@ function readNP(toks, i, missing, { compound = true, objectAt = false } = {}) {
         }
         // a verb where a noun must stand, after "the", "his", "a great" ("a fight", "his love", "the killing")
         // (not after "this" or "that" alone: "what does this mean?")
-        if (!np.head && !np.pron && !(np.unknown && /[^s]s$/.test(np.unknown)) && (np.det || np.possessor || np.adjs.length || np.dem || np.quant) && !(np.dem && !np.det && !np.possessor && !np.adjs.length && !np.quant) && !nounOf(w) && !AUX.has(w) && convertedNoun(w)) { np.head = convertedNoun(w); any = true; continue; }
+        if (!np.head && !np.pron && !(np.unknown && /[^s]s$/.test(np.unknown)) && (np.det || np.possessor || np.adjs.length || np.dem || np.quant) && !(np.dem && !np.det && !np.possessor && !np.adjs.length && !np.quant) && !nounOf(w) && !AUX.has(w) && convertedNoun(w)) { np.head = convertedNoun(w); if (toks[i].rel) np.rel = toks[i].rel; any = true; continue; }
         // "a 3–2 win over Verusa": the score, as written, with the noun it is of
         if (toks[i].score && any && !np.head && toks[i + 1] && nounOf(toks[i + 1].w)) { np.score = w; continue; }
         if (toks[i].score && any) break;
