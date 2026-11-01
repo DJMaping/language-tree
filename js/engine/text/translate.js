@@ -525,12 +525,15 @@ function tokenise(sentence) {
         // (a dash standing between words, "Two teams - Iainoa and Astye - were eliminated", is a comma)
         .replace(/\s[-–—]\s/g, ', ')
         // (a measure given again in another unit, in brackets, "7,491,042 square kilometres (4,654,717 sq mi)", said once)
-        .replace(/\s*\(\s*[\d,.]+\s*(?:sq\.?\s*|square\s+)?(?:mi|km|km2|km²|miles|kilometres|kilometers|metres|meters|ft|acres)\s*\)/gi, '')
+        .replace(/\s*\(\s*[−-]?[\d,.]+\s*(?:sq\.?\s*|square\s+)?(?:mi|km|km2|km²|miles|kilometres|kilometers|metres|meters|ft|acres|in|inches|°\s*[CF])\s*\)/gi, '')
         // ("The Best Player award (the FLLA Vairan Ball) was given", "Areoix Lie (representing the ACFVL)": an aside in brackets that is a thing
         // or a participle is said between commas, as the same thing said again; any other, "(Ayuma)", "(Group C)", loses only its brackets)
         .replace(/\s*\(((?:the|a|an|his|her|its|their|[a-z]+ing|[a-z]+ed)\s[^(),;]{1,70})\)/gi, ', $1,').replace(/,\s*(?=[.!?;:,])/g, '')
         // ("The Central Business district (CBD) has": an abbreviation in brackets is the name said again, left out)
-        .replace(/\s*\([A-Z]{2,6}\)/g, '')
+        // (two capitals or a figure: "(CBD)", "(SiO2)"; not a name, "(Ayuma)")
+        .replace(/\s*\((?=[A-Za-z0-9]*[A-Z0-9][a-z]*[A-Z0-9])[A-Z][A-Za-z0-9]{1,6}\)/g, '')
+        // ("By late-1689", "in mid-1720": the time and its year)
+        .replace(/\b(late|early|mid)-(\d)/gi, '$1 $2')
         // ("The award was, at the time, presented as recognition": the phrase between commas after its auxiliary goes after the verb)
         .replace(/\b(is|are|was|were), ((?:at|in|on|by|for|during|after|before|from)\s[^,]{1,40}), ([a-z]+(?:ed|en))\b/g, '$1 $3 $2');
     sentence = ordinalWords(bordersEach(sentence.replace(/^\s*(?:Note|NB|N\.B\.)\s*:\s*/i, '')))
