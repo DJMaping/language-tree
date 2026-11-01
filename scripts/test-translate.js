@@ -218,6 +218,18 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         one('The Best Player award (the FLLA Vairan Ball) was given to Sahel Mavari.').passive && one('A gold-coloured ball was used in the final.').object?.adjs.includes('gold')
         && one('The 22-player squad rule was used for the last time.').object?.head === 'law' && one('The highest-scoring fixture of the round was Emara 3–2 Ohtina.').verb === 'be'
         && one('Across the host nation, the tournament was judged a success.').verb === 'judge (v)');
+    // the country pages' leads
+    const P85 = one('It is the 85th largest nation in the world.').predicate?.np;
+    check('"the 85th largest nation" one nation with its number, "the 15th century", "has a tundra climate" one thing, "gave the child water" two',
+        P85?.adjs.slice(0, 2).join(' ') === 'eighty five' && !P85.plural && one('It was built in the 15th century.').obliques[0]?.np?.adjs.includes('five')
+        && one('The country has a tundra climate.').object?.adjs.includes('tundra') && one('She gave the child water.').recipient?.head === 'child');
+    check('"has since been a republic" (not "because"), "Lycroa, officially the Federal Republic of Lycroa is", ", or the Federal Estijan Republic,"',
+        clauses('Curata became independent in 1615 and has since been a republic.').every((c) => c.link !== 'because')
+        && one('Lycroa, officially the Federal Republic of Lycroa is a country in Ayuma.').subject?.proper === 'lycroa'
+        && clauses('Estijan, or the Federal Estijan Republic, is a country.').length === 1);
+    check('"in west Quia", "in northwestern Central Atirha", "a country in Atirha, bordered by A on the north and B to the east"',
+        one('Ashain is an island country in west Quia.').obliques[0]?.np?.adjs.includes('western') && one('Curata is a country in northwestern Central Atirha.').obliques[0]?.np?.adjs.includes('northern')
+        && clauses('Curata is a country in Atirha, bordered by Raledria on the north and Fincen to the east.').length === 3);
 }
 
 // ── The third wave of concepts (31 Oct 2026, DJ: "Yes, add the wave"): the wiki's own words ──

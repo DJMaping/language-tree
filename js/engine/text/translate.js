@@ -137,6 +137,10 @@ export function englishPlural(n) {
 }
 /** The ordinals: the lexicon's first three, and from the fourth the number itself, as many languages say them (Chinese di-si, Swahili wa nne "of four"). */
 const ORDINALS = { first: 'first', second: 'second (ordinal)', third: 'third', fourth: 'four', fifth: 'five', sixth: 'six', seventh: 'seven', eighth: 'eight', ninth: 'nine', tenth: 'ten' };
+/** The verbs that take two objects, a receiver and a thing ("gave the child water") or a thing and what it is made ("named him king"). */
+const TWO_OBJECTS = new Set(['give', 'send', 'show', 'tell', 'offer', 'bring', 'teach', 'lend', 'pay', 'sell', 'buy', 'promise', 'owe', 'ask', 'wish', 'make', 'call',
+    'name', 'choose', 'leave', 'cook', 'find', 'get', 'throw', 'write', 'read', 'sing', 'build', 'pour', 'feed', 'serve', 'cut', 'win', 'cost', 'judge (v)', 'consider',
+    'crown', 'save', 'keep', 'hand', 'grant', 'deny', 'refuse', 'forgive', 'allow']);
 /** "The poor", "the rich", "the dead": people of that kind. */
 const PEOPLE_ADJS = new Set(['poor', 'rich', 'old', 'young', 'sick', 'dead', 'living', 'wise', 'brave', 'strong', 'weak', 'blind', 'deaf', 'hungry', 'innocent', 'guilty', 'free', 'faithful', 'wicked']);
 const PRONOUNS = {
@@ -451,6 +455,14 @@ function markMonths(sentence) {
 const QUARTER = String.raw`(?:north|south|east|west)(?:-?(?:east|west))?`;
 const SIDE_RE = new RegExp(String.raw`^(.+?)\s+(?:(?:to|on|in)\s+the\s+|)(${QUARTER}(?:\s+and\s+${QUARTER})*)$`, 'i');
 function bordersEach(sentence) {
+    // ("Lycroa, officially the Federal Republic of Lycroa is a country": the commas the wiki left out, so its other name is said beside it)
+    sentence = sentence.replace(/^([^,]+?),?\s+officially\s+(the\s+[^,]+?),?\s+(is|was|are|were)\b/, '$1, officially $2, $3');
+    // ("Curata is a country in Atirha, bordered by Raledria on the north, Fincen to the east...": the country is "it" of each clause)
+    const tail = /^(.+?),\s+bordered\s+by\s+(.+?)\s*([.!?])?$/i.exec(sentence.trim());
+    if (tail && !/\bbordered\s+by\b/i.test(tail[1])) {
+        const each = bordersEach(`It is bordered by ${tail[2]}${tail[3] ?? '.'}`);
+        if (!/^It is bordered/.test(each)) return `${tail[1]}; ${each.replace(/^The\b/, 'the')}`;
+    }
     const m = /^(.+?)\s+(is|are|was|were)\s+bordered\s+by\s+(.+?)\s*([.!?])?$/i.exec(sentence.trim());
     if (!m) return sentence;
     const [, subj, be, rest, end] = m;
@@ -478,8 +490,10 @@ function tokenise(sentence) {
         // ("The Best Player award (the FLLA Vairan Ball) was given", "Areoix Lie (representing the ACFVL)": an aside in brackets that is a thing
         // or a participle is said between commas, as the same thing said again; any other, "(Ayuma)", "(Group C)", loses only its brackets)
         .replace(/\s*\(((?:the|a|an|his|her|its|their|[a-z]+ing|[a-z]+ed)\s[^(),;]{1,70})\)/gi, ', $1,').replace(/,\s*(?=[.!?;:,])/g, '');
-    sentence = bordersEach(sentence);
-    sentence = markMonths(sentence).replace(/\b(\d+)(st|nd|rd|th)\b/g, '$1').replace(/(\d),(?=\d{3}\b)/g, '$1§')
+    sentence = bordersEach(sentence)
+        // ("an island country in west Quia": the quarter of a place named after it, "western Quia")
+        .replace(/\b(north|south|east|west)\s+(?=\p{Lu}\p{Ll})/gu, (m, q) => `${q}ern `);
+    sentence = markMonths(sentence).replace(/\b(\d+)(?:st|nd|rd|th)(?:\b|-)(?!\s*(?:of\s+)?month_)/g, (m, n) => `ordinalz${letters(n)} `).replace(/\b(\d+)(st|nd|rd|th)\b/g, '$1').replace(/(\d),(?=\d{3}\b)/g, '$1§')
         .replace(/\b(\d+)\s*[–-]\s*(\d+)\b/g, (m, a, b) => `scorez${letters(a)}z${letters(b)}`)
         // "2.72 goals", "13.3 million": a decimal, kept as written as a score is
         .replace(/\b(\d+)\.(\d+)\b/g, (m, a, b) => `decimalz${letters(a)}z${letters(b)}`)
@@ -491,6 +505,7 @@ function tokenise(sentence) {
         .replace(/\byou all\b/g, 'yall').replace(/\b(all|both) of you\b/g, 'yall').replace(/\byou two\b(?!\s+[a-z]+s\b)/g, 'yall')
         // "let's go": the hortative, a "we" that takes in the listener
         .replace(/\blet[’']s\b/g, 'let_us').replace(/\blet us\b/g, 'let_us')
+        .replace(/\b([a-z]+)-most\b/g, '$1 most')
         .replace(/[’']s\b/g, ' \'s')
         .replace(/n[’']t\b/g, ' not')
         .replace(/\bcan not\b/g, 'can not')
@@ -513,6 +528,8 @@ function tokenise(sentence) {
     s = s.replace(/\beither (?=.+?\bor\b)/g, '');
     // "since the war", "since 1700", "since its founding": from then, a preposition (before a clause, "since I was a child", it is "because")
     s = s.replace(/\b(?:ever )?since (?=(?:the|its|their|his|her|our|my|your|a|an|this|these|those)\b|\d|month_)/g, 'from ');
+    // ("has since been a republic", "have since grown": has been a republic since then, not "because")
+    s = s.replace(/\b(has|have|had) since ((?:been|become|[a-z]+ed|grown|risen|fallen|gone)\b[^,.;!?]*?)(?=\s*(?:[,.;!?]|\band\b|\bbut\b|\bthough\b|\balthough\b|$))/g, '$1 $2 since then');
     // ("since then": from that time)
     s = s.replace(/\b(?:ever )?since then\b/g, 'from that time');
     // (and before anything else with no verb of its own before the next comma: "since Halric Ostley in 1748", "since prehistoric times")
@@ -626,7 +643,8 @@ function tokenise(sentence) {
     const score = (t) => { const m = /^scorez([a-j]+)z([a-j]+)$/.exec(t); return m ? m.slice(1).map((x) => x.replace(/[a-j]/g, (c) => 'abcdefghij'.indexOf(c))).join('–') : null; };
     const decimal = (t) => { const m = /^decimalz([a-j]+)z([a-j]+)$/.exec(t); return m ? m.slice(1).map((x) => x.replace(/[a-j]/g, (c) => 'abcdefghij'.indexOf(c))).join('.') : null; };
     const decade = (t) => { const m = /^decadez([a-j]+)$/.exec(t); return m ? `${m[1].replace(/[a-j]/g, (c) => 'abcdefghij'.indexOf(c))}s` : null; };
-    const toks = s.match(/[a-zÀ-ɏ_'-]+\d*|\d+(?:§\d{3})*|[.,!?;:]/g)?.map((t) => (score(t) ? { w: score(t), proper: true, score: true }
+    const ordinal = (t) => { const m = /^ordinalz([a-j]+)$/.exec(t); return m ? m[1].replace(/[a-j]/g, (c) => 'abcdefghij'.indexOf(c)) : null; };
+    const toks = s.match(/[a-zÀ-ɏ_'-]+\d*|\d+(?:§\d{3})*|[.,!?;:]/g)?.map((t) => (ordinal(t) ? { w: ordinal(t), proper: false, ordinal: true } : score(t) ? { w: score(t), proper: true, score: true }
         : decimal(t) ? { w: decimal(t), proper: true, decimal: true } : decade(t) ? { w: decade(t), proper: true, decimal: true }
             // the measures the world borrows as they are written ("kilometres", "sq mi"), kept as names are
             : UNITS.has(t) ? { w: t, proper: true, name: true }
@@ -1088,7 +1106,9 @@ function extractAppositions(toks, missing) {
         const head = toks[k - 1];
         if (!(head.proper || (nounOf(head.w) && !PRONOUNS[head.w]))) continue;
         const lacking = new Set();
-        let [np, j] = readNP(toks, k + 1, lacking);
+        // (", or the Federal Estijan Republic,": another name for it, after "or")
+        const orName = toks[k + 1]?.w === 'or' && DETS.has(toks[k + 2]?.w) ? 1 : 0;
+        let [np, j] = readNP(toks, k + 1 + orName, lacking);
         // (a list said again: "the venues, Birska Memorial Stadium, Fryokar City Stadium and Komiros Field, were built")
         // (only after a plural noun: after a name, "A, B, C and D, were", the commas are the list's own)
         for (let tail = np; np && !head.proper && !!nounOf(head.w)?.plural && toks[j]?.w === ',' && toks[j + 1] && !isVerbish(toks[j + 1]);) {
@@ -1171,6 +1191,9 @@ function readNP(toks, i, missing, { compound = true } = {}) {
         // "a population of over 62 million", "about 3,000", "more than 300": how near the number is, a word before it
         const near = approxAt(toks, i);
         if (near && !np.head && !np.num) { np.approx = APPROX[w] ?? (w === 'more' ? 'more' : 'less'); i += near - 1; any = true; continue; }
+        // "the 85th largest nation", "the 15th century", "in the 34th minute": a figure's ordinal, the first three as their words, the rest
+        // their number standing by the noun, as "fifth" does (ORDINALS)
+        if (toks[i].ordinal && !np.head) { np.adjs.push(...({ 1: ['first'], 2: ['second (ordinal)'], 3: ['third'] })[w] ?? numberGlosses(w)); any = true; continue; }
         const ng = numberGlosses(w);
         if (ng && !np.head) {
             if (toks[i].grouped) np.grouped = true;
@@ -1638,7 +1661,9 @@ function readClauseBody(toks, missing, sentenceQuestion) {
                 continue;
             }
         }
-        const [np, j] = readNP(toks, i, missing, { compound: !!c.object || COPULAR.has(c.verb) });
+        // (two objects only after a verb that takes two, "gave the child water", "judged it a success"; after any other the nouns are one,
+        // "has a tundra climate", "spans three time zones")
+        const [np, j] = readNP(toks, i, missing, { compound: !!c.object || COPULAR.has(c.verb) || !TWO_OBJECTS.has(c.modal ? c.complement : c.verb) });
         // "let the bird go", "made him laugh", "saw them fall": the second verb, with the first's object for its doer
         // (after "can" too: "can you help me carry this?")
         if (c.object && !(c.modal ? c.complement2 : c.complement) && CAUSE_VERBS.has(c.modal ? c.complement : c.verb) && verbOf(w)?.tense === 'PRS' && !nounOf(w)) { c[c.modal ? 'complement2' : 'complement'] = verbOf(w).gloss; i++; continue; }
