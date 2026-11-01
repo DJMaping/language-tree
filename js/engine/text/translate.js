@@ -1870,7 +1870,8 @@ function readClauseBody(toks, missing, sentenceQuestion) {
     else if (has('had') && v) c.tense = 'PST';
     else if (has('was', 'were') && v?.tense === 'PROG') c.tense = 'PST';
     else if (has('am', 'is', 'are') && v?.tense === 'PROG') c.tense = 'PROG';
-    else if (v?.tense === 'PRF') c.tense = 'PST';
+    // (a participle alone is a past; after "has" it stays the perfect: "She has seen the sea", "they have gone")
+    else if (v?.tense === 'PRF' && !has('have', 'has')) c.tense = 'PST';
     /**
      * The passive (31 Oct 2026): "the king was killed", "the city will be
      * built by the king". The engine grows no passive voice, and most of
@@ -1974,10 +1975,16 @@ function readClauseBody(toks, missing, sentenceQuestion) {
         if (COPULAR.has(c.verb) && !c.predicate) {
             const a = adjOf(w);
             // (a word that is a noun too is the quality where no noun follows it: "is cold to drink", "was gold")
-            if (a && !(nounOf(w) && toks[i + 1] && (nounOf(toks[i + 1].w) || adjOf(toks[i + 1].w)) && !PREPS[toks[i + 1].w])) {
+            // (nor the first of qualities ending in their noun: "is hilly, rocky, or gravelly desert")
+            if (a && !(nounOf(w) && toks[i + 1] && (nounOf(toks[i + 1].w) || adjOf(toks[i + 1].w)) && !PREPS[toks[i + 1].w]) && !(toks[i + 1]?.afterComma && nounAhead(toks, i))) {
                 c.predicate = { adj: a }; const dg = degreeIn(w); if (dg) c.adverbs.push(dg.degree); i++;
                 // "long and dangerous": more qualities joined to it
-                while (['and', 'or', 'but'].includes(toks[i]?.w) && adjOf(toks[i + 1]?.w ?? '') && !nounOf(toks[i + 2]?.w ?? '')) { (c.predicate.more ??= []).push({ link: toks[i].w, adj: adjOf(toks[i + 1].w) }); i += 2; }
+                // (and after commas: "were tired, hungry, and far from home")
+                for (;;) {
+                    if (['and', 'or', 'but'].includes(toks[i]?.w) && adjOf(toks[i + 1]?.w ?? '') && !nounOf(toks[i + 2]?.w ?? '')) { (c.predicate.more ??= []).push({ link: toks[i].w, adj: adjOf(toks[i + 1].w) }); i += 2; }
+                    else if (toks[i]?.afterComma && adjOf(toks[i].w) && !nounOf(toks[i].w) && !nounOf(toks[i + 1]?.w ?? '') && !verbOf(toks[i].w)) { (c.predicate.more ??= []).push({ link: 'and', adj: adjOf(toks[i].w) }); i += 1; }
+                    else break;
+                }
                 continue;
             }
         }

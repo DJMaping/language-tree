@@ -328,6 +328,10 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         && clauses('The house was built by my father and sold by my brother.')[1]?.subject?.head === 'brother'
         && one('The king, formerly a soldier, ruled for ten years.').verb === 'rule' && one('The king, formerly a soldier, ruled for ten years.').subject?.appos?.head === 'soldier'
         && one('The wolves, hungry and cold, came down from the hills.').verb === 'come' && one('The wolves, hungry and cold, came down from the hills.').subject?.adjs.includes('hungry'));
+    check('"She has seen the sea" the perfect (not a bare past), "were tired, hungry, and far from home" three qualities, "is hilly, rocky, or gravelly desert" a desert',
+        one('She has seen the sea.').tense === 'PRF' && one('He had seen the king.').tense === 'PST' && one('The letter was written in 1700.').tense === 'PST'
+        && one('The soldiers were tired, hungry, and far from home.').predicate?.more?.length === 2
+        && one('The land is hilly, rocky, or gravelly desert.').predicate?.np?.head === 'desert');
     check('"the king quickly built a wall", "Iainoa formally proclaimed independence": an adverb in -ly between the subject and its verb leaves the verb a verb',
         one('The king quickly built a wall.').verb === 'build' && one('The king quickly built a wall.').adverbs.includes('quick')
         && one('Iainoa formally proclaimed independence.').object?.head === 'independence' && one('She slowly walks to the river.').verb === 'walk');
