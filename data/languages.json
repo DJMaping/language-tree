@@ -15,7 +15,8 @@
       "reconstructed": true,
       "bornCirca": true,
       "diedCirca": true,
-      "diverged": true
+      "diverged": true,
+      "reroll": 1
     },
     {
       "id": "proto-misosn",
@@ -1773,7 +1774,8 @@
       "reconstructed": true,
       "bornCirca": true,
       "diverged": true,
-      "uid": "proto-queians"
+      "uid": "proto-queians",
+      "reroll": 1
     },
     {
       "id": "paasseh",
@@ -1846,7 +1848,8 @@
       "born": -2041,
       "reconstructed": true,
       "bornCirca": true,
-      "diverged": true
+      "diverged": true,
+      "reroll": 1
     },
     {
       "id": "rterrider",
@@ -1938,7 +1941,8 @@
       "born": -2040,
       "reconstructed": true,
       "bornCirca": true,
-      "diverged": true
+      "diverged": true,
+      "reroll": 1
     },
     {
       "id": "mintarchesee",
@@ -2060,7 +2064,8 @@
       "born": -2800,
       "reconstructed": true,
       "bornCirca": true,
-      "diverged": true
+      "diverged": true,
+      "reroll": 1
     },
     {
       "id": "western-arten",
@@ -2915,7 +2920,8 @@
       "born": -4500,
       "reconstructed": true,
       "bornCirca": true,
-      "diverged": true
+      "diverged": true,
+      "reroll": 1
     },
     {
       "id": "dati",
@@ -4344,7 +4350,8 @@
       "reconstructed": true,
       "diverged": true,
       "bornCirca": true,
-      "born": -3000
+      "born": -3000,
+      "reroll": 1
     },
     {
       "id": "secsuu",
@@ -4538,7 +4545,8 @@
       "reconstructed": true,
       "diverged": true,
       "bornCirca": true,
-      "born": -3000
+      "born": -3000,
+      "reroll": 1
     },
     {
       "id": "silans",
@@ -4618,7 +4626,8 @@
       "reconstructed": true,
       "diverged": true,
       "bornCirca": true,
-      "born": -3000
+      "born": -3000,
+      "reroll": 1
     },
     {
       "id": "sakernlesi",
@@ -4784,7 +4793,8 @@
           "role": "majority",
           "share": 0.37
         }
-      ]
+      ],
+      "reroll": 1
     },
     {
       "id": "proto-zanalaric",
@@ -4830,7 +4840,8 @@
           "role": "majority",
           "share": 0.57
         }
-      ]
+      ],
+      "reroll": 1
     },
     {
       "id": "proto-pyrru-kanqer",
@@ -4870,7 +4881,8 @@
           "role": "majority",
           "share": 0.21
         }
-      ]
+      ],
+      "reroll": 1
     },
     {
       "id": "proto-tabber-nij",
@@ -4916,7 +4928,8 @@
           "role": "majority",
           "share": 0.32
         }
-      ]
+      ],
+      "reroll": 1
     },
     {
       "id": "proto-kuhn",
@@ -4956,7 +4969,8 @@
           "role": "majority",
           "share": 0.45
         }
-      ]
+      ],
+      "reroll": 1
     },
     {
       "id": "tabber",
@@ -6366,7 +6380,8 @@
       "bornCirca": true,
       "died": -430,
       "diedCirca": true,
-      "notes": "Wiki (Alzuria (region)): the Kaaldari and Unwosians dominated Alzuria from the beginning of recorded history, 3100 BFA, until the Ukhdari conquests of 556 BFA; Tusil River: an Unwosian river name passed into Kaalsite. Extinct isolate and substrate. Death date a placeholder."
+      "notes": "Wiki (Alzuria (region)): the Kaaldari and Unwosians dominated Alzuria from the beginning of recorded history, 3100 BFA, until the Ukhdari conquests of 556 BFA; Tusil River: an Unwosian river name passed into Kaalsite. Extinct isolate and substrate. Death date a placeholder.",
+      "reroll": 1
     },
     {
       "id": "carth",
@@ -6375,7 +6390,8 @@
       "bornCirca": true,
       "died": 100,
       "diedCirca": true,
-      "notes": "Wiki (Emara, Elishara River): the Carth tribes lived in Emara before the Ecossian settlement; Carthic river words survive in Vestorian and Hadan. Extinct isolate and substrate. Dates are placeholders."
+      "notes": "Wiki (Emara, Elishara River): the Carth tribes lived in Emara before the Ecossian settlement; Carthic river words survive in Vestorian and Hadan. Extinct isolate and substrate. Dates are placeholders.",
+      "reroll": 1
     },
     {
       "id": "almaglean",
@@ -6384,7 +6400,8 @@
       "bornCirca": true,
       "died": 800,
       "diedCirca": true,
-      "notes": "Wiki (Almaglean Empire): the Later Almaglean Tribes (103 AFA) founded the empire that ruled Areoix Lie 189-522, \"the first and only foreign imperial dynasty in Arten history\". Placed as an isolate because it was foreign to Arten: DJ to check. Death date a placeholder."
+      "notes": "Wiki (Almaglean Empire): the Later Almaglean Tribes (103 AFA) founded the empire that ruled Areoix Lie 189-522, \"the first and only foreign imperial dynasty in Arten history\". Placed as an isolate because it was foreign to Arten: DJ to check. Death date a placeholder.",
+      "reroll": 1
     },
     {
       "id": "seniaaii",
@@ -6393,7 +6410,8 @@
       "bornCirca": true,
       "died": 1700,
       "diedCirca": true,
-      "notes": "Wiki (Gaeiya, Eldjo): the Seniaaii occupied Emara 1532-1556 (the Seniaaii wars). Origin not stated on the wiki, so placed as an isolate: DJ to check. Dates are placeholders."
+      "notes": "Wiki (Gaeiya, Eldjo): the Seniaaii occupied Emara 1532-1556 (the Seniaaii wars). Origin not stated on the wiki, so placed as an isolate: DJ to check. Dates are placeholders.",
+      "reroll": 1
     },
     {
       "id": "tyrnotean",
@@ -6402,28 +6420,32 @@
       "bornCirca": true,
       "died": 1690,
       "diedCirca": true,
-      "notes": "Wiki (Pelugrotoa, Inania): the Tyrnotean people are 4.2% of Pelugrotoa and 10.3% of Inania. DJ, 19 Oct 2026: its own family; spoken along the Inania border (north Pelugrotoa, south Inania) before the Pelugrotoans came, beside Kiesian to the south; not spoken in 1765, its people speaking Pelugrotoan or Inanian. Birth and death dates are placeholders (death: before the late 17th-century centralisation of Pelugrotoa)."
+      "notes": "Wiki (Pelugrotoa, Inania): the Tyrnotean people are 4.2% of Pelugrotoa and 10.3% of Inania. DJ, 19 Oct 2026: its own family; spoken along the Inania border (north Pelugrotoa, south Inania) before the Pelugrotoans came, beside Kiesian to the south; not spoken in 1765, its people speaking Pelugrotoan or Inanian. Birth and death dates are placeholders (death: before the late 17th-century centralisation of Pelugrotoa).",
+      "reroll": 1
     },
     {
       "id": "biorundi",
       "name": "Biorundi",
       "born": -3000,
       "bornCirca": true,
-      "notes": "Wiki (Finae): one of the indigenous peoples of Finae before the Finaeans came from the Pyrru hills (7th to 9th centuries); still an ethnic group there. DJ, 19 Oct 2026: added as an isolate (family of one). Dates are placeholders."
+      "notes": "Wiki (Finae): one of the indigenous peoples of Finae before the Finaeans came from the Pyrru hills (7th to 9th centuries); still an ethnic group there. DJ, 19 Oct 2026: added as an isolate (family of one). Dates are placeholders.",
+      "reroll": 1
     },
     {
       "id": "trenz",
       "name": "Trenz",
       "born": -3000,
       "bornCirca": true,
-      "notes": "Wiki (Finae): one of the indigenous peoples of Finae before the Finaeans came (7th to 9th centuries); still an ethnic group there. DJ, 19 Oct 2026: added as an isolate (family of one). Dates are placeholders."
+      "notes": "Wiki (Finae): one of the indigenous peoples of Finae before the Finaeans came (7th to 9th centuries); still an ethnic group there. DJ, 19 Oct 2026: added as an isolate (family of one). Dates are placeholders.",
+      "reroll": 1
     },
     {
       "id": "garlls",
       "name": "Garlls",
       "born": -3000,
       "bornCirca": true,
-      "notes": "Wiki (Finae): one of the indigenous peoples of Finae before the Finaeans came (7th to 9th centuries); still an ethnic group there. DJ, 19 Oct 2026: added as an isolate (family of one). Dates are placeholders."
+      "notes": "Wiki (Finae): one of the indigenous peoples of Finae before the Finaeans came (7th to 9th centuries); still an ethnic group there. DJ, 19 Oct 2026: added as an isolate (family of one). Dates are placeholders.",
+      "reroll": 1
     },
     {
       "id": "etolic",
@@ -6432,7 +6454,8 @@
       "bornCirca": true,
       "died": 700,
       "diedCirca": true,
-      "notes": "Wiki (Jshain): Jshain has been inhabited since prehistoric times by the Etolic, before the Shrewa and the Passonians came in the 1st century. DJ, 19 Oct 2026: added as an isolate (family of one). Dates are placeholders."
+      "notes": "Wiki (Jshain): Jshain has been inhabited since prehistoric times by the Etolic, before the Shrewa and the Passonians came in the 1st century. DJ, 19 Oct 2026: added as an isolate (family of one). Dates are placeholders.",
+      "reroll": 1
     },
     {
       "id": "shrewa",
@@ -6441,7 +6464,8 @@
       "bornCirca": true,
       "died": 1000,
       "diedCirca": true,
-      "notes": "Wiki (Jshain): the Shrewa peoples arrived in the 1st century as part of the Shrewa expansion, while the Passonians settled the coast. DJ, 19 Oct 2026: added as an isolate (family of one). Dates are placeholders."
+      "notes": "Wiki (Jshain): the Shrewa peoples arrived in the 1st century as part of the Shrewa expansion, while the Passonians settled the coast. DJ, 19 Oct 2026: added as an isolate (family of one). Dates are placeholders.",
+      "reroll": 1
     },
     {
       "id": "hepdan",
@@ -6450,7 +6474,8 @@
       "bornCirca": true,
       "died": 900,
       "diedCirca": true,
-      "notes": "Wiki (Galca, Isnti): the (Yaddan) Hepdan peoples migrated from the Amoray to the Galcan Peninsula in the early 5th century (the Yadification); the Hepdan Empire ruled Galca until 692. DJ, 19 Oct 2026: added as an isolate (family of one). Dates are placeholders."
+      "notes": "Wiki (Galca, Isnti): the (Yaddan) Hepdan peoples migrated from the Amoray to the Galcan Peninsula in the early 5th century (the Yadification); the Hepdan Empire ruled Galca until 692. DJ, 19 Oct 2026: added as an isolate (family of one). Dates are placeholders.",
+      "reroll": 1
     },
     {
       "id": "fravalans",
@@ -6459,7 +6484,8 @@
       "bornCirca": true,
       "died": 1300,
       "diedCirca": true,
-      "notes": "Wiki (Ilicuhe): many Fravalans-speaking peoples migrated into Ilicuhe in the 8th and 9th centuries, under the Pyrelia Kingdom. DJ, 19 Oct 2026: added as an isolate (family of one). Dates are placeholders."
+      "notes": "Wiki (Ilicuhe): many Fravalans-speaking peoples migrated into Ilicuhe in the 8th and 9th centuries, under the Pyrelia Kingdom. DJ, 19 Oct 2026: added as an isolate (family of one). Dates are placeholders.",
+      "reroll": 1
     },
     {
       "id": "earuhty",
@@ -6468,7 +6494,8 @@
       "bornCirca": true,
       "died": 800,
       "diedCirca": true,
-      "notes": "Wiki (Sunsokua, Galca): the Earuhty and Kuhn peoples came to Sunsokua in the 4th century after the Yaddan invasions of Galca. DJ, 19 Oct 2026: added as an isolate (family of one). Dates are placeholders."
+      "notes": "Wiki (Sunsokua, Galca): the Earuhty and Kuhn peoples came to Sunsokua in the 4th century after the Yaddan invasions of Galca. DJ, 19 Oct 2026: added as an isolate (family of one). Dates are placeholders.",
+      "reroll": 1
     },
     {
       "id": "anaspan",
@@ -6477,7 +6504,8 @@
       "bornCirca": true,
       "died": -700,
       "diedCirca": true,
-      "notes": "Wiki (Galca): the Anaspans were assimilated by the Dlermans and other Galcan peoples. DJ, 20 Oct 2026: added as an isolate (family of one). Dates are placeholders."
+      "notes": "Wiki (Galca): the Anaspans were assimilated by the Dlermans and other Galcan peoples. DJ, 20 Oct 2026: added as an isolate (family of one). Dates are placeholders.",
+      "reroll": 1
     },
     {
       "id": "qutoto",
@@ -6486,7 +6514,8 @@
       "bornCirca": true,
       "died": -1500,
       "diedCirca": true,
-      "notes": "Wiki (Etretes): among the ancient peoples of Etretes; the Qutoto were assimilated by the Aram and other peoples. DJ, 20 Oct 2026: added as an isolate (family of one). Dates are placeholders."
+      "notes": "Wiki (Etretes): among the ancient peoples of Etretes; the Qutoto were assimilated by the Aram and other peoples. DJ, 20 Oct 2026: added as an isolate (family of one). Dates are placeholders.",
+      "reroll": 1
     },
     {
       "id": "aram",
@@ -6495,7 +6524,8 @@
       "bornCirca": true,
       "died": 1100,
       "diedCirca": true,
-      "notes": "Wiki (Etretes): the Aram assimilated the Qutoto; Etretes then took up Trian culture through the Trian Empire's conquests in the Bronze Age. DJ, 20 Oct 2026: added as an isolate (family of one). Dates are placeholders (died moved to about 1100 AFA, 21 Oct 2026: Trianised from 800 BFA where Trian came, but in the southern desert, which Trian never reached, till the Dahens came in the 10th-11th centuries) "
+      "notes": "Wiki (Etretes): the Aram assimilated the Qutoto; Etretes then took up Trian culture through the Trian Empire's conquests in the Bronze Age. DJ, 20 Oct 2026: added as an isolate (family of one). Dates are placeholders (died moved to about 1100 AFA, 21 Oct 2026: Trianised from 800 BFA where Trian came, but in the southern desert, which Trian never reached, till the Dahens came in the 10th-11th centuries) ",
+      "reroll": 1
     },
     {
       "id": "yethran",
