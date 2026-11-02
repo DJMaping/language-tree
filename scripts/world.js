@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { createProject, stateAtYear } from '../js/engine/project.js';
 import { parseWord } from '../js/engine/features.js';
 import { buildRomanisation } from '../js/engine/phonology/romanise.js';
+import { engineFingerprint } from './fingerprint.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = (rel, fallback) => {
@@ -75,6 +76,39 @@ function familyOfLang(langId) {
 }
 
 /** A family's project: full (its donors asked of the world) or as a donor (no foreign contact). */
+/**
+ * Each family's generated sound changes, kept between runs in
+ * data/cache/changesets/<family>.json (stamped with the engine's fingerprint, so
+ * a change to the engine discards them): generating them is half of deriving a
+ * language, and a project reuses one only for the very edge and parent it was
+ * made for (js/engine/project.js, cachedEdges). What a run makes afresh is
+ * added when it ends.
+ */
+const CS_DIR = path.join(root, 'data', 'cache', 'changesets');
+let ENGINE = null;
+const madeProjects = [];
+function storedEdges(key) {
+    ENGINE ??= engineFingerprint();
+    try {
+        const j = JSON.parse(fs.readFileSync(path.join(CS_DIR, `${key}.json`), 'utf8'));
+        return j.engine === ENGINE ? j.edges || {} : {};
+    } catch { return {}; }
+}
+process.on('exit', () => {
+    for (const { key, project } of madeProjects) {
+        const made = project.generatedEdges();
+        if (!Object.keys(made).length) continue;
+        try {
+            const edges = storedEdges(key);
+            for (const [k, v] of Object.entries(made)) edges[k] = [v, ...[edges[k] || []].flat().filter((x) => x?.sig !== v.sig)].slice(0, 4);
+            fs.mkdirSync(CS_DIR, { recursive: true });
+            const file = path.join(CS_DIR, `${key}.json`), tmp = `${file}.${process.pid}.tmp`;
+            fs.writeFileSync(tmp, JSON.stringify({ engine: ENGINE, edges }));
+            fs.renameSync(tmp, file);
+        } catch { /* a cache: losing it costs only time */ }
+    }
+});
+
 function projectOfFamily({ key, rootNode }, full) {
     const w = worldOf();
     const cache = full ? w.full : w.donors;
@@ -88,7 +122,9 @@ function projectOfFamily({ key, rootNode }, full) {
             // as the app derives a donor (js/lang-project.js): Lastnu and the contact weights too
             lastnu: LASTNU, contact: CONTACT, contactTypology: CONTACT_TYPOLOGY, domestication: DOMESTICATION, environment: ENVIRONMENT, faiths: FAITHS,
             resolveExternal: full ? donorsFor(rootNode.id) : null,
+            cachedEdges: storedEdges(key),
         }));
+        madeProjects.push({ key, project: cache.get(key) });
     }
     return cache.get(key);
 }

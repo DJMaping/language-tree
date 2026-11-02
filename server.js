@@ -19,6 +19,7 @@ import crypto from 'node:crypto';
 import { exec, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { validateDoc } from './js/validate.js';
+import { engineFingerprint } from './scripts/fingerprint.js';
 
 // NOT 3000 — that's the andah_games dev server. --port=N runs a second copy beside DJ's open app (previews).
 const PORT = Number((process.argv.find((x) => x.startsWith('--port=')) || '').slice(7)) || 4177;
@@ -190,6 +191,36 @@ async function speakApi(req, res) {
     res.writeHead(200, { 'content-type': 'audio/wav', 'cache-control': 'no-store' });
     fs.createReadStream(file).pipe(res);
 }
+// --- each family's generated sound changes ----------------------------------
+// Generating a language's sound changes is half of deriving it, and the same
+// inputs give the same changes (js/engine/project.js cachedEdges): kept in
+// data/cache/changesets/<family>.json, as the scripts keep them
+// (scripts/world.js), stamped with the engine they were made by.
+const CS_DIR = path.join(ROOT, 'data', 'cache', 'changesets');
+async function changesetsApi(req, res) {
+    const engine = engineFingerprint();
+    const read = (family) => { try { const j = JSON.parse(fs.readFileSync(path.join(CS_DIR, `${family}.json`), 'utf8')); return j.engine === engine ? j.edges || {} : {}; } catch { return {}; } };
+    if (req.method === 'GET') {
+        const families = {};
+        if (fs.existsSync(CS_DIR)) for (const f of fs.readdirSync(CS_DIR)) if (f.endsWith('.json')) families[f.slice(0, -5)] = read(f.slice(0, -5));
+        return sendJson(res, 200, { engine, families });
+    }
+    if (req.method === 'PUT') {
+        let body;
+        try { body = JSON.parse(await readBody(req)); } catch { return sendJson(res, 400, { error: 'Body must be JSON: { engine, family, edges }.' }); }
+        const family = String(body?.family || '').replace(/[^\w-]/g, '');
+        if (!family || body.engine !== engine || typeof body.edges !== 'object') return sendJson(res, 409, { error: 'Made by another engine, or not a family.' });
+        const edges = read(family);
+        for (const [k, v] of Object.entries(body.edges)) if (v?.sig && v?.cs) edges[k] = [v, ...[edges[k] || []].flat().filter((x) => x?.sig !== v.sig)].slice(0, 4);
+        fs.mkdirSync(CS_DIR, { recursive: true });
+        const file = path.join(CS_DIR, `${family}.json`), tmp = `${file}.tmp`;
+        fs.writeFileSync(tmp, JSON.stringify({ engine, edges }));
+        fs.renameSync(tmp, file);
+        return sendJson(res, 200, { kept: Object.keys(body.edges).length });
+    }
+    res.writeHead(405); return res.end();
+}
+
 // bumped when the voice's way of speaking changes, so old recordings are not reused
 const VOICE_VERSION = 2;
 
@@ -344,6 +375,8 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 200, { available, ready: !!voiceProc && voiceUp });
     }
     if (pathname === '/api/speak' && req.method === 'POST') return speakApi(req, res);
+    // GET /api/cache/changesets: every family's kept sound changes for this engine; PUT { engine, family, edges }: keep more
+    if (pathname === '/api/cache/changesets') return changesetsApi(req, res);
     if (pathname.startsWith('/api/history/')) return historyApi(pathname, req, res);
     if (pathname.startsWith('/api/scripts/')) return scriptsApi(pathname, req, res);
 

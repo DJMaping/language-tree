@@ -80,6 +80,11 @@ function signatureOf(model, rootId, presentYear, shallow) {
  * it just means no family has languages yet, and the panel says so.
  */
 export async function loadLangConfigs() {
+    // each family's sound changes as generated before (server.js /api/cache/changesets): half the work of deriving a language
+    try {
+        const res = await fetch('/api/cache/changesets', { cache: 'no-store' });
+        if (res.ok) { const j = await res.json(); STORED = j.families || {}; STORED_ENGINE = j.engine || null; }
+    } catch { /* no cache: every family generates its changes */ }
     try {
         const res = await fetch(DATA('lang-config.json'), { cache: 'no-store' });
         if (res.ok) {
@@ -219,6 +224,7 @@ export function projectFor(model, langId, presentYear, { shallow = false } = {})
     }
 
     const tree = model.languages.filter((l) => familyRootOf(model, l.id) === rootId);
+    const familyKey = keyOfRoot(model, rootId);
     const project = createProject({
         tree,
         names: tree.map((l) => l.name),
@@ -246,11 +252,37 @@ export function projectFor(model, langId, presentYear, { shallow = false } = {})
             }
         },
         borrowings: model.borrowings || [],
+        cachedEdges: STORED[familyKey] || null,
     });
+    unsaved.add({ familyKey, project });
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveGenerated, 4000);
     projects.set(cacheKey, project);
     while (projects.size > PROJECTS_KEPT) projects.delete(projects.keys().next().value);
     return project;
 }
+
+/**
+ * The sound changes a project generated afresh, sent to the server to keep
+ * (and kept here, so a second project of the family has them at once). Only
+ * when the server's engine is the one this page loaded: a page left open over
+ * an engine change sends nothing.
+ */
+let STORED = {}, STORED_ENGINE = null, saveTimer = null;
+const unsaved = new Set();
+function saveGenerated() {
+    for (const item of [...unsaved]) {
+        const made = item.project.generatedEdges();
+        const fresh = Object.fromEntries(Object.entries(made).filter(([k, v]) => ![STORED[item.familyKey]?.[k] || []].flat().some((x) => x?.sig === v.sig)));
+        if (!Object.keys(fresh).length) continue;
+        const kept = (STORED[item.familyKey] ??= {});
+        for (const [k, v] of Object.entries(fresh)) kept[k] = [v, ...[kept[k] || []].flat()].slice(0, 4);
+        if (STORED_ENGINE) fetch('/api/cache/changesets', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ engine: STORED_ENGINE, family: item.familyKey, edges: fresh }) }).catch(() => {});
+    }
+    // a project's later languages generate later: keep the last few in view a while
+    if (unsaved.size > 12) for (const x of [...unsaved].slice(0, unsaved.size - 12)) unsaved.delete(x);
+}
+setInterval(() => { if (unsaved.size) saveGenerated(); }, 20000);
 
 export { stateAtYear, cognateSet, diffStages };
 

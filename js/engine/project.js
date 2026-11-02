@@ -810,7 +810,7 @@ export function evolve(parentState, changeSet, opts = {}) {
  * memoised. Opening the panel on one leaf of a 112-node family therefore costs
  * one chain, not the whole tree.
  */
-export function createProject({ tree, names, config, sidecar = {}, borrowings: chartBorrowings = [], evidenceNames = [], resolveExternal = null, lastnu = null, contact = null, contactTypology = null, domestication = null, environment = null, faiths = null }) {
+export function createProject({ tree, names, config, sidecar = {}, borrowings: chartBorrowings = [], evidenceNames = [], resolveExternal = null, lastnu = null, contact = null, contactTypology = null, domestication = null, environment = null, faiths = null, cachedEdges = null }) {
     // the family's tamed animals and crops (data/canon/domestication.json, lexicon/species.js)
     const rootNode = tree.find((l) => !l.parentId || !tree.some((x) => x.id === l.parentId));
     const cfg = { ...DEFAULT_CONFIG, ...config, species: speciesOfFamily(domestication, config?.rootId ?? rootNode?.id, rootNode?.uid),
@@ -901,6 +901,16 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
 
     const cache = new Map();
     const changeSets = new Map(Object.entries(sidecar.edges || {}));
+    /**
+     * Sound changes generated before (2 Nov 2026, "everything's taking ages to
+     * load"): generating a language's changes is half the time it takes to
+     * derive it, and the same inputs give the same changes. A stored one is
+     * used only when the edge it was made for (its dates, rate, drift, contact
+     * pressure and targets) is this edge exactly; the ones made afresh are kept
+     * to be stored (generatedEdges). Pinned edges (the sidecar) come first.
+     */
+    const stored = cachedEdges || {};
+    const generatedNow = new Map();
 
     /** The end year of a node — when its own edge to each child begins. */
     const endOf = (l) => {
@@ -1366,7 +1376,14 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
             };
             cs = changeSets.get(keyOf(node));
             if (!cs) {
-                cs = generateChangeSet(edge, foundingOf(node), derive(cfg.seed, rollOf(node), 'lifetime'));
+                const sig = edgeSignature(edge, cfg, foundingOf(node));
+                // a key may hold a few variants (a language derived as a donor and in full, say)
+                const kept = [stored[keyOf(node)] || []].flat().find((x) => x?.sig === sig);
+                if (kept) cs = { ...kept.cs };
+                else {
+                    cs = generateChangeSet(edge, foundingOf(node), derive(cfg.seed, rollOf(node), 'lifetime'));
+                    generatedNow.set(keyOf(node), { sig, cs });
+                }
                 changeSets.set(keyOf(node), cs);
             } else if (cs.from !== edge.from || cs.to !== edge.to) {
                 cs = retime(cs, edge.from, edge.to);
@@ -1719,6 +1736,10 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
         endOf,
         childrenOf: (id) => children.get(id) || [],
         nodeOf: (id) => byId.get(id),
+        /** The sound changes generated afresh in this project, to store for next time: { key: { sig, cs } }. */
+        generatedEdges() {
+            return Object.fromEntries([...generatedNow].map(([k, { sig, cs }]) => [k, { sig, cs: serialiseChangeSet(cs) }]));
+        },
         /** Everything needed to write the sidecar back out. */
         serialise() {
             const livingNames = tree.filter((l) => l.died == null && !l.diverged && !l.generated && !children.has(l.id)).map((l) => l.name);
@@ -1862,6 +1883,25 @@ function applyOverrides(state, overlay) {
         ));
     }
     if (overlay.orthographyFrozenAt != null) state.orthographyFrozenAt = overlay.orthographyFrozenAt;
+}
+
+/**
+ * What an edge's sound changes are generated from, as a short string: a stored
+ * change set is reused only for the same edge, config and parent language (its
+ * words, sounds and grammar as the child was founded from them).
+ */
+function edgeSignature(edge, cfg, founding) {
+    const words = (founding?.entries || []).map((e) => `${e.id}:${e.ipa}:${e.gloss}:${e.pos}:${e.retired ? 1 : 0}`).join(',');
+    const { species, environment, ...rest } = cfg;
+    const text = JSON.stringify([rest, species, environment, edge, founding?.syntax, founding?.paradigm?.categories, founding?.phonotactics,
+        (founding?.inventory?.consonants || []).map((p) => p.ipa), (founding?.inventory?.vowels || []).map((p) => p.ipa)]) + words;
+    let h1 = 0x811c9dc5, h2 = 0x01000193;
+    for (let i = 0; i < text.length; i++) {
+        const c = text.charCodeAt(i);
+        h1 = Math.imul(h1 ^ c, 16777619) >>> 0;
+        h2 = Math.imul(h2 ^ c, 2246822519) >>> 0;
+    }
+    return `${h1.toString(36)}.${h2.toString(36)}.${text.length}`;
 }
 
 /** Rules hold live phoneme objects; strip to something JSON-safe. */

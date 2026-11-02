@@ -26,3 +26,6 @@ data/cache/builds/
 
 # Recordings of the neural voice (tools/voice), made again on demand
 data/cache/speech/
+
+# Each family's generated sound changes (scripts/world.js, server.js): made again on demand
+data/cache/changesets/
