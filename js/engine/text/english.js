@@ -242,7 +242,7 @@ export const MORE_SYNONYMS = {
     crazy: 'foolish', insane: 'foolish', silly: 'foolish', dumb: 'foolish', ridiculous: 'foolish', fantastic: 'excellent', incredible: 'excellent', outstanding: 'excellent', impressive: 'excellent',
     horrible: 'terrible', scary: 'terrible', violent: 'cruel', guilty: 'bad', innocent: 'clean', unknown: 'strange', unusual: 'strange', random: 'strange', curious: 'strange',
     comfortable: 'pleasant', delicious: 'sweet', attractive: 'beautiful', romantic: 'beautiful', exciting: 'interesting', interested: 'interesting', annoying: 'boring', tall: 'high', broad: 'wide',
-    brief: 'short', immediate: 'fast', sudden: 'fast', willing: 'ready', careful: 'wise', capable: 'able', unable: 'weak',
+    brief: 'short', immediate: 'near', willing: 'ready', careful: 'wise', capable: 'able', unable: 'weak',
     grateful: 'glad', excited: 'glad', disappointed: 'sad', confident: 'brave', moral: 'good', decent: 'good', visible: 'clear',
     nearby: 'near', remote: 'far', upcoming: 'next', subsequent: 'next', latter: 'last', alright: 'good',
     // doing
