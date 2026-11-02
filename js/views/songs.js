@@ -3,8 +3,8 @@
  * lyrics, a stanza to a paragraph, translated into a language and sung by the
  * AI voice to a tune composed for the words (tools/voice/sing.py, run by the
  * server: POST /api/sing), over a band made in code. A stanza that comes back
- * is the chorus, sung a little higher and with a choir. Three styles: pop, a
- * ballad, a terrace anthem. Needs the AI voice (tools/voice/setup.ps1).
+ * is the chorus, sung a little higher and with a choir. Five styles: pop, a
+ * ballad, a terrace anthem, a lullaby, a sea shanty. Needs the AI voice (tools/voice/setup.ps1).
  */
 
 import { esc } from '../views.js';
@@ -32,7 +32,8 @@ Sing with me, sing with me.
 From the mountains to the sea,
 we are one people, you and I.`;
 
-const STYLES = [['pop', 'Pop (a woman’s voice, a choir in the chorus)'], ['ballad', 'Ballad (a man’s voice, a plucked string)'], ['anthem', 'Terrace anthem (drums, claps, a big choir)']];
+const STYLES = [['pop', 'Pop (a woman’s voice, a choir in the chorus)'], ['ballad', 'Ballad (a man’s voice, a plucked string)'], ['anthem', 'Terrace anthem (drums, claps, a big choir)'],
+    ['lullaby', 'Lullaby (slow, a woman’s voice, a music box)'], ['shanty', 'Sea shanty (men’s voices, the whole crew in the chorus)']];
 let lastUrl = null;
 
 export async function render(el, ctx) {

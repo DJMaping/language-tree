@@ -199,7 +199,7 @@ const songJobs = new Map();
 async function singApi(req, res) {
     let song;
     try { song = JSON.parse(await readBody(req)); } catch { return sendJson(res, 400, { error: 'Body must be JSON: { title, style, sections }.' }); }
-    const style = ['pop', 'ballad', 'anthem'].includes(song?.style) ? song.style : 'pop';
+    const style = ['pop', 'ballad', 'anthem', 'lullaby', 'shanty'].includes(song?.style) ? song.style : 'pop';
     if (!Array.isArray(song?.sections) || !song.sections.some((s) => s?.lines?.length)) return sendJson(res, 400, { error: 'No words to sing.' });
     if (!fs.existsSync(VOICE_PY)) return sendJson(res, 503, { error: 'The AI voice is not set up (tools/voice/setup.ps1).' });
     const key = crypto.createHash('sha1').update(`${VOICE_VERSION}|${style}|${JSON.stringify(song.sections.map((s) => [s.kind, s.lines.map((l) => l.ipa)]))}`).digest('hex');

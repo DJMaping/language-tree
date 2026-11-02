@@ -12,7 +12,7 @@ fifth; the same words get the same tune. Under it a band made in code: drums,
 bass, chords and a plucked string, and a choir is several of the voice's
 speakers singing together.
 
-    python sing.py song.lyrics.json out.wav [style]      style: pop | ballad | anthem
+    python sing.py song.lyrics.json out.wav [style]      style: pop | ballad | anthem | lullaby | shanty
 """
 
 import json
@@ -29,13 +29,17 @@ from ipa_map import to_kokoro  # noqa: E402
 
 RATE = V.RATE
 NUCLEUS = set('aeiouyøœɛɔəɜɐɑɒæɪʊʌɨɯɤɚᵻAIOQWY') | {'ː', '̃'}
-MAJOR, MINOR = [0, 2, 4, 5, 7, 9, 11], [0, 2, 3, 5, 7, 8, 10]
+MAJOR, MINOR, DORIAN = [0, 2, 4, 5, 7, 9, 11], [0, 2, 3, 5, 7, 8, 10], [0, 2, 3, 5, 7, 9, 10]
 
 STYLES = {
     # bpm, tonic (MIDI, for the man's voice; a woman sings it an octave up), scale, chords by scale degree (a bar each)
     'pop': dict(bpm=104, tonic=50, scale=MAJOR, verse=[0, 4, 5, 3], chorus=[3, 0, 4, 5], voices=['hf_alpha'], choir_chorus=['af_heart', 'bf_emma', 'if_sara'], drums='pop', pluck=False, pad=True),
     'ballad': dict(bpm=76, tonic=45, scale=MINOR, verse=[0, 5, 2, 6], chorus=[5, 2, 6, 0], voices=['im_nicola'], choir_chorus=['bm_george', 'am_michael'], drums='soft', pluck=True, pad=True),
     'anthem': dict(bpm=96, tonic=48, scale=MAJOR, verse=[0, 3, 4, 0], chorus=[0, 4, 5, 3], voices=['im_nicola'], choir_chorus=['bm_george', 'am_michael', 'pm_alex', 'em_alex', 'af_heart', 'hf_alpha', 'if_sara'], drums='stomp', pluck=False, pad=True),
+    # a lullaby: slow, a woman's voice, a music box over a soft pad
+    'lullaby': dict(bpm=68, tonic=48, scale=MAJOR, verse=[0, 3, 0, 4], chorus=[3, 0, 4, 0], voices=['af_heart'], choir_chorus=['if_sara'], drums='none', pluck='musicbox', pad=True),
+    # a sea shanty: men's voices, the whole crew in the chorus, stamping on the deck, a dorian tune
+    'shanty': dict(bpm=92, tonic=45, scale=DORIAN, verse=[0, 6, 0, 4], chorus=[0, 3, 6, 0], voices=['bm_george'], choir_chorus=['im_nicola', 'am_michael', 'pm_alex', 'em_alex', 'bm_daniel', 'am_onyx'], drums='deck', pluck=False, pad=True),
 }
 FEMALE = lambda v: v[1] == 'f'  # noqa: E731
 hz = lambda midi: 440.0 * 2 ** ((midi - 69) / 12)  # noqa: E731
@@ -306,12 +310,19 @@ def make_song(lyrics, style_name, out_path):
             padx = onepole_fast(padx * adsr(nb, 0.25, 0.4, 0.8, 0.2), 1400 if style_name != 'anthem' else 2200)
             place(band, padx, bt, 0.05)
         # bass: the root, on each beat (anthem, pop) or each half bar (ballad)
-        step = beat if style_name != 'ballad' else 2 * beat
+        step = 2 * beat if style_name in ('ballad', 'lullaby') else beat
         for b in np.arange(0, bar - 1e-6, step):
             m = deg(chord, -1)
             nn = int(step * RATE)
             place(band, osc(hz(m), nn, 'tri') * adsr(nn, 0.005, 0.15, 0.6, 0.05), bt + b, 0.32)
-        if style['pluck']:
+        if style['pluck'] == 'musicbox':
+            # a music box: high, bright, each note ringing out
+            arp = [triad[0] + 24, triad[2] + 12, triad[1] + 24, triad[2] + 12]
+            for k, m in enumerate(arp):
+                nn = int(beat * 2 * RATE)
+                tone = (osc(hz(m), nn, 'sine') + 0.3 * osc(hz(m) * 4.2, nn, 'sine')) * np.exp(-np.arange(nn) / RATE * 3.5).astype(np.float32)
+                place(band, tone, bt + k * beat, 0.12)
+        elif style['pluck']:
             arp = [triad[0], triad[1], triad[2], triad[1] + 12, triad[2], triad[1], triad[0] + 12, triad[2]]
             for k, m in enumerate(arp):
                 place(band, pluck(hz(m + 12), int(beat * 1.5 * RATE), nrng), bt + k * beat / 2, 0.22)
@@ -331,6 +342,13 @@ def make_song(lyrics, style_name, out_path):
                     place(band, snare(int(0.35 * RATE), nrng), bt + b * beat, 0.45)
                     for c in range(6):   # claps: many hands
                         place(band, hat(int(0.05 * RATE), nrng), bt + b * beat + nrng.uniform(0, 0.02), 0.25)
+        elif style['drums'] == 'deck':
+            # boots on a deck: a heavy stamp on one and three, a lighter one and a slap on two and four
+            for b in range(4):
+                place(band, kick(int(0.3 * RATE)), bt + b * beat, 0.75 if b in (0, 2) else 0.4)
+                if b in (1, 3):
+                    for c in range(4):
+                        place(band, hat(int(0.04 * RATE), nrng), bt + b * beat + nrng.uniform(0, 0.015), 0.18)
         elif style['drums'] == 'soft':
             place(band, kick(int(0.4 * RATE)), bt, 0.35)
             place(band, hat(int(0.06 * RATE), nrng), bt + 2 * beat, 0.06)
