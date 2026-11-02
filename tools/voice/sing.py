@@ -12,7 +12,7 @@ fifth; the same words get the same tune. Under it a band made in code: drums,
 bass, chords and a plucked string, and a choir is several of the voice's
 speakers singing together.
 
-    python sing.py song.lyrics.json out.wav [style]      style: pop | ballad | anthem | lullaby | shanty
+    python sing.py song.lyrics.json out.wav [style]      style: pop | ballad | anthem | lullaby | shanty | waltz
 """
 
 import json
@@ -39,6 +39,8 @@ STYLES = {
     # a lullaby: slow, a woman's voice, a music box over a soft pad
     'lullaby': dict(bpm=68, tonic=48, scale=MAJOR, verse=[0, 3, 0, 4], chorus=[3, 0, 4, 0], voices=['af_heart'], choir_chorus=['if_sara'], drums='none', pluck='musicbox', pad=True),
     # a sea shanty: men's voices, the whole crew in the chorus, stamping on the deck, a dorian tune
+    # a waltz: three beats to the bar, an accordion, oom-pah-pah, a woman's voice
+    'waltz': dict(bpm=138, meter=3, tonic=47, scale=MINOR, verse=[0, 3, 4, 0], chorus=[5, 3, 4, 0], voices=['if_sara'], choir_chorus=['ff_siwis', 'af_heart'], drums='waltz', pluck=False, pad=True, reed=True),
     'shanty': dict(bpm=92, tonic=45, scale=DORIAN, verse=[0, 6, 0, 4], chorus=[0, 3, 6, 0], voices=['bm_george'], choir_chorus=['im_nicola', 'am_michael', 'pm_alex', 'em_alex', 'bm_daniel', 'am_onyx'], drums='deck', pluck=False, pad=True),
 }
 FEMALE = lambda v: v[1] == 'f'  # noqa: E731
@@ -69,31 +71,32 @@ def said(ipa, voice, speed=0.88):
 
 
 # ---- the tune --------------------------------------------------------------------------------------------
-def rhythm(stress, beats_per_line=8):
-    """Each syllable's length in beats: a stressed one a beat, the rest half, the last held to fill the line."""
+def rhythm(stress, meter=4):
+    """Each syllable's length in beats: a stressed one a beat, the rest half, the last held to fill the line
+    (two bars, or as many more as it needs)."""
     d = [1.0 if s else 0.5 for s in stress]
     if not d:
         return d
     d[-1] = 2.0
     total = sum(d)
-    target = beats_per_line
+    target = 2 * meter
     while total > target:
-        target += 4
+        target += meter
     d[-1] += target - total
     return d
 
 
 def melody(n_syll, stress, chords, line_no, style, rng, lift=0):
     """Scale steps for each syllable: chord tones on the strong beats, stepwise between, ending home."""
-    scale = style['scale']
-    durs = rhythm(stress)
+    scale, meter = style['scale'], style.get('meter', 4)
+    durs = rhythm(stress, meter)
     pos, notes = 0.0, []
     step = 4 + lift   # start on the fifth (scale step 4)
     for k in range(n_syll):
-        bar = int(pos // 4) % len(chords)
+        bar = int(pos // meter) % len(chords)
         chord = chords[(line_no * 2 + bar) % len(chords)]
         tones = [chord, chord + 2, chord + 4]
-        strong = (pos % 2 == 0) or stress[k]
+        strong = (pos % (2 if meter == 4 else meter) == 0) or stress[k]
         if k == n_syll - 1:
             # the phrase ends home on the even lines, on the fifth on the odd ones
             target = (0 if line_no % 2 else 4) + lift
@@ -252,7 +255,8 @@ def make_song(lyrics, style_name, out_path):
     nrng = np.random.default_rng(abs(hash(lyrics['id'])) % 2 ** 32)
     bpm = style['bpm']
     beat = 60.0 / bpm
-    bar = 4 * beat
+    meter = style.get('meter', 4)
+    bar = meter * beat
     lead_voice = style['voices'][0]
     plan, t = [], 2 * bar   # two bars of band first
     tunes = {}
@@ -296,7 +300,7 @@ def make_song(lyrics, style_name, out_path):
     for k in range(2):
         bars.append((t, intro_chords[k % len(intro_chords)])); t += bar
     for p in plan:
-        nb = int(round(p['beats'] / 4))
+        nb = int(round(p['beats'] / meter))
         for k in range(nb):
             bars.append((p['t'] + k * bar, p['chords'][(p['i'] * 2 + k) % len(p['chords'])]))
     last = bars[-1][0] + bar
@@ -307,10 +311,13 @@ def make_song(lyrics, style_name, out_path):
         triad = [deg(chord), deg(chord + 2), deg(chord + 4)]
         if style['pad']:
             padx = sum(osc(hz(m), nb, 'saw', phase=0.13 * i) + osc(hz(m) * 1.004, nb, 'saw') for i, m in enumerate(triad))
-            padx = onepole_fast(padx * adsr(nb, 0.25, 0.4, 0.8, 0.2), 1400 if style_name != 'anthem' else 2200)
-            place(band, padx, bt, 0.05)
+            if style.get('reed'):
+                # an accordion: reeds a little apart, the bellows' tremolo
+                padx = padx * (1 + 0.22 * np.sin(2 * np.pi * 5.8 * np.arange(nb) / RATE)).astype(np.float32)
+            padx = onepole_fast(padx * adsr(nb, 0.25, 0.4, 0.8, 0.2), 2600 if style.get('reed') else 1400 if style_name != 'anthem' else 2200)
+            place(band, padx, bt, 0.05 if not style.get('reed') else 0.035)
         # bass: the root, on each beat (anthem, pop) or each half bar (ballad)
-        step = 2 * beat if style_name in ('ballad', 'lullaby') else beat
+        step = bar if style_name == 'waltz' else 2 * beat if style_name in ('ballad', 'lullaby') else beat
         for b in np.arange(0, bar - 1e-6, step):
             m = deg(chord, -1)
             nn = int(step * RATE)
@@ -349,6 +356,13 @@ def make_song(lyrics, style_name, out_path):
                 if b in (1, 3):
                     for c in range(4):
                         place(band, hat(int(0.04 * RATE), nrng), bt + b * beat + nrng.uniform(0, 0.015), 0.18)
+        elif style['drums'] == 'waltz':
+            # oom-pah-pah: the bass on one (above), a light chord on two and three
+            for b in (1, 2):
+                nn = int(0.22 * RATE)
+                stab = sum(osc(hz(m), nn, 'saw') for m in triad) * adsr(nn, 0.005, 0.12, 0.3, 0.05)
+                place(band, onepole_fast(stab, 2000), bt + b * beat, 0.07)
+            place(band, kick(int(0.3 * RATE)), bt, 0.3)
         elif style['drums'] == 'soft':
             place(band, kick(int(0.4 * RATE)), bt, 0.35)
             place(band, hat(int(0.06 * RATE), nrng), bt + 2 * beat, 0.06)

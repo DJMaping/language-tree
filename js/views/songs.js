@@ -3,8 +3,8 @@
  * lyrics, a stanza to a paragraph, translated into a language and sung by the
  * AI voice to a tune composed for the words (tools/voice/sing.py, run by the
  * server: POST /api/sing), over a band made in code. A stanza that comes back
- * is the chorus, sung a little higher and with a choir. Five styles: pop, a
- * ballad, a terrace anthem, a lullaby, a sea shanty. Needs the AI voice (tools/voice/setup.ps1).
+ * is the chorus, sung a little higher and with a choir. Six styles: pop, a
+ * ballad, a terrace anthem, a lullaby, a sea shanty, a waltz. Needs the AI voice (tools/voice/setup.ps1).
  */
 
 import { esc } from '../views.js';
@@ -33,7 +33,7 @@ From the mountains to the sea,
 we are one people, you and I.`;
 
 const STYLES = [['pop', 'Pop (a woman’s voice, a choir in the chorus)'], ['ballad', 'Ballad (a man’s voice, a plucked string)'], ['anthem', 'Terrace anthem (drums, claps, a big choir)'],
-    ['lullaby', 'Lullaby (slow, a woman’s voice, a music box)'], ['shanty', 'Sea shanty (men’s voices, the whole crew in the chorus)']];
+    ['lullaby', 'Lullaby (slow, a woman’s voice, a music box)'], ['shanty', 'Sea shanty (men’s voices, the whole crew in the chorus)'], ['waltz', 'Waltz (three beats to the bar, an accordion)']];
 let lastUrl = null;
 
 export async function render(el, ctx) {

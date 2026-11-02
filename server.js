@@ -199,7 +199,7 @@ const songJobs = new Map();
 async function singApi(req, res) {
     let song;
     try { song = JSON.parse(await readBody(req)); } catch { return sendJson(res, 400, { error: 'Body must be JSON: { title, style, sections }.' }); }
-    const style = ['pop', 'ballad', 'anthem', 'lullaby', 'shanty'].includes(song?.style) ? song.style : 'pop';
+    const style = ['pop', 'ballad', 'anthem', 'lullaby', 'shanty', 'waltz'].includes(song?.style) ? song.style : 'pop';
     if (!Array.isArray(song?.sections) || !song.sections.some((s) => s?.lines?.length)) return sendJson(res, 400, { error: 'No words to sing.' });
     if (!fs.existsSync(VOICE_PY)) return sendJson(res, 503, { error: 'The AI voice is not set up (tools/voice/setup.ps1).' });
     const key = crypto.createHash('sha1').update(`${VOICE_VERSION}|${style}|${JSON.stringify(song.sections.map((s) => [s.kind, s.lines.map((l) => l.ipa)]))}`).digest('hex');
@@ -236,7 +236,8 @@ async function changesetsApi(req, res) {
     if (req.method === 'GET') {
         const families = {};
         if (fs.existsSync(CS_DIR)) for (const f of fs.readdirSync(CS_DIR)) if (f.endsWith('.json')) { const fam = f.slice(0, -5); families[fam] = { fingerprint: fps[fam] ?? null, ...readFamilyCache(fam, engine, fps[fam]) }; }
-        const body = Buffer.from(JSON.stringify({ engine, families }));
+        // the chart's revision the fingerprints are of: the page uses stored contact only while its chart is that one
+        const body = Buffer.from(JSON.stringify({ engine, rev, families }));
         // a few megabytes of repetitive JSON: gzipped when the browser takes it, a tenth the size
         if (/gzip/.test(req.headers['accept-encoding'] || '')) {
             res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'content-encoding': 'gzip', 'cache-control': 'no-store' });
