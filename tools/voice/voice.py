@@ -110,8 +110,38 @@ def set_tones(audio, spans, tones):
     return np.asarray(out.values[0], dtype=np.float32)
 
 
-def speak(ipa, voice='im_nicola', speed=1.0):
-    """The IPA said: sentences one after another, a short pause between."""
+VOWEL_CHARS = set('aeiouyøœɛɔəɜɐɑɒæɪʊʌɨɯɤɚᵻ')
+
+
+def colour(audio, spans, semitones=0.0, hold=0.0):
+    """A voice raised (semitones up, as an excited speaker's goes) and its first vowel held for `hold` seconds
+    (a commentator's "goooal"), by Praat's overlap-add."""
+    if (not semitones and not hold) or not len(audio):
+        return audio
+    import parselmouth
+    from parselmouth.praat import call
+    snd = parselmouth.Sound(audio.astype(np.float64), sampling_frequency=RATE)
+    manip = call(snd, 'To Manipulation', 0.01, 60, 600)
+    if semitones:
+        tier = call(manip, 'Extract pitch tier')
+        call(tier, 'Shift frequencies', 0, snd.duration, semitones, 'semitones')
+        call([tier, manip], 'Replace pitch tier')
+    first = next(((a, b) for ch, (a, b) in spans if ch in VOWEL_CHARS and b > a), None)
+    if hold and first:
+        t0, t1 = first[0] / RATE, first[1] / RATE
+        hold = max(1.0, hold / max(0.02, t1 - t0))
+        dur = call('Create DurationTier', 'hold', 0, snd.duration)
+        call(dur, 'Add point', t0 - 0.001, 1.0)
+        call(dur, 'Add point', t0 + 0.01, hold)
+        call(dur, 'Add point', t1 - 0.01, hold)
+        call(dur, 'Add point', t1 + 0.001, 1.0)
+        call([manip, dur], 'Replace duration tier')
+    out = call(manip, 'Get resynthesis (overlap-add)')
+    return np.asarray(out.values[0], dtype=np.float32)
+
+
+def speak(ipa, voice='im_nicola', speed=1.0, semitones=0.0, hold=0.0):
+    """The IPA said: sentences one after another, a short pause between; raised and held if asked."""
     parts = [p for p in re.split(r'\s*(?:‖|(?<=[.!?]))\s*', ipa) if p.strip()]
     pieces = []
     for part in parts:
@@ -120,6 +150,7 @@ def speak(ipa, voice='im_nicola', speed=1.0):
         # the tones belong to the characters the voice kept (the vocab drops nothing ipa_map makes)
         if any(tones) and len(spans) == len(tones):
             audio = set_tones(audio, spans, tones)
+        audio = colour(audio, spans, semitones, hold if not pieces else 0.0)
         pieces.append(audio)
         pieces.append(np.zeros(int(RATE * 0.28), dtype=np.float32))
     if not pieces:
@@ -142,7 +173,8 @@ def serve():
         job = {}
         try:
             job = json.loads(line)
-            audio = speak(job['ipa'], job.get('voice') or 'im_nicola', float(job.get('speed') or 1))
+            audio = speak(job['ipa'], job.get('voice') or 'im_nicola', float(job.get('speed') or 1),
+                          float(job.get('semitones') or 0), float(job.get('hold') or 0))
             write_wav(job['out'], audio)
             print(json.dumps({'id': job.get('id'), 'ok': True, 'seconds': round(len(audio) / RATE, 2)}), flush=True)
         except Exception as e:  # noqa: BLE001 - every failure goes back to the caller, which falls back
