@@ -229,15 +229,47 @@ async function singApi(req, res) {
 // inputs give the same changes (js/engine/project.js cachedEdges): kept in
 // data/cache/changesets/<family>.json, as the scripts keep them
 // (scripts/world.js), stamped with the engine they were made by.
-async function changesetsApi(req, res) {
-    const engine = engineFingerprint();
+// a family's stores, read once and kept while the file is unchanged (a language's own are asked for one by one)
+const parsedCaches = new Map();
+function familyCacheParsed(family, engine, fingerprint) {
+    let mtime = 0;
+    try { mtime = fs.statSync(path.join(CS_DIR, `${family}.json`)).mtimeMs; } catch { return { edges: {}, events: {} }; }
+    const k = `${family}|${engine}|${fingerprint}`, had = parsedCaches.get(family);
+    if (had && had.k === k && had.mtime === mtime) return had.data;
+    const data = readFamilyCache(family, engine, fingerprint);
+    parsedCaches.set(family, { k, mtime, data });
+    return data;
+}
+// the engine's and the families' fingerprints, worked out at most every few seconds (a page asks for many languages in a row)
+let fpMemo = { at: 0, rev: -1, engine: null, fps: {} };
+function fingerprintsNow() {
+    if (Date.now() - fpMemo.at < 3000 && fpMemo.rev === rev) return fpMemo;
     let fps = {};
     try { fps = familyFingerprints(JSON.parse(fs.readFileSync(DATA_FILE, 'utf8')), JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'lang-config.json'), 'utf8'))); } catch { /* no fingerprints: edges only */ }
+    fpMemo = { at: Date.now(), rev, engine: engineFingerprint(), fps };
+    return fpMemo;
+}
+async function changesetsApi(req, res) {
+    const { engine, fps } = fingerprintsNow();
     if (req.method === 'GET') {
-        const families = {};
-        if (fs.existsSync(CS_DIR)) for (const f of fs.readdirSync(CS_DIR)) if (f.endsWith('.json')) { const fam = f.slice(0, -5); families[fam] = { fingerprint: fps[fam] ?? null, ...readFamilyCache(fam, engine, fps[fam]) }; }
-        // the chart's revision the fingerprints are of: the page uses stored contact only while its chart is that one
-        const body = Buffer.from(JSON.stringify({ engine, rev, families }));
+        // ?family=<key>: that family's stores (&parts=edges: its sound changes only); else which engine and chart revision they are of
+        // (the chart's revision the fingerprints are of: the page uses stored contact only while its chart is that one)
+        const q = new URL(req.url, 'http://x').searchParams;
+        const fam = String(q.get('family') || '').replace(/[^\w-]/g, '');
+        // (&node=<key>: only that language's, its sound changes under its key and its contact and species under "<key>|" and "species|<key>|")
+        // (node may be several, comma-separated: a language and its ancestors at once)
+        const nodes = new Set(String(q.get('node') || '').split(',').filter(Boolean));
+        const node = nodes.size ? nodes : null;
+        let out = { engine, rev };
+        if (fam) {
+            const kept = familyCacheParsed(fam, engine, fps[fam]);
+            const pick = (o, ok) => Object.fromEntries(Object.entries(o).filter(([k]) => ok(k)));
+            const nodeOf = (k) => (k.startsWith('species|') ? k.split('|')[1] : k.split('|')[0]);
+            const edges = node ? pick(kept.edges, (k) => node.has(k)) : kept.edges;
+            const events = node ? pick(kept.events, (k) => node.has(nodeOf(k))) : kept.events;
+            out = { engine, rev, fingerprint: fps[fam] ?? null, edges, ...(q.get('parts') === 'edges' ? {} : { events }) };
+        }
+        const body = Buffer.from(JSON.stringify(out));
         // a few megabytes of repetitive JSON: gzipped when the browser takes it, a tenth the size
         if (/gzip/.test(req.headers['accept-encoding'] || '')) {
             res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'content-encoding': 'gzip', 'cache-control': 'no-store' });

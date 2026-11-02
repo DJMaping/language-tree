@@ -83,7 +83,8 @@ export async function loadLangConfigs() {
     // each family's sound changes as generated before (server.js /api/cache/changesets): half the work of deriving a language
     try {
         const res = await fetch('/api/cache/changesets', { cache: 'no-store' });
-        if (res.ok) { const j = await res.json(); STORED = j.families || {}; STORED_ENGINE = j.engine || null; STORED_REV = j.rev ?? null; }
+        // (only which engine and chart revision the stores are of: each family's own are fetched the first time it is derived)
+        if (res.ok) { const j = await res.json(); STORED = {}; STORED_ENGINE = j.engine || null; STORED_REV = j.rev ?? null; }
     } catch { /* no cache: every family generates its changes */ }
     try {
         const res = await fetch(DATA('lang-config.json'), { cache: 'no-store' });
@@ -226,6 +227,10 @@ export function projectFor(model, langId, presentYear, { shallow = false } = {})
     const tree = model.languages.filter((l) => familyRootOf(model, l.id) === rootId);
     // the family's name for its stored derivations, as the scripts name it (scripts/world.js familyOfLang): its id where configured, else its first id
     const familyKey = CONFIGS[rootId] ? rootId : keyOfRoot(model, rootId);
+    // the language's own line fetched at once (its stores and its ancestors'), the rest as the engine asks
+    const line = [];
+    for (let n = model.byId.get(langId); n && line.length < 80; n = n.parentId ? model.byId.get(n.parentId) : null) line.push(n.uid ?? n.id);
+    fetchStored(familyKey, line, asStored(model, shallow));
     const project = createProject({
         tree,
         names: tree.map((l) => l.name),
@@ -253,9 +258,9 @@ export function projectFor(model, langId, presentYear, { shallow = false } = {})
             }
         },
         borrowings: model.borrowings || [],
-        cachedEdges: STORED[familyKey]?.edges || null,
+        cachedEdges: (k) => storedFor(familyKey, k, 'edge'),
         // contact, only for the chart the fingerprints were of (its saved revision): an edit since may have changed a donor
-        cachedEvents: asStored(model, shallow) ? STORED[familyKey]?.events || null : null,
+        cachedEvents: asStored(model, shallow) ? (k) => storedFor(familyKey, k, 'event') : null,
     });
     // a shallow project (a donor's, without its own foreign contact) keeps no contact of its own
     unsaved.add({ familyKey, project, asLoaded: asStored(model, shallow) });
@@ -274,13 +279,46 @@ export function projectFor(model, langId, presentYear, { shallow = false } = {})
  */
 let STORED = {}, STORED_ENGINE = null, STORED_REV = null, saveTimer = null;
 const asStored = (model, shallow) => !shallow && STORED_REV != null && model?.rev === STORED_REV;
+/**
+ * A language's stores, fetched as the engine asks for them (a whole family's
+ * are a few to twenty megabytes, so neither all when the page opens nor a
+ * family at a time): its sound changes, and its contact and species when a
+ * full project wants them, one request for each language of the family the
+ * derivation passes through. The engine asks synchronously, so each waits on
+ * the server a moment, once.
+ */
+function storedFor(family, key, kind) {
+    const node = kind === 'edge' ? key : key.startsWith('species|') ? key.split('|')[1] : key.split('|')[0];
+    fetchStored(family, [node], kind === 'event');
+    const fam = STORED[family];
+    return kind === 'edge' ? fam.edges[key] : fam.events[key];
+}
+/** The stores of these languages of a family not yet fetched, in one request (a language's line at once). */
+function fetchStored(family, nodes, withEvents) {
+    const fam = (STORED[family] ??= { fingerprint: null, edges: {}, events: {}, nodes: new Set() });
+    const tag = withEvents ? 'v' : 'e';
+    const want = nodes.filter((n) => !fam.nodes.has(`${n}|${tag}`) && !fam.nodes.has(`${n}|v`));
+    if (!STORED_ENGINE || !want.length) return;
+    for (const n of want) fam.nodes.add(`${n}|${tag}`);
+    try {
+        const x = new XMLHttpRequest();
+        x.open('GET', `/api/cache/changesets?family=${encodeURIComponent(family)}&node=${want.map(encodeURIComponent).join(',')}${withEvents ? '' : '&parts=edges'}`, false);
+        x.send();
+        if (x.status === 200) {
+            const j = JSON.parse(x.responseText);
+            fam.fingerprint = j.fingerprint ?? fam.fingerprint;
+            Object.assign(fam.edges, j.edges || {});
+            if (j.events) Object.assign(fam.events, j.events);
+        }
+    } catch { /* not kept: worked out afresh */ }
+}
 /** What the page has of the stored derivations (for checking the cache from the console). */
 export const storedInfo = () => ({ rev: STORED_REV, engine: STORED_ENGINE, families: Object.fromEntries(Object.entries(STORED).map(([k, v]) => [k, { edges: Object.keys(v.edges || {}).length, events: Object.keys(v.events || {}).length }])),
     projects: [...unsaved].map(({ familyKey, project: p, asLoaded }) => ({ familyKey, asLoaded, misses: p.eventMisses?.().slice(0, 3) || [], made: Object.keys(p.generatedEvents?.() || {}), madeEdges: Object.keys(p.generatedEdges?.() || {}) })) });
 const unsaved = new Set();
 function saveGenerated() {
     for (const item of [...unsaved]) {
-        const fam = (STORED[item.familyKey] ??= { fingerprint: null, edges: {}, events: {} });
+        const fam = (STORED[item.familyKey] ??= { fingerprint: null, edges: {}, events: {}, nodes: new Set() });
         const fresh = (made, kept) => Object.fromEntries(Object.entries(made).filter(([k, v]) => ![kept[k] || []].flat().some((x) => x?.sig === v.sig)));
         const edges = fresh(item.project.generatedEdges(), fam.edges ??= {});
         const events = item.asLoaded ? fresh(item.project.generatedEvents(), fam.events ??= {}) : {};

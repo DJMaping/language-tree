@@ -909,7 +909,8 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
      * pressure and targets) is this edge exactly; the ones made afresh are kept
      * to be stored (generatedEdges). Pinned edges (the sidecar) come first.
      */
-    const stored = cachedEdges || {};
+    // (either may be a lookup, key -> kept, for a caller that fetches them as they are asked for)
+    const storedEdge = typeof cachedEdges === 'function' ? cachedEdges : (k) => cachedEdges?.[k];
     const generatedNow = new Map();
     /**
      * Contact kept the same way (2 Nov 2026): a language's loans come from its
@@ -919,7 +920,7 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
      * fingerprint.js) is the one it was stored under; it is used for the same
      * borrowing, year and recipient as it was made for.
      */
-    const storedEvents = cachedEvents || {};
+    const storedEvent = typeof cachedEvents === 'function' ? cachedEvents : (k) => cachedEvents?.[k];
     const eventsNow = new Map();
     const eventMissList = [];
 
@@ -1389,7 +1390,7 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
             if (!cs) {
                 const sig = edgeSignature(edge, cfg, foundingOf(node));
                 // a key may hold a few variants (a language derived as a donor and in full, say)
-                const kept = [stored[keyOf(node)] || []].flat().find((x) => x?.sig === sig);
+                const kept = [storedEdge(keyOf(node)) || []].flat().find((x) => x?.sig === sig);
                 if (kept) cs = { ...kept.cs };
                 else {
                     cs = generateChangeSet(edge, foundingOf(node), derive(cfg.seed, rollOf(node), 'lifetime'));
@@ -1472,9 +1473,9 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
         if (eventCache.has(key)) return eventCache.get(key);
         const storeKey = `${keyOf(node)}|${b.id}`;
         const sig = eventSignature(cfg, rollOf(node), b, yearOf(b), founding);
-        const kept = [storedEvents[storeKey] || []].flat().find((x) => x?.sig === sig);
+        const kept = [storedEvent(storeKey) || []].flat().find((x) => x?.sig === sig);
         // (a stored contact not reused, kept for eventMisses: why a cache did not help)
-        if (!kept && storedEvents[storeKey]) eventMissList.push({ storeKey, sig, stored: [storedEvents[storeKey]].flat().map((x) => x?.sig) });
+        if (!kept && storedEvent(storeKey)) eventMissList.push({ storeKey, sig, stored: [storedEvent(storeKey)].flat().map((x) => x?.sig) });
         if (kept) {
             const out = { ...revivePhonemes(kept.out), b };
             eventCache.set(key, out);
@@ -1616,7 +1617,7 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
         const sig = edgeSignature({ species: true, upTo: String(upTo), to: cs.to, born: node.born,
             already: [...already].filter((e) => !e.retired && !e.paradigm).map((e) => e.gloss).sort() }, cfg, founding);
         if (resolveExternal) {
-            const kept = [storedEvents[storeKey] || []].flat().find((x) => x?.sig === sig);
+            const kept = [storedEvent(storeKey) || []].flat().find((x) => x?.sig === sig);
             if (kept) return revivePhonemes(kept.out);
         }
         const out = [];
