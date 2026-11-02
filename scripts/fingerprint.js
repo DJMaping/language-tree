@@ -60,6 +60,9 @@ export function familyFingerprints(doc, configs) {
     const members = new Map();
     for (const l of doc.languages) { const r = rootOf(l.id); if (!members.has(r)) members.set(r, []); members.get(r).push(l); }
     const evidence = JSON.parse(readText('data/evidence.json') || '{}').families || {};
+    // the languages a family's tamed species are borrowed from (data/canon/domestication.json): donors too
+    const domestication = JSON.parse(readText('data/canon/domestication.json') || '{}').families || {};
+    const lendersOf = (r) => Object.values(domestication).filter((f) => f.root === r || f.root === byId.get(r)?.uid).flatMap((f) => (f.later || []).flatMap((s) => s.lenders || []));
     const contact = JSON.parse(readText('data/history/contact.json') || '{}');
     const arrows = [...(doc.borrowings || []), ...(contact.map || []), ...(contact.borders || [])];
     const engine = engineFingerprint(), shared = sharedFingerprint();
@@ -85,7 +88,8 @@ export function familyFingerprints(doc, configs) {
         const touching = arrows.filter((b) => ids.has(b.toId) || ids.has(b.fromId)).map((b) => JSON.stringify(b)).sort();
         // its donors, one step: each donor language as it stands, which is its own line and what that line took
         // from its own family (a donor is derived without its own foreign contact), and its family's config
-        const donorLangs = [...new Set(arrows.filter((b) => ids.has(b.toId) && !ids.has(b.fromId) && byId.has(b.fromId)).map((b) => b.fromId))];
+        const donorLangs = [...new Set([...arrows.filter((b) => ids.has(b.toId) && !ids.has(b.fromId) && byId.has(b.fromId)).map((b) => b.fromId),
+            ...lendersOf(r).filter((id) => byId.has(id) && !ids.has(id))])];
         const deps = new Set();
         for (const d of donorLangs) lineOf(d, deps);
         const donorText = [...deps].sort().map((id) => JSON.stringify(byId.get(id))).join('\n')

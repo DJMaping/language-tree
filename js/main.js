@@ -261,6 +261,8 @@ function rebuild() {
     }
     hideBanner();
     state.model = buildModel(state.doc);
+    // the saved revision this chart is (lang-project.js keeps stored contact for the revision it was stored under)
+    state.model.rev = state.rev;
     // Drop collapse ids that no longer exist, then lay out with the rest folded.
     for (const id of [...state.collapsed]) if (!state.model.byId.has(id)) state.collapsed.delete(id);
     for (const id of [...state.multi]) if (!state.model.byId.has(id)) state.multi.delete(id);
@@ -2280,6 +2282,8 @@ boot();
     // the app boots first (the chart, the yearly maps): keep trying for a minute, and a throw before it has booted is no error
     let tries = 0;
     const tick = () => {
+        // not before the chart is in (a view opened sooner says "the chart has not loaded yet" and stays so)
+        if (!state.model) { if (++tries < 400) setTimeout(tick, 300); return; }
         try { openViews(m[1], set); } catch { /* not booted yet */ }
         if (!document.querySelector('.views-window') && ++tries < 200) setTimeout(tick, 300);
     };

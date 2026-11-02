@@ -921,6 +921,7 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
      */
     const storedEvents = cachedEvents || {};
     const eventsNow = new Map();
+    const eventMissList = [];
 
     /** The end year of a node — when its own edge to each child begins. */
     const endOf = (l) => {
@@ -1472,6 +1473,8 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
         const storeKey = `${keyOf(node)}|${b.id}`;
         const sig = eventSignature(cfg, rollOf(node), b, yearOf(b), founding);
         const kept = [storedEvents[storeKey] || []].flat().find((x) => x?.sig === sig);
+        // (a stored contact not reused, kept for eventMisses: why a cache did not help)
+        if (!kept && storedEvents[storeKey]) eventMissList.push({ storeKey, sig, stored: [storedEvents[storeKey]].flat().map((x) => x?.sig) });
         if (kept) {
             const out = { ...revivePhonemes(kept.out), b };
             eventCache.set(key, out);
@@ -1608,6 +1611,14 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
      * language has the word already, inherited or brought by contact.
      */
     function speciesOf(node, cs, founding, upTo, already) {
+        // kept like contact (the lenders are other families, covered by the family's fingerprint); a full project's only
+        const storeKey = `species|${keyOf(node)}|${upTo}`;
+        const sig = edgeSignature({ species: true, upTo: String(upTo), to: cs.to, born: node.born,
+            already: [...already].filter((e) => !e.retired && !e.paradigm).map((e) => e.gloss).sort() }, cfg, founding);
+        if (resolveExternal) {
+            const kept = [storedEvents[storeKey] || []].flat().find((x) => x?.sig === sig);
+            if (kept) return revivePhonemes(kept.out);
+        }
         const out = [];
         const has = new Set([...founding.entries, ...already].filter((e) => !e.retired && !e.paradigm).map((e) => e.gloss));
         for (const s of cfg.species?.later || []) {
@@ -1625,6 +1636,7 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
             if (!w) w = coinSpecies(s, now, rng, s.year);
             if (w) { out.push(w); has.add(s.gloss); }
         }
+        if (resolveExternal) eventsNow.set(storeKey, { sig, out });
         return out;
     }
 
@@ -1760,6 +1772,8 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
         generatedEdges() {
             return Object.fromEntries([...generatedNow].map(([k, { sig, cs }]) => [k, { sig, cs: serialiseChangeSet(cs) }]));
         },
+        /** Stored contact this project had under a key but could not reuse (its signature differed). */
+        eventMisses: () => eventMissList,
         /** The contact worked out afresh in this project, to store while the family's fingerprint holds: { key: { sig, out } }. */
         generatedEvents() {
             return Object.fromEntries([...eventsNow].map(([k, v]) => [k, JSON.parse(JSON.stringify(compactPhonemes(v)))]));

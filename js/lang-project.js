@@ -83,8 +83,7 @@ export async function loadLangConfigs() {
     // each family's sound changes as generated before (server.js /api/cache/changesets): half the work of deriving a language
     try {
         const res = await fetch('/api/cache/changesets', { cache: 'no-store' });
-        if (res.ok) { const j = await res.json(); STORED = j.families || {}; STORED_ENGINE = j.engine || null; }
-        STORED_AT = null;   // the first chart the page derives from: stored contact is for it alone
+        if (res.ok) { const j = await res.json(); STORED = j.families || {}; STORED_ENGINE = j.engine || null; STORED_REV = j.rev ?? null; }
     } catch { /* no cache: every family generates its changes */ }
     try {
         const res = await fetch(DATA('lang-config.json'), { cache: 'no-store' });
@@ -225,7 +224,8 @@ export function projectFor(model, langId, presentYear, { shallow = false } = {})
     }
 
     const tree = model.languages.filter((l) => familyRootOf(model, l.id) === rootId);
-    const familyKey = keyOfRoot(model, rootId);
+    // the family's name for its stored derivations, as the scripts name it (scripts/world.js familyOfLang): its id where configured, else its first id
+    const familyKey = CONFIGS[rootId] ? rootId : keyOfRoot(model, rootId);
     const project = createProject({
         tree,
         names: tree.map((l) => l.name),
@@ -254,11 +254,11 @@ export function projectFor(model, langId, presentYear, { shallow = false } = {})
         },
         borrowings: model.borrowings || [],
         cachedEdges: STORED[familyKey]?.edges || null,
-        // contact, only for the chart as it was when the page loaded (an edit since may have changed a donor)
-        cachedEvents: !shallow && model === (STORED_AT ??= model) ? STORED[familyKey]?.events || null : null,
+        // contact, only for the chart the fingerprints were of (its saved revision): an edit since may have changed a donor
+        cachedEvents: asStored(model, shallow) ? STORED[familyKey]?.events || null : null,
     });
     // a shallow project (a donor's, without its own foreign contact) keeps no contact of its own
-    unsaved.add({ familyKey, project, asLoaded: !shallow && model === STORED_AT });
+    unsaved.add({ familyKey, project, asLoaded: asStored(model, shallow) });
     clearTimeout(saveTimer);
     saveTimer = setTimeout(saveGenerated, 4000);
     projects.set(cacheKey, project);
@@ -272,7 +272,11 @@ export function projectFor(model, langId, presentYear, { shallow = false } = {})
  * when the server's engine is the one this page loaded: a page left open over
  * an engine change sends nothing.
  */
-let STORED = {}, STORED_ENGINE = null, STORED_AT = null, saveTimer = null;
+let STORED = {}, STORED_ENGINE = null, STORED_REV = null, saveTimer = null;
+const asStored = (model, shallow) => !shallow && STORED_REV != null && model?.rev === STORED_REV;
+/** What the page has of the stored derivations (for checking the cache from the console). */
+export const storedInfo = () => ({ rev: STORED_REV, engine: STORED_ENGINE, families: Object.fromEntries(Object.entries(STORED).map(([k, v]) => [k, { edges: Object.keys(v.edges || {}).length, events: Object.keys(v.events || {}).length }])),
+    projects: [...unsaved].map(({ familyKey, project: p, asLoaded }) => ({ familyKey, asLoaded, misses: p.eventMisses?.().slice(0, 3) || [], made: Object.keys(p.generatedEvents?.() || {}), madeEdges: Object.keys(p.generatedEdges?.() || {}) })) });
 const unsaved = new Set();
 function saveGenerated() {
     for (const item of [...unsaved]) {

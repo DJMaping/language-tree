@@ -25,6 +25,7 @@
     "views": "node scripts/build-views.js",
     "gazetteer": "node --max-old-space-size=8000 scripts/build-gazetteer.js",
     "refresh": "node scripts/refresh.js",
+    "warm": "node scripts/warm-cache.js",
     "lastnu": "node scripts/build-lastnu.js",
     "typology": "node scripts/typology-score.js",
     "report": "node scripts/lang-report.js",
