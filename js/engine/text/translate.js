@@ -743,6 +743,13 @@ function tokenise(sentence) {
     const pw = Object.keys(PREPS).filter((x) => !/\s|without|except/.test(x)).join('|');
     s = s.replace(new RegExp(`\\b(?:${pw}) (?:or|and) (${pw}) `, 'g'), '$1 ');
     for (const p of PHRASES()) s = s.replace(new RegExp(`\\b${p}\\b`, 'g'), p.replace(/\s/g, '_'));
+    // "a 32-panel hand-stitched construction": a figure and a noun, then a noun and a participle, before a noun is that
+    // noun with the participle as its quality, "of 32 panels" ("a stitched construction of 32 panels")
+    s = s.replace(/\b(\d[\d,§]*)-([a-z]+) ([a-z]+)-([a-z]+) ([a-z]+)(?![\w-])/g, (m, n, x, x2, done, noun) => {
+        const v = verbOf(done);
+        if (!nounOf(x) || !nounOf(x2) || !v || !['PST', 'PRF'].includes(v.tense) || /ing$/.test(done) || done === 'based' || !nounOf(noun) || (verbOf(noun) && !nounOf(noun))) return m;
+        return `${done} ${noun} of ${n} ${englishPlural(x)}`;
+    });
     // "the 300-seat parliament", "a 16-team tournament": a figure and a noun before another noun is that noun "of 300 seats"
     // (before two nouns, "the 22-player squad rule", the second is the head: "the squad rule of 22 players"; not before three)
     // (a figure in thousands too, "a 48,000-seat venue"; not before a word hyphened to the next, "the 32-panel hand-stitched construction")
@@ -763,6 +770,21 @@ function tokenise(sentence) {
     const named = new Set((sentence.match(/\p{Lu}\p{L}*(?:-\p{L}+)+/gu) || []).map((x) => x.toLowerCase()));
     // ("Anymna's post-independence history", "the pre-war period": the noun after or before the thing, "history after independence"; not a name, "the Pre-History Period")
     s = s.replace(/\b(pre|post)-([a-z]+) ([a-z]+)\b/g, (m, when, what, noun) => (!named.has(`${when}-${what}`) && nounOf(what) && nounOf(noun) && !verbOf(noun) ? `${noun} ${when === 'pre' ? 'before' : 'after'} ${what}` : m));
+    // "hand-stitched shirts", "a tournament-issued ball", "the government-owned company", "rain-fed farming": a noun and a
+    // past participle before a noun is said as the participle, the noun's quality ("stitched shirts"): said as "shirts
+    // stitched by hand" it read well alone but broke the wiki's long noun phrases ("state-led efforts to increase...")
+    // "newly-built", "widely-held": the adverb and the participle, which the translator reads as the noun's quality;
+    // "well-known" is famous, "well-developed" developed (its "well" a degree the languages leave unsaid)
+    // (not "-based", "land-based" is based on the land, nor a first part that is a degree, "self-made", "half-built")
+    s = s.replace(/\bwell-known\b/g, 'famous').replace(/\b([a-z]+ly)-([a-z]+)\b/g, (m, adv, p) => (lyAdverb(adv) && verbOf(p) && ['PST', 'PRF'].includes(verbOf(p).tense) ? `${adv} ${p}` : m))
+        .replace(/\b(?:well|ill)-([a-z]+)\b/g, (m, p) => (verbOf(p) && ['PST', 'PRF'].includes(verbOf(p).tense) && !/ing$/.test(p) ? p : m));
+    const DEGREE_FIRST = new Set(['self', 'half', 'ever', 'much', 'long', 'short', 'high', 'low', 'far', 'fast', 'hard', 'new', 'old', 'full', 'free', 'so', 'part', 'over', 'under', 'out', 'up', 'down']);
+    s = s.replace(/\b([a-z]+)-([a-z]+) ([a-z]+)(?![\w-])/g, (m, x, done, noun) => {
+        const v = verbOf(done);
+        if (named.has(`${x}-${done}`) || !v || !['PST', 'PRF'].includes(v.tense) || /ing$/.test(done) || done === 'based' || DEGREE_FIRST.has(x)) return m;
+        if (!nounOf(x) || verbOf(x) && !nounOf(x) || !nounOf(noun) || (verbOf(noun) && !nounOf(noun)) || PREPS[noun] || AUX.has(noun)) return m;
+        return `${done} ${noun}`;
+    });
     const known = (p, last) => p.length > 1 && englishWord(p) && !(last && verbOf(p) && /(s|ed|ing)$/.test(p));
     const allKnown = (ps) => ps.every((p, k) => known(p, k === ps.length - 1));
     s = s.replace(/[a-z]+(?:-[a-z]+)+/g, (m, at, all) => {
@@ -1231,6 +1253,22 @@ function auxAfter(toks, s) {
     return toks[k]?.w === ',' && AUXES.includes(toks[k + 1]?.w);
 }
 
+/**
+ * Whether the clause's own verb comes after a participle's phrase ("the company owned by the government | built the
+ * stadium", "the soldiers camped by the river | ate"): a preposition at `s`, its noun phrase, then a verb in the past
+ * or the present that is no noun. Then the participle before it is no verb of the clause.
+ */
+function verbAfterPhrase(toks, s) {
+    if (!PREPS[toks[s]?.w]) return false;
+    const [np, j] = readNP(toks, s + 1, new Set());
+    const v = np && toks[j] && !atBoundary(toks[j]) ? verbOf(toks[j].w) : null;
+    if (!v || !['PST', 'PRS'].includes(v.tense) || nounOf(toks[j].w) || AUX.has(toks[j].w)) return false;
+    // (followed by what a verb takes, a thing, a quality or the end: not by a preposition, as a participle of its own is,
+    // "the electricity generated in 1764", "companies existed under lease", nor by an adverb and one, "settled only after")
+    const next = toks[j + 1];
+    return !next || atBoundary(next) || (!PREPS[next.w] && !(advOf(next.w) && PREPS[toks[j + 2]?.w ?? '']) && !CONJ.has(next.w));
+}
+
 /** Take each relative clause out of the sentence and hang it on its noun. */
 const SUBJECT_PRONOUNS = new Set(['i', 'you', 'he', 'she', 'we', 'they']);
 function extractRelatives(toks, missing) {
@@ -1252,7 +1290,7 @@ function extractRelatives(toks, missing) {
             && (finiteIn(toks, r - 1) || isVerbish(toks[nameEnd(r + 1)]) || auxAfter(toks, nameEnd(r + 1)));
         const reduced = naming || (!zero && !participle && !REL_WORDS.has(w) && !!vw && ['PST', 'PRF'].includes(vw.tense) && participleForm(w) && !AUX.has(w)
             && (!!PREPS[toks[r + 1]?.w] || ['is', 'are', 'was', 'were'].includes(toks[r + 1]?.w) || (['only', 'later', 'first', 'then'].includes(toks[r + 1]?.w) && !!PREPS[toks[r + 2]?.w]))
-            && (toks[r - 1].proper || (!!nounOf(toks[r - 1].w) && !PRONOUNS[toks[r - 1].w])) && (finiteIn(toks, r - 1) || auxAfter(toks, r + 1) || inApposition(toks, r - 1)));
+            && (toks[r - 1].proper || (!!nounOf(toks[r - 1].w) && !PRONOUNS[toks[r - 1].w])) && (finiteIn(toks, r - 1) || auxAfter(toks, r + 1) || inApposition(toks, r - 1) || (!toks[r - 1].proper && verbAfterPhrase(toks, r + 1))));
         // "the rules governing the game were changed", "the regulations governing late replacement were administered": a doing in -ing
         // right after its noun, with what it governs and the clause's own verb to come, is "which govern" (not "a replacement rotating
         // trophy", the -ing a quality before its noun; nor a verb's own -ing, "were governing")
@@ -1605,7 +1643,8 @@ function readNP(toks, i, missing, { compound = true, objectAt = false } = {}) {
         const nounNext = !!toks[i + 1] && (!!nounOf(toks[i + 1].w) || (!!adjOf(toks[i + 1].w) && !nounOf(toks[i + 1].w) && (!!nounOf(toks[i + 2]?.w ?? '') || !!toks[i + 2]?.proper)));
         // (not a past after a name, which is its verb: "Delet suffered political turmoil")
         // (and "drawn", "grown", "known": "a drawn coastal landscape")
-        const pv = !np.head && !np.pron && /(ing|ed|en|wn)$/.test(w) && !adjOf(w) && (!nounOf(w) || (/ing$/.test(w) && nounNext)) && !(np.proper && !np.det && /ed$/.test(w)) ? verbOf(w) : null;
+        // (an irregular one too after a determiner or a quality: "the newly built bridge", "a well made boat")
+        const pv = !np.head && !np.pron && (/(ing|ed|en|wn)$/.test(w) || ((np.det || np.adjs.length) && !AUX.has(w) && ['PST', 'PRF'].includes(verbOf(w)?.tense))) && !adjOf(w) && (!nounOf(w) || (/ing$/.test(w) && nounNext)) && !(np.proper && !np.det && /ed$/.test(w)) ? verbOf(w) : null;
         if (pv && ['PROG', 'PST', 'PRF'].includes(pv.tense) && nounNext && !verbOf(toks[i + 1].w)?.tense?.match(/PST|PRF/) && !AUX.has(toks[i + 1].w)) { np.adjs.push(pv.gloss); any = true; continue; }
         // "a very beautiful sunset": "very" with its adjective
         if (w === 'very' && !np.head && adjOf(toks[i + 1]?.w ?? '')) { np.adjs.push('very'); any = true; continue; }
