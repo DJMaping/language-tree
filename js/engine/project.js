@@ -968,6 +968,7 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
     const lifeLoansCache = new Map();
     const atCache = new Map();
     const rateCache = new Map();
+    // the donors being worked out, each as it stood in a year (`id@year`): only the very same one asked for again is a circle
     const resolving = new Set();
 
     /**
@@ -1482,10 +1483,17 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
             return out;
         }
         // Mutual borrowing is normal (English and French have done it for 900
-        // years); the second direction of a cycle is skipped rather than
-        // recursing forever.
-        if (resolving.has(b.fromId)) return null;
-        resolving.add(node.id);
+        // years). A donor is taken as it stood in the year of contact, which
+        // asks only for contact before then, so borrowing back and forth over
+        // the centuries is no circle: Kaastini lent to Fekunza Dahen in 1050
+        // and Standard Dahen to Kaastini in 1681, and the 1681 loans need
+        // Kaastini as it stood in 1050, not as it stands. Only the very same
+        // donor in the very same year asked for again is a circle, and is
+        // skipped (2 Nov 2026: skipping any donor still being worked out made
+        // a language's words depend on which language was derived first).
+        const want = `${b.fromId}@${yearOf(b)}`;
+        if (resolving.has(want)) return null;
+        resolving.add(want);
         let donorState = null;
         /**
          * A donor in ANOTHER family is asked of the world (`resolveExternal`),
@@ -1499,7 +1507,7 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
                 ? stateAtYear(api, b.fromId, yearOf(b))
                 : (resolveExternal ? resolveExternal(b.fromId, yearOf(b)) : null);
         } catch { donorState = null; }
-        resolving.delete(node.id);
+        resolving.delete(want);
         const out = { b, year: yearOf(b), loans: [], areal: [], arealSyntax: null };
         if (donorState) {
             const rng = derive(cfg.seed, rollOf(node), `contact:${b.id}`);
