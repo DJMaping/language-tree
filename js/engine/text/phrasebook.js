@@ -35,5 +35,34 @@ export const PHRASEBOOK = [
     },
 ];
 
+/**
+ * Conversations (2 Nov 2026, for hearing the languages spoken between two
+ * people): short scenes a traveller meets, as a course book's dialogues go,
+ * the two speakers said in two voices. The speakers are roles, not people
+ * with names, and the only names are the canon ones the book is set with.
+ */
+export const CONVERSATIONS = [
+    {
+        id: 'meeting', title: 'Meeting someone', who: ['A traveller', 'Someone of the town'],
+        lines: [[0, 'Good morning.'], [1, 'Good morning. How are you?'], [0, 'I am well, thank you. And you?'], [1, 'I am well too. Where do you come from?'],
+            [0, 'I come from far away.'], [1, 'Welcome to {city}!'], [0, 'Thank you.']],
+    },
+    {
+        id: 'way', title: 'Asking the way', who: ['A traveller', 'Someone in the street'],
+        lines: [[0, 'Excuse me.'], [1, 'Yes?'], [0, 'Where is the market?'], [1, 'Go straight on, then go left.'], [0, 'Is it far?'],
+            [1, 'No, it is near.'], [0, 'Thank you.'], [1, 'Goodbye.']],
+    },
+    {
+        id: 'market', title: 'At the market', who: ['A traveller', 'A trader'],
+        lines: [[1, 'Good morning! Good fish and good bread!'], [0, 'How much is this fish?'], [1, 'Three coins.'], [0, 'This is too expensive.'],
+            [1, 'Two coins, then.'], [0, 'Good. Bread and salt, please.'], [1, 'Thank you. Come again!']],
+    },
+    {
+        id: 'inn', title: 'At the inn', who: ['A traveller', 'The innkeeper'],
+        lines: [[0, 'Good evening. Where can I sleep?'], [1, 'Here. Are you hungry?'], [0, 'I am hungry and thirsty.'], [1, 'The food is good. Do you eat meat?'],
+            [0, 'No. I do not eat meat.'], [1, 'Then fish and bread, and water.'], [0, 'Thank you. Good night.'], [1, 'Good night.']],
+    },
+];
+
 /** The numbers a phrasebook lists. */
 export const PHRASEBOOK_NUMBERS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 50, 100, 1000];

@@ -65,21 +65,38 @@ function play(buf) {
     return new Promise((resolve) => { src.onended = () => { if (playing === src) playing = null; resolve(); }; });
 }
 
+// the AI voice's recordings asked for in this visit (a conversation asks for its next line while one is said)
+const made = new Map();
+function aiAudio(ipa, aiVoice) {
+    const sp = speed() === 'slow' ? 0.75 : 1;
+    const key = `${aiVoice}|${sp}|${ipa}`;
+    if (!made.has(key)) {
+        made.set(key, fetch('/api/speak', {
+            method: 'POST', headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ ipa, voice: aiVoice, speed: sp }),
+        }).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null));
+        if (made.size > 300) made.delete(made.keys().next().value);
+    }
+    return made.get(key);
+}
+
+// a conversation under way; any other ▶ stops it
+let turn = 0;
+
 /** Say the IPA; resolves when it has been said (or at once if it could not be). */
 export async function say(ipa, opts = {}) {
     if (!ipa) return;
     const ticket = ++asked;
+    if (!opts.inTurn) turn++;
     try {
         ctx ??= new (window.AudioContext || window.webkitAudioContext)();
         if (ctx.state === 'suspended') ctx.resume();
         if (engine() === 'ai' && aiVoiceReady()) {
             try {
-                const r = await fetch('/api/speak', {
-                    method: 'POST', headers: { 'content-type': 'application/json' },
-                    body: JSON.stringify({ ipa, voice: opts.aiVoice || AI_VOICES[voice()], speed: speed() === 'slow' ? 0.75 : 1 }),
-                });
-                if (r.ok) {
-                    const buf = await ctx.decodeAudioData(await r.arrayBuffer());
+                const bytes = await aiAudio(ipa, opts.aiVoice || AI_VOICES[voice()]);
+                if (bytes) {
+                    // (decoding uses the bytes up: a copy is decoded, the recording kept for another time)
+                    const buf = await ctx.decodeAudioData(bytes.slice(0));
                     // a later ▶ asked while this was being made wins
                     if (ticket !== asked) return;
                     return await play(buf);
@@ -94,6 +111,25 @@ export async function say(ipa, opts = {}) {
         return await play(buf);
     } catch (err) { console.warn('Could not play the sound:', err); }
 }
+
+/**
+ * A conversation said: each line in its speaker's voice in turn ('low' or 'high'), the next made while one is
+ * said, a breath between; onLine(k) as line k begins, onLine(-1) at the end (or when stopped). Any other ▶ stops it.
+ */
+export async function sayInTurn(lines, onLine = () => {}) {
+    const mine = ++turn;
+    for (let k = 0; k < lines.length; k++) {
+        if (mine !== turn) break;
+        const next = lines[k + 1];
+        if (next && engine() === 'ai' && aiVoiceReady()) aiAudio(next.ipa, AI_VOICES[next.who]);
+        onLine(k);
+        await say(lines[k].ipa, { inTurn: true, aiVoice: AI_VOICES[lines[k].who], ...VOICES[lines[k].who] });
+        await new Promise((r) => setTimeout(r, 350));
+    }
+    onLine(-1);
+}
+/** Stop whatever is being said. */
+export function hush() { turn++; asked++; playing?.stop(); playing = null; }
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /** A small ▶ that says the IPA given; given the language too, each word with its stress where the language puts it. */

@@ -2,7 +2,8 @@
  * A phrasebook (31 Oct 2026): a traveller's book of a language as it stands,
  * section by section (js/engine/text/phrasebook.js): each phrase in English,
  * in the language's own letters (▶ to hear it), in its script, and in IPA;
- * then the numbers, in words and in the script's numerals. The names in it
+ * then conversations, two speakers in two voices (2 Nov 2026); then the
+ * numbers, in words and in the script's numerals. The names in it
  * are the language's own country and that country's largest city, read in
  * its sounds. Printable. Worked out live, so a reroll changes it.
  */
@@ -13,10 +14,10 @@ import { loadScripts, scriptOf, writePassage, SCRIPTS_CHANGED } from '../engine/
 import { writeWord, wordSvg } from '../engine/script/write.js';
 import { parseWord } from '../engine/features.js';
 import { numberWords, monthNames, weekdayNames, calendarCustoms } from '../engine/lexicon/calendar.js';
-import { PHRASEBOOK, PHRASEBOOK_NUMBERS } from '../engine/text/phrasebook.js';
+import { PHRASEBOOK, PHRASEBOOK_NUMBERS, CONVERSATIONS } from '../engine/text/phrasebook.js';
 import { loadGazetteer } from './places.js';
 import { namesFor, setterFor } from './texts.js';
-import { sayButton } from '../speech.js';
+import { sayButton, sayInTurn, voice } from '../speech.js';
 
 let SCRIPTS = null;
 window.addEventListener(SCRIPTS_CHANGED, () => { SCRIPTS = null; });
@@ -82,6 +83,17 @@ export async function render(el, ctx) {
             }).join('');
             return `<h3>${esc(sec.title)}</h3><table class="views-table compact pb-table">${rows}</table>`;
         });
+        // conversations: their two speakers in two voices, the first in the voice chosen (▶ beside the title says it all)
+        const talks = CONVERSATIONS.map((c, ci) => {
+            const rows = c.lines.map(([who, en], k) => {
+                const english = fill(en);
+                const r = set(english);
+                for (const m of r.missing) missing.add(m);
+                const said = r.sentences.map((x) => `${x.ipa}${x.spelling.endsWith('?') ? '?' : ''}`).join(' ‖ ');
+                return `<tr data-line="${k}" data-who="${who}"><td><span class="pb-who">${esc(c.who[who])}</span><br>${esc(english)}</td><td><b>${esc(r.sentences.map((x) => x.spelling).join(' '))}</b> ${sayButton(said, 'Hear it', st)}<div class="pb-script">${script(r.sentences.flatMap((x) => x.words))}</div><div class="ipa hint">/${esc(r.sentences.map((x) => x.ipa).join(' ‖ '))}/</div></td></tr>`;
+            }).join('');
+            return `<h4 class="pb-talk-title">${esc(c.title)} <button type="button" class="btn pb-talk" data-talk="${ci}" title="The conversation said by its two speakers in turn">Hear the conversation</button></h4><table class="views-table compact pb-table" data-talk="${ci}">${rows}</table>`;
+        });
         // the numbers, in words and (where the script has them) its numerals
         const numerals = (n) => {
             const by = new Map((sc?.stage.numerals || []).map((x) => [x.value, x]));
@@ -119,10 +131,19 @@ export async function render(el, ctx) {
         out.innerHTML = `<h2 class="pb-title">${esc(lang.name)} phrasebook</h2>
           <div class="hint">${esc(lang.name)} as it is spoken in ${presentYear} AFA${sc ? `, written in the ${esc(sc.stage.name)}` : ', not yet written'}.${where} ▶ says each phrase.</div>
           ${sections.join('')}
+          <h3>Conversations</h3><div class="hint">Two people talking, each in a voice of their own.</div>${talks.join('')}
           <h3>Numbers</h3><table class="views-table compact pb-table">${numberRows}</table>
           <h3>Days of the week</h3><table class="views-table compact pb-table">${dayRows}</table>
           <h3>Months</h3><table class="views-table compact pb-table">${monthRows}</table>
           ${missing.size ? `<div class="hint">No word yet for: ${esc([...missing].join(', '))} (left in English, in angle brackets).</div>` : ''}`;
+        const first = voice(), other = first === 'low' ? 'high' : 'low';
+        for (const b of out.querySelectorAll('.pb-talk')) {
+            b.addEventListener('click', () => {
+                const rows = [...out.querySelectorAll(`table[data-talk="${b.dataset.talk}"] tr[data-line]`)];
+                const lines = rows.map((tr) => ({ ipa: tr.querySelector('[data-say]')?.getAttribute('data-say'), who: tr.dataset.who === '0' ? first : other }));
+                sayInTurn(lines, (k) => rows.forEach((tr, i) => tr.classList.toggle('pb-now', i === k)));
+            });
+        }
     } catch (err) {
         out.innerHTML = `<div class="views-empty">${esc(err.message)}</div>`;
         console.error(err);
