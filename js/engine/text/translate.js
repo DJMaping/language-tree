@@ -1071,7 +1071,7 @@ const isVerbish = (t) => !!t && (AUX.has(t.w) || !!verbOf(t.w) || (/[^e]ed$/.tes
 const atBoundary = (t) => !t || [',', ';', ':', '.', '!', '?'].includes(t.w);
 /** Whether "no" at k counts what follows it ("no man", "no bespoke trophy") rather than answering ("No, I will not go"). */
 // (a participle before a noun is of what it counts too: "no rotating cup was awarded", "no opening match")
-const noCounts = (toks, k) => { const n = toks[k + 1]; return !atBoundary(n) && !PRONOUNS[n.w] && !AUX.has(n.w) && !(verbOf(n.w) && !nounOf(n.w) && !(/(ing|ed|en)$/.test(n.w) && !!nounOf(toks[k + 2]?.w ?? ''))) && !CONJ.has(n.w); };
+const noCounts = (toks, k) => { const n = toks[k + 1]; return !atBoundary(n) && !PRONOUNS[n.w] && !AUX.has(n.w) && !['no', 'yes'].includes(n.w) &&!(verbOf(n.w) && !nounOf(n.w) && !(/(ing|ed|en)$/.test(n.w) && !!nounOf(toks[k + 2]?.w ?? ''))) && !CONJ.has(n.w); };
 /** Whether a word, after the one before it, still belongs to a noun phrase ("the horse", "drink water"), so a noun that is a verb too is the noun. */
 const inNP = (prev) => !!prev && (DETS.has(prev) || !!PREPS[prev] || !!numberGlosses(prev) || !!QUANT[prev] || (!!adjOf(prev) && !nounOf(prev)) || (!!verbOf(prev) && !AUX.has(prev)));
 
@@ -2216,8 +2216,8 @@ export function analyseEnglish(text) {
         let evidence = null, body = trimmed;
         // "it is cold, isn't it?": the tag only asks, so the sentence is the question
         body = body.replace(/,\s*(is|are|was|were|do|does|did|will|would|can|could|has|have|had|should|must)(n[’']t| not)?\s+(it|he|she|they|you|we|i|there)\s*\?$/i, '?');
-        // "What a beautiful day!": a very beautiful day; "How beautiful the river is!": the river is very beautiful
-        if (trimmed.endsWith('!')) body = body.replace(/^what (an?) /i, '$1 very ').replace(/^how ([a-z]+) (.+?) (is|are|was|were)!$/i, (m, a, rest, cop) => `${rest} ${cop} very ${a}!`);
+        // "What a beautiful day!": a very beautiful day; "What a goal!": a great goal; "How beautiful the river is!": the river is very beautiful
+        if (trimmed.endsWith('!')) body = body.replace(/^what an? ([a-z]+)!$/i, (m, w) => (adjOf(w.toLowerCase()) || !nounOf(w.toLowerCase()) ? m : `a great ${w}!`)).replace(/^what (an?) /i, '$1 very ').replace(/^how ([a-z]+) (.+?) (is|are|was|were)!$/i, (m, a, rest, cop) => `${rest} ${cop} very ${a}!`);
         for (const [re, kind] of EVIDENCE_FRAMES) {
             const m = body.match(re);
             if (m && body.length > m[0].length + 2) { evidence = kind; body = body.slice(m[0].length); break; }
