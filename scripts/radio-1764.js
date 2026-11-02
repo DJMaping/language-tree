@@ -19,31 +19,11 @@ import fs from 'fs';
 import { stateInWorld } from './world.js';
 import { translate } from '../js/engine/text/translate.js';
 import { speak, wav, RATE } from '../js/engine/speech/synth.js';
-import { parseWord } from '../js/engine/features.js';
-import { buildRomanisation } from '../js/engine/phonology/romanise.js';
 
 const lang = process.argv[2] || 'lastnu';
 const outPath = process.argv[3] || `final-1764-${lang}.wav`;
 
-// Lastnu is built once (data/lastnu.json), as the app reads it (js/lang-project.js lastnuState)
-function lastnuState() {
-  const L = JSON.parse(fs.readFileSync(new URL('../data/lastnu.json', import.meta.url), 'utf8')).language;
-  const parse = (ipa) => { try { return parseWord(ipa); } catch { return []; } };
-  const inventory = { consonants: L.consonants.flatMap(parse), vowels: L.vowels.flatMap(parse) };
-  const romanisation = buildRomanisation(inventory);
-  const entries = L.entries.map((e) => ({ ...e, form: parse(e.ipa), retired: false, paradigm: false, wider: false, irregular: false, derivedFrom: null }));
-  const byId = new Map(entries.map((e) => [e.id, e]));
-  const classes = Object.fromEntries(Object.entries(L.paradigm.classes).map(([k, c]) => [k, {
-    ...c, exemplarGloss: byId.get(c.exemplarId)?.gloss ?? '', exemplarForm: byId.get(c.exemplarId)?.ipa ?? '',
-    cells: Object.fromEntries(Object.entries(c.cells).map(([cell, ipa]) => [cell, { form: parse(ipa), ipa }])),
-  }]));
-  return {
-    langId: 'lastnu', isProto: false, parentId: null, node: null, inventory, phonotactics: L.phonotactics, romanisation, phonemicRomanisation: romanisation,
-    spellings: null, orthographyFrozen: false, entries, histories: new Map(), paradigm: { categories: L.paradigm.categories, classes }, syntax: L.syntax,
-    changeSet: null, stats: null, constructed: true,
-  };
-}
-const st = lang === 'lastnu' ? lastnuState() : stateInWorld(lang, 1764);
+const st = stateInWorld(lang, 1764);
 if (!st) throw new Error(`no language ${lang}`);
 
 // who the feed is for: the world feed is even-handed, a home feed is not

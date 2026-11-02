@@ -83,7 +83,7 @@ export async function render(el, ctx) {
         const sc = scriptOf(SCRIPTS, node.id, year, (x) => model.byId.get(x)?.parentId);
         const t = translate(st, state.text);
         if (!sc) {
-            out.innerHTML = `<div class="views-empty">In ${yr(year)} ${esc(node.name)} was not yet written: no script had reached it. It would have been said:</div>${t.sentences.map((x) => `<p><b>${esc(x.spelling)}</b> /${esc(x.ipa)}/ ${sayButton(x.ipa)}</p>`).join('')}`;
+            out.innerHTML = `<div class="views-empty">In ${yr(year)} ${esc(node.name)} was not yet written: no script had reached it. It would have been said:</div>${t.sentences.map((x) => `<p><b>${esc(x.spelling)}</b> /${esc(x.ipa)}/ ${sayButton(x.ipa, 'Hear it', st)}</p>`).join('')}`;
             return;
         }
         const stage = sc.stage;
@@ -136,7 +136,7 @@ export async function render(el, ctx) {
           ${cut ? `<g fill="rgba(255,255,255,0.35)" transform="translate(1.2,1.2)">${placed}</g>` : ''}<g fill="${medium.ink}">${placed}</g></svg>`;
         out.innerHTML = `<div class="in-art">${svg}</div>
           <div class="hint">${esc(node.name)} in ${yr(year)}, written in the ${esc(stage.name)} on ${esc(medium.name)}${stage.direction === 'boustrophedon' ? ', its lines turning as the ox ploughs' : stage.direction === 'rtl' ? ', right to left' : vertical ? ', in columns from the right' : ''}.</div>
-          ${t.sentences.map((x) => `<p><b>${esc(x.spelling)}</b> /${esc(x.ipa)}/ ${sayButton(x.ipa)}<br><span class="hint">${esc(x.english ?? '')}</span></p>`).join('')}
+          ${t.sentences.map((x) => `<p><b>${esc(x.spelling)}</b> /${esc(x.ipa)}/ ${sayButton(x.ipa, 'Hear it', st)}<br><span class="hint">${esc(x.english ?? '')}</span></p>`).join('')}
           ${t.missing?.size || t.missing?.length ? `<div class="hint">No word yet for: ${esc([...(t.missing || [])].join(', '))}.</div>` : ''}`;
     } catch (err) {
         out.innerHTML = `<div class="views-empty">${esc(err.message)}</div>`;

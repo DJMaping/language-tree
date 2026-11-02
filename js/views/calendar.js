@@ -83,7 +83,7 @@ export async function render(el, ctx) {
         const date = dateWords(st, customs, state.date);
         out.innerHTML = `<div class="hint">${esc(node.name)} as it stood in ${yr(year)}${sc ? `, written in the ${esc(sc.stage.name)}` : ''}. Its family names the days ${customs.weekdays === 'elements' ? 'for the sun, the moon and the five elements, as China and Japan do' : 'by number, as Hebrew and Portuguese do'}, and writes a date ${ORDER[customs.dateOrder]}.</div>
           <h4 class="ty-head">A date</h4>
-          ${date ? `<p><b>${esc(date.spelling)}</b> /${esc(date.ipa)}/ ${sayButton(date.ipa)} ${inScript(date)}<br><span class="hint">${state.date.day} ${ENGLISH_MONTHS[state.date.month - 1]} ${state.date.year}</span></p>` : '<div class="hint">A word for this date is missing.</div>'}
+          ${date ? `<p><b>${esc(date.spelling)}</b> /${esc(date.ipa)}/ ${sayButton(date.ipa, 'Hear it', st)} ${inScript(date)}<br><span class="hint">${state.date.day} ${ENGLISH_MONTHS[state.date.month - 1]} ${state.date.year}</span></p>` : '<div class="hint">A word for this date is missing.</div>'}
           <div class="ca-cols"><div><h4 class="ty-head">Numbers</h4><table class="views-table compact"><tr><th></th><th>Said</th><th></th><th>Written</th><th>Numerals</th></tr>
             ${nums.map((n) => row(String(n), numberWords(st, n), `<td>${numerals(n)}</td>`)).join('')}</table></div>
           <div><h4 class="ty-head">Months</h4><table class="views-table compact"><tr><th></th><th>Name</th><th></th><th>Written</th><th>Meaning</th></tr>

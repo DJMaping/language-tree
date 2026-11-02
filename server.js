@@ -142,6 +142,57 @@ function broadcast(obj) {
     }
 }
 
+// --- a neural voice -----------------------------------------------------------
+// Kokoro (tools/voice/voice.py) in the venv tools/voice/setup.ps1 makes, kept
+// running once asked for; every recording is kept in data/cache/speech by what
+// was said and how, so a word is synthesised once. Without the venv the app
+// keeps its own formant voice.
+const VOICE_PY = process.env.LT_VOICE_PYTHON || path.join(os.homedir(), '.lt-voice', 'venv', 'Scripts', 'python.exe');
+const SPEECH_DIR = path.join(ROOT, 'data', 'cache', 'speech');
+let voiceProc = null, voiceStarting = null, voiceUp = false, voiceSeq = 0;
+const voiceJobs = new Map();
+function voiceWorker() {
+    if (voiceStarting) return voiceStarting;
+    voiceStarting = new Promise((resolve) => {
+        let buf = '';
+        voiceProc = spawn(VOICE_PY, [path.join(ROOT, 'tools', 'voice', 'voice.py'), '--serve'], { cwd: ROOT, env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });
+        voiceProc.stdout.on('data', (d) => {
+            buf += d;
+            let k;
+            while ((k = buf.indexOf('\n')) >= 0) {
+                const line = buf.slice(0, k); buf = buf.slice(k + 1);
+                let m; try { m = JSON.parse(line); } catch { continue; }
+                if (m.ready) { voiceUp = true; resolve(true); } else if (voiceJobs.has(m.id)) { voiceJobs.get(m.id)(m); voiceJobs.delete(m.id); }
+            }
+        });
+        voiceProc.stderr.on('data', () => { /* the libraries' warnings */ });
+        const gone = () => { voiceUp = false; voiceProc = null; voiceStarting = null; resolve(false); for (const f of voiceJobs.values()) f({ ok: false }); voiceJobs.clear(); };
+        voiceProc.on('exit', gone);
+        voiceProc.on('error', gone);
+    });
+    return voiceStarting;
+}
+async function speakApi(req, res) {
+    let job;
+    try { job = JSON.parse(await readBody(req)); } catch { return sendJson(res, 400, { error: 'Body must be JSON: { ipa, voice, speed }.' }); }
+    const ipa = String(job?.ipa || '').slice(0, 4000), voice = String(job?.voice || 'im_nicola').replace(/[^a-z_]/g, ''), speed = Math.max(0.5, Math.min(1.5, Number(job?.speed) || 1));
+    if (!ipa.trim()) return sendJson(res, 400, { error: 'Nothing to say.' });
+    if (!fs.existsSync(VOICE_PY)) return sendJson(res, 503, { error: 'The neural voice is not set up (tools/voice/setup.ps1).' });
+    const key = crypto.createHash('sha1').update(`${VOICE_VERSION}|${voice}|${speed}|${ipa}`).digest('hex');
+    const file = path.join(SPEECH_DIR, `${key}.wav`);
+    if (!fs.existsSync(file)) {
+        if (!(await voiceWorker())) return sendJson(res, 503, { error: 'The neural voice did not start.' });
+        fs.mkdirSync(SPEECH_DIR, { recursive: true });
+        const id = ++voiceSeq;
+        const done = await new Promise((resolve) => { voiceJobs.set(id, resolve); voiceProc.stdin.write(`${JSON.stringify({ id, ipa, voice, speed, out: file })}\n`); });
+        if (!done.ok) return sendJson(res, 500, { error: done.error || 'The voice failed.' });
+    }
+    res.writeHead(200, { 'content-type': 'audio/wav', 'cache-control': 'no-store' });
+    fs.createReadStream(file).pipe(res);
+}
+// bumped when the voice's way of speaking changes, so old recordings are not reused
+const VOICE_VERSION = 2;
+
 function sendJson(res, status, obj) {
     res.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
     res.end(JSON.stringify(obj));
@@ -285,6 +336,14 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 200, { ok: true });
     }
 
+    // GET /api/voice: whether the neural voice is set up (and starts it, so the first word is quick);
+    // POST /api/speak { ipa, voice, speed }: the IPA said by it, as a WAV (tools/voice/voice.py)
+    if (pathname === '/api/voice' && req.method === 'GET') {
+        const available = fs.existsSync(VOICE_PY);
+        if (available) voiceWorker();
+        return sendJson(res, 200, { available, ready: !!voiceProc && voiceUp });
+    }
+    if (pathname === '/api/speak' && req.method === 'POST') return speakApi(req, res);
     if (pathname.startsWith('/api/history/')) return historyApi(pathname, req, res);
     if (pathname.startsWith('/api/scripts/')) return scriptsApi(pathname, req, res);
 

@@ -76,9 +76,9 @@ export async function render(el, ctx) {
                 if (/\byou(r|rs)?\b/i.test(english) && st.paradigm?.categories?.pronouns?.polite) {
                     const p = set(english, { polite: true });
                     const ps = p.sentences.map((x) => x.spelling).join(' ');
-                    if (ps !== spelling) polite = `<div class="hint">to a stranger: <b>${esc(ps)}</b> ${sayButton(p.sentences.map((x) => `${x.ipa}${x.spelling.endsWith('?') ? '?' : ''}`).join(' ‖ '))}</div>`;
+                    if (ps !== spelling) polite = `<div class="hint">to a stranger: <b>${esc(ps)}</b> ${sayButton(p.sentences.map((x) => `${x.ipa}${x.spelling.endsWith('?') ? '?' : ''}`).join(' ‖ '), 'Hear it', st)}</div>`;
                 }
-                return `<tr><td>${esc(english)}</td><td><b>${esc(spelling)}</b> ${sayButton(said)}<div class="pb-script">${script(r.sentences.flatMap((x) => x.words))}</div><div class="ipa hint">/${esc(ipa)}/</div>${polite}</td></tr>`;
+                return `<tr><td>${esc(english)}</td><td><b>${esc(spelling)}</b> ${sayButton(said, 'Hear it', st)}<div class="pb-script">${script(r.sentences.flatMap((x) => x.words))}</div><div class="ipa hint">/${esc(ipa)}/</div>${polite}</td></tr>`;
             }).join('');
             return `<h3>${esc(sec.title)}</h3><table class="views-table compact pb-table">${rows}</table>`;
         });
@@ -106,7 +106,7 @@ export async function render(el, ctx) {
                     inScript = ws.filter((x) => x.length).length ? wordSvg(sc.stage, ws.filter((x) => x.length), 20) : '';
                 } catch { inScript = ''; }
             }
-            return `<tr><td>${esc(label)}${meaning ? ` <span class="hint">(${esc(meaning)})</span>` : ''}</td><td><b>${esc(w.spelling)}</b> ${sayButton(w.ipa)}<div class="pb-script">${inScript} ${extra}</div><div class="ipa hint">/${esc(w.ipa)}/</div></td></tr>`;
+            return `<tr><td>${esc(label)}${meaning ? ` <span class="hint">(${esc(meaning)})</span>` : ''}</td><td><b>${esc(w.spelling)}</b> ${sayButton(w.ipa, 'Hear it', st)}<div class="pb-script">${inScript} ${extra}</div><div class="ipa hint">/${esc(w.ipa)}/</div></td></tr>`;
         };
         const numberRows = PHRASEBOOK_NUMBERS.map((n) => calendarRow(String(n), numberWords(st, n), numerals(n))).join('');
         // the days, by the family's custom (for the sun, the moon and the elements, or numbered, from Sunday as both count), and the months

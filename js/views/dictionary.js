@@ -12,6 +12,7 @@ import { classifierOf, classifierWord, CLASSIFIER_CLASSES } from '../engine/morp
 import { loadScripts, scriptOf, wordSvg, SCRIPTS_CHANGED } from '../engine/script/use.js';
 import { writeWord } from '../engine/script/write.js';
 import { shownGloss } from '../engine/lexicon/relabel.js';
+import { withStress } from '../engine/speech/stress.js';
 import { sayButton } from '../speech.js';
 
 let SCRIPTS = null;   // data/scripts.json, once loaded
@@ -92,7 +93,7 @@ export function render(el, ctx) {
         const slice = hits.slice(state.page * PAGE, state.page * PAGE + PAGE);
         out.innerHTML = `<div class="hint">${hits.length} of ${rows.length} words${pages > 1 ? ` · page ${state.page + 1} of ${pages} <button class="linklike" id="d-prev">‹</button> <button class="linklike" id="d-next">›</button>` : ''}</div>
           <table class="views-table"><thead><tr><th>Word</th>${script ? `<th>${esc(script.stage.name.replace(/ script( in print)?$/, ''))}</th>` : ''}<th>IPA</th><th>Meaning</th><th>Part of speech</th><th>Origin</th></tr></thead><tbody>
-          ${slice.map((r) => `<tr><td><b>${esc(r.spelling)}</b></td>${script ? `<td style="color:var(--text)">${written(r)}</td>` : ''}<td class="ipa">/${esc(r.ipa)}/ ${sayButton(r.ipa)}</td><td>${esc(r.gloss)}${r.register ? ` <span class="hint">(${esc(r.register)})</span>` : ''}</td><td>${esc(r.pos)}</td><td class="hint">${esc(r.origin)}</td></tr>`).join('')}
+          ${slice.map((r) => `<tr><td><b>${esc(r.spelling)}</b></td>${script ? `<td style="color:var(--text)">${written(r)}</td>` : ''}<td class="ipa">/${esc(r.ipa)}/ ${sayButton(r.said ?? r.ipa)}</td><td>${esc(r.gloss)}${r.register ? ` <span class="hint">(${esc(r.register)})</span>` : ''}</td><td>${esc(r.pos)}</td><td class="hint">${esc(r.origin)}</td></tr>`).join('')}
           </tbody></table>`;
         out.querySelector('#d-prev')?.addEventListener('click', () => { state.page = Math.max(0, state.page - 1); fill(); });
         out.querySelector('#d-next')?.addEventListener('click', () => { state.page += 1; fill(); });
@@ -121,6 +122,7 @@ export function render(el, ctx) {
                 entry: e,
                 spelling: spellEntry(st, e) || e.ipa,
                 ipa: e.ipa,
+                said: withStress(st, e.ipa),
                 gloss: shownGloss(e.gloss),
                 // a noun's gender, where agreement still shows it
                 pos: `${POS[e.pos] || e.pos || ''}${e.gender && (st.paradigm?.categories?.genders || []).includes(e.gender) ? ` (${GENDER_LABELS[e.gender] ?? e.gender})` : ''}${counted(e)}`,

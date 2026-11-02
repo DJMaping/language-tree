@@ -134,7 +134,7 @@ function sheetHtml(lang, model, presentYear, familyOf) {
     const sentences = SENTENCES.slice(0, 4).map((s) => { try { return renderSentence(st, s); } catch { return null; } }).filter(Boolean).map((r) => {
         let written = '';
         if (sc) { try { const w = writePassage(sc.stage, st, r.words); if (w.length) written = `<div class="pf-w">${wordSvg(sc.stage, w, 22)}</div>`; } catch { /* left out */ } }
-        return `<div class="pf-sent">${written}<b>${esc(r.spelling)}</b> <span class="ipa">/${esc(r.ipa)}/</span> ${sayButton(r.ipa)}<br><span class="hint">${esc(r.english)}</span></div>`;
+        return `<div class="pf-sent">${written}<b>${esc(r.spelling)}</b> <span class="ipa">/${esc(r.ipa)}/</span> ${sayButton(r.ipa, 'Hear it', st)}<br><span class="hint">${esc(r.english)}</span></div>`;
     });
 
     // a few phrases a visitor needs (views/phrasebook.js has the rest), each translated as it now stands
@@ -144,7 +144,7 @@ function sheetHtml(lang, model, presentYear, familyOf) {
         if (!x) return '';
         let written = '';
         if (sc) { try { const w = writePassage(sc.stage, st, wordsWithNames(st, x.words)); if (w.length) written = `<div class="pf-w">${wordSvg(sc.stage, w, 18)}</div>`; } catch { /* left out */ } }
-        return `<div class="pf-sent">${written}<b>${esc(x.spelling)}</b> ${sayButton(`${x.ipa}${x.spelling.endsWith('?') ? '?' : ''}`)} <span class="hint">${esc(english)}</span></div>`;
+        return `<div class="pf-sent">${written}<b>${esc(x.spelling)}</b> ${sayButton(`${x.ipa}${x.spelling.endsWith('?') ? '?' : ''}`, 'Hear it', st)} <span class="hint">${esc(english)}</span></div>`;
     });
 
     return `${who}

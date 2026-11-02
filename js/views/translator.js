@@ -127,7 +127,7 @@ export function render(el, ctx) {
           ${out.t.sentences.map((x) => `<div style="margin:6px 0">
             <div style="font-size:16px">${esc(x.spelling)}</div>
             ${written(id, year, st, x)}
-            <div class="ipa">/${esc(x.ipa)}/ ${sayButton(`${x.ipa}${x.spelling.endsWith('?') ? '?' : ''}`, 'Hear the sentence')}</div>
+            <div class="ipa">/${esc(x.ipa)}/ ${sayButton(`${x.ipa}${x.spelling.endsWith('?') ? '?' : ''}`, 'Hear the sentence', st)}</div>
             <div class="hint" style="font-family:var(--mono, monospace)">${esc(shownGloss(x.gloss))}</div>
           </div>`).join('')}
           ${out.t.missing.length ? `<div class="hint">No word for: ${out.t.missing.map(esc).join(', ')}</div>` : ''}

@@ -11,6 +11,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createProject, stateAtYear } from '../js/engine/project.js';
+import { parseWord } from '../js/engine/features.js';
+import { buildRomanisation } from '../js/engine/phonology/romanise.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = (rel, fallback) => {
@@ -140,8 +142,35 @@ export function familyInputs(familyKey) {
     };
 }
 
-/** Any language as it stood in a year, from whatever family, as the app derives it (for scripts). */
+/**
+ * Lastnu as the app reads it (js/lang-project.js lastnuState): built once by
+ * scripts/build-lastnu.js and shown as it was built, the same in every year.
+ */
+let lastnuCache = null;
+function lastnuState() {
+    const L = LASTNU?.language;
+    if (!L) return null;
+    if (lastnuCache) return lastnuCache;
+    const parse = (ipa) => { try { return parseWord(ipa); } catch { return []; } };
+    const inventory = { consonants: L.consonants.flatMap(parse), vowels: L.vowels.flatMap(parse) };
+    const romanisation = buildRomanisation(inventory);
+    const entries = L.entries.map((e) => ({ ...e, form: parse(e.ipa), retired: false, paradigm: false, wider: false, irregular: false, derivedFrom: null }));
+    const byId = new Map(entries.map((e) => [e.id, e]));
+    const classes = Object.fromEntries(Object.entries(L.paradigm.classes).map(([k, c]) => [k, {
+        ...c, exemplarGloss: byId.get(c.exemplarId)?.gloss ?? '', exemplarForm: byId.get(c.exemplarId)?.ipa ?? '',
+        cells: Object.fromEntries(Object.entries(c.cells).map(([cell, ipa]) => [cell, { form: parse(ipa), ipa }])),
+    }]));
+    lastnuCache = {
+        langId: 'lastnu', isProto: false, parentId: null, node: null, inventory, phonotactics: L.phonotactics, romanisation, phonemicRomanisation: romanisation,
+        spellings: null, orthographyFrozen: false, entries, histories: new Map(), paradigm: { categories: L.paradigm.categories, classes }, syntax: L.syntax,
+        changeSet: null, stats: null, constructed: true,
+    };
+    return lastnuCache;
+}
+
+/** Any language as it stood in a year, from whatever family, as the app derives it (for scripts); Lastnu as it was built. */
 export function stateInWorld(langId, year) {
+    if (langId === 'lastnu') return lastnuState();
     const fam = familyOfLang(langId);
     return fam ? stateAtYear(projectOfFamily(fam, true), langId, year) : null;
 }

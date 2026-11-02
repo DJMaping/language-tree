@@ -23,3 +23,6 @@ __pycache__/
 
 # What the builds keep between runs so a reroll rebuilds only what changed (scripts/fingerprint.js)
 data/cache/builds/
+
+# Recordings of the neural voice (tools/voice), made again on demand
+data/cache/speech/

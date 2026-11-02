@@ -66,7 +66,7 @@ export async function render(el, ctx) {
         out.innerHTML = `<div class="hint">${esc(node.name)} in ${yr(year)}: ${esc(describeCustoms(customs))}.${customs.family === 'inherited' && year < SURNAMES_FROM ? ` Family names are not inherited yet in ${yr(year)}: a parent's name instead.` : ''}${sc ? ` Written in the ${esc(sc.stage.name)}.` : ''}</div>
           <table class="views-table">${squad ? '<tr><th>No.</th><th>Position</th><th>Name</th>' : '<tr><th>Name</th>'}<th>Written</th><th>Said</th><th>What it means</th></tr>
           ${people.map((p, i) => `<tr>${squad ? `<td>${i + 1}</td><td class="hint">${SQUAD[i]}</td>` : ''}<td><b>${esc(p.full)}</b>${squad ? '' : ` <span class="hint">${p.sex === 'f' ? '♀' : '♂'}</span>`}</td><td>${written(p)}</td>
-            <td class="ipa">/${esc(p.ipa)}/ ${sayButton(p.ipa)}</td><td class="hint">“${esc(p.given.meaning)}”${p.family ? `, ${esc(p.family.meaning)}` : ''}</td></tr>`).join('')}</table>`;
+            <td class="ipa">/${esc(p.ipa)}/ ${sayButton(p.ipa, 'Hear it', st)}</td><td class="hint">“${esc(p.given.meaning)}”${p.family ? `, ${esc(p.family.meaning)}` : ''}</td></tr>`).join('')}</table>`;
     } catch (err) {
         out.innerHTML = `<div class="views-empty">${esc(err.message)}</div>`;
         console.error(err);
