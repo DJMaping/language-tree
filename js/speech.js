@@ -28,13 +28,36 @@ export const VOICES = { low: { pitch: 120, scale: 1 }, high: { pitch: 210, scale
 // says the engine's sounds most accurately (0.26 of phones wrong to the classic voice's 0.47) and the Hindi woman's
 // best of the women's for accuracy and naturalness together (0.28, and 4.0 of 5 to the classic voice's 1.6)
 export const AI_VOICES = { low: 'im_nicola', high: 'hf_alpha' };
+/**
+ * Each language its own speakers (2 Nov 2026): a man's and a woman's voice
+ * drawn for it, by its id, from the voices the ears found say the engine's
+ * sounds well, so two languages side by side sound like two peoples. With
+ * "AI, one voice" every language has the two above.
+ */
+// (every Kokoro voice heard over the same 42 sentences, 2 Nov 2026: these get 20 to 24 in a hundred sounds wrong
+// and sound natural, 3.4 of 5 or better; Hindi, American, Italian, Japanese, British and Brazilian speakers)
+export const AI_POOL = {
+    low: ['hm_psi', 'hm_omega', 'am_adam', 'im_nicola', 'am_onyx', 'jm_kumo', 'bm_daniel', 'bm_george'],
+    high: ['hf_alpha', 'hf_beta', 'af_nova', 'if_sara', 'af_alloy', 'bf_isabella', 'jf_nezumi', 'pf_dora'],
+};
+export function aiVoiceFor(langId, who = voice()) {
+    if (!langId || engineChoice() === 'ai-one') return AI_VOICES[who];
+    let h = 2166136261;
+    for (const c of `${who}:${langId}`) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
+    // (mixed, so a language's man and woman are drawn apart: the low bits of the plain hash move together)
+    h = Math.imul(h ^ (h >>> 16), 0x45d9f3b) >>> 0;
+    h = (h ^ (h >>> 16)) >>> 0;
+    return AI_POOL[who][h % AI_POOL[who].length];
+}
 export function voice() { try { return localStorage.getItem('lt-voice') === 'high' ? 'high' : 'low'; } catch { return 'low'; } }
 export function setVoice(v) { try { localStorage.setItem('lt-voice', v); } catch { /* kept for this visit only */ } }
 /** How fast: at speaking speed, or slower, to hear each sound (a rate of 0.7). */
 export function speed() { try { return localStorage.getItem('lt-speed') === 'slow' ? 'slow' : 'normal'; } catch { return 'normal'; } }
 export function setSpeed(v) { try { localStorage.setItem('lt-speed', v); } catch { /* kept for this visit only */ } }
-/** Which voice: the AI voice where it is set up, or the classic built-in one. */
-export function engine() { try { return localStorage.getItem('lt-engine') === 'classic' ? 'classic' : 'ai'; } catch { return 'ai'; } }
+/** Which voice: the AI voice where it is set up (each language its own, or one for all), or the classic built-in one. */
+function engineChoice() { try { const v = localStorage.getItem('lt-engine'); return v === 'classic' || v === 'ai-one' ? v : 'ai'; } catch { return 'ai'; } }
+export function engine() { return engineChoice() === 'classic' ? 'classic' : 'ai'; }
+export { engineChoice };
 export function setEngine(v) { try { localStorage.setItem('lt-engine', v); } catch { /* kept for this visit only */ } }
 
 // Whether the server's AI voice is up. Asking wakes it (it takes a while to start, the first time
@@ -93,7 +116,7 @@ export async function say(ipa, opts = {}) {
         if (ctx.state === 'suspended') ctx.resume();
         if (engine() === 'ai' && aiVoiceReady()) {
             try {
-                const bytes = await aiAudio(ipa, opts.aiVoice || AI_VOICES[voice()]);
+                const bytes = await aiAudio(ipa, opts.aiVoice || aiVoiceFor(opts.lang));
                 if (bytes) {
                     // (decoding uses the bytes up: a copy is decoded, the recording kept for another time)
                     const buf = await ctx.decodeAudioData(bytes.slice(0));
@@ -121,9 +144,9 @@ export async function sayInTurn(lines, onLine = () => {}) {
     for (let k = 0; k < lines.length; k++) {
         if (mine !== turn) break;
         const next = lines[k + 1];
-        if (next && engine() === 'ai' && aiVoiceReady()) aiAudio(next.ipa, AI_VOICES[next.who]);
+        if (next && engine() === 'ai' && aiVoiceReady()) aiAudio(next.ipa, aiVoiceFor(next.lang, next.who));
         onLine(k);
-        await say(lines[k].ipa, { inTurn: true, aiVoice: AI_VOICES[lines[k].who], ...VOICES[lines[k].who] });
+        await say(lines[k].ipa, { inTurn: true, aiVoice: aiVoiceFor(lines[k].lang, lines[k].who), ...VOICES[lines[k].who] });
         await new Promise((r) => setTimeout(r, 350));
     }
     onLine(-1);
@@ -133,7 +156,7 @@ export function hush() { turn++; asked++; playing?.stop(); playing = null; }
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /** A small ▶ that says the IPA given; given the language too, each word with its stress where the language puts it. */
-export const sayButton = (ipa, title = 'Hear it', st = null) => (ipa ? `<button type="button" class="say" data-say="${esc(st ? withStress(st, ipa) : ipa)}" title="${esc(title)}" aria-label="${esc(title)}">▶</button>` : '');
+export const sayButton = (ipa, title = 'Hear it', st = null) => (ipa ? `<button type="button" class="say" data-say="${esc(st ? withStress(st, ipa) : ipa)}"${st?.langId ? ` data-lang="${esc(st.langId)}"` : ''} title="${esc(title)}" aria-label="${esc(title)}">▶</button>` : '');
 
 if (typeof document !== 'undefined') {
     document.addEventListener('click', (e) => {
@@ -141,6 +164,6 @@ if (typeof document !== 'undefined') {
         if (!b) return;
         e.preventDefault();
         e.stopPropagation();
-        say(b.getAttribute('data-say'));
+        say(b.getAttribute('data-say'), { lang: b.getAttribute('data-lang') });
     }, true);
 }

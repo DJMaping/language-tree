@@ -140,7 +140,7 @@ export async function render(el, ctx) {
         for (const b of out.querySelectorAll('.pb-talk')) {
             b.addEventListener('click', () => {
                 const rows = [...out.querySelectorAll(`table[data-talk="${b.dataset.talk}"] tr[data-line]`)];
-                const lines = rows.map((tr) => ({ ipa: tr.querySelector('[data-say]')?.getAttribute('data-say'), who: tr.dataset.who === '0' ? first : other }));
+                const lines = rows.map((tr) => ({ ipa: tr.querySelector('[data-say]')?.getAttribute('data-say'), who: tr.dataset.who === '0' ? first : other, lang: lang.id }));
                 sayInTurn(lines, (k) => rows.forEach((tr, i) => tr.classList.toggle('pb-now', i === k)));
             });
         }

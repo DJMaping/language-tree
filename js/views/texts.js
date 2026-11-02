@@ -163,7 +163,7 @@ export async function render(el, ctx) {
     // the whole page aloud: every paragraph's sentences in turn (each ▶ under the page says one)
     el.querySelector('#tx-hear').addEventListener('click', () => {
         const all = [...el.querySelectorAll('#tx-out .tx-para [data-say]')].map((b) => b.getAttribute('data-say')).join(' ‖ ');
-        if (all) say(all);
+        if (all) say(all, { lang: el.querySelector('#tx-out .tx-para [data-lang]')?.getAttribute('data-lang') });
     });
     el.querySelector('#tx-print').addEventListener('click', () => {
         const page = el.querySelector('#tx-out .tx-art')?.innerHTML, notes = el.querySelector('#tx-out .tx-notes')?.innerHTML;

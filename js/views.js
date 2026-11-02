@@ -15,7 +15,7 @@
  * The name forge and the dictionary derive the one language you pick, live.
  */
 
-import { voice, setVoice, speed, setSpeed, engine, setEngine } from './speech.js';
+import { voice, setVoice, speed, setSpeed, engineChoice, setEngine } from './speech.js';
 import { render as renderMap } from './views/map.js';
 import { render as renderTypology } from './views/typology.js';
 import { render as renderFamilies } from './views/families.js';
@@ -265,7 +265,7 @@ async function draw() {
         ${GROUPS.map((g) => `<button class="views-group${g === tab.group ? ' on' : ''}" data-view-tab="${lastInGroup[g] ?? TABS.find((t) => t.group === g).id}">${esc(g)}</button>`).join('')}
         <span class="views-stamp" id="views-stamp"></span>
         <label class="views-voice" title="The voice ▶ speaks in">voice <select id="views-voice"><option value="low"${voice() === 'low' ? ' selected' : ''}>low</option><option value="high"${voice() === 'high' ? ' selected' : ''}>high</option></select>
-          <select id="views-engine" title="Which voice ▶ speaks in: the AI voice (where it is set up) or the classic built-in one"><option value="ai"${engine() === 'ai' ? ' selected' : ''}>AI</option><option value="classic"${engine() === 'classic' ? ' selected' : ''}>classic</option></select>
+          <select id="views-engine" title="Which voice ▶ speaks in: the AI voice (where it is set up), each language with speakers of its own or one voice for all, or the classic built-in one"><option value="ai"${engineChoice() === 'ai' ? ' selected' : ''}>AI</option><option value="ai-one"${engineChoice() === 'ai-one' ? ' selected' : ''}>AI, one voice</option><option value="classic"${engineChoice() === 'classic' ? ' selected' : ''}>classic</option></select>
           <select id="views-speed" title="How fast ▶ speaks"><option value="normal"${speed() === 'normal' ? ' selected' : ''}>normal</option><option value="slow"${speed() === 'slow' ? ' selected' : ''}>slow</option></select></label>
         <button class="btn btn-icon" data-view-close title="Close (Esc)" aria-label="Close">×</button>
       </div>
