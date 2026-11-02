@@ -236,6 +236,8 @@ function numberGlosses(w) {
     return [...(tn ? [...below(tn), 'trillion'] : []), ...(bn ? [...below(bn), 'billion'] : []), ...(mn ? [...below(mn), 'million'] : []), ...(th ? [...(th > 1 || n >= 1e6 ? below(th) : []), 'thousand'] : []), ...below(n % 1000)];
 }
 const QUANT = { any: 'some', all: 'all', every: 'every', each: 'every', some: 'some', many: 'many', few: 'few', much: 'much', more: 'more', most: 'most', less: 'less', both: 'both', no: 'none', none: 'none', enough: 'enough', half: 'half', several: 'some', various: 'many', numerous: 'many', additional: 'more', multiple: 'many', extra: 'more' };
+/** Words people are called by, so a noun phrase of one between commas after a command is the one spoken to. */
+const ADDRESSED = new Set(['child', 'son', 'daughter', 'mother', 'father', 'brother', 'sister', 'friend', 'people', 'man', 'woman', 'boy', 'girl', 'wife', 'husband', 'king', 'queen', 'lord', 'love', 'stranger', 'soldier', 'sailor', 'old man']);
 const INTERJ = { hello: 'hello', hi: 'hello', thanks: 'thanks', thank: 'thanks', 'thank you': 'thanks', please: 'please', goodbye: 'goodbye', bye: 'goodbye', yes: 'yes', no: 'no' };
 
 let LEX = null;
@@ -2250,7 +2252,12 @@ export function analyseEnglish(text) {
         // (not a name opening a list of them: "Lycroa, Ohtina and Emara border it", another name, then "and" or a comma before any verb)
         const after = toks.slice(first + 1), verbAt = after.findIndex(isVerbish), joinAt = after.findIndex((t) => t.w === 'and' || t.w === 'or' || t.w === ',');
         const listGoesOn = !!after[0]?.name && joinAt >= 0 && (verbAt < 0 || joinAt < verbAt);
-        if (first > 0 && !listGoesOn && (commandStart(toks.slice(first + 1)) || (statementStart(toks.slice(first + 1)) && calledBy(fullNP(toks.slice(0, first))))) && fullNP(toks.slice(0, first))) {
+        // ("Sleep, my child, the night is long", "Pull, brothers, pull together!": a command, the one called, then more)
+        const second = first >= 0 ? toks.findIndex((t, i) => i > first && t.w === ',') : -1;
+        const between = second > first + 1 ? fullNP(toks.slice(first + 1, second)) : null;
+        if (first > 0 && between && commandStart(toks) && !/(?:ing|ed)$/.test(toks[0].w) && !PREPS[toks[0].w] && (calledBy(between) || ADDRESSED.has(between.head))) {
+            vocative = between; vocativeAt = 'second'; toks = [...toks.slice(0, first + 1), ...toks.slice(second + 1)];
+        } else if (first > 0 && !listGoesOn && (commandStart(toks.slice(first + 1)) || (statementStart(toks.slice(first + 1)) && calledBy(fullNP(toks.slice(0, first))))) && fullNP(toks.slice(0, first))) {
             vocative = fullNP(toks.slice(0, first)); vocativeAt = 'start'; toks = toks.slice(first + 1);
         // ("Good morning, friend", "Thank you, mother": a greeting, then the one greeted)
         } else if (last > 0 && (commandStart(toks) || !!INTERJ[toks[0]?.w] || (toks[0]?.w === 'good' && ['morning', 'evening', 'night', 'day', 'afternoon'].includes(toks[1]?.w))) && fullNP(toks.slice(last + 1))) {
@@ -3190,7 +3197,7 @@ export function translate(state, englishOrAnalysis, options = {}) {
         // the person called ("Children, eat!"), in the vocative where there is one
         if (s.vocative) {
             const voc = renderNP(state, s.vocative, 'oblique', { ...ctx, cases: ['VOC', 'NOM', 'ABS'], adp: null });
-            if (voc.length) { if (s.vocativeAt === 'end') clauses.push(voc); else clauses.unshift(voc); }
+            if (voc.length) { if (s.vocativeAt === 'end') clauses.push(voc); else if (s.vocativeAt === 'second' && clauses.length) clauses.splice(1, 0, voc); else clauses.unshift(voc); }
         }
         const words = clauses.flat();
         const spelling = clauses.map((ws) => ws.map((w) => w.spelling).join(' ')).filter(Boolean).join(', ');

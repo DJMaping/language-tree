@@ -135,6 +135,9 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
     check('"No bespoke trophy", "No, I will not go": none of, and the answer', one('No man came.').subject?.quant === 'none' && one('No, I will not go.').interjections.includes('no') && one('No, I will not go.').verb === 'go');
     check('"No, no.", "What a goal!": the answer said twice, and a thing exclaimed with no quality is no verb', one('No, no.').interjections.join(' ') === 'no no' && !one('No, no.').subject
         && !one('What a goal!').verb && one('What a goal!').subject?.head === 'goal (sport)' && !one('What a night!').verb);
+    check('"Sleep, my child, the night is long", "Pull, brothers, pull together!": the one spoken to between commas, not the thing done', analyseEnglish('Sleep, my child, the night is long.').sentences[0].vocative?.head === 'child'
+        && !one('Sleep, my child, the night is long.').object && analyseEnglish('Pull, brothers, pull together!').sentences[0].vocative?.head === 'brother'
+        && !analyseEnglish('According to Suntasu Tzesonie (a 11th-century Tavalan writer), the range was called Makovonsa.').sentences[0].vocative);
     check('"and was won by Estijan": what was won is the clause before\'s subject', clauses('It was held in Siana, and was won by Estijan.')[1]?.object?.pron?.gloss === 'it');
     check('"who sold the horse and bought a cow died": two verbs in the relative clause, the sentence\'s after', one('The man who sold the horse and bought a cow died.').verb === 'die' && one('The man who sold the horse and bought a cow died.').subject?.rel?.more?.length === 1);
     check('"the road to the capital is long and dangerous"', one('The road to the capital is long and dangerous.').subject.pp?.np.head === 'capital (city)' && one('The road to the capital is long and dangerous.').predicate.more?.length === 1);
