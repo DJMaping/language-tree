@@ -11,6 +11,7 @@ import { esc } from '../views.js';
 import { projectFor, configFor } from '../lang-project.js';
 import { translate } from '../engine/text/translate.js';
 import { withStress } from '../engine/speech/stress.js';
+import { aiVoiceFor, engineChoice } from '../speech.js';
 
 const SAMPLE = `The night is warm and the city sings.
 I walk with you beside the river.
@@ -32,6 +33,8 @@ Sing with me, sing with me.
 From the mountains to the sea,
 we are one people, you and I.`;
 
+// the styles a man leads (sing.py): the others a woman
+const MEN_LEAD = new Set(['ballad', 'anthem', 'shanty']);
 const STYLES = [['pop', 'Pop (a woman’s voice, a choir in the chorus)'], ['ballad', 'Ballad (a man’s voice, a plucked string)'], ['anthem', 'Terrace anthem (drums, claps, a big choir)'],
     ['lullaby', 'Lullaby (slow, a woman’s voice, a music box)'], ['shanty', 'Sea shanty (men’s voices, the whole crew in the chorus)'], ['waltz', 'Waltz (three beats to the bar, an accordion)']];
 let lastUrl = null;
@@ -85,7 +88,9 @@ async function sing(el, ctx, lang) {
         const lost = [...new Set(sections.flatMap((s) => s.lines.flatMap((l) => l.missing)))];
         const title = stanzas[0]?.[0]?.replace(/[.,!?]+$/, '') || 'Song';
         out.innerHTML = `<div class="hint">Singing in ${esc(lang.name)}… (about a minute; the voice may take a little longer the first time)</div>${lyricsTable(sections)}`;
-        const res = await fetch('/api/sing', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: `${lang.id}-${title}`, title, lang: lang.id, style: state.style, sections }) });
+        // sung by the language's own man or woman (as the style wants), unless one voice for all is chosen
+        const lead = engineChoice() === 'ai' ? aiVoiceFor(lang.id, MEN_LEAD.has(state.style) ? 'low' : 'high') : null;
+        const res = await fetch('/api/sing', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: `${lang.id}-${title}`, title, lang: lang.id, style: state.style, sections, lead }) });
         if (!res.ok) { const j = await res.json().catch(() => ({})); throw new Error(j.error || `the server said ${res.status}`); }
         const blob = await res.blob();
         if (lastUrl) URL.revokeObjectURL(lastUrl);

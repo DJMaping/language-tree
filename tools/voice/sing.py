@@ -257,7 +257,8 @@ def make_song(lyrics, style_name, out_path):
     beat = 60.0 / bpm
     meter = style.get('meter', 4)
     bar = meter * beat
-    lead_voice = style['voices'][0]
+    # the language's own singer where one is asked for (a man's or a woman's voice as the style wants), else the style's
+    lead_voice = lyrics.get('lead') or style['voices'][0]
     plan, t = [], 2 * bar   # two bars of band first
     tunes = {}
     for sec in lyrics['sections']:

@@ -202,13 +202,15 @@ async function singApi(req, res) {
     const style = ['pop', 'ballad', 'anthem', 'lullaby', 'shanty', 'waltz'].includes(song?.style) ? song.style : 'pop';
     if (!Array.isArray(song?.sections) || !song.sections.some((s) => s?.lines?.length)) return sendJson(res, 400, { error: 'No words to sing.' });
     if (!fs.existsSync(VOICE_PY)) return sendJson(res, 503, { error: 'The AI voice is not set up (tools/voice/setup.ps1).' });
-    const key = crypto.createHash('sha1').update(`${VOICE_VERSION}|${style}|${JSON.stringify(song.sections.map((s) => [s.kind, s.lines.map((l) => l.ipa)]))}`).digest('hex');
+    // (the language's own singer, if the page names one: a voice's name)
+    const lead = typeof song?.lead === 'string' ? song.lead.replace(/[^a-z_]/g, '').slice(0, 30) : '';
+    const key = crypto.createHash('sha1').update(`${VOICE_VERSION}|${style}|${lead}|${JSON.stringify(song.sections.map((s) => [s.kind, s.lines.map((l) => l.ipa)]))}`).digest('hex');
     const dir = path.join(SPEECH_DIR, 'songs'), file = path.join(dir, `${key}.wav`);
     if (!fs.existsSync(file)) {
         fs.mkdirSync(dir, { recursive: true });
         if (!songJobs.has(key)) {
             const input = path.join(dir, `${key}.json`);
-            fs.writeFileSync(input, JSON.stringify({ id: String(song.id || key).slice(0, 80), title: String(song.title || 'Song').slice(0, 120), sections: song.sections }));
+            fs.writeFileSync(input, JSON.stringify({ id: String(song.id || key).slice(0, 80), title: String(song.title || 'Song').slice(0, 120), sections: song.sections, ...(lead ? { lead } : {}) }));
             songJobs.set(key, new Promise((resolve) => {
                 const child = spawn(VOICE_PY, [path.join(ROOT, 'tools', 'voice', 'sing.py'), input, file, style], { cwd: ROOT, env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });
                 let err = '';
