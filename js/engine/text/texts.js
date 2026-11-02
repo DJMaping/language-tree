@@ -1,5 +1,5 @@
 /**
- * Longer texts (DJ, 31 Oct 2026): a news report, a letter home, a folk tale,
+ * Longer texts (DJ, 31 Oct 2026): a news report, a letter home, the north wind and the sun, a folk tale,
  * a proclamation, a treaty, a match report and a law of the market, in plain English the translator reads (one clause or
  * two to a sentence, as text/translate.js takes them), to be set in any
  * language and script as a printed page.
@@ -27,6 +27,16 @@ export const TEXTS = [
             'I work in the market every day. I sell fish and I buy bread. In the evening I sleep in a small house near the river.',
             'I miss you and my father. Is the old dog still alive? Does my sister still sing?',
             'I will come home in the summer, and I will bring gifts for you. Your son loves you.',
+        ],
+    },
+    {
+        // the fable every language's sound is shown by in the IPA's own Handbook, retold in plain English (Aesop's)
+        id: 'northwind', name: 'The north wind and the sun (the phoneticians’ sample)', title: 'The north wind and the sun',
+        paragraphs: [
+            'The north wind and the sun were arguing. Each of them said: I am stronger than you.',
+            'Then a traveller came along the road. He wore a warm coat. They agreed that the stronger one would take the coat from the traveller.',
+            'First the north wind blew very hard. But when the wind blew harder, the traveller held his coat with both hands. At last the north wind stopped.',
+            'Then the sun shone warmly, and the traveller took his coat off at once. So the north wind said: the sun is stronger than me.',
         ],
     },
     {

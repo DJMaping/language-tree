@@ -470,6 +470,20 @@ console.log('── A verb that shares its meaning with a noun keeps its tense �
     if (ok) passed++; else { failed++; console.log(`  FAIL ${gl('The old man answered.')} | ${gl('The war started in 1700.')}`); }
 }
 
+// ── The north wind and the sun (2 Nov 2026): "First the wind blew" keeps its verb; "the stronger one" is one, not people ──
+console.log('── A story\'s first, second and stronger ──');
+{
+    const st = stateInWorld('kutone', 1765);
+    const gl = (s) => translate(st, s).sentences.flatMap((x) => (x.words || []).map((w) => w.gloss)).join(' ');
+    const check = (name, cond, shown) => { if (cond) passed++; else { failed++; console.log(`  FAIL ${name}: ${shown}`); } };
+    check('"First the north wind blew very hard." has its verb', /blow[.-]PST/.test(gl('First the north wind blew very hard.')), gl('First the north wind blew very hard.'));
+    check('"First we ate, then we slept." has both verbs', /eat[.-]PST/.test(gl('First we ate, then we slept.')) && /sleep[.-]PST/.test(gl('First we ate, then we slept.')), gl('First we ate, then we slept.'));
+    check('"Second, the river rose." is no verb "to second"', /rise[.-]PST/.test(gl('Second, the river rose.')) && !/second \(v\)/.test(gl('Second, the river rose.')), gl('Second, the river rose.'));
+    check('"The stronger one will win." is no "people"', !/people/.test(gl('The stronger one will win.')), gl('The stronger one will win.'));
+    check('"The poor will eat." is still poor people', /people/.test(gl('The poor will eat.')), gl('The poor will eat.'));
+    check('"First prize went to the king." keeps its first prize', /first/.test(gl('First prize went to the king.')) && /go[.-]PST/.test(gl('First prize went to the king.')), gl('First prize went to the king.'));
+}
+
 // ── Reading back (31 Oct 2026): a translation read back word by word ──
 console.log('── A translation reads back to its words ──');
 {

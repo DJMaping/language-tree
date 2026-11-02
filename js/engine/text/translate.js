@@ -540,7 +540,10 @@ function tokenise(sentence) {
     // ("To reach the temple, follow the river": a purpose put first goes after the clause it is the purpose of, "follow the river to reach
     // the temple"; "First, wash the rice": to begin with)
     sentence = sentence.replace(/^\s*To ([a-z]+)\b([^,]{0,60}), (.+?)([.!?]?)\s*$/, (m, v, rest, main, end) => (verbOf(v) && !nounOf(v) ? `${main} to ${v}${rest}${end}` : m))
-        .replace(/^\s*(?:First|Firstly), /, 'In the beginning, ');
+        .replace(/^\s*(?:First|Firstly), /, 'In the beginning, ')
+        // (and with no comma before a phrase or a person, "First the north wind blew", "First we ate"; "Second, the river rose": then)
+        .replace(/^\s*(?:First|Firstly) (?=(?:the|a|an|his|her|their|its|our|my|we|i|you|he|she|they|it)\b)/i, 'In the beginning, ')
+        .replace(/^\s*(?:Second|Secondly|Third|Thirdly),? (?=(?:the|a|an|his|her|their|its|our|my|we|i|you|he|she|they|it)\b)/i, 'Then, ');
     // (the wiki's own spaces and dashes: "61&nbsp;million", "3&ndash;1")
     sentence = sentence.replace(/&nbsp;/g, ' ').replace(/&ndash;/g, '–').replace(/&mdash;/g, ', ').replace(/&amp;/g, ' and ')
         // (an address on the web is no English: "https://en.wikipedia.org/..."; a link written [text](address "title") is its text;
@@ -1746,8 +1749,9 @@ function readNP(toks, i, missing, { compound = true, objectAt = false } = {}) {
     if (!any) return [null, i];
 
     // "the poor", "the dead": people of that kind
-    // (not "the youngest", "the poorest in the world": the one most so, said with the quality alone)
-    if (np.det === 'def' && np.adjs.length && !np.head && !np.pron && !np.proper && !np.unknown && PEOPLE_ADJS.has(np.adjs[np.adjs.length - 1]) && np.adjs[np.adjs.length - 2] !== 'most') { np.head = 'people'; np.plural = true; }
+    // (not "the youngest", "the poorest in the world": the one most so, said with the quality alone; nor "the stronger",
+    // "the stronger one": the one more so)
+    if (np.det === 'def' && np.adjs.length && !np.head && !np.pron && !np.proper && !np.unknown && PEOPLE_ADJS.has(np.adjs[np.adjs.length - 1]) && !['most', 'more'].includes(np.adjs[np.adjs.length - 2])) { np.head = 'people'; np.plural = true; }
     // "the 1660 edition": the year the thing is of, said as the year
     if (np.yearLike && np.head && !np.pron && !np.proper) { np.year = np.numParts; np.num = null; np.numParts = null; np.figure = null; }
     delete np.yearLike;
