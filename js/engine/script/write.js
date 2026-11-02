@@ -21,7 +21,7 @@
 
 import { firstSyllable } from './adopt.js';
 import { syllabify } from '../phonology/phonotactics.js';
-import { parseWord } from '../features.js';
+import { parseWord, PLACES, MANNERS } from '../features.js';
 import { formsOfWord } from './joining.js';
 
 const base = (ipa) => ipa.replace(/[˥-˩ːʰʼ̞̃]/gu, '');
@@ -143,7 +143,46 @@ function nearestBy(key, map) {
         if (fold(k, 2)[0] === folded[0]) n += 2;
         if (n > score) { score = n; best = sign; }
     }
-    return score > 0 ? best : null;
+    return score > 0 ? best : nearestBySound(key, map);
+}
+
+/**
+ * The last resort (2 Nov 2026, the languages rolled anew under scripts kept as
+ * they were): the sign whose sound is nearest by how it is made, a consonant's
+ * place, manner and voice, a vowel's height, backness and rounding, as a
+ * scribe whose letters have no m spells it with his n. A sound is never left
+ * unwritten while the script has a letter of its kind.
+ */
+const segsCache = new Map();
+function segsOf(s) {
+    if (!segsCache.has(s)) {
+        let p = null;
+        try { p = parseWord(s); } catch { p = null; }
+        segsCache.set(s, p?.length ? p : null);
+    }
+    return segsCache.get(s);
+}
+function segDistance(a, b) {
+    if (!a?.f || !b?.f || a.type !== b.type) return Infinity;
+    const f = a.f, g = b.f;
+    if (a.type === 'V') return Math.abs((f.height ?? 0) - (g.height ?? 0)) + Math.abs((f.back ?? 0) - (g.back ?? 0)) + (!!f.round !== !!g.round ? 1 : 0);
+    // (how a sound is made counts for more than where: an m with no m is spelled with another nasal before a b)
+    const place = 0.4 * Math.abs(PLACES.indexOf(f.place) - PLACES.indexOf(g.place));
+    const manner = f.manner === g.manner ? 0 : 2 + 0.8 * Math.abs(MANNERS.indexOf(f.manner) - MANNERS.indexOf(g.manner));
+    return place + manner + (!!f.voice !== !!g.voice ? 0.5 : 0) + (!!f.lateral !== !!g.lateral ? 0.5 : 0);
+}
+function nearestBySound(key, map) {
+    const want = segsOf(key);
+    if (!want) return null;
+    let best = null, low = Infinity;
+    for (const [k, sign] of map) {
+        const have = segsOf(k);
+        if (!have || have.length !== want.length) continue;
+        let d = 0;
+        for (let i = 0; i < want.length && d < low; i++) d += segDistance(want[i], have[i]);
+        if (d < low) { low = d; best = sign; }
+    }
+    return best;
 }
 
 /**
