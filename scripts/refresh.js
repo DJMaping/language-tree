@@ -17,6 +17,11 @@
  *                   every shape it holds and locking the new signs
  *                   (build-scripts.js, lock-scripts.js --keep);
  *   the fonts       only the fonts whose contents changed (build-fonts.js).
+ * The scripts and fonts are left as they are while data/scripts-keep.json
+ * says so (DJ, 2 Nov 2026, rerolling every language: "keep the scripts
+ * tho"): a word is then written with the nearest sign its script has, as a
+ * scribe writes a sound his letters were not made for, and only `npm run
+ * scripts` rebuilds them.
  * Lastnu's words are an input every family reads, built from its sources
  * once (npm run lastnu), and are not rebuilt here: rebuilding them changes
  * every family's modern words.
@@ -47,10 +52,12 @@ const scriptCode = fs.readdirSync(path.join(root, 'js/engine/script')).sort().ma
     + fs.readFileSync(path.join(root, 'scripts/build-scripts.js'), 'utf8');
 const scriptsPrint = crypto.createHash('sha1').update(JSON.stringify(now) + scriptCode + (fs.existsSync(path.join(root, 'data/scripts-own.json')) ? fs.readFileSync(path.join(root, 'data/scripts-own.json'), 'utf8') : '')).digest('hex').slice(0, 16);
 const SCRIPTS_STAMP = path.join(root, 'data/cache/builds/scripts.fingerprint');
-const scriptsStale = (() => { try { return fs.readFileSync(SCRIPTS_STAMP, 'utf8').trim() !== scriptsPrint; } catch { return true; } })();
+const KEEP = read('data/scripts-keep.json', {})?.keep === true;
+const scriptsStale = !KEEP && (() => { try { return fs.readFileSync(SCRIPTS_STAMP, 'utf8').trim() !== scriptsPrint; } catch { return true; } })();
 
 console.log(changed.length ? `Changed: ${changed.join(', ')}` : 'No family has changed since the views were built.');
 if (scriptsStale) console.log('The scripts are out of date.');
+if (KEEP) console.log('The scripts and fonts are kept as they are (data/scripts-keep.json).');
 if (process.argv.includes('--dry')) process.exit(0);
 if (process.argv.includes('--stamp')) {
     const file = path.join(root, 'data/views.json');

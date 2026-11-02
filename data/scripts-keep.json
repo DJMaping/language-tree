@@ -1,0 +1,6 @@
+{
+  "_readme": "While keep is true, scripts/refresh.js (npm run refresh, and the server's own refresh after a change to the chart) leaves data/scripts.json, data/scripts-lock.json and the fonts as they are, however the languages change: a word is written with the nearest sign its script has. Only npm run scripts rebuilds them. Set keep to false to let the refresh redo the scripts again (the lock still keeps every shape it holds).",
+  "keep": true,
+  "since": "2026-11-02",
+  "why": "DJ, 2 Nov 2026, rerolling every language: \"keep the scripts tho\"; and 30 Oct 2026: \"You can redo the words the languages as many times as you want, the scripts I would like to keep as they are\""
+}
