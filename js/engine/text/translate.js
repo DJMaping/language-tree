@@ -565,6 +565,8 @@ function tokenise(sentence) {
         .replace(/\blied\b/g, 'told lies')
         // ("Alzuria, and specifically Ealdorii, holds religious significance": the one singled out between commas is the second of a pair)
         .replace(/, and (?:specifically|especially|particularly|notably|above all) ([^,]{1,40}), /g, ' and $1 ')
+        // ("was able to maintain its independence": could; "is able to": can)
+        .replace(/\b(was|were) (?:not )?able to\b/g, (m) => (/not/.test(m) ? 'could not' : 'could')).replace(/\b(is|are|am) (?:not )?able to\b/g, (m) => (/not/.test(m) ? 'cannot' : 'can'))
         // ("as big as yours", "different from mine", "the horse is hers": a possessive standing for its thing, "your one")
         .replace(/\b(as|than|from|like|is|was|are|were|and|or) (mine|yours|ours|theirs|hers)\b/g, (m, w, p) => `${w} ${{ mine: 'my', yours: 'your', ours: 'our', theirs: 'their', hers: 'her' }[p]} one`)
         // ("The award was, at the time, presented as recognition": the phrase between commas after its auxiliary goes after the verb)
@@ -1970,6 +1972,9 @@ function readClauseBody(toks, missing, sentenceQuestion) {
     const beForm = (a) => ['am', 'is', 'are', 'was', 'were', 'be', 'been', 'being'].includes(a);
     // (an adjective of its own, not one read off "-ed": "was hosted" is done to)
     if (v && auxes.some(beForm) && (v.tense === 'PST' || v.tense === 'PRF') && (lexicon().get(toks[i].w) || viaSynonym(toks[i].w) || []).some((x) => x.pos === 'adj') && toks[i + 1]?.w !== 'by') v = null;
+    // (nor a bare form after "is" or "was" that is a quality too: "The land was bare", "The attack was sudden", a verb only through a
+    // synonym's other sense, "to empty", "to fast")
+    if (v && copula && !auxes.some((a) => ['will', 'shall', 'can', 'could', 'would', 'should', 'may', 'might', 'must', 'do', 'does', 'did', 'to'].includes(a)) && v.tense === 'PRS' && !!adjOf(toks[i].w) && !/(?:s|ing)$/.test(toks[i].w)) v = null;
     if (v) {
         // (the English form kept out of sight, for the participles after a comma in analyseEnglish)
         c.verb = v.gloss; c.tense = v.tense; Object.defineProperty(c, 'verbForm', { value: toks[i].w, enumerable: false });
@@ -2359,10 +2364,17 @@ function pronounFor(state, pron, opts = {}) {
     return { gloss, shown, person };
 }
 
-function lookup(state, gloss) {
+function lookup(state, gloss, pos = null) {
     // Andah's own farm species, typed by name, are the old words re-labelled (lexicon/relabel.js): "Farl" is "dog"
     const earth = readGloss(gloss);
     if (earth && !state.entries.some((e) => e.gloss === gloss)) gloss = earth;
+    // (a meaning said by a noun and a verb alike, "answer", "start", "order", the one of the part of speech asked for: "the old man
+    // answered" is the verb, with its tense)
+    if (pos) {
+        const own = state.entries.find((e) => e.gloss === gloss && e.pos === pos && e.core && !e.retired && !e.paradigm)
+            || state.entries.find((e) => e.gloss === gloss && e.pos === pos && !e.retired && !e.paradigm);
+        if (own) return own;
+    }
     // the core word for the meaning before a loan for it that sits beside it (contact.js)
     return state.entries.find((e) => e.gloss === gloss && e.core && !e.retired && !e.paradigm)
         || state.entries.find((e) => e.gloss === gloss && !e.retired && !e.paradigm)
@@ -2563,7 +2575,7 @@ const PEOPLE = new Set(['king', 'queen', 'soldier', 'merchant', 'priest', 'frien
 function isPerson(state, np) {
     if (np.pron) return !['it', 'they'].includes(np.pron.gloss);
     if (np.proper) return false;
-    const e = lookup(state, np.head);
+    const e = lookup(state, np.head, 'n');
     return PEOPLE.has(np.head) || PEOPLE_DOMAINS.has(e?.domain) || /^one who /.test(np.head ?? '');
 }
 
@@ -2821,7 +2833,7 @@ function renderVerb(state, c, opts) {
     const words = [];
     let gloss = c.verb;
     if (!gloss) return { words, verbAt: -1 };
-    let e = lookup(state, gloss);
+    let e = lookup(state, gloss, 'v');
     // a polysynthetic language says "eat meat" in one verb where it has one
     let incorporated = false;
     if (e && c.object?.head && !c.objectGap && !c.object.adjs.length && !c.object.possessor && !c.object.num) {

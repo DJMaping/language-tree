@@ -378,6 +378,9 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         && one('The prince is getting married next month.').verb === 'marry' && clauses('When she got home, her mother was cooking.')[0]?.verb === 'arrive'
         && one('They walked as far as the bridge.').obliques[0]?.prep === 'to'
         && clauses('In reaction, Easuhura then invaded the island.').some((c) => c.verb === 'invade' && c.subject?.proper === 'easuhura'));
+    check('"The land was bare", "The attack was sudden": a quality after "was", no verb through a synonym\'s other sense; "was able to" could',
+        one('The land was bare.').verb === 'be' && one('The land was bare.').predicate?.adj === 'empty' && one('The attack was sudden.').verb === 'be'
+        && one('He was able to swim.').modal === 'can' && one('He was able to swim.').tense === 'PST');
     check('"anyone who steals will be punished" a relative on "someone", "a village called Bero lies on the coast" a name, "put the book back on the shelf"',
         one('Anyone who steals will be punished.').object?.rel?.gap === 'subject'
         && one('A village called Bero lies on the coast.').verb === 'lie (down)' && !!one('A village called Bero lies on the coast.').subject?.rel
@@ -429,6 +432,15 @@ console.log('── The wiki\'s censuses, economies and governments arrive whole
         }
         if (lost.length) { failed++; console.log(`  FAIL ${id}: ${lost.slice(0, 5).join('; ')}`); } else passed++;
     }
+}
+
+// ── A meaning a noun and a verb share (2 Nov 2026): "answered" is the verb, with its tense, not the noun "answer" ──
+console.log('── A verb that shares its meaning with a noun keeps its tense ──');
+{
+    const st = stateInWorld('kutone', 1765);
+    const gl = (s) => translate(st, s).sentences.flatMap((x) => (x.words || []).map((w) => w.gloss)).join(' ');
+    const ok = /answer-PST/.test(gl('The old man answered.')) && /start-PST/.test(gl('The war started in 1700.'));
+    if (ok) passed++; else { failed++; console.log(`  FAIL ${gl('The old man answered.')} | ${gl('The war started in 1700.')}`); }
 }
 
 // ── Reading back (31 Oct 2026): a translation read back word by word ──
