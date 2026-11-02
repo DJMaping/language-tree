@@ -314,6 +314,8 @@ export const NOUN_SENSES = { row: 'line', plant: 'herb', reserve: 'supply', scor
  * "awarded": given): the verb each is said with, where the word is a verb.
  */
 export const VERB_SENSES = {
+    // (a light that shines or glows burns, the nearest the languages have: "the lights of the harbour burn on the water")
+    shine: 'burn', glow: 'burn', gleam: 'burn',
     // ("styled as the Ayuman Continental Tournament": called so; "has experienced stable growth": has seen it)
     style: 'call', experience: 'see', frame: 'show', store: 'keep', fragment: 'break', block: 'close',
     // (the wiki's commonest verbs after "was" with no meaning of their own, 1 Nov 2026: "was expelled from", "were issued", "was crowned")

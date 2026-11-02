@@ -395,6 +395,8 @@ function nounOf(w) {
 }
 /** A verb's lemma and the tense its form says. */
 function verbOf(w) {
+    // (a time of day or year is never a doing: "morning" is no "mourning", "the morning light" no weeping light)
+    if (/ing$/.test(w) && TIME_NOUNS.has(nounOf(w)?.gloss)) return null;
     if (IRREGULAR_VERBS[w]) return { gloss: ofPos(IRREGULAR_VERBS[w][0], 'v')?.gloss ?? IRREGULAR_VERBS[w][0], tense: IRREGULAR_VERBS[w][1] };
     // ("rebuilt", "re-elected": done again, in a past English makes irregular)
     const again = /^re-?([a-z]{4,})$/.exec(w);
@@ -2255,6 +2257,24 @@ export function analyseEnglish(text) {
         const question = trimmed.endsWith('?');
         // "They say the king died": the frame says how the speaker knows
         let evidence = null, body = trimmed;
+        // "Oh river, carry me home": the "oh" before the one called says nothing the call does not
+        body = body.replace(/^(?:oh|o),?\s+(?=[a-z][^,]*,)/i, '');
+        // "Your eyes are like the sea": a likeness, not a liking ("you are like your father")
+        body = body.replace(/\b(am|is|are|was|were|be|been) like\b/gi, '$1 similar to');
+        // "when we are gone": have gone (left, or died), not something done to us
+        body = body.replace(/\b(am|is|are|was|were) gone\b/gi, (m, be) => `${{ am: 'have', is: 'has', are: 'have', was: 'had', were: 'had' }[be.toLowerCase()]} gone`);
+        // "the world was ours", "I am yours": it belonged to us, I belong to you ("forever and ever" is forever)
+        body = body.replace(/\bforever and ever\b/gi, 'forever');
+        body = body.replace(/\b(am|is|are|was|were) (mine|yours|ours|theirs|hers)\b/gi, (m, be, whose) => {
+            const to = { mine: 'me', yours: 'you', ours: 'us', theirs: 'them', hers: 'her' }[whose.toLowerCase()];
+            return `${{ am: 'belong', is: 'belongs', are: 'belong', was: 'belonged', were: 'belonged' }[be.toLowerCase()]} to ${to}`;
+        });
+        // "I miss you more than words can say": very much
+        body = body.replace(/\bmore than (?:words|i) can (?:say|tell)\b/gi, 'very much');
+        // "come home", "we sailed home": home is where to after a verb of going, not a thing gone
+        body = body.replace(/\b(come|comes|came|coming|go|goes|went|going|run|runs|ran|walk|walks|walked|fly|flies|flew|sail|sails|sailed|return|returns|returned|hurry|hurried|ride|rode) home\b/gi, '$1 to home');
+        // "carry me home", "take them home": home is where to, not a second thing carried
+        body = body.replace(/\b(me|him|her|us|them|you|it) home\b/gi, '$1 to home');
         // "I would rather walk than ride", "she would rather stay at home": prefers to walk and does not want to ride
         // (the verb agreeing with the word before: I, you, we, they and a plural prefer; anyone else prefers)
         body = body.replace(/\b([A-Za-z]+) would rather ([a-z][^.!?,;]*?)(?: than ([a-z][^.!?,;]*?))?(?=[.!?,;]|$)/, (m, who, a, b) => {
@@ -2296,7 +2316,9 @@ export function analyseEnglish(text) {
          */
         let vocative = null, vocativeAt = null;
         // a pronoun is not a call ("come, all of you!" says who, and is read in the clause)
-        const fullNP = (part) => { const [np, j] = readNP(part, 0, new Set()); return np && !np.pron && j >= part.filter((t) => !['.', '!', '?'].includes(t.w)).length && !part.some((t) => verbOf(t.w)) ? np : null; };
+        // (a word that is a noun too, after "my", "your", "the", is the noun: "Sleep now, my love")
+        const asVerb = (t, i, part) => verbOf(t.w) && !(nounOf(t.w) && i > 0 && ['my', 'your', 'our', 'his', 'her', 'their', 'the', 'a', 'dear'].includes(part[i - 1].w));
+        const fullNP = (part) => { const [np, j] = readNP(part, 0, new Set()); return np && !np.pron && j >= part.filter((t) => !['.', '!', '?'].includes(t.w)).length && !part.some((t, i) => asVerb(t, i, part)) ? np : null; };
         const commandStart = (part) => !!part[0] && (!!verbOf(part[0].w) || ['do', 'let', 'let us', 'never'].includes(part[0].w));
         // a letter's "My dear mother, I am well": one's own or a dear one, or a name, called before a statement
         const calledBy = (np) => !!np && (np.possessor?.pron?.person === '1SG' || np.adjs.includes('dear') || !!np.proper);
@@ -2308,7 +2330,8 @@ export function analyseEnglish(text) {
         // ("Sleep, my child, the night is long", "Pull, brothers, pull together!": a command, the one called, then more)
         const second = first >= 0 ? toks.findIndex((t, i) => i > first && t.w === ',') : -1;
         const between = second > first + 1 ? fullNP(toks.slice(first + 1, second)) : null;
-        if (first > 0 && between && commandStart(toks) && !/(?:ing|ed)$/.test(toks[0].w) && !PREPS[toks[0].w] && (calledBy(between) || ADDRESSED.has(between.head))) {
+        // (or after a greeting: "Goodbye, my friend, goodbye")
+        if (first > 0 && between && (commandStart(toks) || (!!INTERJ[toks[0].w] && first === 1)) && !['PROG', 'PST', 'PRF'].includes(verbOf(toks[0].w)?.tense) && !PREPS[toks[0].w] && (calledBy(between) || ADDRESSED.has(between.head) || commandStart(toks.slice(second + 1)))) {
             vocative = between; vocativeAt = 'second'; toks = [...toks.slice(0, first + 1), ...toks.slice(second + 1)];
         } else if (first > 0 && !listGoesOn && (commandStart(toks.slice(first + 1)) || (statementStart(toks.slice(first + 1)) && calledBy(fullNP(toks.slice(0, first))))) && fullNP(toks.slice(0, first))) {
             vocative = fullNP(toks.slice(0, first)); vocativeAt = 'start'; toks = toks.slice(first + 1);
