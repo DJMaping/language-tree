@@ -608,7 +608,8 @@ function tokenise(sentence) {
     const quality = (w) => !!(adjOf(w) || advOf(w) || lyAdverb(w) || QUANT[w]);
     s = s.replace(/\b(too|so) ([a-z]+)/g, (m, w, next) => (quality(next) ? `very ${next}` : m)).replace(/\bsuch (an?) /g, '$1 very ');
     // "as soon as": when; "as tall as her brother": tall like her brother (the equative, as most languages say it: Japanese ani to onaji kurai, "like")
-    s = s.replace(/\bas soon as\b/g, 'when').replace(/\bas ([a-z]+) as\b/g, (m, a) => (quality(a) ? `${a} like` : m));
+    // ("walked as far as the bridge": to it)
+    s = s.replace(/\bas soon as\b/g, 'when').replace(/(?<!\b(?:is|are|was|were|be|been|am) )\bas far as\b(?= (?:the|a|an|his|her|its|their|our|my|\p{Lu}))/gu, 'to').replace(/\bas ([a-z]+) as\b/g, (m, a) => (quality(a) ? `${a} like` : m));
     // ("a biodiversity hotspot as well as the unique Virauza Region": and, before "as well" becomes "also")
     s = s.replace(/\bas well as\b/g, 'and');
     // ("resulting in prolonged political instability": causing it, not "the result in the final", a noun)
@@ -862,8 +863,9 @@ const compVerb = (t) => { const v = t && verbOf(t.w); return !!v && COMP_VERBS.h
  * "hear" and the like a bare verb is theirs: "I saw the king die").
  */
 function complementAt(tokens, i, cur) {
-    // (not a word after "the", "this": "the mean age of the players was", where "mean" says no thought)
-    const lastVerb = [...cur].reverse().find((t, k, rev) => verbOf(t.w) && !AUX.has(t.w) && !DETS.has(rev[k + 1]?.w));
+    // (not a word after "the", "this": "the mean age of the players was", where "mean" says no thought; nor a noun after a preposition,
+    // "In reaction, Easuhura then invaded")
+    const lastVerb = [...cur].reverse().find((t, k, rev) => verbOf(t.w) && !AUX.has(t.w) && !DETS.has(rev[k + 1]?.w) && !(!!nounOf(t.w) && !!PREPS[rev[k + 1]?.w]));
     if (!lastVerb || !compVerb(lastVerb)) return false;
     // nothing after the verb but the one told ("told the king")
     const after = cur.slice(cur.lastIndexOf(lastVerb) + 1);
@@ -879,7 +881,10 @@ function complementAt(tokens, i, cur) {
         const until = rest.findIndex(atBoundary);
         return (until < 0 ? rest : rest.slice(0, until)).some(isVerbish);
     }
-    const [np, j] = readNP(tokens, that ? i + 1 : i, new Set());
+    const [np, j0] = readNP(tokens, that ? i + 1 : i, new Set());
+    // (past an adverb before the verb: "said that everyone already knew")
+    let j = j0;
+    while (tokens[j] && (TIME_WORDS.has(tokens[j].w) || tokens[j].w === 'not' || (/ly$/.test(tokens[j].w) && !!lyAdverb(tokens[j].w))) && isVerbish(tokens[j + 1])) j++;
     const v = tokens[j];
     if (!np || !v) return false;
     if (AUX.has(v.w)) return true;
@@ -1973,6 +1978,8 @@ function readClauseBody(toks, missing, sentenceQuestion) {
         i++;
         // "get" before a quality is "become" ("we got old"), before a thing "take"
         if (/^(get|gets|got|gotten|getting)$/.test(toks[i - 1].w) && toks[i] && adjOf(toks[i].w) && !nounOf(toks[i + 1]?.w ?? '')) c.verb = 'become';
+        // ("when she got home", "got there", "got to the city": arrived)
+        else if (/^(get|gets|got|gotten|getting)$/.test(toks[i - 1].w) && ['home', 'there', 'here', 'back', 'to'].includes(toks[i]?.w)) c.verb = 'arrive';
     }
     // tense from the auxiliaries
     const has = (...ws) => auxes.some((a) => ws.includes(a));
@@ -2182,7 +2189,9 @@ export function analyseEnglish(text) {
     // speaking, put before it; after a quotation only, or "said" between commas)
     const speaker = String.raw`((?:the|a|an|his|her|my|their|our|your|its)\s+(?:[a-z]+\s+){0,2}[a-z]+|he|she|they|we|I|[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)(?=\s*[,.!?;]|\s*$)`;
     text = text.replace(new RegExp(String.raw`([,!?])(["\u201d])\s*(said|asked|replied|answered|cried|shouted|whispered|exclaimed|added)\s+` + speaker, 'g'), '$1$2 $4 $3')
-        .replace(new RegExp(String.raw`(,)\s+(said)\s+` + speaker, 'g'), '$1 $3 $2');
+        .replace(new RegExp(String.raw`(,)\s+(said)\s+` + speaker, 'g'), '$1 $3 $2')
+        // ('"Three for a coin," the old man replied': the comma closing a quotation before who said it ends what was said, a sentence of its own)
+        .replace(/,(["”])\s*(?=(?:he|she|they|we|I|(?:the|a|an|his|her|my|their|our|your)\s+(?:[a-z]+\s+){0,2}[a-z]+|[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)\s+(?:said|asked|replied|answered|cried|shouted|whispered|exclaimed|added)\b)/g, '.$1 ');
     // (a point between digits is a decimal's, not a sentence's end: "2.72 goals per match"; and a line ends one, so a pasted heading,
     // "== History ==", or "Main article: Vurahi" is no part of the sentence under it)
     const parts = String(text).split(/\r?\n/).map((line) => line.replace(/^\s*=+\s*(.*?)\s*=+\s*$/, '$1'))

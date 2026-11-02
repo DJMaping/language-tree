@@ -372,6 +372,12 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         !one('The wars marked the beginning of Iainoan rule in the mountains.').said && one('The wars marked the beginning of Iainoan rule in the mountains.').object?.possessor?.head === 'law'
         && one('It was claimed in the mid 14th century.').obliques.some((o) => o.np?.head === 'middle')
         && clauses('The country was decimated and depopulated.')[1]?.verb === 'empty');
+    check('A market story: "\"Three for a coin,\" replied the old man" the man answered, "said that everyone already knew", "getting married", "got home", "as far as the bridge"',
+        analyseEnglish('"Three for a coin," replied the old man, "but they are very sweet."').sentences.flatMap((x) => x.clauses).some((c) => c.subject?.head === 'man (human)' && c.verb === 'answer')
+        && one('The girl said that everyone already knew.').said?.verb === 'know'
+        && one('The prince is getting married next month.').verb === 'marry' && clauses('When she got home, her mother was cooking.')[0]?.verb === 'arrive'
+        && one('They walked as far as the bridge.').obliques[0]?.prep === 'to'
+        && clauses('In reaction, Easuhura then invaded the island.').some((c) => c.verb === 'invade' && c.subject?.proper === 'easuhura'));
     check('"anyone who steals will be punished" a relative on "someone", "a village called Bero lies on the coast" a name, "put the book back on the shelf"',
         one('Anyone who steals will be punished.').object?.rel?.gap === 'subject'
         && one('A village called Bero lies on the coast.').verb === 'lie (down)' && !!one('A village called Bero lies on the coast.').subject?.rel
