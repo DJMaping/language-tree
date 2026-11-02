@@ -191,6 +191,37 @@ async function speakApi(req, res) {
     res.writeHead(200, { 'content-type': 'audio/wav', 'cache-control': 'no-store' });
     fs.createReadStream(file).pipe(res);
 }
+// Songs: tools/voice/sing.py, a process of its own for each new song (about a minute on the card), each kept
+// in data/cache/speech/songs by its words, language and style, so the same song is made once.
+const songJobs = new Map();
+async function singApi(req, res) {
+    let song;
+    try { song = JSON.parse(await readBody(req)); } catch { return sendJson(res, 400, { error: 'Body must be JSON: { title, style, sections }.' }); }
+    const style = ['pop', 'ballad', 'anthem'].includes(song?.style) ? song.style : 'pop';
+    if (!Array.isArray(song?.sections) || !song.sections.some((s) => s?.lines?.length)) return sendJson(res, 400, { error: 'No words to sing.' });
+    if (!fs.existsSync(VOICE_PY)) return sendJson(res, 503, { error: 'The AI voice is not set up (tools/voice/setup.ps1).' });
+    const key = crypto.createHash('sha1').update(`${VOICE_VERSION}|${style}|${JSON.stringify(song.sections.map((s) => [s.kind, s.lines.map((l) => l.ipa)]))}`).digest('hex');
+    const dir = path.join(SPEECH_DIR, 'songs'), file = path.join(dir, `${key}.wav`);
+    if (!fs.existsSync(file)) {
+        fs.mkdirSync(dir, { recursive: true });
+        if (!songJobs.has(key)) {
+            const input = path.join(dir, `${key}.json`);
+            fs.writeFileSync(input, JSON.stringify({ id: String(song.id || key).slice(0, 80), title: String(song.title || 'Song').slice(0, 120), sections: song.sections }));
+            songJobs.set(key, new Promise((resolve) => {
+                const child = spawn(VOICE_PY, [path.join(ROOT, 'tools', 'voice', 'sing.py'), input, file, style], { cwd: ROOT, env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });
+                let err = '';
+                child.stderr.on('data', (d) => { err = (err + d).slice(-4000); });
+                child.on('exit', (code) => { songJobs.delete(key); resolve(code === 0 && fs.existsSync(file) ? null : err.split('\n').filter((l) => /Error|error/.test(l)).pop() || `sing.py ended with ${code}`); });
+                child.on('error', (e) => { songJobs.delete(key); resolve(e.message); });
+            }));
+        }
+        const failed = await songJobs.get(key);
+        if (failed) return sendJson(res, 500, { error: failed });
+    }
+    res.writeHead(200, { 'content-type': 'audio/wav', 'cache-control': 'no-store' });
+    fs.createReadStream(file).pipe(res);
+}
+
 // --- each family's generated sound changes ----------------------------------
 // Generating a language's sound changes is half of deriving it, and the same
 // inputs give the same changes (js/engine/project.js cachedEdges): kept in
@@ -375,6 +406,8 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 200, { available, ready: !!voiceProc && voiceUp });
     }
     if (pathname === '/api/speak' && req.method === 'POST') return speakApi(req, res);
+    // POST /api/sing { id, title, style, sections: [{ kind, lines: [{ ipa, english }] }] }: the song, sung (tools/voice/sing.py), as a WAV
+    if (pathname === '/api/sing' && req.method === 'POST') return singApi(req, res);
     // GET /api/cache/changesets: every family's kept sound changes for this engine; PUT { engine, family, edges }: keep more
     if (pathname === '/api/cache/changesets') return changesetsApi(req, res);
     if (pathname.startsWith('/api/history/')) return historyApi(pathname, req, res);

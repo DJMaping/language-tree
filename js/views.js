@@ -42,6 +42,7 @@ import { render as renderPeople } from './views/people.js';
 import { render as renderCalendar } from './views/calendar.js';
 import { render as renderTexts } from './views/texts.js';
 import { render as renderPhrasebook } from './views/phrasebook.js';
+import { render as renderSongs } from './views/songs.js';
 import { render as renderReroll } from './views/reroll.js';
 import { render as renderEtymDict } from './views/etymdict.js';
 import { render as renderDialects } from './views/dialects.js';
@@ -93,6 +94,7 @@ export const TABS = [
     { id: 'translator', label: 'Translator', group: 'Texts & writing', render: renderTranslator, needs: [], about: 'English into any language, in its own words, order and script, and read back again.' },
     { id: 'texts', label: 'Longer texts', group: 'Texts & writing', render: renderTexts, needs: [], about: 'A news report, a letter, a folk tale or your own English, printed as a page in the script.' },
     { id: 'phrasebook', label: 'Phrasebook', group: 'Texts & writing', render: renderPhrasebook, needs: [], about: 'A traveller\u2019s phrasebook of any language, with the numbers, ready to print.' },
+    { id: 'songs', label: 'Songs', group: 'Texts & writing', render: renderSongs, needs: [], about: 'Your English lyrics translated and sung by the AI voice, to a tune made for the words, over a band.' },
     { id: 'scripts', label: 'Scripts', group: 'Texts & writing', render: renderScripts, needs: [], about: 'The writing systems as a tree over time: each stage\u2019s signs and where they came from.' },
     { id: 'inscriptions', label: 'Inscriptions', group: 'Texts & writing', render: renderInscriptions, needs: [], about: 'A sentence as a people would have set it down in a given year, in that year\u2019s script.' },
     { id: 'artefacts', label: 'Artefacts', group: 'Texts & writing', render: renderArtefacts, needs: [], about: 'A country\u2019s banknote, coin, stamp, passport and street sign in its own language.' },
