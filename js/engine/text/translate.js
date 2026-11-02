@@ -2255,6 +2255,20 @@ export function analyseEnglish(text) {
         const question = trimmed.endsWith('?');
         // "They say the king died": the frame says how the speaker knows
         let evidence = null, body = trimmed;
+        // "I would rather walk than ride", "she would rather stay at home": prefers to walk and does not want to ride
+        // (the verb agreeing with the word before: I, you, we, they and a plural prefer; anyone else prefers)
+        body = body.replace(/\b([A-Za-z]+) would rather ([a-z][^.!?,;]*?)(?: than ([a-z][^.!?,;]*?))?(?=[.!?,;]|$)/, (m, who, a, b) => {
+            const many = ['i', 'you', 'we', 'they'].includes(who.toLowerCase()) || (/s$/.test(who) && !!nounOf(who.toLowerCase())?.plural);
+            return `${who} ${many ? 'prefer' : 'prefers'} to ${a}${b ? ` and ${many ? 'do' : 'does'} not want to ${b}` : ''}`;
+        });
+        // "The longer we waited, the colder it became", "the more you practise, the better you play": as one grows, so does the
+        // other, said "when we waited longer, it became colder" (each comparative after its own clause's verb)
+        body = body.replace(/^the (more|less|[a-z]+er) ([^,]+), the (more|less|[a-z]+er) ([^.!?]+)/i, (m, c1, rest1, c2, rest2) => {
+            const comparative = (w) => ['more', 'less'].includes(w.toLowerCase()) || !!degreeOf(w.toLowerCase());
+            // ("the bigger the city, the higher the prices": with no verb, the city is bigger, the prices are higher)
+            const said = (rest, c) => (rest.split(/\s+/).some((w) => verbOf(w.toLowerCase()) && !nounOf(w.toLowerCase())) ? `${rest} ${c}` : `${rest} ${/s$/.test(rest.trim()) ? 'are' : 'is'} ${c}`);
+            return comparative(c1) && comparative(c2) ? `when ${said(rest1, c1)}, ${said(rest2, c2)}` : m;
+        });
         // "it is cold, isn't it?": the tag only asks, so the sentence is the question
         body = body.replace(/,\s*(is|are|was|were|do|does|did|will|would|can|could|has|have|had|should|must)(n[’']t| not)?\s+(it|he|she|they|you|we|i|there)\s*\?$/i, '?');
         // "What a beautiful day!": a very beautiful day; "What a goal!": a great goal; "How beautiful the river is!": the river is very beautiful

@@ -142,6 +142,9 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         one('The players wore hand-stitched shirts.').object?.adjs.includes('sew') && one('The newly built bridge crosses the river.').verb === 'cross'
         && one('The newly built bridge crosses the river.').subject?.head === 'bridge' && one('The company owned by the government built the stadium.').verb === 'build'
         && one('A well-known singer came to the city.').subject?.adjs.includes('famous') && one('The Strom featured a 32-panel hand-stitched construction.').object?.adjs.includes('sew'));
+    check('"The longer we waited, the colder it became", "I would rather walk than ride": as one grows so does the other, and a preference',
+        clauses('The longer we waited, the colder it became.')[0]?.link === 'when' && clauses('The longer we waited, the colder it became.')[1]?.predicate?.adj === 'cold'
+        && one('I would rather walk than ride.').verb === 'prefer' && clauses('I would rather walk than ride.')[1]?.neg === true);
     check('"and was won by Estijan": what was won is the clause before\'s subject', clauses('It was held in Siana, and was won by Estijan.')[1]?.object?.pron?.gloss === 'it');
     check('"who sold the horse and bought a cow died": two verbs in the relative clause, the sentence\'s after', one('The man who sold the horse and bought a cow died.').verb === 'die' && one('The man who sold the horse and bought a cow died.').subject?.rel?.more?.length === 1);
     check('"the road to the capital is long and dangerous"', one('The road to the capital is long and dangerous.').subject.pp?.np.head === 'capital (city)' && one('The road to the capital is long and dangerous.').predicate.more?.length === 1);
