@@ -13,7 +13,8 @@ import { fileURLToPath } from 'node:url';
 import { createProject, stateAtYear } from '../js/engine/project.js';
 import { parseWord } from '../js/engine/features.js';
 import { buildRomanisation } from '../js/engine/phonology/romanise.js';
-import { engineFingerprint } from './fingerprint.js';
+import { engineFingerprint, familyFingerprints } from './fingerprint.js';
+import { readFamilyCache, mergeFamilyCache } from './cs-cache.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = (rel, fallback) => {
@@ -81,31 +82,22 @@ function familyOfLang(langId) {
  * data/cache/changesets/<family>.json (stamped with the engine's fingerprint, so
  * a change to the engine discards them): generating them is half of deriving a
  * language, and a project reuses one only for the very edge and parent it was
- * made for (js/engine/project.js, cachedEdges). What a run makes afresh is
- * added when it ends.
+ * made for (js/engine/project.js, cachedEdges); with them its contact, while
+ * the family's fingerprint holds (scripts/cs-cache.js). What a run makes
+ * afresh is added when it ends.
  */
-const CS_DIR = path.join(root, 'data', 'cache', 'changesets');
-let ENGINE = null;
+let ENGINE = null, FINGERPRINTS = null;
 const madeProjects = [];
-function storedEdges(key) {
+function storedFor(key) {
     ENGINE ??= engineFingerprint();
-    try {
-        const j = JSON.parse(fs.readFileSync(path.join(CS_DIR, `${key}.json`), 'utf8'));
-        return j.engine === ENGINE ? j.edges || {} : {};
-    } catch { return {}; }
+    FINGERPRINTS ??= familyFingerprints(worldOf().doc, worldOf().configs);
+    return readFamilyCache(key, ENGINE, FINGERPRINTS[key]);
 }
 process.on('exit', () => {
-    for (const { key, project } of madeProjects) {
-        const made = project.generatedEdges();
-        if (!Object.keys(made).length) continue;
-        try {
-            const edges = storedEdges(key);
-            for (const [k, v] of Object.entries(made)) edges[k] = [v, ...[edges[k] || []].flat().filter((x) => x?.sig !== v.sig)].slice(0, 4);
-            fs.mkdirSync(CS_DIR, { recursive: true });
-            const file = path.join(CS_DIR, `${key}.json`), tmp = `${file}.${process.pid}.tmp`;
-            fs.writeFileSync(tmp, JSON.stringify({ engine: ENGINE, edges }));
-            fs.renameSync(tmp, file);
-        } catch { /* a cache: losing it costs only time */ }
+    for (const { key, project, full } of madeProjects) {
+        const edges = project.generatedEdges(), events = full ? project.generatedEvents() : {};
+        if (!Object.keys(edges).length && !Object.keys(events).length) continue;
+        try { mergeFamilyCache(key, ENGINE, FINGERPRINTS[key], { edges, events }); } catch { /* a cache: losing it costs only time */ }
     }
 });
 
@@ -122,9 +114,10 @@ function projectOfFamily({ key, rootNode }, full) {
             // as the app derives a donor (js/lang-project.js): Lastnu and the contact weights too
             lastnu: LASTNU, contact: CONTACT, contactTypology: CONTACT_TYPOLOGY, domestication: DOMESTICATION, environment: ENVIRONMENT, faiths: FAITHS,
             resolveExternal: full ? donorsFor(rootNode.id) : null,
-            cachedEdges: storedEdges(key),
+            // contact only for a full project: a donor's (shallow) project is derived without its own foreign contact
+            ...(() => { const c = storedFor(key); return { cachedEdges: c.edges, cachedEvents: full ? c.events : null }; })(),
         }));
-        madeProjects.push({ key, project: cache.get(key) });
+        madeProjects.push({ key, project: cache.get(key), full });
     }
     return cache.get(key);
 }

@@ -84,6 +84,7 @@ export async function loadLangConfigs() {
     try {
         const res = await fetch('/api/cache/changesets', { cache: 'no-store' });
         if (res.ok) { const j = await res.json(); STORED = j.families || {}; STORED_ENGINE = j.engine || null; }
+        STORED_AT = null;   // the first chart the page derives from: stored contact is for it alone
     } catch { /* no cache: every family generates its changes */ }
     try {
         const res = await fetch(DATA('lang-config.json'), { cache: 'no-store' });
@@ -252,9 +253,12 @@ export function projectFor(model, langId, presentYear, { shallow = false } = {})
             }
         },
         borrowings: model.borrowings || [],
-        cachedEdges: STORED[familyKey] || null,
+        cachedEdges: STORED[familyKey]?.edges || null,
+        // contact, only for the chart as it was when the page loaded (an edit since may have changed a donor)
+        cachedEvents: !shallow && model === (STORED_AT ??= model) ? STORED[familyKey]?.events || null : null,
     });
-    unsaved.add({ familyKey, project });
+    // a shallow project (a donor's, without its own foreign contact) keeps no contact of its own
+    unsaved.add({ familyKey, project, asLoaded: !shallow && model === STORED_AT });
     clearTimeout(saveTimer);
     saveTimer = setTimeout(saveGenerated, 4000);
     projects.set(cacheKey, project);
@@ -268,16 +272,18 @@ export function projectFor(model, langId, presentYear, { shallow = false } = {})
  * when the server's engine is the one this page loaded: a page left open over
  * an engine change sends nothing.
  */
-let STORED = {}, STORED_ENGINE = null, saveTimer = null;
+let STORED = {}, STORED_ENGINE = null, STORED_AT = null, saveTimer = null;
 const unsaved = new Set();
 function saveGenerated() {
     for (const item of [...unsaved]) {
-        const made = item.project.generatedEdges();
-        const fresh = Object.fromEntries(Object.entries(made).filter(([k, v]) => ![STORED[item.familyKey]?.[k] || []].flat().some((x) => x?.sig === v.sig)));
-        if (!Object.keys(fresh).length) continue;
-        const kept = (STORED[item.familyKey] ??= {});
-        for (const [k, v] of Object.entries(fresh)) kept[k] = [v, ...[kept[k] || []].flat()].slice(0, 4);
-        if (STORED_ENGINE) fetch('/api/cache/changesets', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ engine: STORED_ENGINE, family: item.familyKey, edges: fresh }) }).catch(() => {});
+        const fam = (STORED[item.familyKey] ??= { fingerprint: null, edges: {}, events: {} });
+        const fresh = (made, kept) => Object.fromEntries(Object.entries(made).filter(([k, v]) => ![kept[k] || []].flat().some((x) => x?.sig === v.sig)));
+        const edges = fresh(item.project.generatedEdges(), fam.edges ??= {});
+        const events = item.asLoaded ? fresh(item.project.generatedEvents(), fam.events ??= {}) : {};
+        if (!Object.keys(edges).length && !Object.keys(events).length) continue;
+        for (const [k, v] of Object.entries(edges)) fam.edges[k] = [v, ...[fam.edges[k] || []].flat()].slice(0, 4);
+        for (const [k, v] of Object.entries(events)) fam.events[k] = [v, ...[fam.events[k] || []].flat()].slice(0, 4);
+        if (STORED_ENGINE) fetch('/api/cache/changesets', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ engine: STORED_ENGINE, fingerprint: fam.fingerprint, family: item.familyKey, edges, events }) }).catch(() => {});
     }
     // a project's later languages generate later: keep the last few in view a while
     if (unsaved.size > 12) for (const x of [...unsaved].slice(0, unsaved.size - 12)) unsaved.delete(x);

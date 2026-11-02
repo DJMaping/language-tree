@@ -19,7 +19,9 @@ import crypto from 'node:crypto';
 import { exec, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { validateDoc } from './js/validate.js';
-import { engineFingerprint } from './scripts/fingerprint.js';
+import { engineFingerprint, familyFingerprints } from './scripts/fingerprint.js';
+import { CS_DIR, readFamilyCache, mergeFamilyCache } from './scripts/cs-cache.js';
+import zlib from 'node:zlib';
 
 // NOT 3000 — that's the andah_games dev server. --port=N runs a second copy beside DJ's open app (previews).
 const PORT = Number((process.argv.find((x) => x.startsWith('--port=')) || '').slice(7)) || 4177;
@@ -227,27 +229,31 @@ async function singApi(req, res) {
 // inputs give the same changes (js/engine/project.js cachedEdges): kept in
 // data/cache/changesets/<family>.json, as the scripts keep them
 // (scripts/world.js), stamped with the engine they were made by.
-const CS_DIR = path.join(ROOT, 'data', 'cache', 'changesets');
 async function changesetsApi(req, res) {
     const engine = engineFingerprint();
-    const read = (family) => { try { const j = JSON.parse(fs.readFileSync(path.join(CS_DIR, `${family}.json`), 'utf8')); return j.engine === engine ? j.edges || {} : {}; } catch { return {}; } };
+    let fps = {};
+    try { fps = familyFingerprints(JSON.parse(fs.readFileSync(DATA_FILE, 'utf8')), JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'lang-config.json'), 'utf8'))); } catch { /* no fingerprints: edges only */ }
     if (req.method === 'GET') {
         const families = {};
-        if (fs.existsSync(CS_DIR)) for (const f of fs.readdirSync(CS_DIR)) if (f.endsWith('.json')) families[f.slice(0, -5)] = read(f.slice(0, -5));
-        return sendJson(res, 200, { engine, families });
+        if (fs.existsSync(CS_DIR)) for (const f of fs.readdirSync(CS_DIR)) if (f.endsWith('.json')) { const fam = f.slice(0, -5); families[fam] = { fingerprint: fps[fam] ?? null, ...readFamilyCache(fam, engine, fps[fam]) }; }
+        const body = Buffer.from(JSON.stringify({ engine, families }));
+        // a few megabytes of repetitive JSON: gzipped when the browser takes it, a tenth the size
+        if (/gzip/.test(req.headers['accept-encoding'] || '')) {
+            res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'content-encoding': 'gzip', 'cache-control': 'no-store' });
+            return res.end(zlib.gzipSync(body, { level: 4 }));
+        }
+        res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
+        return res.end(body);
     }
     if (req.method === 'PUT') {
         let body;
-        try { body = JSON.parse(await readBody(req)); } catch { return sendJson(res, 400, { error: 'Body must be JSON: { engine, family, edges }.' }); }
+        try { body = JSON.parse(await readBody(req)); } catch { return sendJson(res, 400, { error: 'Body must be JSON: { engine, fingerprint, family, edges, events }.' }); }
         const family = String(body?.family || '').replace(/[^\w-]/g, '');
-        if (!family || body.engine !== engine || typeof body.edges !== 'object') return sendJson(res, 409, { error: 'Made by another engine, or not a family.' });
-        const edges = read(family);
-        for (const [k, v] of Object.entries(body.edges)) if (v?.sig && v?.cs) edges[k] = [v, ...[edges[k] || []].flat().filter((x) => x?.sig !== v.sig)].slice(0, 4);
-        fs.mkdirSync(CS_DIR, { recursive: true });
-        const file = path.join(CS_DIR, `${family}.json`), tmp = `${file}.tmp`;
-        fs.writeFileSync(tmp, JSON.stringify({ engine, edges }));
-        fs.renameSync(tmp, file);
-        return sendJson(res, 200, { kept: Object.keys(body.edges).length });
+        if (!family || body.engine !== engine) return sendJson(res, 409, { error: 'Made by another engine, or not a family.' });
+        // contact is kept only if the family is as it was when the page loaded (its fingerprint): else only the sound changes
+        const events = body.fingerprint && body.fingerprint === fps[family] ? body.events : {};
+        mergeFamilyCache(family, engine, fps[family] ?? null, { edges: body.edges || {}, events: events || {} });
+        return sendJson(res, 200, { kept: Object.keys(body.edges || {}).length + Object.keys(events || {}).length });
     }
     res.writeHead(405); return res.end();
 }

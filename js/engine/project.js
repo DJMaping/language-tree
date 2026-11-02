@@ -26,7 +26,7 @@ import { derive } from './rng.js';
 import { mineProfile } from './phonology/profile.js';
 import { inferCharacter } from './character.js';
 import { colexifyProto } from './lexicon/colexify.js';
-import { parseWord, applyDelta } from './features.js';
+import { parseWord, applyDelta, fromIpa, vowel } from './features.js';
 import { applyRule } from './soundchange/rule.js';
 import { generateInventory } from './phonology/inventory.js';
 import { buildPhonotactics, repairHiatus, repairClusters, repairCodas, syllabify, STRESS_RULES } from './phonology/phonotactics.js';
@@ -810,7 +810,7 @@ export function evolve(parentState, changeSet, opts = {}) {
  * memoised. Opening the panel on one leaf of a 112-node family therefore costs
  * one chain, not the whole tree.
  */
-export function createProject({ tree, names, config, sidecar = {}, borrowings: chartBorrowings = [], evidenceNames = [], resolveExternal = null, lastnu = null, contact = null, contactTypology = null, domestication = null, environment = null, faiths = null, cachedEdges = null }) {
+export function createProject({ tree, names, config, sidecar = {}, borrowings: chartBorrowings = [], evidenceNames = [], resolveExternal = null, lastnu = null, contact = null, contactTypology = null, domestication = null, environment = null, faiths = null, cachedEdges = null, cachedEvents = null }) {
     // the family's tamed animals and crops (data/canon/domestication.json, lexicon/species.js)
     const rootNode = tree.find((l) => !l.parentId || !tree.some((x) => x.id === l.parentId));
     const cfg = { ...DEFAULT_CONFIG, ...config, species: speciesOfFamily(domestication, config?.rootId ?? rootNode?.id, rootNode?.uid),
@@ -911,6 +911,16 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
      */
     const stored = cachedEdges || {};
     const generatedNow = new Map();
+    /**
+     * Contact kept the same way (2 Nov 2026): a language's loans come from its
+     * donors as they stood, and deriving the donors was most of what was left of
+     * the time it took. Stored contact is only to be passed in while the
+     * family's fingerprint (its own boxes and its donors' lines: scripts/
+     * fingerprint.js) is the one it was stored under; it is used for the same
+     * borrowing, year and recipient as it was made for.
+     */
+    const storedEvents = cachedEvents || {};
+    const eventsNow = new Map();
 
     /** The end year of a node — when its own edge to each child begins. */
     const endOf = (l) => {
@@ -1459,6 +1469,14 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
     function contactEvent(node, b, founding, yearOf) {
         const key = `${node.id}|${b.id}`;
         if (eventCache.has(key)) return eventCache.get(key);
+        const storeKey = `${keyOf(node)}|${b.id}`;
+        const sig = eventSignature(cfg, rollOf(node), b, yearOf(b), founding);
+        const kept = [storedEvents[storeKey] || []].flat().find((x) => x?.sig === sig);
+        if (kept) {
+            const out = { ...revivePhonemes(kept.out), b };
+            eventCache.set(key, out);
+            return out;
+        }
         // Mutual borrowing is normal (English and French have done it for 900
         // years); the second direction of a cycle is skipped rather than
         // recursing forever.
@@ -1498,6 +1516,8 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
             if (!b.grammarOnly) out.loans = markLearned(makeLoans(donorState, soundsAt(node, founding, out.year), dated, rng), b);
         }
         eventCache.set(key, out);
+        // only a contact whose donor was found is kept: a missing donor may be one the world could not resolve this time
+        if (donorState) eventsNow.set(storeKey, { sig, out: { ...out, b: undefined } });
         return out;
     }
 
@@ -1740,6 +1760,10 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
         generatedEdges() {
             return Object.fromEntries([...generatedNow].map(([k, { sig, cs }]) => [k, { sig, cs: serialiseChangeSet(cs) }]));
         },
+        /** The contact worked out afresh in this project, to store while the family's fingerprint holds: { key: { sig, out } }. */
+        generatedEvents() {
+            return Object.fromEntries([...eventsNow].map(([k, v]) => [k, JSON.parse(JSON.stringify(compactPhonemes(v)))]));
+        },
         /** Everything needed to write the sidecar back out. */
         serialise() {
             const livingNames = tree.filter((l) => l.died == null && !l.diverged && !l.generated && !children.has(l.id)).map((l) => l.name);
@@ -1902,6 +1926,62 @@ function edgeSignature(edge, cfg, founding) {
         h2 = Math.imul(h2 ^ c, 2246822519) >>> 0;
     }
     return `${h1.toString(36)}.${h2.toString(36)}.${text.length}`;
+}
+
+/** What a contact's result is worked out from on the recipient's side: the borrowing, its year, the roll, and the recipient as it was. */
+function eventSignature(cfg, roll, b, year, founding) {
+    return edgeSignature({ contact: { ...b }, year, roll }, cfg, founding);
+}
+
+/**
+ * A word's sounds stored short: each as its IPA (and a vowel's stress), which
+ * the engine reads back into the very same phoneme, where it would; any other
+ * (one with a mark of its own) kept whole.
+ */
+const PH = '\u0001', ST = '\u0002', SEP = '\u0003', INF = '\u0004';
+const plainCache = new Map();
+function plainPhoneme(p) {
+    // a sound may carry one flag of its own: inferred (a sound the engine read from a name)
+    if (!p || typeof p.ipa !== 'string' || (p.type !== 'C' && p.type !== 'V') || !p.f || p.id !== p.ipa) return false;
+    const keys = Object.keys(p);
+    if (!(keys.length === 4 || (keys.length === 5 && keys[4] === 'inferred' && p.inferred === true))) return false;
+    const k = `${p.ipa}${ST}${p.f.stress || 0}|${JSON.stringify(p.f)}`;
+    if (!plainCache.has(k)) {
+        let back = null;
+        try { back = fromIpa(p.ipa); } catch { back = null; }
+        if (back && p.type === 'V' && p.f.stress) back = vowel({ ...back.f, stress: p.f.stress });
+        plainCache.set(k, !!back && back.type === p.type && JSON.stringify(back.f) === JSON.stringify(p.f));
+    }
+    return plainCache.get(k);
+}
+function compactPhonemes(x) {
+    if (Array.isArray(x)) {
+        if (x.length && x.every(plainPhoneme)) return PH + x.map((p) => p.ipa + (p.type === 'V' && p.f.stress ? ST + p.f.stress : '') + (p.inferred ? INF : '')).join(SEP);
+        return x.map(compactPhonemes);
+    }
+    if (!x || typeof x !== 'object') return x;
+    const out = {};
+    for (const [k, v] of Object.entries(x)) out[k] = compactPhonemes(v);
+    return out;
+}
+
+/** A stored result's sounds as the engine's own: every { ipa, type, f } frozen again, as phonemes are. */
+function revivePhonemes(x) {
+    if (typeof x === 'string' && x[0] === PH) {
+        return x.slice(1).split(SEP).map((tok) => {
+            const inferred = tok.endsWith(INF);
+            const [ipa, stress] = (inferred ? tok.slice(0, -1) : tok).split(ST);
+            let ph = fromIpa(ipa);
+            if (stress) ph = vowel({ ...ph.f, stress: Number(stress) });
+            return inferred ? Object.freeze({ ...ph, inferred: true }) : ph;
+        });
+    }
+    if (Array.isArray(x)) return x.map(revivePhonemes);
+    if (!x || typeof x !== 'object') return x;
+    if (typeof x.ipa === 'string' && (x.type === 'C' || x.type === 'V') && x.f && typeof x.f === 'object') return Object.freeze({ ...x, f: Object.freeze({ ...x.f }) });
+    const out = {};
+    for (const [k, v] of Object.entries(x)) out[k] = revivePhonemes(v);
+    return out;
 }
 
 /** Rules hold live phoneme objects; strip to something JSON-safe. */
