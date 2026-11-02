@@ -30,7 +30,7 @@ export const SENSES = {
     'long ago': 'in the old days', 'once upon a time': 'in the old days', 'a long time ago': 'in the old days',
     'no one': 'no person', 'nobody': 'no person', 'everyone': 'all people', 'everybody': 'all people', 'everything': 'all things',
     'anyone': 'someone', 'anybody': 'someone', 'somebody': 'someone', 'anything': 'something', 'others': 'other people',
-    'at last': 'finally', 'at first': 'in the beginning', 'in turn': 'then', 'at once': 'soon', 'get lost': 'lose the way', 'gets lost': 'loses the way', 'got lost': 'lost the way', 'getting lost': 'losing the way', 'as far as': 'to', 'get married': 'marry', 'gets married': 'marries', 'got married': 'married', 'getting married': 'marrying', 'upwards': 'higher', 'upward': 'higher', 'downwards': 'lower', 'downward': 'lower', 'short-lived': 'short', 'long-lived': 'long', 'far away': 'far', 'make up': 'make', 'makes up': 'makes', 'made up': 'made', 'making up': 'making',
+    'at last': 'finally', 'at first': 'in the beginning', 'in turn': 'then', 'at once': 'soon', 'once a year': 'every year', 'once a month': 'every month', 'once a week': 'every week', 'once a day': 'every day', 'get lost': 'lose the way', 'gets lost': 'loses the way', 'got lost': 'lost the way', 'getting lost': 'losing the way', 'as far as': 'to', 'get married': 'marry', 'gets married': 'marries', 'got married': 'married', 'getting married': 'marrying', 'upwards': 'higher', 'upward': 'higher', 'downwards': 'lower', 'downward': 'lower', 'short-lived': 'short', 'long-lived': 'long', 'far away': 'far', 'make up': 'make', 'makes up': 'makes', 'made up': 'made', 'making up': 'making',
     'take place': 'happen', 'takes place': 'happens', 'took place': 'happened', 'taking place': 'happening', 'taken place': 'happened',
     'another': 'an other', 'else': 'other',
     'myself': 'self', 'yourself': 'self', 'himself': 'self', 'herself': 'self', 'itself': 'self', 'ourselves': 'self', 'yourselves': 'self', 'themselves': 'self', 'oneself': 'self',
@@ -72,7 +72,7 @@ export const SENSES = {
 /** English words for a meaning the lexicon has under another word. */
 export const MORE_SYNONYMS = {
     // a third pass (31 Oct 2026, morning): the commonest words still unknown, to the nearest meaning the languages have
-    flask: 'bottle', immediately: 'soon', loaf: 'piece', navigator: 'sailor', regiment: 'army', importance: 'value', significance: 'value', agrarian: 'agricultural',
+    flask: 'bottle', immediately: 'soon', slate: 'stone', hillside: 'hill', villager: 'person', loaf: 'piece', navigator: 'sailor', regiment: 'army', importance: 'value', significance: 'value', agrarian: 'agricultural',
     'round-robin': 'league (sport)', format: 'form', berth: 'place', massif: 'mountain', consequently: 'thus', classed: 'call', classified: 'call', indices: 'index', 'city-state': 'state', 'city-states': 'state', populous: 'big', denomination: 'faith', organise: 'order', organize: 'order', characterise: 'show', characterize: 'show',
     // a wave from the wiki's commonest unknown words (31 Oct 2026, afternoon), each to the nearest meaning the languages have
     deploy: 'send', unify: 'join', officiate: 'judge (v)', unveil: 'show', yield: 'give', depict: 'show', annex: 'take', occupy: 'hold', incorporate: 'join',
@@ -115,7 +115,7 @@ export const MORE_SYNONYMS = {
     survey: 'study (n)', combine: 'join', communication: 'speech', appropriate: 'right', approximately: 'almost', millions: 'million',
     appoint: 'choose', resolution: 'decision', academic: 'scholar', opposition: 'enemy', parent: 'father', concert: 'music', somewhat: 'rather',
     absolute: 'whole', constant: 'steady', marine: 'sea', solar: 'sun', fantasy: 'dream', therapy: 'medicine', exact: 'true', expose: 'show',
-    valuable: 'precious', visual: 'sight', criticism: 'blame', surrounding: 'around', temporary: 'short', gear: 'tool',
+    valuable: 'precious', visual: 'sight', criticism: 'blame', surrounding: 'near', temporary: 'short', gear: 'tool',
     offensive: 'attack', qualified: 'able', sensitive: 'soft', superior: 'high', transition: 'change', bonus: 'gift', flash: 'light', trail: 'path',
     abandon: 'leave', elite: 'noble', participant: 'member', cleaning: 'clean', increasingly: 'more', incredibly: 'very', suitable: 'proper', desirable: 'good',
     valid: 'true', exhibition: 'show', immigrant: 'stranger', monitor: 'watch', reverse: 'back', comprehensive: 'whole', extraordinary: 'strange',
@@ -317,7 +317,7 @@ export const VERB_SENSES = {
     // ("styled as the Ayuman Continental Tournament": called so; "has experienced stable growth": has seen it)
     style: 'call', experience: 'see', frame: 'show', store: 'keep', fragment: 'break', block: 'close',
     // (the wiki's commonest verbs after "was" with no meaning of their own, 1 Nov 2026: "was expelled from", "were issued", "was crowned")
-    repay: 'pay', depopulate: 'empty', expel: 'throw', derive: 'take', exclude: 'leave', accompany: 'follow', confer: 'give', distribute: 'divide', install: 'put', deem: 'think', assassinate: 'kill', halt: 'stop',
+    repay: 'pay', roof: 'cover', depopulate: 'empty', expel: 'throw', derive: 'take', exclude: 'leave', accompany: 'follow', confer: 'give', distribute: 'divide', install: 'put', deem: 'think', assassinate: 'kill', halt: 'stop',
     issue: 'give', honour: 'praise', honor: 'praise', crown: 'make', brand: 'call', rebrand: 'call', situate: 'find', supersede: 'replace',
     claim: 'take', defeat: 'win', beat: 'win', concede: 'give', score: 'make', hold: 'hold', stage: 'hold', separate: 'divide', state: 'say', average: 'make', place: 'put', list: 'write', captain: 'lead', rank: 'order', name: 'call', dress: 'wear',
     award: 'give', present: 'give', allocate: 'give', grant: 'give', emerge: 'appear', commission: 'order', border: 'touch', base: 'build', involve: 'join',

@@ -387,6 +387,9 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         && one('To reach the temple, follow the river.').verb === 'follow' && one('To reach the temple, follow the river.').purpose?.verb === 'reach'
         && one('Turn right at the well.').adverbs.includes('right (side)') && clauses('If you get lost, ask a shepherd.')[0]?.verb === 'lose'
         && one('The temple is behind a row of tall trees.').obliques[0]?.np?.head === 'line');
+    check('A village: "built of grey stone and roofed with slate", "Once a year", "the surrounding valleys", "the villagers keep sheep"',
+        clauses('Most of its houses are built of stone and roofed with slate.')[1]?.verb === 'cover' && one('Once a year, the fair is held in the square.').obliques.some((o) => o.np?.head === 'year')
+        && one('Visitors come from the surrounding valleys.').obliques[0]?.np?.adjs.includes('near') && one('The villagers keep sheep.').subject?.head === 'person');
     check('"anyone who steals will be punished" a relative on "someone", "a village called Bero lies on the coast" a name, "put the book back on the shelf"',
         one('Anyone who steals will be punished.').object?.rel?.gap === 'subject'
         && one('A village called Bero lies on the coast.').verb === 'lie (down)' && !!one('A village called Bero lies on the coast.').subject?.rel
