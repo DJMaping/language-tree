@@ -381,6 +381,12 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
     check('"The land was bare", "The attack was sudden": a quality after "was", no verb through a synonym\'s other sense; "was able to" could',
         one('The land was bare.').verb === 'be' && one('The land was bare.').predicate?.adj === 'empty' && one('The attack was sudden.').verb === 'be'
         && one('He was able to swim.').modal === 'can' && one('He was able to swim.').tense === 'PST');
+    check('Directions and a recipe: "for twenty minutes" minutes (not hours), "let it rest", "To reach the temple, follow the river", "turn right at the well", "if you get lost"',
+        one('Cook it for twenty minutes.').obliques.some((o) => o.np?.head === 'minute') && one('The match lasted ninety minutes.').obliques.some((o) => o.np?.head === 'minute')
+        && clauses('Take the pot off the fire and let it rest.')[1]?.complement === 'rest'
+        && one('To reach the temple, follow the river.').verb === 'follow' && one('To reach the temple, follow the river.').purpose?.verb === 'reach'
+        && one('Turn right at the well.').adverbs.includes('right (side)') && clauses('If you get lost, ask a shepherd.')[0]?.verb === 'lose'
+        && one('The temple is behind a row of tall trees.').obliques[0]?.np?.head === 'line');
     check('"anyone who steals will be punished" a relative on "someone", "a village called Bero lies on the coast" a name, "put the book back on the shelf"',
         one('Anyone who steals will be punished.').object?.rel?.gap === 'subject'
         && one('A village called Bero lies on the coast.').verb === 'lie (down)' && !!one('A village called Bero lies on the coast.').subject?.rel

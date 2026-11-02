@@ -198,7 +198,7 @@ const MOTION = new Set(['go', 'come', 'walk', 'run', 'fly', 'swim', 'travel', 'r
 const SPEECH_TO = new Set(['give', 'say', 'tell', 'speak', 'talk', 'show', 'send', 'pay', 'sell', 'teach', 'call', 'answer', 'bring', 'write', 'sing']);
 const TIME_WORDS = new Set(['last year', 'next year', 'thus', 'later', 'recently', 'sometimes', 'seldom', 'forever', 'ahead', 'upstream', 'downstream', 'today', 'tomorrow', 'yesterday', 'now', 'always', 'never', 'often', 'soon', 'again', 'already', 'still', 'here', 'there', 'then', 'also', 'only', 'very', 'perhaps']);
 /** Nouns of time, and the words that make them say when ("every day", "one night", "this year"). */
-const TIME_NOUNS = new Set(['day', 'night', 'morning', 'evening', 'year', 'week', 'month', 'time', 'summer', 'winter', 'spring (season)', 'autumn', 'hour', 'age']);
+const TIME_NOUNS = new Set(['day', 'night', 'morning', 'evening', 'year', 'week', 'month', 'time', 'summer', 'winter', 'spring (season)', 'autumn', 'hour', 'age', 'minute', 'second (time)', 'moment']);
 /** Verbs of being somewhere that "there" opens before what is there ("there lived an old shepherd"). */
 const THERE_VERBS = new Set(['lived', 'stood', 'lay', 'sat', 'hung', 'remained', 'existed', 'dwelt', 'came', 'arose', 'appeared', 'lives', 'stands', 'lies', 'sits', 'remains', 'exists']);
 const TIME_LEAD = new Set(['one', 'every', 'each', 'this', 'that', 'some', 'all', 'many', 'last', 'next']);
@@ -533,6 +533,10 @@ function ordinalWords(sentence) {
 function tokenise(sentence) {
     // "the 5th", "1st May": the number; "450,000": one figure; "3–1": a score, kept as written (a word of letters till it is read)
     const letters = (n) => String(n).replace(/\d/g, (d) => 'abcdefghij'[d]);
+    // ("To reach the temple, follow the river": a purpose put first goes after the clause it is the purpose of, "follow the river to reach
+    // the temple"; "First, wash the rice": to begin with)
+    sentence = sentence.replace(/^\s*To ([a-z]+)\b([^,]{0,60}), (.+?)([.!?]?)\s*$/, (m, v, rest, main, end) => (verbOf(v) && !nounOf(v) ? `${main} to ${v}${rest}${end}` : m))
+        .replace(/^\s*(?:First|Firstly), /, 'In the beginning, ');
     // (the wiki's own spaces and dashes: "61&nbsp;million", "3&ndash;1")
     sentence = sentence.replace(/&nbsp;/g, ' ').replace(/&ndash;/g, '–').replace(/&mdash;/g, ', ').replace(/&amp;/g, ' and ')
         // (an address on the web is no English: "https://en.wikipedia.org/..."; a link written [text](address "title") is its text;
@@ -2093,7 +2097,8 @@ function readClauseBody(toks, missing, sentenceQuestion) {
         // "please", "thanks", anywhere in the clause
         if (INTERJ[w] && !['no', 'yes', 'hello', 'hi'].includes(w) && !nounOf(w) && !verbOf(w)) { c.interjections.push(INTERJ[w]); i++; continue; }
         // "go left", "turn right": the side, after a verb of going
-        if (['left', 'right'].includes(w) && c.verb && (MOTION.has(c.verb) || ['turn', 'look', 'see'].includes(c.verb)) && (atBoundary(toks[i + 1]) || CONJ.has(toks[i + 1]?.w))) { c.adverbs.push(`${w} (side)`); i++; continue; }
+        // (before a phrase too: "turn right at the well")
+        if (['left', 'right'].includes(w) && c.verb && (MOTION.has(c.verb) || ['turn', 'look', 'see'].includes(c.verb)) && (atBoundary(toks[i + 1]) || CONJ.has(toks[i + 1]?.w) || (!!PREPS[toks[i + 1]?.w] && toks[i + 1].w !== 'of'))) { c.adverbs.push(`${w} (side)`); i++; continue; }
         // "scored first", "came third": an ordinal after the verb says when, or in what place
         if (c.verb && ORDINALS[w] && (atBoundary(toks[i + 1]) || CONJ.has(toks[i + 1].w) || PREPS[toks[i + 1].w])) { c.adverbs.push(ORDINALS[w]); i++; continue; }
         // "leave early", "arrived late": a quality after a verb that says no state is how it was done
@@ -2123,7 +2128,9 @@ function readClauseBody(toks, missing, sentenceQuestion) {
         const [np, j] = readNP(toks, i, missing, { compound: !!c.object || COPULAR.has(c.verb) || !TWO_OBJECTS.has(c.modal ? c.complement : c.verb), objectAt: !c.object && !COPULAR.has(c.verb) && !!c.verb && !COMP_VERBS.has(c.verb) });
         // "let the bird go", "made him laugh", "saw them fall": the second verb, with the first's object for its doer
         // (after "can" too: "can you help me carry this?")
-        if (c.object && !(c.modal ? c.complement2 : c.complement) && CAUSE_VERBS.has(c.modal ? c.complement : c.verb) && verbOf(w)?.tense === 'PRS' && !nounOf(w)) { c[c.modal ? 'complement2' : 'complement'] = verbOf(w).gloss; i++; continue; }
+        // (a noun too where it ends the clause or a phrase follows: "let it rest", "let the dough rest for an hour")
+        if (c.object && !(c.modal ? c.complement2 : c.complement) && CAUSE_VERBS.has(c.modal ? c.complement : c.verb) && verbOf(w)?.tense === 'PRS'
+            && (!nounOf(w) || atBoundary(toks[i + 1]) || CONJ.has(toks[i + 1]?.w ?? '') || (!!PREPS[toks[i + 1]?.w] && toks[i + 1].w !== 'of'))) { c[c.modal ? 'complement2' : 'complement'] = verbOf(w).gloss; i++; continue; }
         // "three days ago": before three days
         if (np && toks[j]?.w === 'ago') { c.obliques.push({ prep: 'before', np }); i = j + 1; continue; }
         // "every day", "this year", "one night": when, not what

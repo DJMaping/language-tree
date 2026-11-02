@@ -30,7 +30,7 @@ export const SENSES = {
     'long ago': 'in the old days', 'once upon a time': 'in the old days', 'a long time ago': 'in the old days',
     'no one': 'no person', 'nobody': 'no person', 'everyone': 'all people', 'everybody': 'all people', 'everything': 'all things',
     'anyone': 'someone', 'anybody': 'someone', 'somebody': 'someone', 'anything': 'something', 'others': 'other people',
-    'at last': 'finally', 'at first': 'in the beginning', 'in turn': 'then', 'at once': 'soon', 'as far as': 'to', 'get married': 'marry', 'gets married': 'marries', 'got married': 'married', 'getting married': 'marrying', 'upwards': 'higher', 'upward': 'higher', 'downwards': 'lower', 'downward': 'lower', 'short-lived': 'short', 'long-lived': 'long', 'far away': 'far', 'make up': 'make', 'makes up': 'makes', 'made up': 'made', 'making up': 'making',
+    'at last': 'finally', 'at first': 'in the beginning', 'in turn': 'then', 'at once': 'soon', 'get lost': 'lose the way', 'gets lost': 'loses the way', 'got lost': 'lost the way', 'getting lost': 'losing the way', 'as far as': 'to', 'get married': 'marry', 'gets married': 'marries', 'got married': 'married', 'getting married': 'marrying', 'upwards': 'higher', 'upward': 'higher', 'downwards': 'lower', 'downward': 'lower', 'short-lived': 'short', 'long-lived': 'long', 'far away': 'far', 'make up': 'make', 'makes up': 'makes', 'made up': 'made', 'making up': 'making',
     'take place': 'happen', 'takes place': 'happens', 'took place': 'happened', 'taking place': 'happening', 'taken place': 'happened',
     'another': 'an other', 'else': 'other',
     'myself': 'self', 'yourself': 'self', 'himself': 'self', 'herself': 'self', 'itself': 'self', 'ourselves': 'self', 'yourselves': 'self', 'themselves': 'self', 'oneself': 'self',
@@ -143,7 +143,7 @@ export const MORE_SYNONYMS = {
     stream: 'river', creek: 'river', brook: 'river', pond: 'lake', pool: 'lake', coast: 'shore', beach: 'shore', bank: 'shore', woods: 'forest', wood: 'tree',
     storm: 'storm', breeze: 'wind', sky: 'sky', heaven: 'sky', light: 'light', sunshine: 'sun', moonlight: 'moon', darkness: 'dark',
     // time
-    period: 'time', moment: 'time', occasion: 'time', instant: 'time', season: 'time', minute: 'hour', minutes: 'hour', seconds: 'hour',
+    period: 'time', moment: 'time', occasion: 'time', instant: 'time', season: 'time',
     tonight: 'tonight', dusk: 'evening', dawn: 'morning', noon: 'day', midday: 'day', midnight: 'night', weekend: 'week', future: 'tomorrow',
     // things
     stuff: 'thing', object: 'thing', item: 'thing', matter: 'thing', affair: 'thing', business: 'work', job: 'work', labour: 'work', labor: 'work', task: 'work', duty: 'work',
@@ -210,7 +210,7 @@ export const MORE_SYNONYMS = {
     event: 'thing', incident: 'thing', series: 'line', term: 'word', statement: 'word', text: 'word', script: 'word', document: 'paper', documents: 'paper', ticket: 'paper', file: 'paper',
     board: 'beam', model: 'picture', figure: 'shape', pattern: 'shape', version: 'form (shape)', copy: 'picture', photo: 'picture', photos: 'picture', image: 'picture', chart: 'map',
     stage: 'step', phase: 'step', step: 'step', access: 'way (route)', entry: 'door', district: 'quarter (town)', neighbourhood: 'quarter (town)', neighborhood: 'quarter (town)', county: 'province',
-    response: 'answer', reaction: 'answer', solution: 'answer', standard: 'law', regulations: 'law', legislation: 'law', principle: 'law',
+    response: 'answer', reaction: 'answer', solution: 'answer', standard: 'law', legislation: 'law', principle: 'law',
     association: 'union', alliance: 'union', conference: 'meeting', convention: 'meeting', session: 'meeting', residents: 'people', resident: 'people', audience: 'crowd',
     pressure: 'force', violence: 'force', capacity: 'strength', content: 'thing', credit: 'loan', focus: 'attention', section: 'part', portion: 'part', division: 'part', unit: 'part', sector: 'part',
     element: 'part', elements: 'part', chapter: 'part', degree: 'level', grade: 'rank', status: 'rank', contact: 'touch', tour: 'journey', trip: 'journey', adventure: 'journey',
@@ -307,7 +307,7 @@ export const SUFFIXES = [
 /** Qualities English says with a verb's word, where the languages have a quality of their own: "the mean age" (the common one), "live commentary". */
 export const ADJ_SENSES = { individual: 'single', mean: 'common', live: 'alive', overall: 'whole', sole: 'single', direct: 'straight', average: 'common' };
 /** Nouns English makes of its verbs, where the languages have a noun of their own: "a 3–2 win", a victory. */
-export const NOUN_SENSES = { plant: 'herb', reserve: 'supply', score: 'result', preserve: 'park', transport: 'journey', upset: 'surprise', win: 'victory', record: 'result', control: 'power', tie: 'match', average: 'middle', round: 'part', change: 'difference', mean: 'middle', figure: 'number', means: 'way' };
+export const NOUN_SENSES = { row: 'line', plant: 'herb', reserve: 'supply', score: 'result', preserve: 'park', transport: 'journey', upset: 'surprise', win: 'victory', record: 'result', control: 'power', tie: 'match', average: 'middle', round: 'part', change: 'difference', mean: 'middle', figure: 'number', means: 'way' };
 
 /**
  * Verbs English makes of nouns whose synonym above is a noun ("award": a gift;
