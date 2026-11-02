@@ -127,6 +127,8 @@ const SAME_PLURAL = new Set(['sheep', 'deer', 'fish', 'people']);
 export function englishPast(v) {
     const irr = Object.entries(IRREGULAR_VERBS).find(([form, [lemma, tense]]) => lemma === v && tense === 'PST' && !form.endsWith('_'));
     if (irr) return irr[0];
+    // ("let", "put", "cut": the same in the past)
+    if (SAME_PAST.has(v)) return v;
     return /e$/.test(v) ? `${v}d` : /[^aeiou]y$/.test(v) ? `${v.slice(0, -1)}ied` : `${v}ed`;
 }
 export function englishPlural(n) {

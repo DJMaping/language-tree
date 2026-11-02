@@ -96,8 +96,11 @@ export function formIndex(state) {
     });
     for (const list of forms.values()) list.sort((a, b) => likelihood(b) - likelihood(a));
     // the bound words the translator fuses on: "not", the question ending, the articles, the moods, the evidentials
+    // (each by its own spelling and as the sounds spell it: a language whose spelling stood still writes the word alone the
+    // old way, Arten's evidential "reqe", but a word fused on is spelled as it is said, "nanorone-rexe")
     const bound = state.entries.filter((e) => !e.retired && e.form?.length && marker(e))
-        .map((e) => ({ entry: e, spelling: lower(spellEntry(state, e)) })).filter((b) => b.spelling.length >= 1);
+        .flatMap((e) => [...new Set([lower(spellEntry(state, e)), lower(state.romanisation.spell(e.form))])].map((spelling) => ({ entry: e, spelling })))
+        .filter((b) => b.spelling.length >= 1);
     const out = { forms, bound };
     INDEX.set(state, out);
     return out;
