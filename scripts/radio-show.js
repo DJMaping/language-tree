@@ -3,7 +3,7 @@
  * "expand the radio for the big language"): the 1764 FLLA World Cup's last
  * week as a world service would have put it out. The time signal and the news,
  * the quarter-finals' results read from the studio, the two semi-finals and
- * the match for third place called from the grounds, a song for the break
+ * the match for third place called from the grounds, a song for the break if one is given
  * (tools/voice/sing.py), then the final, and good night.
  *
  * Every team, ground, crowd, scorer and minute is the wiki's (1764 FLLA World
@@ -63,8 +63,11 @@ callMatch(s, SEMI_1, ground);
 s.say('Now we go to Zunle for the second semi-final.', { ...desk, gap: 1 });
 callMatch(s, SEMI_2, ground);
 s.chime();
-s.say('Now some music.', { ...desk, gap: 0.8 });
-if (song) s.music(song, { upTo: 75 });
+// (a song for the break only if one is given: DJ dropped the songs, 4 Nov 2026)
+if (song) {
+    s.say('Now some music.', { ...desk, gap: 0.8 });
+    s.music(song, { upTo: 75 });
+}
 s.say('Now we go to Tavik for the match for third place.', { ...desk, gap: 1 });
 callMatch(s, THIRD, ground);
 
