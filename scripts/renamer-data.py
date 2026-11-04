@@ -64,6 +64,21 @@ for lst in CITIES.values():
 print(sum(len(v) for v in CITIES.values()), 'cities on the map,', sum(r[6] for v in CITIES.values() for r in v), 'added by DJ;', unplaced, 'fixes without a place skipped')
 slug = lambda c: re.sub(r'[^A-Za-z0-9]+', '-', c).strip('-')
 kinds, likes = [], []
+# the language each made name is in, and its colour on DJ's language maps
+PAINT = json.load(open(f'{LT}/data/language-maps/colours.json', encoding='utf-8'))['languages']
+LANG_NAMES = {l['id']: l['name'] for l in json.load(open(f'{LT}/data/languages.json', encoding='utf-8'))['languages']}
+langs = []
+def lang_idx(lid):
+    for i, l in enumerate(langs):
+        if l[0] == lid: return i
+    langs.append([lid, LANG_NAMES.get(lid, lid), PAINT.get(lid, '#888888')])
+    return len(langs) - 1
+home_lang = {}
+def homeland_lang(nation):
+    if nation not in home_lang:
+        try: home_lang[nation] = json.load(open(f'{LT}/data/placenames/{nation}.json', encoding='utf-8'))['language']
+        except OSError: home_lang[nation] = None
+    return home_lang[nation]
 def idx(table, v):
     if v not in table: table.append(v)
     return table.index(v)
@@ -84,8 +99,10 @@ for p in sorted(glob.glob(f'{LT}/data/placenames/*.json')):
         f = r['rank'] / n
         size = 0 if r['rank'] <= max(1, round(n * 0.03)) else 1 if r['rank'] <= round(n * 0.25) else 2
         flags = (1 if r.get('readable') else 0) | (2 if r.get('shape') == 'transfer' else 0) | (4 if r.get('sameAs') or r.get('alsoIn') else 0)
+        # (a copied name is in its homeland's language: Raledria's Lycroan towns are Lycroan)
+        lid = (homeland_lang(r['from']['nation']) if r.get('shape') == 'transfer' else None) or d['language']
         rows.append([r['name'], r.get('english', ''), r['meaning'], r.get('ipa', ''), size, idx(kinds, kind(r)), idx(likes, r.get('like', '')), flags,
-                     r.get('coinedIn', '')])
+                     r.get('coinedIn', ''), lang_idx(lid)])
     col = settlers.get(c)
     out = {'c': c, 'lang': d['names'][0]['language'] if d['names'] else d['language'],
            'like': [[t['name'], t['share']] for t in d.get('namedLike') or []],
@@ -113,7 +130,7 @@ for name, parts in shapes['shapes'].items():
     xs = [p[0] for part in parts for p in part]; ys = [p[1] for part in parts for p in part]
     mapdata['countries'][name] = {'d': path(parts), 'box': [round((min(xs) - x0) * S), round((y1 - max(ys)) * S), round((max(xs) - min(xs)) * S), round((max(ys) - min(ys)) * S)]}
 json.dump(mapdata, open(f'{OUT}/map.json', 'w', encoding='utf-8'), separators=(',', ':'))
-json.dump({'countries': index, 'kinds': kinds, 'likes': likes, 'settlers': setl, 'noSettlers': [c for c, st in gaz.items() if st.get('continent') in ('Atirha', 'New Ayre') and c not in settlers]}, open(f'{OUT}/index.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+json.dump({'countries': index, 'kinds': kinds, 'likes': likes, 'langs': langs, 'settlers': setl, 'noSettlers': [c for c, st in gaz.items() if st.get('continent') in ('Atirha', 'New Ayre') and c not in settlers]}, open(f'{OUT}/index.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 sizes = [os.path.getsize(f'{OUT}/{f}') for f in os.listdir(OUT)]
 print(len(index), 'countries', len(sizes), 'files', round(sum(sizes) / 1e6, 1), 'MB total, biggest', round(max(sizes) / 1e3), 'KB', len(kinds), 'kinds', len(likes), 'likes')
 

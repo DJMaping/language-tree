@@ -51,9 +51,8 @@ select, input[type="search"], input[type="text"] { background: var(--sheet); bor
 .mapcard circle.dot.cap { stroke: var(--ink); stroke-width: 1.5px; }
 .mapcard circle.dot.done { fill: var(--pick); }
 .mapcard circle.ring { fill: none; stroke: var(--sel-edge); stroke-width: 2px; vector-effect: non-scaling-stroke; pointer-events: none; }
-.mapcard text.lbl { font-family: var(--label); fill: var(--ink); paint-order: stroke; stroke: var(--sheet); stroke-width: 3px; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; }
+.mapcard text.lbl { font-family: var(--ui); fill: var(--ink); paint-order: stroke; stroke: var(--sea); stroke-linejoin: round; pointer-events: none; }
 .mapcard text.lbl.done { fill: var(--pick); font-weight: 600; }
-.mapcard text.lbl .was { fill: var(--muted); font-weight: 400; }
 .mapctl { position: absolute; top: 8px; right: 8px; display: flex; flex-direction: column; gap: 4px; }
 .mapctl button { padding: 2px 0; width: 2.2rem; font-weight: 600; background: var(--sheet); }
 .mapctl button.wide { width: auto; padding: 2px 8px; font-weight: 400; font-size: .85rem; }
@@ -101,6 +100,8 @@ label.check { display: inline-flex; gap: 6px; align-items: center; font-size: .9
 .idea .acts button { white-space: nowrap; font-size: .88rem; padding: 5px 10px; }
 .idea.used { opacity: .55; }
 .star[aria-pressed="true"] { color: var(--sel-edge); border-color: var(--sel-edge); }
+.sw { display: inline-block; width: .7em; height: .7em; border-radius: 50%; margin-right: 6px; vertical-align: 0; box-shadow: 0 0 0 1px var(--rule); }
+.legend button { font-size: .78rem; padding: 1px 6px; }
 .tag { display: inline-block; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--rule); border-radius: 3px; padding: 0 4px; margin-right: 4px; color: var(--muted); }
 .more { justify-self: center; }
 .rivers { font-size: .92rem; }
@@ -146,13 +147,7 @@ details summary { cursor: pointer; font-weight: 600; }
       <button type="button" id="zworld" class="wide">World</button>
       <button type="button" id="zhere" class="wide">Country</button>
     </div>
-    <div class="legend" aria-hidden="true">
-      <span><i style="background:var(--land)"></i>Not started</span>
-      <span><i style="background:var(--some)"></i>Some renamed</span>
-      <span><i style="background:var(--done)"></i>All renamed</span>
-      <span><i class="dot" style="background:var(--dot)"></i>City</span>
-      <span><i class="dot" style="background:var(--pick)"></i>Renamed</span>
-    </div>
+    <div class="legend" id="legend"></div>
   </div>
   <p id="mapnote" class="mapnote"></p>
   <p id="meta" class="meta"></p>
@@ -236,7 +231,7 @@ details summary { cursor: pointer; font-weight: 600; }
     return x ? x[0].toUpperCase() + x.slice(1) : '';
   }).filter(Boolean).join(' ');
 
-  const st = { index: null, map: null, data: null, country: null, sel: null, size: '', kind: '', q: '', hideUsed: true, shown: 60, cq: '', cshow: '', cshown: 100,
+  const st = { dotsBy: 'lang', langOf: new Map(), index: null, map: null, data: null, country: null, sel: null, size: '', kind: '', q: '', hideUsed: true, shown: 60, cq: '', cshow: '', cshown: 100,
     renames: { map: {}, shortlist: [] }, all: {}, notes: {}, db: null };
   const local = (key, val) => { try { if (val === undefined) return JSON.parse(localStorage.getItem(key) || 'null'); localStorage.setItem(key, JSON.stringify(val)); } catch { return null; } return null; };
 
@@ -269,6 +264,8 @@ details summary { cursor: pointer; font-weight: 600; }
   const svgEl = (tag, attrs) => { const el = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v); return el; };
   const lonlat = (lon, lat) => [(lon - st.map.west) * st.map.scale, (st.map.north - lat) * st.map.scale];
   const cityOf = (key) => st.data?.cities.find((c) => c[0] === key);
+  const langOfPick = (r) => (r && !r.own ? st.langOf.get(r.name) ?? null : null);
+  const langColour = (i) => st.index.langs[i]?.[2] || 'var(--muted)';
   const fitAspect = (box) => {
     const r = svg.clientWidth / Math.max(1, svg.clientHeight);
     let { x, y, w, h } = box;
@@ -341,14 +338,38 @@ details summary { cursor: pointer; font-weight: 600; }
       const r = map[key];
       if (st.sel === key) gCities.appendChild(svgEl('circle', { class: 'ring', cx: x, cy: y, r: 1, 'data-r': 9 }));
       const dot = svgEl('circle', { class: `dot${cap ? ' cap' : ''}${r ? ' done' : ''}`, cx: x, cy: y, r: 1, 'data-r': cap ? 5 : pop >= 1 ? 4 : 3, 'data-k': key });
-      const t = svgEl('title', {}); t.textContent = r ? `${name} → ${r.name} (${r.english})` : name; dot.appendChild(t);
+      if (st.dotsBy === 'lang') { const li = langOfPick(r); dot.style.fill = r ? (li != null ? langColour(li) : 'var(--ink)') : 'var(--muted)'; }
+      const t = svgEl('title', {}); t.textContent = r ? `${r.english || englishName(r.name)} (was ${name})` : name; dot.appendChild(t);
       gCities.appendChild(dot);
       const label = svgEl('text', { class: `lbl${r ? ' done' : ''}${st.sel === key ? ' is-sel' : ''}`, x, y, 'data-dx': 7, 'data-dy': 4 });
-      label.textContent = r ? r.name : name;
-      if (r) { const was = svgEl('tspan', { class: 'was' }); was.textContent = ` (${name})`; label.appendChild(was); }
+      label.textContent = r ? (r.english || englishName(r.name)) : name;
       gCities.appendChild(label);
     }
+    renderLegend();
     sizeLabels();
+  }
+
+  // the key: the languages this country's names are in, or how far its renaming has got
+  function renderLegend() {
+    const sw = (c, dot) => `<i${dot ? ' class="dot"' : ''} style="background:${c}"></i>`;
+    let items;
+    if (st.dotsBy === 'lang') {
+      const n = new Map();
+      let own = 0, todo = 0;
+      for (const [key] of st.data?.cities || []) {
+        const r = st.renames.map[key];
+        if (!r) { todo++; continue; }
+        const li = langOfPick(r);
+        if (li == null) own++; else n.set(li, (n.get(li) || 0) + 1);
+      }
+      items = [...n.entries()].sort((a, b) => b[1] - a[1]).map(([li, k]) => `<span>${sw(langColour(li), true)}${esc(st.index.langs[li][1])} ${k}</span>`);
+      if (own) items.push(`<span>${sw('var(--ink)', true)}Your own ${own}</span>`);
+      if (todo) items.push(`<span>${sw('var(--muted)', true)}Not renamed ${todo}</span>`);
+    } else {
+      items = [`<span>${sw('var(--land)')}Not started</span>`, `<span>${sw('var(--some)')}Some renamed</span>`, `<span>${sw('var(--done)')}All renamed</span>`,
+        `<span>${sw('var(--dot)', true)}City</span>`, `<span>${sw('var(--pick)', true)}Renamed</span>`];
+    }
+    $('legend').innerHTML = `${items.join('')}<button type="button" id="dotsBy">${st.dotsBy === 'lang' ? 'Show progress' : 'Show languages'}</button>`;
   }
 
   // dots and labels stay the same size on screen whatever the zoom; where labels would overlap, the bigger
@@ -361,6 +382,7 @@ details summary { cursor: pointer; font-weight: 600; }
       if (el.tagName === 'circle') el.setAttribute('r', (+el.dataset.r) * k);
       else if (el.tagName === 'text') {
         el.setAttribute('font-size', 13 * k);
+        el.setAttribute('stroke-width', 3 * k);
         el.setAttribute('dx', (+el.dataset.dx) * k); el.setAttribute('dy', (+el.dataset.dy) * k);
         el.style.display = '';
         labels.push(el);
@@ -417,6 +439,7 @@ details summary { cursor: pointer; font-weight: 600; }
     const p = e.target.closest('path.c');
     if (p && p.dataset.c !== st.country) { $('country').value = p.dataset.c; openCountry(p.dataset.c); }
   });
+  $('legend').addEventListener('click', (e) => { if (e.target.id === 'dotsBy') { st.dotsBy = st.dotsBy === 'lang' ? 'progress' : 'lang'; drawCities(); } });
   $('zin').addEventListener('click', () => zoomBy(1 / 1.6));
   $('zout').addEventListener('click', () => zoomBy(1.6));
   $('zworld').addEventListener('click', () => goTo(world()));
@@ -447,6 +470,7 @@ details summary { cursor: pointer; font-weight: 600; }
     const data = await (await fetch(entry.f)).json();
     if (st.country !== c) return;
     st.data = data;
+    st.langOf = new Map(data.names.map((r) => [r[0], r[9]]));
     const saved = st.all[c];
     st.renames = saved ? { map: { ...(saved.map || {}) }, shortlist: [...(saved.shortlist || [])] } : { map: {}, shortlist: [] };
     renderAll();
@@ -489,7 +513,7 @@ details summary { cursor: pointer; font-weight: 600; }
       const tags = [cap ? 'capital' : '', added ? 'added on the map' : ''].filter(Boolean).join(', ');
       return `<li class="city" tabindex="0" role="option" data-k="${esc(key)}" aria-selected="${st.sel === key}">
         <span class="old">${esc(name)}${tags ? `<small>${tags}</small>` : ''}</span><span class="pop">${esc(popTxt)}</span>
-        ${r ? `<span class="new">${r.auto ? '<span class="tag">picked for you</span>' : ''}${esc(r.name)} <small>· ${esc(r.english)}${r.meaning ? ` · “${esc(r.meaning)}”` : ''}</small></span>` : '<span class="none">Not renamed yet</span>'}
+        ${r ? `<span class="new">${r.auto ? '<span class="tag">picked for you</span>' : ''}${langOfPick(r) != null ? `<i class="sw" style="background:${langColour(langOfPick(r))}"></i>` : ''}${esc(r.english || englishName(r.name))} <small>· in ${esc(d.lang)}: ${esc(r.name)}${r.meaning ? ` · “${esc(r.meaning)}”` : ''}</small></span>` : '<span class="none">Not renamed yet</span>'}
       </li>`;
     }).join('') || '<li class="empty">No cities match.</li>';
     $('cmore').hidden = list.length <= st.cshown;
@@ -517,11 +541,11 @@ details summary { cursor: pointer; font-weight: 600; }
     const u = used(), sl = new Set(st.renames.shortlist);
     const rows = st.data.names.map((r, i) => [r, i]).filter(([r]) => matches(r, u));
     $('ideas').innerHTML = rows.slice(0, st.shown).map(([r, i]) => {
-      const [name, en, mean, ipa, size, kind, like, flags, coined] = r;
+      const [name, en, mean, ipa, size, kind, like, flags, coined, li] = r;
       const tags = `${flags & 2 ? '<span class="tag">copied</span>' : ''}${flags & 1 ? '' : '<span class="tag">worn</span>'}${flags & 4 ? '<span class="tag">repeat</span>' : ''}`;
       return `<li class="idea s${size}${u.has(name) ? ' used' : ''}">
-        <span class="nm">${esc(name)}</span>
-        <span class="en">English: <b>${esc(en)}</b> · /${esc(ipa)}/ · ${SIZE[size]}</span>
+        <span class="nm"><i class="sw" style="background:${langColour(li)}" title="${esc(st.index.langs[li]?.[1] || '')}"></i>${esc(en)}</span>
+        <span class="en">In ${esc(st.index.langs[li]?.[1] || st.data.lang)}: <b>${esc(name)}</b> · /${esc(ipa)}/ · ${SIZE[size]}</span>
         <span class="mean">“${esc(mean)}”</span>
         <span class="sub">${tags}${esc(st.index.kinds[kind])}${coined ? ` · coined in ${esc(coined)}` : ''}${st.index.likes[like] ? ` · like ${esc(st.index.likes[like])}` : ''}</span>
         <span class="acts">
@@ -565,7 +589,7 @@ details summary { cursor: pointer; font-weight: 600; }
       const li = $('cities').querySelector('[aria-selected="true"]');
       if (li && fromMap) li.scrollIntoView({ block: 'nearest' });
       const name = cityOf(st.sel)?.[1];
-      if (matchMedia('(max-width: 900px)').matches) { showTab('ideas'); const r = st.renames.map[st.sel]; toast(r ? `${name} is now ${r.name}; choose again to change it` : `Choosing for ${name}`); }
+      if (matchMedia('(max-width: 900px)').matches) { showTab('ideas'); const r = st.renames.map[st.sel]; toast(r ? `${name} is now ${r.english || r.name}; choose again to change it` : `Choosing for ${name}`); }
     }
   }
 
@@ -574,7 +598,7 @@ details summary { cursor: pointer; font-weight: 600; }
     if (!city) return;
     st.renames.map[key] = { old: city[1], name, english, meaning, ...extra };
     save();
-    toast(`${city[1]} → ${name} (${english})`);
+    toast(`${city[1]} → ${english}`);
     // on to the next city still to rename, biggest first
     st.sel = st.data.cities.find((c) => !st.renames.map[c[0]])?.[0] || null;
     $('ownName').value = ''; $('ownEn').textContent = '–';
@@ -611,7 +635,7 @@ details summary { cursor: pointer; font-weight: 600; }
   $('more').addEventListener('click', () => { st.shown += 60; renderIdeas(); });
   $('copy').addEventListener('click', async () => {
     const d = st.data;
-    const lines = d.cities.filter(([k]) => st.renames.map[k]).map(([k, n]) => { const r = st.renames.map[k]; return `${n} → ${r.name} | ${r.english}${r.meaning ? ` | “${r.meaning}”` : ''}`; });
+    const lines = d.cities.filter(([k]) => st.renames.map[k]).map(([k, n]) => { const r = st.renames.map[k]; return `${n} → ${r.english || englishName(r.name)} | ${r.name}${r.meaning ? ` | “${r.meaning}”` : ''}`; });
     if (!lines.length) { toast('Nothing renamed in this country yet'); return; }
     const text = `${d.c}\n${lines.join('\n')}`;
     try { await navigator.clipboard.writeText(text); toast(`Copied ${lines.length} renames`); }
