@@ -63,6 +63,12 @@ select, input[type="search"], input[type="text"] { background: var(--sheet); bor
 .mapcard circle.dot { fill: var(--dot); stroke: var(--sheet); stroke-width: 1px; vector-effect: non-scaling-stroke; cursor: pointer; }
 .mapcard circle.dot.cap { stroke: var(--ink); stroke-width: 1.5px; }
 .mapcard circle.dot.done { fill: var(--pick); }
+.mapcard circle.dot.done.auto { fill-opacity: .45; }
+.whose { display: inline-block; font-size: .7rem; font-weight: 700; border-radius: 999px; padding: 0 7px; margin-right: 5px; vertical-align: 1px; }
+.whose.you { background: var(--pick); color: var(--sheet); }
+.whose.claude { border: 1px solid var(--muted); color: var(--muted); }
+.toast button { margin-left: 10px; background: none; border: 1px solid currentColor; color: inherit; border-radius: 4px; padding: 1px 8px; font: inherit; font-weight: 600; cursor: pointer; }
+.pop .undo { justify-self: start; margin-top: 4px; }
 .mapcard circle.hit { fill: transparent; stroke: none; cursor: pointer; }
 .mapcard circle.ring { fill: none; stroke: var(--sel-edge); stroke-width: 2px; vector-effect: non-scaling-stroke; pointer-events: none; }
 .mapcard text.lbl { font-family: var(--ui); fill: var(--ink); paint-order: stroke; stroke: var(--sea); stroke-linejoin: round; pointer-events: none; }
@@ -215,7 +221,8 @@ details summary { cursor: pointer; font-weight: 600; }
             <option value="">Every city</option>
             <option value="todo">Not renamed yet</option>
             <option value="done">Renamed</option>
-            <option value="auto">Picked for you, to check</option>
+            <option value="auto">Picked by Claude, to check</option>
+            <option value="mine">Renamed by you</option>
             <option value="sheet">From your sheets</option>
             <option value="added">Added on the map</option>
           </select>
@@ -269,7 +276,14 @@ details summary { cursor: pointer; font-weight: 600; }
   const local = (key, val) => { try { if (val === undefined) return JSON.parse(localStorage.getItem(key) || 'null'); localStorage.setItem(key, JSON.stringify(val)); } catch { return null; } return null; };
 
   let toastTimer = null;
-  const toast = (msg) => { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 2600); };
+  let toastAct = null;
+  const toast = (msg, act = null) => {
+    const t = $('toast');
+    t.textContent = msg;
+    toastAct = act;
+    if (act) { const b = document.createElement('button'); b.type = 'button'; b.textContent = act.label; t.appendChild(b); }
+    t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; toastAct = null; }, act ? 7000 : 2600);
+  };
   const setSave = (msg) => { $('saveState').textContent = msg || ''; };
 
   // ── saving: the artifact's own store, one write at a time ──────────────────────────
@@ -371,9 +385,9 @@ details summary { cursor: pointer; font-weight: 600; }
       const [x, y] = lonlat(lon, lat);
       const r = map[key];
       if (st.sel === key) gCities.appendChild(svgEl('circle', { class: 'ring', cx: x, cy: y, r: 1, 'data-r': 12 }));
-      const dot = svgEl('circle', { class: `dot${cap ? ' cap' : ''}${r ? ' done' : ''}`, cx: x, cy: y, r: 1, 'data-r': cap ? 8 : pop >= 1 ? 7 : 6, 'data-k': key });
+      const dot = svgEl('circle', { class: `dot${cap ? ' cap' : ''}${r ? ' done' : ''}${r?.auto ? ' auto' : ''}`, cx: x, cy: y, r: 1, 'data-r': cap ? 8 : pop >= 1 ? 7 : 6, 'data-k': key });
       if (st.dotsBy === 'lang') { const li = langOfPick(r); dot.style.fill = r ? (li != null ? langColour(li) : 'var(--ink)') : 'var(--muted)'; }
-      const t = svgEl('title', {}); t.textContent = r ? `${r.english || englishName(r.name)} (was ${name})` : name; dot.appendChild(t);
+      const t = svgEl('title', {}); t.textContent = r ? `${r.english || englishName(r.name)} (was ${name}; ${r.auto ? 'picked by Claude' : 'your pick'})` : name; dot.appendChild(t);
       gCities.appendChild(dot);
       const hit = svgEl('circle', { class: 'hit', cx: x, cy: y, r: 1, 'data-r': 14, 'data-k': key });
       hit.appendChild(t.cloneNode(true));
@@ -402,9 +416,10 @@ details summary { cursor: pointer; font-weight: 600; }
       !(geo & 3) ? 'inland, no river' : ''].filter(Boolean).join(' · ');
     pop.innerHTML = r
       ? `<span class="pn">${li != null ? `<i class="sw" style="background:${langColour(li)}"></i>` : ''}${esc(r.english || englishName(r.name))}</span>
-         <span class="pl">${li != null ? `In ${esc(st.index.langs[li][1])}: ${esc(r.name)}` : 'Your own name'}${r.auto ? ' · picked for you' : ''}</span>
+         <span class="pl">${r.auto ? '<span class="whose claude">Claude</span>' : '<span class="whose you">You</span>'}${li != null ? `In ${esc(st.index.langs[li][1])}: ${esc(r.name)}` : 'Your own name'}</span>
          ${r.meaning ? `<span>“${esc(r.meaning)}”</span>` : ''}
-         <span class="pw">Was ${esc(old)}${facts ? ` · ${esc(facts)}` : ''}</span>`
+         <span class="pw">Was ${esc(old)}${facts ? ` · ${esc(facts)}` : ''}</span>
+         <button type="button" class="undo" data-undo>Undo: back to ${esc(r.prev ? `${r.prev.english || englishName(r.prev.name)}${r.prev.auto ? ' (Claude’s pick)' : ''}` : old)}</button>`
       : `<span class="pn">${esc(old)}${fit ? `<span class="fit f${fit[0]}">${FIT[fit[0]]}</span>` : ''}</span>${fit ? `<span class="fitwhy">${esc(fit[1])}. It would be said /${esc(fit[2])}/.</span>` : ''}${fit && fit[3] ? `<span class="like"><span>Realistic like it: <b>${esc(fit[4])}</b> <small>in ${esc(st.data.lang)}: ${esc(fit[3])}${fit[5] ? ` · /${esc(fit[5])}/` : ''} · ${esc(fit[6])}</small></span><button type="button" class="primary" data-like>Use it</button></span>` : ''}<span>Not renamed yet: choose a name below.</span>${facts ? `<span class="pw">${esc(facts)}</span>` : ''}`;
     pop.hidden = false;
   }
@@ -553,7 +568,7 @@ details summary { cursor: pointer; font-weight: 600; }
     $('meta').innerHTML = `<b>${esc(d.c)}</b> speaks ${esc(d.lang)}. Its towns are named like Earth's ${esc(like)}.${esc(settled)}`;
     const auto = Object.values(st.renames.map).filter((r) => r.auto).length;
     $('progress').textContent = `${done} of ${d.cities.length} renamed`;
-    $('progress').title = auto ? `${auto} of them picked for you` : '';
+    $('progress').title = `${done - auto} renamed by you, ${auto} picked by Claude`;
     const added = d.cities.filter((x) => x[6]).length;
     $('mapnote').textContent = d.cities.length ? `${d.c} has ${d.cities.length} cities on your City Population map: ${d.cities.length - added} from your sheets and ${added} you added there.` : '';
   }
@@ -566,6 +581,7 @@ details summary { cursor: pointer; font-weight: 600; }
       if (st.cshow === 'todo' && r) return false;
       if (st.cshow === 'done' && !r) return false;
       if (st.cshow === 'auto' && !r?.auto) return false;
+      if (st.cshow === 'mine' && (!r || r.auto)) return false;
       if (st.cshow === 'sheet' && added) return false;
       if (st.cshow === 'added' && !added) return false;
       return !q || name.toLowerCase().includes(q) || (r && (r.name.toLowerCase().includes(q) || r.english.toLowerCase().includes(q)));
@@ -581,7 +597,7 @@ details summary { cursor: pointer; font-weight: 600; }
       return `<li class="city" tabindex="0" role="option" data-k="${esc(key)}" aria-selected="${st.sel === key}">
         <span class="old">${esc(name)}${tags ? `<small>${tags}</small>` : ''}</span><span class="pop">${esc(popTxt)}</span>
         ${!r && fit ? `<span class="fit f${fit[0]}" title="${esc(fit[1])}${fit[3] ? `. Realistic like it: ${esc(fit[4])}` : ''}">${FIT[fit[0]]}</span>` : ''}
-        ${r ? `<span class="new">${r.auto ? '<span class="tag">picked for you</span>' : ''}${langOfPick(r) != null ? `<i class="sw" style="background:${langColour(langOfPick(r))}"></i>` : ''}${esc(r.english || englishName(r.name))} <small>· in ${esc(st.index.langs[langOfPick(r)]?.[1] || d.lang)}: ${esc(r.name)}${r.meaning ? ` · “${esc(r.meaning)}”` : ''}</small></span>` : '<span class="none">Not renamed yet</span>'}
+        ${r ? `<span class="new">${r.auto ? '<span class="whose claude" title="Picked by Claude, for you to check">Claude</span>' : '<span class="whose you" title="Your pick">You</span>'}${langOfPick(r) != null ? `<i class="sw" style="background:${langColour(langOfPick(r))}"></i>` : ''}${esc(r.english || englishName(r.name))} <small>· in ${esc(st.index.langs[langOfPick(r)]?.[1] || d.lang)}: ${esc(r.name)}${r.meaning ? ` · “${esc(r.meaning)}”` : ''}</small></span>` : '<span class="none">Not renamed yet</span>'}
       </li>`;
     }).join('') || '<li class="empty">No cities match.</li>';
     $('cmore').hidden = list.length <= st.cshown;
@@ -703,15 +719,19 @@ details summary { cursor: pointer; font-weight: 600; }
   function assign(name, english, meaning, extra = {}) {
     const key = st.sel, city = cityOf(key);
     if (!city) return;
-    st.renames.map[key] = { old: city[1], name, english, meaning, ...extra };
+    const before = st.renames.map[key] || null;
+    // (the pick before, one deep, so Undo can bring it back)
+    const prev = before ? (({ prev: _p, ...rest }) => rest)(before) : null;
+    st.renames.map[key] = { old: city[1], name, english, meaning, ...extra, ...(prev ? { prev } : {}) };
     save();
-    toast(`${city[1]} → ${english}`);
+    const country = st.country;
+    toast(`${city[1]} → ${english}`, { label: 'Undo', fn: () => undo(country, key) });
     $('ownName').value = ''; $('ownEn').textContent = '–';
     // on to the nearest city still to rename in this country; when there are none, the nearest in another country
     const near = nearestTodo(city[3], city[4], key);
     if (near && near.country !== st.country) {
       renderAll();
-      toast(`${st.country} is done: on to ${near.country}`);
+      toast(`${city[1]} → ${english}. ${st.country} is done: on to ${near.country}`, { label: "Undo", fn: () => undo(country, key) });
       $('country').value = near.country;
       openCountry(near.country, near.key);
       return;
@@ -720,6 +740,21 @@ details summary { cursor: pointer; font-weight: 600; }
     renderAll();
     if (st.sel) $('cities').querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
   }
+
+  // a rename undone: the city goes back to the pick before it (Claude's, or an earlier one of yours), or its old name
+  async function undo(country, key) {
+    if (st.country !== country) { $('country').value = country; await openCountry(country); }
+    const r = st.renames.map[key];
+    if (!r) return;
+    if (r.prev) st.renames.map[key] = r.prev; else delete st.renames.map[key];
+    save();
+    const now = st.renames.map[key];
+    toast(`Undone: ${r.english || englishName(r.name)} is ${now ? `back to ${now.english || englishName(now.name)}` : `${r.old} again`}`);
+    st.sel = key;
+    renderAll();
+    $('cities').querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
+  }
+  $('toast').addEventListener('click', (e) => { if (e.target.closest('button') && toastAct) { const a = toastAct; toastAct = null; $('toast').hidden = true; a.fn(); } });
 
   // how far apart two places are (degrees, the east-west shrunk by the latitude), squared
   const far2 = (lon1, lat1, lon2, lat2) => {
@@ -748,6 +783,7 @@ details summary { cursor: pointer; font-weight: 600; }
   }
 
   $('pop').addEventListener('click', (e) => {
+    if (e.target.closest('[data-undo]')) { if (st.sel) undo(st.country, st.sel); return; }
     if (!e.target.closest('[data-like]')) return;
     const c = st.sel && cityOf(st.sel), fit = c && c[8];
     if (!fit || !fit[3]) return;
