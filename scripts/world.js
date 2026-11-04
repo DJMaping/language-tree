@@ -197,6 +197,12 @@ function lastnuState() {
     return lastnuCache;
 }
 
+/** A language's family project (its whole tree, for walking a word down a line: js/engine/lexicon/placenames.js). */
+export function projectInWorld(langId) {
+    const fam = familyOfLang(langId);
+    return fam ? projectOfFamily(fam, true) : null;
+}
+
 /** Any language as it stood in a year, from whatever family, as the app derives it (for scripts); Lastnu as it was built. */
 export function stateInWorld(langId, year) {
     if (langId === 'lastnu') return lastnuState();

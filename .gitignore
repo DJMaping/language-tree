@@ -29,3 +29,7 @@ data/cache/speech/
 
 # Each family's generated sound changes (scripts/world.js, server.js): made again on demand
 data/cache/changesets/
+
+# made place names (scripts/build-placenames.js): the workbooks are kept, the rest is made again in minutes
+data/placenames/*.json
+data/placenames/*.csv

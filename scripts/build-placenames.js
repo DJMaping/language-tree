@@ -1,0 +1,77 @@
+/**
+ * Place names in bulk for DJ's countries (4 Nov 2026, DJ: "huge amounts of
+ * city names"): for each country, as many town names as asked, in the
+ * language its people speak (its official language, as the place-names view
+ * reads its canon cities: data/gazetteer.json), biggest place first, each
+ * with what it meant and when it was coined (js/engine/lexicon/placenames.js).
+ *
+ *   node scripts/build-placenames.js Dahe Lycroa ... [--count 1000]   these countries
+ *   node scripts/build-placenames.js --all [--count 1000]              every country with a language
+ *
+ * Writes data/placenames/<Country>.json and .csv. Proposals only: nothing here
+ * touches the wiki or the canon city lists. No made name repeats a canon city's
+ * name or another made one anywhere in the world.
+ */
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { projectInWorld, stateInWorld } from './world.js';
+import { makePlaceNames } from '../js/engine/lexicon/placenames.js';
+import { namingCustoms, makePeople } from '../js/engine/lexicon/people.js';
+import { derive } from '../js/engine/rng.js';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const args = process.argv.slice(2);
+const countAt = args.indexOf('--count');
+const count = countAt >= 0 ? Math.max(10, +args[countAt + 1] || 1000) : 1000;
+const gaz = JSON.parse(fs.readFileSync(path.join(root, 'data/gazetteer.json'), 'utf8'));
+const configs = JSON.parse(fs.readFileSync(path.join(root, 'data/lang-config.json'), 'utf8'));
+const doc = JSON.parse(fs.readFileSync(path.join(root, 'data/languages.json'), 'utf8'));
+const byId = new Map(doc.languages.map((l) => [l.id, l]));
+const rootOf = (id) => { let n = byId.get(id); while (n?.parentId && byId.has(n.parentId)) n = byId.get(n.parentId); return n; };
+
+const wanted = args.includes('--all') ? Object.keys(gaz.states) : args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--count');
+const unknown = wanted.filter((c) => !gaz.states[c]);
+if (unknown.length) console.log(`No such country in the gazetteer: ${unknown.join(', ')}`);
+
+// every canon city's name is taken, everywhere, before anything is made
+const taken = new Set();
+for (const s of Object.values(gaz.states)) for (const c of s.cities || []) taken.add(String(c.name).toLowerCase());
+
+const outDir = path.join(root, 'data/placenames');
+fs.mkdirSync(outDir, { recursive: true });
+const csvCell = (v) => { const s = String(v ?? ''); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+const started = Date.now();
+for (const country of wanted.filter((c) => gaz.states[c])) {
+    const st = gaz.states[country];
+    // its official language; where that is Lastnu (made, with no past to coin in) or none of the chart's, the language its
+    // own canon towns' names look most like (the gazetteer's reading): whoever named its towns before
+    let lang = (st.official || []).find((id) => byId.has(id) && id !== 'lastnu');
+    let because = '';
+    if (!lang) {
+        const votes = new Map();
+        for (const c of st.cities || []) (c.best || []).slice(0, 3).forEach(([id], k) => { if (id !== 'lastnu' && byId.has(id)) votes.set(id, (votes.get(id) || 0) + (3 - k)); });
+        lang = [...votes.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
+        because = lang ? ' (its towns\' names look most like it)' : '';
+    }
+    if (!lang) { console.log(`${country}: no language to name it in`); continue; }
+    const project = projectInWorld(lang);
+    const now = stateInWorld(lang, 1765);
+    if (!project || !now) { console.log(`${country}: ${lang} could not be derived`); continue; }
+    const t = Date.now();
+    // founders with names in the language's own customs (lexicon/people.js)
+    const fam = rootOf(lang);
+    const seed = configs[fam?.id]?.seed ?? configs[fam?.uid]?.seed ?? fam?.id ?? lang;
+    const customs = namingCustoms(seed, lang, now);
+    // (each stage its own founders: a town named in Old Lycroan was founded by someone with an Old Lycroan name)
+    const foundersAt = (state) => makePeople(state, customs, { count: 60, seed: `founders:${country}:${state.langId}` })
+        .map((p) => ({ form: p.given?.form, spelling: p.given?.spelling })).filter((p) => p.form?.length);
+    const names = makePlaceNames(project, lang, derive('placenames', country, lang), { count, taken, foundersAt });
+    const rows = names.map((n) => ({ country, language: now.node?.name ?? lang, ...n }));
+    fs.writeFileSync(path.join(outDir, `${country}.json`), JSON.stringify({ country, language: lang, made: new Date().toISOString(), names: rows }, null, 1));
+    const cols = ['rank', 'name', 'ipa', 'meaning', 'pattern', 'coinedIn', 'coinedSpelling', 'worn', 'founder'];
+    fs.writeFileSync(path.join(outDir, `${country}.csv`), `${cols.join(',')}\n${rows.map((r) => cols.map((c) => csvCell(r[c])).join(',')).join('\n')}\n`);
+    console.log(`${country.padEnd(22)} ${String(rows.length).padStart(5)} names in ${((now.node?.name ?? lang) + because).padEnd(18)} ${((Date.now() - t) / 1000).toFixed(1)} s   e.g. ${rows.slice(0, 4).map((r) => r.name).join(', ')}`);
+}
+console.log(`Done in ${((Date.now() - started) / 1000).toFixed(0)} s; ${taken.size} names taken in all.`);
