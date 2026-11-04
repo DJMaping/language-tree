@@ -10,7 +10,9 @@
  *
  * Writes data/placenames/<Country>.json and .csv. Proposals only: nothing here
  * touches the wiki or the canon city lists. No made name repeats a canon city's
- * name or another made one anywhere in the world.
+ * name; a made one repeats only as Earth's do (Newton, Neustadt), within its
+ * country or across a border where the language is shared, at the rate of the
+ * Earth traditions the country is named like (data/real-toponymy.json).
  */
 
 import fs from 'node:fs';
@@ -26,6 +28,8 @@ const args = process.argv.slice(2);
 const countAt = args.indexOf('--count');
 const count = countAt >= 0 ? Math.max(10, +args[countAt + 1] || 1000) : 1000;
 const gaz = JSON.parse(fs.readFileSync(path.join(root, 'data/gazetteer.json'), 'utf8'));
+// how Earth names its towns (scripts/real-toponymy.py, from GeoNames)
+const REAL = JSON.parse(fs.readFileSync(path.join(root, 'data/real-toponymy.json'), 'utf8'));
 const configs = JSON.parse(fs.readFileSync(path.join(root, 'data/lang-config.json'), 'utf8'));
 const doc = JSON.parse(fs.readFileSync(path.join(root, 'data/languages.json'), 'utf8'));
 const byId = new Map(doc.languages.map((l) => [l.id, l]));
@@ -36,8 +40,8 @@ const unknown = wanted.filter((c) => !gaz.states[c]);
 if (unknown.length) console.log(`No such country in the gazetteer: ${unknown.join(', ')}`);
 
 // every canon city's name is taken, everywhere, before anything is made
-const taken = new Set();
-for (const s of Object.values(gaz.states)) for (const c of s.cities || []) taken.add(String(c.name).toLowerCase());
+const taken = new Map();
+for (const s of Object.values(gaz.states)) for (const c of s.cities || []) taken.set(String(c.name).toLowerCase(), 'canon');
 
 const outDir = path.join(root, 'data/placenames');
 fs.mkdirSync(outDir, { recursive: true });
@@ -65,13 +69,16 @@ for (const country of wanted.filter((c) => gaz.states[c])) {
     const seed = configs[fam?.id]?.seed ?? configs[fam?.uid]?.seed ?? fam?.id ?? lang;
     const customs = namingCustoms(seed, lang, now);
     // (each stage its own founders: a town named in Old Lycroan was founded by someone with an Old Lycroan name)
-    const foundersAt = (state) => makePeople(state, customs, { count: 60, seed: `founders:${country}:${state.langId}` })
-        .map((p) => ({ form: p.given?.form, spelling: p.given?.spelling })).filter((p) => p.form?.length);
-    const names = makePlaceNames(project, lang, derive('placenames', country, lang), { count, taken, foundersAt });
-    const rows = names.map((n) => ({ country, language: now.node?.name ?? lang, ...n }));
-    fs.writeFileSync(path.join(outDir, `${country}.json`), JSON.stringify({ country, language: lang, made: new Date().toISOString(), names: rows }, null, 1));
-    const cols = ['rank', 'name', 'ipa', 'meaning', 'pattern', 'coinedIn', 'coinedSpelling', 'worn', 'founder'];
+    const foundersAt = (state) => makePeople(state, customs, { count: 500, seed: `founders:${country}:${state.langId}` })
+        .map((p) => ({ form: p.given?.form, spelling: p.given?.spelling, family: p.family ? { spelling: p.family.spelling, ipa: p.family.ipa } : null }))
+        .filter((p) => p.form?.length);
+    const made = makePlaceNames(project, lang, derive('placenames', country, lang), { count, real: REAL, taken, country, foundersAt });
+    const rows = made.names.map((n) => ({ country, language: now.node?.name ?? lang, ...n }));
+    fs.writeFileSync(path.join(outDir, `${country}.json`), JSON.stringify({ country, language: lang, made: new Date().toISOString(),
+        namedLike: made.habit?.traditions, rivers: made.rivers, names: rows }, null, 1));
+    const cols = ['rank', 'name', 'ipa', 'meaning', 'shape', 'head', 'mod', 'like', 'coinedIn', 'coinedSpelling', 'worn', 'readable', 'founder', 'river', 'sameAs'];
     fs.writeFileSync(path.join(outDir, `${country}.csv`), `${cols.join(',')}\n${rows.map((r) => cols.map((c) => csvCell(r[c])).join(',')).join('\n')}\n`);
-    console.log(`${country.padEnd(22)} ${String(rows.length).padStart(5)} names in ${((now.node?.name ?? lang) + because).padEnd(18)} ${((Date.now() - t) / 1000).toFixed(1)} s   e.g. ${rows.slice(0, 4).map((r) => r.name).join(', ')}`);
+    const like = (made.habit?.traditions || []).map((x) => x.name).join(' + ');
+    console.log(`${country.padEnd(22)} ${String(rows.length).padStart(5)} names in ${((now.node?.name ?? lang) + because).padEnd(18)} like ${like.padEnd(24)} ${((Date.now() - t) / 1000).toFixed(1)} s   e.g. ${rows.slice(0, 4).map((r) => r.name).join(', ')}`);
 }
 console.log(`Done in ${((Date.now() - started) / 1000).toFixed(0)} s; ${taken.size} names taken in all.`);

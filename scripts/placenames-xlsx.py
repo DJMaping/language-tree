@@ -1,8 +1,9 @@
 """
 The made place names as workbooks, one a continent with a sheet a country, as
 DJ keeps his canon cities (data/<Continent> Cities.xlsx in miraheze-local):
-data/placenames/<Continent> Generated Names.xlsx. Proposals only: the canon
-workbooks are never touched.
+data/placenames/<Continent> Generated Names.xlsx. Each also has an "About"
+sheet (each country's language and the Earth traditions it names towns like)
+and a "Rivers" sheet. Proposals only: the canon workbooks are never touched.
 
     python scripts/placenames-xlsx.py        (after node scripts/build-placenames.js)
 """
@@ -26,22 +27,51 @@ for country, st in sorted(gaz['states'].items()):
         by_continent.setdefault(st.get('continent') or 'Other', []).append((country, json.load(open(path, encoding='utf-8'))))
 
 SIZE = lambda rank, n: 'city' if rank <= max(1, round(n * 0.03)) else 'town' if rank <= round(n * 0.25) else 'village'  # noqa: E731
-HEAD = ['City Name', 'Meaning', 'Pronunciation (IPA)', 'Size', 'Name coined in', 'Coined as', 'Worn past recognition', 'Kind']
+
+
+def kind(r):
+    """What the name is made of, in words."""
+    s = r.get('shape')
+    if s == 'compound':
+        mod = 'person' if r.get('founder') else 'river' if r.get('river') else r.get('mod') or 'name'
+        return f"{mod} + {r.get('head')}"
+    if s == 'possessive':
+        return "someone's (possessive)" if r.get('founder') else 'place of a thing (possessive)'
+    return {'people': "a people's name", 'saint': 'saint', 'again': f"{r.get('mod')} + an older town's name", 'simplex': f"{r.get('head')} alone",
+            'person': "a person's full name"}.get(s, s or '')
+
+
+def bold_header(ws, widths):
+    for c in ws[1]:
+        c.font = Font(bold=True)
+    for i, w in enumerate(widths, start=1):
+        ws.column_dimensions[get_column_letter(i)].width = w
+    ws.freeze_panes = 'A2'
+
+
+HEAD = ['City Name', 'Meaning', 'Pronunciation (IPA)', 'Size', 'Kind', 'Named like (real towns)', 'Name coined in', 'Coined as', 'Still readable',
+        'Same name as rank', 'Same name also in']
 for continent, countries in by_continent.items():
     wb = Workbook()
-    wb.remove(wb.active)
+    about = wb.active
+    about.title = 'About'
+    about.append(['Country', 'Language', 'Names its towns like (Earth)', 'Names', 'Rivers'])
+    rivers = wb.create_sheet('Rivers')
+    rivers.append(['Country', 'River', 'Meaning', 'Pronunciation (IPA)', 'Name coined in', 'Coined as'])
     for country, data in countries:
+        like = ', '.join(f"{t['name']} ({round(100 * t['share'])}%)" for t in data.get('namedLike') or [])
+        about.append([country, data['names'][0]['language'] if data['names'] else data['language'], like, len(data['names']), len(data.get('rivers') or [])])
+        for rv in data.get('rivers') or []:
+            rivers.append([country, rv['name'], rv['meaning'], rv['ipa'], rv['coinedIn'], rv.get('coinedSpelling', '')])
         ws = wb.create_sheet(country[:31])
         ws.append(HEAD)
-        for c in ws[1]:
-            c.font = Font(bold=True)
         n = len(data['names'])
         for r in data['names']:
-            ws.append([r['name'], r['meaning'], r['ipa'], SIZE(r['rank'], n), r['coinedIn'], r.get('coinedSpelling', ''),
-                       'yes' if r.get('worn') else '', r['pattern'].replace('+', ' + ')])
-        for i, w in enumerate([22, 34, 22, 9, 22, 22, 10, 22], start=1):
-            ws.column_dimensions[get_column_letter(i)].width = w
-        ws.freeze_panes = 'A2'
+            ws.append([r['name'], r['meaning'], r['ipa'], SIZE(r['rank'], n), kind(r), r.get('like', ''), r['coinedIn'], r.get('coinedSpelling', ''),
+                       'yes' if r.get('readable') else 'no, worn past reading', r.get('sameAs') or '', r.get('alsoIn') or ''])
+        bold_header(ws, [24, 34, 24, 9, 26, 44, 22, 24, 20, 10, 16])
+    bold_header(about, [22, 20, 40, 8, 8])
+    bold_header(rivers, [22, 20, 26, 22, 22, 22])
     out = os.path.join(DIR, f'{continent} Generated Names.xlsx')
     wb.save(out)
     print(f'{continent}: {len(countries)} countries, {sum(len(d["names"]) for _, d in countries)} names -> {out}')
