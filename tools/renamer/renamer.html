@@ -311,7 +311,8 @@ details summary { cursor: pointer; font-weight: 600; }
   const svgEl = (tag, attrs) => { const el = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v); return el; };
   const lonlat = (lon, lat) => [(lon - st.map.west) * st.map.scale, (st.map.north - lat) * st.map.scale];
   const cityOf = (key) => st.data?.cities.find((c) => c[0] === key);
-  const langOfPick = (r) => (r && !r.own ? r.lang ?? st.langOf.get(r.name) ?? null : null);
+  const countryLang = () => { const i = st.data ? st.index.langs.findIndex((x) => x[1] === st.data.lang) : -1; return i >= 0 ? i : null; };
+  const langOfPick = (r) => (r ? r.lang ?? (r.own ? countryLang() : st.langOf.get(r.name)) ?? null : null);
   const ideasList = () => (st.ideaData || st.data).names;
   const langColour = (i) => st.index.langs[i]?.[2] || 'var(--muted)';
   const fitAspect = (box) => {
@@ -416,11 +417,11 @@ details summary { cursor: pointer; font-weight: 600; }
       !(geo & 3) ? 'inland, no river' : ''].filter(Boolean).join(' · ');
     pop.innerHTML = r
       ? `<span class="pn">${li != null ? `<i class="sw" style="background:${langColour(li)}"></i>` : ''}${esc(r.english || englishName(r.name))}</span>
-         <span class="pl">${r.auto ? '<span class="whose claude">Claude</span>' : '<span class="whose you">You</span>'}${li != null ? `In ${esc(st.index.langs[li][1])}: ${esc(r.name)}` : 'Your own name'}</span>
+         <span class="pl">${r.auto ? '<span class="whose claude">Claude</span>' : '<span class="whose you">You</span>'}${r.kept ? `Kept, in ${esc(st.index.langs[li]?.[1] || st.data.lang)}: ${esc(r.name)}` : li != null ? `In ${esc(st.index.langs[li][1])}: ${esc(r.name)}` : 'Your own name'}</span>
          ${r.meaning ? `<span>“${esc(r.meaning)}”</span>` : ''}
          <span class="pw">Was ${esc(old)}${facts ? ` · ${esc(facts)}` : ''}</span>
          <button type="button" class="undo" data-undo>Undo: back to ${esc(r.prev ? `${r.prev.english || englishName(r.prev.name)}${r.prev.auto ? ' (Claude’s pick)' : ''}` : old)}</button>`
-      : `<span class="pn">${esc(old)}${fit ? `<span class="fit f${fit[0]}">${FIT[fit[0]]}</span>` : ''}</span>${fit ? `<span class="fitwhy">${esc(fit[1])}. It would be said /${esc(fit[2])}/.</span>` : ''}${fit && fit[3] ? `<span class="like"><span>Realistic like it: <b>${esc(fit[4])}</b> <small>in ${esc(st.data.lang)}: ${esc(fit[3])}${fit[5] ? ` · /${esc(fit[5])}/` : ''} · ${esc(fit[6])}</small></span><button type="button" class="primary" data-like>Use it</button></span>` : ''}<span>Not renamed yet: choose a name below.</span>${facts ? `<span class="pw">${esc(facts)}</span>` : ''}`;
+      : `<span class="pn">${esc(old)}${fit ? `<span class="fit f${fit[0]}">${FIT[fit[0]]}</span>` : ''}</span>${fit ? `<span class="fitwhy">${esc(fit[1])}. It would be said /${esc(fit[2])}/.</span>` : ''}${fit && fit[7] ? `<span class="like"><span>Keep it as ${/^[AEIOU]/.test(st.data.lang) ? 'an' : 'a'} ${esc(st.data.lang)} name${fit[8] && fit[8] !== old.replace(/\s*\(.*\)\s*$/, '') ? `, spelled <b>${esc(fit[8])}</b>` : ''}?</span><button type="button" class="primary" data-keep>OK, keep it</button></span>` : ''}${fit && fit[3] ? `<span class="like"><span>Realistic like it: <b>${esc(fit[4])}</b> <small>in ${esc(st.data.lang)}: ${esc(fit[3])}${fit[5] ? ` · /${esc(fit[5])}/` : ''} · ${esc(fit[6])}</small></span><button type="button" class="primary" data-like>Use it</button></span>` : ''}<span>Not renamed yet: choose a name below.</span>${facts ? `<span class="pw">${esc(facts)}</span>` : ''}`;
     pop.hidden = false;
   }
 
@@ -784,6 +785,13 @@ details summary { cursor: pointer; font-weight: 600; }
 
   $('pop').addEventListener('click', (e) => {
     if (e.target.closest('[data-undo]')) { if (st.sel) undo(st.country, st.sel); return; }
+    if (e.target.closest('[data-keep]')) {
+      const c = st.sel && cityOf(st.sel), fit = c && c[8];
+      if (!fit || !fit[7]) return;
+      const old = c[1].replace(/\s*\(.*\)\s*$/, '');
+      assign(fit[8] || old, old, '', { ipa: fit[2] || '', lang: countryLang() ?? undefined, kept: true });
+      return;
+    }
     if (!e.target.closest('[data-like]')) return;
     const c = st.sel && cityOf(st.sel), fit = c && c[8];
     if (!fit || !fit[3]) return;
@@ -819,7 +827,7 @@ details summary { cursor: pointer; font-weight: 600; }
     }
   });
   $('ownName').addEventListener('input', (e) => { $('ownEn').textContent = englishName(e.target.value) || '–'; });
-  $('ownUse').addEventListener('click', () => { const v = $('ownName').value.trim(); if (v) assign(v, englishName(v), '', { own: true }); });
+  $('ownUse').addEventListener('click', () => { const v = $('ownName').value.trim(); if (v) assign(v, englishName(v), '', { own: true, lang: countryLang() ?? undefined }); });
   $('ownName').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('ownUse').click(); });
   let qTimer = null;
   $('q').addEventListener('input', (e) => { clearTimeout(qTimer); qTimer = setTimeout(() => { st.q = e.target.value.trim(); st.shown = 60; renderIdeas(); }, 150); });

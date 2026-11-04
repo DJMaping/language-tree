@@ -129,7 +129,11 @@ for (const file of fs.readdirSync(DATA).filter((f) => f.endsWith('.json') && !['
         if (best) like = [best[0].name, best[0].english || englishName(best[0].name), best[0].ipa || '', `the made name closest to it, “${best[0].meaning}”`];
       }
     }
-    out[key] = like ? [grade, why, r.ipa, ...like] : [grade, why, r.ipa];
+    // a name the language can say as it is can be kept as one of its own (DJ: "can I just click like an OK? And then it
+    // gives the language for it"): [7] true, [8] how the language spells it
+    const sayable = !breaks && !missing.length;
+    const own = sayable ? r.parts.map((p) => cap(spell(lang, p.form.map((x) => x.ipa)))).join(' ') : null;
+    out[key] = [grade, why, r.ipa, ...(like || [null, null, null, null]), sayable, own];
     count[grade]++;
   }
 }
