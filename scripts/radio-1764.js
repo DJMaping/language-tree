@@ -309,8 +309,9 @@ let env = 0;
 for (let i = 0; i < end; i++) {
   const a = Math.abs(vb[i]);
   env += (a - env) * (a > env ? 0.01 : 0.00015);
-  const duck = 1 - 0.55 * Math.min(1, env * 6);
-  out[i] = vb[i] * 0.9 + cb[i] * 0.42 * duck;
+  // (the crowd a little lower and dipped deeper than at first: DJ, 4 Nov 2026, "a little too loud sometimes")
+  const duck = 1 - 0.7 * Math.min(1, env * 6);
+  out[i] = vb[i] * 0.9 + cb[i] * 0.32 * duck;
 }
 let ss = 0; for (const v of out) ss += v * v;
 const k = 4;

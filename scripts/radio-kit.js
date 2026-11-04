@@ -215,6 +215,7 @@ export function studio({ lang = 'lastnu', voice = 'hf_alpha', seconds = 600, yea
             crowd[i] += (lo(nz) * 0.9 + hi(nz) * (0.25 + g * 0.6)) * g * 0.9 * g0;
         }
         // the voice through a radio's band, the crowd dipped under it, the music a little narrower than it was made
+        // (the crowd a little lower and dipped deeper than at first: DJ, 4 Nov 2026, "a little too loud sometimes")
         const hp = biquad('hp', 260), lp = biquad('lp', 3600), chp = biquad('hp', 120), mlp = biquad('lp', 9000);
         const out = new Float32Array(end);
         let env = 0;
@@ -222,7 +223,7 @@ export function studio({ lang = 'lastnu', voice = 'hf_alpha', seconds = 600, yea
             const v = lp(hp(voiceT[i]));
             const a = Math.abs(v);
             env += (a - env) * (a > env ? 0.01 : 0.00015);
-            out[i] = v * 0.9 + chp(crowd[i]) * 0.42 * (1 - 0.55 * Math.min(1, env * 6)) + mlp(music[i]) * 0.55;
+            out[i] = v * 0.9 + chp(crowd[i]) * 0.32 * (1 - 0.7 * Math.min(1, env * 6)) + mlp(music[i]) * 0.55;
         }
         const fadeIn = RATE * 1.0, fadeOut = RATE * 2.0;
         for (let i = 0; i < end; i++) out[i] = Math.tanh(out[i] * 4) * 0.85 * Math.min(1, i / fadeIn, (end - 1 - i) / fadeOut);
