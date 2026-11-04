@@ -611,8 +611,8 @@ details summary { cursor: pointer; font-weight: 600; }
         <span class="sub">${tags}${esc(st.index.kinds[kind])}${coined ? ` · coined in ${esc(coined)}` : ''}${st.index.likes[like] ? ` · like ${esc(st.index.likes[like])}` : ''}</span>
         <span class="acts">
           <button type="button" class="${st.sel ? 'primary' : ''}" data-use="${i}" ${st.sel ? '' : 'disabled'} aria-label="Use ${esc(name)}${st.sel ? ` for ${esc(cityOf(st.sel)?.[1] ?? '')}` : ''}">Use</button>
-          <button type="button" class="star" data-star="${i}" aria-pressed="${sl.has(name)}" aria-label="Shortlist ${esc(name)}">${sl.has(name) ? '★' : '☆'}</button>
           <button type="button" class="skip" data-skip="${i}" aria-label="${st.kind === 'skipped' ? 'Bring back' : 'Skip'} ${esc(en)}">${st.kind === 'skipped' ? 'Bring back' : 'Skip'}</button>
+          <button type="button" class="star" data-star="${i}" aria-pressed="${sl.has(name)}" aria-label="Shortlist ${esc(name)}">${sl.has(name) ? '★' : '☆'}</button>
         </span>
       </li>`;
     }).join('') || '<li class="empty">No names match. Try fewer filters.</li>';
