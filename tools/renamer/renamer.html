@@ -105,12 +105,20 @@ label.check { display: inline-flex; gap: 6px; align-items: center; font-size: .9
 .idea { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 12px; padding: 9px 2px; border-top: 1px solid var(--rule); }
 .idea:first-child { border-top: 0; }
 .idea .nm { font-family: var(--label); font-size: 1.05rem; overflow-wrap: anywhere; }
-.idea.s0 .nm { font: 600 1.02rem var(--display); letter-spacing: .12em; text-transform: uppercase; }
+.idea.s0 .nm { font: 600 1.06rem var(--display); }
 .idea.s1 .nm { font-weight: 500; }
 .idea .en { font-size: .88rem; color: var(--muted); overflow-wrap: anywhere; }
 .idea .en b { color: var(--ink); font-weight: 600; letter-spacing: .02em; }
 .idea .mean { grid-column: 1; }
 .idea .old { color: var(--muted); font-style: italic; }
+.fit { display: inline-block; font-size: .72rem; font-weight: 700; border-radius: 999px; padding: 0 7px; margin-left: 6px; vertical-align: 1px; border: 1px solid currentColor; }
+.fit.f2 { color: var(--pick); }
+.fit.f1 { color: #9a6a12; }
+.fit.f0 { color: #b23a2e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fit.f1 { color: #e6b45a; } :root:not([data-theme="light"]) .fit.f0 { color: #f08a7e; } }
+:root[data-theme="dark"] .fit.f1 { color: #e6b45a; }
+:root[data-theme="dark"] .fit.f0 { color: #f08a7e; }
+.pop .fitwhy { font-size: .84rem; }
 .idea .sub { grid-column: 1; font-size: .82rem; color: var(--muted); overflow-wrap: anywhere; }
 .idea .acts { grid-column: 2; grid-row: 1 / span 4; display: flex; flex-direction: column; gap: 6px; }
 .idea .acts button { white-space: nowrap; font-size: .88rem; padding: 5px 10px; }
@@ -376,12 +384,13 @@ details summary { cursor: pointer; font-weight: 600; }
   }
 
   // the chosen city's card: its name now, what it means, what it was
+  const FIT = ['Not realistic', 'Could be', 'Realistic'];
   function renderPop() {
     const pop = $('pop');
     const c = st.sel && cityOf(st.sel);
     $('forWhom').hidden = !!c;
     if (!c) { pop.hidden = true; return; }
-    const [key, old, people, , , cap, added, geo] = c;
+    const [key, old, people, , , cap, added, geo, fit] = c;
     const r = st.renames.map[key];
     const li = langOfPick(r);
     const facts = [people ? `${Number(people).toLocaleString(undefined, { maximumFractionDigits: people >= 1 ? 2 : 3 })} million people` : '', cap ? 'capital' : '',
@@ -392,7 +401,7 @@ details summary { cursor: pointer; font-weight: 600; }
          <span class="pl">${li != null ? `In ${esc(st.index.langs[li][1])}: ${esc(r.name)}` : 'Your own name'}${r.auto ? ' · picked for you' : ''}</span>
          ${r.meaning ? `<span>“${esc(r.meaning)}”</span>` : ''}
          <span class="pw">Was ${esc(old)}${facts ? ` · ${esc(facts)}` : ''}</span>`
-      : `<span class="pn">${esc(old)}</span><span>Not renamed yet: choose a name below.</span>${facts ? `<span class="pw">${esc(facts)}</span>` : ''}`;
+      : `<span class="pn">${esc(old)}${fit ? `<span class="fit f${fit[0]}">${FIT[fit[0]]}</span>` : ''}</span>${fit ? `<span class="fitwhy">${esc(fit[1])}. It would be said /${esc(fit[2])}/.</span>` : ''}<span>Not renamed yet: choose a name below.</span>${facts ? `<span class="pw">${esc(facts)}</span>` : ''}`;
     pop.hidden = false;
   }
 
@@ -561,12 +570,13 @@ details summary { cursor: pointer; font-weight: 600; }
     const shown = list.slice(0, st.cshown);
     if (st.sel && !shown.some((c) => c[0] === st.sel)) { const c = cityOf(st.sel); if (c) shown.unshift(c); }
     if (!d.cities.length) $('cities').innerHTML = '<li class="empty">This country has no cities on your map yet. The name ideas are still yours to use.</li>';
-    else $('cities').innerHTML = shown.map(([key, name, pop, , , cap, added]) => {
+    else $('cities').innerHTML = shown.map(([key, name, pop, , , cap, added, , fit]) => {
       const r = map[key];
       const popTxt = pop ? `${Number(pop).toLocaleString(undefined, { maximumFractionDigits: pop >= 1 ? 2 : 3 })} m` : '';
       const tags = [cap ? 'capital' : '', added ? 'added on the map' : ''].filter(Boolean).join(', ');
       return `<li class="city" tabindex="0" role="option" data-k="${esc(key)}" aria-selected="${st.sel === key}">
         <span class="old">${esc(name)}${tags ? `<small>${tags}</small>` : ''}</span><span class="pop">${esc(popTxt)}</span>
+        ${!r && fit ? `<span class="fit f${fit[0]}" title="${esc(fit[1])}">${FIT[fit[0]]}</span>` : ''}
         ${r ? `<span class="new">${r.auto ? '<span class="tag">picked for you</span>' : ''}${langOfPick(r) != null ? `<i class="sw" style="background:${langColour(langOfPick(r))}"></i>` : ''}${esc(r.english || englishName(r.name))} <small>· in ${esc(st.index.langs[langOfPick(r)]?.[1] || d.lang)}: ${esc(r.name)}${r.meaning ? ` · “${esc(r.meaning)}”` : ''}</small></span>` : '<span class="none">Not renamed yet</span>'}
       </li>`;
     }).join('') || '<li class="empty">No cities match.</li>';

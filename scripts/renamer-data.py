@@ -29,6 +29,8 @@ SRC = f'{LT}/tools/renamer/source'
 citypop = json.load(open(f'{SRC}/citypop-data.json', encoding='utf-8'))
 FW, FH = citypop['frame']
 map_countries = [NATION_ALIAS.get(c[0], c[0]) for c in citypop['countries']]
+# is each sheet city's own name realistic for its language? [grade 0-2, why, how it would say it] (scripts/renamer-fit.mjs)
+FIT = json.load(open(f'{LT}/tools/renamer/source/fit.json', encoding='utf-8')) if os.path.exists(f'{LT}/tools/renamer/source/fit.json') else {}
 mcities = {}
 ROLES = citypop['extras']['roles']
 RIVER, HIGHLAND = 1 << ROLES.index('river'), 1 << ROLES.index('highland')
@@ -63,7 +65,7 @@ for key, c in mcities.items():
     if c['gone']:
         continue
     lon, lat = round(c['x'] / FW * 360 - 180, 3), round(90 - c['y'] / FH * 180, 3)
-    CITIES.setdefault(c['country'], []).append([key, c['name'], round((c['pop'] or 0) / 1e6, 3), lon, lat, c['capital'], c['added'], c['geo']])
+    CITIES.setdefault(c['country'], []).append([key, c['name'], round((c['pop'] or 0) / 1e6, 3), lon, lat, c['capital'], c['added'], c['geo'], FIT.get(key)])
 for lst in CITIES.values():
     lst.sort(key=lambda r: -r[2])
 print(sum(len(v) for v in CITIES.values()), 'cities on the map,', sum(r[6] for v in CITIES.values() for r in v), 'added by DJ;', unplaced, 'fixes without a place skipped')
@@ -125,7 +127,8 @@ for p in sorted(glob.glob(f'{LT}/data/placenames/*.json')):
     out = {'c': c, 'lang': d['names'][0]['language'] if d['names'] else d['language'],
            'like': [[t['name'], t['share']] for t in d.get('namedLike') or []],
            'settled': [[k, v, col['evidence'].get(k, '')] for k, v in col['origins'].items()] if col else None,
-           # [key, name, people (millions), lon, lat, capital, added by DJ, where it stands (1 coast, 2 river, 4 highland)], biggest first
+           # [key, name, people (millions), lon, lat, capital, added by DJ, where it stands (1 coast, 2 river, 4 highland),
+           #  is its name realistic for the language: [0 no / 1 could be / 2 yes, why, how the language says it] or null], biggest first
            'cities': CITIES.get(c, []),
            'rivers': [[rv['name'], rv.get('english', ''), rv['meaning']] for rv in d.get('rivers') or []],
            'names': rows}
