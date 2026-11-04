@@ -1,0 +1,412 @@
+<title>Andah City Renamer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral+SC:wght@500;600&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/* a surveyor's renaming ledger: the canon towns on the left, the made names to choose from on the right, lettered by size as maps letter them */
+:root {
+  --paper: #eef3f1; --sheet: #fbfcfb; --ink: #1c2a2b; --muted: #5a6c6c; --rule: #d2dcd8; --water: #1f5f99; --pick: #2d6a4f; --pick-soft: #e1efe6;
+  --sel: #fff4d6; --sel-edge: #c89a2a; --warn: #9a5b12;
+  --display: "Spectral SC", "Spectral", Georgia, serif; --label: "Spectral", Georgia, serif; --ui: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #111a1b; --sheet: #172224; --ink: #e2ebe9; --muted: #9fb2b0; --rule: #2a393b; --water: #8fc2f2; --pick: #7fd1a6; --pick-soft: #1d3329;
+  --sel: #3a3220; --sel-edge: #e2b65a; --warn: #e3a15a; color-scheme: dark } }
+:root[data-theme="dark"] { --paper: #111a1b; --sheet: #172224; --ink: #e2ebe9; --muted: #9fb2b0; --rule: #2a393b; --water: #8fc2f2; --pick: #7fd1a6; --pick-soft: #1d3329;
+  --sel: #3a3220; --sel-edge: #e2b65a; --warn: #e3a15a; color-scheme: dark }
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font: 16px/1.45 var(--ui);
+  padding-block: 18px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1240px; margin: 0 auto; display: grid; gap: 14px; }
+h1 { font: 600 1.9rem/1.1 var(--display); letter-spacing: .05em; margin: 0; }
+h2 { font: 600 1.05rem/1.2 var(--display); letter-spacing: .08em; margin: 0; }
+p { margin: 0; }
+.lede { color: var(--muted); max-width: 70ch; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; border: 1px solid var(--rule); background: var(--sheet); border-radius: 6px; padding: 6px 12px; }
+button:hover { border-color: var(--muted); }
+button:focus-visible, select:focus-visible, input:focus-visible, .city:focus-visible { outline: 2px solid var(--water); outline-offset: 2px; }
+button.primary { background: var(--pick); border-color: var(--pick); color: var(--sheet); font-weight: 600; }
+select, input[type="search"], input[type="text"] { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 7px 10px; min-width: 0; }
+.bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.bar select#country { min-width: 14rem; font-weight: 600; }
+.meta { color: var(--muted); font-size: .93rem; }
+.meta b { color: var(--ink); font-weight: 600; }
+.status { font-size: .85rem; color: var(--warn); }
+.tabs { display: none; gap: 6px; }
+.tabs button[aria-selected="true"] { background: var(--ink); color: var(--sheet); border-color: var(--ink); }
+.panes { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: 16px; align-items: start; }
+.pane { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: 14px; display: grid; gap: 10px; min-width: 0; }
+.pane header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline; }
+.cities { list-style: none; margin: 0; padding: 0; display: grid; }
+.city { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding: 8px 8px; border-top: 1px solid var(--rule); cursor: pointer; border-radius: 4px; }
+.city:first-child { border-top: 0; }
+.city[aria-selected="true"] { background: var(--sel); box-shadow: inset 3px 0 0 var(--sel-edge); }
+.city .old { font: 600 .98rem var(--display); letter-spacing: .08em; }
+.city .pop { font-size: .82rem; color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+.city .new { grid-column: 1 / -1; font-family: var(--label); color: var(--pick); }
+.city .new small { color: var(--muted); font-family: var(--ui); }
+.city .none { grid-column: 1 / -1; font-size: .85rem; color: var(--muted); }
+.city .clear { grid-column: 2; grid-row: 1; justify-self: end; }
+.own { display: grid; gap: 6px; padding: 10px; background: var(--sel); border-radius: 6px; }
+.own .row { display: flex; gap: 8px; flex-wrap: wrap; }
+.own input { flex: 1 1 12rem; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.filters input[type="search"] { flex: 1 1 14rem; }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+.seg button { border: 0; border-radius: 0; padding: 6px 10px; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
+label.check { display: inline-flex; gap: 6px; align-items: center; font-size: .92rem; }
+.ideas { list-style: none; margin: 0; padding: 0; display: grid; }
+.idea { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 12px; padding: 9px 2px; border-top: 1px solid var(--rule); }
+.idea:first-child { border-top: 0; }
+.idea .nm { font-family: var(--label); font-size: 1.05rem; overflow-wrap: anywhere; }
+.idea.s0 .nm { font: 600 1.02rem var(--display); letter-spacing: .12em; text-transform: uppercase; }
+.idea.s1 .nm { font-weight: 500; }
+.idea .en { font-size: .88rem; color: var(--muted); }
+.idea .en b { color: var(--ink); font-weight: 600; letter-spacing: .02em; }
+.idea .mean { grid-column: 1; }
+.idea .sub { grid-column: 1; font-size: .82rem; color: var(--muted); overflow-wrap: anywhere; }
+.idea .acts { grid-column: 2; grid-row: 1 / span 4; display: flex; flex-direction: column; gap: 6px; align-items: stretch; justify-content: start; }
+.idea .acts button { white-space: nowrap; font-size: .88rem; padding: 5px 10px; }
+.idea.used { opacity: .55; }
+.star[aria-pressed="true"] { color: var(--sel-edge); border-color: var(--sel-edge); }
+.tag { display: inline-block; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--rule); border-radius: 3px; padding: 0 4px; margin-right: 4px; color: var(--muted); }
+.more { justify-self: center; }
+.rivers { font-size: .92rem; }
+.river { font: italic 500 1rem var(--label); color: var(--water); }
+.settlers { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.settlers li { border-top: 1px solid var(--rule); padding-top: 10px; display: grid; gap: 4px; }
+.settlers .who { font: 600 1rem var(--display); letter-spacing: .06em; }
+.settlers .ev { font-size: .85rem; color: var(--muted); }
+.settlers .flag { color: var(--warn); font-size: .85rem; }
+.settlers .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.settlers input[type="text"] { flex: 1 1 16rem; }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); background: var(--ink); color: var(--sheet);
+  padding: 8px 14px; border-radius: 6px; font-size: .92rem; max-width: calc(100% - 32px); z-index: 20; }
+.empty { color: var(--muted); font-style: italic; padding: 8px 0; }
+details summary { cursor: pointer; font-weight: 600; }
+@media (max-width: 900px) {
+  .tabs { display: flex; }
+  .panes { grid-template-columns: minmax(0, 1fr); }
+  .pane[data-hidden="true"] { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) { .city, .idea { transition: background-color .15s; } }
+</style>
+
+<div class="wrap">
+  <header style="display:grid;gap:8px">
+    <h1>Andah City Renamer</h1>
+    <p class="lede">Pick a country, tap one of its canon cities, then choose a new name from the thousand made for it, or type your own. Every name has its form in the language and its English form in plain letters. Your choices save as you go.</p>
+  </header>
+
+  <div class="bar">
+    <select id="country" aria-label="Country"></select>
+    <button id="copy" type="button">Copy renames</button>
+    <button id="settlersBtn" type="button">Who settled where</button>
+    <span id="saveState" class="status" role="status"></span>
+  </div>
+  <p id="meta" class="meta"></p>
+
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tabCities" aria-selected="true">Cities</button>
+    <button type="button" role="tab" id="tabIdeas" aria-selected="false">Name ideas</button>
+  </div>
+
+  <div class="panes">
+    <section class="pane" id="paneCities" aria-labelledby="hCities">
+      <header><h2 id="hCities">Canon cities</h2><span id="progress" class="meta"></span></header>
+      <div id="ownBox" class="own" hidden>
+        <label for="ownName" class="meta">Your own name for <b id="ownFor"></b></label>
+        <div class="row"><input id="ownName" type="text" autocomplete="off" placeholder="Type a name"><button id="ownUse" type="button" class="primary">Use it</button></div>
+        <p class="meta">English form: <b id="ownEn">–</b></p>
+      </div>
+      <ul id="cities" class="cities"></ul>
+      <details class="rivers"><summary>Rivers</summary><p id="rivers" style="margin-top:6px"></p></details>
+    </section>
+
+    <section class="pane" id="paneIdeas" aria-labelledby="hIdeas">
+      <header><h2 id="hIdeas">Name ideas</h2><span id="forWhom" class="meta"></span></header>
+      <div class="filters">
+        <input id="q" type="search" placeholder="Search names, English or meaning" aria-label="Search">
+        <div class="seg" role="group" aria-label="Size">
+          <button type="button" data-size="" aria-pressed="true">All</button>
+          <button type="button" data-size="0" aria-pressed="false">Cities</button>
+          <button type="button" data-size="1" aria-pressed="false">Towns</button>
+          <button type="button" data-size="2" aria-pressed="false">Villages</button>
+        </div>
+        <select id="kind" aria-label="Kind of name">
+          <option value="">Every kind</option>
+          <option value="readable">Still readable</option>
+          <option value="worn">Worn past reading</option>
+          <option value="copied">Copied from the homeland</option>
+          <option value="star">Shortlist</option>
+        </select>
+        <label class="check"><input id="hideUsed" type="checkbox" checked> Hide used</label>
+      </div>
+      <ul id="ideas" class="ideas"></ul>
+      <button id="more" type="button" class="more">Show 60 more</button>
+    </section>
+  </div>
+
+  <section class="pane" id="paneSettlers" hidden aria-labelledby="hSettlers">
+    <header><h2 id="hSettlers">Who settled where</h2><button id="settlersClose" type="button">Close</button></header>
+    <p class="meta">The colonies of Atirha and New Ayre copy town names from the nations that settled them. I read these from each country's wiki page. Where the page names no settlers and I went by its language alone, it is marked. Correct any that are wrong and I will use your notes when I next remake the names.</p>
+    <ul id="settlers" class="settlers"></ul>
+  </section>
+</div>
+<div id="toast" class="toast" hidden role="status"></div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const slug = (c) => c.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const SIZE = ['city', 'town', 'village'];
+  // the same English letters as the name generator (js/engine/lexicon/placenames.js englishName)
+  const EL = { '\u014b': 'ng', '\u00f0': 'th', '\u00fe': 'th', '\u03b8': 'th', '\u0283': 'sh', '\u0292': 'zh', '\u00e6': 'ae', '\u00f8': 'o', '\u0153': 'oe', '\u00df': 'ss', '\u0142': 'l', '\u0111': 'd', '\u0127': 'h', '\u0131': 'i',
+    '\u025b': 'e', '\u0254': 'o', '\u0259': 'e', '\u0268': 'i', '\u0289': 'u', '\u026f': 'u', '\u0251': 'a', '\u0250': 'a', '\u03c7': 'kh', '\u0263': 'gh', '\u0281': 'r', '\u027e': 'r', '\u0279': 'r', '\u028e': 'ly', '\u0272': 'ny',
+    '\u028b': 'v', '\u03b2': 'v', '\u0278': 'f', '\u00e7': 'h', '\u025f': 'j', '\u0261': 'g', '\u026b': 'l', '\u026c': 'hl', '\u0282': 'sh', '\u0290': 'zh', '\u0255': 'sh', '\u0291': 'zh' };
+  const englishName = (name) => String(name).replace(/[()]/g, ' ').split(/\s+/).map((w) => {
+    let x = [...w.toLowerCase()].map((c) => EL[c] ?? c).join('');
+    x = x.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]/g, '').replace(/(.)\1\1+/g, '$1$1');
+    return x ? x[0].toUpperCase() + x.slice(1) : '';
+  }).filter(Boolean).join(' ');
+
+  const st = { index: null, data: null, country: null, sel: null, size: '', kind: '', q: '', hideUsed: true, shown: 60, tab: 'cities',
+    renames: { map: {}, shortlist: [] }, notes: {}, db: null, unsub: null, unsubNotes: null };
+  const store = {
+    local(key, val) { try { if (val === undefined) return JSON.parse(localStorage.getItem(key) || 'null'); localStorage.setItem(key, JSON.stringify(val)); } catch { return null; } return null; },
+  };
+
+  let toastTimer = null;
+  const toast = (msg) => { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 2600); };
+  const setSave = (msg) => { $('saveState').textContent = msg || ''; };
+
+  // \u2500\u2500 saving: the artifact's own store, one write at a time per country \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+  let chain = Promise.resolve();
+  const save = () => {
+    const c = st.country, body = { country: c, map: st.renames.map, shortlist: st.renames.shortlist, updated: new Date().toISOString() };
+    store.local(`renames:${c}`, body);
+    if (!st.db) { setSave('Saved on this device only'); return; }
+    chain = chain.then(() => st.db.doc(`renames/${slug(c)}`).set(body)).then(() => setSave(''), (e) => {
+      setSave(e?.code === 'invalid_argument' ? 'You can view this but not save to it' : 'Not saved to the artifact yet; kept on this device');
+    });
+  };
+  const saveNote = (country, note) => {
+    st.notes[country] = note;
+    store.local(`settler:${country}`, note);
+    if (!st.db) return;
+    chain = chain.then(() => st.db.doc(`settlers/${slug(country)}`).set({ country, ...note, updated: new Date().toISOString() })).catch(() => setSave('Note kept on this device only'));
+  };
+
+  // \u2500\u2500 loading \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+  async function loadIndex() {
+    st.index = await (await fetch('data/index.json')).json();
+    const sel = $('country');
+    const by = {};
+    for (const c of st.index.countries) (by[c.cont] ||= []).push(c);
+    sel.innerHTML = Object.keys(by).sort().map((cont) => `<optgroup label="${esc(cont)}">${by[cont].map((c) => `<option value="${esc(c.c)}">${esc(c.c)} (${c.canon} cities)</option>`).join('')}</optgroup>`).join('');
+    const last = store.local('lastCountry');
+    sel.value = st.index.countries.some((c) => c.c === last) ? last : 'Raledria';
+    await openCountry(sel.value);
+  }
+
+  async function openCountry(c) {
+    st.country = c; st.sel = null; st.shown = 60;
+    store.local('lastCountry', c);
+    const entry = st.index.countries.find((x) => x.c === c);
+    $('meta').innerHTML = 'Loading\u2026';
+    st.data = await (await fetch(entry.f)).json();
+    st.renames = store.local(`renames:${c}`) || { map: {}, shortlist: [] };
+    renderMeta(); renderCities(); renderIdeas(); renderRivers();
+    if (st.unsub) st.unsub();
+    st.unsub = null;
+    if (st.db) {
+      const timer = setTimeout(() => setSave('Saved choices can\u2019t be reached yet; showing this device\u2019s copy'), 10000);
+      st.unsub = st.db.doc(`renames/${slug(c)}`).onSnapshot((snap) => {
+        if (!snap.metadata.fromCache) { clearTimeout(timer); if ($('saveState').textContent.startsWith('Saved choices')) setSave(''); }
+        if (snap.exists && st.country === c) {
+          const d = snap.data();
+          st.renames = { map: { ...(d.map || {}) }, shortlist: [...(d.shortlist || [])] };
+          renderCities(); renderIdeas(); renderMeta();
+        }
+      }, () => { clearTimeout(timer); setSave('Saved choices can\u2019t be reached; showing this device\u2019s copy'); });
+    }
+  }
+
+  // \u2500\u2500 what's shown \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+  function renderMeta() {
+    const d = st.data;
+    const like = (d.like || []).map(([t, s]) => `${t} ${Math.round(100 * s)}%`).join(', ');
+    const settled = d.settled ? ` Settled from ${d.settled.map(([n, w]) => `${n} (${Math.round(100 * w)}%)`).join(', ')}, so some names are copied from there.` : '';
+    const done = Object.keys(st.renames.map).length;
+    $('meta').innerHTML = `<b>${esc(d.c)}</b> speaks ${esc(d.lang)}. Its towns are named like Earth's ${esc(like)}.${esc(settled)}`;
+    $('progress').textContent = `${done} of ${d.canon.length} renamed`;
+  }
+
+  function renderCities() {
+    const d = st.data, map = st.renames.map;
+    if (!d.canon.length) { $('cities').innerHTML = '<li class="empty">This country has no canon cities yet. The name ideas are still yours to use.</li>'; return; }
+    $('cities').innerHTML = d.canon.map(([name, pop], i) => {
+      const r = map[name];
+      const popTxt = pop != null ? `${Number(pop).toLocaleString(undefined, { maximumFractionDigits: 2 })} m` : '';
+      return `<li class="city" tabindex="0" role="option" data-i="${i}" aria-selected="${st.sel === name}">
+        <span class="old">${esc(name)}</span><span class="pop">${esc(popTxt)}</span>
+        ${r ? `<span class="new">${esc(r.name)} <small>\u00b7 ${esc(r.english)}${r.meaning ? ` \u00b7 \u201c${esc(r.meaning)}\u201d` : ''}</small></span>` : '<span class="none">Not renamed yet</span>'}
+      </li>`;
+    }).join('');
+    const own = $('ownBox');
+    own.hidden = !st.sel;
+    if (st.sel) { $('ownFor').textContent = st.sel; $('forWhom').textContent = `Choosing for ${st.sel}`; }
+    else $('forWhom').textContent = 'Tap a canon city to choose for it';
+  }
+
+  function matches(r) {
+    const [name, en, mean, , size, , , flags] = r;
+    if (st.size !== '' && String(size) !== st.size) return false;
+    if (st.kind === 'readable' && !(flags & 1)) return false;
+    if (st.kind === 'worn' && (flags & 1)) return false;
+    if (st.kind === 'copied' && !(flags & 2)) return false;
+    if (st.kind === 'star' && !st.renames.shortlist.includes(name)) return false;
+    if (st.hideUsed && used().has(name)) return false;
+    if (st.q) { const q = st.q.toLowerCase(); if (!(name.toLowerCase().includes(q) || en.toLowerCase().includes(q) || mean.toLowerCase().includes(q))) return false; }
+    return true;
+  }
+  const used = () => new Set(Object.values(st.renames.map).map((r) => r.name));
+
+  function renderIdeas() {
+    const rows = st.data.names.filter(matches);
+    const sl = new Set(st.renames.shortlist), u = used();
+    $('ideas').innerHTML = rows.slice(0, st.shown).map((r) => {
+      const [name, en, mean, ipa, size, kind, like, flags, coined] = r;
+      const i = st.data.names.indexOf(r);
+      const tags = `${flags & 2 ? '<span class="tag">copied</span>' : ''}${flags & 1 ? '' : '<span class="tag">worn</span>'}${flags & 4 ? '<span class="tag">repeat</span>' : ''}`;
+      return `<li class="idea s${size}${u.has(name) ? ' used' : ''}">
+        <span class="nm">${esc(name)}</span>
+        <span class="en">English: <b>${esc(en)}</b> \u00b7 /${esc(ipa)}/ \u00b7 ${SIZE[size]}</span>
+        <span class="mean">\u201c${esc(mean)}\u201d</span>
+        <span class="sub">${tags}${esc(st.index.kinds[kind])}${coined ? ` \u00b7 coined in ${esc(coined)}` : ''}${st.index.likes[like] ? ` \u00b7 like ${esc(st.index.likes[like])}` : ''}</span>
+        <span class="acts">
+          <button type="button" class="${st.sel ? 'primary' : ''}" data-use="${i}" ${st.sel ? '' : 'disabled'} aria-label="Use ${esc(name)}${st.sel ? ` for ${esc(st.sel)}` : ''}">Use</button>
+          <button type="button" class="star" data-star="${i}" aria-pressed="${sl.has(name)}" aria-label="Shortlist ${esc(name)}">${sl.has(name) ? '\u2605' : '\u2606'}</button>
+        </span>
+      </li>`;
+    }).join('') || '<li class="empty">No names match. Try fewer filters.</li>';
+    $('more').hidden = rows.length <= st.shown;
+    $('more').textContent = `Show 60 more (${rows.length - Math.min(rows.length, st.shown)} left)`;
+  }
+
+  function renderRivers() {
+    $('rivers').innerHTML = (st.data.rivers || []).map(([n, en, m]) => `<span class="river">${esc(n)}</span> (${esc(en)}) \u201c${esc(m)}\u201d`).join(' \u00b7 ') || 'None made.';
+  }
+
+  function renderSettlers() {
+    const s = st.index.settlers;
+    const rows = Object.entries(s).sort((a, b) => a[1].cont.localeCompare(b[1].cont) || a[0].localeCompare(b[0])).map(([c, v]) => {
+      const guessed = v.origins.every(([, , ev]) => ev === "the colony's language");
+      const note = st.notes[c] || {};
+      return `<li data-c="${esc(c)}">
+        <span class="who">${esc(c)} <span class="meta">(${esc(v.cont)})</span></span>
+        <span>${v.origins.map(([n, w]) => `${esc(n)} ${Math.round(100 * w)}%`).join(', ')}</span>
+        ${guessed ? '<span class="flag">Guessed from its language only: its page names no settlers.</span>' : `<span class="ev">${v.origins.filter(([, , ev]) => ev && ev !== "the colony's language").map(([n, , ev]) => `${esc(n)}: \u201c${esc(ev)}\u201d`).join('<br>')}</span>`}
+        <div class="row">
+          <label class="check"><input type="checkbox" data-ok ${note.ok ? 'checked' : ''}> Right</label>
+          <input type="text" data-note placeholder="Who really settled it? (e.g. Emara and Lycroa)" value="${esc(note.note || '')}" aria-label="Correction for ${esc(c)}">
+        </div>
+      </li>`;
+    });
+    const none = (st.index.noSettlers || []).map((c) => esc(c)).join(', ');
+    $('settlers').innerHTML = rows.join('') + (none ? `<li><span class="who">No settlers found</span><span class="ev">${none}: no settler language or colony in the canon, so nothing is copied. Note any that should copy.</span></li>` : '');
+  }
+
+  // \u2500\u2500 doing \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+  function assign(name, english, meaning, extra = {}) {
+    const old = st.sel;
+    if (!old) return;
+    st.renames.map[old] = { name, english, meaning, ...extra };
+    save();
+    toast(`${old} \u2192 ${name} (${english})`);
+    // on to the next city still to rename
+    const next = st.data.canon.map(([n]) => n).find((n) => !st.renames.map[n]);
+    st.sel = next || null;
+    $('ownName').value = ''; $('ownEn').textContent = '\u2013';
+    renderCities(); renderIdeas(); renderMeta();
+  }
+
+  $('country').addEventListener('change', (e) => openCountry(e.target.value));
+  $('cities').addEventListener('click', (e) => {
+    const li = e.target.closest('.city');
+    if (!li) return;
+    const name = st.data.canon[+li.dataset.i][0];
+    st.sel = st.sel === name ? null : name;
+    renderCities(); renderIdeas();
+    if (st.sel && matchMedia('(max-width: 900px)').matches) { const r = st.renames.map[st.sel]; showTab('ideas'); if (r) toast(`${st.sel} is now ${r.name}; choose again to change it`); }
+  });
+  $('cities').addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('city')) { e.preventDefault(); e.target.click(); } });
+  $('ideas').addEventListener('click', (e) => {
+    const use = e.target.closest('[data-use]'), star = e.target.closest('[data-star]');
+    if (use) { const [name, en, mean, ipa, , , , , coined] = st.data.names[+use.dataset.use]; assign(name, en, mean, { ipa, coinedIn: coined }); }
+    if (star) {
+      const name = st.data.names[+star.dataset.star][0];
+      const sl = st.renames.shortlist;
+      const i = sl.indexOf(name);
+      if (i >= 0) sl.splice(i, 1); else sl.push(name);
+      save(); renderIdeas();
+    }
+  });
+  $('ownName').addEventListener('input', (e) => { $('ownEn').textContent = englishName(e.target.value) || '\u2013'; });
+  $('ownUse').addEventListener('click', () => { const v = $('ownName').value.trim(); if (v) assign(v, englishName(v), '', { own: true }); });
+  $('ownName').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('ownUse').click(); });
+  let qTimer = null;
+  $('q').addEventListener('input', (e) => { clearTimeout(qTimer); qTimer = setTimeout(() => { st.q = e.target.value.trim(); st.shown = 60; renderIdeas(); }, 150); });
+  document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    st.size = b.dataset.size; st.shown = 60; renderIdeas();
+  }));
+  $('kind').addEventListener('change', (e) => { st.kind = e.target.value; st.shown = 60; renderIdeas(); });
+  $('hideUsed').addEventListener('change', (e) => { st.hideUsed = e.target.checked; renderIdeas(); });
+  $('more').addEventListener('click', () => { st.shown += 60; renderIdeas(); });
+  $('copy').addEventListener('click', async () => {
+    const d = st.data;
+    const lines = d.canon.map(([n]) => n).filter((n) => st.renames.map[n]).map((n) => { const r = st.renames.map[n]; return `${n} \u2192 ${r.name} | ${r.english}${r.meaning ? ` | \u201c${r.meaning}\u201d` : ''}`; });
+    const text = `${d.c}\n${lines.join('\n')}`;
+    if (!lines.length) { toast('Nothing renamed in this country yet'); return; }
+    try { await navigator.clipboard.writeText(text); toast(`Copied ${lines.length} renames`); }
+    catch { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.top = '0'; document.body.appendChild(ta); ta.select(); toast('Press copy to take the selected list'); setTimeout(() => ta.remove(), 15000); }
+  });
+  const showTab = (t) => {
+    st.tab = t;
+    $('tabCities').setAttribute('aria-selected', String(t === 'cities')); $('tabIdeas').setAttribute('aria-selected', String(t === 'ideas'));
+    $('paneCities').dataset.hidden = String(t !== 'cities'); $('paneIdeas').dataset.hidden = String(t !== 'ideas');
+  };
+  $('tabCities').addEventListener('click', () => showTab('cities'));
+  $('tabIdeas').addEventListener('click', () => showTab('ideas'));
+  showTab('cities');
+  $('settlersBtn').addEventListener('click', () => { renderSettlers(); $('paneSettlers').hidden = false; $('paneSettlers').scrollIntoView({ block: 'start' }); });
+  $('settlersClose').addEventListener('click', () => { $('paneSettlers').hidden = true; });
+  let noteTimers = {};
+  $('settlers').addEventListener('input', (e) => {
+    const li = e.target.closest('li[data-c]'); if (!li) return;
+    const c = li.dataset.c;
+    clearTimeout(noteTimers[c]);
+    noteTimers[c] = setTimeout(() => saveNote(c, { ok: li.querySelector('[data-ok]').checked, note: li.querySelector('[data-note]').value.trim() }), 700);
+  });
+
+  // the store, when this view has one: choices follow you between devices
+  (async () => {
+    try {
+      const db = await window.claude?.use?.('db');
+      if (!db) { setSave('Saved on this device only'); return; }
+      st.db = db;
+      if (st.country) openCountry(st.country);
+      db.collection('settlers').onSnapshot((snap) => {
+        for (const doc of snap.docs) { const d = doc.data(); if (d?.country) st.notes[d.country] = { ok: !!d.ok, note: d.note || '' }; }
+        if (!$('paneSettlers').hidden) renderSettlers();
+      }, () => {});
+    } catch { setSave('Saved on this device only'); }
+  })();
+
+  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith('settler:')) st.notes[k.slice(8)] = JSON.parse(localStorage.getItem(k)); } } catch { /* no storage */ }
+  loadIndex().catch(() => { $('meta').textContent = 'The name lists could not be loaded. Reload the page to try again.'; });
+})();
+</script>

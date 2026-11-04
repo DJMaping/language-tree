@@ -33,3 +33,6 @@ data/cache/changesets/
 # made place names (scripts/build-placenames.js): the workbooks are kept, the rest is made again in minutes
 data/placenames/*.json
 data/placenames/*.csv
+
+# the renamer page's data files (scripts/renamer-data.py): made again from data/placenames
+tools/renamer/data/
