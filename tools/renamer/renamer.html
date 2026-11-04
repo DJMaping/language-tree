@@ -53,6 +53,15 @@ select, input[type="search"], input[type="text"] { background: var(--sheet); bor
 .mapcard circle.ring { fill: none; stroke: var(--sel-edge); stroke-width: 2px; vector-effect: non-scaling-stroke; pointer-events: none; }
 .mapcard text.lbl { font-family: var(--ui); fill: var(--ink); paint-order: stroke; stroke: var(--sea); stroke-linejoin: round; pointer-events: none; }
 .mapcard text.lbl.done { fill: var(--pick); font-weight: 600; }
+.pop { position: absolute; z-index: 5; width: max-content; max-width: min(19rem, calc(100% - 24px)); background: var(--sheet); color: var(--ink);
+  border: 1px solid var(--rule); border-radius: 8px; padding: 8px 30px 8px 12px; box-shadow: 0 6px 18px rgb(0 0 0 / .28); display: grid; gap: 2px;
+  font-size: .88rem; line-height: 1.35; pointer-events: auto; }
+.pop::after { content: ""; position: absolute; left: var(--ax, 50%); bottom: -7px; width: 12px; height: 12px; background: var(--sheet);
+  border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); transform: translateX(-50%) rotate(45deg); }
+.pop.below::after { bottom: auto; top: -7px; transform: translateX(-50%) rotate(225deg); }
+.pop .pn { font: 600 1.05rem var(--label); }
+.pop .pl, .pop .pw { color: var(--muted); font-size: .82rem; }
+.pop .x { position: absolute; top: 4px; right: 4px; border: 0; background: none; padding: 2px 6px; font-size: 1rem; line-height: 1; color: var(--muted); }
 .mapctl { position: absolute; top: 8px; right: 8px; display: flex; flex-direction: column; gap: 4px; }
 .mapctl button { padding: 2px 0; width: 2.2rem; font-weight: 600; background: var(--sheet); }
 .mapctl button.wide { width: auto; padding: 2px 8px; font-weight: 400; font-size: .85rem; }
@@ -148,6 +157,7 @@ details summary { cursor: pointer; font-weight: 600; }
       <button type="button" id="zhere" class="wide">Country</button>
     </div>
     <div class="legend" id="legend"></div>
+    <div class="pop" id="pop" hidden role="dialog" aria-label="City"></div>
   </div>
   <p id="mapnote" class="mapnote"></p>
   <p id="meta" class="meta"></p>
@@ -272,7 +282,7 @@ details summary { cursor: pointer; font-weight: 600; }
     if (w / h > r) { const nh = w / r; y -= (nh - h) / 2; h = nh; } else { const nw = h * r; x -= (nw - w) / 2; w = nw; }
     return { x, y, w, h };
   };
-  const setVB = (b) => { vb = b; svg.setAttribute('viewBox', `${b.x} ${b.y} ${b.w} ${b.h}`); sizeLabels(); };
+  const setVB = (b) => { vb = b; svg.setAttribute('viewBox', `${b.x} ${b.y} ${b.w} ${b.h}`); sizeLabels(); placePop(); };
   let anim = null;
   const goTo = (target) => {
     target = fitAspect(target);
@@ -347,6 +357,48 @@ details summary { cursor: pointer; font-weight: 600; }
     }
     renderLegend();
     sizeLabels();
+    renderPop();
+  }
+
+  // the chosen city's card: its name now, what it means, what it was
+  function renderPop() {
+    const pop = $('pop');
+    const c = st.popOpen && st.sel && cityOf(st.sel);
+    if (!c || c[3] == null) { pop.hidden = true; return; }
+    const [key, old, people, , , cap, added] = c;
+    const r = st.renames.map[key];
+    const li = langOfPick(r);
+    const facts = [people ? `${Number(people).toLocaleString(undefined, { maximumFractionDigits: people >= 1 ? 2 : 3 })} million people` : '', cap ? 'capital' : '',
+      added ? 'added on your map' : ''].filter(Boolean).join(' · ');
+    pop.innerHTML = r
+      ? `<span class="pn">${li != null ? `<i class="sw" style="background:${langColour(li)}"></i>` : ''}${esc(r.english || englishName(r.name))}</span>
+         <span class="pl">${li != null ? `In ${esc(st.index.langs[li][1])}: ${esc(r.name)}` : 'Your own name'}${r.auto ? ' · picked for you' : ''}</span>
+         ${r.meaning ? `<span>“${esc(r.meaning)}”</span>` : ''}
+         <span class="pw">Was ${esc(old)}${facts ? ` · ${esc(facts)}` : ''}</span>`
+      : `<span class="pn">${esc(old)}</span><span>Not renamed yet: choose a name below.</span>${facts ? `<span class="pw">${esc(facts)}</span>` : ''}`;
+    pop.insertAdjacentHTML('afterbegin', '<button type="button" class="x" aria-label="Close">×</button>');
+    pop.hidden = false;
+    placePop();
+  }
+
+  // above the city where there is room, below it near the top; kept inside the map
+  function placePop() {
+    const pop = $('pop');
+    if (!pop || pop.hidden || !vb) return;
+    const c = st.sel && cityOf(st.sel);
+    if (!c || c[3] == null) { pop.hidden = true; return; }
+    const [mx, my] = lonlat(c[3], c[4]);
+    const card = $('mapcard').getBoundingClientRect(), r = svg.getBoundingClientRect();
+    const px = (mx - vb.x) / vb.w * r.width + (r.left - card.left), py = (my - vb.y) / vb.h * r.height + (r.top - card.top);
+    const out = px < 0 || py < 0 || px > card.width || py > card.height;
+    pop.style.visibility = out ? 'hidden' : 'visible';
+    const w = pop.offsetWidth, h = pop.offsetHeight;
+    const below = py - h - 14 < 4;
+    const left = Math.max(8, Math.min(card.width - w - 8, px - w / 2));
+    pop.classList.toggle('below', below);
+    pop.style.left = `${left}px`;
+    pop.style.top = `${below ? py + 14 : py - h - 14}px`;
+    pop.style.setProperty('--ax', `${Math.max(12, Math.min(w - 12, px - left))}px`);
   }
 
   // the key: the languages this country's names are in, or how far its renaming has got
@@ -440,6 +492,8 @@ details summary { cursor: pointer; font-weight: 600; }
     if (p && p.dataset.c !== st.country) { $('country').value = p.dataset.c; openCountry(p.dataset.c); }
   });
   $('legend').addEventListener('click', (e) => { if (e.target.id === 'dotsBy') { st.dotsBy = st.dotsBy === 'lang' ? 'progress' : 'lang'; drawCities(); } });
+  $('pop').addEventListener('click', (e) => { if (e.target.closest('.x')) { st.popOpen = false; $('pop').hidden = true; } });
+  $('pop').addEventListener('pointerdown', (e) => e.stopPropagation());
   $('zin').addEventListener('click', () => zoomBy(1 / 1.6));
   $('zout').addEventListener('click', () => zoomBy(1.6));
   $('zworld').addEventListener('click', () => goTo(world()));
@@ -584,6 +638,7 @@ details summary { cursor: pointer; font-weight: 600; }
   // ── doing ─────────────────────────────────────────────────────────────────────────────
   function pickCity(key, fromMap) {
     st.sel = st.sel === key && !fromMap ? null : key;
+    st.popOpen = !!st.sel;
     renderCities(); renderIdeas(); drawCities();
     if (st.sel) {
       const li = $('cities').querySelector('[aria-selected="true"]');
@@ -599,6 +654,7 @@ details summary { cursor: pointer; font-weight: 600; }
     st.renames.map[key] = { old: city[1], name, english, meaning, ...extra };
     save();
     toast(`${city[1]} → ${english}`);
+    st.popOpen = false;
     // on to the next city still to rename, biggest first
     st.sel = st.data.cities.find((c) => !st.renames.map[c[0]])?.[0] || null;
     $('ownName').value = ''; $('ownEn').textContent = '–';
