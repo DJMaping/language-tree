@@ -150,6 +150,7 @@ details summary { cursor: pointer; font-weight: 600; }
     <select id="country" aria-label="Country"></select>
     <button id="copy" type="button">Copy renames</button>
     <div class="filters topfilters" role="group" aria-label="Filter the name ideas">
+          <select id="ideasFrom" aria-label="Names in which language"><option value="">Names in this country's language</option></select>
           <input id="q" type="search" placeholder="Search name ideas" aria-label="Search">
           <div class="seg" role="group" aria-label="Size">
             <button type="button" data-size="" aria-pressed="true">All</button>
@@ -250,7 +251,7 @@ details summary { cursor: pointer; font-weight: 600; }
     return x ? x[0].toUpperCase() + x.slice(1) : '';
   }).filter(Boolean).join(' ');
 
-  const st = { fitOnly: true, dotsBy: 'lang', langOf: new Map(), index: null, map: null, data: null, country: null, sel: null, size: '', kind: '', q: '', hideUsed: true, shown: 60, cq: '', cshow: '', cshown: 100,
+  const st = { ideasFrom: '', ideaData: null, ideaCache: new Map(), fitOnly: true, dotsBy: 'lang', langOf: new Map(), index: null, map: null, data: null, country: null, sel: null, size: '', kind: '', q: '', hideUsed: true, shown: 60, cq: '', cshow: '', cshown: 100,
     renames: { map: {}, shortlist: [] }, all: {}, notes: {}, db: null };
   const local = (key, val) => { try { if (val === undefined) return JSON.parse(localStorage.getItem(key) || 'null'); localStorage.setItem(key, JSON.stringify(val)); } catch { return null; } return null; };
 
@@ -283,7 +284,8 @@ details summary { cursor: pointer; font-weight: 600; }
   const svgEl = (tag, attrs) => { const el = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v); return el; };
   const lonlat = (lon, lat) => [(lon - st.map.west) * st.map.scale, (st.map.north - lat) * st.map.scale];
   const cityOf = (key) => st.data?.cities.find((c) => c[0] === key);
-  const langOfPick = (r) => (r && !r.own ? st.langOf.get(r.name) ?? null : null);
+  const langOfPick = (r) => (r && !r.own ? r.lang ?? st.langOf.get(r.name) ?? null : null);
+  const ideasList = () => (st.ideaData || st.data).names;
   const langColour = (i) => st.index.langs[i]?.[2] || 'var(--muted)';
   const fitAspect = (box) => {
     const r = svg.clientWidth / Math.max(1, svg.clientHeight);
@@ -498,6 +500,10 @@ details summary { cursor: pointer; font-weight: 600; }
     const by = {};
     for (const c of st.index.countries) (by[c.cont] ||= []).push(c);
     sel.innerHTML = Object.keys(by).sort().map((cont) => `<optgroup label="${esc(cont)}">${by[cont].map((c) => `<option value="${esc(c.c)}">${esc(c.c)} (${c.cities} cities)</option>`).join('')}</optgroup>`).join('');
+    const byLang = new Map();
+    for (const c of [...st.index.countries].sort((a, b) => a.colony - b.colony || b.cities - a.cities)) if (!byLang.has(c.lang)) byLang.set(c.lang, c);
+    $('ideasFrom').insertAdjacentHTML('beforeend', [...byLang.entries()].sort((a, b) => a[0].localeCompare(b[0]))
+      .map(([lang, c]) => `<option value="${esc(c.c)}">Names in ${esc(lang)} (${esc(c.c)}'s)</option>`).join(''));
     drawMap();
     const last = local('lastCountry');
     sel.value = st.index.countries.some((c) => c.c === last) ? last : 'Raledria';
@@ -505,7 +511,7 @@ details summary { cursor: pointer; font-weight: 600; }
   }
 
   async function openCountry(c) {
-    st.country = c; st.sel = null; st.shown = 60; st.cshown = 100;
+    st.country = c; st.sel = null; st.shown = 60; st.cshown = 100; st.ideaData = null; st.ideasFrom = ''; $('ideasFrom').value = '';
     local('lastCountry', c);
     const entry = st.index.countries.find((x) => x.c === c);
     if (!entry) { toast(`${c} has no list of cities yet`); return; }
@@ -559,7 +565,7 @@ details summary { cursor: pointer; font-weight: 600; }
       const tags = [cap ? 'capital' : '', added ? 'added on the map' : ''].filter(Boolean).join(', ');
       return `<li class="city" tabindex="0" role="option" data-k="${esc(key)}" aria-selected="${st.sel === key}">
         <span class="old">${esc(name)}${tags ? `<small>${tags}</small>` : ''}</span><span class="pop">${esc(popTxt)}</span>
-        ${r ? `<span class="new">${r.auto ? '<span class="tag">picked for you</span>' : ''}${langOfPick(r) != null ? `<i class="sw" style="background:${langColour(langOfPick(r))}"></i>` : ''}${esc(r.english || englishName(r.name))} <small>· in ${esc(d.lang)}: ${esc(r.name)}${r.meaning ? ` · “${esc(r.meaning)}”` : ''}</small></span>` : '<span class="none">Not renamed yet</span>'}
+        ${r ? `<span class="new">${r.auto ? '<span class="tag">picked for you</span>' : ''}${langOfPick(r) != null ? `<i class="sw" style="background:${langColour(langOfPick(r))}"></i>` : ''}${esc(r.english || englishName(r.name))} <small>· in ${esc(st.index.langs[langOfPick(r)]?.[1] || d.lang)}: ${esc(r.name)}${r.meaning ? ` · “${esc(r.meaning)}”` : ''}</small></span>` : '<span class="none">Not renamed yet</span>'}
       </li>`;
     }).join('') || '<li class="empty">No cities match.</li>';
     $('cmore').hidden = list.length <= st.cshown;
@@ -594,7 +600,7 @@ details summary { cursor: pointer; font-weight: 600; }
 
   function renderIdeas() {
     const u = used(), sl = new Set(st.renames.shortlist);
-    const rows = st.data.names.map((r, i) => [r, i]).filter(([r]) => matches(r, u));
+    const rows = ideasList().map((r, i) => [r, i]).filter(([r]) => matches(r, u));
     $('ideas').innerHTML = rows.slice(0, st.shown).map(([r, i]) => {
       const [name, en, mean, ipa, size, kind, like, flags, coined, li] = r;
       const tags = `${flags & 2 ? '<span class="tag">copied</span>' : ''}${flags & 1 ? '' : '<span class="tag">worn</span>'}${flags & 4 ? '<span class="tag">repeat</span>' : ''}`;
@@ -671,19 +677,19 @@ details summary { cursor: pointer; font-weight: 600; }
   $('cities').addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('city')) { e.preventDefault(); e.target.click(); } });
   $('ideas').addEventListener('click', (e) => {
     const use = e.target.closest('[data-use]'), star = e.target.closest('[data-star]');
-    if (use) { const [name, en, mean, ipa, , , , , coined] = st.data.names[+use.dataset.use]; assign(name, en, mean, { ipa, coinedIn: coined }); }
+    if (use) { const [name, en, mean, ipa, , , , , coined, li] = ideasList()[+use.dataset.use]; assign(name, en, mean, { ipa, coinedIn: coined, lang: li }); }
     const skip = e.target.closest('[data-skip]');
     if (skip) {
-      const name = st.data.names[+skip.dataset.skip][0];
+      const name = ideasList()[+skip.dataset.skip][0];
       const list = st.renames.skipped || (st.renames.skipped = []);
       const i = list.indexOf(name);
       if (i >= 0) list.splice(i, 1); else list.push(name);
       save(); renderIdeas();
-      toast(i >= 0 ? `${st.data.names[+skip.dataset.skip][1]} is back in the ideas` : `${st.data.names[+skip.dataset.skip][1]} skipped`);
+      toast(i >= 0 ? `${ideasList()[+skip.dataset.skip][1]} is back in the ideas` : `${ideasList()[+skip.dataset.skip][1]} skipped`);
       return;
     }
     if (star) {
-      const name = st.data.names[+star.dataset.star][0], sl = st.renames.shortlist, i = sl.indexOf(name);
+      const name = ideasList()[+star.dataset.star][0], sl = st.renames.shortlist, i = sl.indexOf(name);
       if (i >= 0) sl.splice(i, 1); else sl.push(name);
       save(); renderIdeas();
     }
@@ -697,6 +703,19 @@ details summary { cursor: pointer; font-weight: 600; }
     document.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     st.size = b.dataset.size; st.shown = 60; renderIdeas();
   }));
+  $('ideasFrom').addEventListener('change', async (e) => {
+    const from = e.target.value;
+    st.ideasFrom = from; st.shown = 60;
+    if (!from || from === st.country) { st.ideaData = null; renderIdeas(); return; }
+    if (!st.ideaCache.has(from)) {
+      const entry = st.index.countries.find((x) => x.c === from);
+      st.ideaCache.set(from, await (await fetch(entry.f)).json());
+    }
+    if (st.ideasFrom !== from) return;
+    st.ideaData = st.ideaCache.get(from);
+    renderIdeas();
+    showTab('ideas');
+  });
   $('kind').addEventListener('change', (e) => { st.kind = e.target.value; st.shown = 60; renderIdeas(); });
   $('hideUsed').addEventListener('change', (e) => { st.hideUsed = e.target.checked; renderIdeas(); });
   $('fitOnly').addEventListener('change', (e) => { st.fitOnly = e.target.checked; st.shown = 60; renderIdeas(); });
