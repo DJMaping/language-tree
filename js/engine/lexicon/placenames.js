@@ -56,10 +56,10 @@ const HEAD_WORDS = {
     dam: ['dam', 'wall'], hill: ['hill', 'mountain'], valley: ['valley', 'gorge'], stream: ['stream', 'river'], spring: ['spring (water)', 'well'],
     island: ['island'], bay: ['bay', 'lagoon'], wood: ['forest', 'grove', 'wood'], rock: ['rock', 'stone', 'cliff'], cape: ['point (place)', 'head', 'nose'],
     gate: ['gate', 'door'], pass: ['pass (mountain)', 'gate'], lake: ['lake', 'pond'], marsh: ['marsh', 'swamp'], shore: ['shore', 'beach', 'coast'],
-    land: ['land', 'country'], end: ['end', 'head'], road: ['road'], fair: ['peace', 'fortune', 'happiness', 'joy'], view: ['hill'],
+    land: ['land', 'country'], end: ['end', 'head'], road: ['road'], fair: ['peace', 'fortune', 'happiness', 'joy'],
 };
 // real head kinds that are another shape here, or another kind
-const HEAD_SAME = { virtue: 'fair', holy: 'church', estate: 'farmstead', small: null, of: null, having: null, people: null };
+const HEAD_SAME = { virtue: 'fair', holy: 'church', estate: 'farmstead', view: 'hill', small: null, of: null, having: null, people: null };
 const WATERY = new Set(['mouth', 'ford', 'bridge', 'port', 'stream', 'valley', 'spring', 'dam', 'lake', 'bay', 'shore', 'island', 'marsh']);
 
 /** The words each kind of modifier is made of. */
@@ -132,11 +132,12 @@ const LIKE_HEAD = {
     lake: 'Windermere, Bingöl', marsh: 'Fujisawa, Moosburg', shore: 'Yokohama, Luoyang', land: 'Oosterland (“east land”)', end: 'Gölbaşı (“lake head”)',
     fair: 'Dar es Salaam (“abode of peace”), Xi’an (“western peace”)', camp: 'Daying (“big camp”)', place: 'Bristol (“bridge place”), Padstow',
     palace: 'Saray (“palace”), Ksar el-Kebir', garden: 'Baumgarten (“tree garden”), Weingarten', mill: 'Milton (“mill farm”), Mühlhausen', enclosure: 'Tamworth, Worthing',
-    dwelling: 'Norwich, Ipswich', view: 'Bellevue, Belvedere', road: 'Stratford (“street ford”)', pass: 'Shimonoseki (“lower barrier”)', ruin: 'Ören (“ruin”)',
+    dwelling: 'Norwich, Ipswich', pass: 'Shimonoseki (“lower barrier”)', ruin: 'Ören (“ruin”)',
 };
 const LIKE_SIMPLEX = {
     spring: 'Wells, Çeşme (“fountain”)', fort: 'Bury, Kale (“fort”), Al Burj (“the tower”)', clearing: 'Leigh', place: 'Stoke', stream: 'El Oued (“the river”)',
     gate: 'Al Bab (“the gate”)', hill: 'At Tall (“the hill”)', port: 'La Marsa (“the harbour”)', house: 'Konak (“mansion”)', town: 'Medina (“the town”)',
+    island: 'Shima (“island”), Holm (“islet”)',
 };
 const LIKE_SHAPE = {
     possessive: 'Ivanovo (“Ivan’s”), Petrovka', nature: 'Berezovka (“birch place”), Robledo (“oak grove”), Çamlı (“with pines”)', people: 'Hastings (“Hæsta’s people”), Reading, Beni Suef', saint: 'St Albans, San Sebastián, Sidi Bel Abbès',
@@ -478,7 +479,7 @@ export function makePlaceNames(project, langId, rng, { count = 500, real, taken 
         if (sameAs && rivers.length && rng.bool(0.3)) row.name = `${row.name} (${rng.pick(rivers).name})`;
         if (!sameAs) { byName.set(key, rank); if (!taken.has(key)) taken.set(key, country); }
         const like = shape === 'compound' ? LIKE[`${coined.mod || 'name'}+${coined.head}`] || LIKE_HEAD[coined.head] || ''
-            : shape === 'simplex' ? LIKE_SIMPLEX[coined.head] || 'Bath, Wells'
+            : shape === 'simplex' ? LIKE_SIMPLEX[coined.head] || 'Bath (“baths”), Wells (“springs”), Kale (“fort”)'
                 : shape === 'possessive' && coined.mod === 'nature' ? LIKE_SHAPE.nature : LIKE_SHAPE[shape] || '';
         out.push({ rank, ...row, meaning: coined.meaning, shape, head: coined.head, mod: coined.mod || (shape === 'compound' ? 'name' : null), like,
             ...(coined.founder ? { founder: coined.founder } : {}), ...(coined.river ? { river: coined.river } : {}), ...(sameAs ? { sameAs } : {}), ...(coined.of ? { of: coined.of } : {}) });
