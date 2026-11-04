@@ -264,6 +264,40 @@ const OPEN_GATE = 150;
  */
 const TOP_SHARE = 0.2;
 const TOP_GATE = 40;
+
+/**
+ * The near-universal sounds (4 Nov 2026, DJ: the languages were "missing
+ * common sounds"). On Earth nearly every language has a t (92% of PHOIBLE's
+ * inventories), a k (90%), an i (92%), a u (88%), a p, an a, an m and an n;
+ * of Andah's 207 living languages only 60% had a t, 69% a k and 74% a u. The
+ * sounds were worn away (t > θ > h, k > x > h, u > o) and nothing ever made
+ * them again, where on Earth they are made again all the time: a fricative
+ * hardens at the start of a word, a voiced stop devoices at the end of one,
+ * an aspirate loses its breath, an o rises.
+ *
+ * So a change that would take the LAST of one of these out of the language is
+ * rare (UNIVERSAL_KEEP of them go through: Hawaiian did lose its t), and while
+ * a language lacks one, the changes that make it again are likelier.
+ */
+const UNIVERSAL = { t: ['t', 't̪'], k: ['k'], p: ['p'], m: ['m'], n: ['n', 'n̪'], i: ['i'], u: ['u'], a: ['a'] };
+const UNIVERSAL_KEEP = 0.1;
+const REMAKES = {
+    t: ['initial-fortition', 'postnasal-hardening', 'final-devoicing', 'voicing-merger', 'deaspiration', 'deaffrication', 'fricative-devoicing', 'excrescent-stop'],
+    k: ['initial-fortition', 'postnasal-hardening', 'final-devoicing', 'voicing-merger', 'deaspiration', 'fricative-devoicing'],
+    p: ['initial-fortition', 'postnasal-hardening', 'final-devoicing', 'voicing-merger', 'deaspiration'],
+    i: ['raising', 'monophthongisation', 'unrounding'],
+    u: ['raising', 'monophthongisation', 'schwa-colouring'],
+};
+const REMAKE_PULL = 3;
+const plainSound = (ipa) => ipa.normalize('NFD').replace(/[\u0300-\u036f\u02b0-\u02ff\u1d2c-\u1d6a]/g, '').replace(/[\u0361\u035c]/g, '');
+function universalsIn(list) {
+    const have = new Set();
+    for (const e of list) for (const ph of e.form) {
+        const b = plainSound(ph.ipa);
+        for (const [k, set] of Object.entries(UNIVERSAL)) if (set.includes(b)) have.add(k);
+    }
+    return have;
+}
 function topShare(list) {
     const n = new Map();
     let all = 0;
@@ -461,6 +495,7 @@ export function candidateSequence(parentState, rng, opts = {}) {
     const offset = phonemicConsonants((parentState.entries || []).filter((e) => !e.wider)).consonants.length - surf(probe);
     let cNow = surf(probe) + offset;
     let topNow = topShare(probe);
+    let uniNow = universalsIn(probe);
 
     while (out.length < CANDIDATE_DEPTH && guard++ < CANDIDATE_DEPTH * 8) {
         /**
@@ -487,6 +522,8 @@ export function candidateSequence(parentState, rng, opts = {}) {
         const base = new Map(pool.map((t) => {
             let w = t.weight * (opts.drift?.[t.id] ?? 1) * (open && OPEN_REPAIRS.has(t.id) ? 3 * (1 + 4 * closedNow) : 1)
                 * (heavy ? (CLOSING.has(t.id) ? 3 : OPEN_REPAIRS.has(t.id) ? 0.25 : 1) : 1);
+            // (a near-universal sound the language lacks: the changes that make it again, likelier)
+            if (probe.length && Object.entries(REMAKES).some(([k, ids]) => !uniNow.has(k) && ids.includes(t.id))) w *= REMAKE_PULL;
             if (typeof t.dynamicWeight === 'function') {
                 try { w *= t.dynamicWeight(inv, pt, { probe, morphology, open, consonantTarget: opts.consonantTarget, consonantCount: cNow }); } catch { /* keep base weight */ }
             }
@@ -563,9 +600,16 @@ export function candidateSequence(parentState, rng, opts = {}) {
                 / Math.max(1e-9, typicality({ ...systemCounts(inv), c: cNow }, opts.consonantTarget, opts.vowelTarget));
             if (ratio < 1 && rng.float(0, 1) > Math.pow(ratio, pull)) continue;
         }
+        // the last of a near-universal sound taken out of the language: rare
+        let uniNext = uniNow;
+        if (probe.length) {
+            uniNext = universalsIn(nextProbe);
+            if ([...uniNow].some((k) => !uniNext.has(k)) && rng.float(0, 1) > UNIVERSAL_KEEP) continue;
+        }
 
         out.push(rule);
         topNow = topShare(nextProbe);
+        uniNow = uniNext;
         if (move) moves.add(move);
         inv = next;
         probe = nextProbe;
@@ -605,6 +649,7 @@ export function candidateSequence(parentState, rng, opts = {}) {
             });
             cNow = surf(probe) + offset;
             topNow = topShare(probe);
+            uniNow = universalsIn(probe);
             if (open) closedNow = closedShare(probe);
         }
     }
