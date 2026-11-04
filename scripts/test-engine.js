@@ -763,6 +763,18 @@ section('Review fixes, 17 Oct 2026');
     const we = { id: 'r3', gloss: 'we', pos: 'pron', domain: 'person', form: parseWord('nos'), ipa: 'nos', rank: 5 };
     const incl = { ...we, id: 'r747', gloss: 'we (inclusive)', rank: 700, sameWordAs: 'r3' };
     ok('therapy leaves one word with two senses alone ("we" serving both)', planTherapy([we, incl], derive('t', '1'), { year: 0 }).length === 0);
+    // (4 Nov 2026) nouns sharing a pronoun's form are weighed against each other, not only against the pronoun
+    const ka = (id, gloss, pos, rank) => ({ id, gloss, pos, domain: 'body', core: true, form: parseWord('ka'), ipa: 'ka', rank });
+    const pile = [ka('p1', 'I', 'pron', 4), ka('n1', 'hair', 'n', 59), ka('n2', 'foot', 'n', 76), ka('n3', 'heart', 'n', 89)];
+    // (thirty other words, so the share of the lexicon one edge may repair is not what stops it)
+    const spare = ['pe', 'to', 'mu', 'ne', 'so', 'lu', 'ri', 'po', 'te', 'mo', 'nu', 'se', 'lo', 'ru', 'pi', 'tu', 'me', 'no', 'si', 'le', 'ro', 'pu', 'ti', 'mi', 'ni', 'su', 'li', 're', 'pa', 'ta']
+        .map((f, k) => ({ id: `m${k}`, gloss: `word ${k}`, pos: 'n', domain: k ? 'thing' : 'body', form: parseWord(f), ipa: f, rank: 30 + k }));
+    const fixedPile = planTherapy([...pile, ...spare], derive('t', '2'), { year: 0, thorough: true }).map((e) => e.meaning).sort();
+    eq('therapy rebuilds the nouns a pronoun\'s form also carries, the commonest kept', fixedPile.join(','), 'foot,heart');
+    // a pile-up weighs more than its pairs: four rarer nouns on one form, each pair tolerable alone
+    const vi = (id, gloss, rank) => ({ id, gloss, pos: 'n', domain: 'animal', form: parseWord('i'), ipa: 'i', rank });
+    eq('therapy rebuilds a pile-up of rarer words', planTherapy([vi('a1', 'cat', 239), vi('a2', 'horse', 244), vi('a3', 'cow', 248), vi('a4', 'goat', 249), ...spare], derive('t', '3'), { year: 0, thorough: true }).length, 3);
+    eq('but leaves a pair of them alone', planTherapy([vi('a1', 'cat', 239), vi('a2', 'horse', 244), ...spare], derive('t', '4'), { year: 0, thorough: true }).length, 0);
     // a replaced or copied word left in another word's own class goes back to a regular one
     const owner = { id: 'r1', gloss: 'go', pos: 'v', form: parseWord('ira'), ipa: 'ira', class: 'vx1', baseClass: 'v1', retired: true, rank: 3 };
     const heir = { id: 'r9', gloss: 'go', pos: 'v', form: parseWord('tuma'), ipa: 'tuma', class: 'vx1', rank: 3 };

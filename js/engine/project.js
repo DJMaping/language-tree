@@ -627,6 +627,8 @@ export function evolve(parentState, changeSet, opts = {}) {
     // the clashes are counted among the older words (the wider vocabulary, lexicon/wider.js, moves none of them)
     const therapyEvents = planTherapy(entriesAfterReplacement.filter((e) => !e.wider), derive(changeSet.seed || stageId, 'therapy'), {
         year: changeSet.to,
+        // (the language as spoken now repairs every clash it will not bear; its past as it always did: lexicon/therapy.js)
+        thorough: !!opts.present,
     });
     const repaired = therapyEvents.length
         ? applyReplacements(entriesAfterReplacement, therapyEvents, parentPt)
@@ -1706,6 +1708,8 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
         if (cs) {
             const L = lifeLoansOf(node);
             const life = evolve(founding, cs, {
+                // (a life that runs to the present: the language as it is spoken now)
+                present: cfg.presentYear != null && cs.to >= cfg.presentYear,
                 ...spellingOpts(node, cs),
                 standardisedAt,
                 loans: L.loans,

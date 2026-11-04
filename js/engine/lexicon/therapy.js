@@ -124,7 +124,7 @@ function pickModifier(victim, partner, pool, rng) {
  * ordinary lexical replacement uses — a therapeutically coined word is an
  * ordinary word from the moment it exists, and erodes like one.
  */
-export function planTherapy(entries, rng, { year, budget = REPAIR_BUDGET } = {}) {
+export function planTherapy(entries, rng, { year, budget = REPAIR_BUDGET, thorough = false } = {}) {
     const live = entries.filter((e) => !e.retired && e.form?.length);
     if (live.length < 2) return [];
     /**
@@ -156,17 +156,47 @@ export function planTherapy(entries, rng, { year, budget = REPAIR_BUDGET } = {})
     const cap = Math.max(1, Math.round(live.length * budget));
     const candidates = [];
 
+    /**
+     * THOROUGH (4 Nov 2026), for the language as it is spoken now: each member
+     * is weighed against EVERY commoner member it shares the form with, not the
+     * commonest alone. When the commonest was of another class the rest were
+     * never weighed against each other: the rerolled Anymnan's /ka/ was "I" and
+     * also "hair", "foot", "heart" and "root", four common nouns tolerated
+     * because each was set only beside a pronoun, which a noun does not clash
+     * with. The commonest of a class keeps the form; the others of its class
+     * give way.
+     *
+     * Only for the present, by DJ's leave to keep the rolls as they are: the
+     * engine plans each stage's sound changes from the words the stage before
+     * left, so repairing more in the past re-rolls nearly every word after it
+     * (91 to 99% of most languages' words, measured). Repaired in the last
+     * stage only, the languages keep every word but the clashing ones.
+     */
     for (const [, members] of groups) {
         if (members.length < 2) continue;
         const ordered = [...members].sort((x, y) => (x.rank ?? 999) - (y.rank ?? 999));
-        const keeper = ordered[0];
-        for (const loser of ordered.slice(1)) {
+        /**
+         * A pile-up weighs more than its pairs (4 Nov 2026): the rerolled
+         * Anymnan said "few", "cat", "horse", "cow", "husband", "snow" and seven
+         * more as /i/, each pair tolerable alone. Mandarin's syllables carrying
+         * dozens of meanings are why its words became compounds; every third
+         * word on one form and beyond adds to every clash on it, up to four.
+         */
+        const crowd = Math.min(4, members.filter((e) => !e.paradigm).length - 2);
+        for (let k = 1; k < ordered.length; k++) {
+            const loser = ordered[k];
             if (loser.paradigm) continue;
-            // one word with two senses ("she" = "he", one "we" for both, a
-            // polysemous word's second sense) is not a clash between two words
-            if ((loser.sameWordAs ?? loser.id) === (keeper.sameWordAs ?? keeper.id)) continue;
-            const score = intolerability(keeper, loser);
-            if (score >= REPAIR_THRESHOLD) candidates.push({ loser, keeper, score });
+            let worst = null, score = -1;
+            for (const keeper of thorough ? ordered.slice(0, k) : ordered.slice(0, 1)) {
+                // one word with two senses ("she" = "he", one "we" for both, a
+                // polysemous word's second sense) is not a clash between two words
+                if ((loser.sameWordAs ?? loser.id) === (keeper.sameWordAs ?? keeper.id)) continue;
+                const s = intolerability(keeper, loser);
+                // (the crowd presses only on a clash of one class: a noun beside a verb is told apart by its place)
+                const pressed = s > 0 && thorough ? s + Math.max(0, crowd) : s;
+                if (pressed > score) { score = pressed; worst = keeper; }
+            }
+            if (worst && score >= REPAIR_THRESHOLD) candidates.push({ loser, keeper: worst, score });
         }
     }
     if (!candidates.length) return [];
