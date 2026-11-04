@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral+SC:wght@500;600&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@400;600&display=swap">
 <style>
-/* a surveyor's renaming sheet: DJ's map on top, shaded by how far each country's renaming has got; below, the canon towns and the made names to choose from */
+/* a surveyor's renaming sheet: DJ's map on top, shaded by how far each country's renaming has got; below, every city on DJ's City Population map and the made names to choose from */
 :root {
   --paper: #eef3f1; --sheet: #fbfcfb; --ink: #1c2a2b; --muted: #5a6c6c; --rule: #d2dcd8; --water: #1f5f99; --pick: #2d6a4f;
   --sel: #fff4d6; --sel-edge: #c89a2a; --warn: #9a5b12;
@@ -128,7 +128,7 @@ details summary { cursor: pointer; font-weight: 600; }
 <div class="wrap">
   <header style="display:grid;gap:8px">
     <h1>Andah City Renamer</h1>
-    <p class="lede">Choose a country on the map or in the list, tap one of its canon cities, then pick a new name from the thousand made for it, or type your own. Every name comes in its language and in plain English letters. Your choices save as you go, and the map fills in as you rename.</p>
+    <p class="lede">Every city on your City Population map, your sheets' cities and the ones you added there. Choose a country on the map or in the list, tap one of its cities, then pick a new name from the thousand made for that country, or type your own. Every name comes in its language and in plain English letters. Your choices save as you go, and the map fills in as you rename.</p>
   </header>
 
   <div class="bar">
@@ -150,7 +150,7 @@ details summary { cursor: pointer; font-weight: 600; }
       <span><i style="background:var(--land)"></i>Not started</span>
       <span><i style="background:var(--some)"></i>Some renamed</span>
       <span><i style="background:var(--done)"></i>All renamed</span>
-      <span><i class="dot" style="background:var(--dot)"></i>Canon city</span>
+      <span><i class="dot" style="background:var(--dot)"></i>City</span>
       <span><i class="dot" style="background:var(--pick)"></i>Renamed</span>
     </div>
   </div>
@@ -164,13 +164,24 @@ details summary { cursor: pointer; font-weight: 600; }
 
   <div class="panes">
     <section class="pane" id="paneCities" aria-labelledby="hCities">
-      <header><h2 id="hCities">Canon cities</h2><span id="progress" class="meta"></span></header>
+      <header><h2 id="hCities">Cities</h2><span id="progress" class="meta"></span></header>
+      <div class="filters">
+        <input id="cq" type="search" placeholder="Find a city" aria-label="Find a city">
+        <select id="cshow" aria-label="Which cities">
+          <option value="">Every city</option>
+          <option value="todo">Not renamed yet</option>
+          <option value="done">Renamed</option>
+          <option value="sheet">From your sheets</option>
+          <option value="added">Added on the map</option>
+        </select>
+      </div>
       <div id="ownBox" class="own" hidden>
         <label for="ownName" class="meta">Your own name for <b id="ownFor"></b></label>
         <div class="row"><input id="ownName" type="text" autocomplete="off" placeholder="Type a name"><button id="ownUse" type="button" class="primary">Use it</button></div>
         <p class="meta">English form: <b id="ownEn">–</b></p>
       </div>
       <ul id="cities" class="cities"></ul>
+      <button id="cmore" type="button" class="more">Show 100 more</button>
       <details class="rivers"><summary>Rivers</summary><p id="rivers" style="margin-top:6px"></p></details>
     </section>
 
@@ -224,7 +235,7 @@ details summary { cursor: pointer; font-weight: 600; }
     return x ? x[0].toUpperCase() + x.slice(1) : '';
   }).filter(Boolean).join(' ');
 
-  const st = { index: null, map: null, data: null, country: null, sel: null, size: '', kind: '', q: '', hideUsed: true, shown: 60,
+  const st = { index: null, map: null, data: null, country: null, sel: null, size: '', kind: '', q: '', hideUsed: true, shown: 60, cq: '', cshow: '', cshown: 100,
     renames: { map: {}, shortlist: [] }, all: {}, notes: {}, db: null };
   const local = (key, val) => { try { if (val === undefined) return JSON.parse(localStorage.getItem(key) || 'null'); localStorage.setItem(key, JSON.stringify(val)); } catch { return null; } return null; };
 
@@ -256,6 +267,7 @@ details summary { cursor: pointer; font-weight: 600; }
   let vb = null, gCountries, gCities;
   const svgEl = (tag, attrs) => { const el = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v); return el; };
   const lonlat = (lon, lat) => [(lon - st.map.west) * st.map.scale, (st.map.north - lat) * st.map.scale];
+  const cityOf = (key) => st.data?.cities.find((c) => c[0] === key);
   const fitAspect = (box) => {
     const r = svg.clientWidth / Math.max(1, svg.clientHeight);
     let { x, y, w, h } = box;
@@ -311,7 +323,7 @@ details summary { cursor: pointer; font-weight: 600; }
     if (!gCountries) return;
     for (const p of gCountries.children) {
       const c = p.dataset.c, entry = st.index?.countries.find((x) => x.c === c);
-      const done = Object.keys(st.all[c]?.map || {}).length, total = entry?.canon || 0;
+      const done = Object.keys(st.all[c]?.map || {}).length, total = entry?.cities || 0;
       p.classList.toggle('p1', done > 0 && done < total);
       p.classList.toggle('p2', total > 0 && done >= total);
       p.classList.toggle('here', c === st.country);
@@ -322,15 +334,15 @@ details summary { cursor: pointer; font-weight: 600; }
     gCities.textContent = '';
     if (!st.data) return;
     const map = st.renames.map;
-    for (const [i, [name, , lon, lat, cap]] of st.data.canon.entries()) {
+    for (const [key, name, pop, lon, lat, cap] of st.data.cities) {
       if (lon == null) continue;
       const [x, y] = lonlat(lon, lat);
-      const r = map[name];
-      if (st.sel === name) gCities.appendChild(svgEl('circle', { class: 'ring', cx: x, cy: y, r: 1, 'data-r': 9 }));
-      const dot = svgEl('circle', { class: `dot${cap ? ' cap' : ''}${r ? ' done' : ''}`, cx: x, cy: y, r: 1, 'data-r': cap ? 5 : 4, 'data-i': i });
+      const r = map[key];
+      if (st.sel === key) gCities.appendChild(svgEl('circle', { class: 'ring', cx: x, cy: y, r: 1, 'data-r': 9 }));
+      const dot = svgEl('circle', { class: `dot${cap ? ' cap' : ''}${r ? ' done' : ''}`, cx: x, cy: y, r: 1, 'data-r': cap ? 5 : pop >= 1 ? 4 : 3, 'data-k': key });
       const t = svgEl('title', {}); t.textContent = r ? `${name} → ${r.name} (${r.english})` : name; dot.appendChild(t);
       gCities.appendChild(dot);
-      const label = svgEl('text', { class: `lbl${r ? ' done' : ''}${st.sel === name ? ' is-sel' : ''}`, x, y, 'data-dx': 7, 'data-dy': 4 });
+      const label = svgEl('text', { class: `lbl${r ? ' done' : ''}${st.sel === key ? ' is-sel' : ''}`, x, y, 'data-dx': 7, 'data-dy': 4 });
       label.textContent = r ? r.name : name;
       if (r) { const was = svgEl('tspan', { class: 'was' }); was.textContent = ` (${name})`; label.appendChild(was); }
       gCities.appendChild(label);
@@ -339,7 +351,7 @@ details summary { cursor: pointer; font-weight: 600; }
   }
 
   // dots and labels stay the same size on screen whatever the zoom; where labels would overlap, the bigger
-  // city keeps its label (the canon list runs biggest first) and the chosen city always does
+  // city keeps its label (the list runs biggest first) and the chosen city always does
   function sizeLabels() {
     if (!gCities || !vb) return;
     const k = vb.w / Math.max(1, svg.clientWidth);
@@ -400,7 +412,7 @@ details summary { cursor: pointer; font-weight: 600; }
   svg.addEventListener('click', (e) => {
     if (moved) { moved = false; return; }
     const dot = e.target.closest('circle.dot');
-    if (dot) { pickCity(st.data.canon[+dot.dataset.i][0], true); return; }
+    if (dot) { pickCity(dot.dataset.k, true); return; }
     const p = e.target.closest('path.c');
     if (p && p.dataset.c !== st.country) { $('country').value = p.dataset.c; openCountry(p.dataset.c); }
   });
@@ -417,7 +429,7 @@ details summary { cursor: pointer; font-weight: 600; }
     const sel = $('country');
     const by = {};
     for (const c of st.index.countries) (by[c.cont] ||= []).push(c);
-    sel.innerHTML = Object.keys(by).sort().map((cont) => `<optgroup label="${esc(cont)}">${by[cont].map((c) => `<option value="${esc(c.c)}">${esc(c.c)} (${c.canon} cities)</option>`).join('')}</optgroup>`).join('');
+    sel.innerHTML = Object.keys(by).sort().map((cont) => `<optgroup label="${esc(cont)}">${by[cont].map((c) => `<option value="${esc(c.c)}">${esc(c.c)} (${c.cities} cities)</option>`).join('')}</optgroup>`).join('');
     drawMap();
     const last = local('lastCountry');
     sel.value = st.index.countries.some((c) => c.c === last) ? last : 'Raledria';
@@ -425,7 +437,7 @@ details summary { cursor: pointer; font-weight: 600; }
   }
 
   async function openCountry(c) {
-    st.country = c; st.sel = null; st.shown = 60;
+    st.country = c; st.sel = null; st.shown = 60; st.cshown = 100;
     local('lastCountry', c);
     const entry = st.index.countries.find((x) => x.c === c);
     $('meta').textContent = 'Loading…';
@@ -448,26 +460,41 @@ details summary { cursor: pointer; font-weight: 600; }
     const settled = d.settled ? ` Settled from ${d.settled.map(([n, w]) => `${n} (${Math.round(100 * w)}%)`).join(', ')}, so some names are copied from there.` : '';
     const done = Object.keys(st.renames.map).length;
     $('meta').innerHTML = `<b>${esc(d.c)}</b> speaks ${esc(d.lang)}. Its towns are named like Earth's ${esc(like)}.${esc(settled)}`;
-    $('progress').textContent = `${done} of ${d.canon.length} renamed`;
-    const placed = d.canon.filter((x) => x[2] != null).length;
-    $('mapnote').textContent = d.canon.length ? `${placed} of ${d.c}'s ${d.canon.length} canon cities have a place on your map (from your games' city list); the rest are in the list only.` : '';
+    $('progress').textContent = `${done} of ${d.cities.length} renamed`;
+    const added = d.cities.filter((x) => x[6]).length;
+    $('mapnote').textContent = d.cities.length ? `${d.c} has ${d.cities.length} cities on your City Population map: ${d.cities.length - added} from your sheets and ${added} you added there.` : '';
   }
 
   function renderCities() {
     const d = st.data, map = st.renames.map;
-    if (!d.canon.length) { $('cities').innerHTML = '<li class="empty">This country has no canon cities yet. The name ideas are still yours to use.</li>'; }
-    else $('cities').innerHTML = d.canon.map(([name, pop, lon, , cap], i) => {
-      const r = map[name];
-      const popTxt = pop != null ? `${Number(pop).toLocaleString(undefined, { maximumFractionDigits: 2 })} m` : '';
-      const where = cap ? 'capital' : lon == null ? 'not on the map' : '';
-      return `<li class="city" tabindex="0" role="option" data-i="${i}" aria-selected="${st.sel === name}">
-        <span class="old">${esc(name)}${where ? `<small>${where}</small>` : ''}</span><span class="pop">${esc(popTxt)}</span>
+    const q = st.cq.toLowerCase();
+    const list = d.cities.filter(([key, name, , , , , added]) => {
+      const r = map[key];
+      if (st.cshow === 'todo' && r) return false;
+      if (st.cshow === 'done' && !r) return false;
+      if (st.cshow === 'sheet' && added) return false;
+      if (st.cshow === 'added' && !added) return false;
+      return !q || name.toLowerCase().includes(q) || (r && (r.name.toLowerCase().includes(q) || r.english.toLowerCase().includes(q)));
+    });
+    // the chosen city always shows, wherever the filter would put it
+    const shown = list.slice(0, st.cshown);
+    if (st.sel && !shown.some((c) => c[0] === st.sel)) { const c = cityOf(st.sel); if (c) shown.unshift(c); }
+    if (!d.cities.length) $('cities').innerHTML = '<li class="empty">This country has no cities on your map yet. The name ideas are still yours to use.</li>';
+    else $('cities').innerHTML = shown.map(([key, name, pop, , , cap, added]) => {
+      const r = map[key];
+      const popTxt = pop ? `${Number(pop).toLocaleString(undefined, { maximumFractionDigits: pop >= 1 ? 2 : 3 })} m` : '';
+      const tags = [cap ? 'capital' : '', added ? 'added on the map' : ''].filter(Boolean).join(', ');
+      return `<li class="city" tabindex="0" role="option" data-k="${esc(key)}" aria-selected="${st.sel === key}">
+        <span class="old">${esc(name)}${tags ? `<small>${tags}</small>` : ''}</span><span class="pop">${esc(popTxt)}</span>
         ${r ? `<span class="new">${esc(r.name)} <small>· ${esc(r.english)}${r.meaning ? ` · “${esc(r.meaning)}”` : ''}</small></span>` : '<span class="none">Not renamed yet</span>'}
       </li>`;
-    }).join('');
-    $('ownBox').hidden = !st.sel;
-    if (st.sel) { $('ownFor').textContent = st.sel; $('forWhom').textContent = `Choosing for ${st.sel}`; }
-    else $('forWhom').textContent = 'Tap a canon city to choose for it';
+    }).join('') || '<li class="empty">No cities match.</li>';
+    $('cmore').hidden = list.length <= st.cshown;
+    $('cmore').textContent = `Show 100 more (${list.length - Math.min(list.length, st.cshown)} left)`;
+    const sel = st.sel && cityOf(st.sel);
+    $('ownBox').hidden = !sel;
+    if (sel) { $('ownFor').textContent = sel[1]; $('forWhom').textContent = `Choosing for ${sel[1]}`; }
+    else $('forWhom').textContent = 'Tap a city to choose for it';
   }
 
   const used = () => new Set(Object.values(st.renames.map).map((r) => r.name));
@@ -495,7 +522,7 @@ details summary { cursor: pointer; font-weight: 600; }
         <span class="mean">“${esc(mean)}”</span>
         <span class="sub">${tags}${esc(st.index.kinds[kind])}${coined ? ` · coined in ${esc(coined)}` : ''}${st.index.likes[like] ? ` · like ${esc(st.index.likes[like])}` : ''}</span>
         <span class="acts">
-          <button type="button" class="${st.sel ? 'primary' : ''}" data-use="${i}" ${st.sel ? '' : 'disabled'} aria-label="Use ${esc(name)}${st.sel ? ` for ${esc(st.sel)}` : ''}">Use</button>
+          <button type="button" class="${st.sel ? 'primary' : ''}" data-use="${i}" ${st.sel ? '' : 'disabled'} aria-label="Use ${esc(name)}${st.sel ? ` for ${esc(cityOf(st.sel)?.[1] ?? '')}` : ''}">Use</button>
           <button type="button" class="star" data-star="${i}" aria-pressed="${sl.has(name)}" aria-label="Shortlist ${esc(name)}">${sl.has(name) ? '★' : '☆'}</button>
         </span>
       </li>`;
@@ -528,30 +555,35 @@ details summary { cursor: pointer; font-weight: 600; }
   }
 
   // ── doing ─────────────────────────────────────────────────────────────────────────────
-  function pickCity(name, fromMap) {
-    st.sel = st.sel === name && !fromMap ? null : name;
+  function pickCity(key, fromMap) {
+    st.sel = st.sel === key && !fromMap ? null : key;
     renderCities(); renderIdeas(); drawCities();
     if (st.sel) {
       const li = $('cities').querySelector('[aria-selected="true"]');
       if (li && fromMap) li.scrollIntoView({ block: 'nearest' });
-      if (matchMedia('(max-width: 900px)').matches) { showTab('ideas'); const r = st.renames.map[st.sel]; toast(r ? `${st.sel} is now ${r.name}; choose again to change it` : `Choosing for ${st.sel}`); }
+      const name = cityOf(st.sel)?.[1];
+      if (matchMedia('(max-width: 900px)').matches) { showTab('ideas'); const r = st.renames.map[st.sel]; toast(r ? `${name} is now ${r.name}; choose again to change it` : `Choosing for ${name}`); }
     }
   }
 
   function assign(name, english, meaning, extra = {}) {
-    const old = st.sel;
-    if (!old) return;
-    st.renames.map[old] = { name, english, meaning, ...extra };
+    const key = st.sel, city = cityOf(key);
+    if (!city) return;
+    st.renames.map[key] = { old: city[1], name, english, meaning, ...extra };
     save();
-    toast(`${old} → ${name} (${english})`);
-    // on to the next city still to rename
-    st.sel = st.data.canon.map(([n]) => n).find((n) => !st.renames.map[n]) || null;
+    toast(`${city[1]} → ${name} (${english})`);
+    // on to the next city still to rename, biggest first
+    st.sel = st.data.cities.find((c) => !st.renames.map[c[0]])?.[0] || null;
     $('ownName').value = ''; $('ownEn').textContent = '–';
     renderAll();
   }
 
   $('country').addEventListener('change', (e) => openCountry(e.target.value));
-  $('cities').addEventListener('click', (e) => { const li = e.target.closest('.city'); if (li) pickCity(st.data.canon[+li.dataset.i][0], false); });
+  $('cities').addEventListener('click', (e) => { const li = e.target.closest('.city'); if (li) pickCity(li.dataset.k, false); });
+  let cqTimer = null;
+  $('cq').addEventListener('input', (e) => { clearTimeout(cqTimer); cqTimer = setTimeout(() => { st.cq = e.target.value.trim(); st.cshown = 100; renderCities(); }, 150); });
+  $('cshow').addEventListener('change', (e) => { st.cshow = e.target.value; st.cshown = 100; renderCities(); });
+  $('cmore').addEventListener('click', () => { st.cshown += 100; renderCities(); });
   $('cities').addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('city')) { e.preventDefault(); e.target.click(); } });
   $('ideas').addEventListener('click', (e) => {
     const use = e.target.closest('[data-use]'), star = e.target.closest('[data-star]');
@@ -576,7 +608,7 @@ details summary { cursor: pointer; font-weight: 600; }
   $('more').addEventListener('click', () => { st.shown += 60; renderIdeas(); });
   $('copy').addEventListener('click', async () => {
     const d = st.data;
-    const lines = d.canon.map(([n]) => n).filter((n) => st.renames.map[n]).map((n) => { const r = st.renames.map[n]; return `${n} → ${r.name} | ${r.english}${r.meaning ? ` | “${r.meaning}”` : ''}`; });
+    const lines = d.cities.filter(([k]) => st.renames.map[k]).map(([k, n]) => { const r = st.renames.map[k]; return `${n} → ${r.name} | ${r.english}${r.meaning ? ` | “${r.meaning}”` : ''}`; });
     if (!lines.length) { toast('Nothing renamed in this country yet'); return; }
     const text = `${d.c}\n${lines.join('\n')}`;
     try { await navigator.clipboard.writeText(text); toast(`Copied ${lines.length} renames`); }

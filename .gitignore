@@ -37,3 +37,4 @@ data/placenames/*.csv
 # the renamer page's data files (scripts/renamer-data.py): made again from data/placenames
 tools/renamer/data/
 tools/renamer/publish/
+tools/renamer/source/

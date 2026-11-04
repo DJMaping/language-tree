@@ -16,12 +16,52 @@ OUT = f'{LT}/tools/renamer/data'
 os.makedirs(OUT, exist_ok=True)
 gaz = json.load(open(f'{LT}/data/gazetteer.json', encoding='utf-8'))['states']
 settlers = json.load(open(f'{LT}/data/settlers.json', encoding='utf-8'))['colonies']
-# the map: DJ's country outlines (andah-atlas) and his games' canon city positions, in one frame
+# the map: DJ's country outlines (andah-atlas)
 shapes = json.load(open(f'{LT}/data/canon/country-shapes.json', encoding='utf-8'))
-NATION_ALIAS = {'Rijan Bu': 'Rijan bu', 'Yihnurda': 'Yihnurga', 'Oyreain': 'Oryreain', 'Etretes': 'Eteretes', 'Praesyu': 'Praesy'}
-POS = {}
-for x in json.load(open(f'{LT}/data/canon/cities.json', encoding='utf-8'))['cities']:
-    POS[(NATION_ALIAS.get(x['nation'], x['nation']), x['name'])] = (x['lon'], x['lat'], bool(x.get('capital')))
+NATION_ALIAS = {'Rijan Bu': 'Rijan bu', 'Yihnurda': 'Yihnurga', 'Oyreain': 'Oryreain', 'Etretes': 'Eteretes', 'Praesyu': 'Praesy', 'Isuibul': 'Isubul',
+                'Slyiaduun': 'Syliaduun'}
+# the cities to rename (4 Nov 2026, DJ: "This doesn't include the new cities?"): every city on his City Population map
+# (https://claude.ai/artifact/5in3TCGK9p89GXktXzBNeT): his sheets' cities and the ~2,100 he added there from the
+# generator, where he placed them, with his fixes in its store (edits/<key>: a new name, place, country or population)
+# laid over its data. Its data.json and edits are saved in tools/renamer/source/ (ArtifactData list of "edits", and
+# Artifact read path data.json); refresh both before rebuilding when he has worked on that map.
+SRC = f'{LT}/tools/renamer/source'
+citypop = json.load(open(f'{SRC}/citypop-data.json', encoding='utf-8'))
+FW, FH = citypop['frame']
+map_countries = [NATION_ALIAS.get(c[0], c[0]) for c in citypop['countries']]
+mcities = {}
+for row in citypop['cities']:
+    c = dict(zip(citypop['city_fields'], row))
+    mcities[c['key']] = {'name': c['name'], 'country': map_countries[c['country']], 'x': c['x'], 'y': c['y'], 'pop': c['pop'],
+                         'capital': bool(c['capital']), 'added': bool(c['added']), 'gone': bool(c['gone'])}
+edits = {}
+for p in glob.glob(f'{SRC}/edits/*.json'):
+    edits[os.path.basename(p)[:-5]] = json.load(open(p, encoding='utf-8'))
+unplaced = 0
+for key, e in sorted(edits.items(), key=lambda kv: kv[1].get('t', 0)):
+    if e.get('gen_skip'):
+        continue
+    c = mcities.get(key)
+    if c is None:
+        if not (e.get('added') and e.get('n') and e.get('x') is not None and e.get('c')):
+            unplaced += 1
+            continue
+        c = mcities[key] = {'name': e['n'], 'country': NATION_ALIAS.get(e['c'], e['c']), 'x': e['x'], 'y': e['y'], 'pop': e.get('pop') or e.get('gpop'),
+                            'capital': False, 'added': True, 'gone': False}
+    if e.get('n'): c['name'] = e['n']
+    if e.get('x') is not None: c['x'], c['y'] = e['x'], e['y']
+    if e.get('c'): c['country'] = NATION_ALIAS.get(e['c'], e['c'])
+    if e.get('pop'): c['pop'] = e['pop']
+    if 'gone' in e: c['gone'] = bool(e['gone'])
+CITIES = {}
+for key, c in mcities.items():
+    if c['gone']:
+        continue
+    lon, lat = round(c['x'] / FW * 360 - 180, 3), round(90 - c['y'] / FH * 180, 3)
+    CITIES.setdefault(c['country'], []).append([key, c['name'], round((c['pop'] or 0) / 1e6, 3), lon, lat, c['capital'], c['added']])
+for lst in CITIES.values():
+    lst.sort(key=lambda r: -r[2])
+print(sum(len(v) for v in CITIES.values()), 'cities on the map,', sum(r[6] for v in CITIES.values() for r in v), 'added by DJ;', unplaced, 'fixes without a place skipped')
 slug = lambda c: re.sub(r'[^A-Za-z0-9]+', '-', c).strip('-')
 kinds, likes = [], []
 def idx(table, v):
@@ -50,11 +90,12 @@ for p in sorted(glob.glob(f'{LT}/data/placenames/*.json')):
     out = {'c': c, 'lang': d['names'][0]['language'] if d['names'] else d['language'],
            'like': [[t['name'], t['share']] for t in d.get('namedLike') or []],
            'settled': [[k, v, col['evidence'].get(k, '')] for k, v in col['origins'].items()] if col else None,
-           'canon': [[x['name'], x.get('pop'), *(POS.get((c, x['name'])) or (None, None, False))] for x in st.get('cities') or []],
+           # [key, name, people (millions), lon, lat, capital, added by DJ], biggest first
+           'cities': CITIES.get(c, []),
            'rivers': [[rv['name'], rv.get('english', ''), rv['meaning']] for rv in d.get('rivers') or []],
            'names': rows}
     json.dump(out, open(f'{OUT}/{slug(c)}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    index.append({'c': c, 'f': f'data/{slug(c)}.json', 'cont': st.get('continent') or 'Other', 'lang': out['lang'], 'canon': len(out['canon']), 'colony': bool(col)})
+    index.append({'c': c, 'f': f'data/{slug(c)}.json', 'cont': st.get('continent') or 'Other', 'lang': out['lang'], 'cities': len(out['cities']), 'colony': bool(col)})
 setl = {c: {'cont': v['continent'], 'origins': [[k, w, v['evidence'].get(k, '')] for k, w in v['origins'].items()]} for c, v in settlers.items()}
 # the outlines as SVG paths in tenths of a degree (x east from the west edge, y south from the north edge), and each country's box
 x0, y0, x1, y1 = shapes['bounds']
