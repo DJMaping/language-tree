@@ -128,7 +128,7 @@ details summary { cursor: pointer; font-weight: 600; }
 <div class="wrap">
   <header style="display:grid;gap:8px">
     <h1>Andah City Renamer</h1>
-    <p class="lede">Every city on your City Population map, your sheets' cities and the ones you added there. Choose a country on the map or in the list, tap one of its cities, then pick a new name from the thousand made for that country, or type your own. Every name comes in its language and in plain English letters. Your choices save as you go, and the map fills in as you rename.</p>
+    <p class="lede">Every city on your City Population map, your sheets' cities and the ones you added there. The cities you added already have a new name picked for you, marked so you can check them. Choose a country on the map or in the list, tap one of its cities, then pick a new name from the thousand made for that country, or type your own. Every name comes in its language and in plain English letters. Your choices save as you go, and the map fills in as you rename.</p>
   </header>
 
   <div class="bar">
@@ -171,6 +171,7 @@ details summary { cursor: pointer; font-weight: 600; }
           <option value="">Every city</option>
           <option value="todo">Not renamed yet</option>
           <option value="done">Renamed</option>
+          <option value="auto">Picked for you, to check</option>
           <option value="sheet">From your sheets</option>
           <option value="added">Added on the map</option>
         </select>
@@ -460,7 +461,8 @@ details summary { cursor: pointer; font-weight: 600; }
     const settled = d.settled ? ` Settled from ${d.settled.map(([n, w]) => `${n} (${Math.round(100 * w)}%)`).join(', ')}, so some names are copied from there.` : '';
     const done = Object.keys(st.renames.map).length;
     $('meta').innerHTML = `<b>${esc(d.c)}</b> speaks ${esc(d.lang)}. Its towns are named like Earth's ${esc(like)}.${esc(settled)}`;
-    $('progress').textContent = `${done} of ${d.cities.length} renamed`;
+    const auto = Object.values(st.renames.map).filter((r) => r.auto).length;
+    $('progress').textContent = `${done} of ${d.cities.length} renamed${auto ? `, ${auto} of them picked for you` : ''}`;
     const added = d.cities.filter((x) => x[6]).length;
     $('mapnote').textContent = d.cities.length ? `${d.c} has ${d.cities.length} cities on your City Population map: ${d.cities.length - added} from your sheets and ${added} you added there.` : '';
   }
@@ -472,6 +474,7 @@ details summary { cursor: pointer; font-weight: 600; }
       const r = map[key];
       if (st.cshow === 'todo' && r) return false;
       if (st.cshow === 'done' && !r) return false;
+      if (st.cshow === 'auto' && !r?.auto) return false;
       if (st.cshow === 'sheet' && added) return false;
       if (st.cshow === 'added' && !added) return false;
       return !q || name.toLowerCase().includes(q) || (r && (r.name.toLowerCase().includes(q) || r.english.toLowerCase().includes(q)));
@@ -486,7 +489,7 @@ details summary { cursor: pointer; font-weight: 600; }
       const tags = [cap ? 'capital' : '', added ? 'added on the map' : ''].filter(Boolean).join(', ');
       return `<li class="city" tabindex="0" role="option" data-k="${esc(key)}" aria-selected="${st.sel === key}">
         <span class="old">${esc(name)}${tags ? `<small>${tags}</small>` : ''}</span><span class="pop">${esc(popTxt)}</span>
-        ${r ? `<span class="new">${esc(r.name)} <small>· ${esc(r.english)}${r.meaning ? ` · “${esc(r.meaning)}”` : ''}</small></span>` : '<span class="none">Not renamed yet</span>'}
+        ${r ? `<span class="new">${r.auto ? '<span class="tag">picked for you</span>' : ''}${esc(r.name)} <small>· ${esc(r.english)}${r.meaning ? ` · “${esc(r.meaning)}”` : ''}</small></span>` : '<span class="none">Not renamed yet</span>'}
       </li>`;
     }).join('') || '<li class="empty">No cities match.</li>';
     $('cmore').hidden = list.length <= st.cshown;
