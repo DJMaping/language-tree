@@ -18,7 +18,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readerFrom, readName, syllableBreaks } from '../js/engine/text/places.js';
-import { syllabify } from '../js/engine/phonology/phonotactics.js';
+import { syllabify, repairClusters } from '../js/engine/phonology/phonotactics.js';
+import { parseWord, wordToIpa } from '../js/engine/features.js';
+import { englishName } from '../js/engine/lexicon/placenames.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const gaz = JSON.parse(fs.readFileSync(path.join(root, 'data/gazetteer.json'), 'utf8'));
@@ -38,6 +40,24 @@ const NEAR = [['p', 'b', 'pʼ', 'pʰ', 'ɓ', 'ɸ', 'f', 'v', 'β'], ['t', 'd', '
 const readers = new Map();
 const reader = (id) => { if (!readers.has(id)) readers.set(id, gaz.languages[id] ? readerFrom(gaz.languages[id].reader) : null); return readers.get(id); };
 const nameOf = (id) => gaz.languages[id]?.name || id;
+// a sound in the language's own letters (the first letter it writes for that sound)
+const letterOf = new Map();
+const spell = (id, ipas) => {
+  if (!letterOf.has(id)) {
+    const m = new Map();
+    for (const [l, ipa] of gaz.languages[id]?.reader?.letters || []) { if (!m.has(ipa)) m.set(ipa, l); if (!m.has(base(ipa))) m.set(base(ipa), l); }
+    letterOf.set(id, m);
+  }
+  const m = letterOf.get(id);
+  return ipas.map((ipa) => m.get(ipa) ?? m.get(base(ipa)) ?? base(ipa)).join('');
+};
+const cap = (s) => s.replace(/^(['ʼ]?)(\p{L})/u, (x, a, b) => a + b.toUpperCase());
+const lev = (a, b) => {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+};
 const ESTATE = Object.fromEntries(Object.keys(gaz.states).map((s) => [s.toLowerCase(), s]));
 
 const out = {};
@@ -77,7 +97,39 @@ for (const file of fs.readdirSync(DATA).filter((f) => f.endsWith('.json') && !['
     else if (missing.length) { grade = 1; why = `${L} has no ${list(missing)} sound, ${missing.length > 1 ? "so it uses near sounds" : "so it uses a near sound"}, as with a borrowed or very old name`; }
     else if (typical != null && typical < 0.01) { grade = 1; why = `${L} can say it, but it sounds stranger than nearly all ${L} words`; }
     else { grade = 2; why = `${L} can say it as it is${typical != null && typical >= 0.05 ? ', and it sounds like its own words' : ''}`; }
-    out[key] = [grade, why, r.ipa];
+    // a realistic name like it (DJ: "can you give me a name that's similar to it that's realistic?"): the name as the
+    // language says it, its clusters mended, in the language's own letters; where that is the name itself, or still
+    // will not do, the made name closest to it
+    let like = null;
+    if (grade < 2) {
+      const words = r.parts.map((p) => {
+        let f;
+        // (the vowels as the language reads them; only a syllable it cannot build is mended)
+        try { f = parseWord(p.form.map((x) => x.ipa).join('')); if (breaks) f = repairClusters(f, R.pt); } catch { f = null; }
+        // a cluster still too long loses consonants, as a borrowed word does (the onset keeps its last ones, the coda its first)
+        if (f) {
+          try {
+            const omax = R.pt?.onset?.max ?? 9, cmax = R.pt?.coda?.max ?? 9;
+            f = syllabify(f, R.pt).flatMap((sy) => [...sy.onset.slice(Math.max(0, sy.onset.length - omax)), ...sy.nucleus, ...sy.coda.slice(0, cmax)]);
+          } catch { /* keep it */ }
+        }
+        return f;
+      });
+      if (words.every((w) => w?.length)) {
+        const sp = words.map((w) => cap(spell(lang, w.map((x) => wordToIpa([x]))))).join(' ');
+        const again = readName(sp, R, null);
+        const ok = !syllableBreaks(again.parts, R, syllabify) && !again.foreign.some((l) => !(SOUNDS[l.toLowerCase()] || [l.toLowerCase()]).some((ipa) => have.has(base(ipa))));
+        if (ok && sp.toLowerCase() !== core.toLowerCase()) like = [sp, englishName(sp), words.map((w) => wordToIpa(w)).join(' '), `${core} as ${L} says it`];
+      }
+      if (!like && made) {
+        const e = core.toLowerCase();
+        const pool = made.names.filter((x) => x.shape !== 'transfer' && !x.sameAs && !x.name.includes('('));
+        // nearest in spelling for its length, the same first letter breaking ties
+        const best = pool.map((x) => { const t = String(x.english || x.name).toLowerCase(); return [x, lev(e, t) / Math.max(e.length, t.length) - (t[0] === e[0] ? 0.05 : 0)]; }).sort((a, b) => a[1] - b[1])[0];
+        if (best) like = [best[0].name, best[0].english || englishName(best[0].name), best[0].ipa || '', `the made name closest to it, “${best[0].meaning}”`];
+      }
+    }
+    out[key] = like ? [grade, why, r.ipa, ...like] : [grade, why, r.ipa];
     count[grade]++;
   }
 }

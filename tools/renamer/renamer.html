@@ -119,6 +119,10 @@ label.check { display: inline-flex; gap: 6px; align-items: center; font-size: .9
 :root[data-theme="dark"] .fit.f1 { color: #e6b45a; }
 :root[data-theme="dark"] .fit.f0 { color: #f08a7e; }
 .pop .fitwhy { font-size: .84rem; }
+.pop .like { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: 4px; padding-top: 6px; border-top: 1px dashed var(--rule); }
+.pop .like b { font: 600 1.05rem var(--label); }
+.pop .like small { color: var(--muted); }
+.pop .like button { margin-left: auto; }
 .idea .sub { grid-column: 1; font-size: .82rem; color: var(--muted); overflow-wrap: anywhere; }
 .idea .acts { grid-column: 2; grid-row: 1 / span 4; display: flex; flex-direction: column; gap: 6px; }
 .idea .acts button { white-space: nowrap; font-size: .88rem; padding: 5px 10px; }
@@ -401,7 +405,7 @@ details summary { cursor: pointer; font-weight: 600; }
          <span class="pl">${li != null ? `In ${esc(st.index.langs[li][1])}: ${esc(r.name)}` : 'Your own name'}${r.auto ? ' · picked for you' : ''}</span>
          ${r.meaning ? `<span>“${esc(r.meaning)}”</span>` : ''}
          <span class="pw">Was ${esc(old)}${facts ? ` · ${esc(facts)}` : ''}</span>`
-      : `<span class="pn">${esc(old)}${fit ? `<span class="fit f${fit[0]}">${FIT[fit[0]]}</span>` : ''}</span>${fit ? `<span class="fitwhy">${esc(fit[1])}. It would be said /${esc(fit[2])}/.</span>` : ''}<span>Not renamed yet: choose a name below.</span>${facts ? `<span class="pw">${esc(facts)}</span>` : ''}`;
+      : `<span class="pn">${esc(old)}${fit ? `<span class="fit f${fit[0]}">${FIT[fit[0]]}</span>` : ''}</span>${fit ? `<span class="fitwhy">${esc(fit[1])}. It would be said /${esc(fit[2])}/.</span>` : ''}${fit && fit[3] ? `<span class="like"><span>Realistic like it: <b>${esc(fit[4])}</b> <small>in ${esc(st.data.lang)}: ${esc(fit[3])}${fit[5] ? ` · /${esc(fit[5])}/` : ''} · ${esc(fit[6])}</small></span><button type="button" class="primary" data-like>Use it</button></span>` : ''}<span>Not renamed yet: choose a name below.</span>${facts ? `<span class="pw">${esc(facts)}</span>` : ''}`;
     pop.hidden = false;
   }
 
@@ -576,7 +580,7 @@ details summary { cursor: pointer; font-weight: 600; }
       const tags = [cap ? 'capital' : '', added ? 'added on the map' : ''].filter(Boolean).join(', ');
       return `<li class="city" tabindex="0" role="option" data-k="${esc(key)}" aria-selected="${st.sel === key}">
         <span class="old">${esc(name)}${tags ? `<small>${tags}</small>` : ''}</span><span class="pop">${esc(popTxt)}</span>
-        ${!r && fit ? `<span class="fit f${fit[0]}" title="${esc(fit[1])}">${FIT[fit[0]]}</span>` : ''}
+        ${!r && fit ? `<span class="fit f${fit[0]}" title="${esc(fit[1])}${fit[3] ? `. Realistic like it: ${esc(fit[4])}` : ''}">${FIT[fit[0]]}</span>` : ''}
         ${r ? `<span class="new">${r.auto ? '<span class="tag">picked for you</span>' : ''}${langOfPick(r) != null ? `<i class="sw" style="background:${langColour(langOfPick(r))}"></i>` : ''}${esc(r.english || englishName(r.name))} <small>· in ${esc(st.index.langs[langOfPick(r)]?.[1] || d.lang)}: ${esc(r.name)}${r.meaning ? ` · “${esc(r.meaning)}”` : ''}</small></span>` : '<span class="none">Not renamed yet</span>'}
       </li>`;
     }).join('') || '<li class="empty">No cities match.</li>';
@@ -743,6 +747,15 @@ details summary { cursor: pointer; font-weight: 600; }
     return best;
   }
 
+  $('pop').addEventListener('click', (e) => {
+    if (!e.target.closest('[data-like]')) return;
+    const c = st.sel && cityOf(st.sel), fit = c && c[8];
+    if (!fit || !fit[3]) return;
+    const li = st.index.langs.findIndex((x) => x[1] === st.data.lang);
+    const said = / says it$/.test(fit[6]);
+    const mean = said ? `${c[1]}, as ${st.data.lang} says it` : (fit[6].match(/“(.*)”/) || [])[1] || '';
+    assign(fit[3], fit[4], mean, { ipa: fit[5] || '', coinedIn: said ? st.data.lang : '', lang: li >= 0 ? li : undefined });
+  });
   $('country').addEventListener('change', (e) => openCountry(e.target.value));
   $('cities').addEventListener('click', (e) => { const li = e.target.closest('.city'); if (li) pickCity(li.dataset.k, false); });
   let cqTimer = null;
