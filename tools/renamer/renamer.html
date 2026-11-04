@@ -69,6 +69,9 @@ select, input[type="search"], input[type="text"] { background: var(--sheet); bor
 .whose.claude { border: 1px solid var(--muted); color: var(--muted); }
 .toast button { margin-left: 10px; background: none; border: 1px solid currentColor; color: inherit; border-radius: 4px; padding: 1px 8px; font: inherit; font-weight: 600; cursor: pointer; }
 .pop .undo { justify-self: start; margin-top: 4px; }
+.tag.dup { color: #b23a2e; border-color: currentColor; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tag.dup { color: #f08a7e; } }
+:root[data-theme="dark"] .tag.dup { color: #f08a7e; }
 .mapcard circle.hit { fill: transparent; stroke: none; cursor: pointer; }
 .mapcard circle.ring { fill: none; stroke: var(--sel-edge); stroke-width: 2px; vector-effect: non-scaling-stroke; pointer-events: none; }
 .mapcard text.lbl { font-family: var(--ui); fill: var(--ink); paint-order: stroke; stroke: var(--sea); stroke-linejoin: round; pointer-events: none; }
@@ -419,6 +422,7 @@ details summary { cursor: pointer; font-weight: 600; }
       ? `<span class="pn">${li != null ? `<i class="sw" style="background:${langColour(li)}"></i>` : ''}${esc(r.english || englishName(r.name))}</span>
          <span class="pl">${r.auto ? '<span class="whose claude">Claude</span>' : '<span class="whose you">You</span>'}${r.kept ? `Kept, in ${esc(st.index.langs[li]?.[1] || st.data.lang)}: ${esc(r.name)}` : li != null ? `In ${esc(st.index.langs[li][1])}: ${esc(r.name)}` : 'Your own name'}</span>
          ${r.meaning ? `<span>“${esc(r.meaning)}”</span>` : ''}
+         ${(() => { const dup = isCopy(r) ? [] : elsewhere(used(), r.name); return dup.length ? `<span class="fitwhy"><span class="tag dup">also in ${esc(dup.join(', '))}</span> The same name is used there too.</span>` : ''; })()}
          <span class="pw">Was ${esc(old)}${facts ? ` · ${esc(facts)}` : ''}</span>
          <button type="button" class="undo" data-undo>Undo: back to ${esc(r.prev ? `${r.prev.english || englishName(r.prev.name)}${r.prev.auto ? ' (Claude’s pick)' : ''}` : old)}</button>`
       : `<span class="pn">${esc(old)}${fit ? `<span class="fit f${fit[0]}">${FIT[fit[0]]}</span>` : ''}</span>${fit ? `<span class="fitwhy">${esc(fit[1])}. It would be said /${esc(fit[2])}/.</span>` : ''}${fit && fit[7] ? `<span class="like"><span>Keep it as ${/^[AEIOU]/.test(st.data.lang) ? 'an' : 'a'} ${esc(st.data.lang)} name${fit[8] && fit[8] !== old.replace(/\s*\(.*\)\s*$/, '') ? `, spelled <b>${esc(fit[8])}</b>` : ''}?</span><button type="button" class="primary" data-keep>OK, keep it</button></span>` : ''}${fit && fit[3] ? `<span class="like"><span>Realistic like it: <b>${esc(fit[4])}</b> <small>in ${esc(st.data.lang)}: ${esc(fit[3])}${fit[5] ? ` · /${esc(fit[5])}/` : ''} · ${esc(fit[6])}</small></span><button type="button" class="primary" data-like>Use it</button></span>` : ''}<span>Not renamed yet: choose a name below.</span>${facts ? `<span class="pw">${esc(facts)}</span>` : ''}`;
@@ -590,15 +594,17 @@ details summary { cursor: pointer; font-weight: 600; }
     // the chosen city always shows, wherever the filter would put it
     const shown = list.slice(0, st.cshown);
     if (st.sel && !shown.some((c) => c[0] === st.sel)) { const c = cityOf(st.sel); if (c) shown.unshift(c); }
+    const uu = used();
     if (!d.cities.length) $('cities').innerHTML = '<li class="empty">This country has no cities on your map yet. The name ideas are still yours to use.</li>';
     else $('cities').innerHTML = shown.map(([key, name, pop, , , cap, added, , fit]) => {
       const r = map[key];
+      const dup = r && !isCopy(r) ? elsewhere(uu, r.name) : [];
       const popTxt = pop ? `${Number(pop).toLocaleString(undefined, { maximumFractionDigits: pop >= 1 ? 2 : 3 })} m` : '';
       const tags = [cap ? 'capital' : '', added ? 'added on the map' : ''].filter(Boolean).join(', ');
       return `<li class="city" tabindex="0" role="option" data-k="${esc(key)}" aria-selected="${st.sel === key}">
         <span class="old">${esc(name)}${tags ? `<small>${tags}</small>` : ''}</span><span class="pop">${esc(popTxt)}</span>
         ${!r && fit ? `<span class="fit f${fit[0]}" title="${esc(fit[1])}${fit[3] ? `. Realistic like it: ${esc(fit[4])}` : ''}">${FIT[fit[0]]}</span>` : ''}
-        ${r ? `<span class="new">${r.auto ? '<span class="whose claude" title="Picked by Claude, for you to check">Claude</span>' : '<span class="whose you" title="Your pick">You</span>'}${langOfPick(r) != null ? `<i class="sw" style="background:${langColour(langOfPick(r))}"></i>` : ''}${esc(r.english || englishName(r.name))} <small>· in ${esc(st.index.langs[langOfPick(r)]?.[1] || d.lang)}: ${esc(r.name)}${r.meaning ? ` · “${esc(r.meaning)}”` : ''}</small></span>` : '<span class="none">Not renamed yet</span>'}
+        ${r ? `<span class="new">${r.auto ? '<span class="whose claude" title="Picked by Claude, for you to check">Claude</span>' : '<span class="whose you" title="Your pick">You</span>'}${langOfPick(r) != null ? `<i class="sw" style="background:${langColour(langOfPick(r))}"></i>` : ''}${esc(r.english || englishName(r.name))}${dup.length ? ` <span class="tag dup" title="This name is also used there">also in ${esc(dup.join(', '))}</span>` : ''} <small>· in ${esc(st.index.langs[langOfPick(r)]?.[1] || d.lang)}: ${esc(r.name)}${r.meaning ? ` · “${esc(r.meaning)}”` : ''}</small></span>` : '<span class="none">Not renamed yet</span>'}
       </li>`;
     }).join('') || '<li class="empty">No cities match.</li>';
     $('cmore').hidden = list.length <= st.cshown;
@@ -615,7 +621,17 @@ details summary { cursor: pointer; font-weight: 600; }
     const c = st.sel && cityOf(st.sel), need = r[10] || 0, geo = c ? c[7] || 0 : 7;
     return need === 0 || (need === 1 && (geo & 3)) || (need === 2 && (geo & 1));
   };
-  const used = () => new Set(Object.values(st.renames.map).map((r) => r.name));
+  // every name used in any country, to where it is used (this country's as they stand now)
+  const used = () => {
+    const u = new Map();
+    const add = (n, c) => { const k = n.toLowerCase(); if (!u.has(k)) u.set(k, new Set()); u.get(k).add(c); };
+    for (const [c, doc] of Object.entries(st.all)) if (c !== st.country) for (const r of Object.values(doc?.map || {})) if (r?.name) add(r.name, c);
+    for (const r of Object.values(st.renames.map)) if (r?.name) add(r.name, st.country);
+    return u;
+  };
+  // where else a name is used (not here); a copy of a homeland's town is no clash
+  const elsewhere = (u, name) => [...(u.get(String(name).toLowerCase()) || [])].filter((c) => c !== st.country);
+  const isCopy = (r) => /\bafter the (made )?(city|town)\b/.test(r?.meaning || '');
   function matches(r, u) {
     const [name, en, mean, , size, , , flags] = r;
     if (st.size !== '' && String(size) !== st.size) return false;
@@ -625,7 +641,11 @@ details summary { cursor: pointer; font-weight: 600; }
     if (st.kind === 'star' && !st.renames.shortlist.includes(name)) return false;
     const skipped = (st.renames.skipped || []).includes(name);
     if (st.kind === 'skipped' ? !skipped : skipped) return false;
-    if (st.hideUsed && u.has(name)) return false;
+    if (st.hideUsed) {
+      const at = u.get(name.toLowerCase());
+      // used here, or used elsewhere and not a copied name (a copy may stand in both lands)
+      if (at && (at.has(st.country) || !(flags & 2))) return false;
+    }
     if (!fitsPlace(r)) return false;
     if (st.q) { const q = st.q.toLowerCase(); if (!(name.toLowerCase().includes(q) || en.toLowerCase().includes(q) || mean.toLowerCase().includes(q))) return false; }
     return true;
@@ -665,11 +685,13 @@ details summary { cursor: pointer; font-weight: 600; }
     $('ideas').innerHTML = rows.slice(0, st.shown).map(([r, i]) => {
       const [name, en, mean, ipa, size, kind, like, flags, coined, li] = r;
       const tags = `${flags & 2 ? '<span class="tag">copied</span>' : ''}${flags & 1 ? '' : '<span class="tag">worn</span>'}${flags & 4 ? '<span class="tag">repeat</span>' : ''}`;
-      return `<li class="idea s${size}${u.has(name) ? ' used' : ''}">
+      const at = u.get(name.toLowerCase());
+      const usedIn = at ? [...at].join(', ') : '';
+      return `<li class="idea s${size}${at && (at.has(st.country) || !(flags & 2)) ? ' used' : ''}">
         <span class="nm"><i class="sw" style="background:${langColour(li)}" title="${esc(st.index.langs[li]?.[1] || '')}"></i>${esc(en)}</span>
         <span class="en">In ${esc(st.index.langs[li]?.[1] || st.data.lang)}: <b>${esc(name)}</b> · /${esc(ipa)}/ · ${SIZE[size]}</span>
         <span class="mean">${flags & 3 ? `“${esc(mean)}”` : `<span class="old">old name, once</span> “${esc(mean)}”`}</span>
-        <span class="sub">${tags}${esc(st.index.kinds[kind])}${coined ? ` · coined in ${esc(coined)}` : ''}${st.index.likes[like] ? ` · like ${esc(st.index.likes[like])}` : ''}</span>
+        <span class="sub">${usedIn ? `<span class="tag">${flags & 2 ? 'also in' : 'used in'} ${esc(usedIn)}</span>` : ''}${tags}${esc(st.index.kinds[kind])}${coined ? ` · coined in ${esc(coined)}` : ''}${st.index.likes[like] ? ` · like ${esc(st.index.likes[like])}` : ''}</span>
         <span class="acts">
           <button type="button" class="${st.sel ? 'primary' : ''}" data-use="${i}" ${st.sel ? '' : 'disabled'} aria-label="Use ${esc(name)}${st.sel ? ` for ${esc(cityOf(st.sel)?.[1] ?? '')}` : ''}">Use</button>
           <button type="button" class="skip" data-skip="${i}" aria-label="${st.kind === 'skipped' ? 'Bring back' : 'Skip'} ${esc(en)}">${st.kind === 'skipped' ? 'Bring back' : 'Skip'}</button>
