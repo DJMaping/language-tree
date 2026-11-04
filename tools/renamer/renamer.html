@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral+SC:wght@500;600&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@400;600&display=swap">
 <style>
-/* a surveyor's renaming sheet: DJ's map on top, shaded by how far each country's renaming has got; below, every city on DJ's City Population map and the made names to choose from */
+/* a surveyor's renaming desk, full screen: DJ's map on the left, shaded by how far each country's renaming has got; on the right, the country's cities and the made names to choose from */
 :root {
   --paper: #eef3f1; --sheet: #fbfcfb; --ink: #1c2a2b; --muted: #5a6c6c; --rule: #d2dcd8; --water: #1f5f99; --pick: #2d6a4f;
   --sel: #fff4d6; --sel-edge: #c89a2a; --warn: #9a5b12;
@@ -17,13 +17,22 @@
   --sel: #3a3220; --sel-edge: #e2b65a; --warn: #e3a15a;
   --sea: #0f2430; --land: #33352c; --land-edge: #5b5a49; --some: #2f4a33; --done: #3f7a4f; --here: #6b5626; --here-edge: #e9c66c; --dot: #ff9b7f; color-scheme: dark }
 * { box-sizing: border-box; }
-body { background: var(--paper); color: var(--ink); font: 16px/1.45 var(--ui);
-  padding-block: 18px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.wrap { max-width: 1280px; margin: 0 auto; display: grid; gap: 14px; }
-h1 { font: 600 1.9rem/1.1 var(--display); letter-spacing: .05em; margin: 0; }
-h2 { font: 600 1.05rem/1.2 var(--display); letter-spacing: .08em; margin: 0; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.45 var(--ui); overflow: hidden; }
+.app { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; background: var(--sheet); border-bottom: 1px solid var(--rule);
+  padding-block: 8px; padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(14px, env(safe-area-inset-right, 0px)); }
+h1 { font: 600 1.3rem/1.1 var(--display); letter-spacing: .05em; margin: 0 6px 0 0; }
+h2 { font: 600 1rem/1.2 var(--display); letter-spacing: .08em; margin: 0; }
 p { margin: 0; }
-.lede { color: var(--muted); max-width: 72ch; }
+.main { display: grid; grid-template-columns: minmax(0, 1fr) clamp(360px, 32vw, 520px); min-height: 0; }
+.side { display: grid; grid-template-rows: auto auto minmax(0, 1fr); min-height: 0; background: var(--sheet); border-left: 1px solid var(--rule); }
+.summary { padding: 10px 14px; border-bottom: 1px solid var(--rule); display: grid; gap: 4px; font-size: .88rem; color: var(--muted); }
+.summary b { color: var(--ink); }
+.tabs { display: flex; border-bottom: 1px solid var(--rule); }
+.tabs button { flex: 1 1 0; border: 0; border-radius: 0; background: none; padding: 9px 6px 7px; border-bottom: 3px solid transparent; color: var(--muted); font-weight: 600; }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--pick); }
+.tabs button .n { font-weight: 400; font-size: .82rem; margin-left: 4px; }
 button, select, input { font: inherit; color: inherit; }
 button { cursor: pointer; border: 1px solid var(--rule); background: var(--sheet); border-radius: 6px; padding: 6px 12px; }
 button:hover { border-color: var(--muted); }
@@ -31,14 +40,13 @@ button:focus-visible, select:focus-visible, input:focus-visible, .city:focus-vis
 button.primary { background: var(--pick); border-color: var(--pick); color: var(--sheet); font-weight: 600; }
 button:disabled { opacity: .5; cursor: default; }
 select, input[type="search"], input[type="text"] { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 7px 10px; min-width: 0; }
-.bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-.bar select#country { min-width: 14rem; max-width: 100%; font-weight: 600; }
+.top select#country { min-width: 13rem; max-width: 100%; font-weight: 600; }
 .meta { color: var(--muted); font-size: .93rem; }
 .meta b { color: var(--ink); font-weight: 600; }
 .status { font-size: .85rem; color: var(--warn); }
 
 /* the map */
-.mapcard { position: relative; background: var(--sea); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; height: clamp(260px, 46vh, 560px); touch-action: none; }
+.mapcard { position: relative; background: var(--sea); overflow: hidden; min-height: 0; height: 100%; touch-action: none; }
 .mapcard svg { display: block; width: 100%; height: 100%; cursor: grab; user-select: none; -webkit-user-select: none; }
 .mapcard svg.dragging { cursor: grabbing; }
 .mapcard .sea { fill: var(--sea); }
@@ -69,13 +77,11 @@ select, input[type="search"], input[type="text"] { background: var(--sheet); bor
   border-radius: 6px; padding: 4px 8px; font-size: .78rem; color: var(--muted); max-width: calc(100% - 70px); }
 .legend i { display: inline-block; width: .8em; height: .8em; border-radius: 2px; margin-right: 4px; vertical-align: -1px; border: 1px solid var(--land-edge); }
 .legend i.dot { border-radius: 50%; border: 0; }
-.mapnote { font-size: .88rem; color: var(--muted); }
-
-.tabs { display: none; gap: 6px; }
-.tabs button[aria-selected="true"] { background: var(--ink); color: var(--sheet); border-color: var(--ink); }
-.panes { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: 16px; align-items: start; }
-.pane { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: 14px; display: grid; gap: 10px; min-width: 0; }
+.pane { overflow-y: auto; min-height: 0; padding: 12px 14px 24px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.pane[data-hidden="true"] { display: none; }
 .pane header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline; }
+.choosing { background: var(--sel); border-radius: 6px; padding: 6px 10px; font-size: .92rem; }
+.choosing b { font-family: var(--label); }
 .cities { list-style: none; margin: 0; padding: 0; display: grid; }
 .city { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding: 8px; border-top: 1px solid var(--rule); cursor: pointer; border-radius: 4px; }
 .city:first-child { border-top: 0; }
@@ -126,100 +132,102 @@ label.check { display: inline-flex; gap: 6px; align-items: center; font-size: .9
   padding: 8px 14px; border-radius: 6px; font-size: .92rem; max-width: calc(100% - 32px); z-index: 20; }
 .empty { color: var(--muted); font-style: italic; padding: 8px 0; }
 details summary { cursor: pointer; font-weight: 600; }
-@media (max-width: 900px) {
-  .tabs { display: flex; }
-  .panes { grid-template-columns: minmax(0, 1fr); }
-  .pane[data-hidden="true"] { display: none; }
-  .mapcard { height: clamp(220px, 40vh, 420px); }
+@media (max-width: 820px) {
+  body { overflow: auto; }
+  .app { height: auto; }
+  .main { grid-template-columns: minmax(0, 1fr); }
+  .mapcard { height: 52vh; height: 52svh; }
+  .side { border-left: 0; border-top: 1px solid var(--rule); }
+  .pane { overflow: visible; }
+  h1 { font-size: 1.1rem; }
 }
 @media (prefers-reduced-motion: no-preference) { .city, .idea { transition: background-color .15s; } }
 </style>
 
-<div class="wrap">
-  <header style="display:grid;gap:8px">
+<div class="app">
+  <header class="top">
     <h1>Andah City Renamer</h1>
-    <p class="lede">Every city on your City Population map, your sheets' cities and the ones you added there. The cities you added already have a new name picked for you, marked so you can check them. Choose a country on the map or in the list, tap one of its cities, then pick a new name from the thousand made for that country, or type your own. Every name comes in its language and in plain English letters. Your choices save as you go, and the map fills in as you rename.</p>
-  </header>
-
-  <div class="bar">
     <select id="country" aria-label="Country"></select>
     <button id="copy" type="button">Copy renames</button>
-    <button id="settlersBtn" type="button">Who settled where</button>
     <span id="saveState" class="status" role="status"></span>
-  </div>
+  </header>
 
-  <div class="mapcard" id="mapcard">
-    <svg id="map" role="img" aria-label="Map of Andah"></svg>
-    <div class="mapctl">
-      <button type="button" id="zin" aria-label="Zoom in">+</button>
-      <button type="button" id="zout" aria-label="Zoom out">&minus;</button>
-      <button type="button" id="zworld" class="wide">World</button>
-      <button type="button" id="zhere" class="wide">Country</button>
+  <div class="main">
+    <div class="mapcard" id="mapcard">
+      <svg id="map" role="img" aria-label="Map of Andah"></svg>
+      <div class="mapctl">
+        <button type="button" id="zin" aria-label="Zoom in">+</button>
+        <button type="button" id="zout" aria-label="Zoom out">&minus;</button>
+        <button type="button" id="zworld" class="wide">World</button>
+        <button type="button" id="zhere" class="wide">Country</button>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div class="pop" id="pop" hidden role="dialog" aria-label="City"></div>
     </div>
-    <div class="legend" id="legend"></div>
-    <div class="pop" id="pop" hidden role="dialog" aria-label="City"></div>
-  </div>
-  <p id="mapnote" class="mapnote"></p>
-  <p id="meta" class="meta"></p>
 
-  <div class="tabs" role="tablist">
-    <button type="button" role="tab" id="tabCities" aria-selected="true">Cities</button>
-    <button type="button" role="tab" id="tabIdeas" aria-selected="false">Name ideas</button>
-  </div>
-
-  <div class="panes">
-    <section class="pane" id="paneCities" aria-labelledby="hCities">
-      <header><h2 id="hCities">Cities</h2><span id="progress" class="meta"></span></header>
-      <div class="filters">
-        <input id="cq" type="search" placeholder="Find a city" aria-label="Find a city">
-        <select id="cshow" aria-label="Which cities">
-          <option value="">Every city</option>
-          <option value="todo">Not renamed yet</option>
-          <option value="done">Renamed</option>
-          <option value="auto">Picked for you, to check</option>
-          <option value="sheet">From your sheets</option>
-          <option value="added">Added on the map</option>
-        </select>
+    <aside class="side" aria-label="Cities and names">
+      <div class="summary">
+        <p id="meta"></p>
+        <p id="mapnote"></p>
       </div>
-      <div id="ownBox" class="own" hidden>
-        <label for="ownName" class="meta">Your own name for <b id="ownFor"></b></label>
-        <div class="row"><input id="ownName" type="text" autocomplete="off" placeholder="Type a name"><button id="ownUse" type="button" class="primary">Use it</button></div>
-        <p class="meta">English form: <b id="ownEn">–</b></p>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tabCities" aria-selected="true">Cities<span class="n" id="progress"></span></button>
+        <button type="button" role="tab" id="tabIdeas" aria-selected="false">Name ideas</button>
+        <button type="button" role="tab" id="tabSettlers" aria-selected="false">Settlers</button>
       </div>
-      <ul id="cities" class="cities"></ul>
-      <button id="cmore" type="button" class="more">Show 100 more</button>
-      <details class="rivers"><summary>Rivers</summary><p id="rivers" style="margin-top:6px"></p></details>
-    </section>
 
-    <section class="pane" id="paneIdeas" aria-labelledby="hIdeas">
-      <header><h2 id="hIdeas">Name ideas</h2><span id="forWhom" class="meta"></span></header>
-      <div class="filters">
-        <input id="q" type="search" placeholder="Search names, English or meaning" aria-label="Search">
-        <div class="seg" role="group" aria-label="Size">
-          <button type="button" data-size="" aria-pressed="true">All</button>
-          <button type="button" data-size="0" aria-pressed="false">Cities</button>
-          <button type="button" data-size="1" aria-pressed="false">Towns</button>
-          <button type="button" data-size="2" aria-pressed="false">Villages</button>
+      <section class="pane" id="paneCities" aria-label="Cities">
+        <div class="filters">
+          <input id="cq" type="search" placeholder="Find a city" aria-label="Find a city">
+          <select id="cshow" aria-label="Which cities">
+            <option value="">Every city</option>
+            <option value="todo">Not renamed yet</option>
+            <option value="done">Renamed</option>
+            <option value="auto">Picked for you, to check</option>
+            <option value="sheet">From your sheets</option>
+            <option value="added">Added on the map</option>
+          </select>
         </div>
-        <select id="kind" aria-label="Kind of name">
-          <option value="">Every kind</option>
-          <option value="readable">Still readable</option>
-          <option value="worn">Worn past reading</option>
-          <option value="copied">Copied from the homeland</option>
-          <option value="star">Shortlist</option>
-        </select>
-        <label class="check"><input id="hideUsed" type="checkbox" checked> Hide used</label>
-      </div>
-      <ul id="ideas" class="ideas"></ul>
-      <button id="more" type="button" class="more">Show 60 more</button>
-    </section>
-  </div>
+        <ul id="cities" class="cities"></ul>
+        <button id="cmore" type="button" class="more">Show 100 more</button>
+        <details class="rivers"><summary>Rivers</summary><p id="rivers" style="margin-top:6px"></p></details>
+      </section>
 
-  <section class="pane" id="paneSettlers" hidden aria-labelledby="hSettlers">
-    <header><h2 id="hSettlers">Who settled where</h2><button id="settlersClose" type="button">Close</button></header>
-    <p class="meta">The colonies of Atirha and New Ayre copy town names from the nations that settled them, read from each country's wiki page or confirmed by you. Correct any that are wrong and I will use your notes when I next remake the names.</p>
-    <ul id="settlers" class="settlers"></ul>
-  </section>
+      <section class="pane" id="paneIdeas" aria-label="Name ideas" data-hidden="true">
+        <p class="choosing" id="forWhom"></p>
+        <div id="ownBox" class="own" hidden>
+          <label for="ownName" class="meta">Or type your own name for <b id="ownFor"></b></label>
+          <div class="row"><input id="ownName" type="text" autocomplete="off" placeholder="Type a name"><button id="ownUse" type="button" class="primary">Use it</button></div>
+          <p class="meta">English form: <b id="ownEn">–</b></p>
+        </div>
+        <div class="filters">
+          <input id="q" type="search" placeholder="Search names, English or meaning" aria-label="Search">
+          <div class="seg" role="group" aria-label="Size">
+            <button type="button" data-size="" aria-pressed="true">All</button>
+            <button type="button" data-size="0" aria-pressed="false">Cities</button>
+            <button type="button" data-size="1" aria-pressed="false">Towns</button>
+            <button type="button" data-size="2" aria-pressed="false">Villages</button>
+          </div>
+          <select id="kind" aria-label="Kind of name">
+            <option value="">Every kind</option>
+            <option value="readable">Still readable</option>
+            <option value="worn">Worn past reading</option>
+            <option value="copied">Copied from the homeland</option>
+            <option value="star">Shortlist</option>
+          </select>
+          <label class="check"><input id="hideUsed" type="checkbox" checked> Hide used</label>
+          <label class="check" title="Sea names only for coastal cities, river names only for cities on a river or the coast"><input id="fitOnly" type="checkbox" checked> Only names that fit the place</label>
+        </div>
+        <ul id="ideas" class="ideas"></ul>
+        <button id="more" type="button" class="more">Show 60 more</button>
+      </section>
+
+      <section class="pane" id="paneSettlers" aria-label="Who settled where" data-hidden="true">
+        <p class="meta">The colonies of Atirha and New Ayre copy town names from the nations that settled them, read from each country's wiki page or confirmed by you. Correct any that are wrong and I will use your notes when I next remake the names.</p>
+        <ul id="settlers" class="settlers"></ul>
+      </section>
+    </aside>
+  </div>
 </div>
 <div id="toast" class="toast" hidden role="status"></div>
 
@@ -241,7 +249,7 @@ details summary { cursor: pointer; font-weight: 600; }
     return x ? x[0].toUpperCase() + x.slice(1) : '';
   }).filter(Boolean).join(' ');
 
-  const st = { dotsBy: 'lang', langOf: new Map(), index: null, map: null, data: null, country: null, sel: null, size: '', kind: '', q: '', hideUsed: true, shown: 60, cq: '', cshow: '', cshown: 100,
+  const st = { fitOnly: true, dotsBy: 'lang', langOf: new Map(), index: null, map: null, data: null, country: null, sel: null, size: '', kind: '', q: '', hideUsed: true, shown: 60, cq: '', cshow: '', cshown: 100,
     renames: { map: {}, shortlist: [] }, all: {}, notes: {}, db: null };
   const local = (key, val) => { try { if (val === undefined) return JSON.parse(localStorage.getItem(key) || 'null'); localStorage.setItem(key, JSON.stringify(val)); } catch { return null; } return null; };
 
@@ -365,11 +373,12 @@ details summary { cursor: pointer; font-weight: 600; }
     const pop = $('pop');
     const c = st.popOpen && st.sel && cityOf(st.sel);
     if (!c || c[3] == null) { pop.hidden = true; return; }
-    const [key, old, people, , , cap, added] = c;
+    const [key, old, people, , , cap, added, geo] = c;
     const r = st.renames.map[key];
     const li = langOfPick(r);
     const facts = [people ? `${Number(people).toLocaleString(undefined, { maximumFractionDigits: people >= 1 ? 2 : 3 })} million people` : '', cap ? 'capital' : '',
-      added ? 'added on your map' : ''].filter(Boolean).join(' · ');
+      added ? 'added on your map' : '', geo & 1 ? 'on the coast' : '', geo & 2 ? 'on a river' : '', geo & 4 ? 'in the highlands' : '',
+      !(geo & 3) ? 'inland, no river' : ''].filter(Boolean).join(' · ');
     pop.innerHTML = r
       ? `<span class="pn">${li != null ? `<i class="sw" style="background:${langColour(li)}"></i>` : ''}${esc(r.english || englishName(r.name))}</span>
          <span class="pl">${li != null ? `In ${esc(st.index.langs[li][1])}: ${esc(r.name)}` : 'Your own name'}${r.auto ? ' · picked for you' : ''}</span>
@@ -540,7 +549,8 @@ details summary { cursor: pointer; font-weight: 600; }
     const done = Object.keys(st.renames.map).length;
     $('meta').innerHTML = `<b>${esc(d.c)}</b> speaks ${esc(d.lang)}. Its towns are named like Earth's ${esc(like)}.${esc(settled)}`;
     const auto = Object.values(st.renames.map).filter((r) => r.auto).length;
-    $('progress').textContent = `${done} of ${d.cities.length} renamed${auto ? `, ${auto} of them picked for you` : ''}`;
+    $('progress').textContent = `${done} of ${d.cities.length} renamed`;
+    $('progress').title = auto ? `${auto} of them picked for you` : '';
     const added = d.cities.filter((x) => x[6]).length;
     $('mapnote').textContent = d.cities.length ? `${d.c} has ${d.cities.length} cities on your City Population map: ${d.cities.length - added} from your sheets and ${added} you added there.` : '';
   }
@@ -574,10 +584,16 @@ details summary { cursor: pointer; font-weight: 600; }
     $('cmore').textContent = `Show 100 more (${list.length - Math.min(list.length, st.cshown)} left)`;
     const sel = st.sel && cityOf(st.sel);
     $('ownBox').hidden = !sel;
-    if (sel) { $('ownFor').textContent = sel[1]; $('forWhom').textContent = `Choosing for ${sel[1]}`; }
-    else $('forWhom').textContent = 'Tap a city to choose for it';
+    const done = sel && st.renames.map[sel[0]];
+    if (sel) { $('ownFor').textContent = sel[1]; $('forWhom').innerHTML = `Choosing a name for <b>${esc(sel[1])}</b>${done ? `, now ${esc(done.english || done.name)}` : ''}`; }
+    else $('forWhom').textContent = 'Tap a city on the map or in the Cities tab to choose a name for it.';
   }
 
+  const fitsPlace = (r) => {
+    if (!st.fitOnly) return true;
+    const c = st.sel && cityOf(st.sel), need = r[10] || 0, geo = c ? c[7] || 0 : 7;
+    return need === 0 || (need === 1 && (geo & 3)) || (need === 2 && (geo & 1));
+  };
   const used = () => new Set(Object.values(st.renames.map).map((r) => r.name));
   function matches(r, u) {
     const [name, en, mean, , size, , , flags] = r;
@@ -587,6 +603,7 @@ details summary { cursor: pointer; font-weight: 600; }
     if (st.kind === 'copied' && !(flags & 2)) return false;
     if (st.kind === 'star' && !st.renames.shortlist.includes(name)) return false;
     if (st.hideUsed && u.has(name)) return false;
+    if (!fitsPlace(r)) return false;
     if (st.q) { const q = st.q.toLowerCase(); if (!(name.toLowerCase().includes(q) || en.toLowerCase().includes(q) || mean.toLowerCase().includes(q))) return false; }
     return true;
   }
@@ -644,7 +661,8 @@ details summary { cursor: pointer; font-weight: 600; }
       const li = $('cities').querySelector('[aria-selected="true"]');
       if (li && fromMap) li.scrollIntoView({ block: 'nearest' });
       const name = cityOf(st.sel)?.[1];
-      if (matchMedia('(max-width: 900px)').matches) { showTab('ideas'); const r = st.renames.map[st.sel]; toast(r ? `${name} is now ${r.english || r.name}; choose again to change it` : `Choosing for ${name}`); }
+      showTab('ideas');
+      $('paneIdeas').scrollTop = 0;
     }
   }
 
@@ -688,6 +706,7 @@ details summary { cursor: pointer; font-weight: 600; }
   }));
   $('kind').addEventListener('change', (e) => { st.kind = e.target.value; st.shown = 60; renderIdeas(); });
   $('hideUsed').addEventListener('change', (e) => { st.hideUsed = e.target.checked; renderIdeas(); });
+  $('fitOnly').addEventListener('change', (e) => { st.fitOnly = e.target.checked; st.shown = 60; renderIdeas(); });
   $('more').addEventListener('click', () => { st.shown += 60; renderIdeas(); });
   $('copy').addEventListener('click', async () => {
     const d = st.data;
@@ -697,15 +716,13 @@ details summary { cursor: pointer; font-weight: 600; }
     try { await navigator.clipboard.writeText(text); toast(`Copied ${lines.length} renames`); }
     catch { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.top = '0'; document.body.appendChild(ta); ta.select(); toast('Press copy to take the selected list'); setTimeout(() => ta.remove(), 15000); }
   });
-  const showTab = (t) => {
-    $('tabCities').setAttribute('aria-selected', String(t === 'cities')); $('tabIdeas').setAttribute('aria-selected', String(t === 'ideas'));
-    $('paneCities').dataset.hidden = String(t !== 'cities'); $('paneIdeas').dataset.hidden = String(t !== 'ideas');
-  };
-  $('tabCities').addEventListener('click', () => showTab('cities'));
-  $('tabIdeas').addEventListener('click', () => showTab('ideas'));
+  const TABS = { cities: ['tabCities', 'paneCities'], ideas: ['tabIdeas', 'paneIdeas'], settlers: ['tabSettlers', 'paneSettlers'] };
+  function showTab(t) {
+    for (const [k, [tab, pane]] of Object.entries(TABS)) { $(tab).setAttribute('aria-selected', String(k === t)); $(pane).dataset.hidden = String(k !== t); }
+    if (t === 'settlers') renderSettlers();
+  }
+  for (const k of Object.keys(TABS)) $(TABS[k][0]).addEventListener('click', () => showTab(k));
   showTab('cities');
-  $('settlersBtn').addEventListener('click', () => { renderSettlers(); $('paneSettlers').hidden = false; $('paneSettlers').scrollIntoView({ block: 'start' }); });
-  $('settlersClose').addEventListener('click', () => { $('paneSettlers').hidden = true; });
   const noteTimers = {};
   $('settlers').addEventListener('input', (e) => {
     const li = e.target.closest('li[data-c]'); if (!li) return;
@@ -735,7 +752,7 @@ details summary { cursor: pointer; font-weight: 600; }
       }, () => { clearTimeout(timer); setSave('Saved choices can’t be reached; showing this device’s copy'); });
       db.collection('settlers').onSnapshot((snap) => {
         for (const doc of snap.docs) { const d = doc.data(); if (d?.country) st.notes[d.country] = { ok: !!d.ok, note: d.note || '' }; }
-        if (!$('paneSettlers').hidden) renderSettlers();
+        if ($('paneSettlers').dataset.hidden !== 'true') renderSettlers();
       }, () => {});
     } catch { setSave('Saved on this device only'); }
   })();

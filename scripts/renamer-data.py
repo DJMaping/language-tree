@@ -30,10 +30,15 @@ citypop = json.load(open(f'{SRC}/citypop-data.json', encoding='utf-8'))
 FW, FH = citypop['frame']
 map_countries = [NATION_ALIAS.get(c[0], c[0]) for c in citypop['countries']]
 mcities = {}
-for row in citypop['cities']:
+ROLES = citypop['extras']['roles']
+RIVER, HIGHLAND = 1 << ROLES.index('river'), 1 << ROLES.index('highland')
+for i, row in enumerate(citypop['cities']):
     c = dict(zip(citypop['city_fields'], row))
+    roles = (citypop['extras']['cities'].get(str(i)) or [0])[0]
+    # where it stands: 1 on the coast, 2 on a river, 4 in the highlands
+    geo = (1 if c['coastal'] else 0) | (2 if roles & RIVER else 0) | (4 if roles & HIGHLAND else 0)
     mcities[c['key']] = {'name': c['name'], 'country': map_countries[c['country']], 'x': c['x'], 'y': c['y'], 'pop': c['pop'],
-                         'capital': bool(c['capital']), 'added': bool(c['added']), 'gone': bool(c['gone'])}
+                         'capital': bool(c['capital']), 'added': bool(c['added']), 'gone': bool(c['gone']), 'geo': geo}
 edits = {}
 for p in glob.glob(f'{SRC}/edits/*.json'):
     edits[os.path.basename(p)[:-5]] = json.load(open(p, encoding='utf-8'))
@@ -47,7 +52,7 @@ for key, e in sorted(edits.items(), key=lambda kv: kv[1].get('t', 0)):
             unplaced += 1
             continue
         c = mcities[key] = {'name': e['n'], 'country': NATION_ALIAS.get(e['c'], e['c']), 'x': e['x'], 'y': e['y'], 'pop': e.get('pop') or e.get('gpop'),
-                            'capital': False, 'added': True, 'gone': False}
+                            'capital': False, 'added': True, 'gone': False, 'geo': 0}
     if e.get('n'): c['name'] = e['n']
     if e.get('x') is not None: c['x'], c['y'] = e['x'], e['y']
     if e.get('c'): c['country'] = NATION_ALIAS.get(e['c'], e['c'])
@@ -58,7 +63,7 @@ for key, c in mcities.items():
     if c['gone']:
         continue
     lon, lat = round(c['x'] / FW * 360 - 180, 3), round(90 - c['y'] / FH * 180, 3)
-    CITIES.setdefault(c['country'], []).append([key, c['name'], round((c['pop'] or 0) / 1e6, 3), lon, lat, c['capital'], c['added']])
+    CITIES.setdefault(c['country'], []).append([key, c['name'], round((c['pop'] or 0) / 1e6, 3), lon, lat, c['capital'], c['added'], c['geo']])
 for lst in CITIES.values():
     lst.sort(key=lambda r: -r[2])
 print(sum(len(v) for v in CITIES.values()), 'cities on the map,', sum(r[6] for v in CITIES.values() for r in v), 'added by DJ;', unplaced, 'fixes without a place skipped')
@@ -82,6 +87,19 @@ def homeland_lang(nation):
 def idx(table, v):
     if v not in table: table.append(v)
     return table.index(v)
+# what a name needs of its place: 2 the sea, 1 water (a river or the sea), 0 nothing. A copied name needs nothing
+# (Boston, Lincolnshire is a port; Boston's name went inland with its people too)
+SEA_WORDS = re.compile(r'\b(sea|harbour|port|bay|coast|beach|shore|lagoon|cape|point|tide|whale|seal|driftwood)\b')
+WATER_WORDS = re.compile(r'\b(river|stream|ford|bridge|mouth|dam|delta|rapids|ferry)\b')
+def needs(r):
+    if r.get('shape') == 'transfer':
+        return 0
+    m = r.get('meaning', '').lower()
+    if SEA_WORDS.search(m):
+        return 2
+    if WATER_WORDS.search(m) or r.get('river'):
+        return 1
+    return 0
 def kind(r):
     s = r.get('shape')
     if s == 'compound':
@@ -102,12 +120,12 @@ for p in sorted(glob.glob(f'{LT}/data/placenames/*.json')):
         # (a copied name is in its homeland's language: Raledria's Lycroan towns are Lycroan)
         lid = (homeland_lang(r['from']['nation']) if r.get('shape') == 'transfer' else None) or d['language']
         rows.append([r['name'], r.get('english', ''), r['meaning'], r.get('ipa', ''), size, idx(kinds, kind(r)), idx(likes, r.get('like', '')), flags,
-                     r.get('coinedIn', ''), lang_idx(lid)])
+                     r.get('coinedIn', ''), lang_idx(lid), needs(r)])
     col = settlers.get(c)
     out = {'c': c, 'lang': d['names'][0]['language'] if d['names'] else d['language'],
            'like': [[t['name'], t['share']] for t in d.get('namedLike') or []],
            'settled': [[k, v, col['evidence'].get(k, '')] for k, v in col['origins'].items()] if col else None,
-           # [key, name, people (millions), lon, lat, capital, added by DJ], biggest first
+           # [key, name, people (millions), lon, lat, capital, added by DJ, where it stands (1 coast, 2 river, 4 highland)], biggest first
            'cities': CITIES.get(c, []),
            'rivers': [[rv['name'], rv.get('english', ''), rv['meaning']] for rv in d.get('rivers') or []],
            'names': rows}
