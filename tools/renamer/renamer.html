@@ -63,6 +63,7 @@ select, input[type="search"], input[type="text"] { background: var(--sheet); bor
 .mapcard circle.dot { fill: var(--dot); stroke: var(--sheet); stroke-width: 1px; vector-effect: non-scaling-stroke; cursor: pointer; }
 .mapcard circle.dot.cap { stroke: var(--ink); stroke-width: 1.5px; }
 .mapcard circle.dot.done { fill: var(--pick); }
+.mapcard circle.hit { fill: transparent; stroke: none; cursor: pointer; }
 .mapcard circle.ring { fill: none; stroke: var(--sel-edge); stroke-width: 2px; vector-effect: non-scaling-stroke; pointer-events: none; }
 .mapcard text.lbl { font-family: var(--ui); fill: var(--ink); paint-order: stroke; stroke: var(--sea); stroke-linejoin: round; pointer-events: none; }
 .mapcard text.lbl.done { fill: var(--pick); font-weight: 600; }
@@ -162,6 +163,7 @@ details summary { cursor: pointer; font-weight: 600; }
             <option value="worn">Worn past reading</option>
             <option value="copied">Copied from the homeland</option>
             <option value="star">Shortlist</option>
+            <option value="skipped">Skipped names</option>
           </select>
           <label class="check"><input id="hideUsed" type="checkbox" checked> Hide used</label>
           <label class="check" title="Sea names only for coastal cities, river names only for cities on a river or the coast"><input id="fitOnly" type="checkbox" checked> Fits the place</label>
@@ -259,7 +261,7 @@ details summary { cursor: pointer; font-weight: 600; }
   // ── saving: the artifact's own store, one write at a time ──────────────────────────
   let chain = Promise.resolve();
   const save = () => {
-    const c = st.country, body = { country: c, map: st.renames.map, shortlist: st.renames.shortlist, updated: new Date().toISOString() };
+    const c = st.country, body = { country: c, map: st.renames.map, shortlist: st.renames.shortlist, skipped: st.renames.skipped || [], updated: new Date().toISOString() };
     local(`renames:${c}`, body);
     st.all[c] = body;
     paintProgress();
@@ -353,12 +355,15 @@ details summary { cursor: pointer; font-weight: 600; }
       if (lon == null) continue;
       const [x, y] = lonlat(lon, lat);
       const r = map[key];
-      if (st.sel === key) gCities.appendChild(svgEl('circle', { class: 'ring', cx: x, cy: y, r: 1, 'data-r': 9 }));
-      const dot = svgEl('circle', { class: `dot${cap ? ' cap' : ''}${r ? ' done' : ''}`, cx: x, cy: y, r: 1, 'data-r': cap ? 5 : pop >= 1 ? 4 : 3, 'data-k': key });
+      if (st.sel === key) gCities.appendChild(svgEl('circle', { class: 'ring', cx: x, cy: y, r: 1, 'data-r': 12 }));
+      const dot = svgEl('circle', { class: `dot${cap ? ' cap' : ''}${r ? ' done' : ''}`, cx: x, cy: y, r: 1, 'data-r': cap ? 8 : pop >= 1 ? 7 : 6, 'data-k': key });
       if (st.dotsBy === 'lang') { const li = langOfPick(r); dot.style.fill = r ? (li != null ? langColour(li) : 'var(--ink)') : 'var(--muted)'; }
       const t = svgEl('title', {}); t.textContent = r ? `${r.english || englishName(r.name)} (was ${name})` : name; dot.appendChild(t);
       gCities.appendChild(dot);
-      const label = svgEl('text', { class: `lbl${r ? ' done' : ''}${st.sel === key ? ' is-sel' : ''}`, x, y, 'data-dx': 7, 'data-dy': 4 });
+      const hit = svgEl('circle', { class: 'hit', cx: x, cy: y, r: 1, 'data-r': 14, 'data-k': key });
+      hit.appendChild(t.cloneNode(true));
+      gCities.appendChild(hit);
+      const label = svgEl('text', { class: `lbl${r ? ' done' : ''}${st.sel === key ? ' is-sel' : ''}`, x, y, 'data-dx': 11, 'data-dy': 5 });
       label.textContent = r ? (r.english || englishName(r.name)) : name;
       gCities.appendChild(label);
     }
@@ -473,7 +478,7 @@ details summary { cursor: pointer; font-weight: 600; }
   svg.addEventListener('wheel', (e) => { e.preventDefault(); const [cx, cy] = toMap(e.clientX, e.clientY); zoomBy(Math.exp(e.deltaY * 0.0015), cx, cy); }, { passive: false });
   svg.addEventListener('click', (e) => {
     if (moved) { moved = false; return; }
-    const dot = e.target.closest('circle.dot');
+    const dot = e.target.closest('circle.hit, circle.dot');
     if (dot) { pickCity(dot.dataset.k, true); return; }
     const p = e.target.closest('path.c');
     if (p && p.dataset.c !== st.country) { $('country').value = p.dataset.c; openCountry(p.dataset.c); }
@@ -512,7 +517,7 @@ details summary { cursor: pointer; font-weight: 600; }
     st.data = data;
     st.langOf = new Map(data.names.map((r) => [r[0], r[9]]));
     const saved = st.all[c];
-    st.renames = saved ? { map: { ...(saved.map || {}) }, shortlist: [...(saved.shortlist || [])] } : { map: {}, shortlist: [] };
+    st.renames = saved ? { map: { ...(saved.map || {}) }, shortlist: [...(saved.shortlist || [])], skipped: [...(saved.skipped || [])] } : { map: {}, shortlist: [], skipped: [] };
     renderAll();
   }
 
@@ -579,6 +584,8 @@ details summary { cursor: pointer; font-weight: 600; }
     if (st.kind === 'worn' && (flags & 1)) return false;
     if (st.kind === 'copied' && !(flags & 2)) return false;
     if (st.kind === 'star' && !st.renames.shortlist.includes(name)) return false;
+    const skipped = (st.renames.skipped || []).includes(name);
+    if (st.kind === 'skipped' ? !skipped : skipped) return false;
     if (st.hideUsed && u.has(name)) return false;
     if (!fitsPlace(r)) return false;
     if (st.q) { const q = st.q.toLowerCase(); if (!(name.toLowerCase().includes(q) || en.toLowerCase().includes(q) || mean.toLowerCase().includes(q))) return false; }
@@ -599,6 +606,7 @@ details summary { cursor: pointer; font-weight: 600; }
         <span class="acts">
           <button type="button" class="${st.sel ? 'primary' : ''}" data-use="${i}" ${st.sel ? '' : 'disabled'} aria-label="Use ${esc(name)}${st.sel ? ` for ${esc(cityOf(st.sel)?.[1] ?? '')}` : ''}">Use</button>
           <button type="button" class="star" data-star="${i}" aria-pressed="${sl.has(name)}" aria-label="Shortlist ${esc(name)}">${sl.has(name) ? '★' : '☆'}</button>
+          <button type="button" class="skip" data-skip="${i}" aria-label="${st.kind === 'skipped' ? 'Bring back' : 'Skip'} ${esc(en)}">${st.kind === 'skipped' ? 'Bring back' : 'Skip'}</button>
         </span>
       </li>`;
     }).join('') || '<li class="empty">No names match. Try fewer filters.</li>';
@@ -664,6 +672,16 @@ details summary { cursor: pointer; font-weight: 600; }
   $('ideas').addEventListener('click', (e) => {
     const use = e.target.closest('[data-use]'), star = e.target.closest('[data-star]');
     if (use) { const [name, en, mean, ipa, , , , , coined] = st.data.names[+use.dataset.use]; assign(name, en, mean, { ipa, coinedIn: coined }); }
+    const skip = e.target.closest('[data-skip]');
+    if (skip) {
+      const name = st.data.names[+skip.dataset.skip][0];
+      const list = st.renames.skipped || (st.renames.skipped = []);
+      const i = list.indexOf(name);
+      if (i >= 0) list.splice(i, 1); else list.push(name);
+      save(); renderIdeas();
+      toast(i >= 0 ? `${st.data.names[+skip.dataset.skip][1]} is back in the ideas` : `${st.data.names[+skip.dataset.skip][1]} skipped`);
+      return;
+    }
     if (star) {
       const name = st.data.names[+star.dataset.star][0], sl = st.renames.shortlist, i = sl.indexOf(name);
       if (i >= 0) sl.splice(i, 1); else sl.push(name);
@@ -721,7 +739,7 @@ details summary { cursor: pointer; font-weight: 600; }
         paintProgress();
         const cur = st.all[st.country];
         if (cur && st.data && !snap.metadata.hasPendingWrites) {
-          st.renames = { map: { ...(cur.map || {}) }, shortlist: [...(cur.shortlist || [])] };
+          st.renames = { map: { ...(cur.map || {}) }, shortlist: [...(cur.shortlist || [])], skipped: [...(cur.skipped || [])] };
           renderMeta(); renderCities(); renderIdeas(); drawCities();
         }
       }, () => { clearTimeout(timer); setSave('Saved choices can’t be reached; showing this device’s copy'); });

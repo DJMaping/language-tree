@@ -52,9 +52,10 @@ for p in sorted(glob.glob(f'{DATA}/*.json')):
     if not new:
         continue
     made = json.load(open(f'{LT}/data/placenames/{c}.json', encoding='utf-8'))['names']
-    kept, shortlist = {}, []
+    kept, shortlist, skipped = {}, [], []
     if keep_dir and os.path.exists(f'{keep_dir}/{slug(c)}.json'):
         shortlist = json.load(open(f'{keep_dir}/{slug(c)}.json', encoding='utf-8')).get('shortlist', [])
+        skipped = json.load(open(f'{keep_dir}/{slug(c)}.json', encoding='utf-8')).get('skipped', [])
         # DJ's own picks always; a pick made for him while it still fits its place (--refit)
         saved = json.load(open(f'{keep_dir}/{slug(c)}.json', encoding='utf-8')).get('map', {})
         geo_now = {row[0]: row[7] for row in cities}
@@ -64,7 +65,7 @@ for p in sorted(glob.glob(f'{DATA}/*.json')):
             return n == 0 or (n == 1 and geo_now.get(k, 0) & 3) or (n == 2 and geo_now.get(k, 0) & 1)
         kept = {k: v for k, v in saved.items() if not v.get('auto') or ('--refit' in sys.argv and still_fits(k, v))}
     on_map = {row[1].lower() for row in cities}
-    used = {v['name'].lower() for v in kept.values()}
+    used = {v['name'].lower() for v in kept.values()} | {n.lower() for n in skipped}
     pool = [r for r in made if r['shape'] != 'again' and not r.get('sameAs') and not r.get('alsoIn') and '(' not in r['name']
             and r['name'].lower() not in on_map]
     need = {r['name']: NEEDS(r) for r in made}
@@ -83,7 +84,7 @@ for p in sorted(glob.glob(f'{DATA}/*.json')):
         used.add(best['name'].lower())
         picks[key] = {'old': name, 'name': best['name'], 'english': best.get('english', ''), 'meaning': best['meaning'], 'ipa': best.get('ipa', ''),
                       'coinedIn': best.get('coinedIn', ''), 'auto': True}
-    doc = {'country': c, 'map': picks, 'shortlist': shortlist, 'updated': now}
+    doc = {'country': c, 'map': picks, 'shortlist': shortlist, 'skipped': skipped, 'updated': now}
     json.dump(doc, open(f'{OUT}/{slug(c)}.json', 'w', encoding='utf-8'), ensure_ascii=False)
     total += sum(1 for v in picks.values() if v.get('auto'))
     print(f'{c:22} {len(new):4} new cities, {sum(1 for v in picks.values() if v.get("auto")):4} named', file=sys.stderr if total > 10**9 else sys.stdout)
