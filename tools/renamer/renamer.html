@@ -110,6 +110,7 @@ label.check { display: inline-flex; gap: 6px; align-items: center; font-size: .9
 .idea .en { font-size: .88rem; color: var(--muted); overflow-wrap: anywhere; }
 .idea .en b { color: var(--ink); font-weight: 600; letter-spacing: .02em; }
 .idea .mean { grid-column: 1; }
+.idea .old { color: var(--muted); font-style: italic; }
 .idea .sub { grid-column: 1; font-size: .82rem; color: var(--muted); overflow-wrap: anywhere; }
 .idea .acts { grid-column: 2; grid-row: 1 / span 4; display: flex; flex-direction: column; gap: 6px; }
 .idea .acts button { white-space: nowrap; font-size: .88rem; padding: 5px 10px; }
@@ -599,16 +600,44 @@ details summary { cursor: pointer; font-weight: 600; }
     return true;
   }
 
+  // an idea's kind, coarsely: how it is made (after a person, a people, copied, a word alone...) and what it calls the place
+  const kindOf = (r) => {
+    const k = st.index.kinds[r[5]] || '';
+    const how = /^person \+|^someone's/.test(k) ? 'person' : /^a people/.test(k) ? 'people' : /^copied/.test(k) ? 'copied'
+      : / alone$/.test(k) ? 'alone' : /older town$/.test(k) ? 'again' : /^place of a thing/.test(k) ? 'thing' : 'compound';
+    const head = (k.match(/\+ (\S+)$/) || k.match(/^(\S+) alone$/) || [])[1] || how;
+    return { how, head };
+  };
+  // the list in its order (biggest places first), but no kind twice running and no word for the place thrice in five,
+  // so a screenful shows the country's range rather than one habit
+  function mixed(rows) {
+    const out = [], pool = rows.slice(), last = [];
+    while (pool.length) {
+      let pick = 0;
+      for (let j = 0; j < Math.min(pool.length, 40); j++) {
+        const k = kindOf(pool[j][0]);
+        if (last.slice(-1).some((x) => x.how === k.how) || last.slice(-4).filter((x) => x.head === k.head).length >= 1) continue;
+        pick = j;
+        break;
+      }
+      const [it] = pool.splice(pick, 1);
+      out.push(it);
+      last.push(kindOf(it[0]));
+    }
+    return out;
+  }
+
   function renderIdeas() {
     const u = used(), sl = new Set(st.renames.shortlist);
-    const rows = ideasList().map((r, i) => [r, i]).filter(([r]) => matches(r, u));
+    const all = ideasList().map((r, i) => [r, i]).filter(([r]) => matches(r, u));
+    const rows = st.kind ? all : mixed(all);
     $('ideas').innerHTML = rows.slice(0, st.shown).map(([r, i]) => {
       const [name, en, mean, ipa, size, kind, like, flags, coined, li] = r;
       const tags = `${flags & 2 ? '<span class="tag">copied</span>' : ''}${flags & 1 ? '' : '<span class="tag">worn</span>'}${flags & 4 ? '<span class="tag">repeat</span>' : ''}`;
       return `<li class="idea s${size}${u.has(name) ? ' used' : ''}">
         <span class="nm"><i class="sw" style="background:${langColour(li)}" title="${esc(st.index.langs[li]?.[1] || '')}"></i>${esc(en)}</span>
         <span class="en">In ${esc(st.index.langs[li]?.[1] || st.data.lang)}: <b>${esc(name)}</b> · /${esc(ipa)}/ · ${SIZE[size]}</span>
-        <span class="mean">“${esc(mean)}”</span>
+        <span class="mean">${flags & 3 ? `“${esc(mean)}”` : `<span class="old">old name, once</span> “${esc(mean)}”`}</span>
         <span class="sub">${tags}${esc(st.index.kinds[kind])}${coined ? ` · coined in ${esc(coined)}` : ''}${st.index.likes[like] ? ` · like ${esc(st.index.likes[like])}` : ''}</span>
         <span class="acts">
           <button type="button" class="${st.sel ? 'primary' : ''}" data-use="${i}" ${st.sel ? '' : 'disabled'} aria-label="Use ${esc(name)}${st.sel ? ` for ${esc(cityOf(st.sel)?.[1] ?? '')}` : ''}">Use</button>
