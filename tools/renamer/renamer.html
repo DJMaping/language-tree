@@ -503,6 +503,7 @@ details summary { cursor: pointer; font-weight: 600; }
     st.country = c; st.sel = null; st.shown = 60; st.cshown = 100;
     local('lastCountry', c);
     const entry = st.index.countries.find((x) => x.c === c);
+    if (!entry) { toast(`${c} has no list of cities yet`); return; }
     $('meta').textContent = 'Loading…';
     paintProgress();
     goTo(countryBox(c));

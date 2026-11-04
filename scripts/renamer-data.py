@@ -146,7 +146,8 @@ def path(parts):
 mapdata = {'w': round((x1 - x0) * S), 'h': round((y1 - y0) * S), 'scale': S, 'west': x0, 'north': y1, 'countries': {}}
 for name, parts in shapes['shapes'].items():
     xs = [p[0] for part in parts for p in part]; ys = [p[1] for part in parts for p in part]
-    mapdata['countries'][name] = {'d': path(parts), 'box': [round((min(xs) - x0) * S), round((y1 - max(ys)) * S), round((max(xs) - min(xs)) * S), round((max(ys) - min(ys)) * S)]}
+    # (the outlines spell six countries as the atlas does, Praesyu for Praesy: named here as the lists name them)
+    mapdata['countries'][NATION_ALIAS.get(name, name)] = {'d': path(parts), 'box': [round((min(xs) - x0) * S), round((y1 - max(ys)) * S), round((max(xs) - min(xs)) * S), round((max(ys) - min(ys)) * S)]}
 json.dump(mapdata, open(f'{OUT}/map.json', 'w', encoding='utf-8'), separators=(',', ':'))
 json.dump({'countries': index, 'kinds': kinds, 'likes': likes, 'langs': langs, 'settlers': setl, 'noSettlers': [c for c, st in gaz.items() if st.get('continent') in ('Atirha', 'New Ayre') and c not in settlers]}, open(f'{OUT}/index.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 sizes = [os.path.getsize(f'{OUT}/{f}') for f in os.listdir(OUT)]
