@@ -2,51 +2,82 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral+SC:wght@500;600&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@400;600&display=swap">
 <style>
-/* a surveyor's renaming ledger: the canon towns on the left, the made names to choose from on the right, lettered by size as maps letter them */
+/* a surveyor's renaming sheet: DJ's map on top, shaded by how far each country's renaming has got; below, the canon towns and the made names to choose from */
 :root {
-  --paper: #eef3f1; --sheet: #fbfcfb; --ink: #1c2a2b; --muted: #5a6c6c; --rule: #d2dcd8; --water: #1f5f99; --pick: #2d6a4f; --pick-soft: #e1efe6;
+  --paper: #eef3f1; --sheet: #fbfcfb; --ink: #1c2a2b; --muted: #5a6c6c; --rule: #d2dcd8; --water: #1f5f99; --pick: #2d6a4f;
   --sel: #fff4d6; --sel-edge: #c89a2a; --warn: #9a5b12;
+  --sea: #cfe0e8; --land: #e9e4d6; --land-edge: #b9b29d; --some: #cfe3c4; --done: #8fc59b; --here: #f3d98a; --here-edge: #8a6412; --dot: #7a2e1f;
   --display: "Spectral SC", "Spectral", Georgia, serif; --label: "Spectral", Georgia, serif; --ui: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --paper: #111a1b; --sheet: #172224; --ink: #e2ebe9; --muted: #9fb2b0; --rule: #2a393b; --water: #8fc2f2; --pick: #7fd1a6; --pick-soft: #1d3329;
-  --sel: #3a3220; --sel-edge: #e2b65a; --warn: #e3a15a; color-scheme: dark } }
-:root[data-theme="dark"] { --paper: #111a1b; --sheet: #172224; --ink: #e2ebe9; --muted: #9fb2b0; --rule: #2a393b; --water: #8fc2f2; --pick: #7fd1a6; --pick-soft: #1d3329;
-  --sel: #3a3220; --sel-edge: #e2b65a; --warn: #e3a15a; color-scheme: dark }
+  --paper: #111a1b; --sheet: #172224; --ink: #e2ebe9; --muted: #9fb2b0; --rule: #2a393b; --water: #8fc2f2; --pick: #7fd1a6;
+  --sel: #3a3220; --sel-edge: #e2b65a; --warn: #e3a15a;
+  --sea: #0f2430; --land: #33352c; --land-edge: #5b5a49; --some: #2f4a33; --done: #3f7a4f; --here: #6b5626; --here-edge: #e9c66c; --dot: #ff9b7f; color-scheme: dark } }
+:root[data-theme="dark"] { --paper: #111a1b; --sheet: #172224; --ink: #e2ebe9; --muted: #9fb2b0; --rule: #2a393b; --water: #8fc2f2; --pick: #7fd1a6;
+  --sel: #3a3220; --sel-edge: #e2b65a; --warn: #e3a15a;
+  --sea: #0f2430; --land: #33352c; --land-edge: #5b5a49; --some: #2f4a33; --done: #3f7a4f; --here: #6b5626; --here-edge: #e9c66c; --dot: #ff9b7f; color-scheme: dark }
 * { box-sizing: border-box; }
 body { background: var(--paper); color: var(--ink); font: 16px/1.45 var(--ui);
   padding-block: 18px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.wrap { max-width: 1240px; margin: 0 auto; display: grid; gap: 14px; }
+.wrap { max-width: 1280px; margin: 0 auto; display: grid; gap: 14px; }
 h1 { font: 600 1.9rem/1.1 var(--display); letter-spacing: .05em; margin: 0; }
 h2 { font: 600 1.05rem/1.2 var(--display); letter-spacing: .08em; margin: 0; }
 p { margin: 0; }
-.lede { color: var(--muted); max-width: 70ch; }
+.lede { color: var(--muted); max-width: 72ch; }
 button, select, input { font: inherit; color: inherit; }
 button { cursor: pointer; border: 1px solid var(--rule); background: var(--sheet); border-radius: 6px; padding: 6px 12px; }
 button:hover { border-color: var(--muted); }
 button:focus-visible, select:focus-visible, input:focus-visible, .city:focus-visible { outline: 2px solid var(--water); outline-offset: 2px; }
 button.primary { background: var(--pick); border-color: var(--pick); color: var(--sheet); font-weight: 600; }
+button:disabled { opacity: .5; cursor: default; }
 select, input[type="search"], input[type="text"] { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 7px 10px; min-width: 0; }
 .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-.bar select#country { min-width: 14rem; font-weight: 600; }
+.bar select#country { min-width: 14rem; max-width: 100%; font-weight: 600; }
 .meta { color: var(--muted); font-size: .93rem; }
 .meta b { color: var(--ink); font-weight: 600; }
 .status { font-size: .85rem; color: var(--warn); }
+
+/* the map */
+.mapcard { position: relative; background: var(--sea); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; height: clamp(260px, 46vh, 560px); touch-action: none; }
+.mapcard svg { display: block; width: 100%; height: 100%; cursor: grab; user-select: none; -webkit-user-select: none; }
+.mapcard svg.dragging { cursor: grabbing; }
+.mapcard .sea { fill: var(--sea); }
+.mapcard path.c { fill: var(--land); stroke: var(--land-edge); stroke-width: .6px; vector-effect: non-scaling-stroke; cursor: pointer; }
+.mapcard path.c.p1 { fill: var(--some); }
+.mapcard path.c.p2 { fill: var(--done); }
+.mapcard path.c:hover { filter: brightness(1.06); }
+.mapcard path.c.here { fill: var(--here); stroke: var(--here-edge); stroke-width: 1.6px; }
+.mapcard circle.dot { fill: var(--dot); stroke: var(--sheet); stroke-width: 1px; vector-effect: non-scaling-stroke; cursor: pointer; }
+.mapcard circle.dot.cap { stroke: var(--ink); stroke-width: 1.5px; }
+.mapcard circle.dot.done { fill: var(--pick); }
+.mapcard circle.ring { fill: none; stroke: var(--sel-edge); stroke-width: 2px; vector-effect: non-scaling-stroke; pointer-events: none; }
+.mapcard text.lbl { font-family: var(--label); fill: var(--ink); paint-order: stroke; stroke: var(--sheet); stroke-width: 3px; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; }
+.mapcard text.lbl.done { fill: var(--pick); font-weight: 600; }
+.mapcard text.lbl .was { fill: var(--muted); font-weight: 400; }
+.mapctl { position: absolute; top: 8px; right: 8px; display: flex; flex-direction: column; gap: 4px; }
+.mapctl button { padding: 2px 0; width: 2.2rem; font-weight: 600; background: var(--sheet); }
+.mapctl button.wide { width: auto; padding: 2px 8px; font-weight: 400; font-size: .85rem; }
+.legend { position: absolute; left: 8px; bottom: 8px; display: flex; flex-wrap: wrap; gap: 4px 10px; background: color-mix(in srgb, var(--sheet) 88%, transparent); border: 1px solid var(--rule);
+  border-radius: 6px; padding: 4px 8px; font-size: .78rem; color: var(--muted); max-width: calc(100% - 70px); }
+.legend i { display: inline-block; width: .8em; height: .8em; border-radius: 2px; margin-right: 4px; vertical-align: -1px; border: 1px solid var(--land-edge); }
+.legend i.dot { border-radius: 50%; border: 0; }
+.mapnote { font-size: .88rem; color: var(--muted); }
+
 .tabs { display: none; gap: 6px; }
 .tabs button[aria-selected="true"] { background: var(--ink); color: var(--sheet); border-color: var(--ink); }
 .panes { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: 16px; align-items: start; }
 .pane { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: 14px; display: grid; gap: 10px; min-width: 0; }
 .pane header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline; }
 .cities { list-style: none; margin: 0; padding: 0; display: grid; }
-.city { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding: 8px 8px; border-top: 1px solid var(--rule); cursor: pointer; border-radius: 4px; }
+.city { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding: 8px; border-top: 1px solid var(--rule); cursor: pointer; border-radius: 4px; }
 .city:first-child { border-top: 0; }
 .city[aria-selected="true"] { background: var(--sel); box-shadow: inset 3px 0 0 var(--sel-edge); }
 .city .old { font: 600 .98rem var(--display); letter-spacing: .08em; }
+.city .old small { font: 400 .78rem var(--ui); letter-spacing: 0; color: var(--muted); margin-left: 6px; }
 .city .pop { font-size: .82rem; color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
 .city .new { grid-column: 1 / -1; font-family: var(--label); color: var(--pick); }
 .city .new small { color: var(--muted); font-family: var(--ui); }
 .city .none { grid-column: 1 / -1; font-size: .85rem; color: var(--muted); }
-.city .clear { grid-column: 2; grid-row: 1; justify-self: end; }
 .own { display: grid; gap: 6px; padding: 10px; background: var(--sel); border-radius: 6px; }
 .own .row { display: flex; gap: 8px; flex-wrap: wrap; }
 .own input { flex: 1 1 12rem; }
@@ -62,11 +93,11 @@ label.check { display: inline-flex; gap: 6px; align-items: center; font-size: .9
 .idea .nm { font-family: var(--label); font-size: 1.05rem; overflow-wrap: anywhere; }
 .idea.s0 .nm { font: 600 1.02rem var(--display); letter-spacing: .12em; text-transform: uppercase; }
 .idea.s1 .nm { font-weight: 500; }
-.idea .en { font-size: .88rem; color: var(--muted); }
+.idea .en { font-size: .88rem; color: var(--muted); overflow-wrap: anywhere; }
 .idea .en b { color: var(--ink); font-weight: 600; letter-spacing: .02em; }
 .idea .mean { grid-column: 1; }
 .idea .sub { grid-column: 1; font-size: .82rem; color: var(--muted); overflow-wrap: anywhere; }
-.idea .acts { grid-column: 2; grid-row: 1 / span 4; display: flex; flex-direction: column; gap: 6px; align-items: stretch; justify-content: start; }
+.idea .acts { grid-column: 2; grid-row: 1 / span 4; display: flex; flex-direction: column; gap: 6px; }
 .idea .acts button { white-space: nowrap; font-size: .88rem; padding: 5px 10px; }
 .idea.used { opacity: .55; }
 .star[aria-pressed="true"] { color: var(--sel-edge); border-color: var(--sel-edge); }
@@ -89,6 +120,7 @@ details summary { cursor: pointer; font-weight: 600; }
   .tabs { display: flex; }
   .panes { grid-template-columns: minmax(0, 1fr); }
   .pane[data-hidden="true"] { display: none; }
+  .mapcard { height: clamp(220px, 40vh, 420px); }
 }
 @media (prefers-reduced-motion: no-preference) { .city, .idea { transition: background-color .15s; } }
 </style>
@@ -96,7 +128,7 @@ details summary { cursor: pointer; font-weight: 600; }
 <div class="wrap">
   <header style="display:grid;gap:8px">
     <h1>Andah City Renamer</h1>
-    <p class="lede">Pick a country, tap one of its canon cities, then choose a new name from the thousand made for it, or type your own. Every name has its form in the language and its English form in plain letters. Your choices save as you go.</p>
+    <p class="lede">Choose a country on the map or in the list, tap one of its canon cities, then pick a new name from the thousand made for it, or type your own. Every name comes in its language and in plain English letters. Your choices save as you go, and the map fills in as you rename.</p>
   </header>
 
   <div class="bar">
@@ -105,6 +137,24 @@ details summary { cursor: pointer; font-weight: 600; }
     <button id="settlersBtn" type="button">Who settled where</button>
     <span id="saveState" class="status" role="status"></span>
   </div>
+
+  <div class="mapcard" id="mapcard">
+    <svg id="map" role="img" aria-label="Map of Andah"></svg>
+    <div class="mapctl">
+      <button type="button" id="zin" aria-label="Zoom in">+</button>
+      <button type="button" id="zout" aria-label="Zoom out">&minus;</button>
+      <button type="button" id="zworld" class="wide">World</button>
+      <button type="button" id="zhere" class="wide">Country</button>
+    </div>
+    <div class="legend" aria-hidden="true">
+      <span><i style="background:var(--land)"></i>Not started</span>
+      <span><i style="background:var(--some)"></i>Some renamed</span>
+      <span><i style="background:var(--done)"></i>All renamed</span>
+      <span><i class="dot" style="background:var(--dot)"></i>Canon city</span>
+      <span><i class="dot" style="background:var(--pick)"></i>Renamed</span>
+    </div>
+  </div>
+  <p id="mapnote" class="mapnote"></p>
   <p id="meta" class="meta"></p>
 
   <div class="tabs" role="tablist">
@@ -150,7 +200,7 @@ details summary { cursor: pointer; font-weight: 600; }
 
   <section class="pane" id="paneSettlers" hidden aria-labelledby="hSettlers">
     <header><h2 id="hSettlers">Who settled where</h2><button id="settlersClose" type="button">Close</button></header>
-    <p class="meta">The colonies of Atirha and New Ayre copy town names from the nations that settled them. I read these from each country's wiki page. Where the page names no settlers and I went by its language alone, it is marked. Correct any that are wrong and I will use your notes when I next remake the names.</p>
+    <p class="meta">The colonies of Atirha and New Ayre copy town names from the nations that settled them, read from each country's wiki page or confirmed by you. Correct any that are wrong and I will use your notes when I next remake the names.</p>
     <ul id="settlers" class="settlers"></ul>
   </section>
 </div>
@@ -162,31 +212,33 @@ details summary { cursor: pointer; font-weight: 600; }
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const slug = (c) => c.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const SIZE = ['city', 'town', 'village'];
+  const NS = 'http://www.w3.org/2000/svg';
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // the same English letters as the name generator (js/engine/lexicon/placenames.js englishName)
-  const EL = { '\u014b': 'ng', '\u00f0': 'th', '\u00fe': 'th', '\u03b8': 'th', '\u0283': 'sh', '\u0292': 'zh', '\u00e6': 'ae', '\u00f8': 'o', '\u0153': 'oe', '\u00df': 'ss', '\u0142': 'l', '\u0111': 'd', '\u0127': 'h', '\u0131': 'i',
-    '\u025b': 'e', '\u0254': 'o', '\u0259': 'e', '\u0268': 'i', '\u0289': 'u', '\u026f': 'u', '\u0251': 'a', '\u0250': 'a', '\u03c7': 'kh', '\u0263': 'gh', '\u0281': 'r', '\u027e': 'r', '\u0279': 'r', '\u028e': 'ly', '\u0272': 'ny',
-    '\u028b': 'v', '\u03b2': 'v', '\u0278': 'f', '\u00e7': 'h', '\u025f': 'j', '\u0261': 'g', '\u026b': 'l', '\u026c': 'hl', '\u0282': 'sh', '\u0290': 'zh', '\u0255': 'sh', '\u0291': 'zh' };
+  const EL = { 'ŋ': 'ng', 'ð': 'th', 'þ': 'th', 'θ': 'th', 'ʃ': 'sh', 'ʒ': 'zh', 'æ': 'ae', 'ø': 'o', 'œ': 'oe', 'ß': 'ss', 'ł': 'l', 'đ': 'd', 'ħ': 'h', 'ı': 'i',
+    'ɛ': 'e', 'ɔ': 'o', 'ə': 'e', 'ɨ': 'i', 'ʉ': 'u', 'ɯ': 'u', 'ɑ': 'a', 'ɐ': 'a', 'χ': 'kh', 'ɣ': 'gh', 'ʁ': 'r', 'ɾ': 'r', 'ɹ': 'r', 'ʎ': 'ly', 'ɲ': 'ny',
+    'ʋ': 'v', 'β': 'v', 'ɸ': 'f', 'ç': 'h', 'ɟ': 'j', 'ɡ': 'g', 'ɫ': 'l', 'ɬ': 'hl', 'ʂ': 'sh', 'ʐ': 'zh', 'ɕ': 'sh', 'ʑ': 'zh' };
   const englishName = (name) => String(name).replace(/[()]/g, ' ').split(/\s+/).map((w) => {
     let x = [...w.toLowerCase()].map((c) => EL[c] ?? c).join('');
-    x = x.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]/g, '').replace(/(.)\1\1+/g, '$1$1');
+    x = x.normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z]/g, '').replace(/(.)\1\1+/g, '$1$1');
     return x ? x[0].toUpperCase() + x.slice(1) : '';
   }).filter(Boolean).join(' ');
 
-  const st = { index: null, data: null, country: null, sel: null, size: '', kind: '', q: '', hideUsed: true, shown: 60, tab: 'cities',
-    renames: { map: {}, shortlist: [] }, notes: {}, db: null, unsub: null, unsubNotes: null };
-  const store = {
-    local(key, val) { try { if (val === undefined) return JSON.parse(localStorage.getItem(key) || 'null'); localStorage.setItem(key, JSON.stringify(val)); } catch { return null; } return null; },
-  };
+  const st = { index: null, map: null, data: null, country: null, sel: null, size: '', kind: '', q: '', hideUsed: true, shown: 60,
+    renames: { map: {}, shortlist: [] }, all: {}, notes: {}, db: null };
+  const local = (key, val) => { try { if (val === undefined) return JSON.parse(localStorage.getItem(key) || 'null'); localStorage.setItem(key, JSON.stringify(val)); } catch { return null; } return null; };
 
   let toastTimer = null;
   const toast = (msg) => { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 2600); };
   const setSave = (msg) => { $('saveState').textContent = msg || ''; };
 
-  // \u2500\u2500 saving: the artifact's own store, one write at a time per country \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+  // ── saving: the artifact's own store, one write at a time ──────────────────────────
   let chain = Promise.resolve();
   const save = () => {
     const c = st.country, body = { country: c, map: st.renames.map, shortlist: st.renames.shortlist, updated: new Date().toISOString() };
-    store.local(`renames:${c}`, body);
+    local(`renames:${c}`, body);
+    st.all[c] = body;
+    paintProgress();
     if (!st.db) { setSave('Saved on this device only'); return; }
     chain = chain.then(() => st.db.doc(`renames/${slug(c)}`).set(body)).then(() => setSave(''), (e) => {
       setSave(e?.code === 'invalid_argument' ? 'You can view this but not save to it' : 'Not saved to the artifact yet; kept on this device');
@@ -194,47 +246,202 @@ details summary { cursor: pointer; font-weight: 600; }
   };
   const saveNote = (country, note) => {
     st.notes[country] = note;
-    store.local(`settler:${country}`, note);
+    local(`settler:${country}`, note);
     if (!st.db) return;
     chain = chain.then(() => st.db.doc(`settlers/${slug(country)}`).set({ country, ...note, updated: new Date().toISOString() })).catch(() => setSave('Note kept on this device only'));
   };
 
-  // \u2500\u2500 loading \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
-  async function loadIndex() {
-    st.index = await (await fetch('data/index.json')).json();
+  // ── the map ────────────────────────────────────────────────────────────────────────
+  const svg = $('map');
+  let vb = null, gCountries, gCities;
+  const svgEl = (tag, attrs) => { const el = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v); return el; };
+  const lonlat = (lon, lat) => [(lon - st.map.west) * st.map.scale, (st.map.north - lat) * st.map.scale];
+  const fitAspect = (box) => {
+    const r = svg.clientWidth / Math.max(1, svg.clientHeight);
+    let { x, y, w, h } = box;
+    if (w / h > r) { const nh = w / r; y -= (nh - h) / 2; h = nh; } else { const nw = h * r; x -= (nw - w) / 2; w = nw; }
+    return { x, y, w, h };
+  };
+  const setVB = (b) => { vb = b; svg.setAttribute('viewBox', `${b.x} ${b.y} ${b.w} ${b.h}`); sizeLabels(); };
+  let anim = null;
+  const goTo = (target) => {
+    target = fitAspect(target);
+    cancelAnimationFrame(anim);
+    if (reduced || !vb) { setVB(target); return; }
+    const from = { ...vb }, t0 = performance.now(), dur = 450;
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      setVB({ x: from.x + (target.x - from.x) * e, y: from.y + (target.y - from.y) * e, w: from.w + (target.w - from.w) * e, h: from.h + (target.h - from.h) * e });
+      if (k < 1) anim = requestAnimationFrame(step);
+    };
+    anim = requestAnimationFrame(step);
+  };
+  const world = () => ({ x: 0, y: 0, w: st.map.w, h: st.map.h });
+  const countryBox = (c) => {
+    const b = st.map.countries[c]?.box;
+    if (!b) return world();
+    const [x, y, w, h] = b, span = Math.max(w, h, 60), pad = span * 0.25;
+    return { x: x + w / 2 - span / 2 - pad, y: y + h / 2 - span / 2 - pad, w: span + 2 * pad, h: span + 2 * pad };
+  };
+  const zoomBy = (f, cx, cy) => {
+    if (!vb) return;
+    const w = Math.min(st.map.w * 1.5, Math.max(8, vb.w * f)), h = w * vb.h / vb.w;
+    cx ??= vb.x + vb.w / 2; cy ??= vb.y + vb.h / 2;
+    cancelAnimationFrame(anim);
+    setVB({ x: cx - (cx - vb.x) * w / vb.w, y: cy - (cy - vb.y) * h / vb.h, w, h });
+  };
+  const toMap = (clientX, clientY) => { const r = svg.getBoundingClientRect(); return [vb.x + (clientX - r.left) / r.width * vb.w, vb.y + (clientY - r.top) / r.height * vb.h]; };
+
+  function drawMap() {
+    svg.textContent = '';
+    svg.appendChild(svgEl('rect', { class: 'sea', x: -st.map.w, y: -st.map.h, width: st.map.w * 3, height: st.map.h * 3 }));
+    gCountries = svgEl('g', {});
+    for (const [name, c] of Object.entries(st.map.countries)) {
+      const p = svgEl('path', { class: 'c', d: c.d, 'fill-rule': 'evenodd', 'data-c': name });
+      const t = svgEl('title', {}); t.textContent = name; p.appendChild(t);
+      gCountries.appendChild(p);
+    }
+    gCities = svgEl('g', {});
+    svg.append(gCountries, gCities);
+    setVB(fitAspect(world()));
+    paintProgress();
+  }
+
+  function paintProgress() {
+    if (!gCountries) return;
+    for (const p of gCountries.children) {
+      const c = p.dataset.c, entry = st.index?.countries.find((x) => x.c === c);
+      const done = Object.keys(st.all[c]?.map || {}).length, total = entry?.canon || 0;
+      p.classList.toggle('p1', done > 0 && done < total);
+      p.classList.toggle('p2', total > 0 && done >= total);
+      p.classList.toggle('here', c === st.country);
+    }
+  }
+
+  function drawCities() {
+    gCities.textContent = '';
+    if (!st.data) return;
+    const map = st.renames.map;
+    for (const [i, [name, , lon, lat, cap]] of st.data.canon.entries()) {
+      if (lon == null) continue;
+      const [x, y] = lonlat(lon, lat);
+      const r = map[name];
+      if (st.sel === name) gCities.appendChild(svgEl('circle', { class: 'ring', cx: x, cy: y, r: 1, 'data-r': 9 }));
+      const dot = svgEl('circle', { class: `dot${cap ? ' cap' : ''}${r ? ' done' : ''}`, cx: x, cy: y, r: 1, 'data-r': cap ? 5 : 4, 'data-i': i });
+      const t = svgEl('title', {}); t.textContent = r ? `${name} → ${r.name} (${r.english})` : name; dot.appendChild(t);
+      gCities.appendChild(dot);
+      const label = svgEl('text', { class: `lbl${r ? ' done' : ''}${st.sel === name ? ' is-sel' : ''}`, x, y, 'data-dx': 7, 'data-dy': 4 });
+      label.textContent = r ? r.name : name;
+      if (r) { const was = svgEl('tspan', { class: 'was' }); was.textContent = ` (${name})`; label.appendChild(was); }
+      gCities.appendChild(label);
+    }
+    sizeLabels();
+  }
+
+  // dots and labels stay the same size on screen whatever the zoom; where labels would overlap, the bigger
+  // city keeps its label (the canon list runs biggest first) and the chosen city always does
+  function sizeLabels() {
+    if (!gCities || !vb) return;
+    const k = vb.w / Math.max(1, svg.clientWidth);
+    const labels = [];
+    for (const el of gCities.children) {
+      if (el.tagName === 'circle') el.setAttribute('r', (+el.dataset.r) * k);
+      else if (el.tagName === 'text') {
+        el.setAttribute('font-size', 13 * k);
+        el.setAttribute('dx', (+el.dataset.dx) * k); el.setAttribute('dy', (+el.dataset.dy) * k);
+        el.style.display = '';
+        labels.push(el);
+      }
+    }
+    const placed = [];
+    const hit = (a, b) => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+    for (const el of [...labels.filter((l) => l.classList.contains('is-sel')), ...labels.filter((l) => !l.classList.contains('is-sel'))]) {
+      let b;
+      try { b = el.getBBox(); } catch { continue; }
+      if (placed.some((p) => hit(p, b)) && !el.classList.contains('is-sel')) el.style.display = 'none';
+      else placed.push(b);
+    }
+  }
+
+  // drag to pan, wheel or pinch to zoom; a tap that didn't move picks a country or a city
+  const pointers = new Map();
+  let drag = null, pinch = null, moved = false;
+  svg.addEventListener('pointerdown', (e) => {
+    pointers.set(e.pointerId, [e.clientX, e.clientY]);
+    moved = false;
+    if (pointers.size === 1) drag = { x: e.clientX, y: e.clientY, vb: { ...vb } };
+    if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), vb: { ...vb } }; drag = null; }
+  });
+  svg.addEventListener('pointermove', (e) => {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId, [e.clientX, e.clientY]);
+    const r = svg.getBoundingClientRect();
+    if (pinch && pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      const [cx, cy] = toMap((a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
+      vb = { ...pinch.vb };
+      zoomBy(pinch.d / Math.max(1, d), cx, cy);
+      moved = true;
+    } else if (drag) {
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!moved && Math.abs(dx) + Math.abs(dy) > 4) { moved = true; svg.classList.add('dragging'); try { svg.setPointerCapture(e.pointerId); } catch { /* gone */ } }
+      if (moved) { cancelAnimationFrame(anim); setVB({ ...drag.vb, x: drag.vb.x - dx / r.width * drag.vb.w, y: drag.vb.y - dy / r.height * drag.vb.h }); }
+    }
+  });
+  const up = (e) => {
+    pointers.delete(e.pointerId);
+    if (pointers.size < 2) pinch = null;
+    if (pointers.size === 0) { drag = null; svg.classList.remove('dragging'); }
+  };
+  svg.addEventListener('pointerup', up);
+  svg.addEventListener('pointercancel', up);
+  svg.addEventListener('wheel', (e) => { e.preventDefault(); const [cx, cy] = toMap(e.clientX, e.clientY); zoomBy(Math.exp(e.deltaY * 0.0015), cx, cy); }, { passive: false });
+  svg.addEventListener('click', (e) => {
+    if (moved) { moved = false; return; }
+    const dot = e.target.closest('circle.dot');
+    if (dot) { pickCity(st.data.canon[+dot.dataset.i][0], true); return; }
+    const p = e.target.closest('path.c');
+    if (p && p.dataset.c !== st.country) { $('country').value = p.dataset.c; openCountry(p.dataset.c); }
+  });
+  $('zin').addEventListener('click', () => zoomBy(1 / 1.6));
+  $('zout').addEventListener('click', () => zoomBy(1.6));
+  $('zworld').addEventListener('click', () => goTo(world()));
+  $('zhere').addEventListener('click', () => st.country && goTo(countryBox(st.country)));
+  addEventListener('resize', () => vb && setVB(fitAspect(vb)));
+
+  // ── loading ─────────────────────────────────────────────────────────────────────────
+  async function load() {
+    [st.index, st.map] = await Promise.all([fetch('data/index.json').then((r) => r.json()), fetch('data/map.json').then((r) => r.json())]);
+    for (const c of st.index.countries) { const saved = local(`renames:${c.c}`); if (saved) st.all[c.c] = saved; }
     const sel = $('country');
     const by = {};
     for (const c of st.index.countries) (by[c.cont] ||= []).push(c);
     sel.innerHTML = Object.keys(by).sort().map((cont) => `<optgroup label="${esc(cont)}">${by[cont].map((c) => `<option value="${esc(c.c)}">${esc(c.c)} (${c.canon} cities)</option>`).join('')}</optgroup>`).join('');
-    const last = store.local('lastCountry');
+    drawMap();
+    const last = local('lastCountry');
     sel.value = st.index.countries.some((c) => c.c === last) ? last : 'Raledria';
     await openCountry(sel.value);
   }
 
   async function openCountry(c) {
     st.country = c; st.sel = null; st.shown = 60;
-    store.local('lastCountry', c);
+    local('lastCountry', c);
     const entry = st.index.countries.find((x) => x.c === c);
-    $('meta').innerHTML = 'Loading\u2026';
-    st.data = await (await fetch(entry.f)).json();
-    st.renames = store.local(`renames:${c}`) || { map: {}, shortlist: [] };
-    renderMeta(); renderCities(); renderIdeas(); renderRivers();
-    if (st.unsub) st.unsub();
-    st.unsub = null;
-    if (st.db) {
-      const timer = setTimeout(() => setSave('Saved choices can\u2019t be reached yet; showing this device\u2019s copy'), 10000);
-      st.unsub = st.db.doc(`renames/${slug(c)}`).onSnapshot((snap) => {
-        if (!snap.metadata.fromCache) { clearTimeout(timer); if ($('saveState').textContent.startsWith('Saved choices')) setSave(''); }
-        if (snap.exists && st.country === c) {
-          const d = snap.data();
-          st.renames = { map: { ...(d.map || {}) }, shortlist: [...(d.shortlist || [])] };
-          renderCities(); renderIdeas(); renderMeta();
-        }
-      }, () => { clearTimeout(timer); setSave('Saved choices can\u2019t be reached; showing this device\u2019s copy'); });
-    }
+    $('meta').textContent = 'Loading…';
+    paintProgress();
+    goTo(countryBox(c));
+    const data = await (await fetch(entry.f)).json();
+    if (st.country !== c) return;
+    st.data = data;
+    const saved = st.all[c];
+    st.renames = saved ? { map: { ...(saved.map || {}) }, shortlist: [...(saved.shortlist || [])] } : { map: {}, shortlist: [] };
+    renderAll();
   }
 
-  // \u2500\u2500 what's shown \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+  // ── what's shown ────────────────────────────────────────────────────────────────────
+  function renderAll() { renderMeta(); renderCities(); renderIdeas(); renderRivers(); drawCities(); }
+
   function renderMeta() {
     const d = st.data;
     const like = (d.like || []).map(([t, s]) => `${t} ${Math.round(100 * s)}%`).join(', ');
@@ -242,53 +449,54 @@ details summary { cursor: pointer; font-weight: 600; }
     const done = Object.keys(st.renames.map).length;
     $('meta').innerHTML = `<b>${esc(d.c)}</b> speaks ${esc(d.lang)}. Its towns are named like Earth's ${esc(like)}.${esc(settled)}`;
     $('progress').textContent = `${done} of ${d.canon.length} renamed`;
+    const placed = d.canon.filter((x) => x[2] != null).length;
+    $('mapnote').textContent = d.canon.length ? `${placed} of ${d.c}'s ${d.canon.length} canon cities have a place on your map (from your games' city list); the rest are in the list only.` : '';
   }
 
   function renderCities() {
     const d = st.data, map = st.renames.map;
-    if (!d.canon.length) { $('cities').innerHTML = '<li class="empty">This country has no canon cities yet. The name ideas are still yours to use.</li>'; return; }
-    $('cities').innerHTML = d.canon.map(([name, pop], i) => {
+    if (!d.canon.length) { $('cities').innerHTML = '<li class="empty">This country has no canon cities yet. The name ideas are still yours to use.</li>'; }
+    else $('cities').innerHTML = d.canon.map(([name, pop, lon, , cap], i) => {
       const r = map[name];
       const popTxt = pop != null ? `${Number(pop).toLocaleString(undefined, { maximumFractionDigits: 2 })} m` : '';
+      const where = cap ? 'capital' : lon == null ? 'not on the map' : '';
       return `<li class="city" tabindex="0" role="option" data-i="${i}" aria-selected="${st.sel === name}">
-        <span class="old">${esc(name)}</span><span class="pop">${esc(popTxt)}</span>
-        ${r ? `<span class="new">${esc(r.name)} <small>\u00b7 ${esc(r.english)}${r.meaning ? ` \u00b7 \u201c${esc(r.meaning)}\u201d` : ''}</small></span>` : '<span class="none">Not renamed yet</span>'}
+        <span class="old">${esc(name)}${where ? `<small>${where}</small>` : ''}</span><span class="pop">${esc(popTxt)}</span>
+        ${r ? `<span class="new">${esc(r.name)} <small>· ${esc(r.english)}${r.meaning ? ` · “${esc(r.meaning)}”` : ''}</small></span>` : '<span class="none">Not renamed yet</span>'}
       </li>`;
     }).join('');
-    const own = $('ownBox');
-    own.hidden = !st.sel;
+    $('ownBox').hidden = !st.sel;
     if (st.sel) { $('ownFor').textContent = st.sel; $('forWhom').textContent = `Choosing for ${st.sel}`; }
     else $('forWhom').textContent = 'Tap a canon city to choose for it';
   }
 
-  function matches(r) {
+  const used = () => new Set(Object.values(st.renames.map).map((r) => r.name));
+  function matches(r, u) {
     const [name, en, mean, , size, , , flags] = r;
     if (st.size !== '' && String(size) !== st.size) return false;
     if (st.kind === 'readable' && !(flags & 1)) return false;
     if (st.kind === 'worn' && (flags & 1)) return false;
     if (st.kind === 'copied' && !(flags & 2)) return false;
     if (st.kind === 'star' && !st.renames.shortlist.includes(name)) return false;
-    if (st.hideUsed && used().has(name)) return false;
+    if (st.hideUsed && u.has(name)) return false;
     if (st.q) { const q = st.q.toLowerCase(); if (!(name.toLowerCase().includes(q) || en.toLowerCase().includes(q) || mean.toLowerCase().includes(q))) return false; }
     return true;
   }
-  const used = () => new Set(Object.values(st.renames.map).map((r) => r.name));
 
   function renderIdeas() {
-    const rows = st.data.names.filter(matches);
-    const sl = new Set(st.renames.shortlist), u = used();
-    $('ideas').innerHTML = rows.slice(0, st.shown).map((r) => {
+    const u = used(), sl = new Set(st.renames.shortlist);
+    const rows = st.data.names.map((r, i) => [r, i]).filter(([r]) => matches(r, u));
+    $('ideas').innerHTML = rows.slice(0, st.shown).map(([r, i]) => {
       const [name, en, mean, ipa, size, kind, like, flags, coined] = r;
-      const i = st.data.names.indexOf(r);
       const tags = `${flags & 2 ? '<span class="tag">copied</span>' : ''}${flags & 1 ? '' : '<span class="tag">worn</span>'}${flags & 4 ? '<span class="tag">repeat</span>' : ''}`;
       return `<li class="idea s${size}${u.has(name) ? ' used' : ''}">
         <span class="nm">${esc(name)}</span>
-        <span class="en">English: <b>${esc(en)}</b> \u00b7 /${esc(ipa)}/ \u00b7 ${SIZE[size]}</span>
-        <span class="mean">\u201c${esc(mean)}\u201d</span>
-        <span class="sub">${tags}${esc(st.index.kinds[kind])}${coined ? ` \u00b7 coined in ${esc(coined)}` : ''}${st.index.likes[like] ? ` \u00b7 like ${esc(st.index.likes[like])}` : ''}</span>
+        <span class="en">English: <b>${esc(en)}</b> · /${esc(ipa)}/ · ${SIZE[size]}</span>
+        <span class="mean">“${esc(mean)}”</span>
+        <span class="sub">${tags}${esc(st.index.kinds[kind])}${coined ? ` · coined in ${esc(coined)}` : ''}${st.index.likes[like] ? ` · like ${esc(st.index.likes[like])}` : ''}</span>
         <span class="acts">
           <button type="button" class="${st.sel ? 'primary' : ''}" data-use="${i}" ${st.sel ? '' : 'disabled'} aria-label="Use ${esc(name)}${st.sel ? ` for ${esc(st.sel)}` : ''}">Use</button>
-          <button type="button" class="star" data-star="${i}" aria-pressed="${sl.has(name)}" aria-label="Shortlist ${esc(name)}">${sl.has(name) ? '\u2605' : '\u2606'}</button>
+          <button type="button" class="star" data-star="${i}" aria-pressed="${sl.has(name)}" aria-label="Shortlist ${esc(name)}">${sl.has(name) ? '★' : '☆'}</button>
         </span>
       </li>`;
     }).join('') || '<li class="empty">No names match. Try fewer filters.</li>';
@@ -297,64 +505,64 @@ details summary { cursor: pointer; font-weight: 600; }
   }
 
   function renderRivers() {
-    $('rivers').innerHTML = (st.data.rivers || []).map(([n, en, m]) => `<span class="river">${esc(n)}</span> (${esc(en)}) \u201c${esc(m)}\u201d`).join(' \u00b7 ') || 'None made.';
+    $('rivers').innerHTML = (st.data.rivers || []).map(([n, en, m]) => `<span class="river">${esc(n)}</span> (${esc(en)}) “${esc(m)}”`).join(' · ') || 'None made.';
   }
 
   function renderSettlers() {
-    const s = st.index.settlers;
-    const rows = Object.entries(s).sort((a, b) => a[1].cont.localeCompare(b[1].cont) || a[0].localeCompare(b[0])).map(([c, v]) => {
+    const rows = Object.entries(st.index.settlers).sort((a, b) => a[1].cont.localeCompare(b[1].cont) || a[0].localeCompare(b[0])).map(([c, v]) => {
       const guessed = v.origins.every(([, , ev]) => ev === "the colony's language");
       const note = st.notes[c] || {};
+      const ev = v.origins.filter(([, , e]) => e && e !== "the colony's language").map(([n, , e]) => /^DJ confirmed/.test(e) ? `${esc(n)}: confirmed by you` : `${esc(n)}: “${esc(e)}”`).join('<br>');
       return `<li data-c="${esc(c)}">
         <span class="who">${esc(c)} <span class="meta">(${esc(v.cont)})</span></span>
         <span>${v.origins.map(([n, w]) => `${esc(n)} ${Math.round(100 * w)}%`).join(', ')}</span>
-        ${guessed ? '<span class="flag">Guessed from its language only: its page names no settlers.</span>' : `<span class="ev">${v.origins.filter(([, , ev]) => ev && ev !== "the colony's language").map(([n, , ev]) => `${esc(n)}: \u201c${esc(ev)}\u201d`).join('<br>')}</span>`}
+        ${guessed ? '<span class="flag">Guessed from its language only: its page names no settlers.</span>' : `<span class="ev">${ev}</span>`}
         <div class="row">
           <label class="check"><input type="checkbox" data-ok ${note.ok ? 'checked' : ''}> Right</label>
           <input type="text" data-note placeholder="Who really settled it? (e.g. Emara and Lycroa)" value="${esc(note.note || '')}" aria-label="Correction for ${esc(c)}">
         </div>
       </li>`;
     });
-    const none = (st.index.noSettlers || []).map((c) => esc(c)).join(', ');
+    const none = (st.index.noSettlers || []).map(esc).join(', ');
     $('settlers').innerHTML = rows.join('') + (none ? `<li><span class="who">No settlers found</span><span class="ev">${none}: no settler language or colony in the canon, so nothing is copied. Note any that should copy.</span></li>` : '');
   }
 
-  // \u2500\u2500 doing \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+  // ── doing ─────────────────────────────────────────────────────────────────────────────
+  function pickCity(name, fromMap) {
+    st.sel = st.sel === name && !fromMap ? null : name;
+    renderCities(); renderIdeas(); drawCities();
+    if (st.sel) {
+      const li = $('cities').querySelector('[aria-selected="true"]');
+      if (li && fromMap) li.scrollIntoView({ block: 'nearest' });
+      if (matchMedia('(max-width: 900px)').matches) { showTab('ideas'); const r = st.renames.map[st.sel]; toast(r ? `${st.sel} is now ${r.name}; choose again to change it` : `Choosing for ${st.sel}`); }
+    }
+  }
+
   function assign(name, english, meaning, extra = {}) {
     const old = st.sel;
     if (!old) return;
     st.renames.map[old] = { name, english, meaning, ...extra };
     save();
-    toast(`${old} \u2192 ${name} (${english})`);
+    toast(`${old} → ${name} (${english})`);
     // on to the next city still to rename
-    const next = st.data.canon.map(([n]) => n).find((n) => !st.renames.map[n]);
-    st.sel = next || null;
-    $('ownName').value = ''; $('ownEn').textContent = '\u2013';
-    renderCities(); renderIdeas(); renderMeta();
+    st.sel = st.data.canon.map(([n]) => n).find((n) => !st.renames.map[n]) || null;
+    $('ownName').value = ''; $('ownEn').textContent = '–';
+    renderAll();
   }
 
   $('country').addEventListener('change', (e) => openCountry(e.target.value));
-  $('cities').addEventListener('click', (e) => {
-    const li = e.target.closest('.city');
-    if (!li) return;
-    const name = st.data.canon[+li.dataset.i][0];
-    st.sel = st.sel === name ? null : name;
-    renderCities(); renderIdeas();
-    if (st.sel && matchMedia('(max-width: 900px)').matches) { const r = st.renames.map[st.sel]; showTab('ideas'); if (r) toast(`${st.sel} is now ${r.name}; choose again to change it`); }
-  });
+  $('cities').addEventListener('click', (e) => { const li = e.target.closest('.city'); if (li) pickCity(st.data.canon[+li.dataset.i][0], false); });
   $('cities').addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('city')) { e.preventDefault(); e.target.click(); } });
   $('ideas').addEventListener('click', (e) => {
     const use = e.target.closest('[data-use]'), star = e.target.closest('[data-star]');
     if (use) { const [name, en, mean, ipa, , , , , coined] = st.data.names[+use.dataset.use]; assign(name, en, mean, { ipa, coinedIn: coined }); }
     if (star) {
-      const name = st.data.names[+star.dataset.star][0];
-      const sl = st.renames.shortlist;
-      const i = sl.indexOf(name);
+      const name = st.data.names[+star.dataset.star][0], sl = st.renames.shortlist, i = sl.indexOf(name);
       if (i >= 0) sl.splice(i, 1); else sl.push(name);
       save(); renderIdeas();
     }
   });
-  $('ownName').addEventListener('input', (e) => { $('ownEn').textContent = englishName(e.target.value) || '\u2013'; });
+  $('ownName').addEventListener('input', (e) => { $('ownEn').textContent = englishName(e.target.value) || '–'; });
   $('ownUse').addEventListener('click', () => { const v = $('ownName').value.trim(); if (v) assign(v, englishName(v), '', { own: true }); });
   $('ownName').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('ownUse').click(); });
   let qTimer = null;
@@ -368,14 +576,13 @@ details summary { cursor: pointer; font-weight: 600; }
   $('more').addEventListener('click', () => { st.shown += 60; renderIdeas(); });
   $('copy').addEventListener('click', async () => {
     const d = st.data;
-    const lines = d.canon.map(([n]) => n).filter((n) => st.renames.map[n]).map((n) => { const r = st.renames.map[n]; return `${n} \u2192 ${r.name} | ${r.english}${r.meaning ? ` | \u201c${r.meaning}\u201d` : ''}`; });
-    const text = `${d.c}\n${lines.join('\n')}`;
+    const lines = d.canon.map(([n]) => n).filter((n) => st.renames.map[n]).map((n) => { const r = st.renames.map[n]; return `${n} → ${r.name} | ${r.english}${r.meaning ? ` | “${r.meaning}”` : ''}`; });
     if (!lines.length) { toast('Nothing renamed in this country yet'); return; }
+    const text = `${d.c}\n${lines.join('\n')}`;
     try { await navigator.clipboard.writeText(text); toast(`Copied ${lines.length} renames`); }
     catch { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.top = '0'; document.body.appendChild(ta); ta.select(); toast('Press copy to take the selected list'); setTimeout(() => ta.remove(), 15000); }
   });
   const showTab = (t) => {
-    st.tab = t;
     $('tabCities').setAttribute('aria-selected', String(t === 'cities')); $('tabIdeas').setAttribute('aria-selected', String(t === 'ideas'));
     $('paneCities').dataset.hidden = String(t !== 'cities'); $('paneIdeas').dataset.hidden = String(t !== 'ideas');
   };
@@ -384,7 +591,7 @@ details summary { cursor: pointer; font-weight: 600; }
   showTab('cities');
   $('settlersBtn').addEventListener('click', () => { renderSettlers(); $('paneSettlers').hidden = false; $('paneSettlers').scrollIntoView({ block: 'start' }); });
   $('settlersClose').addEventListener('click', () => { $('paneSettlers').hidden = true; });
-  let noteTimers = {};
+  const noteTimers = {};
   $('settlers').addEventListener('input', (e) => {
     const li = e.target.closest('li[data-c]'); if (!li) return;
     const c = li.dataset.c;
@@ -392,13 +599,25 @@ details summary { cursor: pointer; font-weight: 600; }
     noteTimers[c] = setTimeout(() => saveNote(c, { ok: li.querySelector('[data-ok]').checked, note: li.querySelector('[data-note]').value.trim() }), 700);
   });
 
-  // the store, when this view has one: choices follow you between devices
+  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith('settler:')) st.notes[k.slice(8)] = JSON.parse(localStorage.getItem(k)); } } catch { /* no storage */ }
+
+  // the store, when this view has one: choices follow you between devices, and fill in the map
   (async () => {
     try {
       const db = await window.claude?.use?.('db');
       if (!db) { setSave('Saved on this device only'); return; }
       st.db = db;
-      if (st.country) openCountry(st.country);
+      const timer = setTimeout(() => setSave('Saved choices can’t be reached yet; showing this device’s copy'), 10000);
+      db.collection('renames').onSnapshot((snap) => {
+        if (!snap.metadata.fromCache) { clearTimeout(timer); if ($('saveState').textContent.startsWith('Saved choices')) setSave(''); }
+        for (const doc of snap.docs) { const d = doc.data(); if (d?.country) st.all[d.country] = d; }
+        paintProgress();
+        const cur = st.all[st.country];
+        if (cur && st.data && !snap.metadata.hasPendingWrites) {
+          st.renames = { map: { ...(cur.map || {}) }, shortlist: [...(cur.shortlist || [])] };
+          renderMeta(); renderCities(); renderIdeas(); drawCities();
+        }
+      }, () => { clearTimeout(timer); setSave('Saved choices can’t be reached; showing this device’s copy'); });
       db.collection('settlers').onSnapshot((snap) => {
         for (const doc of snap.docs) { const d = doc.data(); if (d?.country) st.notes[d.country] = { ok: !!d.ok, note: d.note || '' }; }
         if (!$('paneSettlers').hidden) renderSettlers();
@@ -406,7 +625,6 @@ details summary { cursor: pointer; font-weight: 600; }
     } catch { setSave('Saved on this device only'); }
   })();
 
-  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith('settler:')) st.notes[k.slice(8)] = JSON.parse(localStorage.getItem(k)); } } catch { /* no storage */ }
-  loadIndex().catch(() => { $('meta').textContent = 'The name lists could not be loaded. Reload the page to try again.'; });
+  load().catch(() => { $('meta').textContent = 'The name lists could not be loaded. Reload the page to try again.'; });
 })();
 </script>
