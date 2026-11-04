@@ -8,6 +8,11 @@
  *   node scripts/build-placenames.js Dahe Lycroa ... [--count 1000]   these countries
  *   node scripts/build-placenames.js --all [--count 1000]              every country with a language
  *
+ * A colony of Atirha or New Ayre (data/settlers.json) also copies its
+ * homelands' town names as Earth's settler countries do (Boston, Perth,
+ * Córdoba), and is named first like the United States or Latin America.
+ * Every name also has an English form, in the letters A to Z only.
+ *
  * Writes data/placenames/<Country>.json and .csv. Proposals only: nothing here
  * touches the wiki or the canon city lists. No made name repeats a canon city's
  * name; a made one repeats only as Earth's do (Newton, Neustadt), within its
@@ -35,7 +40,11 @@ const doc = JSON.parse(fs.readFileSync(path.join(root, 'data/languages.json'), '
 const byId = new Map(doc.languages.map((l) => [l.id, l]));
 const rootOf = (id) => { let n = byId.get(id); while (n?.parentId && byId.has(n.parentId)) n = byId.get(n.parentId); return n; };
 
-const wanted = args.includes('--all') ? Object.keys(gaz.states) : args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--count');
+// who settled each colony of Atirha and New Ayre (data/settlers.json, from the wiki): a colony copies its homelands' town names
+const SETTLERS = JSON.parse(fs.readFileSync(path.join(root, 'data/settlers.json'), 'utf8'));
+const asked = args.includes('--all') ? Object.keys(gaz.states) : args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--count');
+// (the homelands first, so a colony can copy their made names too)
+const wanted = [...asked.filter((c) => !SETTLERS.colonies[c]), ...asked.filter((c) => SETTLERS.colonies[c])];
 const unknown = wanted.filter((c) => !gaz.states[c]);
 if (unknown.length) console.log(`No such country in the gazetteer: ${unknown.join(', ')}`);
 
@@ -47,6 +56,30 @@ const outDir = path.join(root, 'data/placenames');
 fs.mkdirSync(outDir, { recursive: true });
 const csvCell = (v) => { const s = String(v ?? ''); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
 const started = Date.now();
+const madeIn = new Map();
+const madeNamesOf = (nation) => {
+    if (!madeIn.has(nation)) {
+        try { madeIn.set(nation, JSON.parse(fs.readFileSync(path.join(outDir, `${nation}.json`), 'utf8')).names); } catch { madeIn.set(nation, []); }
+    }
+    return madeIn.get(nation);
+};
+// a colony's homelands: their canon towns (with their names' sounds in the homeland's language) and their made ones
+const transfersFor = (country) => {
+    const col = SETTLERS.colonies[country];
+    if (!col) return null;
+    const rates = REAL.transfers?.[col.rates];
+    if (!rates) return null;
+    const sources = Object.entries(col.origins).filter(([nation]) => gaz.states[nation]).map(([nation, weight]) => {
+        const home = gaz.states[nation];
+        const hl = (home.official || []).find((id) => byId.has(id) && id !== 'lastnu');
+        return { nation, weight,
+            // (a canon name's bracket, "Fabiqu (Ov)", tells two towns apart at home; a colony copies the name)
+            canon: (home.cities || []).map((c) => ({ name: String(c.name).replace(/\s*\(.*\)\s*$/, ''), ipa: (hl && c.read?.[hl]?.ipa) || '' })),
+            made: madeNamesOf(nation).filter((r) => !['again', 'saint', 'person', 'transfer'].includes(r.shape) && !r.sameAs && !r.alsoIn && !r.name.includes('('))
+                .map((r) => ({ name: r.name, english: r.english, ipa: r.ipa, rank: r.rank, meaning: r.meaning })) };
+    });
+    return { ...rates, sources, ownCanon: new Set((gaz.states[country].cities || []).map((c) => String(c.name).toLowerCase())) };
+};
 for (const country of wanted.filter((c) => gaz.states[c])) {
     const st = gaz.states[country];
     // its official language; where that is Lastnu (made, with no past to coin in) or none of the chart's, the language its
@@ -72,13 +105,16 @@ for (const country of wanted.filter((c) => gaz.states[c])) {
     const foundersAt = (state) => makePeople(state, customs, { count: 500, seed: `founders:${country}:${state.langId}` })
         .map((p) => ({ form: p.given?.form, spelling: p.given?.spelling, family: p.family ? { spelling: p.family.spelling, ipa: p.family.ipa } : null }))
         .filter((p) => p.form?.length);
-    const made = makePlaceNames(project, lang, derive('placenames', country, lang), { count, real: REAL, taken, country, foundersAt });
+    const made = makePlaceNames(project, lang, derive('placenames', country, lang), { count, real: REAL, taken, country, foundersAt,
+        transfers: transfersFor(country), namedLike: SETTLERS.colonies[country]?.namedLike || null });
+    madeIn.set(country, made.names);
     const rows = made.names.map((n) => ({ country, language: now.node?.name ?? lang, ...n }));
     fs.writeFileSync(path.join(outDir, `${country}.json`), JSON.stringify({ country, language: lang, made: new Date().toISOString(),
-        namedLike: made.habit?.traditions, rivers: made.rivers, names: rows }, null, 1));
-    const cols = ['rank', 'name', 'ipa', 'meaning', 'shape', 'head', 'mod', 'like', 'coinedIn', 'coinedSpelling', 'worn', 'readable', 'founder', 'river', 'sameAs'];
+        namedLike: made.habit?.traditions, settledFrom: SETTLERS.colonies[country]?.origins || null, rivers: made.rivers, names: rows }, null, 1));
+    const cols = ['rank', 'name', 'english', 'ipa', 'meaning', 'shape', 'head', 'mod', 'like', 'coinedIn', 'coinedSpelling', 'worn', 'readable', 'founder', 'river', 'sameAs', 'alsoIn'];
     fs.writeFileSync(path.join(outDir, `${country}.csv`), `${cols.join(',')}\n${rows.map((r) => cols.map((c) => csvCell(r[c])).join(',')).join('\n')}\n`);
     const like = (made.habit?.traditions || []).map((x) => x.name).join(' + ');
-    console.log(`${country.padEnd(22)} ${String(rows.length).padStart(5)} names in ${((now.node?.name ?? lang) + because).padEnd(18)} like ${like.padEnd(24)} ${((Date.now() - t) / 1000).toFixed(1)} s   e.g. ${rows.slice(0, 4).map((r) => r.name).join(', ')}`);
+    const copied = rows.filter((r) => r.shape === 'transfer').length;
+    console.log(`${country.padEnd(22)} ${String(rows.length).padStart(5)} names in ${((now.node?.name ?? lang) + because).padEnd(18)} like ${like.padEnd(24)}${copied ? ` ${copied} copied` : ''} ${((Date.now() - t) / 1000).toFixed(1)} s   e.g. ${rows.slice(0, 4).map((r) => r.name).join(', ')}`);
 }
 console.log(`Done in ${((Date.now() - started) / 1000).toFixed(0)} s; ${taken.size} names taken in all.`);

@@ -50,7 +50,7 @@ for (const id of ['lycroan', 'standard-dahen', 'pelugrotoan']) {
 }
 
 // ── The made names ────────────────────────────────────────────────────────────
-const SHAPES = new Set(['compound', 'simplex', 'possessive', 'people', 'saint', 'again', 'person']);
+const SHAPES = new Set(['compound', 'simplex', 'possessive', 'people', 'saint', 'again', 'person', 'transfer']);
 for (const id of ['lycroan', 'standard-dahen']) {
     const taken = new Map([['canonopolis', 'canon']]);
     const made = makePlaceNames(projectInWorld(id), id, derive('test-placenames', id), { count: 300, real, taken, country: `test-${id}` });
@@ -69,6 +69,22 @@ for (const id of ['lycroan', 'standard-dahen']) {
     ok(`${id}: most modifiers someone's or something's name`, comp.length < 10 || (named > 0.45 && named < 0.95), named.toFixed(2));
     ok(`${id}: a real town beside most names`, ns.filter((r) => r.like).length / ns.length > 0.8);
     ok(`${id}: the biggest places never repeat`, !ns.slice(0, 6).some((r) => r.sameAs || r.alsoIn));
+    ok(`${id}: every name in English letters too`, ns.every((r) => /^[A-Za-z ()]+$/.test(r.english || '')), ns.find((r) => !/^[A-Za-z ()]+$/.test(r.english || ''))?.english);
+}
+
+// ── A colony copies its homeland's towns, as Earth's settler countries do ────────
+{
+    const home = { nation: 'Homeland', weight: 1, canon: [{ name: 'Bigtown', ipa: 'biɡtaun' }, { name: 'Oldport', ipa: 'oldport' }],
+        made: Array.from({ length: 200 }, (_, i) => ({ name: `Smallplace${String.fromCharCode(97 + (i % 26))}${String.fromCharCode(97 + Math.floor(i / 26))}`, english: 'Smallplace', ipa: 'smal', rank: i + 1 })) };
+    const made = makePlaceNames(projectInWorld('emaran'), 'emaran', derive('test-colony'), { count: 400, real, taken: new Map(), country: 'test-colony',
+        transfers: { ...real.transfers.anglo, sources: [home], ownCanon: new Set(['oldport']) }, namedLike: 'American' });
+    const copied = made.names.filter((r) => r.shape === 'transfer');
+    const share = copied.length / made.names.length;
+    ok('a colony copies about one town in ten (Earth: 9-11%)', share > 0.05 && share < 0.2, share.toFixed(3));
+    ok('a colony never copies its own canon town', !made.names.some((r) => r.name.toLowerCase() === 'oldport'));
+    ok('a copied name says where it came from', copied.every((r) => r.from?.nation === 'Homeland' && /after the/.test(r.meaning)));
+    ok('a colony is named like the United States first', made.habit.traditions[0].name === 'American');
+    ok('Earth: settler countries copy more among their biggest towns', real.transfers.anglo.bands.largest > real.transfers.anglo.bands.small);
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

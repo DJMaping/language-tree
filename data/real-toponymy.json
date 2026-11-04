@@ -14502,5 +14502,127 @@
   },
   "repeats": 0.177,
   "linked": 0.035
+ },
+ "transfers": {
+  "anglo": {
+   "countries": {
+    "US": {
+     "towns": 21043,
+     "share": 0.098,
+     "newShare": 0.039,
+     "fromTop10": 0.424,
+     "bands": {
+      "largest": 0.14,
+      "large": 0.102,
+      "middle": 0.098,
+      "small": 0.096
+     }
+    },
+    "CA": {
+     "towns": 1969,
+     "share": 0.117,
+     "newShare": 0.026,
+     "fromTop10": 0.372,
+     "bands": {
+      "largest": 0.256,
+      "large": 0.204,
+      "middle": 0.13,
+      "small": 0.095
+     }
+    },
+    "AU": {
+     "towns": 1633,
+     "share": 0.094,
+     "newShare": 0.0,
+     "fromTop10": 0.405,
+     "bands": {
+      "largest": 0.156,
+      "large": 0.13,
+      "middle": 0.116,
+      "small": 0.076
+     }
+    },
+    "NZ": {
+     "towns": 431,
+     "share": 0.104,
+     "newShare": 0.044,
+     "fromTop10": 0.4,
+     "bands": {
+      "largest": 0.375,
+      "large": 0.171,
+      "middle": 0.101,
+      "small": 0.089
+     }
+    }
+   },
+   "bands": {
+    "largest": 0.232,
+    "large": 0.152,
+    "middle": 0.111,
+    "small": 0.089
+   },
+   "newShare": 0.027,
+   "fromTop10": 0.4
+  },
+  "latin": {
+   "countries": {
+    "AR": {
+     "towns": 1187,
+     "share": 0.066,
+     "newShare": 0.0,
+     "fromTop10": 0.244,
+     "bands": {
+      "largest": 0.174,
+      "large": 0.063,
+      "middle": 0.096,
+      "small": 0.048
+     }
+    },
+    "MX": {
+     "towns": 16829,
+     "share": 0.028,
+     "newShare": 0.021,
+     "fromTop10": 0.319,
+     "bands": {
+      "largest": 0.062,
+      "large": 0.016,
+      "middle": 0.025,
+      "small": 0.03
+     }
+    },
+    "CL": {
+     "towns": 288,
+     "share": 0.059,
+     "newShare": 0.0,
+     "fromTop10": 0.353,
+     "bands": {
+      "largest": 0.0,
+      "large": 0.0,
+      "middle": 0.103,
+      "small": 0.046
+     }
+    },
+    "BR": {
+     "towns": 5787,
+     "share": 0.027,
+     "newShare": 0.101,
+     "fromTop10": 0.139,
+     "bands": {
+      "largest": 0.078,
+      "large": 0.03,
+      "middle": 0.037,
+      "small": 0.02
+     }
+    }
+   },
+   "bands": {
+    "largest": 0.079,
+    "large": 0.027,
+    "middle": 0.065,
+    "small": 0.036
+   },
+   "newShare": 0.031,
+   "fromTop10": 0.264
+  }
  }
 }

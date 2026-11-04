@@ -35,6 +35,8 @@ def kind(r):
     if s == 'compound':
         mod = 'person' if r.get('founder') else 'river' if r.get('river') else r.get('mod') or 'name'
         return f"{mod} + {r.get('head')}"
+    if s == 'transfer':
+        return f"copied from {r['from']['nation']}" + (' (made new)' if r.get('mod') == 'new' else '')
     if s == 'possessive':
         return "someone's (possessive)" if r.get('founder') else 'place of a thing (possessive)'
     return {'people': "a people's name", 'saint': 'saint', 'again': f"{r.get('mod')} + an older town's name", 'simplex': f"{r.get('head')} alone",
@@ -49,29 +51,30 @@ def bold_header(ws, widths):
     ws.freeze_panes = 'A2'
 
 
-HEAD = ['City Name', 'Meaning', 'Pronunciation (IPA)', 'Size', 'Kind', 'Named like (real towns)', 'Name coined in', 'Coined as', 'Still readable',
+HEAD = ['City Name', 'Name in English', 'Meaning', 'Pronunciation (IPA)', 'Size', 'Kind', 'Named like (real towns)', 'Name coined in', 'Coined as', 'Still readable',
         'Same name as rank', 'Same name also in']
 for continent, countries in by_continent.items():
     wb = Workbook()
     about = wb.active
     about.title = 'About'
-    about.append(['Country', 'Language', 'Names its towns like (Earth)', 'Names', 'Rivers'])
+    about.append(['Country', 'Language', 'Names its towns like (Earth)', 'Settled from (copies their town names)', 'Names', 'Rivers'])
     rivers = wb.create_sheet('Rivers')
-    rivers.append(['Country', 'River', 'Meaning', 'Pronunciation (IPA)', 'Name coined in', 'Coined as'])
+    rivers.append(['Country', 'River', 'River in English', 'Meaning', 'Pronunciation (IPA)', 'Name coined in', 'Coined as'])
     for country, data in countries:
         like = ', '.join(f"{t['name']} ({round(100 * t['share'])}%)" for t in data.get('namedLike') or [])
-        about.append([country, data['names'][0]['language'] if data['names'] else data['language'], like, len(data['names']), len(data.get('rivers') or [])])
+        settled = ', '.join(f"{k} ({round(100 * v)}%)" for k, v in (data.get('settledFrom') or {}).items())
+        about.append([country, data['names'][0]['language'] if data['names'] else data['language'], like, settled, len(data['names']), len(data.get('rivers') or [])])
         for rv in data.get('rivers') or []:
-            rivers.append([country, rv['name'], rv['meaning'], rv['ipa'], rv['coinedIn'], rv.get('coinedSpelling', '')])
+            rivers.append([country, rv['name'], rv.get('english', ''), rv['meaning'], rv['ipa'], rv['coinedIn'], rv.get('coinedSpelling', '')])
         ws = wb.create_sheet(country[:31])
         ws.append(HEAD)
         n = len(data['names'])
         for r in data['names']:
-            ws.append([r['name'], r['meaning'], r['ipa'], SIZE(r['rank'], n), kind(r), r.get('like', ''), r['coinedIn'], r.get('coinedSpelling', ''),
+            ws.append([r['name'], r.get('english', ''), r['meaning'], r['ipa'], SIZE(r['rank'], n), kind(r), r.get('like', ''), r['coinedIn'], r.get('coinedSpelling', ''),
                        'yes' if r.get('readable') else 'no, worn past reading', r.get('sameAs') or '', r.get('alsoIn') or ''])
-        bold_header(ws, [24, 34, 24, 9, 26, 44, 22, 24, 20, 10, 16])
-    bold_header(about, [22, 20, 40, 8, 8])
-    bold_header(rivers, [22, 20, 26, 22, 22, 22])
+        bold_header(ws, [24, 22, 34, 24, 9, 26, 44, 22, 24, 20, 10, 16])
+    bold_header(about, [22, 20, 40, 34, 8, 8])
+    bold_header(rivers, [22, 20, 20, 26, 22, 22, 22])
     out = os.path.join(DIR, f'{continent} Generated Names.xlsx')
     wb.save(out)
     print(f'{continent}: {len(countries)} countries, {sum(len(d["names"]) for _, d in countries)} names -> {out}')

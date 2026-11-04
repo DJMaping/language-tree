@@ -1,0 +1,480 @@
+{
+ "_readme": "Who settled each colony of Atirha and New Ayre, for the copied town names (js/engine/lexicon/placenames.js, transfers). The first origin is the home nation of the colony's language (weight 0.7); the rest are the nations its wiki page names in sentences about colonisation, settlement, exploration or immigration (0.3 between them, by how often). Built 4 Nov 2026 from miraheze-local/pages/Main; edit freely.",
+ "rates": null,
+ "colonies": {
+  "Aetintio": {
+   "continent": "Atirha",
+   "origins": {
+    "Taval": 1.0
+   },
+   "evidence": {
+    "Taval": "the colony's language"
+   },
+   "rates": "anglo",
+   "namedLike": "American"
+  },
+  "Andsaudare": {
+   "continent": "New Ayre",
+   "origins": {
+    "Taval": 1.0
+   },
+   "evidence": {
+    "Taval": "the colony's language"
+   },
+   "rates": "latin",
+   "namedLike": "Spanish"
+  },
+  "Aplasia": {
+   "continent": "New Ayre",
+   "origins": {
+    "Emara": 0.556,
+    "Lycroa": 0.444
+   },
+   "evidence": {
+    "Emara": "{{Infobox country\n| conventional_long_name = Republic of Aplasia\n| native_name            = ''__''  - Aplasian creole<br>Lastnu\n| image_flag             = Aplasia Flag.png\n| image_coat             = \n| symbol_type       ",
+    "Lycroa": "Historically dominated by the Liokono and Kina tribes, Aplasia was colonised by the Lycroans before coming under Emaran control in the mid 16th century."
+   },
+   "rates": "latin",
+   "namedLike": "American"
+  },
+  "Arbiya": {
+   "continent": "Atirha",
+   "origins": {
+    "Lycroa": 0.7,
+    "Taval": 0.15,
+    "Emara": 0.15
+   },
+   "evidence": {
+    "Lycroa": "While the south saw Tavalan and Ayuman colonisation, the northern territories were settled by Lycroan and Emaran traders starting in 1391.",
+    "Taval": "While the south saw Tavalan and Ayuman colonisation, the northern territories were settled by Lycroan and Emaran traders starting in 1391.",
+    "Emara": "While the south saw Tavalan and Ayuman colonisation, the northern territories were settled by Lycroan and Emaran traders starting in 1391."
+   },
+   "rates": "anglo",
+   "namedLike": "American"
+  },
+  "Astye": {
+   "continent": "New Ayre",
+   "origins": {
+    "Taval": 1.0
+   },
+   "evidence": {
+    "Taval": "The Tavalan first landed in Kavirro in 1333, and by the mid-14th century, they had colonised much of present-day Astye and established the New Kingdom of Maalle, with Heslian as its capital."
+   },
+   "rates": "latin",
+   "namedLike": "Spanish"
+  },
+  "Crila Republic": {
+   "continent": "New Ayre",
+   "origins": {
+    "Taval": 1.0
+   },
+   "evidence": {
+    "Taval": "the colony's language"
+   },
+   "rates": "latin",
+   "namedLike": "Spanish"
+  },
+  "Curata": {
+   "continent": "Atirha",
+   "origins": {
+    "Emara": 1.0
+   },
+   "evidence": {
+    "Emara": "{{Infobox country\n| conventional_long_name = Republic of Curata\n| native_name            = ''__''  - Emaran\n| image_flag             = Curata Flag.png\n| image_coat             = \n| symbol_type            = \n| national_mo"
+   },
+   "rates": "anglo",
+   "namedLike": "American"
+  },
+  "Disal Nila": {
+   "continent": "Atirha",
+   "origins": {
+    "Easuhura": 0.7,
+    "Lycroa": 0.15,
+    "Merela Sta": 0.15
+   },
+   "evidence": {
+    "Easuhura": "{{Infobox country\n| conventional_long_name = Federal Republic of Disal Nila\n| native_name            = ''__''  - Easuhuran\n| image_flag             = Disal Nila Flag.png\n| image_coat             = \n| symbol_type         ",
+    "Lycroa": "Disal Nila was inhabited as early as 1243 by the first Merelan and Lycroan settlers.",
+    "Merela Sta": "Disal Nila was inhabited as early as 1243 by the first Merelan and Lycroan settlers."
+   },
+   "rates": "anglo",
+   "namedLike": "American"
+  },
+  "Elja and Munusia": {
+   "continent": "New Ayre",
+   "origins": {
+    "Easuhura": 1.0
+   },
+   "evidence": {
+    "Easuhura": "{{Infobox country\n| conventional_long_name = Federal Republic of Elja and Munusia\n| native_name            = ''__''  - Easuhuran\n| image_flag             = Elja and Munusia Flag.png\n| image_coat             = Elja and Mu"
+   },
+   "rates": "latin",
+   "namedLike": "American"
+  },
+  "Etirha": {
+   "continent": "Atirha",
+   "origins": {
+    "Merela Sta": 0.7,
+    "Taval": 0.15,
+    "Siana": 0.15
+   },
+   "evidence": {
+    "Merela Sta": "{{Infobox country\n| conventional_long_name = United Provinces of Etirha\n| native_name            = ''__''  - Ersuckl\n''__''  - Lastnu\n| image_flag             = Etirha Flag.png\n| image_coat             = \n| symbol_type  ",
+    "Taval": "The continent of Atirha was first discovered by Tavalan traders in 1240, and the earliest known settlement was located in what is now Peka.",
+    "Siana": "As a consequence of various armed conflicts, Redea (modern-day Siana) ceded its colony of Ternjmeia in the Redea succession war."
+   },
+   "rates": "anglo",
+   "namedLike": "American"
+  },
+  "Fincen": {
+   "continent": "Atirha",
+   "origins": {
+    "Emara": 1.0
+   },
+   "evidence": {
+    "Emara": "In the beginning of the 15th century, the Emaran Empire settled Puchala, incorporating it into the Colony of Fincen ruled from Drexa."
+   },
+   "rates": "anglo",
+   "namedLike": "American"
+  },
+  "Gaeiya": {
+   "continent": "Atirha",
+   "origins": {
+    "Emara": 1.0
+   },
+   "evidence": {
+    "Emara": "{{Infobox country\n| conventional_long_name = Federal Republic of Gaeiya\n| native_name            = ''__''  - Emaran\n| image_flag             = Gaeiya Flag.png\n| image_coat             = \n| symbol_type            = \n| nat"
+   },
+   "rates": "anglo",
+   "namedLike": "American"
+  },
+  "Genaire": {
+   "continent": "Atirha",
+   "origins": {
+    "Emara": 0.7,
+    "Taval": 0.3
+   },
+   "evidence": {
+    "Emara": "{{Infobox country\n| conventional_long_name = Republic of Genaire\n| native_name            = ''__''  - Emaran\n| image_flag             = Genaire Flag.png\n| image_coat             = \n| symbol_type            = \n| national_",
+    "Taval": "Beginning in the 16th century, Tavalan and Emaran expeditions explored and later settled along the Ipfehr Bay."
+   },
+   "rates": "anglo",
+   "namedLike": "American"
+  },
+  "Grazail": {
+   "continent": "Atirha",
+   "origins": {
+    "Estijan": 1.0
+   },
+   "evidence": {
+    "Estijan": "{{Infobox country\n| conventional_long_name = Republic of Grazail\n| native_name            = ''__''  - Estijan\n| image_flag             = Grazail Flag.png\n| image_coat             = \n| symbol_type            = \n| national"
+   },
+   "rates": "anglo",
+   "namedLike": "American"
+  },
+  "Guise": {
+   "continent": "Atirha",
+   "origins": {
+    "Emara": 0.7,
+    "Taval": 0.15,
+    "Lycroa": 0.15
+   },
+   "evidence": {
+    "Emara": "{{Infobox country\n| conventional_long_name = Republic of Guise\n| native_name            = ''__''  - Emaran\n| image_flag             = Guise Flag.png\n| image_coat             = Guise coat of arms.png\n| symbol_type        ",
+    "Taval": "The area of Guise was first colonised by the Tavalans in 1273.",
+    "Lycroa": "The colony was taken over by Lycroa around 1325 after the Aniqen disappearance."
+   },
+   "rates": "anglo",
+   "namedLike": "American"
+  },
+  "Hiwush": {
+   "continent": "New Ayre",
+   "origins": {
+    "Easuhura": 0.7,
+    "Taval": 0.3
+   },
+   "evidence": {
+    "Easuhura": "{{Infobox country\n| conventional_long_name = Republic of Hiwush\n| native_name            = ''__''  - Hiwushi<br>''__''  - Easuhuran\n| image_flag             = Hiwush Flag.png\n| image_coat             = \n| symbol_type    ",
+    "Taval": "{{Infobox country\n| conventional_long_name = Republic of Hiwush\n| native_name            = ''__''  - Hiwushi<br>''__''  - Easuhuran\n| image_flag             = Hiwush Flag.png\n| image_coat             = \n| symbol_type    "
+   },
+   "rates": "latin",
+   "namedLike": "American"
+  },
+  "Isari": {
+   "continent": "New Ayre",
+   "origins": {
+    "Taval": 1.0
+   },
+   "evidence": {
+    "Taval": "{{Infobox country\n| conventional_long_name = Republic of Isari\n| native_name            = ''__''  - Alqiran<br>''__''  - Isarian\n| image_flag             = Isari Flag.png\n| image_coat             = \n| symbol_type        "
+   },
+   "rates": "latin",
+   "namedLike": "Spanish"
+  },
+  "Laselteh": {
+   "continent": "Atirha",
+   "origins": {
+    "Estijan": 1.0
+   },
+   "evidence": {
+    "Estijan": "{{Infobox country\n| conventional_long_name = Republic of Laselteh\n| native_name            = ''__''  - Estijan\n| image_flag             = Laselteh Flag.png\n| image_coat             = \n| symbol_type            = \n| nation"
+   },
+   "rates": "anglo",
+   "namedLike": "American"
+  },
+  "Lasri": {
+   "continent": "Atirha",
+   "origins": {
+    "Taval": 1.0
+   },
+   "evidence": {
+    "Taval": "the colony's language"
+   },
+   "rates": "anglo",
+   "namedLike": "American"
+  },
+  "Maalle": {
+   "continent": "New Ayre",
+   "origins": {
+    "Taval": 1.0
+   },
+   "evidence": {
+    "Taval": "{{Infobox country\n| conventional_long_name = Republic of Maalle\n| native_name            = ''__''  - Alqiran\n| image_flag             = Maalle Flag.png\n| image_coat             = \n| symbol_type            = \n| national_m"
+   },
+   "rates": "latin",
+   "namedLike": "Spanish"
+  },
+  "Mendereide": {
+   "continent": "New Ayre",
+   "origins": {
+    "Taval": 1.0
+   },
+   "evidence": {
+    "Taval": "the colony's language"
+   },
+   "rates": "latin",
+   "namedLike": "Spanish"
+  },
+  "Metndria": {
+   "continent": "Atirha",
+   "origins": {
+    "Taval": 1.0
+   },
+   "evidence": {
+    "Taval": "the colony's language"
+   },
+   "rates": "anglo",
+   "namedLike": "American"
+  },
+  "New Misos": {
+   "continent": "Atirha",
+   "origins": {
+    "Taval": 1.0
+   },
+   "evidence": {
+    "Taval": "the colony's language"
+   },
+   "rates": "anglo",
+   "namedLike": "American"
+  },
+  "Nia": {
+   "continent": "New Ayre",
+   "origins": {
+    "Taval": 1.0
+   },
+   "evidence": {
+    "Taval": "the colony's language"
+   },
+   "rates": "latin",
+   "namedLike": "Spanish"
+  },
+  "Niretui and Anulan": {
+   "continent": "New Ayre",
+   "origins": {
+    "Estijan": 1.0
+   },
+   "evidence": {
+    "Estijan": "{{Infobox country\n| conventional_long_name = Federal Republic of Niretui and Anulan\n| native_name            = ''__''  - Estijan\n| image_flag             = Niretui and Anulan Flag.png\n| image_coat             = \n| symbol"
+   },
+   "rates": "latin",
+   "namedLike": "American"
+  },
+  "Ohtina": {
+   "continent": "New Ayre",
+   "origins": {
+    "Taval": 1.0
+   },
+   "evidence": {
+    "Taval": "the colony's language"
+   },
+   "rates": "latin",
+   "namedLike": "Spanish"
+  },
+  "Peka": {
+   "continent": "Atirha",
+   "origins": {
+    "Lycroa": 1.0
+   },
+   "evidence": {
+    "Lycroa": "infobox: Lycroan Colony"
+   },
+   "rates": "anglo",
+   "namedLike": "American"
+  },
+  "Pelan": {
+   "continent": "Atirha",
+   "origins": {
+    "Lycroa": 0.7,
+    "Emara": 0.3
+   },
+   "evidence": {
+    "Lycroa": "infobox: Lycroan Colony",
+    "Emara": "infobox: Emaran Colony"
+   },
+   "rates": "anglo",
+   "namedLike": "American"
+  },
+  "Phuris": {
+   "continent": "Atirha",
+   "origins": {
+    "Taval": 0.667,
+    "Emara": 0.333
+   },
+   "evidence": {
+    "Taval": "infobox: Tavalan Colony",
+    "Emara": "{{Infobox country\n| conventional_long_name = Federal Republic of Phuris\n| native_name            = ''__''  - Lastnu\n| image_flag             = Phuris Flag.png\n| image_coat             = \n| symbol_type            = \n| nat"
+   },
+   "rates": "anglo",
+   "namedLike": "American"
+  },
+  "Prstreula": {
+   "continent": "New Ayre",
+   "origins": {
+    "Taval": 1.0
+   },
+   "evidence": {
+    "Taval": "the colony's language"
+   },
+   "rates": "latin",
+   "namedLike": "Spanish"
+  },
+  "Raledria": {
+   "continent": "Atirha",
+   "origins": {
+    "Emara": 0.7,
+    "Taval": 0.15,
+    "Lycroa": 0.15
+   },
+   "evidence": {
+    "Emara": "Subsequent Lycroan and Emaran colonization began with the first settlement in the Colonies at Tirna bay in 1391.",
+    "Taval": "Tavalan exploration and colonization led to the establishment of Itanor in 1513 , part of modern day Guise , the first Ayuman colony on the continent.",
+    "Lycroa": "Subsequent Lycroan and Emaran colonization began with the first settlement in the Colonies at Tirna bay in 1391."
+   },
+   "rates": "anglo",
+   "namedLike": "American"
+  },
+  "Rethern": {
+   "continent": "New Ayre",
+   "origins": {
+    "Lycroa": 1.0
+   },
+   "evidence": {
+    "Lycroa": "{{Infobox country\n| conventional_long_name = Republic of Rethern\n| native_name            = ''__''  - Lycroan\n| image_flag             = Rethern Flag.png\n| image_coat             = \n| symbol_type            = \n| national"
+   },
+   "rates": "latin",
+   "namedLike": "American"
+  },
+  "Rkmepuia": {
+   "continent": "New Ayre",
+   "origins": {
+    "Emara": 0.7,
+    "Lycroa": 0.3
+   },
+   "evidence": {
+    "Emara": "{{Infobox country\n| conventional_long_name = Republic of Rkmepuia\n| native_name            = ''__''  - Rkmepuii Emaran \n| image_flag             = Rkmepuia Flag.png\n| image_coat             = \n| symbol_type            = ",
+    "Lycroa": "infobox: Lycroan Colony"
+   },
+   "rates": "latin",
+   "namedLike": "American"
+  },
+  "Tomscilus": {
+   "continent": "Atirha",
+   "origins": {
+    "Taval": 1.0
+   },
+   "evidence": {
+    "Taval": "{{Infobox country\n| conventional_long_name = Republic of Tomscilus\n| native_name            = ''__''  - Alqiran\n| image_flag             = Tomscilus Flag.png\n| image_coat             = \n| symbol_type            = \n| nati"
+   },
+   "rates": "anglo",
+   "namedLike": "American"
+  },
+  "Tvecoca": {
+   "continent": "New Ayre",
+   "origins": {
+    "Taval": 1.0
+   },
+   "evidence": {
+    "Taval": "{{Infobox country\n| conventional_long_name = Republic of Tvecoca\n| native_name            = ''__''  - Alqiran\n| image_flag             = Tvecoca Flag.png\n| image_coat             = \n| symbol_type            = \n| national"
+   },
+   "rates": "latin",
+   "namedLike": "Spanish"
+  },
+  "Umarcia": {
+   "continent": "New Ayre",
+   "origins": {
+    "Taval": 1.0
+   },
+   "evidence": {
+    "Taval": "{{Infobox country\n| conventional_long_name = Federal Republic of Umarcia\n| native_name            = ''__''  - Alqiran\n| image_flag             = Umarcia Flag.png\n| image_coat             = \n| symbol_type            = \n| "
+   },
+   "rates": "latin",
+   "namedLike": "Spanish"
+  },
+  "United Delet": {
+   "continent": "New Ayre",
+   "origins": {
+    "Taval": 1.0
+   },
+   "evidence": {
+    "Taval": "Delet was inhabited by various indigenous peoples before the landing of the Tavalan explorer who discovered Lake Aliun in 1328."
+   },
+   "rates": "latin",
+   "namedLike": "Spanish"
+  },
+  "Veelmit": {
+   "continent": "New Ayre",
+   "origins": {
+    "Emara": 1.0
+   },
+   "evidence": {
+    "Emara": "{{Infobox country\n| conventional_long_name = Federal Republic of Veelmit\n| native_name            = ''__''  - Emaran\n| image_flag             = Veelmit Flag.png\n| image_coat             = \n| symbol_type            = \n| n"
+   },
+   "rates": "latin",
+   "namedLike": "American"
+  },
+  "Walporein": {
+   "continent": "New Ayre",
+   "origins": {
+    "Easuhura": 1.0
+   },
+   "evidence": {
+    "Easuhura": "{{Infobox country\n| conventional_long_name = Republic of Walporein\n| native_name            = ''__''  - Easuhuran\n| image_flag             = Walporein Flag.png\n| image_coat             = \n| symbol_type            = \n| na"
+   },
+   "rates": "latin",
+   "namedLike": "American"
+  },
+  "Yutnitu": {
+   "continent": "New Ayre",
+   "origins": {
+    "Verusa": 0.7,
+    "Taval": 0.3
+   },
+   "evidence": {
+    "Verusa": "{{Infobox country\n| conventional_long_name = Republic of Yutnitu\n| native_name            = ''__''  - Verusan\n| image_flag             = Yutnitu Flag.png\n| image_coat             = \n| symbol_type            = \n| national",
+    "Taval": "{{Infobox country\n| conventional_long_name = Republic of Yutnitu\n| native_name            = ''__''  - Verusan\n| image_flag             = Yutnitu Flag.png\n| image_coat             = \n| symbol_type            = \n| national"
+   },
+   "rates": "latin",
+   "namedLike": "American"
+  }
+ }
+}

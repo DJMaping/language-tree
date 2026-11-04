@@ -410,6 +410,59 @@ def band(rank, count):
     return 'largest' if f <= 0.02 else 'large' if f <= 0.10 else 'middle' if f <= 0.40 else 'small'
 
 
+# Settler countries and the lands their settlers came from: how many towns carry a homeland town's name
+# (Boston, Perth, Córdoba) or that name made new (New Plymouth, Nuevo Laredo). Germany against Britain and
+# Italy against Spain are the controls: what matches by chance (0.1% and 0.8%).
+SETTLERS = {'anglo': {'US': ['GB', 'IE', 'DE', 'NL', 'FR', 'ES'], 'CA': ['GB', 'IE', 'FR'], 'AU': ['GB', 'IE'], 'NZ': ['GB', 'IE']},
+            'latin': {'AR': ['ES', 'IT'], 'MX': ['ES'], 'CL': ['ES'], 'BR': ['PT']}}
+NEW_WORDS = ('new ', 'nueva ', 'nuevo ', 'nova ', 'novo ', 'nouvelle ', 'nouveau ', 'nieuw ', 'neu ')
+
+
+def transfers(path):
+    rows = collections.defaultdict(list)
+    for line in open(path, encoding='utf-8'):
+        f = line.rstrip('\n').split('\t')
+        if f[7] in ('PPLX', 'PPLH', 'PPLQ', 'PPLW', 'PPLCH'):
+            continue
+        rows[f[8]].append((norm(f[1]), int(f[14] or 0), f[1]))
+    rank = {}
+    for cc, xs in rows.items():
+        xs.sort(key=lambda r: -r[1])
+        d = {}
+        for i, (n, _, _) in enumerate(xs):
+            d.setdefault(n, (i + 1) / len(xs))
+        rank[cc] = d
+    out = {}
+    for group, pairs in SETTLERS.items():
+        per = {}
+        for cc, srcs in pairs.items():
+            xs = rows[cc]
+            bands = collections.defaultdict(collections.Counter)
+            copied = new = top = 0
+            for i, (nm, _, _) in enumerate(xs):
+                b = band(i + 1, len(xs))
+                bands[b]['all'] += 1
+                hit = next((s for s in srcs if nm in rank[s]), None)
+                key = nm
+                if not hit:
+                    for pre in NEW_WORDS:
+                        if nm.startswith(pre) and (hit := next((s for s in srcs if nm[len(pre):] in rank[s]), None)):
+                            key = nm[len(pre):]
+                            new += 1
+                            break
+                else:
+                    copied += 1
+                if hit:
+                    bands[b]['hit'] += 1
+                    top += rank[hit][key] <= 0.1
+            n = copied + new
+            per[cc] = {'towns': len(xs), 'share': round(n / len(xs), 3), 'newShare': round(new / max(1, n), 3), 'fromTop10': round(top / max(1, n), 3),
+                       'bands': {b: round(c['hit'] / c['all'], 3) for b, c in bands.items()}}
+        out[group] = {'countries': per, 'bands': {b: round(sum(v['bands'][b] for v in per.values()) / len(per), 3) for b in ('largest', 'large', 'middle', 'small')},
+                      'newShare': round(sum(v['newShare'] for v in per.values()) / len(per), 3), 'fromTop10': round(sum(v['fromTop10'] for v in per.values()) / len(per), 3)}
+    return out
+
+
 def main(path):
     rows = collections.defaultdict(list)
     cc_to = {}
@@ -507,9 +560,12 @@ def main(path):
     world['repeats'] = round(sum(r['repeats'] for r in ts) / len(out['traditions']), 3)
     world['linked'] = round(sum(r['linked'] for r in ts) / len(out['traditions']), 3)
     out['world'] = world
+    out['transfers'] = transfers(path)
     dest = ROOT / 'data' / 'real-toponymy.json'
     dest.write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding='utf-8')
     print(f'wrote {dest}')
+    for g, v in out['transfers'].items():
+        print(f"{g}: homeland names by size {v['bands']}, made new {round(100 * v['newShare'])}% of them, {round(100 * v['fromTop10'])}% from the homeland's biggest tenth")
     for t, res in out['traditions'].items():
         sh = res['shapes']
         tot = sum(sh.values()) or 1

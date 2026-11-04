@@ -145,7 +145,7 @@ const LIKE_SHAPE = {
 };
 
 /** The country's naming habit: the two Earth traditions nearest its language in grammar, mixed 70:30. */
-export function namingHabit(real, state, rng) {
+export function namingHabit(real, state, rng, primary = null) {
     const syn = state.syntax || {};
     const adj = syn.adjective === 'NAdj' ? 'NAdj' : 'AdjN';
     const gen = syn.genitive === 'NGen' ? 'NGen' : 'GenN';
@@ -153,7 +153,9 @@ export function namingHabit(real, state, rng) {
     const ranked = Object.entries(real.traditions)
         .map(([name, t]) => ({ name, t, score: 2 * (t.adjective === adj) + 2 * (t.genitive === gen) + (t.build === build) + rng.float(0, 1.6) }))
         .sort((a, b) => b.score - a.score);
-    const mix = [{ ...ranked[0], share: 0.7 }, { ...ranked[1], share: 0.3 }];
+    // (a colony is named first as Earth's settler countries name theirs, the United States or Latin America, then by its grammar)
+    const first = primary && real.traditions[primary] ? { name: primary, t: real.traditions[primary] } : ranked[0];
+    const mix = [{ ...first, share: 0.7 }, { ...ranked.find((r) => r.name !== first.name), share: 0.3 }];
     const blend = (get) => {
         const out = {};
         for (const { t, share } of mix) {
@@ -200,6 +202,24 @@ export function namingHabit(real, state, rng) {
 }
 
 const capital = (s) => s.replace(/\p{L}/u, (c) => c.toUpperCase());
+
+/**
+ * A name in English letters only, as an English map prints a name written in
+ * another Latin alphabet (São Paulo as Sao Paulo, Malmö as Malmo): the marks
+ * taken off, the letters English lacks given their nearest (ŋ ng, ð th, ʃ sh),
+ * the apostrophes and glottal stops dropped, a letter never three times running.
+ */
+const ENGLISH_LETTERS = { 'ŋ': 'ng', 'ð': 'th', 'þ': 'th', 'θ': 'th', 'ʃ': 'sh', 'ʒ': 'zh', 'æ': 'ae', 'ø': 'o', 'œ': 'oe', 'ß': 'ss', 'ł': 'l', 'đ': 'd',
+    'ħ': 'h', 'ı': 'i', 'ɛ': 'e', 'ɔ': 'o', 'ə': 'e', 'ɨ': 'i', 'ʉ': 'u', 'ɯ': 'u', 'ɑ': 'a', 'ɐ': 'a', 'χ': 'kh', 'ɣ': 'gh', 'ʁ': 'r', 'ɾ': 'r', 'ɹ': 'r',
+    'ʎ': 'ly', 'ɲ': 'ny', 'ʋ': 'v', 'β': 'v', 'ɸ': 'f', 'ç': 'h', 'ɟ': 'j', 'ɡ': 'g', 'ɫ': 'l', 'ɬ': 'hl', 'ʂ': 'sh', 'ʐ': 'zh', 'ɕ': 'sh', 'ʑ': 'zh' };
+export function englishName(name) {
+    const words = String(name).replace(/[()]/g, ' ').split(/\s+/).map((w) => {
+        let x = [...w.toLowerCase()].map((c) => ENGLISH_LETTERS[c] ?? c).join('');
+        x = x.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]/g, '').replace(/(.)\1\1+/g, '$1$1');
+        return x ? x[0].toUpperCase() + x.slice(1) : '';
+    }).filter(Boolean);
+    return words.join(' ');
+}
 // a meaning as a map's reader would say it: "spring (water)" is a spring
 const plain = (gloss) => String(gloss).replace(/\s*\([^)]*\)/g, '');
 const draw = (rng, weights) => {
@@ -258,12 +278,12 @@ function namerAt(state, habit, rng, prevNoise, founders) {
  * Returns { habit, rivers, names: [{ rank, name, ipa, meaning, shape, head, mod, like, coinedIn, coinedDepth, coinedSpelling,
  * worn, readable, founder, river, sameAs }] }.
  */
-export function makePlaceNames(project, langId, rng, { count = 500, real, taken = new Map(), country = langId, foundersAt = null } = {}) {
+export function makePlaceNames(project, langId, rng, { count = 500, real, taken = new Map(), country = langId, foundersAt = null, transfers = null, namedLike = null } = {}) {
     const chain = lineageOf(project, langId);
     const target = project.stateOf(langId);
     if (!chain.length || !target || !real) return { habit: null, rivers: [], names: [] };
     const last = chain.length - 1;
-    const habit = namingHabit(real, target, rng);
+    const habit = namingHabit(real, target, rng, namedLike);
     const nowWords = wordsOf(target);
     const pt = target.phonotactics;
     const spell = (form) => capital(target.romanisation.spell(form));
@@ -318,7 +338,7 @@ export function makePlaceNames(project, langId, rng, { count = 500, real, taken 
         if (!carried.form?.length || carried.form.length < 2) continue;
         const name = spell(carried.form);
         if (rivers.some((r) => r.name === name) || taken.has(name.toLowerCase())) continue;
-        rivers.push({ name, ipa: wordToIpa(carried.form), form: carried.form, coined: form, idx, meaning, coinedIn: chain[idx].name ?? chain[idx].id, coinedSpelling: capital(nm.state.romanisation.spell(form)) });
+        rivers.push({ name, english: englishName(name), ipa: wordToIpa(carried.form), form: carried.form, coined: form, idx, meaning, coinedIn: chain[idx].name ?? chain[idx].id, coinedSpelling: capital(nm.state.romanisation.spell(form)) });
     }
     // a river's name as it was said at a stage (a town on it named then took it in that shape)
     const riverForms = new Map();
@@ -363,6 +383,40 @@ export function makePlaceNames(project, langId, rng, { count = 500, real, taken 
         const rank = out.length + 1;
         const b = band(rank);
         const hb = habit.bands[b];
+        if (!want || attempts >= 16) {
+            // a colony's town named after one at home, as often as Earth's settler countries do (Boston, Perth, Córdoba)
+            if (transfers?.sources?.length && rng.bool(transfers.bands[b] || 0)) { want = { shape: 'transfer', opaque: false }; attempts = 0; }
+        }
+        if (want?.shape === 'transfer') {
+            attempts++;
+            if (attempts > 16) { want = null; continue; }
+            const src = transfers.sources[Number(draw(rng, Object.fromEntries(transfers.sources.map((x, i) => [i, x.weight]))))];
+            // mostly from the homeland's smaller towns; its biggest (DJ's canon lists) about two times in five
+            const fromCanon = !src.made?.length || rng.bool(transfers.fromTop10 ?? 0.4);
+            const list = fromCanon ? src.canon : src.made;
+            const cand = list?.length ? rng.pick(list) : null;
+            if (!cand?.name) continue;
+            let name = cand.name, ipa = cand.ipa || '', english = cand.english || englishName(cand.name);
+            const newWord = nowWords.get('new');
+            const made = newWord && rng.bool(transfers.newShare ?? 0.03);
+            if (made) {
+                const nw = spell(clipAt(target, newWord.form, 2));
+                name = qualityFirst ? `${nw} ${name}` : `${name} ${nw}`;
+                ipa = qualityFirst ? `${wordToIpa(newWord.form)} ${ipa}` : `${ipa} ${wordToIpa(newWord.form)}`;
+                english = englishName(qualityFirst ? `${nw} ${english}` : `${english} ${nw}`);
+            }
+            const key = name.toLowerCase();
+            if (byName.has(key) || transfers.ownCanon?.has(key)) continue;
+            byName.set(key, rank);
+            if (!taken.has(key)) taken.set(key, country);
+            out.push({ rank, name, english, ipa: ipa.trim(), coinedIn: `${src.nation} (copied)`, coinedDepth: 0, coinedSpelling: cand.name, worn: false, readable: true,
+                meaning: fromCanon ? `${made ? 'new ' : ''}${cand.name}, after the city in ${src.nation}`
+                    : `${made ? 'new ' : ''}${cand.name}, after the made town in ${src.nation} (no. ${cand.rank}${cand.meaning ? `, “${cand.meaning}”` : ''})`,
+                shape: 'transfer', head: null, mod: made ? 'new' : null, like: made ? 'New Plymouth, New Glasgow, New Braunfels' : 'Boston, Perth, London (Ontario), Córdoba (Argentina)',
+                from: { nation: src.nation, name: cand.name, canon: fromCanon } });
+            want = null;
+            continue;
+        }
         if (!want || attempts >= 16) {
             let s = draw(rng, hb.shapes);
             // past reading: coined long ago and worn since (about half of Earth's names, at every size); readable: coined lately
@@ -476,7 +530,8 @@ export function makePlaceNames(project, langId, rng, { count = 500, real, taken 
             abroad++;
             row.alsoIn = taken.get(key);
         }
-        if (sameAs && rivers.length && rng.bool(0.3)) row.name = `${row.name} (${rng.pick(rivers).name})`;
+        row.english = englishName(row.name);
+        if (sameAs && rivers.length && rng.bool(0.3)) { const rv = rng.pick(rivers); row.name = `${row.name} (${rv.name})`; row.english = `${row.english} (${englishName(rv.name)})`; }
         if (!sameAs) { byName.set(key, rank); if (!taken.has(key)) taken.set(key, country); }
         const like = shape === 'compound' ? LIKE[`${coined.mod || 'name'}+${coined.head}`] || LIKE_HEAD[coined.head] || ''
             : shape === 'simplex' ? LIKE_SIMPLEX[coined.head] || 'Bath (“baths”), Wells (“springs”), Kale (“fort”)'
