@@ -1,7 +1,13 @@
 """
-A new name for every city DJ added on his City Population map (4 Nov 2026, DJ:
-"Can you auto change every city that is new? To a new name"): the ~2,140 towns
-he added there from the old generator each take a name from their country's
+A new name for every city on DJ's City Population map that is not one of the
+591 canon cities (4 Nov 2026, DJ: "Can you auto change every city that is new?
+To a new name", then: the very original cities "should all stay as the name they
+had originally. Every other city, change"). The canon cities are
+data/canon/cities.json (his games' flight-cities list), found on the map by name,
+or by place (within 0.6 degrees, same country) where the map spells one
+differently; those are left for him. Every other city, the ~2,140 he added there
+from the old generator and the ~1,900 of his sheets' towns that are not canon,
+takes a name from their country's
 thousand made names (data/placenames/<Country>.json), matched by size, the way
 the generator ranks its names: a new city that is its country's 30th biggest of
 300 takes the name the generator made for a place at about that rank (100th of
@@ -41,6 +47,35 @@ _ns = {'re': __import__('re')}
 exec(_src[_src.index('SEA_WORDS ='):_src.index('def kind(r):')], _ns)
 NEEDS = _ns['needs']
 now = datetime.now(timezone.utc).isoformat()
+
+
+# the canon cities, by their key on the map
+def canon_keys():
+    import math
+    canon = json.load(open(f'{LT}/data/canon/cities.json', encoding='utf-8'))['cities']
+    allc = []
+    for q in glob.glob(f'{DATA}/*.json'):
+        if q.endswith(('index.json', 'map.json')):
+            continue
+        rd = json.load(open(q, encoding='utf-8'))
+        allc += [(rd['c'], row) for row in rd['cities']]
+    far = lambda a, b, c, d: math.hypot((a - c) * math.cos(math.radians((b + d) / 2)), b - d)  # noqa: E731
+    keys = set()
+    for x in canon:
+        # by name, where it stands (a town of that name far off is another town: Raledria's added Jitana)
+        named = [row for _, row in allc if row[1] == x['name'] and far(x['lon'], x['lat'], row[3], row[4]) < 0.6]
+        if len(named) == 1:
+            keys.add(named[0][0])
+            continue
+        # two of that name, or the map spells it differently: the nearest city in its country
+        c, row = min(allc, key=lambda cr: far(x['lon'], x['lat'], cr[1][3], cr[1][4]))
+        if far(x['lon'], x['lat'], row[3], row[4]) < 0.6 and (row[1] == x['name'] or c == x['nation'] or not any(cc == x['nation'] for cc, _ in allc)):
+            keys.add(row[0])
+    return keys
+
+
+CANON = canon_keys()
+print(f'{len(CANON)} canon cities kept as they are')
 total = 0
 for p in sorted(glob.glob(f'{DATA}/*.json')):
     if p.endswith(('index.json', 'map.json')):
@@ -48,7 +83,7 @@ for p in sorted(glob.glob(f'{DATA}/*.json')):
     rd = json.load(open(p, encoding='utf-8'))
     c = rd['c']
     cities = rd["cities"]  # [key, name, people (m), lon, lat, capital, added, where it stands], biggest first
-    new = [(i, row) for i, row in enumerate(cities) if row[6]]
+    new = [(i, row) for i, row in enumerate(cities) if row[0] not in CANON]
     if not new:
         continue
     made = json.load(open(f'{LT}/data/placenames/{c}.json', encoding='utf-8'))['names']
@@ -63,7 +98,11 @@ for p in sorted(glob.glob(f'{DATA}/*.json')):
         def still_fits(k, v):
             n = need_now.get(v['name'], 0)
             return n == 0 or (n == 1 and geo_now.get(k, 0) & 3) or (n == 2 and geo_now.get(k, 0) & 1)
-        kept = {k: v for k, v in saved.items() if not v.get('auto') or ('--refit' in sys.argv and still_fits(k, v))}
+        # (never a pick made for him on a canon city: those keep their names until he renames them)
+        kept = {k: v for k, v in saved.items() if not v.get('auto') or (k not in CANON and '--refit' in sys.argv and still_fits(k, v))}
+        for k, v in saved.items():
+            if v.get('auto') and k in CANON:
+                print(f'  {c}: {v["old"]} is canon, so it keeps its name (was to be {v.get("english")})')
     on_map = {row[1].lower() for row in cities}
     used = {v['name'].lower() for v in kept.values()} | {n.lower() for n in skipped}
     pool = [r for r in made if r['shape'] != 'again' and not r.get('sameAs') and not r.get('alsoIn') and '(' not in r['name']
@@ -87,5 +126,5 @@ for p in sorted(glob.glob(f'{DATA}/*.json')):
     doc = {'country': c, 'map': picks, 'shortlist': shortlist, 'skipped': skipped, 'updated': now}
     json.dump(doc, open(f'{OUT}/{slug(c)}.json', 'w', encoding='utf-8'), ensure_ascii=False)
     total += sum(1 for v in picks.values() if v.get('auto'))
-    print(f'{c:22} {len(new):4} new cities, {sum(1 for v in picks.values() if v.get("auto")):4} named', file=sys.stderr if total > 10**9 else sys.stdout)
-print(f'{total} new cities named; documents in {OUT}')
+    print(f'{c:22} {len(new):4} cities to name, {sum(1 for v in picks.values() if v.get("auto")):4} named')
+print(f'{total} cities named; documents in {OUT}')

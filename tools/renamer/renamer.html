@@ -510,7 +510,7 @@ details summary { cursor: pointer; font-weight: 600; }
     await openCountry(sel.value);
   }
 
-  async function openCountry(c) {
+  async function openCountry(c, selKey) {
     st.country = c; st.sel = null; st.shown = 60; st.cshown = 100; st.ideaData = null; st.ideasFrom = ''; $('ideasFrom').value = '';
     local('lastCountry', c);
     const entry = st.index.countries.find((x) => x.c === c);
@@ -525,6 +525,7 @@ details summary { cursor: pointer; font-weight: 600; }
     const saved = st.all[c];
     st.renames = saved ? { map: { ...(saved.map || {}) }, shortlist: [...(saved.shortlist || [])], skipped: [...(saved.skipped || [])] } : { map: {}, shortlist: [], skipped: [] };
     renderAll();
+    if (selKey && cityOf(selKey)) pickCity(selKey, true);
   }
 
   // ── what's shown ────────────────────────────────────────────────────────────────────
@@ -662,10 +663,45 @@ details summary { cursor: pointer; font-weight: 600; }
     st.renames.map[key] = { old: city[1], name, english, meaning, ...extra };
     save();
     toast(`${city[1]} → ${english}`);
-    // on to the next city still to rename, biggest first
-    st.sel = st.data.cities.find((c) => !st.renames.map[c[0]])?.[0] || null;
     $('ownName').value = ''; $('ownEn').textContent = '–';
+    // on to the nearest city still to rename in this country; when there are none, the nearest in another country
+    const near = nearestTodo(city[3], city[4], key);
+    if (near && near.country !== st.country) {
+      renderAll();
+      toast(`${st.country} is done: on to ${near.country}`);
+      $('country').value = near.country;
+      openCountry(near.country, near.key);
+      return;
+    }
+    st.sel = near ? near.key : null;
     renderAll();
+    if (st.sel) $('cities').querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
+  }
+
+  // how far apart two places are (degrees, the east-west shrunk by the latitude), squared
+  const far2 = (lon1, lat1, lon2, lat2) => {
+    const k = Math.cos(((lat1 + lat2) / 2) * Math.PI / 180), dx = (lon1 - lon2) * k, dy = lat1 - lat2;
+    return dx * dx + dy * dy;
+  };
+  function nearestTodo(lon, lat, from) {
+    if (lon == null || lat == null) return null;
+    let best = null, bd = Infinity;
+    for (const c of st.data.cities) {
+      if (c[0] === from || st.renames.map[c[0]] || c[3] == null) continue;
+      const d = far2(lon, lat, c[3], c[4]);
+      if (d < bd) { bd = d; best = { country: st.country, key: c[0] }; }
+    }
+    if (best) return best;
+    for (const e of st.index.countries) {
+      if (e.c === st.country) continue;
+      const done = st.all[e.c]?.map || {};
+      for (const [k, x, y] of e.pts || []) {
+        if (done[k] || x == null) continue;
+        const d = far2(lon, lat, x, y);
+        if (d < bd) { bd = d; best = { country: e.c, key: k }; }
+      }
+    }
+    return best;
   }
 
   $('country').addEventListener('change', (e) => openCountry(e.target.value));

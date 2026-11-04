@@ -130,7 +130,9 @@ for p in sorted(glob.glob(f'{LT}/data/placenames/*.json')):
            'rivers': [[rv['name'], rv.get('english', ''), rv['meaning']] for rv in d.get('rivers') or []],
            'names': rows}
     json.dump(out, open(f'{OUT}/{slug(c)}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    index.append({'c': c, 'f': f'data/{slug(c)}.json', 'cont': st.get('continent') or 'Other', 'lang': out['lang'], 'cities': len(out['cities']), 'colony': bool(col)})
+    index.append({'c': c, 'f': f'data/{slug(c)}.json', 'cont': st.get('continent') or 'Other', 'lang': out['lang'], 'cities': len(out['cities']), 'colony': bool(col),
+                  # [key, lon, lat] of every city, for "on to the nearest city" across countries
+                  'pts': [[row[0], round(row[3], 2), round(row[4], 2)] for row in out['cities']]})
 setl = {c: {'cont': v['continent'], 'origins': [[k, w, v['evidence'].get(k, '')] for k, w in v['origins'].items()]} for c, v in settlers.items()}
 # the outlines as SVG paths in tenths of a degree (x east from the west edge, y south from the north edge), and each country's box
 x0, y0, x1, y1 = shapes['bounds']
