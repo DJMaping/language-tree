@@ -127,6 +127,7 @@ for q in files:
         else:
             pools[d['language']] = d['names']
     copy_rate = COPIERS.get(c, 0)
+    copy_rate = copy_rate.get('rate', 0) if isinstance(copy_rate, dict) else copy_rate
     lang_of_row = {r[0]: r[9] for r in rd['names']}     # a made name's language index, as the renamer shows it
     doc = saved.get(c) or {}
     mine = {k: v for k, v in (doc.get('map') or {}).items() if not v.get('auto')}

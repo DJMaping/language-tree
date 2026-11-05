@@ -45,8 +45,12 @@ for q in glob.glob(f'{DATA}/*.json'):
         world.append({'country': c, 'name': name, 'english': english, 'ipa': (r or {}).get('ipa', ''), 'pop': pop, 'capital': bool(cap),
                       'lang': LANGS[li][0] if li is not None and li < len(LANGS) else None})
 world.sort(key=lambda x: -x['pop'])
-known = world[:200] + [x for x in world[200:] if x['capital']]
-for country in COPIERS:
+cont_of = {c['c']: c['cont'] for c in index['countries']}
+for country, how in COPIERS.items():
+    # the continents it copies from (DJ: Phuris, "use only Quian and Ayuman cities"); their 200 biggest and every capital
+    conts = set(how.get('from') or []) if isinstance(how, dict) else set()
+    among = [x for x in world if not conts or cont_of.get(x['country']) in conts]
+    known = among[:200] + [x for x in among[200:] if x['capital']]
     pool, seen = [], set()
     for x in known:
         if x['country'] == country or x['english'].lower() in seen or len(x['english']) < 3:
@@ -58,4 +62,4 @@ for country in COPIERS:
               'coinedIn': ''} for i, x in enumerate(pool)]
     out = {'country': country, 'language': 'world', 'made': 'copied from the world\'s best-known cities', 'names': names}
     json.dump(out, open(f'{LT}/data/placenames/local/{country}__world.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    print(f'{country}: {len(names)} known places to copy, e.g. {", ".join(n["english"] for n in names[:8])}')
+    print(f'{country}: {len(names)} known places to copy{" from " + " and ".join(sorted(conts)) if conts else ""}, e.g. {", ".join(n["english"] + " (" + n["from"]["nation"] + ")" for n in names[:8])}')

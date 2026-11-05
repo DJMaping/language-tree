@@ -1,4 +1,4 @@
 {
- "_readme": "Countries whose towns love to copy the names of the world's best-known cities (scripts/renamer-copies.py), and the share of their towns that do. DJ, 5 Nov 2026: \"make Phuris use names from all over the world, they love taking city names from known places\".",
- "countries": { "Phuris": 0.7 }
+ "_readme": "Countries whose towns love to copy the names of known cities (scripts/renamer-copies.py): the share of their towns that do, and the continents they copy from (all, if none). DJ, 5 Nov 2026: \"make Phuris use names from all over the world, they love taking city names from known places\", then \"use only Quian and Ayuman cities\".",
+ "countries": { "Phuris": { "rate": 0.7, "from": ["Quia", "Ayuma"] } }
 }
