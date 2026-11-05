@@ -64,6 +64,9 @@ select, input[type="search"], input[type="text"] { background: var(--sheet); bor
 .mapcard circle.dot.cap { stroke: var(--ink); stroke-width: 1.5px; }
 .mapcard circle.dot.done { fill: var(--pick); }
 .mapcard circle.dot.done.auto { fill-opacity: .45; }
+.mapcard.big circle.dot { fill-opacity: .8; stroke-width: 1.5px; }
+.mapcard.big circle.dot.done.auto { fill-opacity: .5; }
+.legend button[aria-pressed="true"] { background: var(--ink); color: var(--sheet); border-color: var(--ink); }
 .whose { display: inline-block; font-size: .7rem; font-weight: 700; border-radius: 999px; padding: 0 7px; margin-right: 5px; vertical-align: 1px; }
 .whose.you { background: var(--pick); color: var(--sheet); }
 .whose.claude { border: 1px solid var(--muted); color: var(--muted); }
@@ -226,6 +229,7 @@ details summary { cursor: pointer; font-weight: 600; }
             <option value="done">Renamed</option>
             <option value="auto">Picked by Claude, to check</option>
             <option value="mine">Renamed by you</option>
+            <option value="big">A million people or more</option>
             <option value="sheet">From your sheets</option>
             <option value="added">Added on the map</option>
           </select>
@@ -274,7 +278,7 @@ details summary { cursor: pointer; font-weight: 600; }
     return x ? x[0].toUpperCase() + x.slice(1) : '';
   }).filter(Boolean).join(' ');
 
-  const st = { ideasFrom: '', ideaData: null, ideaCache: new Map(), fitOnly: true, dotsBy: 'lang', langOf: new Map(), index: null, map: null, data: null, country: null, sel: null, size: '', kind: '', q: '', hideUsed: true, shown: 60, cq: '', cshow: '', cshown: 100,
+  const st = { bigOnly: false, ideasFrom: '', ideaData: null, ideaCache: new Map(), fitOnly: true, dotsBy: 'lang', langOf: new Map(), index: null, map: null, data: null, country: null, sel: null, size: '', kind: '', q: '', hideUsed: true, shown: 60, cq: '', cshow: '', cshown: 100,
     renames: { map: {}, shortlist: [] }, all: {}, notes: {}, db: null };
   const local = (key, val) => { try { if (val === undefined) return JSON.parse(localStorage.getItem(key) || 'null'); localStorage.setItem(key, JSON.stringify(val)); } catch { return null; } return null; };
 
@@ -387,19 +391,24 @@ details summary { cursor: pointer; font-weight: 600; }
     gCities.textContent = '';
     if (!st.data) return;
     const map = st.renames.map;
+    svg.closest('.mapcard')?.classList.toggle('big', st.bigOnly);
     for (const [key, name, pop, lon, lat, cap] of st.data.cities) {
       if (lon == null) continue;
+      // (only the cities of a million or more, and the chosen one, in that mode)
+      if (st.bigOnly && !(pop >= 1) && key !== st.sel) continue;
       const [x, y] = lonlat(lon, lat);
       const r = map[key];
-      if (st.sel === key) gCities.appendChild(svgEl('circle', { class: 'ring', cx: x, cy: y, r: 1, 'data-r': 12 }));
-      const dot = svgEl('circle', { class: `dot${cap ? ' cap' : ''}${r ? ' done' : ''}${r?.auto ? ' auto' : ''}`, cx: x, cy: y, r: 1, 'data-r': cap ? 8 : pop >= 1 ? 7 : 6, 'data-k': key });
+      // a circle's area by its people in that mode (1 million: 6, 10 million: 19, at most 30); else by kind
+      const rad = st.bigOnly ? Math.max(6, Math.min(30, 6 * Math.sqrt(pop || 0))) : cap ? 8 : pop >= 1 ? 7 : 6;
+      if (st.sel === key) gCities.appendChild(svgEl('circle', { class: 'ring', cx: x, cy: y, r: 1, 'data-r': rad + 5 }));
+      const dot = svgEl('circle', { class: `dot${cap ? ' cap' : ''}${r ? ' done' : ''}${r?.auto ? ' auto' : ''}`, cx: x, cy: y, r: 1, 'data-r': rad, 'data-k': key });
       if (st.dotsBy === 'lang') { const li = langOfPick(r, key); dot.style.fill = r ? (li != null ? langColour(li) : 'var(--ink)') : 'var(--muted)'; }
       const t = svgEl('title', {}); t.textContent = r ? `${r.english || englishName(r.name)} (was ${name}; ${r.auto ? 'picked by Claude' : 'your pick'})` : name; dot.appendChild(t);
       gCities.appendChild(dot);
-      const hit = svgEl('circle', { class: 'hit', cx: x, cy: y, r: 1, 'data-r': 14, 'data-k': key });
+      const hit = svgEl('circle', { class: 'hit', cx: x, cy: y, r: 1, 'data-r': Math.max(14, rad + 3), 'data-k': key });
       hit.appendChild(t.cloneNode(true));
       gCities.appendChild(hit);
-      const label = svgEl('text', { class: `lbl${r ? ' done' : ''}${st.sel === key ? ' is-sel' : ''}`, x, y, 'data-dx': 11, 'data-dy': 5 });
+      const label = svgEl('text', { class: `lbl${r ? ' done' : ''}${st.sel === key ? ' is-sel' : ''}`, x, y, 'data-dx': rad + 5, 'data-dy': 5 });
       label.textContent = r ? (r.english || englishName(r.name)) : name;
       gCities.appendChild(label);
     }
@@ -452,7 +461,9 @@ details summary { cursor: pointer; font-weight: 600; }
       items = [`<span>${sw('var(--land)')}Not started</span>`, `<span>${sw('var(--some)')}Some renamed</span>`, `<span>${sw('var(--done)')}All renamed</span>`,
         `<span>${sw('var(--dot)', true)}City</span>`, `<span>${sw('var(--pick)', true)}Renamed</span>`];
     }
-    $('legend').innerHTML = `${items.join('')}<button type="button" id="dotsBy">${st.dotsBy === 'lang' ? 'Show progress' : 'Show languages'}</button>`;
+    if (st.bigOnly) items.push(`<span>Circles by people: ${(st.data?.cities || []).filter((c) => c[2] >= 1).length} cities of a million or more</span>`);
+    $('legend').innerHTML = `${items.join('')}<button type="button" id="dotsBy">${st.dotsBy === 'lang' ? 'Show progress' : 'Show languages'}</button>`
+      + `<button type="button" id="bigOnly" aria-pressed="${st.bigOnly}">Only 1 million+</button>`;
   }
 
   // dots and labels stay the same size on screen whatever the zoom; where labels would overlap, the bigger
@@ -522,7 +533,10 @@ details summary { cursor: pointer; font-weight: 600; }
     const p = e.target.closest('path.c');
     if (p && p.dataset.c !== st.country) { $('country').value = p.dataset.c; openCountry(p.dataset.c); }
   });
-  $('legend').addEventListener('click', (e) => { if (e.target.id === 'dotsBy') { st.dotsBy = st.dotsBy === 'lang' ? 'progress' : 'lang'; drawCities(); } });
+  $('legend').addEventListener('click', (e) => {
+    if (e.target.id === 'dotsBy') { st.dotsBy = st.dotsBy === 'lang' ? 'progress' : 'lang'; drawCities(); }
+    if (e.target.id === 'bigOnly') { st.bigOnly = !st.bigOnly; local('bigOnly', st.bigOnly); drawCities(); }
+  });
   $('zin').addEventListener('click', () => zoomBy(1 / 1.6));
   $('zout').addEventListener('click', () => zoomBy(1.6));
   $('zworld').addEventListener('click', () => goTo(world()));
@@ -545,6 +559,7 @@ details summary { cursor: pointer; font-weight: 600; }
     $('ideasFrom').insertAdjacentHTML('beforeend', [...st.langHome.keys()].sort((a, b) => langName(a).localeCompare(langName(b)))
       .map((li) => `<option value="L${li}">Names in ${esc(langName(li))}</option>`).join(''));
     drawMap();
+    st.bigOnly = local('bigOnly') === true;
     const last = local('lastCountry');
     sel.value = st.index.countries.some((c) => c.c === last) ? last : 'Raledria';
     await openCountry(sel.value);
@@ -587,12 +602,13 @@ details summary { cursor: pointer; font-weight: 600; }
   function renderCities() {
     const d = st.data, map = st.renames.map;
     const q = st.cq.toLowerCase();
-    const list = d.cities.filter(([key, name, , , , , added]) => {
+    const list = d.cities.filter(([key, name, pop, , , , added]) => {
       const r = map[key];
       if (st.cshow === 'todo' && r) return false;
       if (st.cshow === 'done' && !r) return false;
       if (st.cshow === 'auto' && !r?.auto) return false;
       if (st.cshow === 'mine' && (!r || r.auto)) return false;
+      if (st.cshow === 'big' && !(pop >= 1)) return false;
       if (st.cshow === 'sheet' && added) return false;
       if (st.cshow === 'added' && !added) return false;
       return !q || name.toLowerCase().includes(q) || (r && (r.name.toLowerCase().includes(q) || r.english.toLowerCase().includes(q)));
