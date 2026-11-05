@@ -1,0 +1,4 @@
+{
+ "_readme": "Countries whose towns love to copy the names of the world's best-known cities (scripts/renamer-copies.py), and the share of their towns that do. DJ, 5 Nov 2026: \"make Phuris use names from all over the world, they love taking city names from known places\".",
+ "countries": { "Phuris": 0.7 }
+}

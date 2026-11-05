@@ -94,6 +94,16 @@ for q in glob.glob(f'{DATA}/*.json'):
         for r in json.load(open(q, encoding='utf-8'))['names']:
             ROWLANG.setdefault(r[0], r[9])
 RELANG = '--relang' in sys.argv
+# (--only <Country>: that country alone, every name in use elsewhere, Claude's too, kept from it)
+ONLY = sys.argv[sys.argv.index('--only') + 1] if '--only' in sys.argv else None
+if ONLY:
+    for c, d in saved.items():
+        if c != ONLY:
+            for v in (d.get('map') or {}).values():
+                if v.get('name'):
+                    used_by.setdefault(v['name'].lower(), set()).add(c)
+# countries whose towns love to copy the world's best-known cities (tools/renamer/world-copiers.json), and how many do
+COPIERS = json.load(open(f'{LT}/tools/renamer/world-copiers.json', encoding='utf-8'))['countries']
 relang_n = 0
 
 files = sorted(q for q in glob.glob(f'{DATA}/*.json') if not q.endswith(('index.json', 'map.json')))
@@ -101,15 +111,22 @@ total = kept_n = made_n = 0
 for q in files:
     rd = json.load(open(q, encoding='utf-8'))
     c = rd['c']
+    if ONLY and c != ONLY:
+        continue
     cities = rd['cities']           # [key, name, people (m), lon, lat, capital, added, geo, fit, langIdx], biggest first
     try:
         main = json.load(open(f'{LT}/data/placenames/{c}.json', encoding='utf-8'))
     except FileNotFoundError:
         continue
     pools = {main['language']: main['names']}
+    world = []
     for lp in glob.glob(f'{LT}/data/placenames/local/{c}__*.json'):
         d = json.load(open(lp, encoding='utf-8'))
-        pools[d['language']] = d['names']
+        if d['language'] == 'world':
+            world = d['names']
+        else:
+            pools[d['language']] = d['names']
+    copy_rate = COPIERS.get(c, 0)
     lang_of_row = {r[0]: r[9] for r in rd['names']}     # a made name's language index, as the renamer shows it
     doc = saved.get(c) or {}
     mine = {k: v for k, v in (doc.get('map') or {}).items() if not v.get('auto')}
@@ -150,6 +167,24 @@ for q in files:
                 continue
             total += 1
             li = LANGS.index(next(x for x in LANGS if x[0] == lid)) if any(x[0] == lid for x in LANGS) else None
+            # a town of a copying country takes a known place's name, at its rate (the same towns each run), the more
+            # famous the likelier, never twice in the country
+            if copy_rate and world and (int(__import__('hashlib').md5(f'{c}|{key}'.encode()).hexdigest(), 16) % 1000) / 1000 < copy_rate:
+                free_w = [r for r in world if r['name'].lower() not in here and r['english'].lower() not in on_map]
+                if free_w:
+                    h = int(__import__('hashlib').md5(f'pick|{c}|{key}'.encode()).hexdigest(), 16)
+                    # fame: a place's people, and a capital twice over (the world knows its capitals)
+                    ws = [((r['from'].get('people') or 0.01) ** 1.3) * (2 if r['from'].get('capital') else 1) for r in free_w]
+                    t = (h % 100000) / 100000 * sum(ws)
+                    for r, wgt in zip(free_w, ws):
+                        t -= wgt
+                        if t <= 0:
+                            break
+                    rl = r.get('lang')
+                    picks[key] = {'old': name, 'name': r['name'], 'english': r['english'], 'meaning': r['meaning'], 'ipa': r.get('ipa', ''), 'coinedIn': '',
+                                  'lang': LANGS.index(next(x for x in LANGS if x[0] == rl)) if rl and any(x[0] == rl for x in LANGS) else li, 'auto': True}
+                    here.add(r['name'].lower()); made_n += 1
+                    continue
             # a canon name its language can say as it is stays, as a name of that language
             if key in CANON and fit and fit[0] == 2 and len(fit) > 8 and fit[7]:
                 own = fit[8] or name

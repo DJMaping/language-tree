@@ -136,7 +136,8 @@ for p in sorted(glob.glob(f'{LT}/data/placenames/*.json')):
             size = 0 if r['rank'] <= max(1, round(n * 0.03)) else 1 if r['rank'] <= round(n * 0.25) else 2
             flags = (1 if r.get('readable') else 0) | (2 if r.get('shape') == 'transfer' else 0) | (4 if r.get('sameAs') or r.get('alsoIn') else 0)
             # (a copied name is in its homeland's language: Raledria's Lycroan towns are Lycroan)
-            lid = (homeland_lang(r['from']['nation']) if r.get('shape') == 'transfer' else None) or pool['language']
+            # (a copy of a known city is in that city's own language: renamer-copies.py gives it)
+            lid = r.get('lang') or (homeland_lang(r['from']['nation']) if r.get('shape') == 'transfer' else None) or pool['language']
             keyed.append((f, [r['name'], r.get('english', ''), r['meaning'], r.get('ipa', ''), size, idx(kinds, kind(r)), idx(likes, r.get('like', '')), flags,
                               r.get('coinedIn', ''), lang_idx(lid), needs(r)]))
     rows = [row for _, row in sorted(keyed, key=lambda x: x[0])]
