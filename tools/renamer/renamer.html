@@ -537,10 +537,13 @@ details summary { cursor: pointer; font-weight: 600; }
     const by = {};
     for (const c of st.index.countries) (by[c.cont] ||= []).push(c);
     sel.innerHTML = Object.keys(by).sort().map((cont) => `<optgroup label="${esc(cont)}">${by[cont].map((c) => `<option value="${esc(c.c)}">${esc(c.c)} (${c.cities} cities)</option>`).join('')}</optgroup>`).join('');
-    const byLang = new Map();
-    for (const c of [...st.index.countries].sort((a, b) => a.colony - b.colony || b.cities - a.cities)) if (!byLang.has(c.lang)) byLang.set(c.lang, c);
-    $('ideasFrom').insertAdjacentHTML('beforeend', [...byLang.entries()].sort((a, b) => a[0].localeCompare(b[0]))
-      .map(([lang, c]) => `<option value="${esc(c.c)}">Names in ${esc(lang)} (${esc(c.c)}'s)</option>`).join(''));
+    // every language a country's cities speak, each from the country it is most the language of (its first, then the
+    // country with most cities), for "Names in ..."
+    st.langHome = new Map();
+    const ranked = [...st.index.countries].sort((a, b) => a.colony - b.colony || b.cities - a.cities);
+    for (const pass of [0, 1]) for (const c of ranked) (c.langs || []).forEach((li, k) => { if ((pass || k === 0) && !st.langHome.has(li)) st.langHome.set(li, c.c); });
+    $('ideasFrom').insertAdjacentHTML('beforeend', [...st.langHome.keys()].sort((a, b) => langName(a).localeCompare(langName(b)))
+      .map((li) => `<option value="L${li}">Names in ${esc(langName(li))}</option>`).join(''));
     drawMap();
     const last = local('lastCountry');
     sel.value = st.index.countries.some((c) => c.c === last) ? last : 'Raledria';
@@ -639,7 +642,8 @@ details summary { cursor: pointer; font-weight: 600; }
     const [name, en, mean, , size, , , flags] = r;
     if (st.size !== '' && String(size) !== st.size) return false;
     // this country's names, in the chosen city's language unless all its languages are asked for
-    if (!st.ideaData && st.ideasFrom !== '*' && st.sel) { const cl = cityLang(); if (cl != null && r[9] !== cl && ideasList().some((x) => x[9] === cl)) return false; }
+    if (/^L\d+$/.test(st.ideasFrom)) { if (r[9] !== +st.ideasFrom.slice(1)) return false; }
+    else if (st.ideasFrom === '' && !st.ideaData && st.sel) { const cl = cityLang(); if (cl != null && r[9] !== cl && ideasList().some((x) => x[9] === cl)) return false; }
     if (st.kind === 'readable' && !(flags & 1)) return false;
     if (st.kind === 'worn' && (flags & 1)) return false;
     if (st.kind === 'copied' && !(flags & 2)) return false;
@@ -863,14 +867,17 @@ details summary { cursor: pointer; font-weight: 600; }
     st.size = b.dataset.size; st.shown = 60; renderIdeas();
   }));
   $('ideasFrom').addEventListener('change', async (e) => {
-    const from = e.target.value;
-    st.ideasFrom = from; st.shown = 60;
-    if (!from || from === '*' || from === st.country) { st.ideaData = null; renderIdeas(); return; }
+    const choice = e.target.value;
+    st.ideasFrom = choice; st.shown = 60;
+    const li = /^L\d+$/.test(choice) ? +choice.slice(1) : null;
+    // this country's own names, where they are in that language; else the names of the country that speaks it most
+    if (li == null || st.data.names.some((r) => r[9] === li)) { st.ideaData = null; renderIdeas(); showTab('ideas'); return; }
+    const from = st.langHome.get(li);
     if (!st.ideaCache.has(from)) {
       const entry = st.index.countries.find((x) => x.c === from);
       st.ideaCache.set(from, await (await fetch(entry.f)).json());
     }
-    if (st.ideasFrom !== from) return;
+    if (st.ideasFrom !== choice) return;
     st.ideaData = st.ideaCache.get(from);
     renderIdeas();
     showTab('ideas');
