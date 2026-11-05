@@ -305,6 +305,19 @@ details summary { cursor: pointer; font-weight: 600; }
       setSave(e?.code === 'invalid_argument' ? 'You can view this but not save to it' : 'Not saved to the artifact yet; kept on this device');
     });
   };
+  const saveOther = (c) => {
+    const body = { ...st.all[c], country: c, updated: new Date().toISOString() };
+    local(`renames:${c}`, body);
+    st.all[c] = body;
+    if (!st.db) return;
+    chain = chain.then(() => st.db.doc(`renames/${slug(c)}`).set(body)).catch(() => {});
+  };
+  // every name skipped in any country (this country's as it stands now)
+  const skippedAll = () => {
+    const out = new Set(st.renames.skipped || []);
+    for (const [c, d] of Object.entries(st.all)) if (c !== st.country) for (const n of d?.skipped || []) out.add(n);
+    return out;
+  };
   const saveNote = (country, note) => {
     st.notes[country] = note;
     local(`settler:${country}`, note);
@@ -664,7 +677,7 @@ details summary { cursor: pointer; font-weight: 600; }
     if (st.kind === 'worn' && (flags & 1)) return false;
     if (st.kind === 'copied' && !(flags & 2)) return false;
     if (st.kind === 'star' && !st.renames.shortlist.includes(name)) return false;
-    const skipped = (st.renames.skipped || []).includes(name);
+    const skipped = (st.skipSet || skippedAll()).has(name);
     if (st.kind === 'skipped' ? !skipped : skipped) return false;
     if (st.hideUsed) {
       const at = u.get(name.toLowerCase());
@@ -705,6 +718,7 @@ details summary { cursor: pointer; font-weight: 600; }
 
   function renderIdeas() {
     const u = used(), sl = new Set(st.renames.shortlist);
+    st.skipSet = skippedAll();
     const all = ideasList().map((r, i) => [r, i]).filter(([r]) => matches(r, u));
     const rows = st.kind ? all : mixed(all);
     $('ideas').innerHTML = rows.slice(0, st.shown).map(([r, i]) => {
@@ -861,10 +875,15 @@ details summary { cursor: pointer; font-weight: 600; }
     if (skip) {
       const name = ideasList()[+skip.dataset.skip][0];
       const list = st.renames.skipped || (st.renames.skipped = []);
-      const i = list.indexOf(name);
-      if (i >= 0) list.splice(i, 1); else list.push(name);
+      const back = skippedAll().has(name);
+      if (back) {
+        // back everywhere: here, and in every country that skipped it
+        const i = list.indexOf(name);
+        if (i >= 0) list.splice(i, 1);
+        for (const [c, d] of Object.entries(st.all)) if (c !== st.country && (d?.skipped || []).includes(name)) { d.skipped = d.skipped.filter((n) => n !== name); saveOther(c); }
+      } else list.push(name);
       save(); renderIdeas();
-      toast(i >= 0 ? `${ideasList()[+skip.dataset.skip][1]} is back in the ideas` : `${ideasList()[+skip.dataset.skip][1]} skipped`);
+      toast(back ? `${ideasList()[+skip.dataset.skip][1]} is back in the ideas` : `${ideasList()[+skip.dataset.skip][1]} skipped, in every country`);
       return;
     }
     if (star) {
