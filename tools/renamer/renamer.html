@@ -172,7 +172,7 @@ details summary { cursor: pointer; font-weight: 600; }
     <select id="country" aria-label="Country"></select>
     <button id="copy" type="button">Copy renames</button>
     <div class="filters topfilters" role="group" aria-label="Filter the name ideas">
-          <select id="ideasFrom" aria-label="Names in which language"><option value="">Names in this country's language</option></select>
+          <select id="ideasFrom" aria-label="Names in which language"><option value="">Names in this city's language</option><option value="*">Names in all this country's languages</option></select>
           <input id="q" type="search" placeholder="Search name ideas" aria-label="Search">
           <div class="seg" role="group" aria-label="Size">
             <button type="button" data-size="" aria-pressed="true">All</button>
@@ -315,7 +315,10 @@ details summary { cursor: pointer; font-weight: 600; }
   const lonlat = (lon, lat) => [(lon - st.map.west) * st.map.scale, (st.map.north - lat) * st.map.scale];
   const cityOf = (key) => st.data?.cities.find((c) => c[0] === key);
   const countryLang = () => { const i = st.data ? st.index.langs.findIndex((x) => x[1] === st.data.lang) : -1; return i >= 0 ? i : null; };
-  const langOfPick = (r) => (r ? r.lang ?? (r.own ? countryLang() : st.langOf.get(r.name)) ?? null : null);
+  // the chosen city's own language (DJ's language map), else the country's
+  const cityLang = (c = st.sel && cityOf(st.sel)) => (c && c[9] != null ? c[9] : countryLang());
+  const langName = (i) => (i != null && st.index.langs[i] ? st.index.langs[i][1] : st.data?.lang || '');
+  const langOfPick = (r, key) => (r ? r.lang ?? (r.own ? cityLang(key && cityOf(key)) : st.langOf.get(r.name)) ?? null : null);
   const ideasList = () => (st.ideaData || st.data).names;
   const langColour = (i) => st.index.langs[i]?.[2] || 'var(--muted)';
   const fitAspect = (box) => {
@@ -390,7 +393,7 @@ details summary { cursor: pointer; font-weight: 600; }
       const r = map[key];
       if (st.sel === key) gCities.appendChild(svgEl('circle', { class: 'ring', cx: x, cy: y, r: 1, 'data-r': 12 }));
       const dot = svgEl('circle', { class: `dot${cap ? ' cap' : ''}${r ? ' done' : ''}${r?.auto ? ' auto' : ''}`, cx: x, cy: y, r: 1, 'data-r': cap ? 8 : pop >= 1 ? 7 : 6, 'data-k': key });
-      if (st.dotsBy === 'lang') { const li = langOfPick(r); dot.style.fill = r ? (li != null ? langColour(li) : 'var(--ink)') : 'var(--muted)'; }
+      if (st.dotsBy === 'lang') { const li = langOfPick(r, key); dot.style.fill = r ? (li != null ? langColour(li) : 'var(--ink)') : 'var(--muted)'; }
       const t = svgEl('title', {}); t.textContent = r ? `${r.english || englishName(r.name)} (was ${name}; ${r.auto ? 'picked by Claude' : 'your pick'})` : name; dot.appendChild(t);
       gCities.appendChild(dot);
       const hit = svgEl('circle', { class: 'hit', cx: x, cy: y, r: 1, 'data-r': 14, 'data-k': key });
@@ -414,8 +417,8 @@ details summary { cursor: pointer; font-weight: 600; }
     if (!c) { pop.hidden = true; return; }
     const [key, old, people, , , cap, added, geo, fit] = c;
     const r = st.renames.map[key];
-    const li = langOfPick(r);
-    const facts = [people ? `${Number(people).toLocaleString(undefined, { maximumFractionDigits: people >= 1 ? 2 : 3 })} million people` : '', cap ? 'capital' : '',
+    const li = langOfPick(r, key);
+    const facts = [c[9] != null ? `speaks ${langName(c[9])}` : '', people ? `${Number(people).toLocaleString(undefined, { maximumFractionDigits: people >= 1 ? 2 : 3 })} million people` : '', cap ? 'capital' : '',
       added ? 'added on your map' : '', geo & 1 ? 'on the coast' : '', geo & 2 ? 'on a river' : '', geo & 4 ? 'in the highlands' : '',
       !(geo & 3) ? 'inland, no river' : ''].filter(Boolean).join(' · ');
     pop.innerHTML = r
@@ -425,7 +428,7 @@ details summary { cursor: pointer; font-weight: 600; }
          ${(() => { const dup = isCopy(r) ? [] : elsewhere(used(), r.name); return dup.length ? `<span class="fitwhy"><span class="tag dup">also in ${esc(dup.join(', '))}</span> The same name is used there too.</span>` : ''; })()}
          <span class="pw">Was ${esc(old)}${facts ? ` · ${esc(facts)}` : ''}</span>
          <button type="button" class="undo" data-undo>Undo: back to ${esc(r.prev ? `${r.prev.english || englishName(r.prev.name)}${r.prev.auto ? ' (Claude’s pick)' : ''}` : old)}</button>`
-      : `<span class="pn">${esc(old)}${fit ? `<span class="fit f${fit[0]}">${FIT[fit[0]]}</span>` : ''}</span>${fit ? `<span class="fitwhy">${esc(fit[1])}. It would be said /${esc(fit[2])}/.</span>` : ''}${fit && fit[7] ? `<span class="like"><span>Keep it as ${/^[AEIOU]/.test(st.data.lang) ? 'an' : 'a'} ${esc(st.data.lang)} name${fit[8] && fit[8] !== old.replace(/\s*\(.*\)\s*$/, '') ? `, spelled <b>${esc(fit[8])}</b>` : ''}?</span><button type="button" class="primary" data-keep>OK, keep it</button></span>` : ''}${fit && fit[3] ? `<span class="like"><span>Realistic like it: <b>${esc(fit[4])}</b> <small>in ${esc(st.data.lang)}: ${esc(fit[3])}${fit[5] ? ` · /${esc(fit[5])}/` : ''} · ${esc(fit[6])}</small></span><button type="button" class="primary" data-like>Use it</button></span>` : ''}<span>Not renamed yet: choose a name below.</span>${facts ? `<span class="pw">${esc(facts)}</span>` : ''}`;
+      : `<span class="pn">${esc(old)}${fit ? `<span class="fit f${fit[0]}">${FIT[fit[0]]}</span>` : ''}</span>${fit ? `<span class="fitwhy">${esc(fit[1])}. It would be said /${esc(fit[2])}/.</span>` : ''}${fit && fit[7] ? `<span class="like"><span>Keep it as ${/^[AEIOU]/.test(fit[9] || langName(c[9])) ? 'an' : 'a'} ${esc(fit[9] || langName(c[9]))} name${fit[8] && fit[8] !== old.replace(/\s*\(.*\)\s*$/, '') ? `, spelled <b>${esc(fit[8])}</b>` : ''}?</span><button type="button" class="primary" data-keep>OK, keep it</button></span>` : ''}${fit && fit[3] ? `<span class="like"><span>Realistic like it: <b>${esc(fit[4])}</b> <small>in ${esc(fit[9] || langName(c[9]))}: ${esc(fit[3])}${fit[5] ? ` · /${esc(fit[5])}/` : ''} · ${esc(fit[6])}</small></span><button type="button" class="primary" data-like>Use it</button></span>` : ''}<span>Not renamed yet: choose a name below.</span>${facts ? `<span class="pw">${esc(facts)}</span>` : ''}`;
     pop.hidden = false;
   }
 
@@ -439,7 +442,7 @@ details summary { cursor: pointer; font-weight: 600; }
       for (const [key] of st.data?.cities || []) {
         const r = st.renames.map[key];
         if (!r) { todo++; continue; }
-        const li = langOfPick(r);
+        const li = langOfPick(r, key);
         if (li == null) own++; else n.set(li, (n.get(li) || 0) + 1);
       }
       items = [...n.entries()].sort((a, b) => b[1] - a[1]).map(([li, k]) => `<span>${sw(langColour(li), true)}${esc(st.index.langs[li][1])} ${k}</span>`);
@@ -604,7 +607,7 @@ details summary { cursor: pointer; font-weight: 600; }
       return `<li class="city" tabindex="0" role="option" data-k="${esc(key)}" aria-selected="${st.sel === key}">
         <span class="old">${esc(name)}${tags ? `<small>${tags}</small>` : ''}</span><span class="pop">${esc(popTxt)}</span>
         ${!r && fit ? `<span class="fit f${fit[0]}" title="${esc(fit[1])}${fit[3] ? `. Realistic like it: ${esc(fit[4])}` : ''}">${FIT[fit[0]]}</span>` : ''}
-        ${r ? `<span class="new">${r.auto ? '<span class="whose claude" title="Picked by Claude, for you to check">Claude</span>' : '<span class="whose you" title="Your pick">You</span>'}${langOfPick(r) != null ? `<i class="sw" style="background:${langColour(langOfPick(r))}"></i>` : ''}${esc(r.english || englishName(r.name))}${dup.length ? ` <span class="tag dup" title="This name is also used there">also in ${esc(dup.join(', '))}</span>` : ''} <small>· in ${esc(st.index.langs[langOfPick(r)]?.[1] || d.lang)}: ${esc(r.name)}${r.meaning ? ` · “${esc(r.meaning)}”` : ''}</small></span>` : '<span class="none">Not renamed yet</span>'}
+        ${r ? `<span class="new">${r.auto ? '<span class="whose claude" title="Picked by Claude, for you to check">Claude</span>' : '<span class="whose you" title="Your pick">You</span>'}${langOfPick(r, key) != null ? `<i class="sw" style="background:${langColour(langOfPick(r, key))}"></i>` : ''}${esc(r.english || englishName(r.name))}${dup.length ? ` <span class="tag dup" title="This name is also used there">also in ${esc(dup.join(', '))}</span>` : ''} <small>· in ${esc(st.index.langs[langOfPick(r, key)]?.[1] || d.lang)}: ${esc(r.name)}${r.meaning ? ` · “${esc(r.meaning)}”` : ''}</small></span>` : '<span class="none">Not renamed yet</span>'}
       </li>`;
     }).join('') || '<li class="empty">No cities match.</li>';
     $('cmore').hidden = list.length <= st.cshown;
@@ -635,6 +638,8 @@ details summary { cursor: pointer; font-weight: 600; }
   function matches(r, u) {
     const [name, en, mean, , size, , , flags] = r;
     if (st.size !== '' && String(size) !== st.size) return false;
+    // this country's names, in the chosen city's language unless all its languages are asked for
+    if (!st.ideaData && st.ideasFrom !== '*' && st.sel) { const cl = cityLang(); if (cl != null && r[9] !== cl && ideasList().some((x) => x[9] === cl)) return false; }
     if (st.kind === 'readable' && !(flags & 1)) return false;
     if (st.kind === 'worn' && (flags & 1)) return false;
     if (st.kind === 'copied' && !(flags & 2)) return false;
@@ -811,16 +816,16 @@ details summary { cursor: pointer; font-weight: 600; }
       const c = st.sel && cityOf(st.sel), fit = c && c[8];
       if (!fit || !fit[7]) return;
       const old = c[1].replace(/\s*\(.*\)\s*$/, '');
-      assign(fit[8] || old, old, '', { ipa: fit[2] || '', lang: countryLang() ?? undefined, kept: true });
+      assign(fit[8] || old, old, '', { ipa: fit[2] || '', lang: cityLang(c) ?? undefined, kept: true });
       return;
     }
     if (!e.target.closest('[data-like]')) return;
     const c = st.sel && cityOf(st.sel), fit = c && c[8];
     if (!fit || !fit[3]) return;
-    const li = st.index.langs.findIndex((x) => x[1] === st.data.lang);
+    const li = cityLang(c), ln = fit[9] || langName(li);
     const said = / says it$/.test(fit[6]);
-    const mean = said ? `${c[1]}, as ${st.data.lang} says it` : (fit[6].match(/“(.*)”/) || [])[1] || '';
-    assign(fit[3], fit[4], mean, { ipa: fit[5] || '', coinedIn: said ? st.data.lang : '', lang: li >= 0 ? li : undefined });
+    const mean = said ? `${c[1]}, as ${ln} says it` : (fit[6].match(/“(.*)”/) || [])[1] || '';
+    assign(fit[3], fit[4], mean, { ipa: fit[5] || '', coinedIn: said ? ln : '', lang: li ?? undefined });
   });
   $('country').addEventListener('change', (e) => openCountry(e.target.value));
   $('cities').addEventListener('click', (e) => { const li = e.target.closest('.city'); if (li) pickCity(li.dataset.k, false); });
@@ -849,7 +854,7 @@ details summary { cursor: pointer; font-weight: 600; }
     }
   });
   $('ownName').addEventListener('input', (e) => { $('ownEn').textContent = englishName(e.target.value) || '–'; });
-  $('ownUse').addEventListener('click', () => { const v = $('ownName').value.trim(); if (v) assign(v, englishName(v), '', { own: true, lang: countryLang() ?? undefined }); });
+  $('ownUse').addEventListener('click', () => { const v = $('ownName').value.trim(); if (v) assign(v, englishName(v), '', { own: true, lang: cityLang() ?? undefined }); });
   $('ownName').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('ownUse').click(); });
   let qTimer = null;
   $('q').addEventListener('input', (e) => { clearTimeout(qTimer); qTimer = setTimeout(() => { st.q = e.target.value.trim(); st.shown = 60; renderIdeas(); }, 150); });
@@ -860,7 +865,7 @@ details summary { cursor: pointer; font-weight: 600; }
   $('ideasFrom').addEventListener('change', async (e) => {
     const from = e.target.value;
     st.ideasFrom = from; st.shown = 60;
-    if (!from || from === st.country) { st.ideaData = null; renderIdeas(); return; }
+    if (!from || from === '*' || from === st.country) { st.ideaData = null; renderIdeas(); return; }
     if (!st.ideaCache.has(from)) {
       const entry = st.index.countries.find((x) => x.c === from);
       st.ideaCache.set(from, await (await fetch(entry.f)).json());

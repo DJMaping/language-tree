@@ -1,34 +1,31 @@
 """
-A new name for every city on DJ's City Population map that is not one of the
-591 canon cities (4 Nov 2026, DJ: "Can you auto change every city that is new?
-To a new name", then: the very original cities "should all stay as the name they
-had originally. Every other city, change"). The canon cities are
-data/canon/cities.json (his games' flight-cities list), found on the map by name,
-or by place (within 0.6 degrees, same country) where the map spells one
-differently; those are left for him. Every other city, the ~2,140 he added there
-from the old generator and the ~1,900 of his sheets' towns that are not canon,
-takes a name from their country's
-thousand made names (data/placenames/<Country>.json), matched by size, the way
-the generator ranks its names: a new city that is its country's 30th biggest of
-300 takes the name the generator made for a place at about that rank (100th of
-1,000), so the big new cities get big-city names. Never a name already on the
-country's map or already picked there, nor one of the generator's "Upper X"
-names, which lean on a town the map may not have, nor a repeat it marked.
+A name for every city on DJ's City Population map that he has not named himself, in the language its people speak
+(4 Nov 2026). History: first only the ~2,140 cities he added ("Can you auto change every city that is new?"), then
+every one but the 591 canon cities ("Those should all stay as the name they had originally. Every other city,
+change"); now (DJ: "look at the linguistic map in the andah language map, then map out all the cities names, use that
+to work out its names, you can change the names of all cities as you see fit from now on") every city, canon ones
+too, in the language DJ's 1765 language map gives it (scripts/city-languages.mjs).
 
-Writes one store document a country to tools/renamer/autonames/<slug>.json, in
-the City Renamer's own shape (renames/<slug>: {country, map: {cityKey: {old,
-name, english, meaning, ipa, coinedIn, auto}}, shortlist, updated}); they are
-written to the artifact's store with ArtifactData. Picks DJ made himself are
-kept: run it against a fresh read of renames/ (--keep <dir>) once he has started.
+  * A city DJ named himself keeps his name, whatever it is.
+  * A canon city whose name its own language can say as it is keeps it, as a name of that language (marked kept): the
+    canon stays where it already fits (scripts/renamer-fit.mjs judges it in the city's language).
+  * Every other city takes a made name of its language: the country's first pool (data/placenames/<Country>.json)
+    where the city speaks the country's main language, else the pool made for that language there
+    (data/placenames/local/<Country>__<lang>.json, scripts/build-local-placenames.js). Matched by size within the
+    cities of that language, the way the generator ranks its names, so a big city gets a big-city name.
+  * Never a name used in any other country (a colony's copy of a homeland's town excepted, as Boston and Boston), nor
+    one already on the country's map, nor one of the generator's "Upper X" names or marked repeats; a sea name only for
+    a coastal city, a river name only on a river or the coast.
 
-    python scripts/renamer-autoname.py [--keep <dir of renames docs> [--refit]]
+Writes one store document a country to tools/renamer/autonames/<slug>.json, in the City Renamer's own shape
+(renames/<slug>: {country, map: {cityKey: {old, name, english, meaning, ipa, coinedIn, lang, auto[, kept]}},
+shortlist, skipped, updated}), to be written to the artifact's store with ArtifactData after a fresh read of it:
 
-A name that speaks of the sea goes only to a coastal city, one of a river only to a city on a river or the coast
-(the City Population map's own reading of each city; DJ: Lachaa "means sea town, yet is very inland"). With
---refit, picks made for him that already fit their place are kept, and only the rest are picked again.
+    python scripts/renamer-autoname.py --keep <dir of renames docs>
 """
 import glob
 import json
+import math
 import os
 import re
 import sys
@@ -43,15 +40,17 @@ slug = lambda c: re.sub(r'[^A-Za-z0-9]+', '-', c).strip('-')  # noqa: E731
 keep_dir = sys.argv[sys.argv.index('--keep') + 1] if '--keep' in sys.argv else None
 # what a name needs of its place, as the renamer reads it (scripts/renamer-data.py needs)
 _src = open(f'{LT}/scripts/renamer-data.py', encoding='utf-8').read()
-_ns = {'re': __import__('re')}
+_ns = {'re': re}
 exec(_src[_src.index('SEA_WORDS ='):_src.index('def kind(r):')], _ns)
 NEEDS = _ns['needs']
 now = datetime.now(timezone.utc).isoformat()
+index = json.load(open(f'{DATA}/index.json', encoding='utf-8'))
+LANGS = index['langs']                      # [id, name, colour]
+LIVING = {'dahen': 'standard-dahen'}
 
 
 # the canon cities, by their key on the map
 def canon_keys():
-    import math
     canon = json.load(open(f'{LT}/data/canon/cities.json', encoding='utf-8'))['cities']
     allc = []
     for q in glob.glob(f'{DATA}/*.json'):
@@ -75,56 +74,103 @@ def canon_keys():
 
 
 CANON = canon_keys()
-print(f'{len(CANON)} canon cities kept as they are')
-total = 0
-for p in sorted(glob.glob(f'{DATA}/*.json')):
-    if p.endswith(('index.json', 'map.json')):
-        continue
-    rd = json.load(open(p, encoding='utf-8'))
+saved = {}
+if keep_dir:
+    for q in glob.glob(f'{keep_dir}/*.json'):
+        d = json.load(open(q, encoding='utf-8'))
+        if d.get('country'):
+            saved[d['country']] = d
+# every name DJ has given, in every country: never given again elsewhere
+used_by = {}
+for c, d in saved.items():
+    for v in (d.get('map') or {}).values():
+        if v.get('name') and not v.get('auto'):
+            used_by.setdefault(v['name'].lower(), set()).add(c)
+is_copy = lambda r: r.get('shape') == 'transfer'  # noqa: E731
+# a made name's language anywhere, as the renamer shows it (for picks DJ took from another country's names)
+ROWLANG = {}
+for q in glob.glob(f'{DATA}/*.json'):
+    if not q.endswith(('index.json', 'map.json')):
+        for r in json.load(open(q, encoding='utf-8'))['names']:
+            ROWLANG.setdefault(r[0], r[9])
+RELANG = '--relang' in sys.argv
+relang_n = 0
+
+files = sorted(q for q in glob.glob(f'{DATA}/*.json') if not q.endswith(('index.json', 'map.json')))
+total = kept_n = made_n = 0
+for q in files:
+    rd = json.load(open(q, encoding='utf-8'))
     c = rd['c']
-    cities = rd["cities"]  # [key, name, people (m), lon, lat, capital, added, where it stands], biggest first
-    new = [(i, row) for i, row in enumerate(cities) if row[0] not in CANON]
-    if not new:
+    cities = rd['cities']           # [key, name, people (m), lon, lat, capital, added, geo, fit, langIdx], biggest first
+    try:
+        main = json.load(open(f'{LT}/data/placenames/{c}.json', encoding='utf-8'))
+    except FileNotFoundError:
         continue
-    made = json.load(open(f'{LT}/data/placenames/{c}.json', encoding='utf-8'))['names']
-    kept, shortlist, skipped = {}, [], []
-    if keep_dir and os.path.exists(f'{keep_dir}/{slug(c)}.json'):
-        shortlist = json.load(open(f'{keep_dir}/{slug(c)}.json', encoding='utf-8')).get('shortlist', [])
-        skipped = json.load(open(f'{keep_dir}/{slug(c)}.json', encoding='utf-8')).get('skipped', [])
-        # DJ's own picks always; a pick made for him while it still fits its place (--refit)
-        saved = json.load(open(f'{keep_dir}/{slug(c)}.json', encoding='utf-8')).get('map', {})
-        geo_now = {row[0]: row[7] for row in cities}
-        need_now = {r['name']: NEEDS(r) for r in made}
-        def still_fits(k, v):
-            n = need_now.get(v['name'], 0)
-            return n == 0 or (n == 1 and geo_now.get(k, 0) & 3) or (n == 2 and geo_now.get(k, 0) & 1)
-        # (never a pick made for him on a canon city: those keep their names until he renames them)
-        kept = {k: v for k, v in saved.items() if not v.get('auto') or (k not in CANON and '--refit' in sys.argv and still_fits(k, v))}
-        for k, v in saved.items():
-            if v.get('auto') and k in CANON:
-                print(f'  {c}: {v["old"]} is canon, so it keeps its name (was to be {v.get("english")})')
+    pools = {main['language']: main['names']}
+    for lp in glob.glob(f'{LT}/data/placenames/local/{c}__*.json'):
+        d = json.load(open(lp, encoding='utf-8'))
+        pools[d['language']] = d['names']
+    lang_of_row = {r[0]: r[9] for r in rd['names']}     # a made name's language index, as the renamer shows it
+    doc = saved.get(c) or {}
+    mine = {k: v for k, v in (doc.get('map') or {}).items() if not v.get('auto')}
+    # (--relang) a pick of DJ's in a language his language map does not give that city is made again in its own, his
+    # kept as the pick before it (prev), so the card's Undo brings it back: he said "you can change the names of all
+    # cities as you see fit"
+    redo = {}
+    if RELANG:
+        cl = {row[0]: (row[9] if len(row) > 9 else None) for row in cities}
+        for k, v in list(mine.items()):
+            pl = v.get('lang') if v.get('lang') is not None else (cl.get(k) if v.get('own') else ROWLANG.get(v['name']))
+            if cl.get(k) is not None and pl is not None and pl != cl[k] and ' after the ' not in (v.get('meaning') or '') and not v.get('kept') and not v.get('own'):
+                redo[k] = {x: y for x, y in v.items() if x != 'prev'}
+                del mine[k]
+                n_used = used_by.get(v['name'].lower())
+                if n_used:
+                    n_used.discard(c)
+    skipped = doc.get('skipped', [])
     on_map = {row[1].lower() for row in cities}
-    used = {v['name'].lower() for v in kept.values()} | {n.lower() for n in skipped}
-    pool = [r for r in made if r['shape'] != 'again' and not r.get('sameAs') and not r.get('alsoIn') and '(' not in r['name']
-            and r['name'].lower() not in on_map]
-    need = {r['name']: NEEDS(r) for r in made}
-    geo_of = {row[0]: row[7] for row in cities}
-    fits = lambda name, key: need.get(name, 0) == 0 or (need[name] == 1 and geo_of[key] & 3) or (need[name] == 2 and geo_of[key] & 1)  # noqa: E731
-    picks = dict(kept)
-    n = len(cities)
-    for i, (key, name, *_rest) in new:
-        if key in picks:
-            continue
-        # the generator's rank for a place this big in this country
-        want = (i + 0.5) / n * len(made)
-        best = min((r for r in pool if r['name'].lower() not in used and fits(r['name'], key)), key=lambda r: abs(r['rank'] - want), default=None)
-        if not best:
-            continue
-        used.add(best['name'].lower())
-        picks[key] = {'old': name, 'name': best['name'], 'english': best.get('english', ''), 'meaning': best['meaning'], 'ipa': best.get('ipa', ''),
-                      'coinedIn': best.get('coinedIn', ''), 'auto': True}
-    doc = {'country': c, 'map': picks, 'shortlist': shortlist, 'skipped': skipped, 'updated': now}
-    json.dump(doc, open(f'{OUT}/{slug(c)}.json', 'w', encoding='utf-8'), ensure_ascii=False)
-    total += sum(1 for v in picks.values() if v.get('auto'))
-    print(f'{c:22} {len(new):4} cities to name, {sum(1 for v in picks.values() if v.get("auto")):4} named')
-print(f'{total} cities named; documents in {OUT}')
+    here = {v['name'].lower() for v in mine.values()} | {n.lower() for n in skipped}
+    picks = dict(mine)
+    # the cities of each language, biggest first, for size-matching within the language
+    groups = {}
+    for i, row in enumerate(cities):
+        li = row[9] if len(row) > 9 else None
+        lid = LIVING.get(LANGS[li][0], LANGS[li][0]) if li is not None else main['language']
+        if lid not in pools:
+            lid = main['language']
+        groups.setdefault(lid, []).append(row)
+    for lid, rows in groups.items():
+        pool = [r for r in pools[lid] if r['shape'] != 'again' and not r.get('sameAs') and not r.get('alsoIn') and '(' not in r['name']
+                and r['name'].lower() not in on_map]
+        need = {r['name']: NEEDS(r) for r in pool}
+        n = len(rows)
+        for j, row in enumerate(rows):
+            key, name, geo, fit = row[0], row[1], row[7], row[8]
+            if key in picks:
+                continue
+            total += 1
+            li = LANGS.index(next(x for x in LANGS if x[0] == lid)) if any(x[0] == lid for x in LANGS) else None
+            # a canon name its language can say as it is stays, as a name of that language
+            if key in CANON and fit and fit[0] == 2 and len(fit) > 8 and fit[7]:
+                own = fit[8] or name
+                if own.lower() not in used_by or used_by[own.lower()] <= {c}:
+                    picks[key] = {'old': name, 'name': own, 'english': re.sub(r'\s*\(.*\)\s*$', '', name), 'meaning': '', 'ipa': fit[2] or '',
+                                  'coinedIn': '', 'lang': li, 'auto': True, 'kept': True}
+                    here.add(own.lower()); used_by.setdefault(own.lower(), set()).add(c); kept_n += 1
+                    continue
+            fits = lambda r: need.get(r['name'], 0) == 0 or (need[r['name']] == 1 and geo & 3) or (need[r['name']] == 2 and geo & 1)  # noqa: E731
+            free = lambda r: r['name'].lower() not in here and (is_copy(r) or not (used_by.get(r['name'].lower(), set()) - {c}))  # noqa: E731
+            want = (j + 0.5) / n * len(pools[lid])
+            best = min((r for r in pool if free(r) and fits(r)), key=lambda r: abs(r['rank'] - want), default=None)
+            if not best:
+                continue
+            here.add(best['name'].lower()); used_by.setdefault(best['name'].lower(), set()).add(c); made_n += 1
+            picks[key] = {'old': name, 'name': best['name'], 'english': best.get('english', ''), 'meaning': best['meaning'], 'ipa': best.get('ipa', ''),
+                          'coinedIn': best.get('coinedIn', ''), 'lang': lang_of_row.get(best['name'], li), 'auto': True}
+            if key in redo:
+                picks[key]['prev'] = redo[key]
+                relang_n += 1
+    out = {'country': c, 'map': picks, 'shortlist': doc.get('shortlist', []), 'skipped': skipped, 'updated': now}
+    json.dump(out, open(f'{OUT}/{slug(c)}.json', 'w', encoding='utf-8'), ensure_ascii=False)
+print(f'{relang_n} of DJ picks in another language than their city made again in its own (his kept for Undo)')
+print(f'{total} cities named for DJ: {kept_n} canon names kept in their own language, {made_n} made names; his own picks kept; documents in {OUT}')

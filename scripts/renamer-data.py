@@ -31,6 +31,10 @@ FW, FH = citypop['frame']
 map_countries = [NATION_ALIAS.get(c[0], c[0]) for c in citypop['countries']]
 # is each sheet city's own name realistic for its language? [grade 0-2, why, how it would say it] (scripts/renamer-fit.mjs)
 FIT = json.load(open(f'{LT}/tools/renamer/source/fit.json', encoding='utf-8')) if os.path.exists(f'{LT}/tools/renamer/source/fit.json') else {}
+# each city's language, off DJ's 1765 language map (scripts/city-languages.mjs); Dahen on the map is Standard Dahen now
+CITY_LANG = json.load(open(f'{LT}/tools/renamer/source/city-langs.json', encoding='utf-8')) if os.path.exists(f'{LT}/tools/renamer/source/city-langs.json') else {}
+LIVING = {'dahen': 'standard-dahen'}
+living = lambda i: LIVING.get(i, i)  # noqa: E731
 mcities = {}
 ROLES = citypop['extras']['roles']
 RIVER, HIGHLAND = 1 << ROLES.index('river'), 1 << ROLES.index('highland')
@@ -75,6 +79,10 @@ kinds, likes = [], []
 PAINT = json.load(open(f'{LT}/data/language-maps/colours.json', encoding='utf-8'))['languages']
 LANG_NAMES = {l['id']: l['name'] for l in json.load(open(f'{LT}/data/languages.json', encoding='utf-8'))['languages']}
 langs = []
+# the order the renamer has published, kept: a pick stores its language as a place in this list (renames/*.map[].lang)
+_order = f'{LT}/tools/renamer/langs-order.json'
+for _lid in (json.load(open(_order, encoding='utf-8')) if os.path.exists(_order) else []):
+    langs.append([_lid, LANG_NAMES.get(_lid, _lid), PAINT.get(_lid, '#888888')])
 def lang_idx(lid):
     for i, l in enumerate(langs):
         if l[0] == lid: return i
@@ -113,16 +121,29 @@ def kind(r):
 index = []
 for p in sorted(glob.glob(f'{LT}/data/placenames/*.json')):
     d = json.load(open(p, encoding='utf-8'))
-    c = d['country']; st = gaz[c]; n = len(d['names'])
-    rows = []
-    for r in d['names']:
-        f = r['rank'] / n
-        size = 0 if r['rank'] <= max(1, round(n * 0.03)) else 1 if r['rank'] <= round(n * 0.25) else 2
-        flags = (1 if r.get('readable') else 0) | (2 if r.get('shape') == 'transfer' else 0) | (4 if r.get('sameAs') or r.get('alsoIn') else 0)
-        # (a copied name is in its homeland's language: Raledria's Lycroan towns are Lycroan)
-        lid = (homeland_lang(r['from']['nation']) if r.get('shape') == 'transfer' else None) or d['language']
-        rows.append([r['name'], r.get('english', ''), r['meaning'], r.get('ipa', ''), size, idx(kinds, kind(r)), idx(likes, r.get('like', '')), flags,
-                     r.get('coinedIn', ''), lang_idx(lid), needs(r)])
+    c = d['country']; st = gaz[c]
+    keyed = []
+    # its first pool, then a pool for each other language its cities speak; all in one list, biggest places first
+    pools = [d] + [json.load(open(q, encoding='utf-8')) for q in sorted(glob.glob(f'{LT}/data/placenames/local/{c}__*.json'))]
+    # a first pool in a language none of its cities speaks (Chaenia's Yihnurdan) gives only its settler copies
+    spoken = {living(CITY_LANG[row[0]]) for row in CITIES.get(c, []) if CITY_LANG.get(row[0])}
+    if spoken and d['language'] not in spoken:
+        pools[0] = dict(d, names=[r for r in d['names'] if r.get('shape') == 'transfer'])
+    for pool in pools:
+        n = len(pool['names']) or 1
+        for r in pool['names']:
+            f = r['rank'] / n
+            size = 0 if r['rank'] <= max(1, round(n * 0.03)) else 1 if r['rank'] <= round(n * 0.25) else 2
+            flags = (1 if r.get('readable') else 0) | (2 if r.get('shape') == 'transfer' else 0) | (4 if r.get('sameAs') or r.get('alsoIn') else 0)
+            # (a copied name is in its homeland's language: Raledria's Lycroan towns are Lycroan)
+            lid = (homeland_lang(r['from']['nation']) if r.get('shape') == 'transfer' else None) or pool['language']
+            keyed.append((f, [r['name'], r.get('english', ''), r['meaning'], r.get('ipa', ''), size, idx(kinds, kind(r)), idx(likes, r.get('like', '')), flags,
+                              r.get('coinedIn', ''), lang_idx(lid), needs(r)]))
+    rows = [row for _, row in sorted(keyed, key=lambda x: x[0])]
+    # each city's own language ([9]), where the map gives one
+    for row in CITIES.get(c, []):
+        cl = CITY_LANG.get(row[0])
+        row.append(lang_idx(living(cl)) if cl else None)
     col = settlers.get(c)
     out = {'c': c, 'lang': d['names'][0]['language'] if d['names'] else d['language'],
            'like': [[t['name'], t['share']] for t in d.get('namedLike') or []],
@@ -135,7 +156,9 @@ for p in sorted(glob.glob(f'{LT}/data/placenames/*.json')):
     json.dump(out, open(f'{OUT}/{slug(c)}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     index.append({'c': c, 'f': f'data/{slug(c)}.json', 'cont': st.get('continent') or 'Other', 'lang': out['lang'], 'cities': len(out['cities']), 'colony': bool(col),
                   # [key, lon, lat] of every city, for "on to the nearest city" across countries
-                  'pts': [[row[0], round(row[3], 2), round(row[4], 2)] for row in out['cities']]})
+                  'pts': [[row[0], round(row[3], 2), round(row[4], 2)] for row in out['cities']],
+                  # the languages its cities speak, most cities first
+                  'langs': [i for i, _ in sorted(((i, sum(1 for row in out['cities'] if row[9] == i)) for i in {row[9] for row in out['cities'] if row[9] is not None}), key=lambda x: -x[1])]})
 setl = {c: {'cont': v['continent'], 'origins': [[k, w, v['evidence'].get(k, '')] for k, w in v['origins'].items()]} for c, v in settlers.items()}
 # the outlines as SVG paths in tenths of a degree (x east from the west edge, y south from the north edge), and each country's box
 x0, y0, x1, y1 = shapes['bounds']

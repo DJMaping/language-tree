@@ -58,6 +58,9 @@ const lev = (a, b) => {
   for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
   return d[a.length][b.length];
 };
+// each city's language off DJ's language map, and the map's name for a language now spoken as its standard
+const cityLang = (() => { try { return JSON.parse(fs.readFileSync(path.join(root, 'tools/renamer/source/city-langs.json'), 'utf8')); } catch { return {}; } })();
+const LIVING = { dahen: 'standard-dahen' };
 const ESTATE = Object.fromEntries(Object.keys(gaz.states).map((s) => [s.toLowerCase(), s]));
 
 const out = {};
@@ -67,15 +70,21 @@ for (const file of fs.readdirSync(DATA).filter((f) => f.endsWith('.json') && !['
   const c = rd.c;
   let made = null;
   try { made = JSON.parse(fs.readFileSync(path.join(root, 'data/placenames', `${c}.json`), 'utf8')); } catch { /* none */ }
-  const lang = made?.language;
-  const R = lang && reader(lang);
-  if (!R) continue;
+  const mainLang = made?.language;
+  if (!mainLang || !reader(mainLang)) continue;
   const st = gaz.states[c] || gaz.states[ESTATE[c.toLowerCase()]];
-  const canonRead = new Map((st?.cities || []).map((x) => [x.name, x.read?.[lang]]));
-  const have = new Set([...R.byIpa.keys()].map(base));
+  const mainPool = made;
   for (const row of rd.cities) {
     const [key, name, , , , , added] = row;
     if (added) continue;
+    // judged in the city's own language, from DJ's language map (scripts/city-languages.mjs), where it can be read
+    const cityL = LIVING[cityLang[key]] || cityLang[key];
+    const lang = cityL && reader(cityL) ? cityL : mainLang;
+    const R = reader(lang);
+    const have = new Set([...R.byIpa.keys()].map(base));
+    const canonRead = new Map((st?.cities || []).map((x) => [x.name, x.read?.[lang]]));
+    let made = mainPool;
+    if (lang !== mainLang) { try { made = JSON.parse(fs.readFileSync(path.join(root, 'data/placenames/local', `${c}__${lang}.json`), 'utf8')); } catch { made = mainPool; } }
     const core = String(name).replace(/\s*\(.*\)\s*$/, '');
     const r = readName(core, R, null);
     const breaks = syllableBreaks(r.parts, R, syllabify);
@@ -133,7 +142,8 @@ for (const file of fs.readdirSync(DATA).filter((f) => f.endsWith('.json') && !['
     // gives the language for it"): [7] true, [8] how the language spells it
     const sayable = !breaks && !missing.length;
     const own = sayable ? r.parts.map((p) => cap(spell(lang, p.form.map((x) => x.ipa)))).join(' ') : null;
-    out[key] = [grade, why, r.ipa, ...(like || [null, null, null, null]), sayable, own];
+    // [9] the language it was judged in (the city's own)
+    out[key] = [grade, why, r.ipa, ...(like || [null, null, null, null]), sayable, own, nameOf(lang)];
     count[grade]++;
   }
 }
