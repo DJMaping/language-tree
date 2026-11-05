@@ -35,9 +35,17 @@ LANGS = json.load(open(f'{DATA}/index.json', encoding='utf-8'))['langs']
 ODD_START = re.compile(r"^(hn|nr|ml|mn|nm|tl|sr|pf|dz|ng|mb|nd|nt|rr|ll|hl|hr|hw|pn|ps|pt|tk|kt|gb|kp|bv|vl|zr|xr|fm|lh|rh|wr|yh|jh|mr|tn|tm|km|dl|dn|bn|fk|xk|pm|pk|kh[^aeiou]|ph[^aeiouy]|qw)")
 
 
+# English words a town should not be called (a whole word), and a few never to appear inside a name at all
+RUDE = set('fart farts shit piss cum cock dick tit tits ass arse butt poo poop porn sex fuck cunt twat wank bum crap damn hell nazi rape slut whore fag '
+           'retard kill death dead vomit puke turd anus penis vagina boob boobs bitch bastard prick pussy scum satan sperm semen nob knob dung pus'.split())
+RUDE_IN = re.compile(r'fuck|cunt|nigg|shit|twat|wank|rape|piss|porn|cock|dick')
+
+
 def awkward(en):
     letters = re.sub(r'[^a-z]', '', en.lower())
     why = []
+    if any(w in RUDE for w in re.findall(r'[a-z]+', en.lower())) or RUDE_IN.search(letters):
+        why.append('an English rude word')
     if len(letters) >= 13:
         why.append('long')
     if len(re.findall(r'[aeiouy]+', letters)) >= 6:
