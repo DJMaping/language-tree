@@ -61,6 +61,8 @@ const lev = (a, b) => {
 // each city's language off DJ's language map, and the map's name for a language now spoken as its standard
 const cityLang = (() => { try { return JSON.parse(fs.readFileSync(path.join(root, 'tools/renamer/source/city-langs.json'), 'utf8')); } catch { return {}; } })();
 const LIVING = { dahen: 'standard-dahen' };
+// made names their language cannot say (scripts/renamer-realism.mjs --pools): never offered as the name like it
+const UNSAY = (() => { try { return Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(path.join(root, 'tools/renamer/source/unsayable.json'), 'utf8'))).map(([f, v]) => [f, new Set(v)])); } catch { return {}; } })();
 const ESTATE = Object.fromEntries(Object.keys(gaz.states).map((s) => [s.toLowerCase(), s]));
 
 const out = {};
@@ -83,8 +85,9 @@ for (const file of fs.readdirSync(DATA).filter((f) => f.endsWith('.json') && !['
     const R = reader(lang);
     const have = new Set([...R.byIpa.keys()].map(base));
     const canonRead = new Map((st?.cities || []).map((x) => [x.name, x.read?.[lang]]));
-    let made = mainPool;
-    if (lang !== mainLang) { try { made = JSON.parse(fs.readFileSync(path.join(root, 'data/placenames/local', `${c}__${lang}.json`), 'utf8')); } catch { made = mainPool; } }
+    let made = mainPool, madeFile = `data/placenames/${c}.json`;
+    if (lang !== mainLang) { try { made = JSON.parse(fs.readFileSync(path.join(root, 'data/placenames/local', `${c}__${lang}.json`), 'utf8')); madeFile = `data/placenames/local/${c}__${lang}.json`; } catch { made = mainPool; } }
+    const noSay = UNSAY[madeFile] || new Set();
     const core = String(name).replace(/\s*\(.*\)\s*$/, '');
     const r = readName(core, R, null);
     const breaks = syllableBreaks(r.parts, R, syllabify);
@@ -132,7 +135,7 @@ for (const file of fs.readdirSync(DATA).filter((f) => f.endsWith('.json') && !['
       }
       if (!like && made) {
         const e = core.toLowerCase();
-        const pool = made.names.filter((x) => x.shape !== 'transfer' && !x.sameAs && !x.name.includes('('));
+        const pool = made.names.filter((x) => x.shape !== 'transfer' && !x.sameAs && !x.name.includes('(') && !noSay.has(x.name));
         // nearest in spelling for its length, the same first letter breaking ties
         const best = pool.map((x) => { const t = String(x.english || x.name).toLowerCase(); return [x, lev(e, t) / Math.max(e.length, t.length) - (t[0] === e[0] ? 0.05 : 0)]; }).sort((a, b) => a[1] - b[1])[0];
         if (best) like = [best[0].name, best[0].english || englishName(best[0].name), best[0].ipa || '', `the made name closest to it, “${best[0].meaning}”`];

@@ -7,7 +7,11 @@ published as https://claude.ai/artifact/4qjomc3N91msQepTdnbVgE, with the data
 files beside it). DJ's choices live in that artifact's store: renames/<country>
 and settlers/<country>.
 
-    python scripts/renamer-data.py      (after npm run placenames)
+    python scripts/renamer-data.py      (after npm run placenames, then node scripts/renamer-realism.mjs --pools)
+
+Made names their language cannot say (a sound it has lost, a syllable it cannot build: about 6.5% of them, listed in
+tools/renamer/source/unsayable.json by scripts/renamer-realism.mjs --pools) are left out of the name ideas (5 Nov 2026,
+DJ: "Yes, do that", to hiding them).
 """
 import json, os, re, glob
 from pathlib import Path
@@ -118,20 +122,32 @@ def kind(r):
     if s == 'transfer': return f"copied from {r['from']['nation']}" + (' (made new)' if r.get('mod') == 'new' else '')
     if s == 'possessive': return "someone's" if r.get('founder') else 'place of a thing'
     return {'people': "a people's name", 'saint': 'saint', 'again': f"{r.get('mod')} + older town", 'simplex': f"{r.get('head')} alone", 'person': "a person's full name"}.get(s, s or '')
+# the made names each pool's language cannot say, by pool file (scripts/renamer-realism.mjs --pools)
+UNSAY_F = f'{SRC}/unsayable.json'
+UNSAY = {f: set(v) for f, v in json.load(open(UNSAY_F, encoding='utf-8')).items()} if os.path.exists(UNSAY_F) else {}
+_pool_files = glob.glob(f'{LT}/data/placenames/*.json') + glob.glob(f'{LT}/data/placenames/local/*.json')
+if not UNSAY or max(os.path.getmtime(f) for f in _pool_files) > os.path.getmtime(UNSAY_F):
+    print('WARNING: unsayable.json is missing or older than the name pools: run node scripts/renamer-realism.mjs --pools first')
+left_out = 0
 index = []
 for p in sorted(glob.glob(f'{LT}/data/placenames/*.json')):
     d = json.load(open(p, encoding='utf-8'))
     c = d['country']; st = gaz[c]
     keyed = []
     # its first pool, then a pool for each other language its cities speak; all in one list, biggest places first
-    pools = [d] + [json.load(open(q, encoding='utf-8')) for q in sorted(glob.glob(f'{LT}/data/placenames/local/{c}__*.json'))]
+    pool_paths = [f'data/placenames/{Path(p).name}'] + [f'data/placenames/local/{Path(q).name}' for q in sorted(glob.glob(f'{LT}/data/placenames/local/{c}__*.json'))]
+    pools = [d] + [json.load(open(f'{LT}/{q}', encoding='utf-8')) for q in pool_paths[1:]]
     # a first pool in a language none of its cities speaks (Chaenia's Yihnurdan) gives only its settler copies
     spoken = {living(CITY_LANG[row[0]]) for row in CITIES.get(c, []) if CITY_LANG.get(row[0])}
     if spoken and d['language'] not in spoken:
         pools[0] = dict(d, names=[r for r in d['names'] if r.get('shape') == 'transfer'])
-    for pool in pools:
+    for pool, pp in zip(pools, pool_paths):
         n = len(pool['names']) or 1
+        no_say = UNSAY.get(pp, set())
         for r in pool['names']:
+            if r['name'] in no_say and r.get('shape') != 'transfer':
+                left_out += 1
+                continue
             f = r['rank'] / n
             size = 0 if r['rank'] <= max(1, round(n * 0.03)) else 1 if r['rank'] <= round(n * 0.25) else 2
             flags = (1 if r.get('readable') else 0) | (2 if r.get('shape') == 'transfer' else 0) | (4 if r.get('sameAs') or r.get('alsoIn') else 0)
@@ -180,6 +196,7 @@ for name, parts in shapes['shapes'].items():
 json.dump(mapdata, open(f'{OUT}/map.json', 'w', encoding='utf-8'), separators=(',', ':'))
 json.dump({'countries': index, 'kinds': kinds, 'likes': likes, 'langs': langs, 'settlers': setl, 'noSettlers': [c for c, st in gaz.items() if st.get('continent') in ('Atirha', 'New Ayre') and c not in settlers]}, open(f'{OUT}/index.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 sizes = [os.path.getsize(f'{OUT}/{f}') for f in os.listdir(OUT)]
+print(left_out, 'made names left out of the ideas: their language cannot say them')
 print(len(index), 'countries', len(sizes), 'files', round(sum(sizes) / 1e6, 1), 'MB total, biggest', round(max(sizes) / 1e3), 'KB', len(kinds), 'kinds', len(likes), 'likes')
 
 # the copy to publish: the page with its script in plain ASCII (escapes for every other character, so no
