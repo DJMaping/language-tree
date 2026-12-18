@@ -1,0 +1,830 @@
+//! The simulation: who spoke what, where, from 12,000 BFA to 1765 AFA.
+//!
+//! Every land cell (about 40 km across) holds
+//!   - a population,
+//!   - up to K speech communities ("stocks": a family such as Alzuria-Ayuman,
+//!     or one of the forager peoples invented for the lands before the
+//!     families), each with its share of the cell's people,
+//!   - a dialect position `d` (D numbers) for the cell's main stock.
+//!
+//! Each step (STEP years):
+//!   1. population grows toward what the land feeds (more for farmers, more
+//!      under a state; nothing where DJ's map is white);
+//!   2. speech spreads between neighbours in proportion to how many people
+//!      push from each side (farmers push harder than foragers, and a young
+//!      family harder than an old one), weighted by the ground between
+//!      (rivers, coasts easy; mountains, desert and sea hard);
+//!   3. rulers shift their subjects' speech according to their style (L, M, S,
+//!      T: see config.rs), how long they have ruled, and shared religion;
+//!   4. dialects drift (each place on its own) and level (neighbours of the
+//!      same stock pull together, more inside one state, and toward the
+//!      state's capital): dialect chains, and splits where contact is weak.
+//!
+//! Languages are not stored: they are found afterwards by measuring how far
+//! dialects have drifted apart (langs.rs), so births, deaths and dates come
+//! out of the run.
+
+use crate::chart::{Chart, Targets};
+use crate::config::{self, Style};
+use crate::grid::*;
+use crate::prep::{FaithMap, Frames, Kind};
+use anyhow::Result;
+use rayon::prelude::*;
+use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
+
+pub const K: usize = 3;
+pub const D: usize = 4;
+pub const STEP: i32 = 10;
+pub const START: i32 = -12000;
+pub const END: i32 = 1765;
+pub const NONE: u16 = u16::MAX;
+
+/// All the knobs of the run in one place, so a later tuning pass (or model)
+/// changes numbers here rather than hunting through the code.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct Params {
+    pub seed: u64,
+    /// steer toward DJ's maps (false = the blind run)
+    pub steer: bool,
+    /// forager peoples scattered at the start
+    pub foragers: usize,
+    /// share of the outside pressure taken each step
+    pub spread: f32,
+    /// how much a cell's own people resist outside speech
+    pub inertia: f32,
+    /// dialect drift per step (standard deviation)
+    pub drift: f32,
+    /// dialect levelling between neighbours, per step
+    pub level: f32,
+    /// pull toward the state's capital, per step, for L and M rulers
+    pub capital_pull_l: f32,
+    pub capital_pull_m: f32,
+    /// yearly shift toward the rulers' speech by style
+    pub shift_l: f32,
+    pub shift_m: f32,
+    pub shift_s: f32,
+    pub shift_t: f32,
+    pub shift_default: f32,
+    /// a family's head start over its neighbours fades over this many years
+    pub mobility_fade: f32,
+    /// the steered run's yearly pull toward DJ's maps
+    pub steer_rate: f32,
+    /// yearly growth of farmers' share over foragers' in one place (times fertility)
+    pub farm_growth: f32,
+}
+
+impl Default for Params {
+    fn default() -> Self {
+        Params {
+            seed: 1765,
+            steer: false,
+            foragers: 420,
+            spread: 0.12,
+            inertia: 1.5,
+            drift: 0.02,
+            level: 0.10,
+            capital_pull_l: 0.010,
+            capital_pull_m: 0.003,
+            shift_l: 0.0025,
+            shift_m: 0.0003,
+            shift_s: 0.008,
+            shift_t: 0.002,
+            shift_default: 0.0008,
+            mobility_fade: 3000.0,
+            steer_rate: 0.01,
+            farm_growth: 0.004,
+        }
+    }
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct Stock {
+    pub name: String,
+    /// index into the families config, if this is one of DJ's families
+    pub family: Option<usize>,
+    pub born: i32,
+    pub mobility: f32,
+    pub sea: f32,
+    pub rgb: [u8; 3],
+}
+
+/// One saved moment of the run (every century).
+#[derive(Clone, Serialize, Deserialize)]
+pub struct Snapshot {
+    pub year: i32,
+    pub pop: Vec<f32>,
+    /// main stock per cell (NONE = nobody)
+    pub main: Vec<u16>,
+    /// its share of the cell
+    pub main_share: Vec<f32>,
+    /// second stock and share (bilingual or shifting places)
+    pub second: Vec<u16>,
+    pub second_share: Vec<f32>,
+    pub d: Vec<[f32; D]>,
+    /// the ruling stock where a state rules the cell (NONE otherwise)
+    pub ruler: Vec<u16>,
+    /// what Andah's own historians could know: inside a named state
+    pub known: Vec<bool>,
+}
+
+#[derive(Serialize, Deserialize)]
+pub struct Run {
+    pub params: Params,
+    pub stocks: Vec<Stock>,
+    pub families: Vec<String>,
+    pub snapshots: Vec<Snapshot>,
+    /// contact recorded for loan layers: (century, from stock, to stock, kind, weight)
+    pub contact: Vec<ContactRec>,
+}
+
+#[derive(Clone, Serialize, Deserialize, Debug)]
+pub struct ContactRec {
+    pub year: i32,
+    pub x: u16,
+    pub y: u16,
+    pub from: u16,
+    pub to: u16,
+    /// 0 substrate (the old speech under a shift), 1 superstrate (rulers), 2 neighbour
+    pub kind: u8,
+    pub weight: f32,
+}
+
+// ---------------------------------------------------------------- links between cells
+
+pub struct Links {
+    pub start: Vec<u32>,
+    pub to: Vec<u32>,
+    pub w: Vec<f32>,
+    pub sea: Vec<bool>,
+}
+
+pub fn build_links(land: &Land) -> Links {
+    let mut start = vec![0u32; land.n + 1];
+    let mut to = vec![];
+    let mut w = vec![];
+    let mut sea = vec![];
+    let mut nb = Vec::new();
+    // coastal cells by grid position, for sea crossings
+    let coast_grid: Vec<u32> = {
+        let mut g = vec![u32::MAX; GW * GH];
+        for i in 0..land.n {
+            if land.coast[i] { g[land.y[i] as usize * GW + land.x[i] as usize] = i as u32; }
+        }
+        g
+    };
+    for i in 0..land.n {
+        start[i] = to.len() as u32;
+        land.neighbours(i, &mut nb);
+        for &j in nb.iter() {
+            let dx = if land.x[i] == land.x[j] { 0.0 } else { cell_w_km(land.y[i] as usize) };
+            let dy = if land.y[i] == land.y[j] { 0.0 } else { cell_h_km() };
+            let dist = ((dx * dx + dy * dy) as f32).sqrt().max(1.0);
+            let c = 0.5 * (land.cost[i] + land.cost[j]);
+            to.push(j as u32);
+            w.push((40.0 / dist) / c);
+            sea.push(false);
+        }
+        // sea crossings: the nearest few coastal cells within ~6 cells that are not neighbours
+        if land.coast[i] {
+            let (x, y) = (land.x[i] as i64, land.y[i] as i64);
+            let mut cand: Vec<(f32, usize)> = vec![];
+            for dy in -6i64..=6 {
+                for dx in -6i64..=6 {
+                    if dx.abs() <= 1 && dy.abs() <= 1 { continue; }
+                    let ny = y + dy;
+                    if ny < 0 || ny >= GH as i64 { continue; }
+                    let nx = (x + dx).rem_euclid(GW as i64);
+                    let j = coast_grid[ny as usize * GW + nx as usize];
+                    if j == u32::MAX { continue; }
+                    let j = j as usize;
+                    // only across water: a different landmass, or far along the same coast
+                    if land.mass[j] == land.mass[i] && dx.abs() + dy.abs() < 5 { continue; }
+                    let km = (((dx as f64) * cell_w_km(y as usize)).powi(2) + ((dy as f64) * cell_h_km()).powi(2)).sqrt() as f32;
+                    cand.push((km, j));
+                }
+            }
+            cand.sort_by(|a, b| a.0.partial_cmp(&b.0).unwrap());
+            for &(km, j) in cand.iter().take(3) {
+                to.push(j as u32);
+                w.push(0.12 * 40.0 / km.max(40.0));
+                sea.push(true);
+            }
+        }
+    }
+    start[land.n] = to.len() as u32;
+    Links { start, to, w, sea }
+}
+
+// ---------------------------------------------------------------- random numbers
+
+/// Deterministic noise per (seed, purpose, step, cell, k): no shared stream, so
+/// the cells can be stepped in parallel and adding a draw never shifts another.
+#[inline]
+pub fn hash(seed: u64, a: u64, b: u64, c: u64) -> u64 {
+    let mut z = seed ^ a.wrapping_mul(0x9E3779B97F4A7C15) ^ b.wrapping_mul(0xC2B2AE3D27D4EB4F) ^ c.wrapping_mul(0x165667B19E3779F9);
+    z = (z ^ (z >> 30)).wrapping_mul(0xBF58476D1CE4E5B9);
+    z = (z ^ (z >> 27)).wrapping_mul(0x94D049BB133111EB);
+    z ^ (z >> 31)
+}
+#[inline]
+pub fn unif(h: u64) -> f32 {
+    (h >> 40) as f32 / (1u64 << 24) as f32
+}
+/// roughly normal (sum of four uniforms)
+#[inline]
+pub fn gauss(seed: u64, a: u64, b: u64, c: u64) -> f32 {
+    let h = hash(seed, a, b, c);
+    let s = ((h & 0xffff) + ((h >> 16) & 0xffff) + ((h >> 32) & 0xffff) + (h >> 48)) as f32 / 65535.0;
+    (s - 2.0) * 1.732
+}
+
+const P_DRIFT: u64 = 1;
+const P_FORAGER: u64 = 2;
+const P_COLOUR: u64 = 3;
+
+// ---------------------------------------------------------------- the world as the run sees it
+
+pub struct World<'a> {
+    pub land: &'a Land,
+    pub links: Links,
+    pub frames: &'a Frames,
+    pub faith: &'a [FaithMap],
+    pub targets: &'a Targets,
+    pub chart: &'a Chart,
+    pub fams: config::FamiliesFile,
+    pub styles: config::StylesFile,
+    /// per frame: polity index -> style (from DJ's nations, located by their cities)
+    pub nation_style: Vec<HashMap<u16, (Style, Option<(Style, u16)>)>>,
+    /// per civ index: the family stock its chart language belongs to
+    pub civ_family: Vec<Option<usize>>,
+    /// per civ index: its main landmass (most cells over all frames)
+    pub civ_home_mass: Vec<u32>,
+}
+
+fn family_of_lang(chart: &Chart, fams: &config::FamiliesFile, id: &str) -> Option<usize> {
+    let &i = chart.index.get(id)?;
+    let root = &chart.langs[chart.langs[i].root].id;
+    fams.families.iter().position(|f| &f.root == root)
+}
+
+impl<'a> World<'a> {
+    pub fn new(land: &'a Land, frames: &'a Frames, faith: &'a [FaithMap], targets: &'a Targets, chart: &'a Chart) -> Result<World<'a>> {
+        let fams = config::load_families()?;
+        let styles = config::load_styles()?;
+        let links = build_links(land);
+        let cities = config::cities()?;
+        // DJ's nations, located through their canon cities
+        let mut nation_cells: HashMap<String, Vec<(usize, bool)>> = HashMap::new();
+        for (_, nation, x, y, cap) in &cities {
+            if !styles.by_nation.contains_key(nation) { continue; }
+            // the nearest land cell
+            let mut best = None;
+            'r: for r in 0..4i64 {
+                for dy in -r..=r {
+                    for dx in -r..=r {
+                        let (nx, ny) = ((*x as i64 + dx).rem_euclid(GW as i64) as usize, (*y as i64 + dy).clamp(0, GH as i64 - 1) as usize);
+                        let li = land.of_grid[ny * GW + nx];
+                        if li != u32::MAX { best = Some(li as usize); break 'r; }
+                    }
+                }
+            }
+            if let Some(li) = best { nation_cells.entry(nation.clone()).or_default().push((li, *cap)); }
+        }
+        let nation_style: Vec<HashMap<u16, (Style, Option<(Style, u16)>)>> = frames
+            .frames
+            .iter()
+            .map(|f| {
+                let mut m = HashMap::new();
+                for (nation, cells) in &nation_cells {
+                    let e = &styles.by_nation[nation];
+                    let st = Style::parse(&e.style);
+                    let south = e.south_style.as_ref().map(|s| {
+                        let row = cells.iter().find(|c| c.1).or(cells.first()).map(|c| land.y[c.0]).unwrap_or(0);
+                        (Style::parse(s), row)
+                    });
+                    for &(li, _) in cells {
+                        let p = f.polity[li];
+                        if p == 0 { continue; }
+                        let pol = &f.polities[p as usize - 1];
+                        if pol.kind != Kind::Civ { continue; }
+                        m.insert(p, (st, south));
+                    }
+                }
+                m
+            })
+            .collect();
+        let civ_family: Vec<Option<usize>> = frames
+            .civs
+            .iter()
+            .map(|c| c.lang.as_deref().and_then(|l| family_of_lang(chart, &fams, l)))
+            .collect();
+        let mut mass_count: Vec<HashMap<u32, u32>> = vec![HashMap::new(); frames.civs.len()];
+        for f in &frames.frames {
+            for i in (0..land.n).step_by(7) {
+                let p = f.polity[i];
+                if p == 0 { continue; }
+                let pol = &f.polities[p as usize - 1];
+                if pol.civ >= 0 { *mass_count[pol.civ as usize].entry(land.mass[i]).or_default() += 1; }
+            }
+        }
+        let civ_home_mass = mass_count.iter().map(|m| m.iter().max_by_key(|e| e.1).map(|e| *e.0).unwrap_or(u32::MAX)).collect();
+        Ok(World { land, links, frames, faith, targets, chart, fams, styles, nation_style, civ_family, civ_home_mass })
+    }
+
+    pub fn frame_at(&self, year: i32) -> Option<usize> {
+        let fs = &self.frames.frames;
+        match fs.binary_search_by_key(&year, |f| f.year) {
+            Ok(k) => Some(k),
+            Err(0) => None,
+            Err(k) => Some(k - 1),
+        }
+    }
+    pub fn faith_at(&self, year: i32) -> Option<&FaithMap> {
+        self.faith.iter().rev().find(|m| m.year <= year).or(self.faith.first())
+    }
+}
+
+// ---------------------------------------------------------------- state
+
+#[derive(Clone)]
+pub struct State {
+    pub pop: Vec<f32>,
+    pub st: Vec<[u16; K]>,
+    pub sh: Vec<[f32; K]>,
+    pub d: Vec<[f32; D]>,
+    pub civ_since: Vec<i32>,
+    pub civ_now: Vec<i32>,
+}
+
+fn add_share(st: &mut [u16; K], sh: &mut [f32; K], s: u16, amount: f32) {
+    // move `amount` of the cell toward stock s, taking it evenly from the others
+    let amount = amount.clamp(0.0, 1.0);
+    if let Some(k) = st.iter().position(|&x| x == s) {
+        let free = 1.0 - sh[k];
+        if free <= 0.0 { return; }
+        let take = amount * free;
+        for j in 0..K {
+            if j != k && st[j] != NONE { sh[j] *= 1.0 - amount; }
+        }
+        sh[k] += take;
+    } else {
+        // replace the weakest
+        let k = (0..K).min_by(|&a, &b| sh[a].partial_cmp(&sh[b]).unwrap()).unwrap();
+        for j in 0..K {
+            if j != k && st[j] != NONE { sh[j] *= 1.0 - amount; }
+        }
+        st[k] = s;
+        sh[k] = amount;
+    }
+    normalise(st, sh);
+}
+
+fn normalise(st: &mut [u16; K], sh: &mut [f32; K]) {
+    for k in 0..K {
+        if sh[k] < 0.01 { st[k] = NONE; sh[k] = 0.0; }
+    }
+    let t: f32 = sh.iter().sum();
+    if t > 0.0 { for v in sh.iter_mut() { *v /= t; } }
+    // keep the main stock first
+    let mut idx = [0usize, 1, 2];
+    idx.sort_by(|&a, &b| sh[b].partial_cmp(&sh[a]).unwrap());
+    let (s2, h2) = (*st, *sh);
+    for k in 0..K { st[k] = s2[idx[k]]; sh[k] = h2[idx[k]]; }
+}
+
+pub fn family_colour(fams: &[String], targets: &Targets, f: usize) -> [u8; 3] {
+    // the family's colour on DJ's family map (its first branch's swatch)
+    let v: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(root().join("sim/sources/family-map-legend.json")).unwrap_or_default()).unwrap_or_default();
+    let _ = targets;
+    if let Some(m) = v["colours"].as_object() {
+        for (c, fb) in m {
+            if fb[0].as_str() == Some(&fams[f]) { return crate::prep::parse_hex(c); }
+        }
+    }
+    [200, 200, 200]
+}
+
+// ---------------------------------------------------------------- the run
+
+pub fn run(w: &World, p: &Params) -> Result<Run> {
+    let land = w.land;
+    let n = land.n;
+    let fam_names: Vec<String> = w.fams.families.iter().map(|f| f.family.clone()).collect();
+    // stocks: the families first, then the foragers
+    let mut stocks: Vec<Stock> = w.fams.families.iter().enumerate().map(|(k, f)| Stock {
+        name: f.family.clone(),
+        family: Some(k),
+        born: f.start,
+        mobility: f.mobility,
+        sea: f.sea,
+        rgb: family_colour(&fam_names, w.targets, k),
+    }).collect();
+    let nf = stocks.len();
+
+    let mut s = State {
+        pop: vec![0.0; n],
+        st: vec![[NONE; K]; n],
+        sh: vec![[0.0; K]; n],
+        d: vec![[0.0; D]; n],
+        civ_since: vec![START; n],
+        civ_now: vec![-1; n],
+    };
+
+    // foragers: seeds weighted by how well the land feeds people, Voronoi by travel cost
+    let f0 = w.frame_at(START).unwrap_or(0);
+    let lived: Vec<bool> = (0..n).map(|i| {
+        let pi = w.frames.frames[f0].polity[i];
+        pi != 0 && w.frames.frames[f0].polities[pi as usize - 1].kind != Kind::Nobody
+    }).collect();
+    let mut seeds = vec![];
+    let mut tries = 0u64;
+    while seeds.len() < p.foragers && tries < 10_000_000 {
+        tries += 1;
+        let i = (hash(p.seed, P_FORAGER, tries, 0) % n as u64) as usize;
+        if !lived[i] { continue; }
+        if unif(hash(p.seed, P_FORAGER, tries, 1)) > land.fertility[i].max(0.05) { continue; }
+        seeds.push(i);
+    }
+    let mut owner = vec![u32::MAX; n];
+    let mut dist = vec![f32::INFINITY; n];
+    let mut heap = std::collections::BinaryHeap::new();
+    for (k, &i) in seeds.iter().enumerate() {
+        dist[i] = 0.0;
+        owner[i] = k as u32;
+        heap.push((std::cmp::Reverse((0.0f32 * 1000.0) as u64), i));
+    }
+    while let Some((std::cmp::Reverse(dk), i)) = heap.pop() {
+        let di = dk as f32 / 1000.0;
+        if di > dist[i] + 1e-3 { continue; }
+        for e in w.links.start[i] as usize..w.links.start[i + 1] as usize {
+            let j = w.links.to[e] as usize;
+            let nd = di + 1.0 / w.links.w[e].max(1e-3);
+            if nd < dist[j] {
+                dist[j] = nd;
+                owner[j] = owner[i];
+                heap.push((std::cmp::Reverse((nd * 1000.0) as u64), j));
+            }
+        }
+    }
+    for k in 0..seeds.len() {
+        let h = hash(p.seed, P_COLOUR, k as u64, 0);
+        let g = 120 + (h % 60) as u8;
+        stocks.push(Stock {
+            name: format!("forager-{k}"),
+            family: None,
+            born: START - 2000,
+            mobility: 1.0,
+            sea: 1.0,
+            rgb: [g, (g as i32 - 10 + ((h >> 8) % 20) as i32) as u8, (g as i32 - 25 + ((h >> 16) % 30) as i32).clamp(0, 255) as u8],
+        });
+    }
+    for i in 0..n {
+        if !lived[i] || owner[i] == u32::MAX { continue; }
+        s.st[i][0] = (nf + owner[i] as usize) as u16;
+        s.sh[i][0] = 1.0;
+        s.pop[i] = land.km2[i] * land.fertility[i] * 0.03;
+        for k in 0..D { s.d[i][k] = gauss(p.seed, P_DRIFT, 0, (i * D + k) as u64) * 0.05; }
+    }
+
+    let mut snapshots = vec![];
+    let mut contact = vec![];
+    let mut nb_d: Vec<[f32; D]> = vec![[0.0; D]; nf.max(stocks.len())];
+    let mut stock_mean: Vec<([f32; D], f32)>;
+    let mut capital: HashMap<u16, usize> = HashMap::new();
+    let mut seeded = vec![false; nf];
+
+    let mut year = START;
+    let mut step_no: u64 = 0;
+    while year <= END {
+        step_no += 1;
+        let fi = w.frame_at(year);
+        let frame = fi.map(|k| &w.frames.frames[k]);
+        let faith = w.faith_at(year);
+
+        // --- families appear at their homelands
+        for (k, f) in w.fams.families.iter().enumerate() {
+            if seeded[k] || year < f.start { continue; }
+            seeded[k] = true;
+            let (hx, hy) = (f.x as i64, f.y as i64);
+            for i in 0..n {
+                let (dx, dy) = ((land.x[i] as i64 - hx).abs(), (land.y[i] as i64 - hy).abs());
+                if dx * dx + dy * dy <= 9 && land.mass[i] == land.mass[land.of_grid[f.y * GW + f.x] as usize] {
+                    add_share(&mut s.st[i], &mut s.sh[i], k as u16, 0.9);
+                    s.pop[i] = s.pop[i].max(land.km2[i] * land.fertility[i] * 0.3);
+                    for q in 0..D { s.d[i][q] = gauss(p.seed, P_DRIFT, 7, (k * D + q) as u64) * 0.05; }
+                }
+            }
+        }
+
+        // --- scripted migrations
+        for ev in &w.fams.events {
+            if year < ev.year || year >= ev.year + ev.years { continue; }
+            let Some(fk) = fam_names.iter().position(|f| f == &ev.family) else { continue };
+            let per_step = 1.0 - (1.0 - ev.share).powf(STEP as f32 / ev.years as f32);
+            for i in 0..n {
+                let inside = match ev.area.as_str() {
+                    "ayuma1565-west" => w.targets.ayuma1565[i] != u32::MAX && ev.x_max.map(|m| (land.x[i] as usize) <= m).unwrap_or(true),
+                    _ => false,
+                };
+                if inside {
+                    let old = s.st[i][0];
+                    add_share(&mut s.st[i], &mut s.sh[i], fk as u16, per_step);
+                    if old != NONE && old != fk as u16 && s.st[i][0] == fk as u16 {
+                        contact.push(ContactRec { year, x: land.x[i], y: land.y[i], from: old, to: fk as u16, kind: 0, weight: s.pop[i] });
+                    }
+                }
+            }
+        }
+
+        // --- per polity: its ruler's stock, style and capital
+        // ruler stock: the family of the civ's chart language, else the main
+        // stock at the civ's first capital
+        let mut pol_ruler: Vec<u16> = vec![];
+        let mut pol_style: Vec<Style> = vec![];
+        let mut pol_south: Vec<Option<(Style, u16)>> = vec![];
+        if let (Some(f), Some(fk)) = (frame, fi) {
+            pol_ruler = vec![NONE; f.polities.len() + 1];
+            pol_style = vec![Style::Default; f.polities.len() + 1];
+            pol_south = vec![None; f.polities.len() + 1];
+            // capitals: the most populous cell of each polity
+            let mut best: Vec<(f32, usize)> = vec![(-1.0, 0); f.polities.len() + 1];
+            for i in 0..n {
+                let pi = f.polity[i] as usize;
+                if pi != 0 && s.pop[i] > best[pi].0 { best[pi] = (s.pop[i], i); }
+            }
+            for (k, pol) in f.polities.iter().enumerate() {
+                let pi = k + 1;
+                if pol.kind != Kind::Civ { continue; }
+                let cap = best[pi].1;
+                capital.insert(pi as u16, cap);
+                let civ = pol.civ;
+                let fam = if civ >= 0 { w.civ_family[civ as usize] } else { None };
+                pol_ruler[pi] = match fam {
+                    Some(fk) if seeded[fk] => fk as u16,
+                    _ => s.st[cap][0],
+                };
+                let legend_style = if civ >= 0 {
+                    w.styles.by_legend.get(&w.frames.civs[civ as usize].name).map(|e| Style::parse(&e.style))
+                } else { None };
+                let (st, south) = match w.nation_style[fk].get(&(pi as u16)) {
+                    Some((st, south)) => (Some(*st), *south),
+                    None => (None, None),
+                };
+                let mut style = st.or(legend_style).unwrap_or(Style::Default);
+                // a holding overseas from the civ's homeland, in the age of sail: colonists
+                if style == Style::Default && civ >= 0 && year >= 1350 && land.mass[cap] != w.civ_home_mass[civ as usize] {
+                    style = Style::S;
+                }
+                pol_style[pi] = style;
+                pol_south[pi] = south;
+            }
+        }
+
+        // --- population
+        let farming_t = ((year - START) as f32 / (END - START) as f32).clamp(0.0, 1.0);
+        let dens_farm = 0.4 + 25.0 * farming_t * farming_t;
+        {
+            let st = &s.st;
+            let sh = &s.sh;
+            s.pop.par_iter_mut().enumerate().for_each(|(i, pop)| {
+                let (kind, civ) = match frame {
+                    Some(f) => {
+                        let pi = f.polity[i];
+                        if pi == 0 { (Kind::Sapiens, false) } else {
+                            let pol = &f.polities[pi as usize - 1];
+                            (pol.kind, pol.kind == Kind::Civ)
+                        }
+                    }
+                    None => (Kind::Sapiens, false),
+                };
+                if kind == Kind::Nobody { *pop = 0.0; return; }
+                let mut farm = 0.0;
+                for k in 0..K {
+                    if st[i][k] != NONE && (st[i][k] as usize) < nf { farm += sh[i][k]; }
+                }
+                let _ = farm;
+                let dens = 0.03 + farm * dens_farm * if civ { 1.5 } else { 1.0 };
+                let cap = land.km2[i] * land.fertility[i] * dens;
+                if *pop < cap * 0.02 { *pop = cap * 0.02; }
+                *pop += 0.01 * STEP as f32 * *pop * (1.0 - *pop / cap.max(1e-3));
+                *pop = pop.max(0.0);
+            });
+        }
+
+        // --- speech spreads between neighbours
+        let mob: Vec<f32> = stocks.iter().map(|st| {
+            if st.family.is_some() {
+                1.0 + (st.mobility - 1.0 + 0.6) * (-((year - st.born).max(0) as f32) / p.mobility_fade).exp()
+            } else { 1.0 }
+        }).collect();
+        let (new_st, new_sh): (Vec<[u16; K]>, Vec<[f32; K]>) = (0..n).into_par_iter().map(|i| {
+            if s.pop[i] <= 0.0 { return ([NONE; K], [0.0; K]); }
+            let mut acc: [(u16, f32); 12] = [(NONE, 0.0); 12];
+            let mut na = 0;
+            let mut total = 0.0;
+            for e in w.links.start[i] as usize..w.links.start[i + 1] as usize {
+                let j = w.links.to[e] as usize;
+                let pj = s.pop[j];
+                if pj <= 0.0 { continue; }
+                for k in 0..K {
+                    let sj = s.st[j][k];
+                    if sj == NONE { continue; }
+                    let stk = &stocks[sj as usize];
+                    let mut v = w.links.w[e] * pj * s.sh[j][k] * mob[sj as usize];
+                    if w.links.sea[e] { v *= stk.sea; }
+                    // farming families gain little on poor land
+                    if stk.family.is_some() && land.fertility[i] < 0.2 { v *= 0.6; }
+                    total += v;
+                    if let Some(a) = acc[..na].iter_mut().find(|a| a.0 == sj) { a.1 += v } else if na < 12 { acc[na] = (sj, v); na += 1; }
+                }
+            }
+            let mut st = s.st[i];
+            let mut sh = s.sh[i];
+            if total <= 0.0 { return (st, sh); }
+            let a = p.spread * total / (total + p.inertia * s.pop[i]);
+            for k in 0..K { sh[k] *= 1.0 - a; }
+            // the strongest few incoming stocks
+            acc[..na].sort_by(|x, y| y.1.partial_cmp(&x.1).unwrap());
+            for &(sj, v) in acc[..na.min(4)].iter() {
+                let add = a * v / total;
+                if let Some(k) = st.iter().position(|&x| x == sj) { sh[k] += add; } else {
+                    let k = (0..K).min_by(|&x, &y| sh[x].partial_cmp(&sh[y]).unwrap()).unwrap();
+                    if sh[k] < add { st[k] = sj; sh[k] = add; }
+                }
+            }
+            normalise(&mut st, &mut sh);
+            (st, sh)
+        }).unzip();
+
+        // --- farmers outgrow foragers where the land can be farmed (the growth
+        // term that makes farming spread as a wave, not just diffuse)
+        let mut new_st = new_st;
+        let mut new_sh = new_sh;
+        new_st.par_iter_mut().zip(new_sh.par_iter_mut()).enumerate().for_each(|(i, (st, sh))| {
+            if land.fertility[i] < 0.12 { return; }
+            let mut any = false;
+            for k in 0..K {
+                if st[k] != NONE && (st[k] as usize) < nf { sh[k] *= 1.0 + p.farm_growth * STEP as f32 * land.fertility[i]; any = true; }
+            }
+            if any { normalise(st, sh); }
+        });
+
+        // --- rulers shift their subjects' speech
+        let ruler_faith: HashMap<u16, u8> = if let (Some(_), Some(fm)) = (frame, faith) {
+            capital.iter().map(|(&pi, &c)| (pi, fm.faith[c])).collect()
+        } else { HashMap::new() };
+        let mut ruler_now = vec![NONE; n];
+        let mut known = vec![false; n];
+        if let Some(f) = frame {
+            for i in 0..n {
+                let pi = f.polity[i] as usize;
+                if pi == 0 { continue; }
+                let pol = &f.polities[pi - 1];
+                if pol.kind != Kind::Civ { s.civ_now[i] = -1; continue; }
+                known[i] = true;
+                if s.civ_now[i] != pol.civ { s.civ_now[i] = pol.civ; s.civ_since[i] = year; }
+                let r = pol_ruler[pi];
+                if r == NONE || s.pop[i] <= 0.0 { continue; }
+                ruler_now[i] = r;
+                let mut style = pol_style[pi];
+                if let Some((south, row)) = pol_south[pi] { if land.y[i] > row { style = south; } }
+                let ruled = (year - s.civ_since[i]) as f32;
+                let rate = match style {
+                    Style::L => p.shift_l * (ruled / 150.0).min(1.0),
+                    Style::M => p.shift_m,
+                    Style::S => p.shift_s,
+                    Style::T => if land.coast[i] { p.shift_t } else { p.shift_t * 0.1 },
+                    Style::Default => p.shift_default * (ruled / 200.0).min(1.0),
+                };
+                let mut rate = rate * (0.5 + land.fertility[i]);
+                if let (Some(fm), Some(&rf)) = (faith, ruler_faith.get(&(pi as u16))) {
+                    if rf != 0 && fm.faith[i] == rf { rate *= 1.5 } else if rf != 0 && fm.faith[i] != 0 { rate *= 0.6 }
+                }
+                let amount = 1.0 - (1.0 - rate.min(0.5)).powi(STEP);
+                let old = new_st[i][0];
+                add_share(&mut new_st[i], &mut new_sh[i], r, amount);
+                if old != NONE && old != r && new_st[i][0] == r {
+                    contact.push(ContactRec { year, x: land.x[i], y: land.y[i], from: old, to: r, kind: 0, weight: s.pop[i] });
+                }
+            }
+        }
+
+        // --- dialects: a cell whose main stock changed takes its neighbours' dialect
+        stock_mean = vec![([0.0; D], 0.0); stocks.len()];
+        for i in 0..n {
+            let m = s.st[i][0];
+            if m == NONE { continue; }
+            let e = &mut stock_mean[m as usize];
+            for k in 0..D { e.0[k] += s.d[i][k] * s.pop[i]; }
+            e.1 += s.pop[i];
+        }
+        for e in stock_mean.iter_mut() { if e.1 > 0.0 { for k in 0..D { e.0[k] /= e.1; } } }
+        let _ = &mut nb_d;
+        let caps: HashMap<u16, usize> = capital.clone();
+        let new_d: Vec<[f32; D]> = (0..n).into_par_iter().map(|i| {
+            let m = new_st[i][0];
+            if m == NONE { return [0.0; D]; }
+            let mut d = s.d[i];
+            if s.st[i][0] != m {
+                // arrived from the neighbours who speak it
+                let mut acc = [0.0f32; D];
+                let mut wt = 0.0;
+                for e in w.links.start[i] as usize..w.links.start[i + 1] as usize {
+                    let j = w.links.to[e] as usize;
+                    if s.st[j][0] == m {
+                        let v = w.links.w[e] * s.pop[j];
+                        for k in 0..D { acc[k] += s.d[j][k] * v; }
+                        wt += v;
+                    }
+                }
+                d = if wt > 0.0 { acc.map(|a| a / wt) } else { stock_mean[m as usize].0 };
+                return d;
+            }
+            // level with neighbours of the same stock
+            let pi = frame.map(|f| f.polity[i]).unwrap_or(0);
+            let mut delta = [0.0f32; D];
+            let mut wsum = 0.0;
+            for e in w.links.start[i] as usize..w.links.start[i + 1] as usize {
+                let j = w.links.to[e] as usize;
+                if s.st[j][0] != m { continue; }
+                let mut v = w.links.w[e];
+                if let Some(f) = frame {
+                    let pj = f.polity[j];
+                    if pi != 0 && pj == pi && f.polities[pi as usize - 1].kind == Kind::Civ { v *= 2.0 } else if pi != pj { v *= 0.6 }
+                }
+                for k in 0..D { delta[k] += v * (s.d[j][k] - d[k]); }
+                wsum += v;
+            }
+            let lv = (p.level * wsum).min(0.8) / wsum.max(1e-6);
+            for k in 0..D { d[k] += lv * delta[k]; }
+            // pull toward the capital of an L or M state
+            if let Some(f) = frame {
+                if pi != 0 && (pi as usize) < pol_style.len() {
+                    let pull = match pol_style[pi as usize] { Style::L | Style::S => p.capital_pull_l, Style::M | Style::Default => p.capital_pull_m, Style::T => 0.0 };
+                    if let Some(&c) = caps.get(&pi) {
+                        if s.st[c][0] == m && pull > 0.0 && f.polities[pi as usize - 1].kind == Kind::Civ {
+                            for k in 0..D { d[k] += pull * (s.d[c][k] - d[k]); }
+                        }
+                    }
+                }
+            }
+            // drift
+            for k in 0..D { d[k] += p.drift * gauss(p.seed, P_DRIFT, step_no, (i * D + k) as u64); }
+            d
+        }).collect();
+
+        s.st = new_st;
+        s.sh = new_sh;
+        s.d = new_d;
+
+        // --- steering (the steered run only): DJ's maps where he drew them
+        if p.steer {
+            steer(w, &mut s, year, p, nf);
+        }
+
+        if (year - START) % 100 == 0 || year == END {
+            let mut main = vec![NONE; n];
+            let mut ms = vec![0.0; n];
+            let mut sec = vec![NONE; n];
+            let mut ss = vec![0.0; n];
+            for i in 0..n {
+                main[i] = s.st[i][0];
+                ms[i] = s.sh[i][0];
+                sec[i] = s.st[i][1];
+                ss[i] = s.sh[i][1];
+                // a lasting minority under another main speech: neighbour contact
+                if sec[i] != NONE && ss[i] > 0.15 && main[i] != NONE {
+                    contact.push(ContactRec { year, x: land.x[i], y: land.y[i], from: sec[i], to: main[i], kind: 2, weight: s.pop[i] * ss[i] });
+                }
+                if ruler_now[i] != NONE && main[i] != NONE && ruler_now[i] != main[i] {
+                    contact.push(ContactRec { year, x: land.x[i], y: land.y[i], from: ruler_now[i], to: main[i], kind: 1, weight: s.pop[i] });
+                }
+            }
+            snapshots.push(Snapshot { year, pop: s.pop.clone(), main, main_share: ms, second: sec, second_share: ss, d: s.d.clone(), ruler: ruler_now, known });
+            if (year - START) % 1000 == 0 { eprintln!("  {year}"); }
+        }
+        if year == END { break; }
+        year = (year + STEP).min(END);
+    }
+    Ok(Run { params: p.clone(), stocks, families: fam_names, snapshots, contact })
+}
+
+/// The steered run: from 1565 the Ayuma cells are pulled toward DJ's 1565 map,
+/// and from 1600 every cell toward his family map, so that the run ends where he
+/// drew it. Only the family is steered; which dialect, and every date, still
+/// comes out of the run.
+fn steer(w: &World, s: &mut State, year: i32, p: &Params, _nf: usize) {
+    let fams = &w.fams.families;
+    let fam_of_target: Vec<Option<usize>> = w.targets.fam_names.iter().map(|(f, _)| fams.iter().position(|x| &x.family == f)).collect();
+    let k = (year - 1300).max(0) as f32 / (crate::sim::END - 1300) as f32;
+    if k <= 0.0 { return; }
+    let amount = 1.0 - (1.0 - p.steer_rate * k).powi(STEP);
+    for i in 0..w.land.n {
+        let t = w.targets.family1765[i];
+        if t == u16::MAX || s.pop[i] <= 0.0 { continue; }
+        if let Some(fk) = fam_of_target[t as usize] {
+            add_share(&mut s.st[i], &mut s.sh[i], fk as u16, amount);
+        }
+    }
+}
