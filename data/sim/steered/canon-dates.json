@@ -1,0 +1,2718 @@
+{
+  "_readme": "Proposals only (DJ: write the dates of canon languages as proposals to approve). For each chart language the run matched on DJ's maps: runLineBegins = when its own line began in the run (the earliest ancestor shared with no other chart language), beside the chart's date; splitFromLineOf = chart languages whose lines it split from then; runLatestSplit = its last split (late ones are often the steering toward DJ's 1765 map drawing his borders, not history). Nothing in data/languages.json is changed.",
+  "proposals": [
+    {
+      "chartBorn": -400,
+      "chartId": "acranan",
+      "chartParent": "nasucisan",
+      "name": "Acranan",
+      "runLatestSplit": 600,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -7400,
+      "splitFromLineOf": [
+        "Uularin",
+        "Lycroan",
+        "Varer",
+        "Therna",
+        "Eute",
+        "Kinsamfer"
+      ]
+    },
+    {
+      "chartBorn": 1300,
+      "chartId": "agai",
+      "chartParent": "old-agai",
+      "name": "Agai",
+      "runLatestSplit": -1500,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -4800,
+      "splitFromLineOf": [
+        "Beluue"
+      ]
+    },
+    {
+      "chartBorn": -1100,
+      "chartId": "aiisaran",
+      "chartParent": "proto-kaalsite",
+      "name": "Aiisaran",
+      "runLatestSplit": 1500,
+      "runLineBeganHow": "split",
+      "runLineBegins": 1500,
+      "splitFromLineOf": [
+        "Kaalsite"
+      ]
+    },
+    {
+      "chartBorn": 455,
+      "chartId": "aksalshai",
+      "chartParent": "kiiaavo",
+      "name": "Aksalshai",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Quidican",
+        "Sursian"
+      ]
+    },
+    {
+      "chartBorn": 1300,
+      "chartId": "alqiran",
+      "chartParent": "evhalis-alqiran",
+      "name": "Alqiran",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1500,
+      "splitFromLineOf": [
+        "Aplasian Creole"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "amchan",
+      "chartParent": "secsuu",
+      "name": "Amchan",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Galcan"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "anymnan",
+      "chartParent": "proto-pyrru-kanqer",
+      "name": "Anymnan",
+      "runLatestSplit": 1200,
+      "runLineBeganHow": "split",
+      "runLineBegins": 1200,
+      "splitFromLineOf": [
+        "Dorimian"
+      ]
+    },
+    {
+      "chartBorn": 1500,
+      "chartId": "aplasian-creole",
+      "chartParent": "saetnde",
+      "name": "Aplasian Creole",
+      "runLatestSplit": 1500,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1500,
+      "splitFromLineOf": [
+        "Alqiran"
+      ]
+    },
+    {
+      "chartBorn": -500,
+      "chartId": "arten",
+      "chartParent": "proto-arten",
+      "name": "Arten",
+      "runLatestSplit": -1100,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -1100,
+      "splitFromLineOf": [
+        "Hikorai Munagu",
+        "Feian",
+        "Raumwo Iquirian",
+        "Iquirian",
+        "Bayudaiar",
+        "Othyan"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "ashani",
+      "chartParent": "ashonic",
+      "name": "Ashani",
+      "runLatestSplit": 1000,
+      "runLineBeganHow": "founded",
+      "runLineBegins": 700,
+      "splitFromLineOf": []
+    },
+    {
+      "chartBorn": 500,
+      "chartId": "ashi-ywa",
+      "chartParent": "old-ywa",
+      "name": "Ashi Ywa",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Migokan"
+      ]
+    },
+    {
+      "chartBorn": -1500,
+      "chartId": "asturian",
+      "chartParent": "proto-arten",
+      "name": "Asturian",
+      "runLatestSplit": -600,
+      "runLineBeganHow": "split",
+      "runLineBegins": -600,
+      "splitFromLineOf": [
+        "Yetyialò Asturian"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "ayrean",
+      "chartParent": "oyreains",
+      "name": "Ayrean",
+      "runLatestSplit": 1560,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1400,
+      "splitFromLineOf": [
+        "Sanagaran"
+      ]
+    },
+    {
+      "chartBorn": 1300,
+      "chartId": "baleen",
+      "chartParent": "middle-baleen",
+      "name": "Baleen",
+      "runLatestSplit": -3900,
+      "runLineBeganHow": "split",
+      "runLineBegins": -3900,
+      "splitFromLineOf": [
+        "Kwan",
+        "Oucuo",
+        "Haouo",
+        "Lirali"
+      ]
+    },
+    {
+      "chartBorn": 1413,
+      "chartId": "bayudaiar",
+      "chartParent": "middle-bayudaiar",
+      "name": "Bayudaiar",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -1100,
+      "splitFromLineOf": [
+        "Mahana Arten",
+        "Heisan"
+      ]
+    },
+    {
+      "chartBorn": 1500,
+      "chartId": "beluue",
+      "chartParent": "timbai",
+      "name": "Beluue",
+      "runLatestSplit": 100,
+      "runLineBeganHow": "split",
+      "runLineBegins": 100,
+      "splitFromLineOf": [
+        "Agai"
+      ]
+    },
+    {
+      "chartBorn": 1493,
+      "chartId": "bewilojega",
+      "chartParent": "middle-bewilojega",
+      "name": "Bewilojega",
+      "runLatestSplit": 1500,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1500,
+      "splitFromLineOf": [
+        "Hiliyite",
+        "Pifanobi",
+        "Divopaneyi",
+        "Hozutuxepi"
+      ]
+    },
+    {
+      "chartBorn": 1250,
+      "chartId": "cakka-qiowa",
+      "chartParent": "tal",
+      "name": "Cakka-Qiowa",
+      "runLatestSplit": 1300,
+      "runLineBeganHow": "split",
+      "runLineBegins": 1300,
+      "splitFromLineOf": [
+        "Kammai",
+        "Geroai"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "canldivese",
+      "chartParent": "passonin",
+      "name": "Canldivese",
+      "runLatestSplit": 900,
+      "runLineBeganHow": "founded",
+      "runLineBegins": 900,
+      "splitFromLineOf": []
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "cenryi",
+      "chartParent": "huan",
+      "name": "Cenryi",
+      "runLatestSplit": -1500,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -4900,
+      "splitFromLineOf": [
+        "Ozinian",
+        "Taingesez",
+        "Seytinemasi",
+        "Lierin",
+        "Kiesian",
+        "Isnti"
+      ]
+    },
+    {
+      "chartBorn": 1453,
+      "chartId": "cicaecu",
+      "chartParent": "paasseh",
+      "name": "Cicaecu",
+      "runLatestSplit": 1500,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1500,
+      "splitFromLineOf": [
+        "Kutone",
+        "Marame"
+      ]
+    },
+    {
+      "chartBorn": 1100,
+      "chartId": "dabdan",
+      "chartParent": "southern-yvian",
+      "name": "Dabdan",
+      "runLatestSplit": -1100,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -1100,
+      "splitFromLineOf": [
+        "Uularin",
+        "Varer",
+        "Therna",
+        "Eute",
+        "Danocian",
+        "Tybardan"
+      ]
+    },
+    {
+      "chartBorn": 300,
+      "chartId": "dahen",
+      "chartParent": "upper-dahen",
+      "name": "Dahen",
+      "runLatestSplit": -1500,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -6200,
+      "splitFromLineOf": [
+        "Gyua Dahen",
+        "Kaastini",
+        "Southwestern Dahen"
+      ]
+    },
+    {
+      "chartBorn": 650,
+      "chartId": "dalaleru-mylanese",
+      "chartParent": "tabber",
+      "name": "Dalalëru Mylanese",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "split",
+      "runLineBegins": 400,
+      "splitFromLineOf": [
+        "Gngikzara Mylanese"
+      ]
+    },
+    {
+      "chartBorn": 1400,
+      "chartId": "danocian",
+      "chartParent": "hanteri",
+      "name": "Danocian",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Koruch",
+        "Rakoka"
+      ]
+    },
+    {
+      "chartBorn": 1000,
+      "chartId": "delare",
+      "chartParent": "old-easuhuran",
+      "name": "Delare",
+      "runLatestSplit": -1200,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -1200,
+      "splitFromLineOf": [
+        "Elenin"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "desakian",
+      "chartParent": "proto-zanalaric",
+      "name": "Desakian",
+      "runLatestSplit": 1400,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -6300,
+      "splitFromLineOf": [
+        "Yerural Iarevan",
+        "Iarevan"
+      ]
+    },
+    {
+      "chartBorn": 1466,
+      "chartId": "divopaneyi",
+      "chartParent": "rterrider",
+      "name": "Divopaneyi",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "split",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Hiliyite",
+        "Pifanobi",
+        "Hozutuxepi",
+        "Bewilojega"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "dorimian",
+      "chartParent": "proto-pyrru-kanqer",
+      "name": "Dorimian",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Anymnan"
+      ]
+    },
+    {
+      "chartBorn": 1512,
+      "chartId": "duhmi",
+      "chartParent": "eserign",
+      "name": "Duhmi",
+      "runLatestSplit": 1500,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1500,
+      "splitFromLineOf": [
+        "Urbiqu"
+      ]
+    },
+    {
+      "chartBorn": 1500,
+      "chartId": "ealdorii",
+      "chartParent": "middle-ealdorii",
+      "name": "Ealdorii",
+      "runLatestSplit": -5300,
+      "runLineBeganHow": "split",
+      "runLineBegins": -5300,
+      "splitFromLineOf": [
+        "Zenashan",
+        "Paditoran"
+      ]
+    },
+    {
+      "chartBorn": 1500,
+      "chartId": "easuhuran",
+      "chartParent": "early-moderneasuhuran",
+      "name": "Easuhuran",
+      "runLatestSplit": 1300,
+      "runLineBeganHow": "founded",
+      "runLineBegins": 1300,
+      "splitFromLineOf": []
+    },
+    {
+      "chartBorn": 650,
+      "chartId": "eina-iainoan",
+      "chartParent": "proto-isu-omelic",
+      "name": "Ẽina Iainoan",
+      "runLatestSplit": -7600,
+      "runLineBeganHow": "split",
+      "runLineBegins": -10200,
+      "splitFromLineOf": [
+        "Iainoan"
+      ]
+    },
+    {
+      "chartBorn": 750,
+      "chartId": "elenin",
+      "chartParent": "old-easuhuran",
+      "name": "Elenin",
+      "runLatestSplit": -2100,
+      "runLineBeganHow": "split",
+      "runLineBegins": -2100,
+      "splitFromLineOf": [
+        "Delare"
+      ]
+    },
+    {
+      "chartBorn": 1397,
+      "chartId": "emaran",
+      "chartParent": "middle-emaran",
+      "name": "Emaran",
+      "runLatestSplit": 1600,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1400,
+      "splitFromLineOf": [
+        "Ersuckl"
+      ]
+    },
+    {
+      "chartBorn": 1062,
+      "chartId": "eosl",
+      "chartParent": "east-yaela",
+      "name": "Eosl",
+      "runLatestSplit": -4900,
+      "runLineBeganHow": "split",
+      "runLineBegins": -4900,
+      "splitFromLineOf": [
+        "Haizan",
+        "Taoisian",
+        "Hujan",
+        "Iroan"
+      ]
+    },
+    {
+      "chartBorn": 1100,
+      "chartId": "ersuckl",
+      "chartParent": "vestorian",
+      "name": "Ersuckl",
+      "runLatestSplit": 1400,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1400,
+      "splitFromLineOf": [
+        "Easuhuran",
+        "Emaran"
+      ]
+    },
+    {
+      "chartBorn": 1450,
+      "chartId": "estijan",
+      "chartParent": "middle-estijan",
+      "name": "Estijan",
+      "runLatestSplit": 1500,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -1100,
+      "splitFromLineOf": [
+        "Uularin",
+        "Varer",
+        "Therna",
+        "Eute",
+        "Danocian",
+        "Tybardan"
+      ]
+    },
+    {
+      "chartBorn": 1300,
+      "chartId": "eute",
+      "chartParent": "seubi",
+      "name": "Eute",
+      "runLatestSplit": 1500,
+      "runLineBeganHow": "split",
+      "runLineBegins": 1400,
+      "splitFromLineOf": [
+        "Syrceall",
+        "Fahriter"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "exilian",
+      "chartParent": "secsuu",
+      "name": "Exilian",
+      "runLatestSplit": -500,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -2800,
+      "splitFromLineOf": [
+        "Inrean"
+      ]
+    },
+    {
+      "chartBorn": 1200,
+      "chartId": "fahriter",
+      "chartParent": "yaxuto-vulime",
+      "name": "Fahriter",
+      "runLatestSplit": 1500,
+      "runLineBeganHow": "split",
+      "runLineBegins": 1500,
+      "splitFromLineOf": [
+        "Eute",
+        "Syrceall"
+      ]
+    },
+    {
+      "chartBorn": 450,
+      "chartId": "fanian",
+      "chartParent": "proto-kino",
+      "name": "Fanian",
+      "runLatestSplit": -4300,
+      "runLineBeganHow": "split",
+      "runLineBegins": -4300,
+      "splitFromLineOf": [
+        "Cakka-Qiowa",
+        "Kammai",
+        "Geroai"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "feian",
+      "chartParent": "daisti",
+      "name": "Feian",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Sattlean"
+      ]
+    },
+    {
+      "chartBorn": 1100,
+      "chartId": "fermorian",
+      "chartParent": "femere",
+      "name": "Fermorian",
+      "runLatestSplit": -1100,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -1100,
+      "splitFromLineOf": [
+        "Eute",
+        "Lydroan",
+        "Verusan",
+        "Ioithin",
+        "Syrceall",
+        "Fahriter"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "fijani",
+      "chartParent": "proto-kino",
+      "name": "Fijani",
+      "runLatestSplit": 100,
+      "runLineBeganHow": "split",
+      "runLineBegins": -5200,
+      "splitFromLineOf": [
+        "Xia"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "finaean",
+      "chartParent": "proto-pyrru-kanqer",
+      "name": "Finaean",
+      "runLatestSplit": -2100,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -6200,
+      "splitFromLineOf": [
+        "Dorimian",
+        "Onphellan",
+        "Anymnan"
+      ]
+    },
+    {
+      "chartBorn": 1100,
+      "chartId": "fravala",
+      "chartParent": "ezmehn-fravelan",
+      "name": "Fravala",
+      "runLatestSplit": 800,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -1200,
+      "splitFromLineOf": [
+        "Lycroan"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "galcan",
+      "chartParent": "osnealan",
+      "name": "Galcan",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Kiesian",
+        "Isnti",
+        "Amchan"
+      ]
+    },
+    {
+      "chartBorn": 1250,
+      "chartId": "geroai",
+      "chartParent": "timbai",
+      "name": "Geroai",
+      "runLatestSplit": 1500,
+      "runLineBeganHow": "split",
+      "runLineBegins": 1500,
+      "splitFromLineOf": [
+        "Kammai"
+      ]
+    },
+    {
+      "chartBorn": 1400,
+      "chartId": "ginupun",
+      "chartParent": "valoroto",
+      "name": "Ginupun",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "split",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Liuro",
+        "Troyssau"
+      ]
+    },
+    {
+      "chartBorn": 650,
+      "chartId": "gngikzara-mylanese",
+      "chartParent": "tabber",
+      "name": "Gngikzara Mylanese",
+      "runLatestSplit": 200,
+      "runLineBeganHow": "split",
+      "runLineBegins": 200,
+      "splitFromLineOf": [
+        "Dalalëru Mylanese"
+      ]
+    },
+    {
+      "chartBorn": 950,
+      "chartId": "gyua-dahen",
+      "chartParent": "dahen",
+      "name": "Gyua Dahen",
+      "runLatestSplit": 400,
+      "runLineBeganHow": "split",
+      "runLineBegins": -1100,
+      "splitFromLineOf": [
+        "Southwestern Dahen"
+      ]
+    },
+    {
+      "chartBorn": -50,
+      "chartId": "hadan",
+      "chartParent": "femere",
+      "name": "Hadan",
+      "runLatestSplit": -1100,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -6100,
+      "splitFromLineOf": [
+        "Uularin",
+        "Lycroan",
+        "Varer",
+        "Therna",
+        "Eute",
+        "Kinsamfer"
+      ]
+    },
+    {
+      "chartBorn": 1400,
+      "chartId": "haizan",
+      "chartParent": "askyen",
+      "name": "Haizan",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Hujan",
+        "Iroan"
+      ]
+    },
+    {
+      "chartBorn": 1200,
+      "chartId": "haouo",
+      "chartParent": "nolecha",
+      "name": "Haouo",
+      "runLatestSplit": -4300,
+      "runLineBeganHow": "split",
+      "runLineBegins": -4300,
+      "splitFromLineOf": [
+        "Oucuo",
+        "Lirali"
+      ]
+    },
+    {
+      "chartBorn": 1100,
+      "chartId": "healderem",
+      "chartParent": "middle-easuhuran",
+      "name": "Healderem",
+      "runLatestSplit": 1500,
+      "runLineBeganHow": "split",
+      "runLineBegins": 1500,
+      "splitFromLineOf": [
+        "Elenin",
+        "Delare"
+      ]
+    },
+    {
+      "chartBorn": 650,
+      "chartId": "hehu-tauber",
+      "chartParent": "proto-tabber-nij",
+      "name": "Hehu Tauber",
+      "runLatestSplit": -3800,
+      "runLineBeganHow": "split",
+      "runLineBegins": -5200,
+      "splitFromLineOf": [
+        "Dalalëru Mylanese",
+        "Gngikzara Mylanese"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "heisan",
+      "chartParent": "helisoan",
+      "name": "Heisan",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "split",
+      "runLineBegins": 1600,
+      "splitFromLineOf": [
+        "Mahana Arten"
+      ]
+    },
+    {
+      "chartBorn": 1080,
+      "chartId": "heoan",
+      "chartParent": "east-yaela",
+      "name": "Heoan",
+      "runLatestSplit": -4400,
+      "runLineBeganHow": "split",
+      "runLineBegins": -8400,
+      "splitFromLineOf": [
+        "Aiisaran",
+        "Kaalsite"
+      ]
+    },
+    {
+      "chartBorn": 870,
+      "chartId": "hian",
+      "chartParent": "hian-liahou",
+      "name": "Hian",
+      "runLatestSplit": -2400,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -2400,
+      "splitFromLineOf": [
+        "Jeha"
+      ]
+    },
+    {
+      "chartBorn": 650,
+      "chartId": "hikorai-munagu",
+      "chartParent": "irrans",
+      "name": "Hikorai Munagu",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Munagu",
+        "Taldi"
+      ]
+    },
+    {
+      "chartBorn": -1160,
+      "chartId": "hiliyite",
+      "chartParent": "nyttani",
+      "name": "Hiliyite",
+      "runLatestSplit": 1500,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1500,
+      "splitFromLineOf": [
+        "Pifanobi"
+      ]
+    },
+    {
+      "chartBorn": 1580,
+      "chartId": "hiwushi",
+      "chartParent": "easuhuran",
+      "name": "Hiwushi",
+      "runLatestSplit": 1400,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1400,
+      "splitFromLineOf": [
+        "Isarian"
+      ]
+    },
+    {
+      "chartBorn": 1203,
+      "chartId": "hkuqoan",
+      "chartParent": "west-yaela",
+      "name": "Hkuqoan",
+      "runLatestSplit": -400,
+      "runLineBeganHow": "split",
+      "runLineBegins": -8000,
+      "splitFromLineOf": [
+        "Haizan",
+        "Eosl",
+        "Jshainian",
+        "Taoisian",
+        "Hujan",
+        "Iroan"
+      ]
+    },
+    {
+      "chartBorn": -1080,
+      "chartId": "hozutuxepi",
+      "chartParent": "rterrider",
+      "name": "Hozutuxepi",
+      "runLatestSplit": 1500,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1500,
+      "splitFromLineOf": [
+        "Hiliyite",
+        "Pifanobi",
+        "Divopaneyi",
+        "Bewilojega"
+      ]
+    },
+    {
+      "chartBorn": 1250,
+      "chartId": "hria",
+      "chartParent": "vally",
+      "name": "Hria",
+      "runLatestSplit": -3300,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -3300,
+      "splitFromLineOf": [
+        "Ashi Ywa",
+        "Migokan",
+        "Ywa",
+        "Khela",
+        "Tivela",
+        "Rickeic"
+      ]
+    },
+    {
+      "chartBorn": 1000,
+      "chartId": "hujan",
+      "chartParent": "proto-hujan",
+      "name": "Hujan",
+      "runLatestSplit": 1500,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1400,
+      "splitFromLineOf": [
+        "Iroan"
+      ]
+    },
+    {
+      "chartBorn": 650,
+      "chartId": "hunakwe-taldi",
+      "chartParent": "irrans",
+      "name": "Hunakwe Taldi",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Othyan"
+      ]
+    },
+    {
+      "chartBorn": 900,
+      "chartId": "huouo",
+      "chartParent": "hah",
+      "name": "Huouo",
+      "runLatestSplit": -2300,
+      "runLineBeganHow": "split",
+      "runLineBegins": -4400,
+      "splitFromLineOf": [
+        "Yeszeu",
+        "Ururo",
+        "Secssu"
+      ]
+    },
+    {
+      "chartBorn": 850,
+      "chartId": "hwewei-kaastini",
+      "chartParent": "cutrans",
+      "name": "Hwewēi Kaastini",
+      "runLatestSplit": 1200,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -4400,
+      "splitFromLineOf": [
+        "Shianese"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "hyelenian",
+      "chartParent": "proto-tabber-nij",
+      "name": "Hyelenian",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Toroait"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "hyian",
+      "chartParent": "proto-zanalaric",
+      "name": "Hyian",
+      "runLatestSplit": 1560,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1500,
+      "splitFromLineOf": [
+        "Yeevu Hyian"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "iainoan",
+      "chartParent": "proto-isu-omelic",
+      "name": "Iainoan",
+      "runLatestSplit": -2600,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -10400,
+      "splitFromLineOf": [
+        "Ẽina Iainoan"
+      ]
+    },
+    {
+      "chartBorn": 1200,
+      "chartId": "iapima",
+      "chartParent": "kidobu-vulime",
+      "name": "Iapima",
+      "runLatestSplit": -1100,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -1100,
+      "splitFromLineOf": [
+        "Eute",
+        "Lydroan",
+        "Verusan",
+        "Ioithin",
+        "Syrceall",
+        "Fahriter"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "iarevan",
+      "chartParent": "proto-zanalaric",
+      "name": "Iarevan",
+      "runLatestSplit": -4700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -6300,
+      "splitFromLineOf": [
+        "Yerural Iarevan",
+        "Desakian"
+      ]
+    },
+    {
+      "chartBorn": 1424,
+      "chartId": "ikzen",
+      "chartParent": "mintarchesee",
+      "name": "Ikzen",
+      "runLatestSplit": 1500,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1500,
+      "splitFromLineOf": [
+        "Lyeiryal Ikzen"
+      ]
+    },
+    {
+      "chartBorn": 650,
+      "chartId": "ilarara-desakian",
+      "chartParent": "proto-zanalaric",
+      "name": "Ilarara Desakian",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -4400,
+      "splitFromLineOf": [
+        "Panerira Desakian"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "inanian",
+      "chartParent": "huan",
+      "name": "Inanian",
+      "runLatestSplit": -1200,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -1200,
+      "splitFromLineOf": [
+        "Jiloth Inanian"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "inrean",
+      "chartParent": "secsuu",
+      "name": "Inrean",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -2700,
+      "splitFromLineOf": [
+        "Exilian"
+      ]
+    },
+    {
+      "chartBorn": 1500,
+      "chartId": "ioithin",
+      "chartParent": "old-ioithin",
+      "name": "Ioithin",
+      "runLatestSplit": -1100,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -1100,
+      "splitFromLineOf": [
+        "Eute",
+        "Verusan",
+        "Syrceall",
+        "Fahriter"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "iquirian",
+      "chartParent": "irrans",
+      "name": "Iquirian",
+      "runLatestSplit": 1600,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1600,
+      "splitFromLineOf": [
+        "Raumwo Iquirian",
+        "Jathuan",
+        "Reawuhiah Jathuan"
+      ]
+    },
+    {
+      "chartBorn": 1300,
+      "chartId": "iroan",
+      "chartParent": "kafan-iroan",
+      "name": "Iroan",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "split",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Hujan"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "isarian",
+      "chartParent": "passonin",
+      "name": "Isarian",
+      "runLatestSplit": 1400,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1400,
+      "splitFromLineOf": [
+        "Hiwushi"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "isnti",
+      "chartParent": "osnealan",
+      "name": "Isnti",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Kiesian",
+        "Amchan",
+        "Galcan"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "jathuan",
+      "chartParent": "irrans",
+      "name": "Jathuan",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Reawuhiah Jathuan"
+      ]
+    },
+    {
+      "chartBorn": 1200,
+      "chartId": "jeha",
+      "chartParent": "vally",
+      "name": "Jeha",
+      "runLatestSplit": -2700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -2700,
+      "splitFromLineOf": [
+        "Hian"
+      ]
+    },
+    {
+      "chartBorn": 650,
+      "chartId": "jiloth-inanian",
+      "chartParent": "huan",
+      "name": "Jiloth Inanian",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -900,
+      "splitFromLineOf": [
+        "Inanian"
+      ]
+    },
+    {
+      "chartBorn": 1450,
+      "chartId": "jotoro",
+      "chartParent": "tal",
+      "name": "Jotoro",
+      "runLatestSplit": 1200,
+      "runLineBeganHow": "split",
+      "runLineBegins": -4800,
+      "splitFromLineOf": [
+        "Fanian",
+        "Cakka-Qiowa",
+        "Kammai",
+        "Geroai"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "jshainian",
+      "chartParent": "passonin",
+      "name": "Jshainian",
+      "runLatestSplit": 1000,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -7200,
+      "splitFromLineOf": [
+        "Haizan",
+        "Eosl",
+        "Taoisian",
+        "Hujan",
+        "Iroan"
+      ]
+    },
+    {
+      "chartBorn": 1300,
+      "chartId": "kaalsite",
+      "chartParent": "middle-kaalsite",
+      "name": "Kaalsite",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Aiisaran"
+      ]
+    },
+    {
+      "chartBorn": 1000,
+      "chartId": "kaastini",
+      "chartParent": "cutrans",
+      "name": "Kaastini",
+      "runLatestSplit": -2600,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -5500,
+      "splitFromLineOf": [
+        "Gyua Dahen",
+        "Southwestern Dahen"
+      ]
+    },
+    {
+      "chartBorn": 1300,
+      "chartId": "kammai",
+      "chartParent": "timbai",
+      "name": "Kammai",
+      "runLatestSplit": -200,
+      "runLineBeganHow": "split",
+      "runLineBegins": -200,
+      "splitFromLineOf": [
+        "Cakka-Qiowa",
+        "Geroai"
+      ]
+    },
+    {
+      "chartBorn": 1000,
+      "chartId": "khela",
+      "chartParent": "vally",
+      "name": "Khela",
+      "runLatestSplit": -3600,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -3600,
+      "splitFromLineOf": [
+        "Ashi Ywa",
+        "Migokan",
+        "Ywa",
+        "Tivela",
+        "Rickeic",
+        "Hria"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "kiesian",
+      "chartParent": "osnealan",
+      "name": "Kiesian",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Isnti",
+        "Amchan",
+        "Galcan"
+      ]
+    },
+    {
+      "chartBorn": 1100,
+      "chartId": "kinsamfer",
+      "chartParent": "vestorian",
+      "name": "Kinsamfer",
+      "runLatestSplit": -2500,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -2500,
+      "splitFromLineOf": [
+        "Uularin",
+        "Varer",
+        "Therna",
+        "Eute",
+        "Dabdan",
+        "Danocian"
+      ]
+    },
+    {
+      "chartBorn": 1500,
+      "chartId": "kizuran-estijan",
+      "chartParent": "estijan",
+      "name": "Kizuran Estijan",
+      "runLatestSplit": 1560,
+      "runLineBeganHow": "founded",
+      "runLineBegins": 1560,
+      "splitFromLineOf": []
+    },
+    {
+      "chartBorn": 1300,
+      "chartId": "koamontol",
+      "chartParent": "valoroto",
+      "name": "Koamontol",
+      "runLatestSplit": -4300,
+      "runLineBeganHow": "split",
+      "runLineBegins": -4300,
+      "splitFromLineOf": [
+        "Zaahr",
+        "Ginupun",
+        "Liuro",
+        "Troyssau",
+        "Agai",
+        "Shianwu"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "kon-danua",
+      "chartParent": "danulo",
+      "name": "Kon Danua",
+      "runLatestSplit": -800,
+      "runLineBeganHow": "split",
+      "runLineBegins": -800,
+      "splitFromLineOf": [
+        "Xin Kuriang"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "koruch",
+      "chartParent": "surtan",
+      "name": "Koruch",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Danocian",
+        "Rakoka"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "kusiernian",
+      "chartParent": "secsuu",
+      "name": "Kusiernian",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Vesozatan"
+      ]
+    },
+    {
+      "chartBorn": 1516,
+      "chartId": "kutone",
+      "chartParent": "paasseh",
+      "name": "Kutone",
+      "runLatestSplit": 1500,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1400,
+      "splitFromLineOf": [
+        "Cicaecu",
+        "Marame"
+      ]
+    },
+    {
+      "chartBorn": 1100,
+      "chartId": "kwan",
+      "chartParent": "middle-baleen",
+      "name": "Kwan",
+      "runLatestSplit": 1100,
+      "runLineBeganHow": "split",
+      "runLineBegins": 1100,
+      "splitFromLineOf": [
+        "Baleen",
+        "Oucuo",
+        "Haouo",
+        "Lirali"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "lhicurai",
+      "chartParent": "sakernlesi",
+      "name": "Lhicurai",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "split",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Quidican",
+        "Aksalshai",
+        "Mihkose Sursian",
+        "Sursian"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "liahou",
+      "chartParent": "hian-liahou",
+      "name": "Liahou",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Jeha",
+        "Hian"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "lierin",
+      "chartParent": "huan",
+      "name": "Lierin",
+      "runLatestSplit": -800,
+      "runLineBeganHow": "split",
+      "runLineBegins": -3000,
+      "splitFromLineOf": [
+        "Ozinian",
+        "Kiesian",
+        "Isnti",
+        "Amchan",
+        "Jiloth Inanian",
+        "Inanian"
+      ]
+    },
+    {
+      "chartBorn": 550,
+      "chartId": "lirali",
+      "chartParent": "old-lirali",
+      "name": "Lirali",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Oucuo"
+      ]
+    },
+    {
+      "chartBorn": 1200,
+      "chartId": "liuro",
+      "chartParent": "valoroto",
+      "name": "Liuro",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Ginupun",
+        "Troyssau"
+      ]
+    },
+    {
+      "chartBorn": 1506,
+      "chartId": "loghmi",
+      "chartParent": "mintarchesee",
+      "name": "Loghmi",
+      "runLatestSplit": -2500,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -7900,
+      "splitFromLineOf": [
+        "Ikzen",
+        "Zarsing",
+        "Lyeiryal Ikzen"
+      ]
+    },
+    {
+      "chartBorn": 1400,
+      "chartId": "lycroan",
+      "chartParent": "middle-lycroan",
+      "name": "Lycroan",
+      "runLatestSplit": -4200,
+      "runLineBeganHow": "split",
+      "runLineBegins": -4200,
+      "splitFromLineOf": [
+        "Fravala"
+      ]
+    },
+    {
+      "chartBorn": 900,
+      "chartId": "lydroan",
+      "chartParent": "northern-yvian",
+      "name": "Lydroan",
+      "runLatestSplit": -1100,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -1100,
+      "splitFromLineOf": [
+        "Eute",
+        "Verusan",
+        "Ioithin",
+        "Syrceall",
+        "Fahriter",
+        "Iapima"
+      ]
+    },
+    {
+      "chartBorn": 1275,
+      "chartId": "lyeiryal-ikzen",
+      "chartParent": "mintarchesee",
+      "name": "Lyeiryal Ikzen",
+      "runLatestSplit": -5100,
+      "runLineBeganHow": "split",
+      "runLineBegins": -5100,
+      "splitFromLineOf": [
+        "Ikzen"
+      ]
+    },
+    {
+      "chartBorn": -650,
+      "chartId": "mahana-arten",
+      "chartParent": "proto-arten",
+      "name": "Mahana Arten",
+      "runLatestSplit": 1400,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 900,
+      "splitFromLineOf": [
+        "Heisan"
+      ]
+    },
+    {
+      "chartBorn": 1414,
+      "chartId": "marame",
+      "chartParent": "middle-marame",
+      "name": "Marame",
+      "runLatestSplit": 1500,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1400,
+      "splitFromLineOf": [
+        "Cicaecu",
+        "Kutone"
+      ]
+    },
+    {
+      "chartBorn": 650,
+      "chartId": "meau-sattlean",
+      "chartParent": "irrans",
+      "name": "Meau Sattlean",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Hikorai Munagu",
+        "Othyan",
+        "Munagu",
+        "Taldi",
+        "Hunakwe Taldi"
+      ]
+    },
+    {
+      "chartBorn": 1650,
+      "chartId": "metndrian-alqiran",
+      "chartParent": "alqiran",
+      "name": "Metndrian Alqiran",
+      "runLatestSplit": 1500,
+      "runLineBeganHow": "founded",
+      "runLineBegins": 1500,
+      "splitFromLineOf": []
+    },
+    {
+      "chartBorn": 475,
+      "chartId": "migokan",
+      "chartParent": "proto-kino",
+      "name": "Migokan",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Ashi Ywa"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "mihilian",
+      "chartParent": "proto-zanalaric",
+      "name": "Mihilian",
+      "runLatestSplit": 1500,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1200,
+      "splitFromLineOf": [
+        "Verstian"
+      ]
+    },
+    {
+      "chartBorn": 650,
+      "chartId": "mihkose-sursian",
+      "chartParent": "sakernlesi",
+      "name": "Mihkose Sursian",
+      "runLatestSplit": 600,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 600,
+      "splitFromLineOf": [
+        "Quidican",
+        "Aksalshai",
+        "Sursian"
+      ]
+    },
+    {
+      "chartBorn": 1330,
+      "chartId": "misosn",
+      "chartParent": "acairn-misosn",
+      "name": "Misosn",
+      "runLatestSplit": -2200,
+      "runLineBeganHow": "founded",
+      "runLineBegins": -2200,
+      "splitFromLineOf": []
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "munagu",
+      "chartParent": "irrans",
+      "name": "Munagu",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Hikorai Munagu",
+        "Taldi"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "mylanese",
+      "chartParent": "tabber",
+      "name": "Mylanese",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "split",
+      "runLineBegins": -6200,
+      "splitFromLineOf": [
+        "Tauber",
+        "Hyelenian",
+        "Toroait",
+        "Dalalëru Mylanese",
+        "Hehu Tauber",
+        "Gngikzara Mylanese"
+      ]
+    },
+    {
+      "chartBorn": 700,
+      "chartId": "new-xuandai",
+      "chartParent": "old-xuandai",
+      "name": "New Xuandai",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "split",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Wan"
+      ]
+    },
+    {
+      "chartBorn": 1000,
+      "chartId": "northeastern-dahen",
+      "chartParent": "dahen",
+      "name": "Northeastern Dahen",
+      "runLatestSplit": -4600,
+      "runLineBeganHow": "split",
+      "runLineBegins": -6500,
+      "splitFromLineOf": [
+        "Pounai",
+        "Fijani",
+        "Xia"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "ocunese",
+      "chartParent": "proto-kuhn",
+      "name": "Ocunese",
+      "runLatestSplit": 900,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -5300,
+      "splitFromLineOf": [
+        "Vekura Ocunese"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "onphellan",
+      "chartParent": "proto-pyrru-kanqer",
+      "name": "Onphellan",
+      "runLatestSplit": 300,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -5200,
+      "splitFromLineOf": [
+        "Dorimian",
+        "Anymnan"
+      ]
+    },
+    {
+      "chartBorn": 590,
+      "chartId": "oscairian",
+      "chartParent": "proto-kino",
+      "name": "Oscairian",
+      "runLatestSplit": -400,
+      "runLineBeganHow": "split",
+      "runLineBegins": -400,
+      "splitFromLineOf": [
+        "Ashi Ywa",
+        "Migokan",
+        "Silin",
+        "Jeha",
+        "Hian",
+        "Ywa"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "othyan",
+      "chartParent": "koeally",
+      "name": "Othyan",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Hunakwe Taldi"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "otiirican",
+      "chartParent": "huan",
+      "name": "Otiirican",
+      "runLatestSplit": -2400,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -3700,
+      "splitFromLineOf": [
+        "Inrean",
+        "Exilian"
+      ]
+    },
+    {
+      "chartBorn": 1000,
+      "chartId": "oucuo",
+      "chartParent": "old-agai",
+      "name": "Oucuo",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Lirali"
+      ]
+    },
+    {
+      "chartBorn": 1200,
+      "chartId": "oulaonese",
+      "chartParent": "old-feylau",
+      "name": "Oulaonese",
+      "runLatestSplit": -2500,
+      "runLineBeganHow": "split",
+      "runLineBegins": -4900,
+      "splitFromLineOf": [
+        "Ashi Ywa",
+        "Kon Danua",
+        "Migokan",
+        "Silin",
+        "Vass",
+        "Jeha"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "ozinian",
+      "chartParent": "huan",
+      "name": "Ozinian",
+      "runLatestSplit": -2300,
+      "runLineBeganHow": "split",
+      "runLineBegins": -2300,
+      "splitFromLineOf": [
+        "Kiesian",
+        "Isnti",
+        "Amchan",
+        "Jiloth Inanian",
+        "Inanian",
+        "Galcan"
+      ]
+    },
+    {
+      "chartBorn": 250,
+      "chartId": "paditoran",
+      "chartParent": "western-alzurian",
+      "name": "Paditoran",
+      "runLatestSplit": 1500,
+      "runLineBeganHow": "split",
+      "runLineBegins": -6300,
+      "splitFromLineOf": [
+        "Ealdorii",
+        "Zenashan"
+      ]
+    },
+    {
+      "chartBorn": 650,
+      "chartId": "panerira-desakian",
+      "chartParent": "proto-zanalaric",
+      "name": "Panerira Desakian",
+      "runLatestSplit": -500,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -4600,
+      "splitFromLineOf": [
+        "Ilarara Desakian"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "pelugrotoan",
+      "chartParent": "mikrolean",
+      "name": "Pelugrotoan",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "founded",
+      "runLineBegins": 1700,
+      "splitFromLineOf": []
+    },
+    {
+      "chartBorn": 1428,
+      "chartId": "pifanobi",
+      "chartParent": "rterrider",
+      "name": "Pifanobi",
+      "runLatestSplit": 1500,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1500,
+      "splitFromLineOf": [
+        "Hiliyite"
+      ]
+    },
+    {
+      "chartBorn": 1000,
+      "chartId": "pounai",
+      "chartParent": "southern-wuia",
+      "name": "Pounai",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "split",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Fijani",
+        "Xia",
+        "Northeastern Dahen"
+      ]
+    },
+    {
+      "chartBorn": 395,
+      "chartId": "quidican",
+      "chartParent": "kiiaavo",
+      "name": "Quidican",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1600,
+      "splitFromLineOf": [
+        "Aksalshai",
+        "Sursian"
+      ]
+    },
+    {
+      "chartBorn": 1150,
+      "chartId": "rakoka",
+      "chartParent": "balaroiun",
+      "name": "Rakoka",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Danocian",
+        "Koruch"
+      ]
+    },
+    {
+      "chartBorn": 650,
+      "chartId": "raumwo-iquirian",
+      "chartParent": "irrans",
+      "name": "Raumwo Iquirian",
+      "runLatestSplit": 1600,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1600,
+      "splitFromLineOf": [
+        "Iquirian",
+        "Jathuan",
+        "Reawuhiah Jathuan"
+      ]
+    },
+    {
+      "chartBorn": 650,
+      "chartId": "reawuhiah-jathuan",
+      "chartParent": "irrans",
+      "name": "Reawuhiah Jathuan",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Jathuan"
+      ]
+    },
+    {
+      "chartBorn": 615,
+      "chartId": "rickeic",
+      "chartParent": "proto-kino",
+      "name": "Rickeic",
+      "runLatestSplit": 100,
+      "runLineBeganHow": "split",
+      "runLineBegins": -500,
+      "splitFromLineOf": [
+        "Ywa",
+        "Tivela"
+      ]
+    },
+    {
+      "chartBorn": 1650,
+      "chartId": "rkmepuii-emaran",
+      "chartParent": "emaran",
+      "name": "Rkmepuii Emaran",
+      "runLatestSplit": 1500,
+      "runLineBeganHow": "founded",
+      "runLineBegins": 1500,
+      "splitFromLineOf": []
+    },
+    {
+      "chartBorn": 1000,
+      "chartId": "rnerwy",
+      "chartParent": "old-lycroan",
+      "name": "Rnerwy",
+      "runLatestSplit": 1500,
+      "runLineBeganHow": "split",
+      "runLineBegins": 1500,
+      "splitFromLineOf": [
+        "Rozoans"
+      ]
+    },
+    {
+      "chartBorn": 1250,
+      "chartId": "rozoans",
+      "chartParent": "early-moderneasuhuran",
+      "name": "Rozoans",
+      "runLatestSplit": 1500,
+      "runLineBeganHow": "split",
+      "runLineBegins": 1500,
+      "splitFromLineOf": [
+        "Rnerwy"
+      ]
+    },
+    {
+      "chartBorn": 650,
+      "chartId": "ryemza-yihnurdan",
+      "chartParent": "sakernlesi",
+      "name": "Ryẽmza Yihnurdan",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "founded",
+      "runLineBegins": 1700,
+      "splitFromLineOf": []
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "sadainite",
+      "chartParent": "proto-kuhn",
+      "name": "Sadainite",
+      "runLatestSplit": -600,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -2900,
+      "splitFromLineOf": [
+        "Vayvelean",
+        "Selajan"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "sanagaran",
+      "chartParent": "kajitans",
+      "name": "Sanagaran",
+      "runLatestSplit": 600,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 600,
+      "splitFromLineOf": [
+        "Ayrean",
+        "Suenan"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "sattlean",
+      "chartParent": "irrans",
+      "name": "Sattlean",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Feian"
+      ]
+    },
+    {
+      "chartBorn": 400,
+      "chartId": "secssu",
+      "chartParent": "old-secssu",
+      "name": "Secssu",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "split",
+      "runLineBegins": -4400,
+      "splitFromLineOf": [
+        "Yeszeu",
+        "Huouo",
+        "Ururo"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "selajan",
+      "chartParent": "proto-kuhn",
+      "name": "Selajan",
+      "runLatestSplit": -900,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -2400,
+      "splitFromLineOf": [
+        "Sadainite",
+        "Vayvelean"
+      ]
+    },
+    {
+      "chartBorn": 1100,
+      "chartId": "seljan",
+      "chartParent": "old-seljan",
+      "name": "Seljan",
+      "runLatestSplit": 1500,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -6100,
+      "splitFromLineOf": [
+        "Duhmi",
+        "Urbiqu"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "seytinemasi",
+      "chartParent": "casan",
+      "name": "Seytinemasi",
+      "runLatestSplit": 700,
+      "runLineBeganHow": "split",
+      "runLineBegins": -3100,
+      "splitFromLineOf": [
+        "Taingesez"
+      ]
+    },
+    {
+      "chartBorn": 1000,
+      "chartId": "shianese",
+      "chartParent": "hah",
+      "name": "Shianese",
+      "runLatestSplit": -1400,
+      "runLineBeganHow": "split",
+      "runLineBegins": -2700,
+      "splitFromLineOf": [
+        "Hwewēi Kaastini"
+      ]
+    },
+    {
+      "chartBorn": 1000,
+      "chartId": "shianwu",
+      "chartParent": "nolecha",
+      "name": "Shianwu",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "split",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Zaahr",
+        "Ginupun",
+        "Koamontol",
+        "Liuro",
+        "Troyssau"
+      ]
+    },
+    {
+      "chartBorn": 440,
+      "chartId": "shinamese",
+      "chartParent": "proto-kino",
+      "name": "Shinamese",
+      "runLatestSplit": -900,
+      "runLineBeganHow": "split",
+      "runLineBegins": -3800,
+      "splitFromLineOf": [
+        "Ashi Ywa",
+        "Migokan",
+        "Silin",
+        "Jeha",
+        "Hian",
+        "Ywa"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "shomjindian",
+      "chartParent": "sakernlesi",
+      "name": "Shomjindian",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "founded",
+      "runLineBegins": 1700,
+      "splitFromLineOf": []
+    },
+    {
+      "chartBorn": 1000,
+      "chartId": "sianan",
+      "chartParent": "vestorian",
+      "name": "Sianan",
+      "runLatestSplit": -3400,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -3400,
+      "splitFromLineOf": [
+        "Uularin",
+        "Varer",
+        "Therna",
+        "Eute",
+        "Kinsamfer",
+        "Dabdan"
+      ]
+    },
+    {
+      "chartBorn": 575,
+      "chartId": "silin",
+      "chartParent": "proto-kino",
+      "name": "Silin",
+      "runLatestSplit": 900,
+      "runLineBeganHow": "split",
+      "runLineBegins": 900,
+      "splitFromLineOf": [
+        "Ashi Ywa",
+        "Migokan",
+        "Jeha",
+        "Hian",
+        "Ywa",
+        "Shinamese"
+      ]
+    },
+    {
+      "chartBorn": 1100,
+      "chartId": "sintfghan",
+      "chartParent": "southern-yvian",
+      "name": "Sintfghan",
+      "runLatestSplit": -1100,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -1100,
+      "splitFromLineOf": [
+        "Uularin",
+        "Varer",
+        "Therna",
+        "Eute",
+        "Danocian",
+        "Tybardan"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "sivosan",
+      "chartParent": "casan",
+      "name": "Sivosan",
+      "runLatestSplit": 600,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -6300,
+      "splitFromLineOf": [
+        "Kusiernian",
+        "Inrean",
+        "Ozinian",
+        "Taingesez",
+        "Seytinemasi",
+        "Vesozatan"
+      ]
+    },
+    {
+      "chartBorn": 1050,
+      "chartId": "southwestern-dahen",
+      "chartParent": "dahen",
+      "name": "Southwestern Dahen",
+      "runLatestSplit": -3800,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -3800,
+      "splitFromLineOf": [
+        "Gyua Dahen"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "suenan",
+      "chartParent": "silans",
+      "name": "Suenan",
+      "runLatestSplit": -5000,
+      "runLineBeganHow": "split",
+      "runLineBegins": -5000,
+      "splitFromLineOf": [
+        "Sanagaran",
+        "Ayrean"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "sunsokuan",
+      "chartParent": "ashonic",
+      "name": "Sunsokuan",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "founded",
+      "runLineBegins": 1000,
+      "splitFromLineOf": []
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "sursian",
+      "chartParent": "sakernlesi",
+      "name": "Sursian",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Aksalshai"
+      ]
+    },
+    {
+      "chartBorn": 1200,
+      "chartId": "syrceall",
+      "chartParent": "yaxuto-vulime",
+      "name": "Syrceall",
+      "runLatestSplit": -1100,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -1100,
+      "splitFromLineOf": [
+        "Eute",
+        "Fahriter"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "taingesez",
+      "chartParent": "huan",
+      "name": "Taingesez",
+      "runLatestSplit": 900,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -3200,
+      "splitFromLineOf": [
+        "Seytinemasi"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "taldi",
+      "chartParent": "irrans",
+      "name": "Taldi",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Munagu"
+      ]
+    },
+    {
+      "chartBorn": 1400,
+      "chartId": "tanglea",
+      "chartParent": "timbai",
+      "name": "Tanglea",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "split",
+      "runLineBegins": -1900,
+      "splitFromLineOf": [
+        "Ashi Ywa",
+        "Kon Danua",
+        "Migokan",
+        "Silin",
+        "Jeha",
+        "Hian"
+      ]
+    },
+    {
+      "chartBorn": 1300,
+      "chartId": "taoisian",
+      "chartParent": "veruni",
+      "name": "Taoisian",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -3900,
+      "splitFromLineOf": [
+        "Haizan",
+        "Hujan",
+        "Iroan"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "tauber",
+      "chartParent": "proto-tabber-nij",
+      "name": "Tauber",
+      "runLatestSplit": -5800,
+      "runLineBeganHow": "split",
+      "runLineBegins": -6700,
+      "splitFromLineOf": [
+        "Hyelenian",
+        "Toroait",
+        "Dalalëru Mylanese",
+        "Mylanese",
+        "Hehu Tauber",
+        "Gngikzara Mylanese"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "terressin",
+      "chartParent": "daisti",
+      "name": "Terressin",
+      "runLatestSplit": 1100,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1100,
+      "splitFromLineOf": [
+        "Raumwo Iquirian",
+        "Iquirian",
+        "Jathuan",
+        "Reawuhiah Jathuan"
+      ]
+    },
+    {
+      "chartBorn": 1000,
+      "chartId": "therna",
+      "chartParent": "femere",
+      "name": "Therna",
+      "runLatestSplit": -1100,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -1100,
+      "splitFromLineOf": [
+        "Eute",
+        "Lydroan",
+        "Verusan",
+        "Ioithin",
+        "Syrceall",
+        "Fahriter"
+      ]
+    },
+    {
+      "chartBorn": 965,
+      "chartId": "tinikakon",
+      "chartParent": "astarii",
+      "name": "Tinikakon",
+      "runLatestSplit": -1100,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -1100,
+      "splitFromLineOf": [
+        "Uularin",
+        "Tybardan"
+      ]
+    },
+    {
+      "chartBorn": 300,
+      "chartId": "tivela",
+      "chartParent": "old-lirali",
+      "name": "Tivela",
+      "runLatestSplit": 200,
+      "runLineBeganHow": "split",
+      "runLineBegins": 200,
+      "splitFromLineOf": [
+        "Ywa",
+        "Rickeic"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "toroait",
+      "chartParent": "proto-tabber-nij",
+      "name": "Toroait",
+      "runLatestSplit": 1560,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1560,
+      "splitFromLineOf": [
+        "Hyelenian"
+      ]
+    },
+    {
+      "chartBorn": 690,
+      "chartId": "trian",
+      "chartParent": "casan",
+      "name": "Trian",
+      "runLatestSplit": -5100,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -5100,
+      "splitFromLineOf": [
+        "Kusiernian",
+        "Vesozatan"
+      ]
+    },
+    {
+      "chartBorn": 1100,
+      "chartId": "troyssau",
+      "chartParent": "troyssau-valoroto",
+      "name": "Troyssau",
+      "runLatestSplit": 1100,
+      "runLineBeganHow": "split",
+      "runLineBegins": 1100,
+      "splitFromLineOf": [
+        "Zaahr",
+        "Ginupun",
+        "Koamontol",
+        "Liuro",
+        "Shianwu"
+      ]
+    },
+    {
+      "chartBorn": 150,
+      "chartId": "tybardan",
+      "chartParent": "old-fravala",
+      "name": "Tybardan",
+      "runLatestSplit": -1100,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -1100,
+      "splitFromLineOf": [
+        "Tinikakon"
+      ]
+    },
+    {
+      "chartBorn": 1420,
+      "chartId": "ukhdari",
+      "chartParent": "middle-ukhdari",
+      "name": "Ukhdari",
+      "runLatestSplit": -100,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -9000,
+      "splitFromLineOf": [
+        "Uularin",
+        "Ealdorii",
+        "Lycroan",
+        "Zenashan",
+        "Varer",
+        "Therna"
+      ]
+    },
+    {
+      "chartBorn": 1395,
+      "chartId": "urbiqu",
+      "chartParent": "eserign",
+      "name": "Urbiqu",
+      "runLatestSplit": 1500,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1500,
+      "splitFromLineOf": [
+        "Duhmi"
+      ]
+    },
+    {
+      "chartBorn": 300,
+      "chartId": "ururo",
+      "chartParent": "kastini-ururo",
+      "name": "Ururo",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "split",
+      "runLineBegins": -4400,
+      "splitFromLineOf": [
+        "Yeszeu",
+        "Huouo",
+        "Secssu"
+      ]
+    },
+    {
+      "chartBorn": 1200,
+      "chartId": "uularin",
+      "chartParent": "kidobu-vulime",
+      "name": "Uularin",
+      "runLatestSplit": 1100,
+      "runLineBeganHow": "split",
+      "runLineBegins": -1000,
+      "splitFromLineOf": [
+        "Tybardan",
+        "Tinikakon"
+      ]
+    },
+    {
+      "chartBorn": 820,
+      "chartId": "varer",
+      "chartParent": "astarii",
+      "name": "Varer",
+      "runLatestSplit": -1100,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -1100,
+      "splitFromLineOf": [
+        "Therna",
+        "Eute",
+        "Lydroan",
+        "Verusan",
+        "Ioithin",
+        "Syrceall"
+      ]
+    },
+    {
+      "chartBorn": 1300,
+      "chartId": "vass",
+      "chartParent": "tal",
+      "name": "Vass",
+      "runLatestSplit": -5000,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -5000,
+      "splitFromLineOf": [
+        "Ashi Ywa",
+        "Kon Danua",
+        "Migokan",
+        "Silin",
+        "Jeha",
+        "Tanglea"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "vayvelean",
+      "chartParent": "proto-kuhn",
+      "name": "Vayvelean",
+      "runLatestSplit": -1200,
+      "runLineBeganHow": "split",
+      "runLineBegins": -2200,
+      "splitFromLineOf": [
+        "Sadainite",
+        "Selajan"
+      ]
+    },
+    {
+      "chartBorn": 650,
+      "chartId": "vekura-ocunese",
+      "chartParent": "proto-kuhn",
+      "name": "Vekura Ocunese",
+      "runLatestSplit": -3400,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -5600,
+      "splitFromLineOf": [
+        "Ocunese"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "verstian",
+      "chartParent": "proto-zanalaric",
+      "name": "Verstian",
+      "runLatestSplit": 300,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 300,
+      "splitFromLineOf": [
+        "Mihilian"
+      ]
+    },
+    {
+      "chartBorn": 1500,
+      "chartId": "verusan",
+      "chartParent": "low-verusan",
+      "name": "Verusan",
+      "runLatestSplit": -1100,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -1100,
+      "splitFromLineOf": [
+        "Eute",
+        "Ioithin",
+        "Syrceall",
+        "Fahriter"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "vesozatan",
+      "chartParent": "secsuu",
+      "name": "Vesozatan",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Kusiernian"
+      ]
+    },
+    {
+      "chartBorn": 700,
+      "chartId": "wan",
+      "chartParent": "upper-dahen",
+      "name": "Wan",
+      "runLatestSplit": -7100,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -7100,
+      "splitFromLineOf": [
+        "Gyua Dahen",
+        "New Xuandai",
+        "Kaastini",
+        "Southwestern Dahen",
+        "Dahen"
+      ]
+    },
+    {
+      "chartBorn": 1200,
+      "chartId": "warumesiy",
+      "chartParent": "southern-yvian",
+      "name": "Warumesiy",
+      "runLatestSplit": -1100,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -1100,
+      "splitFromLineOf": [
+        "Uularin",
+        "Varer",
+        "Therna",
+        "Eute",
+        "Danocian",
+        "Tybardan"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "xia",
+      "chartParent": "northern-wuia",
+      "name": "Xia",
+      "runLatestSplit": -7000,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -7000,
+      "splitFromLineOf": [
+        "Pounai",
+        "Fijani",
+        "Northeastern Dahen"
+      ]
+    },
+    {
+      "chartBorn": 900,
+      "chartId": "xin-kuriang",
+      "chartParent": "danulo",
+      "name": "Xin Kuriang",
+      "runLatestSplit": 200,
+      "runLineBeganHow": "split",
+      "runLineBegins": 200,
+      "splitFromLineOf": [
+        "Kon Danua"
+      ]
+    },
+    {
+      "chartBorn": 650,
+      "chartId": "yeevu-hyian",
+      "chartParent": "proto-zanalaric",
+      "name": "Yeevu Hyian",
+      "runLatestSplit": 1500,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 1500,
+      "splitFromLineOf": [
+        "Hyian"
+      ]
+    },
+    {
+      "chartBorn": 650,
+      "chartId": "yerural-iarevan",
+      "chartParent": "proto-zanalaric",
+      "name": "Yerural Iarevan",
+      "runLatestSplit": 800,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -6500,
+      "splitFromLineOf": [
+        "Iarevan",
+        "Desakian"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "yeszeu",
+      "chartParent": "cutrans",
+      "name": "Yeszeu",
+      "runLatestSplit": -2100,
+      "runLineBeganHow": "split",
+      "runLineBegins": -4500,
+      "splitFromLineOf": [
+        "Huouo",
+        "Ururo",
+        "Secssu"
+      ]
+    },
+    {
+      "chartBorn": -1650,
+      "chartId": "yetyialo-asturian",
+      "chartParent": "proto-arten",
+      "name": "Yetyialò Asturian",
+      "runLatestSplit": 300,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": 0,
+      "splitFromLineOf": [
+        "Asturian"
+      ]
+    },
+    {
+      "chartBorn": 650,
+      "chartId": "yhyeevu-iarevan",
+      "chartParent": "proto-zanalaric",
+      "name": "Yhyeevu Iarevan",
+      "runLatestSplit": -3200,
+      "runLineBeganHow": "split",
+      "runLineBegins": -5000,
+      "splitFromLineOf": [
+        "Yeevu Hyian",
+        "Hyian"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "yihnurdan",
+      "chartParent": "sakernlesi",
+      "name": "Yihnurdan",
+      "runLatestSplit": -2400,
+      "runLineBeganHow": "split",
+      "runLineBegins": -6100,
+      "splitFromLineOf": [
+        "Quidican",
+        "Aksalshai",
+        "Lhicurai",
+        "Mihkose Sursian",
+        "Sursian"
+      ]
+    },
+    {
+      "chartBorn": 1000,
+      "chartId": "ywa",
+      "chartParent": "classical-ywa",
+      "name": "Ywa",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "split",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Tivela"
+      ]
+    },
+    {
+      "chartBorn": 1350,
+      "chartId": "zaahr",
+      "chartParent": "valoroto",
+      "name": "Zaahr",
+      "runLatestSplit": 1700,
+      "runLineBeganHow": "split",
+      "runLineBegins": 1700,
+      "splitFromLineOf": [
+        "Ginupun",
+        "Koamontol",
+        "Liuro",
+        "Troyssau",
+        "Shianwu"
+      ]
+    },
+    {
+      "chartBorn": 1525,
+      "chartId": "zarsing",
+      "chartParent": "middle-zarsing",
+      "name": "Zarsing",
+      "runLatestSplit": -3900,
+      "runLineBeganHow": "split",
+      "runLineBegins": -3900,
+      "splitFromLineOf": [
+        "Loghmi",
+        "Ikzen",
+        "Lyeiryal Ikzen"
+      ]
+    },
+    {
+      "chartBorn": 800,
+      "chartId": "zenashan",
+      "chartParent": "old-vascohn",
+      "name": "Zenashan",
+      "runLatestSplit": 1500,
+      "runLineBeganHow": "split",
+      "runLineBegins": 1500,
+      "splitFromLineOf": [
+        "Ealdorii"
+      ]
+    }
+  ]
+}

@@ -35,7 +35,7 @@ pub fn map(run: &Run, land: &Land, snap: &Snapshot, scale: u32, lang_id: Option<
         let m = snap.main[i];
         col[i] = if m == NONE || snap.pop[i] <= 0.0 { [250, 250, 246] } else {
             let st = &run.stocks[m as usize];
-            let mut c = shade(st.rgb, &snap.d[i], 120.0);
+            let mut c = shade(st.rgb, &snap.d[i], 45.0);
             // a mixed place shows its second speech as a lighter tint
             if snap.second[i] != NONE && snap.second_share[i] > 0.25 {
                 let o = run.stocks[snap.second[i] as usize].rgb;
@@ -55,9 +55,9 @@ pub fn map(run: &Run, land: &Land, snap: &Snapshot, scale: u32, lang_id: Option<
         for dy in 0..scale {
             for dx in 0..scale {
                 let mut c = col[i];
-                if border && (dx == scale - 1 || dy == scale - 1) { c = [c[0] / 2, c[1] / 2, c[2] / 2]; }
+                if border && (dx == scale - 1 || dy == scale - 1) { c = [(c[0] as u32 * 3 / 4) as u8, (c[1] as u32 * 3 / 4) as u8, (c[2] as u32 * 3 / 4) as u8]; }
                 // what Andah's historians could not know: hatched
-                if !snap.known[i] && (dx + dy) % 4 == 0 && scale >= 2 { c = [c[0].saturating_sub(18), c[1].saturating_sub(18), c[2].saturating_sub(18)]; }
+                if !snap.known[i] && (dx + dy) % 4 == 0 && dy % 2 == 0 && scale >= 2 { c = [c[0].saturating_sub(9), c[1].saturating_sub(9), c[2].saturating_sub(9)]; }
                 img.put_pixel(x + dx, y + dy, Rgb(c));
             }
         }

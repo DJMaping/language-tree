@@ -11,6 +11,8 @@ mod config;
 mod sim;
 mod render;
 mod score;
+mod langs;
+mod export;
 
 use anyhow::Result;
 
@@ -56,6 +58,7 @@ fn main() -> Result<()> {
             let mut p = sim::Params::default();
             p.steer = steer;
             p.seed = seed;
+            if let Some(r) = args.iter().position(|a| a == "--radius").and_then(|k| args.get(k + 1)).and_then(|s| s.parse().ok()) { p.radius = r; }
             eprintln!("loaded in {:.0}s; running {name}", t0.elapsed().as_secs_f64());
             let run = sim::run(&w, &p)?;
             eprintln!("ran in {:.0}s; {} contact records", t0.elapsed().as_secs_f64(), run.contact.len());
@@ -63,13 +66,80 @@ fn main() -> Result<()> {
             let sc = score::family_score(&run, &land, &targets, last);
             eprintln!("family match 1765: {:.1}%", sc.overall * 100.0);
             for (f, (km, ok, runkm)) in &sc.per_family { eprintln!("  {f:<18} DJ {:>6.2} M km2, right {:>5.1}%, run {:>6.2} M km2", km / 1e6, ok * 100.0, runkm / 1e6); }
-            let dir = grid::cache_dir().join(format!("run-{name}"));
-            std::fs::create_dir_all(&dir)?;
-            for s in run.snapshots.iter().filter(|s| (s.year - sim::START) % 1000 == 0 || s.year >= -3000 && (s.year - sim::START) % 500 == 0 || s.year == sim::END) {
-                render::century_png(&run, &land, s, None, &[], &dir.join(format!("{}.png", s.year)))?;
+            let radius = p.radius;
+            let lp = langs::LangParams { radius, edge: radius * 0.8, ..Default::default() };
+            let hist = langs::track(&run, &land, &w.links, &lp);
+            for s in run.snapshots.iter().filter(|s| (s.year - sim::START) % 2000 == 0 || s.year == sim::END) {
+                let alive: Vec<&langs::Lang> = hist.langs.iter().filter(|l| l.born <= s.year && l.died.map(|d| d > s.year).unwrap_or(true)).collect();
+                let fam = alive.iter().filter(|l| run.stocks[l.stock as usize].family.is_some()).count();
+                eprintln!("  {:>6}: {} languages ({} in DJ's families)", s.year, alive.len(), fam);
+            }
+            for (yr, tgt, label) in [(1560, &targets.ayuma1565, "Ayuma 1565 (run 1560)"), (1765, &targets.commoners1765, "world 1765")] {
+                if let Some(k) = run.snapshots.iter().position(|x| x.year == yr) {
+                    let (a, half, nt) = score::lang_score(&land, &hist.labels[k], tgt);
+                    eprintln!("  {label}: {:.1}% of DJ's drawn land in its matched language; {half} of his {nt} languages matched over half", a * 100.0);
+                }
+            }
+            let dead: Vec<i32> = hist.langs.iter().filter_map(|l| l.died.map(|d| d - l.born)).collect();
+            let mut life = dead.clone(); life.sort();
+            if !life.is_empty() { eprintln!("  {} languages ever, {} died; median life {} years", hist.langs.len(), dead.len(), life[life.len() / 2]); }
+            let mut how: std::collections::BTreeMap<(String, bool), usize> = Default::default();
+            for l in &hist.langs { *how.entry((l.how.clone(), l.died.map(|d| d - l.born <= 100).unwrap_or(false))).or_default() += 1; }
+            eprintln!("  births by how (how, lived one century only): {:?}", how);
+            let big: Vec<i32> = hist.langs.iter().filter(|l| l.max_km2 > 50_000.0).filter_map(|l| l.died.map(|d| d - l.born)).collect();
+            let mut b2 = big.clone(); b2.sort();
+            if !b2.is_empty() { eprintln!("  languages that ever covered 50,000 km2: {} died, median life {} years", b2.len(), b2[b2.len() / 2]); }
+            if args.iter().any(|a| a == "--export") {
+                export::write(&name, &run, &hist, &land, &w.links, &ch, &targets)?;
+                eprintln!("exported to data/sim/{name}");
             }
             prep::save(&format!("run-{name}.bin"), &run)?;
+            prep::save(&format!("langs-{name}.bin"), &hist)?;
             eprintln!("done in {:.0}s", t0.elapsed().as_secs_f64());
+        }
+        "who" => {
+            // who rules given cells in a year: andah-sim who <year> x,y x,y ...
+            let land: grid::Land = prep::load("land.bin")?;
+            let fr: prep::Frames = prep::load("frames.bin")?;
+            let ch = chart::Chart::load()?;
+            let y: i32 = args[2].parse()?;
+            let f = fr.frames.iter().rev().find(|f| f.year <= y).unwrap();
+            for a in &args[3..] {
+                let mut it = a.split(',');
+                let (x, yy): (usize, usize) = (it.next().unwrap().parse()?, it.next().unwrap().parse()?);
+                let li = land.of_grid[yy * grid::GW + x];
+                if li == u32::MAX { println!("{a}: sea"); continue; }
+                let p = f.polity[li as usize];
+                if p == 0 { println!("{a}: none"); continue; }
+                let pol = &f.polities[p as usize - 1];
+                let civ = if pol.civ >= 0 { let c = &fr.civs[pol.civ as usize]; format!("{} lang={:?} fam={:?}", c.name, c.lang, c.lang.as_ref().and_then(|l| ch.index.get(l)).map(|&i| ch.langs[ch.langs[i].root].id.clone())) } else { "-".into() };
+                println!("{a}: {:?} {:?} cells={} {}", pol.kind, pol.rgb, pol.cells, civ);
+            }
+        }
+        "ayuma-cmp" => {
+            // the run's languages beside DJ's in Ayuma, 1560/1565
+            let name = args.get(2).cloned().unwrap_or("steered".into());
+            let land: grid::Land = prep::load("land.bin")?;
+            let targets: chart::Targets = prep::load("targets.bin")?;
+            let run: sim::Run = prep::load(&format!("run-{name}.bin"))?;
+            let hist: langs::History = prep::load(&format!("langs-{name}.bin"))?;
+            let k = run.snapshots.iter().position(|x| x.year == 1560).unwrap();
+            let lab = &hist.labels[k];
+            let (x0, y0, x1, y1) = (590u32, 40u32, 735u32, 215u32);
+            let sc = 4;
+            let mut img = image::RgbImage::from_pixel((x1 - x0) * sc * 2 + 10, (y1 - y0) * sc, image::Rgb([170, 196, 222]));
+            let col = |v: u32| { let h = v.wrapping_mul(2654435761); [(h >> 24) as u8 | 0x40, (h >> 16) as u8 | 0x40, (h >> 8) as u8 | 0x40] };
+            for i in 0..land.n {
+                let (x, y) = (land.x[i] as u32, land.y[i] as u32);
+                if x < x0 || x >= x1 || y < y0 || y >= y1 { continue; }
+                for (side, v) in [(0u32, lab[i]), (1, targets.ayuma1565[i])] {
+                    let c = if v == u32::MAX { [250, 250, 246] } else { col(v) };
+                    for dy in 0..sc { for dx in 0..sc {
+                        img.put_pixel(side * ((x1 - x0) * sc + 10) + (x - x0) * sc + dx, (y - y0) * sc + dy, image::Rgb(c));
+                    }}
+                }
+            }
+            img.save(grid::cache_dir().join(format!("ayuma-cmp-{name}.png")))?;
         }
         "targets" => {
             let land: grid::Land = prep::load("land.bin")?;

@@ -1,0 +1,222 @@
+# andah-sim: where Andah's languages were spoken, 12,000 BFA to 1765 AFA
+
+A new method, built December 2026 to replace the through-time language maps
+(`scripts/build_years_*.py`), which DJ said "has been shit every time". It is in
+Rust (DJ's choice for all new code; the JavaScript word engine stays as it is).
+It writes only to `sim/cache/` (not committed) and `data/sim/` (a new folder).
+Nothing else in `data/` is touched.
+
+This file is for whoever picks the work up next, person or model. It records
+what DJ said, what was decided and why, and what is still a guess.
+
+## Run it
+
+```
+cd sim
+cargo build --release
+target/release/andah-sim prep            # read DJ's maps into sim/cache (about 30 s, once)
+target/release/andah-sim targets         # read the test maps (DJ's 1565 Ayuma, 1765 commoners, family map)
+target/release/andah-sim run             # the blind run: scores printed, nothing written
+target/release/andah-sim run --steer --export   # the steered run, written to data/sim/steered
+target/release/andah-sim run --export --seed 7 --name blind-7   # another independent run
+target/release/andah-sim who 1765 392,229       # who rules a grid cell in a year
+target/release/andah-sim ayuma-cmp steered      # the run's Ayuma languages beside DJ's, as a picture
+```
+
+A whole run takes about 15 seconds. Needs DJ's source folders under
+`Documents/` (yearly maps, religion maps, the Victoria 3 mod's climate map).
+
+## The method
+
+The world is a grid of 1000 x 500 cells, about 40 km each, the same frame as
+DJ's maps. Each land cell holds:
+
+- **people**, growing toward what the land can feed. Climate comes from DJ's
+  Koppen map and ground from the terrain cost. Farmers feed far more people than
+  foragers, a state feeds more again, and DJ's white land feeds nobody;
+- **up to three speech communities ("stocks")** with their shares. A stock is
+  one of DJ's 14 families, or one of about 420 **older peoples** invented for
+  the time before the families (foragers everywhere people lived, placed by
+  fertility);
+- **a dialect position** (four numbers) for the main stock.
+
+Every 10 years:
+
+1. **People grow** (`sim.rs`, population).
+2. **Speech spreads** between neighbours in proportion to the people pushing
+   from each side, weighted by the ground between. Rivers and coasts are easy;
+   mountains, desert and sea are hard; sea crossings run up to about six cells.
+   A young family pushes harder (its "mobility", fading over about 3000 years).
+   Farmers also outgrow foragers inside a place, so farming moves as a wave.
+3. **Rulers shift speech.** DJ's yearly maps say who rules each cell. Each state
+   has a style:
+   - **L** (Latin-like) spreads to ordinary people over centuries;
+   - **M** (Mongol-like) rules but leaves the people's speech;
+   - **S** (settlers) replaces the locals;
+   - **T** (traders) reaches ports only.
+
+   The shift speeds up the longer a state rules, is faster where the religion
+   matches the rulers' (DJ's religion maps) and is slower on poor land. A state's
+   overseas holdings after 1350 are colonies (S). The rulers' speech is the
+   family of the civilisation's chart language (`data/history/civs.json`, DJ's
+   choices), or else whatever is spoken at its capital.
+4. **Dialects drift and level.** Each place changes a little; innovations start
+   in an area and spread (smooth noise on an 8-cell lattice). Neighbours of the
+   same stock pull together, twice as hard inside one state and less across a
+   border. The places of an L, S or M state also pull toward the capital's
+   speech. This makes dialect chains, and splits where contact is weak.
+
+**Languages are found, not stored** (`langs.rs`). A language is a connected
+area of one stock whose dialects stay within `radius` of its mean. It splits
+when its dialects spread too far or fall into two clear halves. Look-alike
+neighbours merge. Languages are tracked century to century, so each one gets:
+
+- a birth: `split` from a parent, `arrived` (spread from the nearest language of
+  its own people), `founded` (a family's first speakers, or colonists far from
+  home), or `first` (there at the start);
+- a death;
+- a parent.
+
+**Two runs, two purposes:**
+
+- **Blind:** nothing is nudged toward DJ's maps. This is the honest test of the
+  method.
+- **Steered** (`--steer`): the product. From 1300 the Ayuma cells are pulled
+  toward DJ's 1565 Ayuma map, and from 1550 every cell toward his 1765 map,
+  language by language. Each place is pulled to the family of the language DJ
+  drew there (or the family map's family), and its dialect to an anchor for that
+  language. Anchors start from the run's own dialects there and are pushed apart
+  until neighbouring languages are clearly different. Everything before is
+  still the run's own.
+
+**What Andah's historians know.** A cell inside a named state on DJ's map is
+"known". Grey and white land is unknown, but people still lived and spoke there.
+The maps hatch unknown land, and `knownToHistorians` gives each language's
+share of known centuries.
+
+## Outputs (`data/sim/<run>/`)
+
+- `languages.json`: every language that lasted (at least 300 years, or still
+  alive in 1765, and at least 8,000 km2). Each has dates, parent, family or
+  people, largest extent and speakers, where it was, and how much of it
+  historians could see. Names:
+  - `chart`: matched to one of DJ's chart languages on his maps;
+  - `ancestor`: "Pre-X", the run's ancestor of chart language X;
+  - `placeholder`: "<nearest canon town> speech", still to be named properly.
+- `contact.json`: dated contact, one batch per century per pair of languages.
+  Kinds are substrate (people who shifted), superstrate (rulers) and areal (a
+  lasting minority). This is meant to feed the word engine as many small loan
+  layers instead of one big batch (DJ: words should "build up slowly from many
+  sources"). It is **not yet wired in**: the engine's contact input is
+  `data/history/contact.json`, and overwriting it needs DJ's go-ahead.
+- `canon-dates.json`: proposals only. For each chart language the run matched,
+  it gives when the language's own line began in the run, beside the chart's
+  date. Late splits (1550 on) are mostly the steering drawing DJ's 1765 borders,
+  so they are not real dates.
+- `maps/`: labelled maps every 1000 years, every 500 from 3000 BFA, and at
+  1200 BFA, 1560 and 1765. Colour is family (DJ's family-map colours), shaded
+  by dialect, with language borders drawn.
+
+## What DJ said (18 Dec 2026), and where it is used
+
+The full record is in the thread; the essentials:
+
+- **Colour on the yearly maps is a civilisation**, not a language. Grey and
+  white mean unknown to historians, not empty, except **pure white**, which is
+  nobody. Gaeiya (Atirha) was empty until colonised around 1500.
+  (`prep.rs`: Kind)
+- **Test maps:** his whole 1765 commoners map ("quite accurate, especially
+  where colonised"), Ayuma 1565 exactly, and by the end the **family map**
+  (`sources/1765 AFA - major language families (DJ).png`). Before 1765 "you can
+  do whatever the hell you want". Wiki languages stay. (`chart.rs`, steering)
+- **Spread styles** (`config/styles.json`, with "dj" or "guess" on every entry):
+  - L: Areoix Lie/Arten, Ukhdari, Ealdorii/Yethran, Vestorian, Dahe/Dahlii,
+    Sivoso;
+  - M: Trian, Inanian, Miden/Vermmiaq/Creau;
+  - S: Vesozara, Taval (in the middle continent and beyond), Emara's colonies;
+  - T: Passonians, Kuwana;
+  - Ast-Desaki/Ast-Kauria: M in the north, S/L in the south.
+- **Family homelands and age** (`config/families.json`): from his marked map.
+  - Isu-Omelic is very old: an Indo-European-like conquest of the middle
+    continent, later mostly replaced by Taval's colonists, surviving on the
+    south coast.
+  - Alzuria-Ayuman starts with farming around 10,000 BFA in Alzuria.
+  - A large migration into West Ayuma around 1200 BFA; the original peoples die
+    out "like the Celts".
+  - Arten "does a China".
+  - Irasumi spreads along the island chain.
+- **Religion is a guide** ("only if they do on Earth"). It is used as a modest
+  speed-up or slow-down of language shift.
+- **The Culture maps are outdated: ignore them.**
+- **Code:** Rust, modular, easy for a later model to improve. Tell DJ before
+  any script overwrites files in `data/`.
+
+## Guesses still open (ask DJ)
+
+- Start years of all families except Isu-Omelic and Alzuria-Ayuman, and the
+  homeland positions DJ only described ("roughly where they are now").
+- Styles for civilisations DJ did not name (Easuhuran, Elaian, Huan, Aksalshai,
+  Sursian, Valossians: the "guess" entries).
+- Where Kuwana, Miden/Vermmiaq/Creau and Ast-Kauria are: no canon city places
+  them, so their styles do not apply yet.
+- The west edge of the 1200 BFA migration area (x 668 on the grid).
+- How strongly religion matters.
+
+## Results so far (seed 1765)
+
+| | blind | steered |
+|---|---|---|
+| 1765 land in DJ's family | 61% | 97% |
+| Ayuma 1565: DJ's land in its matched language | 22% | 84% |
+| Ayuma 1565: DJ's 60 languages matched over half | 14 | 52 |
+| World 1765: DJ's land in its matched language | 23% | 84% |
+| World 1765: DJ's 192 languages matched over half | 42 | 173 |
+| Languages alive in 0 AFA / 1765 | about 3900 / 2900 | about 3900 / 900 |
+
+The blind run gets the big families roughly right:
+
+- Alzuria-Ayuman 86%, Dahen-Kino 75%, Zanalaric 72%, Kuhn 90%.
+
+It misses where DJ's 1765 families sit under rulers of another family:
+
+- Arten 37% (Arten speakers under Amarrans, a lost isolate);
+- Ankusano-Elaian 21%;
+- Tainabide 32%.
+
+Language by language, a blind run can't be expected to reproduce his borders.
+The steered run is the one meant for use.
+
+## Known weaknesses (next steps)
+
+- The steered run makes many late splits (1550 onward) as it draws DJ's 1765
+  borders. Earlier dates are the run's own.
+- Older peoples' names are placeholders. The word engine should name them,
+  as it does the old dialects.
+- Contact batches are not yet fed to the word engine (see above).
+- The sound and word change itself (the JavaScript engine) was checked
+  read-only on 18 Dec 2026 with `npm run scorecard` and `lang-correspond`:
+  - Core homophony is above Earth's 15% everywhere: 19–35% in the big
+    families.
+  - Blind regularity is below Earth's 80s for the big families: Arten 48.6,
+    Alzuria-Ayuman 60.8, Casa-Mahean 66.1, Dahen-Kino 72.3. Dahen-Kino is up
+    from 51.9 in October.
+  - Irregular core words are in band.
+  - Alzuria-Ayuman shows 5,860 loans identical to the native word, where the
+    target is 0.
+- Earth checks still to add: language density by region and the death rate
+  of small languages.
+
+## Files
+
+| File | What |
+|---|---|
+| `src/grid.rs` | the grid, land cells, paths |
+| `src/prep.rs` | reading DJ's yearly maps (polities, by black borders and colour), religion maps, climate |
+| `src/chart.rs` | the chart (read-only) and the three test maps |
+| `src/config.rs` | `config/*.json`: homelands, events, styles; canon cities |
+| `src/sim.rs` | the simulation; all knobs in `Params` |
+| `src/langs.rs` | finding and tracking languages |
+| `src/score.rs` | scores against DJ's maps |
+| `src/export.rs` | `data/sim/<run>/` |
+| `src/render.rs` | maps |
+| `sources/` | DJ's maps sent in the thread, and the family-map legend |

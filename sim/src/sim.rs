@@ -72,6 +72,9 @@ pub struct Params {
     pub steer_rate: f32,
     /// yearly growth of farmers' share over foragers' in one place (times fertility)
     pub farm_growth: f32,
+    /// how far a dialect may be from its language's mean (langs.rs); the
+    /// steered run spaces DJ's languages by it
+    pub radius: f32,
 }
 
 impl Default for Params {
@@ -84,8 +87,8 @@ impl Default for Params {
             inertia: 1.5,
             drift: 0.02,
             level: 0.10,
-            capital_pull_l: 0.010,
-            capital_pull_m: 0.003,
+            capital_pull_l: 0.05,
+            capital_pull_m: 0.015,
             shift_l: 0.0025,
             shift_m: 0.0003,
             shift_s: 0.008,
@@ -94,6 +97,7 @@ impl Default for Params {
             mobility_fade: 3000.0,
             steer_rate: 0.01,
             farm_growth: 0.004,
+            radius: 0.15,
         }
     }
 }
@@ -493,6 +497,7 @@ pub fn run(w: &World, p: &Params) -> Result<Run> {
     let mut stock_mean: Vec<([f32; D], f32)>;
     let mut capital: HashMap<u16, usize> = HashMap::new();
     let mut seeded = vec![false; nf];
+    let mut steer_state: Option<Steer> = None;
 
     let mut year = START;
     let mut step_no: u64 = 0;
@@ -572,8 +577,10 @@ pub fn run(w: &World, p: &Params) -> Result<Run> {
                     None => (None, None),
                 };
                 let mut style = st.or(legend_style).unwrap_or(Style::Default);
-                // a holding overseas from the civ's homeland, in the age of sail: colonists
-                if style == Style::Default && civ >= 0 && year >= 1350 && land.mass[cap] != w.civ_home_mass[civ as usize] {
+                // a holding overseas from the civ's homeland, in the age of sail:
+                // colonists (DJ: Taval outside its homeland, Emara's colonies), unless
+                // DJ gave that very country a style
+                if st.is_none() && civ >= 0 && year >= 1350 && land.mass[cap] != w.civ_home_mass[civ as usize] {
                     style = Style::S;
                 }
                 pol_style[pi] = style;
@@ -769,8 +776,21 @@ pub fn run(w: &World, p: &Params) -> Result<Run> {
                     }
                 }
             }
-            // drift
-            for k in 0..D { d[k] += p.drift * gauss(p.seed, P_DRIFT, step_no, (i * D + k) as u64); }
+            // drift: mostly innovations that start in one area and spread (a block
+            // of cells moves together), a little that is each place's own
+            // (smooth noise: values on a coarse lattice, blended between corners)
+            const B: f32 = 8.0;
+            let (fx, fy) = (land.x[i] as f32 / B, land.y[i] as f32 / B);
+            let (bx, by) = (fx.floor() as u64, fy.floor() as u64);
+            let (tx, ty) = (fx - fx.floor(), fy - fy.floor());
+            let (sx, sy) = (tx * tx * (3.0 - 2.0 * tx), ty * ty * (3.0 - 2.0 * ty));
+            for k in 0..D {
+                let g = |ax: u64, ay: u64| gauss(p.seed, P_DRIFT + 100, step_no, ((ay * 1000 + ax) * D as u64) + k as u64);
+                let top = g(bx, by) * (1.0 - sx) + g(bx + 1, by) * sx;
+                let bot = g(bx, by + 1) * (1.0 - sx) + g(bx + 1, by + 1) * sx;
+                let smooth = (top * (1.0 - sy) + bot * sy) * 1.4;
+                d[k] += p.drift * (0.85 * smooth + 0.3 * gauss(p.seed, P_DRIFT, step_no, (i * D + k) as u64));
+            }
             d
         }).collect();
 
@@ -780,10 +800,10 @@ pub fn run(w: &World, p: &Params) -> Result<Run> {
 
         // --- steering (the steered run only): DJ's maps where he drew them
         if p.steer {
-            steer(w, &mut s, year, p, nf);
+            steer(w, &mut s, year, p, &mut steer_state, p.radius);
         }
 
-        if (year - START) % 100 == 0 || year == END {
+        if (year - START) % 100 == 0 || year == END || year == 1560 {
             let mut main = vec![NONE; n];
             let mut ms = vec![0.0; n];
             let mut sec = vec![NONE; n];
@@ -810,21 +830,103 @@ pub fn run(w: &World, p: &Params) -> Result<Run> {
     Ok(Run { params: p.clone(), stocks, families: fam_names, snapshots, contact })
 }
 
-/// The steered run: from 1565 the Ayuma cells are pulled toward DJ's 1565 map,
-/// and from 1600 every cell toward his family map, so that the run ends where he
-/// drew it. Only the family is steered; which dialect, and every date, still
-/// comes out of the run.
-fn steer(w: &World, s: &mut State, year: i32, p: &Params, _nf: usize) {
+/// The steered run. DJ drew three maps the run must end up matching:
+///   - Ayuma in 1565, language by language ("all of that needs to be the exact same");
+///   - the whole world in 1765, language by language (his commoners map);
+///   - the families in 1765 (his family map), where the commoners map is silent.
+/// From STEER_AYUMA (and STEER_WORLD) on, each place is pulled toward the
+/// family of the language DJ drew there, and its dialect toward an anchor
+/// for that language: anchors start at the dialects the run already has there
+/// and are pushed apart until neighbouring languages are clearly distinct.
+/// So the languages and borders of his maps appear, while everything before,
+/// and every date, still comes out of the run.
+pub const STEER_AYUMA: (i32, i32) = (1300, 1565);
+pub const STEER_WORLD: (i32, i32) = (1550, 1765);
+
+pub struct Steer {
+    /// per target (0 = Ayuma 1565, 1 = world 1765): chart language -> anchor dialect
+    pub anchors: [HashMap<u32, [f32; D]>; 2],
+}
+
+fn make_anchors(w: &World, s: &State, target: &[u32], radius: f32) -> HashMap<u32, [f32; D]> {
+    let land = w.land;
+    let mut acc: HashMap<u32, ([f32; D], f32)> = HashMap::new();
+    for i in 0..land.n {
+        let t = target[i];
+        if t == u32::MAX || s.st[i][0] == NONE { continue; }
+        let e = acc.entry(t).or_insert(([0.0; D], 0.0));
+        for k in 0..D { e.0[k] += s.d[i][k]; }
+        e.1 += 1.0;
+    }
+    let mut a: HashMap<u32, [f32; D]> = acc.into_iter().map(|(t, (m, c))| (t, m.map(|v| v / c.max(1.0)))).collect();
+    // neighbouring target languages
+    let mut nbr: std::collections::HashSet<(u32, u32)> = Default::default();
+    for i in 0..land.n {
+        let t = target[i];
+        if t == u32::MAX { continue; }
+        for e in w.links.start[i] as usize..w.links.start[i + 1] as usize {
+            let u = target[w.links.to[e] as usize];
+            if u != u32::MAX && u != t { nbr.insert((t.min(u), t.max(u))); }
+        }
+    }
+    // push neighbours apart until each pair is 3.5 radii apart (a language splits at 1.3 radii from its middle)
+    let want = radius * 3.5;
+    for it in 0..200 {
+        let mut moved = false;
+        for &(x, y) in &nbr {
+            let (ax, ay) = (a[&x], a[&y]);
+            let mut dv = [0.0; D];
+            let mut dd = 0.0;
+            for k in 0..D { dv[k] = ay[k] - ax[k]; dd += dv[k] * dv[k]; }
+            let dd = dd.sqrt();
+            if dd >= want { continue; }
+            moved = true;
+            let dir: [f32; D] = if dd < 1e-6 {
+                let mut r = [0.0; D];
+                for k in 0..D { r[k] = gauss(x as u64 * 31 + y as u64, 99, it, k as u64); }
+                r
+            } else { dv.map(|v| v / dd) };
+            let push = (want - dd) * 0.5;
+            let (mut nx, mut ny) = (ax, ay);
+            for k in 0..D { nx[k] -= dir[k] * push; ny[k] += dir[k] * push; }
+            a.insert(x, nx);
+            a.insert(y, ny);
+        }
+        if !moved { break; }
+    }
+    a
+}
+
+fn steer(w: &World, s: &mut State, year: i32, p: &Params, steer_state: &mut Option<Steer>, radius: f32) {
     let fams = &w.fams.families;
-    let fam_of_target: Vec<Option<usize>> = w.targets.fam_names.iter().map(|(f, _)| fams.iter().position(|x| &x.family == f)).collect();
-    let k = (year - 1300).max(0) as f32 / (crate::sim::END - 1300) as f32;
-    if k <= 0.0 { return; }
-    let amount = 1.0 - (1.0 - p.steer_rate * k).powi(STEP);
-    for i in 0..w.land.n {
-        let t = w.targets.family1765[i];
-        if t == u16::MAX || s.pop[i] <= 0.0 { continue; }
-        if let Some(fk) = fam_of_target[t as usize] {
-            add_share(&mut s.st[i], &mut s.sh[i], fk as u16, amount);
+    if steer_state.is_none() && year >= STEER_AYUMA.0 {
+        *steer_state = Some(Steer { anchors: [make_anchors(w, s, &w.targets.ayuma1565, radius), HashMap::new()] });
+    }
+    let Some(st) = steer_state.as_mut() else { return };
+    if year >= STEER_WORLD.0 && st.anchors[1].is_empty() {
+        st.anchors[1] = make_anchors(w, s, &w.targets.commoners1765, radius);
+    }
+    let fam_of_family_map: Vec<Option<usize>> = w.targets.fam_names.iter().map(|(f, _)| fams.iter().position(|x| &x.family == f)).collect();
+    for (ti, (from, to), target) in [(0usize, STEER_AYUMA, &w.targets.ayuma1565), (1, STEER_WORLD, &w.targets.commoners1765)] {
+        if year < from || (ti == 0 && year > to + 50) { continue; }
+        // stronger as the target year nears
+        let k = ((year - from) as f32 / (to - from).max(1) as f32).clamp(0.0, 1.0);
+        let rate = p.steer_rate * (0.2 + 4.0 * k * k);
+        let amount = 1.0 - (1.0 - rate.min(0.5)).powi(STEP);
+        for i in 0..w.land.n {
+            if s.pop[i] <= 0.0 { continue; }
+            let t = target[i];
+            // the family: of the language DJ drew here, else the family map's
+            let fam = if t != u32::MAX {
+                family_of_lang(w.chart, &w.fams, &w.chart.langs[t as usize].id)
+            } else { None };
+            let fam = fam.or_else(|| if ti == 1 { let f = w.targets.family1765[i]; if f == u16::MAX { None } else { fam_of_family_map[f as usize] } } else { None });
+            if let Some(fk) = fam { add_share(&mut s.st[i], &mut s.sh[i], fk as u16, amount); }
+            if t != u32::MAX {
+                if let Some(a) = st.anchors[ti].get(&t) {
+                    for q in 0..D { s.d[i][q] += amount * (a[q] - s.d[i][q]); }
+                }
+            }
         }
     }
 }

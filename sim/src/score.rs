@@ -34,3 +34,35 @@ pub fn family_score(run: &Run, land: &Land, t: &Targets, snap: &Snapshot) -> Fam
     for v in per.values_mut() { if v.0 > 0.0 { v.1 /= v.0; } }
     FamilyScore { overall: if tot > 0.0 { ok / tot } else { 0.0 }, per_family: per }
 }
+
+/// Language-level agreement with one of DJ's language maps: each language he
+/// drew is matched to the run language covering most of it (one to one,
+/// biggest overlaps first). Returns (share of his drawn land in its matched
+/// run language, his languages matched over half, his languages).
+pub fn lang_score(land: &Land, labels: &[u32], target: &[u32]) -> (f64, usize, usize) {
+    use std::collections::HashMap;
+    let mut ov: HashMap<(u32, u32), f64> = HashMap::new();
+    let mut tsize: HashMap<u32, f64> = HashMap::new();
+    for i in 0..land.n {
+        let t = target[i];
+        if t == u32::MAX { continue; }
+        let km = land.km2[i] as f64;
+        *tsize.entry(t).or_default() += km;
+        if labels[i] != u32::MAX { *ov.entry((t, labels[i])).or_default() += km; }
+    }
+    let mut pairs: Vec<((u32, u32), f64)> = ov.into_iter().collect();
+    pairs.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap());
+    let mut used_t = std::collections::HashSet::new();
+    let mut used_r = std::collections::HashSet::new();
+    let mut ok = 0.0;
+    let mut half = 0;
+    for ((t, r), a) in pairs {
+        if used_t.contains(&t) || used_r.contains(&r) { continue; }
+        used_t.insert(t);
+        used_r.insert(r);
+        ok += a;
+        if a > 0.5 * tsize[&t] { half += 1; }
+    }
+    let tot: f64 = tsize.values().sum();
+    (if tot > 0.0 { ok / tot } else { 0.0 }, half, tsize.len())
+}

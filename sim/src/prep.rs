@@ -420,7 +420,7 @@ fn read_frame(year: i32, path: &Path, land: &Land, civ_of: &HashMap<String, Stri
     }
     // white text and boxes on the maps (labels, legends) are not empty land:
     // a small white region takes the polity around it
-    let small_white: Vec<bool> = polities.iter().map(|p| p.kind == Kind::Nobody && p.cells < 400).collect();
+    let small_white: Vec<bool> = polities.iter().map(|p| p.kind == Kind::Nobody && p.cells < 2000).collect();
     for _ in 0..40 {
         let prev = out.clone();
         let mut changed = false;
