@@ -191,6 +191,30 @@ fn main() -> Result<()> {
             let k = run.snapshots.iter().position(|x| x.year == yr).unwrap();
             render::century_png(&run, &land, &run.snapshots[k], Some(&hist.labels[k]), &[], std::path::Path::new(&args[4]))?;
         }
+        "compare" => {
+            // two independent runs side by side: how much of the world speaks
+            // "the same" language in both (matched one to one by overlap)
+            let (a, b) = (&args[2], &args[3]);
+            let land: grid::Land = prep::load("land.bin")?;
+            let ra: sim::Run = prep::load(&format!("run-{a}.bin"))?;
+            let ha: langs::History = prep::load(&format!("langs-{a}.bin"))?;
+            let rb: sim::Run = prep::load(&format!("run-{b}.bin"))?;
+            let hb: langs::History = prep::load(&format!("langs-{b}.bin"))?;
+            for yr in [-8000, -4000, -2000, 0, 1000, 1500, 1765] {
+                let (Some(ka), Some(kb)) = (ra.snapshots.iter().position(|s| s.year == yr), rb.snapshots.iter().position(|s| s.year == yr)) else { continue };
+                let (sa, sb) = (&ra.snapshots[ka], &rb.snapshots[kb]);
+                let (mut same_stock, mut tot) = (0.0, 0.0);
+                for i in 0..land.n {
+                    if sa.main[i] == sim::NONE || sb.main[i] == sim::NONE { continue; }
+                    tot += land.km2[i] as f64;
+                    let fa = ra.stocks[sa.main[i] as usize].family;
+                    let fb = rb.stocks[sb.main[i] as usize].family;
+                    if fa == fb && (fa.is_some() || sa.main[i] == sb.main[i]) { same_stock += land.km2[i] as f64; }
+                }
+                let (l, half, nt) = score::lang_score(&land, &ha.labels[ka], &hb.labels[kb]);
+                eprintln!("{:>6}: same family or people on {:.0}% of land; {:.0}% of land in matching languages; {half} of {nt} languages of {b} matched over half", yr, same_stock / tot * 100.0, l * 100.0);
+            }
+        }
         "targets" => {
             let land: grid::Land = prep::load("land.bin")?;
             let ch = chart::Chart::load()?;

@@ -75,9 +75,13 @@ pub struct Params {
     /// how far a dialect may be from its language's mean (langs.rs); the
     /// steered run spaces DJ's languages by it
     pub radius: f32,
-    /// the steered run's dialect pull toward DJ's 1765 languages, relative to
-    /// its family pull (1 = his languages exactly; less keeps minor ones inside)
+    /// the steered run's dialect pull toward DJ's 1765 languages where no state
+    /// rules, relative to its family pull (under a state it is 1: his languages)
     pub world_dialect_pull: f32,
+    /// from this year states push one national language (capital pull rising
+    /// to modern_pull per step by 1765)
+    pub modern_from: i32,
+    pub modern_pull: f32,
 }
 
 impl Default for Params {
@@ -101,7 +105,9 @@ impl Default for Params {
             steer_rate: 0.01,
             farm_growth: 0.004,
             radius: 0.15,
-            world_dialect_pull: 0.7,
+            world_dialect_pull: 0.5,
+            modern_from: 1600,
+            modern_pull: 0.3,
         }
     }
 }
@@ -842,7 +848,13 @@ pub fn run(w: &World, p: &Params) -> Result<Run> {
             // pull toward the capital of an L or M state
             if let Some(f) = frame {
                 if pi != 0 && (pi as usize) < pol_style.len() {
-                    let pull = match pol_style[pi as usize] { Style::L | Style::S => p.capital_pull_l, Style::M | Style::Default => p.capital_pull_m, Style::T => 0.0 };
+                    let mut pull = match pol_style[pi as usize] { Style::L | Style::S => p.capital_pull_l, Style::M | Style::Default => p.capital_pull_m, Style::T => 0.0 };
+                    // the modern state: one national language everyone learns
+                    // (DJ, 18 Dec 2026: 1765 should look like Earth around 2015)
+                    if year > p.modern_from {
+                        let k = ((year - p.modern_from) as f32 / (END - p.modern_from) as f32).clamp(0.0, 1.0);
+                        pull = pull.max(p.modern_pull * k);
+                    }
                     if let Some(&c) = caps.get(&pi) {
                         if s.st[c][0] == m && pull > 0.0 && f.polities[pi as usize - 1].kind == Kind::Civ {
                             for k in 0..D { d[k] += pull * (s.d[c][k] - d[k]); }
@@ -1037,7 +1049,11 @@ fn steer(w: &World, s: &mut State, year: i32, p: &Params, steer_state: &mut Opti
                     // outside Ayuma the dialect pull is gentler: DJ's 1765 map is
                     // "missing a lot of very minor languages", so his languages may
                     // keep smaller ones inside them
-                    let pull = if ti == 1 { amount * p.world_dialect_pull } else { amount };
+                    // DJ: developed and colonised places close to his map (one
+                    // language per state); minor languages survive mainly where no
+                    // state rules
+                    let ruled = s.civ_now[i] >= 0;
+                    let pull = if ti == 1 && !ruled { amount * p.world_dialect_pull } else { amount };
                     for q in 0..D { s.d[i][q] += pull * (a[q] - s.d[i][q]); }
                 }
             }

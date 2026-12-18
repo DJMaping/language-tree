@@ -190,11 +190,18 @@ seeds (11 and 12):
   - Arten 37%: DJ's Arten speakers sit under Amarrans, an isolate's state, so
     nothing in the maps sends Arten there;
   - Ankusano-Elaian 21%, Tainabide 32%.
-- **The steered 1765 has more, smaller languages than DJ drew**
-  (`world_dialect_pull` 0.7). Nearly all of them lie inside one of his
-  languages. Set it to 1 for his languages exactly, or lower it for more minor
-  ones: 0.35 gives about 2300 languages, 0.8 about 1000. This is a question
-  for DJ.
+- **1765 looks like Earth around 2015** (DJ, 18 Dec 2026). He was asked
+  whether to keep many minor languages inside his 1765 ones, and answered no:
+  modern states push one national language everyone learns, so developed
+  regions are close to uniform. Small-language variety stays mainly where no
+  state rules, and the north continent comes out uniform. In the code:
+  - from 1600 every state pulls its people's speech toward its capital's, more
+    strongly each year (`modern_from`, `modern_pull`; this applies to both runs);
+  - the steered run holds ruled places to DJ's languages exactly;
+  - unruled places are held at half strength (`world_dialect_pull` 0.5).
+
+  With these settings the steered 1765 has 787 languages, 170 of DJ's 192
+  match over half, and 82% of his drawn land is in its matched language.
 - **The Ayuma 1565 dates are DJ's, not the run's.** Each Ayuma place is set to
   his language at the 1560 step.
 - **Tuning was done while watching the scores.** `radius`, the capital pulls
