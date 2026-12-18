@@ -181,6 +181,16 @@ fn main() -> Result<()> {
                 eprintln!("languages peaking at {:.0}-{:.0} km2: {} ended; lifespan median {} years, quarter {}-{}", lo, hi, life.len(), life[life.len() / 2], life[life.len() / 4], life[3 * life.len() / 4]);
             }
         }
+        "render" => {
+            // andah-sim render <run name> <year> <out.png>: one labelled map
+            let name = &args[2];
+            let yr: i32 = args[3].parse()?;
+            let land: grid::Land = prep::load("land.bin")?;
+            let run: sim::Run = prep::load(&format!("run-{name}.bin"))?;
+            let hist: langs::History = prep::load(&format!("langs-{name}.bin"))?;
+            let k = run.snapshots.iter().position(|x| x.year == yr).unwrap();
+            render::century_png(&run, &land, &run.snapshots[k], Some(&hist.labels[k]), &[], std::path::Path::new(&args[4]))?;
+        }
         "targets" => {
             let land: grid::Land = prep::load("land.bin")?;
             let ch = chart::Chart::load()?;

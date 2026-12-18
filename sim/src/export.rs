@@ -67,12 +67,15 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, links: &Links, cha
     // a name for every listed language: the chart's, else "Pre-<chart>" for an
     // ancestor of a chart language, else a placeholder from the nearest canon town
     let mut names: HashMap<u32, (String, &'static str)> = HashMap::new();
+    // the chart language whose line each run language belongs to
+    let mut line_of: HashMap<u32, u32> = m.clone();
     for (&r, &c) in &m { names.insert(r, (chart.langs[c as usize].name.clone(), "chart")); }
     for (&r, &c) in &m {
         let mut p = h.langs[r as usize].parent;
         while let Some(pp) = p {
             if names.contains_key(&pp) { break; }
             names.insert(pp, (format!("Pre-{}", chart.langs[c as usize].name), "ancestor"));
+            line_of.insert(pp, c);
             p = h.langs[pp as usize].parent;
         }
     }
@@ -155,6 +158,51 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, links: &Links, cha
         }));
     }
     batches.sort_by_key(|b| (b["year"].as_i64(), b["to"].as_str().map(|s| s.to_string())));
+
+    // The same contact for the word engine, in data/history/contact.json's
+    // "map" shape, between chart languages: a run language stands for the
+    // chart language of its line alive that century (its own, or that one's
+    // ancestor then). Not wired in: the engine reads data/history/contact.json,
+    // and replacing it needs DJ's go-ahead.
+    let chart_at = |c: u32, year: i32| -> u32 {
+        for a in chart.ancestors(c as usize) { if chart.langs[a].born <= year { return a as u32; } }
+        chart.langs[c as usize].root as u32
+    };
+    let mut pop_at: HashMap<(u32, i32), f64> = HashMap::new();
+    for l in &h.langs { for &(y, _, p) in &l.series { pop_at.insert((l.id, y), p as f64); } }
+    let mut eng: HashMap<(u32, u32, &str, i32), (f64, f64)> = HashMap::new();
+    for b in &batches {
+        let from = b["from"].as_str().unwrap()[4..].parse::<u32>().unwrap();
+        let to = b["to"].as_str().unwrap()[4..].parse::<u32>().unwrap();
+        let (Some(&fc), Some(&tc)) = (line_of.get(&from), line_of.get(&to)) else { continue };
+        let y = b["year"].as_i64().unwrap() as i32;
+        let (fa, ta) = (chart_at(fc, y), chart_at(tc, y));
+        if fa == ta { continue; }
+        let kind = b["kind"].as_str().unwrap();
+        let sp = b["speakers"].as_f64().unwrap();
+        let e = eng.entry((fa, ta, kind, y)).or_default();
+        e.0 += sp;
+        e.1 = pop_at.get(&(to, y)).copied().unwrap_or(0.0);
+    }
+    let mut engine: Vec<Value> = eng.into_iter().map(|((fa, ta, kind, y), (sp, tot))| {
+        let share = if tot > 0.0 { (sp / tot).min(1.0) } else { 0.0 };
+        let (fi, ti) = (&chart.langs[fa as usize].id, &chart.langs[ta as usize].id);
+        json!({
+            "id": format!("sim:{kind}:{fi}:{ti}:{y}"),
+            "fromId": fi, "toId": ti, "kind": kind,
+            "from": y, "year": y + 50, "until": y + 100,
+            "share": (share * 100.0).round() / 100.0,
+            // one century's worth: about a third of what one batch for a whole
+            // 300-year rule lent before, so long contact adds up slowly
+            "strength": ((0.15 + share) * 0.33 * 100.0).round() / 100.0,
+            "label": format!("from the simulation: {} {} {}, {}-{}", chart.langs[fa as usize].name, match kind { "substrate" => "under", "superstrate" => "ruling", _ => "beside" }, chart.langs[ta as usize].name, y, y + 100),
+        })
+    }).filter(|v| v["share"].as_f64().unwrap_or(0.0) >= 0.02).collect();
+    engine.sort_by_key(|v| (v["from"].as_i64(), v["toId"].as_str().map(|s| s.to_string())));
+    std::fs::write(dir.join("contact-for-engine.json"), serde_json::to_string_pretty(&json!({
+        "_readme": "The run's contact between chart languages, century by century, in the shape of data/history/contact.json 'map' (kind, from, year, until, share, strength). Many small dated batches instead of one per arrow (DJ: words build up slowly from many sources). NOT wired in: copying it into data/history/contact.json needs DJ's go-ahead. Strength per batch is a first guess (sim/src/export.rs).",
+        "map": engine,
+    }))?)?;
     std::fs::write(dir.join("contact.json"), serde_json::to_string(&json!({
         "_readme": "Contact between languages, a batch per century per pair: substrate = the old speech of people who shifted; superstrate = rulers' speech over their subjects'; areal = a lasting minority beside the main speech. 'speakers' = people involved that century (the weight of the batch). Meant for the word engine as many small dated loan layers (DJ: words build up slowly from many sources); fromChart/toChart where both ends are chart languages.",
         "batches": batches,
