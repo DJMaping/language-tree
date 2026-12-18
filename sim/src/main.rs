@@ -77,7 +77,8 @@ fn main() -> Result<()> {
             for (yr, tgt, label) in [(1560, &targets.ayuma1565, "Ayuma 1565 (run 1560)"), (1765, &targets.commoners1765, "world 1765")] {
                 if let Some(k) = run.snapshots.iter().position(|x| x.year == yr) {
                     let (a, half, nt) = score::lang_score(&land, &hist.labels[k], tgt);
-                    eprintln!("  {label}: {:.1}% of DJ's drawn land in its matched language; {half} of his {nt} languages matched over half", a * 100.0);
+                    let pu = score::purity(&land, &hist.labels[k], tgt);
+                    eprintln!("  {label}: {:.1}% of DJ's drawn land in its matched language; {half} of his {nt} languages matched over half; {:.1}% of the run's land in languages inside one of his", a * 100.0, pu * 100.0);
                 }
             }
             let dead: Vec<i32> = hist.langs.iter().filter_map(|l| l.died.map(|d| d - l.born)).collect();
@@ -140,6 +141,45 @@ fn main() -> Result<()> {
                 }
             }
             img.save(grid::cache_dir().join(format!("ayuma-cmp-{name}.png")))?;
+        }
+        "earth" => {
+            // the run against Earth's shape: languages per area, speakers per language
+            let name = args.get(2).cloned().unwrap_or("blind".into());
+            let land: grid::Land = prep::load("land.bin")?;
+            let run: sim::Run = prep::load(&format!("run-{name}.bin"))?;
+            let hist: langs::History = prep::load(&format!("langs-{name}.bin"))?;
+            for yr in [0, 1500, 1765] {
+                let Some(k) = run.snapshots.iter().position(|x| x.year == yr) else { continue };
+                let s = &run.snapshots[k];
+                let lab = &hist.labels[k];
+                let mut pop: std::collections::HashMap<u32, f64> = Default::default();
+                let mut by_mass: std::collections::HashMap<u32, (f64, std::collections::HashSet<u32>)> = Default::default();
+                let (mut tp, mut tkm) = (0.0, 0.0);
+                for i in 0..land.n {
+                    if lab[i] == u32::MAX { continue; }
+                    *pop.entry(lab[i]).or_default() += s.pop[i] as f64;
+                    tp += s.pop[i] as f64; tkm += land.km2[i] as f64;
+                    let e = by_mass.entry(land.mass[i]).or_default();
+                    e.0 += land.km2[i] as f64; e.1.insert(lab[i]);
+                }
+                let mut v: Vec<f64> = pop.values().cloned().collect();
+                v.sort_by(|a, b| a.partial_cmp(b).unwrap());
+                let med = v[v.len() / 2];
+                let under10k = v.iter().filter(|&&x| x < 10_000.0).count() as f64 / v.len() as f64;
+                let top10: f64 = v.iter().rev().take(10).sum::<f64>() / tp;
+                eprintln!("{yr}: {:.0} M people on {:.1} M km2; {} languages = {:.0} per M km2; median {:.0} speakers; {:.0}% under 10,000; biggest ten hold {:.0}%",
+                    tp / 1e6, tkm / 1e6, v.len(), v.len() as f64 / (tkm / 1e6), med, under10k * 100.0, top10 * 100.0);
+                let mut masses: Vec<_> = by_mass.into_iter().filter(|(_, e)| e.0 > 2e6).collect();
+                masses.sort_by(|a, b| b.1 .0.partial_cmp(&a.1 .0).unwrap());
+                for (mi, (km, ls)) in masses { eprintln!("    landmass {mi}: {:.1} M km2, {} languages, {:.0} per M km2", km / 1e6, ls.len(), ls.len() as f64 / (km / 1e6)); }
+            }
+            // how long languages last, by how big they got
+            for (lo, hi) in [(0.0, 20_000.0), (20_000.0, 200_000.0), (200_000.0, 1e12)] {
+                let mut life: Vec<i32> = hist.langs.iter().filter(|l| l.max_km2 >= lo && l.max_km2 < hi && l.born > sim::START).filter_map(|l| l.died.map(|d| d - l.born)).filter(|&x| x > 0).collect();
+                life.sort();
+                if life.is_empty() { continue; }
+                eprintln!("languages peaking at {:.0}-{:.0} km2: {} ended; lifespan median {} years, quarter {}-{}", lo, hi, life.len(), life[life.len() / 2], life[life.len() / 4], life[3 * life.len() / 4]);
+            }
         }
         "targets" => {
             let land: grid::Land = prep::load("land.bin")?;

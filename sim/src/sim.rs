@@ -75,6 +75,9 @@ pub struct Params {
     /// how far a dialect may be from its language's mean (langs.rs); the
     /// steered run spaces DJ's languages by it
     pub radius: f32,
+    /// the steered run's dialect pull toward DJ's 1765 languages, relative to
+    /// its family pull (1 = his languages exactly; less keeps minor ones inside)
+    pub world_dialect_pull: f32,
 }
 
 impl Default for Params {
@@ -85,10 +88,10 @@ impl Default for Params {
             foragers: 420,
             spread: 0.12,
             inertia: 1.5,
-            drift: 0.02,
+            drift: 0.025,
             level: 0.10,
-            capital_pull_l: 0.05,
-            capital_pull_m: 0.015,
+            capital_pull_l: 0.12,
+            capital_pull_m: 0.03,
             shift_l: 0.0025,
             shift_m: 0.0003,
             shift_s: 0.008,
@@ -98,6 +101,7 @@ impl Default for Params {
             steer_rate: 0.01,
             farm_growth: 0.004,
             radius: 0.15,
+            world_dialect_pull: 0.7,
         }
     }
 }
@@ -295,25 +299,31 @@ impl<'a> World<'a> {
             }
             if let Some(li) = best { nation_cells.entry(nation.clone()).or_default().push((li, *cap)); }
         }
+        // A nation is the country that holds its capital on the last (1765) map;
+        // on DJ's maps a country keeps its exact colour through time, so the
+        // nation's style applies to polities of that colour, in any year, and
+        // never to whoever held the same land in another age.
+        let last = frames.frames.last().unwrap();
+        let mut nation_rgb: Vec<([u8; 3], Style, Option<(Style, u16)>)> = vec![];
+        for (nation, cells) in &nation_cells {
+            let e = &styles.by_nation[nation];
+            let cap = cells.iter().find(|c| c.1).or(cells.first());
+            let Some(&(li, _)) = cap else { continue };
+            let p = last.polity[li];
+            if p == 0 { continue; }
+            let pol = &last.polities[p as usize - 1];
+            if pol.kind != Kind::Civ { continue; }
+            let south = e.south_style.as_ref().map(|s| (Style::parse(s), land.y[li]));
+            nation_rgb.push((pol.rgb, Style::parse(&e.style), south));
+        }
         let nation_style: Vec<HashMap<u16, (Style, Option<(Style, u16)>)>> = frames
             .frames
             .iter()
             .map(|f| {
                 let mut m = HashMap::new();
-                for (nation, cells) in &nation_cells {
-                    let e = &styles.by_nation[nation];
-                    let st = Style::parse(&e.style);
-                    let south = e.south_style.as_ref().map(|s| {
-                        let row = cells.iter().find(|c| c.1).or(cells.first()).map(|c| land.y[c.0]).unwrap_or(0);
-                        (Style::parse(s), row)
-                    });
-                    for &(li, _) in cells {
-                        let p = f.polity[li];
-                        if p == 0 { continue; }
-                        let pol = &f.polities[p as usize - 1];
-                        if pol.kind != Kind::Civ { continue; }
-                        m.insert(p, (st, south));
-                    }
+                for (k, pol) in f.polities.iter().enumerate() {
+                    if pol.kind != Kind::Civ { continue; }
+                    if let Some((_, st, south)) = nation_rgb.iter().find(|n| n.0 == pol.rgb) { m.insert((k + 1) as u16, (*st, *south)); }
                 }
                 m
             })
@@ -483,6 +493,21 @@ pub fn run(w: &World, p: &Params) -> Result<Run> {
             rgb: [g, (g as i32 - 10 + ((h >> 8) % 20) as i32) as u8, (g as i32 - 25 + ((h >> 16) % 30) as i32).clamp(0, 255) as u8],
         });
     }
+    // DJ's languages outside his families (isolates, lost languages): each gets
+    // a stock of its own, used by the steered run only where the run has no
+    // older people there to carry it on
+    let n_forager_end = stocks.len();
+    let mut isolate_stock: HashMap<u32, u16> = HashMap::new();
+    for tgt in [&w.targets.ayuma1565, &w.targets.commoners1765] {
+        for &t in tgt.iter() {
+            if t == u32::MAX || isolate_stock.contains_key(&t) { continue; }
+            if family_of_lang(w.chart, &w.fams, &w.chart.langs[t as usize].id).is_some() { continue; }
+            let h = hash(p.seed, P_COLOUR, 1_000_000 + t as u64, 0);
+            let g = 140 + (h % 50) as u8;
+            isolate_stock.insert(t, stocks.len() as u16);
+            stocks.push(Stock { name: w.chart.langs[t as usize].name.clone(), family: None, born: 1300, mobility: 1.0, sea: 1.0, rgb: [g, g - 15, g - 30] });
+        }
+    }
     for i in 0..n {
         if !lived[i] || owner[i] == u32::MAX { continue; }
         s.st[i][0] = (nf + owner[i] as usize) as u16;
@@ -511,10 +536,26 @@ pub fn run(w: &World, p: &Params) -> Result<Run> {
         for (k, f) in w.fams.families.iter().enumerate() {
             if seeded[k] || year < f.start { continue; }
             seeded[k] = true;
-            let (hx, hy) = (f.x as i64, f.y as i64);
+            // where its civilisation first appears, if it names one (Arten), else DJ's mark
+            let (mut hx, mut hy) = (f.x as i64, f.y as i64);
+            if let Some(cn) = &f.civ {
+                'found: for fr in &w.frames.frames {
+                    for pol in &fr.polities {
+                        if pol.civ >= 0 && &w.frames.civs[pol.civ as usize].name == cn {
+                            hx = pol.cx.round() as i64;
+                            hy = pol.cy.round() as i64;
+                            break 'found;
+                        }
+                    }
+                }
+            }
+            let home_mass = {
+                let g = land.of_grid[hy as usize * GW + hx as usize];
+                if g == u32::MAX { land.mass[land.of_grid[f.y * GW + f.x] as usize] } else { land.mass[g as usize] }
+            };
             for i in 0..n {
                 let (dx, dy) = ((land.x[i] as i64 - hx).abs(), (land.y[i] as i64 - hy).abs());
-                if dx * dx + dy * dy <= 9 && land.mass[i] == land.mass[land.of_grid[f.y * GW + f.x] as usize] {
+                if dx * dx + dy * dy <= 9 && land.mass[i] == home_mass {
                     add_share(&mut s.st[i], &mut s.sh[i], k as u16, 0.9);
                     s.pop[i] = s.pop[i].max(land.km2[i] * land.fertility[i] * 0.3);
                     for q in 0..D { s.d[i][q] = gauss(p.seed, P_DRIFT, 7, (k * D + q) as u64) * 0.05; }
@@ -529,7 +570,12 @@ pub fn run(w: &World, p: &Params) -> Result<Run> {
             let per_step = 1.0 - (1.0 - ev.share).powf(STEP as f32 / ev.years as f32);
             for i in 0..n {
                 let inside = match ev.area.as_str() {
-                    "ayuma1565-west" => w.targets.ayuma1565[i] != u32::MAX && ev.x_max.map(|m| (land.x[i] as usize) <= m).unwrap_or(true),
+                    // a box on the grid (not DJ's 1565 drawing, which is a test map)
+                    "box" => {
+                        let (x, y) = (land.x[i] as usize, land.y[i] as usize);
+                        ev.x_min.map(|v| x >= v).unwrap_or(true) && ev.x_max.map(|v| x <= v).unwrap_or(true)
+                            && ev.y_min.map(|v| y >= v).unwrap_or(true) && ev.y_max.map(|v| y <= v).unwrap_or(true)
+                    }
                     _ => false,
                 };
                 if inside {
@@ -800,7 +846,7 @@ pub fn run(w: &World, p: &Params) -> Result<Run> {
 
         // --- steering (the steered run only): DJ's maps where he drew them
         if p.steer {
-            steer(w, &mut s, year, p, &mut steer_state, p.radius);
+            steer(w, &mut s, year, p, &mut steer_state, p.radius, nf, n_forager_end, &isolate_stock);
         }
 
         if (year - START) % 100 == 0 || year == END || year == 1560 {
@@ -846,6 +892,8 @@ pub const STEER_WORLD: (i32, i32) = (1550, 1765);
 pub struct Steer {
     /// per target (0 = Ayuma 1565, 1 = world 1765): chart language -> anchor dialect
     pub anchors: [HashMap<u32, [f32; D]>; 2],
+    /// per target: chart language outside the families -> the stock carrying it
+    pub iso: [HashMap<u32, u16>; 2],
 }
 
 fn make_anchors(w: &World, s: &State, target: &[u32], radius: f32) -> HashMap<u32, [f32; D]> {
@@ -897,34 +945,72 @@ fn make_anchors(w: &World, s: &State, target: &[u32], radius: f32) -> HashMap<u3
     a
 }
 
-fn steer(w: &World, s: &mut State, year: i32, p: &Params, steer_state: &mut Option<Steer>, radius: f32) {
+fn steer(w: &World, s: &mut State, year: i32, p: &Params, steer_state: &mut Option<Steer>, radius: f32, nf: usize, forager_end: usize, isolate_stock: &HashMap<u32, u16>) {
     let fams = &w.fams.families;
+    let init = |target: &[u32], s: &State| -> HashMap<u32, u16> {
+        // a language outside the families keeps the older people already
+        // spoken where DJ drew it, if any; else its own stock
+        let mut votes: HashMap<u32, HashMap<u16, f32>> = HashMap::new();
+        for i in 0..w.land.n {
+            let t = target[i];
+            if t == u32::MAX || !isolate_stock.contains_key(&t) { continue; }
+            for k in 0..K {
+                let st = s.st[i][k];
+                if st != NONE && (st as usize) >= nf && (st as usize) < forager_end { *votes.entry(t).or_default().entry(st).or_default() += s.sh[i][k]; }
+            }
+        }
+        isolate_stock.iter().map(|(&t, &own)| {
+            let v = votes.get(&t).and_then(|m| m.iter().max_by(|a, b| a.1.partial_cmp(b.1).unwrap()).map(|(&st, &w)| (st, w)));
+            (t, match v { Some((st, wt)) if wt > 2.0 => st, _ => own })
+        }).collect()
+    };
     if steer_state.is_none() && year >= STEER_AYUMA.0 {
-        *steer_state = Some(Steer { anchors: [make_anchors(w, s, &w.targets.ayuma1565, radius), HashMap::new()] });
+        let iso = init(&w.targets.ayuma1565, s);
+        *steer_state = Some(Steer { anchors: [make_anchors(w, s, &w.targets.ayuma1565, radius), HashMap::new()], iso: [iso, HashMap::new()] });
     }
     let Some(st) = steer_state.as_mut() else { return };
     if year >= STEER_WORLD.0 && st.anchors[1].is_empty() {
         st.anchors[1] = make_anchors(w, s, &w.targets.commoners1765, radius);
+        st.iso[1] = init(&w.targets.commoners1765, s);
     }
     let fam_of_family_map: Vec<Option<usize>> = w.targets.fam_names.iter().map(|(f, _)| fams.iter().position(|x| &x.family == f)).collect();
     for (ti, (from, to), target) in [(0usize, STEER_AYUMA, &w.targets.ayuma1565), (1, STEER_WORLD, &w.targets.commoners1765)] {
         if year < from || (ti == 0 && year > to + 50) { continue; }
+        if ti == 1 && st.anchors[1].is_empty() { continue; }
         // stronger as the target year nears
         let k = ((year - from) as f32 / (to - from).max(1) as f32).clamp(0.0, 1.0);
         let rate = p.steer_rate * (0.2 + 4.0 * k * k);
         let amount = 1.0 - (1.0 - rate.min(0.5)).powi(STEP);
+        // DJ: Ayuma in 1565 "needs to be the exact same": at the last step before
+        // it, each place is set to his language outright
+        let exact = ti == 0 && year == 1560;
         for i in 0..w.land.n {
             if s.pop[i] <= 0.0 { continue; }
             let t = target[i];
-            // the family: of the language DJ drew here, else the family map's
-            let fam = if t != u32::MAX {
-                family_of_lang(w.chart, &w.fams, &w.chart.langs[t as usize].id)
+            // the stock: the family of the language DJ drew here, or that
+            // language's own (outside the families); else the family map's
+            let stock: Option<u16> = if t != u32::MAX {
+                match family_of_lang(w.chart, &w.fams, &w.chart.langs[t as usize].id) {
+                    Some(fk) => Some(fk as u16),
+                    None => st.iso[ti].get(&t).copied(),
+                }
+            } else if ti == 1 {
+                let f = w.targets.family1765[i];
+                if f == u16::MAX { None } else { fam_of_family_map[f as usize].map(|x| x as u16) }
             } else { None };
-            let fam = fam.or_else(|| if ti == 1 { let f = w.targets.family1765[i]; if f == u16::MAX { None } else { fam_of_family_map[f as usize] } } else { None });
-            if let Some(fk) = fam { add_share(&mut s.st[i], &mut s.sh[i], fk as u16, amount); }
+            if exact {
+                if let Some(sk) = stock { s.st[i] = [sk, NONE, NONE]; s.sh[i] = [1.0, 0.0, 0.0]; }
+                if let Some(a) = st.anchors[0].get(&t) { s.d[i] = *a; }
+                continue;
+            }
+            if let Some(sk) = stock { add_share(&mut s.st[i], &mut s.sh[i], sk, amount); }
             if t != u32::MAX {
                 if let Some(a) = st.anchors[ti].get(&t) {
-                    for q in 0..D { s.d[i][q] += amount * (a[q] - s.d[i][q]); }
+                    // outside Ayuma the dialect pull is gentler: DJ's 1765 map is
+                    // "missing a lot of very minor languages", so his languages may
+                    // keep smaller ones inside them
+                    let pull = if ti == 1 { amount * p.world_dialect_pull } else { amount };
+                    for q in 0..D { s.d[i][q] += pull * (a[q] - s.d[i][q]); }
                 }
             }
         }

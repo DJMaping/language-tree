@@ -162,29 +162,54 @@ The full record is in the thread; the essentials:
 - The west edge of the 1200 BFA migration area (x 668 on the grid).
 - How strongly religion matters.
 
-## Results so far (seed 1765)
+## Results (18 Dec 2026; Params::default)
 
-| | blind | steered |
+Five blind runs (seeds 1 to 5) and the steered run, plus two more steered
+seeds (11 and 12):
+
+| | blind (5 seeds) | steered |
 |---|---|---|
-| 1765 land in DJ's family | 61% | 97% |
-| Ayuma 1565: DJ's land in its matched language | 22% | 84% |
-| Ayuma 1565: DJ's 60 languages matched over half | 14 | 52 |
-| World 1765: DJ's land in its matched language | 23% | 84% |
-| World 1765: DJ's 192 languages matched over half | 42 | 173 |
-| Languages alive in 0 AFA / 1765 | about 3900 / 2900 | about 3900 / 900 |
+| 1765 land in DJ's family (family map) | 60.8 to 61.5% | 96.8% |
+| Ayuma 1565: DJ's drawn land in its matched language | 18 to 21% | 97 to 98% (set exactly at 1560) |
+| Ayuma 1565: DJ's 60 languages matched over half | 14 to 17 | 55 to 58 |
+| World 1765: DJ's drawn land in its matched language | 16 to 18% | 56 to 62% |
+| World 1765: DJ's 192 languages matched over half | 33 to 42 | 124 to 130 |
+| World 1765: run's land in languages lying inside one of DJ's | 66 to 70% | 99% |
+| Languages alive in 1765 | 3800 to 4000 | about 1400 |
 
-The blind run gets the big families roughly right:
+- **Runs barely differ from seed to seed.** The rulers on DJ's yearly maps
+  decide most of the spread; the seed moves the dialects and borders.
+- **Blind family fit by family:**
+  - Alzuria-Ayuman 86%, Dahen-Kino 75%, Zanalaric 72%, Kuhn 90%;
+  - Arten 37%: DJ's Arten speakers sit under Amarrans, an isolate's state, so
+    nothing in the maps sends Arten there;
+  - Ankusano-Elaian 21%, Tainabide 32%.
+- **The steered 1765 has more, smaller languages than DJ drew**
+  (`world_dialect_pull` 0.7). Nearly all of them lie inside one of his
+  languages. Set it to 1 for his languages exactly, or lower it for more minor
+  ones: 0.35 gives about 2300 languages, 0.8 about 1000. This is a question
+  for DJ.
+- **The Ayuma 1565 dates are DJ's, not the run's.** Each Ayuma place is set to
+  his language at the 1560 step.
+- **Tuning was done while watching the scores.** `radius`, the capital pulls
+  and `drift` were picked by looking at the blind scores and the Earth figures
+  below, so the blind run is not fully blind to them.
 
-- Alzuria-Ayuman 86%, Dahen-Kino 75%, Zanalaric 72%, Kuhn 90%.
+**Against Earth** (`andah-sim earth blind`; Earth figures are present-day
+Ethnologue-style values, from memory, so a rough guide only):
 
-It misses where DJ's 1765 families sit under rulers of another family:
+| | Andah blind run | Earth |
+|---|---|---|
+| Languages per million km² | 49 (0 AFA), 39 (1500), 31 (1765) | about 50 today; Europe and the Americas about 25 to 30; Africa about 70; New Guinea far more |
+| Languages with fewer than 10,000 speakers | 50% (0 AFA), 43% (1765) | about half |
+| Speakers of the biggest ten languages | 20% of everyone in 1765 | about 40% today, less before 1800 |
 
-- Arten 37% (Arten speakers under Amarrans, a lost isolate);
-- Ankusano-Elaian 21%;
-- Tainabide 32%.
-
-Language by language, a blind run can't be expected to reproduce his borders.
-The steered run is the one meant for use.
+- Language density is Earth-like.
+- There are no diversity hotspots like New Guinea or the Caucasus.
+- Big languages are too few and too small.
+- Mid-sized languages last a long time: median 3800 years, because the larger
+  half of a split keeps the name. Earth's Latin-to-Romance kind of split takes
+  about 1000 to 1500 years.
 
 ## Known weaknesses (next steps)
 

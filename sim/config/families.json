@@ -1,23 +1,148 @@
 {
   "_readme": "Where and when each family began as one people. Positions: DJ's marked map (sim/sources/family homelands 1-10 (DJ).png, 18 Dec 2026), as x, y on the 1000 x 500 simulation grid (all checked to sit on land). DJ approved: run from about 12,000 BFA, foragers everywhere before; Isu-Omelic very old; Alzuria-Ayuman with farming around 10,000 BFA. The other start years are Claude's proposals (marked 'guess'); the chart's own root dates are not evidence (DJ). 'mobility' is how strongly a family's speakers push into neighbours' land (farmers over foragers); 'civ': the family starts where that civilisation first appears (DJ: Arten 'starts the first time you see the yellow').",
   "families": [
-    { "family": "Isu-Omelic",      "root": "proto-isu-omelic",      "x": 392, "y": 229, "start": -11000, "mobility": 1.6, "source": "DJ: very long ago; an Indo-European-like conquest of most of the middle continent, later mostly replaced by Taval's colonists, surviving on the south coast" },
-    { "family": "Alzuria-Ayuman",  "root": "proto-alzuria-ayuman",  "x": 697, "y": 192, "start": -10000, "mobility": 1.5, "source": "DJ: Alzuria, the first major civilisation; farming 10,000 BFA (wiki)" },
-    { "family": "Tainabide",       "root": "proto-tainabide",       "x": 718, "y": 116, "start": -9000,  "mobility": 1.0, "source": "DJ: natives of north Ayuma (Mintarcnesee); start year a guess" },
-    { "family": "Dahen-Kino",      "root": "proto-dahen-kino",      "x": 660, "y": 322, "start": -8000,  "mobility": 1.3, "source": "DJ: Dahe, west of the southern continent; start year a guess" },
-    { "family": "Zanalaric",       "root": "proto-zanalaric",       "x": 186, "y": 404, "start": -7500,  "mobility": 1.2, "source": "DJ: roughly where they are now; position and start a guess" },
-    { "family": "Tabber-Nij",      "root": "proto-tabber-nij",      "x": 225, "y": 342, "start": -7500,  "mobility": 1.1, "source": "DJ: roughly where they are now; position and start a guess" },
-    { "family": "Ankusano-Elaian", "root": "proto-ankusano-elaian", "x": 128, "y": 318, "start": -7500,  "mobility": 1.2, "source": "DJ: roughly where they are now; position and start a guess" },
-    { "family": "Pyrru-Kanqer",    "root": "proto-pyrru-kanqer",    "x": 264, "y": 318, "start": -7000,  "mobility": 1.2, "source": "DJ: north-east corner of the south-west continent; start a guess" },
-    { "family": "Casa-Mahean",     "root": "proto-casa-mahean",     "x": 743, "y": 330, "start": -7000,  "mobility": 1.3, "source": "DJ: the Sivoso/Trian area; start a guess" },
-    { "family": "Kuhn",            "root": "proto-kuhn",            "x": 831, "y": 367, "start": -6500,  "mobility": 1.1, "source": "DJ: Ocaun; start a guess" },
-    { "family": "Irasumi",         "root": "proto-irasumi",         "x": 625, "y": 363, "start": -6000,  "mobility": 1.2, "sea": 3.0, "source": "DJ: south-west coast of the southern continent, then north-west along the island chain to the middle continent's eastern tail; start a guess" },
-    { "family": "Quaians",         "root": "proto-quaians",         "x": 685, "y": 102, "start": -5000,  "mobility": 0.9, "source": "position from the family map; start a guess" },
-    { "family": "Amnant",          "root": "proto-amnant",          "x": 649, "y": 123, "start": -5000,  "mobility": 0.9, "source": "position from the family map; start a guess" },
-    { "family": "Arten",           "root": "proto-arten",           "x": 763, "y": 159, "start": -2800,  "mobility": 1.3, "civ": "Artoix Lie", "source": "DJ: does a China, expands, absorbs, repeats; starts where Arten's yellow first appears" }
+    {
+      "family": "Isu-Omelic",
+      "root": "proto-isu-omelic",
+      "x": 392,
+      "y": 229,
+      "start": -11000,
+      "mobility": 1.6,
+      "source": "DJ: very long ago; an Indo-European-like conquest of most of the middle continent, later mostly replaced by Taval's colonists, surviving on the south coast"
+    },
+    {
+      "family": "Alzuria-Ayuman",
+      "root": "proto-alzuria-ayuman",
+      "x": 697,
+      "y": 192,
+      "start": -10000,
+      "mobility": 1.5,
+      "source": "DJ: Alzuria, the first major civilisation; farming 10,000 BFA (wiki)"
+    },
+    {
+      "family": "Tainabide",
+      "root": "proto-tainabide",
+      "x": 718,
+      "y": 116,
+      "start": -9000,
+      "mobility": 1.0,
+      "source": "DJ: natives of north Ayuma (Mintarcnesee); start year a guess"
+    },
+    {
+      "family": "Dahen-Kino",
+      "root": "proto-dahen-kino",
+      "x": 660,
+      "y": 322,
+      "start": -8000,
+      "mobility": 1.3,
+      "source": "DJ: Dahe, west of the southern continent; start year a guess"
+    },
+    {
+      "family": "Zanalaric",
+      "root": "proto-zanalaric",
+      "x": 186,
+      "y": 404,
+      "start": -7500,
+      "mobility": 1.2,
+      "source": "DJ: roughly where they are now; position and start a guess"
+    },
+    {
+      "family": "Tabber-Nij",
+      "root": "proto-tabber-nij",
+      "x": 225,
+      "y": 342,
+      "start": -7500,
+      "mobility": 1.1,
+      "source": "DJ: roughly where they are now; position and start a guess"
+    },
+    {
+      "family": "Ankusano-Elaian",
+      "root": "proto-ankusano-elaian",
+      "x": 128,
+      "y": 318,
+      "start": -7500,
+      "mobility": 1.2,
+      "source": "DJ: roughly where they are now; position and start a guess"
+    },
+    {
+      "family": "Pyrru-Kanqer",
+      "root": "proto-pyrru-kanqer",
+      "x": 264,
+      "y": 318,
+      "start": -7000,
+      "mobility": 1.2,
+      "source": "DJ: north-east corner of the south-west continent; start a guess"
+    },
+    {
+      "family": "Casa-Mahean",
+      "root": "proto-casa-mahean",
+      "x": 743,
+      "y": 330,
+      "start": -7000,
+      "mobility": 1.3,
+      "source": "DJ: the Sivoso/Trian area; start a guess"
+    },
+    {
+      "family": "Kuhn",
+      "root": "proto-kuhn",
+      "x": 831,
+      "y": 367,
+      "start": -6500,
+      "mobility": 1.1,
+      "source": "DJ: Ocaun; start a guess"
+    },
+    {
+      "family": "Irasumi",
+      "root": "proto-irasumi",
+      "x": 625,
+      "y": 363,
+      "start": -6000,
+      "mobility": 1.2,
+      "sea": 3.0,
+      "source": "DJ: south-west coast of the southern continent, then north-west along the island chain to the middle continent's eastern tail; start a guess"
+    },
+    {
+      "family": "Quaians",
+      "root": "proto-quaians",
+      "x": 685,
+      "y": 102,
+      "start": -5000,
+      "mobility": 0.9,
+      "source": "position from the family map; start a guess"
+    },
+    {
+      "family": "Amnant",
+      "root": "proto-amnant",
+      "x": 649,
+      "y": 123,
+      "start": -5000,
+      "mobility": 0.9,
+      "source": "position from the family map; start a guess"
+    },
+    {
+      "family": "Arten",
+      "root": "proto-arten",
+      "x": 763,
+      "y": 159,
+      "start": -2800,
+      "mobility": 1.3,
+      "civ": "Artoix Lie",
+      "source": "DJ: does a China, expands, absorbs, repeats; starts where Arten's yellow first appears"
+    }
   ],
   "events": [
-    { "id": "alzurian-west-ayuma", "year": -1200, "years": 150, "family": "Alzuria-Ayuman", "area": "ayuma1565-west", "xMax": 668, "share": 0.85,
-      "source": "DJ: around 1200 BFA a large migration of Alzurian-type peoples into West Ayuma; the new cultures then (Rinan, Menanon, 'grecish') are Alzuria-Ayuman; the others, like Carth, are the original peoples and all die off ('imagine like the Celts'). The west edge (xMax) of the area is Claude's guess." }
+    {
+      "id": "alzurian-west-ayuma",
+      "year": -1200,
+      "years": 150,
+      "family": "Alzuria-Ayuman",
+      "area": "box",
+      "xMax": 668,
+      "share": 0.85,
+      "source": "DJ: around 1200 BFA a large migration of Alzurian-type peoples into West Ayuma; the new cultures then (Rinan, Menanon, 'grecish') are Alzuria-Ayuman; the others, like Carth, are the original peoples and all die off ('imagine like the Celts'). The area is a box on the grid around West Ayuma (Claude's guess; deliberately not DJ's 1565 map, which is a test).",
+      "xMin": 595,
+      "yMin": 40,
+      "yMax": 215
+    }
   ]
 }

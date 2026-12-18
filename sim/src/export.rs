@@ -203,8 +203,18 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, links: &Links, cha
         }
         let shared = h.langs[own as usize].parent;
         let shared_children: Vec<String> = m.iter().filter(|(&rr, _)| rr != r && shared.map(|s| { let mut q = Some(rr); let mut hit = false; while let Some(x) = q { if x == s { hit = true; break; } q = h.langs[x as usize].parent; } hit }).unwrap_or(false)).map(|(_, &cc)| chart.langs[cc as usize].name.clone()).take(6).collect();
+        let began = h.langs[own as usize].born;
+        let how = h.langs[own as usize].how.as_str();
+        // a date is evidence only if the run made it: not the run's first year,
+        // and not the steering toward DJ's maps (1300 on in a steered run)
+        let evidence = if how == "first" || began <= crate::sim::START {
+            "none: the line goes back to the run's start"
+        } else if run.params.steer && began >= crate::sim::STEER_AYUMA.0 {
+            "none: the line began while the run was being steered toward DJ's maps"
+        } else { "run" };
         props.push(json!({
             "chartId": cl.id, "name": cl.name,
+            "evidence": evidence,
             "chartBorn": cl.born,
             "runLineBegins": h.langs[own as usize].born,
             "runLineBeganHow": h.langs[own as usize].how,
@@ -215,7 +225,7 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, links: &Links, cha
     }
     props.sort_by_key(|p| p["chartId"].as_str().map(|s| s.to_string()));
     std::fs::write(dir.join("canon-dates.json"), serde_json::to_string_pretty(&json!({
-        "_readme": "Proposals only (DJ: write the dates of canon languages as proposals to approve). For each chart language the run matched on DJ's maps: runLineBegins = when its own line began in the run (the earliest ancestor shared with no other chart language), beside the chart's date; splitFromLineOf = chart languages whose lines it split from then; runLatestSplit = its last split (late ones are often the steering toward DJ's 1765 map drawing his borders, not history). Nothing in data/languages.json is changed.",
+        "_readme": "Proposals only (DJ: write the dates of canon languages as proposals to approve). Use only entries whose evidence is \"run\"; the others are listed so nothing is silently missing. For each chart language the run matched on DJ's maps: runLineBegins = when its own line began in the run (the earliest ancestor shared with no other chart language), beside the chart's date; splitFromLineOf = chart languages whose lines it split from then; runLatestSplit = its last split (late ones are often the steering toward DJ's 1765 map drawing his borders, not history). Nothing in data/languages.json is changed.",
         "proposals": props,
     }))?)?;
     Ok(())

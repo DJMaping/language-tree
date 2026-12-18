@@ -66,3 +66,23 @@ pub fn lang_score(land: &Land, labels: &[u32], target: &[u32]) -> (f64, usize, u
     let tot: f64 = tsize.values().sum();
     (if tot > 0.0 { ok / tot } else { 0.0 }, half, tsize.len())
 }
+
+/// Of the run's land in 1765, the share in languages lying (80% or more)
+/// inside one of DJ's: high = the run's borders respect his, even where it
+/// has more, smaller languages than he drew.
+pub fn purity(land: &Land, labels: &[u32], target: &[u32]) -> f64 {
+    use std::collections::HashMap;
+    let mut ov: HashMap<u32, HashMap<u32, f64>> = HashMap::new();
+    for i in 0..land.n {
+        if labels[i] == u32::MAX || target[i] == u32::MAX { continue; }
+        *ov.entry(labels[i]).or_default().entry(target[i]).or_default() += land.km2[i] as f64;
+    }
+    let (mut ok, mut tot) = (0.0, 0.0);
+    for m in ov.values() {
+        let s: f64 = m.values().sum();
+        let best = m.values().cloned().fold(0.0, f64::max);
+        tot += s;
+        if best >= 0.8 * s { ok += s; }
+    }
+    if tot > 0.0 { ok / tot } else { 0.0 }
+}

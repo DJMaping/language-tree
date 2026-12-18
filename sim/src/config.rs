@@ -20,6 +20,9 @@ pub struct Family {
     pub sea: f32,
     #[serde(default)]
     pub source: String,
+    /// start where this civilisation first appears on the yearly maps
+    #[serde(default)]
+    pub civ: Option<String>,
 }
 fn one() -> f32 { 1.0 }
 
@@ -30,8 +33,14 @@ pub struct Event {
     pub years: i32,
     pub family: String,
     pub area: String,
+    #[serde(rename = "xMin", default)]
+    pub x_min: Option<usize>,
     #[serde(rename = "xMax", default)]
     pub x_max: Option<usize>,
+    #[serde(rename = "yMin", default)]
+    pub y_min: Option<usize>,
+    #[serde(rename = "yMax", default)]
+    pub y_max: Option<usize>,
     pub share: f32,
 }
 
