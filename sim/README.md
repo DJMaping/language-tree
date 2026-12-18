@@ -42,7 +42,12 @@ DJ's maps. Each land cell holds:
 
 Every 10 years:
 
-1. **People grow** (`sim.rs`, population).
+1. **People grow** (`sim.rs`, population). Farming starts at DJ's **five
+   centres of civilisation** (`config/families.json` "centres"; his map is in
+   `sources/`; he compares them to China, the Indus, the Middle East, Mexico and
+   Peru). From there it spreads over the ground at about 1 km a year, and a
+   place takes 500 years to farm fully. Alzuria's start (10,000 BFA) is from the
+   wiki; the other four start years are guesses.
 2. **Speech spreads** between neighbours in proportion to the people pushing
    from each side, weighted by the ground between. Rivers and coasts are easy;
    mountains, desert and sea are hard; sea crossings run up to about six cells.
@@ -161,6 +166,7 @@ The full record is in the thread; the essentials:
   them, so their styles do not apply yet.
 - The west edge of the 1200 BFA migration area (x 668 on the grid).
 - How strongly religion matters.
+- Start years of four of the five centres of civilisation (all but Alzuria).
 
 ## Results (18 Dec 2026; Params::default)
 

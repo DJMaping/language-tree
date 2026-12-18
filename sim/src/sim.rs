@@ -268,6 +268,8 @@ pub struct World<'a> {
     pub civ_family: Vec<Option<usize>>,
     /// per civ index: its main landmass (most cells over all frames)
     pub civ_home_mass: Vec<u32>,
+    /// per cell: the year farming reaches it from DJ's five centres
+    pub farm_arrival: Vec<i32>,
 }
 
 fn family_of_lang(chart: &Chart, fams: &config::FamiliesFile, id: &str) -> Option<usize> {
@@ -343,7 +345,31 @@ impl<'a> World<'a> {
             }
         }
         let civ_home_mass = mass_count.iter().map(|m| m.iter().max_by_key(|e| e.1).map(|e| *e.0).unwrap_or(u32::MAX)).collect();
-        Ok(World { land, links, frames, faith, targets, chart, fams, styles, nation_style, civ_family, civ_home_mass })
+        // farming spreads from the centres over the ground (travel cost), at kmPerYear
+        let mut farm_arrival = vec![i32::MAX; land.n];
+        {
+            let mut best = vec![f32::INFINITY; land.n];
+            let mut heap = std::collections::BinaryHeap::new();
+            for c in &fams.centres.list {
+                let g = land.of_grid[c.y * GW + c.x];
+                if g == u32::MAX { continue; }
+                let t = c.start as f32;
+                if t < best[g as usize] { best[g as usize] = t; heap.push((std::cmp::Reverse(((t + 20000.0) * 10.0) as u64), g as usize)); }
+            }
+            while let Some((std::cmp::Reverse(k), i)) = heap.pop() {
+                let t = k as f32 / 10.0 - 20000.0;
+                if t > best[i] + 0.5 { continue; }
+                for e in links.start[i] as usize..links.start[i + 1] as usize {
+                    let j = links.to[e] as usize;
+                    // a link's km of easy ground is 40 / w; sea crossings are slow
+                    let km = 40.0 / links.w[e].max(1e-3);
+                    let nt = t + km / fams.centres.km_per_year;
+                    if nt < best[j] { best[j] = nt; heap.push((std::cmp::Reverse(((nt + 20000.0) * 10.0) as u64), j)); }
+                }
+            }
+            for i in 0..land.n { if best[i].is_finite() { farm_arrival[i] = best[i] as i32; } }
+        }
+        Ok(World { land, links, frames, faith, targets, chart, fams, styles, nation_style, civ_family, civ_home_mass, farm_arrival })
     }
 
     pub fn frame_at(&self, year: i32) -> Option<usize> {
@@ -657,7 +683,9 @@ pub fn run(w: &World, p: &Params) -> Result<Run> {
                     if st[i][k] != NONE && (st[i][k] as usize) < nf { farm += sh[i][k]; }
                 }
                 let _ = farm;
-                let dens = 0.03 + farm * dens_farm * if civ { 1.5 } else { 1.0 };
+                // farming only where it has arrived from DJ's centres (fully 500 years on)
+                let level = ((year - w.farm_arrival[i]) as f32 / 500.0).clamp(0.0, 1.0);
+                let dens = 0.03 + farm * level * dens_farm * if civ { 1.5 } else { 1.0 };
                 let cap = land.km2[i] * land.fertility[i] * dens;
                 if *pop < cap * 0.02 { *pop = cap * 0.02; }
                 *pop += 0.01 * STEP as f32 * *pop * (1.0 - *pop / cap.max(1e-3));
@@ -715,7 +743,7 @@ pub fn run(w: &World, p: &Params) -> Result<Run> {
         let mut new_st = new_st;
         let mut new_sh = new_sh;
         new_st.par_iter_mut().zip(new_sh.par_iter_mut()).enumerate().for_each(|(i, (st, sh))| {
-            if land.fertility[i] < 0.12 { return; }
+            if land.fertility[i] < 0.12 || year < w.farm_arrival[i] { return; }
             let mut any = false;
             for k in 0..K {
                 if st[k] != NONE && (st[k] as usize) < nf { sh[k] *= 1.0 + p.farm_growth * STEP as f32 * land.fertility[i]; any = true; }

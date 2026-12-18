@@ -44,9 +44,19 @@ pub struct Event {
     pub share: f32,
 }
 
+#[derive(Deserialize, Clone, Debug)]
+pub struct Centre { pub name: String, pub x: usize, pub y: usize, pub start: i32 }
+#[derive(Deserialize, Clone, Debug)]
+pub struct Centres {
+    #[serde(rename = "kmPerYear")]
+    pub km_per_year: f32,
+    pub list: Vec<Centre>,
+}
+
 #[derive(Deserialize)]
 pub struct FamiliesFile {
     pub families: Vec<Family>,
+    pub centres: Centres,
     #[serde(default)]
     pub events: Vec<Event>,
 }
