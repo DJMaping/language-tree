@@ -190,6 +190,15 @@ seeds (11 and 12):
   - Arten 37%: DJ's Arten speakers sit under Amarrans, an isolate's state, so
     nothing in the maps sends Arten there;
   - Ankusano-Elaian 21%, Tainabide 32%.
+- **Years under civilisation** (DJ's idea, 18 Dec 2026). Each place counts
+  its years under any state, whichever one ruled it (`civ_years`). It counts
+  as fully civilised after 1,500 years (`civ_mature_years`). Long-civilised
+  land levels its speech up to twice as fast, shifts to its rulers' language
+  faster, and takes the modern national language fully. Land ruled only lately
+  keeps more of its own small languages. This cost the blind run some fit with
+  DJ's 1765 map (world 29% to 21%); the steered run is barely changed (166 of
+  192). The factors (0.7 + 0.6m on shift, 1 + m on levelling, 0.7 + 0.3m on
+  capital pull, 0.5 + 0.5m on the modern pull) are first guesses.
 - **Rule (DJ, 18 Dec 2026): a modern map is national languages with accents.**
   Inside a modern state, regional differences are accents of the one national
   language. A patchwork of small languages belongs to maps from a couple of

@@ -82,6 +82,8 @@ pub struct Params {
     /// to modern_pull per step by 1765)
     pub modern_from: i32,
     pub modern_pull: f32,
+    /// years under states after which a place counts as fully civilised
+    pub civ_mature_years: f32,
 }
 
 impl Default for Params {
@@ -108,6 +110,7 @@ impl Default for Params {
             world_dialect_pull: 0.5,
             modern_from: 1600,
             modern_pull: 0.3,
+            civ_mature_years: 1500.0,
         }
     }
 }
@@ -400,6 +403,10 @@ pub struct State {
     pub sh: Vec<[f32; K]>,
     pub d: Vec<[f32; D]>,
     pub civ_since: Vec<i32>,
+    /// years the place has spent under any state, all told (DJ, 18 Dec 2026:
+    /// "how long has an area been under civilisation"). Long-civilised land
+    /// levels its speech more and takes up a state's language more readily.
+    pub civ_years: Vec<f32>,
     pub civ_now: Vec<i32>,
 }
 
@@ -474,6 +481,7 @@ pub fn run(w: &World, p: &Params) -> Result<Run> {
         sh: vec![[0.0; K]; n],
         d: vec![[0.0; D]; n],
         civ_since: vec![START; n],
+        civ_years: vec![0.0; n],
         civ_now: vec![-1; n],
     };
 
@@ -770,6 +778,7 @@ pub fn run(w: &World, p: &Params) -> Result<Run> {
                 let pol = &f.polities[pi - 1];
                 if pol.kind != Kind::Civ { s.civ_now[i] = -1; continue; }
                 known[i] = true;
+                s.civ_years[i] += STEP as f32;
                 if s.civ_now[i] != pol.civ { s.civ_now[i] = pol.civ; s.civ_since[i] = year; }
                 let r = pol_ruler[pi];
                 if r == NONE || s.pop[i] <= 0.0 { continue; }
@@ -784,7 +793,7 @@ pub fn run(w: &World, p: &Params) -> Result<Run> {
                     Style::T => if land.coast[i] { p.shift_t } else { p.shift_t * 0.1 },
                     Style::Default => p.shift_default * (ruled / 200.0).min(1.0),
                 };
-                let mut rate = rate * (0.5 + land.fertility[i]);
+                let mut rate = rate * (0.5 + land.fertility[i]) * (0.7 + 0.6 * maturity(s.civ_years[i], p));
                 if let (Some(fm), Some(&rf)) = (faith, ruler_faith.get(&(pi as u16))) {
                     if rf != 0 && fm.faith[i] == rf { rate *= 1.5 } else if rf != 0 && fm.faith[i] != 0 { rate *= 0.6 }
                 }
@@ -843,7 +852,8 @@ pub fn run(w: &World, p: &Params) -> Result<Run> {
                 for k in 0..D { delta[k] += v * (s.d[j][k] - d[k]); }
                 wsum += v;
             }
-            let lv = (p.level * wsum).min(0.8) / wsum.max(1e-6);
+            let mat = maturity(s.civ_years[i], p);
+            let lv = (p.level * (1.0 + mat) * wsum).min(0.8) / wsum.max(1e-6);
             for k in 0..D { d[k] += lv * delta[k]; }
             // pull toward the capital of an L or M state
             if let Some(f) = frame {
@@ -853,8 +863,11 @@ pub fn run(w: &World, p: &Params) -> Result<Run> {
                     // (DJ, 18 Dec 2026: 1765 should look like Earth around 2015)
                     if year > p.modern_from {
                         let k = ((year - p.modern_from) as f32 / (END - p.modern_from) as f32).clamp(0.0, 1.0);
-                        pull = pull.max(p.modern_pull * k);
+                        // a land long under states takes the national language
+                        // fully; one only lately ruled keeps more of its own
+                        pull = pull.max(p.modern_pull * k * (0.5 + 0.5 * mat));
                     }
+                    pull *= 0.7 + 0.3 * mat;
                     if let Some(&c) = caps.get(&pi) {
                         if s.st[c][0] == m && pull > 0.0 && f.polities[pi as usize - 1].kind == Kind::Civ {
                             for k in 0..D { d[k] += pull * (s.d[c][k] - d[k]); }
@@ -1060,3 +1073,7 @@ fn steer(w: &World, s: &mut State, year: i32, p: &Params, steer_state: &mut Opti
         }
     }
 }
+
+/// 0 for land never under a state, 1 once it has spent civ_mature_years under
+/// states (any states, all told)
+fn maturity(civ_years: f32, p: &Params) -> f32 { (civ_years / p.civ_mature_years).min(1.0) }
