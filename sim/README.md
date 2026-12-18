@@ -190,6 +190,16 @@ seeds (11 and 12):
   - Arten 37%: DJ's Arten speakers sit under Amarrans, an isolate's state, so
     nothing in the maps sends Arten there;
   - Ankusano-Elaian 21%, Tainabide 32%.
+- **Rule (DJ, 18 Dec 2026): a modern map is national languages with accents.**
+  Inside a modern state, regional differences are accents of the one national
+  language. A patchwork of small languages belongs to maps from a couple of
+  centuries earlier. Asking DJ whether to keep minor languages inside his 1765
+  ones was a mistake: Earth already answers it. In the export, a living
+  language that lies 60% or more inside one 1765 state, and is of the same
+  family as that state's biggest language, gets `accentOf`. The 1765 map draws
+  it without a border, inside the national language. Languages of other
+  families stay languages, like Basque in Spain. In the steered run, 311 of
+  586 living languages are accents.
 - **1765 looks like Earth around 2015** (DJ, 18 Dec 2026). He was asked
   whether to keep many minor languages inside his 1765 ones, and answered no:
   modern states push one national language everyone learns, so developed

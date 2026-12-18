@@ -90,6 +90,43 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, links: &Links, cha
         }
         for (l, kn) in this { let e = seen.entry(l).or_default(); e.0 += 1; if kn { e.1 += 1; } }
     }
+    // Accents (DJ, 18 Dec 2026): in 1765, as on Earth in 2015, a state's people
+    // learn its national language, and what differs inside it are accents.
+    // A living language lying mostly (60%+) inside one state, of the same
+    // family as that state's biggest language, is an accent of it. Languages
+    // of other families stay languages (minorities like Basque).
+    let mut accent_of: HashMap<u32, u32> = HashMap::new();
+    {
+        let fr: crate::prep::Frames = crate::prep::load("frames.bin")?;
+        let last = run.snapshots.len() - 1;
+        let s = &run.snapshots[last];
+        let lab = &h.labels[last];
+        if let Some(f) = fr.frames.iter().filter(|f| f.year <= s.year).last() {
+            let mut in_pol: HashMap<(u32, u16), f64> = HashMap::new();
+            let mut area: HashMap<u32, f64> = HashMap::new();
+            let mut pop_in: HashMap<(u16, u32), f64> = HashMap::new();
+            for i in 0..land.n {
+                let l = lab[i];
+                if l == u32::MAX { continue; }
+                *area.entry(l).or_default() += land.km2[i] as f64;
+                let pi = f.polity[i];
+                if pi == 0 || f.polities[pi as usize - 1].kind != crate::prep::Kind::Civ { continue; }
+                *in_pol.entry((l, pi)).or_default() += land.km2[i] as f64;
+                *pop_in.entry((pi, l)).or_default() += s.pop[i] as f64;
+            }
+            let mut national: HashMap<u16, (u32, f64)> = HashMap::new();
+            for (&(pi, l), &p) in &pop_in {
+                let e = national.entry(pi).or_insert((l, -1.0));
+                if p > e.1 { *e = (l, p); }
+            }
+            let fam = |l: u32| run.stocks[h.langs[l as usize].stock as usize].family;
+            for (&(l, pi), &km) in &in_pol {
+                if km < 0.6 * area[&l] { continue; }
+                let Some(&(nat, _)) = national.get(&pi) else { continue };
+                if nat != l && fam(nat).is_some() && fam(nat) == fam(l) { accent_of.insert(l, nat); }
+            }
+        }
+    }
     let mut list = vec![];
     for l in &h.langs {
         if !notable(h, l.id) && !names.contains_key(&l.id) { continue; }
@@ -113,10 +150,11 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, links: &Links, cha
             "maxSpeakers": l.max_pop.round(),
             "x": l.x, "y": l.y,
             "knownToHistorians": (known * 100.0).round() / 100.0,
+            "accentOf": accent_of.get(&l.id).map(|n| format!("sim-{n}")),
         }));
     }
     std::fs::write(dir.join("languages.json"), serde_json::to_string(&json!({
-        "_readme": "Languages found by the simulation (sim/). x, y on the 1000 x 500 grid. 'how': split from its parent, arrived (a people's speech new to the area), first (there at the start). 'knownToHistorians': share of its centuries spent inside a named state on DJ's maps. Names: 'chart' = matched to DJ's chart language on his maps; 'ancestor' = the run's ancestor of one; 'placeholder' = the nearest canon town, to be named properly.",
+        "_readme": "Languages found by the simulation (sim/). x, y on the 1000 x 500 grid. 'how': split from its parent, arrived (a people's speech new to the area), first (there at the start). 'knownToHistorians': share of its centuries spent inside a named state on DJ's maps. Names: 'chart' = matched to DJ's chart language on his maps; 'ancestor' = the run's ancestor of one; 'placeholder' = the nearest canon town, to be named properly. 'accentOf' (living languages only): in 1765 this is an accent of that state's national language, not a separate language (DJ: a modern country has one language with accents).",
         "run": name,
         "params": run.params,
         "languages": list,
@@ -230,7 +268,13 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, links: &Links, cha
             let nm = names.get(&l).map(|n| n.0.clone()).unwrap_or_else(|| format!("{} speech", nearest_city(&cities, x as f32, yy as f32)));
             labels.push(((x - 12.0) as i32, yy as i32, nm));
         }
-        crate::render::century_png(run, land, snap, Some(&h.labels[k]), &labels, &dir.join("maps").join(format!("{}.png", crate::render::year_label(y).replace(' ', "_"))))?;
+        // the last map draws accents inside their national language (no border)
+        let merged: Vec<u32>;
+        let lab_k = if k == run.snapshots.len() - 1 {
+            merged = h.labels[k].iter().map(|l| *accent_of.get(l).unwrap_or(l)).collect();
+            &merged
+        } else { &h.labels[k] };
+        crate::render::century_png(run, land, snap, Some(lab_k), &labels, &dir.join("maps").join(format!("{}.png", crate::render::year_label(y).replace(' ', "_"))))?;
     }
 
     // canon date proposals: when each chart language's own line began in the
