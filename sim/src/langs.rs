@@ -71,7 +71,9 @@ pub fn find(land: &Land, links: &Links, s: &Snapshot, lp: &LangParams) -> Vec<u3
     for i in 0..n { if lived(i) { groups.entry(uf.find(i as u32)).or_default().push(i); } }
     // 2. split any area whose dialects spread wider than the radius (2-means, recursively)
     let mut out: Vec<Vec<usize>> = vec![];
-    let mut stack: Vec<Vec<usize>> = groups.into_values().collect();
+    let mut stack: Vec<(u32, Vec<usize>)> = groups.into_iter().collect();
+    stack.sort_by_key(|g| g.0); // a fixed order, so the same seed gives the same languages
+    let mut stack: Vec<Vec<usize>> = stack.into_iter().map(|g| g.1).collect();
     while let Some(g) = stack.pop() {
         let mean = mean_d(s, &g);
         let far = g.iter().map(|&i| dist(&s.d[i], &mean)).fold(0.0, f32::max);
@@ -273,6 +275,10 @@ pub fn track(run: &Run, land: &Land, links: &Links, lp: &LangParams) -> History 
             rounds += 1;
             let mut groups: HashMap<u32, Vec<usize>> = HashMap::new();
             for i in 0..n { if label[i] != u32::MAX { groups.entry(label[i]).or_default().push(i); } }
+            // in id order: a HashMap's order changes from run to run, and new
+            // languages take their ids in this order (same seed, same ids)
+            let mut groups: Vec<(u32, Vec<usize>)> = groups.into_iter().collect();
+            groups.sort_by_key(|g| g.0);
             for (id, g) in groups {
                 let ps = pieces(land, links, &g);
                 if ps.len() > 1 {

@@ -37,24 +37,10 @@
       "donorShares": [
         {
           "from": "sanagaran",
-          "share": 0.9
-        },
-        {
-          "from": "vally",
-          "share": 0.06
-        },
-        {
-          "from": "hria",
-          "share": 0.05
+          "share": 1.0
         }
       ],
       "layers": [
-        {
-          "century": 1100,
-          "from": "vally",
-          "kind": "areal",
-          "strength": 0.07
-        },
         {
           "century": 1100,
           "from": "sanagaran",
@@ -66,12 +52,6 @@
           "from": "sanagaran",
           "kind": "superstrate",
           "strength": 0.38
-        },
-        {
-          "century": 1300,
-          "from": "hria",
-          "kind": "areal",
-          "strength": 0.06
         },
         {
           "century": 1700,
@@ -94,16 +74,16 @@
       ],
       "layers": [
         {
-          "century": 1600,
-          "from": "terressin",
-          "kind": "superstrate",
-          "strength": 0.34
-        },
-        {
           "century": 1700,
           "from": "arten",
           "kind": "superstrate",
           "strength": 0.38
+        },
+        {
+          "century": 1600,
+          "from": "terressin",
+          "kind": "superstrate",
+          "strength": 0.34
         }
       ]
     },
@@ -132,26 +112,26 @@
     "cutrans": {
       "donorShares": [
         {
-          "from": "oyreains",
+          "from": "proto-hujan",
           "share": 1.0
         }
       ],
       "layers": [
         {
           "century": 500,
-          "from": "oyreains",
+          "from": "proto-hujan",
           "kind": "superstrate",
           "strength": 0.37
         },
         {
           "century": 600,
-          "from": "oyreains",
+          "from": "proto-hujan",
           "kind": "superstrate",
           "strength": 0.28
         },
         {
           "century": 700,
-          "from": "oyreains",
+          "from": "proto-hujan",
           "kind": "superstrate",
           "strength": 0.37
         }
@@ -210,18 +190,6 @@
       ],
       "layers": [
         {
-          "century": 1000,
-          "from": "old-feylau",
-          "kind": "areal",
-          "strength": 0.13
-        },
-        {
-          "century": 1100,
-          "from": "vally",
-          "kind": "areal",
-          "strength": 0.11
-        },
-        {
           "century": 1500,
           "from": "jeha",
           "kind": "areal",
@@ -234,10 +202,22 @@
           "strength": 0.11
         },
         {
+          "century": 1000,
+          "from": "old-feylau",
+          "kind": "areal",
+          "strength": 0.13
+        },
+        {
           "century": 1700,
           "from": "oulaonese",
           "kind": "areal",
           "strength": 0.18
+        },
+        {
+          "century": 1100,
+          "from": "vally",
+          "kind": "areal",
+          "strength": 0.11
         },
         {
           "century": 1700,
@@ -287,6 +267,32 @@
         }
       ]
     },
+    "hujan": {
+      "donorShares": [
+        {
+          "from": "vally",
+          "share": 0.54
+        },
+        {
+          "from": "hria",
+          "share": 0.46
+        }
+      ],
+      "layers": [
+        {
+          "century": 1300,
+          "from": "hria",
+          "kind": "areal",
+          "strength": 0.06
+        },
+        {
+          "century": 1100,
+          "from": "vally",
+          "kind": "areal",
+          "strength": 0.07
+        }
+      ]
+    },
     "inrean": {
       "donorShares": [
         {
@@ -295,18 +301,6 @@
         }
       ],
       "layers": [
-        {
-          "century": 800,
-          "from": "exilian",
-          "kind": "superstrate",
-          "strength": 0.07
-        },
-        {
-          "century": 900,
-          "from": "exilian",
-          "kind": "superstrate",
-          "strength": 0.13
-        },
         {
           "century": 1500,
           "from": "exilian",
@@ -318,6 +312,18 @@
           "from": "exilian",
           "kind": "superstrate",
           "strength": 0.38
+        },
+        {
+          "century": 800,
+          "from": "exilian",
+          "kind": "superstrate",
+          "strength": 0.07
+        },
+        {
+          "century": 900,
+          "from": "exilian",
+          "kind": "superstrate",
+          "strength": 0.13
         }
       ]
     },
@@ -336,12 +342,6 @@
         {
           "century": 1500,
           "from": "terressin",
-          "kind": "superstrate",
-          "strength": 0.38
-        },
-        {
-          "century": 1500,
-          "from": "terressin",
           "kind": "areal",
           "strength": 0.15
         },
@@ -352,14 +352,20 @@
           "strength": 0.16
         },
         {
-          "century": 1600,
+          "century": 1700,
+          "from": "arten",
+          "kind": "superstrate",
+          "strength": 0.38
+        },
+        {
+          "century": 1500,
           "from": "terressin",
           "kind": "superstrate",
           "strength": 0.38
         },
         {
-          "century": 1700,
-          "from": "arten",
+          "century": 1600,
+          "from": "terressin",
           "kind": "superstrate",
           "strength": 0.38
         }
@@ -374,13 +380,13 @@
       ],
       "layers": [
         {
-          "century": -600,
+          "century": -500,
           "from": "north-jathian",
           "kind": "areal",
           "strength": 0.08
         },
         {
-          "century": -500,
+          "century": -600,
           "from": "north-jathian",
           "kind": "areal",
           "strength": 0.08
@@ -400,6 +406,18 @@
       ],
       "layers": [
         {
+          "century": 1600,
+          "from": "dahen",
+          "kind": "areal",
+          "strength": 0.13
+        },
+        {
+          "century": 1700,
+          "from": "dahen",
+          "kind": "areal",
+          "strength": 0.28
+        },
+        {
           "century": 1000,
           "from": "ayrean",
           "kind": "superstrate",
@@ -408,20 +426,8 @@
         {
           "century": 1600,
           "from": "dahen",
-          "kind": "areal",
-          "strength": 0.13
-        },
-        {
-          "century": 1600,
-          "from": "dahen",
           "kind": "superstrate",
           "strength": 0.38
-        },
-        {
-          "century": 1700,
-          "from": "dahen",
-          "kind": "areal",
-          "strength": 0.28
         },
         {
           "century": 1700,
@@ -439,24 +445,6 @@
         }
       ],
       "layers": [
-        {
-          "century": 0,
-          "from": "silans",
-          "kind": "superstrate",
-          "strength": 0.13
-        },
-        {
-          "century": 100,
-          "from": "silans",
-          "kind": "superstrate",
-          "strength": 0.12
-        },
-        {
-          "century": 200,
-          "from": "silans",
-          "kind": "superstrate",
-          "strength": 0.12
-        },
         {
           "century": 300,
           "from": "silans",
@@ -482,16 +470,34 @@
           "strength": 0.08
         },
         {
-          "century": 600,
-          "from": "silans",
-          "kind": "superstrate",
-          "strength": 0.38
-        },
-        {
           "century": 700,
           "from": "silans",
           "kind": "areal",
           "strength": 0.09
+        },
+        {
+          "century": 0,
+          "from": "silans",
+          "kind": "superstrate",
+          "strength": 0.13
+        },
+        {
+          "century": 100,
+          "from": "silans",
+          "kind": "superstrate",
+          "strength": 0.12
+        },
+        {
+          "century": 200,
+          "from": "silans",
+          "kind": "superstrate",
+          "strength": 0.12
+        },
+        {
+          "century": 600,
+          "from": "silans",
+          "kind": "superstrate",
+          "strength": 0.38
         }
       ]
     },
@@ -508,10 +514,10 @@
       ],
       "layers": [
         {
-          "century": 1400,
-          "from": "taingesez",
-          "kind": "superstrate",
-          "strength": 0.08
+          "century": 1700,
+          "from": "pelugrotoan",
+          "kind": "areal",
+          "strength": 0.06
         },
         {
           "century": 1500,
@@ -526,10 +532,10 @@
           "strength": 0.38
         },
         {
-          "century": 1700,
-          "from": "pelugrotoan",
-          "kind": "areal",
-          "strength": 0.06
+          "century": 1400,
+          "from": "taingesez",
+          "kind": "superstrate",
+          "strength": 0.08
         }
       ]
     },
@@ -562,36 +568,6 @@
       ],
       "layers": [
         {
-          "century": 800,
-          "from": "vally",
-          "kind": "areal",
-          "strength": 0.11
-        },
-        {
-          "century": 900,
-          "from": "vally",
-          "kind": "areal",
-          "strength": 0.13
-        },
-        {
-          "century": 1000,
-          "from": "vally",
-          "kind": "areal",
-          "strength": 0.12
-        },
-        {
-          "century": 1100,
-          "from": "vally",
-          "kind": "areal",
-          "strength": 0.12
-        },
-        {
-          "century": 1200,
-          "from": "vally",
-          "kind": "areal",
-          "strength": 0.13
-        },
-        {
           "century": 1300,
           "from": "hria",
           "kind": "areal",
@@ -620,6 +596,36 @@
           "from": "hria",
           "kind": "areal",
           "strength": 0.19
+        },
+        {
+          "century": 1000,
+          "from": "vally",
+          "kind": "areal",
+          "strength": 0.12
+        },
+        {
+          "century": 1100,
+          "from": "vally",
+          "kind": "areal",
+          "strength": 0.12
+        },
+        {
+          "century": 1200,
+          "from": "vally",
+          "kind": "areal",
+          "strength": 0.13
+        },
+        {
+          "century": 800,
+          "from": "vally",
+          "kind": "areal",
+          "strength": 0.11
+        },
+        {
+          "century": 900,
+          "from": "vally",
+          "kind": "areal",
+          "strength": 0.13
         },
         {
           "century": 1700,
@@ -654,12 +660,6 @@
       ],
       "layers": [
         {
-          "century": 900,
-          "from": "middle-estijan",
-          "kind": "superstrate",
-          "strength": 0.26
-        },
-        {
           "century": 1000,
           "from": "middle-estijan",
           "kind": "superstrate",
@@ -670,6 +670,12 @@
           "from": "middle-estijan",
           "kind": "superstrate",
           "strength": 0.22
+        },
+        {
+          "century": 900,
+          "from": "middle-estijan",
+          "kind": "superstrate",
+          "strength": 0.26
         }
       ]
     },
@@ -702,16 +708,16 @@
       ],
       "layers": [
         {
-          "century": -200,
-          "from": "south-jathian",
-          "kind": "areal",
-          "strength": 0.13
-        },
-        {
           "century": 0,
           "from": "old-feylau",
           "kind": "areal",
           "strength": 0.11
+        },
+        {
+          "century": -200,
+          "from": "south-jathian",
+          "kind": "areal",
+          "strength": 0.13
         }
       ]
     },
@@ -738,11 +744,17 @@
           "share": 0.69
         },
         {
-          "from": "oyreains",
+          "from": "hian-liahou",
           "share": 0.31
         }
       ],
       "layers": [
+        {
+          "century": 600,
+          "from": "hian-liahou",
+          "kind": "areal",
+          "strength": 0.08
+        },
         {
           "century": 100,
           "from": "north-jathian",
@@ -754,32 +766,26 @@
           "from": "north-jathian",
           "kind": "areal",
           "strength": 0.09
-        },
-        {
-          "century": 600,
-          "from": "oyreains",
-          "kind": "areal",
-          "strength": 0.08
         }
       ]
     },
     "old-feylau": {
       "donorShares": [
         {
-          "from": "oyreains",
+          "from": "ancient-misosn",
           "share": 1.0
         }
       ],
       "layers": [
         {
           "century": 0,
-          "from": "oyreains",
+          "from": "ancient-misosn",
           "kind": "areal",
           "strength": 0.09
         },
         {
           "century": 100,
-          "from": "oyreains",
+          "from": "ancient-misosn",
           "kind": "areal",
           "strength": 0.1
         }
@@ -819,53 +825,7 @@
           "century": 700,
           "from": "secsuu",
           "kind": "superstrate",
-          "strength": 0.38
-        }
-      ]
-    },
-    "oyreains": {
-      "donorShares": [
-        {
-          "from": "jathian",
-          "share": 1.0
-        }
-      ],
-      "layers": [
-        {
-          "century": -1000,
-          "from": "jathian",
-          "kind": "areal",
-          "strength": 0.06
-        },
-        {
-          "century": -900,
-          "from": "jathian",
-          "kind": "areal",
-          "strength": 0.08
-        },
-        {
-          "century": -800,
-          "from": "jathian",
-          "kind": "areal",
-          "strength": 0.09
-        },
-        {
-          "century": -700,
-          "from": "jathian",
-          "kind": "areal",
-          "strength": 0.09
-        },
-        {
-          "century": -600,
-          "from": "jathian",
-          "kind": "areal",
-          "strength": 0.08
-        },
-        {
-          "century": -500,
-          "from": "jathian",
-          "kind": "areal",
-          "strength": 0.09
+          "strength": 0.3
         }
       ]
     },
@@ -890,70 +850,10 @@
       ],
       "layers": [
         {
-          "century": -900,
-          "from": "surtan",
+          "century": 1100,
+          "from": "southern-yvian",
           "kind": "areal",
-          "strength": 0.08
-        },
-        {
-          "century": -800,
-          "from": "surtan",
-          "kind": "areal",
-          "strength": 0.08
-        },
-        {
-          "century": -700,
-          "from": "surtan",
-          "kind": "areal",
-          "strength": 0.1
-        },
-        {
-          "century": -500,
-          "from": "surtan",
-          "kind": "areal",
-          "strength": 0.1
-        },
-        {
-          "century": -400,
-          "from": "surtan",
-          "kind": "areal",
-          "strength": 0.09
-        },
-        {
-          "century": -300,
-          "from": "surtan",
-          "kind": "areal",
-          "strength": 0.09
-        },
-        {
-          "century": -200,
-          "from": "surtan",
-          "kind": "areal",
-          "strength": 0.11
-        },
-        {
-          "century": -100,
-          "from": "surtan",
-          "kind": "areal",
-          "strength": 0.09
-        },
-        {
-          "century": 0,
-          "from": "yvian",
-          "kind": "areal",
-          "strength": 0.08
-        },
-        {
-          "century": 100,
-          "from": "yvian",
-          "kind": "areal",
-          "strength": 0.1
-        },
-        {
-          "century": 200,
-          "from": "yvian",
-          "kind": "areal",
-          "strength": 0.09
+          "strength": 0.07
         },
         {
           "century": 300,
@@ -980,16 +880,52 @@
           "strength": 0.08
         },
         {
-          "century": 900,
-          "from": "southern-yvian",
-          "kind": "superstrate",
-          "strength": 0.28
+          "century": -100,
+          "from": "surtan",
+          "kind": "areal",
+          "strength": 0.09
         },
         {
-          "century": 1100,
-          "from": "southern-yvian",
+          "century": -200,
+          "from": "surtan",
           "kind": "areal",
-          "strength": 0.07
+          "strength": 0.11
+        },
+        {
+          "century": -300,
+          "from": "surtan",
+          "kind": "areal",
+          "strength": 0.09
+        },
+        {
+          "century": -400,
+          "from": "surtan",
+          "kind": "areal",
+          "strength": 0.09
+        },
+        {
+          "century": -500,
+          "from": "surtan",
+          "kind": "areal",
+          "strength": 0.1
+        },
+        {
+          "century": -700,
+          "from": "surtan",
+          "kind": "areal",
+          "strength": 0.1
+        },
+        {
+          "century": -800,
+          "from": "surtan",
+          "kind": "areal",
+          "strength": 0.08
+        },
+        {
+          "century": -900,
+          "from": "surtan",
+          "kind": "areal",
+          "strength": 0.08
         },
         {
           "century": 1200,
@@ -1002,6 +938,92 @@
           "from": "warumesiy",
           "kind": "areal",
           "strength": 0.07
+        },
+        {
+          "century": 0,
+          "from": "yvian",
+          "kind": "areal",
+          "strength": 0.08
+        },
+        {
+          "century": 100,
+          "from": "yvian",
+          "kind": "areal",
+          "strength": 0.1
+        },
+        {
+          "century": 200,
+          "from": "yvian",
+          "kind": "areal",
+          "strength": 0.09
+        },
+        {
+          "century": 900,
+          "from": "southern-yvian",
+          "kind": "superstrate",
+          "strength": 0.28
+        }
+      ]
+    },
+    "proto-kuhn": {
+      "donorShares": [
+        {
+          "from": "secsuu",
+          "share": 1.0
+        }
+      ],
+      "layers": [
+        {
+          "century": 700,
+          "from": "secsuu",
+          "kind": "superstrate",
+          "strength": 0.38
+        }
+      ]
+    },
+    "proto-misosn": {
+      "donorShares": [
+        {
+          "from": "jathian",
+          "share": 1.0
+        }
+      ],
+      "layers": [
+        {
+          "century": -1000,
+          "from": "jathian",
+          "kind": "areal",
+          "strength": 0.06
+        },
+        {
+          "century": -500,
+          "from": "jathian",
+          "kind": "areal",
+          "strength": 0.09
+        },
+        {
+          "century": -600,
+          "from": "jathian",
+          "kind": "areal",
+          "strength": 0.08
+        },
+        {
+          "century": -700,
+          "from": "jathian",
+          "kind": "areal",
+          "strength": 0.09
+        },
+        {
+          "century": -800,
+          "from": "jathian",
+          "kind": "areal",
+          "strength": 0.09
+        },
+        {
+          "century": -900,
+          "from": "jathian",
+          "kind": "areal",
+          "strength": 0.08
         }
       ]
     },
@@ -1014,16 +1036,22 @@
       ],
       "layers": [
         {
-          "century": 1400,
-          "from": "terressin",
-          "kind": "superstrate",
-          "strength": 0.32
-        },
-        {
           "century": 1500,
           "from": "terressin",
           "kind": "areal",
           "strength": 0.13
+        },
+        {
+          "century": 1600,
+          "from": "terressin",
+          "kind": "areal",
+          "strength": 0.16
+        },
+        {
+          "century": 1400,
+          "from": "terressin",
+          "kind": "superstrate",
+          "strength": 0.32
         },
         {
           "century": 1500,
@@ -1036,12 +1064,6 @@
           "from": "terressin",
           "kind": "superstrate",
           "strength": 0.36
-        },
-        {
-          "century": 1600,
-          "from": "terressin",
-          "kind": "areal",
-          "strength": 0.16
         }
       ]
     },
@@ -1080,28 +1102,10 @@
       ],
       "layers": [
         {
-          "century": 800,
-          "from": "suenan",
-          "kind": "areal",
-          "strength": 0.09
-        },
-        {
-          "century": 900,
-          "from": "suenan",
-          "kind": "areal",
-          "strength": 0.1
-        },
-        {
           "century": 1000,
           "from": "suenan",
           "kind": "areal",
           "strength": 0.09
-        },
-        {
-          "century": 1100,
-          "from": "suenan",
-          "kind": "superstrate",
-          "strength": 0.38
         },
         {
           "century": 1100,
@@ -1134,6 +1138,18 @@
           "strength": 0.13
         },
         {
+          "century": 800,
+          "from": "suenan",
+          "kind": "areal",
+          "strength": 0.09
+        },
+        {
+          "century": 900,
+          "from": "suenan",
+          "kind": "areal",
+          "strength": 0.1
+        },
+        {
           "century": 1600,
           "from": "ayrean",
           "kind": "superstrate",
@@ -1142,6 +1158,12 @@
         {
           "century": 1700,
           "from": "ayrean",
+          "kind": "superstrate",
+          "strength": 0.38
+        },
+        {
+          "century": 1100,
+          "from": "suenan",
           "kind": "superstrate",
           "strength": 0.38
         }
@@ -1170,11 +1192,29 @@
           "share": 0.87
         },
         {
-          "from": "oyreains",
+          "from": "proto-hujan",
           "share": 0.13
         }
       ],
       "layers": [
+        {
+          "century": 500,
+          "from": "kajitans",
+          "kind": "areal",
+          "strength": 0.08
+        },
+        {
+          "century": 600,
+          "from": "kajitans",
+          "kind": "areal",
+          "strength": 0.08
+        },
+        {
+          "century": 700,
+          "from": "kajitans",
+          "kind": "areal",
+          "strength": 0.07
+        },
         {
           "century": 300,
           "from": "kajitans",
@@ -1190,38 +1230,20 @@
         {
           "century": 500,
           "from": "kajitans",
-          "kind": "areal",
-          "strength": 0.08
-        },
-        {
-          "century": 500,
-          "from": "kajitans",
           "kind": "superstrate",
           "strength": 0.11
-        },
-        {
-          "century": 500,
-          "from": "oyreains",
-          "kind": "superstrate",
-          "strength": 0.09
-        },
-        {
-          "century": 600,
-          "from": "kajitans",
-          "kind": "areal",
-          "strength": 0.08
-        },
-        {
-          "century": 700,
-          "from": "kajitans",
-          "kind": "areal",
-          "strength": 0.07
         },
         {
           "century": 700,
           "from": "kajitans",
           "kind": "superstrate",
           "strength": 0.15
+        },
+        {
+          "century": 500,
+          "from": "proto-hujan",
+          "kind": "superstrate",
+          "strength": 0.09
         }
       ]
     },
@@ -1234,10 +1256,10 @@
       ],
       "layers": [
         {
-          "century": -400,
+          "century": -100,
           "from": "north-jathian",
           "kind": "areal",
-          "strength": 0.09
+          "strength": 0.08
         },
         {
           "century": -300,
@@ -1246,10 +1268,10 @@
           "strength": 0.08
         },
         {
-          "century": -100,
+          "century": -400,
           "from": "north-jathian",
           "kind": "areal",
-          "strength": 0.08
+          "strength": 0.09
         },
         {
           "century": 0,
@@ -1302,40 +1324,10 @@
       ],
       "layers": [
         {
-          "century": 800,
-          "from": "sanagaran",
-          "kind": "superstrate",
-          "strength": 0.18
-        },
-        {
-          "century": 800,
-          "from": "sanagaran",
-          "kind": "areal",
-          "strength": 0.09
-        },
-        {
-          "century": 900,
-          "from": "sanagaran",
-          "kind": "superstrate",
-          "strength": 0.11
-        },
-        {
-          "century": 900,
-          "from": "sanagaran",
-          "kind": "areal",
-          "strength": 0.08
-        },
-        {
           "century": 1000,
           "from": "sanagaran",
           "kind": "areal",
           "strength": 0.08
-        },
-        {
-          "century": 1000,
-          "from": "sanagaran",
-          "kind": "superstrate",
-          "strength": 0.16
         },
         {
           "century": 1100,
@@ -1350,18 +1342,6 @@
           "strength": 0.07
         },
         {
-          "century": 1200,
-          "from": "sanagaran",
-          "kind": "superstrate",
-          "strength": 0.12
-        },
-        {
-          "century": 1300,
-          "from": "sanagaran",
-          "kind": "superstrate",
-          "strength": 0.32
-        },
-        {
           "century": 1300,
           "from": "sanagaran",
           "kind": "areal",
@@ -1374,6 +1354,42 @@
           "strength": 0.09
         },
         {
+          "century": 1500,
+          "from": "sanagaran",
+          "kind": "areal",
+          "strength": 0.19
+        },
+        {
+          "century": 800,
+          "from": "sanagaran",
+          "kind": "areal",
+          "strength": 0.09
+        },
+        {
+          "century": 900,
+          "from": "sanagaran",
+          "kind": "areal",
+          "strength": 0.08
+        },
+        {
+          "century": 1000,
+          "from": "sanagaran",
+          "kind": "superstrate",
+          "strength": 0.16
+        },
+        {
+          "century": 1200,
+          "from": "sanagaran",
+          "kind": "superstrate",
+          "strength": 0.12
+        },
+        {
+          "century": 1300,
+          "from": "sanagaran",
+          "kind": "superstrate",
+          "strength": 0.32
+        },
+        {
           "century": 1400,
           "from": "sanagaran",
           "kind": "superstrate",
@@ -1382,14 +1398,20 @@
         {
           "century": 1500,
           "from": "sanagaran",
-          "kind": "areal",
-          "strength": 0.19
-        },
-        {
-          "century": 1500,
-          "from": "sanagaran",
           "kind": "superstrate",
           "strength": 0.29
+        },
+        {
+          "century": 800,
+          "from": "sanagaran",
+          "kind": "superstrate",
+          "strength": 0.18
+        },
+        {
+          "century": 900,
+          "from": "sanagaran",
+          "kind": "superstrate",
+          "strength": 0.11
         }
       ]
     },
@@ -1404,14 +1426,14 @@
         {
           "century": 1700,
           "from": "aksalshai",
-          "kind": "superstrate",
-          "strength": 0.38
+          "kind": "areal",
+          "strength": 0.08
         },
         {
           "century": 1700,
           "from": "aksalshai",
-          "kind": "areal",
-          "strength": 0.08
+          "kind": "superstrate",
+          "strength": 0.38
         }
       ]
     },
@@ -1454,7 +1476,7 @@
           "share": 0.55
         },
         {
-          "from": "ayrean",
+          "from": "proto-hujan",
           "share": 0.31
         },
         {
@@ -1468,18 +1490,6 @@
           "from": "hian-liahou",
           "kind": "areal",
           "strength": 0.08
-        },
-        {
-          "century": 800,
-          "from": "ayrean",
-          "kind": "areal",
-          "strength": 0.09
-        },
-        {
-          "century": 900,
-          "from": "ayrean",
-          "kind": "areal",
-          "strength": 0.09
         },
         {
           "century": 1000,
@@ -1498,6 +1508,18 @@
           "from": "hian",
           "kind": "areal",
           "strength": 0.12
+        },
+        {
+          "century": 800,
+          "from": "proto-hujan",
+          "kind": "areal",
+          "strength": 0.09
+        },
+        {
+          "century": 900,
+          "from": "proto-hujan",
+          "kind": "areal",
+          "strength": 0.09
         }
       ]
     },

@@ -26,6 +26,19 @@ target/release/andah-sim ayuma-cmp steered      # the run's Ayuma languages besi
 A whole run takes about 15 seconds. Needs DJ's source folders under
 `Documents/` (yearly maps, religion maps, the Victoria 3 mod's climate map).
 
+
+**Reproducible.** The same seed gives byte-identical `run-*.bin`, `langs-*.bin`
+and `data/sim/` JSON. This was fixed on 19 Dec 2026: before then, the tracker
+and the export iterated HashMaps, so language ids and invented names changed
+from one run to the next. If you add a loop that creates languages or picks
+a "best" item, iterate in a fixed order and break ties by id. To check:
+
+```
+andah-sim run --name a
+andah-sim run --name b
+cmp cache/langs-a.bin cache/langs-b.bin
+```
+
 ## The method
 
 The world is a grid of 1000 x 500 cells, about 40 km each, the same frame as

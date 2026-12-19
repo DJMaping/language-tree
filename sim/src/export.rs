@@ -63,12 +63,13 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, links: &Links, cha
     let dir = out_dir().join(name);
     std::fs::create_dir_all(dir.join("maps"))?;
     let cities = crate::config::cities()?;
-    let m = matches(land, h, run, t);
+    // in id order throughout, so the same run always exports the same files
+    let m: std::collections::BTreeMap<u32, u32> = matches(land, h, run, t).into_iter().collect();
     // a name for every listed language: the chart's, else "Pre-<chart>" for an
     // ancestor of a chart language, else a placeholder from the nearest canon town
     let mut names: HashMap<u32, (String, &'static str)> = HashMap::new();
     // the chart language whose line each run language belongs to
-    let mut line_of: HashMap<u32, u32> = m.clone();
+    let mut line_of: HashMap<u32, u32> = m.iter().map(|(&a, &b)| (a, b)).collect();
     for (&r, &c) in &m { names.insert(r, (chart.langs[c as usize].name.clone(), "chart")); }
     for (&r, &c) in &m {
         let mut p = h.langs[r as usize].parent;
@@ -148,7 +149,7 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, links: &Links, cha
             if let Some(f) = run.stocks[h.langs[r as usize].stock as usize].family { anchors.push((f, h.langs[r as usize].x, h.langs[r as usize].y, id.clone())); }
         }
         let mut todo: Vec<&crate::langs::Lang> = h.langs.iter().filter(|l| !names.contains_key(&l.id) && (notable(h, l.id) || (l.max_km2 >= 50_000.0))).collect();
-        todo.sort_by(|a, b| b.max_km2.partial_cmp(&a.max_km2).unwrap());
+        todo.sort_by(|a, b| b.max_km2.partial_cmp(&a.max_km2).unwrap().then(a.id.cmp(&b.id)));
         for l in todo {
             let Some(f) = run.stocks[l.stock as usize].family else { continue };
             let Some(rel) = anchors.iter().filter(|a| a.0 == f).min_by(|a, b| ((a.1 - l.x).powi(2) + (a.2 - l.y).powi(2)).partial_cmp(&((b.1 - l.x).powi(2) + (b.2 - l.y).powi(2))).unwrap()) else { continue };
@@ -225,7 +226,7 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, links: &Links, cha
             "speakers": wt.round(),
         }));
     }
-    batches.sort_by_key(|b| (b["year"].as_i64(), b["to"].as_str().map(|s| s.to_string())));
+    batches.sort_by_key(|b| (b["year"].as_i64(), b["to"].as_str().map(|s| s.to_string()), b["from"].as_str().map(|s| s.to_string()), b["kind"].as_str().map(|s| s.to_string())));
 
     // The same contact for the word engine, in data/history/contact.json's
     // "map" shape, between chart languages: a run language stands for the
@@ -266,7 +267,7 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, links: &Links, cha
             "label": format!("from the simulation: {} {} {}, {}-{}", chart.langs[fa as usize].name, match kind { "substrate" => "under", "superstrate" => "ruling", _ => "beside" }, chart.langs[ta as usize].name, y, y + 100),
         })
     }).filter(|v| v["share"].as_f64().unwrap_or(0.0) >= 0.02).collect();
-    engine.sort_by_key(|v| (v["from"].as_i64(), v["toId"].as_str().map(|s| s.to_string())));
+    engine.sort_by_key(|v| v["id"].as_str().map(|s| s.to_string()));
     std::fs::write(dir.join("contact-for-engine.json"), serde_json::to_string_pretty(&json!({
         "_readme": "The run's contact between chart languages, century by century, in the shape of data/history/contact.json 'map' (kind, from, year, until, share, strength). Many small dated batches instead of one per arrow (DJ: words build up slowly from many sources). NOT wired in: copying it into data/history/contact.json needs DJ's go-ahead. Strength per batch is a first guess (sim/src/export.rs).",
         "map": engine,
@@ -371,7 +372,7 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, links: &Links, cha
                 if k > 0 {
                     let mut c: HashMap<u32, f64> = HashMap::new();
                     for i in 0..land.n { if h.labels[k - 1][i] == l.id && h.labels[k][i] != u32::MAX { *c.entry(h.labels[k][i]).or_default() += land.km2[i] as f64; } }
-                    if let Some((&b, _)) = c.iter().max_by(|a, b| a.1.partial_cmp(b.1).unwrap()) {
+                    if let Some((&b, _)) = c.iter().max_by(|a, b| a.1.partial_cmp(b.1).unwrap().then(b.0.cmp(a.0))) {
                         by = Some(b);
                         kind = if h.langs[b as usize].stock == l.stock { "merged into a kindred language" } else { "replaced by another people's language" };
                     }
@@ -397,7 +398,7 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, links: &Links, cha
                 "ending": kind,
             }));
         }
-        lost.sort_by(|a, b| b["peakKm2"].as_f64().partial_cmp(&a["peakKm2"].as_f64()).unwrap());
+        lost.sort_by(|a, b| b["peakKm2"].as_f64().partial_cmp(&a["peakKm2"].as_f64()).unwrap().then_with(|| a["id"].as_str().cmp(&b["id"].as_str())));
         std::fs::write(dir.join("lost-languages.json"), serde_json::to_string_pretty(&json!({
             "_readme": "Languages that covered 50,000 km2 or more at their peak and died out leaving no living descendant, biggest first. 'ending': merged into a kindred language (levelled away, like Occitan into French) or replaced by another people's language (shift). Names are placeholders from the nearest canon town unless the run matched them to the chart. Pictures: maps/lost/.",
             "count": lost.len(),
