@@ -24,7 +24,17 @@ mod doublets;
 
 pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types",
     // --- soundchange/rule, soundchange/catalogue, lexicon/*
-    "etymology", "rule", "catalogue", "semantics", "swadesh", "wider", "relabel", "idioms", "therapy", "doublets", "learned",
+    "etymology",
+    "rule",
+    "catalogue",
+    "semantics",
+    "swadesh",
+    "wider",
+    "relabel",
+    "idioms",
+    "therapy",
+    "doublets",
+    "learned",
 ];
 
 fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, String> {
