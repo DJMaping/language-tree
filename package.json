@@ -17,7 +17,7 @@
     "fonts": "node scripts/build-fonts.js",
     "test:app": "node scripts/test.js",
     "test:engine": "node scripts/test-engine.js",
-    "check": "node scripts/lang-check.js",
+    "check": "node --max-old-space-size=12000 scripts/lang-check.js",
     "audit": "node scripts/lang-audit.js",
     "scorecard": "node scripts/lang-scorecard.js",
     "pin": "node scripts/lang-pin.js",
