@@ -9,20 +9,31 @@
  "changes": [
   {
    "n": 1,
-   "label": "loss of the reduced vowel between consonants",
-   "shareOfBasicWords": 0.092,
+   "label": "vowel nasalisation before a nasal coda",
+   "shareOfBasicWords": 0.057,
    "placesWithIt": 0.26959247648902823,
    "example": {
-    "gloss": "that",
-    "standard": "lëlihfi",
-    "local": "llihfi"
+    "gloss": "say",
+    "standard": "mukukhuprim",
+    "local": "mukukhuprĩm"
    }
   },
   {
    "n": 2,
+   "label": "unstressed vowels reduce to schwa",
+   "shareOfBasicWords": 0.364,
+   "placesWithIt": 0.6018808777429467,
+   "example": {
+    "gloss": "there",
+    "standard": "rurih",
+    "local": "rureh"
+   }
+  },
+  {
+   "n": 3,
    "label": "velar consonants round before a rounded back vowel",
    "shareOfBasicWords": 0.06,
-   "placesWithIt": 0.6018808777429467,
+   "placesWithIt": 0.27586206896551724,
    "example": {
     "gloss": "not",
     "standard": "ku",
@@ -30,47 +41,36 @@
    }
   },
   {
-   "n": 3,
-   "label": "intervocalic voicing",
-   "shareOfBasicWords": 0.106,
-   "placesWithIt": 0.27586206896551724,
-   "example": {
-    "gloss": "one",
-    "standard": "sëpapi",
-    "local": "sëbabi"
-   }
-  },
-  {
    "n": 4,
-   "label": "loss of coda s with compensatory lengthening",
-   "shareOfBasicWords": 0.078,
+   "label": "weakening of final stops",
+   "shareOfBasicWords": 0.12,
    "placesWithIt": 0.3542319749216301,
    "example": {
-    "gloss": "bone",
-    "standard": "wënamas",
-    "local": "wënama"
+    "gloss": "two",
+    "standard": "hat",
+    "local": "has"
    }
   },
   {
    "n": 5,
-   "label": "labials turn soft before front vowels",
-   "shareOfBasicWords": 0.096,
+   "label": "t > t͡ɕ before a front vowel",
+   "shareOfBasicWords": 0.043,
    "placesWithIt": 0.5109717868338558,
    "example": {
-    "gloss": "one",
-    "standard": "sëpapi",
-    "local": "sëpyapyi"
+    "gloss": "rope",
+    "standard": "thalitah",
+    "local": "thaliqah"
    }
   },
   {
    "n": 6,
-   "label": "p merges into ɓ",
-   "shareOfBasicWords": 0.078,
+   "label": "coronals turn soft before front vowels",
+   "shareOfBasicWords": 0.441,
    "placesWithIt": 0.3510971786833856,
    "example": {
-    "gloss": "one",
-    "standard": "sëpapi",
-    "local": "sëb'ab'i"
+    "gloss": "there",
+    "standard": "rurih",
+    "local": "ruryih"
    }
   }
  ],
@@ -272,32 +272,32 @@
  "isoglosses": [
   {
    "change": 1,
-   "label": "loss of the reduced vowel between consonants",
+   "label": "vowel nasalisation before a nasal coda",
    "edges": 57
   },
   {
    "change": 2,
-   "label": "velar consonants round before a rounded back vowel",
+   "label": "unstressed vowels reduce to schwa",
    "edges": 44
   },
   {
    "change": 3,
-   "label": "intervocalic voicing",
+   "label": "velar consonants round before a rounded back vowel",
    "edges": 48
   },
   {
    "change": 4,
-   "label": "loss of coda s with compensatory lengthening",
+   "label": "weakening of final stops",
    "edges": 46
   },
   {
    "change": 5,
-   "label": "labials turn soft before front vowels",
+   "label": "t > t͡ɕ before a front vowel",
    "edges": 51
   },
   {
    "change": 6,
-   "label": "p merges into ɓ",
+   "label": "coronals turn soft before front vowels",
    "edges": 54
   }
  ],

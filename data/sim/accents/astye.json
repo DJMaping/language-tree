@@ -9,68 +9,68 @@
  "changes": [
   {
    "n": 1,
-   "label": "syncope (loss of a medial unstressed vowel)",
-   "shareOfBasicWords": 0.072,
+   "label": "aspirated stops lose their aspiration",
+   "shareOfBasicWords": 0.318,
    "placesWithIt": 0.30092592592592593,
    "example": {
-    "gloss": "dust",
-    "standard": "fyët'yufu",
-    "local": "fyët'yfu"
+    "gloss": "here",
+    "standard": "khwoh",
+    "local": "kwoh"
    }
   },
   {
    "n": 2,
-   "label": "ə lowers",
-   "shareOfBasicWords": 0.055,
+   "label": "loss of the reduced vowel between consonants",
+   "shareOfBasicWords": 0.043,
    "placesWithIt": 0.6018518518518519,
    "example": {
-    "gloss": "and",
-    "standard": "hăheizya",
-    "local": "hëheizya"
+    "gloss": "wife",
+    "standard": "ryëngima",
+    "local": "ryngima"
    }
   },
   {
    "n": 3,
-   "label": "loss of intervocalic voiced fricatives",
-   "shareOfBasicWords": 0.119,
+   "label": "nasal place assimilation",
+   "shareOfBasicWords": 0.04,
    "placesWithIt": 0.5995370370370371,
    "example": {
-    "gloss": "five",
-    "standard": "phhovyaah",
-    "local": "phhoaah"
+    "gloss": "law",
+    "standard": "rwohmti",
+    "local": "rwohnti"
    }
   },
   {
    "n": 4,
-   "label": "denasalisation of vowels",
-   "shareOfBasicWords": 0.199,
+   "label": "the voiced obstruents merge with the voiceless",
+   "shareOfBasicWords": 0.072,
    "placesWithIt": 0.30092592592592593,
    "example": {
-    "gloss": "four",
-    "standard": "xãngrya",
-    "local": "xangrya"
+    "gloss": "when",
+    "standard": "d'syilyohryi",
+    "local": "t'syilyohryi"
    }
   },
   {
    "n": 5,
-   "label": "nasal place assimilation",
-   "shareOfBasicWords": 0.081,
+   "label": "syncope (loss of a medial unstressed vowel)",
+   "shareOfBasicWords": 0.146,
    "placesWithIt": 0.6273148148148148,
    "example": {
-    "gloss": "sun",
-    "standard": "shẽng'ãmpu",
-    "local": "shẽnq'ãmpu"
+    "gloss": "mist",
+    "standard": "lëlyaferyę",
+    "local": "lëlyafryę"
    }
   },
   {
    "n": 6,
-   "label": "aspirated stops lose their aspiration",
-   "shareOfBasicWords": 0.174,
+   "label": "ɛ raises",
+   "shareOfBasicWords": 0.321,
    "placesWithIt": 0.26157407407407407,
    "example": {
-    "gloss": "here",
-    "standard": "khhu",
-    "local": "ku"
+    "gloss": "you",
+    "standard": "nyilyę",
+    "local": "nyilyei"
    }
   }
  ],
@@ -208,32 +208,32 @@
  "isoglosses": [
   {
    "change": 1,
-   "label": "syncope (loss of a medial unstressed vowel)",
+   "label": "aspirated stops lose their aspiration",
    "edges": 38
   },
   {
    "change": 2,
-   "label": "ə lowers",
+   "label": "loss of the reduced vowel between consonants",
    "edges": 12
   },
   {
    "change": 3,
-   "label": "loss of intervocalic voiced fricatives",
+   "label": "nasal place assimilation",
    "edges": 12
   },
   {
    "change": 4,
-   "label": "denasalisation of vowels",
+   "label": "the voiced obstruents merge with the voiceless",
    "edges": 39
   },
   {
    "change": 5,
-   "label": "nasal place assimilation",
+   "label": "syncope (loss of a medial unstressed vowel)",
    "edges": 13
   },
   {
    "change": 6,
-   "label": "aspirated stops lose their aspiration",
+   "label": "ɛ raises",
    "edges": 41
   }
  ],

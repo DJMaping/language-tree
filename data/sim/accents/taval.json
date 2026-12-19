@@ -9,68 +9,68 @@
  "changes": [
   {
    "n": 1,
-   "label": "f > h",
-   "shareOfBasicWords": 0.352,
+   "label": "syncope (loss of a medial unstressed vowel)",
+   "shareOfBasicWords": 0.146,
    "placesWithIt": 0.32727272727272727,
    "example": {
-    "gloss": "all",
-    "standard": "faryei",
-    "local": "haryei"
+    "gloss": "mist",
+    "standard": "lëlyaferyę",
+    "local": "lëlyafryę"
    }
   },
   {
    "n": 2,
-   "label": "denasalisation of vowels",
-   "shareOfBasicWords": 0.199,
+   "label": "s merges into θʲ",
+   "shareOfBasicWords": 0.066,
    "placesWithIt": 0.42727272727272725,
    "example": {
-    "gloss": "four",
-    "standard": "xãngrya",
-    "local": "xangrya"
+    "gloss": "and",
+    "standard": "sëhinga",
+    "local": "thyëhinga"
    }
   },
   {
    "n": 3,
-   "label": "syncope (loss of a medial unstressed vowel)",
-   "shareOfBasicWords": 0.072,
+   "label": "ə merges into e̞",
+   "shareOfBasicWords": 0.054,
    "placesWithIt": 0.2545454545454545,
    "example": {
-    "gloss": "dust",
-    "standard": "fyët'yufu",
-    "local": "fyët'yfu"
+    "gloss": "wife",
+    "standard": "ryëngima",
+    "local": "ryeingima"
    }
   },
   {
    "n": 4,
-   "label": "ə raises",
-   "shareOfBasicWords": 0.055,
+   "label": "kʰ > t͡ʃ before a front vowel",
+   "shareOfBasicWords": 0.149,
    "placesWithIt": 0.2545454545454545,
    "example": {
-    "gloss": "and",
-    "standard": "hăheizya",
-    "local": "hëheizya"
+    "gloss": "you",
+    "standard": "khithyi",
+    "local": "chithyi"
    }
   },
   {
    "n": 5,
-   "label": "stressed ɛ > jɛ",
-   "shareOfBasicWords": 0.047,
+   "label": "epenthesis in a liquid cluster",
+   "shareOfBasicWords": 0.083,
    "placesWithIt": 0.5181818181818182,
    "example": {
-    "gloss": "wide",
-    "standard": "rwe",
-    "local": "rwye"
+    "gloss": "with",
+    "standard": "fryaa",
+    "local": "feiryaa"
    }
   },
   {
    "n": 6,
-   "label": "ɜ raises",
-   "shareOfBasicWords": 0.081,
+   "label": "breaking before a liquid",
+   "shareOfBasicWords": 0.092,
    "placesWithIt": 0.6181818181818182,
    "example": {
-    "gloss": "fly",
-    "standard": "thëryarye",
-    "local": "thăryarye"
+    "gloss": "there",
+    "standard": "syeroh",
+    "local": "syearoh"
    }
   }
  ],
@@ -322,32 +322,32 @@
  "isoglosses": [
   {
    "change": 1,
-   "label": "f > h",
+   "label": "syncope (loss of a medial unstressed vowel)",
    "edges": 20
   },
   {
    "change": 2,
-   "label": "denasalisation of vowels",
+   "label": "s merges into θʲ",
    "edges": 21
   },
   {
    "change": 3,
-   "label": "syncope (loss of a medial unstressed vowel)",
+   "label": "ə merges into e̞",
    "edges": 19
   },
   {
    "change": 4,
-   "label": "ə raises",
+   "label": "kʰ > t͡ʃ before a front vowel",
    "edges": 15
   },
   {
    "change": 5,
-   "label": "stressed ɛ > jɛ",
+   "label": "epenthesis in a liquid cluster",
    "edges": 25
   },
   {
    "change": 6,
-   "label": "ɜ raises",
+   "label": "breaking before a liquid",
    "edges": 26
   }
  ],

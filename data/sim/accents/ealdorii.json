@@ -9,68 +9,68 @@
  "changes": [
   {
    "n": 1,
-   "label": "velar consonants round before a rounded back vowel",
-   "shareOfBasicWords": 0.037,
+   "label": "weakening of final stops",
+   "shareOfBasicWords": 0.062,
    "placesWithIt": 0.4863013698630137,
    "example": {
-    "gloss": "here",
-    "standard": "khuf",
-    "local": "khwuf"
+    "gloss": "head",
+    "standard": "làg",
+    "local": "làgh"
    }
   },
   {
    "n": 2,
-   "label": "ia > i",
-   "shareOfBasicWords": 0.066,
+   "label": "ɓ merges into p",
+   "shareOfBasicWords": 0.051,
    "placesWithIt": 0.2534246575342466,
    "example": {
-    "gloss": "what",
-    "standard": "khaaliarawira",
-    "local": "khaalirawira"
+    "gloss": "when",
+    "standard": "shilib'or",
+    "local": "shilipor"
    }
   },
   {
    "n": 3,
-   "label": "k merges into kʰʷ",
-   "shareOfBasicWords": 0.045,
+   "label": "syncope (loss of a medial unstressed vowel)",
+   "shareOfBasicWords": 0.062,
    "placesWithIt": 0.4315068493150685,
    "example": {
-    "gloss": "belly",
-    "standard": "fiififyiku",
-    "local": "fiififyikhwu"
+    "gloss": "bite",
+    "standard": "shaushohor",
+    "local": "shaushhor"
    }
   },
   {
    "n": 4,
-   "label": "loss of coda h with compensatory lengthening",
-   "shareOfBasicWords": 0.049,
+   "label": "intervocalic spirantisation",
+   "shareOfBasicWords": 0.058,
    "placesWithIt": 0.4452054794520548,
    "example": {
     "gloss": "when",
-    "standard": "filihri",
-    "local": "filiiri"
+    "standard": "shilib'or",
+    "local": "shilivor"
    }
   },
   {
    "n": 5,
-   "label": "labials turn soft before front vowels",
-   "shareOfBasicWords": 0.07,
+   "label": "intervocalic voicing",
+   "shareOfBasicWords": 0.131,
    "placesWithIt": 0.21232876712328766,
    "example": {
-    "gloss": "at",
-    "standard": "fumaafiiyi",
-    "local": "fumyaafiiyi"
+    "gloss": "tooth",
+    "standard": "shujagekilh",
+    "local": "shujagegilh"
    }
   },
   {
    "n": 6,
-   "label": "intervocalic voicing",
-   "shareOfBasicWords": 0.058,
+   "label": "velar consonants round before a rounded back vowel",
+   "shareOfBasicWords": 0.053,
    "placesWithIt": 0.3938356164383562,
    "example": {
-    "gloss": "with",
-    "standard": "firapa",
-    "local": "firaba"
+    "gloss": "black",
+    "standard": "ragolaye",
+    "local": "ragwolaye"
    }
   }
  ],
@@ -341,32 +341,32 @@
  "isoglosses": [
   {
    "change": 1,
-   "label": "velar consonants round before a rounded back vowel",
+   "label": "weakening of final stops",
    "edges": 16
   },
   {
    "change": 2,
-   "label": "ia > i",
+   "label": "ɓ merges into p",
    "edges": 31
   },
   {
    "change": 3,
-   "label": "k merges into kʰʷ",
+   "label": "syncope (loss of a medial unstressed vowel)",
    "edges": 18
   },
   {
    "change": 4,
-   "label": "loss of coda h with compensatory lengthening",
+   "label": "intervocalic spirantisation",
    "edges": 18
   },
   {
    "change": 5,
-   "label": "labials turn soft before front vowels",
+   "label": "intervocalic voicing",
    "edges": 36
   },
   {
    "change": 6,
-   "label": "intervocalic voicing",
+   "label": "velar consonants round before a rounded back vowel",
    "edges": 25
   }
  ],

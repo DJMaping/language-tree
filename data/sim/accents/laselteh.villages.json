@@ -1,0 +1,125 @@
+{
+ "country": "Laselteh",
+ "language": "estijan",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "Ràthslòhnrkën",
+   "ipa": "ra˥θslo˥ɳkən",
+   "meaning": "blossom garden",
+   "rank": 2,
+   "population": 1.015,
+   "lon": -3.728,
+   "lat": 54.705
+  },
+  {
+   "name": "Këmyworisha",
+   "ipa": "kəmʲwo̞riʃa",
+   "meaning": "usual bridge",
+   "rank": 3,
+   "population": 0.677,
+   "lon": -2.332,
+   "lat": 71.287
+  },
+  {
+   "name": "Rùksënrqyë",
+   "ipa": "ru˥ksəɳqjə",
+   "meaning": "line wall",
+   "rank": 4,
+   "population": 0.507,
+   "lon": -7.238,
+   "lat": 63.189
+  },
+  {
+   "name": "D'aphehehnòhfròhx",
+   "ipa": "ɗaphe̞ːno˥fro˥ɕ",
+   "meaning": "tide fence",
+   "rank": 5,
+   "population": 0.406,
+   "lon": -12.994,
+   "lat": 72.675
+  },
+  {
+   "name": "Slòhnrkën",
+   "ipa": "slo˥ɳkən",
+   "meaning": "garden",
+   "rank": 6,
+   "population": 0.338,
+   "lon": -9.986,
+   "lat": 67.125
+  },
+  {
+   "name": "Ràhnënëm",
+   "ipa": "ra˥hnənəm",
+   "meaning": "bear field",
+   "rank": 7,
+   "population": 0.29,
+   "lon": -12.352,
+   "lat": 57.402
+  },
+  {
+   "name": "Ilyi",
+   "ipa": "ilji",
+   "meaning": "house",
+   "rank": 8,
+   "population": 0.254,
+   "lon": -11.49,
+   "lat": 51.522
+  },
+  {
+   "name": "Nèyronënëm",
+   "ipa": "ne˥jro̞nənəm",
+   "meaning": "Casna field",
+   "rank": 9,
+   "population": 0.226,
+   "lon": -16.194,
+   "lat": 61.42
+  },
+  {
+   "name": "Umnënëm",
+   "ipa": "umnənəm",
+   "meaning": "shadow field",
+   "rank": 10,
+   "population": 0.203,
+   "lon": 11.329,
+   "lat": 81.539
+  },
+  {
+   "name": "Ra",
+   "ipa": "ra",
+   "meaning": "city",
+   "rank": 11,
+   "population": 0.185,
+   "lon": -4.424,
+   "lat": 58.365
+  },
+  {
+   "name": "Naufxapyàf",
+   "ipa": "naufɕapja˥f",
+   "meaning": "diligent road",
+   "rank": 12,
+   "population": 0.169,
+   "lon": -17.682,
+   "lat": 51.66
+  },
+  {
+   "name": "Foslòhnrkën",
+   "ipa": "fo̞slo˥ɳkən",
+   "meaning": "Alode garden",
+   "rank": 13,
+   "population": 0.156,
+   "lon": -6.233,
+   "lat": 50.18
+  },
+  {
+   "name": "Charimxapyàf",
+   "ipa": "t͡ʃarimɕapja˥f",
+   "meaning": "sheep road",
+   "rank": 14,
+   "population": 0.145,
+   "lon": -13.353,
+   "lat": 69.938
+  }
+ ]
+}

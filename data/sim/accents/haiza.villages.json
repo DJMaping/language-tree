@@ -1,0 +1,116 @@
+{
+ "country": "Haiza",
+ "language": "haizan",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 2,
+ "villages": [
+  {
+   "name": "Pniryia",
+   "ipa": "pnirʲia",
+   "meaning": "grey bridge",
+   "rank": 3,
+   "population": 0.407,
+   "lon": 78.345,
+   "lat": -9.44
+  },
+  {
+   "name": "Ryihi",
+   "ipa": "rʲihi",
+   "meaning": "house",
+   "rank": 4,
+   "population": 0.305,
+   "lon": 79.999,
+   "lat": -7.544
+  },
+  {
+   "name": "Nweisyuwi",
+   "ipa": "nwe̞sʲuwi",
+   "meaning": "Inerina well",
+   "rank": 5,
+   "population": 0.244,
+   "lon": 75.396,
+   "lat": -7.769
+  },
+  {
+   "name": "Kunaneipyial",
+   "ipa": "kunane̞pjial",
+   "meaning": "Abuon market",
+   "rank": 6,
+   "population": 0.203,
+   "lon": 76.224,
+   "lat": -6.062
+  },
+  {
+   "name": "Nweisyaryihi",
+   "ipa": "nwe̞sʲarʲihi",
+   "meaning": "Inerina house",
+   "rank": 7,
+   "population": 0.174,
+   "lon": 80.4,
+   "lat": -10.608
+  },
+  {
+   "name": "Yagfanini",
+   "ipa": "jaɡfanini",
+   "meaning": "place of wind house",
+   "rank": 8,
+   "population": 0.152,
+   "lon": 74.011,
+   "lat": -11.239
+  },
+  {
+   "name": "Ryia",
+   "ipa": "rʲia",
+   "meaning": "bridge",
+   "rank": 9,
+   "population": 0.136,
+   "lon": 81.962,
+   "lat": -9.399
+  },
+  {
+   "name": "Kheipohleimnay",
+   "ipa": "khe̞po̞le̞mnaj",
+   "meaning": "new well",
+   "rank": 10,
+   "population": 0.122,
+   "lon": 76.597,
+   "lat": -9.347
+  },
+  {
+   "name": "Nini",
+   "ipa": "nini",
+   "meaning": "house",
+   "rank": 11,
+   "population": 0.111,
+   "lon": 76.286,
+   "lat": -11.455
+  },
+  {
+   "name": "Eikaasu",
+   "ipa": "e̞kaasu",
+   "meaning": "cat well",
+   "rank": 12,
+   "population": 0.102,
+   "lon": 78.381,
+   "lat": -7.24
+  },
+  {
+   "name": "Kokkyukeimnay",
+   "ipa": "kokkjuke̞mnaj",
+   "meaning": "hard well",
+   "rank": 13,
+   "population": 0.094,
+   "lon": 74.19,
+   "lat": -3.209
+  },
+  {
+   "name": "Xisyaryaa",
+   "ipa": "ɕisʲarʲaa",
+   "meaning": "of or like driftwood city",
+   "rank": 14,
+   "population": 0.087,
+   "lon": 81.924,
+   "lat": -12.019
+  }
+ ]
+}

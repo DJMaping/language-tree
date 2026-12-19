@@ -1,0 +1,116 @@
+{
+ "country": "Acrana",
+ "language": "acranan",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 2,
+ "villages": [
+  {
+   "name": "Jealora",
+   "ipa": "ʑealo̞ra",
+   "meaning": "light (weight) city",
+   "rank": 3,
+   "population": 0.357,
+   "lon": 67.956,
+   "lat": 15.759
+  },
+  {
+   "name": "Mìsye",
+   "ipa": "mi˥sje",
+   "meaning": "hill",
+   "rank": 4,
+   "population": 0.268,
+   "lon": 65.24,
+   "lat": 18.353
+  },
+  {
+   "name": "Reirìfumìsye",
+   "ipa": "re̞ri˥fumi˥sje",
+   "meaning": "corner hill",
+   "rank": 5,
+   "population": 0.214,
+   "lon": 67.859,
+   "lat": 16.455
+  },
+  {
+   "name": "Meimìsye",
+   "ipa": "me̞mi˥sje",
+   "meaning": "Zinata hill",
+   "rank": 6,
+   "population": 0.178,
+   "lon": 67.099,
+   "lat": 16.408
+  },
+  {
+   "name": "Nẽlàku'ẽwasa",
+   "ipa": "nə̃la˥kuʔə̃wasa",
+   "meaning": "Long Ruto garden",
+   "rank": 7,
+   "population": 0.153,
+   "lon": 63.786,
+   "lat": 20.818
+  },
+  {
+   "name": "Pàrumìsye",
+   "ipa": "pa˥rumi˥sje",
+   "meaning": "weak hill",
+   "rank": 8,
+   "population": 0.134,
+   "lon": 64.666,
+   "lat": 19.175
+  },
+  {
+   "name": "Leisauwì",
+   "ipa": "le̞sauwi˥",
+   "meaning": "Inerina well",
+   "rank": 9,
+   "population": 0.119,
+   "lon": 60.536,
+   "lat": 24.586
+  },
+  {
+   "name": "Ehara",
+   "ipa": "ehara",
+   "meaning": "place of louse city",
+   "rank": 10,
+   "population": 0.107,
+   "lon": 61.321,
+   "lat": 23.747
+  },
+  {
+   "name": "Fora",
+   "ipa": "fo̞ra",
+   "meaning": "Alode city",
+   "rank": 11,
+   "population": 0.097,
+   "lon": 62.295,
+   "lat": 23.383
+  },
+  {
+   "name": "Nàhumìsye",
+   "ipa": "na˥humi˥sje",
+   "meaning": "edge hill",
+   "rank": 12,
+   "population": 0.089,
+   "lon": 62.595,
+   "lat": 22.503
+  },
+  {
+   "name": "Kheikukhona",
+   "ipa": "kʰe̞kukʰo̞na",
+   "meaning": "slope temple",
+   "rank": 13,
+   "population": 0.082,
+   "lon": 66.186,
+   "lat": 17.75
+  },
+  {
+   "name": "Kona",
+   "ipa": "kʰo̞na",
+   "meaning": "temple",
+   "rank": 14,
+   "population": 0.076,
+   "lon": 59.802,
+   "lat": 24.194
+  }
+ ]
+}

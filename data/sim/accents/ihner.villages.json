@@ -1,0 +1,134 @@
+{
+ "country": "Ihner",
+ "language": "haizan",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Nleiyni",
+   "ipa": "nle̞jni",
+   "meaning": "great nut house",
+   "rank": 1,
+   "population": 0.8,
+   "lon": 78.702,
+   "lat": -20.493
+  },
+  {
+   "name": "Si",
+   "ipa": "si",
+   "meaning": "temple",
+   "rank": 2,
+   "population": 0.4,
+   "lon": 77.362,
+   "lat": -24.407
+  },
+  {
+   "name": "Eimnay",
+   "ipa": "e̞mnaj",
+   "meaning": "well",
+   "rank": 3,
+   "population": 0.267,
+   "lon": 75.207,
+   "lat": -22.76
+  },
+  {
+   "name": "Swohnyiryaa",
+   "ipa": "sʷo̞nʲirʲaa",
+   "meaning": "important city",
+   "rank": 4,
+   "population": 0.2,
+   "lon": 77.41,
+   "lat": -21.181
+  },
+  {
+   "name": "Ninyei",
+   "ipa": "ninje̞",
+   "meaning": "bridge",
+   "rank": 5,
+   "population": 0.16,
+   "lon": 80.295,
+   "lat": -23.491
+  },
+  {
+   "name": "Maryeimnay",
+   "ipa": "marʲe̞mnaj",
+   "meaning": "region well",
+   "rank": 6,
+   "population": 0.133,
+   "lon": 80.996,
+   "lat": -20.554
+  },
+  {
+   "name": "Ryia",
+   "ipa": "rʲia",
+   "meaning": "bridge",
+   "rank": 7,
+   "population": 0.114,
+   "lon": 73.528,
+   "lat": -23.062
+  },
+  {
+   "name": "Khaawanini",
+   "ipa": "kʰaawanini",
+   "meaning": "chicken house",
+   "rank": 8,
+   "population": 0.1,
+   "lon": 75.845,
+   "lat": -24.238
+  },
+  {
+   "name": "Syealuwi",
+   "ipa": "sʲealuwi",
+   "meaning": "camel well",
+   "rank": 9,
+   "population": 0.089,
+   "lon": 74.961,
+   "lat": -19.92
+  },
+  {
+   "name": "Asu",
+   "ipa": "asu",
+   "meaning": "well",
+   "rank": 10,
+   "population": 0.08,
+   "lon": 78.741,
+   "lat": -25.159
+  },
+  {
+   "name": "Yeiyei'yei",
+   "ipa": "je̞je̞ʔje̞",
+   "meaning": "moth wall",
+   "rank": 11,
+   "population": 0.073,
+   "lon": 77.677,
+   "lat": -22.732
+  },
+  {
+   "name": "Isini",
+   "ipa": "isini",
+   "meaning": "little root house",
+   "rank": 12,
+   "population": 0.067,
+   "lon": 76.488,
+   "lat": -20.079
+  },
+  {
+   "name": "D'omnay",
+   "ipa": "ɗomnaj",
+   "meaning": "fierce well",
+   "rank": 13,
+   "population": 0.062,
+   "lon": 80.482,
+   "lat": -24.939
+  },
+  {
+   "name": "Ei'yei",
+   "ipa": "e̞ʔje̞",
+   "meaning": "wall",
+   "rank": 14,
+   "population": 0.057,
+   "lon": 79.661,
+   "lat": -21.797
+  }
+ ]
+}

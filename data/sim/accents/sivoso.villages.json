@@ -1,0 +1,116 @@
+{
+ "country": "Sivoso",
+ "language": "sivosan",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 2,
+ "villages": [
+  {
+   "name": "'a",
+   "ipa": "ʔa",
+   "meaning": "bridge",
+   "rank": 3,
+   "population": 0.5,
+   "lon": 89.125,
+   "lat": -21.359
+  },
+  {
+   "name": "Fyei",
+   "ipa": "fje",
+   "meaning": "city",
+   "rank": 4,
+   "population": 0.375,
+   "lon": 92.614,
+   "lat": -18.963
+  },
+  {
+   "name": "Nga'i'a",
+   "ipa": "ŋaʔiʔa",
+   "meaning": "spring (water) bridge",
+   "rank": 5,
+   "population": 0.3,
+   "lon": 86.733,
+   "lat": -24.828
+  },
+  {
+   "name": "Trri'a",
+   "ipa": "triʔa",
+   "meaning": "Arechi bridge",
+   "rank": 6,
+   "population": 0.25,
+   "lon": 93.607,
+   "lat": -26.898
+  },
+  {
+   "name": "'rryafye",
+   "ipa": "ʔrjafje",
+   "meaning": "birch city",
+   "rank": 7,
+   "population": 0.214,
+   "lon": 87.195,
+   "lat": -19.62
+  },
+  {
+   "name": "Rrirri",
+   "ipa": "riri",
+   "meaning": "fence",
+   "rank": 8,
+   "population": 0.188,
+   "lon": 94.312,
+   "lat": -24.249
+  },
+  {
+   "name": "Myirrufye",
+   "ipa": "mʲirufje",
+   "meaning": "happy city",
+   "rank": 9,
+   "population": 0.167,
+   "lon": 96.991,
+   "lat": -17.803
+  },
+  {
+   "name": "Pyalu'a",
+   "ipa": "pʲaluʔa",
+   "meaning": "prey bridge",
+   "rank": 10,
+   "population": 0.15,
+   "lon": 96.841,
+   "lat": -22.289
+  },
+  {
+   "name": "Harru'a",
+   "ipa": "haruʔa",
+   "meaning": "same bridge",
+   "rank": 11,
+   "population": 0.136,
+   "lon": 92.785,
+   "lat": -22.545
+  },
+  {
+   "name": "Trryarri'a",
+   "ipa": "trjariʔa",
+   "meaning": "channel bridge",
+   "rank": 12,
+   "population": 0.125,
+   "lon": 91.165,
+   "lat": -26.803
+  },
+  {
+   "name": "Hrryerrarrirri",
+   "ipa": "hrjerariri",
+   "meaning": "rock fence",
+   "rank": 13,
+   "population": 0.115,
+   "lon": 89.832,
+   "lat": -18.239
+  },
+  {
+   "name": "Rryurrirri",
+   "ipa": "rjuriri",
+   "meaning": "swamp fence",
+   "rank": 14,
+   "population": 0.107,
+   "lon": 96.108,
+   "lat": -20.258
+  }
+ ]
+}

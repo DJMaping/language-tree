@@ -1,0 +1,116 @@
+{
+ "country": "Disal Nila",
+ "language": "easuhuran",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 2,
+ "villages": [
+  {
+   "name": "Òhtmuhmeipye",
+   "ipa": "o˥tmuhme̞pje",
+   "meaning": "part field",
+   "rank": 3,
+   "population": 0.393,
+   "lon": -11.604,
+   "lat": 34.148
+  },
+  {
+   "name": "Ròhneijara",
+   "ipa": "ro˥ne̞ʑara",
+   "meaning": "cedar wall",
+   "rank": 4,
+   "population": 0.295,
+   "lon": -9.674,
+   "lat": 35.854
+  },
+  {
+   "name": "Lërayomph'ihei",
+   "ipa": "lərajo̞mpʰʼihe̞",
+   "meaning": "current (water) road",
+   "rank": 5,
+   "population": 0.236,
+   "lon": -10.813,
+   "lat": 33.074
+  },
+  {
+   "name": "Wahhu",
+   "ipa": "wahhu",
+   "meaning": "market",
+   "rank": 6,
+   "population": 0.197,
+   "lon": -9.581,
+   "lat": 33.202
+  },
+  {
+   "name": "Phòhrauwai",
+   "ipa": "pʰo˥rauwai",
+   "meaning": "Raeda well",
+   "rank": 7,
+   "population": 0.169,
+   "lon": -7.807,
+   "lat": 34.762
+  },
+  {
+   "name": "Kheikìf",
+   "ipa": "kʰe̞ki˥ɸ",
+   "meaning": "village",
+   "rank": 8,
+   "population": 0.147,
+   "lon": -8.585,
+   "lat": 33.584
+  },
+  {
+   "name": "Heieilunkyèi",
+   "ipa": "he̞ːlunkje̞˥",
+   "meaning": "garden",
+   "rank": 9,
+   "population": 0.131,
+   "lon": -7.233,
+   "lat": 34.107
+  },
+  {
+   "name": "Qharyë",
+   "ipa": "qʰarjə",
+   "meaning": "Midulan bridge",
+   "rank": 10,
+   "population": 0.118,
+   "lon": -6.665,
+   "lat": 34.949
+  },
+  {
+   "name": "Kyorira",
+   "ipa": "kjo̞rira",
+   "meaning": "vine house",
+   "rank": 11,
+   "population": 0.107,
+   "lon": -9.667,
+   "lat": 32.135
+  },
+  {
+   "name": "Khyèihryë",
+   "ipa": "kʰje̞˥hrjə",
+   "meaning": "canopy bridge",
+   "rank": 12,
+   "population": 0.098,
+   "lon": -10.546,
+   "lat": 35.079
+  },
+  {
+   "name": "Eimrày",
+   "ipa": "e̞mra˥j",
+   "meaning": "well",
+   "rank": 13,
+   "population": 0.091,
+   "lon": -10.1,
+   "lat": 34.12
+  },
+  {
+   "name": "Rëkyëkhi",
+   "ipa": "rəkjəkʰi",
+   "meaning": "rain temple",
+   "rank": 14,
+   "population": 0.084,
+   "lon": -11.652,
+   "lat": 35.183
+  }
+ ]
+}

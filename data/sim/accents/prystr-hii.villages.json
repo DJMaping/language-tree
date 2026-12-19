@@ -1,0 +1,125 @@
+{
+ "country": "Prystr Hii",
+ "language": "standard-dahen",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "Ryaqātaryafyèi",
+   "ipa": "rʲat͡ɕa˦tarʲaɸʲe˨",
+   "meaning": "west fence",
+   "rank": 2,
+   "population": 1.325,
+   "lon": 49.604,
+   "lat": -21.144
+  },
+  {
+   "name": "Taryitaryafyèi",
+   "ipa": "tarʲitarʲaɸʲe˨",
+   "meaning": "lazy fence",
+   "rank": 3,
+   "population": 0.883,
+   "lon": 49.506,
+   "lat": -21.174
+  },
+  {
+   "name": "Ki",
+   "ipa": "ki",
+   "meaning": "temple",
+   "rank": 4,
+   "population": 0.662,
+   "lon": 49.532,
+   "lat": -21.292
+  },
+  {
+   "name": "Rrèirouwai",
+   "ipa": "re˨ɾouwai",
+   "meaning": "gentle well",
+   "rank": 5,
+   "population": 0.53,
+   "lon": 49.698,
+   "lat": -21.226
+  },
+  {
+   "name": "Chāhātaryaonyisy",
+   "ipa": "t͡ʃa˦ha˦tarʲaonʲisʲ",
+   "meaning": "flame bridge",
+   "rank": 6,
+   "population": 0.442,
+   "lon": 49.426,
+   "lat": -21.093
+  },
+  {
+   "name": "Qosyū",
+   "ipa": "t͡ɕosʲu˦",
+   "meaning": "temple",
+   "rank": 7,
+   "population": 0.379,
+   "lon": 49.435,
+   "lat": -21.194
+  },
+  {
+   "name": "Tukhà̃qotū",
+   "ipa": "tuxã˨t͡ɕotu˦",
+   "meaning": "bush temple",
+   "rank": 8,
+   "population": 0.331,
+   "lon": 49.549,
+   "lat": -21.221
+  },
+  {
+   "name": "Uwai",
+   "ipa": "uwai",
+   "meaning": "well",
+   "rank": 9,
+   "population": 0.294,
+   "lon": 49.722,
+   "lat": -21.164
+  },
+  {
+   "name": "Forryèi",
+   "ipa": "ɸorje˨",
+   "meaning": "jungle bridge",
+   "rank": 10,
+   "population": 0.265,
+   "lon": 49.628,
+   "lat": -21.217
+  },
+  {
+   "name": "Hwoqū",
+   "ipa": "hwot͡ɕu˦",
+   "meaning": "garden",
+   "rank": 11,
+   "population": 0.241,
+   "lon": 49.464,
+   "lat": -21.14
+  },
+  {
+   "name": "Kemyèihrryèi",
+   "ipa": "kəmje˨hrje˨",
+   "meaning": "mountain bridge",
+   "rank": 12,
+   "population": 0.221,
+   "lon": 49.542,
+   "lat": -21.131
+  },
+  {
+   "name": "Kōfrirrou",
+   "ipa": "ko˦ɸɾirou",
+   "meaning": "longness village",
+   "rank": 13,
+   "population": 0.204,
+   "lon": 49.514,
+   "lat": -21.071
+  },
+  {
+   "name": "'ōwotaryaonyisy",
+   "ipa": "ʔo˦wotarʲaonʲisʲ",
+   "meaning": "sprout bridge",
+   "rank": 14,
+   "population": 0.189,
+   "lon": 49.76,
+   "lat": -21.228
+  }
+ ]
+}

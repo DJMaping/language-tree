@@ -9,68 +9,68 @@
  "changes": [
   {
    "n": 1,
-   "label": "h is lost",
-   "shareOfBasicWords": 0.253,
+   "label": "ɘ merges into ə",
+   "shareOfBasicWords": 0.038,
    "placesWithIt": 0.4,
    "example": {
-    "gloss": "I",
-    "standard": "cháhú",
-    "local": "cháú"
+    "gloss": "suck",
+    "standard": "lălyarye",
+    "local": "lëlyarye"
    }
   },
   {
    "n": 2,
-   "label": "metathesis of a coda liquid",
-   "shareOfBasicWords": 0.05,
+   "label": "pʰ merges into pʲ",
+   "shareOfBasicWords": 0.033,
    "placesWithIt": 0.208,
    "example": {
-    "gloss": "what",
-    "standard": "chárryaryawarya",
-    "local": "chráryaryawarya"
+    "gloss": "fall",
+    "standard": "phhamlyarye",
+    "local": "pyamlyarye"
    }
   },
   {
    "n": 3,
-   "label": "nasal place assimilation",
-   "shareOfBasicWords": 0.053,
+   "label": "a consonant and the w after it fall together (Cw > Cʷ)",
+   "shareOfBasicWords": 0.031,
    "placesWithIt": 0.424,
    "example": {
-    "gloss": "float",
-    "standard": "ruunypyàryei",
-    "local": "ruumypyàryei"
+    "gloss": "stick",
+    "standard": "chamwohmbyu",
+    "local": "chamohmbyu"
    }
   },
   {
    "n": 4,
-   "label": "stressed e̞˦ > je̞˦",
-   "shareOfBasicWords": 0.128,
+   "label": "o̞ merges into ɔ",
+   "shareOfBasicWords": 0.267,
    "placesWithIt": 0.368,
    "example": {
-    "gloss": "you",
-    "standard": "chéthyé",
-    "local": "chyéthyé"
+    "gloss": "here",
+    "standard": "chwoh",
+    "local": "chwo"
    }
   },
   {
    "n": 5,
-   "label": "a consonant before another takes on its sound (C1C2 > C2C2)",
-   "shareOfBasicWords": 0.242,
+   "label": "nasal place assimilation",
+   "shareOfBasicWords": 0.036,
    "placesWithIt": 0.448,
    "example": {
-    "gloss": "he",
-    "standard": "ryampú",
-    "local": "ryappú"
+    "gloss": "law",
+    "standard": "rywohmthi",
+    "local": "rywohnthi"
    }
   },
   {
    "n": 6,
-   "label": "o˦ raises",
-   "shareOfBasicWords": 0.036,
+   "label": "labials turn soft before front vowels",
+   "shareOfBasicWords": 0.056,
    "placesWithIt": 0.368,
    "example": {
-    "gloss": "you",
-    "standard": "chshó",
-    "local": "chshú"
+    "gloss": "fall",
+    "standard": "phhamlyarye",
+    "local": "phyamlyarye"
    }
   }
  ],
@@ -270,32 +270,32 @@
  "isoglosses": [
   {
    "change": 1,
-   "label": "h is lost",
+   "label": "ɘ merges into ə",
    "edges": 38
   },
   {
    "change": 2,
-   "label": "metathesis of a coda liquid",
+   "label": "pʰ merges into pʲ",
    "edges": 26
   },
   {
    "change": 3,
-   "label": "nasal place assimilation",
+   "label": "a consonant and the w after it fall together (Cw > Cʷ)",
    "edges": 32
   },
   {
    "change": 4,
-   "label": "stressed e̞˦ > je̞˦",
+   "label": "o̞ merges into ɔ",
    "edges": 29
   },
   {
    "change": 5,
-   "label": "a consonant before another takes on its sound (C1C2 > C2C2)",
+   "label": "nasal place assimilation",
    "edges": 32
   },
   {
    "change": 6,
-   "label": "o˦ raises",
+   "label": "labials turn soft before front vowels",
    "edges": 32
   }
  ],

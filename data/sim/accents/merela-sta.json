@@ -9,68 +9,68 @@
  "changes": [
   {
    "n": 1,
-   "label": "ə > a",
-   "shareOfBasicWords": 0.032,
+   "label": "loss of coda h with compensatory lengthening",
+   "shareOfBasicWords": 0.267,
    "placesWithIt": 0.2631578947368421,
    "example": {
-    "gloss": "rain",
-    "standard": "rë'ea",
-    "local": "ra'ea"
+    "gloss": "here",
+    "standard": "kwoh",
+    "local": "kwoo"
    }
   },
   {
    "n": 2,
-   "label": "voiceless stops aspirate word-initially",
-   "shareOfBasicWords": 0.144,
+   "label": "intervocalic voicing",
+   "shareOfBasicWords": 0.101,
    "placesWithIt": 0.6,
    "example": {
-    "gloss": "here",
-    "standard": "kwo",
-    "local": "khwo"
+    "gloss": "four",
+    "standard": "t'ëka",
+    "local": "t'ëga"
    }
   },
   {
    "n": 3,
-   "label": "syncope (loss of a medial unstressed vowel)",
-   "shareOfBasicWords": 0.041,
+   "label": "weakening of final stops",
+   "shareOfBasicWords": 0.143,
    "placesWithIt": 0.23684210526315788,
    "example": {
-    "gloss": "eye",
-    "standard": "nënareho",
-    "local": "nënarho"
+    "gloss": "when",
+    "standard": "t'hlip'",
+    "local": "t'hlif"
    }
   },
   {
    "n": 4,
-   "label": "loss of coda h with compensatory lengthening",
-   "shareOfBasicWords": 0.036,
+   "label": "epenthesis in a liquid cluster",
+   "shareOfBasicWords": 0.312,
    "placesWithIt": 0.2789473684210526,
    "example": {
-    "gloss": "tooth",
-    "standard": "no'at'ehyehea",
-    "local": "no'at'eyehea"
+    "gloss": "all",
+    "standard": "hla",
+    "local": "hòla"
    }
   },
   {
    "n": 5,
-   "label": "loss of coda r with compensatory lengthening",
-   "shareOfBasicWords": 0.045,
+   "label": "voiceless stops aspirate word-initially",
+   "shareOfBasicWords": 0.3,
    "placesWithIt": 0.4105263157894737,
    "example": {
-    "gloss": "feather",
-    "standard": "'earearho",
-    "local": "'eareaaho"
+    "gloss": "here",
+    "standard": "kwoh",
+    "local": "khwoh"
    }
   },
   {
    "n": 6,
-   "label": "intervocalic voicing",
-   "shareOfBasicWords": 0.293,
+   "label": "loss of the reduced vowel between consonants",
+   "shareOfBasicWords": 0.066,
    "placesWithIt": 0.6447368421052632,
    "example": {
-    "gloss": "when",
-    "standard": "t'earepeare",
-    "local": "t'earebeare"
+    "gloss": "four",
+    "standard": "t'ëka",
+    "local": "t'ka"
    }
   }
  ],
@@ -202,32 +202,32 @@
  "isoglosses": [
   {
    "change": 1,
-   "label": "ə > a",
+   "label": "loss of coda h with compensatory lengthening",
    "edges": 45
   },
   {
    "change": 2,
-   "label": "voiceless stops aspirate word-initially",
+   "label": "intervocalic voicing",
    "edges": 32
   },
   {
    "change": 3,
-   "label": "syncope (loss of a medial unstressed vowel)",
+   "label": "weakening of final stops",
    "edges": 44
   },
   {
    "change": 4,
-   "label": "loss of coda h with compensatory lengthening",
+   "label": "epenthesis in a liquid cluster",
    "edges": 37
   },
   {
    "change": 5,
-   "label": "loss of coda r with compensatory lengthening",
+   "label": "voiceless stops aspirate word-initially",
    "edges": 34
   },
   {
    "change": 6,
-   "label": "intervocalic voicing",
+   "label": "loss of the reduced vowel between consonants",
    "edges": 34
   }
  ],

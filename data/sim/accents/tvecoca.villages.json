@@ -1,0 +1,134 @@
+{
+ "country": "Tvecoca",
+ "language": "alqiran",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Xuryihi",
+   "ipa": "ɕurʲihi",
+   "meaning": "great shadow house",
+   "rank": 1,
+   "population": 0.8,
+   "lon": -10.965,
+   "lat": 15.891
+  },
+  {
+   "name": "Ryihi",
+   "ipa": "rʲihi",
+   "meaning": "house",
+   "rank": 2,
+   "population": 0.4,
+   "lon": -10.85,
+   "lat": 15.814
+  },
+  {
+   "name": "Ryahryafi",
+   "ipa": "rʲahrʲafi",
+   "meaning": "of or like frost fence",
+   "rank": 3,
+   "population": 0.267,
+   "lon": -10.894,
+   "lat": 15.981
+  },
+  {
+   "name": "Paryaxi",
+   "ipa": "parʲaɕi",
+   "meaning": "weak market",
+   "rank": 4,
+   "population": 0.2,
+   "lon": -10.987,
+   "lat": 15.957
+  },
+  {
+   "name": "Xirohxi",
+   "ipa": "ɕiro̞ɕi",
+   "meaning": "Arechi market",
+   "rank": 5,
+   "population": 0.16,
+   "lon": -10.817,
+   "lat": 15.979
+  },
+  {
+   "name": "Ximaakhi",
+   "ipa": "ɕimaakʰi",
+   "meaning": "dove temple",
+   "rank": 6,
+   "population": 0.133,
+   "lon": -10.89,
+   "lat": 15.86
+  },
+  {
+   "name": "Hnyikhwaryihi",
+   "ipa": "hnʲixʷarʲihi",
+   "meaning": "oats house",
+   "rank": 7,
+   "population": 0.114,
+   "lon": -10.847,
+   "lat": 15.917
+  },
+  {
+   "name": "Ryaa",
+   "ipa": "rʲaa",
+   "meaning": "city",
+   "rank": 8,
+   "population": 0.1,
+   "lon": -10.952,
+   "lat": 15.851
+  },
+  {
+   "name": "Xi",
+   "ipa": "ɕi",
+   "meaning": "market",
+   "rank": 9,
+   "population": 0.089,
+   "lon": -10.808,
+   "lat": 15.888
+  },
+  {
+   "name": "Ryikwęryafi",
+   "ipa": "rʲikʷɛrʲafi",
+   "meaning": "of or like fin fence",
+   "rank": 10,
+   "population": 0.08,
+   "lon": -10.918,
+   "lat": 15.805
+  },
+  {
+   "name": "Khi",
+   "ipa": "kʰi",
+   "meaning": "temple",
+   "rank": 11,
+   "population": 0.073,
+   "lon": -10.958,
+   "lat": 15.998
+  },
+  {
+   "name": "Khwohsyaryihi",
+   "ipa": "kʰwo̞sʲarʲihi",
+   "meaning": "weather house",
+   "rank": 12,
+   "population": 0.067,
+   "lon": -10.936,
+   "lat": 15.956
+  },
+  {
+   "name": "Chwongmakhi",
+   "ipa": "kʰʷoŋmakʰi",
+   "meaning": "swan temple",
+   "rank": 13,
+   "population": 0.062,
+   "lon": -10.997,
+   "lat": 15.852
+  },
+  {
+   "name": "Paryafox",
+   "ipa": "parʲafoɕ",
+   "meaning": "weak garden",
+   "rank": 14,
+   "population": 0.057,
+   "lon": -10.801,
+   "lat": 15.839
+  }
+ ]
+}

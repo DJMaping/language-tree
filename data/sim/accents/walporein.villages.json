@@ -1,0 +1,134 @@
+{
+ "country": "Walporein",
+ "language": "easuhuran",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Këkìf",
+   "ipa": "kəki˥ɸ",
+   "meaning": "village",
+   "rank": 1,
+   "population": 0.8,
+   "lon": -10.088,
+   "lat": 17.906
+  },
+  {
+   "name": "Muksharira",
+   "ipa": "mukʃarira",
+   "meaning": "without foal house",
+   "rank": 2,
+   "population": 0.4,
+   "lon": -9.932,
+   "lat": 17.759
+  },
+  {
+   "name": "Ropyohàhra",
+   "ipa": "ro̞pjo̞ha˥hra",
+   "meaning": "Bovana city",
+   "rank": 3,
+   "population": 0.267,
+   "lon": -10.045,
+   "lat": 17.606
+  },
+  {
+   "name": "Òhhayi",
+   "ipa": "o˥haji",
+   "meaning": "prey house",
+   "rank": 4,
+   "population": 0.2,
+   "lon": -10.226,
+   "lat": 17.548
+  },
+  {
+   "name": "Kaweishàhra",
+   "ipa": "kawe̞ʃa˥hra",
+   "meaning": "chicken city",
+   "rank": 5,
+   "population": 0.16,
+   "lon": -9.928,
+   "lat": 17.888
+  },
+  {
+   "name": "Kheipàhmyuki",
+   "ipa": "kʰe̞pa˥hmjuki",
+   "meaning": "side temple",
+   "rank": 6,
+   "population": 0.133,
+   "lon": -9.901,
+   "lat": 18.02
+  },
+  {
+   "name": "Oryë",
+   "ipa": "o̞rjə",
+   "meaning": "flea bridge",
+   "rank": 7,
+   "population": 0.114,
+   "lon": -10.316,
+   "lat": 17.881
+  },
+  {
+   "name": "Ràkjaji",
+   "ipa": "ra˥kʑaʑi",
+   "meaning": "Koura market",
+   "rank": 8,
+   "population": 0.1,
+   "lon": -10.004,
+   "lat": 17.458
+  },
+  {
+   "name": "Nlimpiria",
+   "ipa": "nlimpiria",
+   "meaning": "crab bridge",
+   "rank": 9,
+   "population": 0.089,
+   "lon": -9.731,
+   "lat": 17.779
+  },
+  {
+   "name": "Eiyyeiraryei",
+   "ipa": "e̞jje̞rarje̞",
+   "meaning": "moth bridge",
+   "rank": 10,
+   "population": 0.08,
+   "lon": -10.082,
+   "lat": 17.372
+  },
+  {
+   "name": "Hàhra",
+   "ipa": "ha˥hra",
+   "meaning": "city",
+   "rank": 11,
+   "population": 0.073,
+   "lon": -10.054,
+   "lat": 17.741
+  },
+  {
+   "name": "Hòhrajara",
+   "ipa": "ho˥raʑara",
+   "meaning": "irregular wall",
+   "rank": 12,
+   "population": 0.067,
+   "lon": -9.849,
+   "lat": 17.671
+  },
+  {
+   "name": "Heieiraijara",
+   "ipa": "he̞ːraiʑara",
+   "meaning": "Siva wall",
+   "rank": 13,
+   "population": 0.062,
+   "lon": -10.208,
+   "lat": 17.816
+  },
+  {
+   "name": "Ruwuhiji",
+   "ipa": "ruwuhiʑi",
+   "meaning": "great volcano market",
+   "rank": 14,
+   "population": 0.057,
+   "lon": -10.204,
+   "lat": 17.658
+  }
+ ]
+}

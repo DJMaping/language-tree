@@ -1,0 +1,116 @@
+{
+ "country": "Jshain",
+ "language": "jshainian",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 2,
+ "villages": [
+  {
+   "name": "Àlyèmyuche",
+   "ipa": "a˥ljɛ˥mjukʰe",
+   "meaning": "of or like horse temple",
+   "rank": 3,
+   "population": 0.457,
+   "lon": 79.396,
+   "lat": -0.916
+  },
+  {
+   "name": "Sì",
+   "ipa": "si˥",
+   "meaning": "temple",
+   "rank": 4,
+   "population": 0.343,
+   "lon": 79.015,
+   "lat": -1.541
+  },
+  {
+   "name": "Àyokekìp",
+   "ipa": "a˥jo̞keki˥p",
+   "meaning": "dry season village",
+   "rank": 5,
+   "population": 0.274,
+   "lon": 79.866,
+   "lat": -2.601
+  },
+  {
+   "name": "Rìh",
+   "ipa": "ri˥",
+   "meaning": "house",
+   "rank": 6,
+   "population": 0.228,
+   "lon": 79.089,
+   "lat": -0.071
+  },
+  {
+   "name": "Myerì",
+   "ipa": "mʲɛri˥",
+   "meaning": "Zinata house",
+   "rank": 7,
+   "population": 0.196,
+   "lon": 77.462,
+   "lat": 0.711
+  },
+  {
+   "name": "Nà",
+   "ipa": "na˥",
+   "meaning": "city",
+   "rank": 8,
+   "population": 0.171,
+   "lon": 78.222,
+   "lat": 0.633
+  },
+  {
+   "name": "Rye",
+   "ipa": "rʲɛ",
+   "meaning": "bridge",
+   "rank": 9,
+   "population": 0.152,
+   "lon": 81.753,
+   "lat": -5.034
+  },
+  {
+   "name": "Ìheyheqhye",
+   "ipa": "i˥heʝeqʰjɛ",
+   "meaning": "star wall",
+   "rank": 10,
+   "population": 0.137,
+   "lon": 80.212,
+   "lat": -0.774
+  },
+  {
+   "name": "Leràrì",
+   "ipa": "lera˥ri˥",
+   "meaning": "lazy house",
+   "rank": 11,
+   "population": 0.125,
+   "lon": 82.906,
+   "lat": -5.846
+  },
+  {
+   "name": "Lorìre",
+   "ipa": "lo̞ri˥rɛ",
+   "meaning": "melon city",
+   "rank": 12,
+   "population": 0.114,
+   "lon": 78.529,
+   "lat": 1.493
+  },
+  {
+   "name": "Yàrànà",
+   "ipa": "ja˥ra˥na˥",
+   "meaning": "humbleness city",
+   "rank": 13,
+   "population": 0.105,
+   "lon": 80.191,
+   "lat": -1.827
+  },
+  {
+   "name": "Myuche",
+   "ipa": "mjukʰe",
+   "meaning": "temple",
+   "rank": 14,
+   "population": 0.098,
+   "lon": 82.31,
+   "lat": -5.481
+  }
+ ]
+}

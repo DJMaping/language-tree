@@ -9,68 +9,68 @@
  "changes": [
   {
    "n": 1,
-   "label": "s > h",
+   "label": "loss of intervocalic voiced fricatives",
    "shareOfBasicWords": 0.106,
    "placesWithIt": 0.3160621761658031,
    "example": {
-    "gloss": "there",
-    "standard": "sare",
-    "local": "hare"
+    "gloss": "narrow",
+    "standard": "shizha",
+    "local": "shia"
    }
   },
   {
    "n": 2,
-   "label": "syncope (loss of a medial unstressed vowel)",
-   "shareOfBasicWords": 0.094,
+   "label": "intervocalic spirantisation",
+   "shareOfBasicWords": 0.127,
    "placesWithIt": 0.6269430051813472,
    "example": {
     "gloss": "they",
-    "standard": "kaphara",
-    "local": "kaphra"
+    "standard": "kabila",
+    "local": "kavila"
    }
   },
   {
    "n": 3,
    "label": "h is lost",
-   "shareOfBasicWords": 0.184,
+   "shareOfBasicWords": 0.127,
    "placesWithIt": 0.5751295336787565,
    "example": {
-    "gloss": "we",
-    "standard": "hãm",
-    "local": "ãm"
+    "gloss": "four",
+    "standard": "miha",
+    "local": "mia"
    }
   },
   {
    "n": 4,
-   "label": "apocope (loss of the final unstressed vowel)",
-   "shareOfBasicWords": 0.352,
+   "label": "k > t͡ʃ before a front vowel",
+   "shareOfBasicWords": 0.057,
    "placesWithIt": 0.21761658031088082,
    "example": {
     "gloss": "they",
-    "standard": "kaphara",
-    "local": "kaphar"
+    "standard": "kabila",
+    "local": "chabila"
    }
   },
   {
    "n": 5,
-   "label": "i merges into e",
-   "shareOfBasicWords": 0.219,
+   "label": "f > h",
+   "shareOfBasicWords": 0.184,
    "placesWithIt": 0.49222797927461137,
    "example": {
-    "gloss": "two",
-    "standard": "shuhi",
-    "local": "shuhe"
+    "gloss": "scratch",
+    "standard": "fahi",
+    "local": "hahi"
    }
   },
   {
    "n": 6,
-   "label": "k > t͡ʃ before a front vowel",
-   "shareOfBasicWords": 0.032,
+   "label": "voiceless stops aspirate word-initially",
+   "shareOfBasicWords": 0.131,
    "placesWithIt": 0.6424870466321243,
    "example": {
     "gloss": "they",
-    "standard": "kaphara",
-    "local": "chaphara"
+    "standard": "kabila",
+    "local": "khabila"
    }
   }
  ],
@@ -223,12 +223,12 @@
  "isoglosses": [
   {
    "change": 1,
-   "label": "s > h",
+   "label": "loss of intervocalic voiced fricatives",
    "edges": 23
   },
   {
    "change": 2,
-   "label": "syncope (loss of a medial unstressed vowel)",
+   "label": "intervocalic spirantisation",
    "edges": 5
   },
   {
@@ -238,17 +238,17 @@
   },
   {
    "change": 4,
-   "label": "apocope (loss of the final unstressed vowel)",
+   "label": "k > t͡ʃ before a front vowel",
    "edges": 24
   },
   {
    "change": 5,
-   "label": "i merges into e",
+   "label": "f > h",
    "edges": 4
   },
   {
    "change": 6,
-   "label": "k > t͡ʃ before a front vowel",
+   "label": "voiceless stops aspirate word-initially",
    "edges": 6
   }
  ],
