@@ -142,7 +142,18 @@ share of known centuries.
   `maps/lost/` holds maps at 4000 and 2000 BFA, 1000 BFA, 0, 500, 1000 and
   1400 AFA. On these, only languages that will be lost are named, each with
   the year it died.
-- `canon-dates.json`: proposals only. For each chart language the run matched,
+- `canon-dates.json`: proposals only. **Checked 19 Dec 2026, and not yet
+  usable.** Of 103 chart languages whose date comes from the run itself:
+  - the run's line begins a median 2,400 years before the chart's date;
+  - 80 are more than 300 years earlier, and only 20 are within 300 years.
+
+  For example, the run has Trian's line separate from 5800 BFA, against the
+  chart's 690 AFA. The cause is that the run's regional speech never fully
+  merges again: a region stays its own line from the first time it differs.
+  The chart instead dates the moment a standard split off. The two measure
+  different things, so these numbers should not replace chart dates. A fix is
+  to date a split from when the two lines last shared one standard (a
+  capital's pull) rather than from first difference. For each chart language the run matched,
   it gives when the language's own line began in the run, beside the chart's
   date. Late splits (1550 on) are mostly the steering drawing DJ's 1765 borders,
   so they are not real dates.
@@ -359,16 +370,22 @@ languages are counted together. Land areas per macroarea are rounded.
 | South America | 622 | 35 | 109 |
 | all | 7800 | 57 (42 without Papunesia) | 421 |
 
-| Andah (blind run, `andah-sim earth blind`) | 0 AFA | 1500 | 1765 |
+| Andah (blind run, `andah-sim earth blind`, after the ground change) | 0 AFA | 1500 | 1765 |
 |---|---|---|---|
-| languages per million km² | 49 | 38 | 28 |
-| languages under 10,000 speakers | 63% | 58% | 58% |
-| biggest ten languages' share of people | 7% | 13% | 21% |
-| families spoken (DJ's + older peoples) | 12 + 332 | 13 + 224 | 13 + 156 |
+| languages per million km² | 27 | 20 | 13 |
+| languages under 10,000 speakers | 54% | 43% | 43% |
+| biggest ten languages' share of people | 12% | 20% | 34% (steered: 37%) |
+| families spoken (DJ's + older peoples) | 12 + 322 | 13 + 205 | 13 + 146 |
 
-- **Density before modern times is Earth-like:** Africa has 73 per million
-  km², Eurasia 33. There is no hotspot like New Guinea: the run has no place
-  where people stay put in small valleys for 40,000 years.
+- **Density before modern times is a little below Earth's.** Andah has 27
+  per million km² in 0 AFA; Earth has 33 in Eurasia and 73 in Africa. Before
+  the ground change Andah had 49. Coarser grain on thin land is the cause.
+  There is no hotspot like New Guinea, because the run has no place where
+  people stay put in small valleys for 40,000 years.
+- **Big languages are now Earth-like.** In 1765 the biggest ten hold 34–37%
+  of people. On Earth today, the ten biggest by first-language speakers
+  (Mandarin to Vietnamese) hold about 38%, by Ethnologue-style figures from
+  memory.
 - **Families: the steered run keeps only DJ's 14.**
   - The blind run keeps 150 to 330 older families and isolates. Earth has
     about 420.
