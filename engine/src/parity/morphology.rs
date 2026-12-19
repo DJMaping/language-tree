@@ -230,3 +230,30 @@ pub fn type_measure(f: &str, a: &[Value]) -> Result<Value, String> {
         _ => panic!("type-measure has no {}", f),
     })
 }
+
+// --- syntax/drift ----------------------------------------------------------------------------------------------
+
+use crate::syntax::drift as Dr;
+
+pub fn drift(f: &str, a: &[Value]) -> Result<Value, String> {
+    Ok(match f {
+        "coreCaseDistinctness" => { let p: Option<Paradigm> = opt(a.first()); to(&Dr::core_case_distinctness(p.as_ref())) }
+        "arealOrderPressure" => to(&Dr::areal_order_pressure(optv(a.first()).and_then(|x| x.as_object()), optv(a.get(1)).and_then(|x| x.as_object()))),
+        "contactWeight" => json!(Dr::contact_weight(&a[0], a.get(1).map_or(1.0, f64v))),
+        "planSyntaxChange" => {
+            let syntax = optv(a.first()).and_then(|x| x.as_object());
+            let p: Option<Paradigm> = opt(a.get(1));
+            let child: Option<Dr::CaseDistinctness> = opt(a.get(2));
+            let parts: Vec<&str> = a[3].as_array().unwrap().iter().map(|p| p.as_str().unwrap()).collect();
+            let mut rng = crate::rng::derive(&parts);
+            let o = &a[4];
+            let areal: Vec<Value> = o.get("areal").and_then(|x| x.as_array()).cloned().unwrap_or_default();
+            let out = Dr::plan_syntax_change(syntax, p.as_ref(), child.as_ref(), &mut rng, o.get("from").map_or(f64::NAN, f64v),
+                optv(o.get("to")).map(f64v), optv(o.get("rate")).map_or(1.0, f64v), &areal);
+            json!({"out": out, "after": rng.next()})
+        }
+        "applySyntaxChanges" => to(&Dr::apply_syntax_changes(optv(a.first()).and_then(|x| x.as_object()), &a[1].as_array().cloned().unwrap_or_default())),
+        "formatSyntaxChanges" => json!(Dr::format_syntax_changes(&a[0].as_array().cloned().unwrap_or_default())),
+        _ => panic!("drift has no {}", f),
+    })
+}

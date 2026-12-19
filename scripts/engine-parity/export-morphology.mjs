@@ -321,7 +321,7 @@ if (doing('classifiers')) {
 // each of those worn down (cells cut short, so endings fall together and stems change)
 // ---------------------------------------------------------------------------------------------------------------
 const paradigmSets = [];
-if (doing('erosion') || doing('type-measure')) {
+if (doing('erosion') || doing('type-measure') || doing('drift')) {
     const P2 = await import('../../js/engine/morphology/paradigm.js');
     const MORPHS2 = [{ type: 'agglutinative' }, { type: 'fusional' }, { type: 'polysynthetic' }, { type: 'isolating', gender: 'animacy', genders: ['AN', 'IN'] },
         { type: 'agglutinative', personPosition: 'prefix' }, { type: 'agglutinative', personPosition: 'prefix', tensePosition: 'prefix' },
@@ -445,6 +445,76 @@ if (doing('type-measure')) {
         push(M, run(fn, [{ ...ps.paradigm, classes: {} }, pack([]), ps.syntax], (p, e, s) => T[fn]({ paradigm: p, entries: unpack(e), syntax: s })));
         push(M, run(fn, [ps.paradigm, pack([]), ps.syntax], (p, e, s) => T[fn]({ paradigm: p, entries: unpack(e), syntax: s })));
     }
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// drift
+// ---------------------------------------------------------------------------------------------------------------
+if (doing('drift')) {
+    const M = 'drift';
+    const D = await import('../../js/engine/syntax/drift.js');
+    /** A paradigm cut to what drift reads: the categories, and each noun class's core cells. */
+    const slim = (p) => (p ? { ...p, classes: Object.fromEntries(Object.entries(p.classes).map(([k, c]) => [k, { ...c, cells: c.pos === 'n' ? Object.fromEntries(Object.entries(c.cells || {}).filter(([n]) => /^(NOM|ACC|ABS|ERG)\.SG$/.test(n))) : {} }])) } : null);
+    const plan = (syntax, paradigm, child, seed, opts) => run('planSyntaxChange', [syntax, paradigm, child, seed, opts], (sy, pa, ch, sd, o) => {
+        const rng = derive(...sd);
+        const r = D.planSyntaxChange({ syntax: sy ?? undefined, paradigm: pa ?? undefined }, ch, rng, { ...o, to: o.to ?? undefined });
+        return { out: r, after: rng.next() };
+    });
+    let s = 0;
+    recorded('planSyntaxChange').forEach((c) => {
+        const [ps, child, , opts] = c.args;
+        push(M, plan(ps.syntax ?? null, slim(ps.paradigm), child ?? null, ['parity', 'drift-real', String(s++)], opts || {}));
+    });
+    const paras = paradigmSets.map((ps) => slim(ps.paradigm));
+    for (const p of paras) {
+        push(M, run('coreCaseDistinctness', [p], D.coreCaseDistinctness));
+        push(M, run('coreCaseDistinctness', [{ ...p, categories: { ...p.categories, alignment: 'erg-abs' } }], D.coreCaseDistinctness));
+    }
+    push(M, run('coreCaseDistinctness', [null], D.coreCaseDistinctness));
+    const syntaxes = statesList.map((st) => st.syntax).filter(Boolean);
+    const VARIANTS = [{}, { freedom: 'free', dominant: false }, { freedom: 'free', dominant: true }, { freedom: 'flexible' }, { freedom: 'rigid' },
+        { order: 'VSO', headFinal: false }, { order: 'VOS', headFinal: false, freedom: 'free' }, { order: 'SVO', headFinal: false, freedom: 'flexible' },
+        { order: 'SOV', headFinal: true, freedom: 'free', adjective: 'AdjN', numeral: 'NNum', demonstrative: 'NDem' }, { order: 'OVS', headFinal: true },
+        { negation: 'before', polar: 'particle-final' }, { negation: 'double', polar: 'intonation' }, { negation: 'aux', polar: 'verb-suffix' },
+        { negation: 'suffix', polar: 'inversion' }, { adposition: 'mixed', adpositionWas: 'postposition', genitive: 'mixed', relative: 'mixed' },
+        { adjective: 'mixed', adjectiveWas: null }, { headFinal: null }, { order: 'VSO', headFinal: true, adposition: 'postposition' }];
+    const donors = syntaxes.flatMap((sy) => [sy, { ...sy, order: 'SOV', headFinal: true, adposition: 'postposition', genitive: 'GenN', polar: 'particle-final' },
+        { ...sy, order: 'VSO', headFinal: false, negation: 'prefix', adjective: 'mixed', adjectiveWas: 'AdjN', demonstrative: 'DemN' }]);
+    const KINDS = ['superstrate', 'loan', 'areal', 'substrate', 'other', undefined];
+    for (const a of donors) for (const b of donors.slice(0, 6)) push(M, run('arealOrderPressure', [a, b], D.arealOrderPressure));
+    push(M, run('arealOrderPressure', [null, syntaxes[0]], D.arealOrderPressure));
+    for (const kind of KINDS) for (const strength of [undefined, 0, 1, 2, 3.5, 6]) for (const rate of [1, 0.5, 3]) push(M, run('contactWeight', [{ kind, strength }, rate], D.contactWeight));
+    const g3 = derive('parity', 'drift-inputs');
+    let k = 0;
+    for (const base of syntaxes) {
+        for (const v of VARIANTS) {
+            const syntax = { ...base, ...v };
+            for (let r = 0; r < 14; r++) {
+                const pi = g3.int(0, paras.length - 1);
+                const p = g3.bool(0.85) ? paras[pi] : null;
+                const childP = g3.bool(0.7) ? paras[(pi + paras.length / 2) % paras.length] : null;
+                const child = childP ? D.coreCaseDistinctness(childP) : (g3.bool(0.5) ? { share: g3.float(0, 1), classes: 3, distinct: 1, cases: ['NOM', 'ACC'] } : null);
+                const from = g3.int(-3000, 1500);
+                const span = g3.pick([0, 50, 250, 800, 1500, 3000, 6000]);
+                const areal = g3.bool(0.4) ? Array.from({ length: g3.int(1, 4) }, () => ({ kind: g3.pick(KINDS), strength: g3.pick([undefined, 1, 2, 4]), from: g3.bool(0.8) ? `lang-${g3.int(1, 9)}` : undefined,
+                    year: g3.bool(0.5) ? from + g3.int(0, span) : undefined, donorSyntax: g3.bool(0.9) ? g3.pick(donors) : null })) : [];
+                const opts = { from, to: g3.bool(0.95) ? from + span : null, rate: g3.pick([1, 1, 0.4, 2.5, 6]), areal };
+                const c = plan(syntax, p, child, ['parity', 'drift', String(k++)], opts);
+                push(M, c);
+                const events = c.out.out;
+                if (Array.isArray(events)) {
+                    push(M, run('applySyntaxChanges', [syntax, events], D.applySyntaxChanges));
+                    if (events.length) push(M, run('formatSyntaxChanges', [events], D.formatSyntaxChanges));
+                }
+            }
+        }
+    }
+    push(M, plan(null, paras[0], null, ['parity', 'drift', 'none'], { from: 0, to: 100 }));
+    push(M, run('applySyntaxChanges', [null, []], D.applySyntaxChanges));
+    push(M, run('applySyntaxChanges', [{ ...syntaxes[0], changes: [{ year: 1 }] }, [{ parameter: 'order', from: 'SOV', to: 'VSO', year: 2 }, { parameter: 'adposition', from: 'x', to: 'mixed' },
+        { parameter: 'adposition', from: 'mixed', to: 'preposition' }, { parameter: 'freedom', from: 'free', to: 'rigid' }, { parameter: 'order', to: 'XYZ' }, { parameter: 'freedom', to: 'free' }]], D.applySyntaxChanges));
+    push(M, run('formatSyntaxChanges', [[]], D.formatSyntaxChanges));
+    push(M, run('formatSyntaxChanges', [[{ parameter: 'adposition', from: 'a', to: 'b', year: 3, cause: 'x', note: 'n' }, { parameter: 'weird', year: -12345 }]], D.formatSyntaxChanges));
 }
 
 /**
