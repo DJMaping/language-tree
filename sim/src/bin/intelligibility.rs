@@ -156,6 +156,7 @@ fn core_class(id: &str, fam: &str) -> (Option<String>, bool) {
     (None, false)
 }
 
+fn compound_t() -> f32 { static T: std::sync::OnceLock<f32> = std::sync::OnceLock::new(); *T.get_or_init(|| std::env::var("COMPOUND_T").ok().and_then(|v| v.parse().ok()).unwrap_or(0.4)) }
 struct PairStat { lex: f32, pld: f32, p: f32 }
 
 /// l listens to s.
@@ -167,7 +168,7 @@ fn compare(l: &Lang, s: &Lang, w: &[f32], kappa: f32) -> PairStat {
         tot += w[g];
         let mut cog = match (&l.class[g], &s.class[g]) { (Some(a), Some(b)) => a == b, _ => false };
         // two compounds of one family: inherited when they still look alike
-        if !cog && same_fam && l.compound[g] && s.compound[g] && dist(wa, wb, &l.inv, false) <= 0.4 { cog = true; }
+        if !cog && same_fam && l.compound[g] && s.compound[g] && dist(wa, wb, &l.inv, false) <= compound_t() { cog = true; }
         if cog {
             let d = dist(wa, wb, &l.inv, true);
             shared += w[g]; dsum += w[g] * d; psum += w[g] * (-kappa * d).exp();
@@ -193,22 +194,27 @@ const ANCHORS: &[(&str, f32, f32, f32)] = &[
     ("Danish-German", 0.60, 0.50, 5.0),
 ];
 /// Running speech and context lift word-level recognition (Gooskens: sentence and cloze scores sit above isolated-word scores).
-const CTX: f32 = 1.4;
-fn held_out(n: &str) -> bool { matches!(n, "Dutch-German" | "Spanish-Portuguese" | "Spanish-Italian") }
-fn model_i(lex: f32, pld: f32, kappa: f32, beta: f32) -> f32 { (CTX * 100.0 * ((1.0 - lex) * (-kappa * pld).exp()).powf(beta)).min(100.0) }
-fn fit() -> (f32, f32, f32) {
-    let mut best = (9e9f32, 0.0f32, 0.0f32);
-    let mut k = 1.0f32;
-    while k <= 3.0 {
+/// The lift (ctx), kappa and beta are fitted together on all eight Earth pairs; no pair is held out.
+fn model_i(lex: f32, pld: f32, p: (f32, f32, f32)) -> f32 { (p.2 * 100.0 * ((1.0 - lex) * (-p.0 * pld).exp()).powf(p.1)).min(100.0) }
+/// Least squares over every anchor except `skip` (None = all). Returns (kappa, beta, ctx) and the rmse.
+fn fit(skip: &[usize]) -> ((f32, f32, f32), f32) {
+    let mut best = (9e9f32, (0.0f32, 0.0f32, 0.0f32));
+    let n = ANCHORS.iter().enumerate().filter(|(i, _)| !skip.contains(i)).count() as f32;
+    let mut k = 0.1f32;
+    while k <= 4.0 {
         let mut b = 0.5f32;
-        while b <= 6.0 {
-            let e: f32 = ANCHORS.iter().filter(|a| !held_out(a.0)).map(|a| (model_i(a.1, a.2, k, b) - a.3).powi(2)).sum();
-            if e < best.0 { best = (e, k, b); }
+        while b <= 5.0 {
+            let mut c = 1.0f32;
+            while c <= 3.0 {
+                let e: f32 = ANCHORS.iter().enumerate().filter(|(i, _)| !skip.contains(i)).map(|(_, a)| (model_i(a.1, a.2, (k, b, c)) - a.3).powi(2)).sum();
+                if e < best.0 { best = (e, (k, b, c)); }
+                c += 0.05;
+            }
             b += 0.05;
         }
         k += 0.05;
     }
-    (best.1, best.2, (best.0 / ANCHORS.iter().filter(|a| !held_out(a.0)).count() as f32).sqrt())
+    (best.1, (best.0 / n).sqrt())
 }
 
 // ---------------------------------------------------------------- drawing
@@ -311,9 +317,13 @@ fn main() -> anyhow::Result<()> {
         Lang { id: id.clone(), name: byid[id.as_str()]["name"].as_str().unwrap_or(id).to_string(), fam, words, class, compound, inv }
     }).collect();
 
-    let (kappa, beta, rmse) = fit();
-    eprintln!("fit kappa {kappa:.2} beta {beta:.2} rmse {rmse:.1}");
-    let anchors: Vec<Value> = ANCHORS.iter().map(|a| json!({"pair": a.0, "held_out": held_out(a.0), "lexical": a.1, "phonetic": a.2, "tested": a.3, "model": r1(model_i(a.1, a.2, kappa, beta))})).collect();
+    let ((kappa, beta, ctx), rmse) = fit(&[]);
+    let dk: Vec<usize> = ANCHORS.iter().enumerate().filter(|(_, a)| a.0.contains("Danish")).map(|(i, _)| i).collect();
+    let (pnd, rmse_nd) = fit(&dk);
+    let needed = |i: usize| -> f64 { let a = ANCHORS[i]; let (mut lo, mut hi) = (0.0f32, 1.5f32); for _ in 0..40 { let m = (lo + hi) / 2.0; if model_i(a.1, m, (kappa, beta, ctx)) > a.3 { lo = m } else { hi = m } } r1(lo) / 1.0 };
+    let loo: Vec<f32> = (0..ANCHORS.len()).map(|i| { let (p, _) = fit(&[i]); model_i(ANCHORS[i].1, ANCHORS[i].2, p) }).collect();
+    eprintln!("fit kappa {kappa:.2} beta {beta:.2} ctx {ctx:.2} rmse {rmse:.1}");
+    let anchors: Vec<Value> = ANCHORS.iter().enumerate().map(|(i, a)| json!({"pair": a.0, "leave_one_out": r1(loo[i]), "model_without_danish_pairs": r1(model_i(a.1, a.2, pnd)), "phonetic_distance_that_would_match": needed(i), "loo_error": r1(loo[i] - a.3), "lexical": a.1, "phonetic": a.2, "tested": a.3, "model": r1(model_i(a.1, a.2, (kappa, beta, ctx)))})).collect();
 
     // every ordered pair, in parallel
     let rows: Vec<Vec<(f32, f32, f32)>> = {
@@ -321,7 +331,7 @@ fn main() -> anyhow::Result<()> {
         (0..n).into_par_iter().map(|i| (0..n).map(|j| {
             if i == j { return (100.0, 0.0, 0.0); }
             let st = compare(&ls[i], &ls[j], &w, kappa);
-            ((CTX * 100.0 * st.p.powf(beta)).min(100.0), st.lex, st.pld)
+            ((ctx * 100.0 * st.p.powf(beta)).min(100.0), st.lex, st.pld)
         }).collect()).collect()
     };
     let mut dir = vec![0f32; n * n]; let mut lexm = vec![0f32; n * n]; let mut pldm = vec![0f32; n * n];
@@ -342,7 +352,7 @@ fn main() -> anyhow::Result<()> {
         "_readme": "dir[i*n+j] = how well language i's speaker understands language j (0-100). shared[i*n+j] = % of the weighted basic meanings the two share a source for. Order: families, then the chart's tree.",
         "n": n, "ids": ls.iter().map(|l| &l.id).collect::<Vec<_>>(), "names": ls.iter().map(|l| &l.name).collect::<Vec<_>>(),
         "families": ls.iter().map(|l| l.fam.clone()).collect::<Vec<_>>(), "familyNames": fam_order.iter().map(|f| json!([f, fam_name(f)])).collect::<Vec<_>>(),
-        "dir": q, "shared": shared, "kappa": kappa, "beta": beta,
+        "dir": q, "shared": shared, "kappa": kappa, "beta": beta, "ctx": ctx,
     }))?)?;
 
     // extremes
@@ -391,7 +401,7 @@ fn main() -> anyhow::Result<()> {
         chains.push(e);
     }
     let sums = json!({
-        "n_living": n, "kappa": kappa, "beta": beta, "fit_rmse_points": r1(rmse), "anchors": anchors,
+        "n_living": n, "kappa": kappa, "beta": beta, "ctx": ctx, "fit_rmse_points": r1(rmse), "fit_without_danish": {"kappa": pnd.0, "beta": pnd.1, "ctx": pnd.2, "rmse_on_rest": r1(rmse_nd)}, "loo_rmse": r1((loo.iter().zip(ANCHORS).map(|(m, a)| (m - a.3).powi(2)).sum::<f32>() / 8.0).sqrt()), "anchors": anchors,
         "within_family": band(&within), "across_family": band(&across),
         "within_most": fmt(&top(&within, 12, true)), "within_least": fmt(&top(&within, 12, false)),
         "across_most": fmt(&top(&across, 12, true)), "across_least": fmt(&top(&across, 12, false)),
