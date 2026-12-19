@@ -20,3 +20,5 @@ pub mod text;
 // --- soundchange/rule, soundchange/catalogue, lexicon/{etymology,semantics,idioms,doublets,learned,wider,relabel,therapy,swadesh}
 pub mod soundchange;
 pub mod lexicon;
+// --- export/lexurgy (soundchange/apply is in soundchange/, lexicon/{names,register,toponyms,placenames} in lexicon/)
+pub mod export;
