@@ -109,7 +109,7 @@ gave, and the Rust panics on a call the JS never made.
 | lexurgy (every edge of 26 families, catalogue-built and odd rules) | 5,241 | 0 |
 | names (5 recorded family projects, 32 states; 2,522 `scoreName` on canon cities and made names) | 3,664 | 0 |
 | register (12 recorded family projects; colloquial, formal, dialects on every language) | 182 | 0 |
-| toponyms (8 recorded family projects; the archaic layer, 1,050 `carryForward`, all four opacity readings) | 1,286 | 0 |
+| toponyms (8 recorded family projects; the archaic layer, 1,050 `carryForward`, all four opacity readings, `describeName` on names whose word died) | 1,350 | 0 |
 | placenames (9 countries as `build-placenames.js` makes them, colonies copying their homelands, `taken` carried between them; 360 `namingHabit`; `englishName` on every canon town and made name; NFKD and `englishName`'s letter pipeline over every code point) | 415 | 0 |
 
 To add a module:

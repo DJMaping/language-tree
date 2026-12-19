@@ -80,7 +80,8 @@ pub struct Finding {
 #[derive(Clone, Debug)]
 pub struct Opacity { pub reading: &'static str, pub opaque: bool, pub elements: Vec<Finding>, pub note: &'static str }
 
-fn opacity_note(reading: &str) -> &'static str {
+/// `OPACITY_NOTES[reading]`
+pub fn opacity_note(reading: &str) -> &'static str {
     match reading {
         "transparent" => "Every element is still visible and still an ordinary word — a speaker can read this name.",
         "the word died" => "The name is phonologically intact; what is missing is the vocabulary. English \"Wednesbury\" is perfectly recoverable as Woden's fort, and means nothing to anyone, because English has neither Woden nor burh.",

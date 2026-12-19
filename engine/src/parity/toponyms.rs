@@ -65,6 +65,7 @@ pub fn eval(f: &str, a: &[Value]) -> Result<Value, String> {
             Value::Object(o)
         }
         "formatNameLayer" => json!(format_name_layer(&[])),
+        "describeOpaque" => { let n = topo_from(&a[0]); json!({ "describe": describe_name(&n), "layer": format_name_layer(&[n]) }) }
         _ => panic!("toponyms has no {}", f),
     })
 }
@@ -72,4 +73,19 @@ pub fn eval(f: &str, a: &[Value]) -> Result<Value, String> {
 trait AncState { fn state_of_anc(&self, id: &str) -> std::rc::Rc<crate::lexicon::names::NameState>; }
 impl AncState for Mock {
     fn state_of_anc(&self, id: &str) -> std::rc::Rc<crate::lexicon::names::NameState> { crate::lexicon::names::Project::state_of(self, id).expect("ancestor state") }
+}
+
+/// A name rebuilt from the export's JSON (describeName and formatNameLayer only read these fields).
+pub fn topo_from(n: &Value) -> TopoName {
+    let o = &n["opacity"];
+    let reading: &'static str = ["transparent", "the word died", "worn past recognition", "wholly opaque"].into_iter().find(|r| Some(*r) == o["reading"].as_str()).expect("reading");
+    TopoName {
+        kind: n["kind"].as_str().unwrap().into(), ancestor_id: String::new(), ancestor_name: n["stratum"]["ancestorName"].as_str().map(|s| s.to_string()), depth: 0.0, note: "",
+        coined_form: n["coinedForm"].as_str().unwrap().into(), coined_spelling: String::new(), coined_gloss: n["coinedGloss"].as_str().unwrap().into(), elements: vec![],
+        form: vec![], ipa: n["ipa"].as_str().unwrap().into(), spelling: n["spelling"].as_str().unwrap().into(), steps: vec![],
+        opacity: Some(Opacity { reading, opaque: reading != "transparent", note: opacity_note(reading), elements: o["elements"].as_array().unwrap().iter().map(|e| Finding {
+            gloss: e["gloss"].as_str().unwrap().into(), proto_form: e["protoForm"].as_str().unwrap().into(), modern_reflex: e["modernReflex"].as_str().unwrap().into(),
+            recoverable: e["recoverable"].as_bool().unwrap(), word_survives: e["wordSurvives"].as_bool().unwrap(), modern_word: e["modernWord"].as_str().map(|s| s.to_string()),
+            displaced_by: e["displacedBy"].clone(), displaced_at: e["displacedAt"].clone() }).collect() }),
+    }
 }

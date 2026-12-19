@@ -68,6 +68,19 @@ for (const lang of LANGS) {
     }
 }
 function k2ipa(st, g) { const e = st.entries[g.int(0, st.entries.length - 1)]; return e.ipa + (g.bool(0.5) ? st.entries[g.int(0, st.entries.length - 1)].ipa : ''); }
+// describeName and formatNameLayer on names whose word died (the coined layers above are all transparent or worn)
+const opaque = cases.filter((c) => c.fn === 'analyseOpacity' && c.out && c.out.reading !== 'transparent' && c.out.reading !== 'worn past recognition');
+for (const [i, c] of opaque.entries()) {
+    const n = { kind: ['river', 'settlement', 'mountain'][i % 3], stratum: { ancestorName: i % 4 ? 'Old ' + c.args[2] : undefined }, coinedForm: c.args[1].elements.map((e) => e.gloss).join(''),
+        coinedGloss: c.args[1].elements.map((e) => e.gloss).join(' '), spelling: 'Ʃpelt'.repeat(i % 3) + c.args[1].ipa, ipa: c.args[1].ipa, opacity: c.out };
+    cases.push({ fn: 'describeOpaque', args: [n], out: { describe: T.describeName(n), layer: T.formatNameLayer([n]) } });
+    // (and with a replacement date, which the real states here never record on a dead element)
+    if (i < 12) {
+        const m = structuredClone(n);
+        for (const e of m.opacity.elements) if (!e.wordSurvives) e.displacedAt = [650, -1200.5, 0][i % 3];
+        cases.push({ fn: 'describeOpaque', args: [m], out: { describe: T.describeName(m), layer: T.formatNameLayer([m]) } });
+    }
+}
 cases.push({ fn: 'STRATA', args: [], out: plain(T.STRATA) });
 cases.push({ fn: 'formatNameLayer', args: [[]], out: T.formatNameLayer([]) });
 const all = [R.dump(), ...cases];
