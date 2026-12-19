@@ -24,14 +24,16 @@ const only = oi > 0 ? new Set(process.argv[oi + 1].split(',')) : null;
 const want = (m) => !only || only.has(m);
 const cases = [];
 const copy = (x) => JSON.parse(JSON.stringify(plain(x)));
+/** Trailing undefined args are left off (JSON would make them null, which a default does not replace). */
+const trim = (args) => { const a = args.slice(); while (a.length && a[a.length - 1] === undefined) a.pop(); return a; };
 /** A case: the JS runs on a plain copy of the args, so both sides start from the same objects. */
 function run(fn, args, f) {
-    const a = copy(args);
+    const a = copy(trim(args));
     try { cases.push({ fn, args: a, out: plain(f(...copy(a))) }); } catch (e) { cases.push({ fn, args: a, out: { $throw: e.message } }); }
 }
 /** A case whose JS needs things that are not data (an rng, step functions): `make` builds them from the plain args. */
 function runWith(fn, args, make) {
-    const a = copy(args);
+    const a = copy(trim(args));
     try { cases.push({ fn, args: a, out: plain(make(copy(a))) }); } catch (e) { cases.push({ fn, args: a, out: { $throw: e.message } }); }
 }
 const rngOf = (parts) => derive(...parts);
@@ -154,6 +156,57 @@ if (want('hands')) {
         if (r.bool(0.5) || st.signs.length > 63) run('hands.archScript', [st.signs], H.archScript);
     }
     for (let i = 0; i < 20; i++) { const sg = r.sample(rand, r.int(1, 30)).map((g, k) => ({ id: 's' + k, glyph: g, marked: r.bool(0.2) ? 1 : undefined })); run('hands.rasmScript', [sg], H.rasmScript); run('hands.archScript', [sg], H.archScript); }
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// evolve: every change on every input glyph, with the option sets the build uses; rng as derive parts
+// ---------------------------------------------------------------------------------------------------------------
+const OPTS = {
+    simplify: [undefined, { maxStrokes: 3 }, { maxStrokes: 5 }, { maxStrokes: 4, keep: 1, tolerance: 0.03 }, { maxStrokes: 2, keep: 0 }],
+    straighten: [undefined, { snap: 45 }, { snap: 0 }, { snap: 30 }],
+    cursivise: [undefined, { slant: 0.1 }, { slant: 0.06 }, { slant: 0.1, join: 0.3 }, { slant: 0 }],
+    typeset: [undefined, { maxStrokes: 3 }, { maxStrokes: 4, grid: 24 }, { maxStrokes: 12, grid: 24, snapDeg: 12 }, { maxStrokes: 3, snapDeg: 40, square: true }, { square: true }],
+    lattice: [undefined, { maxStrokes: 4, rows: 5 }, { maxStrokes: 3 }, { maxStrokes: 3, rows: 5 }],
+    headLoops: [undefined, { share: 0.5 }, { share: 1, r: 0.05 }],
+    roundHand: [undefined, { bow: 0.12 }],
+    finish: [undefined, { maxStrokes: 12 }, { snapDeg: 20, weld: 0.08, reach: 0.2, maxStrokes: 3 }],
+};
+const STYLES = [null, { aspect: 1, slant: 0, round: 0, headline: false, tall: 0 }, { aspect: 0.9, slant: 0.04, round: -0.07, headline: false, tall: 0 }, { aspect: 1.2, slant: 0.1, round: 0.5, headline: true, tall: 0.1 }, { aspect: 0.85, slant: 0, round: -0.6, headline: false }, { aspect: 1.1, slant: 0.12, round: 0.9 }];
+if (want('evolve')) {
+    const r = derive('parity', 'script', 'evolve');
+    for (const [i, g] of glyphs.entries()) {
+        const rp = ['parity', 'evolve', String(i)];
+        const o = (k) => OPTS[k][i % OPTS[k].length];
+        runWith('evolve.drift', [g, rp, r.pick([undefined, 0.03, 0.02, 0.01])], ([g, p, a]) => E.drift(g, rngOf(p), a));
+        runWith('evolve.simplify', [g, rp, o('simplify')], ([g, p, x]) => E.simplify(g, rngOf(p), x));
+        runWith('evolve.straighten', [g, rp, o('straighten')], ([g, p, x]) => E.straighten(g, rngOf(p), x));
+        runWith('evolve.cursivise', [g, rp, o('cursivise')], ([g, p, x]) => E.cursivise(g, rngOf(p), x));
+        run('evolve.rotate', [g, r.pick([90, -90, 180, 15])], E.rotate);
+        run('evolve.mirror', [g], E.mirror);
+        run('evolve.standardise', [g], E.standardise);
+        run('evolve.typeset', [g, o('typeset')], E.typeset);
+        runWith('evolve.lattice', [g, rp, o('lattice')], ([g, p, x]) => E.lattice(g, rngOf(p), x));
+        run('evolve.tidy', [g], E.tidy);
+        runWith('evolve.headLoops', [g, rp, o('headLoops')], ([g, p, x]) => E.headLoops(g, rngOf(p), x));
+        runWith('evolve.roundHand', [g, rp, o('roundHand')], ([g, p, x]) => E.roundHand(g, rngOf(p), x));
+        runWith('evolve.circlise', [g, rp], ([g, p]) => E.circlise(g, rngOf(p)));
+        run('evolve.unframe', [g], E.unframe);
+        runWith('evolve.thaiBody', [g, rp], ([g, p]) => E.thaiBody(g, rngOf(p)));
+        run('evolve.finish', [g, o('finish')], E.finish);
+        if (i % 2 === 0) for (const st of STYLES.slice(1)) run('evolve.applyStyle', [g, st, STYLES[r.int(0, STYLES.length - 1)]], E.applyStyle);
+        run('evolve.applyStyle', [g, null], E.applyStyle);
+        for (const s of g.strokes.slice(0, 2)) run('evolve.peucker', [s.pts, r.pick([0.06, 0.12, 0.03, 0.0001])], E.peucker);
+        run('evolve.joinTouching', [g.strokes, r.pick([0.05, 0.22, 0.3])], E.joinTouching);
+        // a chain of changes, as a stage applies them
+        if (i % 5 === 0) runWith('evolve.chain', [g, rp], ([g, p]) => { const q = rngOf(p); return E.finish(E.typeset(E.cursivise(E.simplify(E.straighten(g, q), q, { maxStrokes: 3 }), q), { maxStrokes: 4 })); });
+    }
+    for (let k = 0; k < 300; k++) {
+        const parent = k % 3 === 0 ? null : STYLES[1 + (k % (STYLES.length - 1))];
+        runWith('evolve.houseStyle', [['parity', 'style', String(k)], parent, r.pick([undefined, 0.35, 0.08, 0.15])], ([p, parent, f]) => E.houseStyle(rngOf(p), parent, f));
+    }
+    // distinguish: whole stages' signs (alphabets), and random sets
+    for (const st of STAGES) runWith('evolve.distinguish', [st.signs, ['parity', 'distinguish', st.id], r.pick([undefined, 0.9, 0.8])], ([sg, p, t]) => E.distinguish(sg, rngOf(p), t));
+    for (let k = 0; k < 40; k++) { const sg = r.sample(rand, r.int(2, 25)).map((g, j) => ({ id: 's' + j, glyph: g, ...(r.bool(0.2) ? { marked: r.int(1, 2) } : {}) })); sg.push({ ...sg[0], id: 'twin' }); runWith('evolve.distinguish', [sg, ['parity', 'distinguish', String(k)]], ([sg, p]) => E.distinguish(sg, rngOf(p))); }
 }
 
 write('script', cases, process.argv.slice(2).find((a, i, all) => !a.startsWith('--') && all[i - 1] !== '--only'));

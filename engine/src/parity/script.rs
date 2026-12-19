@@ -20,6 +20,7 @@ pub fn eval(fname: &str, a: &[Value]) -> Result<Value, String> {
         "joining" => joining(func, a),
         "marks" => marks(func, a),
         "hands" => hands(func, a),
+        "evolve" => evolve(func, a),
         _ => panic!("script has no module {}", module),
     }
 }
@@ -100,5 +101,50 @@ fn hands(func: &str, a: &[Value]) -> Result<Value, String> {
         "rasmScript" => signs_value(&H::rasm_script(&signs_of(&a[0]), a.get(1).and_then(|o| o.get("shape")).and_then(|v| v.as_str()))?),
         "archScript" => signs_value(&H::arch_script(&signs_of(&a[0]))?),
         _ => panic!("hands has no {}", func),
+    })
+}
+
+// --- evolve ---
+use crate::script::evolve::{self as E, Style};
+use crate::rng::{derive, Rng};
+
+pub(crate) fn rng_of(v: &Value) -> Rng { let parts: Vec<String> = v.as_array().unwrap().iter().map(|p| p.as_str().unwrap().to_string()).collect(); derive(&parts.iter().map(|s| s.as_str()).collect::<Vec<_>>()) }
+fn opt(o: Option<&Value>, k: &str, d: f64) -> f64 { o.and_then(|o| o.get(k)).filter(|v| !v.is_null()).map(|v| match v { Value::Bool(b) => if *b { 1.0 } else { 0.0 }, _ => f(v) }).unwrap_or(d) }
+fn optb(o: Option<&Value>, k: &str) -> bool { crate::types::truthy(o.and_then(|o| o.get(k))) }
+fn style_arg(v: Option<&Value>) -> Option<Style> { v.filter(|v| !v.is_null()).map(Style::from_value) }
+
+fn evolve(func: &str, a: &[Value]) -> Result<Value, String> {
+    let o = |i: usize| a.get(i).filter(|v| !v.is_null());
+    Ok(match func {
+        "drift" => gv(&E::drift(&g(&a[0]), &mut rng_of(&a[1]), fnum(a, 2, 0.025))),
+        "simplify" => gv(&E::simplify(&g(&a[0]), &mut rng_of(&a[1]), opt(o(2), "maxStrokes", 4.0), opt(o(2), "tolerance", 0.06), opt(o(2), "keep", 0.5))),
+        "straighten" => gv(&E::straighten(&g(&a[0]), &mut rng_of(&a[1]), opt(o(2), "snap", 45.0))),
+        "cursivise" => gv(&E::cursivise(&g(&a[0]), &mut rng_of(&a[1]), opt(o(2), "slant", 0.1), opt(o(2), "join", 0.22))),
+        "rotate" => gv(&E::rotate(&g(&a[0]), f(&a[1]))),
+        "mirror" => gv(&E::mirror(&g(&a[0]))),
+        "standardise" => gv(&E::standardise(&g(&a[0]))),
+        "typeset" => gv(&E::typeset(&g(&a[0]), opt(o(1), "grid", 16.0), opt(o(1), "maxStrokes", 4.0), opt(o(1), "snapDeg", 10.0), optb(o(1), "square"))),
+        "lattice" => gv(&E::lattice(&g(&a[0]), &mut rng_of(&a[1]), opt(o(2), "maxStrokes", 4.0), opt(o(2), "rows", 3.0))),
+        "tidy" => gv(&E::tidy(&g(&a[0]))),
+        "headLoops" => gv(&E::head_loops(&g(&a[0]), &mut rng_of(&a[1]), opt(o(2), "share", 0.8), opt(o(2), "r", 0.07))),
+        "roundHand" => gv(&E::round_hand(&g(&a[0]), &mut rng_of(&a[1]), opt(o(2), "bow", 0.08))),
+        "circlise" => gv(&E::circlise(&g(&a[0]), &mut rng_of(&a[1]))),
+        "unframe" => gv(&E::unframe(&g(&a[0]))),
+        "thaiBody" => gv(&E::thai_body(&g(&a[0]), &mut rng_of(&a[1]))),
+        "finish" => gv(&E::finish(&g(&a[0]), opt(o(1), "snapDeg", 12.0), opt(o(1), "weld", 0.055), opt(o(1), "reach", 0.12), opt(o(1), "maxStrokes", 4.0))),
+        "applyStyle" => gv(&E::apply_style(&g(&a[0]), style_arg(a.get(1)).as_ref(), style_arg(a.get(2)).as_ref())),
+        "peucker" => S::pts_value(&E::peucker(&pts_of(&a[0]), f(&a[1]))),
+        "joinTouching" => S::strokes_value(&E::join_touching(&S::strokes_of(&a[0]), f(&a[1]))),
+        "chain" => {
+            let mut q = rng_of(&a[1]);
+            let x = E::straighten(&g(&a[0]), &mut q, 45.0);
+            let x = E::simplify(&x, &mut q, 3.0, 0.06, 0.5);
+            let x = E::cursivise(&x, &mut q, 0.1, 0.22);
+            let x = E::typeset(&x, 16.0, 4.0, 10.0, false);
+            gv(&E::finish(&x, 12.0, 0.055, 0.12, 4.0))
+        }
+        "houseStyle" => E::house_style(&mut rng_of(&a[0]), style_arg(a.get(1)).as_ref(), fnum(a, 2, 0.35)).to_value(),
+        "distinguish" => signs_value(&E::distinguish(&signs_of(&a[0]), &mut rng_of(&a[1]), fnum(a, 2, 0.9))?),
+        _ => panic!("evolve has no {}", func),
     })
 }
