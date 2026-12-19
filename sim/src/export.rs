@@ -299,6 +299,8 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, links: &Links, cha
         "batches": batches,
     }))?)?;
 
+    // the bigger cities, named as their language of each century says (scripts/build-city-names.mjs)
+    let city_names = crate::cities::load_names();
     // labelled maps
     for (k, snap) in run.snapshots.iter().enumerate() {
         let y = snap.year;
@@ -333,7 +335,8 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, links: &Links, cha
         } else { &h.labels[k] };
         let file = format!("{}.png", crate::render::year_label(y).replace(' ', "_"));
         let full_path = dir.join("maps").join(&file);
-        crate::render::century_png(run, land, snap, Some(lab_k), &labels, &full_path)?;
+        let city_labels = crate::cities::labels(&city_names, y, &labels);
+        crate::render::century_png_cities(run, land, snap, Some(lab_k), &labels, &city_labels, &full_path)?;
         if century {
             std::fs::create_dir_all(dir.join("maps").join("century"))?;
             let im = image::open(&full_path)?;
