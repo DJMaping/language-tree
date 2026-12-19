@@ -102,6 +102,17 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, links: &Links, cha
         let s = &run.snapshots[last];
         let lab = &h.labels[last];
         if let Some(f) = fr.frames.iter().filter(|f| f.year <= s.year).last() {
+            // how long each language's land has been under states: accents are
+            // for developed (long-civilised) land; elsewhere a language inside a
+            // state stays a language (DJ: less developed regions keep theirs)
+            let mut mat: HashMap<u32, (f64, f64)> = HashMap::new();
+            for i in 0..land.n {
+                if lab[i] == u32::MAX { continue; }
+                let e = mat.entry(lab[i]).or_default();
+                e.0 += land.km2[i] as f64 * crate::sim::development(s.civ_years[i], s.settled_years[i], &run.params) as f64;
+                e.1 += land.km2[i] as f64;
+            }
+            let mature = |l: u32| mat.get(&l).map(|e| e.0 / e.1 >= 0.6).unwrap_or(false);
             let mut in_pol: HashMap<(u32, u16), f64> = HashMap::new();
             let mut area: HashMap<u32, f64> = HashMap::new();
             let mut pop_in: HashMap<(u16, u32), f64> = HashMap::new();
@@ -123,7 +134,7 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, links: &Links, cha
             for (&(l, pi), &km) in &in_pol {
                 if km < 0.6 * area[&l] { continue; }
                 let Some(&(nat, _)) = national.get(&pi) else { continue };
-                if nat != l && fam(nat).is_some() && fam(nat) == fam(l) { accent_of.insert(l, nat); }
+                if nat != l && fam(nat).is_some() && fam(nat) == fam(l) && mature(l) { accent_of.insert(l, nat); }
             }
         }
     }
@@ -249,7 +260,11 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, links: &Links, cha
     // labelled maps
     for (k, snap) in run.snapshots.iter().enumerate() {
         let y = snap.year;
-        if !(y % 1000 == 0 || (y >= -3000 && y % 500 == 0) || [1560, 1765, -1200].contains(&y)) { continue; }
+        let full = y % 1000 == 0 || (y >= -3000 && y % 500 == 0) || [1560, 1765, -1200].contains(&y);
+        // every century from 2000 BFA, at half size, in maps/century (DJ:
+        // pictures century by century)
+        let century = y >= -2000 && y % 100 == 0;
+        if !full && !century { continue; }
         let mut acc: HashMap<u32, (f64, f64, f64)> = HashMap::new();
         for (i, &l) in h.labels[k].iter().enumerate() {
             if l == u32::MAX { continue; }
@@ -274,7 +289,17 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, links: &Links, cha
             merged = h.labels[k].iter().map(|l| *accent_of.get(l).unwrap_or(l)).collect();
             &merged
         } else { &h.labels[k] };
-        crate::render::century_png(run, land, snap, Some(lab_k), &labels, &dir.join("maps").join(format!("{}.png", crate::render::year_label(y).replace(' ', "_"))))?;
+        let file = format!("{}.png", crate::render::year_label(y).replace(' ', "_"));
+        let full_path = dir.join("maps").join(&file);
+        crate::render::century_png(run, land, snap, Some(lab_k), &labels, &full_path)?;
+        if century {
+            std::fs::create_dir_all(dir.join("maps").join("century"))?;
+            let im = image::open(&full_path)?;
+            let small = im.resize(im.width() / 2, im.height() / 2, image::imageops::FilterType::Triangle);
+            // year first, zero-padded from 2000 BFA, so the files sort in order
+            small.save(dir.join("maps").join("century").join(format!("{:04}_{}", y + 2000, file)))?;
+        }
+        if !full { std::fs::remove_file(&full_path)?; }
     }
 
     // canon date proposals: when each chart language's own line began in the

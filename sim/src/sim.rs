@@ -107,7 +107,7 @@ impl Default for Params {
             steer_rate: 0.01,
             farm_growth: 0.004,
             radius: 0.15,
-            world_dialect_pull: 0.5,
+            world_dialect_pull: 0.35,
             modern_from: 1600,
             modern_pull: 0.3,
             civ_mature_years: 1500.0,
@@ -143,6 +143,12 @@ pub struct Snapshot {
     pub ruler: Vec<u16>,
     /// what Andah's own historians could know: inside a named state
     pub known: Vec<bool>,
+    /// years each place had spent under states by then (see State::civ_years)
+    pub civ_years: Vec<f32>,
+    /// years under a settler (S) state: settlers bring their language whole,
+    /// so settled land is uniform however recently ruled (the Americas,
+    /// Australia)
+    pub settled_years: Vec<f32>,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -407,6 +413,8 @@ pub struct State {
     /// "how long has an area been under civilisation"). Long-civilised land
     /// levels its speech more and takes up a state's language more readily.
     pub civ_years: Vec<f32>,
+    /// years under a settler (S) state (see development())
+    pub settled_years: Vec<f32>,
     pub civ_now: Vec<i32>,
 }
 
@@ -482,6 +490,7 @@ pub fn run(w: &World, p: &Params) -> Result<Run> {
         d: vec![[0.0; D]; n],
         civ_since: vec![START; n],
         civ_years: vec![0.0; n],
+        settled_years: vec![0.0; n],
         civ_now: vec![-1; n],
     };
 
@@ -778,6 +787,11 @@ pub fn run(w: &World, p: &Params) -> Result<Run> {
                 let pol = &f.polities[pi - 1];
                 if pol.kind != Kind::Civ { s.civ_now[i] = -1; continue; }
                 known[i] = true;
+                // land empty when a state first took it (Gaeiya before 1500) is
+                // settled land: whoever fills it brings their language whole
+                if s.civ_years[i] == 0.0 && s.pop[i] < 100.0 { s.settled_years[i] = 1.0; }
+                // once settled, a place keeps counting while any state rules it
+                if s.settled_years[i] > 0.0 { s.settled_years[i] += STEP as f32; }
                 s.civ_years[i] += STEP as f32;
                 if s.civ_now[i] != pol.civ { s.civ_now[i] = pol.civ; s.civ_since[i] = year; }
                 let r = pol_ruler[pi];
@@ -786,6 +800,7 @@ pub fn run(w: &World, p: &Params) -> Result<Run> {
                 let mut style = pol_style[pi];
                 if let Some((south, row)) = pol_south[pi] { if land.y[i] > row { style = south; } }
                 let ruled = (year - s.civ_since[i]) as f32;
+                if style == Style::S && s.settled_years[i] == 0.0 { s.settled_years[i] = 1.0; }
                 let rate = match style {
                     Style::L => p.shift_l * (ruled / 150.0).min(1.0),
                     Style::M => p.shift_m,
@@ -837,7 +852,12 @@ pub fn run(w: &World, p: &Params) -> Result<Run> {
                 d = if wt > 0.0 { acc.map(|a| a / wt) } else { stock_mean[m as usize].0 };
                 return d;
             }
-            // level with neighbours of the same stock
+            // level with neighbours of the same stock. Across a state border
+            // speech levels less, and from modern_from far less: schools and
+            // standards make a chain break at the border, as the Dutch-German
+            // chain did in the 19th and 20th centuries
+            let modern_k = ((year - p.modern_from) as f32 / (END - p.modern_from) as f32).clamp(0.0, 1.0);
+            let cross_border = 0.6 - 0.45 * modern_k;
             let pi = frame.map(|f| f.polity[i]).unwrap_or(0);
             let mut delta = [0.0f32; D];
             let mut wsum = 0.0;
@@ -847,7 +867,7 @@ pub fn run(w: &World, p: &Params) -> Result<Run> {
                 let mut v = w.links.w[e];
                 if let Some(f) = frame {
                     let pj = f.polity[j];
-                    if pi != 0 && pj == pi && f.polities[pi as usize - 1].kind == Kind::Civ { v *= 2.0 } else if pi != pj { v *= 0.6 }
+                    if pi != 0 && pj == pi && f.polities[pi as usize - 1].kind == Kind::Civ { v *= 2.0 } else if pi != pj { v *= cross_border }
                 }
                 for k in 0..D { delta[k] += v * (s.d[j][k] - d[k]); }
                 wsum += v;
@@ -920,7 +940,7 @@ pub fn run(w: &World, p: &Params) -> Result<Run> {
                     contact.push(ContactRec { year, x: land.x[i], y: land.y[i], from: ruler_now[i], to: main[i], kind: 1, weight: s.pop[i] });
                 }
             }
-            snapshots.push(Snapshot { year, pop: s.pop.clone(), main, main_share: ms, second: sec, second_share: ss, d: s.d.clone(), ruler: ruler_now, known });
+            snapshots.push(Snapshot { year, pop: s.pop.clone(), main, main_share: ms, second: sec, second_share: ss, d: s.d.clone(), ruler: ruler_now, known, civ_years: s.civ_years.clone(), settled_years: s.settled_years.clone() });
             if (year - START) % 1000 == 0 { eprintln!("  {year}"); }
         }
         if year == END { break; }
@@ -1065,8 +1085,12 @@ fn steer(w: &World, s: &mut State, year: i32, p: &Params, steer_state: &mut Opti
                     // DJ: developed and colonised places close to his map (one
                     // language per state); minor languages survive mainly where no
                     // state rules
-                    let ruled = s.civ_now[i] >= 0;
-                    let pull = if ti == 1 && !ruled { amount * p.world_dialect_pull } else { amount };
+                    // DJ: the more developed, the more uniform. Land long under
+                    // states is held to DJ's language exactly; land only lately
+                    // ruled (or never) keeps more of its own languages inside
+                    // his, as Nigeria or New Guinea do beside Europe
+                    let mat = development(s.civ_years[i], s.settled_years[i], p);
+                    let pull = if ti == 1 { amount * (p.world_dialect_pull + (1.0 - p.world_dialect_pull) * mat) } else { amount };
                     for q in 0..D { s.d[i][q] += pull * (a[q] - s.d[i][q]); }
                 }
             }
@@ -1076,4 +1100,10 @@ fn steer(w: &World, s: &mut State, year: i32, p: &Params, steer_state: &mut Opti
 
 /// 0 for land never under a state, 1 once it has spent civ_mature_years under
 /// states (any states, all told)
-fn maturity(civ_years: f32, p: &Params) -> f32 { (civ_years / p.civ_mature_years).min(1.0) }
+pub fn maturity(civ_years: f32, p: &Params) -> f32 { (civ_years / p.civ_mature_years).min(1.0) }
+
+/// How developed a place counts as, 0 to 1, for how uniform its modern speech
+/// is: long under states, or settled by a settler state (200 years settles it)
+pub fn development(civ_years: f32, settled_years: f32, p: &Params) -> f32 {
+    maturity(civ_years, p).max((settled_years / 200.0).min(1.0))
+}

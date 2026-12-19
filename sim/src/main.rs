@@ -169,9 +169,56 @@ fn main() -> Result<()> {
                 let top10: f64 = v.iter().rev().take(10).sum::<f64>() / tp;
                 eprintln!("{yr}: {:.0} M people on {:.1} M km2; {} languages = {:.0} per M km2; median {:.0} speakers; {:.0}% under 10,000; biggest ten hold {:.0}%",
                     tp / 1e6, tkm / 1e6, v.len(), v.len() as f64 / (tkm / 1e6), med, under10k * 100.0, top10 * 100.0);
+                // languages per area by how long the land has been under states
+                {
+                    let bands = [(0.0f32, 0.01f32, "undeveloped"), (0.01, 0.33, "development under 1/3"), (0.33, 0.67, "1/3 to 2/3"), (0.67, 0.999, "2/3 to full"), (0.999, 2.0, "fully developed")];
+                    for (lo, hi, nm) in bands {
+                        let mut km = 0.0; let mut ls: std::collections::HashSet<u32> = Default::default();
+                        for i in 0..land.n {
+                            if lab[i] == u32::MAX { continue; }
+                            let mt = sim::development(s.civ_years[i], s.settled_years[i], &run.params);
+                            if mt < lo || mt >= hi { continue; }
+                            km += land.km2[i] as f64; ls.insert(lab[i]);
+                        }
+                        if km > 0.0 { eprintln!("    land {nm}: {:.1} M km2, {} languages touch it, {:.0} per M km2", km / 1e6, ls.len(), ls.len() as f64 / (km / 1e6)); }
+                    }
+                }
+                // families still spoken: DJ's families plus surviving older peoples
+                let mut alive: std::collections::HashSet<u16> = Default::default();
+                for i in 0..land.n { if s.main[i] != sim::NONE { alive.insert(s.main[i]); } }
+                let fam_alive = alive.iter().filter(|&&k| run.stocks[k as usize].family.is_some()).count();
+                eprintln!("    families spoken: {} (DJ's {} + {} older peoples and isolates)", alive.len(), fam_alive, alive.len() - fam_alive);
                 let mut masses: Vec<_> = by_mass.into_iter().filter(|(_, e)| e.0 > 2e6).collect();
                 masses.sort_by(|a, b| b.1 .0.partial_cmp(&a.1 .0).unwrap());
                 for (mi, (km, ls)) in masses { eprintln!("    landmass {mi}: {:.1} M km2, {} languages, {:.0} per M km2", km / 1e6, ls.len(), ls.len() as f64 / (km / 1e6)); }
+            }
+            // Dialect chains: at a border between two languages of the same
+            // stock, how big is the step in speech? On Earth before nation
+            // states most such borders are gradual (a chain: neighbours
+            // understand each other), and since then many are sharp (standards).
+            let r = run.params.radius;
+            let mut nb = vec![];
+            for yr in [-4000, -2000, 0, 1000, 1500, 1700, 1765] {
+                let Some(k) = run.snapshots.iter().position(|x| x.year == yr) else { continue };
+                let s = &run.snapshots[k];
+                let lab = &hist.labels[k];
+                let (mut soft, mut all, mut within, mut wn) = (0usize, 0usize, 0.0f64, 0usize);
+                let mut steps = vec![];
+                for i in 0..land.n {
+                    if lab[i] == u32::MAX { continue; }
+                    land.neighbours(i, &mut nb);
+                    for &j in &nb {
+                        if j <= i || lab[j] == u32::MAX || s.main[i] != s.main[j] { continue; }
+                        let d: f32 = (0..sim::D).map(|q| (s.d[i][q] - s.d[j][q]).powi(2)).sum::<f32>().sqrt();
+                        if lab[i] == lab[j] { within += d as f64; wn += 1; continue; }
+                        all += 1; steps.push(d);
+                        if d < 0.5 * r { soft += 1; }
+                    }
+                }
+                steps.sort_by(|a, b| a.partial_cmp(b).unwrap());
+                if all == 0 { continue; }
+                eprintln!("{yr:>6}: same-stock language borders: {:.0}% gradual (step under half a language's width); median step {:.3} (inside a language {:.3}); {} border cell pairs",
+                    soft as f64 / all as f64 * 100.0, steps[steps.len() / 2], within / wn.max(1) as f64, all);
             }
             // how long languages last, by how big they got
             for (lo, hi) in [(0.0, 20_000.0), (20_000.0, 200_000.0), (200_000.0, 1e12)] {
@@ -213,6 +260,19 @@ fn main() -> Result<()> {
                 }
                 let (l, half, nt) = score::lang_score(&land, &ha.labels[ka], &hb.labels[kb]);
                 eprintln!("{:>6}: same family or people on {:.0}% of land; {:.0}% of land in matching languages; {half} of {nt} languages of {b} matched over half", yr, same_stock / tot * 100.0, l * 100.0);
+            }
+        }
+        "cell" => {
+            // andah-sim cell <run> x,y ...: development figures at the last snapshot
+            let land: grid::Land = prep::load("land.bin")?;
+            let run: sim::Run = prep::load(&format!("run-{}.bin", args[2]))?;
+            let s = run.snapshots.last().unwrap();
+            for xy in &args[3..] {
+                let v: Vec<usize> = xy.split(',').map(|t| t.parse().unwrap()).collect();
+                let g = land.of_grid[v[1] * grid::GW + v[0]];
+                if g == u32::MAX { eprintln!("{xy}: sea"); continue; }
+                let i = g as usize;
+                eprintln!("{xy}: civ years {}, settled years {}, development {:.2}, stock {}", s.civ_years[i], s.settled_years[i], sim::development(s.civ_years[i], s.settled_years[i], &run.params), run.stocks[s.main[i] as usize].name);
             }
         }
         "targets" => {
