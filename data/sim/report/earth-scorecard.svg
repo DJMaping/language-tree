@@ -1,0 +1,996 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="2590" font-family="Segoe UI, sans-serif" font-size="13">
+<rect width="1400" height="2590" fill="#fff"/>
+<text x="20" y="30" font-size="20" font-weight="600">Andah against Earth, worst fit first</text>
+<text x="20" y="52" fill="#555">Single numbers: grey band = Earth, black tick = Earth figure, dot = Andah mean, line = Andah 10-90%. WALS chapters: top bar Earth, bottom bar Andah.</text>
+<text x="1170" y="62" fill="#555">misfit (0-100)</text>
+<text x="20" y="94">All words sharing a form (homophony)</text>
+<line x1="440" x2="1140" y1="90" y2="90" stroke="#ccc"/>
+<rect x="440" y="79" width="429.2371842040716" height="22" fill="#bbb" opacity="0.6"/>
+<line x1="598.8177581555065" x2="598.8177581555065" y1="76" y2="104" stroke="#000" stroke-width="2"/>
+<line x1="725.4427274957077" x2="1088.1481481481483" y1="90" y2="90" stroke="#d62728" stroke-width="3"/>
+<circle cx="907.5585261494016" cy="90" r="6" fill="#d62728"/>
+<text x="440" y="107" font-size="10" fill="#777">0.0%</text><text x="1140" y="107" font-size="10" fill="#777" text-anchor="end">32.6%</text>
+<text x="1144" y="94" font-size="11" text-anchor="start" fill="#d62728"></text>
+<text x="430" y="94" text-anchor="end" fill="#d62728" font-size="12">21.8%</text>
+<rect x="1170" y="82" width="48" height="16" fill="#f28e2b"/>
+<text x="1224" y="95">24</text>
+<rect x="0" y="110" width="1400" height="40" fill="#f6f6f6"/>
+<text x="20" y="134">Core words sharing a form (homophony)</text>
+<line x1="440" x2="1140" y1="130" y2="130" stroke="#ccc"/>
+<rect x="440" y="119" width="441.9191919191919" height="22" fill="#bbb" opacity="0.6"/>
+<line x1="658.013468013468" x2="658.013468013468" y1="116" y2="144" stroke="#000" stroke-width="2"/>
+<line x1="805.3198653198654" x2="1088.148148148148" y1="130" y2="130" stroke="#d62728" stroke-width="3"/>
+<circle cx="933.0345117845118" cy="130" r="6" fill="#d62728"/>
+<text x="440" y="147" font-size="10" fill="#777">0.0%</text><text x="1140" y="147" font-size="10" fill="#777" text-anchor="end">23.8%</text>
+<text x="1144" y="134" font-size="11" text-anchor="start" fill="#d62728"></text>
+<text x="430" y="134" text-anchor="end" fill="#d62728" font-size="12">16.7%</text>
+<rect x="1170" y="122" width="46" height="16" fill="#f28e2b"/>
+<text x="1222" y="135">23</text>
+<text x="20" y="174">Morphological type</text>
+<rect x="440" y="156" width="77.77777777777777" height="13" fill="#4e79a7"><title>isolating 11%</title></rect>
+<text x="443" y="166" font-size="9" fill="#fff">isolating</text>
+<rect x="517.7777777777778" y="156" width="417.17171717171715" height="13" fill="#f28e2b"><title>agglutinative 59%</title></rect>
+<text x="520.7777777777778" y="166" font-size="9" fill="#fff">agglutinative</text>
+<rect x="934.9494949494949" y="156" width="56.56565656565657" height="13" fill="#59a14f"><title>fusional 8%</title></rect>
+<rect x="991.5151515151515" y="156" width="148.4848484848485" height="13" fill="#e15759"><title>polysynthetic 21%</title></rect>
+<text x="994.5151515151515" y="166" font-size="9" fill="#fff">polysynthetic</text>
+<rect x="440" y="171" width="175" height="13" fill="#4e79a7"><title>isolating 25%</title></rect>
+<text x="443" y="181" font-size="9" fill="#fff">isolating</text>
+<rect x="615" y="171" width="203" height="13" fill="#f28e2b"><title>agglutinative 29%</title></rect>
+<text x="618" y="181" font-size="9" fill="#fff">agglutinative</text>
+<rect x="818" y="171" width="63" height="13" fill="#59a14f"><title>fusional 9%</title></rect>
+<text x="821" y="181" font-size="9" fill="#fff">fusional</text>
+<rect x="881" y="171" width="259" height="13" fill="#e15759"><title>polysynthetic 37%</title></rect>
+<text x="884" y="181" font-size="9" fill="#fff">polysynthetic</text>
+<text x="436" y="166" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="181" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="162" width="46" height="16" fill="#f28e2b"/>
+<text x="1222" y="175">23</text>
+<rect x="0" y="190" width="1400" height="40" fill="#f6f6f6"/>
+<text x="20" y="214">Velar nasal (ŋ)</text>
+<rect x="440" y="196" width="350" height="13" fill="#4e79a7"><title>none 50%</title></rect>
+<text x="443" y="206" font-size="9" fill="#fff">none</text>
+<rect x="790" y="196" width="133" height="13" fill="#f28e2b"><title>not word-initially 19%</title></rect>
+<text x="793" y="206" font-size="9" fill="#fff">not word-initially</text>
+<rect x="923" y="196" width="217" height="13" fill="#59a14f"><title>word-initially too 31%</title></rect>
+<text x="926" y="206" font-size="9" fill="#fff">word-initially too</text>
+<rect x="440" y="211" width="551.5151515151515" height="13" fill="#4e79a7"><title>none 78%</title></rect>
+<text x="443" y="221" font-size="9" fill="#fff">none</text>
+<rect x="991.5151515151515" y="211" width="120.2020202020202" height="13" fill="#f28e2b"><title>not word-initially 17%</title></rect>
+<text x="994.5151515151515" y="221" font-size="9" fill="#fff">not word-initially</text>
+<rect x="1111.7171717171716" y="211" width="28.282828282828284" height="13" fill="#59a14f"><title>word-initially too 4%</title></rect>
+<text x="436" y="206" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="221" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="202" width="44" height="16" fill="#f28e2b"/>
+<text x="1220" y="215">22</text>
+<text x="20" y="254">Numeral and noun</text>
+<rect x="440" y="236" width="308" height="13" fill="#4e79a7"><title>NumN 44%</title></rect>
+<text x="443" y="246" font-size="9" fill="#fff">NumN</text>
+<rect x="748" y="236" width="392.00000000000006" height="13" fill="#f28e2b"><title>NNum 56%</title></rect>
+<text x="751" y="246" font-size="9" fill="#fff">NNum</text>
+<rect x="440" y="251" width="482.99999999999994" height="13" fill="#4e79a7"><title>NumN 69%</title></rect>
+<text x="443" y="261" font-size="9" fill="#fff">NumN</text>
+<rect x="923" y="251" width="217" height="13" fill="#f28e2b"><title>NNum 31%</title></rect>
+<text x="926" y="261" font-size="9" fill="#fff">NNum</text>
+<text x="436" y="246" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="261" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="242" width="40" height="16" fill="#f28e2b"/>
+<text x="1216" y="255">20</text>
+<rect x="0" y="270" width="1400" height="40" fill="#f6f6f6"/>
+<text x="20" y="294">Consonant inventory (1A)</text>
+<rect x="440" y="276" width="110.89108910891089" height="13" fill="#4e79a7"><title>small (6-14) 16%</title></rect>
+<text x="443" y="286" font-size="9" fill="#fff">small (6-14)</text>
+<rect x="550.8910891089109" y="276" width="152.47524752475246" height="13" fill="#f28e2b"><title>moderately small (15-18) 22%</title></rect>
+<text x="553.8910891089109" y="286" font-size="9" fill="#fff">moderately small (15-18)</text>
+<rect x="703.3663366336634" y="276" width="249.50495049504948" height="13" fill="#59a14f"><title>average (19-25) 36%</title></rect>
+<text x="706.3663366336634" y="286" font-size="9" fill="#fff">average (19-25)</text>
+<rect x="952.8712871287129" y="276" width="117.82178217821783" height="13" fill="#e15759"><title>moderately large (26-33) 17%</title></rect>
+<text x="955.8712871287129" y="286" font-size="9" fill="#fff">moderately large (2</text>
+<rect x="1070.6930693069307" y="276" width="69.3069306930693" height="13" fill="#b07aa1"><title>large (34+) 10%</title></rect>
+<text x="1073.6930693069307" y="286" font-size="9" fill="#fff">large (34+)</text>
+<rect x="440" y="291" width="28" height="13" fill="#4e79a7"><title>small (6-14) 4%</title></rect>
+<rect x="468" y="291" width="140" height="13" fill="#f28e2b"><title>moderately small (15-18) 20%</title></rect>
+<text x="471" y="301" font-size="9" fill="#fff">moderately small (15-18</text>
+<rect x="608" y="291" width="140" height="13" fill="#59a14f"><title>average (19-25) 20%</title></rect>
+<text x="611" y="301" font-size="9" fill="#fff">average (19-25)</text>
+<rect x="748" y="291" width="161" height="13" fill="#e15759"><title>moderately large (26-33) 23%</title></rect>
+<text x="751" y="301" font-size="9" fill="#fff">moderately large (26-33)</text>
+<rect x="909" y="291" width="231" height="13" fill="#b07aa1"><title>large (34+) 33%</title></rect>
+<text x="912" y="301" font-size="9" fill="#fff">large (34+)</text>
+<text x="436" y="286" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="301" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="282" width="38" height="16" fill="#59a14f"/>
+<text x="1214" y="295">19</text>
+<text x="20" y="334">Closed-class basic words kept, whole depth (per 1000 yrs)</text>
+<line x1="440" x2="1140" y1="330" y2="330" stroke="#ccc"/>
+<rect x="1003.8888888888889" y="319" width="64.81481481481478" height="22" fill="#bbb" opacity="0.6"/>
+<line x1="1042.7777777777778" x2="1042.7777777777778" y1="316" y2="344" stroke="#000" stroke-width="2"/>
+<line x1="1070.2369858395014" x2="1088.1481481481483" y1="330" y2="330" stroke="#d62728" stroke-width="3"/>
+<circle cx="1077.2884747861929" cy="330" r="6" fill="#d62728"/>
+<text x="440" y="347" font-size="10" fill="#777">0.0%</text><text x="1140" y="347" font-size="10" fill="#777" text-anchor="end">108.0%</text>
+<text x="1144" y="334" font-size="11" text-anchor="start" fill="#d62728"></text>
+<text x="430" y="334" text-anchor="end" fill="#d62728" font-size="12">98.3%</text>
+<rect x="1170" y="322" width="38" height="16" fill="#59a14f"/>
+<text x="1214" y="335">19</text>
+<rect x="0" y="350" width="1400" height="40" fill="#f6f6f6"/>
+<text x="20" y="374">Prefixing and suffixing</text>
+<rect x="440" y="356" width="103.96039603960395" height="13" fill="#4e79a7"><title>little affixation 15%</title></rect>
+<text x="443" y="366" font-size="9" fill="#fff">little affixation</text>
+<rect x="543.9603960396039" y="356" width="291.08910891089107" height="13" fill="#f28e2b"><title>strongly suffixing 42%</title></rect>
+<text x="546.9603960396039" y="366" font-size="9" fill="#fff">strongly suffixing</text>
+<rect x="835.049504950495" y="356" width="90.0990099009901" height="13" fill="#59a14f"><title>weakly suffixing 13%</title></rect>
+<text x="838.049504950495" y="366" font-size="9" fill="#fff">weakly suffixin</text>
+<rect x="925.1485148514851" y="356" width="103.96039603960395" height="13" fill="#e15759"><title>equal prefixing and suffixing 15%</title></rect>
+<text x="928.1485148514851" y="366" font-size="9" fill="#fff">equal prefixing a</text>
+<rect x="1029.108910891089" y="356" width="69.3069306930693" height="13" fill="#b07aa1"><title>weakly prefixing 10%</title></rect>
+<text x="1032.108910891089" y="366" font-size="9" fill="#fff">weakly pref</text>
+<rect x="1098.4158415841582" y="356" width="41.584158415841586" height="13" fill="#76b7b2"><title>strongly prefixing 6%</title></rect>
+<rect x="440" y="371" width="183.83838383838386" height="13" fill="#4e79a7"><title>little affixation 26%</title></rect>
+<text x="443" y="381" font-size="9" fill="#fff">little affixation</text>
+<rect x="623.8383838383838" y="371" width="403.03030303030306" height="13" fill="#f28e2b"><title>strongly suffixing 57%</title></rect>
+<text x="626.8383838383838" y="381" font-size="9" fill="#fff">strongly suffixing</text>
+<rect x="1026.8686868686868" y="371" width="91.91919191919193" height="13" fill="#59a14f"><title>weakly suffixing 13%</title></rect>
+<text x="1029.8686868686868" y="381" font-size="9" fill="#fff">weakly suffixin</text>
+<rect x="1118.7878787878788" y="371" width="21.21212121212121" height="13" fill="#e15759"><title>equal prefixing and suffixing 3%</title></rect>
+<text x="436" y="366" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="381" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="362" width="32" height="16" fill="#59a14f"/>
+<text x="1208" y="375">16</text>
+<text x="20" y="414">Negative morpheme</text>
+<rect x="440" y="396" width="240.4040404040404" height="13" fill="#4e79a7"><title>negative affix 34%</title></rect>
+<text x="443" y="406" font-size="9" fill="#fff">negative affix</text>
+<rect x="680.4040404040404" y="396" width="304.04040404040404" height="13" fill="#f28e2b"><title>negative particle 43%</title></rect>
+<text x="683.4040404040404" y="406" font-size="9" fill="#fff">negative particle</text>
+<rect x="984.4444444444445" y="396" width="28.282828282828284" height="13" fill="#59a14f"><title>negative auxiliary verb 4%</title></rect>
+<rect x="1012.7272727272727" y="396" width="70.7070707070707" height="13" fill="#e15759"><title>double negation 10%</title></rect>
+<text x="1015.7272727272727" y="406" font-size="9" fill="#fff">double nega</text>
+<rect x="1083.4343434343434" y="396" width="56.56565656565657" height="13" fill="#b07aa1"><title>other 8%</title></rect>
+<rect x="440" y="411" width="168" height="13" fill="#4e79a7"><title>negative affix 24%</title></rect>
+<text x="443" y="421" font-size="9" fill="#fff">negative affix</text>
+<rect x="608" y="411" width="308" height="13" fill="#f28e2b"><title>negative particle 44%</title></rect>
+<text x="611" y="421" font-size="9" fill="#fff">negative particle</text>
+<rect x="916" y="411" width="224" height="13" fill="#e15759"><title>double negation 32%</title></rect>
+<text x="919" y="421" font-size="9" fill="#fff">double negation</text>
+<text x="436" y="406" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="421" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="402" width="28" height="16" fill="#59a14f"/>
+<text x="1204" y="415">14</text>
+<rect x="0" y="430" width="1400" height="40" fill="#f6f6f6"/>
+<text x="20" y="454">Pronoun subjects</text>
+<rect x="440" y="436" width="83.16831683168317" height="13" fill="#4e79a7"><title>obligatory pronouns 12%</title></rect>
+<text x="443" y="446" font-size="9" fill="#fff">obligatory pr</text>
+<rect x="523.1683168316831" y="436" width="422.7722772277228" height="13" fill="#f28e2b"><title>subject affixes on verb 61%</title></rect>
+<text x="526.1683168316831" y="446" font-size="9" fill="#fff">subject affixes on verb</text>
+<rect x="945.9405940594058" y="436" width="34.65346534653465" height="13" fill="#59a14f"><title>subject clitics 5%</title></rect>
+<rect x="980.5940594059405" y="436" width="62.37623762376237" height="13" fill="#e15759"><title>pronouns in another position 9%</title></rect>
+<text x="983.5940594059405" y="446" font-size="9" fill="#fff">pronouns i</text>
+<rect x="1042.9702970297028" y="436" width="62.37623762376237" height="13" fill="#b07aa1"><title>optional pronouns 9%</title></rect>
+<text x="1045.9702970297028" y="446" font-size="9" fill="#fff">optional p</text>
+<rect x="1105.3465346534651" y="436" width="34.65346534653465" height="13" fill="#76b7b2"><title>mixed 5%</title></rect>
+<rect x="440" y="451" width="159.40594059405942" height="13" fill="#4e79a7"><title>obligatory pronouns 23%</title></rect>
+<text x="443" y="461" font-size="9" fill="#fff">obligatory pronouns</text>
+<rect x="599.4059405940594" y="451" width="346.53465346534654" height="13" fill="#f28e2b"><title>subject affixes on verb 50%</title></rect>
+<text x="602.4059405940594" y="461" font-size="9" fill="#fff">subject affixes on verb</text>
+<rect x="945.940594059406" y="451" width="55.445544554455445" height="13" fill="#59a14f"><title>subject clitics 8%</title></rect>
+<rect x="1001.3861386138614" y="451" width="20.792079207920793" height="13" fill="#e15759"><title>pronouns in another position 3%</title></rect>
+<rect x="1022.1782178217821" y="451" width="117.82178217821783" height="13" fill="#b07aa1"><title>optional pronouns 17%</title></rect>
+<text x="1025.1782178217823" y="461" font-size="9" fill="#fff">optional pronouns</text>
+<text x="436" y="446" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="461" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="442" width="28" height="16" fill="#59a14f"/>
+<text x="1204" y="455">14</text>
+<text x="20" y="494">Nouns borrowed</text>
+<line x1="440" x2="1140" y1="490" y2="490" stroke="#ccc"/>
+<rect x="754.0252655756531" y="479" width="155.75653172552393" height="22" fill="#bbb" opacity="0.6"/>
+<line x1="831.903531438415" x2="831.903531438415" y1="476" y2="504" stroke="#000" stroke-width="2"/>
+<line x1="447.5366063738157" x2="1088.148148148148" y1="490" y2="490" stroke="#d62728" stroke-width="3"/>
+<circle cx="703.6835263342584" cy="490" r="6" fill="#d62728"/>
+<text x="440" y="507" font-size="10" fill="#777">0.0%</text><text x="1140" y="507" font-size="10" fill="#777" text-anchor="end">55.7%</text>
+<text x="1144" y="494" font-size="11" text-anchor="start" fill="#d62728"></text>
+<text x="430" y="494" text-anchor="end" fill="#d62728" font-size="12">21.0%</text>
+<rect x="1170" y="482" width="26" height="16" fill="#59a14f"/>
+<text x="1202" y="495">13</text>
+<rect x="0" y="510" width="1400" height="40" fill="#f6f6f6"/>
+<text x="20" y="534">Tone (13A)</text>
+<rect x="440" y="516" width="406" height="13" fill="#4e79a7"><title>no tones 58%</title></rect>
+<text x="443" y="526" font-size="9" fill="#fff">no tones</text>
+<rect x="846" y="516" width="175" height="13" fill="#f28e2b"><title>simple tone system 25%</title></rect>
+<text x="849" y="526" font-size="9" fill="#fff">simple tone system</text>
+<rect x="1021" y="516" width="119.00000000000001" height="13" fill="#59a14f"><title>complex tone system 17%</title></rect>
+<text x="1024" y="526" font-size="9" fill="#fff">complex tone system</text>
+<rect x="440" y="531" width="329" height="13" fill="#4e79a7"><title>no tones 47%</title></rect>
+<text x="443" y="541" font-size="9" fill="#fff">no tones</text>
+<rect x="769" y="531" width="140" height="13" fill="#f28e2b"><title>simple tone system 20%</title></rect>
+<text x="772" y="541" font-size="9" fill="#fff">simple tone system</text>
+<rect x="909" y="531" width="231" height="13" fill="#59a14f"><title>complex tone system 33%</title></rect>
+<text x="912" y="541" font-size="9" fill="#fff">complex tone system</text>
+<text x="436" y="526" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="541" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="522" width="22" height="16" fill="#59a14f"/>
+<text x="1198" y="535">11</text>
+<text x="20" y="574">Verbs borrowed</text>
+<line x1="440" x2="1140" y1="570" y2="570" stroke="#ccc"/>
+<rect x="713.9343116701607" y="559" width="136.96715583508035" height="22" fill="#bbb" opacity="0.6"/>
+<line x1="782.4178895877009" x2="782.4178895877009" y1="556" y2="584" stroke="#000" stroke-width="2"/>
+<line x1="440" x2="1088.1481481481483" y1="570" y2="570" stroke="#d62728" stroke-width="3"/>
+<circle cx="679.3799984470843" cy="570" r="6" fill="#d62728"/>
+<text x="440" y="587" font-size="10" fill="#777">0.0%</text><text x="1140" y="587" font-size="10" fill="#777" text-anchor="end">28.6%</text>
+<text x="1144" y="574" font-size="11" text-anchor="start" fill="#d62728"></text>
+<text x="430" y="574" text-anchor="end" fill="#d62728" font-size="12">9.8%</text>
+<rect x="1170" y="562" width="20" height="16" fill="#59a14f"/>
+<text x="1196" y="575">10</text>
+<rect x="0" y="590" width="1400" height="40" fill="#f6f6f6"/>
+<text x="20" y="614">Red and yellow</text>
+<rect x="440" y="596" width="568.3168316831684" height="13" fill="#4e79a7"><title>red vs. yellow 82%</title></rect>
+<text x="443" y="606" font-size="9" fill="#fff">red vs. yellow</text>
+<rect x="1008.3168316831684" y="596" width="90.0990099009901" height="13" fill="#f28e2b"><title>red/yellow 13%</title></rect>
+<text x="1011.3168316831684" y="606" font-size="9" fill="#fff">red/yellow</text>
+<rect x="1098.4158415841584" y="596" width="41.584158415841586" height="13" fill="#59a14f"><title>other 6%</title></rect>
+<rect x="440" y="611" width="665" height="13" fill="#4e79a7"><title>red vs. yellow 95%</title></rect>
+<text x="443" y="621" font-size="9" fill="#fff">red vs. yellow</text>
+<rect x="1105" y="611" width="35" height="13" fill="#f28e2b"><title>red/yellow 5%</title></rect>
+<text x="436" y="606" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="621" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="602" width="20" height="16" fill="#59a14f"/>
+<text x="1196" y="615">10</text>
+<text x="20" y="654">Basic word order (81A)</text>
+<rect x="440" y="636" width="287" height="13" fill="#4e79a7"><title>SOV 41%</title></rect>
+<text x="443" y="646" font-size="9" fill="#fff">SOV</text>
+<rect x="727" y="636" width="244.99999999999997" height="13" fill="#f28e2b"><title>SVO 35%</title></rect>
+<text x="730" y="646" font-size="9" fill="#fff">SVO</text>
+<rect x="972" y="636" width="49.00000000000001" height="13" fill="#59a14f"><title>VSO 7%</title></rect>
+<rect x="1021" y="636" width="14" height="13" fill="#e15759"><title>VOS 2%</title></rect>
+<rect x="1035" y="636" width="7" height="13" fill="#b07aa1"><title>OVS 1%</title></rect>
+<rect x="1042" y="636" width="98.00000000000001" height="13" fill="#edc948"><title>no dominant order 14%</title></rect>
+<text x="1045" y="646" font-size="9" fill="#fff">no dominant orde</text>
+<rect x="440" y="651" width="406" height="13" fill="#4e79a7"><title>SOV 58%</title></rect>
+<text x="443" y="661" font-size="9" fill="#fff">SOV</text>
+<rect x="846" y="651" width="196.00000000000003" height="13" fill="#f28e2b"><title>SVO 28%</title></rect>
+<text x="849" y="661" font-size="9" fill="#fff">SVO</text>
+<rect x="1042" y="651" width="42" height="13" fill="#59a14f"><title>VSO 6%</title></rect>
+<rect x="1084" y="651" width="7" height="13" fill="#e15759"><title>VOS 1%</title></rect>
+<rect x="1091" y="651" width="49.00000000000001" height="13" fill="#edc948"><title>no dominant order 7%</title></rect>
+<text x="436" y="646" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="661" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="642" width="16" height="16" fill="#59a14f"/>
+<text x="1192" y="655">8</text>
+<rect x="0" y="670" width="1400" height="40" fill="#f6f6f6"/>
+<text x="20" y="694">Words borrowed, all</text>
+<line x1="440" x2="1140" y1="690" y2="690" stroke="#ccc"/>
+<rect x="723.1998665331998" y="679" width="140.14014014014015" height="22" fill="#bbb" opacity="0.6"/>
+<line x1="793.26993660327" x2="793.26993660327" y1="676" y2="704" stroke="#000" stroke-width="2"/>
+<line x1="445.8391725058392" x2="1088.1481481481483" y1="690" y2="690" stroke="#d62728" stroke-width="3"/>
+<circle cx="695.5205668631596" cy="690" r="6" fill="#d62728"/>
+<text x="440" y="707" font-size="10" fill="#777">0.0%</text><text x="1140" y="707" font-size="10" fill="#777" text-anchor="end">48.0%</text>
+<text x="1144" y="694" font-size="11" text-anchor="start" fill="#d62728"></text>
+<text x="430" y="694" text-anchor="end" fill="#d62728" font-size="12">17.5%</text>
+<rect x="1170" y="682" width="16" height="16" fill="#59a14f"/>
+<text x="1192" y="695">8</text>
+<text x="20" y="734">Fixed stress</text>
+<rect x="440" y="716" width="311.1111111111111" height="13" fill="#4e79a7"><title>no fixed stress 44%</title></rect>
+<text x="443" y="726" font-size="9" fill="#fff">no fixed stress</text>
+<rect x="751.1111111111111" y="716" width="127.27272727272728" height="13" fill="#f28e2b"><title>initial 18%</title></rect>
+<text x="754.1111111111111" y="726" font-size="9" fill="#fff">initial</text>
+<rect x="878.3838383838383" y="716" width="21.21212121212121" height="13" fill="#59a14f"><title>second 3%</title></rect>
+<rect x="899.5959595959596" y="716" width="14.141414141414142" height="13" fill="#b07aa1"><title>antepenultimate 2%</title></rect>
+<rect x="913.7373737373737" y="716" width="155.55555555555554" height="13" fill="#76b7b2"><title>penultimate 22%</title></rect>
+<text x="916.7373737373737" y="726" font-size="9" fill="#fff">penultimate</text>
+<rect x="1069.2929292929293" y="716" width="70.7070707070707" height="13" fill="#edc948"><title>ultimate 10%</title></rect>
+<text x="1072.2929292929293" y="726" font-size="9" fill="#fff">ultimate</text>
+<rect x="440" y="731" width="388.8888888888889" height="13" fill="#4e79a7"><title>no fixed stress 55%</title></rect>
+<text x="443" y="741" font-size="9" fill="#fff">no fixed stress</text>
+<rect x="828.8888888888889" y="731" width="77.77777777777777" height="13" fill="#f28e2b"><title>initial 11%</title></rect>
+<text x="831.8888888888889" y="741" font-size="9" fill="#fff">initial</text>
+<rect x="906.6666666666667" y="731" width="7.070707070707071" height="13" fill="#b07aa1"><title>antepenultimate 1%</title></rect>
+<rect x="913.7373737373738" y="731" width="190.9090909090909" height="13" fill="#76b7b2"><title>penultimate 27%</title></rect>
+<text x="916.7373737373738" y="741" font-size="9" fill="#fff">penultimate</text>
+<rect x="1104.6464646464647" y="731" width="35.35353535353535" height="13" fill="#edc948"><title>ultimate 5%</title></rect>
+<text x="436" y="726" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="741" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="722" width="16" height="16" fill="#59a14f"/>
+<text x="1192" y="735">8</text>
+<rect x="0" y="750" width="1400" height="40" fill="#f6f6f6"/>
+<text x="20" y="774">How evidentials are marked</text>
+<rect x="440" y="756" width="301" height="13" fill="#4e79a7"><title>none 43%</title></rect>
+<text x="443" y="766" font-size="9" fill="#fff">none</text>
+<rect x="741" y="756" width="217" height="13" fill="#f28e2b"><title>affix or clitic 31%</title></rect>
+<text x="744" y="766" font-size="9" fill="#fff">affix or clitic</text>
+<rect x="958" y="756" width="112" height="13" fill="#59a14f"><title>separate particle 16%</title></rect>
+<text x="961" y="766" font-size="9" fill="#fff">separate particle</text>
+<rect x="1070" y="756" width="42" height="13" fill="#e15759"><title>part of the tense system 6%</title></rect>
+<rect x="1112" y="756" width="14" height="13" fill="#b07aa1"><title>modal morpheme 2%</title></rect>
+<rect x="1126" y="756" width="14" height="13" fill="#76b7b2"><title>mixed 2%</title></rect>
+<rect x="440" y="771" width="233.33333333333331" height="13" fill="#4e79a7"><title>none 33%</title></rect>
+<text x="443" y="781" font-size="9" fill="#fff">none</text>
+<rect x="673.3333333333333" y="771" width="226.26262626262627" height="13" fill="#f28e2b"><title>affix or clitic 32%</title></rect>
+<text x="676.3333333333333" y="781" font-size="9" fill="#fff">affix or clitic</text>
+<rect x="899.5959595959596" y="771" width="183.83838383838386" height="13" fill="#59a14f"><title>separate particle 26%</title></rect>
+<text x="902.5959595959596" y="781" font-size="9" fill="#fff">separate particle</text>
+<rect x="1083.4343434343434" y="771" width="49.494949494949495" height="13" fill="#b07aa1"><title>modal morpheme 7%</title></rect>
+<rect x="1132.9292929292928" y="771" width="7.070707070707071" height="13" fill="#76b7b2"><title>mixed 1%</title></rect>
+<text x="436" y="766" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="781" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="762" width="16" height="16" fill="#59a14f"/>
+<text x="1192" y="775">8</text>
+<text x="20" y="814">Syllable structure (12A)</text>
+<rect x="440" y="796" width="91" height="13" fill="#4e79a7"><title>simple 13%</title></rect>
+<text x="443" y="806" font-size="9" fill="#fff">simple</text>
+<rect x="531" y="796" width="392.00000000000006" height="13" fill="#f28e2b"><title>moderately complex 56%</title></rect>
+<text x="534" y="806" font-size="9" fill="#fff">moderately complex</text>
+<rect x="923" y="796" width="217" height="13" fill="#59a14f"><title>complex 31%</title></rect>
+<text x="926" y="806" font-size="9" fill="#fff">complex</text>
+<rect x="440" y="811" width="49.494949494949495" height="13" fill="#4e79a7"><title>simple 7%</title></rect>
+<rect x="489.4949494949495" y="811" width="332.32323232323233" height="13" fill="#f28e2b"><title>moderately complex 47%</title></rect>
+<text x="492.4949494949495" y="821" font-size="9" fill="#fff">moderately complex</text>
+<rect x="821.8181818181818" y="811" width="318.1818181818182" height="13" fill="#59a14f"><title>complex 45%</title></rect>
+<text x="824.8181818181818" y="821" font-size="9" fill="#fff">complex</text>
+<text x="436" y="806" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="821" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="802" width="14" height="16" fill="#59a14f"/>
+<text x="1190" y="815">7</text>
+<rect x="0" y="830" width="1400" height="40" fill="#f6f6f6"/>
+<text x="20" y="854">Question particle position</text>
+<rect x="440" y="836" width="103.96039603960395" height="13" fill="#4e79a7"><title>initial 15%</title></rect>
+<text x="443" y="846" font-size="9" fill="#fff">initial</text>
+<rect x="543.9603960396039" y="836" width="249.50495049504948" height="13" fill="#f28e2b"><title>final 36%</title></rect>
+<text x="546.9603960396039" y="846" font-size="9" fill="#fff">final</text>
+<rect x="793.4653465346533" y="836" width="41.584158415841586" height="13" fill="#59a14f"><title>second position 6%</title></rect>
+<rect x="835.0495049504949" y="836" width="27.722772277227723" height="13" fill="#e15759"><title>other 4%</title></rect>
+<rect x="862.7722772277226" y="836" width="277.2277227722772" height="13" fill="#b07aa1"><title>no question particle 40%</title></rect>
+<text x="865.7722772277226" y="846" font-size="9" fill="#fff">no question particle</text>
+<rect x="440" y="851" width="56.56565656565657" height="13" fill="#4e79a7"><title>initial 8%</title></rect>
+<rect x="496.5656565656566" y="851" width="360.6060606060606" height="13" fill="#f28e2b"><title>final 51%</title></rect>
+<text x="499.5656565656566" y="861" font-size="9" fill="#fff">final</text>
+<rect x="857.1717171717172" y="851" width="282.8282828282828" height="13" fill="#b07aa1"><title>no question particle 40%</title></rect>
+<text x="860.1717171717172" y="861" font-size="9" fill="#fff">no question particle</text>
+<text x="436" y="846" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="861" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="842" width="14" height="16" fill="#59a14f"/>
+<text x="1190" y="855">7</text>
+<text x="20" y="894">Tense and aspect affixes</text>
+<rect x="440" y="876" width="98.00000000000001" height="13" fill="#4e79a7"><title>prefixes 14%</title></rect>
+<text x="443" y="886" font-size="9" fill="#fff">prefixes</text>
+<rect x="538" y="876" width="413" height="13" fill="#f28e2b"><title>suffixes 59%</title></rect>
+<text x="541" y="886" font-size="9" fill="#fff">suffixes</text>
+<rect x="951" y="876" width="7" height="13" fill="#59a14f"><title>tone 1%</title></rect>
+<rect x="958" y="876" width="91" height="13" fill="#e15759"><title>mixed 13%</title></rect>
+<text x="961" y="886" font-size="9" fill="#fff">mixed</text>
+<rect x="1049" y="876" width="91" height="13" fill="#b07aa1"><title>none 13%</title></rect>
+<text x="1052" y="886" font-size="9" fill="#fff">none</text>
+<rect x="440" y="891" width="21" height="13" fill="#4e79a7"><title>prefixes 3%</title></rect>
+<rect x="461" y="891" width="392.00000000000006" height="13" fill="#f28e2b"><title>suffixes 56%</title></rect>
+<text x="464" y="901" font-size="9" fill="#fff">suffixes</text>
+<rect x="853" y="891" width="119.00000000000001" height="13" fill="#e15759"><title>mixed 17%</title></rect>
+<text x="856" y="901" font-size="9" fill="#fff">mixed</text>
+<rect x="972" y="891" width="168" height="13" fill="#b07aa1"><title>none 24%</title></rect>
+<text x="975" y="901" font-size="9" fill="#fff">none</text>
+<text x="436" y="886" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="901" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="882" width="14" height="16" fill="#59a14f"/>
+<text x="1190" y="895">7</text>
+<rect x="0" y="910" width="1400" height="40" fill="#f6f6f6"/>
+<text x="20" y="934">Person marked on the verb</text>
+<rect x="440" y="916" width="154" height="13" fill="#4e79a7"><title>no person marking 22%</title></rect>
+<text x="443" y="926" font-size="9" fill="#fff">no person marking</text>
+<rect x="594" y="916" width="133" height="13" fill="#f28e2b"><title>only the A argument 19%</title></rect>
+<text x="597" y="926" font-size="9" fill="#fff">only the A argument</text>
+<rect x="727" y="916" width="42" height="13" fill="#59a14f"><title>only the P argument 6%</title></rect>
+<rect x="769" y="916" width="14" height="13" fill="#e15759"><title>A or P argument 2%</title></rect>
+<rect x="783" y="916" width="357" height="13" fill="#b07aa1"><title>both A and P 51%</title></rect>
+<text x="786" y="926" font-size="9" fill="#fff">both A and P</text>
+<rect x="440" y="931" width="175" height="13" fill="#4e79a7"><title>no person marking 25%</title></rect>
+<text x="443" y="941" font-size="9" fill="#fff">no person marking</text>
+<rect x="615" y="931" width="49.00000000000001" height="13" fill="#f28e2b"><title>only the A argument 7%</title></rect>
+<rect x="664" y="931" width="35" height="13" fill="#59a14f"><title>only the P argument 5%</title></rect>
+<rect x="699" y="931" width="441" height="13" fill="#b07aa1"><title>both A and P 63%</title></rect>
+<text x="702" y="941" font-size="9" fill="#fff">both A and P</text>
+<text x="436" y="926" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="941" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="922" width="14" height="16" fill="#59a14f"/>
+<text x="1190" y="935">7</text>
+<text x="20" y="974">Number of genders</text>
+<rect x="440" y="956" width="395.95959595959596" height="13" fill="#4e79a7"><title>none 56%</title></rect>
+<text x="443" y="966" font-size="9" fill="#fff">none</text>
+<rect x="835.959595959596" y="956" width="134.34343434343432" height="13" fill="#f28e2b"><title>two 19%</title></rect>
+<text x="838.959595959596" y="966" font-size="9" fill="#fff">two</text>
+<rect x="970.3030303030303" y="956" width="70.7070707070707" height="13" fill="#59a14f"><title>three 10%</title></rect>
+<text x="973.3030303030303" y="966" font-size="9" fill="#fff">three</text>
+<rect x="1041.010101010101" y="956" width="35.35353535353535" height="13" fill="#e15759"><title>four 5%</title></rect>
+<rect x="1076.3636363636363" y="956" width="63.63636363636364" height="13" fill="#b07aa1"><title>five or more 9%</title></rect>
+<text x="1079.3636363636363" y="966" font-size="9" fill="#fff">five or mo</text>
+<rect x="440" y="971" width="497" height="13" fill="#4e79a7"><title>none 71%</title></rect>
+<text x="443" y="981" font-size="9" fill="#fff">none</text>
+<rect x="937" y="971" width="147" height="13" fill="#f28e2b"><title>two 21%</title></rect>
+<text x="940" y="981" font-size="9" fill="#fff">two</text>
+<rect x="1084" y="971" width="49.00000000000001" height="13" fill="#59a14f"><title>three 7%</title></rect>
+<rect x="1133" y="971" width="7" height="13" fill="#b07aa1"><title>five or more 1%</title></rect>
+<text x="436" y="966" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="981" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="962" width="14" height="16" fill="#59a14f"/>
+<text x="1190" y="975">7</text>
+<rect x="0" y="990" width="1400" height="40" fill="#f6f6f6"/>
+<text x="20" y="1014">Adjectives borrowed</text>
+<line x1="440" x2="1140" y1="1010" y2="1010" stroke="#ccc"/>
+<rect x="681.0794941282746" y="999" width="118.56368563685635" height="22" fill="#bbb" opacity="0.6"/>
+<line x1="740.3613369467027" x2="740.3613369467027" y1="996" y2="1024" stroke="#000" stroke-width="2"/>
+<line x1="440" x2="1088.148148148148" y1="1010" y2="1010" stroke="#d62728" stroke-width="3"/>
+<circle cx="664.2829719963866" cy="1010" r="6" fill="#d62728"/>
+<text x="440" y="1027" font-size="10" fill="#777">0.0%</text><text x="1140" y="1027" font-size="10" fill="#777" text-anchor="end">35.4%</text>
+<text x="1144" y="1014" font-size="11" text-anchor="start" fill="#d62728"></text>
+<text x="430" y="1014" text-anchor="end" fill="#d62728" font-size="12">11.3%</text>
+<rect x="1170" y="1002" width="12" height="16" fill="#59a14f"/>
+<text x="1188" y="1015">6</text>
+<text x="20" y="1054">Lateral consonants</text>
+<rect x="440" y="1036" width="120.2020202020202" height="13" fill="#4e79a7"><title>no laterals 17%</title></rect>
+<text x="443" y="1046" font-size="9" fill="#fff">no laterals</text>
+<rect x="560.2020202020202" y="1036" width="480.8080808080808" height="13" fill="#f28e2b"><title>/l/ only 68%</title></rect>
+<text x="563.2020202020202" y="1046" font-size="9" fill="#fff">/l/ only</text>
+<rect x="1041.010101010101" y="1036" width="35.35353535353535" height="13" fill="#59a14f"><title>laterals but no /l/ 5%</title></rect>
+<rect x="1076.3636363636363" y="1036" width="56.56565656565657" height="13" fill="#e15759"><title>/l/ and lateral obstruents 8%</title></rect>
+<rect x="1132.9292929292928" y="1036" width="7.070707070707071" height="13" fill="#b07aa1"><title>lateral obstruents but no /l/ 1%</title></rect>
+<rect x="440" y="1051" width="77" height="13" fill="#4e79a7"><title>no laterals 11%</title></rect>
+<text x="443" y="1061" font-size="9" fill="#fff">no laterals</text>
+<rect x="517" y="1051" width="497" height="13" fill="#f28e2b"><title>/l/ only 71%</title></rect>
+<text x="520" y="1061" font-size="9" fill="#fff">/l/ only</text>
+<rect x="1014" y="1051" width="126" height="13" fill="#e15759"><title>/l/ and lateral obstruents 18%</title></rect>
+<text x="1017" y="1061" font-size="9" fill="#fff">/l/ and lateral obstr</text>
+<text x="436" y="1046" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="1061" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="1042" width="12" height="16" fill="#59a14f"/>
+<text x="1188" y="1055">6</text>
+<rect x="0" y="1070" width="1400" height="40" fill="#f6f6f6"/>
+<text x="20" y="1094">Indefinite articles</text>
+<rect x="440" y="1076" width="261.6161616161616" height="13" fill="#4e79a7"><title>no articles 37%</title></rect>
+<text x="443" y="1086" font-size="9" fill="#fff">no articles</text>
+<rect x="701.6161616161617" y="1076" width="127.27272727272728" height="13" fill="#f28e2b"><title>only definite 18%</title></rect>
+<text x="704.6161616161617" y="1086" font-size="9" fill="#fff">only definite</text>
+<rect x="828.8888888888889" y="1076" width="148.4848484848485" height="13" fill="#59a14f"><title>&quot;one&quot; as indefinite 21%</title></rect>
+<text x="831.8888888888889" y="1086" font-size="9" fill="#fff">&quot;one&quot; as indefinite</text>
+<rect x="977.3737373737374" y="1076" width="134.34343434343432" height="13" fill="#e15759"><title>indefinite word 19%</title></rect>
+<text x="980.3737373737374" y="1086" font-size="9" fill="#fff">indefinite word</text>
+<rect x="1111.7171717171718" y="1076" width="28.282828282828284" height="13" fill="#b07aa1"><title>indefinite affix 4%</title></rect>
+<rect x="440" y="1091" width="210" height="13" fill="#4e79a7"><title>no articles 30%</title></rect>
+<text x="443" y="1101" font-size="9" fill="#fff">no articles</text>
+<rect x="650" y="1091" width="70" height="13" fill="#f28e2b"><title>only definite 10%</title></rect>
+<text x="653" y="1101" font-size="9" fill="#fff">only defini</text>
+<rect x="720" y="1091" width="168" height="13" fill="#59a14f"><title>&quot;one&quot; as indefinite 24%</title></rect>
+<text x="723" y="1101" font-size="9" fill="#fff">&quot;one&quot; as indefinite</text>
+<rect x="888" y="1091" width="140" height="13" fill="#e15759"><title>indefinite word 20%</title></rect>
+<text x="891" y="1101" font-size="9" fill="#fff">indefinite word</text>
+<rect x="1028" y="1091" width="112" height="13" fill="#b07aa1"><title>indefinite affix 16%</title></rect>
+<text x="1031" y="1101" font-size="9" fill="#fff">indefinite affix</text>
+<text x="436" y="1086" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="1101" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="1082" width="12" height="16" fill="#59a14f"/>
+<text x="1188" y="1095">6</text>
+<text x="20" y="1134">Vowel qualities (2A)</text>
+<rect x="440" y="1116" width="112" height="13" fill="#4e79a7"><title>small (2-4) 16%</title></rect>
+<text x="443" y="1126" font-size="9" fill="#fff">small (2-4)</text>
+<rect x="552" y="1116" width="357" height="13" fill="#f28e2b"><title>average (5-6) 51%</title></rect>
+<text x="555" y="1126" font-size="9" fill="#fff">average (5-6)</text>
+<rect x="909" y="1116" width="231" height="13" fill="#59a14f"><title>large (7+) 33%</title></rect>
+<text x="912" y="1126" font-size="9" fill="#fff">large (7+)</text>
+<rect x="440" y="1131" width="28.282828282828284" height="13" fill="#4e79a7"><title>small (2-4) 4%</title></rect>
+<rect x="468.2828282828283" y="1131" width="374.74747474747477" height="13" fill="#f28e2b"><title>average (5-6) 53%</title></rect>
+<text x="471.2828282828283" y="1141" font-size="9" fill="#fff">average (5-6)</text>
+<rect x="843.030303030303" y="1131" width="296.969696969697" height="13" fill="#59a14f"><title>large (7+) 42%</title></rect>
+<text x="846.030303030303" y="1141" font-size="9" fill="#fff">large (7+)</text>
+<text x="436" y="1126" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="1141" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="1122" width="10" height="16" fill="#59a14f"/>
+<text x="1186" y="1135">5</text>
+<rect x="0" y="1150" width="1400" height="40" fill="#f6f6f6"/>
+<text x="20" y="1174">Basic words kept per 1000 years</text>
+<line x1="440" x2="1140" y1="1170" y2="1170" stroke="#ccc"/>
+<rect x="969.2476960910896" y="1159" width="67.85226872962687" height="22" fill="#bbb" opacity="0.6"/>
+<line x1="989.6033767099776" x2="989.6033767099776" y1="1156" y2="1184" stroke="#000" stroke-width="2"/>
+<line x1="1008.4219888746991" x2="1088.1481481481483" y1="1170" y2="1170" stroke="#d62728" stroke-width="3"/>
+<circle cx="1044.1264503424823" cy="1170" r="6" fill="#d62728"/>
+<text x="440" y="1187" font-size="10" fill="#777">0.0%</text><text x="1140" y="1187" font-size="10" fill="#777" text-anchor="end">103.2%</text>
+<text x="1144" y="1174" font-size="11" text-anchor="start" fill="#d62728"></text>
+<text x="430" y="1174" text-anchor="end" fill="#d62728" font-size="12">89.0%</text>
+<rect x="1170" y="1162" width="10" height="16" fill="#59a14f"/>
+<text x="1186" y="1175">5</text>
+<text x="20" y="1214">Nasal vowels</text>
+<rect x="440" y="1196" width="518" height="13" fill="#4e79a7"><title>absent 74%</title></rect>
+<text x="443" y="1206" font-size="9" fill="#fff">absent</text>
+<rect x="958" y="1196" width="182" height="13" fill="#f28e2b"><title>present 26%</title></rect>
+<text x="961" y="1206" font-size="9" fill="#fff">present</text>
+<rect x="440" y="1211" width="574" height="13" fill="#4e79a7"><title>absent 82%</title></rect>
+<text x="443" y="1221" font-size="9" fill="#fff">absent</text>
+<rect x="1014" y="1211" width="126" height="13" fill="#f28e2b"><title>present 18%</title></rect>
+<text x="1017" y="1221" font-size="9" fill="#fff">present</text>
+<text x="436" y="1206" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="1221" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="1202" width="10" height="16" fill="#59a14f"/>
+<text x="1186" y="1215">5</text>
+<rect x="0" y="1230" width="1400" height="40" fill="#f6f6f6"/>
+<text x="20" y="1254">Common consonants missing</text>
+<rect x="440" y="1236" width="623" height="13" fill="#4e79a7"><title>all present 89%</title></rect>
+<text x="443" y="1246" font-size="9" fill="#fff">all present</text>
+<rect x="1063" y="1236" width="7" height="13" fill="#f28e2b"><title>no bilabials 1%</title></rect>
+<rect x="1070" y="1236" width="56" height="13" fill="#59a14f"><title>no fricatives 8%</title></rect>
+<rect x="1126" y="1236" width="14" height="13" fill="#e15759"><title>no nasals 2%</title></rect>
+<rect x="440" y="1251" width="686" height="13" fill="#4e79a7"><title>all present 98%</title></rect>
+<text x="443" y="1261" font-size="9" fill="#fff">all present</text>
+<rect x="1126" y="1251" width="14" height="13" fill="#59a14f"><title>no fricatives 2%</title></rect>
+<text x="436" y="1246" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="1261" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="1242" width="10" height="16" fill="#59a14f"/>
+<text x="1186" y="1255">5</text>
+<text x="20" y="1294">Polite &quot;you&quot;</text>
+<rect x="440" y="1276" width="462" height="13" fill="#4e79a7"><title>none 66%</title></rect>
+<text x="443" y="1286" font-size="9" fill="#fff">none</text>
+<rect x="902" y="1276" width="238.00000000000003" height="13" fill="#f28e2b"><title>polite &quot;you&quot; 34%</title></rect>
+<text x="905" y="1286" font-size="9" fill="#fff">polite &quot;you&quot;</text>
+<rect x="440" y="1291" width="525" height="13" fill="#4e79a7"><title>none 75%</title></rect>
+<text x="443" y="1301" font-size="9" fill="#fff">none</text>
+<rect x="965" y="1291" width="175" height="13" fill="#f28e2b"><title>polite &quot;you&quot; 25%</title></rect>
+<text x="968" y="1301" font-size="9" fill="#fff">polite &quot;you&quot;</text>
+<text x="436" y="1286" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="1301" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="1282" width="10" height="16" fill="#59a14f"/>
+<text x="1186" y="1295">5</text>
+<rect x="0" y="1310" width="1400" height="40" fill="#f6f6f6"/>
+<text x="20" y="1334">Imperative</text>
+<rect x="440" y="1316" width="374.74747474747477" height="13" fill="#4e79a7"><title>second singular and plural 53%</title></rect>
+<text x="443" y="1326" font-size="9" fill="#fff">second singular and plural</text>
+<rect x="814.7474747474748" y="1316" width="113.13131313131314" height="13" fill="#f28e2b"><title>number-neutral 16%</title></rect>
+<text x="817.7474747474748" y="1326" font-size="9" fill="#fff">number-neutral</text>
+<rect x="927.878787878788" y="1316" width="56.56565656565657" height="13" fill="#59a14f"><title>second singular only 8%</title></rect>
+<rect x="984.4444444444446" y="1316" width="155.55555555555554" height="13" fill="#b07aa1"><title>none 22%</title></rect>
+<text x="987.4444444444446" y="1326" font-size="9" fill="#fff">none</text>
+<rect x="440" y="1331" width="364" height="13" fill="#4e79a7"><title>second singular and plural 52%</title></rect>
+<text x="443" y="1341" font-size="9" fill="#fff">second singular and plural</text>
+<rect x="804" y="1331" width="77" height="13" fill="#f28e2b"><title>number-neutral 11%</title></rect>
+<text x="807" y="1341" font-size="9" fill="#fff">number-neutr</text>
+<rect x="881" y="1331" width="14" height="13" fill="#59a14f"><title>second singular only 2%</title></rect>
+<rect x="895" y="1331" width="35" height="13" fill="#e15759"><title>second plural only 5%</title></rect>
+<rect x="930" y="1331" width="210" height="13" fill="#b07aa1"><title>none 30%</title></rect>
+<text x="933" y="1341" font-size="9" fill="#fff">none</text>
+<text x="436" y="1326" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="1341" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="1322" width="10" height="16" fill="#59a14f"/>
+<text x="1186" y="1335">5</text>
+<text x="20" y="1374">Number of cases (49A)</text>
+<rect x="440" y="1356" width="336" height="13" fill="#4e79a7"><title>no case 48%</title></rect>
+<text x="443" y="1366" font-size="9" fill="#fff">no case</text>
+<rect x="776" y="1356" width="63" height="13" fill="#f28e2b"><title>2 cases 9%</title></rect>
+<text x="779" y="1366" font-size="9" fill="#fff">2 cases</text>
+<rect x="839" y="1356" width="21" height="13" fill="#59a14f"><title>3 cases 3%</title></rect>
+<rect x="860" y="1356" width="21" height="13" fill="#e15759"><title>4 cases 3%</title></rect>
+<rect x="881" y="1356" width="35" height="13" fill="#b07aa1"><title>5 cases 5%</title></rect>
+<rect x="916" y="1356" width="98.00000000000001" height="13" fill="#76b7b2"><title>6-7 cases 14%</title></rect>
+<text x="919" y="1366" font-size="9" fill="#fff">6-7 cases</text>
+<rect x="1014" y="1356" width="63" height="13" fill="#edc948"><title>8-9 cases 9%</title></rect>
+<text x="1017" y="1366" font-size="9" fill="#fff">8-9 cases</text>
+<rect x="1077" y="1356" width="63" height="13" fill="#9c755f"><title>10+ cases 9%</title></rect>
+<text x="1080" y="1366" font-size="9" fill="#fff">10+ cases</text>
+<rect x="440" y="1371" width="371" height="13" fill="#4e79a7"><title>no case 53%</title></rect>
+<text x="443" y="1381" font-size="9" fill="#fff">no case</text>
+<rect x="811" y="1371" width="42" height="13" fill="#f28e2b"><title>2 cases 6%</title></rect>
+<rect x="853" y="1371" width="21" height="13" fill="#59a14f"><title>3 cases 3%</title></rect>
+<rect x="874" y="1371" width="63" height="13" fill="#e15759"><title>4 cases 9%</title></rect>
+<text x="877" y="1381" font-size="9" fill="#fff">4 cases</text>
+<rect x="937" y="1371" width="42" height="13" fill="#b07aa1"><title>5 cases 6%</title></rect>
+<rect x="979" y="1371" width="56" height="13" fill="#76b7b2"><title>6-7 cases 8%</title></rect>
+<rect x="1035" y="1371" width="21" height="13" fill="#edc948"><title>8-9 cases 3%</title></rect>
+<rect x="1056" y="1371" width="84" height="13" fill="#9c755f"><title>10+ cases 12%</title></rect>
+<text x="1059" y="1381" font-size="9" fill="#fff">10+ cases</text>
+<text x="436" y="1366" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="1381" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="1362" width="8" height="16" fill="#59a14f"/>
+<text x="1184" y="1375">4</text>
+<rect x="0" y="1390" width="1400" height="40" fill="#f6f6f6"/>
+<text x="20" y="1414">Alignment of case marking</text>
+<rect x="440" y="1396" width="364" height="13" fill="#4e79a7"><title>neutral 52%</title></rect>
+<text x="443" y="1406" font-size="9" fill="#fff">neutral</text>
+<rect x="804" y="1396" width="189" height="13" fill="#f28e2b"><title>accusative 27%</title></rect>
+<text x="807" y="1406" font-size="9" fill="#fff">accusative</text>
+<rect x="993" y="1396" width="119.00000000000001" height="13" fill="#59a14f"><title>ergative 17%</title></rect>
+<text x="996" y="1406" font-size="9" fill="#fff">ergative</text>
+<rect x="1112" y="1396" width="14" height="13" fill="#e15759"><title>tripartite 2%</title></rect>
+<rect x="1126" y="1396" width="14" height="13" fill="#b07aa1"><title>active 2%</title></rect>
+<rect x="440" y="1411" width="371" height="13" fill="#4e79a7"><title>neutral 53%</title></rect>
+<text x="443" y="1421" font-size="9" fill="#fff">neutral</text>
+<rect x="811" y="1411" width="133" height="13" fill="#f28e2b"><title>accusative 19%</title></rect>
+<text x="814" y="1421" font-size="9" fill="#fff">accusative</text>
+<rect x="944" y="1411" width="196.00000000000003" height="13" fill="#59a14f"><title>ergative 28%</title></rect>
+<text x="947" y="1421" font-size="9" fill="#fff">ergative</text>
+<text x="436" y="1406" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="1421" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="1402" width="8" height="16" fill="#59a14f"/>
+<text x="1184" y="1415">4</text>
+<text x="20" y="1454">Uncommon consonants</text>
+<rect x="440" y="1436" width="553" height="13" fill="#4e79a7"><title>none 79%</title></rect>
+<text x="443" y="1446" font-size="9" fill="#fff">none</text>
+<rect x="993" y="1436" width="14" height="13" fill="#f28e2b"><title>clicks 2%</title></rect>
+<rect x="1007" y="1436" width="56" height="13" fill="#59a14f"><title>labial-velars 8%</title></rect>
+<rect x="1063" y="1436" width="28" height="13" fill="#e15759"><title>pharyngeals 4%</title></rect>
+<rect x="1091" y="1436" width="49.00000000000001" height="13" fill="#b07aa1"><title>&quot;th&quot; sounds 7%</title></rect>
+<rect x="440" y="1451" width="497" height="13" fill="#4e79a7"><title>none 71%</title></rect>
+<text x="443" y="1461" font-size="9" fill="#fff">none</text>
+<rect x="937" y="1451" width="70" height="13" fill="#59a14f"><title>labial-velars 10%</title></rect>
+<text x="940" y="1461" font-size="9" fill="#fff">labial-vela</text>
+<rect x="1007" y="1451" width="28" height="13" fill="#e15759"><title>pharyngeals 4%</title></rect>
+<rect x="1035" y="1451" width="105" height="13" fill="#b07aa1"><title>&quot;th&quot; sounds 15%</title></rect>
+<text x="1038" y="1461" font-size="9" fill="#fff">&quot;th&quot; sounds</text>
+<text x="436" y="1446" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="1461" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="1442" width="8" height="16" fill="#59a14f"/>
+<text x="1184" y="1455">4</text>
+<rect x="0" y="1470" width="1400" height="40" fill="#f6f6f6"/>
+<text x="20" y="1494">Genitive and noun</text>
+<rect x="440" y="1476" width="385.00000000000006" height="13" fill="#4e79a7"><title>GenN 55%</title></rect>
+<text x="443" y="1486" font-size="9" fill="#fff">GenN</text>
+<rect x="825" y="1476" width="259" height="13" fill="#f28e2b"><title>NGen 37%</title></rect>
+<text x="828" y="1486" font-size="9" fill="#fff">NGen</text>
+<rect x="1084" y="1476" width="56" height="13" fill="#59a14f"><title>no dominant order 8%</title></rect>
+<rect x="440" y="1491" width="455" height="13" fill="#4e79a7"><title>GenN 65%</title></rect>
+<text x="443" y="1501" font-size="9" fill="#fff">GenN</text>
+<rect x="895" y="1491" width="203" height="13" fill="#f28e2b"><title>NGen 29%</title></rect>
+<text x="898" y="1501" font-size="9" fill="#fff">NGen</text>
+<rect x="1098" y="1491" width="42" height="13" fill="#59a14f"><title>no dominant order 6%</title></rect>
+<text x="436" y="1486" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="1501" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="1482" width="8" height="16" fill="#59a14f"/>
+<text x="1184" y="1495">4</text>
+<text x="20" y="1534">Adjective and noun</text>
+<rect x="440" y="1516" width="189" height="13" fill="#4e79a7"><title>AdjN 27%</title></rect>
+<text x="443" y="1526" font-size="9" fill="#fff">AdjN</text>
+<rect x="629" y="1516" width="455" height="13" fill="#f28e2b"><title>NAdj 65%</title></rect>
+<text x="632" y="1526" font-size="9" fill="#fff">NAdj</text>
+<rect x="1084" y="1516" width="56" height="13" fill="#59a14f"><title>no dominant order 8%</title></rect>
+<rect x="440" y="1531" width="224" height="13" fill="#4e79a7"><title>AdjN 32%</title></rect>
+<text x="443" y="1541" font-size="9" fill="#fff">AdjN</text>
+<rect x="664" y="1531" width="385.00000000000006" height="13" fill="#f28e2b"><title>NAdj 55%</title></rect>
+<text x="667" y="1541" font-size="9" fill="#fff">NAdj</text>
+<rect x="1049" y="1531" width="91" height="13" fill="#59a14f"><title>no dominant order 13%</title></rect>
+<text x="1052" y="1541" font-size="9" fill="#fff">no dominant ord</text>
+<text x="436" y="1526" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="1541" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="1522" width="8" height="16" fill="#59a14f"/>
+<text x="1184" y="1535">4</text>
+<rect x="0" y="1550" width="1400" height="40" fill="#f6f6f6"/>
+<text x="20" y="1574">Past tense</text>
+<rect x="440" y="1556" width="294" height="13" fill="#4e79a7"><title>present, no remoteness distinctions 42%</title></rect>
+<text x="443" y="1566" font-size="9" fill="#fff">present, no remoteness distinctions</text>
+<rect x="734" y="1556" width="119.00000000000001" height="13" fill="#f28e2b"><title>present, 2-3 remoteness distinctions 17%</title></rect>
+<text x="737" y="1566" font-size="9" fill="#fff">present, 2-3 remote</text>
+<rect x="853" y="1556" width="7" height="13" fill="#59a14f"><title>present, 4 or more remoteness distinctions 1%</title></rect>
+<rect x="860" y="1556" width="280" height="13" fill="#e15759"><title>no past tense 40%</title></rect>
+<text x="863" y="1566" font-size="9" fill="#fff">no past tense</text>
+<rect x="440" y="1571" width="252" height="13" fill="#4e79a7"><title>present, no remoteness distinctions 36%</title></rect>
+<text x="443" y="1581" font-size="9" fill="#fff">present, no remoteness distinctions</text>
+<rect x="692" y="1571" width="196.00000000000003" height="13" fill="#f28e2b"><title>present, 2-3 remoteness distinctions 28%</title></rect>
+<text x="695" y="1581" font-size="9" fill="#fff">present, 2-3 remoteness distinct</text>
+<rect x="888" y="1571" width="252" height="13" fill="#e15759"><title>no past tense 36%</title></rect>
+<text x="891" y="1581" font-size="9" fill="#fff">no past tense</text>
+<text x="436" y="1566" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="1581" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="1562" width="8" height="16" fill="#59a14f"/>
+<text x="1184" y="1575">4</text>
+<text x="20" y="1614">Green and blue</text>
+<rect x="440" y="1596" width="175" height="13" fill="#4e79a7"><title>green vs. blue 25%</title></rect>
+<text x="443" y="1606" font-size="9" fill="#fff">green vs. blue</text>
+<rect x="615" y="1596" width="398.99999999999994" height="13" fill="#f28e2b"><title>green/blue 57%</title></rect>
+<text x="618" y="1606" font-size="9" fill="#fff">green/blue</text>
+<rect x="1014" y="1596" width="126" height="13" fill="#59a14f"><title>other 18%</title></rect>
+<text x="1017" y="1606" font-size="9" fill="#fff">other</text>
+<rect x="440" y="1611" width="217" height="13" fill="#4e79a7"><title>green vs. blue 31%</title></rect>
+<text x="443" y="1621" font-size="9" fill="#fff">green vs. blue</text>
+<rect x="657" y="1611" width="329" height="13" fill="#f28e2b"><title>green/blue 47%</title></rect>
+<text x="660" y="1621" font-size="9" fill="#fff">green/blue</text>
+<rect x="986" y="1611" width="154" height="13" fill="#59a14f"><title>other 22%</title></rect>
+<text x="989" y="1621" font-size="9" fill="#fff">other</text>
+<text x="436" y="1606" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="1621" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="1602" width="8" height="16" fill="#59a14f"/>
+<text x="1184" y="1615">4</text>
+<rect x="0" y="1630" width="1400" height="40" fill="#f6f6f6"/>
+<text x="20" y="1654">Prohibitive (&quot;don't&quot;)</text>
+<rect x="440" y="1636" width="161" height="13" fill="#4e79a7"><title>normal imperative + normal negative 23%</title></rect>
+<text x="443" y="1646" font-size="9" fill="#fff">normal imperative + normal</text>
+<rect x="601" y="1636" width="259" height="13" fill="#f28e2b"><title>normal imperative + special negative 37%</title></rect>
+<text x="604" y="1646" font-size="9" fill="#fff">normal imperative + special negative</text>
+<rect x="860" y="1636" width="77" height="13" fill="#59a14f"><title>special imperative + normal negative 11%</title></rect>
+<text x="863" y="1646" font-size="9" fill="#fff">special impe</text>
+<rect x="937" y="1636" width="203" height="13" fill="#e15759"><title>special imperative + special negative 29%</title></rect>
+<text x="940" y="1646" font-size="9" fill="#fff">special imperative + special nega</text>
+<rect x="440" y="1651" width="244.99999999999997" height="13" fill="#4e79a7"><title>normal imperative + normal negative 35%</title></rect>
+<text x="443" y="1661" font-size="9" fill="#fff">normal imperative + normal negative</text>
+<rect x="685" y="1651" width="244.99999999999997" height="13" fill="#f28e2b"><title>normal imperative + special negative 35%</title></rect>
+<text x="688" y="1661" font-size="9" fill="#fff">normal imperative + special negative</text>
+<rect x="930" y="1651" width="28" height="13" fill="#59a14f"><title>special imperative + normal negative 4%</title></rect>
+<rect x="958" y="1651" width="182" height="13" fill="#e15759"><title>special imperative + special negative 26%</title></rect>
+<text x="961" y="1661" font-size="9" fill="#fff">special imperative + special n</text>
+<text x="436" y="1646" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="1661" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="1642" width="8" height="16" fill="#59a14f"/>
+<text x="1184" y="1655">4</text>
+<text x="20" y="1694">Uvular consonants</text>
+<rect x="440" y="1676" width="581" height="13" fill="#4e79a7"><title>none 83%</title></rect>
+<text x="443" y="1686" font-size="9" fill="#fff">none</text>
+<rect x="1021" y="1676" width="49.00000000000001" height="13" fill="#f28e2b"><title>stops only 7%</title></rect>
+<rect x="1070" y="1676" width="14" height="13" fill="#59a14f"><title>continuants only 2%</title></rect>
+<rect x="1084" y="1676" width="56" height="13" fill="#e15759"><title>stops and continuants 8%</title></rect>
+<rect x="440" y="1691" width="553" height="13" fill="#4e79a7"><title>none 79%</title></rect>
+<text x="443" y="1701" font-size="9" fill="#fff">none</text>
+<rect x="993" y="1691" width="105" height="13" fill="#f28e2b"><title>stops only 15%</title></rect>
+<text x="996" y="1701" font-size="9" fill="#fff">stops only</text>
+<rect x="1098" y="1691" width="42" height="13" fill="#e15759"><title>stops and continuants 6%</title></rect>
+<text x="436" y="1686" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="1701" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="1682" width="6" height="16" fill="#59a14f"/>
+<text x="1182" y="1695">3</text>
+<rect x="0" y="1710" width="1400" height="40" fill="#f6f6f6"/>
+<text x="20" y="1734">Evidentials</text>
+<rect x="440" y="1716" width="301" height="13" fill="#4e79a7"><title>none 43%</title></rect>
+<text x="443" y="1726" font-size="9" fill="#fff">none</text>
+<rect x="741" y="1716" width="280" height="13" fill="#f28e2b"><title>indirect only 40%</title></rect>
+<text x="744" y="1726" font-size="9" fill="#fff">indirect only</text>
+<rect x="1021" y="1716" width="119.00000000000001" height="13" fill="#59a14f"><title>direct and indirect 17%</title></rect>
+<text x="1024" y="1726" font-size="9" fill="#fff">direct and indirect</text>
+<rect x="440" y="1731" width="231" height="13" fill="#4e79a7"><title>none 33%</title></rect>
+<text x="443" y="1741" font-size="9" fill="#fff">none</text>
+<rect x="671" y="1731" width="280" height="13" fill="#f28e2b"><title>indirect only 40%</title></rect>
+<text x="674" y="1741" font-size="9" fill="#fff">indirect only</text>
+<rect x="951" y="1731" width="189" height="13" fill="#59a14f"><title>direct and indirect 27%</title></rect>
+<text x="954" y="1741" font-size="9" fill="#fff">direct and indirect</text>
+<text x="436" y="1726" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="1741" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="1722" width="6" height="16" fill="#59a14f"/>
+<text x="1182" y="1735">3</text>
+<text x="20" y="1774">Demonstrative and noun</text>
+<rect x="440" y="1756" width="343" height="13" fill="#4e79a7"><title>DemN 49%</title></rect>
+<text x="443" y="1766" font-size="9" fill="#fff">DemN</text>
+<rect x="783" y="1756" width="357" height="13" fill="#f28e2b"><title>NDem 51%</title></rect>
+<text x="786" y="1766" font-size="9" fill="#fff">NDem</text>
+<rect x="440" y="1771" width="294" height="13" fill="#4e79a7"><title>DemN 42%</title></rect>
+<text x="443" y="1781" font-size="9" fill="#fff">DemN</text>
+<rect x="734" y="1771" width="406" height="13" fill="#f28e2b"><title>NDem 58%</title></rect>
+<text x="737" y="1781" font-size="9" fill="#fff">NDem</text>
+<text x="436" y="1766" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="1781" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="1762" width="4" height="16" fill="#59a14f"/>
+<text x="1180" y="1775">2</text>
+<rect x="0" y="1790" width="1400" height="40" fill="#f6f6f6"/>
+<text x="20" y="1814">Relative clause and noun</text>
+<rect x="440" y="1796" width="489.99999999999994" height="13" fill="#4e79a7"><title>NRel 70%</title></rect>
+<text x="443" y="1806" font-size="9" fill="#fff">NRel</text>
+<rect x="930" y="1796" width="119.00000000000001" height="13" fill="#f28e2b"><title>RelN 17%</title></rect>
+<text x="933" y="1806" font-size="9" fill="#fff">RelN</text>
+<rect x="1049" y="1796" width="91" height="13" fill="#59a14f"><title>other 13%</title></rect>
+<text x="1052" y="1806" font-size="9" fill="#fff">other</text>
+<rect x="440" y="1811" width="457.42574257425747" height="13" fill="#4e79a7"><title>NRel 66%</title></rect>
+<text x="443" y="1821" font-size="9" fill="#fff">NRel</text>
+<rect x="897.4257425742575" y="1811" width="166.33663366336634" height="13" fill="#f28e2b"><title>RelN 24%</title></rect>
+<text x="900.4257425742575" y="1821" font-size="9" fill="#fff">RelN</text>
+<rect x="1063.7623762376238" y="1811" width="76.23762376237623" height="13" fill="#59a14f"><title>other 11%</title></rect>
+<text x="1066.7623762376238" y="1821" font-size="9" fill="#fff">other</text>
+<text x="436" y="1806" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="1821" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="1802" width="2" height="16" fill="#59a14f"/>
+<text x="1178" y="1815">1</text>
+<text x="20" y="1854">&quot;Finger&quot; and &quot;hand&quot;</text>
+<rect x="440" y="1836" width="84" height="13" fill="#4e79a7"><title>identical 12%</title></rect>
+<text x="443" y="1846" font-size="9" fill="#fff">identical</text>
+<rect x="524" y="1836" width="616" height="13" fill="#f28e2b"><title>different 88%</title></rect>
+<text x="527" y="1846" font-size="9" fill="#fff">different</text>
+<rect x="440" y="1851" width="112" height="13" fill="#4e79a7"><title>identical 16%</title></rect>
+<text x="443" y="1861" font-size="9" fill="#fff">identical</text>
+<rect x="552" y="1851" width="588" height="13" fill="#f28e2b"><title>different 84%</title></rect>
+<text x="555" y="1861" font-size="9" fill="#fff">different</text>
+<text x="436" y="1846" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="1861" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="1842" width="2" height="16" fill="#59a14f"/>
+<text x="1178" y="1855">1</text>
+<rect x="0" y="1870" width="1400" height="40" fill="#f6f6f6"/>
+<text x="20" y="1894">Numeral classifiers</text>
+<rect x="440" y="1876" width="450.4950495049505" height="13" fill="#4e79a7"><title>absent 65%</title></rect>
+<text x="443" y="1886" font-size="9" fill="#fff">absent</text>
+<rect x="890.4950495049504" y="1876" width="110.89108910891089" height="13" fill="#f28e2b"><title>optional 16%</title></rect>
+<text x="893.4950495049504" y="1886" font-size="9" fill="#fff">optional</text>
+<rect x="1001.3861386138614" y="1876" width="138.6138613861386" height="13" fill="#59a14f"><title>obligatory 20%</title></rect>
+<text x="1004.3861386138614" y="1886" font-size="9" fill="#fff">obligatory</text>
+<rect x="440" y="1891" width="406" height="13" fill="#4e79a7"><title>absent 58%</title></rect>
+<text x="443" y="1901" font-size="9" fill="#fff">absent</text>
+<rect x="846" y="1891" width="119.00000000000001" height="13" fill="#f28e2b"><title>optional 17%</title></rect>
+<text x="849" y="1901" font-size="9" fill="#fff">optional</text>
+<rect x="965" y="1891" width="175" height="13" fill="#59a14f"><title>obligatory 25%</title></rect>
+<text x="968" y="1901" font-size="9" fill="#fff">obligatory</text>
+<text x="436" y="1886" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="1901" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="1882" width="2" height="16" fill="#59a14f"/>
+<text x="1178" y="1895">1</text>
+<text x="20" y="1934">Basic words kept, whole family depth (per 1000 yrs)</text>
+<line x1="440" x2="1140" y1="1930" y2="1930" stroke="#ccc"/>
+<rect x="1001.7283950617284" y="1919" width="86.41975308641986" height="22" fill="#bbb" opacity="0.6"/>
+<line x1="1044.938271604938" x2="1044.938271604938" y1="1916" y2="1944" stroke="#000" stroke-width="2"/>
+<line x1="1000.9469944605186" x2="1035.4815193591971" y1="1930" y2="1930" stroke="#d62728" stroke-width="3"/>
+<circle cx="1016.2552014109434" cy="1930" r="6" fill="#d62728"/>
+<text x="440" y="1947" font-size="10" fill="#777">0.0%</text><text x="1140" y="1947" font-size="10" fill="#777" text-anchor="end">97.2%</text>
+<text x="1144" y="1934" font-size="11" text-anchor="start" fill="#d62728"></text>
+<text x="430" y="1934" text-anchor="end" fill="#d62728" font-size="12">80.0%</text>
+<rect x="1170" y="1922" width="0" height="16" fill="#59a14f"/>
+<text x="1176" y="1935">0</text>
+<rect x="0" y="1950" width="1400" height="40" fill="#f6f6f6"/>
+<text x="20" y="1974">Open-class basic words kept, whole depth (per 1000 yrs)</text>
+<line x1="440" x2="1140" y1="1970" y2="1970" stroke="#ccc"/>
+<rect x="997.70887166236" y="1959" width="90.43927648578801" height="22" fill="#bbb" opacity="0.6"/>
+<line x1="1042.928509905254" x2="1042.928509905254" y1="1956" y2="1984" stroke="#000" stroke-width="2"/>
+<line x1="978.9334098056144" x2="1034.6439754469268" y1="1970" y2="1970" stroke="#d62728" stroke-width="3"/>
+<circle cx="999.8660321833313" cy="1970" r="6" fill="#d62728"/>
+<text x="440" y="1987" font-size="10" fill="#777">0.0%</text><text x="1140" y="1987" font-size="10" fill="#777" text-anchor="end">92.9%</text>
+<text x="1144" y="1974" font-size="11" text-anchor="start" fill="#d62728"></text>
+<text x="430" y="1974" text-anchor="end" fill="#d62728" font-size="12">74.3%</text>
+<rect x="1170" y="1962" width="0" height="16" fill="#59a14f"/>
+<text x="1176" y="1975">0</text>
+<text x="20" y="2014">Modern-world words borrowed</text>
+<line x1="440" x2="1140" y1="2010" y2="2010" stroke="#ccc"/>
+<rect x="793.3689056287926" y="1999" width="177.59991630048125" height="22" fill="#bbb" opacity="0.6"/>
+<line x1="882.1688637790332" x2="882.1688637790332" y1="1996" y2="2024" stroke="#000" stroke-width="2"/>
+<line x1="507.74429797028665" x2="1088.1481481481483" y1="2010" y2="2010" stroke="#d62728" stroke-width="3"/>
+<circle cx="809.5573516077282" cy="2010" r="6" fill="#d62728"/>
+<text x="440" y="2027" font-size="10" fill="#777">0.0%</text><text x="1140" y="2027" font-size="10" fill="#777" text-anchor="end">76.5%</text>
+<text x="1144" y="2014" font-size="11" text-anchor="start" fill="#d62728"></text>
+<text x="430" y="2014" text-anchor="end" fill="#d62728" font-size="12">40.4%</text>
+<rect x="1170" y="2002" width="0" height="16" fill="#59a14f"/>
+<text x="1176" y="2015">0</text>
+<rect x="0" y="2030" width="1400" height="40" fill="#f6f6f6"/>
+<text x="20" y="2054">Front rounded vowels</text>
+<rect x="440" y="2036" width="651" height="13" fill="#4e79a7"><title>absent 93%</title></rect>
+<text x="443" y="2046" font-size="9" fill="#fff">absent</text>
+<rect x="1091" y="2036" width="49.00000000000001" height="13" fill="#f28e2b"><title>present 7%</title></rect>
+<rect x="440" y="2051" width="679" height="13" fill="#4e79a7"><title>absent 97%</title></rect>
+<text x="443" y="2061" font-size="9" fill="#fff">absent</text>
+<rect x="1119" y="2051" width="21" height="13" fill="#f28e2b"><title>present 3%</title></rect>
+<text x="436" y="2046" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="2061" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="2042" width="0" height="16" fill="#59a14f"/>
+<text x="1176" y="2055">0</text>
+<text x="20" y="2094">Voicing contrast</text>
+<rect x="440" y="2076" width="224" height="13" fill="#4e79a7"><title>none 32%</title></rect>
+<text x="443" y="2086" font-size="9" fill="#fff">none</text>
+<rect x="664" y="2076" width="231" height="13" fill="#f28e2b"><title>in plosives alone 33%</title></rect>
+<text x="667" y="2086" font-size="9" fill="#fff">in plosives alone</text>
+<rect x="895" y="2076" width="49.00000000000001" height="13" fill="#59a14f"><title>in fricatives alone 7%</title></rect>
+<rect x="944" y="2076" width="196.00000000000003" height="13" fill="#e15759"><title>in both 28%</title></rect>
+<text x="947" y="2086" font-size="9" fill="#fff">in both</text>
+<rect x="440" y="2091" width="240.4040404040404" height="13" fill="#4e79a7"><title>none 34%</title></rect>
+<text x="443" y="2101" font-size="9" fill="#fff">none</text>
+<rect x="680.4040404040404" y="2091" width="205.05050505050505" height="13" fill="#f28e2b"><title>in plosives alone 29%</title></rect>
+<text x="683.4040404040404" y="2101" font-size="9" fill="#fff">in plosives alone</text>
+<rect x="885.4545454545455" y="2091" width="70.7070707070707" height="13" fill="#59a14f"><title>in fricatives alone 10%</title></rect>
+<text x="888.4545454545455" y="2101" font-size="9" fill="#fff">in fricativ</text>
+<rect x="956.1616161616162" y="2091" width="183.83838383838386" height="13" fill="#e15759"><title>in both 26%</title></rect>
+<text x="959.1616161616162" y="2101" font-size="9" fill="#fff">in both</text>
+<text x="436" y="2086" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="2101" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="2082" width="0" height="16" fill="#59a14f"/>
+<text x="1176" y="2095">0</text>
+<rect x="0" y="2110" width="1400" height="40" fill="#f6f6f6"/>
+<text x="20" y="2134">Ejectives and implosives</text>
+<rect x="440" y="2116" width="504" height="13" fill="#4e79a7"><title>none 72%</title></rect>
+<text x="443" y="2126" font-size="9" fill="#fff">none</text>
+<rect x="944" y="2116" width="98.00000000000001" height="13" fill="#f28e2b"><title>ejectives 14%</title></rect>
+<text x="947" y="2126" font-size="9" fill="#fff">ejectives</text>
+<rect x="1042" y="2116" width="70" height="13" fill="#59a14f"><title>implosives 10%</title></rect>
+<text x="1045" y="2126" font-size="9" fill="#fff">implosives</text>
+<rect x="1112" y="2116" width="21" height="13" fill="#e15759"><title>ejectives and implosives 3%</title></rect>
+<rect x="1133" y="2116" width="7" height="13" fill="#b07aa1"><title>glottalized resonants only 1%</title></rect>
+<rect x="440" y="2131" width="546" height="13" fill="#4e79a7"><title>none 78%</title></rect>
+<text x="443" y="2141" font-size="9" fill="#fff">none</text>
+<rect x="986" y="2131" width="70" height="13" fill="#f28e2b"><title>ejectives 10%</title></rect>
+<text x="989" y="2141" font-size="9" fill="#fff">ejectives</text>
+<rect x="1056" y="2131" width="77" height="13" fill="#59a14f"><title>implosives 11%</title></rect>
+<text x="1059" y="2141" font-size="9" fill="#fff">implosives</text>
+<rect x="1133" y="2131" width="7" height="13" fill="#e15759"><title>ejectives and implosives 1%</title></rect>
+<text x="436" y="2126" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="2141" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="2122" width="0" height="16" fill="#59a14f"/>
+<text x="1176" y="2135">0</text>
+<text x="20" y="2174">Adpositions</text>
+<rect x="440" y="2156" width="343" height="13" fill="#4e79a7"><title>postpositions 49%</title></rect>
+<text x="443" y="2166" font-size="9" fill="#fff">postpositions</text>
+<rect x="783" y="2156" width="301" height="13" fill="#f28e2b"><title>prepositions 43%</title></rect>
+<text x="786" y="2166" font-size="9" fill="#fff">prepositions</text>
+<rect x="1084" y="2156" width="35" height="13" fill="#59a14f"><title>no dominant order 5%</title></rect>
+<rect x="1119" y="2156" width="21" height="13" fill="#e15759"><title>no adpositions 3%</title></rect>
+<rect x="440" y="2171" width="322" height="13" fill="#4e79a7"><title>postpositions 46%</title></rect>
+<text x="443" y="2181" font-size="9" fill="#fff">postpositions</text>
+<rect x="762" y="2171" width="301" height="13" fill="#f28e2b"><title>prepositions 43%</title></rect>
+<text x="765" y="2181" font-size="9" fill="#fff">prepositions</text>
+<rect x="1063" y="2171" width="77" height="13" fill="#59a14f"><title>no dominant order 11%</title></rect>
+<text x="1066" y="2181" font-size="9" fill="#fff">no dominant </text>
+<text x="436" y="2166" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="2181" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="2162" width="0" height="16" fill="#59a14f"/>
+<text x="1176" y="2175">0</text>
+<rect x="0" y="2190" width="1400" height="40" fill="#f6f6f6"/>
+<text x="20" y="2214">Yes-no questions</text>
+<rect x="440" y="2196" width="431.3131313131313" height="13" fill="#4e79a7"><title>question particle 61%</title></rect>
+<text x="443" y="2206" font-size="9" fill="#fff">question particle</text>
+<rect x="871.3131313131313" y="2196" width="120.2020202020202" height="13" fill="#f28e2b"><title>interrogative verb morphology 17%</title></rect>
+<text x="874.3131313131313" y="2206" font-size="9" fill="#fff">interrogative verb m</text>
+<rect x="991.5151515151515" y="2196" width="7.070707070707071" height="13" fill="#59a14f"><title>interrogative word order 1%</title></rect>
+<rect x="998.5858585858585" y="2196" width="127.27272727272728" height="13" fill="#e15759"><title>intonation only 18%</title></rect>
+<text x="1001.5858585858585" y="2206" font-size="9" fill="#fff">intonation only</text>
+<rect x="1125.858585858586" y="2196" width="14.141414141414142" height="13" fill="#b07aa1"><title>other 2%</title></rect>
+<rect x="440" y="2211" width="420" height="13" fill="#4e79a7"><title>question particle 60%</title></rect>
+<text x="443" y="2221" font-size="9" fill="#fff">question particle</text>
+<rect x="860" y="2211" width="105" height="13" fill="#f28e2b"><title>interrogative verb morphology 15%</title></rect>
+<text x="863" y="2221" font-size="9" fill="#fff">interrogative ver</text>
+<rect x="965" y="2211" width="7" height="13" fill="#59a14f"><title>interrogative word order 1%</title></rect>
+<rect x="972" y="2211" width="168" height="13" fill="#e15759"><title>intonation only 24%</title></rect>
+<text x="975" y="2221" font-size="9" fill="#fff">intonation only</text>
+<text x="436" y="2206" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="2221" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="2202" width="0" height="16" fill="#59a14f"/>
+<text x="1176" y="2215">0</text>
+<text x="20" y="2254">Future tense</text>
+<rect x="440" y="2236" width="350" height="13" fill="#4e79a7"><title>inflectional future 50%</title></rect>
+<text x="443" y="2246" font-size="9" fill="#fff">inflectional future</text>
+<rect x="790" y="2236" width="350" height="13" fill="#f28e2b"><title>no inflectional future 50%</title></rect>
+<text x="793" y="2246" font-size="9" fill="#fff">no inflectional future</text>
+<rect x="440" y="2251" width="343" height="13" fill="#4e79a7"><title>inflectional future 49%</title></rect>
+<text x="443" y="2261" font-size="9" fill="#fff">inflectional future</text>
+<rect x="783" y="2251" width="357" height="13" fill="#f28e2b"><title>no inflectional future 51%</title></rect>
+<text x="786" y="2261" font-size="9" fill="#fff">no inflectional future</text>
+<text x="436" y="2246" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="2261" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="2242" width="0" height="16" fill="#59a14f"/>
+<text x="1176" y="2255">0</text>
+<rect x="0" y="2270" width="1400" height="40" fill="#f6f6f6"/>
+<text x="20" y="2294">&quot;Hand&quot; and &quot;arm&quot;</text>
+<rect x="440" y="2276" width="259" height="13" fill="#4e79a7"><title>identical 37%</title></rect>
+<text x="443" y="2286" font-size="9" fill="#fff">identical</text>
+<rect x="699" y="2276" width="441" height="13" fill="#f28e2b"><title>different 63%</title></rect>
+<text x="702" y="2286" font-size="9" fill="#fff">different</text>
+<rect x="440" y="2291" width="238.00000000000003" height="13" fill="#4e79a7"><title>identical 34%</title></rect>
+<text x="443" y="2301" font-size="9" fill="#fff">identical</text>
+<rect x="678" y="2291" width="462" height="13" fill="#f28e2b"><title>different 66%</title></rect>
+<text x="681" y="2301" font-size="9" fill="#fff">different</text>
+<text x="436" y="2286" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="2301" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="2282" width="0" height="16" fill="#59a14f"/>
+<text x="1176" y="2295">0</text>
+<text x="20" y="2334">Inclusive and exclusive &quot;we&quot;</text>
+<rect x="440" y="2316" width="462" height="13" fill="#4e79a7"><title>one &quot;we&quot; 66%</title></rect>
+<text x="443" y="2326" font-size="9" fill="#fff">one &quot;we&quot;</text>
+<rect x="902" y="2316" width="238.00000000000003" height="13" fill="#f28e2b"><title>inclusive and exclusive 34%</title></rect>
+<text x="905" y="2326" font-size="9" fill="#fff">inclusive and exclusive</text>
+<rect x="440" y="2331" width="455" height="13" fill="#4e79a7"><title>one &quot;we&quot; 65%</title></rect>
+<text x="443" y="2341" font-size="9" fill="#fff">one &quot;we&quot;</text>
+<rect x="895" y="2331" width="244.99999999999997" height="13" fill="#f28e2b"><title>inclusive and exclusive 35%</title></rect>
+<text x="898" y="2341" font-size="9" fill="#fff">inclusive and exclusive</text>
+<text x="436" y="2326" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="2341" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="2322" width="0" height="16" fill="#59a14f"/>
+<text x="1176" y="2335">0</text>
+<rect x="0" y="2350" width="1400" height="40" fill="#f6f6f6"/>
+<text x="20" y="2374">Suppletion by tense or aspect</text>
+<rect x="440" y="2356" width="448" height="13" fill="#4e79a7"><title>none 64%</title></rect>
+<text x="443" y="2366" font-size="9" fill="#fff">none</text>
+<rect x="888" y="2356" width="252" height="13" fill="#f28e2b"><title>tense or aspect 36%</title></rect>
+<text x="891" y="2366" font-size="9" fill="#fff">tense or aspect</text>
+<rect x="440" y="2371" width="441" height="13" fill="#4e79a7"><title>none 63%</title></rect>
+<text x="443" y="2381" font-size="9" fill="#fff">none</text>
+<rect x="881" y="2371" width="259" height="13" fill="#f28e2b"><title>tense or aspect 37%</title></rect>
+<text x="884" y="2381" font-size="9" fill="#fff">tense or aspect</text>
+<text x="436" y="2366" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="2381" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="2362" width="0" height="16" fill="#59a14f"/>
+<text x="1176" y="2375">0</text>
+<text x="20" y="2414">Definite articles</text>
+<rect x="440" y="2396" width="224" height="13" fill="#4e79a7"><title>no articles 32%</title></rect>
+<text x="443" y="2406" font-size="9" fill="#fff">no articles</text>
+<rect x="664" y="2396" width="49.00000000000001" height="13" fill="#f28e2b"><title>only indefinite 7%</title></rect>
+<rect x="713" y="2396" width="77" height="13" fill="#59a14f"><title>&quot;that&quot; as definite 11%</title></rect>
+<text x="716" y="2406" font-size="9" fill="#fff">&quot;that&quot; as de</text>
+<rect x="790" y="2396" width="244.99999999999997" height="13" fill="#e15759"><title>definite word 35%</title></rect>
+<text x="793" y="2406" font-size="9" fill="#fff">definite word</text>
+<rect x="1035" y="2396" width="105" height="13" fill="#b07aa1"><title>definite affix 15%</title></rect>
+<text x="1038" y="2406" font-size="9" fill="#fff">definite affix</text>
+<rect x="440" y="2411" width="212.12121212121212" height="13" fill="#4e79a7"><title>no articles 30%</title></rect>
+<text x="443" y="2421" font-size="9" fill="#fff">no articles</text>
+<rect x="652.1212121212121" y="2411" width="91.91919191919193" height="13" fill="#f28e2b"><title>only indefinite 13%</title></rect>
+<text x="655.1212121212121" y="2421" font-size="9" fill="#fff">only indefinite</text>
+<rect x="744.040404040404" y="2411" width="28.282828282828284" height="13" fill="#59a14f"><title>&quot;that&quot; as definite 4%</title></rect>
+<rect x="772.3232323232323" y="2411" width="240.4040404040404" height="13" fill="#e15759"><title>definite word 34%</title></rect>
+<text x="775.3232323232323" y="2421" font-size="9" fill="#fff">definite word</text>
+<rect x="1012.7272727272727" y="2411" width="127.27272727272728" height="13" fill="#b07aa1"><title>definite affix 18%</title></rect>
+<text x="1015.7272727272727" y="2421" font-size="9" fill="#fff">definite affix</text>
+<text x="436" y="2406" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="2421" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="2402" width="0" height="16" fill="#59a14f"/>
+<text x="1176" y="2415">0</text>
+<rect x="0" y="2430" width="1400" height="40" fill="#f6f6f6"/>
+<text x="20" y="2454">Optative</text>
+<rect x="440" y="2436" width="595" height="13" fill="#4e79a7"><title>absent 85%</title></rect>
+<text x="443" y="2446" font-size="9" fill="#fff">absent</text>
+<rect x="1035" y="2436" width="105" height="13" fill="#f28e2b"><title>present 15%</title></rect>
+<text x="1038" y="2446" font-size="9" fill="#fff">present</text>
+<rect x="440" y="2451" width="595" height="13" fill="#4e79a7"><title>absent 85%</title></rect>
+<text x="443" y="2461" font-size="9" fill="#fff">absent</text>
+<rect x="1035" y="2451" width="105" height="13" fill="#f28e2b"><title>present 15%</title></rect>
+<text x="1038" y="2461" font-size="9" fill="#fff">present</text>
+<text x="436" y="2446" font-size="9" text-anchor="end" fill="#555">Earth</text><text x="436" y="2461" font-size="9" text-anchor="end" fill="#555">Andah</text>
+<rect x="1170" y="2442" width="0" height="16" fill="#59a14f"/>
+<text x="1176" y="2455">0</text>
+<text x="20" y="2494">Inherited core words touched by irregular change</text>
+<line x1="440" x2="1140" y1="2490" y2="2490" stroke="#ccc"/>
+<rect x="602.037037037037" y="2479" width="486.1111111111111" height="22" fill="#bbb" opacity="0.6"/>
+<line x1="926.1111111111111" x2="926.1111111111111" y1="2476" y2="2504" stroke="#000" stroke-width="2"/>
+<line x1="543.7037037037037" x2="955.2777777777777" y1="2490" y2="2490" stroke="#d62728" stroke-width="3"/>
+<circle cx="740.5606995884773" cy="2490" r="6" fill="#d62728"/>
+<text x="440" y="2507" font-size="10" fill="#777">0.0%</text><text x="1140" y="2507" font-size="10" fill="#777" text-anchor="end">21.6%</text>
+<text x="1144" y="2494" font-size="11" text-anchor="start" fill="#d62728"></text>
+<text x="430" y="2494" text-anchor="end" fill="#d62728" font-size="12">9.3%</text>
+<rect x="1170" y="2482" width="0" height="16" fill="#59a14f"/>
+<text x="1176" y="2495">-</text>
+<rect x="0" y="2510" width="1400" height="40" fill="#f6f6f6"/>
+<text x="20" y="2534">Meanings in the dictionary</text>
+<line x1="440" x2="1140" y1="2530" y2="2530" stroke="#ccc"/>
+<rect x="462.5308641975309" y="2519" width="625.6172839506173" height="22" fill="#bbb" opacity="0.6"/>
+<line x1="462.5308641975309" x2="462.5308641975309" y1="2516" y2="2544" stroke="#000" stroke-width="2"/>
+<line x1="510.63271604938274" x2="518.533950617284" y1="2530" y2="2530" stroke="#d62728" stroke-width="3"/>
+<circle cx="514.2860082304527" cy="2530" r="6" fill="#d62728"/>
+<text x="440" y="2547" font-size="10" fill="#777">0</text><text x="1140" y="2547" font-size="10" fill="#777" text-anchor="end">45,360</text>
+<text x="1144" y="2534" font-size="11" text-anchor="start" fill="#d62728"></text>
+<text x="430" y="2534" text-anchor="end" fill="#d62728" font-size="12">4,814</text>
+<rect x="1170" y="2522" width="0" height="16" fill="#59a14f"/>
+<text x="1176" y="2535">-</text>
+</svg>
