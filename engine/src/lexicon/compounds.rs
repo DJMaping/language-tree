@@ -118,7 +118,7 @@ fn rebuilt(r: &Entry, form: Vec<Ph>, pt: &PtView, compound_of: Value) -> Entry {
     let mut e = r.clone();
     e.ipa = word_to_ipa(&form);
     e.class = Some(class_of(&form, &r.pos));
-    e.syllables = syllabify(&form, pt).len() as f64;
+    e.syllables = Some(syllabify(&form, pt).len() as f64);
     e.form = form;
     e.rest.insert("compoundOf".into(), compound_of);
     e

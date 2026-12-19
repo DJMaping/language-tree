@@ -447,3 +447,51 @@ pub mod absent_null {
         Ok(Some(Option::<T>::deserialize(d)?))
     }
 }
+
+/// A JSON value whose key may be absent or present (null included): `Option<Value>`, None = absent, Some(Null) =
+/// null. Use with `#[serde(default, skip_serializing_if = "Option::is_none", with = "crate::js::present")]`.
+pub mod present {
+    use serde::{Deserialize, Deserializer, Serialize, Serializer};
+    use serde_json::Value;
+    pub fn serialize<S: Serializer>(x: &Option<Value>, s: S) -> Result<S::Ok, S::Error> {
+        match x { Some(v) => v.serialize(s), None => s.serialize_none() }
+    }
+    pub fn deserialize<'de, D: Deserializer<'de>>(d: D) -> Result<Option<Value>, D::Error> { Value::deserialize(d).map(Some) }
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Key order of a struct read from JS
+// ---------------------------------------------------------------------------------------------------------------
+
+/// The key order an object was read in, where it is not the order its Rust struct writes (Lastnu's built entries
+/// list theirs otherwise). None for the struct's own order. Writing puts the keys back in it, and any key it does not
+/// name after them, as a JS spread `{...e, k}` keeps the old keys' places and appends new ones. Never part of
+/// equality: two objects with the same keys and values are equal whatever their order.
+#[derive(Clone, Debug, Default)]
+pub struct KeyOrder(pub Option<std::sync::Arc<[String]>>);
+impl PartialEq for KeyOrder { fn eq(&self, _: &Self) -> bool { true } }
+
+impl KeyOrder {
+    /// The order of `keys` if it is not the canonical one: `fields` (the struct's own keys, in the order it writes
+    /// them) in that relative order, before any other key (which a flattened `rest` takes in insertion order).
+    pub fn of<'a>(keys: impl Iterator<Item = &'a String> + Clone, fields: &[&str]) -> KeyOrder {
+        let (mut last, mut rest_seen) = (0usize, false);
+        let mut canonical = true;
+        for k in keys.clone() {
+            match fields.iter().position(|f| f == k) {
+                Some(i) => { if i < last || rest_seen { canonical = false; break; } last = i; }
+                None => rest_seen = true,
+            }
+        }
+        if canonical { KeyOrder(None) } else { KeyOrder(Some(keys.cloned().collect::<Vec<_>>().into())) }
+    }
+    /// `v` (an object written in the struct's own order) with its keys put back in this order.
+    pub fn apply(&self, v: Value) -> Value {
+        let Some(order) = &self.0 else { return v };
+        let Value::Object(mut m) = v else { return v };
+        let mut out = serde_json::Map::new();
+        for k in order.iter() { if let Some(x) = m.shift_remove(k) { out.insert(k.clone(), x); } }
+        for (k, x) in std::mem::take(&mut m) { out.insert(k, x); }
+        Value::Object(out)
+    }
+}

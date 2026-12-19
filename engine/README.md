@@ -23,7 +23,7 @@ cargo test  --release -p andah-engine    # the math fuzz (needs its data: see be
 | `src/rng.rs` | `js/engine/rng.js` exactly: `hash_string` (cyrb53's low word, over UTF-16 units), mulberry32, `derive`/`derive_js`/`derive!`, and the `Rng` helpers (float, int, bool, pick, pickWeighted, shuffle, sample, gaussian, lognormal, aboutInt, zipfWeight). One copy for every Rust port. |
 | `src/jsmath.rs`, `src/fdlibm.rs` | `Math.*` exactly as V8 13.6 (Node 24) computes it. |
 | `src/js.rs` | JS semantics: UTF-16 strings, `String(number)`, `toFixed`, `Number(s)`, default `sort`, `localeCompare`, object key order, `JSON.stringify`, and the serde helpers for JS shapes. |
-| `src/types.rs` | The engine's data as serde structs: phonemes, inventory, phonotactics, lexicon entries, histories, rules, change sets, paradigm, syntax, `LangState`. A real language state read in and written back is the same text (23 languages checked). |
+| `src/types.rs` | The engine's data as serde structs: phonemes, inventory, phonotactics, lexicon entries, histories, rules, change sets, paradigm, syntax, `LangState`. A real language state read in and written back is the same text (24 checked: 23 derived and Lastnu, which is built once, not derived). Lastnu's shapes: `Entry.syllables` is optional, `Cell.key` and `InflectionClass.{baseCells, irregular}` may be absent, `exemplarId` may be null, the lifetime's keys of `LangState` are `Option`s, and `parentId` is absent (protos), null (Lastnu) or a string. `Entry`, `Onset`, `Cell`, `InflectionClass` and `LangState` keep the key order they were read in (`js::KeyOrder`); a value made in Rust writes its struct order. |
 | `src/features.rs` | `js/engine/features.js` (ported, 0 diffs). |
 | `src/phonology/phonemes.rs` | `js/engine/phonology/phonemes.js` (ported, 0 diffs). |
 | `src/script/` | `js/engine/script/` strokes, pictograms, joining, marks, hands, evolve, own, trace, logo, hiero (ported, 0 diffs). `obj.rs` keeps JS key order for strokes, signs and stages; `logo.rs` also has the build's step table (`apply_step`) and `LState`, the part of a language state the word-signs read. Not ported: `trace.js imageToInk` (it draws on a browser canvas). |
@@ -34,6 +34,7 @@ cargo test  --release -p andah-engine    # the math fuzz (needs its data: see be
 | `src/soundchange/{rule,catalogue}.rs`, `src/soundchange/fixtures.rs` | `js/engine/soundchange/rule.js` and `catalogue.js` (ported, 0 diffs); the Grimm/Verner and Latin-Spanish fixtures, generated. |
 | `src/lexicon/{etymology,semantics,idioms,doublets,learned,wider,relabel,therapy,swadesh}.rs` | Those `js/engine/lexicon/*.js` (ported, 0 diffs). Their data tables (`*_data.rs`) and the fixtures are written by `scripts/engine-parity/gen-tables.mjs` from the JS: rerun it after editing a JS table. |
 | `src/lexicon/{roots,compounds,derivation,environment,calendar,people}.rs`, `src/morphology/incorporation.rs` | `js/engine/lexicon/*.js` and `morphology/incorporation.js` of the same names (ported, 0 diffs). A `streamFor`/`rngFor` is `&dyn Fn(&str) -> Rng` (generateLexicon's None is the main stream, as species.js's `() => rng` is); calendar and people read a `StateView` (entries, phonotactics, romanisation, and the syntax's adjective and genitive). |
+| `src/morphology/{paradigm,articles,classifiers,erosion,type_measure}.rs`, `src/syntax/drift.rs`, `src/text/sentence.rs` | Those JS modules (ported, 0 diffs). Categories and the classifier and article systems are JSON objects (`Value`), as the JS spreads them and adds keys; drift reads and builds the syntax as an ordered JSON object (`serde_json::to_value(&Syntax)` gives one). Functions that took the whole state take the pieces they read (`type_measure::MState`, `sentence::SState`). `apply_articles` and `apply_classifiers` return `Cow` entries, and `None` for the input unchanged. |
 | `src/parity/` | The harness: one `<module>.rs` per ported module. |
 | `tests/jsmath_fuzz.rs` | The math fuzz against Node's own answers. |
 
@@ -57,7 +58,7 @@ and exits 1 if anything differs. Current state:
 | rng | 908 | 0 |
 | features | 39,517 | 0 |
 | phonemes (with `--lang casan,old-dahen`) | 5,336 | 0 |
-| types (`LangState` round trip, 23 real languages; `--lang a,b,...`) | 23 | 0 |
+| types (`LangState` round trip, 23 derived languages and Lastnu; `node --max-old-space-size=8000 scripts/engine-parity/export-types.mjs`, about 3 min; `--lang a,b,...`) | 24 | 0 |
 | script (`export-script.mjs`; `--only strokes,evolve,...`): strokes 50k, pictograms 115, joining 8.4k, marks 261, hands 110, evolve 49.8k, own 5.5k, trace 530, logo 22.8k (the Dahen chain, `dah-proto` to `dah-mod`, `san`, `kas`, on real states), hiero 6 | 142,064 | 0 |
 | script-write (`node --max-old-space-size=12000 export-script-write.mjs`, ~4 min: `scripts/build-scripts.js` run with its write swallowed, recording its 3 inventions, 20 adoptions and 634 writes; data/scripts.json with the script history: every language's script in 12 years, every history event's stage; 49 living languages from all 18 families, each with every alphabet, abjad and abugida adapted to it and its whole lexicon written in its script (437k words) and in other stages, SVGs and layouts; big outputs hashed with a sample in full, `--full` for all) | 60,284 | 0 |
 | phonotactics | 10,475 | 0 |
@@ -74,9 +75,9 @@ The last eight come from one exporter, `node --max-old-space-size=8000 scripts/e
 old-dahen, qai, iarevan, lastnu: tonal, frozen spellings and the built one among them) through
 `scripts/engine-parity/capture.mjs`, a module hook that wraps each exported function and snapshots its arguments
 before the call. It adds generated cases on fixed seeds, and compares each module's private tables read out of
-its source. Two harness-side adjustments for tidy, both outside the port: Lastnu's entries carry no `syllables`
-(Entry requires it, so the harness puts a 0 in and takes it out again), and they list their keys in another
-order than Entry writes, so the harness compares each changed entry in its input's key order.
+its source. Two harness-side adjustments for tidy, both outside the port, date from before `Entry` read Lastnu's
+entries as they are (no `syllables`, keys in another order; both kept now): the harness puts a 0 in for the
+missing `syllables` and takes it out again, and compares each changed entry in its input's key order.
 | gender (5 real lexicons + 7,500 mutated words; every system and value list; batched) | 109 (32,599 words × 96 `genderOf` settings, 48 `assignGenders`, 120 `pronounGender` seeds) | 0 |
 | parameters (3,000 `generateSyntax` draws; 13 real (Lastnu's too) + 5,000 generated and mutated syntaxes) | 23,136 | 0 |
 | english (all five tables; 8 SUFFIXES rules × 12,892 words) | 14 | 0 |
@@ -97,8 +98,8 @@ export packed (`scripts/engine-parity/pack.mjs`, `parity/pack.rs`): each phoneme
 Known and not matched, on inputs the engine never makes: a noun with no `class` key that `assignGenders` (or "she"
 or "it" in `pronounGender`) gives one gets it in `Entry`'s own place, where the JS appends it after `gender` (every
 word the engine builds has a class); `fillText` reads a name like `{constructor}` from the JS object's prototype,
-the Rust leaves it unfilled; Lastnu's entries (no `syllables`) do not read as `Entry`, so name-meanings and gender
-are not checked on Lastnu.
+the Rust leaves it unfilled. Name-meanings and gender were checked before Lastnu's entries read as `Entry`, so not
+on Lastnu.
 Not yet portable: export/lexurgy (needs soundchange/rule's `segmentMatches`), lexicon/calendar and lexicon/people
 (need phonology/phonotactics' `repairHiatus`, `syllabify`, `repairClusters`).
 | etymology | 6,582 | 0 |
@@ -121,6 +122,26 @@ are recorded depends a little on the family cache in `data/cache/`; the cases on
 matched, on inputs the engine never makes: a phonotactics with no `onset` or `coda` object makes roots.js throw (`pt.onset.max`),
 where the port reads it as no complex onsets and no codas; a wider gloss like `constructor` finds the JS object's
 prototype in WIDER_COMPOUNDS and TENS and throws, the port finds no recipe.
+| paradigm (45 `buildParadigms` on real proto lexicons under 14 morphologies, 602 configs; every class's cells split against its stem) | 124,720 | 0 |
+| articles (440 lifetimes planned and applied on 8 languages' lexicons, Lastnu's too) | 2,026 | 0 |
+| classifiers (440 lifetimes planned and applied; every noun's class under 6 systems) | 2,725 | 0 |
+| erosion (112 paradigms: the languages' own, ones built under 12 morphologies, and each worn down; 2,036 merger attributions) | 7,404 | 0 |
+| type-measure (112 paradigms x 4 category variants, 5 functions) | 2,255 | 0 |
+| drift (2,023 edges planned, step 1e subject fronting included, each folded back on) | 5,868 | 0 |
+| sentence (27,220 inflections; every sentence in 112 paradigms; 43,616 `readerSafe`) | 1,029 | 0 |
+
+The last seven come from `node --max-old-space-size=8000 scripts/engine-parity/export-morphology.mjs [module ...]`
+(a few minutes for all seven; paradigm alone writes 300 MB). It records the real calls while eight languages build
+(Lastnu among them) and adds generated cases. A call that takes an rng is re-run on a fresh `derive` stream (a
+plain copy of a stream keeps only its label), and the case records the stream's next draw after it, so a missing or
+extra draw shows. Its files list each phoneme once (`phonemes`, `{"$ph": i}` in its place; `parity/mod.rs`
+decodes and encodes), and output lexicons as indices into the input, new words in full. A history step's year the
+engine could not date is NaN in a live state, which `year ?? x` keeps: erosion.rs reads a null year as that NaN,
+and the export writes its hand-made undated steps as NaN for the same reason.
+Known and not matched, on inputs the engine never makes: a value read in canonical key order and then given a key
+it lacked (`syllables` on a classifier made bound, `baseCells` in `paradigmFromEntries`) writes it in its struct
+place, where the JS appends it last; a gloss such as `constructor`, which the JS finds on the prototype of
+`classifierCandidates`' BORDERLINE table.
 
 To add a module:
 
@@ -226,6 +247,13 @@ but `rng`/`features`):
   lexicon/replacement, morphology/analogy, morphology/erosion, morphology/grammaticalisation,
   morphology/incorporation ✓, morphology/type-measure, script/adapt, script/hiero, script/write, syntax/drift,
   text/sentence
+- **2**: export/lexurgy, lexicon/calendar, lexicon/people, lexicon/roots, lexicon/swadesh, morphology/articles ✓,
+  morphology/classifiers ✓, morphology/paradigm ✓, phonology/profile ✓, phonology/tidy ✓, script/adopt, script/logo,
+  script/own, script/trace, soundchange/apply, speech/stress ✓
+- **3**: lexicon/compounds, lexicon/derivation, lexicon/environment, lexicon/names, lexicon/register,
+  lexicon/replacement, morphology/analogy, morphology/erosion ✓, morphology/grammaticalisation,
+  morphology/incorporation, morphology/type-measure ✓, script/adapt, script/hiero, script/write, syntax/drift ✓,
+  text/sentence ✓
 - **4**: contact, export/formats, lexicon/colexify, lexicon/toponyms, morphology/evidentials,
   morphology/irregular, morphology/moods, morphology/pronouns, script/use
 - **5**: character, lexicon/faith, lexicon/modern, lexicon/placenames, lexicon/species, soundchange/generate,

@@ -40,6 +40,8 @@ mod doublets;
 mod lexicon;
 // --- script/{adopt, write, adapt, use} ---
 mod script_write;
+// --- morphology/{paradigm, articles, classifiers, erosion, type-measure}, syntax/drift, text/sentence
+mod morphology;
 
 pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types", "script",
     // phonology + speech
@@ -62,6 +64,8 @@ pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types", "script",
     "idioms",
     "therapy",
     "doublets",
+    // --- morphology/{paradigm, articles, classifiers, erosion, type-measure}, syntax/drift, text/sentence
+    "paradigm", "articles", "classifiers", "erosion", "type-measure", "drift", "sentence",
     "learned",
     // lexicon/{roots, compounds, derivation, environment, calendar, people}, morphology/incorporation
     "roots", "compounds", "derivation", "environment", "incorporation", "calendar", "people",
@@ -108,6 +112,14 @@ fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, St
         "roots" | "compounds" | "derivation" | "environment" | "incorporation" | "calendar" | "people" => lexicon::eval(module, f, args),
         // script/{adopt, write, adapt, use}
         "script-write" => script_write::eval(f, args),
+        // --- morphology/{paradigm, articles, classifiers, erosion, type-measure}, syntax/drift, text/sentence
+        "paradigm" => morphology::paradigm(f, args),
+        "articles" => morphology::articles(f, args),
+        "classifiers" => morphology::classifiers(f, args),
+        "erosion" => morphology::erosion(f, args),
+        "type-measure" => morphology::type_measure(f, args),
+        "drift" => morphology::drift(f, args),
+        "sentence" => morphology::sentence(f, args),
         _ => panic!("unknown parity module {:?} (have {:?})", module, MODULES),
     }
 }
@@ -146,16 +158,20 @@ pub fn run_file(module: &str, file: &str, all: bool) -> bool {
     let doc: Value = serde_json::from_str(&text).expect("export is JSON");
     if let Some(m) = doc.get("module").and_then(|m| m.as_str()) { assert_eq!(m, module, "{} is an export of {}", file, m); }
     let cases = doc["cases"].as_array().expect("cases");
+    // --- a phoneme table (export-morphology.mjs): args decoded, the Rust output encoded as the JS's was ---
+    let table = PhTable::of(&doc);
     let (mut bad, mut shown) = (0usize, 0usize);
     let mut by_fn: indexmap::IndexMap<String, (usize, usize)> = Default::default();
     for (i, c) in cases.iter().enumerate() {
         let f = c["fn"].as_str().expect("fn");
         let args = c["args"].as_array().cloned().unwrap_or_default();
+        let args: Vec<Value> = match &table { Some(t) => args.iter().map(|a| t.decode(a)).collect(), None => args };
         let got = match std::panic::catch_unwind(|| eval(module, f, &args, &c["out"])) {
             Ok(Ok(v)) => v,
             Ok(Err(msg)) => json!({ "$throw": msg }),
             Err(p) => json!({ "$panic": p.downcast_ref::<String>().cloned().or_else(|| p.downcast_ref::<&str>().map(|s| s.to_string())).unwrap_or_default() }),
         };
+        let got = match &table { Some(t) => t.encode(&got), None => got };
         let want = &c["out"];
         let e = by_fn.entry(f.to_string()).or_default();
         e.0 += 1;
@@ -172,4 +188,38 @@ pub fn run_file(module: &str, file: &str, all: bool) -> bool {
     for (f, (n, b)) in &by_fn { println!("  {:<28} {:>7} cases {:>6} differ", f, n, b); }
     println!("{}: {} cases, {} differ", module, cases.len(), bad);
     bad == 0
+}
+
+// --- a phoneme table (export-morphology.mjs) --------------------------------------------------------------------
+
+/// A module file's `phonemes`: each phoneme once, `{"$ph": i}` in its place in the cases.
+struct PhTable { list: Vec<Value>, index: std::collections::HashMap<String, usize> }
+impl PhTable {
+    fn of(doc: &Value) -> Option<PhTable> {
+        let list = doc.get("phonemes")?.as_array()?.clone();
+        let index = list.iter().enumerate().map(|(i, p)| (stringify(p), i)).collect();
+        Some(PhTable { list, index })
+    }
+    fn decode(&self, v: &Value) -> Value {
+        match v {
+            Value::Array(a) => Value::Array(a.iter().map(|x| self.decode(x)).collect()),
+            Value::Object(o) => {
+                if o.len() == 1 { if let Some(i) = o.get("$ph").and_then(|i| i.as_u64()) { return self.list[i as usize].clone(); } }
+                Value::Object(o.iter().map(|(k, x)| (k.clone(), self.decode(x))).collect())
+            }
+            _ => v.clone(),
+        }
+    }
+    fn encode(&self, v: &Value) -> Value {
+        match v {
+            Value::Array(a) => Value::Array(a.iter().map(|x| self.encode(x)).collect()),
+            Value::Object(o) => {
+                let is_ph = o.get("ipa").is_some_and(|x| x.is_string()) && matches!(o.get("type").and_then(|t| t.as_str()), Some("C" | "V"))
+                    && o.get("f").is_some_and(|f| f.is_object());
+                if is_ph { if let Some(i) = self.index.get(&stringify(v)) { return json!({ "$ph": i }); } }
+                Value::Object(o.iter().map(|(k, x)| (k.clone(), self.encode(x))).collect())
+            }
+            _ => v.clone(),
+        }
+    }
 }

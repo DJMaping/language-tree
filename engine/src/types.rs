@@ -11,7 +11,7 @@
 //!   scripts/engine-parity/plain.mjs). Functions on JS objects (romanisation.spell, affix.gloss) are not data and
 //!   are not carried.
 //! - A number JSON.stringify wrote as null because it was NaN uses `js::nan_null`.
-use crate::js::{absent_null, map_entries, nan_null};
+use crate::js::{absent_null, map_entries, nan_null, present, KeyOrder};
 use indexmap::IndexMap;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -20,6 +20,30 @@ use std::sync::Arc;
 pub type Rest = IndexMap<String, Value>;
 
 fn is_empty(m: &Rest) -> bool { m.is_empty() }
+
+/// Serialize and Deserialize for a struct derived with `remote = "Self"` and a `key_order: KeyOrder` field: read
+/// the keys' order with the value, and write them back in it.
+macro_rules! keyed_serde {
+    ($t:ident, $fields:expr) => {
+        impl Serialize for $t {
+            fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+                if self.key_order.0.is_none() { return $t::serialize(self, s); }
+                let v = $t::serialize(self, serde_json::value::Serializer).map_err(serde::ser::Error::custom)?;
+                self.key_order.apply(v).serialize(s)
+            }
+        }
+        impl<'de> Deserialize<'de> for $t {
+            fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
+                let m = serde_json::Map::<String, Value>::deserialize(d)?;
+                let order = KeyOrder::of(m.keys(), $fields);
+                let mut x = $t::deserialize(Value::Object(m)).map_err(serde::de::Error::custom)?;
+                x.key_order = order;
+                Ok(x)
+            }
+        }
+    };
+}
+
 
 // ---------------------------------------------------------------------------------------------------------------
 // Phonemes (features.js)
@@ -119,8 +143,9 @@ pub struct Inventory {
     pub rest: Rest,
 }
 
+/// (Lastnu's lists `forbidden` and `repair` first: `key_order`.)
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase", remote = "Self")]
 pub struct Onset {
     pub max: f64,
     pub sonority_min_distance: f64,
@@ -129,7 +154,10 @@ pub struct Onset {
     pub repair: String,
     #[serde(flatten, skip_serializing_if = "is_empty", default)]
     pub rest: Rest,
+    #[serde(skip)]
+    pub key_order: KeyOrder,
 }
+keyed_serde!(Onset, &["max", "sonorityMinDistance", "licensedExceptions", "forbidden", "repair"]);
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -182,8 +210,11 @@ pub struct DerivedFrom {
 /// A lexical entry. The fixed part is what roots.js makes; everything later stages add (wider, retired,
 /// retiredGloss, replacedBy, compoundOf, environment, loan, colexified, species, replaced, sameWordAs, ...) lands
 /// in `rest` in the order it was added. Accessors below read the common ones.
+///
+/// `syllables` is absent on Lastnu's built entries (None, and not written), which also list their keys in another
+/// order: `key_order` keeps it, so they are written back as read (see [`KeyOrder`]).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase", remote = "Self")]
 pub struct Entry {
     pub id: String,
     pub form: Word,
@@ -198,7 +229,8 @@ pub struct Entry {
     /// absent, null, or the inflection class
     #[serde(default, skip_serializing_if = "Option::is_none", with = "absent_null")]
     pub class: Option<Option<String>>,
-    pub syllables: f64,
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub syllables: Option<f64>,
     #[serde(skip_serializing_if = "Option::is_none", default)]
     pub shape: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none", default)]
@@ -207,7 +239,13 @@ pub struct Entry {
     pub derived_from: Option<DerivedFrom>,
     #[serde(flatten, skip_serializing_if = "is_empty", default)]
     pub rest: Rest,
+    /// The key order it was read in, where that is not the order above (Lastnu's).
+    #[serde(skip)]
+    pub key_order: KeyOrder,
 }
+
+keyed_serde!(Entry, &["id", "form", "ipa", "gloss", "pos", "domain", "core", "rank", "zipf", "class", "syllables", "shape", "stressIndex",
+    "irregular", "derivedFrom"]);
 
 /// JS truthiness of a JSON value.
 pub fn truthy(v: Option<&Value>) -> bool {
@@ -322,30 +360,44 @@ pub struct ChangeSet {
 // Morphology (morphology/paradigm.js and the stages that change it)
 // ---------------------------------------------------------------------------------------------------------------
 
+/// A cell as paradigmFromEntries makes it, `{form, ipa, key}`. buildParadigms' cells have an `ending` first (in
+/// `rest`, placed by `key_order`); Lastnu's have no `key`.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(remote = "Self")]
 pub struct Cell {
     pub form: Word,
     pub ipa: String,
-    pub key: String,
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub key: Option<String>,
     #[serde(flatten, skip_serializing_if = "is_empty", default)]
     pub rest: Rest,
+    #[serde(skip)]
+    pub key_order: KeyOrder,
 }
+keyed_serde!(Cell, &["form", "ipa", "key"]);
 
+/// Lastnu's classes have no `baseCells` or `irregular` and another key order (`key_order`). `exemplarId` is null
+/// for a class new on an edge whose cells name no stem (paradigmFromEntries).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase", remote = "Self")]
 pub struct InflectionClass {
     pub pos: String,
-    pub exemplar_id: String,
+    pub exemplar_id: Option<String>,
     pub exemplar_gloss: String,
     pub exemplar_form: String,
     pub members: f64,
-    pub base_cells: f64,
-    pub irregular: bool,
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub base_cells: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub irregular: Option<bool>,
     /// cell key ("PST.3SG") -> cell
     pub cells: IndexMap<String, Cell>,
     #[serde(flatten, skip_serializing_if = "is_empty", default)]
     pub rest: Rest,
+    #[serde(skip)]
+    pub key_order: KeyOrder,
 }
+keyed_serde!(InflectionClass, &["pos", "exemplarId", "exemplarGloss", "exemplarForm", "members", "baseCells", "irregular", "cells"]);
 
 /// `paradigm.categories`: type, alignment, gender(s), cases, numbers, tenses, persons, positions, agreement, and
 /// the classifier / pronoun / article / mood / evidential systems.
@@ -411,13 +463,18 @@ pub struct Syntax {
 /// What `project.stateOf(id)` returns, for a language with a lifetime (evolve()'s object, then stateOf's additions:
 /// founding, stillSpoken, node, rate, warning... in `rest`). A proto without a lifetime is its founding state, a
 /// different shape: read it as `Value` or into this with the missing fields defaulted.
+///
+/// Lastnu (built once, never derived: js/lang-project.js) has no lifetime's changes: the keys an evolved language
+/// has and it lacks are `Option`s (None = absent, not written; a key that can also be null is `Option<Option<_>>` or,
+/// for a `Value`, `js::present`), and it lists its keys in another order, which `key_order` keeps.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase", remote = "Self")]
 pub struct LangState {
     pub lang_id: String,
     pub is_proto: bool,
-    #[serde(skip_serializing_if = "Option::is_none", default)]
-    pub parent_id: Option<String>,
+    /// absent (a proto), null (Lastnu) or the parent
+    #[serde(default, skip_serializing_if = "Option::is_none", with = "absent_null")]
+    pub parent_id: Option<Option<String>>,
     pub inventory: Inventory,
     pub phonotactics: Phonotactics,
     /// `{map: Map, spell: fn, toneMark: Map, scheme}` (romanise.js): the functions are not data.
@@ -426,36 +483,65 @@ pub struct LangState {
     /// entry id -> spelling (a JS Map), or null.
     pub spellings: Value,
     pub orthography_frozen: bool,
-    pub orthography_frozen_at: Option<f64>,
-    pub spelling_reform: Value,
+    #[serde(default, skip_serializing_if = "Option::is_none", with = "absent_null")]
+    pub orthography_frozen_at: Option<Option<f64>>,
+    #[serde(default, skip_serializing_if = "Option::is_none", with = "present")]
+    pub spelling_reform: Option<Value>,
     /// phonology/profile.js: what the family's evidence looks like.
-    pub profile: Value,
+    #[serde(default, skip_serializing_if = "Option::is_none", with = "present")]
+    pub profile: Option<Value>,
     /// `{key, label, from, to, gloss: fn, productivity, note?, position, form, ipa}`
-    pub affixes: Vec<Value>,
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub affixes: Option<Vec<Value>>,
     pub entries: Vec<Entry>,
     #[serde(with = "map_entries")]
     pub histories: IndexMap<String, History>,
-    pub entries_replaced: f64,
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub entries_replaced: Option<f64>,
     /// see [`ChangeSet`]; null for a proto
     pub change_set: Value,
-    pub delta: Value,
+    #[serde(default, skip_serializing_if = "Option::is_none", with = "present")]
+    pub delta: Option<Value>,
     pub stats: Value,
     pub paradigm: Paradigm,
-    pub erosion: Value,
-    pub levellings: Vec<Value>,
-    pub grammaticalisations: Vec<Value>,
-    pub classifier_changes: Vec<Value>,
-    pub pronoun_changes: Vec<Value>,
-    pub suppletions: Vec<Value>,
-    pub article_changes: Vec<Value>,
-    pub mood_changes: Vec<Value>,
-    pub evidential_changes: Vec<Value>,
-    pub irregular_renewals: Value,
-    pub entries_shifted: f64,
+    #[serde(default, skip_serializing_if = "Option::is_none", with = "present")]
+    pub erosion: Option<Value>,
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub levellings: Option<Vec<Value>>,
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub grammaticalisations: Option<Vec<Value>>,
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub classifier_changes: Option<Vec<Value>>,
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub pronoun_changes: Option<Vec<Value>>,
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub suppletions: Option<Vec<Value>>,
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub article_changes: Option<Vec<Value>>,
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub mood_changes: Option<Vec<Value>>,
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub evidential_changes: Option<Vec<Value>>,
+    #[serde(default, skip_serializing_if = "Option::is_none", with = "present")]
+    pub irregular_renewals: Option<Value>,
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub entries_shifted: Option<f64>,
     pub syntax: Option<Syntax>,
-    pub syntax_changes: Vec<Value>,
-    pub loans_received: Vec<Value>,
-    pub areal_features: Vec<Value>,
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub syntax_changes: Option<Vec<Value>>,
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub loans_received: Option<Vec<Value>>,
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub areal_features: Option<Vec<Value>>,
     #[serde(flatten, skip_serializing_if = "is_empty", default)]
     pub rest: Rest,
+    /// The key order it was read in, where that is not the order above (Lastnu's).
+    #[serde(skip)]
+    pub key_order: KeyOrder,
 }
+
+keyed_serde!(LangState, &["langId", "isProto", "parentId", "inventory", "phonotactics", "romanisation", "phonemicRomanisation", "spellings",
+    "orthographyFrozen", "orthographyFrozenAt", "spellingReform", "profile", "affixes", "entries", "histories", "entriesReplaced", "changeSet",
+    "delta", "stats", "paradigm", "erosion", "levellings", "grammaticalisations", "classifierChanges", "pronounChanges", "suppletions",
+    "articleChanges", "moodChanges", "evidentialChanges", "irregularRenewals", "entriesShifted", "syntax", "syntaxChanges", "loansReceived",
+    "arealFeatures"]);

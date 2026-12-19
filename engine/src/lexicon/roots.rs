@@ -308,7 +308,8 @@ pub fn generate_lexicon(concepts: &[Concept], phonology: &Phonology, rng: &mut R
             core: concept.core,
             rank,
             zipf: Some(zipf_weight(rank, 1.0, 2.7)),
-            syllables: sylls.len() as f64,
+            syllables: Some(sylls.len() as f64),
+            key_order: Default::default(),
             shape: Some(sylls.iter().map(shape_of).collect::<Vec<_>>().join(".")),
             stress_index: Some(sylls.iter().position(|s| s.stress == 1.0).map_or(-1.0, |p| p as f64)),
             irregular: SUPPLETION_CANDIDATES.contains(&concept.gloss.as_str()),
@@ -324,11 +325,11 @@ fn summarise(roots: &[Entry], homophones: f64) -> LexStats {
     let mut by_syll: IndexMap<String, f64> = IndexMap::new();
     let mut by_class: IndexMap<String, f64> = IndexMap::new();
     for r in roots {
-        *by_syll.entry(js::num_to_string(r.syllables)).or_insert(0.0) += 1.0;
+        *by_syll.entry(js::num_to_string(r.syllables.unwrap_or(0.0))).or_insert(0.0) += 1.0;
         let k = match &r.class { Some(Some(c)) => c.clone(), Some(None) => "null".into(), None => "undefined".into() };
         *by_class.entry(k).or_insert(0.0) += 1.0;
     }
-    let mean = roots.iter().fold(0.0, |a, r| a + r.syllables) / jsmath::max(1.0, roots.len() as f64);
+    let mean = roots.iter().fold(0.0, |a, r| a + r.syllables.unwrap_or(0.0)) / jsmath::max(1.0, roots.len() as f64);
     LexStats { homophones, total: roots.len() as f64, by_syllables: by_syll, by_class, mean_syllables: mean }
 }
 
