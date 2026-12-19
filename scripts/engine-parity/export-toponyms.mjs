@@ -57,6 +57,13 @@ for (const lang of LANGS) {
             const ipa = k2ipa(target, g);
             const out = plain(T.analyseOpacity(proj, { ipa, elements: els }, anc.id, id));
             cases.push({ fn: 'analyseOpacity', args: [pid, { ipa, elements: els.map((e) => ({ ...e, form: R.form(e.form) })) }, anc.id, id], out });
+            // recoverable elements whose word is gone (renamed, or a gloss the target retired or restricted)
+            const gone = target.entries.filter((e) => e.retiredGloss || e.restrictedFrom).map((e) => e.retiredGloss || e.restrictedFrom);
+            const ipa2 = els.map((e) => T.carryForward(proj, e.form, anc.id, id, { phonotactics: ast.phonotactics }).ipa).join();
+            for (const [k, els2] of [els.map((e, i) => ({ ...e, gloss: i ? e.gloss : 'zz ' + e.gloss })), els.map((e) => ({ ...e, gloss: gone.length ? gone[g.int(0, gone.length - 1)] : e.gloss })), els].entries()) {
+                const out2 = plain(T.analyseOpacity(proj, { ipa: ipa2, elements: els2 }, anc.id, id));
+                cases.push({ fn: 'analyseOpacity', args: [pid, { ipa: ipa2, elements: els2.map((e) => ({ ...e, form: R.form(e.form) })) }, anc.id, id], out: out2 });
+            }
         }
     }
 }
@@ -69,4 +76,6 @@ fs.writeFileSync(file, JSON.stringify({ module: 'toponyms', cases: all }));
 const layers = cases.filter((c) => c.fn === 'coinArchaicLayer' && c.out.names);
 const readings = {};
 for (const c of layers) for (const n of c.out.names) readings[n.opacity?.reading] = (readings[n.opacity?.reading] || 0) + 1;
+const rd = {}; for (const c of cases) if (c.fn === 'analyseOpacity' && c.out) rd[c.out.reading] = (rd[c.out.reading] || 0) + 1;
+console.log('opacity readings', JSON.stringify(rd));
 console.log(`toponyms: ${all.length} cases -> ${file} (${(fs.statSync(file).size / 1e6).toFixed(0)} MB, ${R.states.length} states); names ${JSON.stringify(readings)}`);
