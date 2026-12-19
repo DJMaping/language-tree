@@ -41,6 +41,7 @@ pub fn phonotactics(f: &str, a: &[Value]) -> Result<Value, String> {
         }
         "shapeOf" => json!(pt::shape_of(&serde_json::from_value::<Syll>(a[0].clone()).expect("syll"))),
         "weightOf" => json!(pt::weight_of(&serde_json::from_value::<Syll>(a[0].clone()).expect("syll"))),
+        "isHeavy" => json!(pt::is_heavy(&serde_json::from_value::<Syll>(a[0].clone()).expect("syll"))),
         "flatten" => to(&pt::flatten(&sylls(&a[0]))),
         "assignStress" => {
             let mut s = sylls(&a[0]);

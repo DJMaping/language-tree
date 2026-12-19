@@ -124,7 +124,7 @@ if (doing('phonotactics')) {
         else if (r === 6 && pt) { const cl = w.filter((p) => p.type === 'C').slice(0, g.int(0, 4)); push(M, run('isLegalOnset', [cl, pt], PT.isLegalOnset)); }
         else if (r === 7 && pt) { const cl = w.filter((p) => p.type === 'C').slice(0, g.int(0, 4)); push(M, run('isLegalCoda', [cl, pt], PT.isLegalCoda)); }
         else if (r === 8) { const s = PT.syllabify(w, pt || PT.DEFAULT_PT); push(M, run('assignStress', [s, g.pick(['initial', 'final', 'penultimate', 'antepenultimate', 'moraicTrochee', 'iambic', 'x', undefined])], PT.assignStress)); }
-        else if (r === 9) { const s = PT.syllabify(w, pt || PT.DEFAULT_PT); push(M, run('weightOf', [g.pick(s)], PT.weightOf)); push(M, run('flatten', [s], PT.flatten)); push(M, run('shapeOf', [g.pick(s)], PT.shapeOf)); }
+        else if (r === 9) { const s = PT.syllabify(w, pt || PT.DEFAULT_PT); { const y = g.pick(s); push(M, run('weightOf', [y], PT.weightOf)); push(M, run('isHeavy', [y], PT.isHeavy)); } push(M, run('flatten', [s], PT.flatten)); push(M, run('shapeOf', [g.pick(s)], PT.shapeOf)); }
         else if (r === 10) push(M, run('markStress', [w, pt || PT.DEFAULT_PT], PT.markStress));
         else push(M, run('repairHiatus', [w], PT.repairHiatus));
     }

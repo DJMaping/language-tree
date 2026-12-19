@@ -53,7 +53,7 @@ and exits 1 if anything differs. Current state:
 | features | 39,517 | 0 |
 | phonemes (with `--lang casan,old-dahen`) | 5,336 | 0 |
 | types (`LangState` round trip, 23 real languages; `--lang a,b,...`) | 23 | 0 |
-| phonotactics | 10,126 | 0 |
+| phonotactics | 10,475 | 0 |
 | profile | 7,191 | 0 |
 | inventory | 2,063 | 0 |
 | romanise | 5,748 | 0 |
