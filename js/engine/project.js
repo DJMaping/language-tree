@@ -26,20 +26,20 @@ import { derive } from './rng.js';
 import { mineProfile } from './phonology/profile.js';
 import { inferCharacter } from './character.js';
 import { colexifyProto } from './lexicon/colexify.js';
-import { parseWord, applyDelta, fromIpa, vowel } from './features.js';
+import { parseWord, applyDelta, fromIpa, vowel, wordToIpa } from './features.js';
 import { applyRule } from './soundchange/rule.js';
 import { generateInventory } from './phonology/inventory.js';
 import { buildPhonotactics, repairHiatus, repairClusters, repairCodas, syllabify, STRESS_RULES } from './phonology/phonotactics.js';
 import { tidyLexicon, reduceFrequent } from './phonology/tidy.js';
 import { buildRomanisation, freezeSpellings, spellEntry } from './phonology/romanise.js';
 import { conceptList } from './lexicon/swadesh.js';
-import { generateLexicon, buildPools } from './lexicon/roots.js';
+import { generateLexicon, buildPools, classOf } from './lexicon/roots.js';
 import { generateAffixes, deriveLexemes } from './lexicon/derivation.js';
 import { evolveLexicon, inventoryFromLexicon, diffInventories } from './soundchange/apply.js';
 import { generateChangeSet, retime, rateWarning, EARTH_VOWELS } from './soundchange/generate.js';
 import { CATALOGUE } from './soundchange/catalogue.js';
 import { pushStep, newHistory, forkHistory } from './lexicon/etymology.js';
-import { makeLoans, arealFeatures } from './contact.js';
+import { makeLoans, arealFeatures, adapt as adaptLoan } from './contact.js';
 import { buildParadigms, paradigmFromEntries } from './morphology/paradigm.js';
 import { applyReplacements, CORE_LOAN_CEILING } from './lexicon/replacement.js';
 import { planTherapy } from './lexicon/therapy.js';
@@ -55,7 +55,7 @@ import { markIrregulars, applySuppletion, renewIrregulars } from './morphology/i
 import { buildArticleSystem, applyArticles } from './morphology/articles.js';
 import { buildMoodSystem, applyMoods } from './morphology/moods.js';
 import { buildEvidentialSystem, applyEvidentials, evidentialState } from './morphology/evidentials.js';
-import { MODERN, coinModern, internationalism } from './lexicon/modern.js';
+import { MODERN, LASTNU_FROM, coinModern, internationalism } from './lexicon/modern.js';
 import { speciesOfFamily, speciesConcepts, coinSpecies, borrowSpecies } from './lexicon/species.js';
 import { TRADE_SHARE, SACRED, faithLoans } from './lexicon/faith.js';
 import { environmentConcepts, coinEnvironment } from './lexicon/environment.js';
@@ -1630,6 +1630,48 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
      * year each thing arrives, if the language is spoken then. How readily it
      * borrows from Lastnu is the language's own draw.
      */
+    /**
+     * Before Lastnu, the great trade languages lent modern words (DJ, 19 Dec
+     * 2026: "sometimes it will get it from Emaran or Dahen, or other major
+     * economic languages"; Emaran through the Ayuman colonial age, Dahen
+     * "post 1680, mostly post 1715"), as Portuguese lent across the Indian
+     * Ocean in the 1500s and French across Europe in the 1700s. A language in
+     * contact with one when the thing arrives (data/history/contact.json) may
+     * take that language's word, as readily as it borrows at all, on a stream
+     * of its own. The colonial age is the history simulation's: rule from
+     * overseas from 1350.
+     */
+    const TRADE_LANGS = [
+        { line: /(^|-)emaran$/, from: 1350, until: 1766, rate: () => 1 },
+        { line: /^(standard-dahen|dahen|atirhan-dahen)$/, from: 1680, until: 1766, rate: (y) => (y >= 1715 ? 1 : 0.4) },
+    ];
+    function tradeModern(m, now, node, open) {
+        const r = derive(cfg.seed, rollOf(node), 'modern-trade', m.gloss);
+        // DJ's arrows (the Emaran ones are the colonial age's) and the simulation's contacts; a tie lasts a century past its end, or on if open
+        const met = borrowings
+            .filter((c) => c.toId === node.id && c.fromId && (c.from ?? c.year ?? Infinity) <= m.year && (c.until == null || c.until + 100 >= m.year))
+            .map((c) => ({ c, t: TRADE_LANGS.find((t) => t.line.test(c.fromId) && m.year >= t.from && m.year < t.until) }))
+            .filter((x) => x.t)
+            .sort((a, b) => (b.c.strength ?? 0) - (a.c.strength ?? 0) || a.c.fromId.localeCompare(b.c.fromId))[0];
+        // after 1700 Lastnu lends most new words, the trade languages some
+        if (!met || !r.bool(open * (m.year < LASTNU_FROM ? 0.6 : 0.15) * met.t.rate(m.year))) return null;
+        const donorNode = byId.get(met.c.fromId);
+        const donor = donorNode ? lineageAt(donorNode, m.year) : resolveExternal ? resolveExternal(met.c.fromId, m.year) : null;
+        const w = donor?.entries?.find((e) => e.gloss === m.gloss && !e.retired && !e.paradigm);
+        if (!w || now.entries.some((e) => e.gloss === m.gloss && !e.retired)) return null;
+        const form = adaptLoan(w.form, now);
+        if (!form?.length) return null;
+        return {
+            form, ipa: wordToIpa(form), gloss: m.gloss, pos: 'n', domain: 'modern', core: false,
+            rank: 260 + Math.round(r.float(0, 120)), zipf: 0, class: classOf(form, 'n'), syllables: syllabify(form, now.phonotactics).length,
+            irregular: false, derivedFrom: null, wider: true,
+            id: `modern:${m.gloss}:trade`,
+            loan: { from: met.c.fromId, borrowingId: 'modern-trade', kind: 'loan', strength: 1, year: m.year, label: 'a trade language', donorForm: w.ipa, adapted: wordToIpa(form) !== w.ipa },
+            modern: { year: m.year, strategy: 'loan', analogue: m.analogue, trade: met.c.fromId },
+            enteredAt: m.year,
+        };
+    }
+
     function modernOf(node, cs, founding, upTo) {
         const out = [];
         const open = derive(cfg.seed, rollOf(node), 'modern-openness').float(0, 1);
@@ -1640,6 +1682,8 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
             const origin = lastnu?.words?.[m.gloss]?.from;
             const isOrigin = !!origin && onLineOf(origin, node.id);
             if (m.year > node.born && m.year <= cs.to && m.year <= upTo) {
+                const t = !isOrigin ? tradeModern(m, now, node, open) : null;
+                if (t) { out.push(t); continue; }
                 const w = coinModern(m, now, node, { open, lastnu, rng, isOrigin });
                 if (w) { out.push(w); continue; }
             }
