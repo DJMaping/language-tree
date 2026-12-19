@@ -15,6 +15,7 @@ mod langs;
 mod export;
 mod cities;
 mod standards;
+mod lost;
 
 use anyhow::Result;
 
@@ -314,6 +315,17 @@ fn main() -> Result<()> {
                 let (l, half, nt) = score::lang_score(&land, &ha.labels[ka], &hb.labels[kb]);
                 eprintln!("{:>6}: same family or people on {:.0}% of land; {:.0}% of land in matching languages; {half} of {nt} languages of {b} matched over half", yr, same_stock / tot * 100.0, l * 100.0);
             }
+        }
+        "lost" => {
+            // andah-sim lost [run]: wordlists, causes of death and place names for the lost languages
+            let name = args.get(2).cloned().unwrap_or("steered".into());
+            let land: grid::Land = prep::load("land.bin")?;
+            let fr: prep::Frames = prep::load("frames.bin")?;
+            let faith: Vec<prep::FaithMap> = prep::load("faith.bin")?;
+            let ch = chart::Chart::load()?;
+            let run: sim::Run = prep::load(&format!("run-{name}.bin"))?;
+            let hist: langs::History = prep::load(&format!("langs-{name}.bin"))?;
+            lost::write(&name, &run, &hist, &land, &fr, &faith, &ch)?;
         }
         "standards" => {
             // andah-sim standards: candidate birth years from DJ's yearly maps
