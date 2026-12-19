@@ -1,0 +1,115 @@
+/**
+ * Parity export for js/engine/script/* (strokes, pictograms, joining, marks, hands, evolve, own, trace, logo, hiero):
+ *   node scripts/engine-parity/export-script.mjs [out.json] [--only strokes,evolve,...]
+ * Every case's fn is "<module>.<function>". Inputs: the real glyphs of data/scripts.json (alphabets' strokes and the
+ * word-sign stages' encoded `d`), the pictograms, random glyphs from fixed seeds, and for logo and hiero the build's
+ * own stage specs replayed on real language states (scripts/world.js). Each call gets a plain copy of its args.
+ */
+import fs from 'node:fs';
+import * as S from '../../js/engine/script/strokes.js';
+import * as PIC from '../../js/engine/script/pictograms.js';
+import * as J from '../../js/engine/script/joining.js';
+import * as M from '../../js/engine/script/marks.js';
+import * as H from '../../js/engine/script/hands.js';
+import * as E from '../../js/engine/script/evolve.js';
+import * as O from '../../js/engine/script/own.js';
+import * as T from '../../js/engine/script/trace.js';
+import * as LG from '../../js/engine/script/logo.js';
+import * as HI from '../../js/engine/script/hiero.js';
+import { derive } from '../../js/engine/rng.js';
+import { plain, write } from './plain.mjs';
+
+const oi = process.argv.indexOf('--only');
+const only = oi > 0 ? new Set(process.argv[oi + 1].split(',')) : null;
+const want = (m) => !only || only.has(m);
+const cases = [];
+const copy = (x) => JSON.parse(JSON.stringify(plain(x)));
+/** A case: the JS runs on a plain copy of the args, so both sides start from the same objects. */
+function run(fn, args, f) {
+    const a = copy(args);
+    try { cases.push({ fn, args: a, out: plain(f(...copy(a))) }); } catch (e) { cases.push({ fn, args: a, out: { $throw: e.message } }); }
+}
+/** A case whose JS needs things that are not data (an rng, step functions): `make` builds them from the plain args. */
+function runWith(fn, args, make) {
+    const a = copy(args);
+    try { cases.push({ fn, args: a, out: plain(make(copy(a))) }); } catch (e) { cases.push({ fn, args: a, out: { $throw: e.message } }); }
+}
+const rngOf = (parts) => derive(...parts);
+
+// ---------------------------------------------------------------------------------------------------------------
+// Inputs
+// ---------------------------------------------------------------------------------------------------------------
+const SCRIPTS = JSON.parse(fs.readFileSync('data/scripts.json', 'utf8'));
+const g0 = derive('parity', 'script', 'inputs');
+const real = [];        // alphabet glyphs, with their stage
+const realD = [];       // word-sign glyphs as `d`, with their stage's ductus
+for (const st of SCRIPTS.stages) {
+    st.signs.forEach((x, i) => {
+        if (x.strokes && (i % 3 === 0 || g0.bool(0.15))) real.push({ g: { strokes: x.strokes }, stage: st.id, ductus: st.ductus, sign: x });
+        if (x.d && g0.bool(0.03)) realD.push({ d: x.d, ductus: st.ductus });
+    });
+}
+const KINDS = ['heng', 'shu', 'pie', 'na', 'dian', 'zhe'];
+function randStroke(r) {
+    const n = r.pick([1, 2, 2, 2, 3, 3, 4, 5, 6, 8, 12]);
+    const pts = [];
+    let x = r.float(0, 1), y = r.float(0, 1);
+    for (let i = 0; i < n; i++) {
+        if (r.bool(0.08) && pts.length) pts.push(pts[pts.length - 1].slice());
+        else { x = r.bool(0.3) ? x : Math.min(1.1, Math.max(-0.1, x + r.float(-0.4, 0.4))); y = r.bool(0.3) ? y : Math.min(1.1, Math.max(-0.1, y + r.float(-0.4, 0.4))); pts.push([x, y]); }
+    }
+    const s = { pts, curve: r.bool(0.45), closed: r.bool(0.15) };
+    if (r.bool(0.1)) s.mark = true;
+    if (r.bool(0.05)) s.headline = true;
+    if (r.bool(0.05)) s.head = true;
+    if (r.bool(0.1)) s.kind = r.pick(KINDS);
+    if (r.bool(0.05)) s.vowelMark = true;
+    if (r.bool(0.05)) delete s.curve;
+    return s;
+}
+function randGlyph(r) { const n = r.pick([0, 1, 1, 2, 2, 3, 3, 4, 5, 6, 9]); return { strokes: Array.from({ length: n }, () => randStroke(r)) }; }
+const rand = Array.from({ length: 400 }, () => randGlyph(g0));
+const pics = PIC.DRAWABLE.map((c) => PIC.pictogram(c));
+const glyphs = [...real.map((x) => x.g), ...realD.slice(0, 300).map((x) => S.decodeStrokes(x.d)), ...pics, ...rand];
+const DK = [...Object.keys(S.DUCTUS), 'nope'];
+console.log(`inputs: ${real.length} real alphabet glyphs, ${realD.length} word-sign glyphs, ${rand.length} random`);
+
+// ---------------------------------------------------------------------------------------------------------------
+// strokes, pictograms
+// ---------------------------------------------------------------------------------------------------------------
+if (want('strokes')) {
+    run('strokes.DUCTUS', [], () => S.DUCTUS);
+    for (const [i, g] of glyphs.entries()) {
+        const r = derive('parity', 'script', 'strokes', String(i));
+        run('strokes.glyph', [g.strokes], S.glyph);
+        run('strokes.clone', [g], S.clone);
+        run('strokes.bbox', [g], S.bbox);
+        run('strokes.fit', [g], S.fit);
+        run('strokes.fit', [g, 0.08, 0.92], S.fit);
+        run('strokes.rotate', [g, r.pick([90, -90, 180, 45, 13.7, -33])], S.rotate);
+        run('strokes.mirror', [g], S.mirror);
+        run('strokes.flipY', [g], S.flipY);
+        run('strokes.symmetric', [g], S.symmetric);
+        run('strokes.similarity', [g, glyphs[r.int(0, glyphs.length - 1)]], S.similarity);
+        if (i % 4 === 0) run('strokes.similarity', [g, S.mirror(g)], S.similarity);
+        run('strokes.sampled', [g, r.pick([4, 8, 10])], S.sampled);
+        run('strokes.inkBox', [g], S.inkBox);
+        run('strokes.strokeCount', [g], S.strokeCount);
+        run('strokes.encodeStrokes', [g], S.encodeStrokes);
+        for (const s of g.strokes.slice(0, 2)) { run('strokes.strokeLength', [s], S.strokeLength); run('strokes.stroke', [s.pts, s], S.stroke); }
+        const dk = r.pick(DK);
+        run('strokes.toRings', [g, dk, r.pick([4, 10])], S.toRings);
+        run('strokes.toPath', [g, dk], S.toPath);
+        if (i % 3 === 0) for (const k of DK) run('strokes.toPath', [g, k, 100, 4], S.toPath);
+    }
+    run('strokes.stroke', [[[0, 1]]], S.stroke);
+    for (let i = 0; i < 50; i++) run('strokes.dist', [[g0.float(-1, 1), g0.float(-1, 1)], [g0.float(-1, 1), g0.float(-1, 1)]], S.dist);
+    for (const x of realD) { run('strokes.decodeStrokes', [x.d], S.decodeStrokes); run('strokes.hydratedPath', [x.d, x.ductus], (d, k) => S.toPath(S.decodeStrokes(d), k, 100, 4)); }
+    run('strokes.decodeStrokes', ['c:0102 :0304 o:', 'm:12345'].slice(0, 1), S.decodeStrokes);
+}
+if (want('pictograms')) {
+    run('pictograms.DRAWABLE', [], () => PIC.DRAWABLE);
+    for (const c of [...PIC.DRAWABLE, 'nothing', 'man']) run('pictograms.pictogram', [c], PIC.pictogram);
+}
+
+write('script', cases, process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[2] : undefined);

@@ -11,8 +11,10 @@ mod features;
 mod phonemes;
 mod rng;
 mod types;
+// --- script (js/engine/script/*): one module for all ten ---
+mod script;
 
-pub const MODULES: [&str; 4] = ["rng", "features", "phonemes", "types"];
+pub const MODULES: [&str; 5] = ["rng", "features", "phonemes", "types", "script"];
 
 fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, String> {
     match module {
@@ -20,6 +22,7 @@ fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, St
         "rng" => rng::eval(f, args),
         "features" => features::eval(f, args),
         "phonemes" => phonemes::eval(f, args),
+        "script" => script::eval(f, args),
         _ => panic!("unknown parity module {:?} (have {:?})", module, MODULES),
     }
 }

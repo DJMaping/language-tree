@@ -1,0 +1,63 @@
+//! Parity for js/engine/script/* (scripts/engine-parity/export-script.mjs). Every fn is "<module>.<function>".
+use crate::script::obj::{f, num, Keys};
+use crate::script::strokes::{self as S, pts_of, pts_value, Glyph, Stroke};
+use crate::script::pictograms as PIC;
+use serde_json::{json, Map, Value};
+
+pub(crate) fn g(v: &Value) -> Glyph { Glyph::from_value(v) }
+pub(crate) fn gv(g: &Glyph) -> Value { g.to_value() }
+fn arg<'a>(a: &'a [Value], i: usize) -> Option<&'a Value> { a.get(i).filter(|v| !v.is_null()) }
+fn fnum(a: &[Value], i: usize, d: f64) -> f64 { arg(a, i).map(f).unwrap_or(d) }
+fn s(a: &[Value], i: usize) -> String { a.get(i).and_then(|v| v.as_str()).unwrap_or("undefined").to_string() }
+fn bbox_value(b: S::BBox) -> Value { json!({"x0": num(b.x0), "y0": num(b.y0), "x1": num(b.x1), "y1": num(b.y1), "w": num(b.w), "h": num(b.h)}) }
+fn rings_value(r: &[Vec<S::P>]) -> Value { Value::Array(r.iter().map(|x| pts_value(x)).collect()) }
+
+pub fn eval(fname: &str, a: &[Value]) -> Result<Value, String> {
+    let (module, func) = fname.split_once('.').expect("module.fn");
+    match module {
+        "strokes" => strokes(func, a),
+        "pictograms" => pictograms(func, a),
+        _ => panic!("script has no module {}", module),
+    }
+}
+
+fn strokes(func: &str, a: &[Value]) -> Result<Value, String> {
+    Ok(match func {
+        "DUCTUS" => S::ductus_value(),
+        "glyph" => gv(&S::glyph(&S::strokes_of(&a[0]))),
+        "clone" => gv(&S::clone(&g(&a[0]))),
+        "bbox" => bbox_value(S::bbox(&g(&a[0]))),
+        "fit" => gv(&S::fit(&g(&a[0]), fnum(a, 1, 0.12), fnum(a, 2, 0.88))),
+        "rotate" => gv(&S::rotate(&g(&a[0]), f(&a[1]))),
+        "mirror" => gv(&S::mirror(&g(&a[0]))),
+        "flipY" => gv(&S::flip_y(&g(&a[0]))),
+        "symmetric" => json!(S::symmetric(&g(&a[0]))),
+        "similarity" => num(S::similarity(&g(&a[0]), &g(&a[1]))),
+        "sampled" => rings_value(&S::sampled(&g(&a[0]), fnum(a, 1, 8.0))),
+        "inkBox" => S::ink_box_value(&g(&a[0])),
+        "strokeCount" => json!(S::stroke_count(&g(&a[0]))),
+        "encodeStrokes" => json!(S::encode_strokes(&g(&a[0]))),
+        "strokeLength" => num(S::stroke_length(&Stroke::from_value(&a[0]))),
+        "stroke" => {
+            let opts = a.get(1).and_then(|v| v.as_object()).map(|m| Keys::from_map(m, &[]).0).unwrap_or_default();
+            S::stroke(&pts_of(&a[0]), &opts).to_value()
+        }
+        "dist" => { let (p, q) = (pts_of(&json!([a[0].clone(), a[1].clone()])), ()); let _ = q; num(S::dist(p[0], p[1])) }
+        "toRings" => rings_value(&S::to_rings(&g(&a[0]), &s(a, 1), fnum(a, 2, 10.0))),
+        "toPath" => json!(S::to_path(&g(&a[0]), &s(a, 1), fnum(a, 2, 100.0), fnum(a, 3, 10.0))),
+        "decodeStrokes" => gv(&S::decode_strokes(a[0].as_str().unwrap())?),
+        "hydratedPath" => json!(S::hydrated_path(a[0].as_str().unwrap(), &s(a, 1))?),
+        _ => panic!("strokes has no {}", func),
+    })
+}
+
+fn pictograms(func: &str, a: &[Value]) -> Result<Value, String> {
+    Ok(match func {
+        "DRAWABLE" => json!(PIC::drawable()),
+        "pictogram" => PIC::pictogram(a[0].as_str().unwrap()).map(|g| gv(&g)).unwrap_or(Value::Null),
+        _ => panic!("pictograms has no {}", func),
+    })
+}
+
+#[allow(dead_code)]
+fn _m(_: Map<String, Value>) {}

@@ -7,3 +7,5 @@ pub mod types;
 pub mod features;
 pub mod phonology;
 pub mod parity;
+// --- script (js/engine/script/*) ---
+pub mod script;
