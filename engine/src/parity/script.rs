@@ -2,7 +2,7 @@
 use crate::script::obj::{f, num, Keys};
 use crate::script::strokes::{self as S, pts_of, pts_value, Glyph, Stroke};
 use crate::script::pictograms as PIC;
-use serde_json::{json, Map, Value};
+use serde_json::{json, Value};
 
 pub(crate) fn g(v: &Value) -> Glyph { Glyph::from_value(v) }
 pub(crate) fn gv(g: &Glyph) -> Value { g.to_value() }
@@ -50,7 +50,7 @@ fn strokes(func: &str, a: &[Value]) -> Result<Value, String> {
             let opts = a.get(1).and_then(|v| v.as_object()).map(|m| Keys::from_map(m, &[]).0).unwrap_or_default();
             S::stroke(&pts_of(&a[0]), &opts).to_value()
         }
-        "dist" => { let (p, q) = (pts_of(&json!([a[0].clone(), a[1].clone()])), ()); let _ = q; num(S::dist(p[0], p[1])) }
+        "dist" => { let p = pts_of(&json!([a[0].clone(), a[1].clone()])); num(S::dist(p[0], p[1])) }
         "toRings" => rings_value(&S::to_rings(&g(&a[0]), &s(a, 1), fnum(a, 2, 10.0))),
         "toPath" => json!(S::to_path(&g(&a[0]), &s(a, 1), fnum(a, 2, 100.0), fnum(a, 3, 10.0))),
         "decodeStrokes" => gv(&S::decode_strokes(a[0].as_str().unwrap())?),
@@ -68,7 +68,6 @@ fn pictograms(func: &str, a: &[Value]) -> Result<Value, String> {
 }
 
 #[allow(dead_code)]
-fn _m(_: Map<String, Value>) {}
 
 // --- joining, marks, hands ---
 use crate::script::{hands as H, joining as J, marks as M};

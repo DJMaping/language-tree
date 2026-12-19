@@ -26,6 +26,7 @@ cargo test  --release -p andah-engine    # the math fuzz (needs its data: see be
 | `src/types.rs` | The engine's data as serde structs: phonemes, inventory, phonotactics, lexicon entries, histories, rules, change sets, paradigm, syntax, `LangState`. A real language state read in and written back is the same text (23 languages checked). |
 | `src/features.rs` | `js/engine/features.js` (ported, 0 diffs). |
 | `src/phonology/phonemes.rs` | `js/engine/phonology/phonemes.js` (ported, 0 diffs). |
+| `src/script/` | `js/engine/script/` strokes, pictograms, joining, marks, hands, evolve, own, trace, logo, hiero (ported, 0 diffs). `obj.rs` keeps JS key order for strokes, signs and stages; `logo.rs` also has the build's step table (`apply_step`) and `LState`, the part of a language state the word-signs read. Not ported: `trace.js imageToInk` (it draws on a browser canvas). |
 | `src/parity/` | The harness: one `<module>.rs` per ported module. |
 | `tests/jsmath_fuzz.rs` | The math fuzz against Node's own answers. |
 
@@ -50,6 +51,7 @@ and exits 1 if anything differs. Current state:
 | features | 39,517 | 0 |
 | phonemes (with `--lang casan,old-dahen`) | 5,336 | 0 |
 | types (`LangState` round trip, 23 real languages; `--lang a,b,...`) | 23 | 0 |
+| script (`export-script.mjs`; `--only strokes,evolve,...`): strokes 50k, pictograms 115, joining 8.4k, marks 261, hands 110, evolve 49.8k, own 5.5k, trace 530, logo 22.8k (the Dahen chain, `dah-proto` to `dah-mod`, `san`, `kas`, on real states), hiero 6 | 142,064 | 0 |
 
 To add a module:
 

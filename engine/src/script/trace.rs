@@ -5,7 +5,7 @@ use super::strokes::{fit, Glyph, Stroke, P};
 use crate::js::num_to_string;
 use crate::jsmath;
 use indexmap::IndexMap;
-use serde_json::{json, Value};
+use serde_json::json;
 use std::collections::HashSet;
 
 /// Thin the ink (1) to a skeleton one pixel wide (Zhang and Suen), in place.
@@ -195,5 +195,3 @@ pub fn otsu(grey: &[u8]) -> f64 {
     }
     t
 }
-#[allow(dead_code)]
-fn _v(_: Value) {}
