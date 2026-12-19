@@ -28,6 +28,7 @@ import { render as renderContact } from './views/contact.js';
 import { render as renderEras } from './views/eras.js';
 import { render as renderHistory } from './views/history.js';
 import { render as renderMatrix } from './views/matrix.js';
+import { render as renderIntelligibility } from './views/intelligibility.js';
 import { render as renderOrigins } from './views/origins.js';
 import { render as renderSounds } from './views/sounds.js';
 import { render as renderShapes } from './views/shapes.js';
@@ -79,6 +80,7 @@ export const TABS = [
     { id: 'etymdict', label: 'Etymological dictionary', group: 'Families', render: renderEtymDict, needs: [], about: 'Each root of a proto-language and what it became in every daughter, with the sound laws.' },
     { id: 'contact', label: 'Contact web', group: 'Contact', render: renderContact, needs: [], about: 'Every borrowing, substrate, superstrate and creole parent, drawn on a circle.' },
     { id: 'matrix', label: 'Contact matrix', group: 'Contact', render: renderMatrix, needs: ['views'], about: 'Every borrower against every donor, by how much basic vocabulary passed between them.' },
+    { id: 'intelligibility', label: 'Understanding', group: 'Contact', render: renderIntelligibility, needs: [], about: 'How well a speaker of one living language could follow another, in each direction.' },
     { id: 'origins', label: 'Word origins', group: 'Contact', render: renderOrigins, needs: ['views'], about: 'One language\u2019s vocabulary through time: its inherited words and each layer of loans.' },
     { id: 'profile', label: 'Profile sheet', group: 'One language', render: renderProfile, needs: [], about: 'A printable page: speakers, countries, script, sounds, grammar and its commonest words.' },
     { id: 'dictionary', label: 'Dictionary', group: 'One language', render: renderDictionary, needs: [], about: 'The whole dictionary, searchable, printable, in the language\u2019s letters and script.' },
