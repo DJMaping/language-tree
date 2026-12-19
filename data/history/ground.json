@@ -1,0 +1,611 @@
+{
+ "_readme": "High ground (share of a language's land in DJ's topography bands 6-7), from the history simulation (sim/, andah-sim run --steer --export, data/sim/steered/environment.json). Leans a language toward ejectives (Everett 2013). Regenerate from that file.",
+ "languages": {
+  "acranan": {
+   "highGround": 0
+  },
+  "agai": {
+   "highGround": 0
+  },
+  "aiisaran": {
+   "highGround": 0.33
+  },
+  "aksalshai": {
+   "highGround": 0
+  },
+  "alqiran": {
+   "highGround": 0.04
+  },
+  "amchan": {
+   "highGround": 0
+  },
+  "anymnan": {
+   "highGround": 0.28
+  },
+  "aplasian-creole": {
+   "highGround": 0
+  },
+  "arten": {
+   "highGround": 0.1
+  },
+  "ashani": {
+   "highGround": 0
+  },
+  "ashi-ywa": {
+   "highGround": 0
+  },
+  "asturian": {
+   "highGround": 0
+  },
+  "ayrean": {
+   "highGround": 0
+  },
+  "baleen": {
+   "highGround": 0
+  },
+  "bayudaiar": {
+   "highGround": 0.02
+  },
+  "beluue": {
+   "highGround": 0
+  },
+  "bewilojega": {
+   "highGround": 0
+  },
+  "cakka-qiowa": {
+   "highGround": 0
+  },
+  "canldivese": {
+   "highGround": 0
+  },
+  "cenryi": {
+   "highGround": 0
+  },
+  "cicaecu": {
+   "highGround": 0
+  },
+  "dabdan": {
+   "highGround": 0
+  },
+  "dahen": {
+   "highGround": 0
+  },
+  "dalaleru-mylanese": {
+   "highGround": 0
+  },
+  "danocian": {
+   "highGround": 0
+  },
+  "delare": {
+   "highGround": 0
+  },
+  "desakian": {
+   "highGround": 0
+  },
+  "divopaneyi": {
+   "highGround": 0
+  },
+  "dorimian": {
+   "highGround": 0
+  },
+  "duhmi": {
+   "highGround": 0
+  },
+  "ealdorii": {
+   "highGround": 0
+  },
+  "easuhuran": {
+   "highGround": 0
+  },
+  "eina-iainoan": {
+   "highGround": 0
+  },
+  "elenin": {
+   "highGround": 0
+  },
+  "emaran": {
+   "highGround": 0.04
+  },
+  "eosl": {
+   "highGround": 0.02
+  },
+  "ersuckl": {
+   "highGround": 0
+  },
+  "estijan": {
+   "highGround": 0
+  },
+  "eute": {
+   "highGround": 0
+  },
+  "exilian": {
+   "highGround": 0
+  },
+  "faigan": {
+   "highGround": 0
+  },
+  "fanian": {
+   "highGround": 0
+  },
+  "feian": {
+   "highGround": 0
+  },
+  "fermorian": {
+   "highGround": 0
+  },
+  "fijani": {
+   "highGround": 0
+  },
+  "finaean": {
+   "highGround": 0.04
+  },
+  "fravala": {
+   "highGround": 0
+  },
+  "galcan": {
+   "highGround": 0
+  },
+  "geroai": {
+   "highGround": 0
+  },
+  "ginupun": {
+   "highGround": 0
+  },
+  "gngikzara-mylanese": {
+   "highGround": 0
+  },
+  "gyua-dahen": {
+   "highGround": 0
+  },
+  "hadan": {
+   "highGround": 0
+  },
+  "haizan": {
+   "highGround": 0.02
+  },
+  "haouo": {
+   "highGround": 0
+  },
+  "healderem": {
+   "highGround": 0
+  },
+  "hehu-tauber": {
+   "highGround": 0
+  },
+  "heisan": {
+   "highGround": 0
+  },
+  "heoan": {
+   "highGround": 0.15
+  },
+  "hian": {
+   "highGround": 0
+  },
+  "hikorai-munagu": {
+   "highGround": 0
+  },
+  "hiliyite": {
+   "highGround": 0
+  },
+  "hiwushi": {
+   "highGround": 0
+  },
+  "hkuqoan": {
+   "highGround": 0.04
+  },
+  "hozutuxepi": {
+   "highGround": 0
+  },
+  "hria": {
+   "highGround": 0
+  },
+  "hujan": {
+   "highGround": 0.04
+  },
+  "hunakwe-taldi": {
+   "highGround": 0.16
+  },
+  "huouo": {
+   "highGround": 0.07
+  },
+  "hwewei-kaastini": {
+   "highGround": 0
+  },
+  "hyelenian": {
+   "highGround": 0
+  },
+  "hyian": {
+   "highGround": 0
+  },
+  "iainoan": {
+   "highGround": 0.44
+  },
+  "iarevan": {
+   "highGround": 0
+  },
+  "ikzen": {
+   "highGround": 0.01
+  },
+  "ilarara-desakian": {
+   "highGround": 0
+  },
+  "inanian": {
+   "highGround": 0.02
+  },
+  "inrean": {
+   "highGround": 0
+  },
+  "ioithin": {
+   "highGround": 0
+  },
+  "iquirian": {
+   "highGround": 0
+  },
+  "iroan": {
+   "highGround": 0
+  },
+  "isarian": {
+   "highGround": 0
+  },
+  "isnti": {
+   "highGround": 0
+  },
+  "jathuan": {
+   "highGround": 0.07
+  },
+  "jeha": {
+   "highGround": 0
+  },
+  "jiloth-inanian": {
+   "highGround": 0
+  },
+  "jotoro": {
+   "highGround": 0
+  },
+  "jshainian": {
+   "highGround": 0.2
+  },
+  "kaalsite": {
+   "highGround": 0.38
+  },
+  "kaastini": {
+   "highGround": 0.08
+  },
+  "kammai": {
+   "highGround": 0
+  },
+  "khela": {
+   "highGround": 0
+  },
+  "kiesian": {
+   "highGround": 0
+  },
+  "kizuran-estijan": {
+   "highGround": 0.2
+  },
+  "koamontol": {
+   "highGround": 0
+  },
+  "kon-danua": {
+   "highGround": 0
+  },
+  "koruch": {
+   "highGround": 0
+  },
+  "kusiernian": {
+   "highGround": 0
+  },
+  "kutone": {
+   "highGround": 0
+  },
+  "kwan": {
+   "highGround": 0
+  },
+  "lhicurai": {
+   "highGround": 0
+  },
+  "liahou": {
+   "highGround": 0.02
+  },
+  "lierin": {
+   "highGround": 0
+  },
+  "lirali": {
+   "highGround": 0
+  },
+  "liuro": {
+   "highGround": 0
+  },
+  "loghmi": {
+   "highGround": 0
+  },
+  "lycroan": {
+   "highGround": 0
+  },
+  "lydroan": {
+   "highGround": 0
+  },
+  "lyeiryal-ikzen": {
+   "highGround": 0
+  },
+  "mahana-arten": {
+   "highGround": 0
+  },
+  "marame": {
+   "highGround": 0
+  },
+  "meau-sattlean": {
+   "highGround": 0
+  },
+  "metndrian-alqiran": {
+   "highGround": 0
+  },
+  "migokan": {
+   "highGround": 0
+  },
+  "mihilian": {
+   "highGround": 0
+  },
+  "mihkose-sursian": {
+   "highGround": 0
+  },
+  "misosn": {
+   "highGround": 0.23
+  },
+  "munagu": {
+   "highGround": 0
+  },
+  "mylanese": {
+   "highGround": 0
+  },
+  "new-xuandai": {
+   "highGround": 0
+  },
+  "northeastern-dahen": {
+   "highGround": 0
+  },
+  "ocunese": {
+   "highGround": 0
+  },
+  "onphellan": {
+   "highGround": 0.39
+  },
+  "oscairian": {
+   "highGround": 0
+  },
+  "othyan": {
+   "highGround": 0
+  },
+  "otiirican": {
+   "highGround": 0
+  },
+  "oucuo": {
+   "highGround": 0
+  },
+  "oulaonese": {
+   "highGround": 0
+  },
+  "ozinian": {
+   "highGround": 0
+  },
+  "paditoran": {
+   "highGround": 0
+  },
+  "panerira-desakian": {
+   "highGround": 0
+  },
+  "pelugrotoan": {
+   "highGround": 0
+  },
+  "pha-hii-dialect": {
+   "highGround": 0
+  },
+  "pifanobi": {
+   "highGround": 0
+  },
+  "pounai": {
+   "highGround": 0
+  },
+  "quidican": {
+   "highGround": 0
+  },
+  "rakoka": {
+   "highGround": 0
+  },
+  "raumwo-iquirian": {
+   "highGround": 0
+  },
+  "reawuhiah-jathuan": {
+   "highGround": 0
+  },
+  "rickeic": {
+   "highGround": 0
+  },
+  "rkmepuii-emaran": {
+   "highGround": 0.2
+  },
+  "rnerwy": {
+   "highGround": 0
+  },
+  "rozoans": {
+   "highGround": 0
+  },
+  "ryemza-yihnurdan": {
+   "highGround": 0
+  },
+  "sadainite": {
+   "highGround": 0
+  },
+  "sanagaran": {
+   "highGround": 0
+  },
+  "sattlean": {
+   "highGround": 0
+  },
+  "secssu": {
+   "highGround": 0.02
+  },
+  "selajan": {
+   "highGround": 0
+  },
+  "seljan": {
+   "highGround": 0
+  },
+  "seytinemasi": {
+   "highGround": 0
+  },
+  "shianese": {
+   "highGround": 0
+  },
+  "shianwu": {
+   "highGround": 0
+  },
+  "shinamese": {
+   "highGround": 0
+  },
+  "shomjindian": {
+   "highGround": 0
+  },
+  "sianan": {
+   "highGround": 0
+  },
+  "silin": {
+   "highGround": 0
+  },
+  "sintfghan": {
+   "highGround": 0
+  },
+  "sivosan": {
+   "highGround": 0
+  },
+  "southwestern-dahen": {
+   "highGround": 0
+  },
+  "suenan": {
+   "highGround": 0.18
+  },
+  "sunsokuan": {
+   "highGround": 0
+  },
+  "sursian": {
+   "highGround": 0.08
+  },
+  "syrceall": {
+   "highGround": 0
+  },
+  "taingesez": {
+   "highGround": 0
+  },
+  "taldi": {
+   "highGround": 0.23
+  },
+  "tanglea": {
+   "highGround": 0
+  },
+  "taoisian": {
+   "highGround": 0.1
+  },
+  "tauber": {
+   "highGround": 0
+  },
+  "terressin": {
+   "highGround": 0
+  },
+  "therna": {
+   "highGround": 0
+  },
+  "tinikakon": {
+   "highGround": 0
+  },
+  "tivela": {
+   "highGround": 0
+  },
+  "toroait": {
+   "highGround": 0
+  },
+  "trian": {
+   "highGround": 0
+  },
+  "troyssau": {
+   "highGround": 0
+  },
+  "tybardan": {
+   "highGround": 0
+  },
+  "ukhdari": {
+   "highGround": 0.13
+  },
+  "urbiqu": {
+   "highGround": 0
+  },
+  "ururo": {
+   "highGround": 0
+  },
+  "uularin": {
+   "highGround": 0
+  },
+  "varer": {
+   "highGround": 0
+  },
+  "vass": {
+   "highGround": 0
+  },
+  "vayvelean": {
+   "highGround": 0
+  },
+  "vekura-ocunese": {
+   "highGround": 0
+  },
+  "verstian": {
+   "highGround": 0.11
+  },
+  "verusan": {
+   "highGround": 0
+  },
+  "vesozatan": {
+   "highGround": 0
+  },
+  "wan": {
+   "highGround": 0
+  },
+  "warumesiy": {
+   "highGround": 0
+  },
+  "xia": {
+   "highGround": 0
+  },
+  "xin-kuriang": {
+   "highGround": 0
+  },
+  "yeevu-hyian": {
+   "highGround": 0.03
+  },
+  "yerural-iarevan": {
+   "highGround": 0
+  },
+  "yeszeu": {
+   "highGround": 0
+  },
+  "yetyialo-asturian": {
+   "highGround": 0
+  },
+  "yhyeevu-iarevan": {
+   "highGround": 0
+  },
+  "yihnurdan": {
+   "highGround": 0.51
+  },
+  "ywa": {
+   "highGround": 0
+  },
+  "zaahr": {
+   "highGround": 0
+  },
+  "zarsing": {
+   "highGround": 0
+  },
+  "zenashan": {
+   "highGround": 0
+  }
+ }
+}

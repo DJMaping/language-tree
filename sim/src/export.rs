@@ -476,6 +476,45 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, links: &Links, cha
         }));
     }
     props.sort_by_key(|p| p["chartId"].as_str().map(|s| s.to_string()));
+    // Where each chart language was spoken, as climate and ground, for the
+    // word engine (DJ, 19 Dec 2026: climate should shape how languages sound).
+    // Earth: warmer and more forested places lean to more sonorous speech and
+    // simpler syllables (Maddieson & Coupe 2015; Maddieson 2018); ejectives
+    // cluster near high ground (Everett 2013). Cells: DJ's 1765 map for a
+    // language on it, else its matched land in the run at its midpoint.
+    {
+        const TEMP: [f32; 10] = [26.0, 24.0, 22.0, 10.0, 16.0, 10.0, 4.0, -2.0, -10.0, -20.0];
+        const TREE: [f32; 10] = [0.9, 0.3, 0.02, 0.1, 0.35, 0.6, 0.5, 0.7, 0.05, 0.0];
+        let mut cells: std::collections::BTreeMap<u32, Vec<usize>> = Default::default();
+        for i in 0..land.n { let c = t.commoners1765[i]; if c != u32::MAX { cells.entry(c).or_default().push(i); } }
+        for c in 0..chart.langs.len() as u32 {
+            if cells.contains_key(&c) { continue; }
+            let cl = &chart.langs[c as usize];
+            let mid = (cl.born + cl.died.unwrap_or(crate::sim::END)) / 2;
+            let k = (0..run.snapshots.len()).min_by_key(|&k| (run.snapshots[k].year - mid).abs()).unwrap();
+            let g: Vec<usize> = (0..land.n).filter(|&i| { let l = h.labels[k][i]; l != u32::MAX && m.get(&l) == Some(&c) }).collect();
+            if !g.is_empty() { cells.insert(c, g); }
+        }
+        let mut env = serde_json::Map::new();
+        for (c, g) in &cells {
+            let (mut tw, mut tt, mut hi, mut w) = (0f64, 0f64, 0f64, 0f64);
+            for &i in g {
+                let a = land.km2[i] as f64; let b = land.biome[i].min(9) as usize;
+                tw += TEMP[b] as f64 * a; tt += TREE[b] as f64 * a; if land.band[i] >= 6 { hi += a; } w += a;
+            }
+            if w <= 0.0 { continue; }
+            env.insert(chart.langs[*c as usize].id.clone(), json!({
+                "tempC": ((tw / w) * 10.0).round() / 10.0,
+                "treeCover": ((tt / w) * 100.0).round() / 100.0,
+                "highGround": ((hi / w) * 100.0).round() / 100.0,
+                "km2": w.round(),
+            }));
+        }
+        std::fs::write(dir.join("environment.json"), serde_json::to_string_pretty(&json!({
+            "_readme": "Where each chart language was spoken: mean annual temperature (rough, from the Koppen climate of its land), tree cover (0-1) and the share of its land that is high ground (DJ's topography bands 6-7). From DJ's 1765 map where the language is on it, else its matched land in the run at the middle of its life. A language not listed takes its parent's. Read by the word engine (data/history/environment.json, a copy).",
+            "languages": env,
+        }))?)?;
+    }
     std::fs::write(dir.join("canon-dates.json"), serde_json::to_string_pretty(&json!({
         "_readme": "Proposals only (DJ: write the dates of canon languages as proposals to approve). Use only entries whose evidence is \"run\"; the others are listed so nothing is silently missing. For each chart language the run matched on DJ's maps: runLineBegins = when its own line began in the run (the earliest ancestor shared with no other chart language), beside the chart's date; splitFromLineOf = chart languages whose lines it split from then; runLatestSplit = its last split (late ones are often the steering toward DJ's 1765 map drawing his borders, not history). Nothing in data/languages.json is changed.",
         "proposals": props,

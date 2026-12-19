@@ -311,6 +311,35 @@ fn main() -> Result<()> {
             let t: chart::Targets = prep::load("targets.bin")?;
             standards::write(&land, &fr, &ch, &t)?;
         }
+        "holy" => {
+            // andah-sim holy <out.png>: each faith's first land on DJ's religion
+            // maps, labelled with the holy language proposed for it, drawn on
+            // his 1765 religion map
+            let land: grid::Land = prep::load("land.bin")?;
+            let faith: Vec<prep::FaithMap> = prep::load("faith.bin")?;
+            let picks: [(&str, &str); 7] = [("Kallimethra", "Aram?"), ("Kelhari", "Classical Ukhdari"), ("Imarel", "Old Quian"), ("Thessovai", "Old Osnealan"), ("Srivandha", "Old Sakernlesi"), ("Passanu", "Old Passonin"), ("Tzinalli", "Old Arten")];
+            let base = std::path::Path::new("C:/Users/danny/Documents/Andah Hisotry/Relisogus history/31. 1765  AFA.png");
+            let mut img = image::open(base)?.to_rgb8();
+            let (w, hgt) = img.dimensions();
+            let f = render::font().expect("font");
+            for (name, lang) in picks {
+                let Some(fi) = prep::FAITHS.iter().position(|x| *x == name) else { continue };
+                let mut sorted: Vec<&prep::FaithMap> = faith.iter().collect();
+                sorted.sort_by_key(|m| m.year);
+                let Some(m) = sorted.iter().find(|m| m.faith.iter().filter(|&&v| v as usize == fi).count() > 20) else { continue };
+                let (mut sx, mut sy, mut c) = (0f64, 0f64, 0f64);
+                for i in 0..land.n { if m.faith[i] as usize == fi { sx += land.x[i] as f64; sy += land.y[i] as f64; c += 1.0; } }
+                let (gx, gy) = (sx / c, sy / c);
+                let (px, py) = ((gx / grid::GW as f64 * w as f64) as i32, (gy / grid::GH as f64 * hgt as f64) as i32);
+                for dx in -6..=6 { for dy in -6..=6 { if dx * dx + dy * dy <= 36 { let (x, y) = (px + dx, py + dy); if x >= 0 && y >= 0 && (x as u32) < w && (y as u32) < hgt { img.put_pixel(x as u32, y as u32, image::Rgb([0, 0, 0])); } } } }
+                let label = format!("{name}: {lang} (first seen {})", render::year_label(m.year));
+                let size = (hgt as f32 / 45.0).max(16.0);
+                for (ox, oy) in [(-2, 0), (2, 0), (0, -2), (0, 2)] { render::text(&mut img, &f, px + 10 + ox, py - 8 + oy, size, &label, [255, 255, 255]); }
+                render::text(&mut img, &f, px + 10, py - 8, size, &label, [0, 0, 0]);
+                eprintln!("{label} at {gx:.0},{gy:.0}");
+            }
+            img.save(&args[2])?;
+        }
         "cell" => {
             // andah-sim cell <run> x,y ...: development figures at the last snapshot
             let land: grid::Land = prep::load("land.bin")?;

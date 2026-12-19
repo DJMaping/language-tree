@@ -629,6 +629,9 @@ export function evolve(parentState, changeSet, opts = {}) {
         year: changeSet.to,
         // (the language as spoken now repairs every clash it will not bear; its past as it always did: lexicon/therapy.js)
         thorough: !!opts.present,
+        // pile-ups on one form, the wider words among them, in the present only
+        wider: opts.present ? entriesAfterReplacement.filter((e) => e.wider) : [],
+        pileup: !!opts.present,
     });
     const repaired = therapyEvents.length
         ? applyReplacements(entriesAfterReplacement, therapyEvents, parentPt)
@@ -1006,6 +1009,18 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
      * keep what their parent drew, so they stay alike.
      */
     const targetCache = new Map();
+    /**
+     * Where a language lives, as one lean: +1 warm and wet (tropical, not
+     * dry), -1 cold, polar or dry (deserts and steppes: little tree cover),
+     * 0 between or unknown (data/canon/environment.json, from DJ's atlas).
+     */
+    function climateOf(node) {
+        const e = environment?.languages?.[node.id];
+        if (!e) return 0;
+        if (e.cold || e.polar || e.dry) return -1;
+        return e.tropical ? 1 : 0;
+    }
+
     function targetsOf(node) {
         if (targetCache.has(node.id)) return targetCache.get(node.id);
         let t;
@@ -1033,10 +1048,25 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
                  * of 3.5 per split gave a 300-year leaf the jump of a
                  * 3,000-year branch. The unrounded size is carried down.
                  */
+                /**
+                 * CLIMATE (DJ, 19 Dec 2026: "absolutely yes", geography should
+                 * show in how a language sounds). On Earth, consonant inventories
+                 * and syllable complexity rise where it is colder, drier and less
+                 * wooded (Maddieson & Coupé 2015, 663 languages), and running
+                 * speech is more sonorous where it is warm (Maddieson 2018,
+                 * Frontiers in Communication 3:28). The effect is a lean between
+                 * families, not a law (it is not found within families), so it
+                 * moves where a lineage drifts, never what it starts from. Set at
+                 * about twice Earth's strength, as DJ asked that it show. Humidity
+                 * and tone (Everett, Blasi & Roberts 2015) is left out: it failed
+                 * three replications (2016, 2018, 2024). Same draws as before, so
+                 * nothing but the lean moves.
+                 */
+                const clim = climateOf(node);
                 if (p.c != null) {
                     const life = Math.max(0.15, Math.min(4, (lifeEnd(node) - node.born) / 1000));
                     const s = 0.22 * Math.sqrt(life);
-                    t.cRaw = Math.max(6, Math.min(80, (p.cRaw ?? p.c) * Math.exp(r.gaussian(-s * s / 2, s))));
+                    t.cRaw = Math.max(6, Math.min(80, (p.cRaw ?? p.c) * Math.exp(r.gaussian(-s * s / 2 - 0.12 * clim * Math.sqrt(life), s))));
                     t.c = Math.round(t.cRaw);
                 }
                 /**
@@ -1066,10 +1096,10 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
                  * had reached.
                  */
                 const lifeK = Math.max(0.15, Math.min(4, (lifeEnd(node) - node.born) / 1000));
-                t.open = p.open ? !r.bool(0.05) : r.bool(1 - Math.exp(-OPEN_RATE * lifeK));
+                t.open = p.open ? !r.bool(0.05) : r.bool(1 - Math.exp(-OPEN_RATE * Math.exp(0.8 * clim) * lifeK));
                 // the other way: a lineage drawn to heavy clusters (Common Slavic lost its weak
                 // vowels family-wide, leaving Polish zdzblo and Russian vzglyad); never both at once
-                const toClosed = r.bool(1 - Math.exp(-CLOSED_RATE * lifeK));
+                const toClosed = r.bool(1 - Math.exp(-CLOSED_RATE * Math.exp(-0.8 * clim) * lifeK));
                 t.closed = t.open ? false : p.closed ? !r.bool(0.05) : toClosed;
             }
         }
@@ -1129,6 +1159,12 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
         } else {
             const parent = driftOf(byId.get(node.parentId));
             for (const [id, m] of Object.entries(parent)) out[id] = m * derive(cfg.seed, rollOf(node), `drift:${id}`).lognormal(0.25);
+            // high ground: ejectives cluster near Earth's inhabited highlands
+            // (Everett 2013, PLOS ONE 8:e65275; five of six regions), so a
+            // people living high leans to making them (DJ, 19 Dec 2026: climate
+            // and ground should show, about twice Earth's lean)
+            const high = environment?.ground?.[node.id]?.highGround;
+            if (high != null && out.glottalisation != null) out.glottalisation *= Math.exp(2.5 * Math.min(1, high / 0.3));
         }
         driftCache.set(node.id, out);
         return out;
