@@ -20,3 +20,4 @@ indexmap = { version = "2", features = ["serde"] }
 libm = "=0.2.15"
 # localeCompare beyond ASCII (ICU root collation, fuzzed against Node on IPA)
 icu_collator = "2"
+unicode-normalization = "0.1"

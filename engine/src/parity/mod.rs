@@ -11,8 +11,12 @@ mod features;
 mod phonemes;
 mod rng;
 mod types;
+// phonology + speech (phonotactics, profile, inventory, romanise, tidy, stress, synth, unicode)
+mod phonology;
 
-pub const MODULES: [&str; 4] = ["rng", "features", "phonemes", "types"];
+pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types",
+    // phonology + speech
+    "phonotactics", "profile", "inventory", "romanise", "tidy", "stress", "synth", "unicode"];
 
 fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, String> {
     match module {
@@ -20,6 +24,15 @@ fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, St
         "rng" => rng::eval(f, args),
         "features" => features::eval(f, args),
         "phonemes" => phonemes::eval(f, args),
+        // phonology + speech
+        "phonotactics" => phonology::phonotactics(f, args),
+        "profile" => phonology::profile(f, args),
+        "inventory" => phonology::inventory(f, args),
+        "romanise" => phonology::romanise(f, args),
+        "tidy" => phonology::tidy(f, args),
+        "stress" => phonology::stress(f, args),
+        "synth" => phonology::synth(f, args),
+        "unicode" => phonology::unicode(f, args),
         _ => panic!("unknown parity module {:?} (have {:?})", module, MODULES),
     }
 }

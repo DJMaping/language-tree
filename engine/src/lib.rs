@@ -7,3 +7,7 @@ pub mod types;
 pub mod features;
 pub mod phonology;
 pub mod parity;
+// speech + unicode (phonology/speech port block)
+pub mod speech;
+pub mod unicode;
+pub mod unicode_tables;
