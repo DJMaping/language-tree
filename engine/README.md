@@ -50,6 +50,18 @@ and exits 1 if anything differs. Current state:
 | features | 39,517 | 0 |
 | phonemes (with `--lang casan,old-dahen`) | 5,336 | 0 |
 | types (`LangState` round trip, 23 real languages; `--lang a,b,...`) | 23 | 0 |
+| gender (5 real lexicons + 7,500 mutated words; every system and value list; batched) | 109 (32,599 words × 96 `genderOf` settings, 48 `assignGenders`, 120 `pronounGender` seeds) | 0 |
+| parameters (3,000 `generateSyntax` draws; 12 real + 5,000 generated and mutated syntaxes) | 23,132 | 0 |
+| english (all five tables; 8 SUFFIXES rules × 12,892 words) | 14 | 0 |
+| name-meanings (8 real languages: every canon city read in each, and 1,500 made names; batched) | 8 (16,744 names) | 0 |
+| phrasebook | 3 | 0 |
+| texts (`fillText` on every text and 3,000 generated ones) | 3,415 | 0 |
+
+The data tables of english, phrasebook, texts and name-meanings' TOPONYMIC are generated from the JS by
+`node scripts/engine-parity/gen-text-data.mjs` (rerun it after editing them in the JS). Big lexicons go into an
+export packed (`scripts/engine-parity/pack.mjs`, `parity/pack.rs`): each phoneme once, forms as indices.
+Not yet portable: export/lexurgy (needs soundchange/rule's `segmentMatches`), lexicon/calendar and lexicon/people
+(need phonology/phonotactics' `repairHiatus`, `syllabify`, `repairClusters`).
 
 To add a module:
 

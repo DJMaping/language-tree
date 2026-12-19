@@ -7,3 +7,7 @@ pub mod types;
 pub mod features;
 pub mod phonology;
 pub mod parity;
+// morphology/gender, syntax/parameters, text/{english, name-meanings, phrasebook, texts}
+pub mod morphology;
+pub mod syntax;
+pub mod text;

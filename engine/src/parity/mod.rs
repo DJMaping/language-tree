@@ -11,8 +11,25 @@ mod features;
 mod phonemes;
 mod rng;
 mod types;
+// morphology/gender, syntax/parameters, text/{english, name-meanings, phrasebook, texts}
+mod gender;
+mod parameters;
+mod english;
+mod name_meanings;
+mod phrasebook;
+mod texts;
+mod pack;
 
-pub const MODULES: [&str; 4] = ["rng", "features", "phonemes", "types"];
+pub const MODULES: &[&str] = &[
+    "rng", "features", "phonemes", "types",
+    // morphology/gender, syntax/parameters, text/{english, name-meanings, phrasebook, texts}
+    "gender",
+    "parameters",
+    "english",
+    "name-meanings",
+    "phrasebook",
+    "texts",
+];
 
 fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, String> {
     match module {
@@ -20,6 +37,13 @@ fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, St
         "rng" => rng::eval(f, args),
         "features" => features::eval(f, args),
         "phonemes" => phonemes::eval(f, args),
+        // morphology/gender, syntax/parameters, text/{english, name-meanings, phrasebook, texts}
+        "gender" => gender::eval(f, args),
+        "parameters" => parameters::eval(f, args),
+        "english" => english::eval(f, args),
+        "name-meanings" => name_meanings::eval(f, args),
+        "phrasebook" => phrasebook::eval(f, args),
+        "texts" => texts::eval(f, args),
         _ => panic!("unknown parity module {:?} (have {:?})", module, MODULES),
     }
 }
