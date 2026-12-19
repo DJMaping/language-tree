@@ -26,6 +26,8 @@ cargo test  --release -p andah-engine    # the math fuzz (needs its data: see be
 | `src/types.rs` | The engine's data as serde structs: phonemes, inventory, phonotactics, lexicon entries, histories, rules, change sets, paradigm, syntax, `LangState`. A real language state read in and written back is the same text (23 languages checked). |
 | `src/features.rs` | `js/engine/features.js` (ported, 0 diffs). |
 | `src/phonology/phonemes.rs` | `js/engine/phonology/phonemes.js` (ported, 0 diffs). |
+| `src/soundchange/{rule,catalogue}.rs`, `src/soundchange/fixtures.rs` | `js/engine/soundchange/rule.js` and `catalogue.js` (ported, 0 diffs); the Grimm/Verner and Latin-Spanish fixtures, generated. |
+| `src/lexicon/{etymology,semantics,idioms,doublets,learned,wider,relabel,therapy,swadesh}.rs` | Those `js/engine/lexicon/*.js` (ported, 0 diffs). Their data tables (`*_data.rs`) and the fixtures are written by `scripts/engine-parity/gen-tables.mjs` from the JS: rerun it after editing a JS table. |
 | `src/parity/` | The harness: one `<module>.rs` per ported module. |
 | `tests/jsmath_fuzz.rs` | The math fuzz against Node's own answers. |
 
@@ -50,6 +52,14 @@ and exits 1 if anything differs. Current state:
 | features | 39,517 | 0 |
 | phonemes (with `--lang casan,old-dahen`) | 5,336 | 0 |
 | types (`LangState` round trip, 23 real languages; `--lang a,b,...`) | 23 | 0 |
+| etymology | 6,582 | 0 |
+| rule (115,680 word applications over 9 languages' words and rules, the fixtures) | 2,620 | 0 |
+| catalogue (772 inventories x 71 templates, each build with its next draw) | 849 | 0 |
+| semantics | 5,840 | 0 |
+| swadesh, wider, relabel (`export-swadesh.mjs`) | 64, 3, 2,733 | 0 |
+| idioms | 11 | 0 |
+| therapy | 37 | 0 |
+| doublets, learned (`export-doublets.mjs`) | 11,598, 458 | 0 |
 
 To add a module:
 
