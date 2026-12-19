@@ -365,7 +365,10 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, links: &Links, cha
             let Some(died) = l.died else { continue };
             // a language gone at the very last step was merged as the run
             // closed (in the steered run, onto DJ's 1765 map): not a loss
-            if died >= crate::sim::END || l.max_km2 < 50_000.0 || l.born <= crate::sim::START || lives_on(l.id, h, &kids, &mut lives) { continue; }
+            // in a steered run, a language born or dying while the run is pulled
+            // onto DJ's maps (1300 on) is the steering's doing, not history
+            let steered_away = run.params.steer && (l.born >= crate::sim::STEER_AYUMA.0 || died >= crate::sim::STEER_WORLD.0);
+            if steered_away || died >= crate::sim::END || l.max_km2 < 50_000.0 || l.born <= crate::sim::START || lives_on(l.id, h, &kids, &mut lives) { continue; }
             // what its land spoke next
             let (mut by, mut kind) = (None, "");
             if let (Some(&k), true) = (idx.get(&died), true) {
@@ -406,7 +409,7 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, links: &Links, cha
         }))?)?;
         // pictures: at these years, only languages that will be lost are named
         std::fs::create_dir_all(dir.join("maps").join("lost"))?;
-        let lost_ids: std::collections::HashSet<u32> = h.langs.iter().filter(|l| l.died.map_or(false, |d| d < crate::sim::END) && l.born > crate::sim::START && !lives_on(l.id, h, &kids, &mut lives)).map(|l| l.id).collect();
+        let lost_ids: std::collections::HashSet<u32> = h.langs.iter().filter(|l| l.died.map_or(false, |d| d < crate::sim::END && !(run.params.steer && (l.born >= crate::sim::STEER_AYUMA.0 || d >= crate::sim::STEER_WORLD.0))) && l.born > crate::sim::START && !lives_on(l.id, h, &kids, &mut lives)).map(|l| l.id).collect();
         for yr in [-4000, -2000, -1000, 0, 500, 1000, 1400] {
             let Some(&k) = idx.get(&yr) else { continue };
             let mut acc: HashMap<u32, (f64, f64, f64)> = HashMap::new();
