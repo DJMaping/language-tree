@@ -57,7 +57,7 @@ import { buildMoodSystem, applyMoods } from './morphology/moods.js';
 import { buildEvidentialSystem, applyEvidentials, evidentialState } from './morphology/evidentials.js';
 import { MODERN, coinModern, internationalism } from './lexicon/modern.js';
 import { speciesOfFamily, speciesConcepts, coinSpecies, borrowSpecies } from './lexicon/species.js';
-import { SACRED, faithLoans } from './lexicon/faith.js';
+import { TRADE_SHARE, SACRED, faithLoans } from './lexicon/faith.js';
 import { environmentConcepts, coinEnvironment } from './lexicon/environment.js';
 import { compoundWider, composeTens } from './lexicon/compounds.js';
 import { generateSyntax } from './syntax/parameters.js';
@@ -1694,14 +1694,29 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
      * language (its words are its own) or already has them from its mother.
      */
     function faithOf(node, cs, founding, upTo) {
-        const f = faiths?.[node.id];
+        let f = faiths?.[node.id];
+        let share = 1;
+        /**
+         * No faith of its own in its lifetime: its trade partners' faith,
+         * through them and at a quarter of the rate (lexicon/faith.js
+         * TRADE_SHARE), from the first contact with a believer (contact.json).
+         */
+        if (!f || f.year > cs.to || f.year > upTo) {
+            const own = f?.faith;
+            const met = (contact?.map || [])
+                .filter((m) => m.toId === node.id && faiths?.[m.fromId] && faiths[m.fromId].faith !== own && SACRED[faiths[m.fromId].faith])
+                .map((m) => ({ faith: faiths[m.fromId].faith, year: Math.max(m.year ?? m.from ?? 0, faiths[m.fromId].year) }))
+                .filter((x) => x.year >= node.born && x.year <= cs.to && x.year <= upTo)
+                .sort((a, b) => a.year - b.year || a.faith.localeCompare(b.faith))[0];
+            if (met) { f = met; share = TRADE_SHARE; }
+        }
         const S = f && SACRED[f.faith];
         if (!S || f.year < node.born || f.year > cs.to || f.year > upTo) return [];
         for (let id = node.id, n = 0; id && n < 60; id = byId.get(id)?.parentId, n++) if (id === S.lang) return [];
         if (founding.entries.some((e) => e.faith?.name === f.faith)) return [];
         const sacredNode = byId.get(S.lang);
         const sacred = sacredNode ? lineageAt(sacredNode, S.year) : resolveExternal ? resolveExternal(S.lang, S.year) : null;
-        return faithLoans(f.faith, sacred, soundsAt(node, founding, f.year), f.year, (g) => derive(cfg.seed, rollOf(node), 'faith', g));
+        return faithLoans(f.faith, sacred, soundsAt(node, founding, f.year), f.year, (g) => derive(cfg.seed, rollOf(node), 'faith', g), share);
     }
 
     /** The fine words of the land the language lives in, coined at its birth where it lacks them (lexicon/environment.js). */

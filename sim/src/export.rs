@@ -515,6 +515,99 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, links: &Links, cha
             "languages": env,
         }))?)?;
     }
+    // Creole proposals (DJ, 19 Dec 2026: "yes", for him to approve; also
+    // where far traders met, not only colonies). Earth: creoles formed where
+    // a people ruled from overseas brought or met many others on a coast or
+    // island, the plantation and fort colonies of the Caribbean, the Indian
+    // Ocean and West Africa (Haitian, Mauritian, Krio); and pidgins, some
+    // later creolised, at long-distance trade meeting points (Chinook Jargon,
+    // Tok Pisin's trading roots, the Mediterranean Lingua Franca). Read here:
+    // (a) colony: a coast cell ruled by a people whose home is another
+    //     landmass, its speakers of another people;
+    // (b) trade: a coast cell linked by sea to another landmass's coast whose
+    //     speakers are of another people.
+    // Lasting two centuries or more (snapshots are a century apart from 1000).
+    {
+        let mut found: std::collections::BTreeMap<(u8, u16, u16, u32), (i32, i32, usize, Vec<usize>)> = Default::default();
+        for (k, sn) in run.snapshots.iter().enumerate() {
+            if sn.year < 1000 || sn.year % 100 != 0 { continue; }
+            // each people's home landmass now: where most of its speakers live
+            let mut home: HashMap<u16, HashMap<u32, f32>> = HashMap::new();
+            for i in 0..land.n { if sn.main[i] != NONE { *home.entry(sn.main[i]).or_default().entry(land.mass[i]).or_default() += sn.pop[i]; } }
+            let home: HashMap<u16, u32> = home.into_iter().map(|(st, m)| (st, m.into_iter().max_by(|a, b| a.1.partial_cmp(&b.1).unwrap().then(b.0.cmp(&a.0))).unwrap().0)).collect();
+            let mut cells: std::collections::BTreeMap<(u8, u16, u16, u32), Vec<usize>> = Default::default();
+            for i in 0..land.n {
+                if !land.coast[i] || sn.main[i] == NONE || sn.pop[i] <= 0.0 { continue; }
+                let r = sn.ruler[i];
+                if r != NONE && r != sn.main[i] && home.get(&r).map_or(false, |&hm| hm != land.mass[i]) {
+                    cells.entry((0, r, sn.main[i], land.mass[i])).or_default().push(i);
+                    continue;
+                }
+                for e in links.start[i] as usize..links.start[i + 1] as usize {
+                    if !links.sea[e] { continue; }
+                    let j = links.to[e] as usize;
+                    if land.mass[j] == land.mass[i] || sn.main[j] == NONE || sn.main[j] == sn.main[i] { continue; }
+                    cells.entry((1, sn.main[j], sn.main[i], land.mass[i])).or_default().push(i);
+                    break;
+                }
+            }
+            for (key, g) in cells {
+                if g.len() < if key.0 == 0 { 8 } else { 4 } { continue; }
+                let e = found.entry(key).or_insert((sn.year, sn.year, 0, vec![]));
+                e.1 = sn.year; e.2 += 1;
+                if g.len() > e.3.len() { e.3 = g; }
+                let _ = k;
+            }
+        }
+        let last = run.snapshots.len() - 1;
+        let name_of = |l: u32| names.get(&l).map(|n| n.0.clone()).unwrap_or_else(|| format!("a {} language (sim-{l})", run.stocks[h.langs[l as usize].stock as usize].name));
+        let big_lang_of = |stock: u16, k: usize| -> Option<u32> {
+            let mut c: HashMap<u32, f32> = HashMap::new();
+            for i in 0..land.n { let l = h.labels[k][i]; if l != u32::MAX && run.snapshots[k].main[i] == stock { *c.entry(l).or_default() += run.snapshots[k].pop[i]; } }
+            c.into_iter().max_by(|a, b| a.1.partial_cmp(&b.1).unwrap().then(b.0.cmp(&a.0))).map(|x| x.0)
+        };
+        let mut props = vec![];
+        for ((kind, a, b, _mass), (first, lastyr, n, g)) in found {
+            if n < 2 { continue; }
+            let k = (0..=last).min_by_key(|&k| (run.snapshots[k].year - first).abs()).unwrap();
+            let mut c: HashMap<u32, usize> = HashMap::new();
+            for &i in &g { let l = h.labels[k][i]; if l != u32::MAX { *c.entry(l).or_default() += 1; } }
+            let Some(sub) = c.into_iter().max_by(|x, y| x.1.cmp(&y.1).then(y.0.cmp(&x.0))).map(|x| x.0) else { continue };
+            let Some(lex) = big_lang_of(a, k) else { continue };
+            let (sx, sy) = g.iter().fold((0f32, 0f32), |acc, &i| (acc.0 + land.x[i] as f32, acc.1 + land.y[i] as f32));
+            let (cx, cy) = (sx / g.len() as f32, sy / g.len() as f32);
+            let km: f64 = g.iter().map(|&i| land.km2[i] as f64).sum();
+            props.push(json!({
+                "kind": if kind == 0 { "colony" } else { "trade" },
+                "lexifier": name_of(lex), "lexifierChart": m.get(&lex).map(|&c| chart.langs[c as usize].id.clone()),
+                "substrate": name_of(sub), "substrateChart": m.get(&sub).map(|&c| chart.langs[c as usize].id.clone()),
+                "lexifierPeople": run.stocks[a as usize].name, "substratePeople": run.stocks[b as usize].name,
+                "from": first, "until": lastyr, "centuries": n, "km2": km.round(),
+                "x": cx, "y": cy, "near": nearest_city(&cities, cx, cy),
+            }));
+        }
+        props.sort_by(|p, q| q["km2"].as_f64().partial_cmp(&p["km2"].as_f64()).unwrap().then_with(|| p["near"].as_str().cmp(&q["near"].as_str())));
+        let n = props.len();
+        // a labelled map at 1500, each proposal at its place
+        if let Some(k) = (0..=last).find(|&k| run.snapshots[k].year == 1500) {
+            let mut labels = vec![(10, 240, "Proposed creoles (for DJ to approve): rulers' or traders' language + local language, years".to_string())];
+            let mut placed: Vec<(f64, f64)> = vec![];
+            for p in &props {
+                let (x, mut y) = (p["x"].as_f64().unwrap_or(0.0), p["y"].as_f64().unwrap_or(0.0));
+                while placed.iter().any(|q| (q.0 - x).abs() < 60.0 && (q.1 - y).abs() < 6.0) { y += 6.0; }
+                placed.push((x, y));
+                let short = |v: &serde_json::Value| { let s = v.as_str().unwrap_or(""); if s.starts_with("a forager") { "an older people's language".to_string() } else if s.starts_with("a ") { s.split(" (").next().unwrap_or(s).to_string() } else { s.to_string() } };
+                labels.push(((x - 12.0) as i32, y as i32, format!("{}: {} + {}, {}-{}", if p["kind"] == "colony" { "colony" } else { "trade" }, short(&p["lexifier"]), short(&p["substrate"]), p["from"], p["until"])));
+            }
+            std::fs::create_dir_all(dir.join("maps"))?;
+            crate::render::century_png(run, land, &run.snapshots[k], Some(&h.labels[k]), &labels, &dir.join("maps/creole-proposals.png"))?;
+        }
+        std::fs::write(dir.join("creole-proposals.json"), serde_json::to_string_pretty(&json!({
+            "_readme": "Proposals only, for DJ to approve (nothing is added to the chart). Where a creole could have formed: kind colony = a coast ruled from another landmass by another people (Earth: Haitian, Mauritian, Krio); kind trade = a coast linked by sea to another landmass's coast of another people (Earth: Lingua Franca, Chinook Jargon). Lasting two centuries or more from 1000 AFA. lexifier = the language giving most words (rulers' or traders'), substrate = the local language (the grammar's main other source). x,y in the 1000x500 grid; near = nearest canon town.",
+            "count": n,
+            "proposals": props,
+        }))?)?;
+    }
     std::fs::write(dir.join("canon-dates.json"), serde_json::to_string_pretty(&json!({
         "_readme": "Proposals only (DJ: write the dates of canon languages as proposals to approve). Use only entries whose evidence is \"run\"; the others are listed so nothing is silently missing. For each chart language the run matched on DJ's maps: runLineBegins = when its own line began in the run (the earliest ancestor shared with no other chart language), beside the chart's date; splitFromLineOf = chart languages whose lines it split from then; runLatestSplit = its last split (late ones are often the steering toward DJ's 1765 map drawing his borders, not history). Nothing in data/languages.json is changed.",
         "proposals": props,
