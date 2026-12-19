@@ -277,6 +277,7 @@ fn calendar_case(f: &str, a: &[Value]) -> Result<Value, String> {
 fn people_case(f: &str, a: &[Value]) -> Result<Value, String> {
     Ok(match f {
         "SURNAMES_FROM" => json!(peo::SURNAMES_FROM),
+        "cap" => Value::Array(a[0].as_array().unwrap().iter().map(|s| json!(peo::cap(s.as_str().unwrap()))).collect()),
         "namingCustoms" => peo::naming_customs(&a[0], &a[1], a[2].get("syntax").and_then(|s| s.get("genitive")).and_then(|g| g.as_str())).to_value(),
         "describeCustoms" => json!(peo::describe_customs(&peo::NamingCustoms::from_value(&a[0]))),
         "makePeople" => {

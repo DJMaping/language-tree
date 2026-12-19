@@ -394,6 +394,12 @@ if (doing('calendar')) {
 if (doing('people')) {
     const M = 'people';
     push(M, { fn: 'SURNAMES_FROM', args: [], out: PEO.SURNAMES_FROM });
+    // makePeople's private cap (the first \p{L} upper-cased; its one line, copied) over every letter, after an apostrophe or not
+    const capOf = (s) => s.replace(/\p{L}/u, (c) => c.toUpperCase());
+    const letters = [];
+    for (let cp = 0; cp <= 0x10ffff; cp++) if ((cp < 0xd800 || cp > 0xdfff) && /\p{L}/u.test(String.fromCodePoint(cp))) letters.push(String.fromCodePoint(cp));
+    const capIn = letters.map((c, i) => (i % 3 === 0 ? `'${c}a` : i % 3 === 1 ? `${c}${c}` : `-ʔ${c}`)).concat(['', "'", '123', 'ǆa', 'ßa', 'ŉ']);
+    push(M, { fn: 'cap', args: [capIn], out: capIn.map(capOf) });
     for (let k = 0; k < 300; k++) {
         const st = g.pick(statesList);
         const syn = g.bool(0.7) ? st.syntax : g.pick([undefined, { genitive: 'GenN' }, { genitive: 'NGen' }]);

@@ -90,9 +90,13 @@ impl Person {
 #[derive(Clone, Debug, Default)]
 pub struct PeopleOpts { pub count: Option<f64>, pub sex: Option<String>, pub year: Option<f64>, pub seed: Option<String> }
 
-/// The first letter (`\p{L}`) upper-cased.
-fn cap(s: &str) -> String {
+/// The first letter (`\p{L}`) upper-cased, as Node's `toUpperCase` does it. Over every `\p{L}` code point Rust's
+/// `to_uppercase` differs from Node 24's on four, which Rust's newer Unicode gives capitals Node does not (ɷ ɼ ꭋ ꭌ:
+/// two of them IPA): those stay as they are.
+pub fn cap(s: &str) -> String {
+    const NO_CAPITAL_IN_NODE: [char; 4] = ['\u{0277}', '\u{027C}', '\u{AB4B}', '\u{AB4C}'];
     match s.char_indices().find(|(_, c)| crate::unicode::is_letter(*c)) {
+        Some((_, c)) if NO_CAPITAL_IN_NODE.contains(&c) => s.to_string(),
         Some((i, c)) => format!("{}{}{}", &s[..i], c.to_uppercase(), &s[i + c.len_utf8()..]),
         None => s.to_string(),
     }

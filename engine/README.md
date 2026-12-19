@@ -85,7 +85,7 @@ order than Entry writes, so the harness compares each changed entry in its input
 | environment (environmentConcepts, coinEnvironment: 668 words coined) | 122 | 0 |
 | incorporation | 85 | 0 |
 | calendar (numbers, months, weekdays, dates on nine languages and seven variants of each) | 484 | 0 |
-| people (namingCustoms, describeCustoms, 540 makePeople runs) | 338 | 0 |
+| people (namingCustoms, describeCustoms, 540 makePeople runs; `cap` over all 145,672 `\p{L}` letters) | 339 | 0 |
 
 The data tables of english, phrasebook, texts and name-meanings' TOPONYMIC are generated from the JS by
 `node scripts/engine-parity/gen-text-data.mjs` (rerun it after editing them in the JS). Big lexicons go into an
@@ -103,7 +103,10 @@ qai, iarevan, marame, silans, tyrnotean, carth, lastnu, and the donors they pull
 vigesimal and the built one among them) and re-run on fresh streams (an rng is written as its seed label, a
 `streamFor` as the label it prefixes; the exporter checks each re-run gives what the build got). Each file writes its
 phonemes once (`$phonemes`, then `{"$ph": i}`), and calendar and people each language once (`$state`). Which calls
-are recorded depends a little on the family cache in `data/cache/`; the cases on fixed seeds do not.
+are recorded depends a little on the family cache in `data/cache/`; the cases on fixed seeds do not. Known and not
+matched, on inputs the engine never makes: a phonotactics with no `onset` or `coda` object makes roots.js throw (`pt.onset.max`),
+where the port reads it as no complex onsets and no codas; a wider gloss like `constructor` finds the JS object's
+prototype in WIDER_COMPOUNDS and TENS and throws, the port finds no recipe.
 
 To add a module:
 
