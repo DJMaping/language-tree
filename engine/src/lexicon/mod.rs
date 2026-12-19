@@ -10,3 +10,5 @@ pub mod relabel;
 pub mod idioms;
 mod idioms_data;
 pub mod therapy;
+pub mod doublets;
+pub mod learned;
