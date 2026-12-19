@@ -24,6 +24,16 @@
  * fina substitutions. The Scripts page's Type tab picks the forms as you
  * type; a word processor that shapes only Unicode's own scripts can be
  * given the form code points directly.
+ *
+ * The letters a language adds when it takes a script up (js/engine/script/
+ * adapt.js: a dot, bar or hook on the nearest letter, a letter given a new
+ * sound, a vowel mark for a new vowel) come last: every living language that
+ * writes the stage in 1765 is adapted as the app adapts it, the letters are
+ * united per stage (one for each shape and sound) and set in the Private Use
+ * Area after everything above, so no code point of an earlier build moves.
+ * Each is listed in index.json with `adapted` (how it was made and the
+ * languages that use it). A digraph is two letters of the script, so it needs
+ * no glyph. The IPA letter types one where that key is free.
  */
 
 import fs from 'node:fs';
@@ -36,6 +46,9 @@ import crypto from 'node:crypto';
 import { toRings, decodeStrokes } from '../js/engine/script/strokes.js';
 import { contract } from '../js/engine/script/logo.js';
 import { derive } from '../js/engine/rng.js';
+import { scriptOf } from '../js/engine/script/use.js';
+import { adaptStage } from '../js/engine/script/adapt.js';
+import { stateInWorld } from './world.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const data = JSON.parse(fs.readFileSync(path.join(root, 'data/scripts.json'), 'utf8'));
@@ -54,12 +67,50 @@ const want = process.argv.slice(2);
 const tips = stages.filter((s) => !stages.some((x) => x.parent === s.id));
 const chosen = want.length ? want.map((id) => byId.get(id)).filter(Boolean) : tips;
 
+const strokesOf = (sign, upper = false) => (upper ? sign.upperStrokes : sign.strokes) || (sign.d ? decodeStrokes(sign.d).strokes : null);
+
+/**
+ * The letters adaptation adds for the languages writing each chosen stage in
+ * 1765: stage id -> [{ kind: 'letter'|'mark', sign|mark, sound, how, from, languages }],
+ * one for each shape and sound.
+ */
+async function adaptedLetters(chosenStages) {
+    const wanted = new Set(chosenStages.map((s) => s.id));
+    const out = new Map();
+    let hist = null;
+    try { hist = JSON.parse(fs.readFileSync(path.join(root, 'data/history/script-history.json'), 'utf8')); } catch { return out; }
+    const doc = JSON.parse(fs.readFileSync(path.join(root, 'data/languages.json'), 'utf8'));
+    const langs = new Map(doc.languages.map((l) => [l.id, l]));
+    const withHistory = { ...data, history: hist };
+    for (const l of doc.languages) {
+        if (l.died != null || l.reconstructed) continue;
+        const sc = scriptOf(withHistory, l.id, 1765, (id) => langs.get(id)?.parentId);
+        if (!sc || sc.stage.language === l.id || !wanted.has(sc.stage.id)) continue;
+        let st = null;
+        try { st = stateInWorld(l.id, 1765); } catch { st = null; }
+        if (!st?.inventory) continue;
+        const ad = adaptStage(sc.stage, st);
+        if (ad === sc.stage || !ad.adapted) continue;
+        const list = out.get(sc.stage.id) || out.set(sc.stage.id, []).get(sc.stage.id);
+        const note = (key, rec) => { const f = list.find((x) => x.key === key); if (f) { if (!f.languages.includes(l.id)) f.languages.push(l.id); } else list.push({ key, ...rec, languages: [l.id] }); };
+        for (const s of ad.signs) {
+            if (!(s.made || s.repurposed) || !s.value?.sound || !strokesOf(s)) continue;
+            note(`L|${s.value.sound}|${JSON.stringify(strokesOf(s))}`, { kind: 'letter', sign: s, sound: s.value.sound, how: s.made ? (s.adapted || 'shape') : 'repurpose', from: s.made ? s.splitFrom : s.repurposed });
+        }
+        for (const [v, m] of Object.entries(ad.marks || {})) if (!sc.stage.marks?.[v] && m.strokes?.length) note(`M|${v}|${JSON.stringify(m.strokes)}`, { kind: 'mark', mark: m, sound: v, how: 'mark' });
+    }
+    return out;
+}
+const EXTRA = await adaptedLetters(chosen);
+for (const st of chosen) if (EXTRA.has(st.id)) st.extra = EXTRA.get(st.id);
+
 const EM = 1000, TOP = 0.12, FOOT = 0.88, BEARING = 50;
 const X = (x) => Math.round(x * EM);
 const Y = (y) => Math.round((FOOT - y) * EM);
 const PUA = 0xe000;
 const LATIN = /^[a-z]$/;
 const IPA_TO_LATIN = { 'ɡ': 'g' };
+const bicameralKey = (latin) => (LATIN.test(latin) ? [latin.toUpperCase()] : []);
 
 /** One outline from a sign's rings: the rings united, as a font must have them, in font units. */
 function outline(rings, dx = 0) {
@@ -79,7 +130,6 @@ function outline(rings, dx = 0) {
     return p;
 }
 
-const strokesOf = (sign, upper = false) => (upper ? sign.upperStrokes : sign.strokes) || (sign.d ? decodeStrokes(sign.d).strokes : null);
 const inkOf = (strokes) => { const b = { x0: 1, x1: 0 }; for (const t of strokes) if (!t.headline) for (const [x] of t.pts) { b.x0 = Math.min(b.x0, x); b.x1 = Math.max(b.x1, x); } return b.x1 > b.x0 ? b : { x0: 0.12, x1: 0.88 }; };
 
 /**
@@ -141,6 +191,10 @@ function handStage(stage) {
         })),
         marks: stage.marks ? Object.fromEntries(Object.entries(stage.marks).map(([v, m]) => [v, { ...m, strokes: handStrokes(m.strokes, rngOf(`mark:${v}`), false) }])) : stage.marks,
         numerals: (stage.numerals || []).map((n) => ({ ...n, strokes: handStrokes(n.strokes, rngOf(`num:${n.value}`), false) })),
+        extra: (stage.extra || []).map((x, i) => (x.kind === 'mark'
+            ? { ...x, mark: { ...x.mark, strokes: handStrokes(x.mark.strokes, rngOf(`xmark:${i}`), false) } }
+            : { ...x, sign: { ...x.sign, d: undefined, strokes: handStrokes(strokesOf(x.sign), rngOf(`xs:${i}`), lg), upperStrokes: x.sign.upperStrokes ? handStrokes(x.sign.upperStrokes, rngOf(`xs:${i}:upper`), lg) : undefined,
+                forms: x.sign.forms ? Object.fromEntries(Object.entries(x.sign.forms).map(([k, f]) => [k, { ...f, strokes: handStrokes(f.strokes, rngOf(`xs:${i}:${k}`), false) }])) : undefined } })),
     };
 }
 
@@ -258,6 +312,34 @@ for (const stage of [...chosen, ...chosen.filter((s) => s.type !== 'hieroglyphic
     // the vowel marks and the numerals
     for (const [vowel, m] of Object.entries(stage.marks || {})) add(`mark_${safe(vowel)}`, m.strokes, { mark: vowel, at: m.at }, 'mark', []);
     for (const n of stage.numerals || []) add(`num_${n.value}`, n.strokes || (n.path ? null : null), { numeral: n.value }, 'numeral', n.value <= 9 ? [String(n.value)] : []);
+    // the letters adaptation adds, after everything above so that no earlier code point moves
+    const addedForms = [];
+    for (const [n, x] of (stage.extra || []).entries()) {
+        const note = { how: x.how, from: x.from, languages: x.languages };
+        if (x.kind === 'mark') {
+            if (add(`adapt_mark_${safe(x.sound)}_${n}`, x.mark.strokes, { mark: x.sound, at: x.mark.at }, 'mark', [])) map[map.length - 1].adapted = note;
+            continue;
+        }
+        const sign = x.sign, sound = x.sound, v = sign.value || {};
+        const codes = [];
+        const plain = sound.replace(/[ʲʷʰʼ̃ː]/gu, '');
+        const latin = IPA_TO_LATIN[plain] || plain;
+        if (LATIN.test(latin)) { codes.push(latin); if (!stage.bicameral || !sign.upperStrokes) codes.push(latin.toUpperCase()); }
+        if ([...sound].length === 1 && sound.codePointAt(0) > 127) codes.push(sound);
+        const joinedForms = !!sign.forms && stage.direction !== 'ttb';
+        if (!add(`adapt_${safe(sound)}_${n}`, joinedForms ? sign.forms.isol.strokes : strokesOf(sign), { ...v, ...(sign.joins ? { joins: sign.joins } : {}) }, 'letter', codes, { joined: joinedForms })) continue;
+        const base = map[map.length - 1];
+        base.adapted = note;
+        if (joinedForms) addedForms.push({ sign, n, base, sound });
+        if (sign.upperStrokes) { add(`adapt_cap_${safe(sound)}_${n}`, strokesOf(sign, true), { ...v, capital: true }, 'capital', bicameralKey(latin)); map[map.length - 1].adapted = note; }
+    }
+    for (const { sign, n, base, sound } of addedForms) for (const form of ['init', 'medi', 'fina']) {
+        const f = sign.forms[form];
+        if (!f?.strokes?.length) continue;
+        add(`adapt_${safe(sound)}_${n}.${form}`, f.strokes, { sound, form, of: base.cp }, 'form', []);
+        map[map.length - 1].form = form; map[map.length - 1].of = base.cp;
+        substitutions.push({ feature: form, sub: glyphs.findIndex((g) => g.name === base.name), by: glyphs.length - 1 });
+    }
     const font = new opentype.Font({ familyName: family, styleName: 'Regular', unitsPerEm: EM, ascender: Math.round((FOOT - TOP) * EM) + 40, descender: -Math.round((1 - FOOT) * EM) - 80, glyphs });
     // (opentype.js wants the features in alphabetical order: fina, init, medi)
     for (const s of substitutions.sort((a, b) => a.feature.localeCompare(b.feature))) if (s.sub > 0) font.substitution.addSingle(s.feature, { sub: s.sub, by: s.by }, 'DFLT', 'dflt');
