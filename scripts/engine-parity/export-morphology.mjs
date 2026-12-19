@@ -316,6 +316,137 @@ if (doing('classifiers')) {
     push(M, run('formatClassifierChanges', [null], C.formatClassifierChanges));
 }
 
+// ---------------------------------------------------------------------------------------------------------------
+// erosion and type-measure: the states' own paradigms, the proto lexicons' paradigms under other configs, and
+// each of those worn down (cells cut short, so endings fall together and stems change)
+// ---------------------------------------------------------------------------------------------------------------
+const paradigmSets = [];
+if (doing('erosion') || doing('type-measure')) {
+    const P2 = await import('../../js/engine/morphology/paradigm.js');
+    const MORPHS2 = [{ type: 'agglutinative' }, { type: 'fusional' }, { type: 'polysynthetic' }, { type: 'isolating', gender: 'animacy', genders: ['AN', 'IN'] },
+        { type: 'agglutinative', personPosition: 'prefix' }, { type: 'agglutinative', personPosition: 'prefix', tensePosition: 'prefix' },
+        { type: 'polysynthetic', personPosition: 'prefix', alignment: 'erg-abs' }, { type: 'fusional', gender: 'sex3', genders: ['M', 'F', 'N'] },
+        { type: 'agglutinative', gender: 'classes', genders: ['HUM', 'ANI', 'PLA', 'THG'], nounClassPrefix: true },
+        { type: 'fusional', cases: [], tenses: ['PRS', 'PST', 'FUT'] }, { type: 'agglutinative', numbers: ['SG', 'DU', 'PL'], tenses: ['PRS', 'PST', 'REM', 'FUT', 'PRF'] },
+        { type: 'agglutinative', objectAgreement: true }];
+    for (const st of statesList) if (st.paradigm) paradigmSets.push({ paradigm: st.paradigm, entries: st.entries, syntax: st.syntax, histories: st.histories, langId: st.langId });
+    recorded('buildParadigms').forEach((c, i) => {
+        const [entries, phonology, pools] = c.args;
+        MORPHS2.forEach((morphology, j) => {
+            const r = P2.buildParadigms(entries, phonology, pools, derive('parity', 'tm', String(i), String(j)), { morphology });
+            if (r.paradigm && Object.keys(r.paradigm.classes).length) paradigmSets.push({ paradigm: plain(r.paradigm), entries, syntax: statesList[i % statesList.length].syntax, histories: null });
+        });
+    });
+    // worn copies: each cell's form cut by one or two segments in some classes, and a few cells dropped
+    const n0 = paradigmSets.length;
+    for (let i = 0; i < n0; i++) {
+        const src = paradigmSets[i];
+        const w = derive('parity', 'wear', String(i));
+        const classes = {};
+        for (const [cls, c] of Object.entries(src.paradigm.classes)) {
+            const cut = w.int(0, 2);
+            const cells = {};
+            for (const [k, x] of Object.entries(c.cells || {})) {
+                if (w.bool(0.05)) continue;
+                const form = cut ? x.form.slice(0, Math.max(1, x.form.length - cut)) : x.form;
+                cells[k] = { ...x, form, ipa: F.wordToIpa(form), key: F.wordToIpaStressed(form) };
+            }
+            classes[cls] = { ...c, cells };
+        }
+        paradigmSets.push({ ...src, paradigm: { ...src.paradigm, classes }, worn: true });
+    }
+}
+/** The entries type-measure reads: the exemplars, the incorporated compounds, a few more. */
+const tmEntries = (ps) => {
+    const ex = new Set(Object.values(ps.paradigm.classes).map((c) => c.exemplarId));
+    let n = 0;
+    return ps.entries.filter((e) => ex.has(e.id) || e.compoundOf?.incorporated || n++ < 20);
+};
+
+if (doing('erosion')) {
+    const M = 'erosion';
+    const E = await import('../../js/engine/morphology/erosion.js');
+    const paraHist = (h) => (h ? h.filter(([id]) => id.startsWith('para:')) : null);
+    for (const c of recorded('erosionReport')) {
+        const [paradigm, histories, parent] = c.args;
+        push(M, run('erosionReport', [paradigm ?? null, paraHist(histories) || [], parent ?? null], (p, h, pp) => E.erosionReport(p, histMap(h), pp ?? undefined)));
+    }
+    paradigmSets.forEach((ps, i) => {
+        const hist = paraHist(ps.histories) || [];
+        // only the histories of cells that fell together: erosionReport reads no others
+        const merged = new Set(E.findSyncretism(ps.paradigm).flatMap((m) => m.cells.map((c) => `para:${m.cls}:${c}`)));
+        const histM = hist.filter(([id]) => merged.has(id));
+        push(M, run('findSyncretism', [ps.paradigm], E.findSyncretism));
+        push(M, run('inflectionalSurvival', [ps.paradigm], E.inflectionalSurvival));
+        const parent = paradigmSets[(i + 1) % paradigmSets.length].paradigm;
+        for (const pp of [null, parent, ps.worn ? paradigmSets[i - paradigmSets.length / 2]?.paradigm ?? null : null]) {
+            const c = run('erosionReport', [ps.paradigm, histM, pp], (p, h, ppp) => E.erosionReport(p, histMap(h), ppp ?? undefined));
+            push(M, c);
+            if (!c.out.$throw) push(M, run('formatErosion', [c.out], (r) => E.formatErosion(r)));
+        }
+        // every pair of cells in a class with histories, as attributeMerger reads them
+        const ids = hist.map(([id]) => id);
+        const g2 = derive('parity', 'erosion-pairs', String(i));
+        for (let k = 0; k < Math.min(200, ids.length * 2); k++) {
+            const a = g2.pick(ids), b = g2.bool(0.9) ? g2.pick(ids) : 'para:none:X';
+            push(M, run('attributeMerger', [hist.filter(([id]) => id === a || id === b), a, b], (h, x, y) => E.attributeMerger(histMap(h), x, y)));
+        }
+        // confirmAcrossClass with an inflection table: a merger holds for most members, not all
+        const ents = ps.entries.filter((e) => e.class && !e.derivedFrom);
+        for (const m of E.findSyncretism(ps.paradigm).slice(0, 12)) {
+            const members = ents.filter((e) => e.class === m.cls).slice(0, 60);
+            const table = {};
+            for (const e of members) for (const cell of m.cells) { const r = g2.next(); table[`${e.id}|${cell}`] = r < 0.05 ? null : r < 0.15 ? `${e.ipa}${cell}` : `${e.ipa}-x`; }
+            const pk = pack(members.concat(ents.filter((e) => e.class !== m.cls).slice(0, 5)));
+            for (const size of [8, 3, 1]) {
+                push(M, run('confirmAcrossClass', [m, pk, table, size], (mm, p, t, sz) => E.confirmAcrossClass(mm, unpack(p), (e, cls, cell) => t[`${e.id}|${cell}`], sz)));
+            }
+            push(M, run('confirmAcrossClass', [m, pk, null, 8], (mm, p) => E.confirmAcrossClass(mm, unpack(p), null)));
+        }
+    });
+    push(M, run('findSyncretism', [null], E.findSyncretism));
+    push(M, run('inflectionalSurvival', [null], E.inflectionalSurvival));
+    push(M, run('erosionReport', [null, [], null], (p, h) => E.erosionReport(p, histMap(h))));
+    push(M, run('formatErosion', [{ survival: null }], (r) => E.formatErosion(r)));
+    // histories made by hand: steps with and without years (NaN, as a live state has an undated step), analogy, never distinct
+    const st = (to, year, category = 'sound', applied = true) => ({ ruleId: `r${to}`, stageId: 's', year, label: `rule ${to}`, category, from: '', to, applied });
+    const H = [
+        ['para:a:1', { rootId: 'x', protoForm: 'ka', protoStage: 'p', steps: [st('ke', 10), st('ki', 30), st('i', 50)] }],
+        ['para:a:2', { rootId: 'x', protoForm: 'ko', protoStage: 'p', steps: [st('ke', 20, 'analogy'), st('ki', 30), st('x', 60, 'sound', false), st('i', NaN)] }],
+        ['para:a:3', { rootId: 'x', protoForm: 'ka', protoStage: 'p', steps: [] }],
+        ['para:a:4', { rootId: 'x', protoForm: 'pu', protoStage: 'p', steps: [st('pi', NaN), st('i', NaN, 'analogy')] }],
+        ['para:a:5', { rootId: 'x', protoForm: 'mu', protoStage: 'p', steps: [st('pu', 5), st('pi', 5)] }],
+        ['para:a:6', { rootId: 'x', protoForm: 'zz', protoStage: 'p', steps: [st('yy', 70)] }],
+    ];
+    for (const [a] of H) for (const [b] of H) push(M, run('attributeMerger', [H, a, b], (h, x, y) => E.attributeMerger(histMap(h), x, y)));
+}
+
+if (doing('type-measure')) {
+    const M = 'type-measure';
+    const T = await import('../../js/engine/morphology/type-measure.js');
+    const FNS = ['subjectAgreement', 'verbSynthesis', 'cumulativeExponence', 'morphologyChapters', 'morphologyValue'];
+    const SYN = [null, { negation: 'prefix', polar: 'verb-suffix' }, { negation: 'suffix', polar: 'particle-initial' }, { negation: 'particle-before', polar: 'intonation' }];
+    paradigmSets.forEach((ps, i) => {
+        const es = pack(tmEntries(ps));
+        const cats = ps.paradigm.categories || {};
+        const catsVar = [cats, { ...cats, agreement: 'absolutive', pronouns: { subject: { stage: 'clitic', host: 'second' } }, evidentials: { terms: { NFH: { coding: 'affix' } } } },
+            { ...cats, type: 'isolating', pronouns: { subject: { stage: 'clitic', host: 'aux' } } }, { ...cats, type: 'isolating', pronouns: { subject: { stage: 'clitic', host: 'other' } }, evidentials: { terms: [{ coding: 'particle' }] } }];
+        const syntaxes = [ps.syntax ?? null, ...SYN.map((s) => (s && ps.syntax ? { ...ps.syntax, ...s } : null))];
+        for (let k = 0; k < 4; k++) {
+            const paradigm = { ...ps.paradigm, categories: catsVar[k] };
+            const syntax = syntaxes[(i + k) % syntaxes.length];
+            for (const fn of FNS) push(M, run(fn, [paradigm, es, syntax], (p, e, s) => T[fn]({ paradigm: p, entries: unpack(e), syntax: s ?? undefined })));
+        }
+    });
+    // no paradigm, an empty one, no stem
+    for (const fn of FNS) {
+        push(M, run(fn, [null, pack([]), null], (p, e, s) => T[fn]({ paradigm: p ?? undefined, entries: unpack(e), syntax: s ?? undefined })));
+        const ps = paradigmSets[0];
+        push(M, run(fn, [{ ...ps.paradigm, classes: {} }, pack([]), ps.syntax], (p, e, s) => T[fn]({ paradigm: p, entries: unpack(e), syntax: s })));
+        push(M, run(fn, [ps.paradigm, pack([]), ps.syntax], (p, e, s) => T[fn]({ paradigm: p, entries: unpack(e), syntax: s })));
+    }
+}
+
 /**
  * Every phoneme in a module's cases (arguments and outputs) written once, in the file's `phonemes`, and `{"$ph": i}` in its
  * place (engine/src/parity/mod.rs decodes the arguments and encodes the Rust output the same way before comparing).

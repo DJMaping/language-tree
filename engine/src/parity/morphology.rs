@@ -182,3 +182,51 @@ pub fn classifiers(f: &str, a: &[Value]) -> Result<Value, String> {
         _ => panic!("classifiers has no {}", f),
     })
 }
+
+// --- erosion and type-measure ----------------------------------------------------------------------------------
+
+use crate::morphology::{erosion as Er, type_measure as T};
+use crate::types::{History, Syntax};
+
+fn histories_of(v: &Value) -> IndexMap<String, History> {
+    let pairs: Vec<(String, History)> = from(v);
+    pairs.into_iter().collect()
+}
+
+pub fn erosion(f: &str, a: &[Value]) -> Result<Value, String> {
+    Ok(match f {
+        "findSyncretism" => { let p: Option<Paradigm> = opt(a.first()); json!(Er::find_syncretism(p.as_ref())) }
+        "inflectionalSurvival" => { let p: Option<Paradigm> = opt(a.first()); json!(Er::inflectional_survival(p.as_ref())) }
+        "attributeMerger" => json!(Er::attribute_merger(&histories_of(&a[0]), s(&a[1]), s(&a[2]))),
+        "erosionReport" => {
+            let p: Option<Paradigm> = opt(a.first());
+            let pp: Option<Paradigm> = opt(a.get(2));
+            Er::erosion_report(p.as_ref(), &histories_of(&a[1]), pp.as_ref())
+        }
+        "formatErosion" => json!(Er::format_erosion(&a[0])),
+        "confirmAcrossClass" => {
+            let es = unpack(&a[1]);
+            let table = optv(a.get(2)).cloned();
+            let size = a.get(3).and_then(|x| x.as_u64()).unwrap_or(8) as usize;
+            let look = table.as_ref().map(|t| move |e: &Entry, _cls: &str, cell: &str| t.get(format!("{}|{}", e.id, cell)).and_then(|x| x.as_str()).map(|x| x.to_string()));
+            let inflect: Option<&dyn Fn(&Entry, &str, &str) -> Option<String>> = look.as_ref().map(|f| f as &dyn Fn(&Entry, &str, &str) -> Option<String>);
+            Er::confirm_across_class(&a[0], &es, inflect, size)
+        }
+        _ => panic!("erosion has no {}", f),
+    })
+}
+
+pub fn type_measure(f: &str, a: &[Value]) -> Result<Value, String> {
+    let p: Option<Paradigm> = opt(a.first());
+    let es = unpack(&a[1]);
+    let syn: Option<Syntax> = opt(a.get(2));
+    let st = T::MState { paradigm: p.as_ref(), entries: &es, syntax: syn.as_ref() };
+    Ok(match f {
+        "subjectAgreement" => to(&T::subject_agreement(&st)),
+        "verbSynthesis" => json!(T::verb_synthesis(&st)),
+        "cumulativeExponence" => json!(T::cumulative_exponence(&st)),
+        "morphologyChapters" => to(&T::morphology_chapters(&st)),
+        "morphologyValue" => json!(T::morphology_value(&st)),
+        _ => panic!("type-measure has no {}", f),
+    })
+}
