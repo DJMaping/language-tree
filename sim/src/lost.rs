@@ -528,6 +528,9 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, fr: &Frames, faith
     });
     std::fs::write(out.join("summary.json"), serde_json::to_string_pretty(&summary)?)?;
 
+    // a compact list for the tree app (js/lost-overlay.js): one row per language
+    let idx_rows: Vec<Value> = recs.iter().map(|r| json!([r["id"], r["name"], r["family"].as_str().unwrap_or(""), r["born"], r["died"], r["death"]["cause"], r["region"]["nearestCity"], r["region"]["nation"], r["peakKm2"]])).collect();
+    std::fs::write(out.join("index.json"), serde_json::to_string(&json!({"_cols": ["id","name","family","born","died","cause","nearestCity","nation","peakKm2"], "labels": labels, "rows": idx_rows}))?)?;
     chart_png(&out.join("causes.png"), &causes, &labels, n)?;
     html(&out.join("index.html"), &recs, &summary, &labels)?;
     eprintln!("lost: {n} languages; causes {:?}; {with_names} with names left ({name_total} names)", causes);
