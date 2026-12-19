@@ -3,3 +3,6 @@
 pub mod obj;
 pub mod strokes;
 pub mod pictograms;
+pub mod joining;
+pub mod marks;
+pub mod hands;

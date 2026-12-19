@@ -87,3 +87,38 @@ pub fn f(v: &Value) -> f64 { v.as_f64().unwrap_or(f64::NAN) }
 /// `a || b` on numbers: b where a is 0 or NaN.
 #[inline]
 pub fn or_f(a: f64, b: f64) -> f64 { if a == 0.0 || a.is_nan() { b } else { a } }
+
+/// A sign: `{id, value, glyph, ...}` in its JS key order, the glyph typed (it sits at the `glyph` key's
+/// `Slot::Here`; a glyph that was null or not an object stays a plain value and `glyph` is None).
+#[derive(Clone, Debug, PartialEq)]
+pub struct Sign {
+    pub glyph: Option<super::strokes::Glyph>,
+    pub k: Keys,
+}
+
+impl Sign {
+    pub fn from_value(v: &Value) -> Sign {
+        let m = v.as_object().expect("sign is an object");
+        let mut k = Keys::new();
+        let mut glyph = None;
+        for (key, x) in m {
+            if key == "glyph" && x.is_object() { glyph = Some(super::strokes::Glyph::from_value(x)); k.0.insert(key.clone(), Slot::Here); } else { k.0.insert(key.clone(), Slot::Val(x.clone())); }
+        }
+        Sign { glyph, k }
+    }
+    pub fn to_value(&self) -> Value {
+        Value::Object(self.k.to_map(|_| self.glyph.as_ref().map(|g| g.to_value())))
+    }
+    /// `s.glyph = g` (in place where the key is, else at the end)
+    pub fn set_glyph(&mut self, g: super::strokes::Glyph) { self.glyph = Some(g); self.k.here("glyph"); }
+    pub fn get(&self, k: &str) -> Option<&Value> { self.k.get(k) }
+    pub fn str(&self, k: &str) -> Option<&str> { self.k.str(k) }
+    pub fn truthy(&self, k: &str) -> bool { self.k.truthy(k) }
+    pub fn set(&mut self, k: &str, v: Value) { self.k.set(k, v); }
+    /// `s.value?.[k]`
+    pub fn value_of(&self, k: &str) -> Option<&Value> { self.get("value").and_then(|v| v.get(k)) }
+    /// the glyph's strokes, `[]` where there is no glyph
+    pub fn strokes(&self) -> &[super::strokes::Stroke] { self.glyph.as_ref().map_or(&[], |g| &g.strokes) }
+}
+pub fn signs_of(v: &Value) -> Vec<Sign> { v.as_array().map(|a| a.iter().map(Sign::from_value).collect()).unwrap_or_default() }
+pub fn signs_value(s: &[Sign]) -> Value { Value::Array(s.iter().map(|x| x.to_value()).collect()) }

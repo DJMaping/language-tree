@@ -103,7 +103,7 @@ if (want('strokes')) {
         if (i % 3 === 0) for (const k of DK) run('strokes.toPath', [g, k, 100, 4], S.toPath);
     }
     run('strokes.stroke', [[[0, 1]]], S.stroke);
-    for (let i = 0; i < 50; i++) run('strokes.dist', [[g0.float(-1, 1), g0.float(-1, 1)], [g0.float(-1, 1), g0.float(-1, 1)]], S.dist);
+    { const r = derive('parity', 'script', 'dist'); for (let i = 0; i < 50; i++) run('strokes.dist', [[r.float(-1, 1), r.float(-1, 1)], [r.float(-1, 1), r.float(-1, 1)]], S.dist); }
     for (const x of realD) { run('strokes.decodeStrokes', [x.d], S.decodeStrokes); run('strokes.hydratedPath', [x.d, x.ductus], (d, k) => S.toPath(S.decodeStrokes(d), k, 100, 4)); }
     run('strokes.decodeStrokes', ['c:0102 :0304 o:', 'm:12345'].slice(0, 1), S.decodeStrokes);
 }
@@ -112,4 +112,48 @@ if (want('pictograms')) {
     for (const c of [...PIC.DRAWABLE, 'nothing', 'man']) run('pictograms.pictogram', [c], PIC.pictogram);
 }
 
-write('script', cases, process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[2] : undefined);
+// ---------------------------------------------------------------------------------------------------------------
+// joining, marks, hands: the real stages' signs (their strokes as the glyph, as the build has them)
+// ---------------------------------------------------------------------------------------------------------------
+const asSign = (x) => { const o = {}; for (const [k, v] of Object.entries(x)) if (!['path', 'box', 'strokes', 'upperPath', 'upperBox', 'upperStrokes', 'forms', 'd'].includes(k)) o[k] = v; if (x.strokes) o.glyph = { strokes: x.strokes }; return o; };
+const STAGES = SCRIPTS.stages.filter((st) => !st.logographic).map((st) => ({ ...st, signs: st.signs.map(asSign) }));
+if (want('joining')) {
+    const r = derive('parity', 'script', 'joining');
+    for (const st of STAGES) {
+        const forced = { joining: true, direction: st.direction };
+        for (const x of st.signs) {
+            run('joining.joinClass', [x], J.joinClass);
+            run('joining.joinForms', [x, { joining: st.joining, direction: st.direction }], J.joinForms);
+            if (!st.joining && r.bool(0.3)) run('joining.joinForms', [x, forced], J.joinForms);
+            if (r.bool(0.15)) run('joining.joinForms', [{ ...x, rasm: r.pick(['alif', 'dal', 'ra', 'waw', 'ba']) }, { joining: true, direction: r.pick(['rtl', 'ttb', 'ltr']) }], J.joinForms);
+        }
+    }
+    for (const g of rand) run('joining.joinForms', [{ id: 'x', glyph: g, rasm: r.pick(['alif', 'ba', undefined]) }, { joining: true, direction: r.pick(['rtl', 'ttb']) }], J.joinForms);
+    run('joining.joinForms', [{ id: 'x' }, { joining: true }], J.joinForms);
+    for (let i = 0; i < 300; i++) run('joining.formsOfWord', [Array.from({ length: r.int(0, 7) }, () => (r.bool(0.2) ? {} : { joins: r.pick(['dual', 'right', null]) }))], J.formsOfWord);
+}
+if (want('marks')) {
+    const r = derive('parity', 'script', 'marks');
+    const VOW = ['a', 'e', 'i', 'o', 'u', 'ə', 'ɛ', 'ɔ', 'ɪ', 'ʊ', 'y', 'ø', 'ɯ', 'ɤ', 'æ', 'ɒ', 'aː', 'ẽ', 'õ', 'iː', 'ɘ', 'ɐ', 'ʉ', 'e˥', 'a˩', 'ɨ', 'œ'];
+    for (const v of VOW) run('marks.markPlace', [v], M.markPlace);
+    for (const st of STAGES) {
+        const own = [...new Set(st.signs.filter((x) => x.value?.kind === 'V').map((x) => x.value.sound))];
+        if (!own.length && r.bool(0.7)) continue;
+        for (let k = 0; k < 3; k++) {
+            const vowels = [...new Set([...r.sample(VOW, r.int(3, 12)), ...own])];
+            const stage = { signs: st.signs, inherent: k === 2 ? r.pick([null, '', 'e', 'ə']) : st.inherent, style: k === 1 ? { headline: true } : st.style };
+            run('marks.vowelMarks', [stage, vowels], (s, v) => M.vowelMarks(s, v, () => null));
+        }
+    }
+}
+if (want('hands')) {
+    const r = derive('parity', 'script', 'hands');
+    for (const st of STAGES) {
+        if (!r.bool(0.45) && !st.signs.some((x) => x.rasm || x.arch)) continue;
+        run('hands.rasmScript', [st.signs, { shape: r.pick([null, 'squat']) }], H.rasmScript);
+        if (r.bool(0.5) || st.signs.length > 63) run('hands.archScript', [st.signs], H.archScript);
+    }
+    for (let i = 0; i < 20; i++) { const sg = r.sample(rand, r.int(1, 30)).map((g, k) => ({ id: 's' + k, glyph: g, marked: r.bool(0.2) ? 1 : undefined })); run('hands.rasmScript', [sg], H.rasmScript); run('hands.archScript', [sg], H.archScript); }
+}
+
+write('script', cases, process.argv.slice(2).find((a, i, all) => !a.startsWith('--') && all[i - 1] !== '--only'));

@@ -17,6 +17,9 @@ pub fn eval(fname: &str, a: &[Value]) -> Result<Value, String> {
     match module {
         "strokes" => strokes(func, a),
         "pictograms" => pictograms(func, a),
+        "joining" => joining(func, a),
+        "marks" => marks(func, a),
+        "hands" => hands(func, a),
         _ => panic!("script has no module {}", module),
     }
 }
@@ -61,3 +64,41 @@ fn pictograms(func: &str, a: &[Value]) -> Result<Value, String> {
 
 #[allow(dead_code)]
 fn _m(_: Map<String, Value>) {}
+
+// --- joining, marks, hands ---
+use crate::script::{hands as H, joining as J, marks as M};
+use crate::script::obj::{signs_of, signs_value, Sign};
+
+fn joining(func: &str, a: &[Value]) -> Result<Value, String> {
+    Ok(match func {
+        "joinClass" => json!(J::join_class(&Sign::from_value(&a[0]))),
+        "joinForms" => {
+            let st = &a[1];
+            match J::join_forms(&Sign::from_value(&a[0]), crate::types::truthy(st.get("joining")), st.get("direction").and_then(|d| d.as_str())) {
+                None => Value::Null,
+                Some((joins, fo)) => json!({"joins": joins, "forms": {"isol": S::strokes_value(&fo.isol), "init": S::strokes_value(&fo.init), "medi": S::strokes_value(&fo.medi), "fina": S::strokes_value(&fo.fina)}}),
+            }
+        }
+        "formsOfWord" => { let v = a[0].as_array().unwrap(); json!(J::forms_of_word(&v.iter().map(|x| x.get("joins")).collect::<Vec<_>>())) }
+        _ => panic!("joining has no {}", func),
+    })
+}
+fn marks(func: &str, a: &[Value]) -> Result<Value, String> {
+    Ok(match func {
+        "markPlace" => json!(M::mark_place(a[0].as_str().unwrap())),
+        "vowelMarks" => {
+            let st = &a[0];
+            let vowels: Vec<String> = a[1].as_array().unwrap().iter().map(|v| v.as_str().unwrap().to_string()).collect();
+            let headline = st.get("style").map_or(false, |s| crate::types::truthy(s.get("headline")));
+            M::marks_value(&M::vowel_marks(&signs_of(&st["signs"]), st.get("inherent").and_then(|v| v.as_str()), headline, &vowels))
+        }
+        _ => panic!("marks has no {}", func),
+    })
+}
+fn hands(func: &str, a: &[Value]) -> Result<Value, String> {
+    Ok(match func {
+        "rasmScript" => signs_value(&H::rasm_script(&signs_of(&a[0]), a.get(1).and_then(|o| o.get("shape")).and_then(|v| v.as_str()))?),
+        "archScript" => signs_value(&H::arch_script(&signs_of(&a[0]))?),
+        _ => panic!("hands has no {}", func),
+    })
+}
