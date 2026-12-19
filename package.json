@@ -11,7 +11,7 @@
     "start": "node server.js",
     "open": "node server.js --open",
     "validate": "node scripts/validate.js",
-    "test": "node scripts/test.js && node scripts/test-engine.js && node scripts/test-generator.js && node --max-old-space-size=8000 scripts/test-variation.js && node scripts/test-panel.js && node scripts/test-scripts.js && node scripts/test-translate.js && node scripts/test-placenames.js",
+    "test": "node scripts/test.js && node scripts/test-engine.js && node scripts/test-generator.js && node --max-old-space-size=8000 scripts/test-variation.js && node --max-old-space-size=8000 scripts/test-panel.js && node --max-old-space-size=12000 scripts/test-scripts.js && node --max-old-space-size=8000 scripts/test-translate.js && node --max-old-space-size=8000 scripts/test-placenames.js",
     "test:scripts": "node scripts/test-scripts.js",
     "scripts:history": "node scripts/build-script-history.js",
     "fonts": "node scripts/build-fonts.js",

@@ -1357,12 +1357,28 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
         const lo = parent ? parent.born : node.born;
         let tone = 0, clf = 0, wear = 0;
         const sounds = {}, lacks = {};
+        /**
+         * One donor's contact summed before it is weighed (19 Dec 2026): the
+         * simulation gives a long contact as one entry a century, each weak,
+         * and weighed one by one (contactWeight rises faster than its
+         * strength) ten centuries beside a neighbour counted for less than one
+         * conquest. Unrelated neighbours came out barely more alike than
+         * strangers (consonants 36% shared against 32%); a sprachbund is
+         * centuries of contact (the Balkans, Mainland South-East Asia).
+         */
+        const summed = new Map();
         for (const b of [...borrowings, ...(lostShifts.get(node.id) || [])]) {
             if (b.toId !== node.id && !(b.id || '').startsWith('map:lost:')) continue;
             if (b.year != null && (b.year < lo || b.year > end)) continue;
             const kind = b.kind || 'loan';
             if (!(kind in SIMPLIFY)) continue;
-            const w = contactWeight({ kind, strength: b.strength ?? 1 });
+            const key = `${b.fromId}|${kind}`;
+            const was = summed.get(key);
+            summed.set(key, { fromId: b.fromId, kind, strength: (was?.strength ?? 0) + (b.strength ?? 1) });
+        }
+        for (const b of [...summed.values()].sort((x, y) => (x.fromId < y.fromId ? -1 : x.fromId > y.fromId ? 1 : x.kind < y.kind ? -1 : 1))) {
+            const kind = b.kind;
+            const w = contactWeight({ kind, strength: b.strength });
             const d = contactTypology[b.fromId];
             if (d?.tone) tone += w;
             if (d?.classifiers) clf += w * (d.classifiers === 'obligatory' ? 1 : 0.5);
@@ -1399,16 +1415,22 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
      * go, which wears the endings away with them: boosted as well, it made
      * a tenth more of Andah isolating and without tense endings.
      */
+    /**
+     * How hard a neighbour's sounds pull (DJ, 19 Dec 2026: neighbours should
+     * come to sound alike, as the Balkans and Mainland South-East Asia did).
+     * 3 left unrelated neighbours barely more alike than strangers.
+     */
+    const AREAL_PULL = 8;
     function contactDrift(drift, pressure) {
         if (!pressure?.tone && !Object.keys(pressure?.sounds || {}).length && !Object.keys(pressure?.lacks || {}).length) return drift;
         const out = { ...(drift || {}) };
         if (pressure.tone) {
-            for (const id of ['tonogenesis-voicing', 'tonogenesis-accent']) out[id] = (out[id] ?? 1) * (1 + 3 * pressure.tone);
-            out['tone-loss'] = (out['tone-loss'] ?? 1) / (1 + 2 * pressure.tone);
+            for (const id of ['tonogenesis-voicing', 'tonogenesis-accent']) out[id] = (out[id] ?? 1) * (1 + AREAL_PULL * pressure.tone);
+            out['tone-loss'] = (out['tone-loss'] ?? 1) / (1 + AREAL_PULL * 0.7 * pressure.tone);
         }
         // the sounds of its contacts, a shifted people's above all (Indic retroflexes from Dravidian)
-        for (const [k, x] of Object.entries(pressure.sounds || {})) for (const id of SOUND_TEMPLATES[k] || []) out[id] = (out[id] ?? 1) * (1 + 3 * x);
-        for (const [k, x] of Object.entries(pressure.lacks || {})) for (const id of SOUND_LOSS[k] || []) out[id] = (out[id] ?? 1) * (1 + 3 * x);
+        for (const [k, x] of Object.entries(pressure.sounds || {})) for (const id of SOUND_TEMPLATES[k] || []) out[id] = (out[id] ?? 1) * (1 + AREAL_PULL * x);
+        for (const [k, x] of Object.entries(pressure.lacks || {})) for (const id of SOUND_LOSS[k] || []) out[id] = (out[id] ?? 1) * (1 + AREAL_PULL * x);
         return out;
     }
 
@@ -1644,17 +1666,67 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
     const TRADE_LANGS = [
         { line: /(^|-)emaran$/, from: 1350, until: 1766, rate: () => 1 },
         { line: /^(standard-dahen|dahen|atirhan-dahen)$/, from: 1680, until: 1766, rate: (y) => (y >= 1715 ? 1 : 0.4) },
+        // the other languages Lastnu was built from (data/languages.json notes), the
+        // other big economic languages DJ meant (19 Dec 2026: "or other major
+        // economic languages"), at half Emaran's weight: a guess, no dates of
+        // DJ's are given for them, so from the colonial age as Emaran
+        { line: /^(lycroan|middle-lycroan|ukhdari|estijan|arten|alqiran|ealdorii)$/, from: 1350, until: 1766, rate: () => 0.5 },
     ];
+    /**
+     * A trade language reaches past its neighbours (Earth: French and
+     * Portuguese words went inland through the coast peoples who had them
+     * first): one step from a language in contact with it, at half the rate.
+     * And the people who first made a thing lend its word to their own
+     * neighbours from the start, as the word for coffee went out of Arabic
+     * and tea out of Chinese before any world language (lastnu-origins.json).
+     */
+    /**
+     * How far a trade language's modern words carry by distance alone, in
+     * the history grid's cells (1000 across the world): at 120 cells a
+     * language a third of the way round the world gets a twentieth of a
+     * neighbour's share. A guess, to be checked against the graph DJ saw
+     * (19 Dec 2026: Emaran 4% of modern words before 1700 through contact
+     * alone, with calques 90%; on Earth the colonial languages' words went
+     * far past their neighbours).
+     */
+    const TRADE_REACH = 200;
+    const posOf = (id) => { for (let x = id, n = 0; x && n < 60; x = byId.get(x)?.parentId, n++) { const p = environment?.positions?.[x]; if (p) return p; } return null; };
+    const placesCache = new Map();
+    const tradePlaces = (t) => {
+        if (!placesCache.has(t)) placesCache.set(t, Object.entries(environment?.positions || {}).filter(([id]) => t.line.test(id)).sort((a, b) => a[0].localeCompare(b[0])));
+        return placesCache.get(t);
+    };
+    const since = (c) => c.from ?? c.year ?? Infinity;
+    const open_ = (c, y) => since(c) <= y && (c.until == null || c.until + 100 >= y);
+    // the lenders (trade languages and the peoples who first named a modern
+    // thing) coin or take from Lastnu themselves, never from each other: two
+    // lenders asking each other for a word went round for ever
+    const BIRTHS = [...new Set(Object.values(lastnu?.words || {}).map((w) => w.from).filter((f) => f && f !== 'lastnu'))].sort();
+    const isLender = (id) => TRADE_LANGS.some((t) => t.line.test(id)) || BIRTHS.some((b) => onLineOf(b, id));
     function tradeModern(m, now, node, open) {
+        if (isLender(node.id)) return null;
         const r = derive(cfg.seed, rollOf(node), 'modern-trade', m.gloss);
-        // DJ's arrows (the Emaran ones are the colonial age's) and the simulation's contacts; a tie lasts a century past its end, or on if open
-        const met = borrowings
-            .filter((c) => c.toId === node.id && c.fromId && (c.from ?? c.year ?? Infinity) <= m.year && (c.until == null || c.until + 100 >= m.year))
-            .map((c) => ({ c, t: TRADE_LANGS.find((t) => t.line.test(c.fromId) && m.year >= t.from && m.year < t.until) }))
-            .filter((x) => x.t)
-            .sort((a, b) => (b.c.strength ?? 0) - (a.c.strength ?? 0) || a.c.fromId.localeCompare(b.c.fromId))[0];
+        const birth = lastnu?.words?.[m.gloss]?.from;
+        const tradeOf = (id) => (birth && id !== 'lastnu' && onLineOf(birth, id) ? { from: m.year, until: 1766, rate: () => 1 } : TRADE_LANGS.find((t) => t.line.test(id) && m.year >= t.from && m.year < t.until));
+        const direct = borrowings.filter((c) => c.toId === node.id && c.fromId && open_(c, m.year));
+        const ring = [];
+        for (const c of direct) {
+            const t = tradeOf(c.fromId);
+            if (t) ring.push({ c, t, reach: 1 });
+            for (const c2 of borrowings) if (c2.toId === c.fromId && c2.fromId && c2.fromId !== node.id && open_(c2, m.year)) { const t2 = tradeOf(c2.fromId); if (t2) ring.push({ c: c2, t: t2, reach: 0.5 }); }
+        }
+        // and by distance, where the trade language and this one are placed (data/history/positions.json)
+        const here = posOf(node.id);
+        if (here) for (const t of TRADE_LANGS) {
+            if (m.year < t.from || m.year >= t.until) continue;
+            for (const [id, p] of tradePlaces(t)) {
+                const reach = Math.exp(-Math.hypot(p.x - here.x, p.y - here.y) / TRADE_REACH);
+                if (reach > 0.05 && id !== node.id && !onLineOf(id, node.id)) ring.push({ c: { fromId: id, strength: 0 }, t, reach: Math.min(1, reach) });
+            }
+        }
+        const met = ring.sort((a, b) => b.reach - a.reach || (b.c.strength ?? 0) - (a.c.strength ?? 0) || a.c.fromId.localeCompare(b.c.fromId))[0];
         // after 1700 Lastnu lends most new words, the trade languages some
-        if (!met || !r.bool(open * (m.year < LASTNU_FROM ? 0.6 : 0.15) * met.t.rate(m.year))) return null;
+        if (!met || !r.bool(open * (m.year < LASTNU_FROM ? 0.9 : 0.15) * met.t.rate(m.year) * met.reach)) return null;
         const donorNode = byId.get(met.c.fromId);
         const donor = donorNode ? lineageAt(donorNode, m.year) : resolveExternal ? resolveExternal(met.c.fromId, m.year) : null;
         const w = donor?.entries?.find((e) => e.gloss === m.gloss && !e.retired && !e.paradigm);

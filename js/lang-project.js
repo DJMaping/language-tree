@@ -130,6 +130,11 @@ export async function loadLangConfigs() {
         const res = await fetch(DATA('history/ground.json'), { cache: 'no-store' });
         if (res.ok && ENVIRONMENT) ENVIRONMENT = { ...ENVIRONMENT, ground: (await res.json()).languages || {} };
     } catch { /* no ground data: no lean from it */ }
+    // where each language is centred (sim/), for how far a trade language's modern words reach
+    try {
+        const res = await fetch(DATA('history/positions.json'), { cache: 'no-store' });
+        if (res.ok && ENVIRONMENT) ENVIRONMENT = { ...ENVIRONMENT, positions: (await res.json()).languages || {} };
+    } catch { /* no positions: trade words go through contact only */ }
     try {
         const res = await fetch(DATA('history/script-history.json'), { cache: 'no-store' });
         if (res.ok) FAITHS = (await res.json()).faiths || null;

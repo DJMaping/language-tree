@@ -155,7 +155,8 @@ const ENVIRONMENT = (() => {
     const env = readJson('data/canon/environment.json', null);
     // high ground per language (sim/ export), as js/lang-project.js adds it
     const ground = readJson('data/history/ground.json', null);
-    return env && ground ? { ...env, ground: ground.languages || {} } : env;
+    const positions = readJson('data/history/positions.json', null);
+    return env ? { ...env, ...(ground ? { ground: ground.languages || {} } : {}), ...(positions ? { positions: positions.languages || {} } : {}) } : env;
 })();
 /** Each language's faith and when it took it up (scripts/build-script-history.js). */
 const FAITHS = readJson('data/history/script-history.json', null)?.faiths || null;
