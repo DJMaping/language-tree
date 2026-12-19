@@ -269,4 +269,100 @@ if (want('trace')) {
     for (let k = 0; k < 60; k++) { const n = r.int(0, 3000), lo = r.int(0, 200), hi = r.int(lo, 255); run('trace.otsu', [Array.from({ length: n }, () => r.int(lo, hi))], T.otsu); }
 }
 
+// ---------------------------------------------------------------------------------------------------------------
+// logo and hiero: the build's Dahen word-sign chain (scripts/build-scripts.js DAHEN, specs copied without their
+// notes) on the real language states, and the Areoix Lie hieroglyphs on an invented donor; the glyph changes on
+// every stage's glyphs. States go once (logo.setState) as the part the word-signs read.
+// ---------------------------------------------------------------------------------------------------------------
+if (want('logo') || want('hiero')) {
+    const { stateInWorld } = await import('../world.js');
+    const { inventScript } = await import('../../js/engine/script/adopt.js');
+    const SEED = 'scripts/0001';
+    const slim = (st) => ({ langId: st.langId, consonants: st.inventory.consonants.map((c) => c.ipa), entries: st.entries.map((e) => ({
+        id: e.id, gloss: e.gloss, ipa: e.ipa, form: (e.form || []).map((q) => ({ ipa: q.ipa, type: q.type })), core: !!e.core, rank: e.rank ?? null, domain: e.domain, pos: e.pos,
+        retired: !!e.retired, paradigm: !!e.paradigm, sameWordAs: !!e.sameWordAs, wider: !!e.wider, derivedFrom: e.derivedFrom ? { base: e.derivedFrom.base, affix: e.derivedFrom.affix } : null })) });
+    const states = new Map();
+    const stateOf = (lang, year) => {
+        const k = lang + '@' + year;
+        if (!states.has(k)) { const st = stateInWorld(lang, year); states.set(k, st); cases.push({ fn: 'logo.setState', args: [k, slim(st)], out: null }); }
+        return [k, states.get(k)];
+    };
+    const STEP = { straighten: (g, r, o) => E.straighten(g, r, o), drift: (g, r, a) => E.drift(g, r, a), roundOut: (g) => LG.roundOut(g), sealify: (g) => LG.sealify(g), standardise: (g) => E.standardise(g),
+        squareRings: (g) => LG.squareRings(g), libian: (g, r, o) => LG.libian(g, r, o), regularise: (g) => LG.regularise(g), kaishu: (g) => LG.kaishu(g), typeset: (g, r, o) => E.typeset(g, o), finish: (g, r, o) => E.finish(g, o),
+        contract: (g, r, o) => LG.contract(g, r, o), simplify: (g, r, o) => E.simplify(g, r, o) };
+    const DAHEN = [
+        { id: 'dah-proto', name: 'Dahen proto-writing', year: -6600, stateYear: -4500, lang: 'proto-dahen-kino', op: 'logo', ductus: 'incised', direction: 'ttb', type: 'pictographic', pictures: 18, picturesOnly: true },
+        { id: 'dah-oracle', name: 'Dahen bone script', year: -3200, lang: 'proto-dahen-kino', parent: 'dah-proto', op: 'logo', ductus: 'incised', direction: 'ttb', grow: 260, stand: true, steps: [['straighten', { snap: 0 }], ['drift', 0.02]] },
+        { id: 'dah-bronze', name: 'Dahen bronze script', year: -2000, lang: 'old-dahen', parent: 'dah-oracle', op: 'logo', ductus: 'cast', direction: 'ttb', grow: 220, steps: [['roundOut'], ['drift', 0.015]] },
+        { id: 'dah-seal', name: 'Dehlan seal script', year: -207, lang: 'middle-dahen', parent: 'dah-bronze', op: 'logo', ductus: 'seal', direction: 'ttb', grow: 200, steps: [['sealify'], ['standardise']] },
+        { id: 'dah-clerical', name: 'Dahen clerical script', year: 60, lang: 'middle-dahen', parent: 'dah-seal', op: 'logo', ductus: 'brush', direction: 'ttb', grow: 150, radicalForms: true, tellApart: true, steps: [['squareRings'], ['libian', { maxStrokes: 9 }], ['regularise']] },
+        { id: 'dah-regular', name: 'Dahen regular script', year: 400, lang: 'dahen', parent: 'dah-clerical', op: 'logo', ductus: 'brush', direction: 'ttb', grow: 120, radicalForms: true, steps: [['kaishu'], ['regularise']] },
+        { id: 'dah-print', name: 'Dahen script in print', year: 1050, lang: 'dahen', parent: 'dah-regular', op: 'logo', ductus: 'song', direction: 'ttb', grow: 80, radicalForms: true, steps: [['typeset', { maxStrokes: 12, grid: 24, snapDeg: 12 }], ['finish', { maxStrokes: 12 }]] },
+        { id: 'dah-mod', name: 'Simplified Dahen script', year: 1700, lang: 'standard-dahen', parent: 'dah-print', op: 'logo', ductus: 'type', direction: 'ltr', grow: 30, radicalForms: true, simplified: true, tellApart: true, steps: [['typeset', { maxStrokes: 9, grid: 24 }], ['finish', { maxStrokes: 12 }]] },
+        { id: 'san', name: 'Sanagaran script', year: 800, lang: 'sanagaran', parent: 'dah-regular', op: 'logo-adopt', ductus: 'brush', direction: 'ttb' },
+        { id: 'san-print', name: 'Sanagaran script in print', year: 1500, lang: 'sanagaran', parent: 'san', op: 'logo', ductus: 'song', direction: 'ttb', grow: 40, radicalForms: true, steps: [['typeset', { maxStrokes: 12, grid: 24, snapDeg: 12 }], ['finish', { maxStrokes: 12 }]] },
+        { id: 'kas', name: 'Kaastini script', year: 1050, lang: 'kaastini', parent: 'dah-regular', op: 'logo-adopt', ductus: 'brush', direction: 'ttb' },
+        { id: 'kas-mod', name: 'Kaastini script', year: 1700, lang: 'kaastini', parent: 'kas', op: 'logo', ductus: 'type', direction: 'ttb', grow: 20, radicalForms: true, steps: [['typeset', { maxStrokes: 12 }], ['finish', { maxStrokes: 12 }]] },
+    ];
+    const built = new Map();
+    const logoGlyphs = [];
+    const callStage = (spec, parent, st, rngParts, forParts) => {
+        const steps = (spec.steps || []).map(([k, o]) => (g, r) => STEP[k](g, r, o));
+        const o = { id: spec.id, name: spec.name, year: spec.year, parent, state: st, rng: derive(...rngParts), steps, grow: spec.grow || 0, pictures: spec.pictures, picturesOnly: spec.picturesOnly, stand: spec.stand, tellApart: spec.tellApart, ductus: spec.ductus, direction: spec.direction, type: spec.type, radicalForms: spec.radicalForms, simplified: spec.simplified };
+        if (forParts) o.rngFor = (key) => derive(...forParts, key);
+        return LG.logoStage(o);
+    };
+    const optsOf = (spec) => { const o = { ...spec }; delete o.parent; delete o.lang; delete o.op; delete o.stateYear; return o; };
+    if (want('logo')) for (const spec of DAHEN) {
+        const [k, st] = stateOf(spec.lang, spec.stateYear ?? spec.year);
+        const parent = spec.parent ? built.get(spec.parent) : null;
+        const pc = parent ? copy(parent) : null;
+        let stage;
+        if (spec.op === 'logo-adopt') {
+            stage = LG.logoAdopt({ id: spec.id, name: spec.name, year: spec.year, donor: pc, state: st, ductus: spec.ductus, direction: spec.direction });
+            cases.push({ fn: 'logo.logoAdopt', args: [optsOf(spec), pc, k], out: copy(stage) });
+        } else {
+            stage = callStage(spec, pc, st, [SEED, spec.id], [SEED, spec.id]);
+            cases.push({ fn: 'logo.logoStage', args: [optsOf(spec), pc, k, [SEED, spec.id], [SEED, spec.id]], out: copy(stage) });
+            if (spec.id === 'dah-oracle' || spec.id === 'dah-clerical' || spec.id === 'dah-mod') {
+                const alt = { ...spec, grow: Math.min(spec.grow, 60) };
+                const s2 = callStage(alt, copy(pc), st, ['parity', 'logo', spec.id], null);
+                cases.push({ fn: 'logo.logoStage', args: [optsOf(alt), pc, k, ['parity', 'logo', spec.id], null], out: copy(s2) });
+            }
+        }
+        built.set(spec.id, copy(stage));
+        for (const x of stage.signs) if (x.glyph) logoGlyphs.push(copy(x.glyph));
+        // wordOf and soundLike on this state
+        const r = derive('parity', 'logo', 'words', spec.id);
+        for (let i = 0; i < 60; i++) { const e = r.pick(st.entries); run('logo.wordOf', [k, r.bool(0.8) ? e.gloss : 'no such gloss'], (k2, g) => { const w = LG.wordOf(st, g); return w ? w.id : null; }); }
+        const forms = st.entries.map((e) => (e.form || []).map((q) => ({ ipa: q.ipa, type: q.type })));
+        for (let i = 0; i < 300; i++) run('logo.soundLike', [r.pick(forms), r.bool(0.05) ? null : r.pick(forms)], LG.soundLike);
+    }
+    if (want('logo')) {
+        const r = derive('parity', 'logo', 'glyphs');
+        const pool = [...logoGlyphs.filter((_, i) => i % 7 === 0), ...glyphs.filter((_, i) => i % 3 === 0)];
+        for (const [i, g] of pool.entries()) {
+            for (const f of ['squareRings', 'standUp', 'roundOut', 'sealify', 'regularise', 'kaishu']) run('logo.' + f, [g], LG[f]);
+            run('logo.libian', [g, ['parity', 'libian', String(i)], r.pick([undefined, { maxStrokes: 9 }, { maxStrokes: 4, grid: 8, wide: 1.1 }])], (g, p, o) => LG.libian(g, derive(...p), o));
+            run('logo.contract', [g, r.pick([undefined, { maxStrokes: 5, reach: 0.12 }, { maxStrokes: 2, reach: 0.4 }])], (g, o) => LG.contract(g, null, o));
+            run('logo.compose', [g, r.pick(pool), r.pick(['left', 'top', 'bottom', 'enclose'])], LG.compose);
+        }
+        cases.push({ fn: 'logo.RADICAL', args: [], out: copy(LG.RADICAL) });
+        cases.push({ fn: 'logo.STANDING', args: [], out: [...LG.STANDING] });
+    }
+    if (want('hiero')) {
+        const [k0, st0] = stateOf('proto-arten', -900);
+        const donor = copy(inventScript({ id: 'are-proto', name: 'Areoix Lie proto-writing', year: -900, state: st0, rng: derive(SEED, 'are-proto'), ductus: 'painted', direction: 'rtl', vary: 0.04, byUse: true }));
+        const [k1, st1] = stateOf('arten', -500);
+        const opts = { id: 'are-hiero', name: 'Arten hieroglyphs', year: -500, ductus: 'relief', direction: 'rtl' };
+        const stage = HI.hieroScript({ ...opts, donor: copy(donor), state: st1, rng: derive(SEED, 'are-hiero') });
+        cases.push({ fn: 'hiero.hieroScript', args: [opts, donor, k1], out: copy(stage) });
+        for (const lang of ['proto-arten', 'arten']) { const [k2, st2] = stateOf(lang, lang === 'arten' ? 100 : -900); const o2 = { id: 'x-' + lang, year: 5 }; cases.push({ fn: 'hiero.hieroScript', args: [o2, donor, k2], out: copy(HI.hieroScript({ ...o2, donor: copy(donor), state: st2 })) }); }
+        const next = { id: 'are-hieratic', name: 'Arten hieratic', signs: [] };
+        run('hiero.carryReadings', [next, copy(stage)], HI.carryReadings);
+        run('hiero.carryReadings', [next, donor], HI.carryReadings);
+        run('hiero.carryReadings', [{ id: 'y' }, { consonantSigns: { p: 'a:b:c' }, logoMark: 'a:stroke' }], HI.carryReadings);
+    }
+}
+
 write('script', cases, process.argv.slice(2).find((a, i, all) => !a.startsWith('--') && all[i - 1] !== '--only'));

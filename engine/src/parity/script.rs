@@ -23,6 +23,8 @@ pub fn eval(fname: &str, a: &[Value]) -> Result<Value, String> {
         "evolve" => evolve(func, a),
         "own" => own(func, a),
         "trace" => trace(func, a),
+        "logo" => logo(func, a),
+        "hiero" => hiero(func, a),
         _ => panic!("script has no module {}", module),
     }
 }
@@ -179,5 +181,57 @@ fn trace(func: &str, a: &[Value]) -> Result<Value, String> {
         "traceInk" => { let (w, h) = wh(); gv(&T::trace_ink(&bytes(&a[0]), w, h, opt(a.get(3), "tolerance", 0.012), opt(a.get(3), "spur", 0.05))) }
         "otsu" => num(T::otsu(&bytes(&a[0]))),
         _ => panic!("trace has no {}", func),
+    })
+}
+
+// --- logo, hiero ---
+use crate::script::{hiero as HI, logo as LG};
+thread_local! { static LSTATES: std::cell::RefCell<std::collections::HashMap<String, LG::LState>> = std::cell::RefCell::new(Default::default()); }
+fn with_state<T>(k: &Value, f: impl FnOnce(&LG::LState) -> T) -> T { LSTATES.with(|m| f(m.borrow().get(k.as_str().unwrap()).expect("logo.setState first"))) }
+fn lforms(v: &Value) -> Option<Vec<LG::LPh>> { v.as_array().map(|a| a.iter().map(|p| LG::LPh { ipa: p["ipa"].as_str().unwrap_or("").to_string(), vowel: p["type"] == "V" }).collect()) }
+fn parts(v: &Value) -> Vec<String> { v.as_array().unwrap().iter().map(|x| x.as_str().unwrap().to_string()).collect() }
+
+fn logo(func: &str, a: &[Value]) -> Result<Value, String> {
+    let o = |i: usize| a.get(i).cloned().unwrap_or(Value::Null);
+    Ok(match func {
+        "setState" => { let st = LG::LState::from_value(&a[1]); LSTATES.with(|m| m.borrow_mut().insert(a[0].as_str().unwrap().to_string(), st)); Value::Null }
+        "wordOf" => with_state(&a[0], |st| st.word_of(a[1].as_str().unwrap()).map_or(Value::Null, |w| json!(w.id))),
+        "soundLike" => num(LG::sound_like(lforms(&a[0]).as_deref(), lforms(&o(1)).as_deref())),
+        "squareRings" => gv(&LG::square_rings(&g(&a[0]))),
+        "standUp" => gv(&LG::stand_up(&g(&a[0]))),
+        "roundOut" => gv(&LG::round_out(&g(&a[0]))),
+        "sealify" => gv(&LG::sealify(&g(&a[0]))),
+        "regularise" => gv(&LG::regularise(&g(&a[0]))),
+        "kaishu" => gv(&LG::kaishu(&g(&a[0]))),
+        "libian" => { let x = o(2); gv(&LG::libian(&g(&a[0]), opt(Some(&x), "maxStrokes", 6.0), opt(Some(&x), "grid", 6.0), opt(Some(&x), "wide", 1.25))) }
+        "contract" => { let x = o(1); gv(&LG::contract(&g(&a[0]), opt(Some(&x), "maxStrokes", 3.0), opt(Some(&x), "reach", 0.3))) }
+        "compose" => gv(&LG::compose(&g(&a[0]), &g(&a[1]), a[2].as_str().unwrap())),
+        "RADICAL" => LG::radical_value(),
+        "STANDING" => json!(LG::STANDING),
+        "logoStage" => {
+            let opts = LG::LogoOpts::from_value(&a[0]);
+            let parent = if a[1].is_null() { None } else { Some(LG::Stage::from_value(&a[1])) };
+            let mut rng = rng_of(&a[3]);
+            let how = if o(4).is_null() { LG::RngFor::Shared } else { LG::RngFor::Keyed(parts(&a[4])) };
+            with_state(&a[2], |st| LG::logo_stage(&opts, parent.as_ref(), st, &mut rng, &how))?.to_value()
+        }
+        "logoAdopt" => {
+            let x = &a[0];
+            let donor = LG::Stage::from_value(&a[1]);
+            with_state(&a[2], |st| LG::logo_adopt(x["id"].as_str().unwrap(), x.get("name").cloned(), x.get("year").cloned(), &donor, st, x.get("ductus").cloned(), x.get("direction").cloned())).to_value()
+        }
+        _ => panic!("logo has no {}", func),
+    })
+}
+fn hiero(func: &str, a: &[Value]) -> Result<Value, String> {
+    Ok(match func {
+        "hieroScript" => {
+            let x = &a[0];
+            let donor = LG::Stage::from_value(&a[1]);
+            let d = |k: &str, def: &str| Some(x.get(k).cloned().unwrap_or(json!(def)));
+            with_state(&a[2], |st| HI::hiero_script(x["id"].as_str().unwrap(), x.get("name").cloned(), x.get("year").cloned(), &donor, st, d("ductus", "relief"), d("direction", "rtl"))).to_value()
+        }
+        "carryReadings" => { let mut st = a[0].as_object().unwrap().clone(); HI::carry_readings(&mut st, a[1].as_object().unwrap()); Value::Object(st) }
+        _ => panic!("hiero has no {}", func),
     })
 }

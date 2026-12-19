@@ -9,3 +9,5 @@ pub mod hands;
 pub mod evolve;
 pub mod own;
 pub mod trace;
+pub mod logo;
+pub mod hiero;
