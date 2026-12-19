@@ -44,7 +44,7 @@ for (let i = 0; i < 3000; i++) {
 }
 // real languages
 const li = process.argv.indexOf('--lang');
-const langs = li > 0 ? process.argv[li + 1].split(',') : ['casan', 'rterrider', 'sakernlesi', 'dorimian', 'ayrean', 'mintarchesee', 'threch', 'old-dahen', 'verstian', 'ocunese', 'tabber', 'paasseh'];
+const langs = li > 0 ? process.argv[li + 1].split(',') : ['casan', 'rterrider', 'sakernlesi', 'dorimian', 'ayrean', 'mintarchesee', 'threch', 'old-dahen', 'verstian', 'ocunese', 'tabber', 'paasseh', 'lastnu'];
 const { stateInWorld } = await import('../world.js');
 for (const id of langs) { const s = stateInWorld(id)?.syntax; if (s) syntaxes.push(JSON.parse(JSON.stringify(s))); }
 // mutated
