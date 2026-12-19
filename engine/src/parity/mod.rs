@@ -14,10 +14,11 @@ mod types;
 // --- soundchange/rule, soundchange/catalogue, lexicon/* (one block)
 mod lexutil;
 mod etymology;
+mod rule;
 
 pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types",
     // --- soundchange/rule, soundchange/catalogue, lexicon/*
-    "etymology",
+    "etymology", "rule",
 ];
 
 fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, String> {
@@ -28,6 +29,7 @@ fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, St
         "phonemes" => phonemes::eval(f, args),
         // --- soundchange/rule, soundchange/catalogue, lexicon/*
         "etymology" => etymology::eval(f, args),
+        "rule" => rule::eval(f, args),
         _ => panic!("unknown parity module {:?} (have {:?})", module, MODULES),
     }
 }
