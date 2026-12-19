@@ -107,6 +107,7 @@ fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, St
         "erosion" => morphology::erosion(f, args),
         "type-measure" => morphology::type_measure(f, args),
         "drift" => morphology::drift(f, args),
+        "sentence" => morphology::sentence(f, args),
         _ => panic!("unknown parity module {:?} (have {:?})", module, MODULES),
     }
 }

@@ -257,3 +257,50 @@ pub fn drift(f: &str, a: &[Value]) -> Result<Value, String> {
         _ => panic!("drift has no {}", f),
     })
 }
+
+// --- text/sentence ---------------------------------------------------------------------------------------------
+
+use crate::phonology::romanise::Romanisation;
+use crate::text::sentence as Se;
+use crate::types::Inventory;
+
+pub fn sentence(f: &str, a: &[Value]) -> Result<Value, String> {
+    let rom_of = |v: Option<&Value>| v.and_then(Romanisation::from_value).unwrap_or(Romanisation { map: IndexMap::new(), tone_mark: vec![], scheme: "default".into() });
+    Ok(match f {
+        "SENTENCES" => Se::sentences(),
+        "READER_ALPHABET" => json!(Se::READER_ALPHABET.chars().map(|c| c.to_string()).collect::<Vec<_>>()),
+        "readerSafe" => json!(a[0].as_array().unwrap().iter().map(|x| Se::reader_safe(s(x))).collect::<Vec<_>>()),
+        "inflect" => {
+            let es = unpack(&a[0]);
+            let p: Option<Paradigm> = opt(a.get(2));
+            let pt = pt_of(&a[3]);
+            let rom = rom_of(None);
+            let st = Se::SState { paradigm: p.as_ref(), entries: &es, phonotactics: Some(&pt), romanisation: &rom, syntax: None };
+            json!(a[1].as_array().unwrap().iter().map(|pair| {
+                let k = pair[0].as_i64().unwrap();
+                let e = if k >= 0 { es.get(k as usize) } else { None };
+                Se::inflect(e, pair[1].as_str(), &st)
+            }).collect::<Vec<_>>())
+        }
+        "renderAll" | "renderSentence" => {
+            let es = unpack(&a[0]);
+            let p: Option<Paradigm> = opt(a.get(1));
+            let pt = pt_of(&a[2]);
+            let rom = rom_of(optv(a.get(3)));
+            let syn: Option<Syntax> = opt(a.get(4));
+            let st = Se::SState { paradigm: p.as_ref(), entries: &es, phonotactics: Some(&pt), romanisation: &rom, syntax: syn.as_ref() };
+            if f == "renderAll" {
+                let os: Option<Syntax> = opt(a.get(6));
+                json!(Se::render_all(&st, optv(a.get(5)).and_then(|o| o.as_str()), os.as_ref()))
+            } else {
+                Se::render_sentence(&st, &a[5], None, None)
+            }
+        }
+        "describeLanguage" => {
+            let inv: Inventory = from(&a[0]);
+            let es = unpack(&a[2]);
+            Value::String(Se::describe_language(&inv, &pt_of(&a[1]), &es, optv(a.get(3)).map(f64v)))
+        }
+        _ => panic!("sentence has no {}", f),
+    })
+}

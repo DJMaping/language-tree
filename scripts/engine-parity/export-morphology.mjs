@@ -321,7 +321,7 @@ if (doing('classifiers')) {
 // each of those worn down (cells cut short, so endings fall together and stems change)
 // ---------------------------------------------------------------------------------------------------------------
 const paradigmSets = [];
-if (doing('erosion') || doing('type-measure') || doing('drift')) {
+if (doing('erosion') || doing('type-measure') || doing('drift') || doing('sentence')) {
     const P2 = await import('../../js/engine/morphology/paradigm.js');
     const MORPHS2 = [{ type: 'agglutinative' }, { type: 'fusional' }, { type: 'polysynthetic' }, { type: 'isolating', gender: 'animacy', genders: ['AN', 'IN'] },
         { type: 'agglutinative', personPosition: 'prefix' }, { type: 'agglutinative', personPosition: 'prefix', tensePosition: 'prefix' },
@@ -329,12 +329,12 @@ if (doing('erosion') || doing('type-measure') || doing('drift')) {
         { type: 'agglutinative', gender: 'classes', genders: ['HUM', 'ANI', 'PLA', 'THG'], nounClassPrefix: true },
         { type: 'fusional', cases: [], tenses: ['PRS', 'PST', 'FUT'] }, { type: 'agglutinative', numbers: ['SG', 'DU', 'PL'], tenses: ['PRS', 'PST', 'REM', 'FUT', 'PRF'] },
         { type: 'agglutinative', objectAgreement: true }];
-    for (const st of statesList) if (st.paradigm) paradigmSets.push({ paradigm: st.paradigm, entries: st.entries, syntax: st.syntax, histories: st.histories, langId: st.langId });
+    statesList.forEach((st, i) => { if (st.paradigm) paradigmSets.push({ paradigm: st.paradigm, entries: st.entries, syntax: st.syntax, histories: st.histories, langId: st.langId, pt: st.phonotactics, live: i }); });
     recorded('buildParadigms').forEach((c, i) => {
         const [entries, phonology, pools] = c.args;
         MORPHS2.forEach((morphology, j) => {
             const r = P2.buildParadigms(entries, phonology, pools, derive('parity', 'tm', String(i), String(j)), { morphology });
-            if (r.paradigm && Object.keys(r.paradigm.classes).length) paradigmSets.push({ paradigm: plain(r.paradigm), entries, syntax: statesList[i % statesList.length].syntax, histories: null });
+            if (r.paradigm && Object.keys(r.paradigm.classes).length) paradigmSets.push({ paradigm: plain(r.paradigm), entries, syntax: statesList[i % statesList.length].syntax, histories: null, pt: phonology.phonotactics, live: i % statesList.length });
         });
     });
     // worn copies: each cell's form cut by one or two segments in some classes, and a few cells dropped
@@ -515,6 +515,68 @@ if (doing('drift')) {
         { parameter: 'adposition', from: 'mixed', to: 'preposition' }, { parameter: 'freedom', from: 'free', to: 'rigid' }, { parameter: 'order', to: 'XYZ' }, { parameter: 'freedom', to: 'free' }]], D.applySyntaxChanges));
     push(M, run('formatSyntaxChanges', [[]], D.formatSyntaxChanges));
     push(M, run('formatSyntaxChanges', [[{ parameter: 'adposition', from: 'a', to: 'b', year: 3, cause: 'x', note: 'n' }, { parameter: 'weird', year: -12345 }]], D.formatSyntaxChanges));
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// sentence
+// ---------------------------------------------------------------------------------------------------------------
+if (doing('sentence')) {
+    const M = 'sentence';
+    const S = await import('../../js/engine/text/sentence.js');
+    push(M, run('SENTENCES', [], () => S.SENTENCES));
+    push(M, run('READER_ALPHABET', [], () => [...S.READER_ALPHABET]));
+    const glosses = new Set(S.SENTENCES.flatMap((x) => (x.words || x.clauses.flat()).map((w) => w.gloss)));
+    glosses.add('nothing-here');
+    const custom = [
+        { id: 'c1', english: 'x', words: [{ gloss: 'two', role: 'modifier', cell: null }, { gloss: 'nothing-here', role: 'subject', cell: 'NOM.SG' }, { gloss: 'see', role: 'verb', cell: 'PRS.3SG', extra: 1 },
+            { gloss: 'and', role: 'particle' }, { gloss: 'white', role: 'modifier', cell: null }, { gloss: 'stone', role: 'object', cell: 'ACC.PL' }, { gloss: 'but', role: 'particle', cell: null }, { gloss: 'fire', role: 'other', cell: '' }] },
+        { id: 'c2', english: 'y', note: 'n', clauses: [] },
+        { id: 'c3', words: [] },
+        { id: 'c4', english: 'z', clauses: [[{ gloss: 'nothing-here', role: 'subject' }], [{ gloss: 'woman', role: 'object', cell: 'ACC.SG' }, { gloss: 'go', role: 'verb', cell: 'IMP.2SG' }]] },
+    ];
+    const SYN = [null, { adjective: 'NAdj' }, { adjective: 'AdjN' }, { adjective: 'mixed', adjectiveWas: 'NAdj' }, { adjective: 'mixed' }];
+    paradigmSets.forEach((ps, i) => {
+        const live = states.get(LANGS[ps.live]);
+        const rom = statesList[ps.live].romanisation;
+        const ex = new Set(Object.values(ps.paradigm.classes).map((c) => c.exemplarId));
+        const es = ps.entries.filter((e) => glosses.has(e.gloss) || ex.has(e.id));
+        const pk = pack(es);
+        // variants of the categories that put markers before the stem
+        const cats = ps.paradigm.categories;
+        const paradigm = i % 3 === 1 ? { ...ps.paradigm, categories: { ...cats, personPosition: 'prefix' } } : i % 3 === 2 ? { ...ps.paradigm, categories: { ...cats, nounClassPrefix: true } } : ps.paradigm;
+        const state = (p, e, sy) => ({ paradigm: p ?? undefined, entries: unpack(e), phonotactics: ps.pt, romanisation: live.romanisation, syntax: sy ?? undefined });
+        // inflect: every word of a class in every cell of its class, by index
+        const g4 = derive('parity', 'sentence', String(i));
+        const pairs = [];
+        es.forEach((e, k) => {
+            const c = e.class && paradigm.classes[e.class];
+            const cells = c ? Object.keys(c.cells) : ['NOM.SG', null];
+            for (const cell of cells) if (g4.bool(c ? 0.5 : 0.2)) pairs.push([k, cell]);
+            if (g4.bool(0.05)) pairs.push([k, 'NOPE.1SG']);
+        });
+        push(M, run('inflect', [pk, pairs, paradigm, ps.pt], (p, prs, pa) => { const st = state(pa, p, ps.syntax); return prs.map(([k, cell]) => S.inflect(st.entries[k], cell, st)); }));
+        push(M, run('inflect', [pk, [[0, 'NOM.SG'], [-1, 'NOM.SG']], null, ps.pt], (p, prs, pa) => { const st = state(pa, p, ps.syntax); return prs.map(([k, cell]) => S.inflect(st.entries[k], cell, st)); }));
+        const syntax = ps.syntax ? { ...ps.syntax, ...(SYN[i % SYN.length] || {}) } : null;
+        for (const order of [null, 'SOV', 'VSO', 'OVS', 'OSV', 'XYZ'].filter((_, j) => j === 0 || (i + j) % 3 === 0)) {
+            const optSyn = i % 4 === 0 ? { ...syntax, adjective: 'NAdj' } : null;
+            push(M, run('renderAll', [pk, paradigm, ps.pt, rom, syntax, order, optSyn], (p, pa, pt, r, sy, o, os) => S.renderAll(state(pa, p, sy), { order: o ?? undefined, syntax: os ?? undefined })));
+        }
+        for (const c of custom) push(M, run('renderSentence', [pk, paradigm, ps.pt, rom, syntax, c, null, null], (p, pa, pt, r, sy, sn) => S.renderSentence(state(pa, p, sy), sn)));
+        if (ps.live === i || i < statesList.length) {
+            const st = statesList[ps.live];
+            const first = pack(st.entries.slice(0, 400));
+            for (const surv of [st.erosion?.survival ?? null, 0.9, 0.6, 0.2, null]) {
+                push(M, run('describeLanguage', [st.inventory, st.phonotactics, first, surv], (inv, pt, p, sv) => S.describeLanguage({ inventory: inv, phonotactics: pt, entries: unpack(p), erosion: sv == null ? undefined : { survival: sv } })));
+            }
+        }
+    });
+    // readerSafe on every word of every state, on whole lines, and on odd strings
+    for (const st of statesList) {
+        const ipas = st.entries.map((e) => e.ipa).filter(Boolean);
+        push(M, run('readerSafe', [ipas], (xs) => xs.map(S.readerSafe)));
+        push(M, run('readerSafe', [[ipas.slice(0, 40).join(' '), ipas.slice(40, 80).join('  \t\n'), ` ${ipas.slice(80, 90).join(' \u00A0 ')}  `]], (xs) => xs.map(S.readerSafe)));
+    }
+    push(M, run('readerSafe', [['', '   ', 't\u0361s\u02E5a\u02E9', 'p\u02B0a\u0303 \u0253\u0257 q\u0294a', 'a\u3000b\uFEFFc\u2028d', '\uD83D\uDE00 x', 'ab\u0361', 'a\u200Bb']], (xs) => xs.map(S.readerSafe)));
 }
 
 /**
