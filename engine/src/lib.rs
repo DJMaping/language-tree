@@ -7,3 +7,6 @@ pub mod types;
 pub mod features;
 pub mod phonology;
 pub mod parity;
+// --- soundchange/rule, soundchange/catalogue, lexicon/{etymology,semantics,idioms,doublets,learned,wider,relabel,therapy,swadesh}
+pub mod soundchange;
+pub mod lexicon;
