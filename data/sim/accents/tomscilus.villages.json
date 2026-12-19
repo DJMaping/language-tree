@@ -1,0 +1,125 @@
+{
+ "country": "Tomscilus",
+ "language": "alqiran",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "Xamyiryafi",
+   "ipa": "ɕamʲirʲafi",
+   "meaning": "breeze fence",
+   "rank": 2,
+   "population": 0.5,
+   "lon": -57.095,
+   "lat": 39.49
+  },
+  {
+   "name": "Ryoryih",
+   "ipa": "rʲorʲih",
+   "meaning": "bridge",
+   "rank": 3,
+   "population": 0.333,
+   "lon": -57.646,
+   "lat": 39.357
+  },
+  {
+   "name": "Khi",
+   "ipa": "kʰi",
+   "meaning": "temple",
+   "rank": 4,
+   "population": 0.25,
+   "lon": -57.433,
+   "lat": 39.685
+  },
+  {
+   "name": "Ryihi",
+   "ipa": "rʲihi",
+   "meaning": "house",
+   "rank": 5,
+   "population": 0.2,
+   "lon": -57.878,
+   "lat": 39.524
+  },
+  {
+   "name": "Ryaryaafox",
+   "ipa": "rʲarʲaafoɕ",
+   "meaning": "bright garden",
+   "rank": 6,
+   "population": 0.167,
+   "lon": -56.82,
+   "lat": 39.254
+  },
+  {
+   "name": "Gyangaryoryih",
+   "ipa": "ɟaŋarʲorʲih",
+   "meaning": "fox bridge",
+   "rank": 7,
+   "population": 0.143,
+   "lon": -57.229,
+   "lat": 39.652
+  },
+  {
+   "name": "Myęryaa",
+   "ipa": "mʲɛrʲaa",
+   "meaning": "grape city",
+   "rank": 8,
+   "population": 0.125,
+   "lon": -57.666,
+   "lat": 39.705
+  },
+  {
+   "name": "Woxiryihi",
+   "ipa": "woɕirʲihi",
+   "meaning": "wave house",
+   "rank": 9,
+   "population": 0.111,
+   "lon": -57.259,
+   "lat": 39.809
+  },
+  {
+   "name": "Aryaryia",
+   "ipa": "arʲarʲia",
+   "meaning": "date (fruit) bridge",
+   "rank": 10,
+   "population": 0.1,
+   "lon": -57.457,
+   "lat": 39.522
+  },
+  {
+   "name": "Rokhwyakhi",
+   "ipa": "roxʷjakʰi",
+   "meaning": "Dau temple",
+   "rank": 11,
+   "population": 0.091,
+   "lon": -57.062,
+   "lat": 39.318
+  },
+  {
+   "name": "I'ofryaa",
+   "ipa": "iʔofrʲaa",
+   "meaning": "freshness city",
+   "rank": 12,
+   "population": 0.083,
+   "lon": -57.826,
+   "lat": 39.255
+  },
+  {
+   "name": "Hangalryia",
+   "ipa": "haŋalrʲia",
+   "meaning": "spring (water) bridge",
+   "rank": 13,
+   "population": 0.077,
+   "lon": -57.856,
+   "lat": 39.768
+  },
+  {
+   "name": "Ryaa",
+   "ipa": "rʲaa",
+   "meaning": "city",
+   "rank": 14,
+   "population": 0.071,
+   "lon": -56.879,
+   "lat": 39.455
+  }
+ ]
+}

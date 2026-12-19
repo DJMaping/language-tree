@@ -9,60 +9,68 @@
  "changes": [
   {
    "n": 1,
-   "label": "e̞ lowers",
-   "shareOfBasicWords": 0.117,
+   "label": "i˥ lowers",
+   "shareOfBasicWords": 0.126,
    "placesWithIt": 0.5304347826086957,
-   "example": null
+   "example": {
+    "gloss": "you",
+    "standard": "hì",
+    "local": "hè"
+   }
   },
   {
    "n": 2,
-   "label": "loss of coda n with compensatory lengthening",
-   "shareOfBasicWords": 0.04,
+   "label": "ə > i",
+   "shareOfBasicWords": 0.256,
    "placesWithIt": 0.3710144927536232,
    "example": {
-    "gloss": "at",
-    "standard": "'foma'hinyeh",
-    "local": "'foma'hiyeh"
+    "gloss": "four",
+    "standard": "t'ëha",
+    "local": "t'iha"
    }
   },
   {
    "n": 3,
-   "label": "coronals turn soft before front vowels",
-   "shareOfBasicWords": 0.39,
+   "label": "syncope (loss of a medial unstressed vowel)",
+   "shareOfBasicWords": 0.033,
    "placesWithIt": 0.20869565217391303,
    "example": {
-    "gloss": "when",
-    "standard": "haripaa",
-    "local": "haryipaa"
+    "gloss": "Helto",
+    "standard": "iilënà",
+    "local": "iilnà"
    }
   },
   {
    "n": 4,
-   "label": "nasal place assimilation",
-   "shareOfBasicWords": 0.045,
+   "label": "k > t͡ʃ before a front vowel",
+   "shareOfBasicWords": 0.089,
    "placesWithIt": 0.527536231884058,
-   "example": null
+   "example": {
+    "gloss": "bird",
+    "standard": "kaw",
+    "local": "chaw"
+   }
   },
   {
    "n": 5,
-   "label": "ə > i",
-   "shareOfBasicWords": 0.067,
+   "label": "intervocalic voicing",
+   "shareOfBasicWords": 0.155,
    "placesWithIt": 0.6086956521739131,
    "example": {
-    "gloss": "woman",
-    "standard": "yerày",
-    "local": "yirày"
+    "gloss": "know",
+    "standard": "këpò",
+    "local": "këbò"
    }
   },
   {
    "n": 6,
-   "label": "loss of contrastive vowel length",
-   "shareOfBasicWords": 0.206,
+   "label": "voiceless stops aspirate word-initially",
+   "shareOfBasicWords": 0.298,
    "placesWithIt": 0.28405797101449276,
    "example": {
-    "gloss": "when",
-    "standard": "haripaa",
-    "local": "haripa"
+    "gloss": "here",
+    "standard": "ko",
+    "local": "kho"
    }
   }
  ],
@@ -520,32 +528,32 @@
  "isoglosses": [
   {
    "change": 1,
-   "label": "e̞ lowers",
+   "label": "i˥ lowers",
    "edges": 37
   },
   {
    "change": 2,
-   "label": "loss of coda n with compensatory lengthening",
+   "label": "ə > i",
    "edges": 51
   },
   {
    "change": 3,
-   "label": "coronals turn soft before front vowels",
+   "label": "syncope (loss of a medial unstressed vowel)",
    "edges": 76
   },
   {
    "change": 4,
-   "label": "nasal place assimilation",
+   "label": "k > t͡ʃ before a front vowel",
    "edges": 41
   },
   {
    "change": 5,
-   "label": "ə > i",
+   "label": "intervocalic voicing",
    "edges": 36
   },
   {
    "change": 6,
-   "label": "loss of contrastive vowel length",
+   "label": "voiceless stops aspirate word-initially",
    "edges": 76
   }
  ],

@@ -9,68 +9,68 @@
  "changes": [
   {
    "n": 1,
-   "label": "loss of the reduced vowel between consonants",
-   "shareOfBasicWords": 0.271,
+   "label": "the voiced stops become implosive",
+   "shareOfBasicWords": 0.138,
    "placesWithIt": 0.44,
    "example": {
-    "gloss": "this",
-    "standard": "kërulqalę",
-    "local": "krulqalę"
+    "gloss": "four",
+    "standard": "ryaadoarya",
+    "local": "ryaad'oarya"
    }
   },
   {
    "n": 2,
-   "label": "o̞ raises",
-   "shareOfBasicWords": 0.081,
+   "label": "a consonant before another takes on its sound (C1C2 > C2C2)",
+   "shareOfBasicWords": 0.114,
    "placesWithIt": 0.22,
    "example": {
-    "gloss": "some",
-    "standard": "mëloh",
-    "local": "mëlo"
+    "gloss": "hit",
+    "standard": "kpluhmyà",
+    "local": "kplumymyà"
    }
   },
   {
    "n": 3,
-   "label": "velar consonants round before a rounded back vowel",
-   "shareOfBasicWords": 0.042,
+   "label": "loss of coda h with compensatory lengthening",
+   "shareOfBasicWords": 0.066,
    "placesWithIt": 0.33,
    "example": {
-    "gloss": "heavy",
-    "standard": "ękohramę",
-    "local": "ękwohramę"
+    "gloss": "this",
+    "standard": "kpoaruhhalu",
+    "local": "kpoaruhalu"
    }
   },
   {
    "n": 4,
    "label": "cluster simplification",
-   "shareOfBasicWords": 0.051,
+   "shareOfBasicWords": 0.112,
    "placesWithIt": 0.31,
    "example": {
-    "gloss": "here",
-    "standard": "twę",
-    "local": "wę"
+    "gloss": "many",
+    "standard": "naddi",
+    "local": "nadi"
    }
   },
   {
    "n": 5,
-   "label": "intervocalic flapping",
-   "shareOfBasicWords": 0.059,
+   "label": "u˥ lowers",
+   "shareOfBasicWords": 0.107,
    "placesWithIt": 0.54,
    "example": {
-    "gloss": "four",
-    "standard": "ratëlęrę",
-    "local": "rarëlęrę"
+    "gloss": "there",
+    "standard": "lùkpu",
+    "local": "lòkpu"
    }
   },
   {
    "n": 6,
-   "label": "stressed ɛ˥ > jɛ˥",
-   "shareOfBasicWords": 0.102,
+   "label": "velar consonants round before a rounded back vowel",
+   "shareOfBasicWords": 0.121,
    "placesWithIt": 0.54,
    "example": {
     "gloss": "what",
-    "standard": "tërę̀kę",
-    "local": "tëryę̀kę"
+    "standard": "doaraku",
+    "local": "doarakwu"
    }
   }
  ],
@@ -325,17 +325,17 @@
  "isoglosses": [
   {
    "change": 1,
-   "label": "loss of the reduced vowel between consonants",
+   "label": "the voiced stops become implosive",
    "edges": 26
   },
   {
    "change": 2,
-   "label": "o̞ raises",
+   "label": "a consonant before another takes on its sound (C1C2 > C2C2)",
    "edges": 24
   },
   {
    "change": 3,
-   "label": "velar consonants round before a rounded back vowel",
+   "label": "loss of coda h with compensatory lengthening",
    "edges": 24
   },
   {
@@ -345,12 +345,12 @@
   },
   {
    "change": 5,
-   "label": "intervocalic flapping",
+   "label": "u˥ lowers",
    "edges": 25
   },
   {
    "change": 6,
-   "label": "stressed ɛ˥ > jɛ˥",
+   "label": "velar consonants round before a rounded back vowel",
    "edges": 27
   }
  ],

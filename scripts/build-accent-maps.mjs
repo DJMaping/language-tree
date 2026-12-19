@@ -42,6 +42,7 @@ import { fileURLToPath } from 'node:url';
 import { stateInWorld } from './world.js';
 import { dialectChanges, localForm } from '../js/engine/lexicon/dialects.js';
 import { derive } from '../js/engine/rng.js';
+import { generateNames } from '../js/engine/lexicon/names.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8'));
@@ -50,12 +51,16 @@ fs.mkdirSync(OUT, { recursive: true });
 
 const gaz = readJson('data/gazetteer.json');
 const SHAPES = readJson('data/canon/country-shapes.json').shapes;
+// the gazetteer's country names and the map's differ by a spelling for six countries (the outline exists under the map's name)
+const SHAPE_NAME = { Praesy: 'Praesyu', Yihnurga: 'Yihnurda', Eteretes: 'Etretes', Isubul: 'Isuibul', Oryreain: 'Oyreain', Syliaduun: 'Slyiaduun' };
 const CITIES = readJson('data/canon/cities.json').cities;
 const doc = readJson('data/languages.json');
 const REROLL = new Map(doc.languages.map((l) => [l.id, l.reroll ?? 0]));
 const NAME = new Map(doc.languages.map((l) => [l.id, l.name]));
 const YEAR = 1765;
 const COUNT = 6;
+/** A country with fewer canon towns than this has invented villages added. */
+const MIN_TOWNS = 3;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // colour-blind-safe (Okabe-Ito) first six, then spare
@@ -90,6 +95,55 @@ function landGrid(loops) {
     const at = new Set(best.cells.map((c) => `${c.i},${c.j}`));
     for (const c of best.cells) c.coast = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => !at.has(`${c.i + a},${c.j + b}`));
     return best;
+}
+
+// ---- invented villages ----
+/**
+ * Where a country has fewer than MIN_TOWNS canon towns, its accents were drawn over a bare grid. Place invented
+ * villages instead so the gravity model has something to start from and spread between:
+ *  - how many: 6 to 14, growing with the root of the land area (a bigger country has more places that matter);
+ *  - where: Poisson-disc (dart throwing, minimum gap 0.75 of the even-spacing radius) inside the outline, so they
+ *    are spread but not in a lattice; the first dart decides the biggest;
+ *  - how big: the rank-size rule (Zipf 1949; Gabaix 1999): the k-th place has 1/k of the biggest's people. The biggest
+ *    is the largest canon town if there is one, else 0.8 million; canon towns keep their own people and take the top
+ *    ranks, the villages fill the ranks below them;
+ *  - names: the language's own settlement names (names.js generateName, as scripts/build-city-names.mjs makes them),
+ *    never one a canon town already has.
+ * Invented places are NOT canon (data/sim only; they may become canon if DJ says so). The draws come from streams of
+ * their own (derive(seed, 'villages', ...)), so no accent or word elsewhere moves.
+ */
+function inventVillages(loops, grid, towns, st, seed) {
+    const want = Math.max(6, Math.min(14, Math.round(4 + 1.2 * Math.sqrt(grid.cells.length)))) - towns.length;
+    if (want <= 0) return [];
+    const pts = loops.flat();
+    const x0 = Math.min(...pts.map((p) => p[0])), x1 = Math.max(...pts.map((p) => p[0])), y0 = Math.min(...pts.map((p) => p[1])), y1 = Math.max(...pts.map((p) => p[1]));
+    const area = grid.cells.length * grid.step * grid.step;
+    const gap = 0.75 * Math.sqrt(area / (want + towns.length));
+    const rng = derive(seed, 'villages', 'place');
+    const placed = towns.map((t) => ({ lon: t.lon, lat: t.lat }));
+    const mine = [];
+    for (let tries = 0; tries < 4000 && mine.length < want; tries++) {
+        const lon = x0 + rng.float(0, 1) * (x1 - x0), lat = y0 + rng.float(0, 1) * (y1 - y0);
+        if (!inside(loops, lon, lat)) continue;
+        const kx = Math.cos(lat * Math.PI / 180);
+        const g = tries > 2500 ? gap * 0.6 : gap;      // a thin or ragged country: relax the gap rather than give up
+        if (placed.some((q) => Math.hypot((q.lon - lon) * kx, q.lat - lat) < g)) continue;
+        placed.push({ lon, lat }); mine.push({ lon: +lon.toFixed(3), lat: +lat.toFixed(3) });
+    }
+    // the biggest canon town sets the scale; the villages take the ranks below the canon towns
+    const p1 = Math.max(0.8, ...towns.map((t) => t.pop));
+    const names = generateNames(st, derive(seed, 'villages', 'names'), { kind: 'settlement', count: mine.length * 3 });
+    const taken = new Set(towns.map((t) => t.name.toLowerCase()));
+    const out = [];
+    mine.forEach((v, i) => {
+        const rank = towns.length + i + 1;
+        let name = null;
+        for (const n of names) { if (!taken.has(n.spelling.toLowerCase())) { name = n; break; } }
+        if (!name) name = { spelling: `Village ${rank}`, ipa: '', gloss: '' };
+        taken.add(name.spelling.toLowerCase());
+        out.push({ name: name.spelling, ipa: name.ipa, meaning: name.gloss, pop: +(p1 / rank).toFixed(3), capital: false, invented: true, rank, lon: v.lon, lat: v.lat });
+    });
+    return out;
 }
 
 // ---- the spread ----
@@ -139,7 +193,7 @@ function accentMap(country) {
     const officials = (info.official || []).filter((l) => l !== 'lastnu');
     const langId = officials[0];
     if (!langId) return { skip: 'no official language of its own (only Lastnu or none)' };
-    const loops = SHAPES[country];
+    const loops = SHAPES[country] ?? SHAPES[SHAPE_NAME[country]];
     if (!loops) return { skip: 'no outline' };
     const st = stateOf(langId);
     if (!st) return { skip: `${langId} could not be derived` };
@@ -150,10 +204,12 @@ function accentMap(country) {
     const grid = landGrid(loops);
     const towns = CITIES.filter((c) => c.nation === country && c.lat != null && c.lon != null)
         .map((c) => ({ name: c.name, pop: c.pop ?? 0.2, capital: !!c.capital, lon: c.lon, lat: c.lat }));
+    const canonTowns = towns.length;
+    if (towns.length < MIN_TOWNS) towns.push(...inventVillages(loops, grid, towns, st, seed));
     // nodes: land cells (rural, light) then towns (heavy, mass = population in millions)
     const nodes = [
         ...grid.cells.map((c) => ({ kind: 'cell', ...c, mass: 0.05 })),
-        ...towns.map((t) => ({ kind: 'town', ...t, mass: Math.max(0.2, t.pop) * (t.capital ? 1.5 : 1), coast: grid.cells.some((c) => c.coast && Math.abs(c.lon - t.lon) < c.step && Math.abs(c.lat - t.lat) < c.step) })),
+        ...towns.map((t) => ({ kind: 'town', ...t, mass: Math.max(t.invented ? 0.1 : 0.2, t.pop) * (t.capital ? 1.5 : 1), coast: grid.cells.some((c) => c.coast && Math.abs(c.lon - t.lon) < c.step && Math.abs(c.lat - t.lat) < c.step) })),
     ];
     // a country with no canon town: the origin is a heavy node standing in for its (unlisted) capital
     const bigs = nodes.map((n, i) => i).filter((i) => nodes[i].kind === 'town').sort((a, b) => nodes[b].mass - nodes[a].mass);
@@ -230,9 +286,10 @@ function accentMap(country) {
     const bundleEdges = segs.filter((s) => s.changes.length >= 3).length;
     const bigBundle = [...new Set(segs.filter((s) => s.changes.length >= 3).flatMap((s) => s.changes))].map((k) => k + 1);
 
-    return { country, langId, st, changes, described, nodes, has, groupOf, groups, grid, segs, towns, loops, bundleEdges, bigBundle, vecs, officials, seed };
+    return { canonTowns, country, langId, st, changes, described, nodes, has, groupOf, groups, grid, segs, towns, loops, bundleEdges, bigBundle, vecs, officials, seed };
 }
 
+const towns0 = (m) => m.towns.length;
 // ---- drawing ----
 function svgOf(m) {
     const { country, loops, grid, nodes, groupOf, groups, segs, described } = m;
@@ -248,7 +305,7 @@ function svgOf(m) {
     const lineSvg = segs.map((s) => `<line x1="${X(s.seg[0])}" y1="${Y(s.seg[1])}" x2="${X(s.seg[2])}" y2="${Y(s.seg[3])}" stroke="#111" stroke-width="${s.changes.length >= 3 ? 3 : s.changes.length === 2 ? 1.6 : 0.8}" stroke-opacity="${s.changes.length >= 3 ? 0.9 : 0.55}" stroke-linecap="round"/>`).join('');
     const townIdx = nodes.map((p, i) => i).filter((i) => nodes[i].kind === 'town');
     const named = new Set(townIdx.sort((a, b) => (nodes[b].capital - nodes[a].capital) || (nodes[b].pop - nodes[a].pop)).slice(0, 14));
-    const townSvg = nodes.map((p, i) => p.kind !== 'town' ? '' : `<circle cx="${X(p.lon)}" cy="${Y(p.lat)}" r="${(3.5 + Math.sqrt(p.pop) * 1.6).toFixed(1)}" fill="${groups[groupOf[i]].colour}" stroke="#111" stroke-width="${p.capital ? 2.4 : 1}"><title>${esc(p.name)}</title></circle>${named.has(i) ? `<text x="${(+X(p.lon) + 7).toFixed(1)}" y="${(+Y(p.lat) - 6).toFixed(1)}" font-size="10.5" fill="#111" stroke="#fff" stroke-width="2.4" paint-order="stroke">${esc(p.name)}${p.capital ? ' \u2605' : ''}</text>` : ''}`).join('');
+    const townSvg = nodes.map((p, i) => p.kind !== 'town' ? '' : `<circle cx="${X(p.lon)}" cy="${Y(p.lat)}" r="${(3.5 + Math.sqrt(p.pop) * 1.6).toFixed(1)}" fill="${groups[groupOf[i]].colour}" stroke="#111" stroke-width="${p.capital ? 2.4 : 1}"${p.invented ? ' stroke-dasharray="2 1.5"' : ''}><title>${esc(p.name)}</title></circle>${named.has(i) ? `<text x="${(+X(p.lon) + 7).toFixed(1)}" y="${(+Y(p.lat) - 6).toFixed(1)}" font-size="10.5" fill="#111" stroke="#fff" stroke-width="2.4" paint-order="stroke">${esc(p.name)}${p.capital ? ' \u2605' : ''}</text>` : ''}`).join('');
     // legend in plain words
     let ly = 84; const L = [];
     const text = (x, y, s, o = '') => L.push(`<text x="${x}" y="${y}" ${/font-size/.test(o) ? "" : 'font-size="12"'} ${/fill=/.test(o) ? "" : 'fill="#111"'} ${o}>${esc(s)}</text>`);
@@ -268,7 +325,7 @@ function svgOf(m) {
     ly += 4;
     L.push(`<line x1="${mapW}" y1="${ly}" x2="${mapW + 26}" y2="${ly}" stroke="#111" stroke-width="3"/>`); text(mapW + 34, ly + 4, 'bundle: 3 or more changes stop here', 'font-size="11"'); ly += 16;
     L.push(`<line x1="${mapW}" y1="${ly}" x2="${mapW + 26}" y2="${ly}" stroke="#111" stroke-width="0.8" stroke-opacity="0.55"/>`); text(mapW + 34, ly + 4, 'one change stops here (an isogloss)', 'font-size="11"'); ly += 16;
-    text(mapW, ly + 4, 'Circles: towns (bigger = more people); \u2605 capital', 'font-size="11"');
+    text(mapW, ly + 4, m.canonTowns < towns0(m) ? 'Circles: towns; dashed = invented village; \u2605 capital' : 'Circles: towns (bigger = more people); \u2605 capital', 'font-size="11"');
     const Hh = Math.max(H, ly + 20);
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${Hh}" width="${W}" height="${Hh}" font-family="Segoe UI, Arial, sans-serif"><rect width="${W}" height="${Hh}" fill="#fff"/>
 <text x="${pad}" y="26" font-size="18" font-weight="700" fill="#111">${esc(m.st.langName ?? NAME.get(m.langId) ?? m.langId)} across ${esc(country)}, ${YEAR} AFA</text>
@@ -280,9 +337,11 @@ function svgOf(m) {
 }
 
 // ---- run ----
-const only = process.argv.slice(2);
+// --merge: map only the countries named and fold them into the existing index (a full run can need more memory than a machine has)
+const merge = process.argv.includes('--merge');
+const only = process.argv.slice(2).filter((a) => a !== '--merge');
 const countries = Object.keys(gaz.states).filter((c) => !only.length || only.includes(c)).sort();
-const index = [];
+let index = [];
 for (const country of countries) {
     const t0 = Date.now();
     let m;
@@ -295,20 +354,32 @@ for (const country of countries) {
         country, language: m.langId, languageName: NAME.get(m.langId), otherOfficial: m.officials.slice(1), year: YEAR, seed: m.seed,
         model: 'gravity diffusion from a big town (Trudgill 1974); coast shortens distance; isogloss = edge between neighbouring land cells that differ',
         changes: m.described, groups: m.groups.map((g) => ({ ...g, changes: g.changes.map((k) => k + 1) })),
-        towns: m.nodes.map((p, i) => ({ p, i })).filter(({ p }) => p.kind === 'town').map(({ p, i }) => ({ name: p.name, population: p.pop, capital: p.capital, lon: p.lon, lat: p.lat, group: m.groupOf[i], changes: m.vecs[i].map((x, k) => (x ? k + 1 : 0)).filter(Boolean) })),
+        towns: m.nodes.map((p, i) => ({ p, i })).filter(({ p }) => p.kind === 'town').map(({ p, i }) => ({ name: p.name, ...(p.invented ? { invented: true } : {}), population: p.pop, capital: p.capital, lon: p.lon, lat: p.lat, group: m.groupOf[i], changes: m.vecs[i].map((x, k) => (x ? k + 1 : 0)).filter(Boolean) })),
         isoglosses: m.described.map((d, k) => ({ change: d.n, label: d.label, edges: m.segs.filter((s) => s.changes.includes(k)).length })),
         bundles: { edges: m.bundleEdges, changesInvolved: m.bigBundle },
         cells: cellsOut,
     }, null, 1));
-    index.push({ country, file, language: NAME.get(m.langId) ?? m.langId, groups: m.groups.length, towns: m.towns.length, bundleEdges: m.bundleEdges });
+    if (m.towns.length > m.canonTowns) fs.writeFileSync(path.join(OUT, `${file}.villages.json`), JSON.stringify({
+        country, language: m.langId, note: 'Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).',
+        canonTowns: m.canonTowns, villages: m.towns.slice(m.canonTowns).map((t) => ({ name: t.name, ipa: t.ipa, meaning: t.meaning, rank: t.rank, population: t.pop, lon: t.lon, lat: t.lat })),
+    }, null, 1));
+    index.push({ country, file, language: NAME.get(m.langId) ?? m.langId, groups: m.groups.length, towns: m.canonTowns, villages: m.towns.length - m.canonTowns, bundleEdges: m.bundleEdges });
     console.log(`${country}: ${NAME.get(m.langId)} ${m.groups.length} groups, ${m.towns.length} towns, ${m.nodes.length} nodes (${Date.now() - t0} ms)`);
 }
-if (!only.length) {
+if (merge) {
+    const old = JSON.parse(fs.readFileSync(path.join(OUT, 'index.json'), 'utf8')).filter((x) => !countries.includes(x.country));
+    for (const x of old) {   // earlier pieces of a run: refresh from what they wrote
+        if (x.skipped) continue;
+        try { const j = JSON.parse(fs.readFileSync(path.join(OUT, `${x.file}.json`), 'utf8')); x.groups = j.groups.length; x.towns = j.towns.filter((t) => !t.invented).length; x.villages = j.towns.filter((t) => t.invented).length; x.bundleEdges = j.bundles.edges; } catch { /* keep */ }
+    }
+    index = [...old, ...index].sort((a, b) => a.country.localeCompare(b.country));
+}
+if (!only.length || merge) {
     const ok = index.filter((x) => !x.skipped), bad = index.filter((x) => x.skipped);
     fs.writeFileSync(path.join(OUT, 'index.html'), `<!doctype html><meta charset="utf-8"><title>Accent maps, ${YEAR} AFA</title>
 <style>body{font:15px Segoe UI,Arial,sans-serif;margin:24px;background:#fafafa;color:#111}h1{margin:0 0 6px}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(480px,1fr));gap:18px}figure{margin:0;background:#fff;border:1px solid #ddd;padding:8px}img{width:100%}figcaption{font-size:13px;color:#444}small{color:#555}</style>
 <h1>Accent maps, ${YEAR} AFA</h1><p>${ok.length} countries. For each, the changes its official language is already making, spread from the big towns by the gravity model (Trudgill 1974). Data beside each image as JSON.</p>
-<div class="g">${ok.map((x) => `<figure><a href="${x.file}.svg"><img loading="lazy" src="${x.file}.svg" alt="Accents of ${esc(x.country)}"></a><figcaption><b>${esc(x.country)}</b>: ${esc(x.language)}; ${x.groups} accents, ${x.towns} canon towns, ${x.bundleEdges} bundle edges. <a href="${x.file}.json">data</a></figcaption></figure>`).join('')}</div>
+<div class="g">${ok.map((x) => `<figure><a href="${x.file}.svg"><img loading="lazy" src="${x.file}.svg" alt="Accents of ${esc(x.country)}"></a><figcaption><b>${esc(x.country)}</b>: ${esc(x.language)}; ${x.groups} accents, ${x.towns} canon towns${x.villages ? ` + ${x.villages} invented villages` : ''}, ${x.bundleEdges} bundle edges. <a href="${x.file}.json">data</a></figcaption></figure>`).join('')}</div>
 ${bad.length ? `<h3>Not mapped</h3><ul>${bad.map((x) => `<li>${esc(x.country)}: <small>${esc(x.skipped)}</small></li>`).join('')}</ul>` : ''}`);
     fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify(index, null, 1));
 }

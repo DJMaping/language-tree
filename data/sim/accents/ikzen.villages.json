@@ -1,0 +1,134 @@
+{
+ "country": "Ikzen",
+ "language": "seljan",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Siksashomyki",
+   "ipa": "siksasho̞mʲki",
+   "meaning": "little front temple",
+   "rank": 1,
+   "population": 0.8,
+   "lon": 70.818,
+   "lat": 40.606
+  },
+  {
+   "name": "Sànhyi",
+   "ipa": "sa˨nhji",
+   "meaning": "wall",
+   "rank": 2,
+   "population": 0.4,
+   "lon": 84.742,
+   "lat": 37.801
+  },
+  {
+   "name": "Xixip",
+   "ipa": "ɕiɕip",
+   "meaning": "village",
+   "rank": 3,
+   "population": 0.267,
+   "lon": 75.738,
+   "lat": 42.059
+  },
+  {
+   "name": "Hihhomyki",
+   "ipa": "hihho̞mʲki",
+   "meaning": "direction temple",
+   "rank": 4,
+   "population": 0.2,
+   "lon": 70.319,
+   "lat": 35.671
+  },
+  {
+   "name": "Xaxirkxis",
+   "ipa": "ɕaɕiɾkɕis",
+   "meaning": "horse village",
+   "rank": 5,
+   "population": 0.16,
+   "lon": 77.648,
+   "lat": 38.214
+  },
+  {
+   "name": "Hikhomyki",
+   "ipa": "hikho̞mʲki",
+   "meaning": "frosts collectively temple",
+   "rank": 6,
+   "population": 0.133,
+   "lon": 69.137,
+   "lat": 30.968
+  },
+  {
+   "name": "Ráki",
+   "ipa": "ɾaː˥ki",
+   "meaning": "shadow temple",
+   "rank": 7,
+   "population": 0.114,
+   "lon": 72.124,
+   "lat": 44.669
+  },
+  {
+   "name": "Nih",
+   "ipa": "nih",
+   "meaning": "house",
+   "rank": 8,
+   "population": 0.1,
+   "lon": 81.723,
+   "lat": 39.771
+  },
+  {
+   "name": "Háríxixip",
+   "ipa": "ha˥ɾiː˥ɕiɕip",
+   "meaning": "clean village",
+   "rank": 9,
+   "population": 0.089,
+   "lon": 78.508,
+   "lat": 34.411
+  },
+  {
+   "name": "Hĩxapyas",
+   "ipa": "hĩɕapjas",
+   "meaning": "long road",
+   "rank": 10,
+   "population": 0.08,
+   "lon": 81.858,
+   "lat": 43.29
+  },
+  {
+   "name": "Xiyakxis",
+   "ipa": "ɕijakɕis",
+   "meaning": "wildness village",
+   "rank": 11,
+   "population": 0.073,
+   "lon": 74.458,
+   "lat": 32.76
+  },
+  {
+   "name": "Ráswoxapyas",
+   "ipa": "ɾaː˥swo̞ɕapjas",
+   "meaning": "dust road",
+   "rank": 12,
+   "population": 0.067,
+   "lon": 74.539,
+   "lat": 36.365
+  },
+  {
+   "name": "Monashomyki",
+   "ipa": "mo̞nasho̞mʲki",
+   "meaning": "little lightning temple",
+   "rank": 13,
+   "population": 0.062,
+   "lon": 67.335,
+   "lat": 38.382
+  },
+  {
+   "name": "Hniskàsronkan",
+   "ipa": "hniska˨sɾo̞nkan",
+   "meaning": "Midulan garden",
+   "rank": 14,
+   "population": 0.057,
+   "lon": 72.852,
+   "lat": 30.202
+  }
+ ]
+}

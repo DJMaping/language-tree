@@ -1,0 +1,125 @@
+{
+ "country": "Gaeiya",
+ "language": "emaran",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "Nìna",
+   "ipa": "ni˥na",
+   "meaning": "city",
+   "rank": 2,
+   "population": 1.425,
+   "lon": -31.35,
+   "lat": 55.452
+  },
+  {
+   "name": "Lëyèinìna",
+   "ipa": "ləje̞˥ni˥na",
+   "meaning": "lazyness city",
+   "rank": 3,
+   "population": 0.95,
+   "lon": -33.371,
+   "lat": 63.466
+  },
+  {
+   "name": "Nanì",
+   "ipa": "nani˥",
+   "meaning": "house",
+   "rank": 4,
+   "population": 0.713,
+   "lon": -25.948,
+   "lat": 50.775
+  },
+  {
+   "name": "Qlùnìna",
+   "ipa": "qlu˥ni˥na",
+   "meaning": "branch city",
+   "rank": 5,
+   "population": 0.57,
+   "lon": -25.768,
+   "lat": 71.736
+  },
+  {
+   "name": "Ki",
+   "ipa": "ki",
+   "meaning": "temple",
+   "rank": 6,
+   "population": 0.475,
+   "lon": -39.503,
+   "lat": 58.711
+  },
+  {
+   "name": "Iit'hi",
+   "ipa": "iːtʼhi",
+   "meaning": "temple",
+   "rank": 7,
+   "population": 0.407,
+   "lon": -18.457,
+   "lat": 67.3
+  },
+  {
+   "name": "Pwikyiit'hi",
+   "ipa": "pwikjiːtʼhi",
+   "meaning": "warmness temple",
+   "rank": 8,
+   "population": 0.356,
+   "lon": -23.247,
+   "lat": 62.163
+  },
+  {
+   "name": "Alëkëkìp",
+   "ipa": "aləkəki˥p",
+   "meaning": "channel village",
+   "rank": 9,
+   "population": 0.317,
+   "lon": -17.756,
+   "lat": 48.56
+  },
+  {
+   "name": "Këpàknìnyë",
+   "ipa": "kəpa˥kni˥njə",
+   "meaning": "side bridge",
+   "rank": 10,
+   "population": 0.285,
+   "lon": -17.792,
+   "lat": 54.764
+  },
+  {
+   "name": "Knria",
+   "ipa": "kɳia",
+   "meaning": "village",
+   "rank": 11,
+   "population": 0.259,
+   "lon": -39.866,
+   "lat": 53.896
+  },
+  {
+   "name": "Haahu",
+   "ipa": "haahu",
+   "meaning": "top well",
+   "rank": 12,
+   "population": 0.238,
+   "lon": -38.301,
+   "lat": 69.643
+  },
+  {
+   "name": "Nàki",
+   "ipa": "na˥ki",
+   "meaning": "moisture temple",
+   "rank": 13,
+   "population": 0.219,
+   "lon": -21.809,
+   "lat": 58.881
+  },
+  {
+   "name": "Hwanàmpyei",
+   "ipa": "hwana˥mpje̞",
+   "meaning": "middle field",
+   "rank": 14,
+   "population": 0.204,
+   "lon": -22.773,
+   "lat": 48.109
+  }
+ ]
+}

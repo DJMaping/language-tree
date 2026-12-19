@@ -11,68 +11,68 @@
  "changes": [
   {
    "n": 1,
-   "label": "loss of the reduced vowel between consonants",
-   "shareOfBasicWords": 0.271,
+   "label": "intervocalic voicing",
+   "shareOfBasicWords": 0.265,
    "placesWithIt": 0.23770491803278687,
    "example": {
-    "gloss": "this",
-    "standard": "kërulqalę",
-    "local": "krulqalę"
+    "gloss": "there",
+    "standard": "lùkpu",
+    "local": "lùgbu"
    }
   },
   {
    "n": 2,
-   "label": "t͡ɕ > ɕ",
-   "shareOfBasicWords": 0.335,
+   "label": "velar consonants round before a rounded back vowel",
+   "shareOfBasicWords": 0.121,
    "placesWithIt": 0.48360655737704916,
    "example": {
-    "gloss": "I",
-    "standard": "qę",
-    "local": "xę"
+    "gloss": "what",
+    "standard": "doaraku",
+    "local": "doarakwu"
    }
   },
   {
    "n": 3,
-   "label": "intervocalic voicing",
-   "shareOfBasicWords": 0.25,
+   "label": "voiceless stops aspirate word-initially",
+   "shareOfBasicWords": 0.133,
    "placesWithIt": 0.5983606557377049,
    "example": {
-    "gloss": "there",
-    "standard": "lùkę",
-    "local": "lùgę"
+    "gloss": "here",
+    "standard": "tuhi",
+    "local": "thuhi"
    }
   },
   {
    "n": 4,
-   "label": "stressed ɛ > jɛ",
-   "shareOfBasicWords": 0.186,
+   "label": "intervocalic flapping",
+   "shareOfBasicWords": 0.083,
    "placesWithIt": 0.3114754098360656,
    "example": {
-    "gloss": "I",
-    "standard": "qę",
-    "local": "qyę"
+    "gloss": "four",
+    "standard": "ryaadoarya",
+    "local": "ryaaroarya"
    }
   },
   {
    "n": 5,
-   "label": "syncope (loss of a medial unstressed vowel)",
-   "shareOfBasicWords": 0.119,
+   "label": "cluster simplification",
+   "shareOfBasicWords": 0.112,
    "placesWithIt": 0.5163934426229508,
    "example": {
-    "gloss": "four",
-    "standard": "ratëlęrę",
-    "local": "ratlęrę"
+    "gloss": "many",
+    "standard": "naddi",
+    "local": "nadi"
    }
   },
   {
    "n": 6,
-   "label": "ə > i",
-   "shareOfBasicWords": 0.309,
+   "label": "breaking before a liquid",
+   "shareOfBasicWords": 0.032,
    "placesWithIt": 0.47540983606557374,
    "example": {
-    "gloss": "this",
-    "standard": "kërulqalę",
-    "local": "kirulqalę"
+    "gloss": "knee",
+    "standard": "hyèiràahu",
+    "local": "hyèhàràahu"
    }
   }
  ],
@@ -207,32 +207,32 @@
  "isoglosses": [
   {
    "change": 1,
-   "label": "loss of the reduced vowel between consonants",
+   "label": "intervocalic voicing",
    "edges": 20
   },
   {
    "change": 2,
-   "label": "t͡ɕ > ɕ",
+   "label": "velar consonants round before a rounded back vowel",
    "edges": 32
   },
   {
    "change": 3,
-   "label": "intervocalic voicing",
+   "label": "voiceless stops aspirate word-initially",
    "edges": 19
   },
   {
    "change": 4,
-   "label": "stressed ɛ > jɛ",
+   "label": "intervocalic flapping",
    "edges": 22
   },
   {
    "change": 5,
-   "label": "syncope (loss of a medial unstressed vowel)",
+   "label": "cluster simplification",
    "edges": 28
   },
   {
    "change": 6,
-   "label": "ə > i",
+   "label": "breaking before a liquid",
    "edges": 27
   }
  ],

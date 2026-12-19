@@ -1,0 +1,134 @@
+{
+ "country": "Saa",
+ "language": "estijan",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Risha",
+   "ipa": "riʃa",
+   "meaning": "bridge",
+   "rank": 1,
+   "population": 0.8,
+   "lon": 105.548,
+   "lat": 13.121
+  },
+  {
+   "name": "Nilyi",
+   "ipa": "nilji",
+   "meaning": "edge house",
+   "rank": 2,
+   "population": 0.4,
+   "lon": 107.616,
+   "lat": 17.219
+  },
+  {
+   "name": "Shwoshailyi",
+   "ipa": "ʃwo̞ʃailji",
+   "meaning": "lake house",
+   "rank": 3,
+   "population": 0.267,
+   "lon": 104.254,
+   "lat": 14.934
+  },
+  {
+   "name": "Pid'uslòhnrkën",
+   "ipa": "piɗuslo˥ɳkən",
+   "meaning": "weed garden",
+   "rank": 4,
+   "population": 0.2,
+   "lon": 104.317,
+   "lat": 13.481
+  },
+  {
+   "name": "Nikshèf",
+   "ipa": "nikʃe˥f",
+   "meaning": "flood city",
+   "rank": 5,
+   "population": 0.16,
+   "lon": 108.035,
+   "lat": 14.279
+  },
+  {
+   "name": "Slòhnrkën",
+   "ipa": "slo˥ɳkən",
+   "meaning": "garden",
+   "rank": 6,
+   "population": 0.133,
+   "lon": 106.29,
+   "lat": 14.961
+  },
+  {
+   "name": "Uki",
+   "ipa": "uki",
+   "meaning": "thunder temple",
+   "rank": 7,
+   "population": 0.114,
+   "lon": 109.425,
+   "lat": 16.743
+  },
+  {
+   "name": "Ilyi",
+   "ipa": "ilji",
+   "meaning": "house",
+   "rank": 8,
+   "population": 0.1,
+   "lon": 108.621,
+   "lat": 17.803
+  },
+  {
+   "name": "Shid'su",
+   "ipa": "ʃiɗsu",
+   "meaning": "village",
+   "rank": 9,
+   "population": 0.089,
+   "lon": 105.198,
+   "lat": 15.14
+  },
+  {
+   "name": "Shëshayayi",
+   "ipa": "ʃəʃajaji",
+   "meaning": "mouses collectively house",
+   "rank": 10,
+   "population": 0.08,
+   "lon": 108.949,
+   "lat": 15.332
+  },
+  {
+   "name": "Shwoshashi",
+   "ipa": "ʃwo̞ʃaʃi",
+   "meaning": "lake temple",
+   "rank": 11,
+   "population": 0.073,
+   "lon": 102.743,
+   "lat": 14.054
+  },
+  {
+   "name": "Serayxapyàf",
+   "ipa": "serajɕapja˥f",
+   "meaning": "sick road",
+   "rank": 12,
+   "population": 0.067,
+   "lon": 106.274,
+   "lat": 16.398
+  },
+  {
+   "name": "Ria",
+   "ipa": "ria",
+   "meaning": "bridge",
+   "rank": 13,
+   "population": 0.062,
+   "lon": 107.194,
+   "lat": 13.447
+  },
+  {
+   "name": "Sòhkshèf",
+   "ipa": "so˥kʃe˥f",
+   "meaning": "important city",
+   "rank": 14,
+   "population": 0.057,
+   "lon": 106.031,
+   "lat": 13.998
+  }
+ ]
+}

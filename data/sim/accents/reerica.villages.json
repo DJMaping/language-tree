@@ -1,0 +1,125 @@
+{
+ "country": "Reerica",
+ "language": "emaran",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "'hukëkìp",
+   "ipa": "ʔhukəki˥p",
+   "meaning": "of or like dust village",
+   "rank": 2,
+   "population": 0.785,
+   "lon": 111.813,
+   "lat": 5.49
+  },
+  {
+   "name": "Ë'yei",
+   "ipa": "əʔje̞",
+   "meaning": "wall",
+   "rank": 3,
+   "population": 0.523,
+   "lon": 110.898,
+   "lat": 5.876
+  },
+  {
+   "name": "T'ànanì",
+   "ipa": "tʼa˥nani˥",
+   "meaning": "duck house",
+   "rank": 4,
+   "population": 0.393,
+   "lon": 111.283,
+   "lat": 7.43
+  },
+  {
+   "name": "Nikyònyë",
+   "ipa": "nikjo̞˥njə",
+   "meaning": "place of fin bridge",
+   "rank": 5,
+   "population": 0.314,
+   "lon": 112.799,
+   "lat": 7.352
+  },
+  {
+   "name": "Ki",
+   "ipa": "ki",
+   "meaning": "temple",
+   "rank": 6,
+   "population": 0.262,
+   "lon": 108.2,
+   "lat": 4.241
+  },
+  {
+   "name": "Hnëkàlnìna",
+   "ipa": "hnəka˥lni˥na",
+   "meaning": "without spider city",
+   "rank": 7,
+   "population": 0.224,
+   "lon": 110.23,
+   "lat": 8.564
+  },
+  {
+   "name": "Nìna",
+   "ipa": "ni˥na",
+   "meaning": "city",
+   "rank": 8,
+   "population": 0.196,
+   "lon": 108.949,
+   "lat": 5.592
+  },
+  {
+   "name": "Ëmnày",
+   "ipa": "əmna˥j",
+   "meaning": "well",
+   "rank": 9,
+   "population": 0.174,
+   "lon": 111.235,
+   "lat": 8.379
+  },
+  {
+   "name": "Àmnày",
+   "ipa": "a˥mna˥j",
+   "meaning": "wolf well",
+   "rank": 10,
+   "population": 0.157,
+   "lon": 112.126,
+   "lat": 6.656
+  },
+  {
+   "name": "Lukwòkëkìp",
+   "ipa": "lukwo˥kəki˥p",
+   "meaning": "equator village",
+   "rank": 11,
+   "population": 0.143,
+   "lon": 109.738,
+   "lat": 4.699
+  },
+  {
+   "name": "Khikiknria",
+   "ipa": "khikikɳia",
+   "meaning": "full village",
+   "rank": 12,
+   "population": 0.131,
+   "lon": 107.718,
+   "lat": 5.153
+  },
+  {
+   "name": "Hyëwap",
+   "ipa": "hjəwap",
+   "meaning": "ant road",
+   "rank": 13,
+   "population": 0.121,
+   "lon": 110.936,
+   "lat": 4.627
+  },
+  {
+   "name": "Nlëkìinanì",
+   "ipa": "nləkiː˥nani˥",
+   "meaning": "little Long Ruto house",
+   "rank": 14,
+   "population": 0.112,
+   "lon": 107.696,
+   "lat": 2.113
+  }
+ ]
+}

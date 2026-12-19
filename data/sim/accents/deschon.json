@@ -9,68 +9,64 @@
  "changes": [
   {
    "n": 1,
-   "label": "syncope (loss of a medial unstressed vowel)",
-   "shareOfBasicWords": 0.036,
+   "label": "ua > u",
+   "shareOfBasicWords": 0.071,
    "placesWithIt": 0.22777777777777777,
    "example": {
-    "gloss": "hand",
-    "standard": "lanyonap'",
-    "local": "lanynap'"
+    "gloss": "three",
+    "standard": "'a'uavye'",
+    "local": "'a'uvye'"
    }
   },
   {
    "n": 2,
-   "label": "loss of coda h with compensatory lengthening",
-   "shareOfBasicWords": 0.1,
+   "label": "vowel nasalisation before a nasal coda",
+   "shareOfBasicWords": 0.099,
    "placesWithIt": 0.45,
    "example": {
-    "gloss": "two",
-    "standard": "loh",
-    "local": "lo"
+    "gloss": "not",
+    "standard": "b''yenyealyan",
+    "local": "b''yenyealyãn"
    }
   },
   {
    "n": 3,
-   "label": "e merges into i",
-   "shareOfBasicWords": 0.395,
+   "label": "ɔ raises",
+   "shareOfBasicWords": 0.292,
    "placesWithIt": 0.6055555555555555,
-   "example": {
-    "gloss": "how",
-    "standard": "shet'",
-    "local": "shit'"
-   }
+   "example": null
   },
   {
    "n": 4,
-   "label": "loss of coda n with compensatory lengthening",
-   "shareOfBasicWords": 0.073,
+   "label": "intervocalic spirantisation",
+   "shareOfBasicWords": 0.035,
    "placesWithIt": 0.2388888888888889,
    "example": {
-    "gloss": "not",
-    "standard": "b'yin",
-    "local": "b'yi"
+    "gloss": "die",
+    "standard": "earrob''yaryex",
+    "local": "earrovyaryex"
    }
   },
   {
    "n": 5,
-   "label": "intervocalic voicing",
-   "shareOfBasicWords": 0.095,
+   "label": "the voiced fricatives merge with the voiceless",
+   "shareOfBasicWords": 0.24,
    "placesWithIt": 0.55,
    "example": {
-    "gloss": "swim",
-    "standard": "d'wot'a",
-    "local": "d'wod'a"
+    "gloss": "we",
+    "standard": "olovyeary",
+    "local": "olofyeary"
    }
   },
   {
    "n": 6,
-   "label": "the unstressed vowel of a first syllable is lost (CVCV́ > CCV́)",
-   "shareOfBasicWords": 0.182,
+   "label": "k > t͡ʃ before a front vowel",
+   "shareOfBasicWords": 0.042,
    "placesWithIt": 0.5555555555555556,
    "example": {
-    "gloss": "one",
-    "standard": "hola",
-    "local": "hla"
+    "gloss": "servant",
+    "standard": "kkarra",
+    "local": "kcharra"
    }
   }
  ],
@@ -205,32 +201,32 @@
  "isoglosses": [
   {
    "change": 1,
-   "label": "syncope (loss of a medial unstressed vowel)",
+   "label": "ua > u",
    "edges": 24
   },
   {
    "change": 2,
-   "label": "loss of coda h with compensatory lengthening",
+   "label": "vowel nasalisation before a nasal coda",
    "edges": 33
   },
   {
    "change": 3,
-   "label": "e merges into i",
+   "label": "ɔ raises",
    "edges": 19
   },
   {
    "change": 4,
-   "label": "loss of coda n with compensatory lengthening",
+   "label": "intervocalic spirantisation",
    "edges": 22
   },
   {
    "change": 5,
-   "label": "intervocalic voicing",
+   "label": "the voiced fricatives merge with the voiceless",
    "edges": 21
   },
   {
    "change": 6,
-   "label": "the unstressed vowel of a first syllable is lost (CVCV́ > CCV́)",
+   "label": "k > t͡ʃ before a front vowel",
    "edges": 29
   }
  ],

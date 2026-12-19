@@ -10,67 +10,67 @@
   {
    "n": 1,
    "label": "o merges into u",
-   "shareOfBasicWords": 0.061,
+   "shareOfBasicWords": 0.059,
    "placesWithIt": 0.5451388888888888,
    "example": {
     "gloss": "big",
-    "standard": "lifirizo",
-    "local": "lifirizu"
+    "standard": "lifohrisso",
+    "local": "lifohrissu"
    }
   },
   {
    "n": 2,
-   "label": "z merges into ʒ",
-   "shareOfBasicWords": 0.089,
+   "label": "d͡ʒ > ʒ",
+   "shareOfBasicWords": 0.169,
    "placesWithIt": 0.5243055555555556,
    "example": {
-    "gloss": "four",
-    "standard": "uzi",
-    "local": "uzhi"
+    "gloss": "all",
+    "standard": "b'yiji",
+    "local": "b'yizhi"
    }
   },
   {
    "n": 3,
-   "label": "intervocalic spirantisation",
-   "shareOfBasicWords": 0.188,
+   "label": "aspirated stops lose their aspiration",
+   "shareOfBasicWords": 0.137,
    "placesWithIt": 0.4722222222222222,
    "example": {
-    "gloss": "wide",
-    "standard": "eigbu",
-    "local": "eighu"
+    "gloss": "how",
+    "standard": "phyarǫ",
+    "local": "pyarǫ"
    }
   },
   {
    "n": 4,
    "label": "epenthesis in a liquid cluster",
-   "shareOfBasicWords": 0.099,
+   "shareOfBasicWords": 0.122,
    "placesWithIt": 0.2777777777777778,
    "example": {
-    "gloss": "some",
-    "standard": "b'yrei",
-    "local": "b'yërei"
+    "gloss": "we",
+    "standard": "lahra",
+    "local": "lahohra"
    }
   },
   {
    "n": 5,
-   "label": "z merges into n",
-   "shareOfBasicWords": 0.089,
+   "label": "syncope (loss of a medial unstressed vowel)",
+   "shareOfBasicWords": 0.106,
    "placesWithIt": 0.4166666666666667,
    "example": {
-    "gloss": "four",
-    "standard": "uzi",
-    "local": "uni"
+    "gloss": "snake",
+    "standard": "hanǫha",
+    "local": "hanha"
    }
   },
   {
    "n": 6,
-   "label": "cluster simplification",
-   "shareOfBasicWords": 0.122,
+   "label": "s merges into θ",
+   "shareOfBasicWords": 0.102,
    "placesWithIt": 0.4131944444444444,
    "example": {
-    "gloss": "few",
-    "standard": "d'wǫ",
-    "local": "wǫ"
+    "gloss": "four",
+    "standard": "usi",
+    "local": "uthi"
    }
   }
  ],
@@ -225,12 +225,12 @@
   },
   {
    "change": 2,
-   "label": "z merges into ʒ",
+   "label": "d͡ʒ > ʒ",
    "edges": 45
   },
   {
    "change": 3,
-   "label": "intervocalic spirantisation",
+   "label": "aspirated stops lose their aspiration",
    "edges": 47
   },
   {
@@ -240,12 +240,12 @@
   },
   {
    "change": 5,
-   "label": "z merges into n",
+   "label": "syncope (loss of a medial unstressed vowel)",
    "edges": 59
   },
   {
    "change": 6,
-   "label": "cluster simplification",
+   "label": "s merges into θ",
    "edges": 59
   }
  ],

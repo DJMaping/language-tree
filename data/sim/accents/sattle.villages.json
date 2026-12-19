@@ -1,0 +1,125 @@
+{
+ "country": "Sattle",
+ "language": "sattlean",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "Rreilushyei",
+   "ipa": "re̞luʃje̞",
+   "meaning": "ash garden",
+   "rank": 2,
+   "population": 0.595,
+   "lon": 100.29,
+   "lat": 6.35
+  },
+  {
+   "name": "Iwahkona",
+   "ipa": "iwahkɔna",
+   "meaning": "stone temple",
+   "rank": 3,
+   "population": 0.397,
+   "lon": 98.892,
+   "lat": 4.153
+  },
+  {
+   "name": "'uanu",
+   "ipa": "ʔuanu",
+   "meaning": "garden",
+   "rank": 4,
+   "population": 0.297,
+   "lon": 97.001,
+   "lat": 4.68
+  },
+  {
+   "name": "Palarrarria",
+   "ipa": "palararia",
+   "meaning": "field",
+   "rank": 5,
+   "population": 0.238,
+   "lon": 99.309,
+   "lat": 5.397
+  },
+  {
+   "name": "Paipalarrarria",
+   "ipa": "paipalararia",
+   "meaning": "Samvor field",
+   "rank": 6,
+   "population": 0.198,
+   "lon": 98.365,
+   "lat": 6.223
+  },
+  {
+   "name": "'ia'uanu",
+   "ipa": "ʔiaʔuanu",
+   "meaning": "thin garden",
+   "rank": 7,
+   "population": 0.17,
+   "lon": 97.615,
+   "lat": 3.64
+  },
+  {
+   "name": "Weipyurrunyeipa",
+   "ipa": "we̞pjurunje̞pa",
+   "meaning": "east city",
+   "rank": 8,
+   "population": 0.149,
+   "lon": 102.704,
+   "lat": 4.539
+  },
+  {
+   "name": "Eimrray",
+   "ipa": "e̞mraj",
+   "meaning": "well",
+   "rank": 9,
+   "population": 0.132,
+   "lon": 101.484,
+   "lat": 6.12
+  },
+  {
+   "name": "Shilei'il'a",
+   "ipa": "ʃile̞ʔilʔa",
+   "meaning": "island well",
+   "rank": 10,
+   "population": 0.119,
+   "lon": 99.94,
+   "lat": 4.673
+  },
+  {
+   "name": "T'upirrealayurru",
+   "ipa": "tʼupirealajuru",
+   "meaning": "deer wall",
+   "rank": 11,
+   "population": 0.108,
+   "lon": 103.935,
+   "lat": 5.227
+  },
+  {
+   "name": "Kumanonu",
+   "ipa": "kumanɔnu",
+   "meaning": "village",
+   "rank": 12,
+   "population": 0.099,
+   "lon": 97.11,
+   "lat": 6.315
+  },
+  {
+   "name": "Na'ei'il'a",
+   "ipa": "naʔe̞ʔilʔa",
+   "meaning": "honest well",
+   "rank": 13,
+   "population": 0.092,
+   "lon": 103.18,
+   "lat": 5.735
+  },
+  {
+   "name": "Lilurrunyeipa",
+   "ipa": "lilurunje̞pa",
+   "meaning": "without snow city",
+   "rank": 14,
+   "population": 0.085,
+   "lon": 100.075,
+   "lat": 3.462
+  }
+ ]
+}

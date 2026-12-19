@@ -11,68 +11,64 @@
  "changes": [
   {
    "n": 1,
-   "label": "intervocalic voicing",
-   "shareOfBasicWords": 0.38,
+   "label": "e̞ lowers",
+   "shareOfBasicWords": 0.324,
    "placesWithIt": 0.5622489959839357,
-   "example": {
-    "gloss": "how",
-    "standard": "hit'o",
-    "local": "hid'o"
-   }
+   "example": null
   },
   {
    "n": 2,
-   "label": "cluster simplification",
-   "shareOfBasicWords": 0.032,
+   "label": "intervocalic voicing",
+   "shareOfBasicWords": 0.409,
    "placesWithIt": 0.23493975903614459,
    "example": {
-    "gloss": "they",
-    "standard": "latta",
-    "local": "lata"
+    "gloss": "we",
+    "standard": "hulupisharra",
+    "local": "hulubisharra"
    }
   },
   {
    "n": 3,
    "label": "voiceless stops aspirate word-initially",
-   "shareOfBasicWords": 0.255,
+   "shareOfBasicWords": 0.299,
    "placesWithIt": 0.357429718875502,
    "example": {
-    "gloss": "not",
-    "standard": "p'iilaa",
-    "local": "ph'iilaa"
+    "gloss": "one",
+    "standard": "talu",
+    "local": "thalu"
    }
   },
   {
    "n": 4,
-   "label": "t merges into ɗ",
-   "shareOfBasicWords": 0.162,
+   "label": "syncope (loss of a medial unstressed vowel)",
+   "shareOfBasicWords": 0.409,
    "placesWithIt": 0.6144578313253012,
    "example": {
     "gloss": "they",
-    "standard": "latta",
-    "local": "lad'd'a"
+    "standard": "lahafa",
+    "local": "lahfa"
    }
   },
   {
    "n": 5,
-   "label": "syncope (loss of a medial unstressed vowel)",
-   "shareOfBasicWords": 0.134,
+   "label": "stressed e̞ > je̞",
+   "shareOfBasicWords": 0.211,
    "placesWithIt": 0.3092369477911647,
    "example": {
-    "gloss": "I",
-    "standard": "omilo",
-    "local": "omlo"
+    "gloss": "other",
+    "standard": "ulehap'u",
+    "local": "ulyehap'u"
    }
   },
   {
    "n": 6,
-   "label": "ia > i",
-   "shareOfBasicWords": 0.093,
+   "label": "labials turn soft before front vowels",
+   "shareOfBasicWords": 0.34,
    "placesWithIt": 0.3192771084337349,
    "example": {
-    "gloss": "big",
-    "standard": "'ia",
-    "local": "'i"
+    "gloss": "we",
+    "standard": "hulupisharra",
+    "local": "hulupyisharra"
    }
   }
  ],
@@ -205,12 +201,12 @@
  "isoglosses": [
   {
    "change": 1,
-   "label": "intervocalic voicing",
+   "label": "e̞ lowers",
    "edges": 63
   },
   {
    "change": 2,
-   "label": "cluster simplification",
+   "label": "intervocalic voicing",
    "edges": 62
   },
   {
@@ -220,17 +216,17 @@
   },
   {
    "change": 4,
-   "label": "t merges into ɗ",
+   "label": "syncope (loss of a medial unstressed vowel)",
    "edges": 58
   },
   {
    "change": 5,
-   "label": "syncope (loss of a medial unstressed vowel)",
+   "label": "stressed e̞ > je̞",
    "edges": 71
   },
   {
    "change": 6,
-   "label": "ia > i",
+   "label": "labials turn soft before front vowels",
    "edges": 76
   }
  ],

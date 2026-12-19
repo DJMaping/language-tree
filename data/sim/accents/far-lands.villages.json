@@ -1,0 +1,134 @@
+{
+ "country": "Far Lands",
+ "language": "verstian",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Koweihyeiki",
+   "ipa": "kowe̞hje̞ki",
+   "meaning": "rotten temple",
+   "rank": 1,
+   "population": 0.8,
+   "lon": -112.427,
+   "lat": -45.666
+  },
+  {
+   "name": "Hyeiki",
+   "ipa": "hje̞ki",
+   "meaning": "temple",
+   "rank": 2,
+   "population": 0.4,
+   "lon": -117.968,
+   "lat": -43.439
+  },
+  {
+   "name": "Rànadoaruku",
+   "ipa": "ra˥nado̞ːruku",
+   "meaning": "little louse hill",
+   "rank": 3,
+   "population": 0.267,
+   "lon": -123.179,
+   "lat": -41.251
+  },
+  {
+   "name": "Oalikkoarèitu",
+   "ipa": "o̞ːlikko̞ːre̞˥tu",
+   "meaning": "blizzard house",
+   "rank": 4,
+   "population": 0.2,
+   "lon": -109.626,
+   "lat": -40.655
+  },
+  {
+   "name": "Ranikuru",
+   "ipa": "ranikuru",
+   "meaning": "single city",
+   "rank": 5,
+   "population": 0.16,
+   "lon": -114.639,
+   "lat": -41.865
+  },
+  {
+   "name": "Iweiru",
+   "ipa": "iwe̞ru",
+   "meaning": "of or like seed city",
+   "rank": 6,
+   "population": 0.133,
+   "lon": -102.207,
+   "lat": -42.855
+  },
+  {
+   "name": "Rikpukumyuki",
+   "ipa": "rik͡pukumjuki",
+   "meaning": "purple temple",
+   "rank": 7,
+   "population": 0.114,
+   "lon": -119.181,
+   "lat": -40.526
+  },
+  {
+   "name": "Nèhkùlkoaraku",
+   "ipa": "ne˥ku˥lko̞ːraku",
+   "meaning": "without swan garden",
+   "rank": 8,
+   "population": 0.1,
+   "lon": -131.604,
+   "lat": -41.742
+  },
+  {
+   "name": "Ru",
+   "ipa": "ru",
+   "meaning": "city",
+   "rank": 9,
+   "population": 0.089,
+   "lon": -115.701,
+   "lat": -39.051
+  },
+  {
+   "name": "Lanadoaruku",
+   "ipa": "lanado̞ːruku",
+   "meaning": "Cilunta hill",
+   "rank": 10,
+   "population": 0.08,
+   "lon": -127.097,
+   "lat": -39.928
+  },
+  {
+   "name": "Kikinqmyuki",
+   "ipa": "kikiɴmjuki",
+   "meaning": "oaks collectively temple",
+   "rank": 11,
+   "population": 0.073,
+   "lon": -112.087,
+   "lat": -37.724
+  },
+  {
+   "name": "Topeimyuki",
+   "ipa": "tope̞mjuki",
+   "meaning": "deer temple",
+   "rank": 12,
+   "population": 0.067,
+   "lon": -106.992,
+   "lat": -44.09
+  },
+  {
+   "name": "Kalùru",
+   "ipa": "kalu˥ru",
+   "meaning": "place of island village",
+   "rank": 13,
+   "population": 0.062,
+   "lon": -127.155,
+   "lat": -43.174
+  },
+  {
+   "name": "Yereiyeiki",
+   "ipa": "jəre̞je̞ki",
+   "meaning": "hemp temple",
+   "rank": 14,
+   "population": 0.057,
+   "lon": -103.736,
+   "lat": -40.114
+  }
+ ]
+}

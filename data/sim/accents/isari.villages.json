@@ -1,0 +1,125 @@
+{
+ "country": "Isari",
+ "language": "alqiran",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "Nia'inryoryih",
+   "ipa": "niaʔinrʲorʲih",
+   "meaning": "mouse bridge",
+   "rank": 2,
+   "population": 0.535,
+   "lon": -0.046,
+   "lat": -3.596
+  },
+  {
+   "name": "D'hyęryafi",
+   "ipa": "ɗhjɛrʲafi",
+   "meaning": "arid fence",
+   "rank": 3,
+   "population": 0.357,
+   "lon": 3.715,
+   "lat": -1.26
+  },
+  {
+   "name": "Rwakhi",
+   "ipa": "rwakʰi",
+   "meaning": "shore temple",
+   "rank": 4,
+   "population": 0.268,
+   "lon": -2.921,
+   "lat": -3.769
+  },
+  {
+   "name": "Ryaharyaa",
+   "ipa": "rʲaharʲaa",
+   "meaning": "bear city",
+   "rank": 5,
+   "population": 0.214,
+   "lon": -4.09,
+   "lat": -3.452
+  },
+  {
+   "name": "Tokhi",
+   "ipa": "tokʰi",
+   "meaning": "great sea temple",
+   "rank": 6,
+   "population": 0.178,
+   "lon": 1.703,
+   "lat": -3.22
+  },
+  {
+   "name": "Wangafryoryih",
+   "ipa": "waŋafrʲorʲih",
+   "meaning": "hay bridge",
+   "rank": 7,
+   "population": 0.153,
+   "lon": -2.039,
+   "lat": -4.592
+  },
+  {
+   "name": "Hnyikhwaryoryih",
+   "ipa": "hnʲixʷarʲorʲih",
+   "meaning": "oats bridge",
+   "rank": 8,
+   "population": 0.134,
+   "lon": 5.919,
+   "lat": -1.674
+  },
+  {
+   "name": "Fox",
+   "ipa": "foɕ",
+   "meaning": "garden",
+   "rank": 9,
+   "population": 0.119,
+   "lon": -1.698,
+   "lat": -3.516
+  },
+  {
+   "name": "Tryairyoryih",
+   "ipa": "trʲairʲorʲih",
+   "meaning": "fox bridge",
+   "rank": 10,
+   "population": 0.107,
+   "lon": 0.089,
+   "lat": -2.677
+  },
+  {
+   "name": "Taryoryih",
+   "ipa": "tarʲorʲih",
+   "meaning": "angry bridge",
+   "rank": 11,
+   "population": 0.097,
+   "lon": 3.268,
+   "lat": -2.126
+  },
+  {
+   "name": "Ryaa",
+   "ipa": "rʲaa",
+   "meaning": "city",
+   "rank": 12,
+   "population": 0.089,
+   "lon": 0.746,
+   "lat": -4.127
+  },
+  {
+   "name": "Taryaa",
+   "ipa": "tarʲaa",
+   "meaning": "angry city",
+   "rank": 13,
+   "population": 0.082,
+   "lon": 10.015,
+   "lat": 0.203
+  },
+  {
+   "name": "Woxiryafi",
+   "ipa": "woɕirʲafi",
+   "meaning": "wave fence",
+   "rank": 14,
+   "population": 0.076,
+   "lon": 7.35,
+   "lat": -1.169
+  }
+ ]
+}

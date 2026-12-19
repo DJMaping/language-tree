@@ -9,68 +9,68 @@
  "changes": [
   {
    "n": 1,
-   "label": "the voiced fricatives merge with the voiceless",
-   "shareOfBasicWords": 0.153,
+   "label": "nasal place assimilation",
+   "shareOfBasicWords": 0.04,
    "placesWithIt": 0.24475524475524477,
    "example": {
-    "gloss": "five",
-    "standard": "phhovyaah",
-    "local": "phhophyaah"
+    "gloss": "law",
+    "standard": "rwohmti",
+    "local": "rwohnti"
    }
   },
   {
    "n": 2,
-   "label": "ŋ merges into n",
-   "shareOfBasicWords": 0.085,
+   "label": "voiceless stops aspirate word-initially",
+   "shareOfBasicWords": 0.046,
    "placesWithIt": 0.4428904428904429,
    "example": {
-    "gloss": "four",
-    "standard": "xãngrya",
-    "local": "xãnrya"
+    "gloss": "Virsha",
+    "standard": "taryirwoh",
+    "local": "tharyirwoh"
    }
   },
   {
    "n": 3,
-   "label": "syncope (loss of a medial unstressed vowel)",
-   "shareOfBasicWords": 0.072,
+   "label": "aspirated stops lose their aspiration",
+   "shareOfBasicWords": 0.318,
    "placesWithIt": 0.2937062937062937,
    "example": {
-    "gloss": "dust",
-    "standard": "fyët'yufu",
-    "local": "fyët'yfu"
+    "gloss": "here",
+    "standard": "khwoh",
+    "local": "kwoh"
    }
   },
   {
    "n": 4,
-   "label": "epenthesis in a liquid cluster",
-   "shareOfBasicWords": 0.068,
+   "label": "ə merges into e̞",
+   "shareOfBasicWords": 0.054,
    "placesWithIt": 0.2634032634032634,
    "example": {
-    "gloss": "when",
-    "standard": "th'sharyeibryei",
-    "local": "th'sharyeibeiryei"
+    "gloss": "wife",
+    "standard": "ryëngima",
+    "local": "ryeingima"
    }
   },
   {
    "n": 5,
-   "label": "ə raises",
-   "shareOfBasicWords": 0.055,
+   "label": "o̞ merges into o",
+   "shareOfBasicWords": 0.252,
    "placesWithIt": 0.42424242424242425,
    "example": {
-    "gloss": "and",
-    "standard": "hăheizya",
-    "local": "hëheizya"
+    "gloss": "here",
+    "standard": "khwoh",
+    "local": "khwo"
    }
   },
   {
    "n": 6,
-   "label": "h is lost",
-   "shareOfBasicWords": 0.25,
+   "label": "syncope (loss of a medial unstressed vowel)",
+   "shareOfBasicWords": 0.146,
    "placesWithIt": 0.43123543123543123,
    "example": {
-    "gloss": "who",
-    "standard": "khhuh",
-    "local": "khhu"
+    "gloss": "mist",
+    "standard": "lëlyaferyę",
+    "local": "lëlyafryę"
    }
   }
  ],
@@ -223,32 +223,32 @@
  "isoglosses": [
   {
    "change": 1,
-   "label": "the voiced fricatives merge with the voiceless",
+   "label": "nasal place assimilation",
    "edges": 57
   },
   {
    "change": 2,
-   "label": "ŋ merges into n",
+   "label": "voiceless stops aspirate word-initially",
    "edges": 39
   },
   {
    "change": 3,
-   "label": "syncope (loss of a medial unstressed vowel)",
+   "label": "aspirated stops lose their aspiration",
    "edges": 46
   },
   {
    "change": 4,
-   "label": "epenthesis in a liquid cluster",
+   "label": "ə merges into e̞",
    "edges": 57
   },
   {
    "change": 5,
-   "label": "ə raises",
+   "label": "o̞ merges into o",
    "edges": 36
   },
   {
    "change": 6,
-   "label": "h is lost",
+   "label": "syncope (loss of a medial unstressed vowel)",
    "edges": 41
   }
  ],

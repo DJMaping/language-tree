@@ -9,68 +9,68 @@
  "changes": [
   {
    "n": 1,
-   "label": "nasal place assimilation",
-   "shareOfBasicWords": 0.044,
+   "label": "o̞˥ raises",
+   "shareOfBasicWords": 0.121,
    "placesWithIt": 0.4567669172932331,
    "example": {
-    "gloss": "skin",
-    "standard": "hap'aḥem'u",
-    "local": "hap'aḥenq'u"
+    "gloss": "when",
+    "standard": "t'òhlip'",
+    "local": "t'òlip'"
    }
   },
   {
    "n": 2,
-   "label": "intervocalic voicing",
-   "shareOfBasicWords": 0.204,
+   "label": "apocope (loss of the final unstressed vowel)",
+   "shareOfBasicWords": 0.16,
    "placesWithIt": 0.5075187969924813,
    "example": {
-    "gloss": "five",
-    "standard": "wup'aḥ",
-    "local": "wub'aḥ"
+    "gloss": "all",
+    "standard": "hali",
+    "local": "hal"
    }
   },
   {
    "n": 3,
-   "label": "the unstressed vowel of a first syllable is lost (CVCV́ > CCV́)",
-   "shareOfBasicWords": 0.102,
+   "label": "voiceless stops aspirate word-initially",
+   "shareOfBasicWords": 0.324,
    "placesWithIt": 0.5845864661654135,
    "example": {
-    "gloss": "when",
-    "standard": "ḥariri",
-    "local": "ḥriri"
+    "gloss": "here",
+    "standard": "ko",
+    "local": "kho"
    }
   },
   {
    "n": 4,
-   "label": "epenthesis in a liquid cluster",
-   "shareOfBasicWords": 0.076,
+   "label": "intervocalic voicing",
+   "shareOfBasicWords": 0.257,
    "placesWithIt": 0.5169172932330827,
    "example": {
-    "gloss": "spit",
-    "standard": "hyeḥre",
-    "local": "hyeḥëre"
+    "gloss": "four",
+    "standard": "t'ikã",
+    "local": "t'igã"
    }
   },
   {
    "n": 5,
-   "label": "loss of coda r with compensatory lengthening",
-   "shareOfBasicWords": 0.058,
+   "label": "vowel nasalisation before a nasal coda",
+   "shareOfBasicWords": 0.061,
    "placesWithIt": 0.45864661654135336,
    "example": {
-    "gloss": "stab",
-    "standard": "rahyarwire",
-    "local": "rahyawire"
+    "gloss": "sit",
+    "standard": "imrori",
+    "local": "ĩmrori"
    }
   },
   {
    "n": 6,
-   "label": "voiceless stops aspirate word-initially",
-   "shareOfBasicWords": 0.076,
+   "label": "n merges into z",
+   "shareOfBasicWords": 0.289,
    "placesWithIt": 0.5545112781954887,
    "example": {
-    "gloss": "here",
-    "standard": "kwu",
-    "local": "khwu"
+    "gloss": "you",
+    "standard": "nlì",
+    "local": "zlì"
    }
   }
  ],
@@ -287,32 +287,32 @@
  "isoglosses": [
   {
    "change": 1,
-   "label": "nasal place assimilation",
+   "label": "o̞˥ raises",
    "edges": 85
   },
   {
    "change": 2,
-   "label": "intervocalic voicing",
+   "label": "apocope (loss of the final unstressed vowel)",
    "edges": 78
   },
   {
    "change": 3,
-   "label": "the unstressed vowel of a first syllable is lost (CVCV́ > CCV́)",
+   "label": "voiceless stops aspirate word-initially",
    "edges": 62
   },
   {
    "change": 4,
-   "label": "epenthesis in a liquid cluster",
+   "label": "intervocalic voicing",
    "edges": 72
   },
   {
    "change": 5,
-   "label": "loss of coda r with compensatory lengthening",
+   "label": "vowel nasalisation before a nasal coda",
    "edges": 91
   },
   {
    "change": 6,
-   "label": "voiceless stops aspirate word-initially",
+   "label": "n merges into z",
    "edges": 81
   }
  ],

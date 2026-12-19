@@ -1,0 +1,134 @@
+{
+ "country": "Andsaudare",
+ "language": "alqiran",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Qhoxalyfox",
+   "ipa": "qʰoɕalʲfoɕ",
+   "meaning": "region garden",
+   "rank": 1,
+   "population": 0.8,
+   "lon": -50.138,
+   "lat": -7.855
+  },
+  {
+   "name": "Eyaxi",
+   "ipa": "ejaɕi",
+   "meaning": "place of animal market",
+   "rank": 2,
+   "population": 0.4,
+   "lon": -54.103,
+   "lat": -5.219
+  },
+  {
+   "name": "Ryihi",
+   "ipa": "rʲihi",
+   "meaning": "house",
+   "rank": 3,
+   "population": 0.267,
+   "lon": -54.077,
+   "lat": 1.135
+  },
+  {
+   "name": "Ryaryihi",
+   "ipa": "rʲarʲihi",
+   "meaning": "eagle house",
+   "rank": 4,
+   "population": 0.2,
+   "lon": -50.403,
+   "lat": -2.472
+  },
+  {
+   "name": "Kharyiryihi",
+   "ipa": "kʰarʲirʲihi",
+   "meaning": "sheep house",
+   "rank": 5,
+   "population": 0.16,
+   "lon": -39.92,
+   "lat": -2.082
+  },
+  {
+   "name": "Nëtungryafi",
+   "ipa": "nətuŋrʲafi",
+   "meaning": "grape fence",
+   "rank": 6,
+   "population": 0.133,
+   "lon": -37.29,
+   "lat": 0.338
+  },
+  {
+   "name": "Ryoryih",
+   "ipa": "rʲorʲih",
+   "meaning": "bridge",
+   "rank": 7,
+   "population": 0.114,
+   "lon": -47.502,
+   "lat": -2.012
+  },
+  {
+   "name": "Lyaryęryihi",
+   "ipa": "lʲarʲɛrʲihi",
+   "meaning": "lazy house",
+   "rank": 8,
+   "population": 0.1,
+   "lon": -46.311,
+   "lat": 2.869
+  },
+  {
+   "name": "Ryafi",
+   "ipa": "rʲafi",
+   "meaning": "fence",
+   "rank": 9,
+   "population": 0.089,
+   "lon": -50.861,
+   "lat": 2.608
+  },
+  {
+   "name": "'iryaa",
+   "ipa": "ʔirʲaa",
+   "meaning": "Plagn city",
+   "rank": 10,
+   "population": 0.08,
+   "lon": -54.14,
+   "lat": -1.57
+  },
+  {
+   "name": "Xi",
+   "ipa": "ɕi",
+   "meaning": "market",
+   "rank": 11,
+   "population": 0.073,
+   "lon": -43.653,
+   "lat": 0.805
+  },
+  {
+   "name": "Exihryafi",
+   "ipa": "eɕihrʲafi",
+   "meaning": "place of bottom fence",
+   "rank": 12,
+   "population": 0.067,
+   "lon": -43.062,
+   "lat": -3.449
+  },
+  {
+   "name": "Khi",
+   "ipa": "kʰi",
+   "meaning": "temple",
+   "rank": 13,
+   "population": 0.062,
+   "lon": -47.288,
+   "lat": -5.564
+  },
+  {
+   "name": "Ryaa",
+   "ipa": "rʲaa",
+   "meaning": "city",
+   "rank": 14,
+   "population": 0.057,
+   "lon": -46.026,
+   "lat": -8.22
+  }
+ ]
+}

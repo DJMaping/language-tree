@@ -1,0 +1,116 @@
+{
+ "country": "Galca",
+ "language": "galcan",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 2,
+ "villages": [
+  {
+   "name": "Khyelufeka",
+   "ipa": "kʰjelufeka",
+   "meaning": "flock bridge",
+   "rank": 3,
+   "population": 0.373,
+   "lon": 122.245,
+   "lat": -35.538
+  },
+  {
+   "name": "Ryenafeka",
+   "ipa": "ɾjenafeka",
+   "meaning": "brave bridge",
+   "rank": 4,
+   "population": 0.28,
+   "lon": 127.192,
+   "lat": -40.118
+  },
+  {
+   "name": "Rini",
+   "ipa": "ɾini",
+   "meaning": "fence",
+   "rank": 5,
+   "population": 0.224,
+   "lon": 125.69,
+   "lat": -39.091
+  },
+  {
+   "name": "Lëlarini",
+   "ipa": "ləlaɾini",
+   "meaning": "thinness fence",
+   "rank": 6,
+   "population": 0.187,
+   "lon": 126.391,
+   "lat": -40.97
+  },
+  {
+   "name": "Kmengyë",
+   "ipa": "kmeŋjə",
+   "meaning": "little ant wall",
+   "rank": 7,
+   "population": 0.16,
+   "lon": 123.884,
+   "lat": -36.544
+  },
+  {
+   "name": "Fyurife",
+   "ipa": "fjuɾife",
+   "meaning": "entire village",
+   "rank": 8,
+   "population": 0.14,
+   "lon": 127.248,
+   "lat": -38.84
+  },
+  {
+   "name": "Pharyengyë",
+   "ipa": "pʰaɾjeŋjə",
+   "meaning": "proper wall",
+   "rank": 9,
+   "population": 0.124,
+   "lon": 125.695,
+   "lat": -34.785
+  },
+  {
+   "name": "Lëlengyë",
+   "ipa": "ləleŋjə",
+   "meaning": "thinness wall",
+   "rank": 10,
+   "population": 0.112,
+   "lon": 125.182,
+   "lat": -36.755
+  },
+  {
+   "name": "Ri",
+   "ipa": "ɾi",
+   "meaning": "house",
+   "rank": 11,
+   "population": 0.102,
+   "lon": 125.039,
+   "lat": -40.258
+  },
+  {
+   "name": "Këpeyëk",
+   "ipa": "kəpejək",
+   "meaning": "holy hill",
+   "rank": 12,
+   "population": 0.093,
+   "lon": 123.337,
+   "lat": -38.058
+  },
+  {
+   "name": "Khefurife",
+   "ipa": "kʰefuɾife",
+   "meaning": "grape village",
+   "rank": 13,
+   "population": 0.086,
+   "lon": 127.331,
+   "lat": -41.79
+  },
+  {
+   "name": "Ngefefeka",
+   "ipa": "ŋefefeka",
+   "meaning": "place of delta bridge",
+   "rank": 14,
+   "population": 0.08,
+   "lon": 124.477,
+   "lat": -35.647
+  }
+ ]
+}

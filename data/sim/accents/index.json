@@ -5,7 +5,8 @@
   "language": "Arten",
   "groups": 6,
   "towns": 3,
-  "bundleEdges": 20
+  "bundleEdges": 20,
+  "villages": 0
  },
  {
   "country": "Acrana",
@@ -13,7 +14,8 @@
   "language": "Acranan",
   "groups": 6,
   "towns": 2,
-  "bundleEdges": 14
+  "bundleEdges": 18,
+  "villages": 12
  },
  {
   "country": "Aetintio",
@@ -21,7 +23,8 @@
   "language": "Alqiran",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 3
+  "bundleEdges": 19,
+  "villages": 14
  },
  {
   "country": "Ahokini",
@@ -29,7 +32,8 @@
   "language": "Ashani",
   "groups": 6,
   "towns": 2,
-  "bundleEdges": 11
+  "bundleEdges": 56,
+  "villages": 12
  },
  {
   "country": "Amcha",
@@ -37,7 +41,8 @@
   "language": "Amchan",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 5
+  "bundleEdges": 10,
+  "villages": 14
  },
  {
   "country": "Andsaudare",
@@ -45,7 +50,8 @@
   "language": "Alqiran",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 1
+  "bundleEdges": 8,
+  "villages": 14
  },
  {
   "country": "Anymna",
@@ -53,7 +59,8 @@
   "language": "Anymnan",
   "groups": 6,
   "towns": 4,
-  "bundleEdges": 11
+  "bundleEdges": 11,
+  "villages": 0
  },
  {
   "country": "Aplasia",
@@ -61,7 +68,8 @@
   "language": "Aplasian Creole",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 14
+  "bundleEdges": 15,
+  "villages": 14
  },
  {
   "country": "Arbiya",
@@ -69,7 +77,8 @@
   "language": "Lycroan",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 0
+  "bundleEdges": 12,
+  "villages": 13
  },
  {
   "country": "Areoix Lie",
@@ -77,7 +86,8 @@
   "language": "Arten",
   "groups": 6,
   "towns": 24,
-  "bundleEdges": 29
+  "bundleEdges": 29,
+  "villages": 0
  },
  {
   "country": "Ashain",
@@ -85,7 +95,8 @@
   "language": "Ashani",
   "groups": 6,
   "towns": 9,
-  "bundleEdges": 0
+  "bundleEdges": 0,
+  "villages": 0
  },
  {
   "country": "Astye",
@@ -93,7 +104,8 @@
   "language": "Alqiran",
   "groups": 6,
   "towns": 3,
-  "bundleEdges": 5
+  "bundleEdges": 5,
+  "villages": 0
  },
  {
   "country": "Baluyde",
@@ -101,7 +113,8 @@
   "language": "Lhicurai",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 1
+  "bundleEdges": 18,
+  "villages": 14
  },
  {
   "country": "Byllu",
@@ -109,7 +122,8 @@
   "language": "Kiesian",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 4
+  "bundleEdges": 9,
+  "villages": 14
  },
  {
   "country": "Candenat",
@@ -117,7 +131,8 @@
   "language": "Emaran",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 2
+  "bundleEdges": 5,
+  "villages": 14
  },
  {
   "country": "Canldives",
@@ -125,7 +140,8 @@
   "language": "Alqiran",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 6
+  "bundleEdges": 18,
+  "villages": 14
  },
  {
   "country": "Chaenia",
@@ -137,7 +153,8 @@
   "language": "Standard Dahen",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 18
+  "bundleEdges": 27,
+  "villages": 14
  },
  {
   "country": "Crila Republic",
@@ -145,7 +162,8 @@
   "language": "Alqiran",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 66
+  "bundleEdges": 200,
+  "villages": 13
  },
  {
   "country": "Cruthi Anoso",
@@ -153,7 +171,8 @@
   "language": "Amchan",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 636
+  "bundleEdges": 634,
+  "villages": 14
  },
  {
   "country": "Curata",
@@ -161,7 +180,8 @@
   "language": "Emaran",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 16
+  "bundleEdges": 73,
+  "villages": 13
  },
  {
   "country": "Dahe",
@@ -169,7 +189,8 @@
   "language": "Standard Dahen",
   "groups": 6,
   "towns": 85,
-  "bundleEdges": 219
+  "bundleEdges": 219,
+  "villages": 0
  },
  {
   "country": "Danocia",
@@ -177,7 +198,8 @@
   "language": "Estijan",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 29
+  "bundleEdges": 18,
+  "villages": 14
  },
  {
   "country": "Darewa",
@@ -185,7 +207,8 @@
   "language": "Hadan",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 1
+  "bundleEdges": 69,
+  "villages": 13
  },
  {
   "country": "Desaki",
@@ -193,7 +216,8 @@
   "language": "Verstian",
   "groups": 6,
   "towns": 3,
-  "bundleEdges": 16
+  "bundleEdges": 16,
+  "villages": 0
  },
  {
   "country": "Deschon",
@@ -201,7 +225,8 @@
   "language": "Taldi",
   "groups": 6,
   "towns": 3,
-  "bundleEdges": 14
+  "bundleEdges": 14,
+  "villages": 0
  },
  {
   "country": "Disal Nila",
@@ -209,7 +234,8 @@
   "language": "Easuhuran",
   "groups": 6,
   "towns": 2,
-  "bundleEdges": 32
+  "bundleEdges": 48,
+  "villages": 12
  },
  {
   "country": "Dual Cenryia",
@@ -217,7 +243,8 @@
   "language": "Cenryi",
   "groups": 6,
   "towns": 11,
-  "bundleEdges": 52
+  "bundleEdges": 52,
+  "villages": 0
  },
  {
   "country": "Ealdorii",
@@ -225,7 +252,8 @@
   "language": "Ealdorii",
   "groups": 6,
   "towns": 11,
-  "bundleEdges": 3
+  "bundleEdges": 3,
+  "villages": 0
  },
  {
   "country": "Easuhura",
@@ -233,7 +261,8 @@
   "language": "Easuhuran",
   "groups": 6,
   "towns": 7,
-  "bundleEdges": 56
+  "bundleEdges": 56,
+  "villages": 0
  },
  {
   "country": "Eldavpir",
@@ -245,7 +274,8 @@
   "language": "Lycroan",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 1
+  "bundleEdges": 20,
+  "villages": 13
  },
  {
   "country": "Elja and Munusia",
@@ -253,7 +283,8 @@
   "language": "Easuhuran",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 4
+  "bundleEdges": 7,
+  "villages": 14
  },
  {
   "country": "Emara",
@@ -261,15 +292,17 @@
   "language": "Emaran",
   "groups": 6,
   "towns": 11,
-  "bundleEdges": 42
+  "bundleEdges": 42,
+  "villages": 0
  },
  {
   "country": "Enina",
   "file": "enina",
   "language": "Lycroan",
-  "groups": 5,
+  "groups": 6,
   "towns": 0,
-  "bundleEdges": 0
+  "bundleEdges": 0,
+  "villages": 5
  },
  {
   "country": "Eparia",
@@ -277,7 +310,8 @@
   "language": "Vesozatan",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 5
+  "bundleEdges": 7,
+  "villages": 13
  },
  {
   "country": "Erkizil",
@@ -285,7 +319,8 @@
   "language": "Aksalshai",
   "groups": 6,
   "towns": 11,
-  "bundleEdges": 44
+  "bundleEdges": 44,
+  "villages": 0
  },
  {
   "country": "Estijan",
@@ -293,7 +328,8 @@
   "language": "Estijan",
   "groups": 6,
   "towns": 17,
-  "bundleEdges": 16
+  "bundleEdges": 16,
+  "villages": 0
  },
  {
   "country": "Eteretes",
@@ -305,7 +341,8 @@
   "language": "Ersuckl",
   "groups": 6,
   "towns": 14,
-  "bundleEdges": 16
+  "bundleEdges": 16,
+  "villages": 0
  },
  {
   "country": "Exilium",
@@ -313,7 +350,8 @@
   "language": "Exilian",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 8
+  "bundleEdges": 21,
+  "villages": 13
  },
  {
   "country": "Far Lands",
@@ -321,7 +359,8 @@
   "language": "Verstian",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 2
+  "bundleEdges": 12,
+  "villages": 14
  },
  {
   "country": "Feio Lie",
@@ -329,7 +368,8 @@
   "language": "Arten",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 2
+  "bundleEdges": 7,
+  "villages": 14
  },
  {
   "country": "Fermori",
@@ -337,7 +377,8 @@
   "language": "Fermorian",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 7
+  "bundleEdges": 32,
+  "villages": 13
  },
  {
   "country": "Finae",
@@ -345,7 +386,8 @@
   "language": "Finaean",
   "groups": 6,
   "towns": 3,
-  "bundleEdges": 13
+  "bundleEdges": 13,
+  "villages": 0
  },
  {
   "country": "Fincen",
@@ -353,7 +395,8 @@
   "language": "Emaran",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 5
+  "bundleEdges": 25,
+  "villages": 13
  },
  {
   "country": "Fire Coast",
@@ -361,7 +404,8 @@
   "language": "Ashani",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 8
+  "bundleEdges": 12,
+  "villages": 14
  },
  {
   "country": "Gaeiya",
@@ -369,7 +413,8 @@
   "language": "Emaran",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 6
+  "bundleEdges": 72,
+  "villages": 13
  },
  {
   "country": "Galca",
@@ -377,7 +422,8 @@
   "language": "Galcan",
   "groups": 6,
   "towns": 2,
-  "bundleEdges": 5
+  "bundleEdges": 6,
+  "villages": 12
  },
  {
   "country": "Genaire",
@@ -385,7 +431,8 @@
   "language": "Emaran",
   "groups": 6,
   "towns": 2,
-  "bundleEdges": 0
+  "bundleEdges": 10,
+  "villages": 12
  },
  {
   "country": "Grazail",
@@ -393,7 +440,8 @@
   "language": "Estijan",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 0
+  "bundleEdges": 7,
+  "villages": 13
  },
  {
   "country": "Guise",
@@ -401,7 +449,8 @@
   "language": "Emaran",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 29
+  "bundleEdges": 19,
+  "villages": 14
  },
  {
   "country": "Haiza",
@@ -409,7 +458,8 @@
   "language": "Haizan",
   "groups": 6,
   "towns": 2,
-  "bundleEdges": 10
+  "bundleEdges": 25,
+  "villages": 12
  },
  {
   "country": "Heiso",
@@ -417,7 +467,8 @@
   "language": "Arten",
   "groups": 6,
   "towns": 2,
-  "bundleEdges": 9
+  "bundleEdges": 28,
+  "villages": 12
  },
  {
   "country": "Hiwush",
@@ -425,7 +476,8 @@
   "language": "Easuhuran",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 16
+  "bundleEdges": 38,
+  "villages": 14
  },
  {
   "country": "Hkuqo",
@@ -433,7 +485,8 @@
   "language": "Hkuqoan",
   "groups": 6,
   "towns": 7,
-  "bundleEdges": 34
+  "bundleEdges": 34,
+  "villages": 0
  },
  {
   "country": "Hyelen",
@@ -441,7 +494,8 @@
   "language": "Hyelenian",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 0
+  "bundleEdges": 0,
+  "villages": 14
  },
  {
   "country": "Iainoa",
@@ -449,7 +503,8 @@
   "language": "Iainoan",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 5
+  "bundleEdges": 79,
+  "villages": 13
  },
  {
   "country": "Iareva",
@@ -457,7 +512,8 @@
   "language": "Verstian",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 6
+  "bundleEdges": 91,
+  "villages": 13
  },
  {
   "country": "Ihner",
@@ -465,7 +521,8 @@
   "language": "Haizan",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 2
+  "bundleEdges": 30,
+  "villages": 14
  },
  {
   "country": "Ikzen",
@@ -473,7 +530,8 @@
   "language": "Seljan",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 8
+  "bundleEdges": 15,
+  "villages": 14
  },
  {
   "country": "Ilicuhe",
@@ -481,7 +539,8 @@
   "language": "Easuhuran",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 9
+  "bundleEdges": 48,
+  "villages": 13
  },
  {
   "country": "Inania",
@@ -489,7 +548,8 @@
   "language": "Inanian",
   "groups": 6,
   "towns": 18,
-  "bundleEdges": 45
+  "bundleEdges": 45,
+  "villages": 0
  },
  {
   "country": "Inrea",
@@ -497,7 +557,8 @@
   "language": "Inrean",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 15
+  "bundleEdges": 29,
+  "villages": 14
  },
  {
   "country": "Iquir",
@@ -505,7 +566,8 @@
   "language": "Iquirian",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 1
+  "bundleEdges": 98,
+  "villages": 13
  },
  {
   "country": "Isari",
@@ -513,7 +575,8 @@
   "language": "Alqiran",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 1
+  "bundleEdges": 34,
+  "villages": 13
  },
  {
   "country": "Isnti",
@@ -521,7 +584,8 @@
   "language": "Isnti",
   "groups": 6,
   "towns": 3,
-  "bundleEdges": 22
+  "bundleEdges": 22,
+  "villages": 0
  },
  {
   "country": "Isubul",
@@ -533,7 +597,8 @@
   "language": "Jathuan",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 1
+  "bundleEdges": 12,
+  "villages": 14
  },
  {
   "country": "Jau",
@@ -541,7 +606,8 @@
   "language": "Arten",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 1
+  "bundleEdges": 25,
+  "villages": 13
  },
  {
   "country": "Jshain",
@@ -549,7 +615,8 @@
   "language": "Jshainian",
   "groups": 6,
   "towns": 2,
-  "bundleEdges": 3
+  "bundleEdges": 18,
+  "villages": 12
  },
  {
   "country": "Kaastini",
@@ -557,7 +624,8 @@
   "language": "Kaastini",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 12
+  "bundleEdges": 46,
+  "villages": 13
  },
  {
   "country": "Koruch",
@@ -565,7 +633,8 @@
   "language": "Koruch",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 9
+  "bundleEdges": 44,
+  "villages": 14
  },
  {
   "country": "Kusierna",
@@ -573,7 +642,8 @@
   "language": "Kusiernian",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 2
+  "bundleEdges": 64,
+  "villages": 13
  },
  {
   "country": "Laselteh",
@@ -581,7 +651,8 @@
   "language": "Estijan",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 0
+  "bundleEdges": 24,
+  "villages": 13
  },
  {
   "country": "Lasri",
@@ -589,7 +660,8 @@
   "language": "Alqiran",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 17
+  "bundleEdges": 25,
+  "villages": 14
  },
  {
   "country": "Letan",
@@ -597,7 +669,8 @@
   "language": "Sianan",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 43
+  "bundleEdges": 38,
+  "villages": 14
  },
  {
   "country": "Lieri",
@@ -605,7 +678,8 @@
   "language": "Seytinemasi",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 4
+  "bundleEdges": 92,
+  "villages": 13
  },
  {
   "country": "Lycroa",
@@ -613,7 +687,8 @@
   "language": "Lycroan",
   "groups": 6,
   "towns": 8,
-  "bundleEdges": 65
+  "bundleEdges": 65,
+  "villages": 0
  },
  {
   "country": "Lydroa",
@@ -621,7 +696,8 @@
   "language": "Lydroan",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 3
+  "bundleEdges": 26,
+  "villages": 13
  },
  {
   "country": "Maalle",
@@ -629,7 +705,8 @@
   "language": "Alqiran",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 3
+  "bundleEdges": 39,
+  "villages": 13
  },
  {
   "country": "Mendereide",
@@ -637,7 +714,8 @@
   "language": "Alqiran",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 2
+  "bundleEdges": 42,
+  "villages": 13
  },
  {
   "country": "Merela Sta",
@@ -645,7 +723,8 @@
   "language": "Ersuckl",
   "groups": 6,
   "towns": 3,
-  "bundleEdges": 14
+  "bundleEdges": 14,
+  "villages": 0
  },
  {
   "country": "Mesjan Hyaa",
@@ -653,7 +732,8 @@
   "language": "Hyian",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 3
+  "bundleEdges": 16,
+  "villages": 14
  },
  {
   "country": "Metndria",
@@ -661,7 +741,8 @@
   "language": "Metndrian Alqiran",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 1
+  "bundleEdges": 14,
+  "villages": 11
  },
  {
   "country": "Migoku",
@@ -669,7 +750,8 @@
   "language": "Migokan",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 3
+  "villages": 14,
+  "bundleEdges": 17
  },
  {
   "country": "Myla",
@@ -677,7 +759,8 @@
   "language": "Mylanese",
   "groups": 6,
   "towns": 3,
-  "bundleEdges": 7
+  "bundleEdges": 7,
+  "villages": 0
  },
  {
   "country": "New Kizura",
@@ -685,7 +768,8 @@
   "language": "Kizuran Estijan",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 35
+  "bundleEdges": 25,
+  "villages": 14
  },
  {
   "country": "New Misos",
@@ -693,7 +777,8 @@
   "language": "Alqiran",
   "groups": 6,
   "towns": 9,
-  "bundleEdges": 46
+  "bundleEdges": 46,
+  "villages": 0
  },
  {
   "country": "Nheyes Si",
@@ -701,7 +786,8 @@
   "language": "Toroait",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 11
+  "bundleEdges": 51,
+  "villages": 13
  },
  {
   "country": "Nia",
@@ -709,7 +795,8 @@
   "language": "Alqiran",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 12
+  "bundleEdges": 39,
+  "villages": 13
  },
  {
   "country": "Niretui and Anulan",
@@ -717,7 +804,8 @@
   "language": "Estijan",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 292
+  "bundleEdges": 283,
+  "villages": 14
  },
  {
   "country": "Niul Spijan",
@@ -725,7 +813,8 @@
   "language": "Estijan",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 7
+  "bundleEdges": 31,
+  "villages": 14
  },
  {
   "country": "North Ayre",
@@ -733,7 +822,8 @@
   "language": "Ayrean",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 0
+  "bundleEdges": 8,
+  "villages": 13
  },
  {
   "country": "Ocaun",
@@ -741,7 +831,8 @@
   "language": "Ocunese",
   "groups": 6,
   "towns": 8,
-  "bundleEdges": 16
+  "bundleEdges": 16,
+  "villages": 0
  },
  {
   "country": "Ohtina",
@@ -749,7 +840,8 @@
   "language": "Alqiran",
   "groups": 6,
   "towns": 4,
-  "bundleEdges": 22
+  "bundleEdges": 22,
+  "villages": 0
  },
  {
   "country": "Onphello",
@@ -757,7 +849,8 @@
   "language": "Onphellan",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 0
+  "bundleEdges": 1,
+  "villages": 14
  },
  {
   "country": "Oryreain",
@@ -769,7 +862,8 @@
   "language": "Oscairian",
   "groups": 6,
   "towns": 2,
-  "bundleEdges": 12
+  "bundleEdges": 80,
+  "villages": 12
  },
  {
   "country": "Othya",
@@ -777,7 +871,8 @@
   "language": "Othyan",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 1
+  "bundleEdges": 66,
+  "villages": 13
  },
  {
   "country": "Otiiric",
@@ -785,7 +880,8 @@
   "language": "Otiirican",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 14
+  "bundleEdges": 78,
+  "villages": 13
  },
  {
   "country": "Ozinia",
@@ -793,7 +889,8 @@
   "language": "Ozinian",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 2
+  "bundleEdges": 3,
+  "villages": 14
  },
  {
   "country": "Palina",
@@ -801,7 +898,8 @@
   "language": "Ersuckl",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 10
+  "bundleEdges": 16,
+  "villages": 14
  },
  {
   "country": "Peka",
@@ -809,7 +907,8 @@
   "language": "Fravala",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 3
+  "bundleEdges": 13,
+  "villages": 14
  },
  {
   "country": "Pelan",
@@ -817,7 +916,8 @@
   "language": "Lycroan",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 3
+  "bundleEdges": 48,
+  "villages": 13
  },
  {
   "country": "Pelines",
@@ -825,7 +925,8 @@
   "language": "Munagu",
   "groups": 6,
   "towns": 3,
-  "bundleEdges": 33
+  "bundleEdges": 33,
+  "villages": 0
  },
  {
   "country": "Pelugrotoa",
@@ -833,7 +934,8 @@
   "language": "Pelugrotoan",
   "groups": 6,
   "towns": 26,
-  "bundleEdges": 84
+  "bundleEdges": 84,
+  "villages": 0
  },
  {
   "country": "Pha Hii",
@@ -841,7 +943,8 @@
   "language": "Standard Dahen",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 119
+  "bundleEdges": 238,
+  "villages": 13
  },
  {
   "country": "Phuris",
@@ -849,7 +952,12 @@
  },
  {
   "country": "Praesy",
-  "skipped": "no outline"
+  "file": "praesy",
+  "language": "Fravala",
+  "groups": 6,
+  "towns": 0,
+  "villages": 14,
+  "bundleEdges": 22
  },
  {
   "country": "Prstreula",
@@ -857,7 +965,8 @@
   "language": "Alqiran",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 2
+  "bundleEdges": 2,
+  "villages": 14
  },
  {
   "country": "Pruim Fijan",
@@ -865,7 +974,8 @@
   "language": "Standard Dahen",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 4
+  "bundleEdges": 15,
+  "villages": 14
  },
  {
   "country": "Prystr Hii",
@@ -873,7 +983,8 @@
   "language": "Standard Dahen",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 464
+  "bundleEdges": 470,
+  "villages": 13
  },
  {
   "country": "Quidic",
@@ -881,7 +992,8 @@
   "language": "Quidican",
   "groups": 6,
   "towns": 11,
-  "bundleEdges": 55
+  "bundleEdges": 55,
+  "villages": 0
  },
  {
   "country": "Raledria",
@@ -889,7 +1001,8 @@
   "language": "Emaran",
   "groups": 6,
   "towns": 22,
-  "bundleEdges": 25
+  "bundleEdges": 25,
+  "villages": 0
  },
  {
   "country": "Reerica",
@@ -897,7 +1010,8 @@
   "language": "Emaran",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 1
+  "bundleEdges": 2,
+  "villages": 13
  },
  {
   "country": "Rethern",
@@ -905,7 +1019,8 @@
   "language": "Lycroan",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 2
+  "bundleEdges": 30,
+  "villages": 14
  },
  {
   "country": "Rijan bu",
@@ -913,23 +1028,26 @@
   "language": "Emaran",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 2
+  "bundleEdges": 10,
+  "villages": 14
  },
  {
   "country": "Rinew",
   "file": "rinew",
   "language": "Emaran",
-  "groups": 3,
+  "groups": 5,
   "towns": 0,
-  "bundleEdges": 1
+  "bundleEdges": 0,
+  "villages": 5
  },
  {
   "country": "Rkmepuia",
   "file": "rkmepuia",
   "language": "Rkmepuii Emaran",
-  "groups": 3,
+  "groups": 4,
   "towns": 0,
-  "bundleEdges": 1
+  "bundleEdges": 1,
+  "villages": 2
  },
  {
   "country": "Rtesania",
@@ -937,7 +1055,8 @@
   "language": "Inanian",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 12
+  "bundleEdges": 24,
+  "villages": 13
  },
  {
   "country": "Ruylku",
@@ -945,7 +1064,8 @@
   "language": "Silin",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 8
+  "bundleEdges": 37,
+  "villages": 13
  },
  {
   "country": "Saa",
@@ -953,7 +1073,8 @@
   "language": "Estijan",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 1
+  "bundleEdges": 7,
+  "villages": 14
  },
  {
   "country": "Sadain",
@@ -961,7 +1082,8 @@
   "language": "Sadainite",
   "groups": 6,
   "towns": 2,
-  "bundleEdges": 7
+  "bundleEdges": 48,
+  "villages": 12
  },
  {
   "country": "Sanagara",
@@ -969,7 +1091,8 @@
   "language": "Sanagaran",
   "groups": 6,
   "towns": 5,
-  "bundleEdges": 29
+  "bundleEdges": 29,
+  "villages": 0
  },
  {
   "country": "Sattle",
@@ -977,7 +1100,8 @@
   "language": "Sattlean",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 2
+  "bundleEdges": 18,
+  "villages": 13
  },
  {
   "country": "Selaja",
@@ -985,7 +1109,8 @@
   "language": "Selajan",
   "groups": 6,
   "towns": 2,
-  "bundleEdges": 26
+  "bundleEdges": 65,
+  "villages": 12
  },
  {
   "country": "Seytinemas",
@@ -993,7 +1118,8 @@
   "language": "Seytinemasi",
   "groups": 6,
   "towns": 7,
-  "bundleEdges": 27
+  "bundleEdges": 27,
+  "villages": 0
  },
  {
   "country": "Shinam",
@@ -1001,7 +1127,8 @@
   "language": "Shinamese",
   "groups": 6,
   "towns": 2,
-  "bundleEdges": 21
+  "bundleEdges": 85,
+  "villages": 12
  },
  {
   "country": "Shomjind",
@@ -1009,7 +1136,8 @@
   "language": "Shomjindian",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 0
+  "bundleEdges": 11,
+  "villages": 14
  },
  {
   "country": "Siana",
@@ -1017,7 +1145,8 @@
   "language": "Sianan",
   "groups": 6,
   "towns": 4,
-  "bundleEdges": 10
+  "bundleEdges": 10,
+  "villages": 0
  },
  {
   "country": "Sivoso",
@@ -1025,14 +1154,16 @@
   "language": "Sivosan",
   "groups": 6,
   "towns": 2,
-  "bundleEdges": 2
+  "villages": 12,
+  "bundleEdges": 11
  },
  {
   "country": "Stinebar",
   "file": "stinebar",
   "language": "Easuhuran",
-  "groups": 3,
+  "groups": 2,
   "towns": 0,
+  "villages": 1,
   "bundleEdges": 0
  },
  {
@@ -1041,6 +1172,7 @@
   "language": "Suenan",
   "groups": 6,
   "towns": 4,
+  "villages": 0,
   "bundleEdges": 0
  },
  {
@@ -1049,6 +1181,7 @@
   "language": "Sunsokuan",
   "groups": 6,
   "towns": 16,
+  "villages": 0,
   "bundleEdges": 67
  },
  {
@@ -1061,7 +1194,8 @@
   "language": "Taingesez",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 7
+  "villages": 14,
+  "bundleEdges": 19
  },
  {
   "country": "Taniduna",
@@ -1069,7 +1203,8 @@
   "language": "Emaran",
   "groups": 6,
   "towns": 2,
-  "bundleEdges": 3
+  "villages": 12,
+  "bundleEdges": 86
  },
  {
   "country": "Taoisia",
@@ -1077,7 +1212,8 @@
   "language": "Taoisian",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 6
+  "villages": 14,
+  "bundleEdges": 11
  },
  {
   "country": "Taval",
@@ -1085,6 +1221,7 @@
   "language": "Alqiran",
   "groups": 6,
   "towns": 10,
+  "villages": 0,
   "bundleEdges": 16
  },
  {
@@ -1093,6 +1230,7 @@
   "language": "Arten",
   "groups": 6,
   "towns": 3,
+  "villages": 0,
   "bundleEdges": 28
  },
  {
@@ -1101,7 +1239,8 @@
   "language": "Alqiran",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 23
+  "villages": 13,
+  "bundleEdges": 82
  },
  {
   "country": "Tonder",
@@ -1109,7 +1248,8 @@
   "language": "Duhmi",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 3
+  "villages": 14,
+  "bundleEdges": 26
  },
  {
   "country": "Trevilla",
@@ -1117,7 +1257,8 @@
   "language": "Easuhuran",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 4
+  "villages": 9,
+  "bundleEdges": 6
  },
  {
   "country": "Trian",
@@ -1125,7 +1266,8 @@
   "language": "Trian",
   "groups": 6,
   "towns": 2,
-  "bundleEdges": 7
+  "villages": 12,
+  "bundleEdges": 53
  },
  {
   "country": "Tvecoca",
@@ -1133,7 +1275,8 @@
   "language": "Alqiran",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 1034
+  "villages": 14,
+  "bundleEdges": 992
  },
  {
   "country": "Ucrua",
@@ -1141,7 +1284,8 @@
   "language": "Hujan",
   "groups": 6,
   "towns": 2,
-  "bundleEdges": 18
+  "villages": 12,
+  "bundleEdges": 70
  },
  {
   "country": "Ukhdari",
@@ -1149,6 +1293,7 @@
   "language": "Ukhdari",
   "groups": 6,
   "towns": 7,
+  "villages": 0,
   "bundleEdges": 22
  },
  {
@@ -1157,7 +1302,8 @@
   "language": "Alqiran",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 9
+  "villages": 13,
+  "bundleEdges": 71
  },
  {
   "country": "Umendel",
@@ -1169,6 +1315,7 @@
   "language": "Alqiran",
   "groups": 6,
   "towns": 12,
+  "villages": 0,
   "bundleEdges": 25
  },
  {
@@ -1177,6 +1324,7 @@
   "language": "Mihilian",
   "groups": 6,
   "towns": 3,
+  "villages": 0,
   "bundleEdges": 3
  },
  {
@@ -1185,7 +1333,8 @@
   "language": "Seljan",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 2
+  "villages": 14,
+  "bundleEdges": 15
  },
  {
   "country": "Uularin",
@@ -1193,7 +1342,8 @@
   "language": "Uularin",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 10
+  "villages": 13,
+  "bundleEdges": 28
  },
  {
   "country": "Vayvele",
@@ -1201,6 +1351,7 @@
   "language": "Vayvelean",
   "groups": 6,
   "towns": 4,
+  "villages": 0,
   "bundleEdges": 38
  },
  {
@@ -1209,7 +1360,8 @@
   "language": "Emaran",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 20
+  "villages": 14,
+  "bundleEdges": 5
  },
  {
   "country": "Verste",
@@ -1217,6 +1369,7 @@
   "language": "Verstian",
   "groups": 6,
   "towns": 10,
+  "villages": 0,
   "bundleEdges": 25
  },
  {
@@ -1225,6 +1378,7 @@
   "language": "Verusan",
   "groups": 6,
   "towns": 6,
+  "villages": 0,
   "bundleEdges": 14
  },
  {
@@ -1233,6 +1387,7 @@
   "language": "Vesozatan",
   "groups": 6,
   "towns": 14,
+  "villages": 0,
   "bundleEdges": 2
  },
  {
@@ -1241,7 +1396,8 @@
   "language": "Emaran",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 0
+  "villages": 13,
+  "bundleEdges": 14
  },
  {
   "country": "Volver",
@@ -1249,7 +1405,8 @@
   "language": "Tauber",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 3
+  "villages": 13,
+  "bundleEdges": 18
  },
  {
   "country": "Walporein",
@@ -1257,7 +1414,8 @@
   "language": "Easuhuran",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 52
+  "villages": 14,
+  "bundleEdges": 136
  },
  {
   "country": "Welenu Fana",
@@ -1265,7 +1423,8 @@
   "language": "Fanian",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 1
+  "villages": 14,
+  "bundleEdges": 9
  },
  {
   "country": "Western Migoku",
@@ -1273,7 +1432,8 @@
   "language": "Rickeic",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 11
+  "villages": 14,
+  "bundleEdges": 5
  },
  {
   "country": "Wundry",
@@ -1281,6 +1441,7 @@
   "language": "Dorimian",
   "groups": 6,
   "towns": 12,
+  "villages": 0,
   "bundleEdges": 47
  },
  {
@@ -1289,11 +1450,17 @@
   "language": "Ioithin",
   "groups": 6,
   "towns": 2,
-  "bundleEdges": 24
+  "villages": 12,
+  "bundleEdges": 66
  },
  {
   "country": "Yihnurga",
-  "skipped": "no outline"
+  "file": "yihnurga",
+  "language": "Yihnurdan",
+  "groups": 6,
+  "towns": 0,
+  "villages": 14,
+  "bundleEdges": 19
  },
  {
   "country": "Yoprioq",
@@ -1305,7 +1472,8 @@
   "language": "Verusan",
   "groups": 6,
   "towns": 0,
-  "bundleEdges": 3
+  "villages": 14,
+  "bundleEdges": 37
  },
  {
   "country": "Zenashan",
@@ -1313,7 +1481,8 @@
   "language": "Zenashan",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 16
+  "villages": 13,
+  "bundleEdges": 81
  },
  {
   "country": "Zhanshe",
@@ -1321,7 +1490,8 @@
   "language": "Mylanese",
   "groups": 6,
   "towns": 1,
-  "bundleEdges": 8
+  "villages": 13,
+  "bundleEdges": 21
  },
  {
   "country": "Ztesh",
@@ -1329,6 +1499,7 @@
   "language": "Sursian",
   "groups": 6,
   "towns": 31,
+  "villages": 0,
   "bundleEdges": 134
  }
 ]

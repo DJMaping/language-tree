@@ -9,64 +9,64 @@
  "changes": [
   {
    "n": 1,
-   "label": "u˥ lowers",
-   "shareOfBasicWords": 0.039,
+   "label": "loss of coda h with compensatory lengthening",
+   "shareOfBasicWords": 0.164,
    "placesWithIt": 0.5654008438818565,
    "example": {
-    "gloss": "salt",
-    "standard": "ferù",
-    "local": "ferò"
+    "gloss": "you",
+    "standard": "chih",
+    "local": "chii"
    }
   },
   {
    "n": 2,
-   "label": "coronals turn soft before front vowels",
-   "shareOfBasicWords": 0.412,
+   "label": "ə merges into ɜ",
+   "shareOfBasicWords": 0.039,
    "placesWithIt": 0.4050632911392405,
    "example": {
-    "gloss": "all",
-    "standard": "farai",
-    "local": "faryai"
+    "gloss": "swim",
+    "standard": "heshool",
+    "local": "hëshool"
    }
   },
   {
    "n": 3,
-   "label": "cluster simplification",
-   "shareOfBasicWords": 0.057,
+   "label": "coronals turn soft before front vowels",
+   "shareOfBasicWords": 0.38,
    "placesWithIt": 0.41350210970464135,
    "example": {
-    "gloss": "snow",
-    "standard": "phyàr",
-    "local": "yàr"
+    "gloss": "all",
+    "standard": "halai",
+    "local": "halyai"
    }
   },
   {
    "n": 4,
-   "label": "a consonant and the j after it fall together (Cj > Cʲ)",
-   "shareOfBasicWords": 0.092,
+   "label": "o̞ lowers",
+   "shareOfBasicWords": 0.256,
    "placesWithIt": 0.5443037974683544,
    "example": null
   },
   {
    "n": 5,
-   "label": "loss of the reduced vowel between consonants",
-   "shareOfBasicWords": 0.123,
+   "label": "apocope (loss of the final unstressed vowel)",
+   "shareOfBasicWords": 0.049,
    "placesWithIt": 0.3881856540084388,
    "example": {
-    "gloss": "when",
-    "standard": "herih",
-    "local": "hrih"
+    "gloss": "stick",
+    "standard": "chamwompu",
+    "local": "chamwomp"
    }
   },
   {
    "n": 6,
-   "label": "u merges into o",
-   "shareOfBasicWords": 0.162,
+   "label": "velar consonants round before a rounded back vowel",
+   "shareOfBasicWords": 0.059,
    "placesWithIt": 0.4472573839662447,
    "example": {
-    "gloss": "yellow",
-    "standard": "ihiriu",
-    "local": "ihirio"
+    "gloss": "black",
+    "standard": "rakòlaayë",
+    "local": "rakwòlaayë"
    }
   }
  ],
@@ -266,32 +266,32 @@
  "isoglosses": [
   {
    "change": 1,
-   "label": "u˥ lowers",
+   "label": "loss of coda h with compensatory lengthening",
    "edges": 24
   },
   {
    "change": 2,
-   "label": "coronals turn soft before front vowels",
+   "label": "ə merges into ɜ",
    "edges": 27
   },
   {
    "change": 3,
-   "label": "cluster simplification",
+   "label": "coronals turn soft before front vowels",
    "edges": 29
   },
   {
    "change": 4,
-   "label": "a consonant and the j after it fall together (Cj > Cʲ)",
+   "label": "o̞ lowers",
    "edges": 26
   },
   {
    "change": 5,
-   "label": "loss of the reduced vowel between consonants",
+   "label": "apocope (loss of the final unstressed vowel)",
    "edges": 25
   },
   {
    "change": 6,
-   "label": "u merges into o",
+   "label": "velar consonants round before a rounded back vowel",
    "edges": 29
   }
  ],

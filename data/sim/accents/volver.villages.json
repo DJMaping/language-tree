@@ -1,0 +1,125 @@
+{
+ "country": "Volver",
+ "language": "tauber",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "Āmimrāy",
+   "ipa": "a˥mimra˥j",
+   "meaning": "the act of thawing well",
+   "rank": 2,
+   "population": 0.7,
+   "lon": -94.186,
+   "lat": -40.944
+  },
+  {
+   "name": "Kōpènīt",
+   "ipa": "ko˥pe˨ni˥t",
+   "meaning": "spotted house",
+   "rank": 3,
+   "population": 0.467,
+   "lon": -108.785,
+   "lat": -36.318
+  },
+  {
+   "name": "Owiki",
+   "ipa": "owiki",
+   "meaning": "cliff temple",
+   "rank": 4,
+   "population": 0.35,
+   "lon": -90.627,
+   "lat": -36.518
+  },
+  {
+   "name": "Nīt",
+   "ipa": "ni˥t",
+   "meaning": "house",
+   "rank": 5,
+   "population": 0.28,
+   "lon": -85.68,
+   "lat": -36.596
+  },
+  {
+   "name": "Shishaliyik",
+   "ipa": "ʃiʃalijik",
+   "meaning": "mushroom hill",
+   "rank": 6,
+   "population": 0.233,
+   "lon": -101.506,
+   "lat": -37.328
+  },
+  {
+   "name": "Rafitràh",
+   "ipa": "rafiʈa˨h",
+   "meaning": "heron temple",
+   "rank": 7,
+   "population": 0.2,
+   "lon": -88.068,
+   "lat": -34.44
+  },
+  {
+   "name": "Purushi",
+   "ipa": "puruʃi",
+   "meaning": "cedar market",
+   "rank": 8,
+   "population": 0.175,
+   "lon": -95.54,
+   "lat": -36.792
+  },
+  {
+   "name": "Kura",
+   "ipa": "kura",
+   "meaning": "cow city",
+   "rank": 9,
+   "population": 0.156,
+   "lon": -100.706,
+   "lat": -40.404
+  },
+  {
+   "name": "Rūptràh",
+   "ipa": "ru˥pʈa˨h",
+   "meaning": "necessary temple",
+   "rank": 10,
+   "population": 0.14,
+   "lon": -94.017,
+   "lat": -34.383
+  },
+  {
+   "name": "Fihih",
+   "ipa": "fihih",
+   "meaning": "wildness fence",
+   "rank": 11,
+   "population": 0.127,
+   "lon": -97.866,
+   "lat": -33.762
+  },
+  {
+   "name": "Fārnīt",
+   "ipa": "fa˥rni˥t",
+   "meaning": "pollen house",
+   "rank": 12,
+   "population": 0.117,
+   "lon": -104.212,
+   "lat": -39.59
+  },
+  {
+   "name": "Ki",
+   "ipa": "ki",
+   "meaning": "temple",
+   "rank": 13,
+   "population": 0.108,
+   "lon": -98.1,
+   "lat": -38.735
+  },
+  {
+   "name": "Līkiyik",
+   "ipa": "li˥kijik",
+   "meaning": "camel hill",
+   "rank": 14,
+   "population": 0.1,
+   "lon": -91.044,
+   "lat": -39.935
+  }
+ ]
+}
