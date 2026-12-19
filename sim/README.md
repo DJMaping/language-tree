@@ -306,9 +306,21 @@ languages are counted together. Land areas per macroarea are rounded.
 
   Before 1600 a border is a soft seam in a chain. By 1765 it is a clear
   break, as between Dutch and German today.
-- **Lifespans:** the median life of mid-sized languages (20,000–200,000 km² at
-  their peak) is about 3,800 years. The larger half of a split keeps the name.
-  Earth's Latin-to-Romance kind of split takes about 1,000 to 1,500 years.
+- **Lifespans and stages.** A language whose speech has moved three
+  language-widths from where it began becomes a new stage of itself, as Old
+  English became Middle English (`LangParams::stage`, `how: "stage"` in
+  `languages.json`). Before stages, the larger half of a split kept its name
+  forever, and mid-sized languages lived a median 3,800 years. With stages,
+  languages that ended lived a median of:
+
+  | size at peak | median life | middle half |
+  |---|---|---|
+  | under 20,000 km² | 800 years | 500–1300 |
+  | 20,000–200,000 km² | 1,400 years | 900–2100 |
+  | bigger | 1,000 years | 500–1800 |
+
+  Earth's Latin to Old French took about 800 to 1,000 years, and Old to Middle
+  English about 400 years. The factor 3 was chosen from these lifespans.
 
 ### The sound and word change (JavaScript engine, read-only check)
 

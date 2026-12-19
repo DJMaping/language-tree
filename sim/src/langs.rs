@@ -25,11 +25,15 @@ pub struct LangParams {
     pub min_cells: usize,
     /// two neighbouring cells further apart than this are never one language
     pub edge: f32,
+    /// a language becomes a new stage of itself once its mean speech has moved
+    /// this many radii from where it began (0 = never)
+    #[serde(default)]
+    pub stage: f32,
 }
 
 impl Default for LangParams {
     fn default() -> Self {
-        LangParams { radius: 0.12, min_cells: 3, edge: 0.10 }
+        LangParams { radius: 0.12, min_cells: 3, edge: 0.10, stage: 3.0 }
     }
 }
 
@@ -166,7 +170,8 @@ pub struct Lang {
     pub died: Option<i32>,
     pub parent: Option<u32>,
     /// how it began: "split" from its parent, "arrived" (a people's speech new
-    /// to the area), "first" (there at the start)
+    /// to the area), "first" (there at the start), "stage" (its parent's own
+    /// speech, changed by a whole language-width: Old English to Middle English)
     pub how: String,
     /// largest extent, km2, and when
     pub max_km2: f64,
@@ -198,6 +203,8 @@ pub fn track(run: &Run, land: &Land, links: &Links, lp: &LangParams) -> History 
         langs.push(Lang { id, stock, born: year, died: None, parent, how: how.into(), max_km2: 0.0, max_year: year, max_pop: 0.0, x: 0.0, y: 0.0, series: vec![] });
         id
     };
+    // each language's mean speech when it began (or began its current stage)
+    let mut start_mean: HashMap<u32, [f32; D]> = HashMap::new();
     for (si, s) in run.snapshots.iter().enumerate() {
         let lived = |i: usize| s.main[i] != NONE && s.pop[i] > 0.0;
         if si == 0 {
@@ -322,7 +329,31 @@ pub fn track(run: &Run, land: &Land, links: &Links, lp: &LangParams) -> History 
             if into.is_empty() { break; }
             for l in label.iter_mut() { if let Some(&m) = into.get(l) { *l = m; } }
         }
-        // 5. bookkeeping: deaths, extents
+        // 5. stages: a language whose speech has moved a whole language-width
+        // from where it was when it began is a new stage of itself (Latin to
+        // Old French, Old English to Middle English): the old one ends, its
+        // successor carries on with how = "stage"
+        if lp.stage > 0.0 {
+            let means = means_of(s, &label);
+            let mut renamed: HashMap<u32, u32> = HashMap::new();
+            let mut ids: Vec<u32> = means.keys().copied().collect();
+            ids.sort();
+            for l in ids {
+                let m = means[&l];
+                match start_mean.get(&l) {
+                    None => { start_mean.insert(l, m); }
+                    Some(st) if dist(st, &m) > lp.radius * lp.stage => {
+                        let stk = langs[l as usize].stock;
+                        let nid = new_lang(&mut langs, stk, s.year, Some(l), "stage");
+                        start_mean.insert(nid, m);
+                        renamed.insert(l, nid);
+                    }
+                    _ => {}
+                }
+            }
+            for l in label.iter_mut() { if let Some(&m) = renamed.get(l) { *l = m; } }
+        }
+        // 6. bookkeeping: deaths, extents
         let mut alive: HashMap<u32, (f64, f64, f64, f64)> = HashMap::new();
         for i in 0..n {
             let l = label[i];
