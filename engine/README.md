@@ -72,6 +72,23 @@ before the call. It adds generated cases on fixed seeds, and compares each modul
 its source. Two harness-side adjustments for tidy, both outside the port: Lastnu's entries carry no `syllables`
 (Entry requires it, so the harness puts a 0 in and takes it out again), and they list their keys in another
 order than Entry writes, so the harness compares each changed entry in its input's key order.
+| gender (5 real lexicons + 7,500 mutated words; every system and value list; batched) | 109 (32,599 words × 96 `genderOf` settings, 48 `assignGenders`, 120 `pronounGender` seeds) | 0 |
+| parameters (3,000 `generateSyntax` draws; 13 real (Lastnu's too) + 5,000 generated and mutated syntaxes) | 23,136 | 0 |
+| english (all five tables; 8 SUFFIXES rules × 12,892 words) | 14 | 0 |
+| name-meanings (8 real languages: every canon city read in each, and 1,500 made names; batched) | 8 (16,744 names) | 0 |
+| phrasebook | 3 | 0 |
+| texts (`fillText` on every text and 3,000 generated ones) | 3,415 | 0 |
+
+The data tables of english, phrasebook, texts and name-meanings' TOPONYMIC are generated from the JS by
+`node scripts/engine-parity/gen-text-data.mjs` (rerun it after editing them in the JS). Big lexicons go into an
+export packed (`scripts/engine-parity/pack.mjs`, `parity/pack.rs`): each phoneme once, forms as indices.
+Known and not matched, on inputs the engine never makes: a noun with no `class` key that `assignGenders` (or "she"
+or "it" in `pronounGender`) gives one gets it in `Entry`'s own place, where the JS appends it after `gender` (every
+word the engine builds has a class); `fillText` reads a name like `{constructor}` from the JS object's prototype,
+the Rust leaves it unfilled; Lastnu's entries (no `syllables`) do not read as `Entry`, so name-meanings and gender
+are not checked on Lastnu.
+Not yet portable: export/lexurgy (needs soundchange/rule's `segmentMatches`), lexicon/calendar and lexicon/people
+(need phonology/phonotactics' `repairHiatus`, `syllabify`, `repairClusters`).
 
 To add a module:
 

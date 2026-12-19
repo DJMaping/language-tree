@@ -13,3 +13,7 @@ pub mod script;
 pub mod speech;
 pub mod unicode;
 pub mod unicode_tables;
+// morphology/gender, syntax/parameters, text/{english, name-meanings, phrasebook, texts}
+pub mod morphology;
+pub mod syntax;
+pub mod text;
