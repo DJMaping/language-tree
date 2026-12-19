@@ -27,6 +27,7 @@ import {
 import { fetchData, saveData, subscribeEvents, toast, downloadDoc, openPolyglot, isViewOnly } from './api.js';
 import { showMenu, closeMenu } from './menu.js';
 import { initSearch, openSearch, isSearchOpen, closeSearch } from './search.js';
+import { initLost } from './lost-overlay.js';
 import { initViews, openViews, isViewsOpen, closeViews } from './views.js';
 import { exportSvg, exportPng } from './export.js';
 import { handleLangAction } from './lang-panel.js';
@@ -2258,6 +2259,7 @@ async function doOpenPolyglot(id) {
 async function boot() {
     wireEvents();
     initSearch({ getModel: () => state.model, focusLanguage });
+    initLost({ button: document.getElementById('btn-lost'), host: els.viewport });
     initViews({ getModel: () => state.model, getDoc: () => state.doc, focusLanguage, saveDoc: (d) => saveFromUi(d) });
     // Language-engine configuration. Loaded before the first render so a node's
     // language appears immediately rather than popping in a moment later.

@@ -1,0 +1,109 @@
+{
+  "_readme": "Lost languages of the steered run, with why each died. Causes come from the run's own record at each language's last century (see sim/src/lost.rs). The sim has no plague, famine or massacre, so no language is recorded as dying of one.",
+  "byCause": {
+    "chain-levelling": 1416,
+    "farmers": 168,
+    "neighbour-spread": 50,
+    "ruled-by-others": 3,
+    "rulers-language": 31,
+    "settlers": 34,
+    "speakers-gone": 73,
+    "state-levelling": 343
+  },
+  "byFamily": {
+    "chain-levelling": {
+      "Alzuria-Ayuman": 108,
+      "Amnant": 13,
+      "Arten": 11,
+      "Casa-Mahean": 32,
+      "Dahen-Kino": 61,
+      "Irasumi": 8,
+      "Isu-Omelic": 86,
+      "Kuhn": 34,
+      "Pyrru-Kanqer": 1,
+      "Quaians": 10,
+      "Tabber-Nij": 4,
+      "Tainabide": 20,
+      "Zanalaric": 2,
+      "older peoples": 1026
+    },
+    "farmers": {
+      "older peoples": 168
+    },
+    "neighbour-spread": {
+      "Alzuria-Ayuman": 9,
+      "Amnant": 32,
+      "Arten": 2,
+      "Quaians": 1,
+      "Tainabide": 4,
+      "older peoples": 2
+    },
+    "ruled-by-others": {
+      "Alzuria-Ayuman": 1,
+      "older peoples": 2
+    },
+    "rulers-language": {
+      "Alzuria-Ayuman": 7,
+      "Arten": 3,
+      "Kuhn": 1,
+      "Tainabide": 1,
+      "older peoples": 19
+    },
+    "settlers": {
+      "Irasumi": 1,
+      "older peoples": 33
+    },
+    "speakers-gone": {
+      "Isu-Omelic": 72,
+      "older peoples": 1
+    },
+    "state-levelling": {
+      "Alzuria-Ayuman": 105,
+      "Amnant": 1,
+      "Arten": 66,
+      "Casa-Mahean": 47,
+      "Dahen-Kino": 68,
+      "Kuhn": 26,
+      "Pyrru-Kanqer": 2,
+      "Quaians": 1,
+      "Zanalaric": 1,
+      "older peoples": 26
+    }
+  },
+  "byMillennium": {
+    "-1000": 215,
+    "-10000": 96,
+    "-11000": 37,
+    "-12000": 7,
+    "-2000": 201,
+    "-3000": 179,
+    "-4000": 130,
+    "-5000": 153,
+    "-6000": 135,
+    "-7000": 118,
+    "-8000": 102,
+    "-9000": 91,
+    "0": 362,
+    "1000": 292
+  },
+  "count": 2118,
+  "earth": "Most Earth language death is gradual shift to a dominant language: speakers live on but children stop learning it (Campbell & Muntzel 1989; Crystal 2000; Nettle & Romaine 2000). Death by loss of speakers (epidemic, genocide: Tasmanian, Taino) is the minority; the sim models only shift, so 'speakers gone' is the only analogue.",
+  "faithHelpedAmongReplaced": 62,
+  "labels": {
+    "chain-levelling": "Levelled in a dialect chain",
+    "farmers": "Farmers outgrew foragers",
+    "neighbour-spread": "Neighbour's speech spread (no state)",
+    "ruled-by-others": "Neighbour's speech spread under another state",
+    "rulers-language": "Rulers' language spread",
+    "settlers": "Settlers replaced the locals",
+    "speakers-gone": "Speakers gone",
+    "state-levelling": "Levelled toward a state's standard",
+    "unknown": "Unknown"
+  },
+  "languagesWithNamesLeft": 154,
+  "namesLeft": 143,
+  "wordMethod": {
+    "family: chart relative's words plus sound changes of its own": 841,
+    "older people: invented from its own sound inventory, no ancestry on the chart": 1277
+  }
+}
