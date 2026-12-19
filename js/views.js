@@ -39,6 +39,8 @@ import { render as renderProfile } from './views/profile.js';
 import { render as renderBiography } from './views/biography.js';
 import { render as renderArtefacts } from './views/artefacts.js';
 import { render as renderInscriptions } from './views/inscriptions.js';
+import { render as renderSlang } from './views/slang.js';
+import { render as renderProtoTexts } from './views/proto-texts.js';
 import { render as renderPeople } from './views/people.js';
 import { render as renderCalendar } from './views/calendar.js';
 import { render as renderTexts } from './views/texts.js';
@@ -93,12 +95,14 @@ export const TABS = [
     { id: 'places', label: 'Place names', group: 'Words & names', render: renderPlaces, needs: [], about: 'Every canon city read in its country\u2019s languages and written in their scripts.' },
     { id: 'name-meanings', label: 'Name meanings', group: 'Words & names', render: renderNameMeanings, needs: [], about: 'A country\u2019s canon town names split into a language\u2019s words of place, with wiki lines.' },
     { id: 'calendar', label: 'Calendar & numbers', group: 'Words & names', render: renderCalendar, needs: [], about: 'Months, days, dates and any number, said and written in the language.' },
+    { id: 'slang', label: 'Slang & oaths', group: 'Words & names', render: renderSlang, needs: [], about: 'What a language swears and talks slang with, in its own words: oaths, insults, minced oaths and street words, placed by Earth\u2019s swearing cultures.' },
     { id: 'translator', label: 'Translator', group: 'Texts & writing', render: renderTranslator, needs: [], about: 'English into any language, in its own words, order and script, and read back again.' },
     { id: 'texts', label: 'Longer texts', group: 'Texts & writing', render: renderTexts, needs: [], about: 'A news report, a letter, a folk tale or your own English, printed as a page in the script.' },
     { id: 'phrasebook', label: 'Phrasebook', group: 'Texts & writing', render: renderPhrasebook, needs: [], about: 'A traveller\u2019s phrasebook of any language, with the numbers, ready to print.' },
     { id: 'songs', label: 'Songs', group: 'Texts & writing', render: renderSongs, needs: [], about: 'Your English lyrics translated and sung by the AI voice, to a tune made for the words, over a band.' },
     { id: 'scripts', label: 'Scripts', group: 'Texts & writing', render: renderScripts, needs: [], about: 'The writing systems as a tree over time: each stage\u2019s signs and where they came from.' },
     { id: 'inscriptions', label: 'Inscriptions', group: 'Texts & writing', render: renderInscriptions, needs: [], about: 'A sentence as a people would have set it down in a given year, in that year\u2019s script.' },
+    { id: 'proto-texts', label: 'Ancient texts', group: 'Texts & writing', render: renderProtoTexts, needs: [], about: 'A pot or stone text in a proto-language, then in each living daughter, with what became of each word.' },
     { id: 'artefacts', label: 'Artefacts', group: 'Texts & writing', render: renderArtefacts, needs: [], about: 'A country\u2019s banknote, coin, stamp, passport and street sign in its own language.' },
 ];
 
@@ -108,7 +112,7 @@ export const TABS = [
  * on Arten too, where it is spoken today (each view's own first pick stands
  * until a language is chosen).
  */
-const SHARES_LANG = new Set(['profile', 'dictionary', 'biography', 'dialects', 'reroll', 'names', 'people', 'name-meanings', 'calendar', 'translator', 'texts', 'phrasebook', 'inscriptions', 'origins']);
+const SHARES_LANG = new Set(['profile', 'dictionary', 'biography', 'dialects', 'reroll', 'names', 'people', 'name-meanings', 'calendar', 'translator', 'texts', 'phrasebook', 'inscriptions', 'slang', 'origins']);
 let sharedLang = null;
 
 let app = null;
