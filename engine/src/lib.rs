@@ -17,3 +17,5 @@ pub mod unicode_tables;
 pub mod morphology;
 pub mod syntax;
 pub mod text;
+// lexicon/{roots, compounds, derivation, environment, calendar, people} (+ morphology/incorporation in morphology/mod.rs)
+pub mod lexicon;

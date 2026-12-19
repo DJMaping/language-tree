@@ -26,6 +26,9 @@ mod phrasebook;
 mod texts;
 mod pack;
 
+// lexicon/{roots, compounds, derivation, environment, calendar, people}, morphology/incorporation
+mod lexicon;
+
 pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types", "script",
     // phonology + speech
     "phonotactics", "profile", "inventory", "romanise", "tidy", "stress", "synth", "unicode",
@@ -36,6 +39,8 @@ pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types", "script",
     "name-meanings",
     "phrasebook",
     "texts",
+    // lexicon/{roots, compounds, derivation, environment, calendar, people}, morphology/incorporation
+    "roots", "compounds", "derivation", "environment", "incorporation", "calendar", "people",
 ];
 
 fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, String> {
@@ -61,6 +66,8 @@ fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, St
         "name-meanings" => name_meanings::eval(f, args),
         "phrasebook" => phrasebook::eval(f, args),
         "texts" => texts::eval(f, args),
+        // lexicon/{roots, compounds, derivation, environment, calendar, people}, morphology/incorporation
+        "roots" | "compounds" | "derivation" | "environment" | "incorporation" | "calendar" | "people" => lexicon::eval(module, f, args),
         _ => panic!("unknown parity module {:?} (have {:?})", module, MODULES),
     }
 }
