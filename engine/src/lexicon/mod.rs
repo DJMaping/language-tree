@@ -16,3 +16,4 @@ pub mod learned;
 pub mod names;
 pub mod register;
 pub mod toponyms;
+pub mod placenames;

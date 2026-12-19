@@ -47,6 +47,7 @@ pub fn load(a: &[Value]) {
             affixes: s["affixes"].as_array().cloned().unwrap_or_default(),
             change_set_rules: s["changeSetRules"].as_array().map(|l| l.iter().map(|i| rules[i.as_u64().unwrap() as usize].clone()).collect()),
             founding: None,
+            form_ids: s["formIds"].as_array().map(|l| l.iter().map(|i| i.as_u64().unwrap() as usize).collect()),
         };
         (st, s["founding"].as_u64().map(|k| k as usize))
     }).collect();

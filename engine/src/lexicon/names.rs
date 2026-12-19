@@ -42,6 +42,9 @@ pub struct NameState {
     pub change_set_rules: Option<Vec<Rule>>,
     /// `state.founding`
     pub founding: Option<Rc<NameState>>,
+    /// Each entry's form array by identity, where the state was recorded with them (a parity replay: lexicon/placenames
+    /// compares one pair of arrays by identity). None: each entry's form is its own.
+    pub form_ids: Option<Vec<usize>>,
 }
 
 impl NameState {

@@ -37,7 +37,9 @@ pub fn lineage_of(project: &dyn Project, lang_id: &str) -> Vec<Node> {
 
 /// `carryForward`'s result: `{form, ipa, steps}`.
 #[derive(Clone, Debug)]
-pub struct Carried { pub form: Vec<Ph>, pub ipa: String, pub steps: Vec<NameStep> }
+pub struct Carried { pub form: Vec<Ph>, pub ipa: String, pub steps: Vec<NameStep>,
+    /// No change set on the path: the JS hands back the very array it was given (placenames compares arrays by identity).
+    pub same: bool }
 
 /// `carryForward(project, form, ancestorId, targetId, {rootId, phonotactics, wear})`: one word down the real rulesets.
 pub fn carry_forward(project: &dyn Project, form: &[Ph], ancestor_id: &str, target_id: &str, root_id: &str, pt: Option<&PtView>, wear: bool) -> Result<Carried, String> {
@@ -52,7 +54,7 @@ pub fn carry_forward(project: &dyn Project, form: &[Ph], ancestor_id: &str, targ
         if word_to_ipa(&next) != word_to_ipa(&out) { steps.push(NameStep { stage_id: cs.child_id.clone(), from: word_to_ipa(&out), to: word_to_ipa(&next) }); }
         out = next;
     }
-    Ok(Carried { ipa: word_to_ipa(&out), form: out, steps })
+    Ok(Carried { ipa: word_to_ipa(&out), form: out, steps, same: chain.is_empty() })
 }
 
 /// A name's element: `{id, gloss, form}`.

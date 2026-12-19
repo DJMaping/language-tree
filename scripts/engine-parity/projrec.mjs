@@ -17,7 +17,10 @@ export class Recorder {
         this.stateKey = new Map();   // state object -> key
         this.states = [];            // key -> state object
         this.projects = [];
+        this.formIds = new Map();    // form array -> id, by identity (placenames compares mod.form === hw.form)
     }
+    /** An array's identity, the same number for the same array wherever it is met. */
+    formId(f) { if (!this.formIds.has(f)) this.formIds.set(f, this.formIds.size); return this.formIds.get(f); }
     ruleAt(r) {
         const k = JSON.stringify(plain(r));
         if (!this.ruleIndex.has(k)) { this.ruleIndex.set(k, this.rules.length); this.rules.push(JSON.parse(k)); }
@@ -61,6 +64,7 @@ export class Recorder {
             affixes: plain(st.affixes || []),
             changeSetRules: st.changeSet ? (st.changeSet.rules || []).map((r) => this.ruleAt(r)) : null,
             founding: st.founding ? this.key(st.founding) : null,
+            formIds: (st.entries || []).map((e) => this.formId(e.form)),
         };
     }
     /** The `$tables` case: every state, every project's answers, the phoneme and rule tables. Call last. */
