@@ -26,6 +26,8 @@ import { derive } from './rng.js';
 import { mineProfile } from './phonology/profile.js';
 import { inferCharacter } from './character.js';
 import { colexifyProto } from './lexicon/colexify.js';
+import { colourStageProto } from './lexicon/colour.js';
+import { composeDigits, composeHundred } from './lexicon/numbase.js';
 import { parseWord, applyDelta, fromIpa, vowel, wordToIpa } from './features.js';
 import { applyRule } from './soundchange/rule.js';
 import { generateInventory } from './phonology/inventory.js';
@@ -168,7 +170,8 @@ export function buildProto(names, config = {}) {
     // some wider words built as compounds of the proto's own (lexicon/compounds.js), as often as its type compounds
     lex.roots = compoundWider(lex.roots, character.morphology.type, phonotactics, (g) => derive(cfg.seed, 'proto', 'compound', g));
     // the tens of the language's own numbers, by tens or by twenties (lexicon/compounds.js)
-    lex.roots = composeTens(lex.roots, phonotactics, cfg.seed).roots;
+    // (a quinary-decimal family's six to nine first, a pure vigesimal one's hundred after: lexicon/numbase.js)
+    lex.roots = composeHundred(composeTens(composeDigits(lex.roots, phonotactics, cfg.seed), phonotactics, cfg.seed).roots, phonotactics, cfg.seed);
     let entries = lex.roots;
     let affixes = [];
     const pools = buildPools(inventory, profile, inventory.segmentMap);
@@ -194,6 +197,8 @@ export function buildProto(names, config = {}) {
     entries = pronouns.entries;
     // hand and arm, green and blue: one word or two, as often as on Earth (lexicon/colexify.js)
     entries = colexifyProto(entries, derive(cfg.seed, 'proto', 'colexify'), { streamFor: (key) => derive(cfg.seed, 'proto', 'colexify', key) });
+    // brown, grey, purple, pink and orange as far as its Berlin and Kay stage reaches (lexicon/colour.js)
+    entries = colourStageProto(entries, phonotactics, (k) => derive(cfg.seed, 'proto', 'colour-stage', k));
     // the commonest verbs and nouns get paradigms of their own, which is how
     // they come to be irregular (morphology/irregular.js)
     // (an isolating language has no paradigms to be irregular in)
