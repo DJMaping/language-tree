@@ -177,6 +177,145 @@ if (doing('paradigm')) {
     push(M, run('cellIdOf', ['v1', 'PRS.1SG'], P.cellIdOf));
 }
 
+// ---------------------------------------------------------------------------------------------------------------
+// articles and classifiers
+// ---------------------------------------------------------------------------------------------------------------
+/** An output lexicon: each word the input had as its index there, a new one in full. */
+const encEntries = (input, list) => list.map((e) => { const i = input.indexOf(e); return i >= 0 ? i : e; });
+const SOURCE_GLOSSES = new Set(['that', 'one', 'thing', 'piece', 'fruit', 'grain', 'person', 'man (male)', 'mouth', 'name', 'body', 'tail', 'head', 'animal',
+    'branch', 'stick', 'root', 'rope', 'leaf', 'skin', 'bark', 'cloth', 'seed', 'eye', 'egg', 'stone', 'tree', 'grass', 'hand', 'hold', 'back', 'house', 'roof']);
+/** A state's lexicon cut to what articles and classifiers read: their sources, their own words, and a few nouns more. */
+const trimmed = (st) => {
+    let n = 0;
+    return st.entries.filter((e) => SOURCE_GLOSSES.has(e.gloss) || e.classifier || e.article || e.pos === 'dem' || e.pos === 'num' || (e.pos === 'n' && n++ < 120));
+};
+const catsVariants = (st) => {
+    const c = st.paradigm?.categories || {};
+    return [c, { ...c, articles: { definite: 'word', indefinite: 'one' } }, { ...c, articles: { definite: 'demonstrative', indefinite: null } },
+        { ...c, articles: { definite: null, indefinite: 'word' } }, { ...c, articles: { definite: 'word', indefinite: 'affix' }, type: 'isolating' },
+        { ...c, definite: true, articles: { definite: 'word', indefinite: 'word' } }, { ...c, articles: null, classifiers: null },
+        { ...c, type: 'isolating', genders: [], numbers: ['SG'] }, { ...c, type: 'fusional', genders: ['M', 'F'] },
+        { ...c, classifiers: { use: 'optional', order: 'num-clf', bound: false, withDem: false, definite: false, classes: ['GEN'], erosion: {}, seed: 'x@1', since: 1 } },
+        { ...c, classifiers: { use: 'obligatory', order: 'num-clf', bound: false, withDem: true, definite: false, classes: ['GEN', 'HUM', 'LONG', 'ANI'], erosion: { HUM: 0.2 }, seed: 'y@5', since: 5 } }];
+};
+
+if (doing('articles')) {
+    const M = 'articles';
+    const A = await import('../../js/engine/morphology/articles.js');
+    let s = 0;
+    for (const declared of [{}, { definiteArticle: 'word' }, { indefiniteArticle: null }, { definiteArticle: null, indefiniteArticle: 'one' }]) {
+        for (let k = 0; k < 60; k++) push(M, runR('drawArticleSpec', [declared], ['parity', 'art-spec', String(s++)], (rng, d) => A.drawArticleSpec(rng, d)));
+    }
+    for (const st of statesList) {
+        const pt = st.phonotactics;
+        const es = trimmed(st);
+        const pk = pack(es);
+        for (const e of es.slice(0, 60)) push(M, run('weakened', [e.form, pt], A.weakened));
+        for (const e of es.filter((x) => x.gloss === 'that' || x.gloss === 'one').slice(0, 6)) {
+            push(M, run('makeArticle', ['DEF', e, pt, null], A.makeArticle));
+            push(M, run('makeArticle', ['INDF', e, pt, 400], A.makeArticle));
+        }
+        for (const spec of [null, { definite: 'word', indefinite: 'word' }, { definite: 'demonstrative', indefinite: 'one' }, { definite: null, indefinite: 'affix' }, { definite: 'word', indefinite: null }]) {
+            push(M, run('buildArticleSystem', [pk, spec, pt], (p, sp, ptt) => { const input = unpack(p); const r = A.buildArticleSystem(input, sp, ptt); return { entries: encEntries(input, r.entries), system: r.system }; }));
+        }
+        for (const cats of catsVariants(st)) {
+            push(M, run('articleValues', [cats], A.articleValues));
+            push(M, run('describeArticles', [cats], A.describeArticles));
+            for (const [from, to, rate] of [[0, 1000, 1], [-500, 1500, 3], [100, 100, 1], [0, 3000, 8], [0, 800, 0.5]]) {
+                const seed = ['parity', 'art-plan', String(s++)];
+                const c = run('planArticles', [cats, pk, from, to, rate, seed], (ct, p, f, t, r, sd) => { const rng = derive(...sd); const o = A.planArticles({ paradigm: { categories: ct }, entries: unpack(p) }, rng, { from: f, to: t, rate: r }); return { out: o, after: rng.next() }; });
+                push(M, c);
+                const events = c.out.out || [];
+                push(M, run('applyArticles', [pk, events, pt, cats], (p, ev, ptt, ct) => { const input = unpack(p); const r = A.applyArticles(input, ev, { phonotactics: ptt, categories: ct }); return { ...r, entries: encEntries(input, r.entries) }; }));
+            }
+            // events out of order and doubled
+            const evs = [{ article: 'definite', step: 'word', year: 3 }, { article: 'indefinite', step: 'one', year: 4 }, { article: 'indefinite', step: 'word', year: 5 },
+                { article: 'indefinite', step: 'affix', year: 6 }, { article: 'definite', step: 'lost', year: 7 }, { article: 'definite', step: 'bogus', year: 8 }, { article: 'definite', step: 'demonstrative', year: 9 }];
+            push(M, run('applyArticles', [pk, evs, pt, cats], (p, ev, ptt, ct) => { const input = unpack(p); const r = A.applyArticles(input, ev, { phonotactics: ptt, categories: ct }); return { ...r, entries: encEntries(input, r.entries) }; }));
+            push(M, run('applyArticles', [pk, [], pt, cats], (p, ev, ptt, ct) => { const input = unpack(p); const r = A.applyArticles(input, ev, { phonotactics: ptt, categories: ct }); return { ...r, entries: encEntries(input, r.entries) }; }));
+        }
+    }
+    push(M, run('articleValues', [null], A.articleValues));
+    push(M, run('describeArticles', [null], A.describeArticles));
+}
+
+if (doing('classifiers')) {
+    const M = 'classifiers';
+    const C = await import('../../js/engine/morphology/classifiers.js');
+    push(M, run('CLASSIFIER_CLASSES', [], () => Object.entries(C.CLASSIFIER_CLASSES)));
+    push(M, run('CLASSIFIER_LABELS', [], () => Object.entries(C.CLASSIFIER_LABELS)));
+    push(M, run('CLASSIFIER_USE', [], () => Object.entries(C.CLASSIFIER_USE)));
+    push(M, run('CLASSIFIER_RATES', [], () => Object.entries(C.CLASSIFIER_RATES).map(([k, v]) => [k, Object.entries(v)])));
+    let s = 0;
+    const systems = [null,
+        { use: 'optional', classes: ['GEN'], seed: 'a@1' },
+        { use: 'obligatory', classes: ['GEN', 'HUM', 'ANI', 'LONG', 'FLAT', 'ROUND', 'PLANT', 'TOOL', 'BLD'], erosion: {}, seed: 'b@2' },
+        { use: 'obligatory', classes: ['GEN', 'HUM', 'LONG', 'ROUND'], erosion: { HUM: 0.3, LONG: 0.65 }, seed: 'c@3' },
+        { use: 'obligatory', classes: ['GEN', 'ANI', 'TOOL', 'BLD', 'FLAT'], erosion: { ANI: 0.1, TOOL: null }, seed: null },
+        { use: 'optional', classes: ['GEN', 'PLANT', 'LONG'], erosion: null }];
+    for (const st of statesList) {
+        const pt = st.phonotactics;
+        const nouns = st.entries.filter((e) => e.pos === 'n' || e.pos === 'clf' || e.pos === 'v');
+        const pkN = pack(nouns);
+        push(M, run('classifierCandidates', [pkN, true], (p, by) => { const es = unpack(p); const byId = by ? new Map(es.map((e) => [e.id, e])) : undefined; return es.map((e) => C.classifierCandidates(e, byId)); }));
+        push(M, run('classifierCandidates', [pkN, false], (p, by) => { const es = unpack(p); const byId = by ? new Map(es.map((e) => [e.id, e])) : undefined; return es.map((e) => C.classifierCandidates(e, byId)); }));
+        for (const sys of systems) push(M, run('classifierOf', [pkN, sys], (p, sy) => { const es = unpack(p); const byId = new Map(es.map((e) => [e.id, e])); return es.map((e) => C.classifierOf(e, sy, byId)); }));
+        const es = trimmed(st);
+        const pk = pack(es);
+        for (const cls of ['GEN', 'HUM', 'ANI', 'X']) push(M, run('classifierWord', [pk, cls], (p, c) => C.classifierWord(unpack(p), c)));
+        for (const e of es.filter((x) => SOURCE_GLOSSES.has(x.gloss)).slice(0, 12)) {
+            for (const cls of ['GEN', 'HUM', 'BLD']) {
+                push(M, run('makeClassifier', [cls, e, pt, false, null], (c, so, ptt, b, y) => C.makeClassifier(c, so, ptt, { bound: b, year: y })));
+                push(M, run('makeClassifier', [cls, e, pt, true, 250], (c, so, ptt, b, y) => C.makeClassifier(c, so, ptt, { bound: b, year: y })));
+            }
+        }
+        for (const spec of [null, { use: 'optional', order: 'num-clf', bound: false, withDem: false, definite: false, count: 1 },
+            { use: 'optional', order: 'clf-num', bound: true, count: 3 }, { use: 'obligatory', order: 'num-clf', bound: false, withDem: true, definite: true, count: 8 },
+            { use: 'obligatory', order: 'num-clf', bound: true, withDem: false, definite: false, count: 4 }, { use: 'obligatory', count: 0 }]) {
+            for (const [seed, year] of [['k@1', null], [undefined, 300]]) {
+                push(M, runR('buildClassifierSystem', [pk, spec, pt, seed ?? null, year], ['parity', 'clf-build', String(s++)],
+                    (rng, p, sp, ptt, sd, y) => { const r = C.buildClassifierSystem(unpack(p), sp, ptt, rng, { seed: sd ?? undefined, year: y }); return r; }));
+            }
+        }
+        for (const cats of catsVariants(st)) {
+            for (const [from, to, rate, pressure] of [[0, 1000, 1, 0], [-500, 2500, 4, 0.5], [100, 100, 1, 0], [0, 4000, 10, 1], [0, 900, 0.7, 0]]) {
+                const seed = ['parity', 'clf-plan', String(s++)];
+                const key = `k${s}`;
+                const c = run('planClassifiers', [cats, pk, from, to, rate, key, pressure, seed], (ct, p, f, t, r, ky, pr, sd) => {
+                    const rng = derive(...sd); const o = C.planClassifiers({ paradigm: { categories: ct }, entries: unpack(p) }, rng, { from: f, to: t, rate: r, key: ky, pressure: pr }); return { out: o, after: rng.next() };
+                });
+                push(M, c);
+                const events = c.out.out || [];
+                push(M, run('formatClassifierChanges', [events], C.formatClassifierChanges));
+                push(M, run('applyClassifiers', [pk, events, pt, cats], (p, ev, ptt, ct) => { const input = unpack(p); const r = C.applyClassifiers(input, ev, { phonotactics: ptt, categories: ct }); return { ...r, entries: encEntries(input, r.entries) }; }));
+            }
+            const sys = cats.classifiers;
+            push(M, run('describeClassifiers', [sys ?? null, null, null], (sy) => C.describeClassifiers(sy)));
+        }
+        // the language's own system, described in its own spelling
+        const live = states.get(LANGS[statesList.indexOf(st)]);
+        for (const sys of systems.filter(Boolean)) {
+            push(M, run('describeClassifiers', [sys, pk, st.romanisation], (sy, p, rom) => C.describeClassifiers(sy, unpack(p), rom ? (w) => live.romanisation.spell(w.form) : null)));
+        }
+        const fake = [{ step: 'rise', year: 3, use: 'optional', order: 'num-clf', bound: false, seed: 'q@3', classes: [{ cls: 'GEN', sourceId: es.find((e) => e.gloss === 'thing')?.id ?? 'nope' }, { cls: 'HUM', sourceId: es.find((e) => e.gloss === 'person')?.id ?? 'nope' }] },
+            { step: 'new-class', cls: 'LONG', sourceId: es.find((e) => e.gloss === 'stick')?.id ?? 'nope', year: 9 }, { step: 'new-class', cls: 'LONG', sourceId: 'x', year: 10 },
+            { step: 'erosion', amounts: { HUM: 0.4, LONG: 0.5, ANI: 0.2 }, year: 11 }, { step: 'erosion', amounts: { HUM: 0.4 }, year: 12 },
+            { step: 'obligatory', year: 13 }, { step: 'with-dem', value: 1, year: 14 }, { step: 'definite', year: 15 }, { step: 'class-lost', cls: 'HUM', year: 16 },
+            { step: 'class-lost', cls: 'GEN', year: 17 }, { step: 'bound', year: 18 }, { step: 'odd', year: 19 }, { step: 'optional', year: 20 }, { step: 'lost', year: 21 }, { step: 'erosion', amounts: { GEN: 1 } }];
+        for (const cats of catsVariants(st).slice(-3)) {
+            for (let n = 0; n <= fake.length; n += 3) push(M, run('applyClassifiers', [pk, fake.slice(0, n), pt, cats], (p, ev, ptt, ct) => { const input = unpack(p); const r = C.applyClassifiers(input, ev, { phonotactics: ptt, categories: ct }); return { ...r, entries: encEntries(input, r.entries) }; }));
+        }
+    }
+    for (const type of ['isolating', 'agglutinative', 'fusional', 'polysynthetic', 'other']) {
+        for (const gender of [null, 'none', 'sex2']) {
+            for (const declared of [null, 'obligatory', 'optional', 'none']) {
+                for (let k = 0; k < 6; k++) push(M, runR('drawClassifierSpec', [type, gender, declared], ['parity', 'clf-spec', String(s++)], (rng, t, gd, d) => C.drawClassifierSpec(rng, t, gd, d)));
+            }
+        }
+    }
+    push(M, run('formatClassifierChanges', [null], C.formatClassifierChanges));
+}
+
 /**
  * Every phoneme in a module's cases (arguments and outputs) written once, in the file's `phonemes`, and `{"$ph": i}` in its
  * place (engine/src/parity/mod.rs decodes the arguments and encodes the Rust output the same way before comparing).

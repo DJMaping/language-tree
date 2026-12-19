@@ -78,3 +78,107 @@ pub fn paradigm(f: &str, a: &[Value]) -> Result<Value, String> {
         _ => panic!("paradigm has no {}", f),
     })
 }
+
+// --- articles and classifiers ----------------------------------------------------------------------------------
+
+use crate::morphology::{articles as A, classifiers as C};
+use crate::types::Entry;
+use std::borrow::Cow;
+
+/// An output lexicon as the exporter writes it: a word of the input as its index there, a new one in full.
+pub fn enc_entries(input: &[Entry], out: Option<&[Cow<Entry>]>) -> Value {
+    match out {
+        None => json!((0..input.len()).collect::<Vec<_>>()),
+        Some(list) => Value::Array(list.iter().map(|e| match e {
+            Cow::Borrowed(b) => json!(input.iter().position(|x| std::ptr::eq(x, *b)).expect("a borrowed entry of the input")),
+            Cow::Owned(o) => to(o),
+        }).collect()),
+    }
+}
+fn optv(v: Option<&Value>) -> Option<&Value> { v.filter(|x| !x.is_null()) }
+fn f64v(v: &Value) -> f64 { v.as_f64().unwrap_or(f64::NAN) }
+
+pub fn articles(f: &str, a: &[Value]) -> Result<Value, String> {
+    Ok(match f {
+        "drawArticleSpec" => with_rng(a, |rng, a| A::draw_article_spec(rng, &a[0])),
+        "weakened" => to(&A::weakened(&word(&a[0]).unwrap(), &pt_of(&a[1]))),
+        "makeArticle" => { let src: Entry = from(&a[1]); to(&A::make_article(s(&a[0]), &src, &pt_of(&a[2]), a[3].clone())) }
+        "buildArticleSystem" => {
+            let es = unpack(&a[0]);
+            let (out, system) = A::build_article_system(&es, optv(a.get(1)), &pt_of(&a[2]));
+            json!({"entries": enc_entries(&es, Some(&out)), "system": system})
+        }
+        "planArticles" => {
+            let es = unpack(&a[1]);
+            let parts: Vec<&str> = a[5].as_array().unwrap().iter().map(|p| p.as_str().unwrap()).collect();
+            let mut rng = crate::rng::derive(&parts);
+            let to_ = optv(a.get(3)).map(f64v);
+            let out = A::plan_articles(optv(a.first()), &es, &mut rng, f64v(&a[2]), to_, f64v(&a[4]));
+            json!({"out": out, "after": rng.next()})
+        }
+        "applyArticles" => {
+            let es = unpack(&a[0]);
+            let events: Vec<Value> = a[1].as_array().cloned().unwrap_or_default();
+            let r = A::apply_articles(&es, &events, &pt_of(&a[2]), optv(a.get(3)));
+            let mut o = serde_json::Map::new();
+            o.insert("entries".into(), enc_entries(&es, r.entries.as_deref()));
+            o.insert("applied".into(), json!(r.applied));
+            if let Some(m) = r.made { o.insert("made".into(), json!(m)); }
+            o.insert("categories".into(), r.categories.unwrap_or(Value::Null));
+            Value::Object(o)
+        }
+        "articleValues" => { let (d, i) = A::article_values(optv(a.first())); json!({"definite": d, "indefinite": i}) }
+        "describeArticles" => json!(A::describe_articles(optv(a.first()))),
+        _ => panic!("articles has no {}", f),
+    })
+}
+
+pub fn classifiers(f: &str, a: &[Value]) -> Result<Value, String> {
+    Ok(match f {
+        "CLASSIFIER_CLASSES" => Value::Array(C::CLASSIFIER_CLASSES.iter().map(|(k, c)| json!([k, {"label": c.label, "sources": c.sources, "weight": c.weight, "attested": c.attested}])).collect()),
+        "CLASSIFIER_LABELS" => Value::Array(C::CLASSIFIER_CLASSES.iter().map(|(k, c)| json!([k, c.label])).collect()),
+        "CLASSIFIER_USE" => Value::Array(C::CLASSIFIER_USE.iter().map(|(k, v)| json!([k, v])).collect()),
+        "CLASSIFIER_RATES" => Value::Array(C::CLASSIFIER_RATES.iter().map(|(k, v)| json!([k, v.iter().map(|(a, b)| json!([a, b])).collect::<Vec<_>>()])).collect()),
+        "classifierCandidates" => {
+            let es = unpack(&a[0]);
+            let by = C::by_id(&es);
+            let use_by = a[1].as_bool().unwrap();
+            json!(es.iter().map(|e| C::classifier_candidates(Some(e), if use_by { Some(&by) } else { None }, 0)).collect::<Vec<_>>())
+        }
+        "classifierOf" => {
+            let es = unpack(&a[0]);
+            let by = C::by_id(&es);
+            json!(es.iter().map(|e| C::classifier_of(Some(e), optv(a.get(1)), Some(&by))).collect::<Vec<_>>())
+        }
+        "classifierWord" => { let es = unpack(&a[0]); to(&C::classifier_word(&es, s(&a[1]))) }
+        "makeClassifier" => { let src: Entry = from(&a[1]); to(&C::make_classifier(s(&a[0]), &src, &pt_of(&a[2]), a[3].as_bool().unwrap(), a[4].clone())) }
+        "drawClassifierSpec" => with_rng(a, |rng, a| C::draw_classifier_spec(rng, s(&a[0]), a[1].as_str(), a[2].as_str())),
+        "buildClassifierSystem" => with_rng(a, |rng, a| {
+            let es = unpack(&a[0]);
+            let (system, entries) = C::build_classifier_system(&es, optv(a.get(1)), &pt_of(&a[2]), rng, optv(a.get(3)), a[4].clone());
+            json!({"system": system, "entries": entries.iter().map(to).collect::<Vec<_>>()})
+        }),
+        "planClassifiers" => {
+            let es = unpack(&a[1]);
+            let parts: Vec<&str> = a[7].as_array().unwrap().iter().map(|p| p.as_str().unwrap()).collect();
+            let mut rng = crate::rng::derive(&parts);
+            let out = C::plan_classifiers(optv(a.first()), &es, &mut rng, f64v(&a[2]), optv(a.get(3)).map(f64v), f64v(&a[4]), s(&a[5]), f64v(&a[6]));
+            json!({"out": out, "after": rng.next()})
+        }
+        "formatClassifierChanges" => json!(C::format_classifier_changes(&a[0].as_array().cloned().unwrap_or_default())),
+        "applyClassifiers" => {
+            let es = unpack(&a[0]);
+            let events: Vec<Value> = a[1].as_array().cloned().unwrap_or_default();
+            let r = C::apply_classifiers(&es, &events, &pt_of(&a[2]), optv(a.get(3)));
+            json!({"entries": enc_entries(&es, r.entries.as_deref()), "applied": r.applied, "categories": r.categories})
+        }
+        "describeClassifiers" => {
+            let es: Option<Vec<Entry>> = optv(a.get(1)).map(unpack);
+            let rom = optv(a.get(2)).and_then(crate::phonology::romanise::Romanisation::from_value);
+            let spell = rom.as_ref().map(|r| move |w: &Entry| r.spell(&w.form));
+            let sp: Option<&dyn Fn(&Entry) -> String> = spell.as_ref().map(|f| f as &dyn Fn(&Entry) -> String);
+            json!(C::describe_classifiers(optv(a.first()), es.as_deref(), sp))
+        }
+        _ => panic!("classifiers has no {}", f),
+    })
+}

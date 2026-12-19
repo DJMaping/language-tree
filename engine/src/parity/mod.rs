@@ -102,6 +102,8 @@ fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, St
         "learned" => doublets::learned(f, args),
         // --- morphology/{paradigm, articles, classifiers, erosion, type-measure}, syntax/drift, text/sentence
         "paradigm" => morphology::paradigm(f, args),
+        "articles" => morphology::articles(f, args),
+        "classifiers" => morphology::classifiers(f, args),
         _ => panic!("unknown parity module {:?} (have {:?})", module, MODULES),
     }
 }
