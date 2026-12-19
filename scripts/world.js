@@ -55,7 +55,7 @@ function sidecarOf(familyKey) {
  */
 let world = null;
 const inFlight = new Set();
-function worldOf() {
+export function worldOf() {
     if (!world) {
         const doc = readJson('data/languages.json', { languages: [] });
         const configs = readJson('data/lang-config.json', {});

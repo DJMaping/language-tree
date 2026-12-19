@@ -1664,8 +1664,14 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
      * overseas from 1350.
      */
     const TRADE_LANGS = [
-        { line: /(^|-)emaran$/, from: 1350, until: 1766, rate: () => 1 },
-        { line: /^(standard-dahen|dahen|atirhan-dahen)$/, from: 1680, until: 1766, rate: (y) => (y >= 1715 ? 1 : 0.4) },
+        { line: /^emaran$/, from: 1350, until: 1766, rate: () => 1 },
+        // Emaran as spoken in its colonies lends nearby, at half the
+        // standard's weight: the metropole's word is the prestige one
+        { line: /-emaran$/, from: 1350, until: 1766, rate: () => 0.5 },
+        // Dahen keeps lending beside Lastnu after 1700: its cultural reach (DJ, 19
+        // Dec 2026: "they have cultural influence after all"), as French kept
+        // lending to Europe's languages beside the century's other sources
+        { line: /^(standard-dahen|atirhan-dahen)$/, from: 1680, until: 1766, rate: (y) => (y >= 1715 ? 1 : 0.4), late: 0.6, far: 2 },
         // the other languages Lastnu was built from (data/languages.json notes), the
         // other big economic languages DJ meant (19 Dec 2026: "or other major
         // economic languages"), at half Emaran's weight: a guess, no dates of
@@ -1721,13 +1727,17 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
         if (here) for (const t of TRADE_LANGS) {
             if (m.year < t.from || m.year >= t.until) continue;
             for (const [id, p] of tradePlaces(t)) {
-                const reach = Math.exp(-Math.hypot(p.x - here.x, p.y - here.y) / TRADE_REACH);
+                const reach = Math.exp(-Math.hypot(p.x - here.x, p.y - here.y) / (TRADE_REACH * (t.far ?? 1)));
                 if (reach > 0.05 && id !== node.id && !onLineOf(id, node.id)) ring.push({ c: { fromId: id, strength: 0 }, t, reach: Math.min(1, reach) });
             }
         }
-        const met = ring.sort((a, b) => b.reach - a.reach || (b.c.strength ?? 0) - (a.c.strength ?? 0) || a.c.fromId.localeCompare(b.c.fromId))[0];
-        // after 1700 Lastnu lends most new words, the trade languages some
-        if (!met || !r.bool(Math.sqrt(open) * (m.year < LASTNU_FROM ? 1 : 0.15) * met.t.rate(m.year) * met.reach)) return null;
+        // the strongest lender for this word and year: nearness times the
+        // language's weight then; after 1700 Lastnu lends most new words, the
+        // trade languages some (Dahen more: its cultural reach, `late`, `far`)
+        const pull = (x) => x.reach * x.t.rate(m.year) * (m.year < LASTNU_FROM ? 1 : x.t.late ?? 0.15);
+        for (const x of ring) x.pull = pull(x);
+        const met = ring.sort((a, b) => b.pull - a.pull || (b.c.strength ?? 0) - (a.c.strength ?? 0) || a.c.fromId.localeCompare(b.c.fromId))[0];
+        if (!met || !r.bool(Math.sqrt(open) * met.pull)) return null;
         const donorNode = byId.get(met.c.fromId);
         const donor = donorNode ? lineageAt(donorNode, m.year) : resolveExternal ? resolveExternal(met.c.fromId, m.year) : null;
         const w = donor?.entries?.find((e) => e.gloss === m.gloss && !e.retired && !e.paradigm);
