@@ -19,3 +19,8 @@ pub mod derivation;
 pub mod environment;
 pub mod calendar;
 pub mod people;
+// --- lexicon/{names,register,toponyms,placenames}
+pub mod names;
+pub mod register;
+pub mod toponyms;
+pub mod placenames;

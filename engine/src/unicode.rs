@@ -9,6 +9,25 @@ use unicode_normalization::UnicodeNormalization;
 pub fn nfd(s: &str) -> String { s.nfd().collect() }
 /// `s.normalize('NFC')`.
 pub fn nfc(s: &str) -> String { s.nfc().collect() }
+/// Code points the crate decomposes under NFKD that Node 24 leaves alone: every one is unassigned (`\p{Cn}`) to Node,
+/// so newer than its tables. Found by `parity placenames` (the `nfkd` case, every code point); with these kept as they
+/// are the two agree on all 1,112,064.
+const NODE_NO_NFKD: [(u32, u32); 8] = [(0x558, 0x558), (0x58B, 0x58C), (0x209D, 0x209F), (0x107BB, 0x107BF), (0x1B123, 0x1B126), (0x1D6A6, 0x1D6A6),
+    (0x1DF95, 0x1DF95), (0x1DFCD, 0x1DFFF)];
+
+/// `s.normalize('NFKD')` as Node 24 does it (lexicon/placenames.js englishName is its only user). The code points
+/// in NODE_NO_NFKD are not combining, so no reordering crosses them and the runs between are normalised alone.
+pub fn nfkd(s: &str) -> String {
+    let kept = |c: char| NODE_NO_NFKD.iter().any(|&(a, b)| (a..=b).contains(&(c as u32)));
+    if !s.chars().any(kept) { return s.nfkd().collect(); }
+    let mut out = String::new();
+    let mut run = String::new();
+    for c in s.chars() {
+        if kept(c) { out.extend(run.nfkd()); run.clear(); out.push(c); } else { run.push(c); }
+    }
+    out.extend(run.nfkd());
+    out
+}
 
 fn in_ranges(t: &[(u32, u32)], c: char) -> bool {
     let c = c as u32;

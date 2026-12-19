@@ -1068,6 +1068,16 @@ pub static CATALOGUE: &[Template] = &[
         }))),
     },
     Template {
+        id: "deglottalisation", category: "lenition", weight: 2.5, dynamic_weight: None,
+        applies: |inv, _, _| inv.consonants.iter().any(|c| cf(c).glottalised),
+        build: |_, _, _, _| Ok(Some(json!({
+            "label": "the ejectives and implosives become plain stops",
+            "a": { "type": "C", "glottalised": true }, "b": { "delta": { "glottalised": false } },
+            "env": {},
+            "analogue": "Proto-Tai *ʔb *ʔd became plain b d in Thai and Lao; the Proto-Semitic emphatics, ejective in Amharic, merged with t and k in Modern Hebrew",
+        }))),
+    },
+    Template {
         id: "deaffrication", category: "lenition", weight: 3.0, dynamic_weight: None,
         applies: |inv, _, _| inv.consonants.iter().any(|c| cf(c).manner == "affricate"),
         build: |inv, rng, _, _| {
@@ -1151,7 +1161,7 @@ pub static CONSONANT_EFFECT: &[(&str, f64)] = &[
     ("intervocalic-voicing", 1.0), ("flapping", 1.0), ("palatalisation", 1.0), ("initial-fortition", 1.0),
     ("nasal-place-assimilation", 1.0), ("intervocalic-spirantisation", 1.0),
     ("labialisation", 1.0), ("secondary-palatalisation", 1.0), ("glottalisation", 1.0), ("retroflexion", 1.0), ("uvularisation", 1.0),
-    ("deaffrication", -1.0), ("debuccalisation", -1.0), ("consonant-merger", -1.0), ("h-loss", -1.0), ("deaspiration", -1.0),
+    ("deaffrication", -1.0), ("debuccalisation", -1.0), ("consonant-merger", -1.0), ("h-loss", -1.0), ("deaspiration", -1.0), ("deglottalisation", -1.0),
     ("voicing-merger", -1.0), ("place-merger", -1.0),
     ("fricative-devoicing", -1.0), ("liquid-merger", -1.0), ("velar-nasal-merger", -1.0), ("lateral-fricativisation", 1.0),
     ("glide-coalescence", 1.0), ("uvular-spirantisation", 1.0),
