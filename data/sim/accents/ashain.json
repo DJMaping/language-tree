@@ -1,0 +1,325 @@
+{
+ "country": "Ashain",
+ "language": "ashani",
+ "languageName": "Ashani",
+ "otherOfficial": [],
+ "year": 1765,
+ "seed": "ashani|0|Ashain|accents",
+ "model": "gravity diffusion from a big town (Trudgill 1974); coast shortens distance; isogloss = edge between neighbouring land cells that differ",
+ "changes": [
+  {
+   "n": 1,
+   "label": "intervocalic spirantisation",
+   "shareOfBasicWords": 0.318,
+   "placesWithIt": 0.3,
+   "example": {
+    "gloss": "who",
+    "standard": "rradarri",
+    "local": "rrazarri"
+   }
+  },
+  {
+   "n": 2,
+   "label": "s > h",
+   "shareOfBasicWords": 0.182,
+   "placesWithIt": 0.6,
+   "example": {
+    "gloss": "one",
+    "standard": "kisi",
+    "local": "kihi"
+   }
+  },
+  {
+   "n": 3,
+   "label": "o merges into u",
+   "shareOfBasicWords": 0.323,
+   "placesWithIt": 0.4,
+   "example": {
+    "gloss": "where",
+    "standard": "idagarrarro",
+    "local": "idagarrarru"
+   }
+  },
+  {
+   "n": 4,
+   "label": "ɡ > d͡ʒ before a front vowel",
+   "shareOfBasicWords": 0.168,
+   "placesWithIt": 0.3,
+   "example": {
+    "gloss": "where",
+    "standard": "idagarrarro",
+    "local": "idajarrarro"
+   }
+  },
+  {
+   "n": 5,
+   "label": "the voiced fricatives merge with the voiceless",
+   "shareOfBasicWords": 0.036,
+   "placesWithIt": 0.4,
+   "example": {
+    "gloss": "foot",
+    "standard": "yhadarra",
+    "local": "hyadarra"
+   }
+  },
+  {
+   "n": 6,
+   "label": "k > t͡ʃ before a front vowel",
+   "shareOfBasicWords": 0.127,
+   "placesWithIt": 0.6,
+   "example": {
+    "gloss": "one",
+    "standard": "kisi",
+    "local": "chisi"
+   }
+  }
+ ],
+ "groups": [
+  {
+   "id": 0,
+   "name": "East accent",
+   "colour": "#0072B2",
+   "changes": [],
+   "cellShare": 1,
+   "towns": [
+    "Varnai",
+    "Kenriko",
+    "Darnai"
+   ]
+  },
+  {
+   "id": 1,
+   "name": "East (2) accent",
+   "colour": "#E69F00",
+   "changes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "cellShare": 0,
+   "towns": [
+    "Zinlor",
+    "Sjoran"
+   ]
+  },
+  {
+   "id": 2,
+   "name": "East (3) accent",
+   "colour": "#009E73",
+   "changes": [
+    2,
+    6
+   ],
+   "cellShare": 0,
+   "towns": [
+    "Lusvani"
+   ]
+  },
+  {
+   "id": 3,
+   "name": "East (4) accent",
+   "colour": "#CC79A7",
+   "changes": [
+    1,
+    2,
+    6
+   ],
+   "cellShare": 0,
+   "towns": [
+    "Kaitriss"
+   ]
+  },
+  {
+   "id": 4,
+   "name": "East (5) accent",
+   "colour": "#D55E00",
+   "changes": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "cellShare": 0,
+   "towns": [
+    "Pelfen"
+   ]
+  },
+  {
+   "id": 5,
+   "name": "East (6) accent",
+   "colour": "#56B4E9",
+   "changes": [
+    2,
+    3,
+    5,
+    6
+   ],
+   "cellShare": 0,
+   "towns": [
+    "Yorvex"
+   ]
+  }
+ ],
+ "towns": [
+  {
+   "name": "Varnai",
+   "population": 3.95,
+   "capital": false,
+   "lon": -166.39,
+   "lat": -12.69,
+   "group": 0,
+   "changes": []
+  },
+  {
+   "name": "Kenriko",
+   "population": 1.69,
+   "capital": false,
+   "lon": 165.31,
+   "lat": -16.47,
+   "group": 0,
+   "changes": []
+  },
+  {
+   "name": "Lusvani",
+   "population": 2.01,
+   "capital": false,
+   "lon": 150.84,
+   "lat": -17.48,
+   "group": 2,
+   "changes": [
+    2,
+    6
+   ]
+  },
+  {
+   "name": "Kaitriss",
+   "population": 4.94,
+   "capital": false,
+   "lon": 148.64,
+   "lat": -17.73,
+   "group": 3,
+   "changes": [
+    1,
+    2,
+    6
+   ]
+  },
+  {
+   "name": "Pelfen",
+   "population": 4.86,
+   "capital": false,
+   "lon": 156.89,
+   "lat": -17.91,
+   "group": 4,
+   "changes": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "name": "Zinlor",
+   "population": 2.58,
+   "capital": false,
+   "lon": 156.85,
+   "lat": -18.74,
+   "group": 1,
+   "changes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "name": "Darnai",
+   "population": 1.14,
+   "capital": false,
+   "lon": 150.91,
+   "lat": -18.99,
+   "group": 0,
+   "changes": []
+  },
+  {
+   "name": "Sjoran",
+   "population": 14.75,
+   "capital": true,
+   "lon": 156.24,
+   "lat": -19.14,
+   "group": 1,
+   "changes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "name": "Yorvex",
+   "population": 2.81,
+   "capital": false,
+   "lon": 152.39,
+   "lat": -19.53,
+   "group": 5,
+   "changes": [
+    2,
+    3,
+    5,
+    6
+   ]
+  }
+ ],
+ "isoglosses": [
+  {
+   "change": 1,
+   "label": "intervocalic spirantisation",
+   "edges": 0
+  },
+  {
+   "change": 2,
+   "label": "s > h",
+   "edges": 0
+  },
+  {
+   "change": 3,
+   "label": "o merges into u",
+   "edges": 0
+  },
+  {
+   "change": 4,
+   "label": "ɡ > d͡ʒ before a front vowel",
+   "edges": 0
+  },
+  {
+   "change": 5,
+   "label": "the voiced fricatives merge with the voiceless",
+   "edges": 0
+  },
+  {
+   "change": 6,
+   "label": "k > t͡ʃ before a front vowel",
+   "edges": 0
+  }
+ ],
+ "bundles": {
+  "edges": 0,
+  "changesInvolved": []
+ },
+ "cells": [
+  {
+   "lon": 175.426,
+   "lat": -10.702,
+   "group": 0
+  }
+ ]
+}

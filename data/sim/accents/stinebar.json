@@ -1,0 +1,166 @@
+{
+ "country": "Stinebar",
+ "language": "easuhuran",
+ "languageName": "Easuhuran",
+ "otherOfficial": [],
+ "year": 1765,
+ "seed": "easuhuran|0|Stinebar|accents",
+ "model": "gravity diffusion from a big town (Trudgill 1974); coast shortens distance; isogloss = edge between neighbouring land cells that differ",
+ "changes": [
+  {
+   "n": 1,
+   "label": "pʰ merges into pʼ",
+   "shareOfBasicWords": 0.052,
+   "placesWithIt": 0.3333333333333333,
+   "example": {
+    "gloss": "five",
+    "standard": "phob'aaha",
+    "local": "p'ob'aaha"
+   }
+  },
+  {
+   "n": 2,
+   "label": "e̞ː raises",
+   "shareOfBasicWords": 0.056,
+   "placesWithIt": 0.3333333333333333,
+   "example": {
+    "gloss": "you",
+    "standard": "neareh",
+    "local": "nearee"
+   }
+  },
+  {
+   "n": 3,
+   "label": "loss of coda n with compensatory lengthening",
+   "shareOfBasicWords": 0.056,
+   "placesWithIt": 0.3333333333333333,
+   "example": {
+    "gloss": "vomit",
+    "standard": "nennab'o",
+    "local": "neenab'o"
+   }
+  },
+  {
+   "n": 4,
+   "label": "intervocalic spirantisation",
+   "shareOfBasicWords": 0.198,
+   "placesWithIt": 0.3333333333333333,
+   "example": {
+    "gloss": "other",
+    "standard": "hod'aa",
+    "local": "hozaa"
+   }
+  },
+  {
+   "n": 5,
+   "label": "labials turn soft before front vowels",
+   "shareOfBasicWords": 0.164,
+   "placesWithIt": 0.6666666666666666,
+   "example": {
+    "gloss": "they",
+    "standard": "nraama",
+    "local": "nraamya"
+   }
+  },
+  {
+   "n": 6,
+   "label": "intervocalic voicing",
+   "shareOfBasicWords": 0.151,
+   "placesWithIt": 0.3333333333333333,
+   "example": {
+    "gloss": "drink",
+    "standard": "raakhwo",
+    "local": "raaghwo"
+   }
+  }
+ ],
+ "groups": [
+  {
+   "id": 0,
+   "name": "South-west accent",
+   "colour": "#0072B2",
+   "changes": [],
+   "cellShare": 0.3333333333333333,
+   "towns": []
+  },
+  {
+   "id": 1,
+   "name": "North-east accent",
+   "colour": "#E69F00",
+   "changes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "cellShare": 0.3333333333333333,
+   "towns": []
+  },
+  {
+   "id": 2,
+   "name": "North-east (2) accent",
+   "colour": "#009E73",
+   "changes": [
+    5
+   ],
+   "cellShare": 0.3333333333333333,
+   "towns": []
+  }
+ ],
+ "towns": [],
+ "isoglosses": [
+  {
+   "change": 1,
+   "label": "pʰ merges into pʼ",
+   "edges": 0
+  },
+  {
+   "change": 2,
+   "label": "e̞ː raises",
+   "edges": 0
+  },
+  {
+   "change": 3,
+   "label": "loss of coda n with compensatory lengthening",
+   "edges": 0
+  },
+  {
+   "change": 4,
+   "label": "intervocalic spirantisation",
+   "edges": 0
+  },
+  {
+   "change": 5,
+   "label": "labials turn soft before front vowels",
+   "edges": 0
+  },
+  {
+   "change": 6,
+   "label": "intervocalic voicing",
+   "edges": 0
+  }
+ ],
+ "bundles": {
+  "edges": 0,
+  "changesInvolved": []
+ },
+ "cells": [
+  {
+   "lon": 3.416,
+   "lat": -54.364,
+   "group": 0
+  },
+  {
+   "lon": 28.417,
+   "lat": -38.518,
+   "group": 1
+  },
+  {
+   "lon": 31.234,
+   "lat": -39.575,
+   "group": 2
+  }
+ ]
+}
