@@ -11,8 +11,8 @@
       "runLineBeganHow": "split",
       "runLineBegins": 1600,
       "splitFromLineOf": [
-        "Tybardan",
-        "Paditoran"
+        "Paditoran",
+        "Tybardan"
       ]
     },
     {
@@ -38,12 +38,12 @@
       "runLineBeganHow": "arrived",
       "runLineBegins": -9600,
       "splitFromLineOf": [
+        "Ealdorii",
         "Syrceall",
-        "Iapima",
-        "Ukhdari",
-        "Reawuhiah Jathuan",
-        "Bewilojega",
-        "Eosl"
+        "Fahriter",
+        "Hujan",
+        "Ioithin",
+        "Jshainian"
       ]
     },
     {
@@ -94,11 +94,11 @@
       "runLineBeganHow": "arrived",
       "runLineBegins": 600,
       "splitFromLineOf": [
-        "Mihkose Sursian",
         "Verstian",
-        "Lhicurai",
+        "Quidican",
+        "Mihkose Sursian",
         "Aksalshai",
-        "Quidican"
+        "Lhicurai"
       ]
     },
     {
@@ -111,12 +111,12 @@
       "runLineBeganHow": "arrived",
       "runLineBegins": -2400,
       "splitFromLineOf": [
-        "Heisan",
-        "Terressin",
-        "Meau Sattlean",
-        "Yetyialò Asturian",
         "Asturian",
-        "Feian"
+        "Feian",
+        "Terressin",
+        "Heisan",
+        "Meau Sattlean",
+        "Yetyialò Asturian"
       ]
     },
     {
@@ -141,8 +141,8 @@
       "runLineBegins": -11700,
       "splitFromLineOf": [
         "Migokan",
-        "Oucuo",
-        "Lirali"
+        "Lirali",
+        "Oucuo"
       ]
     },
     {
@@ -182,10 +182,10 @@
       "runLineBegins": -4400,
       "splitFromLineOf": [
         "Reawuhiah Jathuan",
-        "Othyan",
+        "Raumwo Iquirian",
         "Sattlean",
         "Iquirian",
-        "Raumwo Iquirian"
+        "Othyan"
       ]
     },
     {
@@ -272,12 +272,12 @@
       "runLineBeganHow": "arrived",
       "runLineBegins": -1100,
       "splitFromLineOf": [
-        "Iapima",
+        "Ioithin",
         "Bewilojega",
-        "Lydroan",
-        "Hiliyite",
-        "Varer",
-        "Estijan"
+        "Estijan",
+        "Verusan",
+        "Therna",
+        "Lydroan"
       ]
     },
     {
@@ -290,12 +290,12 @@
       "runLineBeganHow": "arrived",
       "runLineBegins": -7900,
       "splitFromLineOf": [
-        "Kwan",
-        "Xia",
-        "Vesozatan",
-        "Vass",
-        "Jeha",
-        "Jotoro"
+        "Fijani",
+        "Oscairian",
+        "Kon Danua",
+        "Fanian",
+        "Tanglea",
+        "Khela"
       ]
     },
     {
@@ -382,11 +382,11 @@
       "runLineBeganHow": "split",
       "runLineBegins": -8700,
       "splitFromLineOf": [
-        "Ukhdari",
         "Seljan",
-        "Heoan",
         "Lyeiryal Ikzen",
-        "Kaalsite"
+        "Kaalsite",
+        "Heoan",
+        "Ukhdari"
       ]
     },
     {
@@ -454,12 +454,12 @@
       "runLineBeganHow": "stage",
       "runLineBegins": -3100,
       "splitFromLineOf": [
-        "Iroan",
+        "Hujan",
+        "Jshainian",
         "Hian",
-        "Ayrean",
-        "Liahou",
         "Jathuan",
-        "Hujan"
+        "Ayrean",
+        "Iroan"
       ]
     },
     {
@@ -485,12 +485,12 @@
       "runLineBeganHow": "arrived",
       "runLineBegins": -1100,
       "splitFromLineOf": [
-        "Iapima",
+        "Ioithin",
         "Bewilojega",
+        "Verusan",
+        "Therna",
         "Lydroan",
-        "Hiliyite",
-        "Varer",
-        "Ioithin"
+        "Hiliyite"
       ]
     },
     {
@@ -543,8 +543,8 @@
       "runLineBeganHow": "split",
       "runLineBegins": -1600,
       "splitFromLineOf": [
-        "Jotoro",
-        "Tanglea"
+        "Tanglea",
+        "Jotoro"
       ]
     },
     {
@@ -570,12 +570,12 @@
       "runLineBeganHow": "arrived",
       "runLineBegins": -1100,
       "splitFromLineOf": [
-        "Iapima",
+        "Ioithin",
         "Bewilojega",
+        "Verusan",
+        "Therna",
         "Lydroan",
-        "Hiliyite",
-        "Varer",
-        "Ioithin"
+        "Hiliyite"
       ]
     },
     {
@@ -588,12 +588,12 @@
       "runLineBeganHow": "arrived",
       "runLineBegins": -5300,
       "splitFromLineOf": [
-        "Kwan",
+        "Oscairian",
+        "Kon Danua",
+        "Khela",
         "Vass",
         "Jeha",
-        "Oscairian",
-        "Khela",
-        "Hria"
+        "Tivela"
       ]
     },
     {
@@ -634,12 +634,12 @@
       "runLineBeganHow": "split",
       "runLineBegins": -4800,
       "splitFromLineOf": [
-        "Vayvelean",
+        "Sadainite",
         "Ocunese",
-        "Amchan",
-        "Jiloth Inanian",
         "Inrean",
-        "Isnti"
+        "Selajan",
+        "Kiesian",
+        "Amchan"
       ]
     },
     {
@@ -714,10 +714,10 @@
       "runLineBegins": 1200,
       "splitFromLineOf": [
         "Syrceall",
-        "Rozoans",
-        "Rnerwy",
+        "Eute",
         "Sianan",
-        "Eute"
+        "Rnerwy",
+        "Rozoans"
       ]
     },
     {
@@ -769,10 +769,10 @@
       "runLineBeganHow": "stage",
       "runLineBegins": 100,
       "splitFromLineOf": [
-        "Iroan",
+        "Hujan",
         "Ayrean",
-        "Liahou",
-        "Hujan"
+        "Iroan",
+        "Liahou"
       ]
     },
     {
@@ -820,12 +820,12 @@
       "runLineBeganHow": "arrived",
       "runLineBegins": -7300,
       "splitFromLineOf": [
-        "Eosl",
-        "Iroan",
+        "Hujan",
+        "Jshainian",
         "Hian",
+        "Jathuan",
         "Ayrean",
-        "Liahou",
-        "Jathuan"
+        "Iroan"
       ]
     },
     {
@@ -851,8 +851,8 @@
       "runLineBeganHow": "split",
       "runLineBegins": -400,
       "splitFromLineOf": [
-        "Iroan",
-        "Ayrean"
+        "Ayrean",
+        "Iroan"
       ]
     },
     {
@@ -929,9 +929,9 @@
       "runLineBeganHow": "arrived",
       "runLineBegins": 1400,
       "splitFromLineOf": [
+        "Ẽina Iainoan",
         "Isarian",
-        "Alqiran",
-        "Ẽina Iainoan"
+        "Alqiran"
       ]
     },
     {
@@ -1060,9 +1060,9 @@
       "runLineBeganHow": "arrived",
       "runLineBegins": 1400,
       "splitFromLineOf": [
+        "Ẽina Iainoan",
         "Alqiran",
-        "Iainoan",
-        "Ẽina Iainoan"
+        "Iainoan"
       ]
     },
     {
@@ -1088,12 +1088,12 @@
       "runLineBeganHow": "split",
       "runLineBegins": -5400,
       "splitFromLineOf": [
-        "Eosl",
-        "Iroan",
+        "Hujan",
+        "Jshainian",
         "Hian",
         "Ayrean",
-        "Liahou",
-        "Hujan"
+        "Iroan",
+        "Eosl"
       ]
     },
     {
@@ -1145,11 +1145,11 @@
       "runLineBeganHow": "stage",
       "runLineBegins": -1100,
       "splitFromLineOf": [
-        "Iroan",
+        "Hujan",
         "Hian",
         "Ayrean",
-        "Liahou",
-        "Hujan"
+        "Iroan",
+        "Liahou"
       ]
     },
     {
@@ -1204,12 +1204,12 @@
       "runLineBeganHow": "arrived",
       "runLineBegins": -5200,
       "splitFromLineOf": [
-        "Vayvelean",
+        "Sadainite",
         "Ocunese",
-        "Amchan",
-        "Jiloth Inanian",
+        "Inrean",
+        "Selajan",
         "Galcan",
-        "Inrean"
+        "Amchan"
       ]
     },
     {
@@ -1246,10 +1246,10 @@
       "runLineBeganHow": "split",
       "runLineBegins": -2800,
       "splitFromLineOf": [
-        "Vass",
         "Oscairian",
-        "Hria",
-        "Tivela"
+        "Vass",
+        "Tivela",
+        "Hria"
       ]
     },
     {
@@ -1302,12 +1302,12 @@
       "runLineBeganHow": "split",
       "runLineBegins": -5000,
       "splitFromLineOf": [
-        "Vass",
-        "Jeha",
+        "Fijani",
         "Oscairian",
+        "Kon Danua",
         "Khela",
-        "Hria",
-        "Fijani"
+        "Vass",
+        "Jeha"
       ]
     },
     {
@@ -1320,11 +1320,11 @@
       "runLineBeganHow": "arrived",
       "runLineBegins": 900,
       "splitFromLineOf": [
-        "Mihkose Sursian",
-        "Anymnan",
         "Verstian",
-        "Aksalshai",
-        "Quidican"
+        "Quidican",
+        "Anymnan",
+        "Mihkose Sursian",
+        "Aksalshai"
       ]
     },
     {
@@ -1337,10 +1337,10 @@
       "runLineBeganHow": "arrived",
       "runLineBegins": -1300,
       "splitFromLineOf": [
-        "Iroan",
+        "Hujan",
         "Hian",
         "Ayrean",
-        "Hujan"
+        "Iroan"
       ]
     },
     {
@@ -1507,11 +1507,11 @@
       "runLineBeganHow": "arrived",
       "runLineBegins": 1000,
       "splitFromLineOf": [
-        "Anymnan",
         "Verstian",
-        "Lhicurai",
+        "Quidican",
+        "Anymnan",
         "Aksalshai",
-        "Quidican"
+        "Lhicurai"
       ]
     },
     {
@@ -1547,8 +1547,8 @@
       "runLineBegins": -500,
       "splitFromLineOf": [
         "Toroait",
-        "Ilarara Desakian",
         "Hehu Tauber",
+        "Ilarara Desakian",
         "Tauber"
       ]
     },
@@ -1562,12 +1562,12 @@
       "runLineBeganHow": "arrived",
       "runLineBegins": -5900,
       "splitFromLineOf": [
-        "Kwan",
-        "Vass",
-        "Jeha",
+        "Fijani",
         "Oscairian",
+        "Kon Danua",
         "Khela",
-        "Hria"
+        "Vass",
+        "Jeha"
       ]
     },
     {
@@ -1606,10 +1606,10 @@
       "runLineBeganHow": "split",
       "runLineBegins": -2200,
       "splitFromLineOf": [
+        "Kon Danua",
         "Vass",
-        "Hria",
         "Tivela",
-        "Kon Danua"
+        "Hria"
       ]
     },
     {
@@ -1662,8 +1662,8 @@
       "runLineBeganHow": "arrived",
       "runLineBegins": -3300,
       "splitFromLineOf": [
-        "Jeha",
-        "Khela"
+        "Khela",
+        "Jeha"
       ]
     },
     {
@@ -1676,9 +1676,9 @@
       "runLineBeganHow": "arrived",
       "runLineBegins": -2800,
       "splitFromLineOf": [
-        "Inanian",
+        "Hunakwe Taldi",
         "Lierin",
-        "Hunakwe Taldi"
+        "Inanian"
       ]
     },
     {
@@ -1691,9 +1691,9 @@
       "runLineBeganHow": "split",
       "runLineBegins": 100,
       "splitFromLineOf": [
-        "Tybardan",
         "Zenashan",
-        "Acranan"
+        "Acranan",
+        "Tybardan"
       ]
     },
     {
@@ -1732,12 +1732,12 @@
       "runLineBeganHow": "arrived",
       "runLineBegins": -1100,
       "splitFromLineOf": [
-        "Iapima",
-        "Bewilojega",
-        "Lydroan",
-        "Hiliyite",
         "Ioithin",
-        "Hadan"
+        "Bewilojega",
+        "Verusan",
+        "Therna",
+        "Lydroan",
+        "Hiliyite"
       ]
     },
     {
@@ -1779,8 +1779,8 @@
       "runLineBeganHow": "split",
       "runLineBegins": -1800,
       "splitFromLineOf": [
-        "Othyan",
-        "Sattlean"
+        "Sattlean",
+        "Othyan"
       ]
     },
     {
@@ -1831,10 +1831,10 @@
       "runLineBegins": 900,
       "splitFromLineOf": [
         "Syrceall",
-        "Rozoans",
-        "Sianan",
         "Eute",
-        "Healderem"
+        "Sianan",
+        "Healderem",
+        "Rozoans"
       ]
     },
     {
@@ -1848,9 +1848,9 @@
       "runLineBegins": 1400,
       "splitFromLineOf": [
         "Syrceall",
-        "Rnerwy",
-        "Sianan",
         "Eute",
+        "Sianan",
+        "Rnerwy",
         "Healderem"
       ]
     },
@@ -1929,9 +1929,9 @@
       "runLineBeganHow": "split",
       "runLineBegins": -1900,
       "splitFromLineOf": [
+        "Sadainite",
         "Vayvelean",
-        "Sunsokuan",
-        "Sadainite"
+        "Sunsokuan"
       ]
     },
     {
@@ -1985,11 +1985,11 @@
       "runLineBeganHow": "arrived",
       "runLineBegins": -3900,
       "splitFromLineOf": [
+        "Oscairian",
+        "Kon Danua",
+        "Khela",
         "Vass",
         "Jeha",
-        "Oscairian",
-        "Khela",
-        "Hria",
         "Tivela"
       ]
     },
@@ -2015,10 +2015,10 @@
       "runLineBegins": 0,
       "splitFromLineOf": [
         "Syrceall",
-        "Rozoans",
-        "Rnerwy",
         "Eute",
-        "Healderem"
+        "Rnerwy",
+        "Healderem",
+        "Rozoans"
       ]
     },
     {
@@ -2121,12 +2121,12 @@
       "runLineBeganHow": "arrived",
       "runLineBegins": -4600,
       "splitFromLineOf": [
-        "Inanian",
-        "Lierin",
-        "Ozinian",
-        "Seytinemasi",
         "Hunakwe Taldi",
-        "Pelugrotoan"
+        "Ozinian",
+        "Lierin",
+        "Pelugrotoan",
+        "Seytinemasi",
+        "Inanian"
       ]
     },
     {
@@ -2150,8 +2150,8 @@
       "runLineBeganHow": "stage",
       "runLineBegins": -400,
       "splitFromLineOf": [
-        "Jotoro",
-        "Fanian"
+        "Fanian",
+        "Jotoro"
       ]
     },
     {
@@ -2190,10 +2190,10 @@
       "runLineBeganHow": "arrived",
       "runLineBegins": -500,
       "splitFromLineOf": [
-        "Meau Sattlean",
-        "Yetyialò Asturian",
         "Asturian",
-        "Feian"
+        "Feian",
+        "Meau Sattlean",
+        "Yetyialò Asturian"
       ]
     },
     {
@@ -2206,12 +2206,12 @@
       "runLineBeganHow": "split",
       "runLineBegins": -900,
       "splitFromLineOf": [
-        "Iapima",
+        "Ioithin",
         "Bewilojega",
+        "Verusan",
         "Lydroan",
         "Hiliyite",
-        "Ioithin",
-        "Hadan"
+        "Iapima"
       ]
     },
     {
@@ -2277,8 +2277,8 @@
       "runLineBeganHow": "split",
       "runLineBegins": 1300,
       "splitFromLineOf": [
-        "Paditoran",
-        "Acranan"
+        "Acranan",
+        "Paditoran"
       ]
     },
     {
@@ -2291,11 +2291,11 @@
       "runLineBeganHow": "arrived",
       "runLineBegins": -8900,
       "splitFromLineOf": [
-        "Seljan",
-        "Heoan",
-        "Lyeiryal Ikzen",
         "Ealdorii",
-        "Kaalsite"
+        "Seljan",
+        "Lyeiryal Ikzen",
+        "Kaalsite",
+        "Heoan"
       ]
     },
     {
@@ -2344,12 +2344,12 @@
       "runLineBeganHow": "split",
       "runLineBegins": 400,
       "splitFromLineOf": [
-        "Iapima",
-        "Bewilojega",
-        "Lydroan",
-        "Hiliyite",
         "Ioithin",
-        "Hadan"
+        "Bewilojega",
+        "Verusan",
+        "Therna",
+        "Lydroan",
+        "Hiliyite"
       ]
     },
     {
@@ -2362,8 +2362,8 @@
       "runLineBeganHow": "split",
       "runLineBegins": -2400,
       "splitFromLineOf": [
-        "Hria",
-        "Tivela"
+        "Tivela",
+        "Hria"
       ]
     },
     {
@@ -2376,9 +2376,9 @@
       "runLineBeganHow": "split",
       "runLineBegins": 400,
       "splitFromLineOf": [
+        "Sadainite",
         "Selajan",
-        "Sunsokuan",
-        "Sadainite"
+        "Sunsokuan"
       ]
     },
     {
@@ -2391,12 +2391,12 @@
       "runLineBeganHow": "arrived",
       "runLineBegins": -5600,
       "splitFromLineOf": [
-        "Vayvelean",
+        "Sadainite",
         "Ocunese",
-        "Amchan",
-        "Jiloth Inanian",
+        "Inrean",
+        "Selajan",
         "Galcan",
-        "Inrean"
+        "Kiesian"
       ]
     },
     {
@@ -2409,8 +2409,8 @@
       "runLineBeganHow": "arrived",
       "runLineBegins": 1600,
       "splitFromLineOf": [
-        "Aksalshai",
-        "Quidican"
+        "Quidican",
+        "Aksalshai"
       ]
     },
     {
@@ -2462,12 +2462,12 @@
       "runLineBeganHow": "stage",
       "runLineBegins": -3800,
       "splitFromLineOf": [
-        "Kwan",
-        "Vass",
-        "Jeha",
+        "Fijani",
         "Oscairian",
+        "Kon Danua",
         "Khela",
-        "Northeastern Dahen"
+        "Vass",
+        "Jeha"
       ]
     },
     {
@@ -2596,9 +2596,9 @@
       "runLineBeganHow": "stage",
       "runLineBegins": 800,
       "splitFromLineOf": [
-        "Tybardan",
+        "Acranan",
         "Paditoran",
-        "Acranan"
+        "Tybardan"
       ]
     }
   ]

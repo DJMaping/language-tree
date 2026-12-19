@@ -107,19 +107,48 @@ share of known centuries.
   historians could see. Names:
   - `chart`: matched to one of DJ's chart languages on his maps;
   - `ancestor`: "Pre-X", the run's ancestor of chart language X;
-  - `placeholder`: "<nearest canon town> speech", still to be named properly.
+  - `invented`: two words in the family's own speech, taken from the nearest
+    chart relative's 207 basic words (`data/views.json`) and romanised. The
+    first word is for the land it sat on (river, mountain, sea, forest, sand,
+    grass, snow, earth) or "old", "red", "white", "black" or "far"; the second
+    is "man", "tongue", "say", "mouth" or "name". A lost language therefore
+    sounds like its family. Names are never reused, and hard-to-say ones are
+    skipped (`Namer` in `export.rs`).
+  - `placeholder`: "<nearest canon town> speech", for older peoples outside
+    DJ's families, which have no words in the engine.
+  - `stage` (in `how`, not a name source): the language is its parent's own
+    speech, moved a long way, like Old English to Middle English.
+  - `accentOf` (1765 only): an accent of that state's national language.
 - `contact.json`: dated contact, one batch per century per pair of languages.
   Kinds are substrate (people who shifted), superstrate (rulers) and areal (a
   lasting minority). This is meant to feed the word engine as many small loan
   layers instead of one big batch (DJ: words should "build up slowly from many
   sources"). It is **not yet wired in**: the engine's contact input is
   `data/history/contact.json`, and overwriting it needs DJ's go-ahead.
+- `contact-for-engine.json`: the same contact between chart languages, in
+  `data/history/contact.json`'s "map" shape. Not wired in.
+- `loan-layers.json`: per chart language, its loan layers century by century
+  and each donor's share. Only 96 chart languages have layers, because batches
+  under 2% of a language's speakers are dropped and both ends must be on a
+  chart line.
+- `lost-languages.json`: languages of 50,000 km² or more at their peak that
+  died leaving no living descendant (about 3,600 in the steered run), each
+  line reported once at its last stage. Each gives when its line began, its
+  peak, and what ended it:
+  - merged into a kindred language, levelled away like Occitan into French
+    (about 2,450);
+  - replaced by another people's language (about 1,060).
+
+  `maps/lost/` holds maps at 4000 and 2000 BFA, 1000 BFA, 0, 500, 1000 and
+  1400 AFA. On these, only languages that will be lost are named, each with
+  the year it died.
 - `canon-dates.json`: proposals only. For each chart language the run matched,
   it gives when the language's own line began in the run, beside the chart's
   date. Late splits (1550 on) are mostly the steering drawing DJ's 1765 borders,
   so they are not real dates.
 - `maps/`: labelled maps every 1000 years, every 500 from 3000 BFA, and at
-  1200 BFA, 1560 and 1765. Colour is family (DJ's family-map colours), shaded
+  1200 BFA, 1560 and 1765; `maps/century/` has one half-size map per century
+  from 2000 BFA. Colour is family (DJ's family-map colours), shaded
   by dialect, with language borders drawn.
 
 ## What DJ said (18 Dec 2026), and where it is used
@@ -459,8 +488,10 @@ Written for whoever improves this next.
 - **Late splits:** the steered run makes many splits from 1550 on as it draws
   DJ's 1765 borders. Earlier dates are the run's own; `canon-dates.json` marks
   which.
-- **Placeholder names:** the older peoples' names are placeholders. The word
-  engine should name them, as it does the old dialects.
+- **Placeholder names:** older peoples outside DJ's families still have
+  placeholder names (no engine words exist for them). The invented names are
+  two-word compounds from a relative's basic words, not derived by the engine's
+  sound changes.
 - **Contact batches are not fed to the word engine** (held for DJ).
 - **Homophony** in the word engine (above).
 
