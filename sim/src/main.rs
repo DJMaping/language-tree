@@ -15,6 +15,7 @@ mod langs;
 mod export;
 mod cities;
 mod standards;
+mod scripts;
 
 use anyhow::Result;
 
@@ -110,6 +111,16 @@ fn main() -> Result<()> {
             let run: sim::Run = prep::load(&format!("run-{name}.bin"))?;
             let hist: langs::History = prep::load(&format!("langs-{name}.bin"))?;
             cities::write(&name, &run, &hist, &land, &ch, &targets)?;
+        }
+        "scripts" => {
+            // century maps of the script each place wrote in: andah-sim scripts [run]
+            let name = args.get(2).cloned().unwrap_or("steered".into());
+            let land: grid::Land = prep::load("land.bin")?;
+            let targets: chart::Targets = prep::load("targets.bin")?;
+            let ch = chart::Chart::load()?;
+            let run: sim::Run = prep::load(&format!("run-{name}.bin"))?;
+            let hist: langs::History = prep::load(&format!("langs-{name}.bin"))?;
+            scripts::write(&name, &run, &hist, &land, &ch, &targets)?;
         }
         "who" => {
             // who rules given cells in a year: andah-sim who <year> x,y x,y ...
