@@ -15,6 +15,7 @@ mod langs;
 mod export;
 mod cities;
 mod standards;
+mod jsonord;
 
 use anyhow::Result;
 

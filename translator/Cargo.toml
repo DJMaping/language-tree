@@ -13,7 +13,4 @@ serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
 fancy-regex = "0.14"
 regex = "1"
-
-[profile.release]
-opt-level = 3
-debug = false
+andah-engine = { path = "../engine" }

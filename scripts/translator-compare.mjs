@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(root, 'data/sim/translator');
-const BIN = path.join(root, 'translator/target/release/andah-translate' + (process.platform === 'win32' ? '.exe' : ''));
+const BIN = path.join(root, 'target/release/andah-translate' + (process.platform === 'win32' ? '.exe' : ''));
 const arg = (n, d = null) => { const k = process.argv.indexOf(n); return k >= 0 ? process.argv[k + 1] : d; };
 const flag = (n) => process.argv.includes(n);
 
@@ -120,7 +120,7 @@ const corpus = buildCorpus();
 const corpusFile = path.join(OUT, 'corpus.json');
 fs.writeFileSync(corpusFile, JSON.stringify(corpus));
 console.log(`corpus: ${corpus.length} sentences`);
-if (!fs.existsSync(BIN)) { console.error(`build the Rust binary first: (cd translator && cargo build --release)`); process.exit(1); }
+if (!fs.existsSync(BIN)) { console.error(`build the Rust binary first: cargo build --release -p andah-translate`); process.exit(1); }
 
 const engFile = path.join(OUT, 'english.json');
 node(['scripts/translator-export.mjs', '--english']);

@@ -14,13 +14,13 @@ what DJ said, what was decided and why, and what is still a guess.
 ```
 cd sim
 cargo build --release
-target/release/andah-sim prep            # read DJ's maps into sim/cache (about 30 s, once)
-target/release/andah-sim targets         # read the test maps (DJ's 1565 Ayuma, 1765 commoners, family map)
-target/release/andah-sim run             # the blind run: scores printed, nothing written
-target/release/andah-sim run --steer --export   # the steered run, written to data/sim/steered
-target/release/andah-sim run --export --seed 7 --name blind-7   # another independent run
-target/release/andah-sim who 1765 392,229       # who rules a grid cell in a year
-target/release/andah-sim ayuma-cmp steered      # the run's Ayuma languages beside DJ's, as a picture
+../target/release/andah-sim prep            # read DJ's maps into sim/cache (about 30 s, once)
+../target/release/andah-sim targets         # read the test maps (DJ's 1565 Ayuma, 1765 commoners, family map)
+../target/release/andah-sim run             # the blind run: scores printed, nothing written
+../target/release/andah-sim run --steer --export   # the steered run, written to data/sim/steered
+../target/release/andah-sim run --export --seed 7 --name blind-7   # another independent run
+../target/release/andah-sim who 1765 392,229       # who rules a grid cell in a year
+../target/release/andah-sim ayuma-cmp steered      # the run's Ayuma languages beside DJ's, as a picture
 ```
 
 A whole run takes about 15 seconds. Needs DJ's source folders under
@@ -206,9 +206,9 @@ DJ: "All names of cities will change with the languages changed, don't worry
 about canon names for the cities." Three steps, in this order:
 
 ```
-target/release/andah-sim run --steer --export     # also writes steered/city-languages.json
+../target/release/andah-sim run --steer --export     # also writes steered/city-languages.json
 node --max-old-space-size=16000 scripts/build-city-names.mjs steered   # npm run city-names; about 5-8 min
-target/release/andah-sim run --steer --export     # again: the century maps now name the bigger cities
+../target/release/andah-sim run --steer --export     # again: the century maps now name the bigger cities
 ```
 
 - `sim/src/cities.rs` (`andah-sim cities <run>` alone, one second): for each of

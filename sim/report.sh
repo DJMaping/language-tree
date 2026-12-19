@@ -2,8 +2,8 @@
 # Prints the README's results tables as markdown, from fixed seeds, at the
 # current Params::default. Runs are reproducible, so the same code gives the
 # same tables. Usage (from sim/, after cargo build --release): sh report.sh
-B=./target/release/andah-sim.exe
-[ -x "$B" ] || B=./target/release/andah-sim
+B=../target/release/andah-sim.exe
+[ -x "$B" ] || B=../target/release/andah-sim
 row() { echo "$1" | grep -oE "$2" | head -1; }
 echo "| run | family match 1765 | Ayuma: land / languages | world 1765: land / languages | languages 1765 |"
 echo "|---|---|---|---|---|"
