@@ -12,3 +12,10 @@ mod idioms_data;
 pub mod therapy;
 pub mod doublets;
 pub mod learned;
+// lexicon: roots, compounds, derivation, environment, calendar, people (one block)
+pub mod roots;
+pub mod compounds;
+pub mod derivation;
+pub mod environment;
+pub mod calendar;
+pub mod people;

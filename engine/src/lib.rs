@@ -19,4 +19,5 @@ pub mod syntax;
 pub mod text;
 // --- soundchange/rule, soundchange/catalogue, lexicon/{etymology,semantics,idioms,doublets,learned,wider,relabel,therapy,swadesh}
 pub mod soundchange;
+// lexicon/{roots, compounds, derivation, environment, calendar, people} (+ morphology/incorporation in morphology/mod.rs)
 pub mod lexicon;
