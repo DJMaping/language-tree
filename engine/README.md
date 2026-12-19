@@ -93,7 +93,7 @@ Not yet portable: export/lexurgy (needs soundchange/rule's `segmentMatches`), le
 (need phonology/phonotactics' `repairHiatus`, `syllabify`, `repairClusters`).
 | etymology | 6,582 | 0 |
 | rule (115,680 word applications over 9 languages' words and rules, the fixtures) | 2,620 | 0 |
-| catalogue (772 inventories x 71 templates, each build with its next draw) | 849 | 0 |
+| catalogue (772 inventories x 72 templates, each build with its next draw) | 850 | 0 |
 | semantics | 5,840 | 0 |
 | swadesh, wider, relabel (`export-swadesh.mjs`) | 64, 3, 2,733 | 0 |
 | idioms | 11 | 0 |
