@@ -147,6 +147,30 @@ const REPLACEMENT_RATE = 0.38;
 const CLOSED_RATE = 0.5;
 /** How much faster a taboo-prone meaning goes (the hazard below). */
 const TABOO_RATE = 2;
+/**
+ * Kinship nouns (domain 'kinship': mother, father, brother, daughter, uncle...)
+ * go at the closed classes' rate. Measured on the engine before this (180 living
+ * leaves against their ancestor 700-1500 years back, scripts/lang-retention.js):
+ * the five kin words of the Swadesh list kept 85.7% a millennium, the rest of the
+ * kin terms 74.5%, the open-class core 83.5%. So the wider kin terms went FASTER
+ * than ordinary words, the wrong way round: they sit low in the frequency ranking
+ * and nothing else protected them.
+ *
+ * Earth's evidence, honestly stated: Pagel, Atkinson & Meade 2007 (Nature 449:
+ * 717-720) put the Indo-European Swadesh-200 half-lives between 750 years (fastest,
+ * "dirty", "to turn") and over 10,000 (slowest: "two", "who", "tongue", "night",
+ * "one", "to die"); numbers are the slowest part of speech for a given frequency,
+ * then pronouns, then nouns. That paper gives no figure for kin terms. Racz,
+ * Passmore, Sheard & Jordan 2019 (R. Soc. Open Sci. 6:191385; ten kin categories in
+ * 47 Indo-European languages) find kin terms replaced more slowly the more often
+ * they are used, that relationship stronger than in the core vocabulary, the spread
+ * of rates comparable to the core's, and the nearest kin (father, daughter) the most
+ * resistant; they treat kinship as a closed lexical class of content words. So the
+ * multiplier is the closed-class one (CLOSED_RATE): an assumption of that strength,
+ * not a fitted Earth figure. Frequency (rank) still orders the kin words among
+ * themselves.
+ */
+const KINSHIP_RATE = 0.5;
 /** How much likelier a meaning is replaced while a loan for it sits beside the native word. */
 const LOAN_PULL = 3;
 /** The share of those replacements the loan wins. */
@@ -262,6 +286,7 @@ export function planReplacements(parentState, rng, { from, to, rate = 1, count }
         // families (Emeneau 1948; Burridge 2006). Twice the hazard, a guess
         // within what those cases show.
         if (TABOO_PRONE.has(e.gloss)) h *= TABOO_RATE;
+        if (e.domain === 'kinship' && e.pos === 'n') h *= KINSHIP_RATE;
         // An ambiguous word is under pressure that an unambiguous one is
         // not. Capped, because past a handful of homophones the pressure
         // stops rising — speakers have already found other ways to cope.
