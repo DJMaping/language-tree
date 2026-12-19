@@ -76,6 +76,11 @@ pub fn text(img: &mut RgbImage, f: &FontRef, x: i32, y: i32, size: f32, s: &str,
 
 /// Labelled century map with a legend of the families.
 pub fn century_png(run: &Run, land: &Land, snap: &Snapshot, lang_id: Option<&[u32]>, labels: &[(i32, i32, String)], path: &std::path::Path) -> Result<()> {
+    century_png_cities(run, land, snap, lang_id, labels, &[], path)
+}
+
+/// The same with the bigger cities named as their language of that century says (data/sim/city-names.json): (grid x, grid y, name).
+pub fn century_png_cities(run: &Run, land: &Land, snap: &Snapshot, lang_id: Option<&[u32]>, labels: &[(i32, i32, String)], cities: &[(i32, i32, String)], path: &std::path::Path) -> Result<()> {
     let scale = 2;
     let mut img = map(run, land, snap, scale, lang_id);
     if let Some(f) = font() {
@@ -94,6 +99,13 @@ pub fn century_png(run: &Run, land: &Land, snap: &Snapshot, lang_id: Option<&[u3
         for (x, yy, s) in labels {
             text(&mut img, &f, x * scale as i32 + 1, yy * scale as i32 + 1, 15.0, s, [255, 255, 255]);
             text(&mut img, &f, x * scale as i32, yy * scale as i32, 15.0, s, [10, 10, 20]);
+        }
+        for (x, yy, s) in cities {
+            let (px, py) = (x * scale as i32, yy * scale as i32);
+            imageproc::drawing::draw_filled_circle_mut(&mut img, (px, py), 4, Rgb([255, 255, 255]));
+            imageproc::drawing::draw_filled_circle_mut(&mut img, (px, py), 3, Rgb([140, 20, 20]));
+            text(&mut img, &f, px + 8, py - 12, 19.0, s, [255, 255, 255]);
+            text(&mut img, &f, px + 7, py - 13, 19.0, s, [70, 5, 5]);
         }
     }
     img.save(path)?;

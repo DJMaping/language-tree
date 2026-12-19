@@ -23,6 +23,7 @@
     "pin": "node scripts/lang-pin.js",
     "character": "node scripts/lang-character.js",
     "views": "node scripts/build-views.js",
+    "city-names": "node --max-old-space-size=16000 scripts/build-city-names.mjs steered",
     "gazetteer": "node --max-old-space-size=8000 scripts/build-gazetteer.js",
     "refresh": "node scripts/refresh.js",
     "warm": "node scripts/warm-cache.js",

@@ -200,6 +200,35 @@ share of known centuries.
   from 2000 BFA. Colour is family (DJ's family-map colours), shaded
   by dialect, with language borders drawn.
 
+## City names through time (DJ, 19 Dec 2026)
+
+DJ: "All names of cities will change with the languages changed, don't worry
+about canon names for the cities." Three steps, in this order:
+
+```
+target/release/andah-sim run --steer --export     # also writes steered/city-languages.json
+node --max-old-space-size=16000 scripts/build-city-names.mjs steered   # npm run city-names; about 5-8 min
+target/release/andah-sim run --steer --export     # again: the century maps now name the bigger cities
+```
+
+- `sim/src/cities.rs` (`andah-sim cities <run>` alone, one second): for each of
+  the 591 canon cities and each century from when its cell first held 200
+  people (1 where it never did), the run language there and the chart language
+  stage it stands for (matched / ancestor / nearest family relative, `via`),
+  and `cont`, whether the people are the same as the century before.
+- `scripts/build-city-names.mjs` coins a name at the first century in that
+  language, wears it with the language's dated sound changes, and where a
+  different language takes the place borrows it (contact.js `adapt`) or
+  renames it (the shares and their sources are in the script's header).
+  Writes `data/sim/city-names.json`. A flicker to another language for one
+  century and back is not a change of people.
+- `export.rs` reads that file and draws up to 50 of the bigger cities on each
+  map under their name of that century (`cities::labels`; no overlaps).
+- Limits: where the chart has one undated proto-language over thousands of
+  years (Alzuria-Ayuman before 1000 BFA) nothing wears a name; 13% of named
+  cities keep one name 3,000 years or more. Older peoples have no chart
+  language, so a place is named only from the century a family reaches it.
+
 ## What DJ said (18 Dec 2026), and where it is used
 
 The full record is in the thread; the essentials:
