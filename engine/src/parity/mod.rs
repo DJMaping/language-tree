@@ -26,6 +26,17 @@ mod phrasebook;
 mod texts;
 mod pack;
 
+// --- soundchange/rule, soundchange/catalogue, lexicon/* (one block)
+mod lexutil;
+mod etymology;
+mod rule;
+mod catalogue;
+mod semantics;
+mod tables;
+mod idioms;
+mod therapy;
+mod doublets;
+
 pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types", "script",
     // phonology + speech
     "phonotactics", "profile", "inventory", "romanise", "tidy", "stress", "synth", "unicode",
@@ -36,6 +47,18 @@ pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types", "script",
     "name-meanings",
     "phrasebook",
     "texts",
+    // --- soundchange/rule, soundchange/catalogue, lexicon/*
+    "etymology",
+    "rule",
+    "catalogue",
+    "semantics",
+    "swadesh",
+    "wider",
+    "relabel",
+    "idioms",
+    "therapy",
+    "doublets",
+    "learned",
 ];
 
 fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, String> {
@@ -61,6 +84,18 @@ fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, St
         "name-meanings" => name_meanings::eval(f, args),
         "phrasebook" => phrasebook::eval(f, args),
         "texts" => texts::eval(f, args),
+        // --- soundchange/rule, soundchange/catalogue, lexicon/*
+        "etymology" => etymology::eval(f, args),
+        "rule" => rule::eval(f, args),
+        "catalogue" => catalogue::eval(f, args),
+        "semantics" => semantics::eval(f, args),
+        "swadesh" => tables::swadesh(f, args),
+        "wider" => tables::wider(f, args),
+        "relabel" => tables::relabel(f, args),
+        "idioms" => idioms::eval(f, args),
+        "therapy" => therapy::eval(f, args),
+        "doublets" => doublets::doublets(f, args),
+        "learned" => doublets::learned(f, args),
         _ => panic!("unknown parity module {:?} (have {:?})", module, MODULES),
     }
 }

@@ -13,6 +13,13 @@
  * the Swadesh list: child, wife, husband, mother, father), num15 (one..five),
  * num6 (the other numerals), and the rest split open (n/v/adj/adv) and closed.
  * Retention is normalised to a millennium: r ^ (1000 / gap).
+ *
+ * The long span, `<category>|root`, is the same count against the family's
+ * proto-language as it was founded, the whole depth of the family (its
+ * `years` is present minus the root's birth). Per-word rates differ (Pagel,
+ * Atkinson & Meade 2007), so a long span keeps more than the millennium rate
+ * compounded; but not 90% over four thousand years, which a proto-text view
+ * showed (coordinator's note, 19 Dec 2026), so it is measured on its own.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -59,6 +66,15 @@ for (const leaf of leaves) {
             out[k].n++;
             if (alive.has(e.id)) out[k].kept++;
         }
+    }
+    const protoState = project.stateOf(famId);
+    const founded = protoState.founding ?? protoState;
+    for (const e of founded.entries) {
+        if (e.retired || e.paradigm || !e.core || e.derivedFrom || e.loan) continue;
+        const k = `${category(e)}|root`;
+        out[k] ??= { kept: 0, n: 0, years: doc.config.presentYear - byId.get(famId).born };
+        out[k].n++;
+        if (alive.has(e.id)) out[k].kept++;
     }
 }
 console.log(JSON.stringify({ family: famId, leaves: leaves.length, out }));
