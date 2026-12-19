@@ -476,7 +476,7 @@ pub fn family_colour(fams: &[String], targets: &Targets, f: usize) -> [u8; 3] {
     let v: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(root().join("sim/sources/family-map-legend.json")).unwrap_or_default()).unwrap_or_default();
     let _ = targets;
     if let Some(m) = v["colours"].as_object() {
-        for (c, fb) in m {
+        for (c, fb) in crate::jsonord::sorted(m) {
             if fb[0].as_str() == Some(&fams[f]) { return crate::prep::parse_hex(c); }
         }
     }

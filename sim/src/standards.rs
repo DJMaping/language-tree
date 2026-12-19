@@ -70,7 +70,7 @@ pub fn write(land: &Land, fr: &Frames, chart: &Chart, t: &Targets) -> Result<()>
         }));
     }
     let path = crate::grid::root().join("data/sim/standard-dates.json");
-    std::fs::write(&path, serde_json::to_string_pretty(&json!({
+    std::fs::write(&path, crate::jsonord::to_string_pretty(&json!({
         "_readme": "Proposals only, read from DJ's yearly maps (not the run). For each chart language's land on DJ's 1765 commoners map (20,000 km2 or more): firstHalfUnderStates = first year half of it was inside named states; rulerIn1765 and since when it held half or more without a break; longestRuler = the state that held half or more for the most years from 3000 BFA, with those years and its first year. A standard language usually forms under a long-lasting state, so these are candidate birth years to compare with chartBorn. Nothing in data/languages.json is changed.",
         "languages": out,
     }))?)?;

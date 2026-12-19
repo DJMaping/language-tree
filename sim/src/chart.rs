@@ -136,7 +136,7 @@ fn key_colours(chart: &Chart) -> Result<HashMap<[u8; 3], usize>> {
     let v: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(root().join("data/language-maps/key.json"))?)?;
     let mut out = HashMap::new();
     if let Some(m) = v["languages"].as_object() {
-        for (id, c) in m {
+        for (id, c) in crate::jsonord::sorted(m) {
             if let (Some(&i), Some(c)) = (chart.index.get(id), c.as_str()) {
                 out.insert(parse_hex(c), i);
             }
@@ -184,7 +184,7 @@ pub fn build_targets(land: &Land, chart: &Chart) -> Result<Targets> {
     let mut fam_names: Vec<(String, String)> = vec![];
     let mut pal: Vec<([i32; 3], u16)> = vec![];
     if let Some(m) = leg["colours"].as_object() {
-        for (c, fb) in m {
+        for (c, fb) in crate::jsonord::sorted(m) {
             let rgb = parse_hex(c);
             let pair = (fb[0].as_str().unwrap_or("").to_string(), fb[1].as_str().unwrap_or("").to_string());
             let k = fam_names.iter().position(|p| *p == pair).unwrap_or_else(|| { fam_names.push(pair.clone()); fam_names.len() - 1 });

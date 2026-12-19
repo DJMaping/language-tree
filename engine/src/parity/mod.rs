@@ -1,0 +1,87 @@
+//! The parity harness. A JS exporter (scripts/engine-parity/export-<module>.mjs) runs a module on fixed inputs and
+//! writes `{module, cases: [{fn, args, out}]}`; here each case is recomputed and its JSON compared with the JS's,
+//! byte for byte (both written as JSON.stringify writes). A thrown JS error is `out: {"$throw": message}`.
+//!
+//! To add a module: write its exporter, add `parity/<module>.rs` with `pub fn eval(f: &str, args: &[Value]) ->
+//! Result<Value, String>` (Err = the JS threw that message), and list it in `MODULES` and `eval` below.
+use crate::js::stringify;
+use serde_json::{json, Value};
+
+mod features;
+mod phonemes;
+mod rng;
+mod types;
+
+pub const MODULES: [&str; 4] = ["rng", "features", "phonemes", "types"];
+
+fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, String> {
+    match module {
+        "types" => types::eval_case(f, want),
+        "rng" => rng::eval(f, args),
+        "features" => features::eval(f, args),
+        "phonemes" => phonemes::eval(f, args),
+        _ => panic!("unknown parity module {:?} (have {:?})", module, MODULES),
+    }
+}
+
+/// Where two JSON values first differ: a path like `$.cases[3].out.f.height` and both sides there.
+pub fn first_diff(a: &Value, b: &Value, path: &str) -> Option<(String, String, String)> {
+    let show = |v: &Value| { let s = stringify(v); if s.len() > 160 { format!("{}…", &s[..s.char_indices().nth(160).map_or(s.len(), |x| x.0)]) } else { s } };
+    match (a, b) {
+        (Value::Object(x), Value::Object(y)) => {
+            let kx: Vec<&String> = x.keys().collect();
+            let ky: Vec<&String> = y.keys().collect();
+            for k in &kx {
+                match y.get(*k) {
+                    None => return Some((format!("{}.{}", path, k), show(&x[*k]), "(missing)".into())),
+                    Some(v) => if let Some(d) = first_diff(&x[*k], v, &format!("{}.{}", path, k)) { return Some(d); },
+                }
+            }
+            for k in &ky { if !x.contains_key(*k) { return Some((format!("{}.{}", path, k), "(missing)".into(), show(&y[*k]))); } }
+            if kx != ky { return Some((format!("{} (key order)", path), format!("{:?}", kx), format!("{:?}", ky))); }
+            None
+        }
+        (Value::Array(x), Value::Array(y)) => {
+            for i in 0..x.len().min(y.len()) {
+                if let Some(d) = first_diff(&x[i], &y[i], &format!("{}[{}]", path, i)) { return Some(d); }
+            }
+            if x.len() != y.len() { return Some((format!("{}.length", path), x.len().to_string(), y.len().to_string())); }
+            None
+        }
+        _ => { let (s, t) = (stringify(a), stringify(b)); if s != t { Some((path.to_string(), s, t)) } else { None } }
+    }
+}
+
+/// Run one export file; print a summary and the first differences. True when every case matches.
+pub fn run_file(module: &str, file: &str, all: bool) -> bool {
+    let text = std::fs::read_to_string(file).unwrap_or_else(|e| panic!("{}: {}", file, e));
+    let doc: Value = serde_json::from_str(&text).expect("export is JSON");
+    if let Some(m) = doc.get("module").and_then(|m| m.as_str()) { assert_eq!(m, module, "{} is an export of {}", file, m); }
+    let cases = doc["cases"].as_array().expect("cases");
+    let (mut bad, mut shown) = (0usize, 0usize);
+    let mut by_fn: indexmap::IndexMap<String, (usize, usize)> = Default::default();
+    for (i, c) in cases.iter().enumerate() {
+        let f = c["fn"].as_str().expect("fn");
+        let args = c["args"].as_array().cloned().unwrap_or_default();
+        let got = match std::panic::catch_unwind(|| eval(module, f, &args, &c["out"])) {
+            Ok(Ok(v)) => v,
+            Ok(Err(msg)) => json!({ "$throw": msg }),
+            Err(p) => json!({ "$panic": p.downcast_ref::<String>().cloned().or_else(|| p.downcast_ref::<&str>().map(|s| s.to_string())).unwrap_or_default() }),
+        };
+        let want = &c["out"];
+        let e = by_fn.entry(f.to_string()).or_default();
+        e.0 += 1;
+        if stringify(want) != stringify(&got) {
+            bad += 1;
+            e.1 += 1;
+            if all || shown < 5 {
+                shown += 1;
+                let (p, js, rs) = first_diff(want, &got, &format!("cases[{}].out", i)).unwrap_or_else(|| ("(text only)".into(), stringify(want), stringify(&got)));
+                println!("DIFF {} {}({})\n  at {}\n  js:   {}\n  rust: {}", module, f, crate::js::stringify(&Value::Array(args.clone())).chars().take(200).collect::<String>(), p, js, rs);
+            }
+        }
+    }
+    for (f, (n, b)) in &by_fn { println!("  {:<28} {:>7} cases {:>6} differ", f, n, b); }
+    println!("{}: {} cases, {} differ", module, cases.len(), bad);
+    bad == 0
+}

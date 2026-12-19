@@ -551,7 +551,7 @@ pub fn build_frames(land: &Land, from_year: i32) -> Result<Frames> {
     let mut civs: Vec<CivInfo> = vec![];
     let mut civ_index: HashMap<String, usize> = HashMap::new();
     if let Some(obj) = civs_json["civs"].as_object() {
-        for (k, v) in obj {
+        for (k, v) in crate::jsonord::sorted(obj) {
             let name = v["name"].as_str().unwrap_or(k).to_string();
             let rgbs = v["rgb"].as_str().unwrap_or("#000000");
             let rgb = parse_hex(rgbs);

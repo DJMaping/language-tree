@@ -161,7 +161,7 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, chart: &Chart, t: 
     eprintln!("city-languages: {} cities; rows matched {} ancestor {} relative {} none {}; {} changes of people", out_cities.len(), counts.0, counts.1, counts.2, counts.3, counts.4);
     let dir = out_dir().join(name);
     std::fs::create_dir_all(&dir)?;
-    std::fs::write(dir.join("city-languages.json"), serde_json::to_string(&json!({
+    std::fs::write(dir.join("city-languages.json"), crate::jsonord::to_string(&json!({
         "_readme": "For each canon city (data/canon/cities.json, in file order) and each century from the first one its cell held people (200 people or more, or 1 where a place never had that many), the run language spoken there and the chart language stage it stands for. via: matched (the run's language is matched to a chart language), ancestor (an ancestor of a matched one), relative (the nearest matched language of the same family; alt = the next nearest), none (an older people with no chart relative: chart is null). chart = the chart language stage alive that century. cont = the same people as the century before (false = the place changed language). scripts/build-city-names.mjs turns this into data/sim/city-names.json. Made by `andah-sim cities`.",
         "run": name,
         "cities": out_cities,

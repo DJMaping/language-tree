@@ -1,0 +1,22 @@
+[package]
+name = "andah-engine"
+version = "0.1.0"
+edition = "2021"
+description = "Rust port of js/engine (the Andah language engine), held byte-identical to the JavaScript reference."
+
+[lib]
+name = "andah_engine"
+path = "src/lib.rs"
+
+[[bin]]
+name = "andah-engine"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+indexmap = { version = "2", features = ["serde"] }
+# acos and scalbn only (fdlibm-identical, fuzzed against V8). Pinned: a libm update could change an algorithm.
+libm = "=0.2.15"
+# localeCompare beyond ASCII (ICU root collation, fuzzed against Node on IPA)
+icu_collator = "2"
