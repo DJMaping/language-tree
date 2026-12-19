@@ -38,6 +38,8 @@ mod therapy;
 mod doublets;
 // lexicon/{roots, compounds, derivation, environment, calendar, people}, morphology/incorporation
 mod lexicon;
+// --- script/{adopt, write, adapt, use} ---
+mod script_write;
 
 pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types", "script",
     // phonology + speech
@@ -63,6 +65,8 @@ pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types", "script",
     "learned",
     // lexicon/{roots, compounds, derivation, environment, calendar, people}, morphology/incorporation
     "roots", "compounds", "derivation", "environment", "incorporation", "calendar", "people",
+    // script/{adopt, write, adapt, use}
+    "script-write",
 ];
 
 fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, String> {
@@ -102,6 +106,8 @@ fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, St
         "learned" => doublets::learned(f, args),
         // lexicon/{roots, compounds, derivation, environment, calendar, people}, morphology/incorporation
         "roots" | "compounds" | "derivation" | "environment" | "incorporation" | "calendar" | "people" => lexicon::eval(module, f, args),
+        // script/{adopt, write, adapt, use}
+        "script-write" => script_write::eval(f, args),
         _ => panic!("unknown parity module {:?} (have {:?})", module, MODULES),
     }
 }
