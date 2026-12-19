@@ -12,3 +12,5 @@ mod idioms_data;
 pub mod therapy;
 pub mod doublets;
 pub mod learned;
+// --- lexicon/{names,register,toponyms,placenames}
+pub mod names;
