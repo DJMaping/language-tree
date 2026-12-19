@@ -9,3 +9,7 @@ pub mod phonology;
 pub mod parity;
 // --- script (js/engine/script/*) ---
 pub mod script;
+// speech + unicode (phonology/speech port block)
+pub mod speech;
+pub mod unicode;
+pub mod unicode_tables;

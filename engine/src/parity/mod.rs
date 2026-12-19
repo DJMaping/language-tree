@@ -14,7 +14,12 @@ mod types;
 // --- script (js/engine/script/*): one module for all ten ---
 mod script;
 
-pub const MODULES: [&str; 5] = ["rng", "features", "phonemes", "types", "script"];
+// phonology + speech (phonotactics, profile, inventory, romanise, tidy, stress, synth, unicode)
+mod phonology;
+
+pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types", "script",
+    // phonology + speech
+    "phonotactics", "profile", "inventory", "romanise", "tidy", "stress", "synth", "unicode"];
 
 fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, String> {
     match module {
@@ -23,6 +28,15 @@ fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, St
         "features" => features::eval(f, args),
         "phonemes" => phonemes::eval(f, args),
         "script" => script::eval(f, args),
+        // phonology + speech
+        "phonotactics" => phonology::phonotactics(f, args),
+        "profile" => phonology::profile(f, args),
+        "inventory" => phonology::inventory(f, args),
+        "romanise" => phonology::romanise(f, args),
+        "tidy" => phonology::tidy(f, args),
+        "stress" => phonology::stress(f, args),
+        "synth" => phonology::synth(f, args),
+        "unicode" => phonology::unicode(f, args),
         _ => panic!("unknown parity module {:?} (have {:?})", module, MODULES),
     }
 }
