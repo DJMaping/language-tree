@@ -107,7 +107,7 @@ impl Default for Params {
             steer_rate: 0.01,
             farm_growth: 0.004,
             radius: 0.15,
-            world_dialect_pull: 0.35,
+            world_dialect_pull: 0.8,
             modern_from: 1600,
             modern_pull: 0.3,
             civ_mature_years: 1500.0,
@@ -785,11 +785,20 @@ pub fn run(w: &World, p: &Params) -> Result<Run> {
                 let pi = f.polity[i] as usize;
                 if pi == 0 { continue; }
                 let pol = &f.polities[pi - 1];
-                if pol.kind != Kind::Civ { s.civ_now[i] = -1; continue; }
+                if pol.kind != Kind::Civ {
+                    // grey land is unknown to Andah's historians, not empty or
+                    // backward (DJ): an Advanced Culture counts half
+                    if pol.kind == Kind::Advanced { s.civ_years[i] += STEP as f32 * 0.5; }
+                    s.civ_now[i] = -1; continue;
+                }
                 known[i] = true;
                 // land empty when a state first took it (Gaeiya before 1500) is
                 // settled land: whoever fills it brings their language whole
                 if s.civ_years[i] == 0.0 && s.pop[i] < 100.0 { s.settled_years[i] = 1.0; }
+                // a colony (a state ruling far from its home landmass) counts as
+                // developed too (DJ: colonised regions uniform, diversity mainly
+                // in uncolonised ones)
+                if s.settled_years[i] == 0.0 && pol.civ >= 0 && land.mass[i] != w.civ_home_mass[pol.civ as usize] { s.settled_years[i] = 1.0; }
                 // once settled, a place keeps counting while any state rules it
                 if s.settled_years[i] > 0.0 { s.settled_years[i] += STEP as f32; }
                 s.civ_years[i] += STEP as f32;

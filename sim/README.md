@@ -177,11 +177,11 @@ Five blind runs (seeds 1 to 5) and three steered runs (seeds 1765, 11 and 12):
 | 1765 land in DJ's family (family map) | 58 to 59% | 96.8% |
 | Ayuma 1565: DJ's drawn land in its matched language | 18 to 21% | 97 to 98% (set exactly at 1560) |
 | Ayuma 1565: DJ's 60 languages matched over half | 13 to 17 | 54 to 55 |
-| World 1765: DJ's drawn land in its matched language | 21 to 24% | 61 to 63% |
-| World 1765: DJ's 192 languages matched over half | 47 to 49 | 126 to 128 |
+| World 1765: DJ's drawn land in its matched language | 21 to 24% | 78% (seed 1765) |
+| World 1765: DJ's 192 languages matched over half | 47 to 49 | 161 (seed 1765) |
 | World 1765: run's land in languages lying inside one of DJ's | 67 to 72% | 99% |
-| Languages tracked in 1765 | 3400 to 3600 | 1500 to 1600 |
-| Living languages in `languages.json` / of them marked as accents | 3332 / 357 | 1268 / 165 |
+| Languages tracked in 1765 | 3300 to 3600 | about 870 |
+| Living languages in `languages.json` / of them marked as accents | 2919 / 358 | 679 / 167 |
 
 - **Runs barely differ from seed to seed.** The rulers on DJ's yearly maps
   decide most of the spread; the seed moves the dialects and borders.
@@ -222,14 +222,20 @@ Five blind runs (seeds 1 to 5) and three steered runs (seeds 1765, 11 and 12):
   - levels its speech up to twice as fast;
   - shifts to its rulers' language faster;
   - takes the national language fully.
-- **Settled land counts as developed:** land that was empty when a state
-  first took it (Gaeiya before 1500), and land under a settler (S) state.
+- **Settled and colonised land counts as developed:**
+  - land that was empty when a state first took it (Gaeiya before 1500);
+  - land under a settler (S) state;
+  - land ruled from another landmass (a colony).
+
+  DJ: colonised regions are uniform; diversity stays mainly in uncolonised
+  ones. Grey land counts half: an Advanced Culture is unknown to historians,
+  not undeveloped.
   Settlers bring their language whole, as in the Americas and Australia. 200
   years of settlement makes a place fully developed (`settled_years`,
   `development()` in `sim.rs`).
 - **Steered run:** each place is pulled to DJ's 1765 language, more strongly
   the more developed it is. Developed land is held to his language exactly;
-  the least developed is pulled at 35% strength (`world_dialect_pull`), so
+  the least developed is pulled at 80% strength (`world_dialect_pull`), so
   more of its own small languages survive.
 - **Accents** (export): a living language gets `accentOf`, and is drawn
   without a border inside the national language, when all three hold:
@@ -243,10 +249,10 @@ Five blind runs (seeds 1 to 5) and three steered runs (seeds 1765, 11 and 12):
 
   | development | languages per million km² |
   |---|---|
-  | lowest third | 28 |
-  | middle third | 30 |
-  | top third | 17 |
-  | fully developed | 9 |
+  | lowest third | 15 |
+  | middle third | 13 |
+  | top third | 11 |
+  | fully developed | 7 |
 
 - **These factors are first guesses**, to be checked against maps of Earth:
   0.7 + 0.6m on shift, 1 + m on levelling, 0.7 + 0.3m on capital pull,
@@ -365,24 +371,31 @@ Written for whoever improves this next.
      languages inside yours" as an option, and he rightly rejected it.
    - **Lesson:** when Earth answers a question, apply Earth and say so. Ask DJ
      only what is his lore.
-2. **I tuned on the scores I report.** I chose `radius`, the capital pulls,
+2. **The development change briefly undid DJ's fix.** Adding "development"
+   with `world_dialect_pull` 0.35 raised the steered 1765 from about 790
+   languages to about 1,550 (135 of 192 matched). Colonies counted as
+   undeveloped, which is the opposite of what DJ said. Counting colonies and
+   settled land as developed, and pulling the least developed land at 0.8,
+   brings it back to about 870 languages, with 161 of 192 matched. The
+   numbers moved between messages to DJ, and the thread says so.
+3. **I tuned on the scores I report.** I chose `radius`, the capital pulls,
    `drift`, `world_dialect_pull` and the development factors while watching
    the blind and steered scores. The blind run is not fully blind, so treat its
    figures as an upper bound.
-3. **The Earth figures were from memory at first.** Density and families now
+4. **The Earth figures were from memory at first.** Density and families now
    come from Glottolog. Speaker shares and lifespans still have no sourced
    Earth figure.
-4. **One language width for all of history.** A fixed `radius` makes
+5. **One language width for all of history.** A fixed `radius` makes
    "language" mean the same amount of difference in 8000 BFA and in 1765, and
    accents are handled only at export. A better finder would use
    mutual-intelligibility thresholds and count a standard with its dialects as
    one language.
-5. **Development is a proxy.** "Years under states" and "settled" stand in for
+6. **Development is a proxy.** "Years under states" and "settled" stand in for
    schooling, roads and print. India and Nigeria have long been under states
    and stay diverse; this model would make them uniform. A literacy or print
    term would fix that, taken from DJ's event boxes if they date printing or
    schools.
-6. **Steering hides a weakness on families.** In the steered run no older
+7. **Steering hides a weakness on families.** In the steered run no older
    families survive into 1765, because DJ's family map is applied everywhere.
    On Earth about 400 small families survive.
 
