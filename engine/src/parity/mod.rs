@@ -38,6 +38,7 @@ mod therapy;
 mod doublets;
 // --- soundchange/apply, export/lexurgy, lexicon/{names,register,toponyms,placenames}
 mod apply;
+mod lexurgy;
 
 pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types", "script",
     // phonology + speech
@@ -63,6 +64,7 @@ pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types", "script",
     "learned",
     // --- soundchange/apply, export/lexurgy, lexicon/{names,register,toponyms,placenames}
     "apply",
+    "lexurgy",
 ];
 
 fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, String> {
@@ -102,6 +104,7 @@ fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, St
         "learned" => doublets::learned(f, args),
         // --- soundchange/apply, export/lexurgy, lexicon/{names,register,toponyms,placenames}
         "apply" => apply::eval(f, args),
+        "lexurgy" => lexurgy::eval(f, args),
         _ => panic!("unknown parity module {:?} (have {:?})", module, MODULES),
     }
 }
