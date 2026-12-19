@@ -1,0 +1,1334 @@
+[
+ {
+  "country": "Acetoa",
+  "file": "acetoa",
+  "language": "Arten",
+  "groups": 6,
+  "towns": 3,
+  "bundleEdges": 20
+ },
+ {
+  "country": "Acrana",
+  "file": "acrana",
+  "language": "Acranan",
+  "groups": 6,
+  "towns": 2,
+  "bundleEdges": 14
+ },
+ {
+  "country": "Aetintio",
+  "file": "aetintio",
+  "language": "Alqiran",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 3
+ },
+ {
+  "country": "Ahokini",
+  "file": "ahokini",
+  "language": "Ashani",
+  "groups": 6,
+  "towns": 2,
+  "bundleEdges": 11
+ },
+ {
+  "country": "Amcha",
+  "file": "amcha",
+  "language": "Amchan",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 5
+ },
+ {
+  "country": "Andsaudare",
+  "file": "andsaudare",
+  "language": "Alqiran",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 1
+ },
+ {
+  "country": "Anymna",
+  "file": "anymna",
+  "language": "Anymnan",
+  "groups": 6,
+  "towns": 4,
+  "bundleEdges": 11
+ },
+ {
+  "country": "Aplasia",
+  "file": "aplasia",
+  "language": "Aplasian Creole",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 14
+ },
+ {
+  "country": "Arbiya",
+  "file": "arbiya",
+  "language": "Lycroan",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 0
+ },
+ {
+  "country": "Areoix Lie",
+  "file": "areoix-lie",
+  "language": "Arten",
+  "groups": 6,
+  "towns": 24,
+  "bundleEdges": 29
+ },
+ {
+  "country": "Ashain",
+  "file": "ashain",
+  "language": "Ashani",
+  "groups": 6,
+  "towns": 9,
+  "bundleEdges": 0
+ },
+ {
+  "country": "Astye",
+  "file": "astye",
+  "language": "Alqiran",
+  "groups": 6,
+  "towns": 3,
+  "bundleEdges": 5
+ },
+ {
+  "country": "Baluyde",
+  "file": "baluyde",
+  "language": "Lhicurai",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 1
+ },
+ {
+  "country": "Byllu",
+  "file": "byllu",
+  "language": "Kiesian",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 4
+ },
+ {
+  "country": "Candenat",
+  "file": "candenat",
+  "language": "Emaran",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 2
+ },
+ {
+  "country": "Canldives",
+  "file": "canldives",
+  "language": "Alqiran",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 6
+ },
+ {
+  "country": "Chaenia",
+  "skipped": "no official language of its own (only Lastnu or none)"
+ },
+ {
+  "country": "Cloja",
+  "file": "cloja",
+  "language": "Standard Dahen",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 18
+ },
+ {
+  "country": "Crila Republic",
+  "file": "crila-republic",
+  "language": "Alqiran",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 66
+ },
+ {
+  "country": "Cruthi Anoso",
+  "file": "cruthi-anoso",
+  "language": "Amchan",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 636
+ },
+ {
+  "country": "Curata",
+  "file": "curata",
+  "language": "Emaran",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 16
+ },
+ {
+  "country": "Dahe",
+  "file": "dahe",
+  "language": "Standard Dahen",
+  "groups": 6,
+  "towns": 85,
+  "bundleEdges": 219
+ },
+ {
+  "country": "Danocia",
+  "file": "danocia",
+  "language": "Estijan",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 29
+ },
+ {
+  "country": "Darewa",
+  "file": "darewa",
+  "language": "Hadan",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 1
+ },
+ {
+  "country": "Desaki",
+  "file": "desaki",
+  "language": "Verstian",
+  "groups": 6,
+  "towns": 3,
+  "bundleEdges": 16
+ },
+ {
+  "country": "Deschon",
+  "file": "deschon",
+  "language": "Taldi",
+  "groups": 6,
+  "towns": 3,
+  "bundleEdges": 14
+ },
+ {
+  "country": "Disal Nila",
+  "file": "disal-nila",
+  "language": "Easuhuran",
+  "groups": 6,
+  "towns": 2,
+  "bundleEdges": 32
+ },
+ {
+  "country": "Dual Cenryia",
+  "file": "dual-cenryia",
+  "language": "Cenryi",
+  "groups": 6,
+  "towns": 11,
+  "bundleEdges": 52
+ },
+ {
+  "country": "Ealdorii",
+  "file": "ealdorii",
+  "language": "Ealdorii",
+  "groups": 6,
+  "towns": 11,
+  "bundleEdges": 3
+ },
+ {
+  "country": "Easuhura",
+  "file": "easuhura",
+  "language": "Easuhuran",
+  "groups": 6,
+  "towns": 7,
+  "bundleEdges": 56
+ },
+ {
+  "country": "Eldavpir",
+  "skipped": "no official language of its own (only Lastnu or none)"
+ },
+ {
+  "country": "Eldjo",
+  "file": "eldjo",
+  "language": "Lycroan",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 1
+ },
+ {
+  "country": "Elja and Munusia",
+  "file": "elja-and-munusia",
+  "language": "Easuhuran",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 4
+ },
+ {
+  "country": "Emara",
+  "file": "emara",
+  "language": "Emaran",
+  "groups": 6,
+  "towns": 11,
+  "bundleEdges": 42
+ },
+ {
+  "country": "Enina",
+  "file": "enina",
+  "language": "Lycroan",
+  "groups": 5,
+  "towns": 0,
+  "bundleEdges": 0
+ },
+ {
+  "country": "Eparia",
+  "file": "eparia",
+  "language": "Vesozatan",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 5
+ },
+ {
+  "country": "Erkizil",
+  "file": "erkizil",
+  "language": "Aksalshai",
+  "groups": 6,
+  "towns": 11,
+  "bundleEdges": 44
+ },
+ {
+  "country": "Estijan",
+  "file": "estijan",
+  "language": "Estijan",
+  "groups": 6,
+  "towns": 17,
+  "bundleEdges": 16
+ },
+ {
+  "country": "Eteretes",
+  "skipped": "no official language of its own (only Lastnu or none)"
+ },
+ {
+  "country": "Etirha",
+  "file": "etirha",
+  "language": "Ersuckl",
+  "groups": 6,
+  "towns": 14,
+  "bundleEdges": 16
+ },
+ {
+  "country": "Exilium",
+  "file": "exilium",
+  "language": "Exilian",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 8
+ },
+ {
+  "country": "Far Lands",
+  "file": "far-lands",
+  "language": "Verstian",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 2
+ },
+ {
+  "country": "Feio Lie",
+  "file": "feio-lie",
+  "language": "Arten",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 2
+ },
+ {
+  "country": "Fermori",
+  "file": "fermori",
+  "language": "Fermorian",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 7
+ },
+ {
+  "country": "Finae",
+  "file": "finae",
+  "language": "Finaean",
+  "groups": 6,
+  "towns": 3,
+  "bundleEdges": 13
+ },
+ {
+  "country": "Fincen",
+  "file": "fincen",
+  "language": "Emaran",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 5
+ },
+ {
+  "country": "Fire Coast",
+  "file": "fire-coast",
+  "language": "Ashani",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 8
+ },
+ {
+  "country": "Gaeiya",
+  "file": "gaeiya",
+  "language": "Emaran",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 6
+ },
+ {
+  "country": "Galca",
+  "file": "galca",
+  "language": "Galcan",
+  "groups": 6,
+  "towns": 2,
+  "bundleEdges": 5
+ },
+ {
+  "country": "Genaire",
+  "file": "genaire",
+  "language": "Emaran",
+  "groups": 6,
+  "towns": 2,
+  "bundleEdges": 0
+ },
+ {
+  "country": "Grazail",
+  "file": "grazail",
+  "language": "Estijan",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 0
+ },
+ {
+  "country": "Guise",
+  "file": "guise",
+  "language": "Emaran",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 29
+ },
+ {
+  "country": "Haiza",
+  "file": "haiza",
+  "language": "Haizan",
+  "groups": 6,
+  "towns": 2,
+  "bundleEdges": 10
+ },
+ {
+  "country": "Heiso",
+  "file": "heiso",
+  "language": "Arten",
+  "groups": 6,
+  "towns": 2,
+  "bundleEdges": 9
+ },
+ {
+  "country": "Hiwush",
+  "file": "hiwush",
+  "language": "Easuhuran",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 16
+ },
+ {
+  "country": "Hkuqo",
+  "file": "hkuqo",
+  "language": "Hkuqoan",
+  "groups": 6,
+  "towns": 7,
+  "bundleEdges": 34
+ },
+ {
+  "country": "Hyelen",
+  "file": "hyelen",
+  "language": "Hyelenian",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 0
+ },
+ {
+  "country": "Iainoa",
+  "file": "iainoa",
+  "language": "Iainoan",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 5
+ },
+ {
+  "country": "Iareva",
+  "file": "iareva",
+  "language": "Verstian",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 6
+ },
+ {
+  "country": "Ihner",
+  "file": "ihner",
+  "language": "Haizan",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 2
+ },
+ {
+  "country": "Ikzen",
+  "file": "ikzen",
+  "language": "Seljan",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 8
+ },
+ {
+  "country": "Ilicuhe",
+  "file": "ilicuhe",
+  "language": "Easuhuran",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 9
+ },
+ {
+  "country": "Inania",
+  "file": "inania",
+  "language": "Inanian",
+  "groups": 6,
+  "towns": 18,
+  "bundleEdges": 45
+ },
+ {
+  "country": "Inrea",
+  "file": "inrea",
+  "language": "Inrean",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 15
+ },
+ {
+  "country": "Iquir",
+  "file": "iquir",
+  "language": "Iquirian",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 1
+ },
+ {
+  "country": "Isari",
+  "file": "isari",
+  "language": "Alqiran",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 1
+ },
+ {
+  "country": "Isnti",
+  "file": "isnti",
+  "language": "Isnti",
+  "groups": 6,
+  "towns": 3,
+  "bundleEdges": 22
+ },
+ {
+  "country": "Isubul",
+  "skipped": "no official language of its own (only Lastnu or none)"
+ },
+ {
+  "country": "Jathua",
+  "file": "jathua",
+  "language": "Jathuan",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 1
+ },
+ {
+  "country": "Jau",
+  "file": "jau",
+  "language": "Arten",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 1
+ },
+ {
+  "country": "Jshain",
+  "file": "jshain",
+  "language": "Jshainian",
+  "groups": 6,
+  "towns": 2,
+  "bundleEdges": 3
+ },
+ {
+  "country": "Kaastini",
+  "file": "kaastini",
+  "language": "Kaastini",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 12
+ },
+ {
+  "country": "Koruch",
+  "file": "koruch",
+  "language": "Koruch",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 9
+ },
+ {
+  "country": "Kusierna",
+  "file": "kusierna",
+  "language": "Kusiernian",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 2
+ },
+ {
+  "country": "Laselteh",
+  "file": "laselteh",
+  "language": "Estijan",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 0
+ },
+ {
+  "country": "Lasri",
+  "file": "lasri",
+  "language": "Alqiran",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 17
+ },
+ {
+  "country": "Letan",
+  "file": "letan",
+  "language": "Sianan",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 43
+ },
+ {
+  "country": "Lieri",
+  "file": "lieri",
+  "language": "Seytinemasi",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 4
+ },
+ {
+  "country": "Lycroa",
+  "file": "lycroa",
+  "language": "Lycroan",
+  "groups": 6,
+  "towns": 8,
+  "bundleEdges": 65
+ },
+ {
+  "country": "Lydroa",
+  "file": "lydroa",
+  "language": "Lydroan",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 3
+ },
+ {
+  "country": "Maalle",
+  "file": "maalle",
+  "language": "Alqiran",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 3
+ },
+ {
+  "country": "Mendereide",
+  "file": "mendereide",
+  "language": "Alqiran",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 2
+ },
+ {
+  "country": "Merela Sta",
+  "file": "merela-sta",
+  "language": "Ersuckl",
+  "groups": 6,
+  "towns": 3,
+  "bundleEdges": 14
+ },
+ {
+  "country": "Mesjan Hyaa",
+  "file": "mesjan-hyaa",
+  "language": "Hyian",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 3
+ },
+ {
+  "country": "Metndria",
+  "file": "metndria",
+  "language": "Metndrian Alqiran",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 1
+ },
+ {
+  "country": "Migoku",
+  "file": "migoku",
+  "language": "Migokan",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 3
+ },
+ {
+  "country": "Myla",
+  "file": "myla",
+  "language": "Mylanese",
+  "groups": 6,
+  "towns": 3,
+  "bundleEdges": 7
+ },
+ {
+  "country": "New Kizura",
+  "file": "new-kizura",
+  "language": "Kizuran Estijan",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 35
+ },
+ {
+  "country": "New Misos",
+  "file": "new-misos",
+  "language": "Alqiran",
+  "groups": 6,
+  "towns": 9,
+  "bundleEdges": 46
+ },
+ {
+  "country": "Nheyes Si",
+  "file": "nheyes-si",
+  "language": "Toroait",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 11
+ },
+ {
+  "country": "Nia",
+  "file": "nia",
+  "language": "Alqiran",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 12
+ },
+ {
+  "country": "Niretui and Anulan",
+  "file": "niretui-and-anulan",
+  "language": "Estijan",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 292
+ },
+ {
+  "country": "Niul Spijan",
+  "file": "niul-spijan",
+  "language": "Estijan",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 7
+ },
+ {
+  "country": "North Ayre",
+  "file": "north-ayre",
+  "language": "Ayrean",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 0
+ },
+ {
+  "country": "Ocaun",
+  "file": "ocaun",
+  "language": "Ocunese",
+  "groups": 6,
+  "towns": 8,
+  "bundleEdges": 16
+ },
+ {
+  "country": "Ohtina",
+  "file": "ohtina",
+  "language": "Alqiran",
+  "groups": 6,
+  "towns": 4,
+  "bundleEdges": 22
+ },
+ {
+  "country": "Onphello",
+  "file": "onphello",
+  "language": "Onphellan",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 0
+ },
+ {
+  "country": "Oryreain",
+  "skipped": "no official language of its own (only Lastnu or none)"
+ },
+ {
+  "country": "Oscairia",
+  "file": "oscairia",
+  "language": "Oscairian",
+  "groups": 6,
+  "towns": 2,
+  "bundleEdges": 12
+ },
+ {
+  "country": "Othya",
+  "file": "othya",
+  "language": "Othyan",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 1
+ },
+ {
+  "country": "Otiiric",
+  "file": "otiiric",
+  "language": "Otiirican",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 14
+ },
+ {
+  "country": "Ozinia",
+  "file": "ozinia",
+  "language": "Ozinian",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 2
+ },
+ {
+  "country": "Palina",
+  "file": "palina",
+  "language": "Ersuckl",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 10
+ },
+ {
+  "country": "Peka",
+  "file": "peka",
+  "language": "Fravala",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 3
+ },
+ {
+  "country": "Pelan",
+  "file": "pelan",
+  "language": "Lycroan",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 3
+ },
+ {
+  "country": "Pelines",
+  "file": "pelines",
+  "language": "Munagu",
+  "groups": 6,
+  "towns": 3,
+  "bundleEdges": 33
+ },
+ {
+  "country": "Pelugrotoa",
+  "file": "pelugrotoa",
+  "language": "Pelugrotoan",
+  "groups": 6,
+  "towns": 26,
+  "bundleEdges": 84
+ },
+ {
+  "country": "Pha Hii",
+  "file": "pha-hii",
+  "language": "Standard Dahen",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 119
+ },
+ {
+  "country": "Phuris",
+  "skipped": "no official language of its own (only Lastnu or none)"
+ },
+ {
+  "country": "Praesy",
+  "skipped": "no outline"
+ },
+ {
+  "country": "Prstreula",
+  "file": "prstreula",
+  "language": "Alqiran",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 2
+ },
+ {
+  "country": "Pruim Fijan",
+  "file": "pruim-fijan",
+  "language": "Standard Dahen",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 4
+ },
+ {
+  "country": "Prystr Hii",
+  "file": "prystr-hii",
+  "language": "Standard Dahen",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 464
+ },
+ {
+  "country": "Quidic",
+  "file": "quidic",
+  "language": "Quidican",
+  "groups": 6,
+  "towns": 11,
+  "bundleEdges": 55
+ },
+ {
+  "country": "Raledria",
+  "file": "raledria",
+  "language": "Emaran",
+  "groups": 6,
+  "towns": 22,
+  "bundleEdges": 25
+ },
+ {
+  "country": "Reerica",
+  "file": "reerica",
+  "language": "Emaran",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 1
+ },
+ {
+  "country": "Rethern",
+  "file": "rethern",
+  "language": "Lycroan",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 2
+ },
+ {
+  "country": "Rijan bu",
+  "file": "rijan-bu",
+  "language": "Emaran",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 2
+ },
+ {
+  "country": "Rinew",
+  "file": "rinew",
+  "language": "Emaran",
+  "groups": 3,
+  "towns": 0,
+  "bundleEdges": 1
+ },
+ {
+  "country": "Rkmepuia",
+  "file": "rkmepuia",
+  "language": "Rkmepuii Emaran",
+  "groups": 3,
+  "towns": 0,
+  "bundleEdges": 1
+ },
+ {
+  "country": "Rtesania",
+  "file": "rtesania",
+  "language": "Inanian",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 12
+ },
+ {
+  "country": "Ruylku",
+  "file": "ruylku",
+  "language": "Silin",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 8
+ },
+ {
+  "country": "Saa",
+  "file": "saa",
+  "language": "Estijan",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 1
+ },
+ {
+  "country": "Sadain",
+  "file": "sadain",
+  "language": "Sadainite",
+  "groups": 6,
+  "towns": 2,
+  "bundleEdges": 7
+ },
+ {
+  "country": "Sanagara",
+  "file": "sanagara",
+  "language": "Sanagaran",
+  "groups": 6,
+  "towns": 5,
+  "bundleEdges": 29
+ },
+ {
+  "country": "Sattle",
+  "file": "sattle",
+  "language": "Sattlean",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 2
+ },
+ {
+  "country": "Selaja",
+  "file": "selaja",
+  "language": "Selajan",
+  "groups": 6,
+  "towns": 2,
+  "bundleEdges": 26
+ },
+ {
+  "country": "Seytinemas",
+  "file": "seytinemas",
+  "language": "Seytinemasi",
+  "groups": 6,
+  "towns": 7,
+  "bundleEdges": 27
+ },
+ {
+  "country": "Shinam",
+  "file": "shinam",
+  "language": "Shinamese",
+  "groups": 6,
+  "towns": 2,
+  "bundleEdges": 21
+ },
+ {
+  "country": "Shomjind",
+  "file": "shomjind",
+  "language": "Shomjindian",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 0
+ },
+ {
+  "country": "Siana",
+  "file": "siana",
+  "language": "Sianan",
+  "groups": 6,
+  "towns": 4,
+  "bundleEdges": 10
+ },
+ {
+  "country": "Sivoso",
+  "file": "sivoso",
+  "language": "Sivosan",
+  "groups": 6,
+  "towns": 2,
+  "bundleEdges": 2
+ },
+ {
+  "country": "Stinebar",
+  "file": "stinebar",
+  "language": "Easuhuran",
+  "groups": 3,
+  "towns": 0,
+  "bundleEdges": 0
+ },
+ {
+  "country": "Suenan",
+  "file": "suenan",
+  "language": "Suenan",
+  "groups": 6,
+  "towns": 4,
+  "bundleEdges": 0
+ },
+ {
+  "country": "Sunsokua",
+  "file": "sunsokua",
+  "language": "Sunsokuan",
+  "groups": 6,
+  "towns": 16,
+  "bundleEdges": 67
+ },
+ {
+  "country": "Syliaduun",
+  "skipped": "no official language of its own (only Lastnu or none)"
+ },
+ {
+  "country": "Taing",
+  "file": "taing",
+  "language": "Taingesez",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 7
+ },
+ {
+  "country": "Taniduna",
+  "file": "taniduna",
+  "language": "Emaran",
+  "groups": 6,
+  "towns": 2,
+  "bundleEdges": 3
+ },
+ {
+  "country": "Taoisia",
+  "file": "taoisia",
+  "language": "Taoisian",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 6
+ },
+ {
+  "country": "Taval",
+  "file": "taval",
+  "language": "Alqiran",
+  "groups": 6,
+  "towns": 10,
+  "bundleEdges": 16
+ },
+ {
+  "country": "Terressin",
+  "file": "terressin",
+  "language": "Arten",
+  "groups": 6,
+  "towns": 3,
+  "bundleEdges": 28
+ },
+ {
+  "country": "Tomscilus",
+  "file": "tomscilus",
+  "language": "Alqiran",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 23
+ },
+ {
+  "country": "Tonder",
+  "file": "tonder",
+  "language": "Duhmi",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 3
+ },
+ {
+  "country": "Trevilla",
+  "file": "trevilla",
+  "language": "Easuhuran",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 4
+ },
+ {
+  "country": "Trian",
+  "file": "trian",
+  "language": "Trian",
+  "groups": 6,
+  "towns": 2,
+  "bundleEdges": 7
+ },
+ {
+  "country": "Tvecoca",
+  "file": "tvecoca",
+  "language": "Alqiran",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 1034
+ },
+ {
+  "country": "Ucrua",
+  "file": "ucrua",
+  "language": "Hujan",
+  "groups": 6,
+  "towns": 2,
+  "bundleEdges": 18
+ },
+ {
+  "country": "Ukhdari",
+  "file": "ukhdari",
+  "language": "Ukhdari",
+  "groups": 6,
+  "towns": 7,
+  "bundleEdges": 22
+ },
+ {
+  "country": "Umarcia",
+  "file": "umarcia",
+  "language": "Alqiran",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 9
+ },
+ {
+  "country": "Umendel",
+  "skipped": "no official language of its own (only Lastnu or none)"
+ },
+ {
+  "country": "United Delet",
+  "file": "united-delet",
+  "language": "Alqiran",
+  "groups": 6,
+  "towns": 12,
+  "bundleEdges": 25
+ },
+ {
+  "country": "United Mihili",
+  "file": "united-mihili",
+  "language": "Mihilian",
+  "groups": 6,
+  "towns": 3,
+  "bundleEdges": 3
+ },
+ {
+  "country": "Urbiqu",
+  "file": "urbiqu",
+  "language": "Seljan",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 2
+ },
+ {
+  "country": "Uularin",
+  "file": "uularin",
+  "language": "Uularin",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 10
+ },
+ {
+  "country": "Vayvele",
+  "file": "vayvele",
+  "language": "Vayvelean",
+  "groups": 6,
+  "towns": 4,
+  "bundleEdges": 38
+ },
+ {
+  "country": "Veelmit",
+  "file": "veelmit",
+  "language": "Emaran",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 20
+ },
+ {
+  "country": "Verste",
+  "file": "verste",
+  "language": "Verstian",
+  "groups": 6,
+  "towns": 10,
+  "bundleEdges": 25
+ },
+ {
+  "country": "Verusa",
+  "file": "verusa",
+  "language": "Verusan",
+  "groups": 6,
+  "towns": 6,
+  "bundleEdges": 14
+ },
+ {
+  "country": "Vesozata",
+  "file": "vesozata",
+  "language": "Vesozatan",
+  "groups": 6,
+  "towns": 14,
+  "bundleEdges": 2
+ },
+ {
+  "country": "Viussi",
+  "file": "viussi",
+  "language": "Emaran",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 0
+ },
+ {
+  "country": "Volver",
+  "file": "volver",
+  "language": "Tauber",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 3
+ },
+ {
+  "country": "Walporein",
+  "file": "walporein",
+  "language": "Easuhuran",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 52
+ },
+ {
+  "country": "Welenu Fana",
+  "file": "welenu-fana",
+  "language": "Fanian",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 1
+ },
+ {
+  "country": "Western Migoku",
+  "file": "western-migoku",
+  "language": "Rickeic",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 11
+ },
+ {
+  "country": "Wundry",
+  "file": "wundry",
+  "language": "Dorimian",
+  "groups": 6,
+  "towns": 12,
+  "bundleEdges": 47
+ },
+ {
+  "country": "Yaxuto",
+  "file": "yaxuto",
+  "language": "Ioithin",
+  "groups": 6,
+  "towns": 2,
+  "bundleEdges": 24
+ },
+ {
+  "country": "Yihnurga",
+  "skipped": "no outline"
+ },
+ {
+  "country": "Yoprioq",
+  "skipped": "no official language of its own (only Lastnu or none)"
+ },
+ {
+  "country": "Yutnitu",
+  "file": "yutnitu",
+  "language": "Verusan",
+  "groups": 6,
+  "towns": 0,
+  "bundleEdges": 3
+ },
+ {
+  "country": "Zenashan",
+  "file": "zenashan",
+  "language": "Zenashan",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 16
+ },
+ {
+  "country": "Zhanshe",
+  "file": "zhanshe",
+  "language": "Mylanese",
+  "groups": 6,
+  "towns": 1,
+  "bundleEdges": 8
+ },
+ {
+  "country": "Ztesh",
+  "file": "ztesh",
+  "language": "Sursian",
+  "groups": 6,
+  "towns": 31,
+  "bundleEdges": 134
+ }
+]
