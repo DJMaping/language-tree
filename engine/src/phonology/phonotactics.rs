@@ -567,7 +567,7 @@ pub fn build_phonotactics(profile: &crate::phonology::profile::Profile, rng: &Rn
     let has_coda = !coda_allowed.is_empty();
     Phonotactics {
         syllable: "(C)".repeat(max_onset as usize) + "V" + &"(C)".repeat(if has_coda { 1 } else { 0 }),
-        onset: Onset { max: max_onset, sonority_min_distance: 1.0, licensed_exceptions: licensed, forbidden: vec![], repair: repair.into(), rest: Rest::new() },
+        onset: Onset { max: max_onset, sonority_min_distance: 1.0, licensed_exceptions: licensed, forbidden: vec![], repair: repair.into(), rest: Rest::new(), key_order: Default::default() },
         nucleus: Nucleus { diphthongs, long_vowels: opts.vowel_length, rest: Rest::new() },
         coda: Coda { max: if has_coda { 1.0 } else { 0.0 }, allowed: coda_allowed, licensed_exceptions: vec![], rest: Rest::new() },
         syllabification: "onset-maximisation".into(),
