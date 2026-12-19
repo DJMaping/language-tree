@@ -51,7 +51,8 @@
       "runLineBegins": 1700,
       "splitFromLineOf": [
         "Sursian",
-        "Quidican"
+        "Quidican",
+        "Yihnurdan"
       ]
     },
     {
@@ -156,7 +157,7 @@
       "runLineBegins": -1000,
       "splitFromLineOf": [
         "Yetyialò Asturian",
-        "Meau Sattlean"
+        "Hikorai Munagu"
       ]
     },
     {
@@ -323,14 +324,12 @@
       "chartBorn": 650,
       "chartId": "dalaleru-mylanese",
       "chartParent": "tabber",
-      "evidence": "none: the line began while the run was being steered toward DJ's maps",
+      "evidence": "none: the line goes back to the run's start",
       "name": "Dalalëru Mylanese",
-      "runLatestSplit": 1700,
-      "runLineBeganHow": "arrived",
-      "runLineBegins": 1700,
-      "splitFromLineOf": [
-        "Gngikzara Mylanese"
-      ]
+      "runLatestSplit": 900,
+      "runLineBeganHow": "first",
+      "runLineBegins": -12000,
+      "splitFromLineOf": []
     },
     {
       "chartBorn": 1400,
@@ -618,6 +617,7 @@
       "runLineBegins": 1500,
       "splitFromLineOf": [
         "Sattlean",
+        "Munagu",
         "Othyan",
         "Hunakwe Taldi",
         "Taldi"
@@ -728,13 +728,13 @@
       "chartBorn": 650,
       "chartId": "gngikzara-mylanese",
       "chartParent": "tabber",
-      "evidence": "none: the line began while the run was being steered toward DJ's maps",
+      "evidence": "run",
       "name": "Gngikzara Mylanese",
-      "runLatestSplit": 1700,
+      "runLatestSplit": 1600,
       "runLineBeganHow": "arrived",
-      "runLineBegins": 1700,
+      "runLineBegins": 700,
       "splitFromLineOf": [
-        "Dalalëru Mylanese"
+        "Hehu Tauber"
       ]
     },
     {
@@ -812,11 +812,10 @@
       "evidence": "run",
       "name": "Hehu Tauber",
       "runLatestSplit": -500,
-      "runLineBeganHow": "split",
-      "runLineBegins": -4600,
+      "runLineBeganHow": "stage",
+      "runLineBegins": -500,
       "splitFromLineOf": [
-        "Hyelenian",
-        "Toroait"
+        "Gngikzara Mylanese"
       ]
     },
     {
@@ -867,13 +866,13 @@
       "chartBorn": 650,
       "chartId": "hikorai-munagu",
       "chartParent": "irrans",
-      "evidence": "none: the line began while the run was being steered toward DJ's maps",
+      "evidence": "run",
       "name": "Hikorai Munagu",
-      "runLatestSplit": 1700,
+      "runLatestSplit": 1560,
       "runLineBeganHow": "arrived",
-      "runLineBegins": 1700,
+      "runLineBegins": -500,
       "splitFromLineOf": [
-        "Munagu"
+        "Yetyialò Asturian"
       ]
     },
     {
@@ -972,6 +971,7 @@
       "runLineBeganHow": "arrived",
       "runLineBegins": 1700,
       "splitFromLineOf": [
+        "Sattlean",
         "Othyan",
         "Taldi"
       ]
@@ -1053,9 +1053,9 @@
       "chartParent": "proto-zanalaric",
       "evidence": "run",
       "name": "Iarevan",
-      "runLatestSplit": 300,
+      "runLatestSplit": -1600,
       "runLineBeganHow": "arrived",
-      "runLineBegins": -1600,
+      "runLineBegins": -2500,
       "splitFromLineOf": [
         "Panerira Desakian",
         "Ilarara Desakian",
@@ -1578,8 +1578,8 @@
         "Asturian",
         "Terressin",
         "Yetyialò Asturian",
-        "Meau Sattlean",
         "Feian",
+        "Hikorai Munagu",
         "Raumwo Iquirian"
       ]
     },
@@ -1603,11 +1603,16 @@
       "chartParent": "irrans",
       "evidence": "run",
       "name": "Meau Sattlean",
-      "runLatestSplit": 1400,
+      "runLatestSplit": 1765,
       "runLineBeganHow": "arrived",
-      "runLineBegins": -500,
+      "runLineBegins": -300,
       "splitFromLineOf": [
-        "Yetyialò Asturian"
+        "Feian",
+        "Sattlean",
+        "Munagu",
+        "Othyan",
+        "Hunakwe Taldi",
+        "Taldi"
       ]
     },
     {
@@ -1685,7 +1690,10 @@
       "runLineBeganHow": "arrived",
       "runLineBegins": 1700,
       "splitFromLineOf": [
-        "Hikorai Munagu"
+        "Sattlean",
+        "Othyan",
+        "Hunakwe Taldi",
+        "Taldi"
       ]
     },
     {
@@ -1695,11 +1703,14 @@
       "evidence": "run",
       "name": "Mylanese",
       "runLatestSplit": 1000,
-      "runLineBeganHow": "split",
-      "runLineBegins": 1000,
+      "runLineBeganHow": "arrived",
+      "runLineBegins": -6500,
       "splitFromLineOf": [
-        "Dalalëru Mylanese",
-        "Gngikzara Mylanese"
+        "Hehu Tauber",
+        "Gngikzara Mylanese",
+        "Hyelenian",
+        "Toroait",
+        "Tauber"
       ]
     },
     {
@@ -1747,11 +1758,11 @@
       "chartBorn": 800,
       "chartId": "onphellan",
       "chartParent": "proto-pyrru-kanqer",
-      "evidence": "none: the line began while the run was being steered toward DJ's maps",
+      "evidence": "run",
       "name": "Onphellan",
-      "runLatestSplit": 1600,
+      "runLatestSplit": 1100,
       "runLineBeganHow": "arrived",
-      "runLineBegins": 1400,
+      "runLineBegins": 1100,
       "splitFromLineOf": [
         "Anymnan",
         "Dorimian"
@@ -1864,9 +1875,9 @@
       "chartParent": "proto-zanalaric",
       "evidence": "none: the line began while the run was being steered toward DJ's maps",
       "name": "Panerira Desakian",
-      "runLatestSplit": 1700,
-      "runLineBeganHow": "arrived",
-      "runLineBegins": 1700,
+      "runLatestSplit": 1400,
+      "runLineBeganHow": "split",
+      "runLineBegins": 1400,
       "splitFromLineOf": [
         "Ilarara Desakian"
       ]
@@ -2071,6 +2082,7 @@
       "runLineBeganHow": "arrived",
       "runLineBegins": 1700,
       "splitFromLineOf": [
+        "Munagu",
         "Othyan",
         "Hunakwe Taldi",
         "Taldi"
@@ -2285,8 +2297,7 @@
       "runLineBeganHow": "arrived",
       "runLineBegins": 1700,
       "splitFromLineOf": [
-        "Aksalshai",
-        "Quidican"
+        "Yihnurdan"
       ]
     },
     {
@@ -2373,6 +2384,7 @@
       "runLineBegins": -3600,
       "splitFromLineOf": [
         "Hehu Tauber",
+        "Gngikzara Mylanese",
         "Hyelenian",
         "Toroait"
       ]
@@ -2763,7 +2775,7 @@
       "runLineBeganHow": "split",
       "runLineBegins": -300,
       "splitFromLineOf": [
-        "Meau Sattlean"
+        "Hikorai Munagu"
       ]
     },
     {
@@ -2785,15 +2797,13 @@
       "chartBorn": 800,
       "chartId": "yihnurdan",
       "chartParent": "sakernlesi",
-      "evidence": "run",
+      "evidence": "none: the line began while the run was being steered toward DJ's maps",
       "name": "Yihnurdan",
       "runLatestSplit": 1700,
       "runLineBeganHow": "arrived",
-      "runLineBegins": 1100,
+      "runLineBegins": 1700,
       "splitFromLineOf": [
-        "Aksalshai",
-        "Sursian",
-        "Quidican"
+        "Sursian"
       ]
     },
     {

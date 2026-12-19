@@ -257,8 +257,8 @@ editing numbers by hand.
 | blind seed 1 | 59.2% | 19.7% / 11 of 60 | 25.8% / 44 of 192 | 2230 languages |
 | blind seed 2 | 59.2% | 21.7% / 16 of 60 | 26.6% / 45 of 192 | 2153 languages |
 | blind seed 3 | 59.1% | 19.8% / 13 of 60 | 25.5% / 44 of 192 | 2123 languages |
-| steered seed 1765 | 96.8% | 97.9% / 56 of 60 | 80.2% / 171 of 192 | 851 languages |
-| steered seed 11 | 96.8% | 97.5% / 58 of 60 | 74.5% / 159 of 192 | 914 languages |
+| steered seed 1765 | 91.0% | 97.9% / 56 of 60 | 73.7% / 164 of 192 | 1214 languages |
+| steered seed 11 | 90.7% | 97.5% / 58 of 60 | 69.4% / 154 of 192 | 1271 languages |
 
 - **Runs barely differ from seed to seed.** The rulers on DJ's yearly maps
   decide most of the spread; the seed moves the dialects and borders.
@@ -336,7 +336,35 @@ editing numbers by hand.
 - **The cost and farming factors are first guesses,** shaped by Earth but not
   fitted to anything.
 
-### How 1765 is made uniform (DJ, 18 Dec 2026)
+### Refuges: older families that survive (DJ, 19 Dec 2026)
+
+DJ was asked whether small, unnamed older families may survive into 1765
+inside his families' land, the way Basque survives in Spain. He answered:
+"Add more 100%".
+
+In the steered run, when the world steering starts in 1550, a place becomes a
+refuge if an older people outside DJ's families still holds at least 80% of
+it, and either:
+- the ground is rough (topography band 6 or higher); or
+- states came late (development under 0.2).
+
+Ayuma is never a refuge, because DJ drew it exactly. A refuge is never
+steered afterwards. The thresholds are `refuge_share`, `refuge_band` and
+`refuge_dev` in `Params`.
+
+| setting (share / band / development) | families in 1765 | family match | world 1765 |
+|---|---|---|---|
+| no refuges | 14 | 96.8% | 171 of 192 |
+| 0.9 / 7 / 0.1 | 43 | 94.7% | 167 |
+| 0.8 / 6 / 0.1 | 50 | 94.0% | 167 |
+| **0.8 / 6 / 0.2 (chosen)** | **67** | **91.0%** | **164** |
+| 0.6 / 5 / 0.4 | 99 | 84.2% | 156 |
+
+Earth has about 420 families, counting isolates. Reaching that in Andah would
+take a fifth of DJ's land away from his families. The chosen middle setting
+gives up about 6% of his family map for 53 surviving older families.
+
+## How 1765 is made uniform (DJ, 18 Dec 2026)
 
 - **Rule: a modern map shows national languages with accents.** Inside a
   modern state, regional differences are accents of the one national

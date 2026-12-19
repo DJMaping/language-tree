@@ -70,6 +70,15 @@ pub struct Params {
     pub mobility_fade: f32,
     /// the steered run's yearly pull toward DJ's maps
     pub steer_rate: f32,
+    /// refuges of older peoples in the steered run (see Steer::refuge): the
+    /// share the older people must hold in 1550, and rough ground (band) or
+    /// low development that lets it survive
+    #[serde(default = "d_refuge_share")]
+    pub refuge_share: f32,
+    #[serde(default = "d_refuge_band")]
+    pub refuge_band: u8,
+    #[serde(default = "d_refuge_dev")]
+    pub refuge_dev: f32,
     /// yearly growth of farmers' share over foragers' in one place (times fertility)
     pub farm_growth: f32,
     /// how far a dialect may be from its language's mean (langs.rs); the
@@ -105,6 +114,9 @@ impl Default for Params {
             shift_default: 0.0008,
             mobility_fade: 3000.0,
             steer_rate: 0.01,
+            refuge_share: d_refuge_share(),
+            refuge_band: d_refuge_band(),
+            refuge_dev: d_refuge_dev(),
             farm_growth: 0.004,
             radius: 0.15,
             world_dialect_pull: 0.8,
@@ -994,6 +1006,10 @@ pub struct Steer {
     pub anchors: [HashMap<u32, [f32; D]>; 2],
     /// per target: chart language outside the families -> the stock carrying it
     pub iso: [HashMap<u32, u16>; 2],
+    /// places where an older people outside DJ's families survives into 1765
+    /// inside his families' land, as Basque does in Spain (DJ, 19 Dec 2026:
+    /// "add more"): fixed when the world steering starts, never steered after
+    pub refuge: Vec<bool>,
 }
 
 fn make_anchors(w: &World, s: &State, target: &[u32], radius: f32) -> HashMap<u32, [f32; D]> {
@@ -1068,12 +1084,21 @@ fn steer(w: &World, s: &mut State, year: i32, p: &Params, steer_state: &mut Opti
     };
     if steer_state.is_none() && year >= STEER_AYUMA.0 {
         let iso = init(&w.targets.ayuma1565, s);
-        *steer_state = Some(Steer { anchors: [make_anchors(w, s, &w.targets.ayuma1565, radius), HashMap::new()], iso: [iso, HashMap::new()] });
+        *steer_state = Some(Steer { anchors: [make_anchors(w, s, &w.targets.ayuma1565, radius), HashMap::new()], iso: [iso, HashMap::new()], refuge: vec![] });
     }
     let Some(st) = steer_state.as_mut() else { return };
     if year >= STEER_WORLD.0 && st.anchors[1].is_empty() {
         st.anchors[1] = make_anchors(w, s, &w.targets.commoners1765, radius);
         st.iso[1] = init(&w.targets.commoners1765, s);
+        // refuges: an older people still holding a place in 1550, where the
+        // ground is rough (mountains, as Basque, Caucasus) or states came late
+        // (as New Guinea, the Amazon). Never in Ayuma, which DJ drew exactly.
+        st.refuge = (0..w.land.n).map(|i| {
+            let m = s.st[i][0];
+            s.pop[i] > 0.0 && m != NONE && (m as usize) >= nf && s.sh[i][0] >= p.refuge_share
+                && w.targets.ayuma1565[i] == u32::MAX
+                && (w.land.band[i] >= p.refuge_band || development(s.civ_years[i], s.settled_years[i], p) < p.refuge_dev)
+        }).collect();
     }
     let fam_of_family_map: Vec<Option<usize>> = w.targets.fam_names.iter().map(|(f, _)| fams.iter().position(|x| &x.family == f)).collect();
     for (ti, (from, to), target) in [(0usize, STEER_AYUMA, &w.targets.ayuma1565), (1, STEER_WORLD, &w.targets.commoners1765)] {
@@ -1088,6 +1113,7 @@ fn steer(w: &World, s: &mut State, year: i32, p: &Params, steer_state: &mut Opti
         let exact = ti == 0 && year == 1560;
         for i in 0..w.land.n {
             if s.pop[i] <= 0.0 { continue; }
+            if ti == 1 && st.refuge.get(i).copied().unwrap_or(false) { continue; }
             let t = target[i];
             // the stock: the family of the language DJ drew here, or that
             // language's own (outside the families); else the family map's
@@ -1136,3 +1162,7 @@ pub fn maturity(civ_years: f32, p: &Params) -> f32 { (civ_years / p.civ_mature_y
 pub fn development(civ_years: f32, settled_years: f32, p: &Params) -> f32 {
     maturity(civ_years, p).max((settled_years / 200.0).min(1.0))
 }
+
+fn d_refuge_share() -> f32 { 0.8 }
+fn d_refuge_band() -> u8 { 6 }
+fn d_refuge_dev() -> f32 { 0.2 }

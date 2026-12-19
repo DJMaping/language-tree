@@ -170,18 +170,6 @@
       "year": 1650
     },
     {
-      "from": 1700,
-      "fromId": "anymnan",
-      "id": "sim:areal:anymnan:yihnurdan:1700",
-      "kind": "areal",
-      "label": "from the simulation: Anymnan beside Yihnurdan, 1700-1800",
-      "share": 0.06,
-      "strength": 0.07,
-      "toId": "yihnurdan",
-      "until": 1800,
-      "year": 1750
-    },
-    {
       "from": 1600,
       "fromId": "bayudaiar",
       "id": "sim:areal:bayudaiar:taoisian:1600",
@@ -1251,6 +1239,18 @@
     },
     {
       "from": 1700,
+      "fromId": "hehu-tauber",
+      "id": "sim:areal:hehu-tauber:ilarara-desakian:1700",
+      "kind": "areal",
+      "label": "from the simulation: Hehu Tauber beside Ilarara Desakian, 1700-1800",
+      "share": 0.23,
+      "strength": 0.13,
+      "toId": "ilarara-desakian",
+      "until": 1800,
+      "year": 1750
+    },
+    {
+      "from": 1700,
       "fromId": "heoan",
       "id": "sim:areal:heoan:bayudaiar:1700",
       "kind": "areal",
@@ -2068,36 +2068,12 @@
     {
       "from": 1700,
       "fromId": "pelugrotoan",
-      "id": "sim:areal:pelugrotoan:hunakwe-taldi:1700",
-      "kind": "areal",
-      "label": "from the simulation: Pelugrotoan beside Hunakwe Taldi, 1700-1800",
-      "share": 0.18,
-      "strength": 0.11,
-      "toId": "hunakwe-taldi",
-      "until": 1800,
-      "year": 1750
-    },
-    {
-      "from": 1700,
-      "fromId": "pelugrotoan",
       "id": "sim:areal:pelugrotoan:jiloth-inanian:1700",
       "kind": "areal",
       "label": "from the simulation: Pelugrotoan beside Jiloth Inanian, 1700-1800",
-      "share": 0.25,
-      "strength": 0.13,
+      "share": 0.17,
+      "strength": 0.1,
       "toId": "jiloth-inanian",
-      "until": 1800,
-      "year": 1750
-    },
-    {
-      "from": 1700,
-      "fromId": "pelugrotoan",
-      "id": "sim:areal:pelugrotoan:taldi:1700",
-      "kind": "areal",
-      "label": "from the simulation: Pelugrotoan beside Taldi, 1700-1800",
-      "share": 0.1,
-      "strength": 0.08,
-      "toId": "taldi",
       "until": 1800,
       "year": 1750
     },
@@ -2702,18 +2678,6 @@
       "year": 1650
     },
     {
-      "from": 1600,
-      "fromId": "yihnurdan",
-      "id": "sim:substrate:yihnurdan:anymnan:1600",
-      "kind": "substrate",
-      "label": "from the simulation: Yihnurdan under Anymnan, 1600-1700",
-      "share": 0.04,
-      "strength": 0.06,
-      "toId": "anymnan",
-      "until": 1700,
-      "year": 1650
-    },
-    {
       "from": -200,
       "fromId": "ancient-bayudaiar",
       "id": "sim:superstrate:ancient-bayudaiar:acranan:-200",
@@ -2822,30 +2786,6 @@
       "year": 1550
     },
     {
-      "from": 1400,
-      "fromId": "anymnan",
-      "id": "sim:superstrate:anymnan:yihnurdan:1400",
-      "kind": "superstrate",
-      "label": "from the simulation: Anymnan ruling Yihnurdan, 1400-1500",
-      "share": 0.23,
-      "strength": 0.13,
-      "toId": "yihnurdan",
-      "until": 1500,
-      "year": 1450
-    },
-    {
-      "from": 1500,
-      "fromId": "anymnan",
-      "id": "sim:superstrate:anymnan:yihnurdan:1500",
-      "kind": "superstrate",
-      "label": "from the simulation: Anymnan ruling Yihnurdan, 1500-1600",
-      "share": 0.24,
-      "strength": 0.13,
-      "toId": "yihnurdan",
-      "until": 1600,
-      "year": 1550
-    },
-    {
       "from": 1600,
       "fromId": "bayudaiar",
       "id": "sim:superstrate:bayudaiar:heoan:1600",
@@ -2892,18 +2832,6 @@
       "toId": "kajitans",
       "until": 700,
       "year": 650
-    },
-    {
-      "from": 1700,
-      "fromId": "dalaleru-mylanese",
-      "id": "sim:superstrate:dalaleru-mylanese:anymnan:1700",
-      "kind": "superstrate",
-      "label": "from the simulation: Dalalëru Mylanese ruling Anymnan, 1700-1800",
-      "share": 0.02,
-      "strength": 0.06,
-      "toId": "anymnan",
-      "until": 1800,
-      "year": 1750
     },
     {
       "from": 1700,
@@ -3156,6 +3084,30 @@
       "toId": "tauber",
       "until": 1600,
       "year": 1550
+    },
+    {
+      "from": 1700,
+      "fromId": "ilarara-desakian",
+      "id": "sim:superstrate:ilarara-desakian:gngikzara-mylanese:1700",
+      "kind": "superstrate",
+      "label": "from the simulation: Ilarara Desakian ruling Gngikzara Mylanese, 1700-1800",
+      "share": 0.06,
+      "strength": 0.07,
+      "toId": "gngikzara-mylanese",
+      "until": 1800,
+      "year": 1750
+    },
+    {
+      "from": 1700,
+      "fromId": "ilarara-desakian",
+      "id": "sim:superstrate:ilarara-desakian:hehu-tauber:1700",
+      "kind": "superstrate",
+      "label": "from the simulation: Ilarara Desakian ruling Hehu Tauber, 1700-1800",
+      "share": 0.46,
+      "strength": 0.2,
+      "toId": "hehu-tauber",
+      "until": 1800,
+      "year": 1750
     },
     {
       "from": 1700,
@@ -3422,30 +3374,6 @@
       "year": 1350
     },
     {
-      "from": 1200,
-      "fromId": "onphellan",
-      "id": "sim:superstrate:onphellan:yihnurdan:1200",
-      "kind": "superstrate",
-      "label": "from the simulation: Onphellan ruling Yihnurdan, 1200-1300",
-      "share": 0.97,
-      "strength": 0.37,
-      "toId": "yihnurdan",
-      "until": 1300,
-      "year": 1250
-    },
-    {
-      "from": 1300,
-      "fromId": "onphellan",
-      "id": "sim:superstrate:onphellan:yihnurdan:1300",
-      "kind": "superstrate",
-      "label": "from the simulation: Onphellan ruling Yihnurdan, 1300-1400",
-      "share": 0.76,
-      "strength": 0.3,
-      "toId": "yihnurdan",
-      "until": 1400,
-      "year": 1350
-    },
-    {
       "from": 1700,
       "fromId": "oulaonese",
       "id": "sim:superstrate:oulaonese:iroan:1700",
@@ -3454,18 +3382,6 @@
       "share": 0.54,
       "strength": 0.23,
       "toId": "iroan",
-      "until": 1800,
-      "year": 1750
-    },
-    {
-      "from": 1700,
-      "fromId": "panerira-desakian",
-      "id": "sim:superstrate:panerira-desakian:gngikzara-mylanese:1700",
-      "kind": "superstrate",
-      "label": "from the simulation: Panerira Desakian ruling Gngikzara Mylanese, 1700-1800",
-      "share": 1.0,
-      "strength": 0.38,
-      "toId": "gngikzara-mylanese",
       "until": 1800,
       "year": 1750
     },
