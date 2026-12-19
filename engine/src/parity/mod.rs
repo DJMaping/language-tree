@@ -18,10 +18,12 @@ mod rule;
 mod catalogue;
 mod semantics;
 mod tables;
+mod idioms;
+mod therapy;
 
 pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types",
     // --- soundchange/rule, soundchange/catalogue, lexicon/*
-    "etymology", "rule", "catalogue", "semantics", "swadesh", "wider", "relabel",
+    "etymology", "rule", "catalogue", "semantics", "swadesh", "wider", "relabel", "idioms", "therapy",
 ];
 
 fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, String> {
@@ -38,6 +40,8 @@ fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, St
         "swadesh" => tables::swadesh(f, args),
         "wider" => tables::wider(f, args),
         "relabel" => tables::relabel(f, args),
+        "idioms" => idioms::eval(f, args),
+        "therapy" => therapy::eval(f, args),
         _ => panic!("unknown parity module {:?} (have {:?})", module, MODULES),
     }
 }

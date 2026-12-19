@@ -7,3 +7,6 @@ mod wider_data;
 pub mod swadesh;
 mod swadesh_data;
 pub mod relabel;
+pub mod idioms;
+mod idioms_data;
+pub mod therapy;
