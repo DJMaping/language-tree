@@ -114,7 +114,7 @@ export async function render(el, ctx) {
         const langId = officialOf.get(state.country);
         const lang = model.byId.get(langId);
         const st = projectFor(model, langId, presentYear).stateOf(langId);
-        const sc = scriptOf(SCRIPTS, langId, Math.min(presentYear, lang.died ?? presentYear), (x) => model.byId.get(x)?.parentId);
+        const sc = scriptOf(SCRIPTS, langId, Math.min(presentYear, lang.died ?? presentYear), (x) => model.byId.get(x)?.parentId, st);
         const stage = sc?.stage;
         const reader = readerFrom(JSON.parse(JSON.stringify(readerJson(st))));
         const live = st.entries.filter((e) => !e.retired && !e.paradigm && e.form?.length);

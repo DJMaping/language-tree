@@ -78,7 +78,7 @@ function sheetHtml(lang, model, presentYear, familyOf) {
     const project = projectFor(model, lang.id, presentYear);
     const st = project.stateOf(lang.id);
     const year = Math.min(presentYear ?? 1765, model.diedOf?.(lang) ?? lang.died ?? presentYear ?? 1765);
-    const sc = scriptOf(SCRIPTS, lang.id, year, (x) => model.byId.get(x)?.parentId);
+    const sc = scriptOf(SCRIPTS, lang.id, year, (x) => model.byId.get(x)?.parentId, st);
     const live = st.entries.filter((e) => !e.retired && !e.paradigm && e.form?.length);
 
     // who it is: its family and line, its dates, its speakers and countries
@@ -172,7 +172,7 @@ function sheetHtml(lang, model, presentYear, familyOf) {
 function sheetWikitext(lang, model, presentYear, familyOf) {
     const st = projectFor(model, lang.id, presentYear).stateOf(lang.id);
     const year = Math.min(presentYear ?? 1765, lang.died ?? presentYear ?? 1765);
-    const sc = SCRIPTS ? scriptOf(SCRIPTS, lang.id, year, (x) => model.byId.get(x)?.parentId) : null;
+    const sc = SCRIPTS ? scriptOf(SCRIPTS, lang.id, year, (x) => model.byId.get(x)?.parentId, st) : null;
     const live = st.entries.filter((e) => !e.retired && !e.paradigm && e.form?.length);
     const line = [];
     for (let n = lang; n; n = n.parentId ? model.byId.get(n.parentId) : null) line.unshift(n.name);

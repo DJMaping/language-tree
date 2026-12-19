@@ -116,7 +116,7 @@ export function render(el, ctx) {
             if (SCRIPTS) {
                 const l = model.byId.get(state.lang);
                 const year = Math.min(presentYear ?? 1765, model.diedOf?.(l) ?? presentYear ?? 1765);
-                script = scriptOf(SCRIPTS, state.lang, year, (x) => model.byId.get(x)?.parentId);
+                script = scriptOf(SCRIPTS, state.lang, year, (x) => model.byId.get(x)?.parentId, st);
             } else loadScripts().then((d) => { if (d && !SCRIPTS) { SCRIPTS = d; if (el.isConnected) render(el, ctx); } });
             rows = st.entries.filter((e) => !e.retired && (!e.paradigm || e.classifier || e.article || e.mood || e.evidential) && e.form?.length).map((e) => ({
                 entry: e,

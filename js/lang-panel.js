@@ -417,7 +417,7 @@ function scriptPreview(state, model, lang, presentYear, rendered) {
     if (!rendered?.words?.length || !lang) return '';
     const draw = (data) => {
         const year = Math.min(presentYear ?? 1765, model.diedOf?.(lang) ?? presentYear ?? 1765);
-        const sc = scriptOf(data, lang.id, year, (x) => model.byId.get(x)?.parentId);
+        const sc = scriptOf(data, lang.id, year, (x) => model.byId.get(x)?.parentId, state);
         if (!sc) return `<div class="hint">Not written in ${year < 0 ? `${-year} BFA` : `${year} AFA`}: no script had reached it.</div>`;
         let words = [];
         try { words = writePassage(sc.stage, state, rendered.words); } catch { words = []; }

@@ -58,7 +58,7 @@ export async function render(el, ctx) {
         const customs = namingCustoms(familySeed, model.byId.get(node.id)?.uid ?? node.id, st);
         const squad = state.mode === 'squad';
         const people = makePeople(st, customs, { count: squad ? SQUAD.length : 20, sex: squad ? (state.sex === 'women' ? 'women' : 'men') : state.sex, year, seed: `${node.id}|${year}|${state.batch}|${state.sex}` });
-        const sc = scriptOf(SCRIPTS, node.id, year, (x) => model.byId.get(x)?.parentId);
+        const sc = scriptOf(SCRIPTS, node.id, year, (x) => model.byId.get(x)?.parentId, st);
         const written = (p) => {
             if (!sc) return '';
             try { const w = p.parts.map((x) => writeWord(sc.stage, x.form, null, st.phonotactics, { capital: !!sc.stage.bicameral })).filter((x) => x.length); return w.length ? `<span class="pp-w">${wordSvg(sc.stage, w, 20)}</span>` : ''; } catch { return ''; }

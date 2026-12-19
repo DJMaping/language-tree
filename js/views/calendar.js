@@ -53,7 +53,7 @@ export async function render(el, ctx) {
         const st = stateAtYear(project, node.id, year) || project.stateOf(node.id);
         const rootId = model.familyRootOf.get(node.id);
         const customs = calendarCustoms(configFor(rootId, model)?.seed ?? rootId);
-        const sc = scriptOf(SCRIPTS, node.id, year, (x) => model.byId.get(x)?.parentId);
+        const sc = scriptOf(SCRIPTS, node.id, year, (x) => model.byId.get(x)?.parentId, st);
         // in the script: a word-sign script writes each part by its meaning (snow + moon, as Chinese 雪月), the others by sound
         const inScript = (w) => {
             if (!sc || !w?.ipa) return '';

@@ -102,7 +102,7 @@ export function render(el, ctx) {
     /** The passage in the language's own script that year, or its nearest ancestor's (use.js). */
     const written = (id, year, st, sentence) => {
         if (!scripts) return '';
-        const sc = scriptOf(scripts, id, year ?? presentYear, (x) => model.byId.get(x)?.parentId);
+        const sc = scriptOf(scripts, id, year ?? presentYear, (x) => model.byId.get(x)?.parentId, st);
         if (!sc) return '';
         // a name is written by its sounds, read the language's way (Place names); a word it has none for is left out
         const words = writePassage(sc.stage, st, wordsWithNames(st, sentence.words));

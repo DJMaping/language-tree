@@ -51,7 +51,7 @@ export async function render(el, ctx) {
     try {
         const project = projectFor(model, lang.id, presentYear);
         const st = project.stateOf(lang.id) || stateAtYear(project, lang.id, presentYear);
-        const sc = scriptOf(SCRIPTS, lang.id, presentYear, (x) => model.byId.get(x)?.parentId);
+        const sc = scriptOf(SCRIPTS, lang.id, presentYear, (x) => model.byId.get(x)?.parentId, st);
         const names = namesFor(gaz, model, lang.id, null);
         const set = setterFor(st, [names.country, names.city]);
         const fill = (s) => s.replace('{country}', names.country ?? '').replace('{city}', names.city ?? '');
