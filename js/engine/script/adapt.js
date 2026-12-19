@@ -59,6 +59,7 @@ import { derive } from '../rng.js';
 import { parseWord } from '../features.js';
 import { toPath, inkBox, similarity } from './strokes.js';
 import { MARKS, featureDist } from './adopt.js';
+import { turnStage } from './direction.js';
 
 export const ADAPT_SEED = 'script-adapt/0001';
 
@@ -125,14 +126,15 @@ const CACHE = new WeakMap();
  * new letters for missing sounds, letters given new sounds, unused letters
  * dropped or flagged `loanOnly`, and `adapted` listing what was done.
  */
-export function adaptStage(stage, state, seed = ADAPT_SEED) {
+export function adaptStage(stage, state, seed = ADAPT_SEED, { turn = null } = {}) {
     if (!stage || !state?.inventory || stage.logographic || !['alphabet', 'abjad', 'abugida'].includes(stage.type)) return stage;
-    if (stage.language === state.langId || stage.adaptedFor) return stage;
-    const key = `${state.langId}|${seed}|${[...state.inventory.consonants, ...state.inventory.vowels].map((p) => p.ipa).join(',')}`;
+    if (stage.language === state.langId || stage.adaptedFor || stage.turnedFor) return stage;
+    const key = `${state.langId}|${seed}|${turn ? `${turn.turn}:${turn.across}` : ''}|${[...state.inventory.consonants, ...state.inventory.vowels].map((p) => p.ipa).join(',')}`;
     let per = CACHE.get(stage);
     if (!per) CACHE.set(stage, (per = new Map()));
     if (per.has(key)) return per.get(key);
-    const out = build(stage, state, seed);
+    // a people that took the script up may write it the other way round (direction.js: Greek, Brahmi, Old Uyghur)
+    const out = build(turn ? turnStage(stage, turn, state.langId) : stage, state, seed);
     per.set(key, out);
     return out;
 }

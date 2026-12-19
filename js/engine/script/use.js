@@ -17,6 +17,7 @@
 import { hydrate } from './strokes.js';
 import { writeWord, wordSvg } from './write.js';
 import { adaptStage } from './adapt.js';
+import { turnOnAdoption } from './direction.js';
 
 let cache = null;
 
@@ -74,7 +75,32 @@ export function stageInForce(data, ev, year, langId, parentOf) {
  */
 export function scriptOf(data, langId, year, parentOf, state = null) {
     const r = scriptOfRaw(data, langId, year, parentOf);
-    return r && state ? { ...r, stage: adaptStage(r.stage, state) } : r;
+    if (!r || !state) return r;
+    const turn = turnOf(data, langId, r);
+    return { ...r, stage: adaptStage(r.stage, state, undefined, { turn }), ...(turn ? { turn } : {}) };
+}
+
+/** Reasons a people takes up another's script (data/history/script-history.json), as against its own or its forebears'. */
+const ADOPTED = new Set(['rule', 'neighbour', 'colony', 'religion']);
+export const TURN_SEED = 'script-direction/0001';
+/**
+ * Whether the language writes its script turned round (direction.js): the
+ * people that took the line up, this language or the forebear it has it
+ * from, drew once, by the age of the stage it took.
+ */
+function turnOf(data, langId, r) {
+    const h = data.history?.languages;
+    if (!h || !r.since) return null;
+    let lang = langId, ev = (h[langId] || []).filter((e) => e.year <= r.since).pop();
+    for (let n = 0; ev && ev.reason === 'family' && ev.via && n < 30; n++) {
+        const up = (h[ev.via] || []).filter((e) => e.line === ev.line && e.year <= ev.year).pop();
+        if (!up) break;
+        lang = ev.via; ev = up;
+    }
+    if (!ev || !ADOPTED.has(ev.reason)) return null;
+    const byId = data._byId || (data._byId = new Map(data.stages.map((s) => [s.id, s])));
+    const taken = stageInForce(data, ev, ev.year, lang, () => null) || byId.get(ev.tip);
+    return turnOnAdoption(taken, `${ev.line}|${lang}`, TURN_SEED);
 }
 function scriptOfRaw(data, langId, year, parentOf) {
     const h = data.history?.languages;

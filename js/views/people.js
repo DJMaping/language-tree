@@ -10,7 +10,8 @@ import { esc } from '../views.js';
 import { projectFor, configFor, stateAtYear } from '../lang-project.js';
 import { loadScripts, scriptOf, SCRIPTS_CHANGED } from '../engine/script/use.js';
 import { writeWord, wordSvg } from '../engine/script/write.js';
-import { namingCustoms, describeCustoms, makePeople, SURNAMES_FROM } from '../engine/lexicon/people.js';
+import { namingCustoms, makePeople } from '../engine/lexicon/people.js';
+import { customsOf, describeCustoms } from '../engine/lexicon/naming.js';
 import { sayButton } from '../speech.js';
 
 let SCRIPTS = null;
@@ -55,7 +56,10 @@ export async function render(el, ctx) {
         const st = stateAtYear(project, node.id, year) || project.stateOf(node.id);
         const rootId = model.familyRootOf.get(node.id);
         const familySeed = configFor(rootId, model)?.seed ?? rootId;
-        const customs = namingCustoms(familySeed, model.byId.get(node.id)?.uid ?? node.id, st);
+        // the given names by the family's custom (lexicon/people.js); the rest by the language's own customs, inherited and spread by contact (lexicon/naming.js)
+        const seedOf = (id) => { const r = model.familyRootOf.get(id); return configFor(r, model)?.seed ?? r; };
+        const own = customsOf(model, node.id, year, { seedOf, possessorFirst: (id) => { try { return project.stateOf(id)?.syntax?.genitive === 'GenN'; } catch { return false; } } });
+        const customs = { ...namingCustoms(familySeed, model.byId.get(node.id)?.uid ?? node.id, st), ...own };
         const squad = state.mode === 'squad';
         const people = makePeople(st, customs, { count: squad ? SQUAD.length : 20, sex: squad ? (state.sex === 'women' ? 'women' : 'men') : state.sex, year, seed: `${node.id}|${year}|${state.batch}|${state.sex}` });
         const sc = scriptOf(SCRIPTS, node.id, year, (x) => model.byId.get(x)?.parentId, st);
@@ -63,7 +67,9 @@ export async function render(el, ctx) {
             if (!sc) return '';
             try { const w = p.parts.map((x) => writeWord(sc.stage, x.form, null, st.phonotactics, { capital: !!sc.stage.bicameral })).filter((x) => x.length); return w.length ? `<span class="pp-w">${wordSvg(sc.stage, w, 20)}</span>` : ''; } catch { return ''; }
         };
-        out.innerHTML = `<div class="hint">${esc(node.name)} in ${yr(year)}: ${esc(describeCustoms(customs))}.${customs.family === 'inherited' && year < SURNAMES_FROM ? ` Family names are not inherited yet in ${yr(year)}: a parent's name instead.` : ''}${sc ? ` Written in the ${esc(sc.stage.name)}.` : ''}</div>
+        const changed = own.history.filter((h) => h.custom !== 'all').map((h) => `${yr(h.year)}: ${h.custom === 'second' && h.to === 'inherited' ? 'family names came in' : `${h.custom} became ${h.to}`}${h.why === 'drift' || h.why === 'family names came in' ? '' : ` (${h.why})`}`);
+        out.innerHTML = `<div class="hint">${esc(node.name)} in ${yr(year)}: ${esc(describeCustoms(customs))}.${sc ? ` Written in the ${esc(sc.stage.name)}.` : ''}</div>
+          ${changed.length ? `<div class="hint">How the customs came to be, down the line: ${esc(changed.join('; '))}.</div>` : ''}
           <table class="views-table">${squad ? '<tr><th>No.</th><th>Position</th><th>Name</th>' : '<tr><th>Name</th>'}<th>Written</th><th>Said</th><th>What it means</th></tr>
           ${people.map((p, i) => `<tr>${squad ? `<td>${i + 1}</td><td class="hint">${SQUAD[i]}</td>` : ''}<td><b>${esc(p.full)}</b>${squad ? '' : ` <span class="hint">${p.sex === 'f' ? '♀' : '♂'}</span>`}</td><td>${written(p)}</td>
             <td class="ipa">/${esc(p.ipa)}/ ${sayButton(p.ipa, 'Hear it', st)}</td><td class="hint">“${esc(p.given.meaning)}”${p.family ? `, ${esc(p.family.meaning)}` : ''}</td></tr>`).join('')}</table>`;

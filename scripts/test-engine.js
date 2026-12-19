@@ -1313,6 +1313,50 @@ section('Stability: renames, new boxes, drags and locks');
 }
 
 // ===========================================================================
+section('Colour terms, number bases, naming customs, script direction (19 Dec 2026)');
+{
+    const { colourTerms, colourStageProto, SECONDARY } = await import('../js/engine/lexicon/colour.js');
+    const { familyBase, numberBaseOf, composeDigits } = await import('../js/engine/lexicon/numbase.js');
+    const { customsOf } = await import('../js/engine/lexicon/naming.js');
+    const { RATES, turnStage, turnedDirection } = await import('../js/engine/script/direction.js');
+    const { derive: d } = await import('../js/engine/rng.js');
+    const w = (gloss, ipa, extra = {}) => ({ id: `r-${gloss}`, gloss, ipa, form: [{ ipa, type: 'V' }], core: true, pos: 'adj', ...extra });
+    const lex = ['white', 'black', 'red', 'green', 'yellow', 'blue', 'brown', 'grey'].map((g, i) => w(g, `x${i}`));
+    eq('eight colours with eight words are eight basic terms', colourTerms(lex).count, 8);
+    const grue = lex.map((e) => (e.gloss === 'blue' ? { ...e, ipa: 'x3', sameWordAs: 'r-green' } : e));
+    eq('green and blue on one word count once', colourTerms(grue).count, 7);
+    const described = grue.map((e) => (e.gloss === 'grey' ? { ...e, colourDescribed: true } : e));
+    eq('a described colour ("ash-white") is no basic term', colourTerms(described).count, 6);
+    const pt = { onset: { max: 2, licensedExceptions: [] }, coda: { max: 2, allowed: null }, nucleus: { diphthongs: [] }, stress: { rule: 'initial' } };
+    const proto = colourStageProto(lex.filter((e) => !['blue', 'yellow'].includes(e.gloss)).map((e) => ({ ...e, form: [] })), pt, (k) => d('t', k));
+    ok('a stage-III language (four primary terms) has no derived terms of its own', colourTerms(proto).secondary === 0, JSON.stringify(colourTerms(proto).terms));
+    eq('the secondary colours run brown first', SECONDARY[0], 'brown');
+    // number bases: the family draw keeps composeTens' 210 in 1000 vigesimal
+    const keys = Array.from({ length: 2000 }, (_, i) => `fam${i}`);
+    const share = (b) => keys.filter((k) => familyBase(k) === b).length / keys.length;
+    ok('about one family in five counts by twenties (WALS 131A: 42 of 196)', Math.abs(share('hybrid') + share('pure') - 0.21) < 0.03, `${share('hybrid') + share('pure')}`);
+    ok('and few by another base (5 of 172)', share('quinary') < 0.05 && share('quinary') > 0.01, `${share('quinary')}`);
+    const nums = ['one', 'two', 'three', 'four', 'five', 'six', 'seven'].map((g, i) => ({ id: `n-${g}`, gloss: g, pos: 'num', form: parseWord(`${'ptkmnls'[i]}a`) }));
+    const qkey = keys.find((k) => familyBase(k) === 'quinary');
+    const q = composeDigits(nums, pt, qkey);
+    eq('a quinary family says six as "five one"', q.find((e) => e.gloss === 'six').compoundOf?.numeral, 'five one');
+    eq('and reads back as decimal, as WALS 131A counts it', numberBaseOf(q), 'decimal');
+    eq('forty of "two twenty" reads as vigesimal', numberBaseOf([{ gloss: 'forty', compoundOf: { numeral: 'two twenty' } }]), 'hybrid vigesimal-decimal');
+    // naming customs: a daughter inherits its parent's as they stood when it split off
+    const model = { byId: new Map([['p', { id: 'p', born: -2000 }], ['a', { id: 'a', parentId: 'p', born: -1000, died: -999 }]]), borrowings: [] };
+    const pc = customsOf(model, 'p', -1000, { seedOf: () => 'seed' });
+    const ac = customsOf(model, 'a', -1000, { seedOf: () => 'seed' });
+    eq('a daughter starts from its parent\'s naming customs', `${ac.descent}|${ac.second}|${ac.marriage}`, `${pc.descent}|${pc.second}|${pc.marriage}`);
+    // script direction: Earth's count by age, and a mirrored stage
+    ok('cut in stone, a script turned more often than from books, and never in print', RATES.epigraphic.turn > RATES.manuscript.turn && RATES.print.turn === 0);
+    const stage = { id: 's', name: 'S', direction: 'rtl', ductus: 'pen', signs: [{ id: 'a', strokes: [{ pts: [[0.1, 0.1], [0.9, 0.5], [0.1, 0.9]], curve: false, closed: false }] }] };
+    const turned = turnStage(stage, { turn: 'mirror', across: 'ltr' }, 'x');
+    eq('a mirrored right-to-left stage runs left to right', turned.direction, 'ltr');
+    ok('  and its letters face the other way', turned.signs[0].strokes[0].pts[1][0] < 0.5, JSON.stringify(turned.signs[0].strokes[0].pts));
+    eq('a rotated line of writing runs down the page', turnedDirection({ direction: 'ltr' }, { turn: 'rotate', across: 'rtl' }), 'ttb');
+}
+
+// ===========================================================================
 console.log(`\n${'='.repeat(64)}`);
 if (failures.length) {
     console.log(failures.join('\n'));
