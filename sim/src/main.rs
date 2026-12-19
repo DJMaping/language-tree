@@ -13,6 +13,7 @@ mod render;
 mod score;
 mod langs;
 mod export;
+mod standards;
 
 use anyhow::Result;
 
@@ -301,6 +302,14 @@ fn main() -> Result<()> {
                 let (l, half, nt) = score::lang_score(&land, &ha.labels[ka], &hb.labels[kb]);
                 eprintln!("{:>6}: same family or people on {:.0}% of land; {:.0}% of land in matching languages; {half} of {nt} languages of {b} matched over half", yr, same_stock / tot * 100.0, l * 100.0);
             }
+        }
+        "standards" => {
+            // andah-sim standards: candidate birth years from DJ's yearly maps
+            let land: grid::Land = prep::load("land.bin")?;
+            let fr: prep::Frames = prep::load("frames.bin")?;
+            let ch = chart::Chart::load()?;
+            let t: chart::Targets = prep::load("targets.bin")?;
+            standards::write(&land, &fr, &ch, &t)?;
         }
         "cell" => {
             // andah-sim cell <run> x,y ...: development figures at the last snapshot

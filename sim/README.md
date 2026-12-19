@@ -178,7 +178,20 @@ share of known centuries.
   chart's dates except by chance. Dates the run could really give are those
   of events on DJ's maps: a state forming, a conquest, a migration. A future
   version could propose "this language's standard begins when state X takes
-  its land" from the yearly maps, and leave the chart's dates as they are. For each chart language the run matched,
+  its land" from the yearly maps, and leave the chart's dates as they are.
+
+  **That was tried too (`andah-sim standards`, 19 Dec).** It writes
+  `data/sim/standard-dates.json` from DJ's maps alone. For each chart
+  language's land on the 1765 map, it records:
+  - when half of the land first came under states;
+  - which state ruled it in 1765, and since when;
+  - which state ruled it longest.
+
+  Against the chart's dates, 35 of 164 languages have one of these three
+  within 150 years. Shuffling the chart's dates gives 29, so this is barely
+  better than chance. DJ's chart dates do not follow the state events on his
+  maps either. The file is kept as a list of candidate years to show DJ, not
+  as evidence. For each chart language the run matched,
   it gives when the language's own line began in the run, beside the chart's
   date. Late splits (1550 on) are mostly the steering drawing DJ's 1765 borders,
   so they are not real dates.
