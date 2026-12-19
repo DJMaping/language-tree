@@ -48,6 +48,7 @@ import { render as renderReroll } from './views/reroll.js';
 import { render as renderEtymDict } from './views/etymdict.js';
 import { render as renderDialects } from './views/dialects.js';
 import { render as renderNameMeanings } from './views/name-meanings.js';
+import { render as renderSigns } from './views/signs.js';
 
 /**
  * The views by what they are for (DJ, 31 Oct 2026: "there's so many pages and
@@ -99,6 +100,7 @@ export const TABS = [
     { id: 'songs', label: 'Songs', group: 'Texts & writing', render: renderSongs, needs: [], about: 'Your English lyrics translated and sung by the AI voice, to a tune made for the words, over a band.' },
     { id: 'scripts', label: 'Scripts', group: 'Texts & writing', render: renderScripts, needs: [], about: 'The writing systems as a tree over time: each stage\u2019s signs and where they came from.' },
     { id: 'inscriptions', label: 'Inscriptions', group: 'Texts & writing', render: renderInscriptions, needs: [], about: 'A sentence as a people would have set it down in a given year, in that year\u2019s script.' },
+    { id: 'signs', label: 'Sign languages', group: 'Texts & writing', render: renderSigns, needs: [], about: 'Lastnu Sign and the national sign languages: signs as hand diagrams, fingerspelling from each script, school lineages and forty meanings compared.' },
     { id: 'artefacts', label: 'Artefacts', group: 'Texts & writing', render: renderArtefacts, needs: [], about: 'A country\u2019s banknote, coin, stamp, passport and street sign in its own language.' },
 ];
 
