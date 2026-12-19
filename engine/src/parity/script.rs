@@ -21,6 +21,8 @@ pub fn eval(fname: &str, a: &[Value]) -> Result<Value, String> {
         "marks" => marks(func, a),
         "hands" => hands(func, a),
         "evolve" => evolve(func, a),
+        "own" => own(func, a),
+        "trace" => trace(func, a),
         _ => panic!("script has no module {}", module),
     }
 }
@@ -146,5 +148,36 @@ fn evolve(func: &str, a: &[Value]) -> Result<Value, String> {
         "houseStyle" => E::house_style(&mut rng_of(&a[0]), style_arg(a.get(1)).as_ref(), fnum(a, 2, 0.35)).to_value(),
         "distinguish" => signs_value(&E::distinguish(&signs_of(&a[0]), &mut rng_of(&a[1]), fnum(a, 2, 0.9))?),
         _ => panic!("evolve has no {}", func),
+    })
+}
+
+// --- own, trace ---
+use crate::script::{own as O, trace as T};
+thread_local! { static STAGES: std::cell::RefCell<Vec<Value>> = std::cell::RefCell::new(vec![]); }
+
+fn own(func: &str, a: &[Value]) -> Result<Value, String> {
+    Ok(match func {
+        "setStages" => { STAGES.with(|s| *s.borrow_mut() = a[0].as_array().unwrap().clone()); Value::Null }
+        "lockKey" => json!(O::lock_key(&a[0])),
+        "stageKeys" => Value::Array(O::stage_keys(a[0].as_array().unwrap()).into_iter().map(|(k, v)| json!([k, v])).collect()),
+        "descendantsOf" => STAGES.with(|s| Value::Array(O::descendants_of(&s.borrow(), &a[0], &a[1]))),
+        "stagesBelow" => STAGES.with(|s| Value::Array(O::stages_below(&s.borrow(), &a[0]).into_iter().map(|x| x["id"].clone()).collect())),
+        "restyle" => gv(&O::restyle(&g(&a[0]), style_arg(a.get(1)).as_ref(), style_arg(a.get(2)).as_ref(), optb(a.get(3), "typed"))),
+        "round2" => S::strokes_value(&O::round2(&S::strokes_of(&a[0]))),
+        "handWords" => json!(O::hand_words(&Style::from_value(&a[0]), style_arg(a.get(1)).as_ref())),
+        "OWN_CHANGE" => O::own_change(&a[0]),
+        _ => panic!("own has no {}", func),
+    })
+}
+fn bytes(v: &Value) -> Vec<u8> { v.as_array().unwrap().iter().map(|x| x.as_u64().unwrap() as u8).collect() }
+fn trace(func: &str, a: &[Value]) -> Result<Value, String> {
+    let wh = || (a[1].as_u64().unwrap() as usize, a[2].as_u64().unwrap() as usize);
+    Ok(match func {
+        "thin" => { let mut ink = bytes(&a[0]); let (w, h) = wh(); T::thin(&mut ink, w, h); json!(ink) }
+        "runs" => { let (w, h) = wh(); json!(T::runs(&bytes(&a[0]), w, h)) }
+        "joinThrough" => { let paths: Vec<Vec<S::P>> = a[0].as_array().unwrap().iter().map(pts_of).collect(); Value::Array(T::join_through(&paths, fnum(a, 1, 2.0)).iter().map(|p| pts_value(p)).collect()) }
+        "traceInk" => { let (w, h) = wh(); gv(&T::trace_ink(&bytes(&a[0]), w, h, opt(a.get(3), "tolerance", 0.012), opt(a.get(3), "spur", 0.05))) }
+        "otsu" => num(T::otsu(&bytes(&a[0]))),
+        _ => panic!("trace has no {}", func),
     })
 }

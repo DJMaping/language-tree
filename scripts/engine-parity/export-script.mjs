@@ -209,4 +209,64 @@ if (want('evolve')) {
     for (let k = 0; k < 40; k++) { const sg = r.sample(rand, r.int(2, 25)).map((g, j) => ({ id: 's' + j, glyph: g, ...(r.bool(0.2) ? { marked: r.int(1, 2) } : {}) })); sg.push({ ...sg[0], id: 'twin' }); runWith('evolve.distinguish', [sg, ['parity', 'distinguish', String(k)]], ([sg, p]) => E.distinguish(sg, rngOf(p))); }
 }
 
+// ---------------------------------------------------------------------------------------------------------------
+// own: lock keys on every real sign, descent over the real stage tree (sent once: own.setStages), restyle
+// ---------------------------------------------------------------------------------------------------------------
+if (want('own')) {
+    const r = derive('parity', 'script', 'own');
+    const slim = SCRIPTS.stages.map((st) => ({ id: st.id, parent: st.parent, signs: st.signs.map((x) => { const o = { id: x.id, from: x.from, value: x.value }; if (x.splitFrom) o.splitFrom = x.splitFrom; return o; }) }));
+    for (const st of slim) { for (const x of st.signs) if (r.bool(0.2)) run('own.lockKey', [x], O.lockKey); run('own.stageKeys', [st.signs], O.stageKeys); }
+    for (const x of [{ id: 'a' }, { id: 3, value: {} }, { value: null, id: 'b' }, { id: 'c', value: { sound: null, syllable: 'ka' } }, { id: 'd', value: { mark: 'word' } }, { id: 'e', value: { word: 'sun', sound: 0 } }]) run('own.lockKey', [x], O.lockKey);
+    run('own.stageKeys', [[{ id: 'a', value: { sound: 'p' } }, { id: 'b', value: { sound: 'p' } }, { id: 'a', value: { sound: 't' } }, { id: 'c', value: { sound: 'p' } }]], O.stageKeys);
+    cases.push({ fn: 'own.setStages', args: [slim], out: null });
+    for (const st of slim) {
+        if (!r.bool(0.35)) continue;
+        run('own.stagesBelow', [st.id], (id) => O.stagesBelow(slim, id).map((x) => x.id));
+        for (let k = 0; k < 3; k++) { const x = r.pick(st.signs); if (x) run('own.descendantsOf', [st.id, x.id], (a, b) => O.descendantsOf(slim, a, b)); }
+    }
+    run('own.descendantsOf', ['nope', 'x'], (a, b) => O.descendantsOf(slim, a, b));
+    for (const [i, g] of glyphs.entries()) {
+        if (i % 2) continue;
+        const from = STYLES[r.int(0, STYLES.length - 1)], to = STYLES[r.int(0, STYLES.length - 1)];
+        run('own.restyle', [g, from, to, { typed: r.bool(0.3) }], O.restyle);
+        if (i % 10 === 0) run('own.restyle', [g, from, to], O.restyle);
+        run('own.round2', [g.strokes], O.round2);
+    }
+    for (const a of STYLES.slice(1)) for (const b of [...STYLES.slice(1), undefined]) run('own.handWords', [a, b], O.handWords);
+    run('own.OWN_CHANGE', [1765], O.OWN_CHANGE);
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// trace: inks drawn from shapes and from real glyphs (a pen of a few pixels), each thinned, run, joined and traced
+// ---------------------------------------------------------------------------------------------------------------
+if (want('trace')) {
+    const r = derive('parity', 'script', 'trace');
+    const inkOf = (W, H, f) => { const a = []; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) a.push(f(x, y) ? 1 : 0); return a; };
+    const segNear = (p, a, b) => { const L2 = (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2 || 1e-9, u = Math.max(0, Math.min(1, ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / L2)); return Math.hypot(p[0] - a[0] - u * (b[0] - a[0]), p[1] - a[1] - u * (b[1] - a[1])); };
+    const inks = [];
+    const W = 120;
+    inks.push([inkOf(W, W, (x, y) => (Math.abs(x - 60) < 5 && y > 15 && y < 105) || (Math.abs(y - 60) < 5 && x > 15 && x < 105)), W, W]);
+    inks.push([inkOf(W, W, (x, y) => { const q = Math.hypot(x - 60, y - 60); return q > 30 && q < 38; }), W, W]);
+    inks.push([inkOf(W, W, (x, y) => (Math.abs(x - 60) < 4 && y > 30 && y < 105) || (Math.abs(y - 30) < 4 && x > 20 && x < 100) || Math.hypot(x - 95, y - 95) < 4), W, W]);
+    inks.push([inkOf(W, W, (x, y) => [[[24, 110], [60, 14]], [[60, 14], [96, 110]], [[39, 72], [81, 72]]].some(([a, b]) => segNear([x, y], a, b) < 5) || Math.hypot(x - 60, y - 104) < 3), W, W]);
+    inks.push([inkOf(10, 6, () => 0), 10, 6]);
+    inks.push([inkOf(9, 9, (x, y) => x === 4 && y === 4), 9, 9]);
+    for (const [i, g] of glyphs.entries()) {
+        if (i % 25 !== 3) continue;
+        const w = r.int(50, 100), h = r.bool(0.7) ? w : r.int(40, 100), pen = r.float(1.5, 5);
+        const lines = S.sampled(S.fit(g), 8).map((l) => l.map(([x, y]) => [x * w, y * h]));
+        inks.push([inkOf(w, h, (x, y) => lines.some((l) => l.some((q, k) => (k === 0 ? Math.hypot(x - q[0], y - q[1]) < pen : segNear([x, y], l[k - 1], q) < pen)))), w, h]);
+    }
+    for (const [ink, w, h] of inks) {
+        run('trace.thin', [ink, w, h], (a, w, h) => Array.from(T.thin(Uint8Array.from(a), w, h)));
+        const sk = Array.from(T.thin(Uint8Array.from(ink), w, h));
+        run('trace.runs', [sk, w, h], T.runs);
+        const rs = T.runs(Uint8Array.from(sk), w, h);
+        run('trace.joinThrough', [rs, r.pick([2, 3, 4])], T.joinThrough);
+        run('trace.traceInk', [ink, w, h], T.traceInk);
+        run('trace.traceInk', [ink, w, h, { tolerance: r.pick([0.005, 0.02]), spur: r.pick([0.02, 0.1]) }], T.traceInk);
+    }
+    for (let k = 0; k < 60; k++) { const n = r.int(0, 3000), lo = r.int(0, 200), hi = r.int(lo, 255); run('trace.otsu', [Array.from({ length: n }, () => r.int(lo, hi))], T.otsu); }
+}
+
 write('script', cases, process.argv.slice(2).find((a, i, all) => !a.startsWith('--') && all[i - 1] !== '--only'));
