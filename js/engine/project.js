@@ -1670,7 +1670,7 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
         // other big economic languages DJ meant (19 Dec 2026: "or other major
         // economic languages"), at half Emaran's weight: a guess, no dates of
         // DJ's are given for them, so from the colonial age as Emaran
-        { line: /^(lycroan|middle-lycroan|ukhdari|estijan|arten|alqiran|ealdorii)$/, from: 1350, until: 1766, rate: () => 0.5 },
+        { line: /^(lycroan|middle-lycroan|ukhdari|estijan|arten|alqiran|ealdorii)$/, from: 1350, until: 1766, rate: () => 0.8 },
     ];
     /**
      * A trade language reaches past its neighbours (Earth: French and
@@ -1682,14 +1682,15 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
      */
     /**
      * How far a trade language's modern words carry by distance alone, in
-     * the history grid's cells (1000 across the world): at 120 cells a
-     * language a third of the way round the world gets a twentieth of a
-     * neighbour's share. A guess, to be checked against the graph DJ saw
-     * (19 Dec 2026: Emaran 4% of modern words before 1700 through contact
-     * alone, with calques 90%; on Earth the colonial languages' words went
-     * far past their neighbours).
+     * the history grid's cells (1000 across the world). Tuned against Earth
+     * (DJ, 19 Dec 2026: "look at how the modern words spread on earth"):
+     * the World Loanword Database's 41 languages borrow 48% of their words
+     * for the modern world on average (Swahili 74%, Khalaj 30%). Through
+     * contact alone Andah's borrowed 18%; with reach 800, languages taking a
+     * word readily as the square root of their openness, and Lastnu taken
+     * likewise, 41% on average, from 8% to 71% (tenth to ninetieth centile).
      */
-    const TRADE_REACH = 200;
+    const TRADE_REACH = 800;
     const posOf = (id) => { for (let x = id, n = 0; x && n < 60; x = byId.get(x)?.parentId, n++) { const p = environment?.positions?.[x]; if (p) return p; } return null; };
     const placesCache = new Map();
     const tradePlaces = (t) => {
@@ -1726,7 +1727,7 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
         }
         const met = ring.sort((a, b) => b.reach - a.reach || (b.c.strength ?? 0) - (a.c.strength ?? 0) || a.c.fromId.localeCompare(b.c.fromId))[0];
         // after 1700 Lastnu lends most new words, the trade languages some
-        if (!met || !r.bool(open * (m.year < LASTNU_FROM ? 0.9 : 0.15) * met.t.rate(m.year) * met.reach)) return null;
+        if (!met || !r.bool(Math.sqrt(open) * (m.year < LASTNU_FROM ? 1 : 0.15) * met.t.rate(m.year) * met.reach)) return null;
         const donorNode = byId.get(met.c.fromId);
         const donor = donorNode ? lineageAt(donorNode, m.year) : resolveExternal ? resolveExternal(met.c.fromId, m.year) : null;
         const w = donor?.entries?.find((e) => e.gloss === m.gloss && !e.retired && !e.paradigm);
