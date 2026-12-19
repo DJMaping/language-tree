@@ -129,7 +129,14 @@ export function replacementCount(coreCount, years, rate = 1) {
  * (the weighting below), which is why the rate asked for is above the
  * Swadesh-100 rate it produces.
  */
-const REPLACEMENT_RATE = 0.24;
+const REPLACEMENT_RATE = 0.38;
+// 0.38 since 19 Dec 2026 (DJ asked for the rates against Earth's). Measured
+// over 139 living languages against their ancestors 700-1500 years back, the
+// 207 basic meanings kept a median of 88.7% per thousand years at 0.24 and
+// 86.4% at 0.38 (tenth to ninetieth centile 79.5-92.2%). Earth: 86% on
+// Swadesh's 100 list, about 81% on his 200 (Lees 1953), with a wide spread
+// between languages (Icelandic about 97%). Frequency resists, so the rate
+// asked for buys less than its size.
 /**
  * How much slower the closed classes go: half the rate before frequency, so
  * with their high frequency a pronoun or numeral keeps about 96% a
@@ -138,6 +145,8 @@ const REPLACEMENT_RATE = 0.24;
  * the rate asked for is above the rate they show.
  */
 const CLOSED_RATE = 0.5;
+/** How much faster a taboo-prone meaning goes (the hazard below). */
+const TABOO_RATE = 2;
 /** How much likelier a meaning is replaced while a loan for it sits beside the native word. */
 const LOAN_PULL = 3;
 /** The share of those replacements the loan wins. */
@@ -245,6 +254,14 @@ export function planReplacements(parentState, rng, { from, to, rate = 1, count }
         let h = REPLACEMENT_RATE * Math.max(0.15, 1 - zipfWeight(e.rank) * 2.2);
         // Closed-class items are the last vocabulary to be replaced.
         if (CLOSED_CLASS.has(e.pos)) h *= CLOSED_RATE;
+        // Words people avoid saying are replaced faster (DJ, 19 Dec 2026:
+        // "taboo words"): the Indo-European bear survives in Greek arktos
+        // and Sanskrit rksa but was replaced by "the brown one" in Germanic
+        // and "honey-eater" in Slavic; words for death, the dead, sickness and
+        // the dangerous animal are renewed by euphemism across unrelated
+        // families (Emeneau 1948; Burridge 2006). Twice the hazard, a guess
+        // within what those cases show.
+        if (TABOO_PRONE.has(e.gloss)) h *= TABOO_RATE;
         // An ambiguous word is under pressure that an unambiguous one is
         // not. Capped, because past a handful of homophones the pressure
         // stops rising — speakers have already found other ways to cope.
@@ -680,7 +697,8 @@ export function applyReplacements(entries, events, phonotactics) {
         let to = ev.to;
         // a wider meaning (lexicon/wider.js) only ever takes a second sense of the older word, never the older word itself
         const widerSense = fromEntry.wider && !toEntry.wider;
-        if (ev.strategy === 'neighbour' && (widerSense || !out.some((x) => x !== toEntry && !x.retired && !x.paradigm && x.gloss === toEntry.gloss))) {
+        // (a loan still beside the native word may yet go, so it does not carry the old sense: semantics.js)
+        if (ev.strategy === 'neighbour' && (widerSense || !out.some((x) => x !== toEntry && !x.retired && !x.paradigm && x.gloss === toEntry.gloss && !(x.loan && !x.loan.displaces)))) {
             to = `${toEntry.id}~${ev.meaning}`;
             if (byId.has(to)) continue;
             out.push({ ...toEntry, id: to, sameWordAs: toEntry.id });

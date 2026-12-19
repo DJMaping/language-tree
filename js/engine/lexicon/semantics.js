@@ -498,7 +498,11 @@ export function applyShifts(entries, events) {
          * Earth.
          */
         let landed = ev.id;
-        const otherCarrier = out.some((x, k) => k !== i && !x.retired && !x.paradigm && x.gloss === ev.fromGloss);
+        // a loan still sitting beside the native word may yet lose to it and
+        // go (contact.js), so it does not count as carrying the meaning: with
+        // more loans (contact.js LEXICAL_SCALE) Emaran's "go" moved to "die"
+        // beside such a loan, the loan then went, and "go" had no word
+        const otherCarrier = out.some((x, k) => k !== i && !x.retired && !x.paradigm && x.gloss === ev.fromGloss && !(x.loan && !x.loan.displaces));
         if (otherCarrier) out[i] = moved;
         else {
             const id = `${e.id}~${ev.toGloss}`;

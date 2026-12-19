@@ -1,0 +1,732 @@
+//! What a run leaves behind for DJ and the app, in data/sim/<run>/ (a new
+//! folder: nothing else in data/ is touched).
+//!
+//!   languages.json   every language the run found that lasted (dates, parent,
+//!                    family, where, how big; the chart language it became, if any)
+//!   contact.json     dated contact between languages, century by century, as
+//!                    small loan batches (substrate, superstrate, neighbours)
+//!   canon-dates.json for each chart language the run matched: the run's dates
+//!                    beside the chart's, as proposals for DJ to approve
+//!   maps/<year>.png  labelled maps, every 500 years and at the key years
+
+use crate::chart::{Chart, Targets};
+use crate::grid::*;
+use crate::langs::History;
+use crate::sim::{Links, Run, NONE};
+use anyhow::Result;
+use serde_json::{json, Value};
+use std::collections::HashMap;
+
+/// A language worth listing: more than a flicker at a frontier.
+pub fn notable(h: &History, id: u32) -> bool {
+    let l = &h.langs[id as usize];
+    let life = l.died.unwrap_or(crate::sim::END + 100) - l.born;
+    l.max_km2 >= 8000.0 && (life >= 300 || l.died.is_none())
+}
+
+/// One-to-one matches between the run's languages and the chart's, from DJ's maps.
+pub fn matches(land: &Land, h: &History, run: &Run, t: &Targets) -> HashMap<u32, u32> {
+    let mut out: HashMap<u32, u32> = HashMap::new(); // run lang -> chart lang
+    for (yr, tgt) in [(1765, &t.commoners1765), (1560, &t.ayuma1565)] {
+        let Some(k) = run.snapshots.iter().position(|s| s.year == yr) else { continue };
+        let lab = &h.labels[k];
+        let mut ov: HashMap<(u32, u32), f64> = HashMap::new();
+        for i in 0..land.n {
+            if tgt[i] != u32::MAX && lab[i] != u32::MAX { *ov.entry((lab[i], tgt[i])).or_default() += land.km2[i] as f64; }
+        }
+        let mut pairs: Vec<_> = ov.into_iter().collect();
+        pairs.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap());
+        let taken: std::collections::HashSet<u32> = out.values().cloned().collect();
+        let mut used_c = taken;
+        for ((r, c), _) in pairs {
+            if out.contains_key(&r) || used_c.contains(&c) { continue; }
+            out.insert(r, c);
+            used_c.insert(c);
+        }
+    }
+    out
+}
+
+pub fn nearest_city(cities: &[(String, String, usize, usize, bool)], x: f32, y: f32) -> String {
+    cities
+        .iter()
+        .min_by(|a, b| {
+            let da = (a.2 as f32 - x).powi(2) + (a.3 as f32 - y).powi(2);
+            let db = (b.2 as f32 - x).powi(2) + (b.3 as f32 - y).powi(2);
+            da.partial_cmp(&db).unwrap()
+        })
+        .map(|c| c.0.clone())
+        .unwrap_or_default()
+}
+
+pub fn write(name: &str, run: &Run, h: &History, land: &Land, links: &Links, chart: &Chart, t: &Targets) -> Result<()> {
+    let dir = out_dir().join(name);
+    std::fs::create_dir_all(dir.join("maps"))?;
+    let cities = crate::config::cities()?;
+    // in id order throughout, so the same run always exports the same files
+    let m: std::collections::BTreeMap<u32, u32> = matches(land, h, run, t).into_iter().collect();
+    // a name for every listed language: the chart's, else "Pre-<chart>" for an
+    // ancestor of a chart language, else a placeholder from the nearest canon town
+    let mut names: HashMap<u32, (String, &'static str)> = HashMap::new();
+    // the chart language whose line each run language belongs to
+    let mut line_of: HashMap<u32, u32> = m.iter().map(|(&a, &b)| (a, b)).collect();
+    for (&r, &c) in &m { names.insert(r, (chart.langs[c as usize].name.clone(), "chart")); }
+    for (&r, &c) in &m {
+        let mut p = h.langs[r as usize].parent;
+        while let Some(pp) = p {
+            if names.contains_key(&pp) { break; }
+            names.insert(pp, (format!("Pre-{}", chart.langs[c as usize].name), "ancestor"));
+            line_of.insert(pp, c);
+            p = h.langs[pp as usize].parent;
+        }
+    }
+    // how much of its life Andah's historians could see each language
+    let mut seen: HashMap<u32, (u32, u32)> = HashMap::new();
+    for (k, s) in run.snapshots.iter().enumerate() {
+        let mut this: HashMap<u32, bool> = HashMap::new();
+        for (i, &l) in h.labels[k].iter().enumerate() {
+            if l == u32::MAX { continue; }
+            let e = this.entry(l).or_insert(false);
+            if s.known[i] { *e = true; }
+        }
+        for (l, kn) in this { let e = seen.entry(l).or_default(); e.0 += 1; if kn { e.1 += 1; } }
+    }
+    // Accents (DJ, 18 Dec 2026): in 1765, as on Earth in 2015, a state's people
+    // learn its national language, and what differs inside it are accents.
+    // A living language lying mostly (60%+) inside one state, of the same
+    // family as that state's biggest language, is an accent of it. Languages
+    // of other families stay languages (minorities like Basque).
+    let mut accent_of: HashMap<u32, u32> = HashMap::new();
+    {
+        let fr: crate::prep::Frames = crate::prep::load("frames.bin")?;
+        let last = run.snapshots.len() - 1;
+        let s = &run.snapshots[last];
+        let lab = &h.labels[last];
+        if let Some(f) = fr.frames.iter().filter(|f| f.year <= s.year).last() {
+            // how long each language's land has been under states: accents are
+            // for developed (long-civilised) land; elsewhere a language inside a
+            // state stays a language (DJ: less developed regions keep theirs)
+            let mut mat: HashMap<u32, (f64, f64)> = HashMap::new();
+            for i in 0..land.n {
+                if lab[i] == u32::MAX { continue; }
+                let e = mat.entry(lab[i]).or_default();
+                e.0 += land.km2[i] as f64 * crate::sim::development(s.civ_years[i], s.settled_years[i], &run.params) as f64;
+                e.1 += land.km2[i] as f64;
+            }
+            let mature = |l: u32| mat.get(&l).map(|e| e.0 / e.1 >= 0.6).unwrap_or(false);
+            let mut in_pol: HashMap<(u32, u16), f64> = HashMap::new();
+            let mut area: HashMap<u32, f64> = HashMap::new();
+            let mut pop_in: HashMap<(u16, u32), f64> = HashMap::new();
+            for i in 0..land.n {
+                let l = lab[i];
+                if l == u32::MAX { continue; }
+                *area.entry(l).or_default() += land.km2[i] as f64;
+                let pi = f.polity[i];
+                if pi == 0 || f.polities[pi as usize - 1].kind != crate::prep::Kind::Civ { continue; }
+                *in_pol.entry((l, pi)).or_default() += land.km2[i] as f64;
+                *pop_in.entry((pi, l)).or_default() += s.pop[i] as f64;
+            }
+            let mut national: HashMap<u16, (u32, f64)> = HashMap::new();
+            for (&(pi, l), &p) in &pop_in {
+                let e = national.entry(pi).or_insert((l, -1.0));
+                if p > e.1 { *e = (l, p); }
+            }
+            let fam = |l: u32| run.stocks[h.langs[l as usize].stock as usize].family;
+            for (&(l, pi), &km) in &in_pol {
+                if km < 0.6 * area[&l] { continue; }
+                let Some(&(nat, _)) = national.get(&pi) else { continue };
+                if nat != l && fam(nat).is_some() && fam(nat) == fam(l) && mature(l) { accent_of.insert(l, nat); }
+            }
+        }
+    }
+    // invented names (see Namer) for listed languages that have no chart name
+    if let Some(mut namer) = Namer::load() {
+        // chart languages the run placed, with words, by family
+        let mut anchors: Vec<(usize, f32, f32, String)> = vec![];
+        for (&r, &c) in &m {
+            let id = &chart.langs[c as usize].id;
+            if !namer.words.contains_key(id) { continue; }
+            if let Some(f) = run.stocks[h.langs[r as usize].stock as usize].family { anchors.push((f, h.langs[r as usize].x, h.langs[r as usize].y, id.clone())); }
+        }
+        let mut todo: Vec<&crate::langs::Lang> = h.langs.iter().filter(|l| !names.contains_key(&l.id) && (notable(h, l.id) || (l.max_km2 >= 50_000.0))).collect();
+        todo.sort_by(|a, b| b.max_km2.partial_cmp(&a.max_km2).unwrap().then(a.id.cmp(&b.id)));
+        for l in todo {
+            let Some(f) = run.stocks[l.stock as usize].family else { continue };
+            let Some(rel) = anchors.iter().filter(|a| a.0 == f).min_by(|a, b| ((a.1 - l.x).powi(2) + (a.2 - l.y).powi(2)).partial_cmp(&((b.1 - l.x).powi(2) + (b.2 - l.y).powi(2))).unwrap()) else { continue };
+            let g = land.of_grid[(l.y.round() as usize).min(crate::grid::GH - 1) * crate::grid::GW + (l.x.round() as usize).min(crate::grid::GW - 1)];
+            let place = if g == u32::MAX { "earth" } else { place_gloss(land, g as usize) };
+            if let Some(n) = namer.name(&rel.3, place, l.id as u64) { names.insert(l.id, (n, "invented")); }
+        }
+    }
+    let mut list = vec![];
+    for l in &h.langs {
+        if !notable(h, l.id) && !names.contains_key(&l.id) { continue; }
+        let stock = &run.stocks[l.stock as usize];
+        let (nm, src) = names.get(&l.id).cloned().unwrap_or_else(|| (format!("{} speech", nearest_city(&cities, l.x, l.y)), "placeholder"));
+        // how much of its life Andah's historians could see it (inside a named state)
+        let known = seen.get(&l.id).map(|&(a, b)| b as f32 / a.max(1) as f32).unwrap_or(0.0);
+        list.push(json!({
+            "id": format!("sim-{}", l.id),
+            "name": nm,
+            "nameFrom": src,
+            "chartId": m.get(&l.id).map(|&c| chart.langs[c as usize].id.clone()),
+            "family": stock.family.map(|f| run.families[f].clone()),
+            "people": if stock.family.is_none() { Some(stock.name.clone()) } else { None },
+            "born": l.born,
+            "died": l.died,
+            "parent": l.parent.map(|p| format!("sim-{p}")),
+            "how": l.how,
+            "maxKm2": l.max_km2.round(),
+            "maxYear": l.max_year,
+            "maxSpeakers": l.max_pop.round(),
+            "x": l.x, "y": l.y,
+            "knownToHistorians": (known * 100.0).round() / 100.0,
+            "accentOf": accent_of.get(&l.id).map(|n| format!("sim-{n}")),
+        }));
+    }
+    std::fs::write(dir.join("languages.json"), serde_json::to_string(&json!({
+        "_readme": "Languages found by the simulation (sim/). x, y on the 1000 x 500 grid. 'how': split from its parent, arrived (a people's speech new to the area), first (there at the start). 'knownToHistorians': share of its centuries spent inside a named state on DJ's maps. Names: 'chart' = matched to DJ's chart language on his maps; 'ancestor' = the run's ancestor of one; 'invented' = made from two words (the kind of land it sat on, and 'man', 'tongue', 'say', 'mouth' or 'name') in its nearest living chart relative, from data/views.json, so a lost language sounds like its family; 'placeholder' = the nearest canon town (older peoples outside DJ's families). 'accentOf' (living languages only): in 1765 this is an accent of that state's national language, not a separate language (DJ: a modern country has one language with accents).",
+        "run": name,
+        "params": run.params,
+        "languages": list,
+    }))?)?;
+
+    // contact, aggregated: (century, to language, from stock, kind)
+    let mut agg: HashMap<(i32, u32, u16, u8), (f64, usize)> = HashMap::new();
+    let snap_of: HashMap<i32, usize> = run.snapshots.iter().enumerate().map(|(k, s)| (s.year, k)).collect();
+    for c in &run.contact {
+        let cy = c.year - (c.year - crate::sim::START).rem_euclid(100);
+        let Some(&k) = snap_of.get(&cy) else { continue };
+        let li = land.of_grid[c.y as usize * GW + c.x as usize];
+        if li == u32::MAX { continue; }
+        let to = h.labels[k][li as usize];
+        if to == u32::MAX { continue; }
+        let e = agg.entry((cy, to, c.from, c.kind)).or_insert((0.0, li as usize));
+        e.0 += c.weight as f64;
+    }
+    // the giving language: the nearest place where the giving stock is spoken
+    let mut batches = vec![];
+    for ((cy, to, from_stock, kind), (wt, cell)) in agg {
+        if wt < 20_000.0 { continue; }
+        let k = snap_of[&cy];
+        let s = &run.snapshots[k];
+        let from = nearest_lang(land, links, &h.labels[k], &s.main, cell, from_stock);
+        let Some(from) = from else { continue };
+        if from == to { continue; }
+        batches.push(json!({
+            "year": cy,
+            "until": cy + 100,
+            "from": format!("sim-{from}"),
+            "to": format!("sim-{to}"),
+            "fromName": names.get(&from).map(|n| n.0.clone()),
+            "toName": names.get(&to).map(|n| n.0.clone()),
+            "fromChart": m.get(&from).map(|&c| chart.langs[c as usize].id.clone()),
+            "toChart": m.get(&to).map(|&c| chart.langs[c as usize].id.clone()),
+            "kind": (["substrate", "superstrate", "areal"])[kind as usize],
+            "speakers": wt.round(),
+        }));
+    }
+    batches.sort_by_key(|b| (b["year"].as_i64(), b["to"].as_str().map(|s| s.to_string()), b["from"].as_str().map(|s| s.to_string()), b["kind"].as_str().map(|s| s.to_string())));
+
+    // The same contact for the word engine, in data/history/contact.json's
+    // "map" shape, between chart languages: a run language stands for the
+    // chart language of its line alive that century (its own, or that one's
+    // ancestor then). Not wired in: the engine reads data/history/contact.json,
+    // and replacing it needs DJ's go-ahead.
+    let chart_at = |c: u32, year: i32| -> u32 {
+        for a in chart.ancestors(c as usize) { if chart.langs[a].born <= year { return a as u32; } }
+        chart.langs[c as usize].root as u32
+    };
+    let mut pop_at: HashMap<(u32, i32), f64> = HashMap::new();
+    for l in &h.langs { for &(y, _, p) in &l.series { pop_at.insert((l.id, y), p as f64); } }
+    let mut eng: HashMap<(u32, u32, &str, i32), (f64, f64)> = HashMap::new();
+    for b in &batches {
+        let from = b["from"].as_str().unwrap()[4..].parse::<u32>().unwrap();
+        let to = b["to"].as_str().unwrap()[4..].parse::<u32>().unwrap();
+        let (Some(&fc), Some(&tc)) = (line_of.get(&from), line_of.get(&to)) else { continue };
+        let y = b["year"].as_i64().unwrap() as i32;
+        let (fa, ta) = (chart_at(fc, y), chart_at(tc, y));
+        if fa == ta { continue; }
+        let kind = b["kind"].as_str().unwrap();
+        let sp = b["speakers"].as_f64().unwrap();
+        let e = eng.entry((fa, ta, kind, y)).or_default();
+        e.0 += sp;
+        e.1 = pop_at.get(&(to, y)).copied().unwrap_or(0.0);
+    }
+    let mut engine: Vec<Value> = eng.into_iter().map(|((fa, ta, kind, y), (sp, tot))| {
+        let share = if tot > 0.0 { (sp / tot).min(1.0) } else { 0.0 };
+        let (fi, ti) = (&chart.langs[fa as usize].id, &chart.langs[ta as usize].id);
+        json!({
+            "id": format!("sim:{kind}:{fi}:{ti}:{y}"),
+            "fromId": fi, "toId": ti, "kind": kind,
+            "from": y, "year": y + 50, "until": y + 100,
+            "share": (share * 100.0).round() / 100.0,
+            // one century's worth: about a third of what one batch for a whole
+            // 300-year rule lent before, so long contact adds up slowly
+            "strength": ((0.15 + share) * 0.33 * 100.0).round() / 100.0,
+            "label": format!("from the simulation: {} {} {}, {}-{}", chart.langs[fa as usize].name, match kind { "substrate" => "under", "superstrate" => "ruling", _ => "beside" }, chart.langs[ta as usize].name, y, y + 100),
+        })
+    }).filter(|v| v["share"].as_f64().unwrap_or(0.0) >= 0.02).collect();
+    engine.sort_by_key(|v| v["id"].as_str().map(|s| s.to_string()));
+    std::fs::write(dir.join("contact-for-engine.json"), serde_json::to_string_pretty(&json!({
+        "_readme": "The run's contact between chart languages, century by century, in the shape of data/history/contact.json 'map' (kind, from, year, until, share, strength). Many small dated batches instead of one per arrow (DJ: words build up slowly from many sources). NOT wired in: copying it into data/history/contact.json needs DJ's go-ahead. Strength per batch is a first guess (sim/src/export.rs).",
+        "map": engine,
+    }))?)?;
+    // the same, read per language: its loan layers century by century, the
+    // shape DJ asked for ("words build up slowly from many sources")
+    {
+        let mut by: std::collections::BTreeMap<String, Vec<&Value>> = Default::default();
+        for b in &engine { by.entry(b["toId"].as_str().unwrap_or("").to_string()).or_default().push(b); }
+        let mut out = serde_json::Map::new();
+        for (to, v) in by {
+            let mut donors: HashMap<String, f64> = HashMap::new();
+            for b in &v { *donors.entry(b["fromId"].as_str().unwrap_or("").to_string()).or_default() += b["strength"].as_f64().unwrap_or(0.0); }
+            let tot: f64 = donors.values().sum();
+            let mut d: Vec<(String, f64)> = donors.into_iter().collect();
+            d.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap().then(a.0.cmp(&b.0)));
+            out.insert(to, json!({
+                "layers": v.iter().map(|b| json!({"century": b["from"], "from": b["fromId"], "kind": b["kind"], "strength": b["strength"]})).collect::<Vec<_>>(),
+                "donorShares": d.iter().map(|(k, x)| json!({"from": k, "share": (x / tot.max(1e-9) * 100.0).round() / 100.0})).collect::<Vec<_>>(),
+            }));
+        }
+        std::fs::write(dir.join("loan-layers.json"), serde_json::to_string_pretty(&json!({
+            "_readme": "Per chart language: its loan layers century by century (from contact-for-engine.json) and each donor's share of all its contact. Not wired into the word engine (held for DJ).",
+            "languages": out,
+        }))?)?;
+    }
+    std::fs::write(dir.join("contact.json"), serde_json::to_string(&json!({
+        "_readme": "Contact between languages, a batch per century per pair: substrate = the old speech of people who shifted; superstrate = rulers' speech over their subjects'; areal = a lasting minority beside the main speech. 'speakers' = people involved that century (the weight of the batch). Meant for the word engine as many small dated loan layers (DJ: words build up slowly from many sources); fromChart/toChart where both ends are chart languages.",
+        "batches": batches,
+    }))?)?;
+
+    // labelled maps
+    for (k, snap) in run.snapshots.iter().enumerate() {
+        let y = snap.year;
+        let full = y % 1000 == 0 || (y >= -3000 && y % 500 == 0) || [1560, 1765, -1200].contains(&y);
+        // every century from 2000 BFA, at half size, in maps/century (DJ:
+        // pictures century by century)
+        let century = y >= -2000 && y % 100 == 0;
+        if !full && !century { continue; }
+        let mut acc: HashMap<u32, (f64, f64, f64)> = HashMap::new();
+        for (i, &l) in h.labels[k].iter().enumerate() {
+            if l == u32::MAX { continue; }
+            let e = acc.entry(l).or_default();
+            let km = land.km2[i] as f64;
+            e.0 += km; e.1 += land.x[i] as f64 * km; e.2 += land.y[i] as f64 * km;
+        }
+        let mut big: Vec<(u32, f64, f64, f64)> = acc.into_iter().map(|(l, (km, sx, sy))| (l, km, sx / km, sy / km)).collect();
+        big.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap());
+        let mut labels = vec![];
+        let mut placed: Vec<(f64, f64)> = vec![];
+        for (l, km, x, yy) in big.into_iter().take(160) {
+            if km < 60_000.0 { break; }
+            if placed.iter().any(|p| (p.0 - x).abs() < 28.0 && (p.1 - yy).abs() < 7.0) { continue; }
+            placed.push((x, yy));
+            let nm = names.get(&l).map(|n| n.0.clone()).unwrap_or_else(|| format!("{} speech", nearest_city(&cities, x as f32, yy as f32)));
+            labels.push(((x - 12.0) as i32, yy as i32, nm));
+        }
+        // the last map draws accents inside their national language (no border)
+        let merged: Vec<u32>;
+        let lab_k = if k == run.snapshots.len() - 1 {
+            merged = h.labels[k].iter().map(|l| *accent_of.get(l).unwrap_or(l)).collect();
+            &merged
+        } else { &h.labels[k] };
+        let file = format!("{}.png", crate::render::year_label(y).replace(' ', "_"));
+        let full_path = dir.join("maps").join(&file);
+        crate::render::century_png(run, land, snap, Some(lab_k), &labels, &full_path)?;
+        if century {
+            std::fs::create_dir_all(dir.join("maps").join("century"))?;
+            let im = image::open(&full_path)?;
+            let small = im.resize(im.width() / 2, im.height() / 2, image::imageops::FilterType::Triangle);
+            // year first, zero-padded from 2000 BFA, so the files sort in order
+            small.save(dir.join("maps").join("century").join(format!("{:04}_{}", y + 2000, file)))?;
+        }
+        if !full { std::fs::remove_file(&full_path)?; }
+    }
+
+    // Lost languages (DJ: "many small in-between languages that later died",
+    // Occitan, the Balkans): languages of 50,000 km2 or more at their peak that
+    // died leaving no living descendant, with what replaced them
+    {
+        let mut kids: HashMap<u32, Vec<u32>> = HashMap::new();
+        for l in &h.langs { if let Some(p) = l.parent { kids.entry(p).or_default().push(l.id); } }
+        let mut lives: HashMap<u32, bool> = HashMap::new();
+        fn lives_on(id: u32, h: &History, kids: &HashMap<u32, Vec<u32>>, memo: &mut HashMap<u32, bool>) -> bool {
+            if let Some(&v) = memo.get(&id) { return v; }
+            let mut v = h.langs[id as usize].died.is_none();
+            if !v { for &c in kids.get(&id).map(|v| v.as_slice()).unwrap_or(&[]) { if lives_on(c, h, kids, memo) { v = true; break; } } }
+            memo.insert(id, v);
+            v
+        }
+        let idx: HashMap<i32, usize> = run.snapshots.iter().enumerate().map(|(k, s)| (s.year, k)).collect();
+        let nm = |id: u32, x: f32, y: f32| names.get(&id).map(|n| n.0.clone()).unwrap_or_else(|| format!("{} speech", nearest_city(&cities, x, y)));
+        let mut lost = vec![];
+        for l in &h.langs {
+            let Some(died) = l.died else { continue };
+            // a language gone at the very last step was merged as the run
+            // closed (in the steered run, onto DJ's 1765 map): not a loss
+            // in a steered run, a language born or dying while the run is pulled
+            // onto DJ's maps (1300 on) is the steering's doing, not history
+            let steered_away = run.params.steer && (l.born >= crate::sim::STEER_AYUMA.0 || died >= crate::sim::STEER_WORLD.0);
+            if steered_away || died >= crate::sim::END || l.max_km2 < 50_000.0 || l.born <= crate::sim::START || lives_on(l.id, h, &kids, &mut lives) { continue; }
+            // what its land spoke next
+            let (mut by, mut kind) = (None, "");
+            if let (Some(&k), true) = (idx.get(&died), true) {
+                if k > 0 {
+                    let mut c: HashMap<u32, f64> = HashMap::new();
+                    for i in 0..land.n { if h.labels[k - 1][i] == l.id && h.labels[k][i] != u32::MAX { *c.entry(h.labels[k][i]).or_default() += land.km2[i] as f64; } }
+                    if let Some((&b, _)) = c.iter().max_by(|a, b| a.1.partial_cmp(b.1).unwrap().then(b.0.cmp(a.0))) {
+                        by = Some(b);
+                        kind = if h.langs[b as usize].stock == l.stock { "merged into a kindred language" } else { "replaced by another people's language" };
+                    }
+                }
+            }
+            // a stage's end is a rename, not a loss: report each line once, at
+            // its last stage, with the year the line began
+            if kids.get(&l.id).map_or(false, |v| v.iter().any(|&c| h.langs[c as usize].how == "stage")) { continue; }
+            let mut began = l.born;
+            let mut a = l;
+            while a.how == "stage" { match a.parent { Some(p) => { a = &h.langs[p as usize]; began = a.born; } None => break } }
+            let stock = &run.stocks[l.stock as usize];
+            lost.push(json!({
+                "lineBegan": began,
+                "id": format!("sim-{}", l.id), "name": nm(l.id, l.x, l.y),
+                "family": stock.family.map(|f| run.families[f].clone()),
+                "people": if stock.family.is_none() { Some(stock.name.clone()) } else { None },
+                "born": l.born, "died": died, "how": l.how,
+                "peakKm2": l.max_km2.round(), "peakYear": l.max_year, "peakSpeakers": l.max_pop.round(),
+                "x": l.x, "y": l.y,
+                "endedBy": by.map(|b| format!("sim-{b}")),
+                "endedByName": by.map(|b| { let o = &h.langs[b as usize]; format!("{} (from {})", nm(b, o.x, o.y), crate::render::year_label(o.born)) }),
+                "ending": kind,
+            }));
+        }
+        lost.sort_by(|a, b| b["peakKm2"].as_f64().partial_cmp(&a["peakKm2"].as_f64()).unwrap().then_with(|| a["id"].as_str().cmp(&b["id"].as_str())));
+        std::fs::write(dir.join("lost-languages.json"), serde_json::to_string_pretty(&json!({
+            "_readme": "Languages that covered 50,000 km2 or more at their peak and died out leaving no living descendant, biggest first. 'ending': merged into a kindred language (levelled away, like Occitan into French) or replaced by another people's language (shift). Names are placeholders from the nearest canon town unless the run matched them to the chart. Pictures: maps/lost/.",
+            "count": lost.len(),
+            "languages": lost,
+        }))?)?;
+        // pictures: at these years, only languages that will be lost are named
+        std::fs::create_dir_all(dir.join("maps").join("lost"))?;
+        let lost_ids: std::collections::HashSet<u32> = h.langs.iter().filter(|l| l.died.map_or(false, |d| d < crate::sim::END && !(run.params.steer && (l.born >= crate::sim::STEER_AYUMA.0 || d >= crate::sim::STEER_WORLD.0))) && l.born > crate::sim::START && !lives_on(l.id, h, &kids, &mut lives)).map(|l| l.id).collect();
+        for yr in [-4000, -2000, -1000, 0, 500, 1000, 1400] {
+            let Some(&k) = idx.get(&yr) else { continue };
+            let mut acc: HashMap<u32, (f64, f64, f64)> = HashMap::new();
+            for (i, &l) in h.labels[k].iter().enumerate() {
+                if l == u32::MAX || !lost_ids.contains(&l) { continue; }
+                let e = acc.entry(l).or_default();
+                let km = land.km2[i] as f64;
+                e.0 += km; e.1 += land.x[i] as f64 * km; e.2 += land.y[i] as f64 * km;
+            }
+            let mut big: Vec<(u32, f64, f64, f64)> = acc.into_iter().map(|(l, (km, sx, sy))| (l, km, sx / km, sy / km)).collect();
+            big.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap());
+            let mut labels = vec![(10, 240, "Names: languages spoken then that died out before 1765, leaving no descendant".to_string())];
+            let mut placed: Vec<(f64, f64)> = vec![];
+            for (l, km, x, yy) in big.into_iter().take(120) {
+                if km < 40_000.0 { break; }
+                if placed.iter().any(|p| (p.0 - x).abs() < 28.0 && (p.1 - yy).abs() < 7.0) { continue; }
+                placed.push((x, yy));
+                let o = &h.langs[l as usize];
+                labels.push(((x - 12.0) as i32, yy as i32, format!("{} †{}", nm(l, x as f32, yy as f32), crate::render::year_label(o.died.unwrap_or(0)))));
+            }
+            let file = dir.join("maps").join("lost").join(format!("{:05}_{}.png", yr + 12000, crate::render::year_label(yr).replace(' ', "_")));
+            crate::render::century_png(run, land, &run.snapshots[k], Some(&h.labels[k]), &labels, &file)?;
+            let im = image::open(&file)?;
+            im.resize(im.width() / 2, im.height() / 2, image::imageops::FilterType::Triangle).save(&file)?;
+        }
+    }
+
+    // canon date proposals: when each chart language's own line began in the
+    // run (the earliest ancestor that is not also an ancestor of another chart
+    // language), and the line it split from
+    let mut desc: HashMap<u32, usize> = HashMap::new();
+    for &r in m.keys() {
+        let mut p = Some(r);
+        while let Some(x) = p { *desc.entry(x).or_default() += 1; p = h.langs[x as usize].parent; }
+    }
+    let mut props = vec![];
+    for (&r, &c) in &m {
+        let cl = &chart.langs[c as usize];
+        let mut own = r;
+        while let Some(p) = h.langs[own as usize].parent {
+            if desc.get(&p).copied().unwrap_or(0) > 1 { break; }
+            own = p;
+        }
+        let shared = h.langs[own as usize].parent;
+        let shared_children: Vec<String> = m.iter().filter(|(&rr, _)| rr != r && shared.map(|s| { let mut q = Some(rr); let mut hit = false; while let Some(x) = q { if x == s { hit = true; break; } q = h.langs[x as usize].parent; } hit }).unwrap_or(false)).map(|(_, &cc)| chart.langs[cc as usize].name.clone()).take(6).collect();
+        let began = h.langs[own as usize].born;
+        let how = h.langs[own as usize].how.as_str();
+        // a date is evidence only if the run made it: not the run's first year,
+        // and not the steering toward DJ's maps (1300 on in a steered run)
+        let evidence = if how == "first" || began <= crate::sim::START {
+            "none: the line goes back to the run's start"
+        } else if run.params.steer && began >= crate::sim::STEER_AYUMA.0 {
+            "none: the line began while the run was being steered toward DJ's maps"
+        } else { "run" };
+        props.push(json!({
+            "chartId": cl.id, "name": cl.name,
+            "evidence": evidence,
+            "chartBorn": cl.born,
+            "runLineBegins": h.langs[own as usize].born,
+            "runLineBeganHow": h.langs[own as usize].how,
+            "runLatestSplit": h.langs[r as usize].born,
+            "splitFromLineOf": shared_children,
+            "chartParent": cl.parent.map(|p| chart.langs[p].id.clone()),
+        }));
+    }
+    props.sort_by_key(|p| p["chartId"].as_str().map(|s| s.to_string()));
+    // Where each chart language was spoken, as climate and ground, for the
+    // word engine (DJ, 19 Dec 2026: climate should shape how languages sound).
+    // Earth: warmer and more forested places lean to more sonorous speech and
+    // simpler syllables (Maddieson & Coupe 2015; Maddieson 2018); ejectives
+    // cluster near high ground (Everett 2013). Cells: DJ's 1765 map for a
+    // language on it, else its matched land in the run at its midpoint.
+    {
+        const TEMP: [f32; 10] = [26.0, 24.0, 22.0, 10.0, 16.0, 10.0, 4.0, -2.0, -10.0, -20.0];
+        const TREE: [f32; 10] = [0.9, 0.3, 0.02, 0.1, 0.35, 0.6, 0.5, 0.7, 0.05, 0.0];
+        let mut cells: std::collections::BTreeMap<u32, Vec<usize>> = Default::default();
+        for i in 0..land.n { let c = t.commoners1765[i]; if c != u32::MAX { cells.entry(c).or_default().push(i); } }
+        for c in 0..chart.langs.len() as u32 {
+            if cells.contains_key(&c) { continue; }
+            let cl = &chart.langs[c as usize];
+            let mid = (cl.born + cl.died.unwrap_or(crate::sim::END)) / 2;
+            let k = (0..run.snapshots.len()).min_by_key(|&k| (run.snapshots[k].year - mid).abs()).unwrap();
+            let g: Vec<usize> = (0..land.n).filter(|&i| { let l = h.labels[k][i]; l != u32::MAX && m.get(&l) == Some(&c) }).collect();
+            if !g.is_empty() { cells.insert(c, g); }
+        }
+        let mut env = serde_json::Map::new();
+        for (c, g) in &cells {
+            let (mut tw, mut tt, mut hi, mut w) = (0f64, 0f64, 0f64, 0f64);
+            for &i in g {
+                let a = land.km2[i] as f64; let b = land.biome[i].min(9) as usize;
+                tw += TEMP[b] as f64 * a; tt += TREE[b] as f64 * a; if land.band[i] >= 6 { hi += a; } w += a;
+            }
+            if w <= 0.0 { continue; }
+            env.insert(chart.langs[*c as usize].id.clone(), json!({
+                "tempC": ((tw / w) * 10.0).round() / 10.0,
+                "treeCover": ((tt / w) * 100.0).round() / 100.0,
+                "highGround": ((hi / w) * 100.0).round() / 100.0,
+                "km2": w.round(),
+            }));
+        }
+        std::fs::write(dir.join("environment.json"), serde_json::to_string_pretty(&json!({
+            "_readme": "Where each chart language was spoken: mean annual temperature (rough, from the Koppen climate of its land), tree cover (0-1) and the share of its land that is high ground (DJ's topography bands 6-7). From DJ's 1765 map where the language is on it, else its matched land in the run at the middle of its life. A language not listed takes its parent's. Read by the word engine (data/history/environment.json, a copy).",
+            "languages": env,
+        }))?)?;
+    }
+    // Creole proposals (DJ, 19 Dec 2026: "yes", for him to approve; also
+    // where far traders met, not only colonies). Earth: creoles formed where
+    // a people ruled from overseas brought or met many others on a coast or
+    // island, the plantation and fort colonies of the Caribbean, the Indian
+    // Ocean and West Africa (Haitian, Mauritian, Krio); and pidgins, some
+    // later creolised, at long-distance trade meeting points (Chinook Jargon,
+    // Tok Pisin's trading roots, the Mediterranean Lingua Franca). Read here:
+    // (a) colony: a coast cell ruled by a people whose home is another
+    //     landmass, its speakers of another people;
+    // (b) trade: a coast cell linked by sea to another landmass's coast whose
+    //     speakers are of another people.
+    // Lasting two centuries or more (snapshots are a century apart from 1000).
+    {
+        let mut found: std::collections::BTreeMap<(u8, u16, u16, u32), (i32, i32, usize, Vec<usize>)> = Default::default();
+        for (k, sn) in run.snapshots.iter().enumerate() {
+            if sn.year < 1000 || sn.year % 100 != 0 { continue; }
+            // each people's home landmass now: where most of its speakers live
+            let mut home: HashMap<u16, HashMap<u32, f32>> = HashMap::new();
+            for i in 0..land.n { if sn.main[i] != NONE { *home.entry(sn.main[i]).or_default().entry(land.mass[i]).or_default() += sn.pop[i]; } }
+            let home: HashMap<u16, u32> = home.into_iter().map(|(st, m)| (st, m.into_iter().max_by(|a, b| a.1.partial_cmp(&b.1).unwrap().then(b.0.cmp(&a.0))).unwrap().0)).collect();
+            let mut cells: std::collections::BTreeMap<(u8, u16, u16, u32), Vec<usize>> = Default::default();
+            for i in 0..land.n {
+                if !land.coast[i] || sn.main[i] == NONE || sn.pop[i] <= 0.0 { continue; }
+                let r = sn.ruler[i];
+                if r != NONE && r != sn.main[i] && home.get(&r).map_or(false, |&hm| hm != land.mass[i]) {
+                    cells.entry((0, r, sn.main[i], land.mass[i])).or_default().push(i);
+                    continue;
+                }
+                for e in links.start[i] as usize..links.start[i + 1] as usize {
+                    if !links.sea[e] { continue; }
+                    let j = links.to[e] as usize;
+                    if land.mass[j] == land.mass[i] || sn.main[j] == NONE || sn.main[j] == sn.main[i] { continue; }
+                    cells.entry((1, sn.main[j], sn.main[i], land.mass[i])).or_default().push(i);
+                    break;
+                }
+            }
+            for (key, g) in cells {
+                if g.len() < if key.0 == 0 { 8 } else { 4 } { continue; }
+                let e = found.entry(key).or_insert((sn.year, sn.year, 0, vec![]));
+                e.1 = sn.year; e.2 += 1;
+                if g.len() > e.3.len() { e.3 = g; }
+                let _ = k;
+            }
+        }
+        let last = run.snapshots.len() - 1;
+        let name_of = |l: u32| names.get(&l).map(|n| n.0.clone()).unwrap_or_else(|| format!("a {} language (sim-{l})", run.stocks[h.langs[l as usize].stock as usize].name));
+        let big_lang_of = |stock: u16, k: usize| -> Option<u32> {
+            let mut c: HashMap<u32, f32> = HashMap::new();
+            for i in 0..land.n { let l = h.labels[k][i]; if l != u32::MAX && run.snapshots[k].main[i] == stock { *c.entry(l).or_default() += run.snapshots[k].pop[i]; } }
+            c.into_iter().max_by(|a, b| a.1.partial_cmp(&b.1).unwrap().then(b.0.cmp(&a.0))).map(|x| x.0)
+        };
+        let mut props = vec![];
+        for ((kind, a, b, _mass), (first, lastyr, n, g)) in found {
+            if n < 2 { continue; }
+            let k = (0..=last).min_by_key(|&k| (run.snapshots[k].year - first).abs()).unwrap();
+            let mut c: HashMap<u32, usize> = HashMap::new();
+            for &i in &g { let l = h.labels[k][i]; if l != u32::MAX { *c.entry(l).or_default() += 1; } }
+            let Some(sub) = c.into_iter().max_by(|x, y| x.1.cmp(&y.1).then(y.0.cmp(&x.0))).map(|x| x.0) else { continue };
+            let Some(lex) = big_lang_of(a, k) else { continue };
+            let (sx, sy) = g.iter().fold((0f32, 0f32), |acc, &i| (acc.0 + land.x[i] as f32, acc.1 + land.y[i] as f32));
+            let (cx, cy) = (sx / g.len() as f32, sy / g.len() as f32);
+            let km: f64 = g.iter().map(|&i| land.km2[i] as f64).sum();
+            props.push(json!({
+                "kind": if kind == 0 { "colony" } else { "trade" },
+                "lexifier": name_of(lex), "lexifierChart": m.get(&lex).map(|&c| chart.langs[c as usize].id.clone()),
+                "substrate": name_of(sub), "substrateChart": m.get(&sub).map(|&c| chart.langs[c as usize].id.clone()),
+                "lexifierPeople": run.stocks[a as usize].name, "substratePeople": run.stocks[b as usize].name,
+                "from": first, "until": lastyr, "centuries": n, "km2": km.round(),
+                "x": cx, "y": cy, "near": nearest_city(&cities, cx, cy),
+            }));
+        }
+        props.sort_by(|p, q| q["km2"].as_f64().partial_cmp(&p["km2"].as_f64()).unwrap().then_with(|| p["near"].as_str().cmp(&q["near"].as_str())));
+        let n = props.len();
+        // a labelled map at 1500, each proposal at its place
+        if let Some(k) = (0..=last).find(|&k| run.snapshots[k].year == 1500) {
+            let mut labels = vec![(10, 240, "Proposed creoles (for DJ to approve): rulers' or traders' language + local language, years".to_string())];
+            let mut placed: Vec<(f64, f64)> = vec![];
+            for p in &props {
+                let (x, mut y) = (p["x"].as_f64().unwrap_or(0.0), p["y"].as_f64().unwrap_or(0.0));
+                while placed.iter().any(|q| (q.0 - x).abs() < 60.0 && (q.1 - y).abs() < 6.0) { y += 6.0; }
+                placed.push((x, y));
+                let short = |v: &serde_json::Value| { let s = v.as_str().unwrap_or(""); if s.starts_with("a forager") { "an older people's language".to_string() } else if s.starts_with("a ") { s.split(" (").next().unwrap_or(s).to_string() } else { s.to_string() } };
+                labels.push(((x - 12.0) as i32, y as i32, format!("{}: {} + {}, {}-{}", if p["kind"] == "colony" { "colony" } else { "trade" }, short(&p["lexifier"]), short(&p["substrate"]), p["from"], p["until"])));
+            }
+            std::fs::create_dir_all(dir.join("maps"))?;
+            crate::render::century_png(run, land, &run.snapshots[k], Some(&h.labels[k]), &labels, &dir.join("maps/creole-proposals.png"))?;
+        }
+        std::fs::write(dir.join("creole-proposals.json"), serde_json::to_string_pretty(&json!({
+            "_readme": "Proposals only, for DJ to approve (nothing is added to the chart). Where a creole could have formed: kind colony = a coast ruled from another landmass by another people (Earth: Haitian, Mauritian, Krio); kind trade = a coast linked by sea to another landmass's coast of another people (Earth: Lingua Franca, Chinook Jargon). Lasting two centuries or more from 1000 AFA. lexifier = the language giving most words (rulers' or traders'), substrate = the local language (the grammar's main other source). x,y in the 1000x500 grid; near = nearest canon town.",
+            "count": n,
+            "proposals": props,
+        }))?)?;
+    }
+    std::fs::write(dir.join("canon-dates.json"), serde_json::to_string_pretty(&json!({
+        "_readme": "Proposals only (DJ: write the dates of canon languages as proposals to approve). Use only entries whose evidence is \"run\"; the others are listed so nothing is silently missing. For each chart language the run matched on DJ's maps: runLineBegins = when its own line began in the run (the earliest ancestor shared with no other chart language), beside the chart's date; splitFromLineOf = chart languages whose lines it split from then; runLatestSplit = its last split (late ones are often the steering toward DJ's 1765 map drawing his borders, not history). Nothing in data/languages.json is changed.",
+        "proposals": props,
+    }))?)?;
+    Ok(())
+}
+
+fn nearest_lang(land: &Land, links: &Links, lab: &[u32], main: &[u16], start: usize, stock: u16) -> Option<u32> {
+    let mut seen = std::collections::HashSet::new();
+    let mut q = std::collections::VecDeque::new();
+    q.push_back((start, 0));
+    seen.insert(start);
+    while let Some((i, d)) = q.pop_front() {
+        if main[i] == stock && lab[i] != u32::MAX { return Some(lab[i]); }
+        if d > 60 { continue; }
+        for e in links.start[i] as usize..links.start[i + 1] as usize {
+            let j = links.to[e] as usize;
+            if seen.insert(j) { q.push_back((j, d + 1)); }
+        }
+    }
+    let _ = (land, NONE);
+    None
+}
+
+pub fn _unused(_: Value) {}
+
+
+// ------------------------------------------------------------------ names
+
+/// IPA to a plain spelling for a name (Latin letters only)
+pub fn romanise(ipa: &str) -> String {
+    let mut out = String::new();
+    let t: String = ipa.replace("t͡ɕ", "ch").replace("d͡ʑ", "j").replace("t͡s", "ts").replace("d͡z", "dz").replace("t͡ʃ", "ch").replace("d͡ʒ", "j");
+    for c in t.chars() {
+        let r = match c {
+            'a' | 'ɑ' => "a", 'e' | 'ɛ' | 'ə' | 'ɘ' | 'ɜ' => "e", 'i' | 'ɨ' => "i", 'o' | 'ɔ' | 'ɤ' => "o", 'u' | 'ɯ' | 'ʉ' => "u",
+            'y' => "y", 'ø' => "o",
+            'p' | 'ɸ' => "p", 'b' | 'β' | 'ɓ' => "b", 't' | 'ʈ' => "t", 'd' | 'ɖ' | 'ɗ' => "d", 'k' | 'c' | 'q' => "k", 'ɡ' | 'ɟ' => "g",
+            'f' => "f", 'v' => "v", 's' => "s", 'z' => "z", 'ʃ' | 'ɕ' | 'ʂ' => "sh", 'ʒ' | 'ʑ' | 'ʐ' => "zh", 'x' | 'χ' | 'ħ' | 'h' => "h", 'ɣ' => "gh",
+            'θ' => "th", 'm' => "m", 'n' | 'ɳ' | 'ɴ' => "n", 'ŋ' => "ng", 'ɲ' => "ny", 'l' | 'ɬ' => "l", 'r' | 'ɾ' => "r", 'j' | 'ʝ' => "y", 'w' => "w",
+            'ʰ' => "h", 'ʷ' => "w", 'ʲ' => "y", 'ː' => "", _ => "",
+        };
+        out.push_str(r);
+    }
+    // no doubled letters, no more than two consonants running
+    let mut clean = String::new();
+    let mut prev = ' ';
+    for c in out.chars() { if c != prev { clean.push(c); } prev = c; }
+    clean
+}
+
+/// easy to read as a name: no run of three consonant letters ('h' after a
+/// consonant counts as part of it), at most 11 letters
+fn sayable(n: &str) -> bool {
+    let v = |c: char| "aeiouy".contains(c.to_ascii_lowercase());
+    let cs: Vec<char> = n.chars().collect();
+    let mut run = 0;
+    for (k, &c) in cs.iter().enumerate() {
+        if v(c) { run = 0; continue; }
+        if c == 'h' && k > 0 && !v(cs[k - 1]) { continue; }
+        run += 1;
+        if run >= 3 { return false; }
+    }
+    cs.len() <= 11
+}
+
+fn cap(s: &str) -> String { let mut c = s.chars(); match c.next() { Some(f) => f.to_uppercase().collect::<String>() + c.as_str(), None => String::new() } }
+
+/// Names for the run's own languages, in the words of their nearest living
+/// relative on the chart (data/views.json, the word engine's 207 basic
+/// words): a word for the land it sat on (river, mountain, sea, forest,
+/// sand, grass, snow, earth) and one for people or speech. Older peoples with
+/// no family on the chart keep their placeholder.
+pub struct Namer { words: HashMap<String, Vec<String>>, glosses: Vec<String>, used: std::collections::HashSet<String> }
+
+impl Namer {
+    pub fn load() -> Option<Namer> {
+        let v: Value = serde_json::from_str(&std::fs::read_to_string(crate::grid::root().join("data/views.json")).ok()?).ok()?;
+        let glosses: Vec<String> = v["glosses"].as_array()?.iter().map(|g| g.as_str().unwrap_or("").to_string()).collect();
+        let mut words = HashMap::new();
+        for (id, l) in v["languages"].as_object()? {
+            let w: Vec<String> = l["words"].as_array()?.iter().map(|x| x.as_str().unwrap_or("").to_string()).collect();
+            words.insert(id.clone(), w);
+        }
+        Some(Namer { words, glosses, used: Default::default() })
+    }
+    fn word(&self, lang: &str, gloss: &str) -> Option<String> {
+        let k = self.glosses.iter().position(|g| g == gloss)?;
+        let w = self.words.get(lang)?.get(k)?;
+        let r = romanise(w);
+        if r.len() >= 2 { Some(r) } else { None }
+    }
+    /// relative: a chart language id with words; place: the gloss for its land
+    pub fn name(&mut self, relative: &str, place: &str, seed: u64) -> Option<String> {
+        let firsts = [place, "old", "red", "white", "black", "far"];
+        let seconds = ["man (human)", "tongue", "say", "mouth", "name"];
+        for t in 0..(firsts.len() * seconds.len()) {
+            let a = firsts[(t / seconds.len() + (seed as usize % 3) * (t / seconds.len()).min(1)) % firsts.len()];
+            let b = seconds[(t + seed as usize) % seconds.len()];
+            let (Some(x), Some(y)) = (self.word(relative, a), self.word(relative, b)) else { continue };
+            let x: String = x.chars().take(5).collect();
+            let y: String = y.chars().take(4).collect();
+            let n = cap(&format!("{x}{y}"));
+            if n.len() >= 4 && sayable(&n) && self.used.insert(n.clone()) { return Some(n); }
+        }
+        None
+    }
+}
+
+/// the gloss for what kind of land a cell is
+pub fn place_gloss(land: &Land, i: usize) -> &'static str {
+    if land.river[i] { return "river"; }
+    if land.band[i] >= 5 { return "mountain"; }
+    if land.coast[i] { return "sea"; }
+    match crate::prep::Biome::from(land.biome[i]) {
+        crate::prep::Biome::Desert => "sand",
+        crate::prep::Biome::Steppe | crate::prep::Biome::Savanna => "grass",
+        crate::prep::Biome::Tundra | crate::prep::Biome::Ice => "snow",
+        crate::prep::Biome::Jungle | crate::prep::Biome::Temperate | crate::prep::Biome::Boreal | crate::prep::Biome::Continental => "forest",
+        _ => "earth",
+    }
+}

@@ -151,7 +151,12 @@ const CONTACT_TYPOLOGY = readJson('data/history/contact-typology.json', null)?.l
 /** Andah's tamed animals and crops, their hearths and spread (scripts/build-domestication.js). */
 const DOMESTICATION = readJson('data/canon/domestication.json', null);
 /** Where each language lives: cold, dry, tropical, by the sea (scripts/build-environment.js). */
-const ENVIRONMENT = readJson('data/canon/environment.json', null);
+const ENVIRONMENT = (() => {
+    const env = readJson('data/canon/environment.json', null);
+    // high ground per language (sim/ export), as js/lang-project.js adds it
+    const ground = readJson('data/history/ground.json', null);
+    return env && ground ? { ...env, ground: ground.languages || {} } : env;
+})();
 /** Each language's faith and when it took it up (scripts/build-script-history.js). */
 const FAITHS = readJson('data/history/script-history.json', null)?.faiths || null;
 

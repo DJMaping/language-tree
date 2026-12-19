@@ -124,7 +124,7 @@ function pickModifier(victim, partner, pool, rng) {
  * ordinary lexical replacement uses — a therapeutically coined word is an
  * ordinary word from the moment it exists, and erodes like one.
  */
-export function planTherapy(entries, rng, { year, budget = REPAIR_BUDGET, thorough = false } = {}) {
+export function planTherapy(entries, rng, { year, budget = REPAIR_BUDGET, thorough = false, wider = [], pileup = false } = {}) {
     const live = entries.filter((e) => !e.retired && e.form?.length);
     if (live.length < 2) return [];
     /**
@@ -136,7 +136,17 @@ export function planTherapy(entries, rng, { year, budget = REPAIR_BUDGET, thorou
     const lexemes = live.filter((e) => !e.paradigm);
 
     const groups = new Map();
-    for (const e of live) {
+    /**
+     * PILE-UPS (19 Dec 2026; DJ: "change as much as you want"), for the
+     * language as spoken now: the wider vocabulary (lexicon/wider.js) is
+     * weighed too, and a form carrying more than PILEUP words gives way
+     * beyond its commonest PILEUP, whatever their classes. Before, Ocunese
+     * said 26 words as /e/ and Oulaonese 39 as /ra/. Earth's languages with
+     * crowded syllables (Mandarin) answered with compounds, as this does.
+     */
+    const PILEUP = 3;
+    const counted = pileup ? [...live, ...wider.filter((e) => !e.retired && e.form?.length)] : live;
+    for (const e of counted) {
         const key = e.form.map((p) => p.ipa).join('');
         if (!groups.has(key)) groups.set(key, []);
         groups.get(key).push(e);
@@ -195,6 +205,10 @@ export function planTherapy(entries, rng, { year, budget = REPAIR_BUDGET, thorou
                 // (the crowd presses only on a clash of one class: a noun beside a verb is told apart by its place)
                 const pressed = s > 0 && thorough ? s + Math.max(0, crowd) : s;
                 if (pressed > score) { score = pressed; worst = keeper; }
+            }
+            if (pileup && k >= PILEUP && (!worst || score < REPAIR_THRESHOLD)) {
+                const keeper = ordered.find((x) => !x.paradigm && (x.sameWordAs ?? x.id) !== (loser.sameWordAs ?? loser.id));
+                if (keeper) { candidates.push({ loser, keeper, score: REPAIR_THRESHOLD }); continue; }
             }
             if (worst && score >= REPAIR_THRESHOLD) candidates.push({ loser, keeper: worst, score });
         }

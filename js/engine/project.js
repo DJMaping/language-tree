@@ -26,20 +26,20 @@ import { derive } from './rng.js';
 import { mineProfile } from './phonology/profile.js';
 import { inferCharacter } from './character.js';
 import { colexifyProto } from './lexicon/colexify.js';
-import { parseWord, applyDelta, fromIpa, vowel } from './features.js';
+import { parseWord, applyDelta, fromIpa, vowel, wordToIpa } from './features.js';
 import { applyRule } from './soundchange/rule.js';
 import { generateInventory } from './phonology/inventory.js';
 import { buildPhonotactics, repairHiatus, repairClusters, repairCodas, syllabify, STRESS_RULES } from './phonology/phonotactics.js';
 import { tidyLexicon, reduceFrequent } from './phonology/tidy.js';
 import { buildRomanisation, freezeSpellings, spellEntry } from './phonology/romanise.js';
 import { conceptList } from './lexicon/swadesh.js';
-import { generateLexicon, buildPools } from './lexicon/roots.js';
+import { generateLexicon, buildPools, classOf } from './lexicon/roots.js';
 import { generateAffixes, deriveLexemes } from './lexicon/derivation.js';
 import { evolveLexicon, inventoryFromLexicon, diffInventories } from './soundchange/apply.js';
 import { generateChangeSet, retime, rateWarning, EARTH_VOWELS } from './soundchange/generate.js';
 import { CATALOGUE } from './soundchange/catalogue.js';
 import { pushStep, newHistory, forkHistory } from './lexicon/etymology.js';
-import { makeLoans, arealFeatures } from './contact.js';
+import { makeLoans, arealFeatures, adapt as adaptLoan } from './contact.js';
 import { buildParadigms, paradigmFromEntries } from './morphology/paradigm.js';
 import { applyReplacements, CORE_LOAN_CEILING } from './lexicon/replacement.js';
 import { planTherapy } from './lexicon/therapy.js';
@@ -55,9 +55,9 @@ import { markIrregulars, applySuppletion, renewIrregulars } from './morphology/i
 import { buildArticleSystem, applyArticles } from './morphology/articles.js';
 import { buildMoodSystem, applyMoods } from './morphology/moods.js';
 import { buildEvidentialSystem, applyEvidentials, evidentialState } from './morphology/evidentials.js';
-import { MODERN, coinModern, internationalism } from './lexicon/modern.js';
+import { MODERN, LASTNU_FROM, coinModern, internationalism } from './lexicon/modern.js';
 import { speciesOfFamily, speciesConcepts, coinSpecies, borrowSpecies } from './lexicon/species.js';
-import { SACRED, faithLoans } from './lexicon/faith.js';
+import { TRADE_SHARE, SACRED, faithLoans } from './lexicon/faith.js';
 import { environmentConcepts, coinEnvironment } from './lexicon/environment.js';
 import { compoundWider, composeTens } from './lexicon/compounds.js';
 import { generateSyntax } from './syntax/parameters.js';
@@ -629,6 +629,9 @@ export function evolve(parentState, changeSet, opts = {}) {
         year: changeSet.to,
         // (the language as spoken now repairs every clash it will not bear; its past as it always did: lexicon/therapy.js)
         thorough: !!opts.present,
+        // pile-ups on one form, the wider words among them, in the present only
+        wider: opts.present ? entriesAfterReplacement.filter((e) => e.wider) : [],
+        pileup: !!opts.present,
     });
     const repaired = therapyEvents.length
         ? applyReplacements(entriesAfterReplacement, therapyEvents, parentPt)
@@ -1006,6 +1009,18 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
      * keep what their parent drew, so they stay alike.
      */
     const targetCache = new Map();
+    /**
+     * Where a language lives, as one lean: +1 warm and wet (tropical, not
+     * dry), -1 cold, polar or dry (deserts and steppes: little tree cover),
+     * 0 between or unknown (data/canon/environment.json, from DJ's atlas).
+     */
+    function climateOf(node) {
+        const e = environment?.languages?.[node.id];
+        if (!e) return 0;
+        if (e.cold || e.polar || e.dry) return -1;
+        return e.tropical ? 1 : 0;
+    }
+
     function targetsOf(node) {
         if (targetCache.has(node.id)) return targetCache.get(node.id);
         let t;
@@ -1033,10 +1048,25 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
                  * of 3.5 per split gave a 300-year leaf the jump of a
                  * 3,000-year branch. The unrounded size is carried down.
                  */
+                /**
+                 * CLIMATE (DJ, 19 Dec 2026: "absolutely yes", geography should
+                 * show in how a language sounds). On Earth, consonant inventories
+                 * and syllable complexity rise where it is colder, drier and less
+                 * wooded (Maddieson & Coupé 2015, 663 languages), and running
+                 * speech is more sonorous where it is warm (Maddieson 2018,
+                 * Frontiers in Communication 3:28). The effect is a lean between
+                 * families, not a law (it is not found within families), so it
+                 * moves where a lineage drifts, never what it starts from. Set at
+                 * about twice Earth's strength, as DJ asked that it show. Humidity
+                 * and tone (Everett, Blasi & Roberts 2015) is left out: it failed
+                 * three replications (2016, 2018, 2024). Same draws as before, so
+                 * nothing but the lean moves.
+                 */
+                const clim = climateOf(node);
                 if (p.c != null) {
                     const life = Math.max(0.15, Math.min(4, (lifeEnd(node) - node.born) / 1000));
                     const s = 0.22 * Math.sqrt(life);
-                    t.cRaw = Math.max(6, Math.min(80, (p.cRaw ?? p.c) * Math.exp(r.gaussian(-s * s / 2, s))));
+                    t.cRaw = Math.max(6, Math.min(80, (p.cRaw ?? p.c) * Math.exp(r.gaussian(-s * s / 2 - 0.12 * clim * Math.sqrt(life), s))));
                     t.c = Math.round(t.cRaw);
                 }
                 /**
@@ -1066,10 +1096,10 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
                  * had reached.
                  */
                 const lifeK = Math.max(0.15, Math.min(4, (lifeEnd(node) - node.born) / 1000));
-                t.open = p.open ? !r.bool(0.05) : r.bool(1 - Math.exp(-OPEN_RATE * lifeK));
+                t.open = p.open ? !r.bool(0.05) : r.bool(1 - Math.exp(-OPEN_RATE * Math.exp(0.8 * clim) * lifeK));
                 // the other way: a lineage drawn to heavy clusters (Common Slavic lost its weak
                 // vowels family-wide, leaving Polish zdzblo and Russian vzglyad); never both at once
-                const toClosed = r.bool(1 - Math.exp(-CLOSED_RATE * lifeK));
+                const toClosed = r.bool(1 - Math.exp(-CLOSED_RATE * Math.exp(-0.8 * clim) * lifeK));
                 t.closed = t.open ? false : p.closed ? !r.bool(0.05) : toClosed;
             }
         }
@@ -1129,6 +1159,12 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
         } else {
             const parent = driftOf(byId.get(node.parentId));
             for (const [id, m] of Object.entries(parent)) out[id] = m * derive(cfg.seed, rollOf(node), `drift:${id}`).lognormal(0.25);
+            // high ground: ejectives cluster near Earth's inhabited highlands
+            // (Everett 2013, PLOS ONE 8:e65275; five of six regions), so a
+            // people living high leans to making them (DJ, 19 Dec 2026: climate
+            // and ground should show, about twice Earth's lean)
+            const high = environment?.ground?.[node.id]?.highGround;
+            if (high != null && out.glottalisation != null) out.glottalisation *= Math.exp(2.5 * Math.min(1, high / 0.3));
         }
         driftCache.set(node.id, out);
         return out;
@@ -1594,6 +1630,48 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
      * year each thing arrives, if the language is spoken then. How readily it
      * borrows from Lastnu is the language's own draw.
      */
+    /**
+     * Before Lastnu, the great trade languages lent modern words (DJ, 19 Dec
+     * 2026: "sometimes it will get it from Emaran or Dahen, or other major
+     * economic languages"; Emaran through the Ayuman colonial age, Dahen
+     * "post 1680, mostly post 1715"), as Portuguese lent across the Indian
+     * Ocean in the 1500s and French across Europe in the 1700s. A language in
+     * contact with one when the thing arrives (data/history/contact.json) may
+     * take that language's word, as readily as it borrows at all, on a stream
+     * of its own. The colonial age is the history simulation's: rule from
+     * overseas from 1350.
+     */
+    const TRADE_LANGS = [
+        { line: /(^|-)emaran$/, from: 1350, until: 1766, rate: () => 1 },
+        { line: /^(standard-dahen|dahen|atirhan-dahen)$/, from: 1680, until: 1766, rate: (y) => (y >= 1715 ? 1 : 0.4) },
+    ];
+    function tradeModern(m, now, node, open) {
+        const r = derive(cfg.seed, rollOf(node), 'modern-trade', m.gloss);
+        // DJ's arrows (the Emaran ones are the colonial age's) and the simulation's contacts; a tie lasts a century past its end, or on if open
+        const met = borrowings
+            .filter((c) => c.toId === node.id && c.fromId && (c.from ?? c.year ?? Infinity) <= m.year && (c.until == null || c.until + 100 >= m.year))
+            .map((c) => ({ c, t: TRADE_LANGS.find((t) => t.line.test(c.fromId) && m.year >= t.from && m.year < t.until) }))
+            .filter((x) => x.t)
+            .sort((a, b) => (b.c.strength ?? 0) - (a.c.strength ?? 0) || a.c.fromId.localeCompare(b.c.fromId))[0];
+        // after 1700 Lastnu lends most new words, the trade languages some
+        if (!met || !r.bool(open * (m.year < LASTNU_FROM ? 0.6 : 0.15) * met.t.rate(m.year))) return null;
+        const donorNode = byId.get(met.c.fromId);
+        const donor = donorNode ? lineageAt(donorNode, m.year) : resolveExternal ? resolveExternal(met.c.fromId, m.year) : null;
+        const w = donor?.entries?.find((e) => e.gloss === m.gloss && !e.retired && !e.paradigm);
+        if (!w || now.entries.some((e) => e.gloss === m.gloss && !e.retired)) return null;
+        const form = adaptLoan(w.form, now);
+        if (!form?.length) return null;
+        return {
+            form, ipa: wordToIpa(form), gloss: m.gloss, pos: 'n', domain: 'modern', core: false,
+            rank: 260 + Math.round(r.float(0, 120)), zipf: 0, class: classOf(form, 'n'), syllables: syllabify(form, now.phonotactics).length,
+            irregular: false, derivedFrom: null, wider: true,
+            id: `modern:${m.gloss}:trade`,
+            loan: { from: met.c.fromId, borrowingId: 'modern-trade', kind: 'loan', strength: 1, year: m.year, label: 'a trade language', donorForm: w.ipa, adapted: wordToIpa(form) !== w.ipa },
+            modern: { year: m.year, strategy: 'loan', analogue: m.analogue, trade: met.c.fromId },
+            enteredAt: m.year,
+        };
+    }
+
     function modernOf(node, cs, founding, upTo) {
         const out = [];
         const open = derive(cfg.seed, rollOf(node), 'modern-openness').float(0, 1);
@@ -1604,6 +1682,8 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
             const origin = lastnu?.words?.[m.gloss]?.from;
             const isOrigin = !!origin && onLineOf(origin, node.id);
             if (m.year > node.born && m.year <= cs.to && m.year <= upTo) {
+                const t = !isOrigin ? tradeModern(m, now, node, open) : null;
+                if (t) { out.push(t); continue; }
                 const w = coinModern(m, now, node, { open, lastnu, rng, isOrigin });
                 if (w) { out.push(w); continue; }
             }
@@ -1658,14 +1738,29 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
      * language (its words are its own) or already has them from its mother.
      */
     function faithOf(node, cs, founding, upTo) {
-        const f = faiths?.[node.id];
+        let f = faiths?.[node.id];
+        let share = 1;
+        /**
+         * No faith of its own in its lifetime: its trade partners' faith,
+         * through them and at a quarter of the rate (lexicon/faith.js
+         * TRADE_SHARE), from the first contact with a believer (contact.json).
+         */
+        if (!f || f.year > cs.to || f.year > upTo) {
+            const own = f?.faith;
+            const met = (contact?.map || [])
+                .filter((m) => m.toId === node.id && faiths?.[m.fromId] && faiths[m.fromId].faith !== own && SACRED[faiths[m.fromId].faith])
+                .map((m) => ({ faith: faiths[m.fromId].faith, year: Math.max(m.year ?? m.from ?? 0, faiths[m.fromId].year) }))
+                .filter((x) => x.year >= node.born && x.year <= cs.to && x.year <= upTo)
+                .sort((a, b) => a.year - b.year || a.faith.localeCompare(b.faith))[0];
+            if (met) { f = met; share = TRADE_SHARE; }
+        }
         const S = f && SACRED[f.faith];
         if (!S || f.year < node.born || f.year > cs.to || f.year > upTo) return [];
         for (let id = node.id, n = 0; id && n < 60; id = byId.get(id)?.parentId, n++) if (id === S.lang) return [];
         if (founding.entries.some((e) => e.faith?.name === f.faith)) return [];
         const sacredNode = byId.get(S.lang);
         const sacred = sacredNode ? lineageAt(sacredNode, S.year) : resolveExternal ? resolveExternal(S.lang, S.year) : null;
-        return faithLoans(f.faith, sacred, soundsAt(node, founding, f.year), f.year, (g) => derive(cfg.seed, rollOf(node), 'faith', g));
+        return faithLoans(f.faith, sacred, soundsAt(node, founding, f.year), f.year, (g) => derive(cfg.seed, rollOf(node), 'faith', g), share);
     }
 
     /** The fine words of the land the language lives in, coined at its birth where it lacks them (lexicon/environment.js). */

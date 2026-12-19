@@ -125,6 +125,11 @@ export async function loadLangConfigs() {
         const res = await fetch(DATA('canon/environment.json'), { cache: 'no-store' });
         if (res.ok) ENVIRONMENT = await res.json();
     } catch { /* no climate data: no fine words of the land */ }
+    // how much of each language's land is high ground (sim/, andah-sim export), for the ejectives' lean
+    try {
+        const res = await fetch(DATA('history/ground.json'), { cache: 'no-store' });
+        if (res.ok && ENVIRONMENT) ENVIRONMENT = { ...ENVIRONMENT, ground: (await res.json()).languages || {} };
+    } catch { /* no ground data: no lean from it */ }
     try {
         const res = await fetch(DATA('history/script-history.json'), { cache: 'no-store' });
         if (res.ok) FAITHS = (await res.json()).faiths || null;

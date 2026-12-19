@@ -140,7 +140,7 @@ function hasEffect(rule, probe, pt) {
  * Inflected forms are left out of the count. Case syncretism by sound change
  * is how case systems collapse, and that collapse is meant to happen.
  */
-const FUNCTIONAL_LOAD_SCALE = 0.006;
+const FUNCTIONAL_LOAD_SCALE = 0.003;
 
 /**
  * The typology gate (DJ, 15 Oct 2026: tune toward Earth). Measured against

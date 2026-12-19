@@ -1,0 +1,1883 @@
+{
+  "_readme": "Chart languages (data/languages.json) matched by name in the Andah wiki (Documents/miraheze-local/Andah-Wiki, all .md files, recursive). Match = case-insensitive whole-word (letters/digits do not touch the match). For names with a leading Proto-, Old, Middle or Modern, the bare name is also searched. Variants with fewer than 4 letters are skipped. Hits = occurrences across all variants, each text position counted once. files = up to 3 wiki paths (relative to the wiki folder), most hits first. common_word: true where the name is an ordinary English word (hand list) or a one-word name appears in all-lowercase running text, so its hits may be false positives. Only languages with hits > 0 are listed.",
+  "languages": {
+    "proto-alzuria-ayuman": {
+      "name": "Proto-Alzuria-Ayuman",
+      "hits": 33,
+      "files": [
+        "Articles/List of languages by total number of speakers.md",
+        "Articles/List of languages by number of native speakers.md"
+      ]
+    },
+    "alqiran": {
+      "name": "Alqiran",
+      "hits": 96,
+      "files": [
+        "Articles/Taval.md",
+        "Articles/Iainoa.md",
+        "Articles/Andsaudare.md"
+      ]
+    },
+    "proto-hujan": {
+      "name": "Proto-Hujan",
+      "hits": 6,
+      "files": [
+        "Articles/Massir.md",
+        "Articles/North Massir.md",
+        "Articles/Ucrua.md"
+      ]
+    },
+    "old-iroan": {
+      "name": "Old Iroan",
+      "hits": 5,
+      "files": [
+        "Articles/Haiza.md",
+        "Articles/Ihner.md",
+        "Articles/Migoku.md"
+      ]
+    },
+    "eosl": {
+      "name": "Eosl",
+      "hits": 4,
+      "files": [
+        "Articles/Central Ayuma.md",
+        "Articles/Hkuqo.md"
+      ]
+    },
+    "heoan": {
+      "name": "Heoan",
+      "hits": 4,
+      "files": [
+        "Articles/Central Ayuma.md",
+        "Articles/Hkuqo.md"
+      ]
+    },
+    "hkuqoan": {
+      "name": "Hkuqoan",
+      "hits": 14,
+      "files": [
+        "Articles/Hkuqo.md",
+        "Articles/Ayuma.md",
+        "Articles/Central Ayuma.md"
+      ]
+    },
+    "proto-alzurian": {
+      "name": "Proto-Alzurian",
+      "hits": 90,
+      "files": [
+        "Articles/1684 Ayuman Cup.md",
+        "Articles/List of FLLA World Cup hosts.md",
+        "Articles/Acrana.md"
+      ]
+    },
+    "proto-kaalsite": {
+      "name": "Proto-Kaalsite",
+      "hits": 14,
+      "files": [
+        "Articles/Tusil River.md",
+        "Articles/Alzuria (region).md",
+        "Articles/Central Ayuma.md"
+      ]
+    },
+    "ancient-kaalsite": {
+      "name": "Ancient Kaalsite",
+      "hits": 5,
+      "files": [
+        "Articles/Tusil River.md",
+        "Articles/Alzuria (region).md"
+      ]
+    },
+    "old-kaalsite": {
+      "name": "Old Kaalsite",
+      "hits": 14,
+      "files": [
+        "Articles/Tusil River.md",
+        "Articles/Alzuria (region).md",
+        "Articles/Central Ayuma.md"
+      ]
+    },
+    "middle-kaalsite": {
+      "name": "Middle Kaalsite",
+      "hits": 14,
+      "files": [
+        "Articles/Tusil River.md",
+        "Articles/Alzuria (region).md",
+        "Articles/Central Ayuma.md"
+      ]
+    },
+    "kaalsite": {
+      "name": "Kaalsite",
+      "hits": 14,
+      "files": [
+        "Articles/Tusil River.md",
+        "Articles/Alzuria (region).md",
+        "Articles/Central Ayuma.md"
+      ]
+    },
+    "aiisaran": {
+      "name": "Aiisaran",
+      "hits": 2,
+      "files": [
+        "Articles/Tusil River.md"
+      ]
+    },
+    "proto-ukhdari": {
+      "name": "Proto-Ukhdari",
+      "hits": 237,
+      "files": [
+        "Articles/1760 FLLA World Cup.md",
+        "Articles/Ukhdari.md",
+        "Articles/1732 FLLA World Cup.md"
+      ]
+    },
+    "old-ukhdari": {
+      "name": "Old Ukhdari",
+      "hits": 237,
+      "files": [
+        "Articles/1760 FLLA World Cup.md",
+        "Articles/Ukhdari.md",
+        "Articles/1732 FLLA World Cup.md"
+      ]
+    },
+    "middle-ukhdari": {
+      "name": "Middle Ukhdari",
+      "hits": 237,
+      "files": [
+        "Articles/1760 FLLA World Cup.md",
+        "Articles/Ukhdari.md",
+        "Articles/1732 FLLA World Cup.md"
+      ]
+    },
+    "ukhdari": {
+      "name": "Ukhdari",
+      "hits": 237,
+      "files": [
+        "Articles/1760 FLLA World Cup.md",
+        "Articles/Ukhdari.md",
+        "Articles/1732 FLLA World Cup.md"
+      ],
+      "common_word": true
+    },
+    "ealdorii": {
+      "name": "Ealdorii",
+      "hits": 152,
+      "files": [
+        "Articles/Ealdorii.md",
+        "Articles/1736 FLLA World Cup.md",
+        "Articles/List of states with nuclear weapons.md"
+      ],
+      "common_word": true
+    },
+    "old-seljan": {
+      "name": "Old Seljan",
+      "hits": 15,
+      "files": [
+        "Articles/Ikzen.md",
+        "Articles/Urbiqu.md",
+        "Articles/Central Ayuma.md"
+      ]
+    },
+    "paditoran": {
+      "name": "Paditoran",
+      "hits": 2,
+      "files": [
+        "Articles/Ealdorii.md"
+      ]
+    },
+    "tybardan": {
+      "name": "Tybardan",
+      "hits": 2,
+      "files": [
+        "Articles/Ealdorii.md"
+      ]
+    },
+    "old-fravala": {
+      "name": "Old Fravala",
+      "hits": 17,
+      "files": [
+        "Articles/Ilicuhe.md",
+        "Articles/Eldjo.md",
+        "Articles/Ayuma.md"
+      ]
+    },
+    "old-vascohn": {
+      "name": "Old Vascohn",
+      "hits": 2,
+      "files": [
+        "Articles/Zenashan.md"
+      ]
+    },
+    "middle-vascohn": {
+      "name": "Middle Vascohn",
+      "hits": 2,
+      "files": [
+        "Articles/Zenashan.md"
+      ]
+    },
+    "vascohn": {
+      "name": "Vascohn",
+      "hits": 2,
+      "files": [
+        "Articles/Zenashan.md"
+      ]
+    },
+    "zenashan": {
+      "name": "Zenashan",
+      "hits": 53,
+      "files": [
+        "Articles/Zenashan.md",
+        "Articles/Ealdorii.md",
+        "Articles/Samarran Mountains.md"
+      ],
+      "common_word": true
+    },
+    "nasucisan": {
+      "name": "Nasucisan",
+      "hits": 7,
+      "files": [
+        "Articles/Acrana.md",
+        "Articles/List of languages by total number of speakers.md",
+        "Articles/List of languages by number of native speakers.md"
+      ]
+    },
+    "acranan": {
+      "name": "Acranan",
+      "hits": 23,
+      "files": [
+        "Articles/Acrana.md",
+        "Articles/Eparia.md",
+        "Articles/Samarran Mountains.md"
+      ]
+    },
+    "ecossian": {
+      "name": "Ecossian",
+      "hits": 6,
+      "files": [
+        "Articles/Easuhura.md",
+        "Articles/Emara.md",
+        "Articles/Samarran Mountains.md"
+      ]
+    },
+    "old-easuhuran": {
+      "name": "Old Easuhuran",
+      "hits": 147,
+      "files": [
+        "Articles/Easuhura.md",
+        "Articles/1764 FLLA World Cup.md",
+        "Articles/Elja and Munusia.md"
+      ]
+    },
+    "easuhuran": {
+      "name": "Easuhuran",
+      "hits": 147,
+      "files": [
+        "Articles/Easuhura.md",
+        "Articles/1764 FLLA World Cup.md",
+        "Articles/Elja and Munusia.md"
+      ]
+    },
+    "delare": {
+      "name": "Delare",
+      "hits": 8,
+      "files": [
+        "Articles/Easuhura.md",
+        "Articles/Demographics of the Easuhura.md"
+      ]
+    },
+    "elenin": {
+      "name": "Elenin",
+      "hits": 8,
+      "files": [
+        "Articles/Easuhura.md",
+        "Articles/Demographics of the Easuhura.md"
+      ]
+    },
+    "rozoans": {
+      "name": "Rozoans",
+      "hits": 2,
+      "files": [
+        "Articles/Lycroa.md"
+      ]
+    },
+    "healderem": {
+      "name": "Healderem",
+      "hits": 2,
+      "files": [
+        "Articles/Emara.md"
+      ]
+    },
+    "saetnde": {
+      "name": "Saetnde",
+      "hits": 18,
+      "files": [
+        "Articles/List of languages by total number of speakers.md",
+        "Articles/List of languages by number of native speakers.md"
+      ]
+    },
+    "old-emaran": {
+      "name": "Old Emaran",
+      "hits": 294,
+      "files": [
+        "Articles/1728 FLLA World Cup.md",
+        "Articles/Emara.md",
+        "Articles/1704 FLLA World Cup.md"
+      ]
+    },
+    "middle-emaran": {
+      "name": "Middle Emaran",
+      "hits": 294,
+      "files": [
+        "Articles/1728 FLLA World Cup.md",
+        "Articles/Emara.md",
+        "Articles/1704 FLLA World Cup.md"
+      ]
+    },
+    "emaran": {
+      "name": "Emaran",
+      "hits": 294,
+      "files": [
+        "Articles/1728 FLLA World Cup.md",
+        "Articles/Emara.md",
+        "Articles/1704 FLLA World Cup.md"
+      ]
+    },
+    "old-lycroan": {
+      "name": "Old Lycroan",
+      "hits": 250,
+      "files": [
+        "Articles/1744 FLLA World Cup.md",
+        "Articles/Lycroa.md",
+        "Articles/1732 FLLA World Cup.md"
+      ]
+    },
+    "vestorian": {
+      "name": "Vestorian",
+      "hits": 13,
+      "files": [
+        "Articles/Easuhura.md",
+        "Articles/Ryska River.md",
+        "Articles/Samarran Mountains.md"
+      ]
+    },
+    "sianan": {
+      "name": "Sianan",
+      "hits": 29,
+      "files": [
+        "Articles/Siana.md",
+        "Articles/Sanagara.md",
+        "Articles/Ayuma.md"
+      ]
+    },
+    "kinsamfer": {
+      "name": "Kinsamfer",
+      "hits": 2,
+      "files": [
+        "Articles/West Ayuma.md"
+      ]
+    },
+    "ersuckl": {
+      "name": "Ersuckl",
+      "hits": 20,
+      "files": [
+        "Articles/Moaneill.md",
+        "Articles/Atirha.md",
+        "Articles/East Atirha.md"
+      ]
+    },
+    "eute": {
+      "name": "Eute",
+      "hits": 1,
+      "files": [
+        "Articles/Merela Sta.md"
+      ]
+    },
+    "vulime": {
+      "name": "Vulime",
+      "hits": 29,
+      "files": [
+        "Articles/1736 FLLA World Cup.md",
+        "Articles/Verusa.md",
+        "Articles/1732 FLLA World Cup.md"
+      ]
+    },
+    "old-ioithin": {
+      "name": "Old Ioithin",
+      "hits": 1,
+      "files": [
+        "Articles/West Ayuma.md"
+      ]
+    },
+    "syrceall": {
+      "name": "Syrceall",
+      "hits": 3,
+      "files": [
+        "Articles/Palina.md",
+        "Articles/Vayvele.md",
+        "Articles/Verusa.md"
+      ]
+    },
+    "verusan": {
+      "name": "Verusan",
+      "hits": 130,
+      "files": [
+        "Articles/1736 FLLA World Cup.md",
+        "Articles/Verusa.md",
+        "Articles/1760 FLLA World Cup.md"
+      ]
+    },
+    "uularin": {
+      "name": "Uularin",
+      "hits": 31,
+      "files": [
+        "Articles/Uularin.md",
+        "Articles/Fermori.md",
+        "Articles/List of countries by natural gas proven reserves.md"
+      ]
+    },
+    "iapima": {
+      "name": "Iapima",
+      "hits": 1,
+      "files": [
+        "Articles/Lydroa.md"
+      ]
+    },
+    "surtan": {
+      "name": "Surtan",
+      "hits": 4,
+      "files": [
+        "Articles/List of languages by total number of speakers.md",
+        "Articles/Fermori.md",
+        "Articles/List of languages by number of native speakers.md"
+      ]
+    },
+    "yvian": {
+      "name": "Yvian",
+      "hits": 4,
+      "files": [
+        "Articles/Estijan.md",
+        "Articles/Blue River.md",
+        "Articles/Darewa.md"
+      ]
+    },
+    "old-estijan": {
+      "name": "Old Estijan",
+      "hits": 530,
+      "files": [
+        "Articles/Estijan.md",
+        "Articles/List of states with nuclear weapons.md",
+        "Articles/Raveria.md"
+      ]
+    },
+    "middle-estijan": {
+      "name": "Middle Estijan",
+      "hits": 530,
+      "files": [
+        "Articles/Estijan.md",
+        "Articles/List of states with nuclear weapons.md",
+        "Articles/Raveria.md"
+      ]
+    },
+    "estijan": {
+      "name": "Estijan",
+      "hits": 530,
+      "files": [
+        "Articles/Estijan.md",
+        "Articles/List of states with nuclear weapons.md",
+        "Articles/Raveria.md"
+      ],
+      "common_word": true
+    },
+    "lydroan": {
+      "name": "Lydroan",
+      "hits": 10,
+      "files": [
+        "Articles/Lydroa.md",
+        "Articles/Ryska River.md",
+        "Articles/Enina.md"
+      ]
+    },
+    "southern-yvian": {
+      "name": "Southern Yvian",
+      "hits": 1,
+      "files": [
+        "Articles/Darewa.md"
+      ]
+    },
+    "dabdan": {
+      "name": "Dabdan",
+      "hits": 2,
+      "files": [
+        "Articles/Backstab War.md"
+      ]
+    },
+    "hadan": {
+      "name": "Hadan",
+      "hits": 15,
+      "files": [
+        "Articles/Eldjo.md",
+        "Articles/Ayuma.md",
+        "Articles/Darewa.md"
+      ]
+    },
+    "fermorian": {
+      "name": "Fermorian",
+      "hits": 20,
+      "files": [
+        "Articles/Fermori.md",
+        "Articles/1740 FLLA World Cup.md",
+        "Articles/Heiso.md"
+      ]
+    },
+    "varer": {
+      "name": "Varer",
+      "hits": 1,
+      "files": [
+        "Articles/Estijan.md"
+      ]
+    },
+    "rakoka": {
+      "name": "Rakoka",
+      "hits": 2,
+      "files": [
+        "Articles/North Ayuma.md"
+      ]
+    },
+    "old-marame": {
+      "name": "Old Marame",
+      "hits": 1,
+      "files": [
+        "Articles/Estijan.md"
+      ]
+    },
+    "middle-marame": {
+      "name": "Middle Marame",
+      "hits": 1,
+      "files": [
+        "Articles/Estijan.md"
+      ]
+    },
+    "marame": {
+      "name": "Marame",
+      "hits": 1,
+      "files": [
+        "Articles/Estijan.md"
+      ]
+    },
+    "kutone": {
+      "name": "Kutone",
+      "hits": 3,
+      "files": [
+        "Articles/North Ayuma.md",
+        "Articles/Estijan.md"
+      ]
+    },
+    "proto-amnant": {
+      "name": "Proto-Amnant",
+      "hits": 23,
+      "files": [
+        "Articles/Amnant Mountains.md",
+        "Articles/Untschalle.md",
+        "Articles/Raveria.md"
+      ]
+    },
+    "hiliyite": {
+      "name": "Hiliyite",
+      "hits": 5,
+      "files": [
+        "Articles/West Ayuma.md",
+        "Articles/Palina.md",
+        "Articles/Vayvele.md"
+      ]
+    },
+    "proto-tainabide": {
+      "name": "Proto-Tainabide",
+      "hits": 4,
+      "files": [
+        "Articles/Raveria.md",
+        "Articles/Ikzen.md"
+      ]
+    },
+    "ikzen": {
+      "name": "Ikzen",
+      "hits": 59,
+      "files": [
+        "Articles/Ikzen.md",
+        "Articles/Lists of countries by mineral production.md",
+        "Articles/North Ayuma.md"
+      ],
+      "common_word": true
+    },
+    "urbiqu": {
+      "name": "Urbiqu",
+      "hits": 39,
+      "files": [
+        "Articles/Urbiqu.md",
+        "Articles/North Ayuma.md",
+        "Articles/Alzuria (region).md"
+      ],
+      "common_word": true
+    },
+    "duhmi": {
+      "name": "Duhmi",
+      "hits": 6,
+      "files": [
+        "Articles/Ikzen.md",
+        "Articles/Tonder.md",
+        "Articles/Ealdorii.md"
+      ]
+    },
+    "proto-arten": {
+      "name": "Proto-Arten",
+      "hits": 185,
+      "files": [
+        "Articles/Vurahi.md",
+        "Articles/Timeline of Arten history.md",
+        "Articles/Areoix Lie.md"
+      ]
+    },
+    "passonin": {
+      "name": "Passonin",
+      "hits": 6,
+      "files": [
+        "Articles/List of languages by total number of speakers.md",
+        "Articles/Ihner.md",
+        "Articles/List of languages by number of native speakers.md"
+      ]
+    },
+    "iberi": {
+      "name": "Iberi",
+      "hits": 1,
+      "files": [
+        "Articles/Hkuqo.md"
+      ]
+    },
+    "surtazian": {
+      "name": "Surtazian",
+      "hits": 1,
+      "files": [
+        "Articles/Taoisia.md"
+      ]
+    },
+    "hujan": {
+      "name": "Hujan",
+      "hits": 6,
+      "files": [
+        "Articles/Massir.md",
+        "Articles/North Massir.md",
+        "Articles/Ucrua.md"
+      ]
+    },
+    "iroan": {
+      "name": "Iroan",
+      "hits": 5,
+      "files": [
+        "Articles/Haiza.md",
+        "Articles/Ihner.md",
+        "Articles/Migoku.md"
+      ]
+    },
+    "old-ealdorii": {
+      "name": "Old Ealdorii",
+      "hits": 152,
+      "files": [
+        "Articles/Ealdorii.md",
+        "Articles/1736 FLLA World Cup.md",
+        "Articles/List of states with nuclear weapons.md"
+      ]
+    },
+    "middle-ealdorii": {
+      "name": "Middle Ealdorii",
+      "hits": 152,
+      "files": [
+        "Articles/Ealdorii.md",
+        "Articles/1736 FLLA World Cup.md",
+        "Articles/List of states with nuclear weapons.md"
+      ]
+    },
+    "fravala": {
+      "name": "Fravala",
+      "hits": 17,
+      "files": [
+        "Articles/Ilicuhe.md",
+        "Articles/Eldjo.md",
+        "Articles/Ayuma.md"
+      ]
+    },
+    "seljan": {
+      "name": "Seljan",
+      "hits": 15,
+      "files": [
+        "Articles/Ikzen.md",
+        "Articles/Urbiqu.md",
+        "Articles/Central Ayuma.md"
+      ]
+    },
+    "proto-vasconian": {
+      "name": "Proto-Vasconian",
+      "hits": 3,
+      "files": [
+        "Articles/Acrana.md",
+        "Articles/Samarran Mountains.md"
+      ]
+    },
+    "middle-easuhuran": {
+      "name": "Middle Easuhuran",
+      "hits": 147,
+      "files": [
+        "Articles/Easuhura.md",
+        "Articles/1764 FLLA World Cup.md",
+        "Articles/Elja and Munusia.md"
+      ]
+    },
+    "danocian": {
+      "name": "Danocian",
+      "hits": 15,
+      "files": [
+        "Articles/Danocia.md",
+        "Articles/List of states with nuclear weapons.md",
+        "Articles/North Ayuma.md"
+      ]
+    },
+    "koruchi": {
+      "name": "Koruchi",
+      "hits": 11,
+      "files": [
+        "Articles/Koruch.md",
+        "Articles/Danocia.md",
+        "Articles/North Ayuma.md"
+      ]
+    },
+    "ezmeh": {
+      "name": "Ezmeh",
+      "hits": 1,
+      "files": [
+        "Articles/Praesyu.md"
+      ]
+    },
+    "eastern-verusan": {
+      "name": "Eastern Verusan",
+      "hits": 1,
+      "files": [
+        "Articles/Verusa.md"
+      ]
+    },
+    "middle-lycroan": {
+      "name": "Middle Lycroan",
+      "hits": 250,
+      "files": [
+        "Articles/1744 FLLA World Cup.md",
+        "Articles/Lycroa.md",
+        "Articles/1732 FLLA World Cup.md"
+      ]
+    },
+    "lycroan": {
+      "name": "Lycroan",
+      "hits": 250,
+      "files": [
+        "Articles/1744 FLLA World Cup.md",
+        "Articles/Lycroa.md",
+        "Articles/1732 FLLA World Cup.md"
+      ]
+    },
+    "ioithin": {
+      "name": "Ioithin",
+      "hits": 1,
+      "files": [
+        "Articles/West Ayuma.md"
+      ]
+    },
+    "proto-mahen": {
+      "name": "Proto-Mahen",
+      "hits": 3,
+      "files": [
+        "Articles/Economy of Ashain.md",
+        "Articles/Exilium.md",
+        "Articles/Great Imperial War.md"
+      ]
+    },
+    "old-veruni": {
+      "name": "Old Veruni",
+      "hits": 1,
+      "files": [
+        "Articles/Taoisia.md"
+      ]
+    },
+    "veruni": {
+      "name": "Veruni",
+      "hits": 1,
+      "files": [
+        "Articles/Taoisia.md"
+      ]
+    },
+    "taoisian": {
+      "name": "Taoisian",
+      "hits": 12,
+      "files": [
+        "Articles/Taoisia.md",
+        "Articles/West Mahea.md",
+        "Articles/Que Desert.md"
+      ]
+    },
+    "eldjan": {
+      "name": "Eldjan",
+      "hits": 15,
+      "files": [
+        "Articles/Eldjo.md"
+      ]
+    },
+    "kizuran-estijan": {
+      "name": "Kizuran Estijan",
+      "hits": 2,
+      "files": [
+        "Articles/New Kizura.md"
+      ]
+    },
+    "haizan": {
+      "name": "Haizan",
+      "hits": 17,
+      "files": [
+        "Articles/Haiza.md",
+        "Articles/Ihner.md",
+        "Articles/North Massir.md"
+      ]
+    },
+    "proto-dahen-kino": {
+      "name": "Proto-Dahen-Kino",
+      "hits": 9,
+      "files": [
+        "Articles/List of languages by total number of speakers.md",
+        "Articles/List of languages by number of native speakers.md"
+      ]
+    },
+    "dati": {
+      "name": "Dati",
+      "hits": 3,
+      "files": [
+        "Articles/Dahe.md"
+      ]
+    },
+    "old-dahen": {
+      "name": "Old Dahen",
+      "hits": 164,
+      "files": [
+        "Articles/Dahe.md",
+        "Articles/1732 FLLA World Cup.md",
+        "Articles/List of languages by total number of speakers.md"
+      ]
+    },
+    "shie": {
+      "name": "Shie",
+      "hits": 9,
+      "files": [
+        "Articles/List of languages by number of native speakers.md",
+        "Articles/Lycroa.md",
+        "Articles/Rethern.md"
+      ]
+    },
+    "wuia": {
+      "name": "Wuia",
+      "hits": 1,
+      "files": [
+        "Articles/Hyelen.md"
+      ],
+      "common_word": true
+    },
+    "middle-dahen": {
+      "name": "Middle Dahen",
+      "hits": 164,
+      "files": [
+        "Articles/Dahe.md",
+        "Articles/1732 FLLA World Cup.md",
+        "Articles/List of languages by total number of speakers.md"
+      ]
+    },
+    "dahen": {
+      "name": "Dahen",
+      "hits": 164,
+      "files": [
+        "Articles/Dahe.md",
+        "Articles/1732 FLLA World Cup.md",
+        "Articles/List of languages by total number of speakers.md"
+      ]
+    },
+    "standard-dahen": {
+      "name": "Standard Dahen",
+      "hits": 2,
+      "files": [
+        "Articles/1732 FLLA World Cup.md",
+        "Articles/List of languages by total number of speakers.md"
+      ]
+    },
+    "proto-kaastini": {
+      "name": "Proto-Kaastini",
+      "hits": 50,
+      "files": [
+        "Articles/Kaastini.md",
+        "Articles/Hiemuekan Desert.md",
+        "Articles/Lists of countries by mineral production.md"
+      ]
+    },
+    "kaastini": {
+      "name": "Kaastini",
+      "hits": 50,
+      "files": [
+        "Articles/Kaastini.md",
+        "Articles/Hiemuekan Desert.md",
+        "Articles/Lists of countries by mineral production.md"
+      ],
+      "common_word": true
+    },
+    "proto-kino": {
+      "name": "Proto-Kino",
+      "hits": 9,
+      "files": [
+        "Articles/List of languages by total number of speakers.md",
+        "Articles/List of languages by number of native speakers.md"
+      ]
+    },
+    "jathian": {
+      "name": "Jathian",
+      "hits": 1,
+      "files": [
+        "Articles/Dahe.md"
+      ]
+    },
+    "old-lirali": {
+      "name": "Old Lirali",
+      "hits": 2,
+      "files": [
+        "Articles/West Quia.md"
+      ]
+    },
+    "lirali": {
+      "name": "Lirali",
+      "hits": 2,
+      "files": [
+        "Articles/West Quia.md"
+      ]
+    },
+    "cutrans": {
+      "name": "Cutrans",
+      "hits": 1,
+      "files": [
+        "Articles/Kaastini.md"
+      ]
+    },
+    "arten": {
+      "name": "Arten",
+      "hits": 185,
+      "files": [
+        "Articles/Vurahi.md",
+        "Articles/Timeline of Arten history.md",
+        "Articles/Areoix Lie.md"
+      ],
+      "common_word": true
+    },
+    "asturian": {
+      "name": "Asturian",
+      "hits": 3,
+      "files": [
+        "Articles/Empire of Areoix Lie.md",
+        "Articles/Timeline of Arten history.md",
+        "Articles/Vurahi.md"
+      ]
+    },
+    "daisti": {
+      "name": "Daisti",
+      "hits": 3,
+      "files": [
+        "Articles/List of languages by total number of speakers.md",
+        "Articles/List of languages by number of native speakers.md"
+      ]
+    },
+    "proto-casa-mahean": {
+      "name": "Proto-Casa-Mahean",
+      "hits": 13,
+      "files": [
+        "Articles/List of languages by total number of speakers.md",
+        "Articles/List of languages by number of native speakers.md"
+      ]
+    },
+    "secsuu": {
+      "name": "Secsuu",
+      "hits": 1,
+      "files": [
+        "Articles/List of languages by number of native speakers.md"
+      ]
+    },
+    "huan": {
+      "name": "Huan",
+      "hits": 109,
+      "files": [
+        "Articles/List of states with nuclear weapons.md",
+        "Articles/Estijan.md",
+        "Articles/Laseltshen Independence War.md"
+      ]
+    },
+    "proto-irasumi": {
+      "name": "Proto-Irasumi",
+      "hits": 6,
+      "files": [
+        "Articles/List of languages by total number of speakers.md",
+        "Articles/List of languages by number of native speakers.md"
+      ]
+    },
+    "silans": {
+      "name": "Silans",
+      "hits": 3,
+      "files": [
+        "Articles/List of languages by total number of speakers.md",
+        "Articles/List of languages by number of native speakers.md"
+      ]
+    },
+    "kajitans": {
+      "name": "Kajitans",
+      "hits": 3,
+      "files": [
+        "Articles/List of languages by total number of speakers.md",
+        "Articles/List of languages by number of native speakers.md"
+      ]
+    },
+    "oyreains": {
+      "name": "Oyreains",
+      "hits": 3,
+      "files": [
+        "Articles/Cloja.md",
+        "Articles/Hiwush.md"
+      ]
+    },
+    "proto-ankusano-elaian": {
+      "name": "Proto-Ankusano-Elaian",
+      "hits": 2,
+      "files": [
+        "Articles/Erkizil.md"
+      ]
+    },
+    "sakernlesi": {
+      "name": "Sakernlesi",
+      "hits": 3,
+      "files": [
+        "Articles/List of languages by total number of speakers.md",
+        "Articles/List of languages by number of native speakers.md"
+      ]
+    },
+    "kiiaavo": {
+      "name": "Kiiaavo",
+      "hits": 6,
+      "files": [
+        "Articles/List of languages by total number of speakers.md",
+        "Articles/List of languages by number of native speakers.md"
+      ]
+    },
+    "ashonic": {
+      "name": "Ashonic",
+      "hits": 6,
+      "files": [
+        "Articles/List of languages by total number of speakers.md",
+        "Articles/List of languages by number of native speakers.md"
+      ]
+    },
+    "mikrolean": {
+      "name": "Mikrolean",
+      "hits": 3,
+      "files": [
+        "Articles/List of languages by total number of speakers.md",
+        "Articles/List of languages by number of native speakers.md"
+      ]
+    },
+    "proto-zanalaric": {
+      "name": "Proto-Zanalaric",
+      "hits": 3,
+      "files": [
+        "Articles/List of languages by total number of speakers.md",
+        "Articles/List of languages by number of native speakers.md"
+      ]
+    },
+    "proto-pyrru-kanqer": {
+      "name": "Proto-Pyrru-Kanqer",
+      "hits": 4,
+      "files": [
+        "Articles/List of languages by total number of speakers.md",
+        "Articles/List of languages by number of native speakers.md",
+        "Articles/Ztesh.md"
+      ]
+    },
+    "proto-tabber-nij": {
+      "name": "Proto-Tabber-Nij",
+      "hits": 3,
+      "files": [
+        "Articles/List of languages by total number of speakers.md",
+        "Articles/List of languages by number of native speakers.md"
+      ]
+    },
+    "proto-kuhn": {
+      "name": "Proto-Kuhn",
+      "hits": 10,
+      "files": [
+        "Articles/List of languages by total number of speakers.md",
+        "Articles/List of languages by number of native speakers.md",
+        "Articles/Sunsokua.md"
+      ]
+    },
+    "tabber": {
+      "name": "Tabber",
+      "hits": 6,
+      "files": [
+        "Articles/List of languages by total number of speakers.md",
+        "Articles/List of languages by number of native speakers.md"
+      ]
+    },
+    "pelugrotoan": {
+      "name": "Pelugrotoan",
+      "hits": 37,
+      "files": [
+        "Articles/Pelugrotoa.md",
+        "Articles/Byllu.md",
+        "Articles/List of languages by number of native speakers.md"
+      ]
+    },
+    "sursian": {
+      "name": "Sursian",
+      "hits": 17,
+      "files": [
+        "Articles/List of languages by number of native speakers.md",
+        "Articles/List of languages by total number of speakers.md",
+        "Articles/North Quia.md"
+      ]
+    },
+    "inanian": {
+      "name": "Inanian",
+      "hits": 24,
+      "files": [
+        "Articles/Inania.md",
+        "Articles/Rtesania.md",
+        "Articles/List of languages by total number of speakers.md"
+      ]
+    },
+    "vesozatan": {
+      "name": "Vesozatan",
+      "hits": 19,
+      "files": [
+        "Articles/Vesozata.md",
+        "Articles/Eparia.md",
+        "Articles/List of languages by number of native speakers.md"
+      ]
+    },
+    "dorimian": {
+      "name": "Dorimian",
+      "hits": 19,
+      "files": [
+        "Articles/List of languages by total number of speakers.md",
+        "Articles/List of languages by number of native speakers.md",
+        "Articles/North Quia.md"
+      ]
+    },
+    "cenryi": {
+      "name": "Cenryi",
+      "hits": 36,
+      "files": [
+        "Articles/Dual Cenryia.md",
+        "Articles/List of languages by total number of speakers.md",
+        "Articles/Seytinemas.md"
+      ]
+    },
+    "aksalshai": {
+      "name": "Aksalshai",
+      "hits": 18,
+      "files": [
+        "Articles/Erkizil.md",
+        "Articles/North Quia.md",
+        "Articles/Quia.md"
+      ]
+    },
+    "quidican": {
+      "name": "Quidican",
+      "hits": 41,
+      "files": [
+        "Articles/1756 FLLA World Cup.md",
+        "Articles/Quidic.md",
+        "Articles/1744 FLLA World Cup.md"
+      ]
+    },
+    "terressin": {
+      "name": "Terressin",
+      "hits": 119,
+      "files": [
+        "Articles/Terressin.md",
+        "Articles/1732 FLLA World Cup.md",
+        "Articles/1756 FLLA World Cup.md"
+      ],
+      "common_word": true
+    },
+    "vayvelean": {
+      "name": "Vayvelean",
+      "hits": 23,
+      "files": [
+        "Articles/Vayvele.md",
+        "Articles/List of languages by total number of speakers.md",
+        "Articles/East Mahea.md"
+      ]
+    },
+    "suenan": {
+      "name": "Suenan",
+      "hits": 64,
+      "files": [
+        "Articles/Suenan.md",
+        "Articles/Dahe.md",
+        "Articles/List of tallest buildings.md"
+      ],
+      "common_word": true
+    },
+    "ocunese": {
+      "name": "Ocunese",
+      "hits": 30,
+      "files": [
+        "Articles/Galca.md",
+        "Articles/Ocaun.md",
+        "Articles/List of languages by total number of speakers.md"
+      ]
+    },
+    "ashani": {
+      "name": "Ashani",
+      "hits": 34,
+      "files": [
+        "Articles/Ashain.md",
+        "Articles/Fire Coast.md",
+        "Articles/List of languages by total number of speakers.md"
+      ]
+    },
+    "verstian": {
+      "name": "Verstian",
+      "hits": 29,
+      "files": [
+        "Articles/Verste.md",
+        "Articles/Iareva.md",
+        "Articles/Alomara.md"
+      ]
+    },
+    "sunsokuan": {
+      "name": "Sunsokuan",
+      "hits": 23,
+      "files": [
+        "Articles/Sunsokua.md",
+        "Articles/List of languages by total number of speakers.md",
+        "Articles/East Mahea.md"
+      ]
+    },
+    "seytinemasi": {
+      "name": "Seytinemasi",
+      "hits": 56,
+      "files": [
+        "Articles/1740 FLLA World Cup.md",
+        "Articles/Seytinemas.md",
+        "Articles/Chaenia.md"
+      ]
+    },
+    "lierin": {
+      "name": "Lierin",
+      "hits": 16,
+      "files": [
+        "Articles/Lieri.md",
+        "Articles/North Mahea.md",
+        "Articles/Seytinemas.md"
+      ]
+    },
+    "sanagaran": {
+      "name": "Sanagaran",
+      "hits": 23,
+      "files": [
+        "Articles/Sanagara.md",
+        "Articles/1748 FLLA World Cup.md",
+        "Articles/1764 FLLA World Cup.md"
+      ]
+    },
+    "mylanese": {
+      "name": "Mylanese",
+      "hits": 19,
+      "files": [
+        "Articles/Myla.md",
+        "Articles/East Quia.md",
+        "Articles/Finae.md"
+      ]
+    },
+    "amchan": {
+      "name": "Amchan",
+      "hits": 18,
+      "files": [
+        "Articles/Amcha.md",
+        "Articles/Cruthi Anoso.md"
+      ]
+    },
+    "anymnan": {
+      "name": "Anymnan",
+      "hits": 19,
+      "files": [
+        "Articles/Anymna.md",
+        "Articles/North Quia.md",
+        "Articles/Quia.md"
+      ]
+    },
+    "aplasian-creole": {
+      "name": "Aplasian Creole",
+      "hits": 4,
+      "files": [
+        "Articles/Aplasia.md"
+      ]
+    },
+    "ayrean": {
+      "name": "Ayrean",
+      "hits": 21,
+      "files": [
+        "Articles/North Ayre.md",
+        "Articles/Cloja.md",
+        "Articles/1708 FLLA World Cup.md"
+      ]
+    },
+    "canldivese": {
+      "name": "Canldivese",
+      "hits": 5,
+      "files": [
+        "Articles/Canldives.md"
+      ]
+    },
+    "desakian": {
+      "name": "Desakian",
+      "hits": 17,
+      "files": [
+        "Articles/Desaki.md",
+        "Articles/Far Lands.md",
+        "Articles/Iareva.md"
+      ]
+    },
+    "exilian": {
+      "name": "Exilian",
+      "hits": 13,
+      "files": [
+        "Articles/Exilium.md",
+        "Articles/South Mahea.md",
+        "Articles/Inrea.md"
+      ]
+    },
+    "fanian": {
+      "name": "Fanian",
+      "hits": 9,
+      "files": [
+        "Articles/Welenu Fana.md",
+        "Articles/North Massir.md"
+      ]
+    },
+    "feian": {
+      "name": "Feian",
+      "hits": 12,
+      "files": [
+        "Articles/Feio Lie.md",
+        "Articles/North Acrola.md"
+      ]
+    },
+    "fijani": {
+      "name": "Fijani",
+      "hits": 7,
+      "files": [
+        "Articles/Pruim Fijan.md"
+      ]
+    },
+    "finaean": {
+      "name": "Finaean",
+      "hits": 21,
+      "files": [
+        "Articles/Finae.md",
+        "Articles/1732 FLLA World Cup.md",
+        "Articles/East Quia.md"
+      ]
+    },
+    "galcan": {
+      "name": "Galcan",
+      "hits": 17,
+      "files": [
+        "Articles/Galca.md",
+        "Articles/South Mahea.md",
+        "Articles/Isnti.md"
+      ]
+    },
+    "heisan": {
+      "name": "Heisan",
+      "hits": 13,
+      "files": [
+        "Articles/Heiso.md",
+        "Articles/North Acrola.md",
+        "Articles/North Ayuma.md"
+      ]
+    },
+    "hiwushi": {
+      "name": "Hiwushi",
+      "hits": 13,
+      "files": [
+        "Articles/Hiwush.md"
+      ]
+    },
+    "hyelenian": {
+      "name": "Hyelenian",
+      "hits": 11,
+      "files": [
+        "Articles/Hyelen.md"
+      ]
+    },
+    "hyian": {
+      "name": "Hyian",
+      "hits": 9,
+      "files": [
+        "Articles/Mesjan Hyaa.md",
+        "Articles/Hyelen.md"
+      ]
+    },
+    "iainoan": {
+      "name": "Iainoan",
+      "hits": 29,
+      "files": [
+        "Articles/Iainoa.md",
+        "Articles/Andsaudare.md",
+        "Articles/Red Desert.md"
+      ]
+    },
+    "iarevan": {
+      "name": "Iarevan",
+      "hits": 12,
+      "files": [
+        "Articles/Iareva.md",
+        "Articles/South Quia.md"
+      ]
+    },
+    "inrean": {
+      "name": "Inrean",
+      "hits": 9,
+      "files": [
+        "Articles/Inrea.md"
+      ]
+    },
+    "iquirian": {
+      "name": "Iquirian",
+      "hits": 12,
+      "files": [
+        "Articles/Iquir.md",
+        "Articles/Acrola.md",
+        "Articles/Middle Acrola.md"
+      ]
+    },
+    "isarian": {
+      "name": "Isarian",
+      "hits": 13,
+      "files": [
+        "Articles/Isari.md",
+        "Articles/Hiwush.md"
+      ]
+    },
+    "isnti": {
+      "name": "Isnti",
+      "hits": 74,
+      "files": [
+        "Articles/Isnti.md",
+        "Articles/1764 FLLA World Cup.md",
+        "Articles/1740 FLLA World Cup.md"
+      ],
+      "common_word": true
+    },
+    "jathuan": {
+      "name": "Jathuan",
+      "hits": 7,
+      "files": [
+        "Articles/Jathua.md"
+      ]
+    },
+    "jshainian": {
+      "name": "Jshainian",
+      "hits": 7,
+      "files": [
+        "Articles/Jshain.md"
+      ]
+    },
+    "kiesian": {
+      "name": "Kiesian",
+      "hits": 16,
+      "files": [
+        "Articles/Byllu.md",
+        "Articles/Pelugrotoa.md",
+        "Articles/South Mahea.md"
+      ]
+    },
+    "koruch": {
+      "name": "Koruch",
+      "hits": 26,
+      "files": [
+        "Articles/Koruch.md",
+        "Articles/Danocia.md",
+        "Articles/Global Democracy Index.md"
+      ],
+      "common_word": true
+    },
+    "kusiernian": {
+      "name": "Kusiernian",
+      "hits": 10,
+      "files": [
+        "Articles/Kusierna.md",
+        "Articles/South Massir.md"
+      ]
+    },
+    "lhicurai": {
+      "name": "Lhicurai",
+      "hits": 4,
+      "files": [
+        "Articles/Baluyde.md"
+      ]
+    },
+    "metndrian-alqiran": {
+      "name": "Metndrian Alqiran",
+      "hits": 2,
+      "files": [
+        "Articles/Metndria.md"
+      ]
+    },
+    "migokan": {
+      "name": "Migokan",
+      "hits": 13,
+      "files": [
+        "Articles/Migoku.md",
+        "Articles/Western Migoku.md",
+        "Articles/North Massir.md"
+      ]
+    },
+    "mihilian": {
+      "name": "Mihilian",
+      "hits": 13,
+      "files": [
+        "Articles/United Mihili.md",
+        "Articles/List of states with nuclear weapons.md",
+        "Articles/Quia.md"
+      ]
+    },
+    "munagu": {
+      "name": "Munagu",
+      "hits": 6,
+      "files": [
+        "Articles/Acrola.md",
+        "Articles/Pelines.md",
+        "Articles/South Acrola.md"
+      ]
+    },
+    "onphellan": {
+      "name": "Onphellan",
+      "hits": 13,
+      "files": [
+        "Articles/Onphello.md",
+        "Articles/East Quia.md",
+        "Articles/Anymna.md"
+      ]
+    },
+    "oscairian": {
+      "name": "Oscairian",
+      "hits": 9,
+      "files": [
+        "Articles/Oscairia.md",
+        "Articles/North Massir.md"
+      ]
+    },
+    "othyan": {
+      "name": "Othyan",
+      "hits": 5,
+      "files": [
+        "Articles/Othya.md"
+      ]
+    },
+    "otiirican": {
+      "name": "Otiirican",
+      "hits": 10,
+      "files": [
+        "Articles/Otiiric.md",
+        "Articles/1732 FLLA World Cup.md",
+        "Articles/1736 FLLA World Cup.md"
+      ]
+    },
+    "ozinian": {
+      "name": "Ozinian",
+      "hits": 11,
+      "files": [
+        "Articles/Ozinia.md",
+        "Articles/North Mahea.md",
+        "Articles/Rtesania.md"
+      ]
+    },
+    "rickeic": {
+      "name": "Rickeic",
+      "hits": 5,
+      "files": [
+        "Articles/North Massir.md",
+        "Articles/Western Migoku.md",
+        "Articles/Migoku.md"
+      ]
+    },
+    "rkmepuii-emaran": {
+      "name": "Rkmepuii Emaran",
+      "hits": 2,
+      "files": [
+        "Articles/Rkmepuia.md"
+      ]
+    },
+    "sadainite": {
+      "name": "Sadainite",
+      "hits": 11,
+      "files": [
+        "Articles/Sadain.md",
+        "Articles/East Mahea.md",
+        "Articles/Sunsokua.md"
+      ]
+    },
+    "sattlean": {
+      "name": "Sattlean",
+      "hits": 13,
+      "files": [
+        "Articles/Sattle.md",
+        "Articles/1740 FLLA World Cup.md"
+      ]
+    },
+    "selajan": {
+      "name": "Selajan",
+      "hits": 11,
+      "files": [
+        "Articles/Selaja.md",
+        "Articles/East Mahea.md"
+      ]
+    },
+    "shinamese": {
+      "name": "Shinamese",
+      "hits": 7,
+      "files": [
+        "Articles/Shinam.md",
+        "Articles/North Massir.md"
+      ]
+    },
+    "shomjindian": {
+      "name": "Shomjindian",
+      "hits": 4,
+      "files": [
+        "Articles/Shomjind.md"
+      ]
+    },
+    "silin": {
+      "name": "Silin",
+      "hits": 5,
+      "files": [
+        "Articles/Ruylku.md",
+        "Articles/North Massir.md"
+      ]
+    },
+    "sivosan": {
+      "name": "Sivosan",
+      "hits": 21,
+      "files": [
+        "Articles/Sivoso.md",
+        "Articles/Etretes.md",
+        "Articles/Seytinemas.md"
+      ]
+    },
+    "taingesez": {
+      "name": "Taingesez",
+      "hits": 8,
+      "files": [
+        "Articles/Taing.md"
+      ]
+    },
+    "taldi": {
+      "name": "Taldi",
+      "hits": 9,
+      "files": [
+        "Articles/Deschon.md",
+        "Articles/Acrola.md",
+        "Articles/South Acrola.md"
+      ]
+    },
+    "tauber": {
+      "name": "Tauber",
+      "hits": 5,
+      "files": [
+        "Articles/East Quia.md",
+        "Articles/Volver.md",
+        "Articles/Myla.md"
+      ]
+    },
+    "toroait": {
+      "name": "Toroait",
+      "hits": 5,
+      "files": [
+        "Articles/Nheyes Si.md",
+        "Articles/East Quia.md"
+      ]
+    },
+    "trian": {
+      "name": "Trian",
+      "hits": 213,
+      "files": [
+        "Articles/1760 FLLA World Cup.md",
+        "Articles/Trian.md",
+        "Articles/1740 FLLA World Cup.md"
+      ],
+      "common_word": true
+    },
+    "yihnurdan": {
+      "name": "Yihnurdan",
+      "hits": 9,
+      "files": [
+        "Articles/Yihnurda.md",
+        "Articles/North Quia.md",
+        "Articles/Verste.md"
+      ]
+    },
+    "lastnu": {
+      "name": "Lastnu",
+      "hits": 76,
+      "files": [
+        "Articles/Aplasia.md",
+        "Articles/Crila Republic.md",
+        "Articles/Cloja.md"
+      ]
+    },
+    "unwosian": {
+      "name": "Unwosian",
+      "hits": 3,
+      "files": [
+        "Articles/Tusil River.md"
+      ]
+    },
+    "carth": {
+      "name": "Carth",
+      "hits": 3,
+      "files": [
+        "Articles/Elishara River.md",
+        "Articles/Emara.md",
+        "Articles/Lycroa.md"
+      ]
+    },
+    "almaglean": {
+      "name": "Almaglean",
+      "hits": 52,
+      "files": [
+        "Articles/Almaglean Empire.md",
+        "Articles/Vurahi.md",
+        "Articles/Timeline of Arten history.md"
+      ]
+    },
+    "seniaaii": {
+      "name": "Seniaaii",
+      "hits": 13,
+      "files": [
+        "Articles/Ilicuhe.md",
+        "Articles/Verusa.md",
+        "Articles/Acrana.md"
+      ]
+    },
+    "tyrnotean": {
+      "name": "Tyrnotean",
+      "hits": 3,
+      "files": [
+        "Articles/Pelugrotoa.md",
+        "Articles/Inania.md"
+      ]
+    },
+    "biorundi": {
+      "name": "Biorundi",
+      "hits": 1,
+      "files": [
+        "Articles/Finae.md"
+      ]
+    },
+    "trenz": {
+      "name": "Trenz",
+      "hits": 1,
+      "files": [
+        "Articles/Finae.md"
+      ]
+    },
+    "garlls": {
+      "name": "Garlls",
+      "hits": 1,
+      "files": [
+        "Articles/Finae.md"
+      ]
+    },
+    "hepdan": {
+      "name": "Hepdan",
+      "hits": 4,
+      "files": [
+        "Articles/Galca.md",
+        "Articles/Isnti.md"
+      ]
+    },
+    "fravalans": {
+      "name": "Fravalans",
+      "hits": 1,
+      "files": [
+        "Articles/Ilicuhe.md"
+      ]
+    },
+    "earuhty": {
+      "name": "Earuhty",
+      "hits": 2,
+      "files": [
+        "Articles/Galca.md",
+        "Articles/Sunsokua.md"
+      ]
+    },
+    "anaspan": {
+      "name": "Anaspan",
+      "hits": 1,
+      "files": [
+        "Articles/Galca.md"
+      ]
+    },
+    "qutoto": {
+      "name": "Qutoto",
+      "hits": 1,
+      "files": [
+        "Articles/Etretes.md"
+      ]
+    },
+    "aram": {
+      "name": "Aram",
+      "hits": 1,
+      "files": [
+        "Articles/Etretes.md"
+      ]
+    },
+    "yethran": {
+      "name": "Yethran",
+      "hits": 4,
+      "files": [
+        "Articles/Alzuria (region).md",
+        "Articles/Estijan.md",
+        "Articles/Ikzen.md"
+      ]
+    },
+    "escaran": {
+      "name": "Escaran",
+      "hits": 4,
+      "files": [
+        "Articles/Easuhura.md",
+        "Articles/Emara.md",
+        "Articles/Great Imperial War.md"
+      ]
+    },
+    "tanidunan": {
+      "name": "Tanidunan",
+      "hits": 6,
+      "files": [
+        "Articles/Taniduna.md",
+        "Articles/Verusa.md"
+      ]
+    },
+    "bespi": {
+      "name": "Bespi",
+      "hits": 2,
+      "files": [
+        "Articles/Candenat.md"
+      ]
+    }
+  }
+}
