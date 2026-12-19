@@ -1,2 +1,9 @@
 //! js/engine/lexicon/*
 pub mod etymology;
+pub mod semantics;
+mod semantics_data;
+pub mod wider;
+mod wider_data;
+pub mod swadesh;
+mod swadesh_data;
+pub mod relabel;

@@ -62,7 +62,7 @@ const triples = (name, list, doc) => `${doc}pub static ${name}: &[(&str, &str, &
 {
     const colex = `/// WIDER_COLEX: one word for two meanings, one of them wider.\npub static WIDER_COLEX: &[Colex] = &[\n${WI.WIDER_COLEX.map((c) => {
         for (const k of Object.keys(c)) if (!['key', 'a', 'b', 'p', 'older', 'partners', 'attested'].includes(k)) throw new Error('colex key ' + k);
-        return `    Colex { key: ${rs(c.key)}, a: ${rs(c.a)}, b: ${rs(c.b)}, p: ${c.p}, older: ${c.older === undefined ? 'None' : `Some(${c.older})`}, partners: &[${c.partners.map(rs).join(', ')}], attested: ${rs(c.attested)} },`;
+        return `    Colex { key: ${rs(c.key)}, a: ${rs(c.a)}, b: ${rs(c.b)}, p: ${c.p}, older: ${c.older === undefined ? "None" : `Some(${c.older})`}, partners: &[${c.partners.map(rs).join(', ')}], attested: ${rs(c.attested)} },`;
     }).join('\n')}\n];\n`;
     out('engine/src/lexicon/wider_data.rs', head('js/engine/lexicon/wider.js')
         + 'use super::wider::Colex;\n\n'
