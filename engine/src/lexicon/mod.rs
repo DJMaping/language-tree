@@ -15,3 +15,4 @@ pub mod learned;
 // --- lexicon/{names,register,toponyms,placenames}
 pub mod names;
 pub mod register;
+pub mod toponyms;

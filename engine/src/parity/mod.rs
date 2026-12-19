@@ -42,6 +42,7 @@ mod lexurgy;
 mod projmock;
 mod names;
 mod register;
+mod toponyms;
 
 pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types", "script",
     // phonology + speech
@@ -70,6 +71,7 @@ pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types", "script",
     "lexurgy",
     "names",
     "register",
+    "toponyms",
 ];
 
 fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, String> {
@@ -112,6 +114,7 @@ fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, St
         "lexurgy" => lexurgy::eval(f, args),
         "names" => names::eval(f, args),
         "register" => register::eval(f, args),
+        "toponyms" => toponyms::eval(f, args),
         _ => panic!("unknown parity module {:?} (have {:?})", module, MODULES),
     }
 }
