@@ -16,6 +16,7 @@
 
 import { hydrate } from './strokes.js';
 import { writeWord, wordSvg } from './write.js';
+import { adaptStage } from './adapt.js';
 
 let cache = null;
 
@@ -68,8 +69,14 @@ export function stageInForce(data, ev, year, langId, parentOf) {
 /**
  * The stage a language wrote in `year`, with whose script it is (`via`) and
  * why. With a history, a language no event reaches is unwritten (null).
+ * Given the language's `state`, the stage is the one it writes: a script taken
+ * up from another people bent to its sounds (adapt.js).
  */
-export function scriptOf(data, langId, year, parentOf) {
+export function scriptOf(data, langId, year, parentOf, state = null) {
+    const r = scriptOfRaw(data, langId, year, parentOf);
+    return r && state ? { ...r, stage: adaptStage(r.stage, state) } : r;
+}
+function scriptOfRaw(data, langId, year, parentOf) {
     const h = data.history?.languages;
     if (h) {
         const events = (h[langId] || []).filter((e) => e.year <= year);
@@ -96,6 +103,7 @@ export function scriptOf(data, langId, year, parentOf) {
  * it in the language's sounds first (text/places.js readName).
  */
 export function writePassage(stage, state, words) {
+    stage = adaptStage(stage, state);
     const byId = new Map(state.entries.map((e) => [e.id, e]));
     return words.filter((w) => w.form?.length).map((w, i) => writeWord(stage, w.form, byId.get(w.entryId)?.gloss ?? null, state.phonotactics, { capital: i === 0 && !!stage.bicameral, domain: byId.get(w.entryId)?.domain ?? null }))
         .filter((x) => x.length);
