@@ -183,6 +183,28 @@ fn main() -> Result<()> {
                         if km > 0.0 { eprintln!("    land {nm}: {:.1} M km2, {} languages touch it, {:.0} per M km2", km / 1e6, ls.len(), ls.len() as f64 / (km / 1e6)); }
                     }
                 }
+                // languages per area by climate kind (Earth: many small languages
+                // in rainforest and mountains, few wide ones on steppe and in
+                // the boreal forest: Nichols' residual and spread zones)
+                {
+                    // the typical size of the language a place speaks, by climate:
+                    // the median over places (Earth: rainforest and mountain
+                    // languages are small, steppe and boreal ones huge)
+                    let names = ["jungle", "savanna", "desert", "steppe", "mediterranean", "temperate", "continental", "boreal", "tundra", "ice"];
+                    let mut size: std::collections::HashMap<u32, f64> = Default::default();
+                    for i in 0..land.n { if lab[i] != u32::MAX { *size.entry(lab[i]).or_default() += land.km2[i] as f64; } }
+                    let med = |f: &dyn Fn(usize) -> bool| -> f64 {
+                        let mut v: Vec<f64> = (0..land.n).filter(|&i| lab[i] != u32::MAX && f(i)).map(|i| size[&lab[i]]).collect();
+                        if v.is_empty() { return 0.0; }
+                        v.sort_by(|a, b| a.partial_cmp(b).unwrap()); v[v.len() / 2] / 1000.0
+                    };
+                    let mut line = String::new();
+                    for bi in 0..prep::BIOMES {
+                        let n_b = (0..land.n).filter(|&i| land.biome[i] as usize == bi).count();
+                        if n_b > 300 { line += &format!(" {} {:.0},", names[bi], med(&|i| land.biome[i] as usize == bi)); }
+                    }
+                    eprintln!("    a place's language, median size in 1000 km2, by climate:{line} lowland {:.0}, highland {:.0}", med(&|i| land.band[i] < 5), med(&|i| land.band[i] >= 5));
+                }
                 // families still spoken: DJ's families plus surviving older peoples
                 let mut alive: std::collections::HashSet<u16> = Default::default();
                 for i in 0..land.n { if s.main[i] != sim::NONE { alive.insert(s.main[i]); } }

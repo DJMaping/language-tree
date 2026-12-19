@@ -177,11 +177,11 @@ Five blind runs (seeds 1 to 5) and three steered runs (seeds 1765, 11 and 12):
 | 1765 land in DJ's family (family map) | 58 to 59% | 96.8% |
 | Ayuma 1565: DJ's drawn land in its matched language | 18 to 21% | 97 to 98% (set exactly at 1560) |
 | Ayuma 1565: DJ's 60 languages matched over half | 13 to 17 | 54 to 55 |
-| World 1765: DJ's drawn land in its matched language | 21 to 24% | 78% (seed 1765) |
-| World 1765: DJ's 192 languages matched over half | 47 to 49 | 161 (seed 1765) |
+| World 1765: DJ's drawn land in its matched language | 28 to 34% (3 seeds, after the ground change) | 80% (seed 1765) |
+| World 1765: DJ's 192 languages matched over half | 53 to 58 (3 seeds) | 170 (seed 1765) |
 | World 1765: run's land in languages lying inside one of DJ's | 67 to 72% | 99% |
-| Languages tracked in 1765 | 3300 to 3600 | about 870 |
-| Living languages in `languages.json` / of them marked as accents | 2919 / 358 | 679 / 167 |
+| Languages tracked in 1765 | about 2300 | about 800 |
+| Living languages in `languages.json` / of them marked as accents | 1499 / 203 | 587 / 163 |
 
 - **Runs barely differ from seed to seed.** The rulers on DJ's yearly maps
   decide most of the spread; the seed moves the dialects and borders.
@@ -203,6 +203,61 @@ Five blind runs (seeds 1 to 5) and three steered runs (seeds 1765, 11 and 12):
   - Arten is low: DJ's Arten speakers sit under Amarrans, an isolate's state,
     so nothing in the maps sends Arten there.
   - Ankusano-Elaian and Tainabide are low too.
+
+### Ground, rivers and climate (DJ, 19 Dec 2026: "the topography, maybe some rivers, especially the climate")
+
+- **Read from DJ's own maps.** `prep land` reads these from the Victoria 3 mod's
+  `paint/` folder:
+  - `topography.png`: eight height bands;
+  - `climate.png`: his Köppen map, sorted into ten kinds of climate
+    (`prep::Biome`: jungle, savanna, desert, steppe, Mediterranean, temperate,
+    continental, boreal, tundra, ice);
+  - `rivers.png`: the rivers.
+- **The 1765 population no longer leaks into travel.** Before this, travel
+  cost came from `data/cache/years/terrain.npz`, which multiplies in 1765
+  population density, the very answer the run is tested against. Now only
+  height, climate and rivers set it.
+- **Travel on foot** costs:
+  - by height: the same as the old script;
+  - by climate (`BIOME_COST`): steppe 0.7 and savanna 0.9 are easy, the old
+    script slowed the steppe instead; jungle 1.6, boreal 1.4 and tundra 1.6
+    are hard; desert 2.5; ice 6;
+  - by river: a river cuts the cost by 40%.
+- **Food:** rough ground feeds fewer people. A river through dry land feeds
+  like good farmland (the Nile, the Indus).
+- **The farming wave** (`BIOME_FARM`) moves fast along rivers and stalls at
+  steppe (3x slower), desert (5x), the cold forest (4x) and tundra (8x). On
+  Earth, farming took millennia to cross the steppe's edge.
+- **Grain by place** (Nichols' spread and residual zones). Dialects drift in
+  blocks; the block size follows the place:
+  - rich farmland and mountains drift in blocks about 200 km across, and break
+    into many small languages (New Guinea, the Caucasus, West Africa);
+  - thin land drifts in blocks about 800 km across, and levels up to 6 times
+    more strongly: bands range far and marry far (Pama-Nyungan, Inuit,
+    Evenki).
+
+  Median size of the language a place speaks, 0 AFA, blind run (`earth`):
+
+  | climate | median size (1000 km²) |
+  |---|---|
+  | jungle | 40 |
+  | temperate | 41 |
+  | Mediterranean | 49 |
+  | desert | 69 |
+  | steppe | 73 |
+  | boreal | 78 |
+  | highland | 38 |
+  | lowland | 56 |
+
+  Before this change, steppe and desert languages came out *smaller* than
+  jungle ones, the opposite of Earth.
+- **Effect on the scores:**
+  - blind world 1765 rose from 21–24% to 28–34% of DJ's land in its matched
+    language, with family fit unchanged at 59%;
+  - steered 1765 rose from 161 to 170 of DJ's 192 languages matched, with
+    about 800 languages tracked.
+- **The cost and farming factors are first guesses,** shaped by Earth but not
+  fitted to anything.
 
 ### How 1765 is made uniform (DJ, 18 Dec 2026)
 

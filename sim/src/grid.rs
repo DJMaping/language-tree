@@ -78,6 +78,12 @@ pub struct Land {
     /// how many people the land can feed relative to the best farmland (0..1)
     pub fertility: Vec<f32>,
     pub desert: Vec<bool>,
+    /// height band 0 (lowest) to 7 (ice-capped peaks), from the topography map
+    pub band: Vec<u8>,
+    /// climate kind from DJ's Koppen map (see prep::Biome)
+    pub biome: Vec<u8>,
+    /// a river runs through the cell (DJ's river map)
+    pub river: Vec<bool>,
     /// next to the sea
     pub coast: Vec<bool>,
     pub km2: Vec<f32>,

@@ -189,10 +189,59 @@ pub fn build_land() -> Result<Land> {
             }
         }
         let base = if k > 0 { acc / k as f32 } else { 0.3 };
-        // rough ground feeds fewer; rivers (cheap cost) more
-        let c = cs[i];
-        let ground = if c < 1.0 { 1.25 } else { 1.0 / (1.0 + 0.25 * (c - 1.0)) };
-        fs[i] = (base * ground).clamp(0.01, 1.0);
+        fs[i] = base;
+    }
+    // The ground, read here from DJ's own maps (the V3 mod's paint/): height
+    // bands, climate kinds and rivers. The old terrain.npz cost also carried
+    // 1765's population density, which is the answer the run is tested
+    // against, so it is no longer used for travel.
+    let paint = documents().join("Paradox Interactive/Victoria 3/mod/Andah Tester/paint");
+    let topo = read_rgb(&paint.join("topography.png"))?;
+    let riv = image::open(paint.join("rivers.png"))?.to_luma8();
+    let (rw, rh) = (riv.width() as usize, riv.height() as usize);
+    let bright = riv.pixels().filter(|p| p.0[0] > 127).count();
+    let river_on = |v: u8| if bright * 2 > rw * rh { v < 128 } else { v > 127 };
+    let (tw2, th2) = (topo.width() as usize, topo.height() as usize);
+    let (mut bands, mut biomes, mut rivers) = (vec![0u8; n], vec![0u8; n], vec![false; n]);
+    for i in 0..n {
+        let (cx, cy) = (xs[i] as usize, ys[i] as usize);
+        // height: the commonest band among 5 x 5 samples
+        let mut hb = [0u32; 8];
+        let mut bm = [0u32; BIOMES];
+        let mut rv = 0;
+        for dy in 0..5 {
+            for dx in 0..5 {
+                let (x, y) = ((cx * 5 + dx) * tw2 / 5000, (cy * 5 + dy) * th2 / 2500);
+                if x < tw2 && y < th2 {
+                    let p = topo.get_pixel(x as u32, y as u32).0;
+                    if p != [0, 0, 0] {
+                        let b = TOPO_BANDS.iter().enumerate().min_by_key(|(_, c)| (c[0] - p[0] as i32).pow(2) + (c[1] - p[1] as i32).pow(2) + (c[2] - p[2] as i32).pow(2)).unwrap().0;
+                        hb[b] += 1;
+                    }
+                }
+                let (x, y) = ((cx * 5 + dx) * cw / 5000, (cy * 5 + dy) * chh / 2500);
+                if x < cw && y < chh { if let Some(b) = koppen_biome(clim.get_pixel(x as u32, y as u32).0) { bm[b as usize] += 1; } }
+                let (x, y) = ((cx * 5 + dx) * rw / 5000, (cy * 5 + dy) * rh / 2500);
+                if x < rw && y < rh && river_on(riv.get_pixel(x as u32, y as u32).0[0]) { rv += 1; }
+            }
+        }
+        bands[i] = (0..8).max_by_key(|&b| hb[b]).unwrap() as u8;
+        biomes[i] = if bm.iter().all(|&c| c == 0) { Biome::Temperate as u8 } else { (0..BIOMES).max_by_key(|&b| bm[b]).unwrap() as u8 };
+        rivers[i] = rv > 0;
+        // travel: height, then climate (for people on foot; Earth: steppe is a
+        // highway for herders, forest and desert slow), and rivers are roads
+        let mut c = BAND_COST[bands[i] as usize] * BIOME_COST[biomes[i] as usize];
+        if rivers[i] { c *= 0.6; }
+        cs[i] = c;
+        // what the land feeds: climate (above), rough ground less, and a
+        // river through dry land feeds far more (the Nile, the Indus)
+        let ground = 1.0 / (1.0 + 0.35 * (BAND_COST[bands[i] as usize] - 1.0));
+        let mut f = fs[i] * ground;
+        if rivers[i] {
+            let dry = matches!(Biome::from(biomes[i]), Biome::Desert | Biome::Steppe | Biome::Savanna);
+            f = if dry { f.max(0.75) } else { (f * 1.2).min(1.0) };
+        }
+        fs[i] = f.clamp(0.01, 1.0);
     }
     let mut l = Land {
         n,
@@ -202,6 +251,9 @@ pub fn build_land() -> Result<Land> {
         cost: cs,
         fertility: fs,
         desert: ds,
+        band: bands,
+        biome: biomes,
+        river: rivers,
         coast: vec![false; n],
         km2: ks,
         mass: vec![0; n],
@@ -243,6 +295,46 @@ pub fn build_land() -> Result<Land> {
     l.mass = mass;
     l.mass_cells = sizes;
     Ok(l)
+}
+
+/// the topography map's height bands, lowest first, and what crossing each costs
+const TOPO_BANDS: [[i32; 3]; 8] = [[1, 116, 118], [58, 142, 134], [116, 169, 150], [173, 195, 165], [230, 221, 181], [195, 151, 126], [159, 84, 73], [255, 255, 255]];
+const BAND_COST: [f32; 8] = [1.0, 1.0, 1.05, 1.15, 1.35, 1.9, 3.2, 6.0];
+
+/// Kinds of climate, from DJ's Koppen map, that change how people live and
+/// spread (Earth: herders sweep the steppe, farmers follow rivers and loess,
+/// the rainforest and the boreal forest hold small groups apart)
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Biome { Jungle, Savanna, Desert, Steppe, Mediterranean, Temperate, Continental, Boreal, Tundra, Ice }
+pub const BIOMES: usize = 10;
+impl From<u8> for Biome {
+    fn from(v: u8) -> Self {
+        [Biome::Jungle, Biome::Savanna, Biome::Desert, Biome::Steppe, Biome::Mediterranean, Biome::Temperate, Biome::Continental, Biome::Boreal, Biome::Tundra, Biome::Ice][v.min(9) as usize]
+    }
+}
+/// travel cost on foot by climate kind: steppe and savanna easy, forest and
+/// desert hard (first guesses, Earth-shaped)
+pub const BIOME_COST: [f32; BIOMES] = [1.6, 0.9, 2.5, 0.7, 1.0, 1.0, 1.0, 1.4, 1.6, 6.0];
+/// how hard farming finds it to move into each climate kind (the farming wave)
+pub const BIOME_FARM: [f32; BIOMES] = [1.5, 1.2, 5.0, 3.0, 1.0, 1.0, 1.2, 4.0, 8.0, 20.0];
+
+fn koppen_biome(p: [u8; 3]) -> Option<Biome> {
+    use Biome::*;
+    const K: [([i32; 3], Biome); 30] = [
+        ([0, 0, 255], Jungle), ([0, 120, 255], Jungle), ([70, 170, 250], Savanna),
+        ([255, 0, 0], Desert), ([255, 150, 150], Desert), ([245, 165, 0], Steppe), ([255, 220, 100], Steppe),
+        ([255, 255, 0], Mediterranean), ([198, 199, 0], Mediterranean), ([150, 150, 0], Mediterranean),
+        ([150, 255, 150], Temperate), ([99, 199, 100], Temperate), ([50, 150, 50], Temperate),
+        ([200, 255, 80], Temperate), ([102, 255, 51], Temperate), ([50, 199, 0], Temperate),
+        ([255, 0, 254], Continental), ([198, 0, 199], Continental), ([150, 50, 149], Boreal), ([150, 100, 150], Boreal),
+        ([171, 177, 255], Continental), ([90, 119, 219], Continental), ([76, 81, 181], Boreal), ([50, 0, 135], Boreal),
+        ([0, 255, 255], Continental), ([56, 199, 255], Continental), ([0, 126, 125], Boreal), ([0, 69, 94], Boreal),
+        ([178, 178, 178], Tundra), ([102, 102, 102], Ice),
+    ];
+    if p == [0, 0, 0] { return None; }
+    let q = [p[0] as i32, p[1] as i32, p[2] as i32];
+    let (d, b) = K.iter().map(|(c, b)| ((c[0] - q[0]).pow(2) + (c[1] - q[1]).pow(2) + (c[2] - q[2]).pow(2), *b)).min_by_key(|t| t.0)?;
+    if d > 3000 { None } else { Some(b) }
 }
 
 /// Koppen classes in the standard colours, and how many people each feeds

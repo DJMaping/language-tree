@@ -378,7 +378,12 @@ impl<'a> World<'a> {
                     let j = links.to[e] as usize;
                     // a link's km of easy ground is 40 / w; sea crossings are slow
                     let km = 40.0 / links.w[e].max(1e-3);
-                    let nt = t + km / fams.centres.km_per_year;
+                    // farming moves fast along rivers and through good soil,
+                    // stalls at steppe, desert and the cold forest (Earth: it
+                    // took millennia to cross the steppe's edge)
+                    let mut hard = crate::prep::BIOME_FARM[land.biome[j] as usize];
+                    if land.river[j] { hard = (hard * 0.5).min(1.0).max(0.5); }
+                    let nt = t + km * hard / fams.centres.km_per_year;
                     if nt < best[j] { best[j] = nt; heap.push((std::cmp::Reverse(((nt + 20000.0) * 10.0) as u64), j)); }
                 }
             }
@@ -882,7 +887,12 @@ pub fn run(w: &World, p: &Params) -> Result<Run> {
                 wsum += v;
             }
             let mat = maturity(s.civ_years[i], p);
-            let lv = (p.level * (1.0 + mat) * wsum).min(0.8) / wsum.max(1e-6);
+            // thinly peopled land (desert, steppe, tundra, the cold forest)
+            // keeps wide networks: bands range far and marry far, so one
+            // language covers a huge area (Earth: the Western Desert language,
+            // Inuit, Evenki); rich farmland breaks into many
+            let sparse = (0.4 / land.fertility[i].max(0.01)).clamp(1.0, 6.0);
+            let lv = (p.level * (1.0 + mat) * sparse * wsum).min(0.8) / wsum.max(1e-6);
             for k in 0..D { d[k] += lv * delta[k]; }
             // pull toward the capital of an L or M state
             if let Some(f) = frame {
@@ -907,16 +917,24 @@ pub fn run(w: &World, p: &Params) -> Result<Run> {
             // drift: mostly innovations that start in one area and spread (a block
             // of cells moves together), a little that is each place's own
             // (smooth noise: values on a coarse lattice, blended between corners)
-            const B: f32 = 8.0;
-            let (fx, fy) = (land.x[i] as f32 / B, land.y[i] as f32 / B);
-            let (bx, by) = (fx.floor() as u64, fy.floor() as u64);
-            let (tx, ty) = (fx - fx.floor(), fy - fy.floor());
-            let (sx, sy) = (tx * tx * (3.0 - 2.0 * tx), ty * ty * (3.0 - 2.0 * ty));
-            for k in 0..D {
-                let g = |ax: u64, ay: u64| gauss(p.seed, P_DRIFT + 100, step_no, ((ay * 1000 + ax) * D as u64) + k as u64);
+            // The grain of that block depends on the place (Earth: Nichols'
+            // spread and residual zones). Rich farmland and mountains break
+            // into small blocks (New Guinea, the Caucasus, West Africa); thin
+            // land (steppe, desert, tundra, the cold forest) moves in huge ones
+            // (Pama-Nyungan, Inuit, Turkic).
+            let lattice = |bsz: f32, purpose: u64, k: usize| -> f32 {
+                let (fx, fy) = (land.x[i] as f32 / bsz, land.y[i] as f32 / bsz);
+                let (bx, by) = (fx.floor() as u64, fy.floor() as u64);
+                let (tx, ty) = (fx - fx.floor(), fy - fy.floor());
+                let (sx, sy) = (tx * tx * (3.0 - 2.0 * tx), ty * ty * (3.0 - 2.0 * ty));
+                let g = |ax: u64, ay: u64| gauss(p.seed, purpose, step_no, ((ay * 1000 + ax) * D as u64) + k as u64);
                 let top = g(bx, by) * (1.0 - sx) + g(bx + 1, by) * sx;
                 let bot = g(bx, by + 1) * (1.0 - sx) + g(bx + 1, by + 1) * sx;
-                let smooth = (top * (1.0 - sy) + bot * sy) * 1.4;
+                (top * (1.0 - sy) + bot * sy) * 1.4
+            };
+            let fine_w = if land.band[i] >= 5 { 1.0 } else { (land.fertility[i] / 0.6).clamp(0.0, 1.0) };
+            for k in 0..D {
+                let smooth = fine_w * lattice(5.0, P_DRIFT + 100, k) + (1.0 - fine_w) * lattice(20.0, P_DRIFT + 200, k);
                 d[k] += p.drift * (0.85 * smooth + 0.3 * gauss(p.seed, P_DRIFT, step_no, (i * D + k) as u64));
             }
             d
