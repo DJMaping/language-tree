@@ -600,3 +600,15 @@ Written for whoever improves this next.
 | `src/export.rs` | `data/sim/<run>/` |
 | `src/render.rs` | maps; `data/sim/<run>/maps/century/` has one half-size map per century from 2000 BFA |
 | `sources/` | DJ's maps sent in the thread, and the family-map legend |
+
+## A second independent run (19 Dec 2026)
+
+`run --steer --seed 2026 --name steered-b`, against the main run (seed 1765), same code:
+
+| | seed 1765 | seed 2026 |
+|---|---|---|
+| family match 1765 | 91.0% | 90.6% |
+| Ayuma 1565: DJ's land in its matched language | 97.9% (56 of 60) | 97.6% (57 of 60) |
+| world 1765: DJ's land in its matched language | 73.7% (164 of 192) | 72.1% (162 of 192) |
+
+How alike the two runs are (`compare steered steered-b`): the same family or people on 5% of land in 8000 BFA, 52% in 0 AFA, 70% in 1500, 93% in 1765; about half of each run's languages have a match in the other before 1500. The steering holds the end; the deep past is the simulation's own invention and differs from run to run, as it should where nothing is known. Pictures: `data/sim/second-run-2000_0_AFA.png`, `data/sim/second-run-3000_1000_AFA.png` (top seed 1765, bottom seed 2026).
