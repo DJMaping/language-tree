@@ -164,9 +164,19 @@ share of known centuries.
   chart's 690 AFA. The cause is that the run's regional speech never fully
   merges again: a region stays its own line from the first time it differs.
   The chart instead dates the moment a standard split off. The two measure
-  different things, so these numbers should not replace chart dates. A fix is
-  to date a split from when the two lines last shared one standard (a
-  capital's pull) rather than from first difference. For each chart language the run matched,
+  different things, so these numbers should not replace chart dates.
+
+  **Tried and dropped (19 Dec):** I tried dating each chart language by the
+  last time its 1765 land and a chart sister's land spoke within half a
+  language-width of each other. Averaging over whole territories washes the
+  difference out, and many pairs came out "still one language in 1765".
+
+  **The deeper limit:** before 1550 nothing in the run knows DJ's chart. The
+  steering starts at 1550, so the run's own regional lines cannot land on the
+  chart's dates except by chance. Dates the run could really give are those
+  of events on DJ's maps: a state forming, a conquest, a migration. A future
+  version could propose "this language's standard begins when state X takes
+  its land" from the yearly maps, and leave the chart's dates as they are. For each chart language the run matched,
   it gives when the language's own line began in the run, beside the chart's
   date. Late splits (1550 on) are mostly the steering drawing DJ's 1765 borders,
   so they are not real dates.
