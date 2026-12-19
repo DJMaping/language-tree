@@ -372,14 +372,19 @@ languages are counted together. Land areas per macroarea are rounded.
 
 | Andah (blind run, `andah-sim earth blind`, after the ground change) | 0 AFA | 1500 | 1765 |
 |---|---|---|---|
-| languages per million km² | 27 | 20 | 13 |
+| languages per million km² | 33 (27 with drift 0.025) | see `earth` | see `earth` |
 | languages under 10,000 speakers | 54% | 43% | 43% |
 | biggest ten languages' share of people | 12% | 20% | 34% (steered: 37%) |
 | families spoken (DJ's + older peoples) | 12 + 322 | 13 + 205 | 13 + 146 |
 
-- **Density before modern times is a little below Earth's.** Andah has 27
-  per million km² in 0 AFA; Earth has 33 in Eurasia and 73 in Africa. Before
-  the ground change Andah had 49. Coarser grain on thin land is the cause.
+- **Density before modern times is like Eurasia's.**
+  - Andah has 33 per million km² in 0 AFA, against Earth's 33 in Eurasia and
+    73 in Africa.
+  - The ground change first lowered it to 27. Raising `drift` from 0.025 to
+    0.028 restored it.
+  - This cost some fit with DJ's 1765 map: blind world 28% instead of 34%;
+    steered 167 of 192 instead of 170. Before 1765 DJ leaves the choice open,
+    so Earth-likeness won.
   There is no hotspot like New Guinea, because the run has no place where
   people stay put in small valleys for 40,000 years.
 - **Big languages are now Earth-like.** In 1765 the biggest ten hold 34–37%

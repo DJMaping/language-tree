@@ -94,7 +94,7 @@ impl Default for Params {
             foragers: 420,
             spread: 0.12,
             inertia: 1.5,
-            drift: 0.025,
+            drift: 0.028,
             level: 0.10,
             capital_pull_l: 0.12,
             capital_pull_m: 0.03,
