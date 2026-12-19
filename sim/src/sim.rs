@@ -1008,7 +1008,9 @@ fn make_anchors(w: &World, s: &State, target: &[u32], radius: f32) -> HashMap<u3
     }
     let mut a: HashMap<u32, [f32; D]> = acc.into_iter().map(|(t, (m, c))| (t, m.map(|v| v / c.max(1.0)))).collect();
     // neighbouring target languages
-    let mut nbr: std::collections::HashSet<(u32, u32)> = Default::default();
+    // a BTreeSet: the pushes below run in a fixed order, so the same seed
+    // gives the same anchors
+    let mut nbr: std::collections::BTreeSet<(u32, u32)> = Default::default();
     for i in 0..land.n {
         let t = target[i];
         if t == u32::MAX { continue; }
