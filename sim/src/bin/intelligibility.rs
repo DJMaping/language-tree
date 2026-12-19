@@ -201,8 +201,8 @@ fn fit(skip: &[usize]) -> ((f32, f32, f32), f32) {
     let mut best = (9e9f32, (0.0f32, 0.0f32, 0.0f32));
     let n = ANCHORS.iter().enumerate().filter(|(i, _)| !skip.contains(i)).count() as f32;
     let mut k = 0.1f32;
-    while k <= 4.0 {
-        let mut b = 0.5f32;
+    while k <= 8.0 {
+        let mut b = 0.2f32;
         while b <= 5.0 {
             let mut c = 1.0f32;
             while c <= 3.0 {
@@ -317,13 +317,17 @@ fn main() -> anyhow::Result<()> {
         Lang { id: id.clone(), name: byid[id.as_str()]["name"].as_str().unwrap_or(id).to_string(), fam, words, class, compound, inv }
     }).collect();
 
-    let ((kappa, beta, ctx), rmse) = fit(&[]);
-    let dk: Vec<usize> = ANCHORS.iter().enumerate().filter(|(_, a)| a.0.contains("Danish")).map(|(i, _)| i).collect();
-    let (pnd, rmse_nd) = fit(&dk);
-    let needed = |i: usize| -> f64 { let a = ANCHORS[i]; let (mut lo, mut hi) = (0.0f32, 1.5f32); for _ in 0..40 { let m = (lo + hi) / 2.0; if model_i(a.1, m, (kappa, beta, ctx)) > a.3 { lo = m } else { hi = m } } r1(lo) / 1.0 };
-    let loo: Vec<f32> = (0..ANCHORS.len()).map(|i| { let (p, _) = fit(&[i]); model_i(ANCHORS[i].1, ANCHORS[i].2, p) }).collect();
-    eprintln!("fit kappa {kappa:.2} beta {beta:.2} ctx {ctx:.2} rmse {rmse:.1}");
-    let anchors: Vec<Value> = ANCHORS.iter().enumerate().map(|(i, a)| json!({"pair": a.0, "leave_one_out": r1(loo[i]), "model_without_danish_pairs": r1(model_i(a.1, a.2, pnd)), "phonetic_distance_that_would_match": needed(i), "loo_error": r1(loo[i] - a.3), "lexical": a.1, "phonetic": a.2, "tested": a.3, "model": r1(model_i(a.1, a.2, (kappa, beta, ctx)))})).collect();
+    // Shipped fit: the five non-Danish pairs. Danish is a known outlier (reduced, opaque speech that cognate
+    // distance does not see), so the three Danish pairs are reported but kept out of the fit; the fit on all
+    // eight (rmse ~13) is kept in summary.json for comparison.
+    let dk: Vec<usize> = ANCHORS.iter().enumerate().filter(|(_, a)| a.0.contains("Danish") && a.0 != "Danish-German").map(|(i, _)| i).collect();
+    let ((kappa, beta, ctx), rmse) = fit(&dk);
+    let (p8, rmse8) = fit(&[]);
+    let needed = |i: usize| -> f64 { let a = ANCHORS[i]; let (mut lo, mut hi) = (0.0f32, 1.5f32); for _ in 0..40 { let m = (lo + hi) / 2.0; if model_i(a.1, m, (kappa, beta, ctx)) > a.3 { lo = m } else { hi = m } } r1(lo) };
+    // leave-one-out among the five fitted pairs; the Danish pairs were never fitted, so their error is already out of sample
+    let loo: Vec<f32> = (0..ANCHORS.len()).map(|i| if dk.contains(&i) { model_i(ANCHORS[i].1, ANCHORS[i].2, (kappa, beta, ctx)) } else { let mut s = dk.clone(); s.push(i); let (p, _) = fit(&s); model_i(ANCHORS[i].1, ANCHORS[i].2, p) }).collect();
+    eprintln!("fit (no Danish) kappa {kappa:.2} beta {beta:.2} ctx {ctx:.2} rmse {rmse:.1}; all eight rmse {rmse8:.1}");
+    let anchors: Vec<Value> = ANCHORS.iter().enumerate().map(|(i, a)| json!({"pair": a.0, "in_fit": !dk.contains(&i), "lexical": a.1, "phonetic": a.2, "tested": a.3, "model": r1(model_i(a.1, a.2, (kappa, beta, ctx))), "error": r1(model_i(a.1, a.2, (kappa, beta, ctx)) - a.3), "leave_one_out": r1(loo[i]), "loo_error": r1(loo[i] - a.3), "model_all_eight_fit": r1(model_i(a.1, a.2, p8)), "phonetic_distance_that_would_match": needed(i)})).collect();
 
     // every ordered pair, in parallel
     let rows: Vec<Vec<(f32, f32, f32)>> = {
@@ -401,7 +405,7 @@ fn main() -> anyhow::Result<()> {
         chains.push(e);
     }
     let sums = json!({
-        "n_living": n, "kappa": kappa, "beta": beta, "ctx": ctx, "fit_rmse_points": r1(rmse), "fit_without_danish": {"kappa": pnd.0, "beta": pnd.1, "ctx": pnd.2, "rmse_on_rest": r1(rmse_nd)}, "loo_rmse": r1((loo.iter().zip(ANCHORS).map(|(m, a)| (m - a.3).powi(2)).sum::<f32>() / 8.0).sqrt()), "anchors": anchors,
+        "n_living": n, "kappa": kappa, "beta": beta, "ctx": ctx, "fit_rmse_points": r1(rmse), "fit_all_eight": {"kappa": p8.0, "beta": p8.1, "ctx": p8.2, "rmse": r1(rmse8)}, "fitted_on": "six pairs: every Earth pair except Danish-Norwegian and Danish-Swedish (Danish-German stays in as the floor for unrelated languages)", "loo_rmse": r1((loo.iter().zip(ANCHORS).map(|(m, a)| (m - a.3).powi(2)).sum::<f32>() / 8.0).sqrt()), "anchors": anchors,
         "within_family": band(&within), "across_family": band(&across),
         "within_most": fmt(&top(&within, 12, true)), "within_least": fmt(&top(&within, 12, false)),
         "across_most": fmt(&top(&across, 12, true)), "across_least": fmt(&top(&across, 12, false)),
