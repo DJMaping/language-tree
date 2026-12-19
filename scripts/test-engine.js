@@ -1340,7 +1340,7 @@ section('Colour terms, number bases, naming customs, script direction (19 Dec 20
     const qkey = keys.find((k) => familyBase(k) === 'quinary');
     const q = composeDigits(nums, pt, qkey);
     eq('a quinary family says six as "five one"', q.find((e) => e.gloss === 'six').compoundOf?.numeral, 'five one');
-    eq('and reads back as another base', numberBaseOf(q), 'other base');
+    eq('and reads back as decimal, as WALS 131A counts it', numberBaseOf(q), 'decimal');
     eq('forty of "two twenty" reads as vigesimal', numberBaseOf([{ gloss: 'forty', compoundOf: { numeral: 'two twenty' } }]), 'hybrid vigesimal-decimal');
     // naming customs: a daughter inherits its parent's as they stood when it split off
     const model = { byId: new Map([['p', { id: 'p', born: -2000 }], ['a', { id: 'a', parentId: 'p', born: -1000, died: -999 }]]), borrowings: [] };

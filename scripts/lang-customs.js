@@ -15,7 +15,8 @@
 import fs from 'node:fs';
 import { stateInWorld } from './world.js';
 import { colourTerms } from '../js/engine/lexicon/colour.js';
-import { numberBaseOf, EARTH_131A } from '../js/engine/lexicon/numbase.js';
+import { numberBaseOf, quinaryDigits, EARTH_131A } from '../js/engine/lexicon/numbase.js';
+import { colexValues } from '../js/engine/lexicon/colexify.js';
 import { customsOf, DESCENT } from '../js/engine/lexicon/naming.js';
 import { RATES, EARTH_CASES, turnOnAdoption, eraOf } from '../js/engine/script/direction.js';
 import { TURN_SEED } from '../js/engine/script/use.js';
@@ -41,7 +42,8 @@ function tally(label, rows, earth, earthTotal) {
     for (const [k, e] of earth) console.log(`  ${k.padEnd(26)} ${pct(rows.filter((r) => r.v === k).length, rows.length).padStart(7)} ${pct(famShare(k), 1).padStart(9)} ${e == null ? '      -' : pct(e, earthTotal).padStart(7)}`);
 }
 
-const colours = [], bases = [], names = { descent: [], second: [], order: [], marriage: [] };
+const colours = [], grue = [], bases = [], quinary = [], order = [], names = { descent: [], second: [], order: [], marriage: [] };
+const genitiveFirst = new Map();
 const seedOf = (id) => configs[famOf(id)]?.seed ?? famOf(id);
 for (const l of process.argv.includes('--no-words') ? [] : only) {
     let st = null;
@@ -51,9 +53,14 @@ for (const l of process.argv.includes('--no-words') ? [] : only) {
     const n = colourTerms(st.entries).count;
     colours.push({ fam, v: n <= 4 ? '3-4' : n <= 5 ? '4.5-5.5' : n <= 6 ? '6-6.5' : n <= 7 ? '7-7.5' : n <= 8 ? '8-8.5' : n <= 10 ? '9-10' : '11' });
     bases.push({ fam, v: numberBaseOf(st.entries) });
+    quinary.push({ fam, v: quinaryDigits(st.entries) ? 'six to nine on five' : 'six to nine words of their own' });
+    const gb = colexValues(st.entries).greenBlue;
+    if (gb) grue.push({ fam, v: gb });
+    genitiveFirst.set(l.id, st.syntax?.genitive === 'GenN');
 }
 for (const l of living) {
-    const c = customsOf(model, l.id, year, { seedOf });
+    // a possessor first is read from the language where its words were derived (as the People's names view does), else not
+    const c = customsOf(model, l.id, year, { seedOf, possessorFirst: (id) => genitiveFirst.get(id) ?? false });
     const fam = famOf(l.id);
     names.descent.push({ fam, v: c.descent });
     names.second.push({ fam, v: c.second });
@@ -62,8 +69,11 @@ for (const l of living) {
 }
 
 tally('Basic colour terms (WALS 133A, 119 languages)', colours, [['3-4', 20], ['4.5-5.5', 26], ['6-6.5', 34], ['7-7.5', 14], ['8-8.5', 6], ['9-10', 8], ['11', 11]], 119);
+// WALS 134A (Kay and Maffi), 120 languages: green and blue 30, one word for both 68, black/green/blue 15, other 7 (black/blue vs green and yellow/green/blue: "other" here)
+tally('Green and blue (WALS 134A, 120 languages)', grue, [['green vs. blue', 30], ['green/blue', 68], ['other', 22]], 120);
 // restricted and body-part systems have no counterpart in Andah, so Earth's shares are of the 172 with a base
 tally('Number bases (WALS 131A, of the 172 with a base)', bases, [['decimal', EARTH_131A.decimal], ['hybrid vigesimal-decimal', 22], ['pure vigesimal', 20], ['other base', 5]], 172);
+tally('Digits six to nine (no survey; WALS counts both as decimal)', quinary, [['six to nine on five', null], ['six to nine words of their own', null]], 1);
 tally('Descent (Ethnographic Atlas, shares)', names.descent, DESCENT.map(([k, p]) => [k, p * 100]), 100);
 tally('Second name in 1765 (no Earth survey: the engine\'s estimates)', names.second, [['none', null], ['parent', null], ['clan', null], ['inherited', null]], 1);
 tally('Name order where there are family names', names.order, [['given first', null], ['family first', null], ['no family name', null]], 1);

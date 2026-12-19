@@ -7,9 +7,11 @@
  * ## The customs, and Earth's shares
  *
  *   descent     whose line a person belongs to. The Ethnographic Atlas
- *               (Murdock 1967; D-PLACE variable EA043, about 1,290
- *               societies) has about 46% patrilineal, 13% matrilineal, 36%
- *               bilateral and 5% double descent. Descent picks whose name
+ *               (Murdock et al. 1999; D-PLACE variable EA043, 1,274
+ *               societies): patrilineal 590 (46%), matrilineal 160 (13%),
+ *               duolateral 52 (4%; double here, with 1% of the rest),
+ *               bilateral 362, ambilineal 48, quasi-lineages 12 and mixed
+ *               50 (together 37%; bilateral here). Descent picks whose name
  *               a child carries: the father's (Johnson, ibn Rashid), the
  *               mother's (the matrilineal Minangkabau and Khasi take the
  *               mother's clan), or both (Spanish and Portuguese two

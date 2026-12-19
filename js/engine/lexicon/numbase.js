@@ -9,10 +9,8 @@
  *                                     tens of hundreds)
  *   pure vigesimal              20   (Classical Nahuatl, Yucatec, Ainu:
  *                                     a hundred is "five twenties", 400 a word)
- *   other base                   5   (quinary-decimal digits, as Khmer
- *                                     prăm-muəy "five-one" for six and Wolof
- *                                     juróom-benn; base 12 in a few Nigerian
- *                                     and Nepalese languages)
+ *   other base                   5   (a base other than 10 or 20: Supyire
+ *                                     counts by 80, Ekari by 60)
  *   extended body-part           4   (counting along the body: Oksapmin)
  *   restricted                  20   (no numerals above five or so)
  *
@@ -22,10 +20,18 @@
  *
  * Which base a family has is a hash of its seed, as composeTens always drew
  * it (lexicon/compounds.js: 210 in 1000 vigesimal, close to WALS's 42 of
- * 196); this module splits those into hybrid and pure (20 of 42 pure) and
- * gives the decimal families an "other" base at Earth's 5 in 172, each on
- * a hash of its own, so no family that counted by tens or twenties before
- * changes its tens.
+ * 196); this module splits those into hybrid and pure (20 of 42 pure), each
+ * on a hash of its own, so no family that counted by tens or twenties
+ * before changes its tens.
+ *
+ * A few decimal families build six to nine on five (quinary-decimal
+ * digits: Khmer prăm-muəy "five-one" for six, Wolof juróom-benn). WALS
+ * counts these as decimal (the base is the one that builds the numbers from
+ * 20 to 400; "numbers less than the base are constructed using smaller
+ * bases", chapter 131), so numberBaseOf reads them as decimal and
+ * quinaryDigits tells them apart. No survey gives their share; the engine
+ * draws them at the rate of WALS's "other base", 5 in 130 decimal families,
+ * as a rare thing.
  *
  * ## Inherited, and worn toward ten
  *
@@ -35,8 +41,11 @@
  * (Irish tríocha, Gaelic trithead); Belgian and Swiss French septante and
  * nonante replaced soixante-dix and quatre-vingt-dix; Albanian keeps
  * twenty (njëzet) and forty (dyzet) and counts the rest by tens; Mayan
- * languages and Nahuatl take Spanish numbers above five or ten. No survey
- * gives a rate; the engine's estimate is that under full contact a
+ * languages and Nahuatl take Spanish numbers above five or ten. On Earth the
+ * pressure came from decimal speakers; the engine does not read the donor's
+ * base and takes any contact (the edge's `wear`, project.js
+ * contactPressureOf), most donors being decimal. No survey gives a rate;
+ * the engine's estimate is that under full contact a
  * vigesimal language turns decimal about once in seven thousand years
  * (SHIFT below), and never without contact (the Basque, Danish and Breton
  * twenties have lasted). A shift rebuilds each ten as "N ten" from the
@@ -103,15 +112,17 @@ export function composeHundred(roots, pt, baseKey) {
 const live = (entries, g) => entries.find((e) => e.core && !e.retired && !e.paradigm && e.gloss === g)
     || entries.find((e) => !e.retired && !e.paradigm && e.gloss === g);
 
-/** The base a language now counts in, read off its words: 'decimal', 'hybrid vigesimal-decimal', 'pure vigesimal' or 'other base'. */
+const said = (entries, g) => { const c = live(entries, g)?.compoundOf; return c ? (c.numeral ?? `${c.modifierGloss} ${c.headGloss}`) : ''; };
+
+/** The base a language now counts in, read off its words as WALS 131A reads it: 'decimal', 'hybrid vigesimal-decimal' or 'pure vigesimal'. */
 export function numberBaseOf(entries) {
-    const of = (g) => live(entries, g)?.compoundOf;
-    const said = (g) => { const c = of(g); return c ? (c.numeral ?? `${c.modifierGloss} ${c.headGloss}`) : ''; };
-    const vig = /twenty/.test(said('forty')) || /twenty/.test(said('thirty')) || /twenty/.test(said('eighty'));
-    if (vig) return /twenty/.test(said('hundred')) ? 'pure vigesimal' : 'hybrid vigesimal-decimal';
-    if (/^five /.test(said('six')) || /^five /.test(said('seven'))) return 'other base';
+    const vig = ['forty', 'thirty', 'eighty'].some((g) => /twenty/.test(said(entries, g)));
+    if (vig) return /twenty/.test(said(entries, 'hundred')) ? 'pure vigesimal' : 'hybrid vigesimal-decimal';
     return 'decimal';
 }
+
+/** Whether six to nine are built on five (quinary-decimal digits, which WALS counts as decimal). */
+export const quinaryDigits = (entries) => /^five /.test(said(entries, 'six')) || /^five /.test(said(entries, 'seven'));
 
 const TENS = { thirty: 'three', forty: 'four', fifty: 'five', sixty: 'six', seventy: 'seven', eighty: 'eight', ninety: 'nine' };
 
