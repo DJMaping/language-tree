@@ -11,3 +11,8 @@ pub mod own;
 pub mod trace;
 pub mod logo;
 pub mod hiero;
+// --- adopt, write, adapt, use (js/engine/script/{adopt,write,adapt,use}.js) ---
+pub mod adopt;
+pub mod write;
+pub mod adapt;
+pub mod use_;
