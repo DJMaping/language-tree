@@ -269,7 +269,8 @@ pub struct Rule {
     #[serde(with = "nan_null")]
     pub year: f64,
     pub category: Option<String>,
-    #[serde(skip_serializing_if = "Option::is_none", default)]
+    // makeRule and generate.js always write template, analogue and note, null when unset: written as null, not dropped
+    #[serde(default)]
     pub template: Option<String>,
     pub label: String,
     pub a: Value,
@@ -277,9 +278,9 @@ pub struct Rule {
     pub env: Value,
     pub probability: f64,
     pub conditions: Value,
-    #[serde(skip_serializing_if = "Option::is_none", default)]
+    #[serde(default)]
     pub analogue: Option<String>,
-    #[serde(skip_serializing_if = "Option::is_none", default)]
+    #[serde(default)]
     pub note: Option<String>,
     #[serde(flatten, skip_serializing_if = "is_empty", default)]
     pub rest: Rest,

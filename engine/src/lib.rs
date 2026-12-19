@@ -17,3 +17,6 @@ pub mod unicode_tables;
 pub mod morphology;
 pub mod syntax;
 pub mod text;
+// --- soundchange/rule, soundchange/catalogue, lexicon/{etymology,semantics,idioms,doublets,learned,wider,relabel,therapy,swadesh}
+pub mod soundchange;
+pub mod lexicon;
