@@ -152,11 +152,11 @@
     "amchan": {
       "donorShares": [
         {
-          "from": "vekura-ocunese",
+          "from": "ocunese",
           "share": 0.5
         },
         {
-          "from": "ocunese",
+          "from": "vekura-ocunese",
           "share": 0.5
         }
       ],
@@ -370,11 +370,11 @@
     "bewilojega": {
       "donorShares": [
         {
-          "from": "fermorian",
+          "from": "estijan",
           "share": 0.5
         },
         {
-          "from": "estijan",
+          "from": "fermorian",
           "share": 0.5
         }
       ],
@@ -602,11 +602,11 @@
     "dorimian": {
       "donorShares": [
         {
-          "from": "mihkose-sursian",
+          "from": "mihilian",
           "share": 0.5
         },
         {
-          "from": "mihilian",
+          "from": "mihkose-sursian",
           "share": 0.5
         }
       ],

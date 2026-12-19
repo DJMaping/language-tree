@@ -283,7 +283,7 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, links: &Links, cha
             for b in &v { *donors.entry(b["fromId"].as_str().unwrap_or("").to_string()).or_default() += b["strength"].as_f64().unwrap_or(0.0); }
             let tot: f64 = donors.values().sum();
             let mut d: Vec<(String, f64)> = donors.into_iter().collect();
-            d.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap());
+            d.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap().then(a.0.cmp(&b.0)));
             out.insert(to, json!({
                 "layers": v.iter().map(|b| json!({"century": b["from"], "from": b["fromId"], "kind": b["kind"], "strength": b["strength"]})).collect::<Vec<_>>(),
                 "donorShares": d.iter().map(|(k, x)| json!({"from": k, "share": (x / tot.max(1e-9) * 100.0).round() / 100.0})).collect::<Vec<_>>(),
