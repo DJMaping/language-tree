@@ -197,6 +197,7 @@ fn main() -> Result<()> {
             // states most such borders are gradual (a chain: neighbours
             // understand each other), and since then many are sharp (standards).
             let r = run.params.radius;
+            let fr: prep::Frames = prep::load("frames.bin")?;
             let mut nb = vec![];
             for yr in [-4000, -2000, 0, 1000, 1500, 1700, 1765] {
                 let Some(k) = run.snapshots.iter().position(|x| x.year == yr) else { continue };
@@ -217,6 +218,23 @@ fn main() -> Result<()> {
                 }
                 steps.sort_by(|a, b| a.partial_cmp(b).unwrap());
                 if all == 0 { continue; }
+                // the step in speech between neighbouring cells of one stock,
+                // where a state border runs between them and where none does
+                if let Some(f) = fr.frames.iter().filter(|f| f.year <= yr).last() {
+                    let (mut a, mut an, mut b, mut bn) = (0.0f64, 0usize, 0.0f64, 0usize);
+                    for i in 0..land.n {
+                        if lab[i] == u32::MAX || f.polity[i] == 0 { continue; }
+                        land.neighbours(i, &mut nb);
+                        for &j in &nb {
+                            if j <= i || s.main[i] != s.main[j] || f.polity[j] == 0 { continue; }
+                            let civ = |p: u16| f.polities[p as usize - 1].kind == prep::Kind::Civ;
+                            if !civ(f.polity[i]) || !civ(f.polity[j]) { continue; }
+                            let d: f64 = (0..sim::D).map(|q| (s.d[i][q] - s.d[j][q]).powi(2) as f64).sum::<f64>().sqrt();
+                            if f.polity[i] != f.polity[j] { a += d; an += 1 } else { b += d; bn += 1 }
+                        }
+                    }
+                    if an > 0 && bn > 0 { eprintln!("{yr:>6}: step in speech across a state border {:.3}, inside a state {:.3} (ratio {:.2})", a / an as f64, b / bn as f64, (a / an as f64) / (b / bn as f64)); }
+                }
                 eprintln!("{yr:>6}: same-stock language borders: {:.0}% gradual (step under half a language's width); median step {:.3} (inside a language {:.3}); {} border cell pairs",
                     soft as f64 / all as f64 * 100.0, steps[steps.len() / 2], within / wn.max(1) as f64, all);
             }

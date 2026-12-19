@@ -291,8 +291,21 @@ languages are counted together. Land areas per macroarea are rounded.
   in speech is under half a language's width at 53–55% of borders before 1500.
   The median step across a border is only about 1.4 times the step inside a
   language. This makes them chains, like pre-national Romance, West Germanic,
-  Slavic and Arabic. After 1600 the borders do not yet get sharper (65% gradual
-  in 1765). Next step: measure the gap at state borders only.
+  Slavic and Arabic.
+- **State borders sharpen in modern times.** This is the step in speech across
+  a state border, divided by the step between neighbours inside a state:
+
+  | year | ratio |
+  |---|---|
+  | 2000 BFA | 1.8 |
+  | 0 AFA | 1.9 |
+  | 1000 | 2.2 |
+  | 1500 | 2.0 |
+  | 1700 | 2.5 |
+  | 1765 | 4.4 |
+
+  Before 1600 a border is a soft seam in a chain. By 1765 it is a clear
+  break, as between Dutch and German today.
 - **Lifespans:** the median life of mid-sized languages (20,000–200,000 km² at
   their peak) is about 3,800 years. The larger half of a split keeps the name.
   Earth's Latin-to-Romance kind of split takes about 1,000 to 1,500 years.
@@ -370,7 +383,6 @@ Written for whoever improves this next.
   engine should name them, as it does the old dialects.
 - **Contact batches are not fed to the word engine** (held for DJ).
 - **Homophony** in the word engine (above).
-- **Modern state borders** are not yet sharper than other borders.
 
 ## Files
 
