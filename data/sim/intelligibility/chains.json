@@ -1,0 +1,237 @@
+[
+  {
+    "chain": [
+      {
+        "id": "lycroan",
+        "name": "Lycroan"
+      },
+      {
+        "id": "rnerwy",
+        "name": "Rnerwy"
+      },
+      {
+        "id": "aplasian-creole",
+        "name": "Aplasian Creole"
+      },
+      {
+        "id": "acranan",
+        "name": "Acranan"
+      },
+      {
+        "id": "delare",
+        "name": "Delare"
+      },
+      {
+        "id": "rozoans",
+        "name": "Rozoans"
+      }
+    ],
+    "components_at_50": 17,
+    "ends_mean_pct": 21.399999618530273,
+    "family": "Alzuria-Ayuman",
+    "hops": 5,
+    "languages": 46,
+    "links": [
+      79.9000015258789,
+      57.900001525878906,
+      53.400001525878906,
+      53.0,
+      100.0
+    ]
+  },
+  {
+    "components_at_50": 4,
+    "family": "Amnant",
+    "languages": 5
+  },
+  {
+    "chain": [
+      {
+        "id": "sursian",
+        "name": "Sursian"
+      },
+      {
+        "id": "shomjindian",
+        "name": "Shomjindian"
+      },
+      {
+        "id": "ashani",
+        "name": "Ashani"
+      },
+      {
+        "id": "sunsokuan",
+        "name": "Sunsokuan"
+      }
+    ],
+    "components_at_50": 4,
+    "ends_mean_pct": 34.0,
+    "family": "Ankusano-Elaian",
+    "hops": 3,
+    "languages": 10,
+    "links": [
+      91.5999984741211,
+      52.099998474121094,
+      68.0999984741211
+    ]
+  },
+  {
+    "chain": [
+      {
+        "id": "yetyialo-asturian",
+        "name": "Yetyialò Asturian"
+      },
+      {
+        "id": "hikorai-munagu",
+        "name": "Hikorai Munagu"
+      },
+      {
+        "id": "tanidunan",
+        "name": "Tanidunan"
+      },
+      {
+        "id": "bespi",
+        "name": "Bespi"
+      }
+    ],
+    "components_at_50": 7,
+    "ends_mean_pct": 45.5,
+    "family": "Arten",
+    "hops": 3,
+    "languages": 24,
+    "links": [
+      52.5,
+      91.30000305175781,
+      100.0
+    ]
+  },
+  {
+    "chain": [
+      {
+        "id": "amchan",
+        "name": "Amchan"
+      },
+      {
+        "id": "vesozatan",
+        "name": "Vesozatan"
+      },
+      {
+        "id": "kusiernian",
+        "name": "Kusiernian"
+      }
+    ],
+    "components_at_50": 4,
+    "ends_mean_pct": 45.599998474121094,
+    "family": "Casa-Mahean",
+    "hops": 2,
+    "languages": 18,
+    "links": [
+      52.70000076293945,
+      66.5999984741211
+    ]
+  },
+  {
+    "chain": [
+      {
+        "id": "oscairian",
+        "name": "Oscairian"
+      },
+      {
+        "id": "shinamese",
+        "name": "Shinamese"
+      },
+      {
+        "id": "liuro",
+        "name": "Liuro"
+      },
+      {
+        "id": "lirali",
+        "name": "Lirali"
+      },
+      {
+        "id": "xin-kuriang",
+        "name": "Xin Kuriang"
+      }
+    ],
+    "components_at_50": 8,
+    "ends_mean_pct": 33.20000076293945,
+    "family": "Dahen-Kino",
+    "hops": 4,
+    "languages": 64,
+    "links": [
+      63.599998474121094,
+      74.69999694824219,
+      53.29999923706055,
+      57.400001525878906
+    ]
+  },
+  {
+    "components_at_50": 3,
+    "family": "Irasumi",
+    "languages": 3
+  },
+  {
+    "components_at_50": 1,
+    "family": "Kuhn",
+    "languages": 5
+  },
+  {
+    "components_at_50": 2,
+    "family": "Pyrru-Kanqer",
+    "languages": 4
+  },
+  {
+    "chain": [
+      {
+        "id": "tauber",
+        "name": "Tauber"
+      },
+      {
+        "id": "hehu-tauber",
+        "name": "Hehu Tauber"
+      },
+      {
+        "id": "toroait",
+        "name": "Toroait"
+      }
+    ],
+    "components_at_50": 3,
+    "ends_mean_pct": 48.70000076293945,
+    "family": "Tabber-Nij",
+    "hops": 2,
+    "languages": 7,
+    "links": [
+      61.900001525878906,
+      76.0999984741211
+    ]
+  },
+  {
+    "components_at_50": 3,
+    "family": "Tainabide",
+    "languages": 6
+  },
+  {
+    "chain": [
+      {
+        "id": "verstian",
+        "name": "Verstian"
+      },
+      {
+        "id": "iarevan",
+        "name": "Iarevan"
+      },
+      {
+        "id": "yeevu-hyian",
+        "name": "Yeevu Hyian"
+      }
+    ],
+    "components_at_50": 1,
+    "ends_mean_pct": 35.70000076293945,
+    "family": "Zanalaric",
+    "hops": 2,
+    "languages": 10,
+    "links": [
+      53.900001525878906,
+      58.20000076293945
+    ]
+  }
+]
