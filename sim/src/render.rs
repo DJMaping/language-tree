@@ -56,8 +56,13 @@ pub fn map(run: &Run, land: &Land, snap: &Snapshot, scale: u32, lang_id: Option<
             for dx in 0..scale {
                 let mut c = col[i];
                 if border && (dx == scale - 1 || dy == scale - 1) { c = [(c[0] as u32 * 3 / 4) as u8, (c[1] as u32 * 3 / 4) as u8, (c[2] as u32 * 3 / 4) as u8]; }
-                // what Andah's historians could not know: hatched
-                if !snap.known[i] && (dx + dy) % 4 == 0 && dy % 2 == 0 && scale >= 2 { c = [c[0].saturating_sub(9), c[1].saturating_sub(9), c[2].saturating_sub(9)]; }
+                // what Andah's historians could not know: faded, with a faint
+                // hatch (DJ, 19 Dec 2026: "show faded, or show that it's
+                // reconstructed")
+                if !snap.known[i] {
+                    c = [((c[0] as u32 + 2 * 246) / 3) as u8, ((c[1] as u32 + 2 * 246) / 3) as u8, ((c[2] as u32 + 2 * 242) / 3) as u8];
+                    if (dx + dy) % 4 == 0 && dy % 2 == 0 && scale >= 2 { c = [c[0].saturating_sub(14), c[1].saturating_sub(14), c[2].saturating_sub(14)]; }
+                }
                 img.put_pixel(x + dx, y + dy, Rgb(c));
             }
         }
@@ -85,7 +90,7 @@ pub fn century_png(run: &Run, land: &Land, snap: &Snapshot, lang_id: Option<&[u3
         imageproc::drawing::draw_filled_rect_mut(&mut img, imageproc::rect::Rect::at(20, y).of_size(22, 16), Rgb([160, 150, 135]));
         text(&mut img, &f, 48, y - 3, 18.0, "older peoples (invented)", [20, 20, 30]);
         y += 21;
-        text(&mut img, &f, 20, y, 16.0, "hatched: unknown to Andah's historians", [20, 20, 30]);
+        text(&mut img, &f, 20, y, 16.0, "faded: reconstructed, unknown to Andah's historians", [20, 20, 30]);
         for (x, yy, s) in labels {
             text(&mut img, &f, x * scale as i32 + 1, yy * scale as i32 + 1, 15.0, s, [255, 255, 255]);
             text(&mut img, &f, x * scale as i32, yy * scale as i32, 15.0, s, [10, 10, 20]);
