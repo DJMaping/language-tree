@@ -168,100 +168,209 @@ The full record is in the thread; the essentials:
 - How strongly religion matters.
 - Start years of four of the five centres of civilisation (all but Alzuria).
 
-## Results (18 Dec 2026; Params::default)
+## Results (19 Dec 2026, about 02:00; Params::default)
 
-Five blind runs (seeds 1 to 5) and the steered run, plus two more steered
-seeds (11 and 12):
+Five blind runs (seeds 1 to 5) and three steered runs (seeds 1765, 11 and 12):
 
-| | blind (5 seeds) | steered |
+| | blind (5 seeds) | steered (3 seeds) |
 |---|---|---|
-| 1765 land in DJ's family (family map) | 60.8 to 61.5% | 96.8% |
+| 1765 land in DJ's family (family map) | 58 to 59% | 96.8% |
 | Ayuma 1565: DJ's drawn land in its matched language | 18 to 21% | 97 to 98% (set exactly at 1560) |
-| Ayuma 1565: DJ's 60 languages matched over half | 14 to 17 | 55 to 58 |
-| World 1765: DJ's drawn land in its matched language | 16 to 18% | 56 to 62% |
-| World 1765: DJ's 192 languages matched over half | 33 to 42 | 124 to 130 |
-| World 1765: run's land in languages lying inside one of DJ's | 66 to 70% | 99% |
-| Languages alive in 1765 | 3800 to 4000 | about 1400 |
+| Ayuma 1565: DJ's 60 languages matched over half | 13 to 17 | 54 to 55 |
+| World 1765: DJ's drawn land in its matched language | 21 to 24% | 61 to 63% |
+| World 1765: DJ's 192 languages matched over half | 47 to 49 | 126 to 128 |
+| World 1765: run's land in languages lying inside one of DJ's | 67 to 72% | 99% |
+| Languages tracked in 1765 | 3400 to 3600 | 1500 to 1600 |
+| Living languages in `languages.json` / of them marked as accents | 3332 / 357 | 1268 / 165 |
 
 - **Runs barely differ from seed to seed.** The rulers on DJ's yearly maps
   decide most of the spread; the seed moves the dialects and borders.
-- **Blind family fit by family:**
-  - Alzuria-Ayuman 86%, Dahen-Kino 75%, Zanalaric 72%, Kuhn 90%;
-  - Arten 37%: DJ's Arten speakers sit under Amarrans, an isolate's state, so
-    nothing in the maps sends Arten there;
-  - Ankusano-Elaian 21%, Tainabide 32%.
-- **Years under civilisation** (DJ's idea, 18 Dec 2026). Each place counts
-  its years under any state, whichever one ruled it (`civ_years`). It counts
-  as fully civilised after 1,500 years (`civ_mature_years`). Long-civilised
-  land levels its speech up to twice as fast, shifts to its rulers' language
-  faster, and takes the modern national language fully. Land ruled only lately
-  keeps more of its own small languages. This cost the blind run some fit with
-  DJ's 1765 map (world 29% to 21%); the steered run is barely changed (166 of
-  192). The factors (0.7 + 0.6m on shift, 1 + m on levelling, 0.7 + 0.3m on
-  capital pull, 0.5 + 0.5m on the modern pull) are first guesses.
-- **Rule (DJ, 18 Dec 2026): a modern map is national languages with accents.**
-  Inside a modern state, regional differences are accents of the one national
+- **Two independent histories compared** (`andah-sim compare blind blind2`).
+  They give the same family or older people on this share of the land:
+
+  | year | same family |
+  |---|---|
+  | 8000 BFA | 5% |
+  | 0 AFA | 50% |
+  | 1765 | 78% |
+
+  About half the land is in matching languages at every date. Families
+  converge on what DJ's rulers dictate. The individual languages are the run's
+  own invention and differ from run to run; before 1765 DJ allows this ("you
+  can do whatever the hell you want").
+- **Blind family fit:**
+  - Alzuria-Ayuman 83%.
+  - Arten is low: DJ's Arten speakers sit under Amarrans, an isolate's state,
+    so nothing in the maps sends Arten there.
+  - Ankusano-Elaian and Tainabide are low too.
+
+### How 1765 is made uniform (DJ, 18 Dec 2026)
+
+- **Rule: a modern map shows national languages with accents.** Inside a
+  modern state, regional differences are accents of the one national
   language. A patchwork of small languages belongs to maps from a couple of
-  centuries earlier. Asking DJ whether to keep minor languages inside his 1765
-  ones was a mistake: Earth already answers it. In the export, a living
-  language that lies 60% or more inside one 1765 state, and is of the same
-  family as that state's biggest language, gets `accentOf`. The 1765 map draws
-  it without a border, inside the national language. Languages of other
-  families stay languages, like Basque in Spain. In the steered run, 311 of
-  586 living languages are accents.
-- **1765 looks like Earth around 2015** (DJ, 18 Dec 2026). He was asked
-  whether to keep many minor languages inside his 1765 ones, and answered no:
-  modern states push one national language everyone learns, so developed
-  regions are close to uniform. Small-language variety stays mainly where no
-  state rules, and the north continent comes out uniform. In the code:
-  - from 1600 every state pulls its people's speech toward its capital's, more
-    strongly each year (`modern_from`, `modern_pull`; this applies to both runs);
-  - the steered run holds ruled places to DJ's languages exactly;
-  - unruled places are held at half strength (`world_dialect_pull` 0.5).
+  centuries earlier. DJ: 1765 Andah looks like Earth in 2015; the more
+  developed a place, the more uniform; small languages survive mainly in less
+  developed and uncolonised land.
+- **Modern states** (both runs): from 1600 (`modern_from`), every state pulls
+  its people's speech toward its capital's, rising to `modern_pull` by 1765.
+  Speech also levels less across a state border, falling from 0.6 to 0.15 of
+  the usual rate, so chains break at borders as the Dutch-German chain did.
+- **Years under civilisation** (DJ's idea): each place counts its years under
+  any state, whichever one ruled it (`civ_years`). It counts as fully
+  civilised at 1,500 years (`civ_mature_years`). Long-civilised land:
+  - levels its speech up to twice as fast;
+  - shifts to its rulers' language faster;
+  - takes the national language fully.
+- **Settled land counts as developed:** land that was empty when a state
+  first took it (Gaeiya before 1500), and land under a settler (S) state.
+  Settlers bring their language whole, as in the Americas and Australia. 200
+  years of settlement makes a place fully developed (`settled_years`,
+  `development()` in `sim.rs`).
+- **Steered run:** each place is pulled to DJ's 1765 language, more strongly
+  the more developed it is. Developed land is held to his language exactly;
+  the least developed is pulled at 35% strength (`world_dialect_pull`), so
+  more of its own small languages survive.
+- **Accents** (export): a living language gets `accentOf`, and is drawn
+  without a border inside the national language, when all three hold:
+  - it lies 60% or more inside one 1765 state;
+  - it is of the same family as that state's biggest language;
+  - its land is 60% or more developed.
 
-  With these settings the steered 1765 has 787 languages, 170 of DJ's 192
-  match over half, and 82% of his drawn land is in its matched language.
-- **The Ayuma 1565 dates are DJ's, not the run's.** Each Ayuma place is set to
-  his language at the 1560 step.
-- **Tuning was done while watching the scores.** `radius`, the capital pulls
-  and `drift` were picked by looking at the blind scores and the Earth figures
-  below, so the blind run is not fully blind to them.
+  Languages of other families stay languages, like Basque in Spain.
+- **Result** (steered 1765): the north continent comes out uniform.
+  Languages per million km² by development:
 
-**Against Earth** (`andah-sim earth blind`; Earth figures are present-day
-Ethnologue-style values, from memory, so a rough guide only):
+  | development | languages per million km² |
+  |---|---|
+  | lowest third | 28 |
+  | middle third | 30 |
+  | top third | 17 |
+  | fully developed | 9 |
 
-| | Andah blind run | Earth |
-|---|---|---|
-| Languages per million km� | 49 (0 AFA), 39 (1500), 31 (1765) | about 50 today; Europe and the Americas about 25 to 30; Africa about 70; New Guinea far more |
-| Languages with fewer than 10,000 speakers | 50% (0 AFA), 43% (1765) | about half |
-| Speakers of the biggest ten languages | 20% of everyone in 1765 | about 40% today, less before 1800 |
+- **These factors are first guesses**, to be checked against maps of Earth:
+  0.7 + 0.6m on shift, 1 + m on levelling, 0.7 + 0.3m on capital pull,
+  0.5 + 0.5m on the modern pull, and 200 years to settle.
 
-- Language density is Earth-like.
-- There are no diversity hotspots like New Guinea or the Caucasus.
-- Big languages are too few and too small.
-- Mid-sized languages last a long time: median 3800 years, because the larger
-  half of a split keeps the name. Earth's Latin-to-Romance kind of split takes
-  about 1000 to 1500 years.
+### Against Earth
+
+Earth figures are from Glottolog (`glottolog-cldf` languages.csv, fetched
+19 Dec 2026). They count languages only: sign, artificial, unattested,
+unclassifiable and bookkeeping entries are left out, and living and extinct
+languages are counted together. Land areas per macroarea are rounded.
+
+| Earth (Glottolog) | languages | per million km² | families incl. isolates |
+|---|---|---|---|
+| Africa | 2224 | 73 | 54 |
+| Eurasia | 1770 | 33 | 39 |
+| Papunesia | 2136 | about 700 | 127 |
+| Australia | 355 | 46 | 34 |
+| North America | 693 | 28 | 76 |
+| South America | 622 | 35 | 109 |
+| all | 7800 | 57 (42 without Papunesia) | 421 |
+
+| Andah (blind run, `andah-sim earth blind`) | 0 AFA | 1500 | 1765 |
+|---|---|---|---|
+| languages per million km² | 49 | 38 | 28 |
+| languages under 10,000 speakers | 63% | 58% | 58% |
+| biggest ten languages' share of people | 7% | 13% | 21% |
+| families spoken (DJ's + older peoples) | 12 + 332 | 13 + 224 | 13 + 156 |
+
+- **Density before modern times is Earth-like:** Africa has 73 per million
+  km², Eurasia 33. There is no hotspot like New Guinea: the run has no place
+  where people stay put in small valleys for 40,000 years.
+- **Families: the steered run keeps only DJ's 14.**
+  - The blind run keeps 150 to 330 older families and isolates. Earth has
+    about 420.
+  - The steered run keeps only DJ's 14, because his family map gives every
+    place one of his families.
+  - On Earth, about 400 small families survive in the same less developed land
+    where small languages survive. A question for DJ: may some unnamed older
+    families survive into 1765 inside his big families' land?
+- **Dialect chains:** at borders between languages of the same stock, the step
+  in speech is under half a language's width at 53–55% of borders before 1500.
+  The median step across a border is only about 1.4 times the step inside a
+  language. This makes them chains, like pre-national Romance, West Germanic,
+  Slavic and Arabic. After 1600 the borders do not yet get sharper (65% gradual
+  in 1765). Next step: measure the gap at state borders only.
+- **Lifespans:** the median life of mid-sized languages (20,000–200,000 km² at
+  their peak) is about 3,800 years. The larger half of a split keeps the name.
+  Earth's Latin-to-Romance kind of split takes about 1,000 to 1,500 years.
+
+### The sound and word change (JavaScript engine, read-only check)
+
+`npm run scorecard`, 19 Dec 2026, nothing changed. Living leaves per family:
+
+| family | core homophony % (Earth ≤ 15) | all-word homophony % (≤ 20) | irregular core % (≤ 20) | blind regularity % |
+|---|---|---|---|---|
+| Dahen-Kino | 32.1 | 32.8 | 5.4 | 72.3 |
+| Alzuria-Ayuman | 22.6 | 24.5 | 14.7 | 60.8 |
+| Arten | 33.4 | 35.2 | 10.3 | 48.6 |
+| Casa-Mahean | 29.5 | 24.7 | 5.9 | 66.1 |
+| Zanalaric | 37.2 | 37.4 | 13.8 | 84.2 |
+| Tabber-Nij | 19.0 | 22.2 | 5.1 | 68.3 |
+| Kuhn | 30.9 | 20.7 | 8.3 | 89.7 |
+
+- **Fails: homophony.** Every family is at 19–38%, against Earth's 15% or
+  less. Words are short: about 2 syllables, and 16–47% are one syllable. The
+  homonym repair (`therapy.js`) does not do enough.
+- **Passes:**
+  - irregular core words (1–15%);
+  - inventory sizes (Earth's WALS bulk is 20–37, PHOIBLE-style).
+- **Marked sounds pile up.** 22 of 180 family-and-series cells are at 80% or
+  more of the leaves.
+  - Dahen-Kino: palatal affricates 88%, schwa 91%, h 95%, tone 100%.
+  - Tone is gained 34 times and lost 7 times (4.9 : 1, against 0.7–3).
+- **Integrity:** there are no frozen living parents. Alzuria-Ayuman has 5,860
+  learned words identical to the native word (target 0).
+- **Blind regularity** is the comparative method on four leaves. The scorecard
+  gives about 52% as its ceiling here, so it is for information only.
+
+## Self-review (19 Dec 2026): what went wrong and why
+
+Written for whoever improves this next.
+
+1. **The 1765 map came out too fragmented, and I asked DJ instead of
+   reasoning.**
+   - The language finder cut the dialect field into pieces of a fixed width
+     (`radius`) at every date, and had no idea of standard languages. So 1765
+     looked like a medieval map.
+   - Earth answers this outright: modern states make one language everyone
+     learns, and what differs inside them are accents. I offered DJ "many minor
+     languages inside yours" as an option, and he rightly rejected it.
+   - **Lesson:** when Earth answers a question, apply Earth and say so. Ask DJ
+     only what is his lore.
+2. **I tuned on the scores I report.** I chose `radius`, the capital pulls,
+   `drift`, `world_dialect_pull` and the development factors while watching
+   the blind and steered scores. The blind run is not fully blind, so treat its
+   figures as an upper bound.
+3. **The Earth figures were from memory at first.** Density and families now
+   come from Glottolog. Speaker shares and lifespans still have no sourced
+   Earth figure.
+4. **One language width for all of history.** A fixed `radius` makes
+   "language" mean the same amount of difference in 8000 BFA and in 1765, and
+   accents are handled only at export. A better finder would use
+   mutual-intelligibility thresholds and count a standard with its dialects as
+   one language.
+5. **Development is a proxy.** "Years under states" and "settled" stand in for
+   schooling, roads and print. India and Nigeria have long been under states
+   and stay diverse; this model would make them uniform. A literacy or print
+   term would fix that, taken from DJ's event boxes if they date printing or
+   schools.
+6. **Steering hides a weakness on families.** In the steered run no older
+   families survive into 1765, because DJ's family map is applied everywhere.
+   On Earth about 400 small families survive.
 
 ## Known weaknesses (next steps)
 
-- The steered run makes many late splits (1550 onward) as it draws DJ's 1765
-  borders. Earlier dates are the run's own.
-- Older peoples' names are placeholders. The word engine should name them,
-  as it does the old dialects.
-- Contact batches are not yet fed to the word engine (see above).
-- The sound and word change itself (the JavaScript engine) was checked
-  read-only on 18 Dec 2026 with `npm run scorecard` and `lang-correspond`:
-  - Core homophony is above Earth's 15% everywhere: 19–35% in the big
-    families.
-  - Blind regularity is below Earth's 80s for the big families: Arten 48.6,
-    Alzuria-Ayuman 60.8, Casa-Mahean 66.1, Dahen-Kino 72.3. Dahen-Kino is up
-    from 51.9 in October.
-  - Irregular core words are in band.
-  - Alzuria-Ayuman shows 5,860 loans identical to the native word, where the
-    target is 0.
-- Earth checks still to add: language density by region and the death rate
-  of small languages.
+- **Late splits:** the steered run makes many splits from 1550 on as it draws
+  DJ's 1765 borders. Earlier dates are the run's own; `canon-dates.json` marks
+  which.
+- **Placeholder names:** the older peoples' names are placeholders. The word
+  engine should name them, as it does the old dialects.
+- **Contact batches are not fed to the word engine** (held for DJ).
+- **Homophony** in the word engine (above).
+- **Modern state borders** are not yet sharper than other borders.
 
 ## Files
 
@@ -275,5 +384,5 @@ Ethnologue-style values, from memory, so a rough guide only):
 | `src/langs.rs` | finding and tracking languages |
 | `src/score.rs` | scores against DJ's maps |
 | `src/export.rs` | `data/sim/<run>/` |
-| `src/render.rs` | maps |
+| `src/render.rs` | maps; `data/sim/<run>/maps/century/` has one half-size map per century from 2000 BFA |
 | `sources/` | DJ's maps sent in the thread, and the family-map legend |
