@@ -9,6 +9,22 @@
 //! a hue. Unwritten places are pale; what Andah's historians could not know is
 //! faded and hatched as on the other maps.
 //!
+//! Writing in a state is the state's (DJ, 20 Dec 2026, on 400 AFA's Sakernlesi
+//! land: "was there no writing here? this is a major population centre"). On
+//! Earth the literate class writes the rulers' script even where the commoners
+//! speak something else: Latin across Roman Gaul and Hispania, Aramaic in the
+//! Achaemenid chancery, Chinese characters across the Han. So a cell inside a
+//! civilisation on DJ's own rulers map (the latest yearly map at or before the
+//! century; grey and white land is not a civ) writes the script of that civ's
+//! language (data/history/civs.json) when that language writes that year, with
+//! the reason "rule"; otherwise it keeps its run language's script. A speech
+//! that writes a script of its own ("own"), its colonists' ("colony"), its
+//! faith's ("religion") or one script-history.json already gives it from a ruler
+//! ("rule") keeps it under foreign rule, as the Roman East kept Greek, Egypt
+//! Demotic under the Achaemenids, and the Ottomans' Christians Greek, Cyrillic
+//! and Armenian. Only unwritten land and scripts held through family or a
+//! neighbour give way to the ruler's.
+//!
 //! Written to data/sim/<run>/maps/scripts/ (a PNG per century, scripts.gif,
 //! index.html, scripts.json). Run by `andah-sim scripts <run>`.
 
@@ -102,6 +118,12 @@ const SEA: [u8; 3] = [170, 196, 222];
 
 pub fn write(name: &str, run: &Run, h: &History, land: &Land, chart: &Chart, t: &Targets) -> Result<()> {
     let sh = load_hist()?;
+    // DJ's rulers maps: each civ's language, by its key in civs.json (frames.bin's own copy as a fallback)
+    let fr: crate::prep::Frames = crate::prep::load("frames.bin")?;
+    let civs_json: Value = serde_json::from_str(&std::fs::read_to_string(root().join("data/history/civs.json"))?)?;
+    let civ_lang: Vec<Option<usize>> = fr.civs.iter().map(|c| {
+        civs_json["civs"][&c.key]["lang"].as_str().map(String::from).or(c.lang.clone()).and_then(|id| chart.index.get(&id).cloned())
+    }).collect();
     let (m, line) = crate::cities::lines(land, h, run, t);
     let mut anchors: Vec<(usize, f32, f32, u32)> = vec![];
     for (&r, &c) in &m {
@@ -137,6 +159,12 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, chart: &Chart, t: 
         if yr % 100 != 0 && yr != 1765 { continue; }
         // per cell: Some(line, reason) | None (unwritten)
         let mut memo: HashMap<(u32, i32), Option<(usize, String)>> = HashMap::new();
+        // the ruling civ's script this century, from the latest rulers map at or before it
+        let frame = fr.frames.iter().rev().find(|f| f.year <= yr);
+        let mut civ_memo: HashMap<i32, Option<usize>> = HashMap::new();
+        let mut ruled_unknown = 0usize;
+        let mut switched = 0f64;
+        let mut switches: HashMap<(String, String, String, String), f64> = HashMap::new();
         let mut cell: Vec<Option<(usize, String)>> = vec![None; land.n];
         let mut area = vec![0f64; nl];
         let mut by_reason: BTreeMap<String, f64> = BTreeMap::new();
@@ -149,6 +177,32 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, chart: &Chart, t: 
             let r = memo.entry((l, 0)).or_insert_with(|| {
                 resolve(l).and_then(|c| { let ci = chart_at(c, yr); sh.script(chart, ci, yr).map(|(li, why)| (li, why.to_string())) })
             }).clone();
+            let civ = frame.and_then(|f| {
+                let pi = f.polity[i] as usize;
+                if pi == 0 { return None; }
+                let p = &f.polities[pi - 1];
+                if p.kind != crate::prep::Kind::Civ || p.civ < 0 { None } else { Some(p.civ) }
+            });
+            let ruled = civ.and_then(|cv| *civ_memo.entry(cv).or_insert_with(|| {
+                let c = civ_lang.get(cv as usize).cloned().flatten()?;
+                sh.script(chart, chart_at(c as u32, yr), yr).map(|(li, _)| li)
+            }));
+            // a people with a script of its own, its colonists', its faith's, or one script-history.json
+            // already gives it from a ruler, keeps it under foreign rule: the Roman East kept Greek, Egypt
+            // Demotic under the Achaemenids, the Ottomans' Christians Greek, Cyrillic and Armenian
+            let r = match (ruled, r) {
+                (Some(li), Some((lo, why))) if lo == li || matches!(why.as_str(), "own" | "colony" | "rule" | "religion") => Some((lo, why)),
+                (Some(li), old) => {
+                    if !snap.known[i] { ruled_unknown += 1; }
+                    if let Some((lo, why)) = &old {
+                        switched += km;
+                        let cv = civ.unwrap_or(-1);
+                        *switches.entry((fr.civs[cv as usize].name.clone(), sh.lines[*lo].id.clone(), why.clone(), sh.lines[li].id.clone())).or_default() += km;
+                    }
+                    Some((li, "rule".to_string()))
+                }
+                (None, r) => r,
+            };
             match &r {
                 Some((li, why)) => { area[*li] += km; *by_reason.entry(why.clone()).or_default() += km; }
                 None => unw += km,
@@ -249,8 +303,16 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, chart: &Chart, t: 
         frames.push(small);
         files.push((yr, file));
         let lines_json: BTreeMap<String, f64> = (0..nl).filter(|&i| area[i] > 0.0).map(|i| (sh.lines[i].id.clone(), (area[i] / 1000.0).round())).collect();
-        summary.push(serde_json::json!({ "year": yr, "inhabited_km2": tot.round(), "unwritten_km2": unw.round(), "written_by_line_kkm2": lines_json, "written_by_reason_kkm2": by_reason.iter().map(|(a, b)| (a.clone(), (b / 1000.0).round())).collect::<BTreeMap<_, _>>() }));
-        eprintln!("{:>6}: {:>5.1}% of inhabited land written, {} scripts", year_label(yr), 100.0 * (tot - unw) / tot.max(1.0), area.iter().filter(|a| **a > 0.0).count());
+        summary.push(serde_json::json!({ "year": yr, "inhabited_km2": tot.round(), "unwritten_km2": unw.round(), "switched_to_rulers_km2": switched.round(), "rulers_map": frame.map(|f| f.year), "written_by_line_kkm2": lines_json, "written_by_reason_kkm2": by_reason.iter().map(|(a, b)| (a.clone(), (b / 1000.0).round())).collect::<BTreeMap<_, _>>() }));
+        eprintln!("{:>6}: {:>5.1}% of inhabited land written, {} scripts, {:.0} kkm2 by rule (map {}){}", year_label(yr), 100.0 * (tot - unw) / tot.max(1.0), area.iter().filter(|a| **a > 0.0).count(),
+            by_reason.get("rule").cloned().unwrap_or(0.0) / 1000.0, frame.map_or("none".to_string(), |f| year_label(f.year)),
+            if ruled_unknown > 0 { format!(", {ruled_unknown} ruled cells the run thinks unknown") } else { String::new() });
+        if switched > 0.0 {
+            let mut sw: Vec<_> = switches.into_iter().collect();
+            sw.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap().then(a.0.cmp(&b.0)));
+            eprintln!("        {:.0} kkm2 switched script to the ruler's; most: {}", switched / 1000.0,
+                sw.iter().take(if yr == 1765 || yr == 1200 || yr == 400 { 10 } else { 3 }).map(|((c, a, w, b), km)| format!("{c}: {a} ({w}) -> {b} {:.0}k", km / 1000.0)).collect::<Vec<_>>().join("; "));
+        }
     }
     // GIF
     {
@@ -266,11 +328,11 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, chart: &Chart, t: 
         }
     }
     std::fs::write(dir.join("scripts.json"), serde_json::to_string(&serde_json::json!({
-        "_readme": "Per century: inhabited km2, km2 with no script, and written km2 (thousands) by script line and by the reason the language took it (own, family, religion, rule, neighbour, colony; script-history.json). Made by `andah-sim scripts`.",
+        "_readme": "Per century: inhabited km2, km2 with no script, and written km2 (thousands) by script line and by the reason the language took it (own, family, religion, rule, neighbour, colony; script-history.json). 'rule' also covers land inside a civilisation on DJ's rulers map (rulers_map = its year) written in the ruling civ's script: where its own speech had none, or had one only through family or a neighbour (switched_to_rulers_km2); a speech whose script is its own, its colonists', its faith's or already a ruler's keeps it. Made by `andah-sim scripts`.",
         "run": name, "centuries": summary,
         "lines": sh.lines.iter().map(|l| serde_json::json!({"id": l.id, "name": l.name, "label": l.label, "rgb": format!("#{:02x}{:02x}{:02x}", l.rgb[0], l.rgb[1], l.rgb[2])})).collect::<Vec<_>>(),
     }))?)?;
-    let mut html = String::from("<!doctype html><meta charset=utf-8><title>Which script each place wrote in</title><style>body{font:15px Segoe UI,sans-serif;background:#f4f1ea;margin:20px}img{max-width:100%;display:block;margin:4px 0 18px}h2{margin:0}</style><h1>Which script each place wrote in, century by century</h1><p>Colour is the script's line; scripts grown from one root share a hue (blue Alzurian, orange Quian, green Dahen, purple Areoix Lie). Pale = no script yet. Faded = unknown to Andah's historians. Source: the run's languages, mapped to the chart, and data/history/script-history.json.</p><p><img src=scripts.gif style='max-width:900px'></p>\n");
+    let mut html = String::from("<!doctype html><meta charset=utf-8><title>Which script each place wrote in</title><style>body{font:15px Segoe UI,sans-serif;background:#f4f1ea;margin:20px}img{max-width:100%;display:block;margin:4px 0 18px}h2{margin:0}</style><h1>Which script each place wrote in, century by century</h1><p>Colour is the script's line; scripts grown from one root share a hue (blue Alzurian, orange Quian, green Dahen, purple Areoix Lie). Pale = no script yet. Faded = unknown to Andah's historians. Inside a civilisation on DJ's rulers map, the ruling civ's script (its language in civs.json, where that language writes): the state's clerks write the state's script, as Latin in Roman Gaul; a people whose script is its own, its faith's or its colonists' keeps it, as Greek in the Roman East. Elsewhere, the run's languages, mapped to the chart. Scripts: data/history/script-history.json.</p><p><img src=scripts.gif style='max-width:900px'></p>\n");
     for (yr, f) in &files { html.push_str(&format!("<h2>{}</h2><img loading=lazy src=\"{}\">\n", year_label(*yr), f)); }
     std::fs::write(dir.join("index.html"), html)?;
     let _ = NONE;

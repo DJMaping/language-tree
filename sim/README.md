@@ -693,6 +693,59 @@ same."
   - "Gaeiya Emaran", "Nia Alqiran" and the like are descriptive names, not
     lore.
 
+## Script maps (DJ, 20 Dec 2026)
+
+```
+../target/release/andah-sim scripts steered   # a few seconds
+```
+
+`sim/src/scripts.rs` draws, per century, which script each place wrote in,
+to `data/sim/<run>/maps/scripts/` (a PNG per century, `scripts.gif`,
+`index.html`, `scripts.json`). Each cell's run language is mapped to the chart
+(as `cities.rs`), then to the chart stage alive that century, then to its
+script in `data/history/script-history.json`. Hue = root script; pale = no
+script; faded and hatched = unknown to Andah's historians. The GIF spends
+120 ms on each century before 0 AFA, 300 ms to 800, 700 ms after and 3 s on
+1765 ("the old parts take so long"); `scripts-small.gif` is the same at
+640 px wide, made with PIL from the century PNGs.
+
+**Writing in a state is the state's.** DJ, on 400 AFA's Sakernlesi land
+(lon -137, lat -11): "was there no writing here? this is a major population
+centre". Before steering starts (1300 Ayuma, 1550 world) the run's languages
+there are its own inventions, unmatched to Sakernlesi, so the land showed as
+unwritten though Sakernlesi wrote Quian script from 1250 BFA. On Earth the
+literate class writes the rulers' script even where commoners speak something
+else: Latin across Roman Gaul and Hispania, Aramaic in the Achaemenid
+chancery, Chinese characters across the Han. So a cell inside a civilisation
+on DJ's own rulers map (the latest yearly map at or before the century; grey
+and white land is not a civ) writes the script of that civ's language
+(`data/history/civs.json`, taken to the chart stage alive that year) when that
+language writes that year, with the reason `rule`.
+
+A people that already writes keeps its script under foreign rule when that
+script is its own (`own`), its colonists' (`colony`), its faith's
+(`religion`), or one script-history.json already gives it from a ruler
+(`rule`): the Roman East kept Greek, Egypt Demotic under the Achaemenids, the
+Ottomans' Christians Greek, Cyrillic and Armenian. Only unwritten land and
+scripts held through `family` or a `neighbour` give way to the ruler's.
+The faded treatment is unchanged: every ruled cell is inside a civ on DJ's
+map, so known (the run reports any ruled cell it thinks unknown; there are
+none).
+
+At 400 AFA DJ's spot is the Sursian civ; sursian is born 800 AFA, so the
+civ's language that year is its parent sakernlesi, which writes Quian
+proto-writing. `scripts.json` records each century's rulers map year and
+`switched_to_rulers_km2` (land that wrote another script before). Measured
+against the old maps (`rulers-before-after.png` shows 400 AFA, 200 BFA and
+1200 AFA): newly written land is about 1.2-1.7 million km2 a century from
+1200 to 500 BFA, 3.5-4.4 million from 200 BFA to 600 AFA, 4-9 million from
+700 AFA on (400 AFA: 49.2% -> 53.0% of inhabited land; 1765: 94.5% -> 99.4%).
+Land switched from a family or neighbour script to the ruler's is under
+0.5 million km2 a century before 500 AFA, and large late: 12.3 million in
+1100 (Kaastini over Dahen, Casan and Osnealan writers), 32.9 million in 1700
+and 19.5 million in 1765 (largest: Valossians, Saetnde -> Old Passonin,
+7.9 million; both Alzurian-line, so the hue barely moves).
+
 ## Reading the yearly maps: a fix (20 Dec 2026)
 
 `prep::read_frame` dropped any colour within 14 of the sea's blue as sea, and
