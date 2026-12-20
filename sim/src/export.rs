@@ -25,17 +25,38 @@ pub fn notable(h: &History, id: u32) -> bool {
 }
 
 /// One-to-one matches between the run's languages and the chart's, from DJ's maps.
+///
+/// A chart language goes to the run language that holds most of its PEOPLE on
+/// DJ's map in that year (with a small floor per km2, so empty land still
+/// counts a little and ties on empty land go by area). By area alone, a
+/// language DJ painted over a vast thinly peopled land as well as its homeland
+/// went to whatever held the empty land: Emaran (8.3 M km2 on his 1765 map,
+/// 7.7 M of it nearly empty, x 380) went to a line of 31,000 speakers there,
+/// while the 9.8 M speakers in Emara itself were left an invented name.
 pub fn matches(land: &Land, h: &History, run: &Run, t: &Targets) -> HashMap<u32, u32> {
+    matches_by(land, h, run, t, true)
+}
+
+use crate::sim::MATCH_FLOOR;
+
+/// by_people = false is the old matching by area alone (kept to compare).
+pub fn matches_by(land: &Land, h: &History, run: &Run, t: &Targets, by_people: bool) -> HashMap<u32, u32> {
     let mut out: HashMap<u32, u32> = HashMap::new(); // run lang -> chart lang
     for (yr, tgt) in [(1765, &t.commoners1765), (1560, &t.ayuma1565)] {
         let Some(k) = run.snapshots.iter().position(|s| s.year == yr) else { continue };
         let lab = &h.labels[k];
+        let pop = &run.snapshots[k].pop;
         let mut ov: HashMap<(u32, u32), f64> = HashMap::new();
         for i in 0..land.n {
-            if tgt[i] != u32::MAX && lab[i] != u32::MAX { *ov.entry((lab[i], tgt[i])).or_default() += land.km2[i] as f64; }
+            if tgt[i] != u32::MAX && lab[i] != u32::MAX {
+                let km = land.km2[i] as f64;
+                let w = if by_people { pop[i].max(0.0) as f64 + MATCH_FLOOR * km } else { km };
+                *ov.entry((lab[i], tgt[i])).or_default() += w;
+            }
         }
         let mut pairs: Vec<_> = ov.into_iter().collect();
-        pairs.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap());
+        // biggest first; ties by ids, so the same run gives the same matches
+        pairs.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap().then(a.0.cmp(&b.0)));
         let taken: std::collections::HashSet<u32> = out.values().cloned().collect();
         let mut used_c = taken;
         for ((r, c), _) in pairs {
