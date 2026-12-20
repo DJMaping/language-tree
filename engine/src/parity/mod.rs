@@ -58,6 +58,8 @@ mod grammar;
 mod generate;
 // --- contact, lexicon/{modern, faith, species}, text/places (export-contact.mjs)
 mod contact;
+// --- project (export-project.mjs: its own runner, project::run_file) ---
+pub mod project;
 
 pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types", "script",
     // phonology + speech
