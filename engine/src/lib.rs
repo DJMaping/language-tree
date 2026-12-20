@@ -24,3 +24,5 @@ pub mod lexicon;
 // --- export/lexurgy (soundchange/apply is in soundchange/, lexicon/{names,register,toponyms,placenames} in lexicon/)
 // export/formats (export/mod.rs)
 pub mod export;
+// --- character (js/engine/character.js) ---
+pub mod character;
