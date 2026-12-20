@@ -219,7 +219,6 @@ struct Word<'a, E> {
 /// `evolveLexicon(entries, rules, opts)`: rule by rule over the whole lexicon, carrying each word's history.
 pub fn evolve_lexicon<E: LexEntry>(entries: &[E], rules: &[Rule], opts: &LexOpts) -> Result<EvolvedLexicon<E>, String> {
     let stage = opts.stage_id;
-    let mut lap = crate::project::evolve::Lap::new();
     let mut words: Vec<Word<E>> = entries.iter().map(|entry| {
         let form = match opts.phonotactics { Some(pt) => mark_stress(entry.form(), pt, false), None => entry.form().to_vec() };
         let history = match opts.histories.and_then(|h| h.get(entry.id())) {
@@ -239,7 +238,6 @@ pub fn evolve_lexicon<E: LexEntry>(entries: &[E], rules: &[Rule], opts: &LexOpts
     }
     for w in &words { if w.competes && !w.entry.is_wider() { own(&mut owners, &w.key, &w.pos_key, 1); } }
 
-    lap.at("lex: init");
     for rule in rules {
         let step = step_of(rule, stage);
         let merger = is_merger(rule);
@@ -279,7 +277,6 @@ pub fn evolve_lexicon<E: LexEntry>(entries: &[E], rules: &[Rule], opts: &LexOpts
         }
     }
 
-    lap.at("lex: rules");
     let mut stats = LexStats::default();
     let mut out = Vec::with_capacity(words.len());
     let mut histories: IndexMap<String, History> = IndexMap::new();
@@ -297,7 +294,6 @@ pub fn evolve_lexicon<E: LexEntry>(entries: &[E], rules: &[Rule], opts: &LexOpts
     for rule in rules {
         stats.by_rule.insert(rule.id.clone(), applied.get(rule.id.as_str()).copied().unwrap_or(0) as f64);
     }
-    lap.at("lex: out");
     Ok(EvolvedLexicon { entries: out, histories, stats })
 }
 

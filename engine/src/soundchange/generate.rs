@@ -389,7 +389,6 @@ pub fn candidate_sequence(parent: &GenState, rng: &mut Rng, opts: &SeqOpts) -> R
     let drift_of = |id: &str| -> f64 { opts.drift.as_ref().and_then(|d| d.get(id)).filter(|v| !v.is_null()).map_or(1.0, |v| v.as_f64().unwrap_or(f64::NAN)) };
 
     while out.len() < CANDIDATE_DEPTH && { guard += 1; guard - 1 } < CANDIDATE_DEPTH * 8 {
-        let mut lap = crate::project::evolve::Lap::new();
         let cap = 2 + out.len() / 16;
         let inventory = inv.inventory();
         let ctx = CatCtx { probe: Some(&probe), morphology, ..Default::default() };
@@ -420,7 +419,6 @@ pub fn candidate_sequence(parent: &GenState, rng: &mut Rng, opts: &SeqOpts) -> R
             match consonant_effect(pool[i].id).filter(|e| *e != 0.0 && !e.is_nan()) { Some(e) => base[i] * jsmath::exp(lean * e) * norm, None => base[i] }
         }).expect("a template");
         let template = pool[ti];
-        lap.at("cand: pool");
         let bctx = CatCtx { probe: Some(&probe), morphology, open, ..Default::default() };
         let spec = (template.build)(&inventory, rng, pt, &bctx).unwrap_or(None);
         let Some(spec) = spec else { *used_counts.entry(template.id).or_insert(0) += 1; continue };
@@ -431,12 +429,10 @@ pub fn candidate_sequence(parent: &GenState, rng: &mut Rng, opts: &SeqOpts) -> R
         let mv = move_of(&rule);
         if undoes(&moves, &mv) { continue; }
 
-        lap.at("cand: build");
         // every probe word through the rule once (the JS asks hasEffect, then applies again: the same answers and
         // the same first error); None: not applied
         let results: Vec<Option<Vec<Ph>>> = probe_results(&rule, &probe)?;
-        if !probe.is_empty() && !has_effect_of(&probe, &results) { lap.at("cand: effect"); continue; }
-        lap.at("cand: results");
+        if !probe.is_empty() && !has_effect_of(&probe, &results) { continue; }
 
         let loss = if !probe.is_empty() { contrast_loss(&probe, &results) } else { 0.0 };
         let tolerance = if consonant_effect(template.id) == Some(-1.0) { 1.0 + 2.0 * jsmath::max(0.0, -lean) } else { 1.0 };
@@ -471,7 +467,6 @@ pub fn candidate_sequence(parent: &GenState, rng: &mut Rng, opts: &SeqOpts) -> R
             if (uni_now & !uni_next) != 0 && rng.float(0.0, 1.0) > UNIVERSAL_KEEP { continue; }
         }
 
-        lap.at("cand: gates");
         let top_after = match top_next { Some(t) => t, None => top_share(next_forms.iter().copied()) };
         drop(next_forms);
         let rule_id_now = rule.id.clone();
