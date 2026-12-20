@@ -6,3 +6,5 @@ pub mod texts;
 pub mod sentence;
 // --- text/places (with contact.rs) ---
 pub mod places;
+// --- text/translate (translate.js), text/readback ---
+pub mod translate;
