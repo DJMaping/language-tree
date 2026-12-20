@@ -528,16 +528,31 @@ export function planSyntaxChange(parentState, childCases, rng, { from, to, rate 
         const after = key === 'numeral' ? 'NNum' : 'NDem';
         const before = key === 'numeral' ? 'NumN' : 'DemN';
         const pulled = current.adjective === 'AdjN' && has === after;
-        if (!rng.bool(Math.min(0.4, (pulled ? 0.25 : 0.03) * (span / 1000) * rate))) continue;
+        /**
+         * And the noun-first side pulls back (20 Dec 2026), the numeral only.
+         * Of Earth's noun-adjective languages 510 put the numeral after the
+         * noun and 168 before (WALS 87A by 89A, Dryer: wals.info/combinations/87A_89A,
+         * as counted in the Universal 18 tests): one in four. With the pull one
+         * way only, every spell of adjective-first order left its numeral
+         * before the noun for good: in eight re-rolled worlds 35-66% of
+         * Andah's noun-adjective languages had it there (Earth 25%;
+         * data/sim/report/earth-round-four.md). At 0.09 against the drift's 0.03 the noun-adjective side
+         * settles where Earth's does, 0.03 / (0.03 + 0.09) = 25%, as the
+         * pull's 0.25 against 0.03 gives 89% on the adjective-first side
+         * (Earth 251 against 37, 87%). The demonstrative fitted Earth already.
+         */
+        const pulledBack = key === 'numeral' && current.adjective === 'NAdj' && has === before;
+        if (!rng.bool(Math.min(0.4, (pulled ? 0.25 : pulledBack ? 0.09 : 0.03) * (span / 1000) * rate))) continue;
         const to = has === after ? before : after;
         events.push({
             year: at(0.4 + rng.next() * 0.5),
             parameter: key,
             from: has,
             to,
-            cause: pulled ? 'realignment' : 'drift',
-            note: `the ${key} moved ${to === before ? 'before' : 'after'} the noun${pulled ? ', where the adjective already stood' : ''}`,
+            cause: pulled || pulledBack ? 'realignment' : 'drift',
+            note: `the ${key} moved ${to === before ? 'before' : 'after'} the noun${pulled ? ', where the adjective already stood' : pulledBack ? ', as the adjective stood after it' : ''}`,
             analogue: pulled ? 'Amharic: adjective, numeral and demonstrative all before the noun, where Ge’ez mostly had them after'
+                : pulledBack ? 'three in four of Earth’s noun-adjective languages put the numeral after the noun too (WALS 87A by 89A)'
                 : key === 'demonstrative' && to === before ? 'Late Latin ille settled before the noun on its way to the Romance articles'
                     : 'these orders follow neighbours more than the verb (Dryer): they move slowly, mostly under contact',
         });

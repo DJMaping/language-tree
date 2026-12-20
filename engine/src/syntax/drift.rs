@@ -339,12 +339,15 @@ pub fn plan_syntax_change(syntax: Option<&Map<String, Value>>, paradigm: Option<
         let (after, before) = if key == "numeral" { ("NNum", "NumN") } else { ("NDem", "DemN") };
         let has_after = hv.as_str() == Some(after);
         let pulled = s_of(&current, "adjective") == Some("AdjN") && has_after;
-        if !rng.bool(jsmath::min(0.4, (if pulled { 0.25 } else { 0.03 }) * (span / 1000.0) * rate)) { continue; }
+        // the noun-first side pulls the numeral back (WALS 87A by 89A: 510 NAdj-NNum against 168 NAdj-NumN; drift.js)
+        let pulled_back = key == "numeral" && s_of(&current, "adjective") == Some("NAdj") && hv.as_str() == Some(before);
+        if !rng.bool(jsmath::min(0.4, (if pulled { 0.25 } else if pulled_back { 0.09 } else { 0.03 }) * (span / 1000.0) * rate)) { continue; }
         let to2 = if has_after { before } else { after };
         let year = at(0.4 + rng.next() * 0.5);
-        events.push(ev(vec![("year", json!(year)), ("parameter", json!(key)), ("from", hv), ("to", json!(to2)), ("cause", json!(if pulled { "realignment" } else { "drift" })),
-            ("note", json!(format!("the {} moved {} the noun{}", key, if to2 == before { "before" } else { "after" }, if pulled { ", where the adjective already stood" } else { "" }))),
+        events.push(ev(vec![("year", json!(year)), ("parameter", json!(key)), ("from", hv), ("to", json!(to2)), ("cause", json!(if pulled || pulled_back { "realignment" } else { "drift" })),
+            ("note", json!(format!("the {} moved {} the noun{}", key, if to2 == before { "before" } else { "after" }, if pulled { ", where the adjective already stood" } else if pulled_back { ", as the adjective stood after it" } else { "" }))),
             ("analogue", json!(if pulled { "Amharic: adjective, numeral and demonstrative all before the noun, where Ge\u{2019}ez mostly had them after" }
+                else if pulled_back { "three in four of Earth\u{2019}s noun-adjective languages put the numeral after the noun too (WALS 87A by 89A)" }
                 else if key == "demonstrative" && to2 == before { "Late Latin ille settled before the noun on its way to the Romance articles" }
                 else { "these orders follow neighbours more than the verb (Dryer): they move slowly, mostly under contact" }))]));
         current.insert(key.into(), json!(to2));

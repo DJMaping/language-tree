@@ -428,6 +428,17 @@ pub fn read_back(st: &TState, text: &str) -> Value {
             cands.sort_by(|a, b| crate::js::ord(weigh(b.0, b.1) - weigh(a.0, a.1)));
             if let Some(&(pos, ri)) = cands.first() { words[mine[pos]].front(ri); }
         }
+        // a word that is also a conjunction, between two verbs with no other joining word, joins them ("and", not "with")
+        for i in 0..words.len() {
+            let w = &words[i];
+            let Some(top) = w.top() else { continue };
+            if w.join.is_some() || top.entry.pos == "conj" || top.entry.pos == "v" { continue; }
+            let Some(at) = w.readings.iter().position(|x| x.entry.pos == "conj" && x.cell.as_deref().map_or(true, |c| c.is_empty())) else { continue };
+            let Some(vb) = (0..i).rev().find(|&j| finite(words[j].top())) else { continue };
+            let Some(va) = (i + 1..words.len()).find(|&j| finite(words[j].top())) else { continue };
+            if (vb + 1..va).any(|j| j != i && words[j].top().is_some_and(|r| r.entry.pos == "conj")) { continue; }
+            words[i].front(at);
+        }
         // a verb agrees with its subject
         let verb_first = order.starts_with('V');
         for mine in &parts {
