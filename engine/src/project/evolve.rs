@@ -109,6 +109,12 @@ fn cows(v: Vec<Cow<Entry>>) -> Vec<Entry> { v.into_iter().map(|c| c.into_owned()
 
 /// `buildProto(names, config)`.
 pub fn build_proto(names: &[String], config: &Map<String, Value>) -> Result<PState, String> {
+    let mut lap = Lap::new();
+    let out = build_proto_(names, config);
+    lap.at("buildProto");
+    out
+}
+fn build_proto_(names: &[String], config: &Map<String, Value>) -> Result<PState, String> {
     let declared = spread(&default_config(), config);
     let seed = declared.get("seed").map(|s| s.js_str()).unwrap_or_else(|| "undefined".into());
     let reading = tn(declared.get("reading")).map(|r| r.js_str());
@@ -761,6 +767,11 @@ impl Lap {
     }
 }
 impl Default for Lap { fn default() -> Self { Lap::new() } }
+/// Count an occurrence under a name (shown by print_profile when profiling).
+pub fn count(name: &'static str) {
+    if !PROFILING.with(|p| *p) { return; }
+    PROFILE.with(|p| { let mut p = p.borrow_mut(); let e = p.entry(name).or_insert((0.0, 0)); e.1 += 1; });
+}
 pub fn print_profile() {
     PROFILE.with(|p| for (k, (t, n)) in p.borrow().iter() { eprintln!("{:<32} {:>8.2} s {:>6}x", k, t, n); });
 }

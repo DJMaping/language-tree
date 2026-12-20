@@ -128,8 +128,26 @@ impl World {
         if let Some(p) = cache.borrow().get(key) { return p.clone(); }
         let resolve = if full { Some(self.donors_for(root_id)) } else { None };
         let p = Rc::new(self.make_project(key, root_id, resolve));
+        p.use_stores(self.stores_of(key, full));
         cache.borrow_mut().insert(key.to_string(), p.clone());
         p
+    }
+
+    /// A family's stores (data/cache/changesets/<family>.json, scripts/cs-cache.js readFamilyCache): its sound changes
+    /// while the engine is the one they were made by, its contact while the family's fingerprint holds too. The
+    /// engine's and the families' fingerprints are scripts/fingerprint.js's, handed in as ANDAH_CACHE_STAMPS (a file:
+    /// `{ engine, families: { key: fingerprint } }`); without it, or with ANDAH_NO_CACHE, nothing is reused.
+    fn stores_of(&self, key: &str, full: bool) -> Option<super::cache::Stored> {
+        if std::env::var("ANDAH_NO_CACHE").is_ok_and(|v| !v.is_empty()) { return None; }
+        let mut lap = super::evolve::Lap::new();
+        let stamps = std::env::var("ANDAH_CACHE_STAMPS").ok().and_then(|p| std::fs::read_to_string(p).ok()).and_then(|t| serde_json::from_str::<Value>(&t).ok())?;
+        let file = read_json(&self.root, &format!("data/cache/changesets/{}.json", key))?;
+        if file.get("engine") != stamps.get("engine") { return None; }
+        let events_ok = full && stamps.get("families").and_then(|f| f.get(key)).is_some_and(|fp| file.get("fingerprint") == Some(fp));
+        let edges = Rc::new(file.get("edges").cloned().unwrap_or(json!({})));
+        lap.at("cache: read file");
+        let events = Rc::new(if events_ok { file.get("events").cloned().unwrap_or(json!({})) } else { json!({}) });
+        Some(Rc::new(move |k: &str, kind: &str| if kind == "edge" { edges.get(k).cloned() } else { events.get(k).cloned() }))
     }
 
     /// `donorsFor(rootId)`: any language of another family as it stood in a year, from its donor project.

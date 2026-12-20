@@ -4,6 +4,7 @@
 //! The JS's closures over one project become methods of `Project`; its Maps are RefCell caches holding `Rc`s, and
 //! no borrow of one is held across a call that may come back into the project (a donor asks for a language of the
 //! same family, and that one for its own donors).
+pub mod cache;
 pub mod cli;
 pub mod evolve;
 pub mod state;
@@ -153,7 +154,15 @@ pub struct Project {
     relics_to: HashMap<String, Vec<relics::RelicEvent>>,
     /// The written grammar each language took from a holy language itself (faithOf), by language.
     holy_cache: RefCell<HashMap<String, Vec<Value>>>,
+    /// What a run before this one worked out (cachedEdges, cachedEvents: project/cache.rs), and what this one worked out afresh.
+    stored: RefCell<Option<cache::Stored>>,
+    generated_now: RefCell<IndexMap<String, Value>>,
+    events_now: RefCell<IndexMap<String, (String, EventOut)>>,
 }
+
+/// A worked-out result kept to be stored: a contact event, or a lifetime's tamed species.
+#[derive(Clone)]
+pub enum EventOut { Contact(Rc<Event>), Species(Vec<Entry>) }
 
 /// `quietKid`: a generated daughter (an old dialect, a colonial daughter), not one of the drafted `made-up` languages.
 fn quiet_kid(k: &Value) -> bool { truthy(k.get("generated")) && k.get("generated").and_then(|g| g.as_str()) != Some("made-up") }
@@ -307,6 +316,7 @@ impl Project {
             drift_cache: Default::default(), reformism_cache: Default::default(), convention_cache: Default::default(), event_cache: Default::default(),
             shape_cache: Default::default(), places_cache: Default::default(), line_cache: Default::default(), resolving: Default::default(),
             relics_to, holy_cache: Default::default(),
+            stored: Default::default(), generated_now: Default::default(), events_now: Default::default(),
         }
     }
 
@@ -661,6 +671,17 @@ impl Project {
                     let par = founding.paradigm();
                     let cats = founding.categories();
                     let syn = founding.syntax();
+                    // a stored one, made for this very edge (a key may hold a few variants: a donor's and a full one's)
+                    let sig = cache::edge_signature(&edge, &self.cfg, Some(cache::Founding { state: &founding, entries: &entries }));
+                    let stored = self.stored.borrow().clone();
+                    if let Some(k) = stored.as_ref().and_then(|f| cache::kept(&f(&key, "edge"), &sig).and_then(|x| x.get("cs")).cloned()) {
+                        evolve::count("cache hit: edge");
+                        let c = Rc::new(k);
+                        self.change_sets.borrow_mut().insert(key, c.clone());
+                        self.life_cs_cache.borrow_mut().insert(id, Some(c.clone()));
+                        return Ok(Some(c));
+                    }
+                    evolve::count("cache miss: edge");
                     let prev = match founding.change_set() { Some(c) => rules_of(&c)?, None => vec![] };
                     let gs = GenState { lang_id: &founding.str_of("langId").unwrap_or_default(), inventory: &inv, phonotactics: ptt.as_deref(), pt: &pt, entries: &entries,
                         paradigm: par.as_deref(), categories: cats.as_ref(), syntax: syn.as_ref(), prev_rules: &prev };
@@ -668,6 +689,7 @@ impl Project {
                     let gen = generate_change_set(&Edge::from_value(&edge), &gs, &mut rng!(self.seed(), self.roll_of(node), "lifetime"))?;
                     lap.at("generateChangeSet");
                     let c = Rc::new(serde_json::to_value(&gen).map_err(|e| e.to_string())?);
+                    self.generated_now.borrow_mut().insert(key.clone(), json!({"sig": sig, "cs": cache::serialise_change_set(&c)}));
                     self.change_sets.borrow_mut().insert(key, c.clone());
                     c
                 }
@@ -733,6 +755,32 @@ impl Project {
     fn contact_event(&self, node: &Value, b: &Value, founding: &Rc<PState>, year: f64) -> Result<Option<Rc<Event>>, String> {
         let key = format!("{}|{}", self.id(node), b.get("id").map(|v| v.js_str()).unwrap_or_else(|| "undefined".into()));
         if let Some(e) = self.event_cache.borrow().get(&key) { return Ok(Some(e.clone())); }
+        let bid = b.get("id").map(|v| v.js_str()).unwrap_or_else(|| "undefined".into());
+        let store_key = format!("{}|{}", self.key_of(node), bid);
+        let sig = {
+            let mut edge = Map::new();
+            edge.insert("contact".into(), b.clone());
+            edge.insert("year".into(), num(year));
+            edge.insert("roll".into(), json!(self.roll_of(node)));
+            cache::edge_signature(&Value::Object(edge), &self.cfg, Some(cache::Founding { state: founding, entries: &founding.entries() }))
+        };
+        let stored = self.stored.borrow().clone();
+        if let Some(out) = stored.as_ref().and_then(|f| cache::kept(&f(&store_key, "event"), &sig).and_then(|x| x.get("out")).cloned()) {
+            evolve::count("cache hit: event");
+            let mut lap = evolve::Lap::new();
+            let out = cache::revive(&out);
+            let ev = Rc::new(Event {
+                year: numv(out.get("year")).unwrap_or(year),
+                loans: serde_json::from_value(out.get("loans").cloned().unwrap_or(json!([]))).map_err(|e| format!("stored loans: {}", e))?,
+                areal: out.get("areal").and_then(|a| a.as_array()).cloned().unwrap_or_default(),
+                areal_syntax: nn(out.get("arealSyntax")).cloned(),
+            });
+            lap.at("cache: revive event");
+            self.event_cache.borrow_mut().insert(key, ev.clone());
+            return Ok(Some(ev));
+        }
+        evolve::count("cache miss: event");
+        if std::env::var("ANDAH_CACHE_DEBUG").is_ok() { eprintln!("event miss {} sig {} stored {:?}", store_key, sig, stored.as_ref().map(|f| f(&store_key, "event").map(|v| crate::js::stringify(&v).chars().take(120).collect::<String>()))); }
         let from = b.get("fromId").map(|v| v.js_str()).unwrap_or_else(|| "undefined".into());
         let want = format!("{}@{}", from, yr(year));
         if self.resolving.borrow().contains(&want) { return Ok(None); }
@@ -788,8 +836,10 @@ impl Project {
                 out.loans = learned::mark_learned(&make_loans(&dstate, &rec, &dated, &mut rng), b);
             }
         }
+        let had_donor = donor.is_some();
         let out = Rc::new(out);
         self.event_cache.borrow_mut().insert(key, out.clone());
+        if had_donor { self.events_now.borrow_mut().insert(store_key, (sig, EventOut::Contact(out.clone()))); }
         Ok(Some(out))
     }
 
@@ -981,6 +1031,33 @@ impl Project {
     }
 
     fn species_of(&self, node: &Value, cs: &Value, founding: &Rc<PState>, up_to: f64, already: &[Entry]) -> Result<Vec<Entry>, String> {
+        // kept like contact (the lenders are other families, covered by the family's fingerprint); a full project's only
+        let store_key = format!("species|{}|{}", self.key_of(node), yr(up_to));
+        let sig = {
+            let mut glosses: Vec<String> = already.iter().filter(|e| !e.retired() && !truthy(e.get("paradigm"))).map(|e| e.gloss.clone()).collect();
+            glosses.sort_by(|a, b| js::cmp16(a, b));
+            let mut edge = Map::new();
+            edge.insert("species".into(), json!(true));
+            edge.insert("upTo".into(), json!(yr(up_to)));
+            if let Some(t) = cs.get("to") { edge.insert("to".into(), t.clone()); }
+            if let Some(b) = node.get("born") { edge.insert("born".into(), b.clone()); }
+            edge.insert("already".into(), json!(glosses));
+            cache::edge_signature(&Value::Object(edge), &self.cfg, Some(cache::Founding { state: founding, entries: &founding.entries() }))
+        };
+        if self.resolve.is_some() {
+            let stored = self.stored.borrow().clone();
+            if let Some(out) = stored.as_ref().and_then(|f| cache::kept(&f(&store_key, "event"), &sig).and_then(|x| x.get("out")).cloned()) {
+                evolve::count("cache hit: species");
+                return serde_json::from_value(cache::revive(&out)).map_err(|e| format!("stored species: {}", e));
+            }
+        }
+        if self.resolve.is_some() { evolve::count("cache miss: species"); }
+        let out = self.species_fresh(node, cs, founding, up_to, already)?;
+        if self.resolve.is_some() { self.events_now.borrow_mut().insert(store_key, (sig, EventOut::Species(out.clone()))); }
+        Ok(out)
+    }
+
+    fn species_fresh(&self, node: &Value, cs: &Value, founding: &Rc<PState>, up_to: f64, already: &[Entry]) -> Result<Vec<Entry>, String> {
         let mut out: Vec<Entry> = vec![];
         let f_entries = founding.entries();
         let mut has: HashSet<String> = f_entries.iter().chain(already.iter()).filter(|e| !e.retired() && !truthy(e.get("paradigm"))).map(|e| e.gloss.clone()).collect();
@@ -1255,6 +1332,28 @@ impl Project {
     }
     pub fn targets(&self, id: &str) -> Result<Option<Rc<Map<String, Value>>>, String> {
         match self.node(id) { Some(n) => self.targets_of(n).map(Some), None => Ok(None) }
+    }
+
+    /// Hand the project a run's stores (`cachedEdges`/`cachedEvents`), before anything is derived.
+    pub fn use_stores(&self, stored: Option<cache::Stored>) { *self.stored.borrow_mut() = stored; }
+    /// `generatedEdges()`: the sound changes made afresh, `{ key: { sig, cs } }`.
+    pub fn generated_edges(&self) -> Value { Value::Object(self.generated_now.borrow().iter().map(|(k, v)| (k.clone(), v.clone())).collect()) }
+    /// `generatedEvents()`: the contact and species worked out afresh, `{ key: { sig, out } }`, sounds stored short.
+    pub fn generated_events(&self) -> Value {
+        Value::Object(self.events_now.borrow().iter().map(|(k, (sig, out))| {
+            let out = match out {
+                EventOut::Contact(e) => {
+                    let mut m = Map::new();
+                    m.insert("year".into(), num(e.year));
+                    m.insert("loans".into(), serde_json::to_value(&e.loans).expect("loans"));
+                    m.insert("areal".into(), Value::Array(e.areal.clone()));
+                    m.insert("arealSyntax".into(), e.areal_syntax.clone().unwrap_or(Value::Null));
+                    Value::Object(m)
+                }
+                EventOut::Species(w) => serde_json::to_value(w).expect("species"),
+            };
+            (k.clone(), json!({"sig": sig, "out": cache::compact(&out)}))
+        }).collect())
     }
 }
 

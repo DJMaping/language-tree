@@ -17,10 +17,11 @@ pub fn derive(args: &[String]) -> bool {
         Some(y) => world.state_in_world(&id, y),
         None => world.end_state(&id),
     };
+    lap.at("derive (all)");
+    let res = res.map(|o| o.map(|st| { let v = st.to_value(); lap.at("state to JSON"); v }));
     if std::env::var("ANDAH_PROFILE").is_ok_and(|v| !v.is_empty()) { super::evolve::print_profile(); }
     match res {
-        Ok(Some(st)) => {
-            let v = st.to_value();
+        Ok(Some(v)) => {
             let v = match opt("--keys") {
                 Some(keys) => {
                     let want: Vec<&str> = keys.split(',').collect();
