@@ -58,6 +58,12 @@ pub fn sget<'a>(v: Option<&'a Value>, k: &str) -> Option<&'a Value> { v.and_then
 
 fn entered_at(e: &Entry) -> Option<f64> { nn(e.get("enteredAt")).map(|v| v.as_f64().unwrap_or(f64::NAN)) }
 fn etruthy(e: &Entry, k: &str) -> bool { truthy(e.get(k)) }
+/// Whether entry i's form is the very array of the word it is a second sense of (its phonemes the same objects).
+fn shares_array(entries: &[Entry], i: usize) -> bool {
+    let e = &entries[i];
+    let Some(s) = tn(e.get("sameWordAs")).map(|v| v.js_str()) else { return false };
+    entries.iter().any(|x| x.id == s && same_form(&x.form, &e.form))
+}
 fn same_form(a: &[Ph], b: &[Ph]) -> bool { a.len() == b.len() && a.iter().zip(b).all(|(x, y)| Arc::ptr_eq(x, y)) }
 
 fn step(id: String, stage: &str, year: f64, label: &str) -> StepRule {
@@ -395,6 +401,7 @@ pub fn evolve(parent: &PState, cs: &Value, opts: EvOpts) -> Result<PState, Strin
     let ppt = PtView::from(&*parent_pt_t);
     let rules = rules_of(cs)?;
     let phist = parent.histories();
+    let mut lap = Lap::new();
     let evolved = evolve_lexicon(&starting, &rules, &ApplyOpts { phonotactics: Some(&ppt), stage_id: Some(&stage_id), histories: phist.as_deref() })?;
     let mut histories = evolved.histories;
     let stats = evolved.stats;
@@ -418,6 +425,7 @@ pub fn evolve(parent: &PState, cs: &Value, opts: EvOpts) -> Result<PState, Strin
         n
     }).collect();
 
+    lap.at("evolve: evolveLexicon+repair");
     let replacements = list(cs, "replacements");
     let planned = replacement::apply_replacements(&entries, &replacements, Some(&ppt))?;
     // a loan for a basic meaning that won at once
@@ -451,6 +459,7 @@ pub fn evolve(parent: &PState, cs: &Value, opts: EvOpts) -> Result<PState, Strin
     }
     let replaced = if !takeovers.is_empty() { replacement::apply_replacements(&planned, &takeovers, Some(&ppt))? } else { planned };
 
+    lap.at("evolve: replacements");
     let shifts: Vec<semantics::ShiftEvent> = list(cs, "shifts").iter().map(|v| serde_json::from_value(v.clone()).map_err(|e| format!("shift: {}", e))).collect::<Result<_, _>>()?;
     let shifted = semantics::apply_shifts(&replaced, &shifts);
     for e in &shifted {
@@ -460,6 +469,7 @@ pub fn evolve(parent: &PState, cs: &Value, opts: EvOpts) -> Result<PState, Strin
     }
     let levelling = analogy::apply_levellings(&shifted, &list(cs, "levellings"), Some(&mut histories), &stage_id);
 
+    lap.at("evolve: shifts+levelling");
     let ppar = parent.paradigm();
     let pcats = parent.categories();
     let renewal = grammaticalisation::apply_grammaticalisation(&levelling.entries, &list(cs, "grammaticalisations"), &ppt, pcats.as_ref());
@@ -491,6 +501,7 @@ pub fn evolve(parent: &PState, cs: &Value, opts: EvOpts) -> Result<PState, Strin
     let classifying_categories = ev.categories.clone().or_else(|| md.categories.clone()).or_else(|| art_categories.clone()).or_else(|| pron.categories.clone())
         .or_else(|| clf_categories.clone());
 
+    lap.at("evolve: grammar");
     let tidied = tidy_lexicon(&classifying_entries);
     let after_replacement = tidied.entries;
     fn history_for<'h>(histories: &'h mut Histories, id: &str, form: &[Ph], stage: &str) -> &'h mut History {
@@ -543,6 +554,7 @@ pub fn evolve(parent: &PState, cs: &Value, opts: EvOpts) -> Result<PState, Strin
     let seed_or = tn(cs.get("seed")).map(|v| v.js_str()).unwrap_or_else(|| stage_id.clone());
     let older: Vec<Entry> = after_replacement.iter().filter(|e| !etruthy(e, "wider")).cloned().collect();
     let wider_now: Vec<Entry> = if opts.present { after_replacement.iter().filter(|e| etruthy(e, "wider")).cloned().collect() } else { vec![] };
+    lap.at("evolve: tidy");
     let therapy_events = therapy::plan_therapy(&older, &mut rng!(seed_or, "therapy"), therapy::TherapyOpts {
         year: Some(to), thorough: opts.present, wider: &wider_now, pileup: opts.present, ..Default::default()
     });
@@ -550,6 +562,7 @@ pub fn evolve(parent: &PState, cs: &Value, opts: EvOpts) -> Result<PState, Strin
     let wider_therapy = therapy::plan_wider_therapy(&repaired_older, &mut rng!(seed_or, "therapy-wider"), Some(to), None);
     let repaired = if !wider_therapy.is_empty() { replacement::apply_replacements(&repaired_older, &wider_therapy, Some(&ppt))? } else { repaired_older };
 
+    lap.at("evolve: therapy");
     let reduced = reduce_frequent(&repaired, 300.0, 2.0);
     let (gsys, gvals, gprefix) = match &ppar {
         Some(p) => (p.categories.gender.clone(), p.categories.genders.iter().map(|g| g.js_str()).collect::<Vec<_>>(), p.categories.noun_class_prefix),
@@ -560,24 +573,28 @@ pub fn evolve(parent: &PState, cs: &Value, opts: EvOpts) -> Result<PState, Strin
         Some(v) => { let ch = v.iter().map(|c| matches!(c, Cow::Owned(_))).collect(); (cows(v), ch) }
     };
     for i in 0..repaired.len() {
-        // (reduceFrequent gives a second word of one form the form it decided for the first, the same array where
-        // that one was left alone: a word sharing its form with another, a second sense, is then itself, `e`)
-        let reduced_i = reduced.changed[i] && !same_form(&repaired[i].form, &reduced.entries[i].form);
+        // (reduceFrequent gives a second word of one form the form it decided for the first, that word's own array
+        // where it was left alone: `form === e.form` holds, and the word is itself, only where the two share one array,
+        // as a second sense made on this edge shares its word's (sameWordAs); after a sound change every word has its own)
+        let reduced_i = reduced.changed[i] && !(same_form(&repaired[i].form, &reduced.entries[i].form) && shares_array(&repaired, i));
         if !reduced_i && !gchanged[i] { continue; }
         let before = &repaired[i];
         let after = &entries_reduced[i];
         let h = history_for(&mut histories, &before.id, &before.form, &stage_id);
         push_step(h, &step(format!("{}-reduce", stage_id), &stage_id, to, "reduction in frequent use"), &before.form, &after.form, true);
     }
+    lap.at("evolve: reduce");
     let renewed = irregular::renew_irregulars(&entries_reduced, ppar.as_deref(), Some(&ppt))?;
     let after_therapy = renewed.entries;
 
+    lap.at("evolve: renew");
     let older_words: Vec<&Entry> = after_therapy.iter().filter(|e| !etruthy(e, "wider")).collect();
     let inventory = inventory_from_lexicon(older_words.iter().map(|e| &e.form[..]));
     let pinv = parent.inventory();
     let delta = diff_inventories(&pinv, &inventory);
     let phonotactics = observe_phonotactics(&older_words, &parent_pt_t, &ppt);
 
+    lap.at("evolve: inventory+pt");
     let frozen = !opts.ignore_frozen && (opts.orthography_frozen || parent.truthy("orthographyFrozen"));
     let convention = if frozen { opts.spellings_from.clone() } else { None };
     let rom_now = || Rc::new(build_romanisation(&inventory.consonants, &inventory.vowels, None));
@@ -596,11 +613,13 @@ pub fn evolve(parent: &PState, cs: &Value, opts: EvOpts) -> Result<PState, Strin
         })
     };
 
+    lap.at("evolve: spelling");
     let cats_for: Option<Categories> = classifying_categories.clone().or_else(|| renewal.categories.clone())
         .map(|c| serde_json::from_value(c).map_err(|e| format!("categories: {}", e))).transpose()?;
     let par = paradigm::paradigm_from_entries(&after_therapy, ppar.as_deref(), cats_for.as_ref());
     let er = par.as_ref().map(|p| erosion::erosion_report(Some(p), &histories, ppar.as_deref()));
 
+    lap.at("evolve: paradigm");
     let mut syntax: Option<Value> = psyntax.clone();
     let mut syntax_changes: Vec<Value> = vec![];
     if let (Some(sx), Some(mut srng)) = (psyntax.as_ref(), opts.syntax_rng) {
@@ -610,6 +629,7 @@ pub fn evolve(parent: &PState, cs: &Value, opts: EvOpts) -> Result<PState, Strin
         syntax = apply_syntax_changes(sx.as_object(), &syntax_changes).map(Value::Object);
     }
 
+    lap.at("evolve: syntax");
     let mut st = PState::new();
     st.set("langId", F::str(&stage_id));
     st.set("isProto", F::bool(false));
@@ -718,3 +738,26 @@ pub fn apply_overrides(state: &mut PState, overlay: Option<&Value>) {
 }
 
 pub fn num_str(x: f64) -> String { num_to_string(x) }
+
+// ---------------------------------------------------------------------------------------------------------------
+// Where the time goes (ANDAH_PROFILE=1: `derive` prints it)
+// ---------------------------------------------------------------------------------------------------------------
+
+thread_local! {
+    pub static PROFILE: std::cell::RefCell<IndexMap<&'static str, (f64, usize)>> = std::cell::RefCell::new(IndexMap::new());
+    static PROFILING: bool = std::env::var("ANDAH_PROFILE").is_ok_and(|v| !v.is_empty());
+}
+pub struct Lap { t: Option<std::time::Instant> }
+impl Lap {
+    pub fn new() -> Lap { Lap { t: if PROFILING.with(|p| *p) { Some(std::time::Instant::now()) } else { None } } }
+    pub fn at(&mut self, name: &'static str) {
+        let Some(t) = self.t else { return };
+        let d = t.elapsed().as_secs_f64();
+        PROFILE.with(|p| { let mut p = p.borrow_mut(); let e = p.entry(name).or_insert((0.0, 0)); e.0 += d; e.1 += 1; });
+        self.t = Some(std::time::Instant::now());
+    }
+}
+impl Default for Lap { fn default() -> Self { Lap::new() } }
+pub fn print_profile() {
+    PROFILE.with(|p| for (k, (t, n)) in p.borrow().iter() { eprintln!("{:<32} {:>8.2} s {:>6}x", k, t, n); });
+}

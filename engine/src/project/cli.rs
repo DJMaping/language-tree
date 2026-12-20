@@ -15,6 +15,7 @@ pub fn derive(args: &[String]) -> bool {
         Some(y) => world.state_in_world(&id, y),
         None => world.end_state(&id),
     };
+    if std::env::var("ANDAH_PROFILE").is_ok_and(|v| !v.is_empty()) { super::evolve::print_profile(); }
     match res {
         Ok(Some(st)) => {
             let v = st.to_value();

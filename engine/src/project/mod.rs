@@ -635,7 +635,9 @@ impl Project {
                     let prev = match founding.change_set() { Some(c) => rules_of(&c)?, None => vec![] };
                     let gs = GenState { lang_id: &founding.str_of("langId").unwrap_or_default(), inventory: &inv, phonotactics: ptt.as_deref(), pt: &pt, entries: &entries,
                         paradigm: par.as_deref(), categories: cats.as_ref(), syntax: syn.as_ref(), prev_rules: &prev };
+                    let mut lap = evolve::Lap::new();
                     let gen = generate_change_set(&Edge::from_value(&edge), &gs, &mut rng!(self.seed(), self.roll_of(node), "lifetime"))?;
+                    lap.at("generateChangeSet");
                     let c = Rc::new(serde_json::to_value(&gen).map_err(|e| e.to_string())?);
                     self.change_sets.borrow_mut().insert(key, c.clone());
                     c
@@ -786,11 +788,15 @@ impl Project {
                 let kept = learned::drop_already_borrowed(&ev.loans, &existing, b);
                 res.loans.extend(kept);
             }
+            let mut lap = evolve::Lap::new();
             let m = self.modern_of(node, cs, &founding, up_to)?;
+            lap.at("modern words");
             res.loans.extend(m);
             let sp = self.species_of(node, cs, &founding, up_to, &res.loans)?;
             res.loans.extend(sp);
+            lap.at("species");
             let fa = self.faith_of(node, cs, &founding, up_to)?;
+            lap.at("faith");
             res.loans.extend(fa);
             let en = self.environment_of(node, &founding, &res.loans);
             res.loans.extend(en);
