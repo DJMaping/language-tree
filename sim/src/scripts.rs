@@ -134,7 +134,7 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, chart: &Chart, t: 
     let mut first_written: Option<i32> = None;
     for (k, snap) in run.snapshots.iter().enumerate() {
         let yr = snap.year;
-        if yr % 100 != 0 { continue; }
+        if yr % 100 != 0 && yr != 1765 { continue; }
         // per cell: Some(line, reason) | None (unwritten)
         let mut memo: HashMap<(u32, i32), Option<(usize, String)>> = HashMap::new();
         let mut cell: Vec<Option<(usize, String)>> = vec![None; land.n];
