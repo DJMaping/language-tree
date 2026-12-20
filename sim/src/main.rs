@@ -18,6 +18,7 @@ mod standards;
 mod scripts;
 mod lost;
 mod jsonord;
+mod colonies;
 
 use anyhow::Result;
 
@@ -163,6 +164,7 @@ fn main() -> Result<()> {
             let land: grid::Land = prep::load("land.bin")?;
             let fr: prep::Frames = prep::load("frames.bin")?;
             let pat = args.get(2).cloned().unwrap_or_default();
+            let hm = sim::home_masses(&land, &fr);
             for (c, info) in fr.civs.iter().enumerate() {
                 if !info.key.contains(&pat) { continue; }
                 let (mut all, mut first): (std::collections::BTreeMap<u32, u32>, std::collections::BTreeMap<u32, u32>) = Default::default();
@@ -177,7 +179,16 @@ fn main() -> Result<()> {
                     }
                 }
                 let top = |m: &std::collections::BTreeMap<u32, u32>| { let mut v: Vec<_> = m.iter().map(|(a, b)| (*a, *b)).collect(); v.sort_by(|a, b| b.1.cmp(&a.1)); v.truncate(3); v };
-                println!("{} from {:?}: all {:?} first-century {:?}", info.key, y0, top(&all), top(&first));
+                println!("{} from {:?}: home {} all {:?} first-century {:?}", info.key, y0, hm[c], top(&all), top(&first));
+            }
+        }
+        "colonies" => {
+            // colonies and their independence from the bracket tags on DJ's maps
+            let land: grid::Land = prep::load("land.bin")?;
+            let fr: prep::Frames = prep::load("frames.bin")?;
+            let cs = colonies::build(&land, &fr, &sim::home_masses(&land, &fr))?;
+            for c in &cs {
+                println!("{:<22} {:<12} of {:<10} ({}) {:>5}-{:<5} indep {:<6} {} {:>8} km2 tagged {}/{} cells, {} maps", c.name, c.civ, c.mother_name, c.code, c.from, c.last_tagged, c.independence.map(|y| y.to_string()).unwrap_or("-".into()), if c.branch { "BRANCH" } else { "same  " }, c.km2, c.tagged_cells, c.cells.len(), c.maps_tagged);
             }
         }
         "framecmp" => {

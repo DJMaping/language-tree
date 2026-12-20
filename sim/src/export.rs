@@ -15,7 +15,7 @@ use crate::langs::History;
 use crate::sim::{Links, Run, NONE};
 use anyhow::Result;
 use serde_json::{json, Value};
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 
 /// A language worth listing: more than a flicker at a frontier.
 pub fn notable(h: &History, id: u32) -> bool {
@@ -160,6 +160,209 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, links: &Links, cha
             }
         }
     }
+    // Colonies (DJ, 20 Dec 2026; sim/src/colonies.rs): a colony speaks its
+    // colonisers' language. Independent before colonies::BRANCH_BEFORE, it
+    // branches into its own daughter at independence ("America in 1777");
+    // later, or still a colony, it stays a colonial variety of the mother's
+    // language, never a language with an invented name. Only run languages of
+    // the mother's family on land DJ's 1765 map paints with the mother's
+    // language (or a chart daughter of it) count: natives keep theirs (DJ's
+    // Ayuma under Emara's rule, 1630-1700, speaks Zhanshe and its kin).
+    let mut over: HashMap<u32, Value> = HashMap::new(); // fields that replace the run's (born, parent, how)
+    let mut colony_of: HashMap<u32, String> = HashMap::new();
+    let colonies_json;
+    {
+        let fr: crate::prep::Frames = crate::prep::load("frames.bin")?;
+        let homes = crate::sim::home_masses(land, &fr);
+        let cs = crate::colonies::build(land, &fr, &homes)?;
+        let last = run.snapshots.len() - 1;
+        let lab = &h.labels[last];
+        let frame_at = |y: i32| fr.frames.iter().filter(|f| f.year <= y).last();
+        // the mother's capital in a year: the most populous cell of the mother
+        // country (DJ's 1765 outline), else of its civilisation's land at home
+        let capital = |c: &crate::colonies::Colony, y: i32, k: usize| -> Option<usize> {
+            let pop = &run.snapshots[k].pop;
+            let best = |it: &mut dyn Iterator<Item = usize>| it.max_by(|&a, &b| pop[a].partial_cmp(&pop[b]).unwrap().then(b.cmp(&a)));
+            if !c.mother_cells.is_empty() { return best(&mut c.mother_cells.iter().map(|&i| i as usize)); }
+            let f = frame_at(y)?;
+            let civ = c.mother_civ;
+            best(&mut (0..land.n).filter(|&i| f.polity[i] != 0 && f.polities[f.polity[i] as usize - 1].civ == civ && land.mass[i] == homes[civ as usize]))
+        };
+        let snap_le = |y: i32| run.snapshots.iter().rposition(|s| s.year <= y).unwrap_or(0);
+        let fam = |l: u32| run.stocks[h.langs[l as usize].stock as usize].family;
+        // colonies of one mother on one landmass, all branching or all not,
+        // are one people (Gaeiya and its smaller neighbours; the middle
+        // continent's states): a group, named after its biggest tagged state
+        // (cs is biggest first)
+        let mut gkey: Vec<(String, bool, u32)> = vec![];
+        let mut grp = vec![0usize; cs.len()];
+        let mut reps: Vec<usize> = vec![];
+        for (ci, c) in cs.iter().enumerate() {
+            let big = *c.cells.iter().max_by_key(|&&i| (land.mass_cells[land.mass[i as usize] as usize], std::cmp::Reverse(i))).unwrap() as usize;
+            let key = (c.mother_name.clone(), c.branch, land.mass[big]);
+            match gkey.iter().position(|k| *k == key) {
+                Some(g) => grp[ci] = g,
+                None => { grp[ci] = gkey.len(); gkey.push(key); reps.push(ci); }
+            }
+        }
+        for (gi, r) in reps.iter_mut().enumerate() {
+            if let Some(ci) = (0..cs.len()).find(|&ci| grp[ci] == gi && cs[ci].joined.is_none()) { *r = ci; }
+        }
+        // which group, and which colony, each 1765 cell belongs to
+        let mut cell_col = vec![usize::MAX; land.n];
+        let mut cell_ci = vec![usize::MAX; land.n];
+        for (ci, c) in cs.iter().enumerate() { for &i in &c.cells { cell_col[i as usize] = grp[ci]; cell_ci[i as usize] = ci; } }
+        // per group: the colonisers' language. That is the chart language DJ's
+        // 1765 map paints over most of the colony which he also paints in the
+        // mother country (or a chart daughter of one painted there): Emaran in
+        // Gaeiya, Alqiran (spoken in Taval) on the middle continent. Where the
+        // colony's land is painted with no language of the mother country, the
+        // natives kept theirs (Ayuma under Emara) and nothing is changed.
+        let rev: HashMap<u32, u32> = m.iter().map(|(&r, &c)| (c, r)).collect();
+        let mut info: Vec<Option<(u32, usize, String)>> = vec![]; // (run lang, chart lang, chart name)
+        for (gi, &ri) in reps.iter().enumerate() {
+            let c = &cs[ri];
+            let home: Vec<usize> = if !c.mother_cells.is_empty() { c.mother_cells.iter().map(|&i| i as usize).collect() } else {
+                let f = fr.frames.last().unwrap();
+                (0..land.n).filter(|&i| f.polity[i] != 0 && f.polities[f.polity[i] as usize - 1].civ == c.mother_civ && land.mass[i] == homes[c.mother_civ as usize]).collect()
+            };
+            let mut at_home: HashMap<u32, usize> = HashMap::new();
+            for &i in &home { if t.commoners1765[i] != u32::MAX { *at_home.entry(t.commoners1765[i]).or_default() += 1; } }
+            let spoken: std::collections::BTreeSet<usize> = at_home.iter().filter(|(_, &n)| n * 20 >= home.len().max(1)).map(|(&c, _)| c as usize).collect();
+            let (mut tot, mut votes): (usize, BTreeMap<usize, usize>) = (0, BTreeMap::new());
+            for i in 0..land.n {
+                if cell_col[i] != gi { continue; }
+                tot += 1;
+                let tc = t.commoners1765[i];
+                if tc == u32::MAX { continue; }
+                if let Some(&sp) = chart.ancestors(tc as usize).iter().find(|a| spoken.contains(a)) { *votes.entry(sp).or_default() += 1; }
+            }
+            let v = votes.iter().max_by(|a, b| a.1.cmp(b.1).then(b.0.cmp(a.0))).filter(|(_, &n)| n * 4 >= tot).and_then(|(&cl, _)| {
+                // its run language: the one matched to it, else the one at its most populous cell at home
+                let pop = &run.snapshots[last].pop;
+                let rl = rev.get(&(cl as u32)).copied().or_else(|| home.iter().copied().filter(|&i| t.commoners1765[i] == cl as u32 && lab[i] != u32::MAX).max_by(|&a, &b| pop[a].partial_cmp(&pop[b]).unwrap().then(b.cmp(&a))).map(|i| lab[i]))?;
+                Some((rl, cl, chart.langs[cl].name.clone()))
+            });
+            info.push(v);
+        }
+        // each run language's colony: where it was at its largest (1765 for the living)
+        let mut members: Vec<Vec<u32>> = vec![vec![]; reps.len()];
+        for l in &h.langs {
+            if !(notable(h, l.id) || names.contains_key(&l.id)) { continue; }
+            if matches!(names.get(&l.id).map(|n| n.1), Some("chart") | Some("ancestor")) { continue; }
+            let k = if l.died.is_none() { last } else { run.snapshots.iter().position(|s| s.year == l.max_year).unwrap_or_else(|| snap_le(l.died.unwrap() - 1)) };
+            let (mut tot, mut per): (f64, HashMap<usize, (f64, f64)>) = (0.0, HashMap::new());
+            for i in 0..land.n {
+                if h.labels[k][i] != l.id { continue; }
+                let km = land.km2[i] as f64;
+                tot += km;
+                let ci = cell_col[i];
+                if ci == usize::MAX { continue; }
+                let Some((_, mc, _)) = &info[ci] else { continue };
+                let e = per.entry(ci).or_default();
+                e.0 += km;
+                let tc = t.commoners1765[i];
+                if tc != u32::MAX && chart.ancestors(tc as usize).contains(mc) { e.1 += km; }
+            }
+            if std::env::var("COLONY_DEBUG").map_or(false, |v| v.split(',').any(|x| x == l.id.to_string())) {
+                eprintln!("sim-{}: tot {:.0} per group {:?}", l.id, tot, per.iter().map(|(g, v)| (cs[reps[*g]].name.clone(), v.0.round(), v.1.round(), info[*g].as_ref().map(|x| x.2.clone()))).collect::<Vec<_>>());
+            }
+            let Some((&ci, &(km, line))) = per.iter().max_by(|a, b| a.1 .0.partial_cmp(&b.1 .0).unwrap().then(b.0.cmp(a.0))) else { continue };
+            if km < 0.6 * tot || line < 0.5 * km { continue; }
+            let (mrun, _, _) = info[ci].as_ref().unwrap();
+            if l.id == *mrun || fam(l.id).is_none() || fam(l.id) != fam(*mrun) { continue; }
+            // spoken there in its colonial age or after
+            if l.died.map_or(false, |d| d <= cs[reps[ci]].from) { continue; }
+            members[ci].push(l.id);
+        }
+        let pop_last: HashMap<u32, f64> = { let mut m = HashMap::new(); for i in 0..land.n { if lab[i] != u32::MAX { *m.entry(lab[i]).or_insert(0.0) += run.snapshots[last].pop[i] as f64; } } m };
+        let mut col_out = vec![];
+        let mut done: HashMap<usize, (Vec<u32>, Option<u32>)> = HashMap::new();
+        for (gi, &ri) in reps.iter().enumerate() {
+            let c = &cs[ri];
+            let Some((mrun, _, mname)) = info[gi].clone() else { continue };
+            let mut ms = members[gi].clone();
+            ms.sort();
+            let living: Vec<u32> = ms.iter().copied().filter(|&l| h.langs[l as usize].died.is_none()).collect();
+            let daughter = if c.branch {
+                living.iter().copied().max_by(|a, b| pop_last.get(a).unwrap_or(&0.0).partial_cmp(pop_last.get(b).unwrap_or(&0.0)).unwrap().then(b.cmp(a)))
+            } else { None };
+            let colonial = format!("Colonial {mname}");
+            // the daughter dates from the independence of the colony holding most of it, and is named after it
+            let dc = daughter.and_then(|d| {
+                let mut n: BTreeMap<usize, usize> = BTreeMap::new();
+                for i in 0..land.n { if lab[i] == d && cell_ci[i] != usize::MAX && cs[cell_ci[i]].independence.is_some() { *n.entry(cell_ci[i]).or_default() += 1; } }
+                n.iter().max_by(|a, b| a.1.cmp(b.1).then(b.0.cmp(a.0))).map(|(&ci, _)| ci)
+            }).unwrap_or(ri);
+            let dcol = &cs[dc];
+            let own = format!("{} {}", if dcol.joined.is_some() { &c.name } else { &dcol.name }, mname);
+            for &l in &ms {
+                let lg = &h.langs[l as usize];
+                colony_of.insert(l, c.name.clone());
+                match (dcol.independence, daughter) {
+                    (Some(ind), Some(d)) => {
+                        if lg.died.map_or(false, |x| x <= ind) {
+                            names.insert(l, (colonial.clone(), "colonial"));
+                        } else if l == d {
+                            names.insert(l, (own.clone(), "colonial"));
+                            // the mother's language as it was then: its own line in the run
+                            let mut parent = Some(mrun);
+                            while let Some(p) = parent { if h.langs[p as usize].born <= ind { break; } parent = h.langs[p as usize].parent; }
+                            if parent.is_none() { let k = snap_le(ind); parent = capital(c, ind, k).map(|cap| h.labels[k][cap]).filter(|&p| p != u32::MAX); }
+                            over.insert(l, json!({"born": ind, "parent": parent.map(|p| format!("sim-{p}")), "how": "colony", "runBorn": lg.born, "runParent": lg.parent.map(|p| format!("sim-{p}"))}));
+                        } else if lg.died.is_none() {
+                            names.insert(l, (own.clone(), "colonial"));
+                            accent_of.insert(l, d);
+                        } else {
+                            names.insert(l, (format!("Early {own}"), "colonial"));
+                        }
+                    }
+                    _ => {
+                        names.insert(l, (colonial.clone(), "colonial"));
+                        if lg.died.is_none() { accent_of.insert(l, mrun); }
+                    }
+                }
+            }
+            done.insert(gi, (ms, daughter));
+        }
+        // a living language the accent rule already makes an accent of a
+        // colonial language (inside the same state, same family) is that
+        // language's accent, and goes by its name, not an invented one
+        let col_ids: std::collections::HashSet<u32> = done.values().flat_map(|(ms, _)| ms.iter().copied()).collect();
+        let mut extra = vec![];
+        for (&l, &a) in accent_of.iter() {
+            if !col_ids.contains(&a) || col_ids.contains(&l) { continue; }
+            if !matches!(names.get(&l).map(|n| n.1), None | Some("invented") | Some("placeholder")) { continue; }
+            if fam(l) != fam(a) { continue; }
+            extra.push((l, a));
+        }
+        extra.sort();
+        for (l, a) in extra {
+            let target = accent_of.get(&a).copied().unwrap_or(a);
+            let nm = names[&a].0.clone();
+            names.insert(l, (nm, "colonial"));
+            if let Some(cn) = colony_of.get(&a).cloned() { colony_of.insert(l, cn); }
+            if col_ids.contains(&target) { accent_of.insert(l, target); }
+        }
+        for (ci, c) in cs.iter().enumerate() {
+            let gi = grp[ci];
+            let mut entry = crate::colonies::to_json(std::slice::from_ref(c))["colonies"][0].clone();
+            entry["group"] = json!(cs[reps[gi]].name);
+            if let Some((_, _, mname)) = &info[gi] { entry["motherLanguage1765"] = json!(mname); }
+            if reps[gi] == ci {
+                if let Some((ms, d)) = done.get(&gi) {
+                    entry["languages"] = json!(ms.iter().map(|l| format!("sim-{l}")).collect::<Vec<_>>());
+                    entry["daughter"] = json!(d.map(|d| format!("sim-{d}")));
+                }
+                if let Some((mrun, _, _)) = &info[gi] { entry["motherRunLanguage"] = json!(format!("sim-{mrun}")); }
+            }
+            col_out.push(entry);
+        }
+        let mut cj = crate::colonies::to_json(&cs);
+        cj["colonies"] = json!(col_out);
+        colonies_json = cj;
+    }
+    std::fs::write(dir.join("colonies.json"), crate::jsonord::to_string_pretty(&colonies_json)?)?;
     // invented names (see Namer) for listed languages that have no chart name
     if let Some(mut namer) = Namer::load() {
         // chart languages the run placed, with words, by family
@@ -193,10 +396,13 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, links: &Links, cha
             "chartId": m.get(&l.id).map(|&c| chart.langs[c as usize].id.clone()),
             "family": stock.family.map(|f| run.families[f].clone()),
             "people": if stock.family.is_none() { Some(stock.name.clone()) } else { None },
-            "born": l.born,
+            "born": over.get(&l.id).map(|o| o["born"].clone()).unwrap_or(json!(l.born)),
             "died": l.died,
-            "parent": l.parent.map(|p| format!("sim-{p}")),
-            "how": l.how,
+            "parent": over.get(&l.id).map(|o| o["parent"].clone()).unwrap_or(json!(l.parent.map(|p| format!("sim-{p}")))),
+            "how": over.get(&l.id).map(|o| o["how"].clone()).unwrap_or(json!(l.how)),
+            "runBorn": over.get(&l.id).map(|o| o["runBorn"].clone()),
+            "runParent": over.get(&l.id).map(|o| o["runParent"].clone()),
+            "colony": colony_of.get(&l.id),
             "maxKm2": l.max_km2.round(),
             "maxYear": l.max_year,
             "maxSpeakers": l.max_pop.round(),
