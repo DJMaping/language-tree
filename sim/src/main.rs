@@ -64,6 +64,10 @@ fn main() -> Result<()> {
             let mut p = sim::Params::default();
             p.steer = steer;
             p.seed = seed;
+            if let Some(r) = args.iter().position(|a| a == "--family-pull").and_then(|k| args.get(k + 1)).and_then(|s| s.parse().ok()) { p.family_pull = r; }
+            if let Some(r) = args.iter().position(|a| a == "--family-pull-shift").and_then(|k| args.get(k + 1)).and_then(|s| s.parse().ok()) { p.family_pull_shift = r; }
+            if let Some(r) = args.iter().position(|a| a == "--family-pull-spread").and_then(|k| args.get(k + 1)).and_then(|s| s.parse().ok()) { p.family_pull_spread = r; }
+            if let Some(r) = args.iter().position(|a| a == "--family-pull-from").and_then(|k| args.get(k + 1)).and_then(|s| s.parse().ok()) { p.family_pull_from = r; }
             if let Some(r) = args.iter().position(|a| a == "--radius").and_then(|k| args.get(k + 1)).and_then(|s| s.parse().ok()) { p.radius = r; }
             eprintln!("loaded in {:.0}s; running {name}", t0.elapsed().as_secs_f64());
             let run = sim::run(&w, &p)?;
@@ -414,14 +418,17 @@ fn main() -> Result<()> {
             }
         }
         "render" => {
-            // andah-sim render <run name> <year> <out.png>: one labelled map
+            // andah-sim render <run name> <year> <out.png> [--plain]: one labelled map
             let name = &args[2];
             let yr: i32 = args[3].parse()?;
             let land: grid::Land = prep::load("land.bin")?;
             let run: sim::Run = prep::load(&format!("run-{name}.bin"))?;
             let hist: langs::History = prep::load(&format!("langs-{name}.bin"))?;
             let k = run.snapshots.iter().position(|x| x.year == yr).unwrap();
-            render::century_png(&run, &land, &run.snapshots[k], Some(&hist.labels[k]), &[], std::path::Path::new(&args[4]))?;
+            // --plain: no fading of what historians could not know (for comparing runs)
+            let mut snap = run.snapshots[k].clone();
+            if args.iter().any(|a| a == "--plain") { snap.known = vec![true; land.n]; }
+            render::century_png(&run, &land, &snap, Some(&hist.labels[k]), &[], std::path::Path::new(&args[4]))?;
         }
         "compare" => {
             // two independent runs side by side: how much of the world speaks

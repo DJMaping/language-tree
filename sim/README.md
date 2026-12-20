@@ -107,8 +107,9 @@ neighbours merge. Languages are tracked century to century, so each one gets:
   language by language. Each place is pulled to the family of the language DJ
   drew there (or the family map's family), and its dialect to an anchor for that
   language. Anchors start from the run's own dialects there and are pushed apart
-  until neighbouring languages are clearly different. Everything before is
-  still the run's own.
+  until neighbouring languages are clearly different. Before that, only a
+  weak **family pull** (below, "Early family pull") acts; the languages,
+  borders and dates before 1300 are still the run's own.
 
 **What Andah's historians know.** A cell inside a named state on DJ's map is
 "known". Grey and white land is unknown, but people still lived and spoke there.
@@ -289,8 +290,8 @@ editing numbers by hand.
 | blind seed 1 | 58.4% | 21.6% / 11 of 60 | 26.4% / 46 of 192 | 2155 languages |
 | blind seed 2 | 58.3% | 21.7% / 16 of 60 | 27.5% / 52 of 192 | 2147 languages |
 | blind seed 3 | 58.3% | 22.1% / 18 of 60 | 28.0% / 55 of 192 | 2061 languages |
-| steered seed 1765 | 91.1% | 97.0% / 56 of 60 | 73.3% / 166 of 192 | 1190 languages |
-| steered seed 11 | 90.9% | 96.9% / 57 of 60 | 71.6% / 162 of 192 | 1246 languages |
+| steered seed 1765 | 92.2% | 97.9% / 57 of 60 | 73.8% / 166 of 192 | 1144 languages |
+| steered seed 11 | 92.1% | 97.7% / 57 of 60 | 75.1% / 164 of 192 | 1175 languages |
 
 - **Runs barely differ from seed to seed.** The rulers on DJ's yearly maps
   decide most of the spread; the seed moves the dialects and borders.
@@ -395,6 +396,103 @@ steered afterwards. The thresholds are `refuge_share`, `refuge_band` and
 Earth has about 420 families, counting isolates. Reaching that in Andah would
 take a fifth of DJ's land away from his families. The chosen middle setting
 gives up about 6% of his family map for 53 surviving older families.
+
+### Early family pull (20 Dec 2026)
+
+DJ, twice: the steered run "suddenly changes towards where my map is". On
+the 600 AFA script map, the land that is all Arten on his 1765 map (Acrola:
+Arten, Terressin, Bayudaiar, Sattlean, Jathuan, ...) was held by Alzurian and
+older peoples, writing Kaalsite, and became Arten only when the world
+steering began in 1550. DJ: "should be arten stuff". The yearly maps there
+are grey in 600 (unknown to Andah's historians), so the run was free there
+and chose wrong.
+
+**Earth:** a language family mostly stays where it is for centuries to a few
+millennia. Families move in documented expansions (Bantu, Austronesian,
+Indo-European, Arabic, Turkic), mostly from farming or states (Bellwood &
+Renfrew 2002, the farming/language dispersal hypothesis), and spread zones
+alternate with residual zones that keep old diversity (Nichols 1992). So a
+place's 1765 family is, on that evidence, usually there long before.
+
+**The pull** (`family_pull_at`, `target_family` in `sim.rs`; steered run only;
+the blind run is unchanged byte for byte):
+
+- **Target:** each place's family on DJ's maps: his 1565 Ayuma map, else his
+  1765 commoners map, else his family map (the steering's own targets). A
+  language outside his families gives no pull.
+- **Strength:** nothing before max(the family's start, `family_pull_from` =
+  2000 BFA), rising linearly to `family_pull` = 1 at 1550 and held after.
+- **Never at a distance.** Two parts, both local:
+  - spread: F's push into the place counts `1 + family_pull_spread x
+    strength` times; others' push into it counts less the more of it F
+    already holds (1 / (1 + strength x F's share));
+  - shift: where F is already spoken in the place (main or minority), a slow
+    shift toward it, `family_pull_shift` = 0.003 a year at full strength.
+
+  So a family whose 1765 land is much larger than its early land still
+  spreads there over the ground, century by century (Arten from its
+  homeland in north Acrola southward), and never appears everywhere at once.
+- **DJ's maps stand.** The rulers' shift on his yearly maps is unchanged.
+  Under a state of another family the pull's shift is weaker
+  (`family_pull_ruled` = 0.3). His 1565 Ayuma map is still set exactly.
+- **Refuges stay possible.** An older people on refuge ground (rough, or
+  development under `refuge_dev`) is left to the run's own spread; rough
+  ground gets 0.3 of the pull (`family_pull_rough`); refuges, once fixed in
+  1550, are never pulled.
+- The pull's shift is recorded as substrate contact, like a rulers' shift,
+  so it feeds `contact.json` and the loan layers.
+
+**Measured** (seed 1765, printed by `run --steer`; "before" is
+`--family-pull 0`):
+
+| | before | after |
+|---|---|---|
+| north Acrola (grid x 705-820, y 165-214) Arten in 600 / 1200 | 39% / 57% | 61% / 78% |
+| south Acrola (y 215-280): Alzuria-Ayuman (Passonin) in 600 / 1200 / 1550 | 52% / 55% / 55% | 53% / 51% / 46% |
+| DJ's family land already in its 1765 family: 600 / 1200 / 1550 | 34% / 38% / 58% | 43% / 53% / 72% |
+| Arten's 1765 land already Arten: 600 / 1550 | 22% / 38% | 32% / 54% |
+| land changing family or people in 50 years from 1300 / 1550 | 1.3% / 4.1% | 1.7% / 3.5% |
+| from 1000 (for scale) | 0.7% | 1.5% |
+| a family or people over 100,000 km2 halving or doubling in one 10-year step, from 0 AFA / from 1300 | 34 / 32 | 24 / 22 |
+| family match 1765 | 91.1% | 92.2% |
+| Ayuma 1565: land / languages | 97.0% / 56 of 60 | 97.9% / 57 of 60 |
+| world 1765: land / languages | 73.3% / 166 of 192 | 73.8% / 166 of 192 |
+| refuges fixed in 1550 | 8.1 M km2, 57 peoples | 6.6 M km2, 44 peoples |
+| older peoples spoken somewhere in 1765 | 49 | 38 |
+
+- The change is spread over time instead of bunched at the steering: more
+  land changes family slowly through the centuries, and the jump from 1550
+  is smaller. It is not gone: the world steering still moves 3.5% of the
+  land in the 50 years from 1550 (south Acrola, where DJ likes Passonin,
+  turns Arten mostly after 1550).
+- **Passonin** (DJ, 20 Dec 2026: "i like the idea of passonin being in south
+  acroola") is kept: the run's Alzuria-Ayuman people in south Acrola hold
+  about half its land until 1550 as before; the cities there read as
+  Passonin until 700 in both runs (city-languages.json); the Old Passonin
+  script along the west coast and in south Acrola is unchanged on the script
+  maps (`data/sim/steered/family-pull-passonin-scripts.png`). Its written
+  land: 600 5.7 to 6.9 M km2, 1200 5.5 to 5.7, 1500 9.2 to 6.0, 1765 5.8
+  to 5.7. The 1500 drop is the middle continent's coast, not Acrola: the
+  colonists there (1400-1700) were named "Pre-Isarian" (a Passonin daughter)
+  only because the export matched a small coastal language to DJ's 24 pixels
+  of Isarian; in this run that line is "Pre-Aplasian Creole", which writes
+  Saetnde. Which script those colonists wrote is open (the script maps are
+  moving to follow DJ's rulers maps).
+- **A matching fix that came with it** (`export::MATCH_MIN_SHARE` = 5%): a
+  run language matches a chart language only if at least 5% of its people
+  live on DJ's drawing of it. With the pull, the 7.9 M km2 language of the
+  Nia colony first came out named Isarian, for those 24 pixels at its tip,
+  and its script map turned Passonin. With the rule it is "Nia Alqiran"
+  again; 204 chart languages are still named, and the scores are unchanged
+  (they use their own matching, `score.rs`).
+- **Cost:** fewer refuges (6.6 against 8.1 M km2) and 38 against 49 older
+  peoples alive in 1765. A stronger pull (shift 0.006, spread 1.5) brought
+  Arten's 1550 land to 92% but cost 8 of DJ's languages (158 of 192) and
+  more refuges, so it was not taken.
+- Pictures: `data/sim/steered/family-pull-before-after.png` (600 and 1200 AFA,
+  Acrola, unknown land not faded: `render <run> <year> <png> --plain`).
+- Dials on the command line: `--family-pull`, `--family-pull-shift`,
+  `--family-pull-spread`, `--family-pull-from`.
 
 ## How 1765 is made uniform (DJ, 18 Dec 2026)
 

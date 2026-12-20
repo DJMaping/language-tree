@@ -127,12 +127,6 @@
       "tempC": 4.0,
       "treeCover": 0.5
     },
-    "dabdan": {
-      "highGround": 0.0,
-      "km2": 29917.0,
-      "tempC": 15.7,
-      "treeCover": 0.35
-    },
     "dahen": {
       "highGround": 0.0,
       "km2": 2116882.0,
@@ -240,12 +234,6 @@
       "km2": 439928.0,
       "tempC": 9.0,
       "treeCover": 0.52
-    },
-    "fahriter": {
-      "highGround": 0.0,
-      "km2": 36857.0,
-      "tempC": 10.0,
-      "treeCover": 0.6
     },
     "faigan": {
       "highGround": 0.0,
@@ -445,6 +433,12 @@
       "tempC": 12.4,
       "treeCover": 0.25
     },
+    "iapima": {
+      "highGround": 0.0,
+      "km2": 12127.0,
+      "tempC": 4.0,
+      "treeCover": 0.5
+    },
     "iarevan": {
       "highGround": 0.0,
       "km2": 3038193.0,
@@ -565,6 +559,12 @@
       "tempC": 16.1,
       "treeCover": 0.1
     },
+    "kinsamfer": {
+      "highGround": 0.0,
+      "km2": 107795.0,
+      "tempC": 10.0,
+      "treeCover": 0.6
+    },
     "kizuran-estijan": {
       "highGround": 0.2,
       "km2": 360859.0,
@@ -597,7 +597,7 @@
     },
     "kutone": {
       "highGround": 0.0,
-      "km2": 546064.0,
+      "km2": 547912.0,
       "tempC": 4.0,
       "treeCover": 0.5
     },
@@ -669,7 +669,7 @@
     },
     "marame": {
       "highGround": 0.0,
-      "km2": 55007.0,
+      "km2": 54013.0,
       "tempC": 4.0,
       "treeCover": 0.5
     },
@@ -1021,11 +1021,11 @@
       "tempC": 22.3,
       "treeCover": 0.36
     },
-    "therna": {
+    "tinikakon": {
       "highGround": 0.0,
-      "km2": 18118.0,
-      "tempC": 11.0,
-      "treeCover": 0.56
+      "km2": 13065.0,
+      "tempC": 4.0,
+      "treeCover": 0.5
     },
     "tivela": {
       "highGround": 0.0,
@@ -1081,12 +1081,6 @@
       "tempC": 8.8,
       "treeCover": 0.44
     },
-    "varer": {
-      "highGround": 0.0,
-      "km2": 24689.0,
-      "tempC": 15.1,
-      "treeCover": 0.36
-    },
     "vass": {
       "highGround": 0.0,
       "km2": 44528.0,
@@ -1131,9 +1125,9 @@
     },
     "warumesiy": {
       "highGround": 0.0,
-      "km2": 13713.0,
-      "tempC": 4.0,
-      "treeCover": 0.5
+      "km2": 24170.0,
+      "tempC": 5.3,
+      "treeCover": 0.48
     },
     "xia": {
       "highGround": 0.0,
@@ -1197,8 +1191,8 @@
     },
     "zarsing": {
       "highGround": 0.0,
-      "km2": 271366.0,
-      "tempC": 2.5,
+      "km2": 267792.0,
+      "tempC": 2.6,
       "treeCover": 0.54
     },
     "zenashan": {
