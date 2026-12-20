@@ -89,8 +89,14 @@ for (const members of groups.values()) {
     // a colony whose people already have their own language on the chart: the settlers' daughter would sit beside it
     const ownLang = byName.get(head.colony.toLowerCase()) ?? byName.get(head.civilisation.toLowerCase());
     if (ownLang && ownLang.id !== parent?.id) flags.push(`the land's own people (${head.civilisation}) already have ${ownLang.name} on the chart (born ${ownLang.born}); this daughter is the settlers' speech beside it`);
-    const wikiYear = members.find((c) => c.wiki?.independence != null)?.wiki.independence ?? null;
-    if (wikiYear != null && Math.abs(wikiYear - year) > 10) flags.push(`the wiki's Colonial Assignments board gives independence ${wikiYear}, the maps ${year}`);
+    // the wiki's Colonial Assignments board (a check only): the same mother and a far-off year would move the colony
+    // across the 1615 line; another mother is a later rule by another power, not a disagreement about this one
+    const wikiOf = members.find((c) => c.wiki?.independence != null && c.wiki.mother === c.mother) ?? null;
+    const wikiYear = wikiOf?.wiki.independence ?? null;
+    if (wikiYear != null && Math.abs(wikiYear - year) > 10) flags.push(`the wiki's Colonial Assignments board has ${head.mother} ruling ${wikiOf.colony} until ${wikiYear}, the maps until ${year}${(wikiYear >= before) !== (year >= before) ? `: that puts it on the other side of ${before} (a colonial variety, not a daughter)` : ''}`);
+    for (const c of members) {
+        if (c.wiki && c.wiki.mother !== c.mother) flags.push(`the wiki's Colonial Assignments board has ${c.wiki.mother} ruling ${c.colony} until ${c.wiki.independence}: a later rule by another power (the maps have ${c.mother} until ${c.independence}), not a disagreement about this one`);
+    }
 
     // the colony's own name where the maps name it, else the people of its largest piece
     const place = /^(.*) land at \d+,\d+$/.exec(head.colony)?.[1] ?? head.colony;
@@ -106,7 +112,7 @@ for (const members of groups.values()) {
         + (wikiYear != null ? ` The wiki's Colonial Assignments board gives ${wikiYear}.` : '');
     proposals.push({
         // left out by default (DJ can switch it on): no parent, too small to keep a language of its own, or the tag on three maps or fewer
-        include: !!parent && km2 >= 50000 && tagged > 3,
+        include: !!parent && km2 >= 50000 && tagged > 3 && !(wikiYear != null && (wikiYear >= before) !== (year >= before)),
         nameIsLabel: true,
         colony: head.colony, group: head.group, mother: head.mother, tag: head.tag,
         from: Math.min(...members.map((c) => c.from)), independence: year, wikiIndependence: wikiYear,
@@ -115,9 +121,12 @@ for (const members of groups.values()) {
         flags,
         entry: parent ? {
             id, name, born: year, parentId: parent.id, relation: 'branch',
-            // a generated language is not evidence for its family's character (as the old dialects), so adding it changes no existing word
+            // marked as made by a method, as the old dialects are. Adding it DOES change existing words of its family
+            // (measured 20 Dec 2026: the mother stops being a living leaf, among other things); see _readme
             generated: 'colonial-daughter',
-            dateBasis: 'anchored', dateSource: `DJ's yearly maps: ${head.tag} tag on ${head.colony} ${head.from}-${head.lastTagged}, gone ${year}`,
+            // the maps bracket independence between the last map with the tag and the next one: an estimate
+            bornCirca: true,
+            dateBasis: 'estimate', dateSource: `DJ's yearly maps: ${head.tag} tag on ${head.colony} ${head.from}-${head.lastTagged}, gone ${year}`,
             notes,
         } : null,
     });
@@ -137,7 +146,7 @@ for (let i = proposals.length - 1; i >= 0; i--) {
 proposals.sort((a, b) => a.independence - b.independence || b.km2 - a.km2);
 
 const out = {
-    _readme: `Proposed chart entries for the colonies that branched off before ${before} (scripts/colony-branch-proposals.js, from data/sim/steered/colonies.json). Nothing here is on the chart yet: scripts/apply-colony-branches.js adds the entries with include: true (DJ decides). One per mother, map group and independence year, named for the largest piece; names are descriptive labels (nameIsLabel), not canon names. 'flags' are what DJ should look at first.`,
+    _readme: `Proposed chart entries for the colonies that branched off before ${before} (scripts/colony-branch-proposals.js, from data/sim/steered/colonies.json). Nothing here is on the chart yet: scripts/apply-colony-branches.js adds the entries with include: true (DJ decides). One per mother, map group and independence year, named for the largest piece; names are descriptive labels (nameIsLabel), not canon names. 'flags' are what DJ should look at first. Adding them changes existing words of the mothers (measured 20 Dec 2026 with the changeset cache off: every mother changes, Emaran 11,180 entries to 11,193, Alqiran 8,985 to 8,608 and its water ɖẽ̞nlo˥fu to ɖẽnlu˥fu, Trian 7,473 to 7,467, Ashani 5,505 to 5,504, Kaastini 8,132 to 8,058 and its water nʲwu˦nʲa to rʲu˦hnʲa; Lycroan, in the same family as Emaran and Alqiran but no mother, is unchanged), as a new daughter on the chart can (the cause is not pinned down; generated languages are kept out of the family's evidence, so it is elsewhere in the derivation). Rerun this script if colonies.json changes.`,
     branchBefore: before,
     builtFrom: { colonies: 'data/sim/steered/colonies.json', chart: 'data/languages.json' },
     proposals,
