@@ -39,27 +39,6 @@
       }
     },
     {
-      "include": false,
-      "nameIsLabel": true,
-      "colony": "Rozush land at 743,357",
-      "group": "Rozush land at 743,357",
-      "mother": "Selaja",
-      "tag": "(Se)",
-      "from": 1210,
-      "independence": 1230,
-      "wikiIndependence": null,
-      "mapsTagged": 4,
-      "km2": 129683,
-      "pieces": 1,
-      "motherLanguage": "lost-kuhn-c",
-      "motherLanguage1765": null,
-      "flags": [
-        "the mother's language lost-kuhn-c is not on the chart (a language the sim found and the chart does not have): no parent",
-        "thin evidence: the tag is on only 4 maps"
-      ],
-      "entry": null
-    },
-    {
       "include": true,
       "nameIsLabel": true,
       "colony": "Ihner",
@@ -127,7 +106,7 @@
       "nameIsLabel": true,
       "colony": "Onpheoll land at 239,312",
       "group": "Wundry",
-      "mother": "Trian",
+      "mother": "Taval",
       "tag": "(Tr)",
       "from": 1340,
       "independence": 1355,
@@ -135,54 +114,23 @@
       "mapsTagged": 5,
       "km2": 264767,
       "pieces": 1,
-      "motherLanguage": "trian",
+      "motherLanguage": "passonin",
       "motherLanguage1765": null,
       "flags": [
+        "the sim gave no 1765 language for this colony's mother; Taval's other colonies say Alqiran, which is used",
         "thin evidence: the tag is on only 5 maps"
       ],
       "entry": {
-        "id": "onpheoll-trian-1355",
-        "name": "Onpheoll Trian",
+        "id": "onpheoll-alqiran-1355",
+        "name": "Onpheoll Alqiran",
         "born": 1355,
-        "parentId": "trian",
+        "parentId": "alqiran",
         "relation": "branch",
         "generated": "colonial-daughter",
         "bornCirca": true,
         "dateBasis": "estimate",
         "dateSource": "DJ's yearly maps: (Tr) tag on Onpheoll land at 239,312 1340-1350, gone 1355",
-        "notes": "Colonial daughter, proposed from DJ's yearly maps (data/sim/steered/colonies.json): Onpheoll land at 239,312 carried Trian's tag (Tr) on the maps from 1340 to 1350; it is gone on the 1355 map, so it was independent by 1355. DJ's rule (20 Dec 2026): a colony independent before 1615 becomes its own language at independence. \"Onpheoll Trian\" is a descriptive label, not a canon name. Onpheoll land at 239,312 (1340-1350, 5 maps, 264,767 km²)."
-      }
-    },
-    {
-      "include": true,
-      "nameIsLabel": true,
-      "colony": "Quidic",
-      "group": "Quidic",
-      "mother": "Kaastini",
-      "tag": "(Ka)",
-      "from": 1215,
-      "independence": 1375,
-      "wikiIndependence": null,
-      "mapsTagged": 32,
-      "km2": 810539,
-      "pieces": 3,
-      "motherLanguage": "kaastini",
-      "motherLanguage1765": null,
-      "flags": [
-        "the land's own people (Lirali) already have Lirali on the chart (born 550); this daughter is the settlers' speech beside it",
-        "the wiki's Colonial Assignments board has Ashain ruling Quidic until 1695: a later rule by another power (the maps have Kaastini until 1375), not a disagreement about this one"
-      ],
-      "entry": {
-        "id": "quidic-kaastini-1375",
-        "name": "Quidic Kaastini",
-        "born": 1375,
-        "parentId": "kaastini",
-        "relation": "branch",
-        "generated": "colonial-daughter",
-        "bornCirca": true,
-        "dateBasis": "estimate",
-        "dateSource": "DJ's yearly maps: (Ka) tag on Quidic 1285-1370, gone 1375",
-        "notes": "Colonial daughter, proposed from DJ's yearly maps (data/sim/steered/colonies.json): Quidic carried Kaastini's tag (Ka) on the maps from 1285 to 1370; it is gone on the 1375 map, so it was independent by 1375. DJ's rule (20 Dec 2026): a colony independent before 1615 becomes its own language at independence. \"Quidic Kaastini\" is a descriptive label, not a canon name. Pieces: Quidic (1285-1370, 32 maps, 652,584 km²); Elaian land at 82,296 (1285-1370, 5 maps, 151,799 km²); Lirali land at 104,294 (1215-1370, 32 maps, 6,156 km²)."
+        "notes": "Colonial daughter, proposed from DJ's yearly maps (data/sim/steered/colonies.json): Onpheoll land at 239,312 carried Taval's tag (Tr) on the maps from 1340 to 1350; it is gone on the 1355 map, so it was independent by 1355. DJ's rule (20 Dec 2026): a colony independent before 1615 becomes its own language at independence. \"Onpheoll Alqiran\" is a descriptive label, not a canon name. Onpheoll land at 239,312 (1340-1350, 5 maps, 264,767 km²)."
       }
     },
     {
@@ -190,7 +138,7 @@
       "nameIsLabel": true,
       "colony": "Eotish land at 157,270",
       "group": "Eotish land at 157,270",
-      "mother": "Trian",
+      "mother": "Taval",
       "tag": "(Tr)",
       "from": 1370,
       "independence": 1385,
@@ -198,23 +146,24 @@
       "mapsTagged": 3,
       "km2": 15896,
       "pieces": 1,
-      "motherLanguage": "trian",
+      "motherLanguage": "passonin",
       "motherLanguage1765": null,
       "flags": [
+        "the sim gave no 1765 language for this colony's mother; Taval's other colonies say Alqiran, which is used",
         "thin evidence: the tag is on only 3 maps",
         "small: 15,896 km² in all"
       ],
       "entry": {
-        "id": "eotish-trian-1385",
-        "name": "Eotish Trian",
+        "id": "eotish-alqiran-1385",
+        "name": "Eotish Alqiran",
         "born": 1385,
-        "parentId": "trian",
+        "parentId": "alqiran",
         "relation": "branch",
         "generated": "colonial-daughter",
         "bornCirca": true,
         "dateBasis": "estimate",
         "dateSource": "DJ's yearly maps: (Tr) tag on Eotish land at 157,270 1370-1380, gone 1385",
-        "notes": "Colonial daughter, proposed from DJ's yearly maps (data/sim/steered/colonies.json): Eotish land at 157,270 carried Trian's tag (Tr) on the maps from 1370 to 1380; it is gone on the 1385 map, so it was independent by 1385. DJ's rule (20 Dec 2026): a colony independent before 1615 becomes its own language at independence. \"Eotish Trian\" is a descriptive label, not a canon name. Eotish land at 157,270 (1370-1380, 3 maps, 15,896 km²)."
+        "notes": "Colonial daughter, proposed from DJ's yearly maps (data/sim/steered/colonies.json): Eotish land at 157,270 carried Taval's tag (Tr) on the maps from 1370 to 1380; it is gone on the 1385 map, so it was independent by 1385. DJ's rule (20 Dec 2026): a colony independent before 1615 becomes its own language at independence. \"Eotish Alqiran\" is a descriptive label, not a canon name. Eotish land at 157,270 (1370-1380, 3 maps, 15,896 km²)."
       }
     },
     {
@@ -286,30 +235,31 @@
       "nameIsLabel": true,
       "colony": "Wundry",
       "group": "Wundry",
-      "mother": "Trian",
+      "mother": "Taval",
       "tag": "(Tr)",
       "from": 1385,
       "independence": 1485,
       "wikiIndependence": null,
       "mapsTagged": 23,
-      "km2": 504659,
-      "pieces": 1,
-      "motherLanguage": "trian",
+      "km2": 510815,
+      "pieces": 2,
+      "motherLanguage": "passonin",
       "motherLanguage1765": null,
       "flags": [
-        "the wiki's Colonial Assignments board has Siana ruling Wundry until 1695: a later rule by another power (the maps have Trian until 1485), not a disagreement about this one"
+        "the sim gave no 1765 language for this colony's mother; Taval's other colonies say Alqiran, which is used",
+        "the wiki's Colonial Assignments board has Siana ruling Wundry until 1695: a later rule by another power (the maps have Taval until 1485), not a disagreement about this one"
       ],
       "entry": {
-        "id": "wundry-trian-1485",
-        "name": "Wundry Trian",
+        "id": "wundry-alqiran-1485",
+        "name": "Wundry Alqiran",
         "born": 1485,
-        "parentId": "trian",
+        "parentId": "alqiran",
         "relation": "branch",
         "generated": "colonial-daughter",
         "bornCirca": true,
         "dateBasis": "estimate",
         "dateSource": "DJ's yearly maps: (Tr) tag on Wundry 1385-1480, gone 1485",
-        "notes": "Colonial daughter, proposed from DJ's yearly maps (data/sim/steered/colonies.json): Wundry carried Trian's tag (Tr) on the maps from 1385 to 1480; it is gone on the 1485 map, so it was independent by 1485. DJ's rule (20 Dec 2026): a colony independent before 1615 becomes its own language at independence. \"Wundry Trian\" is a descriptive label, not a canon name. Wundry (1385-1480, 23 maps, 504,659 km²)."
+        "notes": "Colonial daughter, proposed from DJ's yearly maps (data/sim/steered/colonies.json): Wundry carried Taval's tag (Tr) on the maps from 1385 to 1480; it is gone on the 1485 map, so it was independent by 1485. DJ's rule (20 Dec 2026): a colony independent before 1615 becomes its own language at independence. \"Wundry Alqiran\" is a descriptive label, not a canon name. Pieces: Wundry (1385-1480, 23 maps, 504,659 km²); Lirali land at 104,294 (1465-1480, 4 maps, 6,156 km²)."
       }
     },
     {
@@ -317,7 +267,7 @@
       "nameIsLabel": true,
       "colony": "Carraam land at 183,311",
       "group": "Wundry",
-      "mother": "Trian",
+      "mother": "Taval",
       "tag": "(Tr)",
       "from": 1340,
       "independence": 1530,
@@ -325,20 +275,22 @@
       "mapsTagged": 38,
       "km2": 503126,
       "pieces": 1,
-      "motherLanguage": "trian",
+      "motherLanguage": "passonin",
       "motherLanguage1765": null,
-      "flags": [],
+      "flags": [
+        "the sim gave no 1765 language for this colony's mother; Taval's other colonies say Alqiran, which is used"
+      ],
       "entry": {
-        "id": "carraam-trian-1530",
-        "name": "Carraam Trian",
+        "id": "carraam-alqiran-1530",
+        "name": "Carraam Alqiran",
         "born": 1530,
-        "parentId": "trian",
+        "parentId": "alqiran",
         "relation": "branch",
         "generated": "colonial-daughter",
         "bornCirca": true,
         "dateBasis": "estimate",
         "dateSource": "DJ's yearly maps: (Tr) tag on Carraam land at 183,311 1340-1525, gone 1530",
-        "notes": "Colonial daughter, proposed from DJ's yearly maps (data/sim/steered/colonies.json): Carraam land at 183,311 carried Trian's tag (Tr) on the maps from 1340 to 1525; it is gone on the 1530 map, so it was independent by 1530. DJ's rule (20 Dec 2026): a colony independent before 1615 becomes its own language at independence. \"Carraam Trian\" is a descriptive label, not a canon name. Carraam land at 183,311 (1340-1525, 38 maps, 503,126 km²)."
+        "notes": "Colonial daughter, proposed from DJ's yearly maps (data/sim/steered/colonies.json): Carraam land at 183,311 carried Taval's tag (Tr) on the maps from 1340 to 1525; it is gone on the 1530 map, so it was independent by 1530. DJ's rule (20 Dec 2026): a colony independent before 1615 becomes its own language at independence. \"Carraam Alqiran\" is a descriptive label, not a canon name. Carraam land at 183,311 (1340-1525, 38 maps, 503,126 km²)."
       }
     },
     {
@@ -397,8 +349,8 @@
         "generated": "colonial-daughter",
         "bornCirca": true,
         "dateBasis": "estimate",
-        "dateSource": "DJ's yearly maps: (Em) tag on Gaeiya 1480-1540, gone 1545",
-        "notes": "Colonial daughter, proposed from DJ's yearly maps (data/sim/steered/colonies.json): Gaeiya carried Emara's tag (Em) on the maps from 1480 to 1540; it is gone on the 1545 map, so it was independent by 1545. DJ's rule (20 Dec 2026): a colony independent before 1615 becomes its own language at independence. \"Gaeiya Emaran\" is a descriptive label, not a canon name. Pieces: Gaeiya (1480-1540, 58 maps, 7,755,138 km²); Arbiya (with Gaeiya, 550,395 km²); Inasara land at 376,135 (1415-1540, 26 maps, 94,138 km²); Inasara land at 369,118 (1480-1540, 13 maps, 13,061 km²); Inasara land at 442,91 (1470-1540, 15 maps, 11,353 km²); Inasara land at 420,87 (1470-1540, 16 maps, 10,877 km²); Inasara land at 411,91 (1470-1540, 16 maps, 10,490 km²); Inasara land at 352,116 (1480-1540, 13 maps, 8,561 km²); Inasara land at 357,119 (1480-1540, 13 maps, 3,287 km²); Inasara land at 365,117 (with Gaeiya, 2,157 km²); Inasara land at 300,116 (with Gaeiya, 1,071 km²); Inasara land at 364,86 (with Gaeiya, 829 km²). The wiki's Colonial Assignments board gives 1540."
+        "dateSource": "DJ's yearly maps: (Em) tag on Gaeiya 1450-1540, gone 1545",
+        "notes": "Colonial daughter, proposed from DJ's yearly maps (data/sim/steered/colonies.json): Gaeiya carried Emara's tag (Em) on the maps from 1450 to 1540; it is gone on the 1545 map, so it was independent by 1545. DJ's rule (20 Dec 2026): a colony independent before 1615 becomes its own language at independence. \"Gaeiya Emaran\" is a descriptive label, not a canon name. Pieces: Gaeiya (1450-1540, 58 maps, 7,755,138 km²); Arbiya (with Gaeiya, 550,395 km²); Inasara land at 376,135 (1415-1540, 26 maps, 94,138 km²); Inasara land at 369,118 (1450-1540, 13 maps, 13,061 km²); Inasara land at 442,91 (1470-1540, 15 maps, 11,353 km²); Inasara land at 420,87 (1470-1540, 16 maps, 10,877 km²); Inasara land at 411,91 (1470-1540, 16 maps, 10,490 km²); Inasara land at 352,116 (1450-1540, 13 maps, 8,561 km²); Inasara land at 357,119 (1450-1540, 13 maps, 3,287 km²); Inasara land at 365,117 (with Gaeiya, 2,157 km²); Inasara land at 300,116 (with Gaeiya, 1,071 km²); Inasara land at 364,86 (with Gaeiya, 829 km²). The wiki's Colonial Assignments board gives 1540."
       }
     },
     {
@@ -437,7 +389,7 @@
       "nameIsLabel": true,
       "colony": "Sursian land at 194,143",
       "group": "Sursian land at 194,143",
-      "mother": "Trian",
+      "mother": "Taval",
       "tag": "(Tr)",
       "from": 1415,
       "independence": 1560,
@@ -445,22 +397,23 @@
       "mapsTagged": 29,
       "km2": 82397,
       "pieces": 7,
-      "motherLanguage": "trian",
+      "motherLanguage": "passonin",
       "motherLanguage1765": null,
       "flags": [
+        "the sim gave no 1765 language for this colony's mother; Taval's other colonies say Alqiran, which is used",
         "the land's own people (Sursian) already have Sursian on the chart (born 800); this daughter is the settlers' speech beside it"
       ],
       "entry": {
-        "id": "sursian-trian-1560",
-        "name": "Sursian Trian",
+        "id": "sursian-alqiran-1560",
+        "name": "Sursian Alqiran",
         "born": 1560,
-        "parentId": "trian",
+        "parentId": "alqiran",
         "relation": "branch",
         "generated": "colonial-daughter",
         "bornCirca": true,
         "dateBasis": "estimate",
         "dateSource": "DJ's yearly maps: (Tr) tag on Sursian land at 194,143 1415-1555, gone 1560",
-        "notes": "Colonial daughter, proposed from DJ's yearly maps (data/sim/steered/colonies.json): Sursian land at 194,143 carried Trian's tag (Tr) on the maps from 1415 to 1555; it is gone on the 1560 map, so it was independent by 1560. DJ's rule (20 Dec 2026): a colony independent before 1615 becomes its own language at independence. \"Sursian Trian\" is a descriptive label, not a canon name. Pieces: Sursian land at 194,143 (1415-1555, 29 maps, 30,198 km²); Sursian land at 190,141 (1415-1555, 29 maps, 24,842 km²); Sursian land at 184,146 (1415-1555, 29 maps, 7,634 km²); Sursian land at 186,140 (1415-1555, 29 maps, 4,952 km²); Sursian land at 184,143 (with Sursian land at 194,143, 2,508 km²); Sursian land at 187,143 (with Sursian land at 194,143, 2,508 km²). Also: Sursian land at 219,137 (Sursian land at 219,137), 9,755 km²."
+        "notes": "Colonial daughter, proposed from DJ's yearly maps (data/sim/steered/colonies.json): Sursian land at 194,143 carried Taval's tag (Tr) on the maps from 1415 to 1555; it is gone on the 1560 map, so it was independent by 1560. DJ's rule (20 Dec 2026): a colony independent before 1615 becomes its own language at independence. \"Sursian Alqiran\" is a descriptive label, not a canon name. Pieces: Sursian land at 194,143 (1415-1555, 29 maps, 30,198 km²); Sursian land at 190,141 (1415-1555, 29 maps, 24,842 km²); Sursian land at 184,146 (1415-1555, 29 maps, 7,634 km²); Sursian land at 186,140 (1415-1555, 29 maps, 4,952 km²); Sursian land at 184,143 (with Sursian land at 194,143, 2,508 km²); Sursian land at 187,143 (with Sursian land at 194,143, 2,508 km²). Also: Sursian land at 219,137 (Sursian land at 219,137), 9,755 km²."
       }
     },
     {

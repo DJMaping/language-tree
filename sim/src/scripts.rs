@@ -258,9 +258,11 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, chart: &Chart, t: 
         let out = std::fs::File::create(dir.join("scripts.gif"))?;
         let mut enc = GifEncoder::new_with_speed(out, 20);
         enc.set_repeat(Repeat::Infinite)?;
-        for fr in &frames {
+        // DJ, 20 Dec 2026: "sped up the old parts, the old parts take so long"
+        for (fr, (yr, _)) in frames.iter().zip(&files) {
+            let ms = if *yr == 1765 { 3000 } else if *yr < 0 { 120 } else if *yr < 800 { 300 } else { 700 };
             let rgba = image::DynamicImage::ImageRgb8(fr.clone()).to_rgba8();
-            enc.encode_frame(image::Frame::from_parts(rgba, 0, 0, image::Delay::from_numer_denom_ms(700, 1)))?;
+            enc.encode_frame(image::Frame::from_parts(rgba, 0, 0, image::Delay::from_numer_denom_ms(ms, 1)))?;
         }
     }
     std::fs::write(dir.join("scripts.json"), serde_json::to_string(&serde_json::json!({

@@ -48,6 +48,9 @@ pub const DJ_TAGS: &[(&str, &str, &[&str])] = &[
     ("Pr", "Praesyu", &["Praesyu"]),
     ("Ly", "Lycroa", &["Lycroa"]),
     ("Io", "Ioith", &["Ioith", "loith"]),
+    // DJ, 20 Dec 2026, on the (Tr) posts of 1340-1555: "these two are mispellings of ta, fot taval"
+    ("Ta", "Taval", &["Taval"]),
+    ("Tr", "Taval", &["Taval"]),
 ];
 
 /// A bracket tag read from the maps themselves (Claude, 20 Dec 2026), NOT
@@ -71,8 +74,6 @@ pub struct MapTag {
 /// Read from the maps, 20 Dec 2026 (not DJ-confirmed). Codes in this table
 /// are never voted on.
 pub const MAP_TAGS: &[MapTag] = &[
-    MapTag { code: "Ta", name: "Taval", spellings: &["Taval"], from: FROM,
-        evidence: "1450: 'Taval' is written on the pink (#e72372) coast and island chain west of Oucuo; New Ayre (Ta) and the islands tagged (Ta) are the same pink. Wiki: Hiwush, Isari, Mendereide were Tavalan / New Ayre colonies." },
     MapTag { code: "Ar", name: "Areoix Lie", spellings: &["Areoix Lie", "Areoix"], from: FROM,
         evidence: "1125: Asnaria (Ar) and Terressin (Ar) are Areoix Lie's yellow (#ffd800) and border it; 1500: Terressin (Ar), Acetoa (Ar) the same. No other yellow state's name begins Ar." },
     MapTag { code: "Am", name: "Amcha", spellings: &["Amcha"], from: FROM,
@@ -101,9 +102,7 @@ pub const MAP_TAGS: &[MapTag] = &[
 
 /// Codes the maps could not settle: their tags are not read (no mother is
 /// guessed for them). Ask DJ.
-pub const UNSETTLED: &[(&str, &str)] = &[
-    ("Tr", "1340-1555: small Passonian-pink (#e72372, Taval's colour) posts on the west continent's north coast and islands (Ebril, Cogean, Undovila, Phrus). No state on the maps of those years has a name beginning Tr in that colour (Trian is first written in 1630 and is red, #d25661; Traapja, labelled until 1330, is unknown grey land; Trorait is mauve). Undovila and Phrus become Phuris (Ta) in 1560, and (Ta) and (Tr) appear on one map (1450), so it may be a second Passonian state."),
-];
+pub const UNSETTLED: &[(&str, &str)] = &[];
 
 /// A code not in DJ_TAGS: its mother is still guessed (a country name it
 /// starts, else votes over the maps). Listed so DJ can be asked.
