@@ -46,7 +46,7 @@ export function engineFingerprint() {
 /** The data every family reads, hashed together. */
 function sharedFingerprint() {
     return sha(['data/lastnu.json', 'data/history/contact.json', 'data/history/contact-typology.json', 'data/canon/domestication.json',
-        'data/canon/environment.json', 'data/history/ground.json', 'data/history/positions.json', 'data/history/script-history.json', 'data/lang/index.json'].map(readText).join('\n'));
+        'data/canon/environment.json', 'data/history/ground.json', 'data/history/positions.json', 'data/history/script-history.json', 'data/history/dialects.json', 'data/lang/index.json'].map(readText).join('\n'));
 }
 
 /**

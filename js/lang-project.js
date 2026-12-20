@@ -30,6 +30,7 @@ let DOMESTICATION = null;
 // where each language lives (scripts/build-environment.js) and its faith (scripts/build-script-history.js)
 let ENVIRONMENT = null;
 let FAITHS = null;
+let DIALECTS = null;
 let configsLoaded = false;
 
 /**
@@ -139,6 +140,10 @@ export async function loadLangConfigs() {
         const res = await fetch(DATA('history/script-history.json'), { cache: 'no-store' });
         if (res.ok) FAITHS = (await res.json()).faiths || null;
     } catch { /* no faiths: no faith words */ }
+    try {
+        const res = await fetch(DATA('history/dialects.json'), { cache: 'no-store' });
+        if (res.ok) DIALECTS = await res.json();
+    } catch { /* no old dialects: none leaves words in its standard (lexicon/relics.js) */ }
     let pinned = [];
     try {
         const res = await fetch(DATA('lang/index.json'), { cache: 'no-store' });
@@ -253,6 +258,7 @@ export function projectFor(model, langId, presentYear, { shallow = false } = {})
         domestication: DOMESTICATION,
         environment: ENVIRONMENT,
         faiths: FAITHS,
+        dialects: DIALECTS,
         // Contact from another family: that family's project, as the donor stood
         // then. One step of contact only (see scripts/world.js): a shallow
         // project, the donor's, resolves no foreign contact of its own.

@@ -378,6 +378,19 @@ export function selectLoans(donorState, kind, rng, count, strength = 1, coreWant
     return chosen;
 }
 
+/** A state without its relic and learned-grammar words, each word a relic displaced given back (makeLoans). */
+function asNeighboursKnow(st) {
+    if (!st?.entries?.some((e) => e.beforeRelic || e.loan?.relic || e.faith?.grammar)) return st;
+    const entries = [];
+    for (const e of st.entries) {
+        if (e.loan?.relic || e.faith?.grammar) continue;
+        if (!e.beforeRelic) { entries.push(e); continue; }
+        const { beforeRelic, retiredGloss, replacedBy, ...rest } = e;
+        entries.push({ ...rest, retired: false, gloss: beforeRelic.gloss, rank: beforeRelic.rank });
+    }
+    return { ...st, entries };
+}
+
 /**
  * Build the loanwords a contact event delivers.
  *
@@ -386,6 +399,13 @@ export function selectLoans(donorState, kind, rng, count, strength = 1, coreWant
  * @param borrowing       { id, fromId, toId, year, label, kind }
  */
 export function makeLoans(donorState, recipientState, borrowing, rng) {
+    /**
+     * Both languages as a neighbour knows them: without the dead dialects' words and the holy languages'
+     * learned ones, and with each word a relic displaced as it was (lexicon/relics.js relicWins). They are
+     * no evidence, and no neighbour's loans move for them: every pass below sees what it saw without them.
+     */
+    donorState = asNeighboursKnow(donorState);
+    recipientState = asNeighboursKnow(recipientState);
     /**
      * The wider vocabulary (lexicon/wider.js) is lent apart: the older words
      * are chosen exactly as before, from the older words only, and the wider

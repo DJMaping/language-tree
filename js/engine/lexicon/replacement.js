@@ -789,7 +789,8 @@ export function applyReplacements(entries, events, phonotactics) {
         // a wider meaning (lexicon/wider.js) only ever takes a second sense of the older word, never the older word itself
         const widerSense = fromEntry.wider && !toEntry.wider;
         // (a loan still beside the native word may yet go, so it does not carry the old sense: semantics.js)
-        if (ev.strategy === 'neighbour' && (widerSense || ev.grammatical || !out.some((x) => x !== toEntry && !x.retired && !x.paradigm && x.gloss === toEntry.gloss && !(x.loan && !x.loan.displaces)))) {
+        // (a dead dialect's form is no other carrier: it takes a word's place only on the finished language, lexicon/relics.js relicWins)
+        if (ev.strategy === 'neighbour' && (widerSense || ev.grammatical || !out.some((x) => x !== toEntry && !x.retired && !x.paradigm && x.gloss === toEntry.gloss && !(x.loan && !x.loan.displaces) && !x.loan?.relic))) {
             to = `${toEntry.id}~${ev.meaning}`;
             if (byId.has(to)) continue;
             out.push({ ...toEntry, id: to, sameWordAs: toEntry.id });

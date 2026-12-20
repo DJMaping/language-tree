@@ -503,7 +503,8 @@ export function applyShifts(entries, events) {
         // go (contact.js), so it does not count as carrying the meaning: with
         // more loans (contact.js LEXICAL_SCALE) Emaran's "go" moved to "die"
         // beside such a loan, the loan then went, and "go" had no word
-        const otherCarrier = out.some((x, k) => k !== i && !x.retired && !x.paradigm && x.gloss === ev.fromGloss && !(x.loan && !x.loan.displaces));
+        // (a dead dialect's form is no other carrier: it takes a word's place only on the finished language, lexicon/relics.js relicWins)
+        const otherCarrier = out.some((x, k) => k !== i && !x.retired && !x.paradigm && x.gloss === ev.fromGloss && !(x.loan && !x.loan.displaces) && !x.loan?.relic);
         if (otherCarrier) out[i] = moved;
         else {
             const id = `${e.id}~${ev.toGloss}`;
