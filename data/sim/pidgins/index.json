@@ -8,7 +8,7 @@
       "from": 1650,
       "until": 1700,
       "stage": "jargon",
-      "lexiconType": "simplified lexifier",
+      "lexiconType": "one lexifier",
       "lexifier": "dahen",
       "words": 200,
       "inputs": [
@@ -17,6 +17,7 @@
         "Trian",
         "Hujan"
       ],
+      "laterCreole": null,
       "x": 631,
       "y": 328
     },
@@ -32,10 +33,11 @@
       "words": 341,
       "inputs": [
         "Ashonic",
-        "Proto-Zanalaric",
         "Osnealan",
+        "Proto-Zanalaric",
         "Tyrnotean"
       ],
+      "laterCreole": null,
       "x": 37,
       "y": 285
     },
@@ -46,15 +48,16 @@
       "from": 955,
       "until": 1700,
       "stage": "expanded",
-      "lexiconType": "simplified lexifier",
+      "lexiconType": "one lexifier",
       "lexifier": "sadainite",
       "words": 341,
       "inputs": [
         "Sadainite",
-        "Isnti",
         "Pelugrotoan",
-        "Galcan"
+        "Galcan",
+        "Isnti"
       ],
+      "laterCreole": null,
       "x": 854,
       "y": 328
     },
@@ -70,10 +73,11 @@
       "words": 300,
       "inputs": [
         "Threch",
-        "Old Feylau",
         "Etolic",
+        "Old Feylau",
         "Shrewa"
       ],
+      "laterCreole": null,
       "x": 704,
       "y": 224
     },
@@ -84,15 +88,16 @@
       "from": -200,
       "until": -145,
       "stage": "jargon",
-      "lexiconType": "mixed",
+      "lexiconType": "one lexifier",
       "lexifier": "proto-kino",
       "words": 200,
       "inputs": [
         "Proto-Kino",
-        "Casan",
         "Ancient Misosn",
+        "Casan",
         "Etolic"
       ],
+      "laterCreole": null,
       "x": 670,
       "y": 285
     },
@@ -103,7 +108,7 @@
       "from": -1000,
       "until": -310,
       "stage": "expanded",
-      "lexiconType": "simplified lexifier",
+      "lexiconType": "one lexifier",
       "lexifier": "saetnde",
       "words": 341,
       "inputs": [
@@ -111,6 +116,7 @@
         "Kastini-Ururo",
         "Aram"
       ],
+      "laterCreole": null,
       "x": 608,
       "y": 177
     },
@@ -130,6 +136,7 @@
         "Shrewa",
         "Middle Bayudaiar"
       ],
+      "laterCreole": null,
       "x": 731,
       "y": 278
     },
@@ -141,14 +148,15 @@
       "until": 1700,
       "stage": "stable",
       "lexiconType": "one lexifier",
-      "lexifier": "dahen",
+      "lexifier": "trian",
       "words": 300,
       "inputs": [
-        "Dahen",
         "Trian",
-        "Lycroan",
-        "Fanian"
+        "Dahen",
+        "Fanian",
+        "Lycroan"
       ],
+      "laterCreole": null,
       "x": 730,
       "y": 329
     }

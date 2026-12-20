@@ -34,7 +34,7 @@ export async function render(el, ctx) {
     const q = (state.q || '').toLowerCase();
     const words = d.words.filter((w) => !q || w.gloss.toLowerCase().includes(q) || w.form.toLowerCase().includes(q) || w.senses.some((s) => s.toLowerCase().includes(q)));
     const g = d.grammar;
-    const stepText = (s) => (s.kind === 'sound' ? `${s.from} > ${s.to}` : s.kind === 'homophony avoided' ? 'taken from another language: the first choice sounded like another word' : `${s.kind} (${s.v ?? ''})`);
+    const stepText = (s) => (s.kind === 'sound' ? `${s.from} > ${s.to}` : s.kind === 'homophony avoided' ? 'taken from another language: the first choice sounded like another word' : s.kind === 'clipped' ? `clipped from ${s.syllables} syllables to ${s.kept} (lost ${s.lost})` : `${s.kind} (${s.v ?? ''})`);
     const bar = (p) => `<span class="pid-bar"><span style="width:${Math.round(p * 100)}%"></span></span>`;
     el.innerHTML = `
       <style>
@@ -51,8 +51,10 @@ export async function render(el, ctx) {
       </div>
       <div class="views-main">
         <h3>${esc(d.name)}</h3>
-        <p>Spoken at the port of <b>${esc(d.port.city)}</b> (${esc(d.port.nation)}), c.${esc(yr(d.from))} to c.${esc(yr(d.until))}: ${d.years} years, a <b>${esc(d.stage === 'jargon' ? 'jargon' : d.stage === 'stable' ? 'stable pidgin' : 'expanded pidgin')}</b>; lexicon ${esc(d.lexiconType)}. It ends when ${esc(d.port.endsBecause)}.${d.port.nearCreoleProposal ? ` <span class="hint">The creole proposals have ${esc(d.port.nearCreoleProposal)} on the same coast.</span>` : ''}</p>
-        <table class="kv-table"><tr><th>Language</th><th></th><th>Share of the trade</th><th>Words given</th><th>Order</th></tr>
+        <p>Spoken at the port of <b>${esc(d.port.city)}</b> (${esc(d.port.nation)}), c.${esc(yr(d.from))} to c.${esc(yr(d.until))}: ${d.years} years, a <b>${esc(d.stage === 'jargon' ? 'jargon' : d.stage === 'stable' ? 'stable pidgin' : 'expanded pidgin')}</b>; lexicon ${esc(d.lexiconType)}. It ends when ${esc(d.port.endsBecause)}.</p>
+        ${d.laterCreole ? `<p>Its later stage: <b>${esc(d.laterCreole.name)}</b> (c.${esc(yr(d.laterCreole.born))}), the creole proposal on the same coast with the same lexifier, as Tok Pisin and Hawaiian Pidgin became creoles.</p>` : ''}
+        ${(d.creolesNearby || []).filter((c) => !c.laterStage).length ? `<p class="hint">Creole proposals on the same coast, not its later stage: ${(d.creolesNearby || []).filter((c) => !c.laterStage).map((c) => `${esc(c.name)} (${esc(c.why)})`).join('; ')}.</p>` : ''}
+        <table class="kv-table"><tr><th>Language</th><th></th><th title="Presence at the port: its coastal towns by distance to the port, and a trader's sea contact; not its people at home">Share at the port</th><th>Words given</th><th>Order</th></tr>
           ${d.inputs.map((i) => `<tr><td>${esc(i.name)} <span class="hint">${esc(i.family || '')}${i.host ? ', the host' : ''}</span></td><td>${bar(i.share)}</td><td>${Math.round(i.share * 100)}%</td><td>${i.words}</td><td>${esc(i.order)}</td></tr>`).join('')}
         </table>
         <h4>Sounds</h4>

@@ -56,6 +56,9 @@ const GRAMMAR_POS: &[&str] = &["pron", "interrog", "part", "conj", "adp", "num",
 const TRADE_DOMAINS: &[&str] = &["trade", "tool", "food", "craft", "dwelling"];
 
 /// `stageOf(years)`.
+/// Syllables a pidgin word may keep whole (SHORT WORDS in the JS module note).
+pub const MAX_SYLLABLES: usize = 3;
+
 pub fn stage_of(years: f64) -> &'static str { if years < 100.0 { "jargon" } else if years < 250.0 { "stable" } else { "expanded" } }
 fn size_of(stage: &str) -> usize { match stage { "jargon" => 200, "stable" => 300, _ => 400 } }
 
@@ -319,26 +322,42 @@ pub fn make_pidgin(spec: &Value) -> Value {
         }
         (out, steps)
     };
+    // the first m syllables of an adapted word (one per vowel), and a coda the pidgin allows after them
+    let clip = |segs: &[String], m: usize| -> Vec<String> {
+        let (mut seen, mut end) = (0, segs.len());
+        for i in 0..segs.len() { if v_feat.contains_key(&segs[i]) { seen += 1; if seen == m { end = i + 1; break; } } }
+        if end < segs.len() && coda_ok.contains(&segs[end]) { end += 1; }
+        segs[..end].to_vec()
+    };
 
     // --- the words ---
     let mut used: HashMap<String, String> = HashMap::new();
     let mut words: Vec<Word> = vec![];
     let mut counts = vec![0i64; n];
     for p in &picked {
-        let mut chosen: Option<(usize, &Value, String, Vec<String>, Vec<Value>, String)> = None;
+        let mut chosen: Option<(usize, &Value, String, Vec<String>, Vec<Value>, String, Option<Value>)> = None;
         for &k in &p.tries {
             let sense = match p.group { Some(g) => g.senses.iter().find(|s| words_of[k].contains_key(**s)).unwrap().to_string(), None => p.gloss.clone() };
             let w = words_of[k][&sense];
-            let (segs, steps) = adapt(k, w);
-            let ipa = segs.concat();
-            let free = !used.contains_key(&ipa);
-            let cand = (k, w, sense, segs, steps, ipa);
-            if chosen.is_none() || free { chosen = Some(cand); }
+            let (full, steps) = adapt(k, w);
+            // a word longer than MAX_SYLLABLES keeps its first two syllables, or three, else it stays whole
+            let nsyl = full.iter().filter(|x| v_feat.contains_key(*x)).count();
+            let forms: &[usize] = if nsyl > MAX_SYLLABLES { &[2, 3, 0] } else { &[0] };
+            let mut free = false;
+            for &m in forms {
+                let segs = if m > 0 { clip(&full, m) } else { full.clone() };
+                let ipa = segs.concat();
+                let clipped = if m > 0 { Some(json!({"kind": "clipped", "syllables": nsyl, "kept": m, "lost": full[segs.len()..].concat()})) } else { None };
+                free = !used.contains_key(&ipa);
+                if chosen.is_none() || free { chosen = Some((k, w, sense.clone(), segs, steps.clone(), ipa, clipped)); }
+                if free { break; }
+            }
             if free { break; }
         }
-        let (k, w, sense, segs, mut steps, ipa) = chosen.unwrap();
+        let (k, w, sense, segs, mut steps, ipa, clipped) = chosen.unwrap();
         let clash = used.get(&ipa).cloned();
         if clash.is_none() { used.insert(ipa.clone(), p.gloss.clone()); }
+        if let Some(c) = clipped { steps.push(c); }
         if k != p.tries[0] { steps.push(json!({"kind": "homophony avoided", "note": format!("{}'s word sounded like another pidgin word", st(langs[p.tries[0]], "name"))})); }
         counts[k] += 1;
         let senses: Vec<String> = match p.group { Some(g) => g.senses.iter().filter(|s| (0..n).any(|kk| words_of[kk].contains_key(**s))).map(|s| s.to_string()).collect(), None => vec![p.gloss.clone()] };

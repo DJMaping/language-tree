@@ -1,5 +1,5 @@
 {
-  "_readme": "PROPOSED trade-pidgin sites for DJ to approve; nothing is on the chart. A port is a coastal canon town (the sim's coast cells) whose language, that century, had sea contact (data/cache/years/contacts.json, kind sea: coasts facing each other across water on DJ's yearly maps) with two or more chart languages of other families at once, so three or more languages met and none ruled the others (no superstrate contact between them that century in data/sim/steered/contact.json). Earth: Whinnom's tertiary hybridization (three or more languages make a stable pidgin; Russenorsk is the two-language exception); the Mediterranean Lingua Franca, Chinook Jargon, Russenorsk, Hiri Motu. The pidgin's years are when the two strongest partners' contacts overlap, cut at c.1700 (Lastnu). Weight of each language: its canon towns' people that century (the sim's city-languages.json), the host's times 1.5 (the market is on its shore), a trader's divided by 1 + km/300 (nearer traders come more often). The town and the years are derived from the data and are proposals, not lore. laneShare1700: the busiest 1700 sea lane of the town's country (data/canon/sea-lanes.json, the atlas trade model; 1700 is its first year, so it only hints at how busy the place stayed). nearCreoleProposal: a creole or two-language trade pidgin already proposed on the same coast (data/sim/creoles).",
+  "_readme": "PROPOSED trade-pidgin sites for DJ to approve; nothing is on the chart. A port is a coastal canon town (the sim's coast cells) whose language, that century, had sea contact (data/cache/years/contacts.json, kind sea: coasts facing each other across water on DJ's yearly maps) with two or more chart languages of other families at once, so three or more languages met and none ruled the others (no superstrate contact between them that century in data/sim/steered/contact.json). Earth: Whinnom's tertiary hybridization (three or more languages make a stable pidgin; Russenorsk is the two-language exception); the Mediterranean Lingua Franca, Chinook Jargon, Russenorsk, Hiri Motu. The pidgin's years are when the two strongest partners' contacts overlap, cut at c.1700 (Lastnu). Ports are ranked by each language's whole people that century (size: its canon towns in the sim's city-languages.json, the host's times 1.5, a trader's divided by 1 + km/300). Who gives the words is weighed by presence at the port instead (weight): each language's coastal towns that century, people / 1e5 / (1 + km to the port / 300) (towns; a gravity model of trade, Tinbergen 1962); the host's (its port town at distance 0, which is the host's advantage) plus 1; a trader's plus its sea contact, 1 / (1 + km/300), times the share of the pidgin's years its contact lasts (lasts). Earth: Russenorsk, Chinook Jargon and Hiri Motu took their words from the parties present at the site, not from the biggest nations behind them. The town and the years are derived from the data and are proposals, not lore. laneShare1700: the busiest 1700 sea lane of the town's country (data/canon/sea-lanes.json, the atlas trade model; 1700 is its first year, so it only hints at how busy the place stayed). nearCreoleProposal: a creole or two-language trade pidgin already proposed on the same coast (data/sim/creoles).",
   "candidates": 239,
   "ports": [
     {
@@ -22,14 +22,19 @@
           "name": "Dahen",
           "family": "Dahen-Kino",
           "host": true,
-          "weight": 43.793
+          "weight": 2.421,
+          "towns": 1.421,
+          "size": 43.793
         },
         {
           "id": "ayrean",
           "name": "Ayrean",
           "family": "Irasumi",
           "host": false,
-          "weight": 2.91,
+          "weight": 1.466,
+          "towns": 0.729,
+          "lasts": 1,
+          "size": 2.91,
           "km": 107,
           "contact": [
             1650,
@@ -41,7 +46,10 @@
           "name": "Trian",
           "family": "Casa-Mahean",
           "host": false,
-          "weight": 2.496,
+          "weight": 0.979,
+          "towns": 0.163,
+          "lasts": 1,
+          "size": 2.496,
           "km": 68,
           "contact": [
             1585,
@@ -53,7 +61,10 @@
           "name": "Hujan",
           "family": "Alzuria-Ayuman",
           "host": false,
-          "weight": 0.738,
+          "weight": 0.47,
+          "towns": 0.062,
+          "lasts": 1,
+          "size": 0.738,
           "km": 434,
           "contact": [
             1570,
@@ -86,14 +97,19 @@
           "name": "Ashonic",
           "family": "Ankusano-Elaian",
           "host": true,
-          "weight": 1.5
+          "weight": 1,
+          "towns": 0,
+          "size": 1.5
         },
         {
           "id": "proto-zanalaric",
           "name": "Proto-Zanalaric",
           "family": "Zanalaric",
           "host": false,
-          "weight": 1.004,
+          "weight": 0.878,
+          "towns": 0.003,
+          "lasts": 1,
+          "size": 1.004,
           "km": 43,
           "contact": [
             25,
@@ -106,6 +122,9 @@
           "family": "Casa-Mahean",
           "host": false,
           "weight": 0.917,
+          "towns": 0,
+          "lasts": 1,
+          "size": 0.917,
           "km": 27,
           "contact": [
             -2000,
@@ -118,6 +137,9 @@
           "family": "Tyrnotean",
           "host": false,
           "weight": 0.381,
+          "towns": 0,
+          "lasts": 1,
+          "size": 0.381,
           "km": 487,
           "contact": [
             -2000,
@@ -150,14 +172,19 @@
           "name": "Sadainite",
           "family": "Kuhn",
           "host": true,
-          "weight": 12.896
+          "weight": 2.853,
+          "towns": 1.853,
+          "size": 12.896
         },
         {
           "id": "isnti",
           "name": "Isnti",
           "family": "Casa-Mahean",
           "host": false,
-          "weight": 0.734,
+          "weight": 0.284,
+          "towns": 0,
+          "lasts": 1,
+          "size": 0.734,
           "km": 758,
           "contact": [
             955,
@@ -170,6 +197,9 @@
           "family": "Ankusano-Elaian",
           "host": false,
           "weight": 0.416,
+          "towns": 0,
+          "lasts": 1,
+          "size": 0.416,
           "km": 422,
           "contact": [
             815,
@@ -182,6 +212,9 @@
           "family": "Casa-Mahean",
           "host": false,
           "weight": 0.403,
+          "towns": 0,
+          "lasts": 1,
+          "size": 0.403,
           "km": 445,
           "contact": [
             815,
@@ -214,14 +247,19 @@
           "name": "Threch",
           "family": "Alzuria-Ayuman",
           "host": true,
-          "weight": 4.463
+          "weight": 2.063,
+          "towns": 1.063,
+          "size": 4.463
         },
         {
           "id": "old-feylau",
           "name": "Old Feylau",
           "family": "Dahen-Kino",
           "host": false,
-          "weight": 0.71,
+          "weight": 0.514,
+          "towns": 0.038,
+          "lasts": 1,
+          "size": 0.71,
           "km": 330,
           "contact": [
             -160,
@@ -234,6 +272,9 @@
           "family": "Etolic",
           "host": false,
           "weight": 0.703,
+          "towns": 0,
+          "lasts": 1,
+          "size": 0.703,
           "km": 127,
           "contact": [
             -200,
@@ -245,7 +286,10 @@
           "name": "Shrewa",
           "family": "Shrewa",
           "host": false,
-          "weight": 0.703,
+          "weight": 0.424,
+          "towns": 0,
+          "lasts": 0.604,
+          "size": 0.703,
           "km": 127,
           "contact": [
             -65,
@@ -278,14 +322,19 @@
           "name": "Proto-Kino",
           "family": "Dahen-Kino",
           "host": true,
-          "weight": 3.103
+          "weight": 1.371,
+          "towns": 0.371,
+          "size": 3.103
         },
         {
           "id": "casan",
           "name": "Casan",
           "family": "Casa-Mahean",
           "host": false,
-          "weight": 2.188,
+          "weight": 0.651,
+          "towns": 0.222,
+          "lasts": 1,
+          "size": 2.188,
           "km": 400,
           "contact": [
             -200,
@@ -297,7 +346,10 @@
           "name": "Ancient Misosn",
           "family": "Alzuria-Ayuman",
           "host": false,
-          "weight": 1.194,
+          "weight": 0.681,
+          "towns": 0.181,
+          "lasts": 1,
+          "size": 1.194,
           "km": 300,
           "contact": [
             -450,
@@ -310,6 +362,9 @@
           "family": "Etolic",
           "host": false,
           "weight": 0.529,
+          "towns": 0,
+          "lasts": 1,
+          "size": 0.529,
           "km": 267,
           "contact": [
             -940,
@@ -342,14 +397,19 @@
           "name": "Saetnde",
           "family": "Alzuria-Ayuman",
           "host": true,
-          "weight": 10.693
+          "weight": 1.886,
+          "towns": 0.886,
+          "size": 10.693
         },
         {
           "id": "kastini-ururo",
           "name": "Kastini-Ururo",
           "family": "Dahen-Kino",
           "host": false,
-          "weight": 0.52,
+          "weight": 0.49,
+          "towns": 0.001,
+          "lasts": 1,
+          "size": 0.52,
           "km": 314,
           "contact": [
             -1000,
@@ -362,6 +422,9 @@
           "family": "Aram",
           "host": false,
           "weight": 0.319,
+          "towns": 0,
+          "lasts": 1,
+          "size": 0.319,
           "km": 640,
           "contact": [
             -1000,
@@ -394,7 +457,9 @@
           "name": "Old Iroan",
           "family": "Alzuria-Ayuman",
           "host": true,
-          "weight": 1.807
+          "weight": 1.204,
+          "towns": 0.204,
+          "size": 1.807
         },
         {
           "id": "hian-liahou",
@@ -402,6 +467,9 @@
           "family": "Dahen-Kino",
           "host": false,
           "weight": 0.701,
+          "towns": 0,
+          "lasts": 1,
+          "size": 0.701,
           "km": 128,
           "contact": [
             800,
@@ -414,6 +482,9 @@
           "family": "Shrewa",
           "host": false,
           "weight": 0.421,
+          "towns": 0,
+          "lasts": 1,
+          "size": 0.421,
           "km": 412,
           "contact": [
             775,
@@ -426,6 +497,9 @@
           "family": "Arten",
           "host": false,
           "weight": 0.374,
+          "towns": 0,
+          "lasts": 1,
+          "size": 0.374,
           "km": 502,
           "contact": [
             800,
@@ -458,14 +532,19 @@
           "name": "Trian",
           "family": "Casa-Mahean",
           "host": true,
-          "weight": 4.593
+          "weight": 2.48,
+          "towns": 1.48,
+          "size": 4.593
         },
         {
           "id": "dahen",
           "name": "Dahen",
           "family": "Dahen-Kino",
           "host": false,
-          "weight": 23.801,
+          "weight": 1.1,
+          "towns": 0.285,
+          "lasts": 1,
+          "size": 23.801,
           "km": 68,
           "contact": [
             1585,
@@ -477,7 +556,10 @@
           "name": "Lycroan",
           "family": "Alzuria-Ayuman",
           "host": false,
-          "weight": 3.854,
+          "weight": 0.731,
+          "towns": 0.022,
+          "lasts": 1,
+          "size": 3.854,
           "km": 123,
           "contact": [
             1400,
@@ -489,7 +571,10 @@
           "name": "Fanian",
           "family": "Dahen-Kino",
           "host": false,
-          "weight": 1.226,
+          "weight": 0.88,
+          "towns": 0,
+          "lasts": 1,
+          "size": 1.226,
           "km": 41,
           "contact": [
             690,

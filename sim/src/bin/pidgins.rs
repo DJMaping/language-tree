@@ -41,12 +41,12 @@ fn slug(x: &str) -> String {
     o.trim_matches('-').to_string()
 }
 
-struct Chart { born: HashMap<String, i64>, died: HashMap<String, Option<i64>>, root: HashMap<String, String>, name: HashMap<String, String> }
+struct Chart { parent: HashMap<String, Option<String>>, born: HashMap<String, i64>, died: HashMap<String, Option<i64>>, root: HashMap<String, String>, name: HashMap<String, String> }
 fn chart() -> Result<Chart> {
     let doc = read("data/languages.json")?;
     let langs = doc["languages"].as_array().unwrap();
     let parent: HashMap<String, Option<String>> = langs.iter().map(|l| (s(l, "id").to_string(), l["parentId"].as_str().map(|x| x.to_string()))).collect();
-    let mut c = Chart { born: HashMap::new(), died: HashMap::new(), root: HashMap::new(), name: HashMap::new() };
+    let mut c = Chart { parent: parent.clone(), born: HashMap::new(), died: HashMap::new(), root: HashMap::new(), name: HashMap::new() };
     for l in langs {
         let id = s(l, "id").to_string();
         let mut r = id.clone();
@@ -61,11 +61,16 @@ fn chart() -> Result<Chart> {
 }
 impl Chart {
     fn alive(&self, id: &str, y: i64) -> bool { self.born.get(id).map_or(false, |&b| b <= y) && self.died.get(id).map_or(false, |d| d.map_or(true, |d| d > y)) }
+    /// a or b is the other's ancestor (or the same language): one line of speech through time
+    fn same_line(&self, a: &str, b: &str) -> bool {
+        let up = |x: &str, y: &str| { let mut r = Some(x.to_string()); let mut n = 0; while let Some(id) = r { if id == y { return true; } r = self.parent.get(&id).cloned().flatten(); n += 1; if n > 80 { break; } } false };
+        up(a, b) || up(b, a)
+    }
     fn family_name(&self, id: &str) -> String { let r = &self.root[id]; self.name.get(r).cloned().unwrap_or_else(|| r.clone()).trim_start_matches("Proto-").to_string() }
 }
 
 /// The method, in words, for the readme of every output.
-const METHOD: &str = "A port is a coastal canon town (the sim's coast cells) whose language, that century, had sea contact (data/cache/years/contacts.json, kind sea: coasts facing each other across water on DJ's yearly maps) with two or more chart languages of other families at once, so three or more languages met and none ruled the others (no superstrate contact between them that century in data/sim/steered/contact.json). Earth: Whinnom's tertiary hybridization (three or more languages make a stable pidgin; Russenorsk is the two-language exception); the Mediterranean Lingua Franca, Chinook Jargon, Russenorsk, Hiri Motu. The pidgin's years are when the two strongest partners' contacts overlap, cut at c.1700 (Lastnu). Weight of each language: its canon towns' people that century (the sim's city-languages.json), the host's times 1.5 (the market is on its shore), a trader's divided by 1 + km/300 (nearer traders come more often). The town and the years are derived from the data and are proposals, not lore.";
+const METHOD: &str = "A port is a coastal canon town (the sim's coast cells) whose language, that century, had sea contact (data/cache/years/contacts.json, kind sea: coasts facing each other across water on DJ's yearly maps) with two or more chart languages of other families at once, so three or more languages met and none ruled the others (no superstrate contact between them that century in data/sim/steered/contact.json). Earth: Whinnom's tertiary hybridization (three or more languages make a stable pidgin; Russenorsk is the two-language exception); the Mediterranean Lingua Franca, Chinook Jargon, Russenorsk, Hiri Motu. The pidgin's years are when the two strongest partners' contacts overlap, cut at c.1700 (Lastnu). Ports are ranked by each language's whole people that century (size: its canon towns in the sim's city-languages.json, the host's times 1.5, a trader's divided by 1 + km/300). Who gives the words is weighed by presence at the port instead (weight): each language's coastal towns that century, people / 1e5 / (1 + km to the port / 300) (towns; a gravity model of trade, Tinbergen 1962); the host's (its port town at distance 0, which is the host's advantage) plus 1; a trader's plus its sea contact, 1 / (1 + km/300), times the share of the pidgin's years its contact lasts (lasts). Earth: Russenorsk, Chinook Jargon and Hiri Motu took their words from the parties present at the site, not from the biggest nations behind them. The town and the years are derived from the data and are proposals, not lore.";
 
 fn ports() -> Result<()> {
     let ch = chart()?;
@@ -149,15 +154,49 @@ fn ports() -> Result<()> {
         if chosen.iter().any(|d| langs_of(d).intersection(&langs_of(c)).count() >= 3 && d.from < c.until && c.from < d.until) { continue; }
         chosen.push(c);
     }
+    // Presence at the port: who is actually there to trade, not how many speak the language at home. On Earth a
+    // pidgin's words come from the parties present at the site, out of proportion to their numbers at home:
+    // Russenorsk from the Pomor traders and the north Norwegian fishermen who met on the Finnmark coast, not
+    // from Russia or Norway as wholes (Broch & Jahr 1984); Chinook Jargon most from the Chinookans at whose
+    // river mouth the fur trade met (Thomason 1983; Zenk & Johnson 2004); Hiri Motu from the Motu who sailed
+    // the hiri voyages (Dutton 1985). Each language's coastal towns that century count by a gravity model of
+    // trade, people over distance to the port (Tinbergen 1962; the distance elasticity about 1 in Disdier &
+    // Head 2008, "The puzzling persistence of the distance effect on bilateral trade"): people / 1e5 /
+    // (1 + km/300). The host's town is the port itself, at distance 0, which is the host's whole advantage (the
+    // old flat x1.5 for "the market is on its shore" would count the shore twice); the host's sum plus 1. A
+    // trader adds its sea contact (1 / (1 + km/300), the coasts' distance) and
+    // counts only for the part of the pidgin's years its contact lasts. Ranking the ports above still uses
+    // each language's whole people (how busy the meeting is); this is only who gives the words.
+    let lat = |y: f64| (90.0 - (y + 0.5) * 180.0 / grid::GH as f64).to_radians();
+    let lon = |x: f64| (x * 360.0 / grid::GW as f64).to_radians();
+    let km_between = |x0: f64, y0: f64, x1: f64, y1: f64| -> f64 {
+        let (a0, a1, dl) = (lat(y0), lat(y1), lon(x1) - lon(x0));
+        let h = ((a1 - a0) / 2.0).sin().powi(2) + a0.cos() * a1.cos() * (dl / 2.0).sin().powi(2);
+        2.0 * 6371.0 * h.sqrt().min(1.0).asin()
+    };
+    let reach = |lang: &str, year: i64, px: f64, py: f64| -> f64 {
+        let mut g = 0.0;
+        for t in cities {
+            let Some(cc) = t["centuries"].as_array().unwrap().iter().find(|x| x["year"].as_i64() == Some(year)) else { continue };
+            if cc["chart"].as_str() != Some(lang) || !coastal(f(t, "x"), f(t, "y")) { continue; }
+            g += f(cc, "pop") / 1e5 / (1.0 + km_between(px, py, f(t, "x"), f(t, "y")) / 300.0);
+        }
+        g
+    };
     let mut out = vec![];
     for c in chosen {
         let mut mid = (c.from + c.until) / 2;
         let ids: Vec<&String> = std::iter::once(&c.host).chain(c.partners.iter().map(|p| &p.0)).collect();
         // a year inside the span when every input is spoken
         if !ids.iter().all(|i| ch.alive(i, mid)) { if let Some(y) = (c.from..c.until).find(|y| ids.iter().all(|i| ch.alive(i, *y))) { mid = y; } }
-        let mut inputs = vec![json!({"id": c.host, "name": ch.name[&c.host], "family": ch.family_name(&c.host), "host": true, "weight": (c.host_w * 1000.0).round() / 1000.0})];
+        let r3 = |v: f64| (v * 1000.0).round() / 1000.0;
+        let host_towns = reach(&c.host, c.year, c.x, c.y);
+        let mut inputs = vec![json!({"id": c.host, "name": ch.name[&c.host], "family": ch.family_name(&c.host), "host": true, "weight": r3(1.0 + host_towns), "towns": r3(host_towns), "size": r3(c.host_w)})];
         for p in &c.partners {
-            inputs.push(json!({"id": p.0, "name": ch.name[&p.0], "family": ch.family_name(&p.0), "host": false, "weight": (p.1 * 1000.0).round() / 1000.0, "km": p.4, "contact": [p.2, p.3]}));
+            let towns = reach(&p.0, c.year, c.x, c.y);
+            let lasts = ((p.3.min(c.until) - p.2.max(c.from)) as f64 / (c.until - c.from) as f64).clamp(0.0, 1.0);
+            let w = lasts * (1.0 / (1.0 + p.4 / 300.0) + towns);
+            inputs.push(json!({"id": p.0, "name": ch.name[&p.0], "family": ch.family_name(&p.0), "host": false, "weight": r3(w), "towns": r3(towns), "lasts": r3(lasts), "size": r3(p.1), "km": p.4, "contact": [p.2, p.3]}));
         }
         let lane = lanes["years"]["1700"].as_array().unwrap().iter().filter(|l| l[0].as_str() == Some(&c.nation) || l[1].as_str() == Some(&c.nation)).map(|l| l[2].as_f64().unwrap_or(0.0)).fold(0.0, f64::max);
         let near = creoles.as_ref().and_then(|cr| cr["creoles"].as_array().unwrap().iter().filter(|k| ((f(k, "x") - c.x).powi(2) + (f(k, "y") - c.y).powi(2)).sqrt() < 40.0)
@@ -177,8 +216,38 @@ fn ports() -> Result<()> {
     Ok(())
 }
 
+/// Pidgin to creole (Earth: Tok Pisin, a trade and plantation pidgin, became the first language of town-born
+/// children and is now a creole (Sankoff & Laberge 1973; Mühlhäusler 1986); Hawaiian Pidgin became Hawaii
+/// Creole English within a generation of the plantations (Roberts 1998)). A creole proposal (data/sim/creoles)
+/// is recorded as the pidgin's later stage when it is on the same coast (40 cells), born after the pidgin
+/// began, and its lexifier (its chart parent) is the pidgin's lexifier or on one line with it. Every creole on
+/// the same coast is listed with why it is or is not a later stage.
+fn creole_links(ch: &Chart, p: &Value, lexifier: &str) -> Result<Vec<Value>> {
+    let Ok(sum) = read("data/sim/creoles/summary.json") else { return Ok(vec![]) };
+    let entries = read("data/sim/creoles/chart-entries.json")?;
+    let mut out = vec![];
+    for k in sum["creoles"].as_array().unwrap() {
+        if s(k, "kind") == "trade" { continue; } // the creoles' two-language trade pidgins are pidgins, not creoles
+        if ((f(k, "x") - f(p, "x")).powi(2) + (f(k, "y") - f(p, "y")).powi(2)).sqrt() >= 40.0 { continue; }
+        let Some(e) = entries["languages"].as_array().unwrap().iter().find(|e| s(e, "id") == s(k, "id")) else { continue };
+        let lex = s(e, "parentId");
+        let (born, from) = (k["born"].as_i64().unwrap_or(0), p["from"].as_i64().unwrap_or(0));
+        let same = ch.parent.contains_key(lex) && ch.parent.contains_key(lexifier) && ch.same_line(lex, lexifier);
+        let later = born > from;
+        let why = match (same, later) {
+            (true, true) => "same coast, later, the same lexifier: the pidgin as its earlier stage".to_string(),
+            (true, false) => format!("same lexifier, but the creole (c.{}) was not born after the pidgin began", born),
+            (false, _) => format!("another lexifier ({}){}", ch.name.get(lex).cloned().unwrap_or_else(|| lex.to_string()), if later { "" } else { ", and not born after the pidgin began" }),
+        };
+        out.push(json!({"id": k["id"], "name": k["name"], "born": born, "died": k["died"], "lexifier": lex, "laterStage": same && later, "why": why}));
+    }
+    Ok(out)
+}
+
 fn build() -> Result<()> {
     let ports = read(&format!("{OUT}/ports.json"))?;
+    let ch = chart()?;
+    let mut links: Vec<(Value, Value)> = vec![]; // (creole id, its earlier stage)
     let mut index = vec![];
     for p in ports["ports"].as_array().unwrap() {
         let year = p["year"].as_i64().unwrap();
@@ -194,10 +263,31 @@ fn build() -> Result<()> {
             "port": p,
         });
         for (k, v) in pid.as_object().unwrap() { doc[k] = v.clone(); }
+        let near = creole_links(&ch, p, s(&pid, "lexifier"))?;
+        for c in near.iter().filter(|c| c["laterStage"] == true) {
+            links.push((c["id"].clone(), json!({"pidgin": p["id"], "name": p["name"], "city": p["city"], "from": p["from"], "until": p["until"], "lexifier": pid["lexifier"], "basis": "proposal: the trade pidgin on the same coast with the same lexifier, before the creole (as Tok Pisin and Hawaiian Pidgin creolised)"})));
+        }
+        doc["laterCreole"] = near.iter().find(|c| c["laterStage"] == true).map_or(Value::Null, |c| json!({"id": c["id"], "name": c["name"], "born": c["born"], "died": c["died"]}));
+        doc["creolesNearby"] = json!(near);
         write(&format!("{OUT}/{}.json", s(p, "id")), &doc)?;
-        index.push(json!({"id": p["id"], "name": p["name"], "city": p["city"], "from": p["from"], "until": p["until"], "stage": pid["stage"], "lexiconType": pid["lexiconType"], "lexifier": pid["lexifier"], "words": pid["words"].as_array().unwrap().len(), "inputs": pid["inputs"].as_array().unwrap().iter().map(|i| i["name"].clone()).collect::<Vec<_>>(), "x": p["x"], "y": p["y"]}));
+        index.push(json!({"id": p["id"], "name": p["name"], "city": p["city"], "from": p["from"], "until": p["until"], "stage": pid["stage"], "lexiconType": pid["lexiconType"], "lexifier": pid["lexifier"], "words": pid["words"].as_array().unwrap().len(), "inputs": pid["inputs"].as_array().unwrap().iter().map(|i| i["name"].clone()).collect::<Vec<_>>(), "laterCreole": doc["laterCreole"], "x": p["x"], "y": p["y"]}));
         eprintln!("{}: {} words, {} {}", s(p, "id"), pid["words"].as_array().unwrap().len(), s(&pid, "stage"), s(&pid, "lexiconType"));
     }
+    // the creole side: its earlier stage, a key of its own (a rerun of the creoles build drops it; run this
+    // build after it to put it back). Only the creoles with a link are written.
+    if let Ok(mut sum) = read("data/sim/creoles/summary.json") {
+        for k in sum["creoles"].as_array_mut().unwrap().iter_mut() {
+            let id = s(k, "id").to_string();
+            let Some(st) = links.iter().find(|l| l.0.as_str() == Some(id.as_str())).map(|l| l.1.clone()) else { continue };
+            k["earlierStage"] = st.clone();
+            let file = format!("data/sim/creoles/{id}.json");
+            let mut d = read(&file)?;
+            d["earlierStage"] = st;
+            write(&file, &d)?;
+        }
+        if !links.is_empty() { write("data/sim/creoles/summary.json", &sum)?; }
+    }
+    eprintln!("{} pidgin-to-creole link(s)", links.len());
     write(&format!("{OUT}/index.json"), &json!({"_readme": "The proposed trade pidgins (data/sim/pidgins/<id>.json each), for the Views window (Contact > Trade pidgins). Proposals only.", "pidgins": index}))?;
     Ok(())
 }

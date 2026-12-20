@@ -20,14 +20,19 @@
         "name": "Threch",
         "family": "Alzuria-Ayuman",
         "host": true,
-        "weight": 4.463
+        "weight": 2.063,
+        "towns": 1.063,
+        "size": 4.463
       },
       {
         "id": "old-feylau",
         "name": "Old Feylau",
         "family": "Dahen-Kino",
         "host": false,
-        "weight": 0.71,
+        "weight": 0.514,
+        "towns": 0.038,
+        "lasts": 1,
+        "size": 0.71,
         "km": 330,
         "contact": [
           -160,
@@ -40,6 +45,9 @@
         "family": "Etolic",
         "host": false,
         "weight": 0.703,
+        "towns": 0,
+        "lasts": 1,
+        "size": 0.703,
         "km": 127,
         "contact": [
           -200,
@@ -51,7 +59,10 @@
         "name": "Shrewa",
         "family": "Shrewa",
         "host": false,
-        "weight": 0.703,
+        "weight": 0.424,
+        "towns": 0,
+        "lasts": 0.604,
+        "size": 0.703,
         "km": 127,
         "contact": [
           -65,
@@ -78,19 +89,9 @@
       "name": "Threch",
       "family": "Alzuria-Ayuman",
       "host": true,
-      "weight": 4.463,
-      "share": 0.6783705730354157,
-      "words": 277,
-      "order": "SOV"
-    },
-    {
-      "id": "old-feylau",
-      "name": "Old Feylau",
-      "family": "Dahen-Kino",
-      "host": false,
-      "weight": 0.71,
-      "share": 0.1079191366469068,
-      "words": 10,
+      "weight": 2.063,
+      "share": 0.5569654427645788,
+      "words": 258,
       "order": "SOV"
     },
     {
@@ -99,8 +100,18 @@
       "family": "Etolic",
       "host": false,
       "weight": 0.703,
-      "share": 0.10685514515883872,
-      "words": 7,
+      "share": 0.18979481641468682,
+      "words": 21,
+      "order": "SOV"
+    },
+    {
+      "id": "old-feylau",
+      "name": "Old Feylau",
+      "family": "Dahen-Kino",
+      "host": false,
+      "weight": 0.514,
+      "share": 0.13876889848812093,
+      "words": 13,
       "order": "SOV"
     },
     {
@@ -108,9 +119,9 @@
       "name": "Shrewa",
       "family": "Shrewa",
       "host": false,
-      "weight": 0.703,
-      "share": 0.10685514515883872,
-      "words": 6,
+      "weight": 0.424,
+      "share": 0.11447084233261338,
+      "words": 8,
       "order": "VSO"
     }
   ],
@@ -177,8 +188,8 @@
     "pronouns": [
       {
         "gloss": "I",
-        "ipa": "safearaɕa",
-        "form": "safearasha"
+        "ipa": "safe",
+        "form": "safe"
       },
       {
         "gloss": "you (sg)",
@@ -202,13 +213,13 @@
       },
       {
         "gloss": "they",
-        "ipa": "nata",
-        "form": "nata"
+        "ipa": "tu",
+        "form": "tu"
       }
     ],
     "multifunctional": [
       {
-        "word": "kofomaakesenye",
+        "word": "kofom",
         "senses": [
           "at",
           "in",
@@ -221,7 +232,7 @@
         "note": "one general preposition (Russenorsk po, Tok Pisin long, Chinook Jargon kopa)"
       },
       {
-        "word": "pealashar",
+        "word": "peal",
         "senses": [
           "speak",
           "talk",
@@ -233,7 +244,7 @@
         "note": "talk, say, word and language in one word (Chinook Jargon wawa)"
       },
       {
-        "word": "kolonchayae",
+        "word": "kolon",
         "senses": [
           "make",
           "do"
@@ -250,7 +261,7 @@
         "note": "big, very and much in one word (Chinook Jargon hyas)"
       },
       {
-        "word": "kepeleyekhe",
+        "word": "kepel",
         "senses": [
           "good",
           "correct",
@@ -277,7 +288,7 @@
         "note": "give and gift in one word (Chinook Jargon potlatch)"
       },
       {
-        "word": "nakhekosho",
+        "word": "nakhe",
         "senses": [
           "man (human)",
           "person",
@@ -313,19 +324,14 @@
           "ɕ"
         ]
       },
-      "ipa": "safearaɕa",
+      "ipa": "safe",
       "segs": [
         "s",
         "a",
         "f",
-        "e",
-        "a",
-        "r",
-        "a",
-        "ɕ",
-        "a"
+        "e"
       ],
-      "form": "safearasha",
+      "form": "safe",
       "steps": [
         {
           "kind": "sound",
@@ -336,6 +342,12 @@
           "kind": "final vowel",
           "at": 8,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "araɕa"
         }
       ]
     },
@@ -489,41 +501,23 @@
       ],
       "pos": "pron",
       "domain": "person",
-      "from": "old-feylau",
+      "from": "etolic",
       "source": {
-        "lang": "old-feylau",
+        "lang": "etolic",
         "gloss": "they",
-        "ipa": "ntʰʲa˨",
+        "ipa": "tu",
         "segs": [
-          "n",
-          "tʰʲ",
-          "a˨"
+          "t",
+          "u"
         ]
       },
-      "ipa": "nata",
+      "ipa": "tu",
       "segs": [
-        "n",
-        "a",
         "t",
-        "a"
+        "u"
       ],
-      "form": "nata",
+      "form": "tu",
       "steps": [
-        {
-          "kind": "sound",
-          "from": "tʰʲ",
-          "to": "t"
-        },
-        {
-          "kind": "sound",
-          "from": "a˨",
-          "to": "a"
-        },
-        {
-          "kind": "cluster broken",
-          "at": 1,
-          "v": "a"
-        },
         {
           "kind": "homophony avoided",
           "note": "Threch's word sounded like another pidgin word"
@@ -550,18 +544,15 @@
           "ɕ"
         ]
       },
-      "ipa": "kaɕaraɕa",
+      "ipa": "kaɕar",
       "segs": [
         "k",
         "a",
         "ɕ",
         "a",
-        "r",
-        "a",
-        "ɕ",
-        "a"
+        "r"
       ],
-      "form": "kasharasha",
+      "form": "kashar",
       "steps": [
         {
           "kind": "sound",
@@ -582,6 +573,12 @@
           "kind": "final vowel",
           "at": 7,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "aɕa"
         }
       ]
     },
@@ -592,38 +589,25 @@
       ],
       "pos": "dem",
       "domain": "grammar",
-      "from": "old-feylau",
+      "from": "etolic",
       "source": {
-        "lang": "old-feylau",
+        "lang": "etolic",
         "gloss": "that",
-        "ipa": "eʔwe",
+        "ipa": "inu",
         "segs": [
-          "e",
-          "ʔ",
-          "w",
-          "e"
+          "i",
+          "n",
+          "u"
         ]
       },
-      "ipa": "ehewe",
+      "ipa": "inu",
       "segs": [
-        "e",
-        "h",
-        "e",
-        "w",
-        "e"
+        "i",
+        "n",
+        "u"
       ],
-      "form": "ehewe",
+      "form": "inu",
       "steps": [
-        {
-          "kind": "sound",
-          "from": "ʔ",
-          "to": "h"
-        },
-        {
-          "kind": "cluster broken",
-          "at": 2,
-          "v": "e"
-        },
         {
           "kind": "homophony avoided",
           "note": "Threch's word sounded like another pidgin word"
@@ -763,21 +747,15 @@
           "r"
         ]
       },
-      "ipa": "kanrearawar",
+      "ipa": "kanre",
       "segs": [
         "k",
         "a",
         "n",
         "r",
-        "e",
-        "a",
-        "r",
-        "a",
-        "w",
-        "a",
-        "r"
+        "e"
       ],
-      "form": "kanrearawar",
+      "form": "kanre",
       "steps": [
         {
           "kind": "sound",
@@ -793,6 +771,12 @@
           "kind": "sound",
           "from": "a˥",
           "to": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "arawar"
         }
       ]
     },
@@ -803,31 +787,30 @@
       ],
       "pos": "interrog",
       "domain": "space",
-      "from": "threch",
+      "from": "etolic",
       "source": {
-        "lang": "threch",
+        "lang": "etolic",
         "gloss": "where",
-        "ipa": "rare̞",
+        "ipa": "hne",
         "segs": [
-          "r",
-          "a",
-          "r",
-          "e̞"
+          "h",
+          "n",
+          "e"
         ]
       },
-      "ipa": "rare",
+      "ipa": "hene",
       "segs": [
-        "r",
-        "a",
-        "r",
+        "h",
+        "e",
+        "n",
         "e"
       ],
-      "form": "rare",
+      "form": "hene",
       "steps": [
         {
-          "kind": "sound",
-          "from": "e̞",
-          "to": "e"
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "e"
         }
       ]
     },
@@ -856,21 +839,14 @@
           "r"
         ]
       },
-      "ipa": "teɕealeβear",
+      "ipa": "teɕe",
       "segs": [
         "t",
         "e",
         "ɕ",
-        "e",
-        "a",
-        "l",
-        "e",
-        "β",
-        "e",
-        "a",
-        "r"
+        "e"
       ],
-      "form": "teshealevear",
+      "form": "teshe",
       "steps": [
         {
           "kind": "sound",
@@ -881,6 +857,12 @@
           "kind": "cluster broken",
           "at": 1,
           "v": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 6,
+          "kept": 2,
+          "lost": "aleβear"
         }
       ]
     },
@@ -1098,23 +1080,25 @@
           "r"
         ]
       },
-      "ipa": "kesuxear",
+      "ipa": "kesu",
       "segs": [
         "k",
         "e",
         "s",
-        "u",
-        "x",
-        "e",
-        "a",
-        "r"
+        "u"
       ],
-      "form": "kesukhear",
+      "form": "kesu",
       "steps": [
         {
           "kind": "sound",
           "from": "kʰ",
           "to": "k"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "xear"
         }
       ]
     },
@@ -1268,21 +1252,24 @@
           "a"
         ]
       },
-      "ipa": "pouβaa",
+      "ipa": "pou",
       "segs": [
         "p",
         "o",
-        "u",
-        "β",
-        "a",
-        "a"
+        "u"
       ],
-      "form": "pouvaa",
+      "form": "pou",
       "steps": [
         {
           "kind": "sound",
           "from": "pʰ",
           "to": "p"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "βaa"
         }
       ]
     },
@@ -1334,40 +1321,40 @@
       ],
       "pos": "adj",
       "domain": "quality",
-      "from": "threch",
+      "from": "etolic",
       "source": {
-        "lang": "threch",
+        "lang": "etolic",
         "gloss": "small",
-        "ipa": "kʰeŋkʰee",
+        "ipa": "hmahima",
         "segs": [
-          "kʰ",
-          "e",
-          "ŋ",
-          "kʰ",
-          "e",
-          "e"
+          "h",
+          "m",
+          "a",
+          "h",
+          "i",
+          "m",
+          "a"
         ]
       },
-      "ipa": "keɳkee",
+      "ipa": "hama",
       "segs": [
-        "k",
-        "e",
-        "ɳ",
-        "k",
-        "e",
-        "e"
+        "h",
+        "a",
+        "m",
+        "a"
       ],
-      "form": "kenkee",
+      "form": "hama",
       "steps": [
         {
-          "kind": "sound",
-          "from": "kʰ",
-          "to": "k"
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "a"
         },
         {
-          "kind": "sound",
-          "from": "ŋ",
-          "to": "ɳ"
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "hima"
         }
       ]
     },
@@ -1396,20 +1383,15 @@
           "x"
         ]
       },
-      "ipa": "kepelejexe",
+      "ipa": "kepel",
       "segs": [
         "k",
         "e",
         "p",
         "e",
-        "l",
-        "e",
-        "j",
-        "e",
-        "x",
-        "e"
+        "l"
       ],
-      "form": "kepeleyekhe",
+      "form": "kepel",
       "steps": [
         {
           "kind": "sound",
@@ -1440,6 +1422,12 @@
           "kind": "final vowel",
           "at": 9,
           "v": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "ejexe"
         }
       ]
     },
@@ -1469,21 +1457,15 @@
           "a"
         ]
       },
-      "ipa": "kaxemanlana",
+      "ipa": "kaxem",
       "segs": [
         "k",
         "a",
         "x",
         "e",
-        "m",
-        "a",
-        "n",
-        "l",
-        "a",
-        "n",
-        "a"
+        "m"
       ],
-      "form": "kakhemanlana",
+      "form": "kakhem",
       "steps": [
         {
           "kind": "sound",
@@ -1499,6 +1481,12 @@
           "kind": "sound",
           "from": "ã",
           "to": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "anlana"
         }
       ]
     },
@@ -1527,23 +1515,25 @@
           "o"
         ]
       },
-      "ipa": "naxekoɕo",
+      "ipa": "naxe",
       "segs": [
         "n",
         "a",
         "x",
-        "e",
-        "k",
-        "o",
-        "ɕ",
-        "o"
+        "e"
       ],
-      "form": "nakhekosho",
+      "form": "nakhe",
       "steps": [
         {
           "kind": "cluster broken",
           "at": 5,
           "v": "o"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "koɕo"
         }
       ]
     },
@@ -1571,24 +1561,24 @@
           "u"
         ]
       },
-      "ipa": "ealearefu",
+      "ipa": "eal",
       "segs": [
         "e",
         "a",
-        "l",
-        "e",
-        "a",
-        "r",
-        "e",
-        "f",
-        "u"
+        "l"
       ],
-      "form": "ealearefu",
+      "form": "eal",
       "steps": [
         {
           "kind": "sound",
           "from": "e˥",
           "to": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 6,
+          "kept": 2,
+          "lost": "earefu"
         }
       ]
     },
@@ -1689,18 +1679,14 @@
           "u"
         ]
       },
-      "ipa": "jefeɕuku",
+      "ipa": "jefe",
       "segs": [
         "j",
         "e",
         "f",
-        "e",
-        "ɕ",
-        "u",
-        "k",
-        "u"
+        "e"
       ],
-      "form": "yefeshuku",
+      "form": "yefe",
       "steps": [
         {
           "kind": "sound",
@@ -1716,6 +1702,12 @@
           "kind": "cluster broken",
           "at": 5,
           "v": "u"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "ɕuku"
         }
       ]
     },
@@ -1750,26 +1742,14 @@
           "e̞"
         ]
       },
-      "ipa": "kuɕearentuxeβare",
+      "ipa": "kuɕe",
       "segs": [
         "k",
         "u",
         "ɕ",
-        "e",
-        "a",
-        "r",
-        "e",
-        "n",
-        "t",
-        "u",
-        "x",
-        "e",
-        "β",
-        "a",
-        "r",
         "e"
       ],
-      "form": "kushearentukhevare",
+      "form": "kushe",
       "steps": [
         {
           "kind": "sound",
@@ -1790,6 +1770,12 @@
           "kind": "sound",
           "from": "e̞",
           "to": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 8,
+          "kept": 2,
+          "lost": "arentuxeβare"
         }
       ]
     },
@@ -1817,20 +1803,22 @@
           "e"
         ]
       },
-      "ipa": "sesearare",
+      "ipa": "sese",
       "segs": [
         "s",
         "e",
         "s",
-        "e",
-        "a",
-        "r",
-        "a",
-        "r",
         "e"
       ],
-      "form": "sesearare",
-      "steps": []
+      "form": "sese",
+      "steps": [
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "arare"
+        }
+      ]
     },
     {
       "gloss": "give",
@@ -2022,22 +2010,15 @@
           "u"
         ]
       },
-      "ipa": "kokasaorkefu",
+      "ipa": "kokas",
       "segs": [
         "k",
         "o",
         "k",
         "a",
-        "s",
-        "a",
-        "o",
-        "r",
-        "k",
-        "e",
-        "f",
-        "u"
+        "s"
       ],
-      "form": "kokasaorkefu",
+      "form": "kokas",
       "steps": [
         {
           "kind": "sound",
@@ -2053,6 +2034,12 @@
           "kind": "cluster broken",
           "at": 3,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 6,
+          "kept": 2,
+          "lost": "aorkefu"
         }
       ]
     },
@@ -2063,40 +2050,33 @@
       ],
       "pos": "n",
       "domain": "speech",
-      "from": "threch",
+      "from": "etolic",
       "source": {
-        "lang": "threch",
+        "lang": "etolic",
         "gloss": "name",
-        "ipa": "baβjeara",
+        "ipa": "pwo̞ne",
         "segs": [
-          "b",
-          "a",
-          "β",
-          "j",
-          "e",
-          "a",
-          "r",
-          "a"
+          "p",
+          "w",
+          "o̞",
+          "n",
+          "e"
         ]
       },
-      "ipa": "baβejeara",
+      "ipa": "pwone",
       "segs": [
-        "b",
-        "a",
-        "β",
-        "e",
-        "j",
-        "e",
-        "a",
-        "r",
-        "a"
+        "p",
+        "w",
+        "o",
+        "n",
+        "e"
       ],
-      "form": "baveyeara",
+      "form": "pwone",
       "steps": [
         {
-          "kind": "cluster broken",
-          "at": 3,
-          "v": "e"
+          "kind": "sound",
+          "from": "o̞",
+          "to": "o"
         }
       ]
     },
@@ -2133,24 +2113,15 @@
           "e̞"
         ]
       },
-      "ipa": "kofomaakesenje",
+      "ipa": "kofom",
       "segs": [
         "k",
         "o",
         "f",
         "o",
-        "m",
-        "a",
-        "a",
-        "k",
-        "e",
-        "s",
-        "e",
-        "n",
-        "j",
-        "e"
+        "m"
       ],
-      "form": "kofomaakesenye",
+      "form": "kofom",
       "steps": [
         {
           "kind": "sound",
@@ -2171,6 +2142,12 @@
           "kind": "cluster broken",
           "at": 8,
           "v": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 7,
+          "kept": 2,
+          "lost": "aakesenje"
         }
       ]
     },
@@ -2196,18 +2173,22 @@
           "a"
         ]
       },
-      "ipa": "fearaβa",
+      "ipa": "fear",
       "segs": [
         "f",
         "e",
         "a",
-        "r",
-        "a",
-        "β",
-        "a"
+        "r"
       ],
-      "form": "fearava",
-      "steps": []
+      "form": "fear",
+      "steps": [
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "aβa"
+        }
+      ]
     },
     {
       "gloss": "buy",
@@ -2216,22 +2197,22 @@
       ],
       "pos": "v",
       "domain": "trade",
-      "from": "threch",
+      "from": "etolic",
       "source": {
-        "lang": "threch",
+        "lang": "etolic",
         "gloss": "buy",
-        "ipa": "ɕe",
+        "ipa": "ni",
         "segs": [
-          "ɕ",
-          "e"
+          "n",
+          "i"
         ]
       },
-      "ipa": "ɕe",
+      "ipa": "ni",
       "segs": [
-        "ɕ",
-        "e"
+        "n",
+        "i"
       ],
-      "form": "she",
+      "form": "ni",
       "steps": []
     },
     {
@@ -2263,29 +2244,26 @@
           "e̞"
         ]
       },
-      "ipa": "meɕasearoβolbe",
+      "ipa": "meɕas",
       "segs": [
         "m",
         "e",
         "ɕ",
         "a",
-        "s",
-        "e",
-        "a",
-        "r",
-        "o",
-        "β",
-        "o",
-        "l",
-        "b",
-        "e"
+        "s"
       ],
-      "form": "meshasearovolbe",
+      "form": "meshas",
       "steps": [
         {
           "kind": "sound",
           "from": "e̞",
           "to": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 7,
+          "kept": 2,
+          "lost": "earoβolbe"
         }
       ]
     },
@@ -2312,19 +2290,23 @@
           "r"
         ]
       },
-      "ipa": "noxarear",
+      "ipa": "noxar",
       "segs": [
         "n",
         "o",
         "x",
         "a",
-        "r",
-        "e",
-        "a",
         "r"
       ],
-      "form": "nokharear",
-      "steps": []
+      "form": "nokhar",
+      "steps": [
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "ear"
+        }
+      ]
     },
     {
       "gloss": "pay",
@@ -2388,18 +2370,15 @@
           "p"
         ]
       },
-      "ipa": "renomopo",
+      "ipa": "renom",
       "segs": [
         "r",
         "e",
         "n",
         "o",
-        "m",
-        "o",
-        "p",
-        "o"
+        "m"
       ],
-      "form": "renomopo",
+      "form": "renom",
       "steps": [
         {
           "kind": "sound",
@@ -2420,6 +2399,12 @@
           "kind": "final vowel",
           "at": 7,
           "v": "o"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "opo"
         }
       ]
     },
@@ -2463,45 +2448,46 @@
       ],
       "pos": "n",
       "domain": "trade",
-      "from": "threch",
+      "from": "etolic",
       "source": {
-        "lang": "threch",
+        "lang": "etolic",
         "gloss": "market",
-        "ipa": "roβjeaɬe",
+        "ipa": "phaʃjema",
         "segs": [
-          "r",
-          "o",
-          "β",
+          "p",
+          "h",
+          "a",
+          "ʃ",
           "j",
           "e",
-          "a",
-          "ɬ",
-          "e"
+          "m",
+          "a"
         ]
       },
-      "ipa": "roβejease",
+      "ipa": "paha",
       "segs": [
-        "r",
-        "o",
-        "β",
-        "e",
-        "j",
-        "e",
+        "p",
         "a",
-        "s",
-        "e"
+        "h",
+        "a"
       ],
-      "form": "roveyease",
+      "form": "paha",
       "steps": [
         {
-          "kind": "sound",
-          "from": "ɬ",
-          "to": "s"
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "a"
         },
         {
           "kind": "cluster broken",
-          "at": 3,
+          "at": 5,
           "v": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "ʃejema"
         }
       ]
     },
@@ -2574,21 +2560,22 @@
           "a"
         ]
       },
-      "ipa": "ɕahaɕahara",
+      "ipa": "ɕaha",
       "segs": [
         "ɕ",
         "a",
         "h",
-        "a",
-        "ɕ",
-        "a",
-        "h",
-        "a",
-        "r",
         "a"
       ],
-      "form": "shahashahara",
-      "steps": []
+      "form": "shaha",
+      "steps": [
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "ɕahara"
+        }
+      ]
     },
     {
       "gloss": "silver",
@@ -2614,24 +2601,26 @@
           "o"
         ]
       },
-      "ipa": "nuswohino",
+      "ipa": "nuswo",
       "segs": [
         "n",
         "u",
         "s",
         "w",
-        "o",
-        "h",
-        "i",
-        "n",
         "o"
       ],
-      "form": "nuswohino",
+      "form": "nuswo",
       "steps": [
         {
           "kind": "sound",
           "from": "ɔ",
           "to": "o"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "hino"
         }
       ]
     },
@@ -2659,20 +2648,14 @@
           "β"
         ]
       },
-      "ipa": "rarearraβa",
+      "ipa": "rare",
       "segs": [
         "r",
         "a",
         "r",
-        "e",
-        "a",
-        "r",
-        "r",
-        "a",
-        "β",
-        "a"
+        "e"
       ],
-      "form": "rarearrava",
+      "form": "rare",
       "steps": [
         {
           "kind": "sound",
@@ -2683,6 +2666,12 @@
           "kind": "final vowel",
           "at": 9,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "arraβa"
         }
       ]
     },
@@ -2830,18 +2819,15 @@
           "f"
         ]
       },
-      "ipa": "bufonofo",
+      "ipa": "bufon",
       "segs": [
         "b",
         "u",
         "f",
         "o",
-        "n",
-        "o",
-        "f",
-        "o"
+        "n"
       ],
-      "form": "bufonofo",
+      "form": "bufon",
       "steps": [
         {
           "kind": "cluster broken",
@@ -2852,6 +2838,12 @@
           "kind": "final vowel",
           "at": 7,
           "v": "o"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "ofo"
         }
       ]
     },
@@ -2916,18 +2908,15 @@
           "x"
         ]
       },
-      "ipa": "ɕanaruxu",
+      "ipa": "ɕanar",
       "segs": [
         "ɕ",
         "a",
         "n",
         "a",
-        "r",
-        "u",
-        "x",
-        "u"
+        "r"
       ],
-      "form": "shanarukhu",
+      "form": "shanar",
       "steps": [
         {
           "kind": "sound",
@@ -2938,6 +2927,12 @@
           "kind": "final vowel",
           "at": 7,
           "v": "u"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "uxu"
         }
       ]
     },
@@ -2964,23 +2959,25 @@
           "u"
         ]
       },
-      "ipa": "ronipatu",
+      "ipa": "roni",
       "segs": [
         "r",
         "o",
         "n",
-        "i",
-        "p",
-        "a",
-        "t",
-        "u"
+        "i"
       ],
-      "form": "ronipatu",
+      "form": "roni",
       "steps": [
         {
           "kind": "sound",
           "from": "ĩ",
           "to": "i"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "patu"
         }
       ]
     },
@@ -3087,20 +3084,22 @@
           "a"
         ]
       },
-      "ipa": "ɳasearoβa",
+      "ipa": "ɳase",
       "segs": [
         "ɳ",
         "a",
         "s",
-        "e",
-        "a",
-        "r",
-        "o",
-        "β",
-        "a"
+        "e"
       ],
-      "form": "nasearova",
-      "steps": []
+      "form": "nase",
+      "steps": [
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "aroβa"
+        }
+      ]
     },
     {
       "gloss": "copper",
@@ -3127,26 +3126,25 @@
           "f"
         ]
       },
-      "ipa": "fealamusafa",
+      "ipa": "feal",
       "segs": [
         "f",
         "e",
         "a",
-        "l",
-        "a",
-        "m",
-        "u",
-        "s",
-        "a",
-        "f",
-        "a"
+        "l"
       ],
-      "form": "fealamusafa",
+      "form": "feal",
       "steps": [
         {
           "kind": "final vowel",
           "at": 10,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 6,
+          "kept": 2,
+          "lost": "amusafa"
         }
       ]
     },
@@ -3242,18 +3240,15 @@
           "ɕ"
         ]
       },
-      "ipa": "laβulaɕa",
+      "ipa": "laβul",
       "segs": [
         "l",
         "a",
         "β",
         "u",
-        "l",
-        "a",
-        "ɕ",
-        "a"
+        "l"
       ],
-      "form": "lavulasha",
+      "form": "lavul",
       "steps": [
         {
           "kind": "sound",
@@ -3264,6 +3259,12 @@
           "kind": "final vowel",
           "at": 7,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "aɕa"
         }
       ]
     },
@@ -3317,25 +3318,26 @@
           "o"
         ]
       },
-      "ipa": "mofeleraβo",
+      "ipa": "mofel",
       "segs": [
         "m",
         "o",
         "f",
         "e",
-        "l",
-        "e",
-        "r",
-        "a",
-        "β",
-        "o"
+        "l"
       ],
-      "form": "mofeleravo",
+      "form": "mofel",
       "steps": [
         {
           "kind": "sound",
           "from": "e̞",
           "to": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "eraβo"
         }
       ]
     },
@@ -3366,23 +3368,22 @@
           "o"
         ]
       },
-      "ipa": "mofealearaβo",
+      "ipa": "mofe",
       "segs": [
         "m",
         "o",
         "f",
-        "e",
-        "a",
-        "l",
-        "e",
-        "a",
-        "r",
-        "a",
-        "β",
-        "o"
+        "e"
       ],
-      "form": "mofealearavo",
-      "steps": []
+      "form": "mofe",
+      "steps": [
+        {
+          "kind": "clipped",
+          "syllables": 7,
+          "kept": 2,
+          "lost": "alearaβo"
+        }
+      ]
     },
     {
       "gloss": "food",
@@ -3446,19 +3447,14 @@
           "x"
         ]
       },
-      "ipa": "kealamaxa",
+      "ipa": "keal",
       "segs": [
         "k",
         "e",
         "a",
-        "l",
-        "a",
-        "m",
-        "a",
-        "x",
-        "a"
+        "l"
       ],
-      "form": "kealamakha",
+      "form": "keal",
       "steps": [
         {
           "kind": "sound",
@@ -3474,6 +3470,12 @@
           "kind": "final vowel",
           "at": 8,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "amaxa"
         }
       ]
     },
@@ -3503,26 +3505,25 @@
           "e̞"
         ]
       },
-      "ipa": "farahot͡ʃeare",
+      "ipa": "fara",
       "segs": [
         "f",
         "a",
         "r",
-        "a",
-        "h",
-        "o",
-        "t͡ʃ",
-        "e",
-        "a",
-        "r",
-        "e"
+        "a"
       ],
-      "form": "farahocheare",
+      "form": "fara",
       "steps": [
         {
           "kind": "sound",
           "from": "e̞",
           "to": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 6,
+          "kept": 2,
+          "lost": "hot͡ʃeare"
         }
       ]
     },
@@ -3611,25 +3612,27 @@
           "r"
         ]
       },
-      "ipa": "reɕearesor",
+      "ipa": "reɕear",
       "segs": [
         "r",
         "e",
         "ɕ",
         "e",
         "a",
-        "r",
-        "e",
-        "s",
-        "o",
         "r"
       ],
-      "form": "reshearesor",
+      "form": "reshear",
       "steps": [
         {
           "kind": "sound",
           "from": "e̞",
           "to": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 3,
+          "lost": "esor"
         }
       ]
     },
@@ -3673,27 +3676,36 @@
       ],
       "pos": "n",
       "domain": "society",
-      "from": "threch",
+      "from": "etolic",
       "source": {
-        "lang": "threch",
+        "lang": "etolic",
         "gloss": "town",
-        "ipa": "kʰa",
+        "ipa": "mikʷo̞",
         "segs": [
-          "kʰ",
-          "a"
+          "m",
+          "i",
+          "kʷ",
+          "o̞"
         ]
       },
-      "ipa": "ka",
+      "ipa": "miko",
       "segs": [
+        "m",
+        "i",
         "k",
-        "a"
+        "o"
       ],
-      "form": "ka",
+      "form": "miko",
       "steps": [
         {
           "kind": "sound",
-          "from": "kʰ",
+          "from": "kʷ",
           "to": "k"
+        },
+        {
+          "kind": "sound",
+          "from": "o̞",
+          "to": "o"
         }
       ]
     },
@@ -3720,23 +3732,25 @@
           "u"
         ]
       },
-      "ipa": "kaβealou",
+      "ipa": "kaβe",
       "segs": [
         "k",
         "a",
         "β",
-        "e",
-        "a",
-        "l",
-        "o",
-        "u"
+        "e"
       ],
-      "form": "kavealou",
+      "form": "kave",
       "steps": [
         {
           "kind": "sound",
           "from": "kʰ",
           "to": "k"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "alou"
         }
       ]
     },
@@ -3764,20 +3778,15 @@
           "e̞"
         ]
       },
-      "ipa": "mifejewale",
+      "ipa": "mifej",
       "segs": [
         "m",
         "i",
         "f",
         "e",
-        "j",
-        "e",
-        "w",
-        "a",
-        "l",
-        "e"
+        "j"
       ],
-      "form": "mifeyewale",
+      "form": "mifey",
       "steps": [
         {
           "kind": "sound",
@@ -3788,6 +3797,12 @@
           "kind": "cluster broken",
           "at": 3,
           "v": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "ewale"
         }
       ]
     },
@@ -3888,20 +3903,15 @@
           "e"
         ]
       },
-      "ipa": "koloɳt͡ʃajae",
+      "ipa": "koloɳ",
       "segs": [
         "k",
         "o",
         "l",
         "o",
-        "ɳ",
-        "t͡ʃ",
-        "a",
-        "j",
-        "a",
-        "e"
+        "ɳ"
       ],
-      "form": "kolonchayae",
+      "form": "kolon",
       "steps": [
         {
           "kind": "sound",
@@ -3917,6 +3927,12 @@
           "kind": "sound",
           "from": "ŋ",
           "to": "ɳ"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "t͡ʃajae"
         }
       ]
     },
@@ -3980,19 +3996,14 @@
           "a˥"
         ]
       },
-      "ipa": "kearofora",
+      "ipa": "kear",
       "segs": [
         "k",
         "e",
         "a",
-        "r",
-        "o",
-        "f",
-        "o",
-        "r",
-        "a"
+        "r"
       ],
-      "form": "kearofora",
+      "form": "kear",
       "steps": [
         {
           "kind": "sound",
@@ -4003,6 +4014,12 @@
           "kind": "sound",
           "from": "a˥",
           "to": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "ofora"
         }
       ]
     },
@@ -4095,23 +4112,42 @@
       ],
       "pos": "v",
       "domain": "motion",
-      "from": "threch",
+      "from": "old-feylau",
       "source": {
-        "lang": "threch",
+        "lang": "old-feylau",
         "gloss": "bring",
-        "ipa": "ho",
+        "ipa": "ʔwownʲe",
         "segs": [
-          "h",
-          "o"
+          "ʔ",
+          "w",
+          "o",
+          "w",
+          "nʲ",
+          "e"
         ]
       },
-      "ipa": "ho",
+      "ipa": "hwowne",
       "segs": [
         "h",
-        "o"
+        "w",
+        "o",
+        "w",
+        "n",
+        "e"
       ],
-      "form": "ho",
-      "steps": []
+      "form": "hwowne",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ʔ",
+          "to": "h"
+        },
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        }
+      ]
     },
     {
       "gloss": "take",
@@ -4142,29 +4178,25 @@
           "o"
         ]
       },
-      "ipa": "seararenexearo",
+      "ipa": "sear",
       "segs": [
         "s",
         "e",
         "a",
-        "r",
-        "a",
-        "r",
-        "e",
-        "n",
-        "e",
-        "x",
-        "e",
-        "a",
-        "r",
-        "o"
+        "r"
       ],
-      "form": "seararenekhearo",
+      "form": "sear",
       "steps": [
         {
           "kind": "sound",
           "from": "e̞",
           "to": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 8,
+          "kept": 2,
+          "lost": "arenexearo"
         }
       ]
     },
@@ -4175,33 +4207,47 @@
       ],
       "pos": "v",
       "domain": "action",
-      "from": "threch",
+      "from": "etolic",
       "source": {
-        "lang": "threch",
+        "lang": "etolic",
         "gloss": "put",
-        "ipa": "kʰeala",
+        "ipa": "ʔijɾo̞ja",
         "segs": [
-          "kʰ",
-          "e",
-          "a",
-          "l",
+          "ʔ",
+          "i",
+          "j",
+          "ɾ",
+          "o̞",
+          "j",
           "a"
         ]
       },
-      "ipa": "keala",
+      "ipa": "hijroja",
       "segs": [
-        "k",
-        "e",
-        "a",
-        "l",
+        "h",
+        "i",
+        "j",
+        "r",
+        "o",
+        "j",
         "a"
       ],
-      "form": "keala",
+      "form": "hiyroya",
       "steps": [
         {
           "kind": "sound",
-          "from": "kʰ",
-          "to": "k"
+          "from": "ʔ",
+          "to": "h"
+        },
+        {
+          "kind": "sound",
+          "from": "ɾ",
+          "to": "r"
+        },
+        {
+          "kind": "sound",
+          "from": "o̞",
+          "to": "o"
         }
       ]
     },
@@ -4228,23 +4274,26 @@
           "a"
         ]
       },
-      "ipa": "fexenaxa",
+      "ipa": "fexen",
       "segs": [
         "f",
         "e",
         "x",
         "e",
-        "n",
-        "a",
-        "x",
-        "a"
+        "n"
       ],
-      "form": "fekhenakha",
+      "form": "fekhen",
       "steps": [
         {
           "kind": "sound",
           "from": "e̞",
           "to": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "axa"
         }
       ]
     },
@@ -4255,31 +4304,43 @@
       ],
       "pos": "v",
       "domain": "motion",
-      "from": "etolic",
+      "from": "shrewa",
       "source": {
-        "lang": "etolic",
+        "lang": "shrewa",
         "gloss": "stay",
-        "ipa": "teʔi",
+        "ipa": "ɸaʃafiʃala",
         "segs": [
-          "t",
-          "e",
-          "ʔ",
-          "i"
+          "ɸ",
+          "a",
+          "ʃ",
+          "a",
+          "f",
+          "i",
+          "ʃ",
+          "a",
+          "l",
+          "a"
         ]
       },
-      "ipa": "tehi",
+      "ipa": "βaʃa",
       "segs": [
-        "t",
-        "e",
-        "h",
-        "i"
+        "β",
+        "a",
+        "ʃ",
+        "a"
       ],
-      "form": "tehi",
+      "form": "vasha",
       "steps": [
         {
           "kind": "sound",
-          "from": "ʔ",
-          "to": "h"
+          "from": "ɸ",
+          "to": "β"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "fiʃala"
         }
       ]
     },
@@ -4311,23 +4372,25 @@
           "r"
         ]
       },
-      "ipa": "pealaɕar",
+      "ipa": "peal",
       "segs": [
         "p",
         "e",
         "a",
-        "l",
-        "a",
-        "ɕ",
-        "a",
-        "r"
+        "l"
       ],
-      "form": "pealashar",
+      "form": "peal",
       "steps": [
         {
           "kind": "sound",
           "from": "pʰ",
           "to": "p"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "aɕar"
         }
       ]
     },
@@ -4630,18 +4693,15 @@
           "ɕ"
         ]
       },
-      "ipa": "kexareɕe",
+      "ipa": "kexar",
       "segs": [
         "k",
         "e",
         "x",
         "a",
-        "r",
-        "e",
-        "ɕ",
-        "e"
+        "r"
       ],
-      "form": "kekhareshe",
+      "form": "kekhar",
       "steps": [
         {
           "kind": "sound",
@@ -4657,6 +4717,12 @@
           "kind": "final vowel",
           "at": 7,
           "v": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "eɕe"
         }
       ]
     },
@@ -4776,42 +4842,33 @@
       ],
       "pos": "num",
       "domain": "quantity",
-      "from": "threch",
+      "from": "old-feylau",
       "source": {
-        "lang": "threch",
+        "lang": "old-feylau",
         "gloss": "ten",
-        "ipa": "kʰe̞najar",
+        "ipa": "muanʲe",
         "segs": [
-          "kʰ",
-          "e̞",
-          "n",
+          "m",
+          "u",
           "a",
-          "j",
-          "a",
-          "r"
+          "nʲ",
+          "e"
         ]
       },
-      "ipa": "kenajar",
+      "ipa": "muane",
       "segs": [
-        "k",
-        "e",
+        "m",
+        "u",
+        "a",
         "n",
-        "a",
-        "j",
-        "a",
-        "r"
+        "e"
       ],
-      "form": "kenayar",
+      "form": "muane",
       "steps": [
         {
           "kind": "sound",
-          "from": "kʰ",
-          "to": "k"
-        },
-        {
-          "kind": "sound",
-          "from": "e̞",
-          "to": "e"
+          "from": "nʲ",
+          "to": "n"
         }
       ]
     },
@@ -4929,29 +4986,25 @@
           "r"
         ]
       },
-      "ipa": "roloxefealuxor",
+      "ipa": "rolo",
       "segs": [
         "r",
         "o",
         "l",
-        "o",
-        "x",
-        "e",
-        "f",
-        "e",
-        "a",
-        "l",
-        "u",
-        "x",
-        "o",
-        "r"
+        "o"
       ],
-      "form": "rolokhefealukhor",
+      "form": "rolo",
       "steps": [
         {
           "kind": "sound",
           "from": "xʷ",
           "to": "x"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 7,
+          "kept": 2,
+          "lost": "xefealuxor"
         }
       ]
     },
@@ -4962,40 +5015,48 @@
       ],
       "pos": "adj",
       "domain": "quality",
-      "from": "threch",
+      "from": "etolic",
       "source": {
-        "lang": "threch",
+        "lang": "etolic",
         "gloss": "long",
-        "ipa": "kʰĩnrar",
+        "ipa": "ʃnwo̞nama",
         "segs": [
-          "kʰ",
-          "ĩ",
+          "ʃ",
           "n",
-          "r",
+          "w",
+          "o̞",
+          "n",
           "a",
-          "r"
+          "m",
+          "a"
         ]
       },
-      "ipa": "kinrar",
+      "ipa": "ʃonwon",
       "segs": [
-        "k",
-        "i",
+        "ʃ",
+        "o",
         "n",
-        "r",
-        "a",
-        "r"
+        "w",
+        "o",
+        "n"
       ],
-      "form": "kinrar",
+      "form": "shonwon",
       "steps": [
         {
           "kind": "sound",
-          "from": "kʰ",
-          "to": "k"
+          "from": "o̞",
+          "to": "o"
         },
         {
-          "kind": "sound",
-          "from": "ĩ",
-          "to": "i"
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "o"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "ama"
         }
       ]
     },
@@ -5171,30 +5232,25 @@
       ],
       "pos": "adj",
       "domain": "quality",
-      "from": "old-feylau",
+      "from": "etolic",
       "source": {
-        "lang": "old-feylau",
+        "lang": "etolic",
         "gloss": "narrow",
-        "ipa": "olʲa",
+        "ipa": "ema",
         "segs": [
-          "o",
-          "lʲ",
+          "e",
+          "m",
           "a"
         ]
       },
-      "ipa": "ola",
+      "ipa": "ema",
       "segs": [
-        "o",
-        "l",
+        "e",
+        "m",
         "a"
       ],
-      "form": "ola",
+      "form": "ema",
       "steps": [
-        {
-          "kind": "sound",
-          "from": "lʲ",
-          "to": "l"
-        },
         {
           "kind": "homophony avoided",
           "note": "Threch's word sounded like another pidgin word"
@@ -5286,25 +5342,34 @@
       ],
       "pos": "n",
       "domain": "kinship",
-      "from": "etolic",
+      "from": "old-feylau",
       "source": {
-        "lang": "etolic",
+        "lang": "old-feylau",
         "gloss": "husband",
-        "ipa": "epu",
+        "ipa": "pʰo˦",
         "segs": [
-          "e",
-          "p",
-          "u"
+          "pʰ",
+          "o˦"
         ]
       },
-      "ipa": "epu",
+      "ipa": "po",
       "segs": [
-        "e",
         "p",
-        "u"
+        "o"
       ],
-      "form": "epu",
-      "steps": []
+      "form": "po",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "pʰ",
+          "to": "p"
+        },
+        {
+          "kind": "sound",
+          "from": "o˦",
+          "to": "o"
+        }
+      ]
     },
     {
       "gloss": "mother",
@@ -5330,19 +5395,14 @@
           "u"
         ]
       },
-      "ipa": "heasefefu",
+      "ipa": "heas",
       "segs": [
         "h",
         "e",
         "a",
-        "s",
-        "e",
-        "f",
-        "e",
-        "f",
-        "u"
+        "s"
       ],
-      "form": "heasefefu",
+      "form": "heas",
       "steps": [
         {
           "kind": "sound",
@@ -5358,6 +5418,12 @@
           "kind": "sound",
           "from": "e˥",
           "to": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "efefu"
         }
       ]
     },
@@ -5387,23 +5453,14 @@
           "p"
         ]
       },
-      "ipa": "narafearumupu",
+      "ipa": "nara",
       "segs": [
         "n",
         "a",
         "r",
-        "a",
-        "f",
-        "e",
-        "a",
-        "r",
-        "u",
-        "m",
-        "u",
-        "p",
-        "u"
+        "a"
       ],
-      "form": "narafearumupu",
+      "form": "nara",
       "steps": [
         {
           "kind": "sound",
@@ -5419,6 +5476,12 @@
           "kind": "final vowel",
           "at": 12,
           "v": "u"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 7,
+          "kept": 2,
+          "lost": "fearumupu"
         }
       ]
     },
@@ -5756,18 +5819,15 @@
           "p"
         ]
       },
-      "ipa": "kamomopo",
+      "ipa": "kamom",
       "segs": [
         "k",
         "a",
         "m",
         "o",
-        "m",
-        "o",
-        "p",
-        "o"
+        "m"
       ],
-      "form": "kamomopo",
+      "form": "kamom",
       "steps": [
         {
           "kind": "sound",
@@ -5783,6 +5843,12 @@
           "kind": "final vowel",
           "at": 7,
           "v": "o"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "opo"
         }
       ]
     },
@@ -5810,21 +5876,14 @@
           "f"
         ]
       },
-      "ipa": "arjaxearafa",
+      "ipa": "arja",
       "segs": [
         "a",
         "r",
         "j",
-        "a",
-        "x",
-        "e",
-        "a",
-        "r",
-        "a",
-        "f",
         "a"
       ],
-      "form": "aryakhearafa",
+      "form": "arya",
       "steps": [
         {
           "kind": "final vowel",
@@ -5835,6 +5894,12 @@
           "kind": "final vowel",
           "at": 10,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 6,
+          "kept": 2,
+          "lost": "xearafa"
         }
       ]
     },
@@ -5939,20 +6004,14 @@
           "x"
         ]
       },
-      "ipa": "narekenexe",
+      "ipa": "nare",
       "segs": [
         "n",
         "a",
         "r",
-        "e",
-        "k",
-        "e",
-        "n",
-        "e",
-        "x",
         "e"
       ],
-      "form": "narekenekhe",
+      "form": "nare",
       "steps": [
         {
           "kind": "cluster broken",
@@ -5963,6 +6022,12 @@
           "kind": "final vowel",
           "at": 9,
           "v": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "kenexe"
         }
       ]
     },
@@ -6066,25 +6131,26 @@
           "u"
         ]
       },
-      "ipa": "ləljealefu",
+      "ipa": "ləlje",
       "segs": [
         "l",
         "ə",
         "l",
         "j",
-        "e",
-        "a",
-        "l",
-        "e",
-        "f",
-        "u"
+        "e"
       ],
-      "form": "lelyealefu",
+      "form": "lelye",
       "steps": [
         {
           "kind": "sound",
           "from": "e˥",
           "to": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "alefu"
         }
       ]
     },
@@ -6141,18 +6207,15 @@
           "u"
         ]
       },
-      "ipa": "faβejemu",
+      "ipa": "faβej",
       "segs": [
         "f",
         "a",
         "β",
         "e",
-        "j",
-        "e",
-        "m",
-        "u"
+        "j"
       ],
-      "form": "faveyemu",
+      "form": "favey",
       "steps": [
         {
           "kind": "sound",
@@ -6163,6 +6226,12 @@
           "kind": "cluster broken",
           "at": 3,
           "v": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "emu"
         }
       ]
     },
@@ -6188,22 +6257,25 @@
           "e̞"
         ]
       },
-      "ipa": "naɕeale",
+      "ipa": "naɕe",
       "segs": [
         "n",
         "a",
         "ɕ",
-        "e",
-        "a",
-        "l",
         "e"
       ],
-      "form": "nasheale",
+      "form": "nashe",
       "steps": [
         {
           "kind": "sound",
           "from": "e̞",
           "to": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "ale"
         }
       ]
     },
@@ -6318,18 +6390,14 @@
           "f"
         ]
       },
-      "ipa": "nasoxofo",
+      "ipa": "naso",
       "segs": [
         "n",
         "a",
         "s",
-        "o",
-        "x",
-        "o",
-        "f",
         "o"
       ],
-      "form": "nasokhofo",
+      "form": "naso",
       "steps": [
         {
           "kind": "sound",
@@ -6340,6 +6408,12 @@
           "kind": "final vowel",
           "at": 7,
           "v": "o"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "xofo"
         }
       ]
     },
@@ -6368,25 +6442,25 @@
           "u"
         ]
       },
-      "ipa": "ɕafohaxefu",
+      "ipa": "ɕafo",
       "segs": [
         "ɕ",
         "a",
         "f",
-        "o",
-        "h",
-        "a",
-        "x",
-        "e",
-        "f",
-        "u"
+        "o"
       ],
-      "form": "shafohakhefu",
+      "form": "shafo",
       "steps": [
         {
           "kind": "sound",
           "from": "e˥",
           "to": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "haxefu"
         }
       ]
     },
@@ -6397,39 +6471,38 @@
       ],
       "pos": "n",
       "domain": "body",
-      "from": "threch",
+      "from": "etolic",
       "source": {
-        "lang": "threch",
+        "lang": "etolic",
         "gloss": "horn",
-        "ipa": "ɕaka˥f",
+        "ipa": "icikʷu",
         "segs": [
-          "ɕ",
-          "a",
-          "k",
-          "a˥",
-          "f"
+          "i",
+          "c",
+          "i",
+          "kʷ",
+          "u"
         ]
       },
-      "ipa": "ɕakafa",
+      "ipa": "iʈiku",
       "segs": [
-        "ɕ",
-        "a",
+        "i",
+        "ʈ",
+        "i",
         "k",
-        "a",
-        "f",
-        "a"
+        "u"
       ],
-      "form": "shakafa",
+      "form": "itiku",
       "steps": [
         {
           "kind": "sound",
-          "from": "a˥",
-          "to": "a"
+          "from": "c",
+          "to": "ʈ"
         },
         {
-          "kind": "final vowel",
-          "at": 5,
-          "v": "a"
+          "kind": "sound",
+          "from": "kʷ",
+          "to": "k"
         }
       ]
     },
@@ -6465,27 +6538,14 @@
           "u"
         ]
       },
-      "ipa": "kasearonahaɕaxefu",
+      "ipa": "kase",
       "segs": [
         "k",
         "a",
         "s",
-        "e",
-        "a",
-        "r",
-        "o",
-        "n",
-        "a",
-        "h",
-        "a",
-        "ɕ",
-        "a",
-        "x",
-        "e",
-        "f",
-        "u"
+        "e"
       ],
-      "form": "kasearonahashakhefu",
+      "form": "kase",
       "steps": [
         {
           "kind": "sound",
@@ -6501,6 +6561,12 @@
           "kind": "sound",
           "from": "e˥",
           "to": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 9,
+          "kept": 2,
+          "lost": "aronahaɕaxefu"
         }
       ]
     },
@@ -6529,20 +6595,14 @@
           "u"
         ]
       },
-      "ipa": "kalealrefu",
+      "ipa": "kale",
       "segs": [
         "k",
         "a",
         "l",
-        "e",
-        "a",
-        "l",
-        "r",
-        "e",
-        "f",
-        "u"
+        "e"
       ],
-      "form": "kalealrefu",
+      "form": "kale",
       "steps": [
         {
           "kind": "sound",
@@ -6553,6 +6613,12 @@
           "kind": "sound",
           "from": "e˥",
           "to": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "alrefu"
         }
       ]
     },
@@ -6700,19 +6766,14 @@
           "u"
         ]
       },
-      "ipa": "neenarefu",
+      "ipa": "neen",
       "segs": [
         "n",
         "e",
         "e",
-        "n",
-        "a",
-        "r",
-        "e",
-        "f",
-        "u"
+        "n"
       ],
-      "form": "neenarefu",
+      "form": "neen",
       "steps": [
         {
           "kind": "sound",
@@ -6723,6 +6784,12 @@
           "kind": "sound",
           "from": "e˥",
           "to": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "arefu"
         }
       ]
     },
@@ -6822,28 +6889,14 @@
           "f"
         ]
       },
-      "ipa": "suxaxebeheɳt͡ʃealafa",
+      "ipa": "suxa",
       "segs": [
         "s",
         "u",
         "x",
-        "a",
-        "x",
-        "e",
-        "b",
-        "e",
-        "h",
-        "e",
-        "ɳ",
-        "t͡ʃ",
-        "e",
-        "a",
-        "l",
-        "a",
-        "f",
         "a"
       ],
-      "form": "sukhakhebehenchealafa",
+      "form": "sukha",
       "steps": [
         {
           "kind": "sound",
@@ -6874,6 +6927,12 @@
           "kind": "final vowel",
           "at": 17,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 9,
+          "kept": 2,
+          "lost": "xebeheɳt͡ʃealafa"
         }
       ]
     },
@@ -6884,40 +6943,36 @@
       ],
       "pos": "n",
       "domain": "body",
-      "from": "threch",
+      "from": "old-feylau",
       "source": {
-        "lang": "threch",
+        "lang": "old-feylau",
         "gloss": "tongue",
-        "ipa": "se̞˥xe˥fu",
+        "ipa": "t͡ɕa˨ʃu",
         "segs": [
-          "s",
-          "e̞˥",
-          "x",
-          "e˥",
-          "f",
+          "t͡ɕ",
+          "a˨",
+          "ʃ",
           "u"
         ]
       },
-      "ipa": "sexefu",
+      "ipa": "t͡ʃaʃu",
       "segs": [
-        "s",
-        "e",
-        "x",
-        "e",
-        "f",
+        "t͡ʃ",
+        "a",
+        "ʃ",
         "u"
       ],
-      "form": "sekhefu",
+      "form": "chashu",
       "steps": [
         {
           "kind": "sound",
-          "from": "e̞˥",
-          "to": "e"
+          "from": "t͡ɕ",
+          "to": "t͡ʃ"
         },
         {
           "kind": "sound",
-          "from": "e˥",
-          "to": "e"
+          "from": "a˨",
+          "to": "a"
         }
       ]
     },
@@ -6965,45 +7020,49 @@
       ],
       "pos": "n",
       "domain": "body",
-      "from": "threch",
+      "from": "etolic",
       "source": {
-        "lang": "threch",
+        "lang": "etolic",
         "gloss": "foot",
-        "ipa": "naxearo˥h",
+        "ipa": "nhihkʷu",
         "segs": [
           "n",
-          "a",
-          "x",
-          "e",
-          "a",
-          "r",
-          "o˥",
-          "h"
+          "h",
+          "i",
+          "h",
+          "kʷ",
+          "u"
         ]
       },
-      "ipa": "naxearoho",
+      "ipa": "nihi",
       "segs": [
         "n",
-        "a",
-        "x",
-        "e",
-        "a",
-        "r",
-        "o",
+        "i",
         "h",
-        "o"
+        "i"
       ],
-      "form": "nakhearoho",
+      "form": "nihi",
       "steps": [
         {
           "kind": "sound",
-          "from": "o˥",
-          "to": "o"
+          "from": "kʷ",
+          "to": "k"
         },
         {
-          "kind": "final vowel",
-          "at": 8,
-          "v": "o"
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "i"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 5,
+          "v": "u"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "huku"
         }
       ]
     },
@@ -7028,18 +7087,15 @@
           "k"
         ]
       },
-      "ipa": "kasoloko",
+      "ipa": "kasol",
       "segs": [
         "k",
         "a",
         "s",
         "o",
-        "l",
-        "o",
-        "k",
-        "o"
+        "l"
       ],
-      "form": "kasoloko",
+      "form": "kasol",
       "steps": [
         {
           "kind": "sound",
@@ -7055,6 +7111,12 @@
           "kind": "final vowel",
           "at": 7,
           "v": "o"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "oko"
         }
       ]
     },
@@ -7084,21 +7146,15 @@
           "u"
         ]
       },
-      "ipa": "brejexeɕefu",
+      "ipa": "breje",
       "segs": [
         "b",
         "r",
         "e",
         "j",
-        "e",
-        "x",
-        "e",
-        "ɕ",
-        "e",
-        "f",
-        "u"
+        "e"
       ],
-      "form": "breyekheshefu",
+      "form": "breye",
       "steps": [
         {
           "kind": "sound",
@@ -7109,6 +7165,12 @@
           "kind": "sound",
           "from": "e˥",
           "to": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "xeɕefu"
         }
       ]
     },
@@ -7498,21 +7560,22 @@
           "e"
         ]
       },
-      "ipa": "ɕausofeare",
+      "ipa": "ɕaus",
       "segs": [
         "ɕ",
         "a",
         "u",
-        "s",
-        "o",
-        "f",
-        "e",
-        "a",
-        "r",
-        "e"
+        "s"
       ],
-      "form": "shausofeare",
-      "steps": []
+      "form": "shaus",
+      "steps": [
+        {
+          "kind": "clipped",
+          "syllables": 6,
+          "kept": 2,
+          "lost": "ofeare"
+        }
+      ]
     },
     {
       "gloss": "suck",
@@ -7601,44 +7664,40 @@
       ],
       "pos": "v",
       "domain": "action",
-      "from": "threch",
+      "from": "old-feylau",
       "source": {
-        "lang": "threch",
+        "lang": "old-feylau",
         "gloss": "vomit",
-        "ipa": "ne̞na˥β",
+        "ipa": "wəlʲehi˨",
         "segs": [
-          "n",
-          "e̞",
-          "n",
-          "a˥",
-          "β"
+          "w",
+          "ə",
+          "lʲ",
+          "e",
+          "h",
+          "i˨"
         ]
       },
-      "ipa": "nenaβa",
+      "ipa": "wəlehi",
       "segs": [
-        "n",
+        "w",
+        "ə",
+        "l",
         "e",
-        "n",
-        "a",
-        "β",
-        "a"
+        "h",
+        "i"
       ],
-      "form": "nenava",
+      "form": "welehi",
       "steps": [
         {
           "kind": "sound",
-          "from": "e̞",
-          "to": "e"
+          "from": "lʲ",
+          "to": "l"
         },
         {
           "kind": "sound",
-          "from": "a˥",
-          "to": "a"
-        },
-        {
-          "kind": "final vowel",
-          "at": 5,
-          "v": "a"
+          "from": "i˨",
+          "to": "i"
         }
       ]
     },
@@ -7708,24 +7767,25 @@
           "e"
         ]
       },
-      "ipa": "ɕaleteare",
+      "ipa": "ɕale",
       "segs": [
         "ɕ",
         "a",
         "l",
-        "e",
-        "t",
-        "e",
-        "a",
-        "r",
         "e"
       ],
-      "form": "shaleteare",
+      "form": "shale",
       "steps": [
         {
           "kind": "sound",
           "from": "d",
           "to": "t"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "teare"
         }
       ]
     },
@@ -7752,23 +7812,26 @@
           "e"
         ]
       },
-      "ipa": "sampeare",
+      "ipa": "sampe",
       "segs": [
         "s",
         "a",
         "m",
         "p",
-        "e",
-        "a",
-        "r",
         "e"
       ],
-      "form": "sampeare",
+      "form": "sampe",
       "steps": [
         {
           "kind": "sound",
           "from": "ã",
           "to": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "are"
         }
       ]
     },
@@ -7864,19 +7927,23 @@
           "e"
         ]
       },
-      "ipa": "feareare",
+      "ipa": "feare",
       "segs": [
         "f",
         "e",
         "a",
         "r",
-        "e",
-        "a",
-        "r",
         "e"
       ],
-      "form": "feareare",
-      "steps": []
+      "form": "feare",
+      "steps": [
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 3,
+          "lost": "are"
+        }
+      ]
     },
     {
       "gloss": "smell",
@@ -7902,20 +7969,14 @@
           "e"
         ]
       },
-      "ipa": "sekafaerre",
+      "ipa": "seka",
       "segs": [
         "s",
         "e",
         "k",
-        "a",
-        "f",
-        "a",
-        "e",
-        "r",
-        "r",
-        "e"
+        "a"
       ],
-      "form": "sekafaerre",
+      "form": "seka",
       "steps": [
         {
           "kind": "sound",
@@ -7926,6 +7987,12 @@
           "kind": "cluster broken",
           "at": 3,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "faerre"
         }
       ]
     },
@@ -7936,29 +8003,42 @@
       ],
       "pos": "v",
       "domain": "cognition",
-      "from": "threch",
+      "from": "old-feylau",
       "source": {
-        "lang": "threch",
+        "lang": "old-feylau",
         "gloss": "fear",
-        "ipa": "freβa",
+        "ipa": "kʰʷkʷa",
         "segs": [
-          "f",
-          "r",
-          "e",
-          "β",
+          "kʰʷ",
+          "kʷ",
           "a"
         ]
       },
-      "ipa": "freβa",
+      "ipa": "kaka",
       "segs": [
-        "f",
-        "r",
-        "e",
-        "β",
+        "k",
+        "a",
+        "k",
         "a"
       ],
-      "form": "freva",
-      "steps": []
+      "form": "kaka",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰʷ",
+          "to": "k"
+        },
+        {
+          "kind": "sound",
+          "from": "kʷ",
+          "to": "k"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "a"
+        }
+      ]
     },
     {
       "gloss": "sleep",
@@ -8034,19 +8114,14 @@
           "r"
         ]
       },
-      "ipa": "rərebahar",
+      "ipa": "rəre",
       "segs": [
         "r",
         "ə",
         "r",
-        "e",
-        "b",
-        "a",
-        "h",
-        "a",
-        "r"
+        "e"
       ],
-      "form": "rerebahar",
+      "form": "rere",
       "steps": [
         {
           "kind": "sound",
@@ -8062,6 +8137,12 @@
           "kind": "cluster broken",
           "at": 5,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "bahar"
         }
       ]
     },
@@ -8072,29 +8153,31 @@
       ],
       "pos": "v",
       "domain": "motion",
-      "from": "old-feylau",
+      "from": "etolic",
       "source": {
-        "lang": "old-feylau",
+        "lang": "etolic",
         "gloss": "die",
-        "ipa": "uwoː",
+        "ipa": "caha",
         "segs": [
-          "u",
-          "w",
-          "oː"
+          "c",
+          "a",
+          "h",
+          "a"
         ]
       },
-      "ipa": "uwo",
+      "ipa": "ʈaha",
       "segs": [
-        "u",
-        "w",
-        "o"
+        "ʈ",
+        "a",
+        "h",
+        "a"
       ],
-      "form": "uwo",
+      "form": "taha",
       "steps": [
         {
           "kind": "sound",
-          "from": "oː",
-          "to": "o"
+          "from": "c",
+          "to": "ʈ"
         },
         {
           "kind": "homophony avoided",
@@ -8161,18 +8244,24 @@
           "a"
         ]
       },
-      "ipa": "faxexaa",
+      "ipa": "faxexa",
       "segs": [
         "f",
         "a",
         "x",
         "e",
         "x",
-        "a",
         "a"
       ],
-      "form": "fakhekhaa",
-      "steps": []
+      "form": "fakhekha",
+      "steps": [
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 3,
+          "lost": "a"
+        }
+      ]
     },
     {
       "gloss": "hunt",
@@ -8286,21 +8375,15 @@
           "m"
         ]
       },
-      "ipa": "tulasealama",
+      "ipa": "tulas",
       "segs": [
         "t",
         "u",
         "l",
         "a",
-        "s",
-        "e",
-        "a",
-        "l",
-        "a",
-        "m",
-        "a"
+        "s"
       ],
-      "form": "tulasealama",
+      "form": "tulas",
       "steps": [
         {
           "kind": "sound",
@@ -8316,6 +8399,12 @@
           "kind": "final vowel",
           "at": 10,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 6,
+          "kept": 2,
+          "lost": "ealama"
         }
       ]
     },
@@ -8400,31 +8489,46 @@
       ],
       "pos": "v",
       "domain": "action",
-      "from": "threch",
+      "from": "etolic",
       "source": {
-        "lang": "threch",
+        "lang": "etolic",
         "gloss": "scratch",
-        "ipa": "raarre",
+        "ipa": "ijakʷuɾu",
         "segs": [
-          "r",
+          "i",
+          "j",
           "a",
-          "a",
-          "r",
-          "r",
-          "e"
+          "kʷ",
+          "u",
+          "ɾ",
+          "u"
         ]
       },
-      "ipa": "raarre",
+      "ipa": "ija",
       "segs": [
-        "r",
-        "a",
-        "a",
-        "r",
-        "r",
-        "e"
+        "i",
+        "j",
+        "a"
       ],
-      "form": "raarre",
-      "steps": []
+      "form": "iya",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʷ",
+          "to": "k"
+        },
+        {
+          "kind": "sound",
+          "from": "ɾ",
+          "to": "r"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "kuru"
+        }
+      ]
     },
     {
       "gloss": "dig",
@@ -8543,20 +8647,15 @@
           "r"
         ]
       },
-      "ipa": "həfajarara",
+      "ipa": "həfaj",
       "segs": [
         "h",
         "ə",
         "f",
         "a",
-        "j",
-        "a",
-        "r",
-        "a",
-        "r",
-        "a"
+        "j"
       ],
-      "form": "hefayarara",
+      "form": "hefay",
       "steps": [
         {
           "kind": "cluster broken",
@@ -8572,6 +8671,12 @@
           "kind": "final vowel",
           "at": 9,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "arara"
         }
       ]
     },
@@ -8582,39 +8687,33 @@
       ],
       "pos": "v",
       "domain": "motion",
-      "from": "threch",
+      "from": "etolic",
       "source": {
-        "lang": "threch",
+        "lang": "etolic",
         "gloss": "lie (down)",
-        "ipa": "kʰnore",
+        "ipa": "nuwɾu",
         "segs": [
-          "kʰ",
           "n",
-          "o",
-          "r",
-          "e"
+          "u",
+          "w",
+          "ɾ",
+          "u"
         ]
       },
-      "ipa": "konore",
+      "ipa": "nuwru",
       "segs": [
-        "k",
-        "o",
         "n",
-        "o",
+        "u",
+        "w",
         "r",
-        "e"
+        "u"
       ],
-      "form": "konore",
+      "form": "nuwru",
       "steps": [
         {
           "kind": "sound",
-          "from": "kʰ",
-          "to": "k"
-        },
-        {
-          "kind": "cluster broken",
-          "at": 1,
-          "v": "o"
+          "from": "ɾ",
+          "to": "r"
         }
       ]
     },
@@ -8770,19 +8869,14 @@
           "a"
         ]
       },
-      "ipa": "kebahamla",
+      "ipa": "keba",
       "segs": [
         "k",
         "e",
         "b",
-        "a",
-        "h",
-        "a",
-        "m",
-        "l",
         "a"
       ],
-      "form": "kebahamla",
+      "form": "keba",
       "steps": [
         {
           "kind": "sound",
@@ -8798,6 +8892,12 @@
           "kind": "cluster broken",
           "at": 3,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "hamla"
         }
       ]
     },
@@ -8863,26 +8963,25 @@
           "e"
         ]
       },
-      "ipa": "haɕufuheare",
+      "ipa": "haɕu",
       "segs": [
         "h",
         "a",
         "ɕ",
-        "u",
-        "f",
-        "u",
-        "h",
-        "e",
-        "a",
-        "r",
-        "e"
+        "u"
       ],
-      "form": "hashufuheare",
+      "form": "hashu",
       "steps": [
         {
           "kind": "cluster broken",
           "at": 3,
           "v": "u"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 6,
+          "kept": 2,
+          "lost": "fuheare"
         }
       ]
     },
@@ -8911,25 +9010,26 @@
           "r"
         ]
       },
-      "ipa": "kalanefear",
+      "ipa": "kalan",
       "segs": [
         "k",
         "a",
         "l",
         "a",
-        "n",
-        "e",
-        "f",
-        "e",
-        "a",
-        "r"
+        "n"
       ],
-      "form": "kalanefear",
+      "form": "kalan",
       "steps": [
         {
           "kind": "sound",
           "from": "qʰ",
           "to": "k"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "efear"
         }
       ]
     },
@@ -8956,19 +9056,15 @@
           "e̞"
         ]
       },
-      "ipa": "krələfeje",
+      "ipa": "krələ",
       "segs": [
         "k",
         "r",
         "ə",
         "l",
-        "ə",
-        "f",
-        "e",
-        "j",
-        "e"
+        "ə"
       ],
-      "form": "krelefeye",
+      "form": "krele",
       "steps": [
         {
           "kind": "sound",
@@ -8984,6 +9080,12 @@
           "kind": "cluster broken",
           "at": 6,
           "v": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "feje"
         }
       ]
     },
@@ -9046,18 +9148,15 @@
           "e"
         ]
       },
-      "ipa": "kerjeare",
+      "ipa": "kerje",
       "segs": [
         "k",
         "e",
         "r",
         "j",
-        "e",
-        "a",
-        "r",
         "e"
       ],
-      "form": "keryeare",
+      "form": "kerye",
       "steps": [
         {
           "kind": "sound",
@@ -9068,6 +9167,12 @@
           "kind": "cluster broken",
           "at": 1,
           "v": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "are"
         }
       ]
     },
@@ -9094,21 +9199,16 @@
           "ɕ"
         ]
       },
-      "ipa": "klakewefeɕe",
+      "ipa": "klakew",
       "segs": [
         "k",
         "l",
         "a",
         "k",
         "e",
-        "w",
-        "e",
-        "f",
-        "e",
-        "ɕ",
-        "e"
+        "w"
       ],
-      "form": "klakewefeshe",
+      "form": "klakew",
       "steps": [
         {
           "kind": "sound",
@@ -9134,6 +9234,12 @@
           "kind": "final vowel",
           "at": 10,
           "v": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "efeɕe"
         }
       ]
     },
@@ -9206,27 +9312,25 @@
           "e"
         ]
       },
-      "ipa": "rexefenealre",
+      "ipa": "rexe",
       "segs": [
         "r",
         "e",
         "x",
-        "e",
-        "f",
-        "e",
-        "n",
-        "e",
-        "a",
-        "l",
-        "r",
         "e"
       ],
-      "form": "rekhefenealre",
+      "form": "rekhe",
       "steps": [
         {
           "kind": "cluster broken",
           "at": 5,
           "v": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 6,
+          "kept": 2,
+          "lost": "fenealre"
         }
       ]
     },
@@ -9237,40 +9341,27 @@
       ],
       "pos": "v",
       "domain": "action",
-      "from": "etolic",
+      "from": "old-feylau",
       "source": {
-        "lang": "etolic",
+        "lang": "old-feylau",
         "gloss": "sew",
-        "ipa": "pwo̞ʔa",
+        "ipa": "auhe",
         "segs": [
-          "p",
-          "w",
-          "o̞",
-          "ʔ",
-          "a"
+          "a",
+          "u",
+          "h",
+          "e"
         ]
       },
-      "ipa": "pwoha",
+      "ipa": "auhe",
       "segs": [
-        "p",
-        "w",
-        "o",
+        "a",
+        "u",
         "h",
-        "a"
+        "e"
       ],
-      "form": "pwoha",
-      "steps": [
-        {
-          "kind": "sound",
-          "from": "o̞",
-          "to": "o"
-        },
-        {
-          "kind": "sound",
-          "from": "ʔ",
-          "to": "h"
-        }
-      ]
+      "form": "auhe",
+      "steps": []
     },
     {
       "gloss": "count",
@@ -9279,31 +9370,41 @@
       ],
       "pos": "v",
       "domain": "cognition",
-      "from": "etolic",
+      "from": "old-feylau",
       "source": {
-        "lang": "etolic",
+        "lang": "old-feylau",
         "gloss": "count",
-        "ipa": "paɾu",
+        "ipa": "ʔoːhi˨",
         "segs": [
-          "p",
-          "a",
-          "ɾ",
-          "u"
+          "ʔ",
+          "oː",
+          "h",
+          "i˨"
         ]
       },
-      "ipa": "paru",
+      "ipa": "hohi",
       "segs": [
-        "p",
-        "a",
-        "r",
-        "u"
+        "h",
+        "o",
+        "h",
+        "i"
       ],
-      "form": "paru",
+      "form": "hohi",
       "steps": [
         {
           "kind": "sound",
-          "from": "ɾ",
-          "to": "r"
+          "from": "ʔ",
+          "to": "h"
+        },
+        {
+          "kind": "sound",
+          "from": "oː",
+          "to": "o"
+        },
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
         }
       ]
     },
@@ -9360,20 +9461,22 @@
           "e"
         ]
       },
-      "ipa": "ɕefeɕeare",
+      "ipa": "ɕefe",
       "segs": [
         "ɕ",
         "e",
         "f",
-        "e",
-        "ɕ",
-        "e",
-        "a",
-        "r",
         "e"
       ],
-      "form": "shefesheare",
-      "steps": []
+      "form": "shefe",
+      "steps": [
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "ɕeare"
+        }
+      ]
     },
     {
       "gloss": "float",
@@ -9513,22 +9616,16 @@
           "e"
         ]
       },
-      "ipa": "banlarateare",
+      "ipa": "banlar",
       "segs": [
         "b",
         "a",
         "n",
         "l",
         "a",
-        "r",
-        "a",
-        "t",
-        "e",
-        "a",
-        "r",
-        "e"
+        "r"
       ],
-      "form": "banlarateare",
+      "form": "banlar",
       "steps": [
         {
           "kind": "sound",
@@ -9539,6 +9636,12 @@
           "kind": "sound",
           "from": "d",
           "to": "t"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 6,
+          "kept": 2,
+          "lost": "ateare"
         }
       ]
     },
@@ -9609,17 +9712,14 @@
           "f"
         ]
       },
-      "ipa": "feamufu",
+      "ipa": "feam",
       "segs": [
         "f",
         "e",
         "a",
-        "m",
-        "u",
-        "f",
-        "u"
+        "m"
       ],
-      "form": "feamufu",
+      "form": "feam",
       "steps": [
         {
           "kind": "sound",
@@ -9630,6 +9730,12 @@
           "kind": "final vowel",
           "at": 6,
           "v": "u"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "ufu"
         }
       ]
     },
@@ -9655,22 +9761,24 @@
           "u"
         ]
       },
-      "ipa": "raeɕefu",
+      "ipa": "rae",
       "segs": [
         "r",
         "a",
-        "e",
-        "ɕ",
-        "e",
-        "f",
-        "u"
+        "e"
       ],
-      "form": "raeshefu",
+      "form": "rae",
       "steps": [
         {
           "kind": "sound",
           "from": "e˥",
           "to": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "ɕefu"
         }
       ]
     },
@@ -9681,27 +9789,45 @@
       ],
       "pos": "n",
       "domain": "weather",
-      "from": "old-feylau",
+      "from": "etolic",
       "source": {
-        "lang": "old-feylau",
+        "lang": "etolic",
         "gloss": "rain",
-        "ipa": "fiː˨",
+        "ipa": "hiɾo̞kʷu",
         "segs": [
-          "f",
-          "iː˨"
+          "h",
+          "i",
+          "ɾ",
+          "o̞",
+          "kʷ",
+          "u"
         ]
       },
-      "ipa": "fi",
+      "ipa": "hiroku",
       "segs": [
-        "f",
-        "i"
+        "h",
+        "i",
+        "r",
+        "o",
+        "k",
+        "u"
       ],
-      "form": "fi",
+      "form": "hiroku",
       "steps": [
         {
           "kind": "sound",
-          "from": "iː˨",
-          "to": "i"
+          "from": "ɾ",
+          "to": "r"
+        },
+        {
+          "kind": "sound",
+          "from": "o̞",
+          "to": "o"
+        },
+        {
+          "kind": "sound",
+          "from": "kʷ",
+          "to": "k"
         },
         {
           "kind": "homophony avoided",
@@ -9731,18 +9857,14 @@
           "u"
         ]
       },
-      "ipa": "raɕet͡ʃefu",
+      "ipa": "raɕe",
       "segs": [
         "r",
         "a",
         "ɕ",
-        "e",
-        "t͡ʃ",
-        "e",
-        "f",
-        "u"
+        "e"
       ],
-      "form": "rashechefu",
+      "form": "rashe",
       "steps": [
         {
           "kind": "sound",
@@ -9753,6 +9875,12 @@
           "kind": "cluster broken",
           "at": 3,
           "v": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "t͡ʃefu"
         }
       ]
     },
@@ -9934,18 +10062,15 @@
           "u"
         ]
       },
-      "ipa": "seɕonefu",
+      "ipa": "seɕon",
       "segs": [
         "s",
         "e",
         "ɕ",
         "o",
-        "n",
-        "e",
-        "f",
-        "u"
+        "n"
       ],
-      "form": "seshonefu",
+      "form": "seshon",
       "steps": [
         {
           "kind": "sound",
@@ -9956,6 +10081,12 @@
           "kind": "sound",
           "from": "e˥",
           "to": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "efu"
         }
       ]
     },
@@ -10026,18 +10157,14 @@
           "u"
         ]
       },
-      "ipa": "ʃuraβefu",
+      "ipa": "ʃura",
       "segs": [
         "ʃ",
         "u",
         "r",
-        "a",
-        "β",
-        "e",
-        "f",
-        "u"
+        "a"
       ],
-      "form": "shuravefu",
+      "form": "shura",
       "steps": [
         {
           "kind": "sound",
@@ -10048,6 +10175,12 @@
           "kind": "sound",
           "from": "e˥",
           "to": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "βefu"
         }
       ]
     },
@@ -10276,24 +10409,15 @@
           "f"
         ]
       },
-      "ipa": "ferjearkealafa",
+      "ipa": "ferje",
       "segs": [
         "f",
         "e",
         "r",
         "j",
-        "e",
-        "a",
-        "r",
-        "k",
-        "e",
-        "a",
-        "l",
-        "a",
-        "f",
-        "a"
+        "e"
       ],
-      "form": "feryearkealafa",
+      "form": "ferye",
       "steps": [
         {
           "kind": "sound",
@@ -10314,6 +10438,12 @@
           "kind": "final vowel",
           "at": 13,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 7,
+          "kept": 2,
+          "lost": "arkealafa"
         }
       ]
     },
@@ -10379,19 +10509,15 @@
           "u"
         ]
       },
-      "ipa": "fekenrefu",
+      "ipa": "feken",
       "segs": [
         "f",
         "e",
         "k",
         "e",
-        "n",
-        "r",
-        "e",
-        "f",
-        "u"
+        "n"
       ],
-      "form": "fekenrefu",
+      "form": "feken",
       "steps": [
         {
           "kind": "sound",
@@ -10407,6 +10533,12 @@
           "kind": "cluster broken",
           "at": 3,
           "v": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "refu"
         }
       ]
     },
@@ -10432,18 +10564,15 @@
           "u"
         ]
       },
-      "ipa": "haxewefu",
+      "ipa": "haxew",
       "segs": [
         "h",
         "a",
         "x",
         "e",
-        "w",
-        "e",
-        "f",
-        "u"
+        "w"
       ],
-      "form": "hakhewefu",
+      "form": "hakhew",
       "steps": [
         {
           "kind": "sound",
@@ -10454,6 +10583,12 @@
           "kind": "cluster broken",
           "at": 3,
           "v": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "efu"
         }
       ]
     },
@@ -10641,19 +10776,14 @@
           "f"
         ]
       },
-      "ipa": "kexaaxafa",
+      "ipa": "kexa",
       "segs": [
         "k",
         "e",
         "x",
-        "a",
-        "a",
-        "x",
-        "a",
-        "f",
         "a"
       ],
-      "form": "kekhaakhafa",
+      "form": "kekha",
       "steps": [
         {
           "kind": "sound",
@@ -10664,6 +10794,12 @@
           "kind": "final vowel",
           "at": 8,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "axafa"
         }
       ]
     },
@@ -10693,22 +10829,13 @@
           "β"
         ]
       },
-      "ipa": "keeβearexuβu",
+      "ipa": "kee",
       "segs": [
         "k",
         "e",
-        "e",
-        "β",
-        "e",
-        "a",
-        "r",
-        "e",
-        "x",
-        "u",
-        "β",
-        "u"
+        "e"
       ],
-      "form": "keevearekhuvu",
+      "form": "kee",
       "steps": [
         {
           "kind": "sound",
@@ -10729,6 +10856,12 @@
           "kind": "final vowel",
           "at": 11,
           "v": "u"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 7,
+          "kept": 2,
+          "lost": "βearexuβu"
         }
       ]
     },
@@ -10755,18 +10888,14 @@
           "o"
         ]
       },
-      "ipa": "kemaxowo",
+      "ipa": "kema",
       "segs": [
         "k",
         "e",
         "m",
-        "a",
-        "x",
-        "o",
-        "w",
-        "o"
+        "a"
       ],
-      "form": "kemakhowo",
+      "form": "kema",
       "steps": [
         {
           "kind": "sound",
@@ -10777,6 +10906,12 @@
           "kind": "sound",
           "from": "xʷ",
           "to": "x"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "xowo"
         }
       ]
     },
@@ -10808,24 +10943,15 @@
           "e̞"
         ]
       },
-      "ipa": "kearaxealafeje",
+      "ipa": "keara",
       "segs": [
         "k",
         "e",
         "a",
         "r",
-        "a",
-        "x",
-        "e",
-        "a",
-        "l",
-        "a",
-        "f",
-        "e",
-        "j",
-        "e"
+        "a"
       ],
-      "form": "kearakhealafeye",
+      "form": "keara",
       "steps": [
         {
           "kind": "sound",
@@ -10841,6 +10967,12 @@
           "kind": "cluster broken",
           "at": 11,
           "v": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 8,
+          "kept": 3,
+          "lost": "xealafeje"
         }
       ]
     },
@@ -10918,25 +11050,14 @@
           "a"
         ]
       },
-      "ipa": "kebehwekesearɕa",
+      "ipa": "kebe",
       "segs": [
         "k",
         "e",
         "b",
-        "e",
-        "h",
-        "w",
-        "e",
-        "k",
-        "e",
-        "s",
-        "e",
-        "a",
-        "r",
-        "ɕ",
-        "a"
+        "e"
       ],
-      "form": "kebehwekesearsha",
+      "form": "kebe",
       "steps": [
         {
           "kind": "sound",
@@ -10957,6 +11078,12 @@
           "kind": "cluster broken",
           "at": 8,
           "v": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 7,
+          "kept": 2,
+          "lost": "hwekesearɕa"
         }
       ]
     },
@@ -10982,22 +11109,27 @@
           "o"
         ]
       },
-      "ipa": "kearolo",
+      "ipa": "kearol",
       "segs": [
         "k",
         "e",
         "a",
         "r",
         "o",
-        "l",
-        "o"
+        "l"
       ],
-      "form": "kearolo",
+      "form": "kearol",
       "steps": [
         {
           "kind": "sound",
           "from": "kʰ",
           "to": "k"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 3,
+          "lost": "o"
         }
       ]
     },
@@ -11070,7 +11202,7 @@
           "o"
         ]
       },
-      "ipa": "kefuβolo",
+      "ipa": "kefuβol",
       "segs": [
         "k",
         "e",
@@ -11078,15 +11210,20 @@
         "u",
         "β",
         "o",
-        "l",
-        "o"
+        "l"
       ],
-      "form": "kefuvolo",
+      "form": "kefuvol",
       "steps": [
         {
           "kind": "sound",
           "from": "kʰ",
           "to": "k"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 3,
+          "lost": "o"
         }
       ]
     },
@@ -11191,23 +11328,27 @@
           "r"
         ]
       },
-      "ipa": "kemaxear",
+      "ipa": "kemaxe",
       "segs": [
         "k",
         "e",
         "m",
         "a",
         "x",
-        "e",
-        "a",
-        "r"
+        "e"
       ],
-      "form": "kemakhear",
+      "form": "kemakhe",
       "steps": [
         {
           "kind": "sound",
           "from": "kʰ",
           "to": "k"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 3,
+          "lost": "ar"
         }
       ]
     },
@@ -11235,20 +11376,15 @@
           "o"
         ]
       },
-      "ipa": "keʃejealao",
+      "ipa": "keʃej",
       "segs": [
         "k",
         "e",
         "ʃ",
         "e",
-        "j",
-        "e",
-        "a",
-        "l",
-        "a",
-        "o"
+        "j"
       ],
-      "form": "kesheyealao",
+      "form": "keshey",
       "steps": [
         {
           "kind": "sound",
@@ -11259,6 +11395,12 @@
           "kind": "cluster broken",
           "at": 3,
           "v": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 6,
+          "kept": 2,
+          "lost": "ealao"
         }
       ]
     },
@@ -11286,20 +11428,14 @@
           "β"
         ]
       },
-      "ipa": "kenahaleβe",
+      "ipa": "kena",
       "segs": [
         "k",
         "e",
         "n",
-        "a",
-        "h",
-        "a",
-        "l",
-        "e",
-        "β",
-        "e"
+        "a"
       ],
-      "form": "kenahaleve",
+      "form": "kena",
       "steps": [
         {
           "kind": "sound",
@@ -11315,6 +11451,12 @@
           "kind": "final vowel",
           "at": 9,
           "v": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "haleβe"
         }
       ]
     },
@@ -11692,19 +11834,16 @@
           "f"
         ]
       },
-      "ipa": "kefearefe",
+      "ipa": "kefear",
       "segs": [
         "k",
         "e",
         "f",
         "e",
         "a",
-        "r",
-        "e",
-        "f",
-        "e"
+        "r"
       ],
-      "form": "kefearefe",
+      "form": "kefear",
       "steps": [
         {
           "kind": "sound",
@@ -11715,6 +11854,12 @@
           "kind": "final vowel",
           "at": 8,
           "v": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 3,
+          "lost": "efe"
         }
       ]
     },
@@ -11893,28 +12038,27 @@
       ],
       "pos": "n",
       "domain": "kinship",
-      "from": "old-feylau",
+      "from": "threch",
       "source": {
-        "lang": "old-feylau",
+        "lang": "threch",
         "gloss": "daughter",
-        "ipa": "awo",
+        "ipa": "fĩ",
         "segs": [
-          "a",
-          "w",
-          "o"
+          "f",
+          "ĩ"
         ]
       },
-      "ipa": "awo",
+      "ipa": "fi",
       "segs": [
-        "a",
-        "w",
-        "o"
+        "f",
+        "i"
       ],
-      "form": "awo",
+      "form": "fi",
       "steps": [
         {
-          "kind": "homophony avoided",
-          "note": "Threch's word sounded like another pidgin word"
+          "kind": "sound",
+          "from": "ĩ",
+          "to": "i"
         }
       ]
     },
@@ -12009,25 +12153,14 @@
           "n"
         ]
       },
-      "ipa": "kefaxokeɕealana",
+      "ipa": "kefa",
       "segs": [
         "k",
         "e",
         "f",
-        "a",
-        "x",
-        "o",
-        "k",
-        "e",
-        "ɕ",
-        "e",
-        "a",
-        "l",
-        "a",
-        "n",
         "a"
       ],
-      "form": "kefakhokeshealana",
+      "form": "kefa",
       "steps": [
         {
           "kind": "sound",
@@ -12053,6 +12186,12 @@
           "kind": "final vowel",
           "at": 14,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 8,
+          "kept": 2,
+          "lost": "xokeɕealana"
         }
       ]
     },
@@ -12180,19 +12319,13 @@
           "e̞"
         ]
       },
-      "ipa": "faaket͡ʃene",
+      "ipa": "faa",
       "segs": [
         "f",
         "a",
-        "a",
-        "k",
-        "e",
-        "t͡ʃ",
-        "e",
-        "n",
-        "e"
+        "a"
       ],
-      "form": "faakechene",
+      "form": "faa",
       "steps": [
         {
           "kind": "sound",
@@ -12203,6 +12336,12 @@
           "kind": "cluster broken",
           "at": 4,
           "v": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "ket͡ʃene"
         }
       ]
     },
@@ -12313,31 +12452,33 @@
       ],
       "pos": "n",
       "domain": "animal",
-      "from": "threch",
+      "from": "etolic",
       "source": {
-        "lang": "threch",
+        "lang": "etolic",
         "gloss": "cow",
-        "ipa": "nawe̞",
+        "ipa": "hjaɾi",
         "segs": [
-          "n",
+          "h",
+          "j",
           "a",
-          "w",
-          "e̞"
+          "ɾ",
+          "i"
         ]
       },
-      "ipa": "nawe",
+      "ipa": "hjari",
       "segs": [
-        "n",
+        "h",
+        "j",
         "a",
-        "w",
-        "e"
+        "r",
+        "i"
       ],
-      "form": "nawe",
+      "form": "hyari",
       "steps": [
         {
           "kind": "sound",
-          "from": "e̞",
-          "to": "e"
+          "from": "ɾ",
+          "to": "r"
         }
       ]
     },
@@ -12385,38 +12526,45 @@
       ],
       "pos": "n",
       "domain": "animal",
-      "from": "etolic",
+      "from": "old-feylau",
       "source": {
-        "lang": "etolic",
+        "lang": "old-feylau",
         "gloss": "sheep",
-        "ipa": "hwo̞ɾu",
+        "ipa": "wəxi˨t͡ɕa˨",
         "segs": [
-          "h",
           "w",
-          "o̞",
-          "ɾ",
-          "u"
+          "ə",
+          "x",
+          "i˨",
+          "t͡ɕ",
+          "a˨"
         ]
       },
-      "ipa": "hworu",
+      "ipa": "wəxit͡ʃa",
       "segs": [
-        "h",
         "w",
-        "o",
-        "r",
-        "u"
+        "ə",
+        "x",
+        "i",
+        "t͡ʃ",
+        "a"
       ],
-      "form": "hworu",
+      "form": "wekhicha",
       "steps": [
         {
           "kind": "sound",
-          "from": "o̞",
-          "to": "o"
+          "from": "i˨",
+          "to": "i"
         },
         {
           "kind": "sound",
-          "from": "ɾ",
-          "to": "r"
+          "from": "t͡ɕ",
+          "to": "t͡ʃ"
+        },
+        {
+          "kind": "sound",
+          "from": "a˨",
+          "to": "a"
         }
       ]
     },
@@ -12568,18 +12716,14 @@
           "e"
         ]
       },
-      "ipa": "nəʃuhene",
+      "ipa": "nəʃu",
       "segs": [
         "n",
         "ə",
         "ʃ",
-        "u",
-        "h",
-        "e",
-        "n",
-        "e"
+        "u"
       ],
-      "form": "neshuhene",
+      "form": "neshu",
       "steps": [
         {
           "kind": "sound",
@@ -12600,6 +12744,12 @@
           "kind": "cluster broken",
           "at": 5,
           "v": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "hene"
         }
       ]
     },
@@ -12639,41 +12789,35 @@
       ],
       "pos": "n",
       "domain": "war",
-      "from": "etolic",
+      "from": "shrewa",
       "source": {
-        "lang": "etolic",
+        "lang": "shrewa",
         "gloss": "sword",
-        "ipa": "kʷo̞ɾo̞",
+        "ipa": "rat͡ɕama",
         "segs": [
-          "kʷ",
-          "o̞",
-          "ɾ",
-          "o̞"
+          "r",
+          "a",
+          "t͡ɕ",
+          "a",
+          "m",
+          "a"
         ]
       },
-      "ipa": "koro",
+      "ipa": "rat͡ʃama",
       "segs": [
-        "k",
-        "o",
         "r",
-        "o"
+        "a",
+        "t͡ʃ",
+        "a",
+        "m",
+        "a"
       ],
-      "form": "koro",
+      "form": "rachama",
       "steps": [
         {
           "kind": "sound",
-          "from": "kʷ",
-          "to": "k"
-        },
-        {
-          "kind": "sound",
-          "from": "o̞",
-          "to": "o"
-        },
-        {
-          "kind": "sound",
-          "from": "ɾ",
-          "to": "r"
+          "from": "t͡ɕ",
+          "to": "t͡ʃ"
         }
       ]
     },
@@ -12700,24 +12844,25 @@
           "u"
         ]
       },
-      "ipa": "hanaβehau",
+      "ipa": "hana",
       "segs": [
         "h",
         "a",
         "n",
-        "a",
-        "β",
-        "e",
-        "h",
-        "a",
-        "u"
+        "a"
       ],
-      "form": "hanavehau",
+      "form": "hana",
       "steps": [
         {
           "kind": "cluster broken",
           "at": 1,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "βehau"
         }
       ]
     },
@@ -12745,19 +12890,15 @@
           "j"
         ]
       },
-      "ipa": "hesolesej",
+      "ipa": "hesol",
       "segs": [
         "h",
         "e",
         "s",
         "o",
-        "l",
-        "e",
-        "s",
-        "e",
-        "j"
+        "l"
       ],
-      "form": "hesolesey",
+      "form": "hesol",
       "steps": [
         {
           "kind": "sound",
@@ -12768,6 +12909,12 @@
           "kind": "sound",
           "from": "e̞˥",
           "to": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "esej"
         }
       ]
     },
@@ -12856,35 +13003,35 @@
       ],
       "pos": "n",
       "domain": "time",
-      "from": "threch",
+      "from": "etolic",
       "source": {
-        "lang": "threch",
+        "lang": "etolic",
         "gloss": "evening",
-        "ipa": "raahorao",
+        "ipa": "ʔwiwe",
         "segs": [
-          "r",
-          "a",
-          "a",
-          "h",
-          "o",
-          "r",
-          "a",
-          "o"
+          "ʔ",
+          "w",
+          "i",
+          "w",
+          "e"
         ]
       },
-      "ipa": "raahorao",
+      "ipa": "hwiwe",
       "segs": [
-        "r",
-        "a",
-        "a",
         "h",
-        "o",
-        "r",
-        "a",
-        "o"
+        "w",
+        "i",
+        "w",
+        "e"
       ],
-      "form": "raahorao",
-      "steps": []
+      "form": "hwiwe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ʔ",
+          "to": "h"
+        }
+      ]
     },
     {
       "gloss": "sickness",
@@ -12951,43 +13098,44 @@
       ],
       "pos": "n",
       "domain": "body",
-      "from": "threch",
+      "from": "etolic",
       "source": {
-        "lang": "threch",
+        "lang": "etolic",
         "gloss": "hunger",
-        "ipa": "noruxasje̞s",
+        "ipa": "enuho̞ɾe",
         "segs": [
+          "e",
           "n",
-          "o",
-          "r",
           "u",
-          "x",
-          "a",
-          "s",
-          "j",
-          "e̞",
-          "s"
+          "h",
+          "o̞",
+          "ɾ",
+          "e"
         ]
       },
-      "ipa": "noruxasjes",
+      "ipa": "enu",
       "segs": [
-        "n",
-        "o",
-        "r",
-        "u",
-        "x",
-        "a",
-        "s",
-        "j",
         "e",
-        "s"
+        "n",
+        "u"
       ],
-      "form": "norukhasyes",
+      "form": "enu",
       "steps": [
         {
           "kind": "sound",
-          "from": "e̞",
-          "to": "e"
+          "from": "o̞",
+          "to": "o"
+        },
+        {
+          "kind": "sound",
+          "from": "ɾ",
+          "to": "r"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "hore"
         }
       ]
     },
@@ -13044,8 +13192,8 @@
       "english": "I give you fish.",
       "words": [
         {
-          "form": "safearasha",
-          "ipa": "safearaɕa",
+          "form": "safe",
+          "ipa": "safe",
           "gloss": "I"
         },
         {
@@ -13064,8 +13212,8 @@
           "gloss": "give"
         }
       ],
-      "form": "safearasha neale nwefu shasalar.",
-      "ipa": "safearaɕa neale nwefu ɕasalar",
+      "form": "safe neale nwefu shasalar.",
+      "ipa": "safe neale nwefu ɕasalar",
       "gloss": "I you (sg) fish give"
     },
     {
@@ -13100,8 +13248,8 @@
           "gloss": "boat"
         },
         {
-          "form": "kasharasha",
-          "ipa": "kaɕaraɕa",
+          "form": "kashar",
+          "ipa": "kaɕar",
           "gloss": "this"
         },
         {
@@ -13110,21 +13258,21 @@
           "gloss": "big"
         }
       ],
-      "form": "mreso kasharasha keshano.",
-      "ipa": "mreso kaɕaraɕa keɕano",
+      "form": "mreso kashar keshano.",
+      "ipa": "mreso kaɕar keɕano",
       "gloss": "boat this big"
     },
     {
       "english": "The man did not see the ship.",
       "words": [
         {
-          "form": "nakhekosho",
-          "ipa": "naxekoɕo",
+          "form": "nakhe",
+          "ipa": "naxe",
           "gloss": "man (human)"
         },
         {
-          "form": "bufonofo",
-          "ipa": "bufonofo",
+          "form": "bufon",
+          "ipa": "bufon",
           "gloss": "ship"
         },
         {
@@ -13133,13 +13281,13 @@
           "gloss": "not"
         },
         {
-          "form": "kushearentukhevare",
-          "ipa": "kuɕearentuxeβare",
+          "form": "kushe",
+          "ipa": "kuɕe",
           "gloss": "see"
         }
       ],
-      "form": "nakhekosho bufonofo kearo kushearentukhevare.",
-      "ipa": "naxekoɕo bufonofo kearo kuɕearentuxeβare",
+      "form": "nakhe bufon kearo kushe.",
+      "ipa": "naxe bufon kearo kuɕe",
       "gloss": "man (human) ship not see"
     },
     {
@@ -13156,13 +13304,13 @@
           "gloss": "we"
         },
         {
-          "form": "kofomaakesenye",
-          "ipa": "kofomaakesenje",
+          "form": "kofom",
+          "ipa": "kofom",
           "gloss": "to"
         },
         {
-          "form": "roveyease",
-          "ipa": "roβejease",
+          "form": "paha",
+          "ipa": "paha",
           "gloss": "market"
         },
         {
@@ -13171,8 +13319,8 @@
           "gloss": "go"
         }
       ],
-      "form": "leaa she kofomaakesenye roveyease keare.",
-      "ipa": "leaa ʃe kofomaakesenje roβejease keare",
+      "form": "leaa she kofom paha keare.",
+      "ipa": "leaa ʃe kofom paha keare",
       "gloss": "tomorrow we to market go"
     },
     {
@@ -13184,8 +13332,8 @@
           "gloss": "merchant"
         },
         {
-          "form": "reshearesor",
-          "ipa": "reɕearesor",
+          "form": "reshear",
+          "ipa": "reɕear",
           "gloss": "house"
         },
         {
@@ -13194,8 +13342,8 @@
           "gloss": "far"
         }
       ],
-      "form": "kekhe reshearesor rus.",
-      "ipa": "kexe reɕearesor rus",
+      "form": "kekhe reshear rus.",
+      "ipa": "kexe reɕear rus",
       "gloss": "merchant house far"
     },
     {
@@ -13207,8 +13355,8 @@
           "gloss": "you (sg)"
         },
         {
-          "form": "kanrearawar",
-          "ipa": "kanrearawar",
+          "form": "kanre",
+          "ipa": "kanre",
           "gloss": "what"
         },
         {
@@ -13217,16 +13365,16 @@
           "gloss": "want"
         }
       ],
-      "form": "neale kanrearawar fevi?",
-      "ipa": "neale kanrearawar fəβi?",
+      "form": "neale kanre fevi?",
+      "ipa": "neale kanre fəβi?",
       "gloss": "you (sg) what want"
     },
     {
       "english": "I have already eaten.",
       "words": [
         {
-          "form": "safearasha",
-          "ipa": "safearaɕa",
+          "form": "safe",
+          "ipa": "safe",
           "gloss": "I"
         },
         {
@@ -13240,16 +13388,16 @@
           "gloss": "COMPL"
         }
       ],
-      "form": "safearasha mesokho afeve.",
-      "ipa": "safearaɕa mesoxo afeβe",
+      "form": "safe mesokho afeve.",
+      "ipa": "safe mesoxo afeβe",
       "gloss": "I eat COMPL"
     },
     {
       "english": "I will come again soon.",
       "words": [
         {
-          "form": "safearasha",
-          "ipa": "safearaɕa",
+          "form": "safe",
+          "ipa": "safe",
           "gloss": "I"
         },
         {
@@ -13258,26 +13406,26 @@
           "gloss": "FUT"
         },
         {
-          "form": "sesearare",
-          "ipa": "sesearare",
+          "form": "sese",
+          "ipa": "sese",
           "gloss": "come"
         },
         {
-          "form": "kekhareshe",
-          "ipa": "kexareɕe",
+          "form": "kekhar",
+          "ipa": "kexar",
           "gloss": "again"
         }
       ],
-      "form": "safearasha fye sesearare kekhareshe.",
-      "ipa": "safearaɕa fje sesearare kexareɕe",
+      "form": "safe fye sese kekhar.",
+      "ipa": "safe fje sese kexar",
       "gloss": "I FUT come again"
     },
     {
       "english": "Give me water.",
       "words": [
         {
-          "form": "safearasha",
-          "ipa": "safearaɕa",
+          "form": "safe",
+          "ipa": "safe",
           "gloss": "I"
         },
         {
@@ -13291,26 +13439,26 @@
           "gloss": "give"
         }
       ],
-      "form": "safearasha shenlofu shasalar.",
-      "ipa": "safearaɕa ɕenlofu ɕasalar",
+      "form": "safe shenlofu shasalar.",
+      "ipa": "safe ɕenlofu ɕasalar",
       "gloss": "I water give"
     },
     {
       "english": "The price is good.",
       "words": [
         {
-          "form": "renomopo",
-          "ipa": "renomopo",
+          "form": "renom",
+          "ipa": "renom",
           "gloss": "price"
         },
         {
-          "form": "kepeleyekhe",
-          "ipa": "kepelejexe",
+          "form": "kepel",
+          "ipa": "kepel",
           "gloss": "good"
         }
       ],
-      "form": "renomopo kepeleyekhe.",
-      "ipa": "renomopo kepelejexe",
+      "form": "renom kepel.",
+      "ipa": "renom kepel",
       "gloss": "price good"
     }
   ],
@@ -13319,15 +13467,27 @@
       "lang": "threch",
       "loans": [
         {
+          "gloss": "buy",
+          "form": "ni",
+          "ipa": "ni",
+          "origin": "etolic"
+        },
+        {
           "gloss": "pay",
           "form": "chyalibi",
           "ipa": "t͡ʃjalibi",
           "origin": "shrewa"
         },
         {
+          "gloss": "market",
+          "form": "paha",
+          "ipa": "paha",
+          "origin": "etolic"
+        },
+        {
           "gloss": "silver",
-          "form": "nuswohino",
-          "ipa": "nuswohino",
+          "form": "nuswo",
+          "ipa": "nuswo",
           "origin": "shrewa"
         },
         {
@@ -13338,9 +13498,62 @@
         },
         {
           "gloss": "hook",
-          "form": "neshuhene",
-          "ipa": "nəʃuhene",
+          "form": "neshu",
+          "ipa": "nəʃu",
           "origin": "old-feylau"
+        }
+      ]
+    },
+    {
+      "lang": "etolic",
+      "loans": [
+        {
+          "gloss": "sell",
+          "form": "meshas",
+          "ipa": "meɕas",
+          "origin": "threch"
+        },
+        {
+          "gloss": "trade",
+          "form": "nokhar",
+          "ipa": "noxar",
+          "origin": "threch"
+        },
+        {
+          "gloss": "pay",
+          "form": "chyalibi",
+          "ipa": "t͡ʃjalibi",
+          "origin": "shrewa"
+        },
+        {
+          "gloss": "price",
+          "form": "renom",
+          "ipa": "renom",
+          "origin": "threch"
+        },
+        {
+          "gloss": "money",
+          "form": "iri",
+          "ipa": "iri",
+          "origin": "threch"
+        },
+        {
+          "gloss": "merchant",
+          "form": "kekhe",
+          "ipa": "kexe",
+          "origin": "threch"
+        },
+        {
+          "gloss": "gold",
+          "form": "shaha",
+          "ipa": "ɕaha",
+          "origin": "threch"
+        },
+        {
+          "gloss": "silver",
+          "form": "nuswo",
+          "ipa": "nuswo",
+          "origin": "shrewa"
         }
       ]
     },
@@ -13349,20 +13562,20 @@
       "loans": [
         {
           "gloss": "buy",
-          "form": "she",
-          "ipa": "ɕe",
-          "origin": "threch"
+          "form": "ni",
+          "ipa": "ni",
+          "origin": "etolic"
         },
         {
           "gloss": "sell",
-          "form": "meshasearovolbe",
-          "ipa": "meɕasearoβolbe",
+          "form": "meshas",
+          "ipa": "meɕas",
           "origin": "threch"
         },
         {
           "gloss": "trade",
-          "form": "nokharear",
-          "ipa": "noxarear",
+          "form": "nokhar",
+          "ipa": "noxar",
           "origin": "threch"
         },
         {
@@ -13373,8 +13586,8 @@
         },
         {
           "gloss": "price",
-          "form": "renomopo",
-          "ipa": "renomopo",
+          "form": "renom",
+          "ipa": "renom",
           "origin": "threch"
         },
         {
@@ -13385,62 +13598,9 @@
         },
         {
           "gloss": "market",
-          "form": "roveyease",
-          "ipa": "roβejease",
-          "origin": "threch"
-        },
-        {
-          "gloss": "merchant",
-          "form": "kekhe",
-          "ipa": "kexe",
-          "origin": "threch"
-        }
-      ]
-    },
-    {
-      "lang": "etolic",
-      "loans": [
-        {
-          "gloss": "buy",
-          "form": "she",
-          "ipa": "ɕe",
-          "origin": "threch"
-        },
-        {
-          "gloss": "sell",
-          "form": "meshasearovolbe",
-          "ipa": "meɕasearoβolbe",
-          "origin": "threch"
-        },
-        {
-          "gloss": "trade",
-          "form": "nokharear",
-          "ipa": "noxarear",
-          "origin": "threch"
-        },
-        {
-          "gloss": "pay",
-          "form": "chyalibi",
-          "ipa": "t͡ʃjalibi",
-          "origin": "shrewa"
-        },
-        {
-          "gloss": "price",
-          "form": "renomopo",
-          "ipa": "renomopo",
-          "origin": "threch"
-        },
-        {
-          "gloss": "money",
-          "form": "iri",
-          "ipa": "iri",
-          "origin": "threch"
-        },
-        {
-          "gloss": "market",
-          "form": "roveyease",
-          "ipa": "roβejease",
-          "origin": "threch"
+          "form": "paha",
+          "ipa": "paha",
+          "origin": "etolic"
         },
         {
           "gloss": "merchant",
@@ -13455,26 +13615,26 @@
       "loans": [
         {
           "gloss": "buy",
-          "form": "she",
-          "ipa": "ɕe",
-          "origin": "threch"
+          "form": "ni",
+          "ipa": "ni",
+          "origin": "etolic"
         },
         {
           "gloss": "sell",
-          "form": "meshasearovolbe",
-          "ipa": "meɕasearoβolbe",
+          "form": "meshas",
+          "ipa": "meɕas",
           "origin": "threch"
         },
         {
           "gloss": "trade",
-          "form": "nokharear",
-          "ipa": "noxarear",
+          "form": "nokhar",
+          "ipa": "noxar",
           "origin": "threch"
         },
         {
           "gloss": "price",
-          "form": "renomopo",
-          "ipa": "renomopo",
+          "form": "renom",
+          "ipa": "renom",
           "origin": "threch"
         },
         {
@@ -13485,9 +13645,9 @@
         },
         {
           "gloss": "market",
-          "form": "roveyease",
-          "ipa": "roβejease",
-          "origin": "threch"
+          "form": "paha",
+          "ipa": "paha",
+          "origin": "etolic"
         },
         {
           "gloss": "merchant",
@@ -13497,11 +13657,13 @@
         },
         {
           "gloss": "gold",
-          "form": "shahashahara",
-          "ipa": "ɕahaɕahara",
+          "form": "shaha",
+          "ipa": "ɕaha",
           "origin": "threch"
         }
       ]
     }
-  ]
+  ],
+  "laterCreole": null,
+  "creolesNearby": []
 }
