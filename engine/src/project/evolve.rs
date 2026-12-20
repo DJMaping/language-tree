@@ -18,7 +18,7 @@ use crate::rng::{derive_js, Rng};
 use crate::soundchange::apply::{diff_inventories, evolve_lexicon, inventory_from_lexicon, LexOpts as ApplyOpts};
 use crate::syntax::drift::{apply_syntax_changes, contact_weight, core_case_distinctness, plan_syntax_change};
 use crate::syntax::parameters::generate_syntax;
-use crate::types::{truthy, Categories, Entry, History, Inventory, Paradigm, Ph, Phonotactics, Rest, Rule, Word};
+use crate::types::{truthy, Categories, Entry, History, Inventory, Ph, Phonotactics, Rest, Rule, Word};
 use indexmap::{IndexMap, IndexSet};
 use serde_json::{json, Map, Value};
 use std::borrow::Cow;
@@ -560,7 +560,10 @@ pub fn evolve(parent: &PState, cs: &Value, opts: EvOpts) -> Result<PState, Strin
         Some(v) => { let ch = v.iter().map(|c| matches!(c, Cow::Owned(_))).collect(); (cows(v), ch) }
     };
     for i in 0..repaired.len() {
-        if !reduced.changed[i] && !gchanged[i] { continue; }
+        // (reduceFrequent gives a second word of one form the form it decided for the first, the same array where
+        // that one was left alone: a word sharing its form with another, a second sense, is then itself, `e`)
+        let reduced_i = reduced.changed[i] && !same_form(&repaired[i].form, &reduced.entries[i].form);
+        if !reduced_i && !gchanged[i] { continue; }
         let before = &repaired[i];
         let after = &entries_reduced[i];
         let h = history_for(&mut histories, &before.id, &before.form, &stage_id);

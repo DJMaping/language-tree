@@ -422,7 +422,14 @@ pub fn apply_replacements(entries: &[Entry], events: &[Value], pt: Option<&PtVie
         by_id.insert(key(ev.get("from")).unwrap(), i);
         by_id.insert(to, j);
     }
-    for e in out.iter_mut() { e.rest.retain(|_, v| !is_undef(v)); }
+    // A key the JS set to `undefined` keeps its place in the object through every later spread (JSON leaves it out):
+    // the entry's key order remembers the slot, so a value set there later (another call, a later stage) lands in it.
+    for e in out.iter_mut() {
+        if !e.rest.values().any(is_undef) { continue; }
+        let keys: Vec<String> = match serde_json::to_value(&*e) { Ok(Value::Object(m)) => m.keys().cloned().collect(), _ => vec![] };
+        e.key_order = crate::js::KeyOrder(Some(keys.into()));
+        e.rest.retain(|_, v| !is_undef(v));
+    }
     Ok(out)
 }
 /// An object of the keys whose values are defined (an undefined value drops its key from the JSON).

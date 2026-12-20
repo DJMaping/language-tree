@@ -17,11 +17,10 @@ use crate::lexicon::{environment as env_words, faith, learned, modern, species};
 use crate::lexicon::modern::{CoinOpts, Modern, LASTNU_FROM};
 use crate::lexicon::modern::MODERN;
 use crate::morphology::evidentials::evidential_state;
-use crate::phonology::phonotactics::{stress_rule, syllabify, PtView};
+use crate::phonology::phonotactics::{stress_rule, syllabify};
 use crate::phonology::profile::{mine_profile, ProfileOpts};
 use crate::phonology::romanise::{build_romanisation, freeze_spellings};
-use crate::rng::{derive_js, Rng};
-use crate::soundchange::apply::LexOpts as _ApplyOpts;
+use crate::rng::derive_js;
 use crate::soundchange::catalogue::CATALOGUE;
 use crate::soundchange::generate::{generate_change_set, rate_warning, retime, Edge, GenState};
 use crate::soundchange::rule::{apply_rule, RuleCtx};
@@ -34,7 +33,6 @@ use state::{num, PState, F};
 use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
-use std::sync::Arc;
 
 macro_rules! rng { ($($p:expr),+ $(,)?) => { derive_js(&[$(&$p as &dyn JsStr),+]) }; }
 
@@ -1143,5 +1141,3 @@ impl Project {
 /// `+x` as a comparison reads it (null 0, undefined NaN).
 fn jsnum(v: &Value) -> f64 { if v.is_null() { 0.0 } else { v.as_f64().unwrap_or(f64::NAN) } }
 fn entered(e: &Entry) -> Option<f64> { nn(e.get("enteredAt")).map(|v| v.as_f64().unwrap_or(f64::NAN)) }
-#[allow(dead_code)]
-fn _unused(_: _ApplyOpts, _: Arc<()>) {}

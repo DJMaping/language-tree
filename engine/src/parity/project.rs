@@ -109,6 +109,7 @@ pub fn run_file(file: &str, all: bool, full: bool) -> bool {
                         if let (Ok(t), Some(s)) = (std::fs::read_to_string(&dump), &st_val) {
                             let js_v: Value = serde_json::from_str(&t).expect("dump");
                             let rs_v = s.to_value();
+                            if full { let _ = std::fs::write(dump_dir.join(format!("{}.rust.json", tag)), stringify(&rs_v)); }
                             if let Some((p, a, b)) = super::first_diff(&js_v, &rs_v, "state") { println!("  at {}\n  js:   {}\n  rust: {}", p, a, b); }
                         }
                     }
