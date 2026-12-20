@@ -45,8 +45,8 @@ function setup(inv, pt, ctx) {
 // ── real languages ───────────────────────────────────────────────────────────────────────────────────────────
 let basePt = null, baseEntry = null;
 const stripProbe = (e) => ({ ...e, histories: undefined });
-for (const id of langs) {
-    const st = stateInWorld(id);
+for (const [id, yr] of langs.flatMap((l) => [[l, undefined], [l, 1765]])) {   // no year (no loans) and 1765 (the app's language, loans in)
+    const st = stateInWorld(id, yr);
     const words = st.entries.filter((e) => e.form?.length);
     const probe = g.sample(words, 80).map(stripProbe);
     const inv = st.inventory, pt = st.phonotactics;

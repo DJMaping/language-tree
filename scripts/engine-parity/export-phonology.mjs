@@ -318,7 +318,8 @@ if (doing('tidy')) {
                 if (g.bool(0.01)) form = [...form, g.pick(CONS)];
                 if (g.bool(0.01)) form = [...form, g.pick(VOWS)];
                 if (g.bool(0.01) && form.length) form = [form[0], form[0], form[0], ...form];
-                const x = { ...e, form, ipa: form.map((p) => p.ipa).join('') };
+                // (a copy: two homophones of a real state can share one form array, which reduceFrequent reads as `form === e.form`; a JSON case cannot carry that, and project/evolve.rs keeps the identity itself, `shares_array`)
+                const x = { ...e, form: [...form], ipa: form.map((p) => p.ipa).join('') };
                 if (g.bool(0.2)) x.compoundOf = ['a', 'b'];
                 if (g.bool(0.05)) x.wider = true;
                 return x;

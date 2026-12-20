@@ -7,7 +7,7 @@
  */
 import * as G from '../../js/engine/morphology/gender.js';
 import { derive } from '../../js/engine/rng.js';
-import { run, write, plain } from './plain.mjs';
+import { run, write, plain, YEAR } from './plain.mjs';
 import { pack } from './pack.mjs';
 
 // a case's entries go packed (pack.mjs); the wrappers below unpack them
@@ -37,7 +37,7 @@ const langs = li > 0 ? process.argv[li + 1].split(',') : ['casan', 'rterrider', 
 const { stateInWorld } = await import('../world.js');
 let words = 0;
 for (const id of langs) {
-    const real = plain(stateInWorld(id).entries);
+    const real = plain(stateInWorld(id, YEAR).entries);
     // link targets: real words only (their links are the lexicon's own, and never a cycle)
     const targets = real.map((e) => e.id);
     const syn = [];

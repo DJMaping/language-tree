@@ -17,7 +17,7 @@
 import module from 'node:module';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { plain, write } from './plain.mjs';
+import { plain, write, YEAR } from './plain.mjs';
 
 const ALL = ['naming', 'numbase', 'colour', 'replacement', 'colexify', 'irregular'];
 const want = new Set(process.argv.slice(2).filter((a) => !a.startsWith('--')));
@@ -102,7 +102,7 @@ export function mergeFamilyCache() {}` };
 const world = await import('../world.js');
 const states = new Map();
 const t0 = Date.now();
-for (const id of LANGS) states.set(id, world.stateInWorld(id));
+for (const id of LANGS) states.set(id, world.stateInWorld(id, YEAR));
 console.log(`built ${LANGS.length} languages in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
 
 const NB = await import('../../js/engine/lexicon/numbase.js?orig');

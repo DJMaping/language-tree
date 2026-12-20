@@ -6,7 +6,7 @@
  */
 import * as T from '../../js/engine/lexicon/therapy.js';
 import { derive } from '../../js/engine/rng.js';
-import { write, plain } from './plain.mjs';
+import { write, plain, YEAR } from './plain.mjs';
 import { stateInWorld } from '../world.js';
 
 const li = process.argv.indexOf('--lang');
@@ -14,7 +14,7 @@ const langs = li > 0 ? process.argv[li + 1].split(',') : ['casan', 'trian', 'old
 const g = derive('parity', 'therapy', 'inputs');
 const cases = [{ fn: 'table:constants', args: [], out: { CLOSED_POS: [...T.CLOSED_POS], REPAIR_THRESHOLD: T.REPAIR_THRESHOLD } }];
 for (const id of langs) {
-    const st = stateInWorld(id);
+    const st = stateInWorld(id, YEAR);
     const variants = {
         real: st.entries,
         short: st.entries.map((e) => ({ ...e, form: e.form.slice(0, 2) })),

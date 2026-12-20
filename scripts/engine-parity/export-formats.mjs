@@ -7,7 +7,7 @@
  * export of it under several options, compared as text (the .pgd and zip bytes as hex). And zip on made-up files.
  */
 import module from 'node:module';
-import { plain, write } from './plain.mjs';
+import { plain, write, YEAR } from './plain.mjs';
 
 // the changeset cache (scripts/cs-cache.js) neither read nor written: nothing under data/ is touched
 module.registerHooks({
@@ -22,7 +22,10 @@ export function mergeFamilyCache() {}` };
 const { stateInWorld } = await import('../world.js');
 const FM = await import('../../js/engine/export/formats.js');
 
-const LANGS = ['casan', 'old-dahen', 'proto-dahen-kino', 'lastnu', 'proto-alzuria-ayuman', 'western-alzurian', 'qefih', 'hujan', 'lycroan',
+const LANGS = YEAR !== undefined
+    // a state at a year carries thousands of loans, and every export of it is in the file: a few languages fit one JSON string
+    ? ['casan', 'old-dahen', 'qefih', 'lastnu']
+    : ['casan', 'old-dahen', 'proto-dahen-kino', 'lastnu', 'proto-alzuria-ayuman', 'western-alzurian', 'qefih', 'hujan', 'lycroan',
     'jathuan', 'kovasi-misosn', 'iarevan', 'tyrnotean'];
 const hex = (u8) => Buffer.from(u8).toString('hex');
 const cases = [];
@@ -53,7 +56,7 @@ function enriched(st, n) {
 const states = [];
 for (const id of LANGS) {
     let st;
-    try { st = stateInWorld(id); } catch (e) { console.log(`${id}: ${e.message}`); continue; }
+    try { st = stateInWorld(id, YEAR); } catch (e) { console.log(`${id}: ${e.message}`); continue; }
     if (st) states.push([id, st]);
 }
 for (const [i, id] of [[0, 'casan'], [7, 'hujan'], [3, 'lastnu']]) { const s = states.find(([x]) => x === id); if (s) states.push([`${id}+`, enriched(s[1], i % 7)]); }

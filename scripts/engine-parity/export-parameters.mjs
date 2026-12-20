@@ -6,7 +6,7 @@
  */
 import * as P from '../../js/engine/syntax/parameters.js';
 import { derive } from '../../js/engine/rng.js';
-import { run, write } from './plain.mjs';
+import { run, write, YEAR } from './plain.mjs';
 
 const cases = [];
 cases.push(run('BASIC_ORDERS', [], () => Object.entries(P.BASIC_ORDERS)));
@@ -46,7 +46,7 @@ for (let i = 0; i < 3000; i++) {
 const li = process.argv.indexOf('--lang');
 const langs = li > 0 ? process.argv[li + 1].split(',') : ['casan', 'rterrider', 'sakernlesi', 'dorimian', 'ayrean', 'mintarchesee', 'threch', 'old-dahen', 'verstian', 'ocunese', 'tabber', 'paasseh', 'lastnu'];
 const { stateInWorld } = await import('../world.js');
-for (const id of langs) { const s = stateInWorld(id)?.syntax; if (s) syntaxes.push(JSON.parse(JSON.stringify(s))); }
+for (const id of langs) { const s = stateInWorld(id, YEAR)?.syntax; if (s) syntaxes.push(JSON.parse(JSON.stringify(s))); }
 // mutated
 const base = syntaxes.slice();
 for (let i = 0; i < 2000; i++) {

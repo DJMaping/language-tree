@@ -19,7 +19,7 @@ import module from 'node:module';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { plain } from './plain.mjs';
+import { plain, YEAR } from './plain.mjs';
 import { Phonemes } from './pack.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -236,7 +236,7 @@ const OTHER = ['are-mod', 'are-hiero', 'alz-cursive', 'alz-bone', 'alz-proto', '
 const wcode = (x, st) => { const i = st.signs.indexOf(x.sign); return x.bare || x.mark !== undefined || x.capital ? [i, x.reading, x.bare ? 1 : 0, x.mark ?? 0, x.capital ? 1 : 0] : [i, x.reading]; };
 let nState = 0;
 for (const lang of chosen) {
-    const st = stateInWorld(lang);
+    const st = stateInWorld(lang, YEAR);
     if (!st) continue;
     const key = `app:${lang}`;
     sendState(st, key);
@@ -377,7 +377,7 @@ for (const lang of chosen) {
     }
 }
 
-const outFile = path.join(root, 'target/engine-parity/script-write.json');
+const outFile = path.join(root, YEAR === undefined ? 'target/engine-parity/script-write.json' : `target/engine-parity/script-write-y${YEAR}.json`);
 fs.writeFileSync(outFile, JSON.stringify({ module: 'script-write', cases }));
 log(`script-write: ${cases.length} cases -> ${outFile}`);
 process.exit(0);

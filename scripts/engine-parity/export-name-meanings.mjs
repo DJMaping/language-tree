@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import { nameMeaning, meaningText } from '../../js/engine/text/name-meanings.js';
 import { readerJson, readerFrom, readName } from '../../js/engine/text/places.js';
 import { derive } from '../../js/engine/rng.js';
-import { run, write, plain } from './plain.mjs';
+import { run, write, plain, YEAR } from './plain.mjs';
 import { Phonemes, pack } from './pack.mjs';
 
 const li = process.argv.indexOf('--lang');
@@ -22,7 +22,7 @@ const PLACEY = ['hill', 'mountain', 'river', 'lake', 'sea', 'bay', 'island', 'st
 const cases = [];
 let names = 0;
 for (const id of langs) {
-    const st = stateInWorld(id);
+    const st = stateInWorld(id, YEAR);
     const g = derive('parity', 'name-meanings', id);
     const reader = readerFrom(readerJson(st));
     const table = new Phonemes();

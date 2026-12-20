@@ -19,7 +19,7 @@
 import module from 'node:module';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { plain, write } from './plain.mjs';
+import { plain, write, YEAR } from './plain.mjs';
 
 const ALL = ['contact', 'modern', 'faith', 'species', 'places'];
 const argv = process.argv.slice(2);
@@ -154,7 +154,7 @@ export function mergeFamilyCache() {}` };
 const world = await import('../world.js');
 const states = new Map();
 const t0 = Date.now();
-for (const id of LANGS) { try { states.set(id, world.stateInWorld(id)); } catch (e) { console.log(`${id}: ${e.message}`); } }
+for (const id of LANGS) { try { states.set(id, world.stateInWorld(id, YEAR)); } catch (e) { console.log(`${id}: ${e.message}`); } }
 console.log(`built ${states.size} languages in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
 
 const C = await import('../../js/engine/contact.js?orig');

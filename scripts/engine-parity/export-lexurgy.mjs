@@ -11,7 +11,7 @@ import { ruleToLexurgy, changeSetToLexurgy } from '../../js/engine/export/lexurg
 import * as R from '../../js/engine/soundchange/rule.js';
 import { CATALOGUE } from '../../js/engine/soundchange/catalogue.js';
 import { derive } from '../../js/engine/rng.js';
-import { run, write, plain } from './plain.mjs';
+import { run, write, plain, YEAR } from './plain.mjs';
 import { stateInWorld, projectInWorld } from '../world.js';
 
 const li = process.argv.indexOf('--lang');
@@ -22,7 +22,7 @@ const cases = [];
 const edges = [];
 const invs = [];
 for (const id of langs) {
-    const st = stateInWorld(id);
+    const st = stateInWorld(id, YEAR);
     invs.push(st.inventory);
     const p = projectInWorld(id);
     for (const k of Object.keys(p.serialise().edges || {})) {

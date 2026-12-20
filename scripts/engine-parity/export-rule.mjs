@@ -12,7 +12,7 @@ import { markStress } from '../../js/engine/phonology/phonotactics.js';
 import { derive } from '../../js/engine/rng.js';
 import { GRIMM_VERNER, GRIMM_CASES, GRIMM_RULES, VERNER_RULE } from '../../js/engine/soundchange/fixtures/grimm.js';
 import { LATIN_SPANISH_RULES, LATIN_SPANISH_CASES, ORDERING_PAIRS } from '../../js/engine/soundchange/fixtures/latin-spanish.js';
-import { run, write, plain } from './plain.mjs';
+import { run, write, plain, YEAR } from './plain.mjs';
 import { stateInWorld, projectInWorld } from '../world.js';
 
 const li = process.argv.indexOf('--lang');
@@ -25,7 +25,7 @@ const words = [];
 const states = [];
 const rules = new Map();
 for (const id of langs) {
-    const st = stateInWorld(id);
+    const st = stateInWorld(id, YEAR);
     states.push(st);
     for (const e of st.entries) if (e.form?.length) words.push({ form: e.form, ctx: { rootId: e.id, rank: e.rank, domain: e.domain, pos: e.pos } });
     for (const [cid, cls] of Object.entries(st.paradigm?.classes || {})) {

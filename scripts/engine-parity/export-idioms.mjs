@@ -5,7 +5,7 @@
  */
 import * as I from '../../js/engine/lexicon/idioms.js';
 import { derive } from '../../js/engine/rng.js';
-import { write, plain } from './plain.mjs';
+import { write, plain, YEAR } from './plain.mjs';
 import { stateInWorld } from '../world.js';
 
 const li = process.argv.indexOf('--lang');
@@ -14,7 +14,7 @@ const g = derive('parity', 'idioms', 'inputs');
 const cases = [{ fn: 'table:SEATS', args: [], out: I.SEATS }, { fn: 'table:SAYINGS', args: [], out: I.SAYINGS }];
 const ORDERS = ['SOV', 'SVO', 'VSO', 'VOS', 'OVS', 'OSV', '', 'free', undefined];
 for (const id of langs) {
-    const st = stateInWorld(id);
+    const st = stateInWorld(id, YEAR);
     const entries = st.entries.map((e) => ({ ...e, form: e.form.slice(0, 1) }));
     const runs = [];
     for (let k = 0; k < 60; k++) {

@@ -72,6 +72,29 @@ for (const [rid, did] of pairs) {
         dc.push(run('routeOf', [{ ...e, form: [] }], D.routeOf));
     }
 }
+// the languages as the app has them (1765: thousands of real loans, with their own ids, kinds and years)
+{
+    for (const id of new Set(pairs.flat())) {
+        const S = stateInWorld(id, 1765);
+        const entries = S.entries.map(slim);
+        const hist = [...S.histories].filter(([hid]) => S.entries.some((e) => e.id === hid));
+        for (const [withBorn, withHist] of [[true, true], [false, true], [true, false]]) {
+            const state = { entries, histories: withHist ? new Map(hist) : undefined };
+            const sets = D.findDoublets(state, withBorn ? { bornOf } : {});
+            dc.push({ fn: 'findDoublets', args: plain([entries, withHist ? hist : null, withBorn ? born : null]), out: plain(sets) });
+            for (const s of sets.slice(0, 400)) dc.push(run('describeDoublet', [s], D.describeDoublet));
+            for (const limit of [undefined, 3, 1000]) dc.push(run('formatDoublets', [sets, limit === undefined ? undefined : { limit }], (x, o) => D.formatDoublets(x, o)));
+        }
+        let n = 0;
+        for (const e of entries) {
+            if (!e.loan && !g.bool(0.03)) continue;
+            if (n++ > 3000) break;
+            dc.push(run('sourceRootOf', [{ ...e, form: [] }], D.sourceRootOf));
+            dc.push(run('routeOf', [{ ...e, form: [] }], D.routeOf));
+        }
+        console.log(`${id}@1765: ${entries.filter((e) => e.loan).length} loans`);
+    }
+}
 const odd = ['r0001', 'r12', 'r123x', 'r1234+AGENT', 'cmp:r0001+r0002', 'para:c:PST', 'loan:b1:r0001', 'loan:b1:', 'loan:learned:x:450:cmp:r0586+r0124', 'loan:a:b:c', 'loan:', 'x', 'R0001', 'r٠١٢٣', 'loan:b:para:x', ''];
 const base = st(pairs[0][0]).entries[0];
 for (const id of odd) for (const loan of [undefined, null, { borrowingId: 'b1' }, { borrowingId: 'learned:x' }, { learned: true, from: 'a', classicalSource: 'c', year: 3 }, { from: 'q' }, {}]) {

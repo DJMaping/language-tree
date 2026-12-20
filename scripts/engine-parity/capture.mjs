@@ -12,7 +12,7 @@
 import module from 'node:module';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { plain } from './plain.mjs';
+import { plain, YEAR } from './plain.mjs';
 
 export async function capture(targets, langIds, caps = {}, defaultCap = 200) {
     const calls = new Map();
@@ -51,6 +51,6 @@ export async function capture(targets, langIds, caps = {}, defaultCap = 200) {
     });
     const world = await import('../world.js');
     const states = new Map();
-    for (const id of langIds) states.set(id, world.stateInWorld(id));
+    for (const id of langIds) states.set(id, world.stateInWorld(id, YEAR));
     return { calls, world, states };
 }
