@@ -144,7 +144,7 @@ impl Serialize for Ending {
 }
 
 /// The agglutinating morphs: one per category value (`{number, case, tense, person, object?, gender?}`).
-#[derive(Clone, Debug, PartialEq, Serialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, serde::Deserialize)]
 pub struct Morphs {
     pub number: IndexMap<String, Word>,
     pub case: IndexMap<String, Word>,

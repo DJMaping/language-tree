@@ -189,7 +189,7 @@ pub fn build_evidential_system(entries: &[Entry], mut paradigm: Option<&mut Para
         let Some(src) = source_for(&out, t) else { continue };
         let m = make_marker(t, src, pt, bound, Value::Null);
         let mut o = Map::new();
-        o.insert("coding".into(), coding.map_or(Value::Null, |c| json!(c)));
+        if let Some(c) = coding { o.insert("coding".into(), json!(c)); }
         o.insert("marker".into(), json!(m.id));
         o.insert("position".into(), if coding == Some("particle") { json!(particle_position(None, head_final)) } else { Value::Null });
         o.insert("source".into(), json!(src.gloss));

@@ -71,7 +71,7 @@ pub fn infer_character(profile: Option<&Value>, rng: &mut Rng, declared: &Value)
     else {
         let w = order_by_morphology(k).unwrap_or_else(|| order_by_morphology("fusional").unwrap());
         order = pick(rng, w).into();
-        let list: Vec<String> = w.iter().map(|(o, v)| format!("{} {}", o, num_to_string(jsmath::round(v * 100.0)))).collect();
+        let list: Vec<String> = w.iter().map(|(o, v)| format!("{} {}%", o, num_to_string(jsmath::round(v * 100.0)))).collect();
         set_r(&mut reasons, "order", format!("drawn with the bias {} languages show on Earth ({})", k, list.join(", ")));
     }
     let hf = head_final(&order);

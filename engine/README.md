@@ -39,6 +39,7 @@ cargo test  --release -p andah-engine    # the math fuzz (needs its data: see be
 | `src/soundchange/apply.rs` | `js/engine/soundchange/apply.js` (ported, 0 diffs): `evolve_word`, `evolve_lexicon` (over `types::Entry` or any `LexEntry`), `trace`, inventories, the change log. |
 | `src/export/lexurgy.rs` | `js/engine/export/lexurgy.js` (ported, 0 diffs). |
 | `src/lexicon/{names,register,toponyms,placenames}.rs` | Those `js/engine/lexicon/*.js` (ported, 0 diffs). The JS takes a duck-typed `project`; here it is the `names::Project` trait (stateOf, nodeOf, changeSetOf, lineageAtYear) over `names::NameState`, the part of a language state these read. `placenames` compares one pair of arrays by identity as the JS does (`FormId`). |
+| `src/morphology/{grammaticalisation,analogy,moods,evidentials,pronouns}.rs`, `src/character.rs` | Those JS modules (ported, 0 diffs). Events, categories, specs and systems are JSON objects (`Value`), as the JS spreads them; a plan reads `grammaticalisation::GState` (langId, entries, paradigm, its categories as JSON, phonotactics, syntax). The build functions write the new cells into the paradigm they are given, as the JS does. `pronouns` tracks which form array each entry holds (`set()` compares arrays by identity); `Morphs` now also deserializes. |
 | `src/parity/` | The harness: one `<module>.rs` per ported module. `projmock.rs` replays a recorded family project (`scripts/engine-parity/projrec.mjs`) for the modules that take one. |
 | `tests/jsmath_fuzz.rs` | The math fuzz against Node's own answers. |
 
@@ -159,6 +160,12 @@ place, where the JS appends it last; a gloss such as `constructor`, which the JS
 | register (12 recorded family projects; colloquial, formal, dialects on every language) | 182 | 0 |
 | toponyms (8 recorded family projects; the archaic layer, 1,050 `carryForward`, all four opacity readings, `describeName` on names whose word died) | 1,350 | 0 |
 | placenames (9 countries as `build-placenames.js` makes them, colonies copying their homelands, `taken` carried between them; 360 `namingHabit`; `englishName` on every canon town and made name; NFKD and `englishName`'s letter pipeline over every code point) | 415 | 0 |
+| grammaticalisation (8 families built, tonal, isolating and polysynthetic among them: real plans and applies, then 342 plans and 165 category losses over spans and rates on 30 states, their events applied; `reduce` on 2,000 forms) | 3,075 | 0 |
+| analogy (`analyseStem`/`analyseStemRight` on every class and slot of 8 lexicons at three quorums; 165 `planLevellings` on recorded states and rules, applied with and without histories: stem, stem-right, class and syncretism) | 2,710 | 0 |
+| moods (850 specs drawn; 271 builds over every imperative, prohibitive and irrealis spec; 516 plans and 601 applies, hand-made chains through every step; `commandCell`/`prohibitiveForm` with polite 3SG, 3PL, 2PL on every verb class of 38 states) | 11,983 | 0 |
+| evidentials (850 specs; 202 builds over every state incl. the non-firsthand past; 588 plans with pending perfects, 851 applies, hand-made chains: bond, reanalysed perfect, modal, dir-lost) | 3,098 | 0 |
+| pronouns (370 specs, 162 builds, `fuseSubject` both sides and on lexicons without verb cells; 418 plans and 459 applies through polite, inclusive and the agreement cycle) | 1,457 | 0 |
+| character (`inferCharacter` as the 8 families call it, 1,150 more across the syllable thresholds and declared settings) | 1,163 | 0 |
 
 To add a module:
 
@@ -268,12 +275,12 @@ but `rng`/`features`):
   morphology/classifiers ✓, morphology/paradigm ✓, phonology/profile ✓, phonology/tidy ✓, script/adopt, script/logo,
   script/own, script/trace, soundchange/apply, speech/stress ✓
 - **3**: lexicon/compounds, lexicon/derivation, lexicon/environment, lexicon/names, lexicon/register,
-  lexicon/replacement, morphology/analogy, morphology/erosion ✓, morphology/grammaticalisation,
+  lexicon/replacement, morphology/analogy ✓, morphology/erosion ✓, morphology/grammaticalisation ✓,
   morphology/incorporation, morphology/type-measure ✓, script/adapt, script/hiero, script/write, syntax/drift ✓,
   text/sentence ✓
-- **4**: contact, export/formats, lexicon/colexify, lexicon/toponyms, morphology/evidentials,
-  morphology/irregular, morphology/moods, morphology/pronouns, script/use
-- **5**: character, lexicon/faith, lexicon/modern, lexicon/placenames, lexicon/species, soundchange/generate,
+- **4**: contact, export/formats, lexicon/colexify, lexicon/toponyms, morphology/evidentials ✓,
+  morphology/irregular, morphology/moods ✓, morphology/pronouns ✓, script/use
+- **5**: character ✓, lexicon/faith, lexicon/modern, lexicon/placenames, lexicon/species, soundchange/generate,
   text/places
 - **6**: lexicon/dialects, project, text/translate (already ported separately, `translator/`)
 - **7**: text/readback

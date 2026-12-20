@@ -50,6 +50,8 @@ mod names;
 mod register;
 mod toponyms;
 mod placenames;
+// --- morphology/{grammaticalisation, analogy, moods, evidentials, pronouns}, character
+mod grammar;
 
 pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types", "script",
     // phonology + speech
@@ -86,6 +88,8 @@ pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types", "script",
     "register",
     "toponyms",
     "placenames",
+    // --- morphology/{grammaticalisation, analogy, moods, evidentials, pronouns}, character
+    "grammaticalisation", "analogy", "moods", "evidentials", "pronouns", "character",
 ];
 
 fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, String> {
@@ -142,6 +146,8 @@ fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, St
         "register" => register::eval(f, args),
         "toponyms" => toponyms::eval(f, args),
         "placenames" => placenames::eval(f, args),
+        // --- morphology/{grammaticalisation, analogy, moods, evidentials, pronouns}, character
+        "grammaticalisation" | "analogy" | "moods" | "evidentials" | "pronouns" | "character" => grammar::eval(module, f, args),
         _ => panic!("unknown parity module {:?} (have {:?})", module, MODULES),
     }
 }
