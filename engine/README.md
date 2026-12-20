@@ -41,6 +41,7 @@ cargo test  --release -p andah-engine    # the math fuzz (needs its data: see be
 | `src/export/lexurgy.rs` | `js/engine/export/lexurgy.js` (ported, 0 diffs). |
 | `src/lexicon/{names,register,toponyms,placenames}.rs` | Those `js/engine/lexicon/*.js` (ported, 0 diffs). The JS takes a duck-typed `project`; here it is the `names::Project` trait (stateOf, nodeOf, changeSetOf, lineageAtYear) over `names::NameState`, the part of a language state these read. `placenames` compares one pair of arrays by identity as the JS does (`FormId`). |
 | `src/morphology/{grammaticalisation,analogy,moods,evidentials,pronouns}.rs`, `src/character.rs` | Those JS modules (ported, 0 diffs). Events, categories, specs and systems are JSON objects (`Value`), as the JS spreads them; a plan reads `grammaticalisation::GState` (langId, entries, paradigm, its categories as JSON, phonotactics, syntax). The build functions write the new cells into the paradigm they are given, as the JS does. `pronouns` tracks which form array each entry holds (`set()` compares arrays by identity); `Morphs` now also deserializes. |
+| `src/soundchange/generate.rs`, `src/lexicon/dialects.rs` | `js/engine/soundchange/generate.js` and `js/engine/lexicon/dialects.js` (ported, 0 diffs). The parent state is `generate::GenState`, the part of it the generator and its planners read (inventory, phonotactics typed and as `PtView`, entries, paradigm and its categories as JSON, syntax, the parent changeset's rules). `generate_change_set` returns `GenChangeSet`, in the key order the JS writes (`seed` third, then `interval`, `generated`, `rules`, `candidateDepth` last); the events are JSON objects as the planners give them. `retime` and `rate_warning` take a changeset as JSON, where a `to` of null is the NaN of a language still spoken (absent is undefined). Generating changes nothing in the state it is given (checked on every recorded call). |
 | `src/parity/` | The harness: one `<module>.rs` per ported module. `projmock.rs` replays a recorded family project (`scripts/engine-parity/projrec.mjs`) for the modules that take one. |
 | `tests/jsmath_fuzz.rs` | The math fuzz against Node's own answers. |
 
@@ -284,9 +285,9 @@ but `rng`/`features`):
   text/sentence ✓
 - **4**: contact, export/formats, lexicon/colexify, lexicon/toponyms, morphology/evidentials ✓,
   morphology/irregular, morphology/moods ✓, morphology/pronouns ✓, script/use
-- **5**: character ✓, lexicon/faith, lexicon/modern, lexicon/placenames, lexicon/species, soundchange/generate,
+- **5**: character ✓, lexicon/faith, lexicon/modern, lexicon/placenames, lexicon/species, soundchange/generate ✓,
   text/places
-- **6**: lexicon/dialects, project, text/translate (already ported separately, `translator/`)
+- **6**: lexicon/dialects ✓, project, text/translate (already ported separately, `translator/`)
 - **7**: text/readback
 
 ## Notes for the other crates

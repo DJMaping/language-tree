@@ -31,3 +31,5 @@ pub mod colour;
 // lexicon/{replacement, colexify}
 pub mod replacement;
 pub mod colexify;
+// --- lexicon/dialects (needs soundchange/generate)
+pub mod dialects;

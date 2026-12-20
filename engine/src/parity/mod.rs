@@ -54,6 +54,8 @@ mod toponyms;
 mod placenames;
 // --- morphology/{grammaticalisation, analogy, moods, evidentials, pronouns}, character
 mod grammar;
+// --- soundchange/generate, lexicon/dialects (export-generate.mjs)
+mod generate;
 
 pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types", "script",
     // phonology + speech
@@ -96,6 +98,8 @@ pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types", "script",
     "formats",
     // --- morphology/{grammaticalisation, analogy, moods, evidentials, pronouns}, character
     "grammaticalisation", "analogy", "moods", "evidentials", "pronouns", "character",
+    // --- soundchange/generate, lexicon/dialects (export-generate.mjs)
+    "generate",
 ];
 
 fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, String> {
@@ -158,6 +162,8 @@ fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, St
         "placenames" => placenames::eval(f, args),
         // --- morphology/{grammaticalisation, analogy, moods, evidentials, pronouns}, character
         "grammaticalisation" | "analogy" | "moods" | "evidentials" | "pronouns" | "character" => grammar::eval(module, f, args),
+        // --- soundchange/generate, lexicon/dialects
+        "generate" => generate::eval(f, args),
         _ => panic!("unknown parity module {:?} (have {:?})", module, MODULES),
     }
 }
