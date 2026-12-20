@@ -20,8 +20,9 @@ import { syllabify } from '../phonology/phonotactics.js';
 import { generateLexicon, classOf } from './roots.js';
 import { adapt } from '../contact.js';
 import { RELABELLED } from './relabel.js';
+import { dict } from '../own.js';
 
-const DOMAIN = { animal: 'animal', grain: 'plant', food: 'plant', yam: 'plant', crop: 'plant' };
+const DOMAIN = dict({ animal: 'animal', grain: 'plant', food: 'plant', yam: 'plant', crop: 'plant' });
 
 /** The family's record in domestication.json, by its root's id. */
 export function speciesOfFamily(domestication, rootId, uid = null) {

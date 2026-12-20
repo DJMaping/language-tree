@@ -1,3 +1,4 @@
+import { dict } from '../own.js';
 /**
  * Grammatical gender and noun classes (17 Oct 2026, DJ: "I do want these to
  * be incredibly complicated like languages").
@@ -28,20 +29,20 @@
  */
 
 /** The systems, and the gender values each has (the first is the default). */
-export const GENDER_SYSTEMS = {
+export const GENDER_SYSTEMS = dict({
     none: { label: 'no gender', values: [] },
     sex2: { label: 'masculine and feminine', values: ['M', 'F'] },
     sex3: { label: 'masculine, feminine and neuter', values: ['M', 'F', 'N'] },
     animacy: { label: 'animate and inanimate', values: ['AN', 'IN'] },
     classes: { label: 'noun classes', values: ['HUM', 'ANI', 'PLA', 'THG', 'MAS', 'ABS', 'LNG', 'RND'] },
-};
+});
 
 /** Labels for the panel and the gloss. */
-export const GENDER_LABELS = {
+export const GENDER_LABELS = dict({
     M: 'masculine', F: 'feminine', N: 'neuter', AN: 'animate', IN: 'inanimate',
     HUM: 'human class', ANI: 'animal class', PLA: 'plant class', THG: 'thing class',
     MAS: 'mass and liquid class', ABS: 'abstract class', LNG: 'long-thing class', RND: 'round-thing class',
-};
+});
 
 /**
  * How likely each system is, by the family's morphological type, tuned so
@@ -51,7 +52,7 @@ export const GENDER_LABELS = {
  * Bantu-like noun-class languages, usual in fusional ones (Indo-European,
  * Afro-Asiatic), and animacy is the polysynthetic kind (Algonquian).
  */
-export const GENDER_RATES = {
+export const GENDER_RATES = dict({
     isolating: { none: 0.95, animacy: 0.05 },
     agglutinative: { none: 0.66, sex2: 0.04, sex3: 0.06, animacy: 0.04, classes: 0.2 },
     // a three-gender proto often ends as two (Latin's neuter in Romance), so
@@ -60,7 +61,7 @@ export const GENDER_RATES = {
     // inherited them from its proto as the Indo-European languages share theirs: a family's history, not these rates, 30 Oct 2026)
     fusional: { none: 0.2, sex2: 0.22, sex3: 0.54, animacy: 0.04 },
     polysynthetic: { none: 0.5, animacy: 0.28, sex2: 0.04, sex3: 0.06, classes: 0.12 },
-};
+});
 
 const FEMALE = new Set(['woman', 'mother', 'wife', 'sister', 'daughter', 'grandmother', 'aunt', 'queen', 'widow', 'girl']);
 const MALE = new Set(['man (male)', 'father', 'husband', 'brother', 'son', 'grandfather', 'uncle', 'king', 'boy', 'lord']);
@@ -70,11 +71,11 @@ export const ANIMATE_GLOSSES = new Set(['god', 'spirit', 'soul', 'warrior', 'thi
     'elder', 'guest', 'stranger', 'enemy', 'friend', 'slave', 'neighbour', 'people', 'crowd', 'tribe', 'clan', 'orphan', 'student', 'soldier',
     'person', 'baby', 'army']);
 /** Bantu-like class by meaning; what fits none goes by form. */
-const CLASS_OF_DOMAIN = {
+const CLASS_OF_DOMAIN = dict({
     person: 'HUM', kinship: 'HUM', animal: 'ANI', plant: 'PLA', agriculture: 'PLA', tool: 'THG', craft: 'THG', dwelling: 'THG',
     war: 'THG', trade: 'THG', food: 'MAS', weather: 'MAS', nature: 'MAS', cognition: 'ABS', religion: 'ABS', speech: 'ABS',
     society: 'ABS', time: 'ABS', quality: 'ABS', body: 'RND', space: 'LNG', colour: 'ABS',
-};
+});
 const LONG_THINGS = new Set(['stick', 'snake', 'rope', 'rope (thick)', 'spear', 'road', 'river', 'tree', 'path', 'arrow', 'hair', 'neck', 'leg', 'tail', 'worm', 'thread', 'bridge', 'stream']);
 const ROUND_THINGS = new Set(['egg', 'fruit', 'stone', 'eye', 'head', 'moon', 'sun', 'nut', 'berry', 'seed', 'breast', 'knee', 'pot', 'cup', 'wheel', 'shell']);
 

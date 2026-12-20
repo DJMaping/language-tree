@@ -49,6 +49,7 @@
  */
 
 import { zipfWeight } from '../rng.js';
+import { dict } from '../own.js';
 
 // ---------------------------------------------------------------------------
 // The seven ways a meaning moves
@@ -60,7 +61,7 @@ import { zipfWeight } from '../rng.js';
  * came to mean 'enemy'" is a much better line when it also says *why* that is a
  * normal thing for a word to do.
  */
-export const SHIFT_TYPES = {
+export const SHIFT_TYPES = dict({
     metaphor: {
         label: 'metaphor',
         note: 'A resemblance across domains — concrete to abstract, body to mind, space to time. The commonest single source of new meaning in any language.',
@@ -96,7 +97,7 @@ export const SHIFT_TYPES = {
         note: 'The word loses specific content and becomes general or grammatical. The first step of grammaticalisation.',
         example: 'Latin homo "man" → French on "one, someone"; English thing, once "assembly"',
     },
-};
+});
 
 // ---------------------------------------------------------------------------
 // The licensed paths
@@ -242,10 +243,10 @@ const TAXONOMY = [
     { general: 'grain', members: ['wheat', 'rice', 'barley'] },
     { general: 'tree', members: ['vine', 'reed'] },
 ];
-const TAXONOMY_NOTE = {
+const TAXONOMY_NOTE = dict({
     broadening: 'Latin passer "sparrow" gave Spanish pájaro "bird"; Latin avis, the general word, died out. A salient member taking over the category is one of the commonest shifts there is.',
     narrowing: 'Old English deor "animal" narrowed to deer, and fugol "bird" survives as fowl for poultry. The general word contracts onto whichever member matters most locally.',
-};
+});
 
 // ---------------------------------------------------------------------------
 // Indices

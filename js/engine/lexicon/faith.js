@@ -24,6 +24,7 @@ import { wordToIpa } from '../features.js';
 import { syllabify } from '../phonology/phonotactics.js';
 import { classOf } from './roots.js';
 import { adapt } from '../contact.js';
+import { dict } from '../own.js';
 
 /**
  * Each religion's sacred language and the year its words are frozen at. Empty
@@ -31,7 +32,7 @@ import { adapt } from '../contact.js';
  * this later"), so no faith lends words yet; the machinery waits. An entry is
  * { lang: '<language id>', year: <the year its words are frozen at>, note }.
  */
-export const SACRED = {
+export const SACRED = dict({
     // DJ, 19 Dec 2026: "Go for it", after seeing each placed where its faith
     // first appears on his religion maps (data/sim/holy-languages-small.png).
     // The year is the faith's founding (data/history/script-history.json
@@ -43,7 +44,7 @@ export const SACRED = {
     Srivandha: { lang: 'sakernlesi', year: 500, note: 'Old Sakernlesi, its old rulers\' script' },
     Passanu: { lang: 'passonin', year: 500, note: 'Old Passonin' },
     Tzinalli: { lang: 'proto-arten', year: -2800, note: 'Old Arten, of the Arten glyphs of Areoix Lie (founded 3000 BFA, before the language\'s first year)' },
-};
+});
 
 /**
  * A people that trades with believers but keeps its own faith takes fewer of

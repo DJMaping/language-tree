@@ -107,22 +107,17 @@ missing `syllables` and takes it out again, and compares each changed entry in i
 | (known and not matched: an entry that one applyReplacements left with `alsoMeans`, `glossHistory` or `shifted` set to `undefined` keeps those slots in the JS, so when a later call, on a later edge, gives them values they land in the old places; the port drops the slots when the call returns, as JSON does, and appends them. One of the 16 recorded calls shows it, `r0153+DIM~flame`. Carrying the slots between calls needs an "undefined" key in `Entry`, for the project/generate port to decide. Recorded planReplacements and planSuppletion calls are re-run on fresh streams, not the build's own, so 12 and 7 of them give other events than the build did.) | | |
 | formats (`node --max-old-space-size=12000 scripts/engine-parity/export-formats.mjs`: 13 real states and 3 with loans, replaced words, an edge's replacements and shifts, speakers' changes added; every export as text, the .pgd and zips as hex) | 165 | 0 |
 | contact, modern, faith, species, places (`node --max-old-space-size=14000 scripts/engine-parity/export-contact.mjs [module ...] [--lang a,b]`, about 6 min: the real calls while eight languages build (seljan, emaran, verstian, mylanese, vesozatan, standard-dahen, hadan, lycroan), with the changeset cache stubbed out so every contact, species and modern word is worked out, re-run on fresh streams with each rng's next draw; then on fixed seeds: makeLoans over every kind and strength, wider words or not, shaped and not (106,963 loans made: 48,480 wider, 625 displacing, 100 species); selectLoans, adapt and nearest across every pair of languages; every MODERN thing in every language, with and without Lastnu, open, origin and its own word coined beside it; every faith; every species; every canon city and 1,500 made names read in each living language and Lastnu) | 2,103, 5,663, 375, 1,355, 116 (places batched: 1,200 names read in each of nine readers) | 0 |
-| (known and not matched: places.js looks English words up in a plain object, so a name word that reduces to `constructor` finds `Object` on its prototype; `readName` then throws given a `wordFor` and the bits functions leave the word out, where the Rust reads it as a name. No canon city has such a word.) | | |
 | translate (translate.js, readback.js; `node scripts/engine-parity/export-translate.mjs --of 12 --jobs 5 --per-lang 500`, about 6 min, twelve files: 222 languages (every living one, and Lastnu) as world.js derives them, each state recorded; 1,616 sentences (`translate-corpus.mjs`: scripts/test-translate.js's lists and texts, the phrasebook, translator-compare's own list, sentences and paragraphs from the wiki copy, and generated ones) analysed, and translated into every language (500 each, the whole corpus into arten, standard-dahen, ocunese and Lastnu) under the seven option sets, each translation read back and a sample of its readings glossed; 7,166 words through englishPast/englishPlural/englishWord/shortGloss; formIndex, classFor, grammarNotes, relativeStrategy and complementiserFor of every language. A large output is compared by its cyrb53 hash and length) | 285,992 (analyseEnglish 1,616, translate 115,464, readBack 121,238, readingGloss 8,810, classFor 9,090, word functions 28,664, formIndex and the three notes 222 each) | 80 |
-| (known and not matched, all 80: the JS looks English words up in plain objects, so the names of `Object.prototype`'s members find its functions: `englishWord` throws on toString, valueOf, __proto__ and hasOwnProperty, `shortGloss` gives the function (null, or {} for __proto__) for those and `constructor`, and "The constructor built a toString." reads `constructor` as no noun (its translations differ in 70 languages). The port treats them as the ordinary words they are. No other diff.) | | |
 
 The data tables of english, phrasebook, texts and name-meanings' TOPONYMIC are generated from the JS by
 `node scripts/engine-parity/gen-text-data.mjs` (rerun it after editing them in the JS). Big lexicons go into an
 export packed (`scripts/engine-parity/pack.mjs`, `parity/pack.rs`): each phoneme once, forms as indices.
 Known and not matched, on inputs the engine never makes: a noun with no `class` key that `assignGenders` (or "she"
 or "it" in `pronounGender`) gives one gets it in `Entry`'s own place, where the JS appends it after `gender` (every
-word the engine builds has a class); `fillText` reads a name like `{constructor}` from the JS object's prototype,
-the Rust leaves it unfilled. Name-meanings and gender were checked before Lastnu's entries read as `Entry`, so not
+word the engine builds has a class). Name-meanings and gender were checked before Lastnu's entries read as `Entry`, so not
 on Lastnu.
 Not yet portable: export/lexurgy (needs soundchange/rule's `segmentMatches`), lexicon/calendar and lexicon/people
 (need phonology/phonotactics' `repairHiatus`, `syllabify`, `repairClusters`).
-the Rust leaves it unfilled; Lastnu's entries (no `syllables`) do not read as `Entry`, so name-meanings and gender
-are not checked on Lastnu.
 Not yet portable: lexicon/calendar and lexicon/people (need phonology/phonotactics' `repairHiatus`, `syllabify`,
 `repairClusters`). Known and not matched in apply: `evolveWord`/`evolveLexicon` with no `rootId` or `stageId` write null
 or nothing in the JS history and "" here (`History`'s fields are strings); every caller passes both. The modules that
@@ -146,8 +141,7 @@ vigesimal and the built one among them) and re-run on fresh streams (an rng is w
 phonemes once (`$phonemes`, then `{"$ph": i}`), and calendar and people each language once (`$state`). Which calls
 are recorded depends a little on the family cache in `data/cache/`; the cases on fixed seeds do not. Known and not
 matched, on inputs the engine never makes: a phonotactics with no `onset` or `coda` object makes roots.js throw (`pt.onset.max`),
-where the port reads it as no complex onsets and no codas; a wider gloss like `constructor` finds the JS object's
-prototype in WIDER_COMPOUNDS and TENS and throws, the port finds no recipe.
+where the port reads it as no complex onsets and no codas.
 | paradigm (45 `buildParadigms` on real proto lexicons under 14 morphologies, 602 configs; every class's cells split against its stem) | 124,720 | 0 |
 | articles (440 lifetimes planned and applied on 8 languages' lexicons, Lastnu's too) | 2,026 | 0 |
 | classifiers (440 lifetimes planned and applied; every noun's class under 6 systems) | 2,725 | 0 |
@@ -166,8 +160,7 @@ engine could not date is NaN in a live state, which `year ?? x` keeps: erosion.r
 and the export writes its hand-made undated steps as NaN for the same reason.
 Known and not matched, on inputs the engine never makes: a value read in canonical key order and then given a key
 it lacked (`syllables` on a classifier made bound, `baseCells` in `paradigmFromEntries`) writes it in its struct
-place, where the JS appends it last; a gloss such as `constructor`, which the JS finds on the prototype of
-`classifierCandidates`' BORDERLINE table.
+place, where the JS appends it last.
 | apply (49 real `evolveLexicon` calls recorded while deriving 5 families, 40 more on real lexicons with harsh and dated rules; 1,500 `evolveWord`, 500 `trace`; every branch hit: inhibition, merger exemption, minimal word, diffusion, `enteredAt`) | 2,141 | 0 |
 | lexurgy (every edge of 26 families, catalogue-built and odd rules) | 5,241 | 0 |
 | names (5 recorded family projects, 32 states; 2,522 `scoreName` on canon cities and made names) | 3,664 | 0 |

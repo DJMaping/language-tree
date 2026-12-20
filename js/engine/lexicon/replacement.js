@@ -65,6 +65,7 @@ import { wordToIpa, parseWord } from '../features.js';
 import { repairHiatus, syllabify } from '../phonology/phonotactics.js';
 import { isIrregularClass } from '../morphology/paradigm.js';
 import { classOf } from './roots.js';
+import { dict } from '../own.js';
 
 /** A word's class for a new word built on it: never another word's own paradigm. */
 const regularClass = (e) => (e.class && isIrregularClass(e.class) ? (e.baseClass ?? classOf(e.form, e.pos)) : e.class);
@@ -153,7 +154,7 @@ const REPLACEMENT_RATE = 0.38;
  * replace them (below) the closed basic words kept 98% a millennium over
  * whole families, Earth about 93%.
  */
-const CLASS_RATE = { num: 0.5, pron: 0.5, dem: 0.5, interrog: 0.5, neg: 0.5, quant: 0.8, part: 1, adp: 1.2, conj: 1.2 };
+const CLASS_RATE = dict({ num: 0.5, pron: 0.5, dem: 0.5, interrog: 0.5, neg: 0.5, quant: 0.8, part: 1, adp: 1.2, conj: 1.2 });
 
 /**
  * The roads a closed-class word is renewed by, besides a loan.
@@ -164,7 +165,7 @@ const CLASS_RATE = { num: 0.5, pron: 0.5, dem: 0.5, interrog: 0.5, neg: 0.5, qua
  * unrelated families; `attested` names the cases. The first source the
  * language has is taken, no draw.
  */
-const RENEWAL_SOURCES = {
+const RENEWAL_SOURCES = dict({
     in: [{ from: 'belly', attested: 'BELLY > in (Heine & Kuteva 2002): Chalcatongo Mixtec "belly" is "in, under"; Hungarian -ban "in" < bél "gut"' }],
     with: [{ from: 'take', attested: 'TAKE > instrumental "with" (Heine & Kuteva 2002): Yoruba fi, Akan de "take" also mean "with"; Mandarin 拿 ná "take" is "with (a tool)"' }],
     and: [{ from: 'with', attested: 'COMITATIVE > "and" (Heine & Kuteva 2002): Swahili na and Mandarin 跟 gēn, 和 hé are both "with" and "and"' }],
@@ -179,7 +180,7 @@ const RENEWAL_SOURCES = {
     someone: [{ from: 'man (human)', attested: 'PERSON > "someone, one" (Heine & Kuteva 2002): French on < homo "man", German man' }, { from: 'people', attested: 'PEOPLE > "someone": Swahili watu "people" for "they, one"' }],
     self: [{ from: 'head', attested: 'HEAD > reflexive (Heine & Kuteva 2002): Basque bere burua "his head" is "himself"; Fula hoore' }],
     all: [{ from: 'whole', attested: 'WHOLE > all: Latin totus "whole" displaced omnis "all" (French tout, Italian tutto, Spanish todo)' }],
-};
+});
 
 /**
  * REINFORCEMENT: a closed-class word is strengthened with a word beside it
@@ -190,7 +191,7 @@ const RENEWAL_SOURCES = {
  * to set it off (Hopper & Traugott 2003, renewal), unlike the reinforcement of
  * an ambiguous word below.
  */
-const REINFORCERS = { this: 'here', that: 'there', we: 'other', 'you (pl)': 'other', where: 'from' };
+const REINFORCERS = dict({ this: 'here', that: 'there', we: 'other', 'you (pl)': 'other', where: 'from' });
 /** How much faster a taboo-prone meaning goes (the hazard below). */
 const TABOO_RATE = 2;
 /**
@@ -642,7 +643,7 @@ export function affixShapes(entries) {
 /** Affixes whose derivative can carry its base's meaning (see derivs). */
 const SAME_MEANING_AFFIXES = new Set(['DIM', 'AUG', 'COLL', 'INTENS', 'ADJDIM']);
 
-const NOTES = {
+const NOTES = dict({
     fresh: 'a diminutive coined from the word displaced it — Latin auris "ear" by auricula "little ear", sol "sun" by soliculum (French oreille, soleil)',
     compound: 'a transparent compound displaced the simplex — Mandarin 目 mù "eye" gave way to 眼睛 yǎnjīng; German builds Handschuh rather than borrowing a word for glove',
     derivative: 'a derived form displaced its own base — Latin auris "ear" gave way to auricula "little ear" (French oreille)',
@@ -651,7 +652,7 @@ const NOTES = {
     grammaticalised: 'a content word took on the job beside its own meaning — Latin ille "that" became French il "he"; Malay sahaya "servant" became saya "I"',
     reinforced: 'the word was strengthened with another until the pair was one word — Latin ecce ille "behold that" gave Old French cil; Spanish nos otros "we others" became nosotros "we"',
     taboo: 'the word was avoided and a circumlocution took over — PIE "bear" became "the brown one" in Germanic, "honey-eater" in Slavic',
-};
+});
 
 /**
  * Apply the replacements to a lexicon.

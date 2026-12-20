@@ -56,6 +56,7 @@
 import { wordToIpa } from '../features.js';
 import { repairHiatus, syllabify } from '../phonology/phonotactics.js';
 import { classOf } from './roots.js';
+import { dict } from '../own.js';
 
 export const PRIMARY = ['white', 'black', 'red', 'green', 'yellow', 'blue'];
 /** The derived colours, in the order they gain words (brown first: stage VI; the rest stage VII). */
@@ -68,13 +69,13 @@ export const BASIC_COLOURS = [...PRIMARY, ...SECONDARY];
  * or dark, purple in red or dark-cool, pink in red, orange in red or
  * yellow), and the things it is described or named by.
  */
-export const DERIVED = {
+export const DERIVED = dict({
     brown: { inside: [['black', 0.5], ['red', 0.3], ['yellow', 0.2]], things: ['earth', 'soil', 'bark', 'wood'], attested: 'English brown is the colour of the bear and of bark; many languages say "earth-coloured"' },
     grey: { inside: [['white', 0.5], ['black', 0.5]], things: ['ash', 'smoke', 'stone'], attested: 'Latin cinereus and English ashen, "ash-coloured"; many languages have no grey apart from light or dark' },
     purple: { inside: [['red', 0.5], ['blue', 0.3], ['black', 0.2]], things: ['blood', 'flower', 'fruit'], attested: 'English purple from the murex dye, violet from the flower' },
     pink: { inside: [['red', 0.8], ['white', 0.2]], things: ['flower', 'flesh', 'meat'], attested: 'English pink from the flower; French rose; most languages without a word call it light red' },
     'orange (colour)': { inside: [['red', 0.5], ['yellow', 0.5]], things: ['fruit', 'fire', 'sun', 'gold'], attested: 'English orange from the fruit, which before about 1500 was yellow-red (geoluread)' },
-};
+});
 
 /** How many derived colours a proto has words for (stages VI and VII), before its languages climb. */
 const PROTO_SECONDARY = [[0, 0.55], [1, 0.2], [2, 0.12], [3, 0.07], [4, 0.04], [5, 0.02]];

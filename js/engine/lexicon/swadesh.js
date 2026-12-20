@@ -33,14 +33,15 @@
 
 import { PATH_GLOSSES } from './semantics.js';
 import { WIDER } from './wider.js';
+import { dict } from '../own.js';
 
 /** Parts of speech used across the engine. */
-export const POS = {
+export const POS = dict({
     n: 'noun', v: 'verb', adj: 'adjective', adv: 'adverb',
     pron: 'pronoun', dem: 'demonstrative', num: 'numeral', quant: 'quantifier',
     interrog: 'interrogative', neg: 'negator', adp: 'adposition',
     conj: 'conjunction', part: 'particle',
-};
+});
 
 /**
  * The Swadesh 207. Order is the traditional one, which matters: the first

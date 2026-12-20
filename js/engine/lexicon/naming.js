@@ -73,6 +73,7 @@
  */
 
 import { derive } from '../rng.js';
+import { dict } from '../own.js';
 
 export const DESCENT = [['patrilineal', 0.46], ['matrilineal', 0.13], ['bilateral', 0.36], ['double', 0.05]];
 /** A proto's second name (estimates: see the header); inherited family names come later. */
@@ -82,9 +83,9 @@ const BYNAME = 0.5;
 /** Each custom's changes per thousand years. */
 export const DRIFT = 0.12;
 /** Family names coming in, per thousand years, before and after 1000 AFA (states, registers, taxes). */
-const SURNAMES = { early: 0.08, late: 0.3, from: 1000 };
+const SURNAMES = dict({ early: 0.08, late: 0.3, from: 1000 });
 /** The chance a contact carries one custom across, by its kind. */
-const CONTACT = { superstrate: 0.35, substrate: 0.15, areal: 0.2, loan: 0.1 };
+const CONTACT = dict({ superstrate: 0.35, substrate: 0.15, areal: 0.2, loan: 0.1 });
 
 const pick = (rng, shares) => { let r = rng.float(0, 1); for (const [k, p] of shares) { if ((r -= p) < 0) return k; } return shares[shares.length - 1][0]; };
 const parentOf = (descent) => (descent === 'matrilineal' ? 'mother' : descent === 'double' ? 'both' : 'father');
