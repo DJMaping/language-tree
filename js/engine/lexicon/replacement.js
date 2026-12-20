@@ -719,6 +719,8 @@ export function applyReplacements(entries, events, phonotactics) {
             byId.set(ev.from, out[i]);
             // a word coined for a wider meaning (lexicon/wider.js) is wider too
             if (fromEntry.wider) made.wider = true;
+            // and a wider word rebuilt for a clash (therapy.js planWiderTherapy) is no more basic than it was
+            if (fromEntry.wider && ev.therapeutic) made.core = !!fromEntry.core;
             out.push(made);
             byId.set(made.id, made);
             continue;
