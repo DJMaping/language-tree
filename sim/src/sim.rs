@@ -93,6 +93,33 @@ pub struct Params {
     pub modern_pull: f32,
     /// years under states after which a place counts as fully civilised
     pub civ_mature_years: f32,
+    /// The steered run's early FAMILY pull (see `family_pull_at`): language
+    /// families mostly stay where they are for millennia (Nichols 1992; only
+    /// documented expansions move them), so a place whose 1765 family on DJ's
+    /// maps is F gently favours F long before the language steering starts.
+    /// 0 turns it off. It is the strength reached at STEER_WORLD.0.
+    #[serde(default = "d_family_pull")]
+    pub family_pull: f32,
+    /// the pull starts at max(the family's own start, this year) and grows
+    /// from nothing to family_pull by STEER_WORLD.0
+    #[serde(default = "d_family_pull_from")]
+    pub family_pull_from: i32,
+    /// how much more F's push into a place counts there at full strength
+    /// (1 = twice as much), and how much harder F is to push out of it
+    #[serde(default = "d_family_pull_spread")]
+    pub family_pull_spread: f32,
+    /// yearly shift toward F inside a place where F is already spoken (as
+    /// the main or a minority speech), at full strength
+    #[serde(default = "d_family_pull_shift")]
+    pub family_pull_shift: f32,
+    /// the pull's factor where a state of another family rules the place
+    /// (DJ's rulers maps stand: their shift is unchanged, the pull is weaker)
+    /// and on rough ground (band >= refuge_band: residual zones, as the
+    /// Caucasus, keep their older peoples)
+    #[serde(default = "d_family_pull_ruled")]
+    pub family_pull_ruled: f32,
+    #[serde(default = "d_family_pull_rough")]
+    pub family_pull_rough: f32,
 }
 
 impl Default for Params {
@@ -123,6 +150,12 @@ impl Default for Params {
             modern_from: 1600,
             modern_pull: 0.3,
             civ_mature_years: 1500.0,
+            family_pull: d_family_pull(),
+            family_pull_from: d_family_pull_from(),
+            family_pull_spread: d_family_pull_spread(),
+            family_pull_shift: d_family_pull_shift(),
+            family_pull_ruled: d_family_pull_ruled(),
+            family_pull_rough: d_family_pull_rough(),
         }
     }
 }
@@ -605,6 +638,9 @@ pub fn run(w: &World, p: &Params) -> Result<Run> {
     let mut capital: HashMap<u16, usize> = HashMap::new();
     let mut seeded = vec![false; nf];
     let mut steer_state: Option<Steer> = None;
+    let mut measures = Measures::new(w);
+    // the family pull's target per place (steered run only; see family_pull_at)
+    let tfam: Vec<u16> = if p.steer && p.family_pull > 0.0 { measures.tfam.clone() } else { vec![NONE; n] };
 
     let mut year = START;
     let mut step_no: u64 = 0;
@@ -755,8 +791,24 @@ pub fn run(w: &World, p: &Params) -> Result<Run> {
                 1.0 + (st.mobility - 1.0 + 0.6) * (-((year - st.born).max(0) as f32) / p.mobility_fade).exp()
             } else { 1.0 }
         }).collect();
+        // the family pull this step, per family (0 outside the steered run)
+        let pk: Vec<f32> = (0..nf).map(|k| family_pull_at(w, p, k, year)).collect();
+        // refuges, once fixed in 1550, are never pulled
+        let no_refuge: Vec<bool> = vec![];
+        let refuge: &Vec<bool> = steer_state.as_ref().map(|x| &x.refuge).unwrap_or(&no_refuge);
         let (new_st, new_sh): (Vec<[u16; K]>, Vec<[f32; K]>) = (0..n).into_par_iter().map(|i| {
             if s.pop[i] <= 0.0 { return ([NONE; K], [0.0; K]); }
+            // a place whose family in the end is F: F's push into it counts
+            // more, and others' push counts less the more of it F already holds
+            let tf = tfam[i];
+            let (boost, guard) = if tf != NONE && pk[tf as usize] > 0.0 && !refuge.get(i).copied().unwrap_or(false) {
+                let mut b = pk[tf as usize] * p.family_pull_spread;
+                if land.band[i] >= p.refuge_band { b *= p.family_pull_rough; }
+                let held = s.st[i].iter().position(|&x| x == tf).map(|k| s.sh[i][k]).unwrap_or(0.0);
+                // an older people on refuge ground (see Steer::refuge) is left
+                // to the run's own spread: the Basques of the world stay possible
+                if refuge_ground(w, &s, i, nf, p) { (1.0, 1.0) } else { (1.0 + b, 1.0 / (1.0 + b * held)) }
+            } else { (1.0, 1.0) };
             let mut acc: [(u16, f32); 12] = [(NONE, 0.0); 12];
             let mut na = 0;
             let mut total = 0.0;
@@ -772,6 +824,7 @@ pub fn run(w: &World, p: &Params) -> Result<Run> {
                     if w.links.sea[e] { v *= stk.sea; }
                     // farming families gain little on poor land
                     if stk.family.is_some() && land.fertility[i] < 0.2 { v *= 0.6; }
+                    if tf != NONE { v *= if sj == tf { boost } else { guard }; }
                     total += v;
                     if let Some(a) = acc[..na].iter_mut().find(|a| a.0 == sj) { a.1 += v } else if na < 12 { acc[na] = (sj, v); na += 1; }
                 }
@@ -859,6 +912,31 @@ pub fn run(w: &World, p: &Params) -> Result<Run> {
                 add_share(&mut new_st[i], &mut new_sh[i], r, amount);
                 if old != NONE && old != r && new_st[i][0] == r {
                     contact.push(ContactRec { year, x: land.x[i], y: land.y[i], from: old, to: r, kind: 0, weight: s.pop[i] });
+                }
+            }
+        }
+
+        // --- the family pull (steered run): inside a place where its 1765
+        // family F is already spoken, a slow shift toward F. Never at a
+        // distance: F must first get there by spreading. Weaker under a state
+        // of another family (the rulers' own shift above is left as it is) and
+        // on rough ground (residual zones keep their older peoples)
+        if pk.iter().any(|&v| v > 0.0) {
+            for i in 0..n {
+                let tf = tfam[i];
+                if tf == NONE || s.pop[i] <= 0.0 { continue; }
+                let b = pk[tf as usize];
+                if b <= 0.0 || !new_st[i].contains(&tf) || (new_st[i][0] == tf && new_sh[i][0] >= 0.999) { continue; }
+                if new_st[i][0] != tf && refuge_ground(w, &s, i, nf, p) { continue; }
+                if refuge.get(i).copied().unwrap_or(false) { continue; }
+                let mut rate = p.family_pull_shift * b;
+                if ruler_now[i] != NONE && ruler_now[i] != tf { rate *= p.family_pull_ruled; }
+                if land.band[i] >= p.refuge_band { rate *= p.family_pull_rough; }
+                let amount = 1.0 - (1.0 - rate.min(0.5)).powi(STEP);
+                let old = new_st[i][0];
+                add_share(&mut new_st[i], &mut new_sh[i], tf, amount);
+                if old != NONE && old != tf && new_st[i][0] == tf {
+                    contact.push(ContactRec { year, x: land.x[i], y: land.y[i], from: old, to: tf, kind: 0, weight: s.pop[i] });
                 }
             }
         }
@@ -977,6 +1055,8 @@ pub fn run(w: &World, p: &Params) -> Result<Run> {
             steer(w, &mut s, year, p, &mut steer_state, p.radius, nf, n_forager_end, &isolate_stock);
         }
 
+        measures.step(w, &s, year, &stocks);
+
         if (year - START) % 100 == 0 || year == END || year == 1560 {
             let mut main = vec![NONE; n];
             let mut ms = vec![0.0; n];
@@ -1001,6 +1081,7 @@ pub fn run(w: &World, p: &Params) -> Result<Run> {
         if year == END { break; }
         year = (year + STEP).min(END);
     }
+    for l in &measures.lines { eprintln!("  {l}"); }
     Ok(Run { params: p.clone(), stocks, families: fam_names, snapshots, contact })
 }
 
@@ -1126,6 +1207,9 @@ fn steer(w: &World, s: &mut State, year: i32, p: &Params, steer_state: &mut Opti
                 && w.targets.ayuma1565[i] == u32::MAX
                 && (w.land.band[i] >= p.refuge_band || development(s.civ_years[i], s.settled_years[i], p) < p.refuge_dev)
         }).collect();
+        let (mut km, mut peoples) = (0.0f64, std::collections::BTreeSet::new());
+        for i in 0..w.land.n { if st.refuge[i] { km += w.land.km2[i] as f64; peoples.insert(s.st[i][0]); } }
+        eprintln!("  refuges in 1550: {:.2} M km2, {} older peoples", km / 1e6, peoples.len());
     }
     let fam_of_family_map: Vec<Option<usize>> = w.targets.fam_names.iter().map(|(f, _)| fams.iter().position(|x| &x.family == f)).collect();
     for (ti, (from, to), target) in [(0usize, STEER_AYUMA, &w.targets.ayuma1565), (1, STEER_WORLD, &w.targets.commoners1765)] {
@@ -1193,3 +1277,144 @@ pub fn development(civ_years: f32, settled_years: f32, p: &Params) -> f32 {
 fn d_refuge_share() -> f32 { 0.8 }
 fn d_refuge_band() -> u8 { 6 }
 fn d_refuge_dev() -> f32 { 0.2 }
+fn d_family_pull() -> f32 { 1.0 }
+fn d_family_pull_from() -> i32 { -2000 }
+fn d_family_pull_spread() -> f32 { 1.0 }
+fn d_family_pull_shift() -> f32 { 0.003 }
+fn d_family_pull_ruled() -> f32 { 0.3 }
+fn d_family_pull_rough() -> f32 { 0.3 }
+
+/// An older people (outside DJ's families) holds the place, on the ground
+/// where refuges form (rough, or states came late: see Steer::refuge). The
+/// family pull leaves it to the run's own spread there.
+fn refuge_ground(w: &World, s: &State, i: usize, nf: usize, p: &Params) -> bool {
+    let m = s.st[i][0];
+    m != NONE && (m as usize) >= nf
+        && (w.land.band[i] >= p.refuge_band || development(s.civ_years[i], s.settled_years[i], p) < p.refuge_dev)
+}
+
+/// The family DJ's maps give each land cell in the end (NONE = none, or a
+/// language outside his families): his 1565 Ayuma map where he drew it, else
+/// his 1765 commoners map, else his 1765 family map. The same targets the
+/// steering uses.
+pub fn target_family(w: &World) -> Vec<u16> {
+    let fam_of_family_map: Vec<Option<usize>> = w.targets.fam_names.iter().map(|(f, _)| w.fams.families.iter().position(|x| &x.family == f)).collect();
+    (0..w.land.n).map(|i| {
+        for t in [w.targets.ayuma1565[i], w.targets.commoners1765[i]] {
+            if t != u32::MAX {
+                return family_of_lang(w.chart, &w.fams, &w.chart.langs[t as usize].id).map(|f| f as u16).unwrap_or(NONE);
+            }
+        }
+        let f = w.targets.family1765[i];
+        if f == u16::MAX { NONE } else { fam_of_family_map[f as usize].map(|x| x as u16).unwrap_or(NONE) }
+    }).collect()
+}
+
+/// The family pull's strength for family k in a year: nothing before
+/// max(the family's start, family_pull_from), rising linearly to
+/// p.family_pull at STEER_WORLD.0 (and held after). A family whose 1765 land
+/// is far larger than its early land still has to spread there over the
+/// ground: the pull only acts where the family already is or pushes from next
+/// door, never at a distance.
+pub fn family_pull_at(w: &World, p: &Params, k: usize, year: i32) -> f32 {
+    if !p.steer || p.family_pull <= 0.0 { return 0.0; }
+    let s0 = w.fams.families[k].start.max(p.family_pull_from);
+    let s1 = STEER_WORLD.0;
+    if year < s0 || s1 <= s0 { return 0.0; }
+    p.family_pull * ((year - s0) as f32 / (s1 - s0) as f32).clamp(0.0, 1.0)
+}
+
+/// What the "sudden change" measures watch: the main family (or, outside
+/// DJ's families, the older people) of each place, every step.
+pub struct Measures {
+    tfam: Vec<u16>,
+    windows: Vec<(i32, Vec<u16>)>,
+    prev_area: Vec<f64>,
+    flips_all: usize,
+    flips_late: usize,
+    pub lines: Vec<String>,
+}
+
+impl Measures {
+    pub fn new(w: &World) -> Measures {
+        Measures { tfam: target_family(w), windows: vec![], prev_area: vec![], flips_all: 0, flips_late: 0, lines: vec![] }
+    }
+    /// called after every step
+    pub fn step(&mut self, w: &World, s: &State, year: i32, stocks: &[Stock]) {
+        let land = w.land;
+        let main_of = |i: usize| -> u16 { if s.pop[i] > 0.0 { s.st[i][0] } else { NONE } };
+        // land that changes family or people in the 50 years after a year
+        for y0 in [1000, 1300, 1550] {
+            if year == y0 { self.windows.push((y0, (0..land.n).map(main_of).collect())); }
+            if year == y0 + 50 {
+                if let Some(k) = self.windows.iter().position(|x| x.0 == y0) {
+                    let (_, before) = self.windows.remove(k);
+                    let (mut ch, mut tot, mut ch_t, mut tot_t) = (0.0f64, 0.0f64, 0.0f64, 0.0f64);
+                    for i in 0..land.n {
+                        let (a, b) = (before[i], main_of(i));
+                        if a == NONE || b == NONE { continue; }
+                        let km = land.km2[i] as f64;
+                        tot += km;
+                        if a != b { ch += km; }
+                        if self.tfam[i] != NONE { tot_t += km; if a != b { ch_t += km; } }
+                    }
+                    self.lines.push(format!("land changing family or people {}-{}: {:.1}% of all land ({:.2} M km2); {:.1}% of DJ's family land", y0, y0 + 50, ch / tot.max(1.0) * 100.0, ch / 1e6, ch_t / tot_t.max(1.0) * 100.0));
+                }
+            }
+        }
+        // a family or people over 100,000 km2 that halves or doubles in one step
+        if year >= 0 {
+            let mut area = vec![0.0f64; stocks.len()];
+            for i in 0..land.n { let m = main_of(i); if m != NONE { area[m as usize] += land.km2[i] as f64; } }
+            if self.prev_area.len() == area.len() {
+                for k in 0..area.len() {
+                    let (a, b) = (self.prev_area[k], area[k]);
+                    if a.max(b) < 100_000.0 { continue; }
+                    if b >= 2.0 * a || b <= 0.5 * a {
+                        self.flips_all += 1;
+                        if year > 1300 { self.flips_late += 1; }
+                    }
+                }
+            }
+            self.prev_area = area;
+        }
+        // each family on its own 1765 land
+        if [-2000, 0, 600, 1200, 1500, 1550, 1765].contains(&year) {
+            let nf = w.fams.families.len();
+            let mut on = vec![(0.0f64, 0.0f64); nf];
+            for i in 0..land.n {
+                let t = self.tfam[i];
+                if t == NONE || s.pop[i] <= 0.0 { continue; }
+                let km = land.km2[i] as f64;
+                on[t as usize].0 += km;
+                if s.st[i][0] == t { on[t as usize].1 += km; }
+            }
+            let (a, b): (f64, f64) = on.iter().fold((0.0, 0.0), |acc, x| (acc.0 + x.0, acc.1 + x.1));
+            let per: Vec<String> = (0..nf).filter(|&k| on[k].0 > 0.0).map(|k| format!("{} {:.0}%", w.fams.families[k].family, on[k].1 / on[k].0 * 100.0)).collect();
+            self.lines.push(format!("{year}: {:.1}% of DJ's family land already speaks its 1765 family ({})", b / a.max(1.0) * 100.0, per.join(", ")));
+            // DJ's comment on the 600 AFA map ("should be arten stuff"): north and
+            // middle Acrola (grid x 705-820, y 165-214), and south Acrola (y 215-280)
+            // where DJ likes Passonin (Alzuria-Ayuman) along the coast
+            let arten = w.fams.families.iter().position(|f| f.family == "Arten").map(|k| k as u16).unwrap_or(NONE);
+            let alz = w.fams.families.iter().position(|f| f.family == "Alzuria-Ayuman").map(|k| k as u16).unwrap_or(NONE);
+            for (label, y0, y1) in [("north Acrola", 165u16, 214u16), ("south Acrola", 215, 280)] {
+                let (mut tot, mut ar, mut al, mut tar) = (0.0f64, 0.0f64, 0.0f64, 0.0f64);
+                for i in 0..land.n {
+                    if land.x[i] < 705 || land.x[i] > 830 || land.y[i] < y0 || land.y[i] > y1 || s.pop[i] <= 0.0 { continue; }
+                    let km = land.km2[i] as f64;
+                    tot += km;
+                    if s.st[i][0] == arten { ar += km; }
+                    if s.st[i][0] == alz { al += km; }
+                    if self.tfam[i] == arten { tar += km; }
+                }
+                let t = tot.max(1.0) / 100.0;
+                self.lines.push(format!("{year}: {label}: Arten {:.0}%, Alzuria-Ayuman {:.0}% (DJ's 1765: Arten {:.0}%)", ar / t, al / t, tar / t));
+            }
+        }
+        if year == END {
+            let older: std::collections::BTreeSet<u16> = (0..land.n).map(main_of).filter(|&m| m != NONE && stocks[m as usize].family.is_none()).collect();
+            self.lines.push(format!("families or peoples halving or doubling (over 100,000 km2) in one 10-year step: {} from 0 AFA, {} from 1300", self.flips_all, self.flips_late));
+            self.lines.push(format!("older peoples still spoken somewhere in 1765: {}", older.len()));
+        }
+    }
+}

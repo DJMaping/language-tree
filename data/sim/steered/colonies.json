@@ -8,22 +8,20 @@
       "changedOwners": true,
       "civilisation": "Inasara",
       "colony": "Gaeiya",
-      "daughter": "sim-36565",
+      "daughter": "sim-36491",
       "from": 1450,
       "group": "Gaeiya",
       "independence": 1545,
       "km2": 7755138.0,
       "languages": [
-        "sim-32401",
-        "sim-32431",
-        "sim-36217",
-        "sim-36264",
-        "sim-36313",
-        "sim-36318",
-        "sim-36520",
-        "sim-36541",
-        "sim-36565",
-        "sim-36601"
+        "sim-33165",
+        "sim-33169",
+        "sim-36244",
+        "sim-36308",
+        "sim-36438",
+        "sim-36450",
+        "sim-36491",
+        "sim-36501"
       ],
       "lastTagged": 1540,
       "mapsTagged": 58,
@@ -31,11 +29,11 @@
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
       "motherLanguage1765": "Emaran",
-      "motherRunLanguage": "sim-34054",
+      "motherRunLanguage": "sim-36770",
       "ownerVarieties": [
         null,
         {
-          "runLanguage": "sim-34054",
+          "runLanguage": "sim-36770",
           "variety": "Colonial Emaran"
         }
       ],
@@ -257,18 +255,21 @@
       "changedOwners": false,
       "civilisation": "Valossians",
       "colony": "Nia",
-      "daughter": "sim-36522",
+      "daughter": "sim-36544",
       "from": 1480,
       "group": "Nia",
       "independence": 1575,
       "km2": 1698193.0,
       "languages": [
-        "sim-32529",
-        "sim-32549",
-        "sim-36522",
-        "sim-36610",
-        "sim-36612",
-        "sim-36883"
+        "sim-33360",
+        "sim-33389",
+        "sim-33392",
+        "sim-33404",
+        "sim-36278",
+        "sim-36544",
+        "sim-36545",
+        "sim-36560",
+        "sim-36795"
       ],
       "lastTagged": 1570,
       "mapsTagged": 28,
@@ -276,7 +277,7 @@
       "motherCivilisation": "Passonians",
       "motherLanguage": "passonin",
       "motherLanguage1765": "Alqiran",
-      "motherRunLanguage": "sim-34010",
+      "motherRunLanguage": "sim-34671",
       "owners": [
         {
           "from": 1480,
@@ -345,9 +346,7 @@
       "independence": 1645,
       "km2": 1653711.0,
       "languages": [
-        "sim-32389",
-        "sim-36865",
-        "sim-36881"
+        "sim-36794"
       ],
       "lastTagged": 1640,
       "mapsTagged": 35,
@@ -355,7 +354,7 @@
       "motherCivilisation": "Yvian",
       "motherLanguage": "yvian",
       "motherLanguage1765": "Estijan",
-      "motherRunLanguage": "sim-32249",
+      "motherRunLanguage": "sim-36793",
       "owners": [
         {
           "from": 1600,
@@ -392,7 +391,7 @@
       "motherLanguage": "middle-emaran",
       "ownerVarieties": [
         {
-          "runLanguage": "sim-36631",
+          "runLanguage": "sim-32175",
           "variety": "Colonial Ashani"
         },
         null
@@ -441,11 +440,9 @@
       "independence": 1645,
       "km2": 1583077.0,
       "languages": [
-        "sim-32422",
-        "sim-32429",
-        "sim-32445",
-        "sim-32455",
-        "sim-36866"
+        "sim-33170",
+        "sim-33173",
+        "sim-36249"
       ],
       "lastTagged": 1640,
       "mapsTagged": 36,
@@ -453,7 +450,7 @@
       "motherCivilisation": "Vestorian",
       "motherLanguage": "vestorian",
       "motherLanguage1765": "Ersuckl",
-      "motherRunLanguage": "sim-33388",
+      "motherRunLanguage": "sim-34660",
       "owners": [
         {
           "from": 1480,
@@ -589,14 +586,15 @@
       "changedOwners": false,
       "civilisation": "Valossians",
       "colony": "New Misos",
-      "daughter": "sim-36878",
+      "daughter": "sim-36451",
       "from": 1450,
       "group": "New Misos",
       "independence": 1585,
       "km2": 1194741.0,
       "languages": [
-        "sim-32421",
-        "sim-36878"
+        "sim-33168",
+        "sim-36451",
+        "sim-36540"
       ],
       "lastTagged": 1580,
       "mapsTagged": 29,
@@ -604,7 +602,7 @@
       "motherCivilisation": "Passonians",
       "motherLanguage": "passonin",
       "motherLanguage1765": "Alqiran",
-      "motherRunLanguage": "sim-34010",
+      "motherRunLanguage": "sim-34671",
       "owners": [
         {
           "from": 1450,
@@ -1629,21 +1627,23 @@
       "group": "Nitrans land at 439,125",
       "independence": 1680,
       "km2": 81914.0,
-      "languages": [],
+      "languages": [
+        "sim-36782"
+      ],
       "lastTagged": 1675,
       "mapsTagged": 6,
       "mother": "Emara",
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
       "motherLanguage1765": "Lycroan",
-      "motherRunLanguage": "sim-28373",
+      "motherRunLanguage": "sim-34147",
       "ownerVarieties": [
         {
-          "runLanguage": "sim-28373",
+          "runLanguage": "sim-34147",
           "variety": "Colonial Lycroan"
         },
         {
-          "runLanguage": "sim-28373",
+          "runLanguage": "sim-34147",
           "variety": "Colonial Lycroan"
         }
       ],
@@ -1832,7 +1832,7 @@
       "motherLanguage": "middle-emaran",
       "ownerVarieties": [
         {
-          "runLanguage": "sim-33343",
+          "runLanguage": "sim-34661",
           "variety": "Colonial Sianan"
         },
         null
@@ -3122,7 +3122,7 @@
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
       "motherLanguage1765": "Emaran",
-      "motherRunLanguage": "sim-34054",
+      "motherRunLanguage": "sim-36770",
       "owners": [
         {
           "from": 1595,
@@ -3344,7 +3344,7 @@
       "motherCivilisation": "Yvian",
       "motherLanguage": "yvian",
       "motherLanguage1765": "Estijan",
-      "motherRunLanguage": "sim-32249",
+      "motherRunLanguage": "sim-36793",
       "owners": [
         {
           "from": 1515,

@@ -4,24 +4,14 @@
     "acranan": {
       "donorShares": [
         {
-          "from": "vally",
-          "share": 0.83
-        },
-        {
-          "from": "ancient-bayudaiar",
-          "share": 0.17
+          "from": "liahou",
+          "share": 1.0
         }
       ],
       "layers": [
         {
-          "century": -200,
-          "from": "ancient-bayudaiar",
-          "kind": "superstrate",
-          "strength": 0.08
-        },
-        {
           "century": 1100,
-          "from": "vally",
+          "from": "liahou",
           "kind": "superstrate",
           "strength": 0.38
         }
@@ -30,32 +20,20 @@
     "agai": {
       "donorShares": [
         {
-          "from": "trian",
+          "from": "haizan",
           "share": 1.0
         }
       ],
       "layers": [
         {
-          "century": 1500,
-          "from": "trian",
+          "century": 1700,
+          "from": "haizan",
           "kind": "areal",
-          "strength": 0.38
+          "strength": 0.08
         },
         {
-          "century": 1600,
-          "from": "trian",
-          "kind": "areal",
-          "strength": 0.11
-        },
-        {
-          "century": 1400,
-          "from": "trian",
-          "kind": "superstrate",
-          "strength": 0.38
-        },
-        {
-          "century": 1500,
-          "from": "trian",
+          "century": 1700,
+          "from": "haizan",
           "kind": "superstrate",
           "strength": 0.38
         }
@@ -64,274 +42,184 @@
     "aiisaran": {
       "donorShares": [
         {
-          "from": "vally",
-          "share": 1.0
-        }
-      ],
-      "layers": [
-        {
-          "century": 1100,
-          "from": "vally",
-          "kind": "superstrate",
-          "strength": 0.35
-        }
-      ]
-    },
-    "aksalshai": {
-      "donorShares": [
-        {
-          "from": "dorimian",
-          "share": 0.98
-        },
-        {
-          "from": "anymnan",
-          "share": 0.02
-        }
-      ],
-      "layers": [
-        {
-          "century": 1300,
-          "from": "dorimian",
-          "kind": "areal",
-          "strength": 0.09
-        },
-        {
-          "century": 1400,
-          "from": "dorimian",
-          "kind": "areal",
-          "strength": 0.38
-        },
-        {
-          "century": 1600,
-          "from": "dorimian",
-          "kind": "areal",
-          "strength": 0.21
-        },
-        {
-          "century": 1500,
-          "from": "anymnan",
-          "kind": "substrate",
-          "strength": 0.06
-        },
-        {
-          "century": 1600,
-          "from": "dorimian",
-          "kind": "substrate",
-          "strength": 0.38
-        },
-        {
-          "century": 1100,
-          "from": "dorimian",
-          "kind": "superstrate",
-          "strength": 0.27
-        },
-        {
-          "century": 1200,
-          "from": "dorimian",
-          "kind": "superstrate",
-          "strength": 0.38
-        },
-        {
-          "century": 1300,
-          "from": "dorimian",
-          "kind": "superstrate",
-          "strength": 0.38
-        },
-        {
-          "century": 1400,
-          "from": "dorimian",
-          "kind": "superstrate",
-          "strength": 0.38
-        },
-        {
-          "century": 1600,
-          "from": "dorimian",
-          "kind": "superstrate",
-          "strength": 0.37
-        },
-        {
-          "century": 1700,
-          "from": "dorimian",
-          "kind": "superstrate",
-          "strength": 0.38
-        }
-      ]
-    },
-    "ancient-kaalsite": {
-      "donorShares": [
-        {
           "from": "ancient-bayudaiar",
-          "share": 1.0
+          "share": 0.5
+        },
+        {
+          "from": "liahou",
+          "share": 0.5
         }
       ],
       "layers": [
-        {
-          "century": -100,
-          "from": "ancient-bayudaiar",
-          "kind": "areal",
-          "strength": 0.13
-        },
         {
           "century": -200,
           "from": "ancient-bayudaiar",
           "kind": "superstrate",
-          "strength": 0.37
+          "strength": 0.38
+        },
+        {
+          "century": 1100,
+          "from": "liahou",
+          "kind": "superstrate",
+          "strength": 0.38
+        }
+      ]
+    },
+    "alzurian-vascohni": {
+      "donorShares": [
+        {
+          "from": "ancient-bayudaiar",
+          "share": 1.0
+        }
+      ],
+      "layers": [
+        {
+          "century": -300,
+          "from": "ancient-bayudaiar",
+          "kind": "superstrate",
+          "strength": 0.06
+        }
+      ]
+    },
+    "amchan": {
+      "donorShares": [
+        {
+          "from": "vekura-ocunese",
+          "share": 1.0
+        }
+      ],
+      "layers": [
+        {
+          "century": 1700,
+          "from": "vekura-ocunese",
+          "kind": "areal",
+          "strength": 0.05
         }
       ]
     },
     "ancient-misosn": {
       "donorShares": [
         {
-          "from": "south-jathian",
+          "from": "north-jathian",
           "share": 1.0
         }
       ],
       "layers": [
         {
-          "century": -100,
-          "from": "south-jathian",
-          "kind": "areal",
-          "strength": 0.08
-        },
-        {
           "century": -200,
-          "from": "south-jathian",
+          "from": "north-jathian",
           "kind": "areal",
           "strength": 0.08
         },
         {
           "century": -300,
-          "from": "south-jathian",
+          "from": "north-jathian",
           "kind": "areal",
-          "strength": 0.07
+          "strength": 0.1
         },
         {
           "century": -400,
-          "from": "south-jathian",
+          "from": "north-jathian",
           "kind": "areal",
-          "strength": 0.09
+          "strength": 0.08
+        },
+        {
+          "century": -200,
+          "from": "north-jathian",
+          "kind": "substrate",
+          "strength": 0.11
         }
       ]
     },
-    "anymnan": {
+    "ankotoan": {
       "donorShares": [
         {
-          "from": "aksalshai",
-          "share": 1.0
-        }
-      ],
-      "layers": [
-        {
-          "century": 1500,
-          "from": "aksalshai",
-          "kind": "areal",
-          "strength": 0.16
-        }
-      ]
-    },
-    "astarii": {
-      "donorShares": [
-        {
-          "from": "classical-bewilojega",
+          "from": "casan",
           "share": 1.0
         }
       ],
       "layers": [
         {
           "century": 300,
-          "from": "classical-bewilojega",
+          "from": "casan",
           "kind": "areal",
-          "strength": 0.26
-        },
-        {
-          "century": 400,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.24
-        },
-        {
-          "century": 600,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.27
-        },
-        {
-          "century": 700,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.34
-        },
-        {
-          "century": 800,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.3
+          "strength": 0.13
         }
       ]
     },
-    "ayrean": {
+    "anymnan": {
       "donorShares": [
         {
-          "from": "faigan",
-          "share": 0.76
+          "from": "mihkose-sursian",
+          "share": 0.77
         },
         {
-          "from": "dahen",
-          "share": 0.24
+          "from": "lhicurai",
+          "share": 0.23
         }
       ],
       "layers": [
         {
-          "century": 1000,
-          "from": "dahen",
-          "kind": "areal",
-          "strength": 0.09
-        },
-        {
-          "century": 800,
-          "from": "dahen",
-          "kind": "areal",
-          "strength": 0.09
-        },
-        {
-          "century": 900,
-          "from": "dahen",
-          "kind": "areal",
-          "strength": 0.1
-        },
-        {
-          "century": 1100,
-          "from": "faigan",
-          "kind": "areal",
-          "strength": 0.1
-        },
-        {
-          "century": 1200,
-          "from": "faigan",
-          "kind": "areal",
-          "strength": 0.09
-        },
-        {
-          "century": 1300,
-          "from": "faigan",
-          "kind": "areal",
-          "strength": 0.1
-        },
-        {
           "century": 1400,
-          "from": "faigan",
+          "from": "lhicurai",
           "kind": "areal",
-          "strength": 0.09
+          "strength": 0.16
         },
         {
           "century": 1500,
-          "from": "faigan",
+          "from": "mihkose-sursian",
           "kind": "areal",
-          "strength": 0.13
+          "strength": 0.22
+        },
+        {
+          "century": 1600,
+          "from": "mihkose-sursian",
+          "kind": "areal",
+          "strength": 0.12
+        },
+        {
+          "century": 1400,
+          "from": "lhicurai",
+          "kind": "substrate",
+          "strength": 0.06
+        },
+        {
+          "century": 1600,
+          "from": "mihkose-sursian",
+          "kind": "superstrate",
+          "strength": 0.38
+        }
+      ]
+    },
+    "ashani": {
+      "donorShares": [
+        {
+          "from": "dorimian",
+          "share": 1.0
+        }
+      ],
+      "layers": [
+        {
+          "century": 1300,
+          "from": "dorimian",
+          "kind": "areal",
+          "strength": 0.3
         },
         {
           "century": 1100,
-          "from": "faigan",
+          "from": "dorimian",
+          "kind": "superstrate",
+          "strength": 0.38
+        },
+        {
+          "century": 1200,
+          "from": "dorimian",
+          "kind": "superstrate",
+          "strength": 0.38
+        },
+        {
+          "century": 1300,
+          "from": "dorimian",
           "kind": "superstrate",
           "strength": 0.38
         }
@@ -341,21 +229,25 @@
       "donorShares": [
         {
           "from": "ukhdari",
-          "share": 1.0
+          "share": 0.87
+        },
+        {
+          "from": "eosl",
+          "share": 0.13
         }
       ],
       "layers": [
         {
-          "century": 1500,
-          "from": "ukhdari",
-          "kind": "areal",
-          "strength": 0.08
+          "century": 1700,
+          "from": "eosl",
+          "kind": "superstrate",
+          "strength": 0.07
         },
         {
           "century": 1500,
           "from": "ukhdari",
           "kind": "superstrate",
-          "strength": 0.32
+          "strength": 0.37
         },
         {
           "century": 1600,
@@ -369,14 +261,20 @@
       "donorShares": [
         {
           "from": "estijan",
-          "share": 0.5
+          "share": 0.67
         },
         {
           "from": "fermorian",
-          "share": 0.5
+          "share": 0.33
         }
       ],
       "layers": [
+        {
+          "century": 1500,
+          "from": "estijan",
+          "kind": "superstrate",
+          "strength": 0.38
+        },
         {
           "century": 1700,
           "from": "estijan",
@@ -391,25 +289,97 @@
         }
       ]
     },
-    "cappn": {
+    "casan": {
       "donorShares": [
         {
-          "from": "hian-liahou",
+          "from": "proto-baleen",
+          "share": 0.58
+        },
+        {
+          "from": "proto-kino",
+          "share": 0.26
+        },
+        {
+          "from": "ankotoan",
+          "share": 0.16
+        }
+      ],
+      "layers": [
+        {
+          "century": 300,
+          "from": "ankotoan",
+          "kind": "areal",
+          "strength": 0.1
+        },
+        {
+          "century": 400,
+          "from": "ankotoan",
+          "kind": "areal",
+          "strength": 0.06
+        },
+        {
+          "century": -100,
+          "from": "proto-baleen",
+          "kind": "areal",
+          "strength": 0.11
+        },
+        {
+          "century": -200,
+          "from": "proto-baleen",
+          "kind": "areal",
+          "strength": 0.13
+        },
+        {
+          "century": 0,
+          "from": "proto-baleen",
+          "kind": "areal",
+          "strength": 0.11
+        },
+        {
+          "century": 100,
+          "from": "proto-baleen",
+          "kind": "areal",
+          "strength": 0.08
+        },
+        {
+          "century": 200,
+          "from": "proto-baleen",
+          "kind": "areal",
+          "strength": 0.13
+        },
+        {
+          "century": -300,
+          "from": "proto-kino",
+          "kind": "areal",
+          "strength": 0.14
+        },
+        {
+          "century": -700,
+          "from": "proto-kino",
+          "kind": "areal",
+          "strength": 0.11
+        }
+      ]
+    },
+    "cenryi": {
+      "donorShares": [
+        {
+          "from": "haizan",
           "share": 1.0
         }
       ],
       "layers": [
         {
-          "century": 600,
-          "from": "hian-liahou",
+          "century": 1700,
+          "from": "haizan",
           "kind": "areal",
-          "strength": 0.13
+          "strength": 0.12
         },
         {
-          "century": 700,
-          "from": "hian-liahou",
-          "kind": "areal",
-          "strength": 0.06
+          "century": 1700,
+          "from": "haizan",
+          "kind": "superstrate",
+          "strength": 0.38
         }
       ]
     },
@@ -424,142 +394,8 @@
         {
           "century": 1600,
           "from": "estijan",
-          "kind": "areal",
-          "strength": 0.06
-        },
-        {
-          "century": 1600,
-          "from": "estijan",
           "kind": "superstrate",
           "strength": 0.38
-        }
-      ]
-    },
-    "classical-bewilojega": {
-      "donorShares": [
-        {
-          "from": "surtan",
-          "share": 0.33
-        },
-        {
-          "from": "old-estijan",
-          "share": 0.31
-        },
-        {
-          "from": "yvian",
-          "share": 0.14
-        },
-        {
-          "from": "middle-estijan",
-          "share": 0.13
-        },
-        {
-          "from": "northern-yvian",
-          "share": 0.09
-        }
-      ],
-      "layers": [
-        {
-          "century": 300,
-          "from": "northern-yvian",
-          "kind": "areal",
-          "strength": 0.1
-        },
-        {
-          "century": 400,
-          "from": "northern-yvian",
-          "kind": "areal",
-          "strength": 0.1
-        },
-        {
-          "century": 500,
-          "from": "old-estijan",
-          "kind": "areal",
-          "strength": 0.08
-        },
-        {
-          "century": 600,
-          "from": "old-estijan",
-          "kind": "areal",
-          "strength": 0.14
-        },
-        {
-          "century": 700,
-          "from": "old-estijan",
-          "kind": "areal",
-          "strength": 0.15
-        },
-        {
-          "century": 800,
-          "from": "old-estijan",
-          "kind": "areal",
-          "strength": 0.14
-        },
-        {
-          "century": -100,
-          "from": "surtan",
-          "kind": "areal",
-          "strength": 0.12
-        },
-        {
-          "century": -200,
-          "from": "surtan",
-          "kind": "areal",
-          "strength": 0.11
-        },
-        {
-          "century": -300,
-          "from": "surtan",
-          "kind": "areal",
-          "strength": 0.12
-        },
-        {
-          "century": -400,
-          "from": "surtan",
-          "kind": "areal",
-          "strength": 0.12
-        },
-        {
-          "century": -500,
-          "from": "surtan",
-          "kind": "areal",
-          "strength": 0.12
-        },
-        {
-          "century": -600,
-          "from": "surtan",
-          "kind": "areal",
-          "strength": 0.11
-        },
-        {
-          "century": 0,
-          "from": "yvian",
-          "kind": "areal",
-          "strength": 0.1
-        },
-        {
-          "century": 100,
-          "from": "yvian",
-          "kind": "areal",
-          "strength": 0.1
-        },
-        {
-          "century": 200,
-          "from": "yvian",
-          "kind": "areal",
-          "strength": 0.1
-        },
-        {
-          "century": 900,
-          "from": "middle-estijan",
-          "kind": "superstrate",
-          "strength": 0.27
-        },
-        {
-          "century": 800,
-          "from": "old-estijan",
-          "kind": "superstrate",
-          "strength": 0.16
         }
       ]
     },
@@ -575,107 +411,215 @@
           "century": -200,
           "from": "ancient-bayudaiar",
           "kind": "superstrate",
+          "strength": 0.25
+        },
+        {
+          "century": -300,
+          "from": "ancient-bayudaiar",
+          "kind": "superstrate",
           "strength": 0.1
+        }
+      ]
+    },
+    "classical-ukhdari": {
+      "donorShares": [
+        {
+          "from": "ancient-bayudaiar",
+          "share": 1.0
+        }
+      ],
+      "layers": [
+        {
+          "century": -200,
+          "from": "ancient-bayudaiar",
+          "kind": "superstrate",
+          "strength": 0.1
+        }
+      ]
+    },
+    "classical-vascohn": {
+      "donorShares": [
+        {
+          "from": "ancient-bayudaiar",
+          "share": 1.0
+        }
+      ],
+      "layers": [
+        {
+          "century": -200,
+          "from": "ancient-bayudaiar",
+          "kind": "superstrate",
+          "strength": 0.33
+        }
+      ]
+    },
+    "cutrans": {
+      "donorShares": [
+        {
+          "from": "proto-hujan",
+          "share": 0.86
+        },
+        {
+          "from": "casan",
+          "share": 0.14
+        }
+      ],
+      "layers": [
+        {
+          "century": 500,
+          "from": "casan",
+          "kind": "substrate",
+          "strength": 0.18
+        },
+        {
+          "century": 500,
+          "from": "proto-hujan",
+          "kind": "superstrate",
+          "strength": 0.37
+        },
+        {
+          "century": 700,
+          "from": "proto-hujan",
+          "kind": "superstrate",
+          "strength": 0.37
+        },
+        {
+          "century": 800,
+          "from": "proto-hujan",
+          "kind": "superstrate",
+          "strength": 0.34
         }
       ]
     },
     "dahen": {
       "donorShares": [
         {
-          "from": "ayrean",
-          "share": 0.52
+          "from": "sanagaran",
+          "share": 0.53
         },
         {
-          "from": "oyreains",
-          "share": 0.44
+          "from": "old-iroan",
+          "share": 0.38
         },
         {
-          "from": "trian",
+          "from": "chioan",
+          "share": 0.05
+        },
+        {
+          "from": "proto-hujan",
           "share": 0.04
         }
       ],
       "layers": [
         {
           "century": 1000,
-          "from": "ayrean",
+          "from": "sanagaran",
           "kind": "areal",
-          "strength": 0.08
+          "strength": 0.06
         },
         {
-          "century": 800,
-          "from": "ayrean",
+          "century": 1100,
+          "from": "sanagaran",
           "kind": "areal",
-          "strength": 0.09
+          "strength": 0.06
         },
         {
-          "century": 900,
-          "from": "ayrean",
+          "century": 1400,
+          "from": "sanagaran",
           "kind": "areal",
-          "strength": 0.08
+          "strength": 0.06
         },
         {
-          "century": 500,
-          "from": "oyreains",
-          "kind": "areal",
-          "strength": 0.08
-        },
-        {
-          "century": 600,
-          "from": "oyreains",
-          "kind": "areal",
-          "strength": 0.08
-        },
-        {
-          "century": 700,
-          "from": "oyreains",
+          "century": 1500,
+          "from": "sanagaran",
           "kind": "areal",
           "strength": 0.07
         },
         {
-          "century": 1000,
-          "from": "ayrean",
-          "kind": "superstrate",
-          "strength": 0.16
+          "century": 1600,
+          "from": "sanagaran",
+          "kind": "areal",
+          "strength": 0.07
         },
         {
           "century": 800,
-          "from": "ayrean",
-          "kind": "superstrate",
-          "strength": 0.18
-        },
-        {
-          "century": 900,
-          "from": "ayrean",
-          "kind": "superstrate",
-          "strength": 0.11
-        },
-        {
-          "century": 300,
-          "from": "oyreains",
-          "kind": "superstrate",
+          "from": "sanagaran",
+          "kind": "areal",
           "strength": 0.05
         },
         {
-          "century": 400,
-          "from": "oyreains",
-          "kind": "superstrate",
+          "century": 1000,
+          "from": "sanagaran",
+          "kind": "substrate",
+          "strength": 0.06
+        },
+        {
+          "century": 1400,
+          "from": "sanagaran",
+          "kind": "substrate",
+          "strength": 0.16
+        },
+        {
+          "century": 1500,
+          "from": "sanagaran",
+          "kind": "substrate",
+          "strength": 0.18
+        },
+        {
+          "century": 1600,
+          "from": "sanagaran",
+          "kind": "substrate",
+          "strength": 0.11
+        },
+        {
+          "century": 800,
+          "from": "sanagaran",
+          "kind": "substrate",
+          "strength": 0.06
+        },
+        {
+          "century": 900,
+          "from": "sanagaran",
+          "kind": "substrate",
           "strength": 0.05
         },
         {
           "century": 500,
-          "from": "oyreains",
+          "from": "chioan",
           "kind": "superstrate",
-          "strength": 0.11
+          "strength": 0.09
         },
         {
           "century": 700,
-          "from": "oyreains",
+          "from": "old-iroan",
           "kind": "superstrate",
-          "strength": 0.15
+          "strength": 0.35
         },
         {
+          "century": 800,
+          "from": "old-iroan",
+          "kind": "superstrate",
+          "strength": 0.35
+        },
+        {
+          "century": 500,
+          "from": "proto-hujan",
+          "kind": "superstrate",
+          "strength": 0.08
+        }
+      ]
+    },
+    "dalaleru-mylanese": {
+      "donorShares": [
+        {
+          "from": "ilarara-desakian",
+          "share": 1.0
+        }
+      ],
+      "layers": [
+        {
           "century": 1700,
-          "from": "trian",
+          "from": "ilarara-desakian",
           "kind": "superstrate",
           "strength": 0.06
         }
@@ -684,38 +628,28 @@
     "dorimian": {
       "donorShares": [
         {
-          "from": "mihkose-sursian",
-          "share": 0.9
-        },
-        {
-          "from": "aksalshai",
-          "share": 0.1
+          "from": "lhicurai",
+          "share": 1.0
         }
       ],
       "layers": [
         {
-          "century": 1500,
-          "from": "aksalshai",
+          "century": 1400,
+          "from": "lhicurai",
           "kind": "areal",
-          "strength": 0.08
-        },
-        {
-          "century": 1600,
-          "from": "mihkose-sursian",
-          "kind": "areal",
-          "strength": 0.28
-        },
-        {
-          "century": 1600,
-          "from": "mihkose-sursian",
-          "kind": "superstrate",
           "strength": 0.38
         },
         {
-          "century": 1700,
-          "from": "mihkose-sursian",
+          "century": 1500,
+          "from": "lhicurai",
+          "kind": "areal",
+          "strength": 0.06
+        },
+        {
+          "century": 1600,
+          "from": "lhicurai",
           "kind": "superstrate",
-          "strength": 0.09
+          "strength": 0.38
         }
       ]
     },
@@ -744,14 +678,14 @@
     "eosl": {
       "donorShares": [
         {
-          "from": "vally",
+          "from": "liahou",
           "share": 1.0
         }
       ],
       "layers": [
         {
           "century": 1100,
-          "from": "vally",
+          "from": "liahou",
           "kind": "superstrate",
           "strength": 0.38
         }
@@ -760,303 +694,93 @@
     "eserign": {
       "donorShares": [
         {
-          "from": "classical-bewilojega",
-          "share": 1.0
-        }
-      ],
-      "layers": [
-        {
-          "century": 0,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.08
+          "from": "tybardan",
+          "share": 0.58
         },
         {
-          "century": 300,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.08
+          "from": "old-estijan",
+          "share": 0.14
         },
         {
-          "century": 600,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.07
-        }
-      ]
-    },
-    "estijan": {
-      "donorShares": [
-        {
-          "from": "urbiqu",
-          "share": 1.0
-        }
-      ],
-      "layers": [
-        {
-          "century": 1700,
-          "from": "urbiqu",
-          "kind": "superstrate",
-          "strength": 0.06
-        }
-      ]
-    },
-    "eute": {
-      "donorShares": [
-        {
-          "from": "middle-bewilojega",
-          "share": 1.0
-        }
-      ],
-      "layers": [
-        {
-          "century": 1400,
-          "from": "middle-bewilojega",
-          "kind": "areal",
-          "strength": 0.06
+          "from": "surtan",
+          "share": 0.14
         },
         {
-          "century": 1400,
-          "from": "middle-bewilojega",
-          "kind": "substrate",
-          "strength": 0.06
-        }
-      ]
-    },
-    "evhalis-alqiran": {
-      "donorShares": [
-        {
-          "from": "liahou",
-          "share": 1.0
-        }
-      ],
-      "layers": [
-        {
-          "century": 800,
-          "from": "liahou",
-          "kind": "areal",
-          "strength": 0.08
-        },
-        {
-          "century": 900,
-          "from": "liahou",
-          "kind": "areal",
-          "strength": 0.08
-        }
-      ]
-    },
-    "faigan": {
-      "donorShares": [
-        {
-          "from": "ayrean",
-          "share": 0.78
-        },
-        {
-          "from": "suenan",
-          "share": 0.22
-        }
-      ],
-      "layers": [
-        {
-          "century": 1100,
-          "from": "ayrean",
-          "kind": "areal",
-          "strength": 0.07
-        },
-        {
-          "century": 1200,
-          "from": "ayrean",
-          "kind": "areal",
-          "strength": 0.07
-        },
-        {
-          "century": 1300,
-          "from": "ayrean",
-          "kind": "areal",
-          "strength": 0.08
-        },
-        {
-          "century": 1400,
-          "from": "ayrean",
-          "kind": "areal",
-          "strength": 0.09
-        },
-        {
-          "century": 1500,
-          "from": "ayrean",
-          "kind": "areal",
-          "strength": 0.2
-        },
-        {
-          "century": 1600,
-          "from": "suenan",
-          "kind": "areal",
-          "strength": 0.13
-        },
-        {
-          "century": 1600,
-          "from": "suenan",
-          "kind": "substrate",
-          "strength": 0.07
-        },
-        {
-          "century": 1200,
-          "from": "ayrean",
-          "kind": "superstrate",
-          "strength": 0.12
-        },
-        {
-          "century": 1300,
-          "from": "ayrean",
-          "kind": "superstrate",
-          "strength": 0.32
-        },
-        {
-          "century": 1400,
-          "from": "ayrean",
-          "kind": "superstrate",
-          "strength": 0.29
-        },
-        {
-          "century": 1500,
-          "from": "ayrean",
-          "kind": "superstrate",
-          "strength": 0.29
-        },
-        {
-          "century": 1600,
-          "from": "suenan",
-          "kind": "superstrate",
-          "strength": 0.24
-        }
-      ]
-    },
-    "femere": {
-      "donorShares": [
-        {
-          "from": "classical-bewilojega",
-          "share": 1.0
-        }
-      ],
-      "layers": [
-        {
-          "century": 100,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.14
-        },
-        {
-          "century": 200,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.14
-        },
-        {
-          "century": 300,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.15
-        },
-        {
-          "century": 400,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.38
-        },
-        {
-          "century": 600,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.38
-        },
-        {
-          "century": 700,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.38
-        },
-        {
-          "century": 800,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.38
-        }
-      ]
-    },
-    "fermorian": {
-      "donorShares": [
-        {
-          "from": "middle-bewilojega",
-          "share": 1.0
-        }
-      ],
-      "layers": [
-        {
-          "century": 1300,
-          "from": "middle-bewilojega",
-          "kind": "areal",
-          "strength": 0.12
-        }
-      ]
-    },
-    "hadan": {
-      "donorShares": [
-        {
-          "from": "classical-bewilojega",
-          "share": 0.86
-        },
-        {
-          "from": "middle-bewilojega",
+          "from": "yvian",
           "share": 0.14
         }
       ],
       "layers": [
         {
-          "century": 100,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.16
-        },
-        {
-          "century": 200,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.11
-        },
-        {
-          "century": 400,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.14
-        },
-        {
-          "century": 600,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.18
-        },
-        {
           "century": 700,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.17
-        },
-        {
-          "century": 800,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.13
-        },
-        {
-          "century": 1300,
-          "from": "middle-bewilojega",
+          "from": "old-estijan",
           "kind": "areal",
           "strength": 0.09
         },
         {
-          "century": 1400,
-          "from": "middle-bewilojega",
+          "century": -200,
+          "from": "surtan",
           "kind": "areal",
+          "strength": 0.09
+        },
+        {
+          "century": 0,
+          "from": "yvian",
+          "kind": "areal",
+          "strength": 0.09
+        },
+        {
+          "century": 1500,
+          "from": "tybardan",
+          "kind": "superstrate",
+          "strength": 0.38
+        }
+      ]
+    },
+    "finaean": {
+      "donorShares": [
+        {
+          "from": "tauber",
+          "share": 1.0
+        }
+      ],
+      "layers": [
+        {
+          "century": 1000,
+          "from": "tauber",
+          "kind": "superstrate",
+          "strength": 0.1
+        },
+        {
+          "century": 1200,
+          "from": "tauber",
+          "kind": "superstrate",
+          "strength": 0.16
+        }
+      ]
+    },
+    "hah": {
+      "donorShares": [
+        {
+          "from": "chioan",
+          "share": 0.63
+        },
+        {
+          "from": "old-iroan",
+          "share": 0.38
+        }
+      ],
+      "layers": [
+        {
+          "century": 500,
+          "from": "chioan",
+          "kind": "superstrate",
+          "strength": 0.1
+        },
+        {
+          "century": 700,
+          "from": "old-iroan",
+          "kind": "superstrate",
           "strength": 0.06
         }
       ]
@@ -1073,14 +797,14 @@
           "century": 1700,
           "from": "ilarara-desakian",
           "kind": "superstrate",
-          "strength": 0.19
+          "strength": 0.18
         }
       ]
     },
     "heoan": {
       "donorShares": [
         {
-          "from": "vally",
+          "from": "liahou",
           "share": 0.83
         },
         {
@@ -1097,7 +821,7 @@
         },
         {
           "century": 1100,
-          "from": "vally",
+          "from": "liahou",
           "kind": "superstrate",
           "strength": 0.34
         }
@@ -1106,30 +830,42 @@
     "hiliyite": {
       "donorShares": [
         {
-          "from": "eute",
-          "share": 0.58
+          "from": "syrceall",
+          "share": 0.63
         },
         {
-          "from": "syrceall",
-          "share": 0.42
+          "from": "verusan",
+          "share": 0.37
         }
       ],
       "layers": [
         {
           "century": 1500,
-          "from": "eute",
+          "from": "syrceall",
           "kind": "areal",
-          "strength": 0.15
+          "strength": 0.13
+        },
+        {
+          "century": 1700,
+          "from": "verusan",
+          "kind": "areal",
+          "strength": 0.14
         },
         {
           "century": 1500,
-          "from": "eute",
+          "from": "syrceall",
           "kind": "superstrate",
           "strength": 0.38
         },
         {
           "century": 1600,
           "from": "syrceall",
+          "kind": "superstrate",
+          "strength": 0.38
+        },
+        {
+          "century": 1700,
+          "from": "verusan",
           "kind": "superstrate",
           "strength": 0.38
         }
@@ -1144,6 +880,12 @@
       ],
       "layers": [
         {
+          "century": 1500,
+          "from": "estijan",
+          "kind": "superstrate",
+          "strength": 0.38
+        },
+        {
           "century": 1600,
           "from": "estijan",
           "kind": "superstrate",
@@ -1157,63 +899,19 @@
         }
       ]
     },
-    "hria": {
-      "donorShares": [
-        {
-          "from": "hujan",
-          "share": 1.0
-        }
-      ],
-      "layers": [
-        {
-          "century": 1700,
-          "from": "hujan",
-          "kind": "areal",
-          "strength": 0.13
-        },
-        {
-          "century": 1700,
-          "from": "hujan",
-          "kind": "superstrate",
-          "strength": 0.38
-        }
-      ]
-    },
     "hujan": {
       "donorShares": [
         {
-          "from": "oulaonese",
+          "from": "hria",
           "share": 1.0
         }
       ],
       "layers": [
         {
-          "century": 1700,
-          "from": "oulaonese",
+          "century": 1500,
+          "from": "hria",
           "kind": "areal",
-          "strength": 0.08
-        },
-        {
-          "century": 1700,
-          "from": "oulaonese",
-          "kind": "superstrate",
-          "strength": 0.38
-        }
-      ]
-    },
-    "hunakwe-taldi": {
-      "donorShares": [
-        {
-          "from": "taoisian",
-          "share": 1.0
-        }
-      ],
-      "layers": [
-        {
-          "century": 1700,
-          "from": "taoisian",
-          "kind": "superstrate",
-          "strength": 0.38
+          "strength": 0.21
         }
       ]
     },
@@ -1226,10 +924,16 @@
       ],
       "layers": [
         {
-          "century": 1700,
+          "century": 1600,
           "from": "kusiernian",
           "kind": "areal",
           "strength": 0.11
+        },
+        {
+          "century": 1700,
+          "from": "kusiernian",
+          "kind": "areal",
+          "strength": 0.08
         },
         {
           "century": 1700,
@@ -1239,51 +943,63 @@
         }
       ]
     },
-    "iapima": {
+    "hyelenian": {
       "donorShares": [
         {
-          "from": "middle-bewilojega",
-          "share": 1.0
-        }
-      ],
-      "layers": [
-        {
-          "century": 1300,
-          "from": "middle-bewilojega",
-          "kind": "areal",
-          "strength": 0.07
-        }
-      ]
-    },
-    "ikzen": {
-      "donorShares": [
-        {
-          "from": "ukhdari",
+          "from": "hyian",
           "share": 1.0
         }
       ],
       "layers": [
         {
           "century": 1500,
-          "from": "ukhdari",
+          "from": "hyian",
           "kind": "superstrate",
-          "strength": 0.16
+          "strength": 0.38
+        },
+        {
+          "century": 1600,
+          "from": "hyian",
+          "kind": "superstrate",
+          "strength": 0.38
         }
       ]
     },
-    "ilarara-desakian": {
+    "inanian": {
       "donorShares": [
         {
-          "from": "hehu-tauber",
+          "from": "ururo",
+          "share": 1.0
+        }
+      ],
+      "layers": [
+        {
+          "century": 1100,
+          "from": "ururo",
+          "kind": "superstrate",
+          "strength": 0.38
+        }
+      ]
+    },
+    "inrean": {
+      "donorShares": [
+        {
+          "from": "haizan",
           "share": 1.0
         }
       ],
       "layers": [
         {
           "century": 1700,
-          "from": "hehu-tauber",
+          "from": "haizan",
           "kind": "areal",
-          "strength": 0.12
+          "strength": 0.07
+        },
+        {
+          "century": 1700,
+          "from": "haizan",
+          "kind": "superstrate",
+          "strength": 0.08
         }
       ]
     },
@@ -1299,31 +1015,13 @@
           "century": -1000,
           "from": "proto-misosn",
           "kind": "areal",
-          "strength": 0.08
-        },
-        {
-          "century": -500,
-          "from": "proto-misosn",
-          "kind": "areal",
-          "strength": 0.09
-        },
-        {
-          "century": -600,
-          "from": "proto-misosn",
-          "kind": "areal",
-          "strength": 0.09
-        },
-        {
-          "century": -700,
-          "from": "proto-misosn",
-          "kind": "areal",
           "strength": 0.09
         },
         {
           "century": -800,
           "from": "proto-misosn",
           "kind": "areal",
-          "strength": 0.08
+          "strength": 0.1
         },
         {
           "century": -900,
@@ -1333,23 +1031,17 @@
         }
       ]
     },
-    "jathuan": {
+    "jiloth-inanian": {
       "donorShares": [
         {
-          "from": "jshainian",
+          "from": "ururo",
           "share": 1.0
         }
       ],
       "layers": [
         {
-          "century": 1700,
-          "from": "jshainian",
-          "kind": "areal",
-          "strength": 0.2
-        },
-        {
-          "century": 1700,
-          "from": "jshainian",
+          "century": 1100,
+          "from": "ururo",
           "kind": "superstrate",
           "strength": 0.38
         }
@@ -1358,16 +1050,104 @@
     "jshainian": {
       "donorShares": [
         {
-          "from": "vally",
+          "from": "bayudaiar",
+          "share": 1.0
+        }
+      ],
+      "layers": [
+        {
+          "century": 1600,
+          "from": "bayudaiar",
+          "kind": "areal",
+          "strength": 0.07
+        },
+        {
+          "century": 1600,
+          "from": "bayudaiar",
+          "kind": "substrate",
+          "strength": 0.22
+        },
+        {
+          "century": 1700,
+          "from": "bayudaiar",
+          "kind": "superstrate",
+          "strength": 0.25
+        }
+      ]
+    },
+    "kajitans": {
+      "donorShares": [
+        {
+          "from": "upper-dahen",
+          "share": 1.0
+        }
+      ],
+      "layers": [
+        {
+          "century": 0,
+          "from": "upper-dahen",
+          "kind": "areal",
+          "strength": 0.17
+        },
+        {
+          "century": 0,
+          "from": "upper-dahen",
+          "kind": "superstrate",
+          "strength": 0.38
+        }
+      ]
+    },
+    "kastini-ururo": {
+      "donorShares": [
+        {
+          "from": "casan",
+          "share": 1.0
+        }
+      ],
+      "layers": [
+        {
+          "century": 0,
+          "from": "casan",
+          "kind": "areal",
+          "strength": 0.1
+        },
+        {
+          "century": 100,
+          "from": "casan",
+          "kind": "areal",
+          "strength": 0.11
+        }
+      ]
+    },
+    "kiesian": {
+      "donorShares": [
+        {
+          "from": "ururo",
           "share": 1.0
         }
       ],
       "layers": [
         {
           "century": 1100,
-          "from": "vally",
+          "from": "ururo",
           "kind": "superstrate",
-          "strength": 0.37
+          "strength": 0.29
+        }
+      ]
+    },
+    "kusiernian": {
+      "donorShares": [
+        {
+          "from": "hwewei-kaastini",
+          "share": 1.0
+        }
+      ],
+      "layers": [
+        {
+          "century": 1600,
+          "from": "hwewei-kaastini",
+          "kind": "superstrate",
+          "strength": 0.11
         }
       ]
     },
@@ -1375,10 +1155,44 @@
       "donorShares": [
         {
           "from": "dorimian",
-          "share": 1.0
+          "share": 0.8
+        },
+        {
+          "from": "anymnan",
+          "share": 0.2
         }
       ],
       "layers": [
+        {
+          "century": 1400,
+          "from": "anymnan",
+          "kind": "areal",
+          "strength": 0.07
+        },
+        {
+          "century": 1300,
+          "from": "dorimian",
+          "kind": "areal",
+          "strength": 0.09
+        },
+        {
+          "century": 1500,
+          "from": "dorimian",
+          "kind": "areal",
+          "strength": 0.15
+        },
+        {
+          "century": 1600,
+          "from": "dorimian",
+          "kind": "areal",
+          "strength": 0.07
+        },
+        {
+          "century": 1400,
+          "from": "anymnan",
+          "kind": "superstrate",
+          "strength": 0.38
+        },
         {
           "century": 1200,
           "from": "dorimian",
@@ -1386,10 +1200,44 @@
           "strength": 0.38
         },
         {
-          "century": 1700,
+          "century": 1300,
           "from": "dorimian",
           "kind": "superstrate",
-          "strength": 0.2
+          "strength": 0.38
+        },
+        {
+          "century": 1500,
+          "from": "dorimian",
+          "kind": "superstrate",
+          "strength": 0.38
+        },
+        {
+          "century": 1600,
+          "from": "dorimian",
+          "kind": "superstrate",
+          "strength": 0.38
+        }
+      ]
+    },
+    "liahou": {
+      "donorShares": [
+        {
+          "from": "hujan",
+          "share": 1.0
+        }
+      ],
+      "layers": [
+        {
+          "century": 1700,
+          "from": "hujan",
+          "kind": "areal",
+          "strength": 0.09
+        },
+        {
+          "century": 1700,
+          "from": "hujan",
+          "kind": "superstrate",
+          "strength": 0.38
         }
       ]
     },
@@ -1409,22 +1257,6 @@
         }
       ]
     },
-    "lydroan": {
-      "donorShares": [
-        {
-          "from": "middle-bewilojega",
-          "share": 1.0
-        }
-      ],
-      "layers": [
-        {
-          "century": 1300,
-          "from": "middle-bewilojega",
-          "kind": "areal",
-          "strength": 0.06
-        }
-      ]
-    },
     "marame": {
       "donorShares": [
         {
@@ -1436,7 +1268,7 @@
         {
           "century": 1600,
           "from": "estijan",
-          "kind": "areal",
+          "kind": "substrate",
           "strength": 0.06
         },
         {
@@ -1447,139 +1279,135 @@
         }
       ]
     },
-    "middle-bewilojega": {
+    "middle-bayudaiar": {
       "donorShares": [
         {
-          "from": "middle-estijan",
-          "share": 1.0
+          "from": "middle-ukhdari",
+          "share": 0.62
+        },
+        {
+          "from": "hkuqoan",
+          "share": 0.17
+        },
+        {
+          "from": "middle-kaalsite",
+          "share": 0.13
+        },
+        {
+          "from": "kaalsite",
+          "share": 0.08
         }
       ],
       "layers": [
         {
-          "century": 1000,
-          "from": "middle-estijan",
-          "kind": "superstrate",
-          "strength": 0.29
+          "century": 1400,
+          "from": "hkuqoan",
+          "kind": "areal",
+          "strength": 0.16
+        },
+        {
+          "century": 1300,
+          "from": "kaalsite",
+          "kind": "areal",
+          "strength": 0.08
+        },
+        {
+          "century": 1200,
+          "from": "middle-kaalsite",
+          "kind": "areal",
+          "strength": 0.12
         },
         {
           "century": 1100,
-          "from": "middle-estijan",
+          "from": "middle-ukhdari",
+          "kind": "areal",
+          "strength": 0.09
+        },
+        {
+          "century": 1200,
+          "from": "middle-ukhdari",
+          "kind": "substrate",
+          "strength": 0.16
+        },
+        {
+          "century": 1400,
+          "from": "middle-ukhdari",
           "kind": "superstrate",
-          "strength": 0.32
+          "strength": 0.34
         }
       ]
     },
     "middle-ealdorii": {
       "donorShares": [
         {
-          "from": "mintarchesee",
-          "share": 1.0
+          "from": "liahou",
+          "share": 0.84
+        },
+        {
+          "from": "eserign",
+          "share": 0.16
         }
       ],
       "layers": [
         {
           "century": 1200,
-          "from": "mintarchesee",
+          "from": "eserign",
           "kind": "superstrate",
-          "strength": 0.06
-        }
-      ]
-    },
-    "middle-estijan": {
-      "donorShares": [
-        {
-          "from": "middle-bewilojega",
-          "share": 1.0
-        }
-      ],
-      "layers": [
-        {
-          "century": 1300,
-          "from": "middle-bewilojega",
-          "kind": "areal",
-          "strength": 0.15
-        },
-        {
-          "century": 1400,
-          "from": "middle-bewilojega",
-          "kind": "areal",
           "strength": 0.07
         },
         {
-          "century": 1300,
-          "from": "middle-bewilojega",
-          "kind": "substrate",
-          "strength": 0.06
+          "century": 1100,
+          "from": "liahou",
+          "kind": "superstrate",
+          "strength": 0.38
         }
       ]
     },
     "middle-kaalsite": {
       "donorShares": [
         {
-          "from": "vally",
+          "from": "liahou",
           "share": 1.0
         }
       ],
       "layers": [
         {
           "century": 1100,
-          "from": "vally",
+          "from": "liahou",
           "kind": "superstrate",
-          "strength": 0.17
-        }
-      ]
-    },
-    "middle-marame": {
-      "donorShares": [
-        {
-          "from": "middle-estijan",
-          "share": 1.0
-        }
-      ],
-      "layers": [
-        {
-          "century": 1000,
-          "from": "middle-estijan",
-          "kind": "superstrate",
-          "strength": 0.21
-        },
-        {
-          "century": 1100,
-          "from": "middle-estijan",
-          "kind": "superstrate",
-          "strength": 0.22
-        },
-        {
-          "century": 900,
-          "from": "middle-estijan",
-          "kind": "superstrate",
-          "strength": 0.26
+          "strength": 0.36
         }
       ]
     },
     "middle-ukhdari": {
       "donorShares": [
         {
-          "from": "vally",
-          "share": 0.58
-        },
-        {
-          "from": "mintarchesee",
-          "share": 0.42
+          "from": "liahou",
+          "share": 1.0
         }
       ],
       "layers": [
         {
-          "century": 1200,
-          "from": "mintarchesee",
-          "kind": "superstrate",
-          "strength": 0.27
-        },
-        {
           "century": 1100,
-          "from": "vally",
+          "from": "liahou",
           "kind": "superstrate",
           "strength": 0.38
+        }
+      ]
+    },
+    "mihilian": {
+      "donorShares": [
+        {
+          "from": "ashani",
+          "share": 1.0
+        }
+      ],
+      "layers": [
+        {
+          "century": 1700,
+          "from": "ashani",
+          "kind": "areal",
+          "strength": 0.06
         }
       ]
     },
@@ -1587,46 +1415,28 @@
       "donorShares": [
         {
           "from": "dorimian",
-          "share": 0.83
+          "share": 0.82
         },
         {
           "from": "anymnan",
-          "share": 0.17
+          "share": 0.18
         }
       ],
       "layers": [
         {
-          "century": 1500,
+          "century": 1400,
           "from": "anymnan",
           "kind": "areal",
-          "strength": 0.31
+          "strength": 0.06
         },
         {
-          "century": 1300,
+          "century": 1500,
           "from": "dorimian",
           "kind": "areal",
-          "strength": 0.05
+          "strength": 0.17
         },
         {
           "century": 1400,
-          "from": "dorimian",
-          "kind": "areal",
-          "strength": 0.18
-        },
-        {
-          "century": 1600,
-          "from": "dorimian",
-          "kind": "areal",
-          "strength": 0.36
-        },
-        {
-          "century": 1600,
-          "from": "dorimian",
-          "kind": "substrate",
-          "strength": 0.38
-        },
-        {
-          "century": 1500,
           "from": "anymnan",
           "kind": "superstrate",
           "strength": 0.38
@@ -1635,7 +1445,7 @@
           "century": 1100,
           "from": "dorimian",
           "kind": "superstrate",
-          "strength": 0.17
+          "strength": 0.16
         },
         {
           "century": 1200,
@@ -1650,7 +1460,7 @@
           "strength": 0.38
         },
         {
-          "century": 1400,
+          "century": 1500,
           "from": "dorimian",
           "kind": "superstrate",
           "strength": 0.38
@@ -1659,13 +1469,7 @@
           "century": 1600,
           "from": "dorimian",
           "kind": "superstrate",
-          "strength": 0.38
-        },
-        {
-          "century": 1700,
-          "from": "dorimian",
-          "kind": "superstrate",
-          "strength": 0.24
+          "strength": 0.14
         },
         {
           "century": 900,
@@ -1675,129 +1479,91 @@
         }
       ]
     },
-    "northern-saetnde": {
+    "mintarchesee": {
       "donorShares": [
         {
-          "from": "classical-bewilojega",
+          "from": "estijan",
           "share": 1.0
         }
       ],
       "layers": [
         {
-          "century": 500,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.23
+          "century": 1500,
+          "from": "estijan",
+          "kind": "superstrate",
+          "strength": 0.38
         }
       ]
     },
-    "northern-yvian": {
+    "north-jathian": {
       "donorShares": [
         {
-          "from": "classical-bewilojega",
-          "share": 1.0
+          "from": "proto-misosn",
+          "share": 0.54
+        },
+        {
+          "from": "ancient-misosn",
+          "share": 0.46
         }
       ],
       "layers": [
         {
-          "century": 300,
-          "from": "classical-bewilojega",
+          "century": -200,
+          "from": "ancient-misosn",
           "kind": "areal",
-          "strength": 0.38
+          "strength": 0.11
         },
         {
-          "century": 400,
-          "from": "classical-bewilojega",
+          "century": -300,
+          "from": "ancient-misosn",
           "kind": "areal",
-          "strength": 0.38
+          "strength": 0.09
         },
         {
-          "century": 600,
-          "from": "classical-bewilojega",
+          "century": -400,
+          "from": "ancient-misosn",
           "kind": "areal",
-          "strength": 0.19
+          "strength": 0.14
         },
         {
-          "century": 700,
-          "from": "classical-bewilojega",
+          "century": -500,
+          "from": "proto-misosn",
           "kind": "areal",
-          "strength": 0.17
+          "strength": 0.15
         },
         {
-          "century": 800,
-          "from": "classical-bewilojega",
+          "century": -600,
+          "from": "proto-misosn",
           "kind": "areal",
-          "strength": 0.19
+          "strength": 0.13
+        },
+        {
+          "century": -700,
+          "from": "proto-misosn",
+          "kind": "areal",
+          "strength": 0.12
         }
       ]
     },
     "ocunese": {
       "donorShares": [
         {
-          "from": "isnti",
-          "share": 0.5
-        },
-        {
-          "from": "kiesian",
-          "share": 0.5
+          "from": "galcan",
+          "share": 1.0
         }
       ],
       "layers": [
         {
+          "century": 1600,
+          "from": "galcan",
+          "kind": "areal",
+          "strength": 0.11
+        },
+        {
           "century": 1700,
-          "from": "isnti",
+          "from": "galcan",
           "kind": "superstrate",
           "strength": 0.38
-        },
-        {
-          "century": 1700,
-          "from": "kiesian",
-          "kind": "superstrate",
-          "strength": 0.38
-        }
-      ]
-    },
-    "odu": {
-      "donorShares": [
-        {
-          "from": "cappn",
-          "share": 0.53
-        },
-        {
-          "from": "ancient-misosn",
-          "share": 0.47
-        }
-      ],
-      "layers": [
-        {
-          "century": 100,
-          "from": "ancient-misosn",
-          "kind": "areal",
-          "strength": 0.1
-        },
-        {
-          "century": 200,
-          "from": "ancient-misosn",
-          "kind": "areal",
-          "strength": 0.06
-        },
-        {
-          "century": 300,
-          "from": "cappn",
-          "kind": "areal",
-          "strength": 0.06
-        },
-        {
-          "century": 400,
-          "from": "cappn",
-          "kind": "areal",
-          "strength": 0.06
-        },
-        {
-          "century": 500,
-          "from": "cappn",
-          "kind": "areal",
-          "strength": 0.06
         }
       ]
     },
@@ -1812,220 +1578,88 @@
         {
           "century": 1000,
           "from": "trian",
-          "kind": "areal",
-          "strength": 0.09
-        },
-        {
-          "century": 1100,
-          "from": "trian",
-          "kind": "areal",
-          "strength": 0.09
-        },
-        {
-          "century": 1200,
-          "from": "trian",
-          "kind": "areal",
-          "strength": 0.06
+          "kind": "superstrate",
+          "strength": 0.12
         },
         {
           "century": 900,
           "from": "trian",
-          "kind": "areal",
-          "strength": 0.09
-        }
-      ]
-    },
-    "old-ealdorii": {
-      "donorShares": [
-        {
-          "from": "old-bayudaiar",
-          "share": 1.0
-        }
-      ],
-      "layers": [
-        {
-          "century": 0,
-          "from": "old-bayudaiar",
-          "kind": "areal",
-          "strength": 0.06
-        },
-        {
-          "century": 100,
-          "from": "old-bayudaiar",
-          "kind": "areal",
-          "strength": 0.06
-        },
-        {
-          "century": 200,
-          "from": "old-bayudaiar",
-          "kind": "areal",
-          "strength": 0.07
-        }
-      ]
-    },
-    "old-estijan": {
-      "donorShares": [
-        {
-          "from": "classical-bewilojega",
-          "share": 1.0
-        }
-      ],
-      "layers": [
-        {
-          "century": 500,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.23
-        },
-        {
-          "century": 600,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.22
-        },
-        {
-          "century": 700,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.26
-        },
-        {
-          "century": 800,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.28
-        }
-      ]
-    },
-    "old-marame": {
-      "donorShares": [
-        {
-          "from": "old-estijan",
-          "share": 1.0
-        }
-      ],
-      "layers": [
-        {
-          "century": 700,
-          "from": "old-estijan",
           "kind": "superstrate",
-          "strength": 0.09
-        },
-        {
-          "century": 800,
-          "from": "old-estijan",
-          "kind": "superstrate",
-          "strength": 0.11
+          "strength": 0.12
         }
       ]
     },
-    "oulaonese": {
+    "old-kaalsite": {
       "donorShares": [
         {
-          "from": "hujan",
+          "from": "old-bayudaiar",
           "share": 1.0
         }
       ],
       "layers": [
         {
-          "century": 1600,
-          "from": "hujan",
+          "century": 600,
+          "from": "old-bayudaiar",
           "kind": "areal",
-          "strength": 0.09
+          "strength": 0.14
         }
       ]
     },
-    "oyreains": {
+    "ozinian": {
       "donorShares": [
         {
-          "from": "dahen",
-          "share": 0.68
-        },
-        {
-          "from": "upper-dahen",
-          "share": 0.32
+          "from": "ururo",
+          "share": 1.0
         }
       ],
       "layers": [
         {
-          "century": 300,
-          "from": "dahen",
-          "kind": "areal",
-          "strength": 0.09
-        },
-        {
-          "century": 400,
-          "from": "dahen",
-          "kind": "areal",
-          "strength": 0.08
-        },
-        {
-          "century": 500,
-          "from": "dahen",
-          "kind": "areal",
-          "strength": 0.08
-        },
-        {
-          "century": 600,
-          "from": "dahen",
-          "kind": "areal",
-          "strength": 0.08
-        },
-        {
-          "century": 700,
-          "from": "dahen",
-          "kind": "areal",
-          "strength": 0.09
-        },
-        {
-          "century": 600,
-          "from": "dahen",
+          "century": 1100,
+          "from": "ururo",
           "kind": "superstrate",
           "strength": 0.38
-        },
-        {
-          "century": 0,
-          "from": "upper-dahen",
-          "kind": "superstrate",
-          "strength": 0.13
-        },
-        {
-          "century": 100,
-          "from": "upper-dahen",
-          "kind": "superstrate",
-          "strength": 0.12
-        },
-        {
-          "century": 200,
-          "from": "upper-dahen",
-          "kind": "superstrate",
-          "strength": 0.12
         }
       ]
     },
     "paditoran": {
       "donorShares": [
         {
-          "from": "vally",
-          "share": 0.74
+          "from": "liahou",
+          "share": 0.7
         },
         {
-          "from": "mintarchesee",
-          "share": 0.26
+          "from": "eserign",
+          "share": 0.3
         }
       ],
       "layers": [
         {
           "century": 1200,
-          "from": "mintarchesee",
+          "from": "eserign",
           "kind": "superstrate",
-          "strength": 0.12
+          "strength": 0.16
         },
         {
           "century": 1100,
-          "from": "vally",
+          "from": "liahou",
           "kind": "superstrate",
-          "strength": 0.35
+          "strength": 0.38
+        }
+      ]
+    },
+    "passonin": {
+      "donorShares": [
+        {
+          "from": "proto-kino",
+          "share": 1.0
+        }
+      ],
+      "layers": [
+        {
+          "century": -1100,
+          "from": "proto-kino",
+          "kind": "areal",
+          "strength": 0.08
         }
       ]
     },
@@ -2033,20 +1667,10 @@
       "donorShares": [
         {
           "from": "jiloth-inanian",
-          "share": 0.86
-        },
-        {
-          "from": "inanian",
-          "share": 0.14
+          "share": 1.0
         }
       ],
       "layers": [
-        {
-          "century": 1700,
-          "from": "inanian",
-          "kind": "areal",
-          "strength": 0.06
-        },
         {
           "century": 1700,
           "from": "jiloth-inanian",
@@ -2064,12 +1688,6 @@
       ],
       "layers": [
         {
-          "century": 1700,
-          "from": "fermorian",
-          "kind": "areal",
-          "strength": 0.12
-        },
-        {
           "century": 1600,
           "from": "fermorian",
           "kind": "superstrate",
@@ -2080,6 +1698,84 @@
           "from": "fermorian",
           "kind": "superstrate",
           "strength": 0.38
+        }
+      ]
+    },
+    "proto-baleen": {
+      "donorShares": [
+        {
+          "from": "casan",
+          "share": 1.0
+        }
+      ],
+      "layers": [
+        {
+          "century": -100,
+          "from": "casan",
+          "kind": "areal",
+          "strength": 0.11
+        },
+        {
+          "century": -200,
+          "from": "casan",
+          "kind": "areal",
+          "strength": 0.09
+        },
+        {
+          "century": 100,
+          "from": "casan",
+          "kind": "areal",
+          "strength": 0.13
+        },
+        {
+          "century": 200,
+          "from": "casan",
+          "kind": "areal",
+          "strength": 0.1
+        },
+        {
+          "century": 100,
+          "from": "casan",
+          "kind": "superstrate",
+          "strength": 0.22
+        },
+        {
+          "century": 200,
+          "from": "casan",
+          "kind": "superstrate",
+          "strength": 0.1
+        }
+      ]
+    },
+    "proto-hujan": {
+      "donorShares": [
+        {
+          "from": "odu",
+          "share": 0.67
+        },
+        {
+          "from": "vally",
+          "share": 0.33
+        }
+      ],
+      "layers": [
+        {
+          "century": 500,
+          "from": "odu",
+          "kind": "areal",
+          "strength": 0.17
+        },
+        {
+          "century": 600,
+          "from": "odu",
+          "kind": "areal",
+          "strength": 0.16
+        },
+        {
+          "century": 700,
+          "from": "vally",
+          "kind": "areal",
+          "strength": 0.16
         }
       ]
     },
@@ -2087,193 +1783,123 @@
       "donorShares": [
         {
           "from": "passonin",
-          "share": 1.0
+          "share": 0.61
+        },
+        {
+          "from": "casan",
+          "share": 0.39
         }
       ],
       "layers": [
         {
+          "century": -300,
+          "from": "casan",
+          "kind": "areal",
+          "strength": 0.09
+        },
+        {
           "century": -1100,
+          "from": "passonin",
+          "kind": "areal",
+          "strength": 0.07
+        },
+        {
+          "century": -1200,
           "from": "passonin",
           "kind": "areal",
           "strength": 0.07
         }
       ]
     },
-    "proto-misosn": {
+    "proto-kuhn": {
       "donorShares": [
         {
-          "from": "jathian",
-          "share": 1.0
+          "from": "osnealan",
+          "share": 0.5
+        },
+        {
+          "from": "secsuu",
+          "share": 0.5
         }
       ],
       "layers": [
         {
-          "century": -500,
+          "century": 700,
+          "from": "osnealan",
+          "kind": "superstrate",
+          "strength": 0.38
+        },
+        {
+          "century": 700,
+          "from": "secsuu",
+          "kind": "superstrate",
+          "strength": 0.38
+        }
+      ]
+    },
+    "proto-misosn": {
+      "donorShares": [
+        {
+          "from": "north-jathian",
+          "share": 0.55
+        },
+        {
+          "from": "jathian",
+          "share": 0.45
+        }
+      ],
+      "layers": [
+        {
+          "century": -1000,
           "from": "jathian",
           "kind": "areal",
           "strength": 0.1
         },
         {
-          "century": -600,
-          "from": "jathian",
-          "kind": "areal",
-          "strength": 0.08
-        },
-        {
-          "century": -700,
-          "from": "jathian",
-          "kind": "areal",
-          "strength": 0.09
-        },
-        {
           "century": -800,
           "from": "jathian",
           "kind": "areal",
-          "strength": 0.09
+          "strength": 0.13
         },
         {
           "century": -900,
           "from": "jathian",
           "kind": "areal",
-          "strength": 0.08
+          "strength": 0.12
+        },
+        {
+          "century": -500,
+          "from": "north-jathian",
+          "kind": "areal",
+          "strength": 0.13
+        },
+        {
+          "century": -600,
+          "from": "north-jathian",
+          "kind": "areal",
+          "strength": 0.16
+        },
+        {
+          "century": -700,
+          "from": "north-jathian",
+          "kind": "areal",
+          "strength": 0.13
         }
       ]
     },
-    "qefih": {
+    "sadainite": {
       "donorShares": [
         {
-          "from": "classical-bewilojega",
+          "from": "sunsokuan",
           "share": 1.0
         }
       ],
       "layers": [
         {
-          "century": -100,
-          "from": "classical-bewilojega",
+          "century": 900,
+          "from": "sunsokuan",
           "kind": "areal",
-          "strength": 0.14
-        },
-        {
-          "century": -200,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.38
-        },
-        {
-          "century": 0,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.14
-        },
-        {
-          "century": 100,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.22
-        },
-        {
-          "century": 200,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.22
-        }
-      ]
-    },
-    "saetnde": {
-      "donorShares": [
-        {
-          "from": "classical-bewilojega",
-          "share": 0.77
-        },
-        {
-          "from": "rterrider",
-          "share": 0.23
-        }
-      ],
-      "layers": [
-        {
-          "century": -100,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.38
-        },
-        {
-          "century": -200,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.38
-        },
-        {
-          "century": -300,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.38
-        },
-        {
-          "century": -400,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.38
-        },
-        {
-          "century": -500,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.38
-        },
-        {
-          "century": -600,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.38
-        },
-        {
-          "century": 0,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.38
-        },
-        {
-          "century": 100,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.38
-        },
-        {
-          "century": 200,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.09
-        },
-        {
-          "century": 300,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.38
-        },
-        {
-          "century": 400,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.38
-        },
-        {
-          "century": -700,
-          "from": "rterrider",
-          "kind": "areal",
-          "strength": 0.38
-        },
-        {
-          "century": -800,
-          "from": "rterrider",
-          "kind": "areal",
-          "strength": 0.38
-        },
-        {
-          "century": -900,
-          "from": "rterrider",
-          "kind": "areal",
-          "strength": 0.38
+          "strength": 0.1
         }
       ]
     },
@@ -2281,25 +1907,179 @@
       "donorShares": [
         {
           "from": "dahen",
-          "share": 0.71
+          "share": 0.64
         },
         {
-          "from": "pounai",
-          "share": 0.29
+          "from": "wan",
+          "share": 0.3
+        },
+        {
+          "from": "faigan",
+          "share": 0.06
         }
       ],
       "layers": [
         {
+          "century": 1000,
+          "from": "dahen",
+          "kind": "areal",
+          "strength": 0.14
+        },
+        {
+          "century": 1100,
+          "from": "dahen",
+          "kind": "areal",
+          "strength": 0.13
+        },
+        {
+          "century": 1200,
+          "from": "dahen",
+          "kind": "areal",
+          "strength": 0.11
+        },
+        {
+          "century": 1300,
+          "from": "dahen",
+          "kind": "areal",
+          "strength": 0.09
+        },
+        {
           "century": 1600,
           "from": "dahen",
           "kind": "areal",
-          "strength": 0.15
+          "strength": 0.07
+        },
+        {
+          "century": 800,
+          "from": "dahen",
+          "kind": "areal",
+          "strength": 0.12
+        },
+        {
+          "century": 900,
+          "from": "dahen",
+          "kind": "areal",
+          "strength": 0.14
         },
         {
           "century": 1700,
-          "from": "pounai",
+          "from": "faigan",
           "kind": "areal",
+          "strength": 0.07
+        },
+        {
+          "century": 1100,
+          "from": "wan",
+          "kind": "areal",
+          "strength": 0.18
+        },
+        {
+          "century": 1200,
+          "from": "wan",
+          "kind": "areal",
+          "strength": 0.1
+        },
+        {
+          "century": 1100,
+          "from": "dahen",
+          "kind": "substrate",
           "strength": 0.06
+        },
+        {
+          "century": 1200,
+          "from": "dahen",
+          "kind": "substrate",
+          "strength": 0.06
+        },
+        {
+          "century": 1300,
+          "from": "dahen",
+          "kind": "substrate",
+          "strength": 0.08
+        },
+        {
+          "century": 1400,
+          "from": "dahen",
+          "kind": "substrate",
+          "strength": 0.11
+        },
+        {
+          "century": 800,
+          "from": "dahen",
+          "kind": "substrate",
+          "strength": 0.11
+        },
+        {
+          "century": 1000,
+          "from": "dahen",
+          "kind": "superstrate",
+          "strength": 0.24
+        },
+        {
+          "century": 1100,
+          "from": "dahen",
+          "kind": "superstrate",
+          "strength": 0.38
+        },
+        {
+          "century": 1200,
+          "from": "dahen",
+          "kind": "superstrate",
+          "strength": 0.3
+        },
+        {
+          "century": 1300,
+          "from": "dahen",
+          "kind": "superstrate",
+          "strength": 0.11
+        },
+        {
+          "century": 1400,
+          "from": "dahen",
+          "kind": "superstrate",
+          "strength": 0.07
+        },
+        {
+          "century": 1600,
+          "from": "dahen",
+          "kind": "superstrate",
+          "strength": 0.1
+        },
+        {
+          "century": 800,
+          "from": "dahen",
+          "kind": "superstrate",
+          "strength": 0.2
+        },
+        {
+          "century": 900,
+          "from": "dahen",
+          "kind": "superstrate",
+          "strength": 0.38
+        },
+        {
+          "century": 1700,
+          "from": "faigan",
+          "kind": "superstrate",
+          "strength": 0.23
+        },
+        {
+          "century": 1000,
+          "from": "wan",
+          "kind": "superstrate",
+          "strength": 0.38
+        },
+        {
+          "century": 1100,
+          "from": "wan",
+          "kind": "superstrate",
+          "strength": 0.38
+        },
+        {
+          "century": 1200,
+          "from": "wan",
+          "kind": "superstrate",
+          "strength": 0.38
         }
       ]
     },
@@ -2307,375 +2087,281 @@
       "donorShares": [
         {
           "from": "estijan",
-          "share": 1.0
+          "share": 0.39
+        },
+        {
+          "from": "ukhdari",
+          "share": 0.39
+        },
+        {
+          "from": "middle-estijan",
+          "share": 0.14
+        },
+        {
+          "from": "tybardan",
+          "share": 0.07
         }
       ],
       "layers": [
+        {
+          "century": 1100,
+          "from": "middle-estijan",
+          "kind": "areal",
+          "strength": 0.07
+        },
+        {
+          "century": 1200,
+          "from": "middle-estijan",
+          "kind": "areal",
+          "strength": 0.07
+        },
+        {
+          "century": 1600,
+          "from": "tybardan",
+          "kind": "substrate",
+          "strength": 0.07
+        },
         {
           "century": 1600,
           "from": "estijan",
           "kind": "superstrate",
           "strength": 0.38
+        },
+        {
+          "century": 1500,
+          "from": "ukhdari",
+          "kind": "superstrate",
+          "strength": 0.38
         }
       ]
     },
-    "south-jathian": {
+    "seytinemasi": {
       "donorShares": [
         {
-          "from": "ancient-misosn",
+          "from": "taoisian",
+          "share": 0.58
+        },
+        {
+          "from": "ururo",
+          "share": 0.42
+        }
+      ],
+      "layers": [
+        {
+          "century": 1700,
+          "from": "taoisian",
+          "kind": "areal",
+          "strength": 0.15
+        },
+        {
+          "century": 1700,
+          "from": "taoisian",
+          "kind": "superstrate",
+          "strength": 0.38
+        },
+        {
+          "century": 1100,
+          "from": "ururo",
+          "kind": "superstrate",
+          "strength": 0.38
+        }
+      ]
+    },
+    "shomjindian": {
+      "donorShares": [
+        {
+          "from": "dorimian",
           "share": 1.0
         }
       ],
       "layers": [
         {
-          "century": -100,
-          "from": "ancient-misosn",
-          "kind": "areal",
-          "strength": 0.09
-        },
+          "century": 1200,
+          "from": "dorimian",
+          "kind": "superstrate",
+          "strength": 0.38
+        }
+      ]
+    },
+    "sivosan": {
+      "donorShares": [
         {
-          "century": -200,
-          "from": "ancient-misosn",
-          "kind": "areal",
-          "strength": 0.09
-        },
+          "from": "veruni",
+          "share": 1.0
+        }
+      ],
+      "layers": [
         {
-          "century": -300,
-          "from": "ancient-misosn",
-          "kind": "areal",
-          "strength": 0.09
-        },
-        {
-          "century": -400,
-          "from": "ancient-misosn",
-          "kind": "areal",
-          "strength": 0.09
-        },
-        {
-          "century": 0,
-          "from": "ancient-misosn",
-          "kind": "areal",
+          "century": 1200,
+          "from": "veruni",
+          "kind": "superstrate",
           "strength": 0.1
         }
       ]
     },
-    "southern-yvian": {
+    "syrceall": {
       "donorShares": [
         {
-          "from": "classical-bewilojega",
+          "from": "rterrider",
           "share": 1.0
         }
       ],
       "layers": [
         {
-          "century": 300,
-          "from": "classical-bewilojega",
+          "century": 1400,
+          "from": "rterrider",
           "kind": "areal",
-          "strength": 0.11
-        },
-        {
-          "century": 400,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.11
-        },
-        {
-          "century": 500,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.13
-        },
-        {
-          "century": 600,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.13
-        },
-        {
-          "century": 700,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.13
-        },
-        {
-          "century": 800,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.13
+          "strength": 0.06
         }
       ]
     },
-    "southwestern-dahen": {
+    "taingesez": {
       "donorShares": [
         {
-          "from": "ayrean",
+          "from": "taoisian",
+          "share": 0.62
+        },
+        {
+          "from": "ururo",
+          "share": 0.38
+        }
+      ],
+      "layers": [
+        {
+          "century": 1700,
+          "from": "taoisian",
+          "kind": "areal",
+          "strength": 0.17
+        },
+        {
+          "century": 1600,
+          "from": "taoisian",
+          "kind": "substrate",
+          "strength": 0.07
+        },
+        {
+          "century": 1700,
+          "from": "taoisian",
+          "kind": "superstrate",
+          "strength": 0.38
+        },
+        {
+          "century": 1100,
+          "from": "ururo",
+          "kind": "superstrate",
+          "strength": 0.38
+        }
+      ]
+    },
+    "tauber": {
+      "donorShares": [
+        {
+          "from": "finaean",
           "share": 1.0
         }
       ],
       "layers": [
         {
           "century": 1100,
-          "from": "ayrean",
-          "kind": "areal",
-          "strength": 0.07
-        },
-        {
-          "century": 1200,
-          "from": "ayrean",
-          "kind": "areal",
+          "from": "finaean",
+          "kind": "substrate",
           "strength": 0.06
-        },
-        {
-          "century": 1300,
-          "from": "ayrean",
-          "kind": "areal",
-          "strength": 0.08
-        },
-        {
-          "century": 1400,
-          "from": "ayrean",
-          "kind": "areal",
-          "strength": 0.07
         }
       ]
     },
-    "suenan": {
+    "toroait": {
       "donorShares": [
         {
-          "from": "faigan",
+          "from": "hyian",
           "share": 1.0
         }
       ],
       "layers": [
         {
-          "century": 1600,
-          "from": "faigan",
-          "kind": "areal",
-          "strength": 0.09
-        },
-        {
-          "century": 1700,
-          "from": "faigan",
-          "kind": "areal",
-          "strength": 0.1
-        },
-        {
-          "century": 1700,
-          "from": "faigan",
+          "century": 1500,
+          "from": "hyian",
           "kind": "superstrate",
-          "strength": 0.16
-        }
-      ]
-    },
-    "surtan": {
-      "donorShares": [
-        {
-          "from": "classical-bewilojega",
-          "share": 0.67
-        },
-        {
-          "from": "rterrider",
-          "share": 0.33
-        }
-      ],
-      "layers": [
-        {
-          "century": -100,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.38
-        },
-        {
-          "century": -200,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.38
-        },
-        {
-          "century": -300,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.38
-        },
-        {
-          "century": -400,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.38
-        },
-        {
-          "century": -500,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.38
-        },
-        {
-          "century": -600,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.38
-        },
-        {
-          "century": -1000,
-          "from": "rterrider",
-          "kind": "areal",
-          "strength": 0.12
-        },
-        {
-          "century": -1100,
-          "from": "rterrider",
-          "kind": "areal",
-          "strength": 0.14
-        },
-        {
-          "century": -700,
-          "from": "rterrider",
-          "kind": "areal",
-          "strength": 0.32
-        },
-        {
-          "century": -800,
-          "from": "rterrider",
-          "kind": "areal",
-          "strength": 0.28
-        },
-        {
-          "century": -900,
-          "from": "rterrider",
-          "kind": "areal",
-          "strength": 0.27
-        }
-      ]
-    },
-    "taoisian": {
-      "donorShares": [
-        {
-          "from": "iquirian",
-          "share": 0.79
-        },
-        {
-          "from": "bayudaiar",
-          "share": 0.21
-        }
-      ],
-      "layers": [
-        {
-          "century": 1600,
-          "from": "bayudaiar",
-          "kind": "areal",
-          "strength": 0.07
+          "strength": 0.35
         },
         {
           "century": 1600,
-          "from": "iquirian",
-          "kind": "areal",
-          "strength": 0.21
-        },
-        {
-          "century": 1600,
-          "from": "bayudaiar",
-          "kind": "substrate",
-          "strength": 0.09
-        },
-        {
-          "century": 1600,
-          "from": "iquirian",
-          "kind": "substrate",
+          "from": "hyian",
+          "kind": "superstrate",
           "strength": 0.38
-        }
-      ]
-    },
-    "therna": {
-      "donorShares": [
-        {
-          "from": "middle-bewilojega",
-          "share": 1.0
-        }
-      ],
-      "layers": [
-        {
-          "century": 1300,
-          "from": "middle-bewilojega",
-          "kind": "areal",
-          "strength": 0.06
-        }
-      ]
-    },
-    "tinikakon": {
-      "donorShares": [
-        {
-          "from": "middle-bewilojega",
-          "share": 1.0
-        }
-      ],
-      "layers": [
-        {
-          "century": 1300,
-          "from": "middle-bewilojega",
-          "kind": "areal",
-          "strength": 0.07
         }
       ]
     },
     "trian": {
       "donorShares": [
         {
-          "from": "old-agai",
-          "share": 0.67
+          "from": "tal",
+          "share": 0.42
         },
         {
-          "from": "agai",
-          "share": 0.33
+          "from": "timbai",
+          "share": 0.42
+        },
+        {
+          "from": "yeszeu",
+          "share": 0.08
+        },
+        {
+          "from": "troyssau-valoroto",
+          "share": 0.07
         }
       ],
       "layers": [
         {
+          "century": 1100,
+          "from": "tal",
+          "kind": "superstrate",
+          "strength": 0.38
+        },
+        {
+          "century": 1200,
+          "from": "tal",
+          "kind": "superstrate",
+          "strength": 0.38
+        },
+        {
+          "century": 1100,
+          "from": "timbai",
+          "kind": "superstrate",
+          "strength": 0.38
+        },
+        {
+          "century": 1200,
+          "from": "timbai",
+          "kind": "superstrate",
+          "strength": 0.38
+        },
+        {
+          "century": 800,
+          "from": "troyssau-valoroto",
+          "kind": "superstrate",
+          "strength": 0.13
+        },
+        {
           "century": 1300,
-          "from": "agai",
-          "kind": "areal",
-          "strength": 0.08
-        },
+          "from": "yeszeu",
+          "kind": "superstrate",
+          "strength": 0.14
+        }
+      ]
+    },
+    "tybardan": {
+      "donorShares": [
         {
-          "century": 1400,
-          "from": "agai",
-          "kind": "areal",
-          "strength": 0.09
-        },
+          "from": "liahou",
+          "share": 1.0
+        }
+      ],
+      "layers": [
         {
-          "century": 1500,
-          "from": "agai",
-          "kind": "areal",
+          "century": 1100,
+          "from": "liahou",
+          "kind": "superstrate",
           "strength": 0.11
-        },
-        {
-          "century": 1600,
-          "from": "agai",
-          "kind": "areal",
-          "strength": 0.07
-        },
-        {
-          "century": 1100,
-          "from": "old-agai",
-          "kind": "areal",
-          "strength": 0.08
-        },
-        {
-          "century": 1200,
-          "from": "old-agai",
-          "kind": "areal",
-          "strength": 0.08
-        },
-        {
-          "century": 1100,
-          "from": "old-agai",
-          "kind": "superstrate",
-          "strength": 0.27
-        },
-        {
-          "century": 1200,
-          "from": "old-agai",
-          "kind": "superstrate",
-          "strength": 0.29
         }
       ]
     },
@@ -2683,10 +2369,20 @@
       "donorShares": [
         {
           "from": "estijan",
-          "share": 1.0
+          "share": 0.94
+        },
+        {
+          "from": "middle-estijan",
+          "share": 0.06
         }
       ],
       "layers": [
+        {
+          "century": 1500,
+          "from": "estijan",
+          "kind": "superstrate",
+          "strength": 0.38
+        },
         {
           "century": 1600,
           "from": "estijan",
@@ -2698,6 +2394,12 @@
           "from": "estijan",
           "kind": "superstrate",
           "strength": 0.38
+        },
+        {
+          "century": 1400,
+          "from": "middle-estijan",
+          "kind": "superstrate",
+          "strength": 0.07
         }
       ]
     },
@@ -2710,104 +2412,164 @@
       ],
       "layers": [
         {
-          "century": 1500,
+          "century": 1700,
           "from": "trian",
+          "kind": "superstrate",
+          "strength": 0.38
+        }
+      ]
+    },
+    "vayvelean": {
+      "donorShares": [
+        {
+          "from": "sunsokuan",
+          "share": 1.0
+        }
+      ],
+      "layers": [
+        {
+          "century": 1700,
+          "from": "sunsokuan",
           "kind": "areal",
-          "strength": 0.09
+          "strength": 0.17
+        },
+        {
+          "century": 1700,
+          "from": "sunsokuan",
+          "kind": "superstrate",
+          "strength": 0.38
+        }
+      ]
+    },
+    "vekura-ocunese": {
+      "donorShares": [
+        {
+          "from": "amchan",
+          "share": 0.6
+        },
+        {
+          "from": "inrean",
+          "share": 0.25
+        },
+        {
+          "from": "secsuu",
+          "share": 0.15
+        }
+      ],
+      "layers": [
+        {
+          "century": 1500,
+          "from": "amchan",
+          "kind": "areal",
+          "strength": 0.14
+        },
+        {
+          "century": 1200,
+          "from": "amchan",
+          "kind": "superstrate",
+          "strength": 0.22
+        },
+        {
+          "century": 1300,
+          "from": "amchan",
+          "kind": "superstrate",
+          "strength": 0.17
         },
         {
           "century": 1400,
-          "from": "trian",
+          "from": "amchan",
           "kind": "superstrate",
-          "strength": 0.07
+          "strength": 0.34
         },
         {
           "century": 1500,
-          "from": "trian",
+          "from": "amchan",
+          "kind": "superstrate",
+          "strength": 0.33
+        },
+        {
+          "century": 1700,
+          "from": "amchan",
+          "kind": "superstrate",
+          "strength": 0.38
+        },
+        {
+          "century": 1000,
+          "from": "inrean",
+          "kind": "superstrate",
+          "strength": 0.22
+        },
+        {
+          "century": 1100,
+          "from": "inrean",
+          "kind": "superstrate",
+          "strength": 0.24
+        },
+        {
+          "century": 900,
+          "from": "inrean",
+          "kind": "superstrate",
+          "strength": 0.2
+        },
+        {
+          "century": 700,
+          "from": "secsuu",
           "kind": "superstrate",
           "strength": 0.38
         }
       ]
     },
-    "uularin": {
+    "veruni": {
       "donorShares": [
         {
-          "from": "middle-bewilojega",
-          "share": 1.0
-        }
-      ],
-      "layers": [
-        {
-          "century": 1300,
-          "from": "middle-bewilojega",
-          "kind": "areal",
-          "strength": 0.06
-        }
-      ]
-    },
-    "vestorian": {
-      "donorShares": [
-        {
-          "from": "classical-bewilojega",
-          "share": 1.0
-        }
-      ],
-      "layers": [
-        {
-          "century": 700,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.07
-        },
-        {
-          "century": 800,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.07
-        }
-      ]
-    },
-    "vulime": {
-      "donorShares": [
-        {
-          "from": "classical-bewilojega",
-          "share": 1.0
-        }
-      ],
-      "layers": [
-        {
-          "century": 600,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.38
-        },
-        {
-          "century": 700,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.38
-        },
-        {
-          "century": 800,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.37
-        }
-      ]
-    },
-    "west-yaela": {
-      "donorShares": [
-        {
-          "from": "vally",
+          "from": "liahou",
           "share": 1.0
         }
       ],
       "layers": [
         {
           "century": 1100,
-          "from": "vally",
+          "from": "liahou",
           "kind": "superstrate",
-          "strength": 0.29
+          "strength": 0.26
+        }
+      ]
+    },
+    "vesozatan": {
+      "donorShares": [
+        {
+          "from": "ururo",
+          "share": 1.0
+        }
+      ],
+      "layers": [
+        {
+          "century": 1100,
+          "from": "ururo",
+          "kind": "superstrate",
+          "strength": 0.38
+        },
+        {
+          "century": 1200,
+          "from": "ururo",
+          "kind": "superstrate",
+          "strength": 0.38
+        }
+      ]
+    },
+    "west-yaela": {
+      "donorShares": [
+        {
+          "from": "liahou",
+          "share": 1.0
+        }
+      ],
+      "layers": [
+        {
+          "century": 1100,
+          "from": "liahou",
+          "kind": "superstrate",
+          "strength": 0.27
         }
       ]
     },
@@ -2823,68 +2585,46 @@
           "century": -200,
           "from": "ancient-bayudaiar",
           "kind": "superstrate",
-          "strength": 0.18
+          "strength": 0.07
         }
       ]
     },
-    "yihnurdan": {
+    "yeszeu": {
       "donorShares": [
         {
-          "from": "dorimian",
+          "from": "trian",
           "share": 1.0
         }
       ],
       "layers": [
         {
           "century": 1200,
-          "from": "dorimian",
-          "kind": "superstrate",
-          "strength": 0.37
+          "from": "trian",
+          "kind": "substrate",
+          "strength": 0.14
         },
         {
           "century": 1300,
-          "from": "dorimian",
-          "kind": "superstrate",
-          "strength": 0.3
+          "from": "trian",
+          "kind": "substrate",
+          "strength": 0.14
         },
         {
           "century": 1400,
-          "from": "dorimian",
-          "kind": "superstrate",
+          "from": "trian",
+          "kind": "substrate",
           "strength": 0.13
         },
         {
           "century": 1500,
-          "from": "dorimian",
+          "from": "trian",
+          "kind": "substrate",
+          "strength": 0.17
+        },
+        {
+          "century": 1700,
+          "from": "trian",
           "kind": "superstrate",
-          "strength": 0.13
-        }
-      ]
-    },
-    "yvian": {
-      "donorShares": [
-        {
-          "from": "classical-bewilojega",
-          "share": 1.0
-        }
-      ],
-      "layers": [
-        {
-          "century": 0,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.38
-        },
-        {
-          "century": 100,
-          "from": "classical-bewilojega",
-          "kind": "areal",
-          "strength": 0.38
-        },
-        {
-          "century": 200,
-          "from": "classical-bewilojega",
-          "kind": "areal",
           "strength": 0.38
         }
       ]
@@ -2892,14 +2632,14 @@
     "zenashan": {
       "donorShares": [
         {
-          "from": "vally",
+          "from": "liahou",
           "share": 1.0
         }
       ],
       "layers": [
         {
           "century": 1100,
-          "from": "vally",
+          "from": "liahou",
           "kind": "superstrate",
           "strength": 0.38
         }
