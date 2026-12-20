@@ -640,8 +640,14 @@ same."
     they agree on 3,247 of 3,265 (99.4%).
 - **`src/colonies.rs`.**
   - A tag belongs to the name beside or above it, else to the place it sits on.
-  - A code's mother country is the one whose name it starts, among DJ's
-    countries and the colonial powers on the wiki's board.
+  - DJ confirmed nine tags (18 Dec 2026): Em Emara, Ea Easuhrua (Easuhura
+    on the maps), Me Merela Sta, As Ashain, Ka Ast-Kauria, Ku Kuwana,
+    Pr Praesyu, Ly Lycroa, Io Ioith (`DJ_TAGS`). The mother's civilisation is
+    the one holding most of his 1765 country of that name, or, for a country
+    gone by 1765, the one most often ruling where its name is written.
+  - Any other code's mother is still a guess: the country whose name it
+    starts, among DJ's countries and the colonial powers on the wiki's board.
+    `andah-sim colonies` lists these guesses, to ask DJ.
   - Land counts as a colony only when it lies on another landmass than the
     mother's home. Home is the landmass where the mother had most land
     before 1300.
