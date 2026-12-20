@@ -67,8 +67,8 @@
  * (contact.js makeLoans), and is no other carrier of its meaning
  * (replacement.js, semantics.js); its win over the standard's word is laid on
  * the finished language (`relicWins`). Measured over the 221 living languages
- * against the same chart without it (20 Dec 2026): no native, paradigm or
- * compound form changed, and four contact loans in five languages moved.
+ * against the same chart without it (20 Dec 2026): no word changed, was
+ * added or went, but the relics themselves and the standard words they replaced.
  */
 
 import { adapt } from '../contact.js';
