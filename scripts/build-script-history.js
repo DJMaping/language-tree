@@ -104,6 +104,9 @@ const RELIGIONS = {
     Srivandha: { founded: 500, lag: 150, tips: ['sak-mod'], homeland: ['Verste'], note: "the Sakernlesi script, its old rulers'" },
     Passanu: { founded: 500, lag: 150, tips: ['pas-mod'], note: 'the Passonin script' },
 };
+/** Years from the start of a rule, or a faith's arrival, to its script being the people's (the faith's words come first; the Copts
+ * kept Coptic letters for centuries after Islam, the Persians Pahlavi for two; the Slavs took Cyrillic within a few generations). */
+const SCRIPT_LAG = { rule: 130, religion: 80 };
 const STRENGTH = { own: 5, rule: 4, colony: 4, root: 3.75, religion: 3, state: 2, family: 1.5, neighbour: 1 };
 /** Each language's land by year (km², the commoners' layer of the yearly maps). */
 const codeOf = Object.fromEntries(Object.entries(frames.langs).map(([code, l]) => [l.id, code]));
@@ -205,7 +208,9 @@ for (const l of order) {
     }
     // rule: a long rule by a scripted people (the yearly maps), whose script they chose for a reason of their own
     for (const r of RULES.get(l.id) || []) {
-        const year = Math.max(born, r.from + 60);
+        // a script changes hands over generations, not at the conquest: Iberia's own scripts gave way to Latin over one to two
+        // centuries after 218 BC; the Persians wrote Pahlavi for some two centuries under the caliphs (DJ, 20 Dec 2026: "too quick")
+        const year = Math.max(born, Math.min(r.from + SCRIPT_LAG.rule, r.to, Math.max(r.from + 60, 1765 - 1)));
         if (year > r.to || year > died) continue;
         const rulers = scriptAt(r.ruler, year);
         if (rulers && rulers.strength >= STRENGTH.religion) events.push({ year, line: rulers.line, tip: rulers.tip, reason: 'rule', via: r.ruler, strength: STRENGTH.rule, share: r.share });
@@ -269,7 +274,7 @@ for (const l of order) {
             if (ev && ev.year <= died) events.push({ ...ev, reason: 'religion', via: faith, strength: STRENGTH.religion });
             if (from <= died) faithsOf[l.id] = { faith, year: from, homeland: true };
         } else {
-            if (chosen && !ownSoon) events.push({ year: chosen.when, line: chosen.line, tip: chosen.tip, reason: 'religion', via: faith, carrier: chosen.carrier, strength: STRENGTH.religion });
+            if (chosen && !ownSoon) events.push({ year: Math.min(chosen.when + SCRIPT_LAG.religion, Math.max(chosen.when, died)), line: chosen.line, tip: chosen.tip, reason: 'religion', via: faith, carrier: chosen.carrier, strength: STRENGTH.religion });
             // the faith itself, for its words (js/engine/lexicon/faith.js): when someone who held it reached the people, else a lag after it arose
             const took = chosen ? chosen.when : year0;
             if (took <= died) faithsOf[l.id] = { faith, year: took, ...(chosen ? { carrier: chosen.carrier } : {}) };
