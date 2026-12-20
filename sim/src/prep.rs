@@ -437,7 +437,12 @@ fn read_frame(year: i32, path: &Path, land: &Land, civ_of: &HashMap<String, Stri
         let k = (y * SUB * w + x * SUB) * 3;
         [raw[k], raw[k + 1], raw[k + 2]]
     };
-    // connected regions of one exact colour, not sea, not border
+    // connected regions of one exact colour, not sea, not border. A colour a
+    // legend names this year is always a civilisation, however close to the
+    // sea or to black it looks (as build-years.py's named_colours): Emaran's
+    // #7a99c9 is 28 from the sea's blue, Ealdorii's #780639 and Rozush's
+    // #723421 are darker than the border test's threshold.
+    let named: std::collections::HashSet<[u8; 3]> = civ_of.iter().filter(|(_, k)| !k.starts_with("special")).map(|(h, _)| parse_hex(h)).collect();
     let mut uf = Uf((0..(sw * sh) as u32).collect());
     let mut ok = vec![false; sw * sh];
     let mut col = vec![[0u8; 3]; sw * sh];
@@ -445,7 +450,7 @@ fn read_frame(year: i32, path: &Path, land: &Land, civ_of: &HashMap<String, Stri
         for x in 0..sw {
             let p = px(x, y);
             col[y * sw + x] = p;
-            ok[y * sw + x] = !is_sea(p) && !is_border(p);
+            ok[y * sw + x] = p != SEA_RGB && (named.contains(&p) || (!is_sea(p) && !is_border(p)));
         }
     }
     for y in 0..sh {

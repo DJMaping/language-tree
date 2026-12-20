@@ -158,6 +158,70 @@ fn main() -> Result<()> {
                 println!("{:<22} [DJ 1765: {:.0} km2, {:.2} M people]  {}  ->  {}", ch.langs[*c as usize].id, km, p / 1e6, desc(o.as_ref()), desc(n.as_ref()));
             }
         }
+        "homes" => {
+            // each civilisation's home landmass by all frames (civ_home_mass) and by its first century
+            let land: grid::Land = prep::load("land.bin")?;
+            let fr: prep::Frames = prep::load("frames.bin")?;
+            let pat = args.get(2).cloned().unwrap_or_default();
+            for (c, info) in fr.civs.iter().enumerate() {
+                if !info.key.contains(&pat) { continue; }
+                let (mut all, mut first): (std::collections::BTreeMap<u32, u32>, std::collections::BTreeMap<u32, u32>) = Default::default();
+                let mut y0 = None;
+                for f in &fr.frames {
+                    for i in 0..land.n {
+                        let p = f.polity[i];
+                        if p == 0 || f.polities[p as usize - 1].civ != c as i32 { continue; }
+                        let y0 = *y0.get_or_insert(f.year);
+                        *all.entry(land.mass[i]).or_default() += 1;
+                        if f.year < y0 + 100 { *first.entry(land.mass[i]).or_default() += 1; }
+                    }
+                }
+                let top = |m: &std::collections::BTreeMap<u32, u32>| { let mut v: Vec<_> = m.iter().map(|(a, b)| (*a, *b)).collect(); v.sort_by(|a, b| b.1.cmp(&a.1)); v.truncate(3); v };
+                println!("{} from {:?}: all {:?} first-century {:?}", info.key, y0, top(&all), top(&first));
+            }
+        }
+        "framecmp" => {
+            // how two frames caches differ: andah-sim framecmp <old.bin> <new.bin>
+            // (cell-years whose state changes, by civilisation gained)
+            let land: grid::Land = prep::load("land.bin")?;
+            let a: prep::Frames = prep::load(&args[2])?;
+            let b: prep::Frames = prep::load(&args[3])?;
+            let civ = |fr: &prep::Frames, f: &prep::Frame, i: usize| -> String {
+                let p = f.polity[i];
+                if p == 0 { return "none".into(); }
+                let pol = &f.polities[p as usize - 1];
+                if pol.civ >= 0 { fr.civs[pol.civ as usize].key.clone() } else { format!("{:?}", pol.kind) }
+            };
+            let mut by: std::collections::BTreeMap<(String, String), (u64, i32, i32)> = Default::default();
+            let (mut tot, mut frames_changed) = (0u64, 0);
+            for (fa, fb) in a.frames.iter().zip(&b.frames) {
+                assert_eq!(fa.year, fb.year);
+                let mut any = false;
+                for i in 0..land.n {
+                    let (x, y) = (civ(&a, fa, i), civ(&b, fb, i));
+                    if x != y {
+                        tot += 1; any = true;
+                        let e = by.entry((x, y)).or_insert((0, fa.year, fa.year));
+                        e.0 += 1; e.1 = e.1.min(fa.year); e.2 = e.2.max(fa.year);
+                    }
+                }
+                if any { frames_changed += 1; }
+            }
+            println!("{tot} cell-frames changed in {frames_changed} of {} frames", a.frames.len());
+            let mut v: Vec<_> = by.into_iter().collect();
+            v.sort_by(|x, y| y.1 .0.cmp(&x.1 .0).then(x.0.cmp(&y.0)));
+            for ((x, y), (n, y0, y1)) in v.iter().take(25) { println!("{n:>8}  {x} -> {y}  ({y0}..{y1})"); }
+            let mut gain: std::collections::BTreeMap<String, i64> = Default::default();
+            for ((x, y), (n, _, _)) in &v { *gain.entry(y.clone()).or_default() += *n as i64; *gain.entry(x.clone()).or_default() -= *n as i64; }
+            let mut g: Vec<_> = gain.into_iter().filter(|t| t.1 != 0).collect();
+            g.sort_by(|a, b| b.1.abs().cmp(&a.1.abs()).then(a.0.cmp(&b.0)));
+            println!("net cell-frames by state:");
+            for (k, n) in g.iter().take(60) { println!("{n:>8}  {k}"); }
+            // 1765 alone
+            let (fa, fb) = (a.frames.last().unwrap(), b.frames.last().unwrap());
+            let n1765 = (0..land.n).filter(|&i| civ(&a, fa, i) != civ(&b, fb, i)).count();
+            println!("1765: {n1765} cells change");
+        }
         "who" => {
             // who rules given cells in a year: andah-sim who <year> x,y x,y ...
             let land: grid::Land = prep::load("land.bin")?;

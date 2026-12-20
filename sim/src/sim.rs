@@ -299,6 +299,31 @@ pub struct World<'a> {
     pub farm_arrival: Vec<i32>,
 }
 
+/// Each civilisation's home landmass: where it held most land before the age
+/// of colonies (frames before COLONIAL_AGE), else, for a civ that first appears
+/// later, over all frames. Counting all frames made the Passonians' home their
+/// colonies' continent, and (once Emaran's colour was read, 20 Dec 2026) could
+/// have done the same to any coloniser whose colonies outgrew its homeland.
+pub fn home_masses(land: &Land, frames: &Frames) -> Vec<u32> {
+    let mut early: Vec<HashMap<u32, u32>> = vec![HashMap::new(); frames.civs.len()];
+    let mut all: Vec<HashMap<u32, u32>> = vec![HashMap::new(); frames.civs.len()];
+    for f in &frames.frames {
+        for i in (0..land.n).step_by(7) {
+            let p = f.polity[i];
+            if p == 0 { continue; }
+            let pol = &f.polities[p as usize - 1];
+            if pol.civ < 0 { continue; }
+            *all[pol.civ as usize].entry(land.mass[i]).or_default() += 1;
+            if f.year < COLONIAL_AGE { *early[pol.civ as usize].entry(land.mass[i]).or_default() += 1; }
+        }
+    }
+    let top = |m: &HashMap<u32, u32>| m.iter().max_by(|a, b| a.1.cmp(b.1).then(b.0.cmp(a.0))).map(|e| *e.0);
+    (0..frames.civs.len()).map(|c| top(&early[c]).or_else(|| top(&all[c])).unwrap_or(u32::MAX)).collect()
+}
+
+/// Overseas holdings from this year on are colonies (DJ: Taval, Emara's colonies).
+pub const COLONIAL_AGE: i32 = 1300;
+
 fn family_of_lang(chart: &Chart, fams: &config::FamiliesFile, id: &str) -> Option<usize> {
     let &i = chart.index.get(id)?;
     let root = &chart.langs[chart.langs[i].root].id;
@@ -362,16 +387,7 @@ impl<'a> World<'a> {
             .iter()
             .map(|c| c.lang.as_deref().and_then(|l| family_of_lang(chart, &fams, l)))
             .collect();
-        let mut mass_count: Vec<HashMap<u32, u32>> = vec![HashMap::new(); frames.civs.len()];
-        for f in &frames.frames {
-            for i in (0..land.n).step_by(7) {
-                let p = f.polity[i];
-                if p == 0 { continue; }
-                let pol = &f.polities[p as usize - 1];
-                if pol.civ >= 0 { *mass_count[pol.civ as usize].entry(land.mass[i]).or_default() += 1; }
-            }
-        }
-        let civ_home_mass = mass_count.iter().map(|m| m.iter().max_by_key(|e| e.1).map(|e| *e.0).unwrap_or(u32::MAX)).collect();
+        let civ_home_mass = home_masses(land, frames);
         // farming spreads from the centres over the ground (travel cost), at kmPerYear
         let mut farm_arrival = vec![i32::MAX; land.n];
         {
