@@ -26,3 +26,5 @@ pub mod lexicon;
 pub mod export;
 // --- character (js/engine/character.js) ---
 pub mod character;
+// --- contact (js/engine/contact.js); lexicon/{modern,faith,species} in lexicon/, text/places in text/ ---
+pub mod contact;

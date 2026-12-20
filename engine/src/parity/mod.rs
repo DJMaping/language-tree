@@ -56,6 +56,8 @@ mod placenames;
 mod grammar;
 // --- soundchange/generate, lexicon/dialects (export-generate.mjs)
 mod generate;
+// --- contact, lexicon/{modern, faith, species}, text/places (export-contact.mjs)
+mod contact;
 
 pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types", "script",
     // phonology + speech
@@ -100,6 +102,8 @@ pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types", "script",
     "grammaticalisation", "analogy", "moods", "evidentials", "pronouns", "character",
     // --- soundchange/generate, lexicon/dialects (export-generate.mjs)
     "generate",
+    // --- contact, lexicon/{modern, faith, species}, text/places (export-contact.mjs)
+    "contact", "modern", "faith", "species", "places",
 ];
 
 fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, String> {
@@ -164,6 +168,8 @@ fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, St
         "grammaticalisation" | "analogy" | "moods" | "evidentials" | "pronouns" | "character" => grammar::eval(module, f, args),
         // --- soundchange/generate, lexicon/dialects
         "generate" => generate::eval(f, args),
+        // --- contact, lexicon/{modern, faith, species}, text/places
+        "contact" | "modern" | "faith" | "species" | "places" => contact::eval(module, f, args),
         _ => panic!("unknown parity module {:?} (have {:?})", module, MODULES),
     }
 }
