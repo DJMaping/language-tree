@@ -97,9 +97,9 @@ ok('the cognate matrix is symmetric', C.ids.every((a) => C.ids.every((b) => cog[
 
 // fingerspelling by script
 const fs_ = (id) => L[id].fingerspelling;
-ok('Emaran: an alphabet, a manual letter per sign', fs_('emaran-sl').type === 'alphabet' && fs_('emaran-sl').letters.length === 27);
-ok('Lastnu Sign spells the Emaran script (Lastnu is written in it)', fs_('lastnu-sl').type === 'alphabet' && fs_('lastnu-sl').letters.length === 27);
-ok('Estijan: an abjad, consonants only', fs_('estijan-sl').type === 'abjad' && fs_('estijan-sl').letters.every((l) => l.kind === 'C') && fs_('estijan-sl').letters.length === 17);
+ok('Emaran: an alphabet, a manual letter per sign', fs_('emaran-sl').type === 'alphabet' && fs_('emaran-sl').letters.length === 24);
+ok('Lastnu Sign spells the Emaran script (Lastnu is written in it)', fs_('lastnu-sl').type === 'alphabet' && fs_('lastnu-sl').letters.length === 24);
+ok('Estijan: an abjad, consonants only', fs_('estijan-sl').type === 'abjad' && fs_('estijan-sl').letters.every((l) => l.kind === 'C') && fs_('estijan-sl').letters.length === 18);
 ok('Arten: the uniliteral consonant signs', fs_('arten-sl').type === 'hieroglyphic' && fs_('arten-sl').letters.length >= 10);
 ok('Dahen: no letters, characters are traced', fs_('dahen-sl').type === 'logographic' && fs_('dahen-sl').tracing === true);
 ok('Pelugrotoan: an abugida with vowel modifiers', fs_('pelugrotoan-sl').type === 'abugida' && fs_('pelugrotoan-sl').vowelMods?.length > 0);

@@ -25,9 +25,17 @@
 //! and Armenian. Only unwritten land and scripts held through family or a
 //! neighbour give way to the ruler's.
 //!
+//! A written people's script gives way only after RULE_LAG years of the same
+//! rule (DJ, 20 Dec 2026: "look at earth to know"): the thin written traditions
+//! of the West, Iberian and Etruscan, yielded to Latin some two centuries into
+//! Roman rule; Gaul, unwritten, took Latin within the first. Unwritten land takes
+//! the ruler's script at once.
+//!
 //! Written to data/sim/<run>/maps/scripts/ (a PNG per century, scripts.gif,
 //! index.html, scripts.json). Run by `andah-sim scripts <run>`.
 
+/// Years of one civ's rule before a written people takes its script (script-history.js's lag under a ruler).
+const RULE_LAG: i32 = 130;
 use crate::chart::{Chart, Targets};
 use crate::grid::*;
 use crate::langs::History;
@@ -154,6 +162,12 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, chart: &Chart, t: 
     let mut files: Vec<(i32, String)> = vec![];
     let mut frames: Vec<RgbImage> = vec![];
     let mut first_written: Option<i32> = None;
+    let civ_at = |f: &crate::prep::Frame, i: usize| -> Option<i32> {
+        let pi = f.polity[i] as usize;
+        if pi == 0 { return None; }
+        let p = &f.polities[pi - 1];
+        if p.kind != crate::prep::Kind::Civ || p.civ < 0 { None } else { Some(p.civ) }
+    };
     for (k, snap) in run.snapshots.iter().enumerate() {
         let yr = snap.year;
         if yr % 100 != 0 && yr != 1765 { continue; }
@@ -177,12 +191,7 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, chart: &Chart, t: 
             let r = memo.entry((l, 0)).or_insert_with(|| {
                 resolve(l).and_then(|c| { let ci = chart_at(c, yr); sh.script(chart, ci, yr).map(|(li, why)| (li, why.to_string())) })
             }).clone();
-            let civ = frame.and_then(|f| {
-                let pi = f.polity[i] as usize;
-                if pi == 0 { return None; }
-                let p = &f.polities[pi - 1];
-                if p.kind != crate::prep::Kind::Civ || p.civ < 0 { None } else { Some(p.civ) }
-            });
+            let civ = frame.and_then(|f| civ_at(f, i));
             let ruled = civ.and_then(|cv| *civ_memo.entry(cv).or_insert_with(|| {
                 let c = civ_lang.get(cv as usize).cloned().flatten()?;
                 sh.script(chart, chart_at(c as u32, yr), yr).map(|(li, _)| li)
@@ -190,8 +199,14 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, chart: &Chart, t: 
             // a people with a script of its own, its colonists', its faith's, or one script-history.json
             // already gives it from a ruler, keeps it under foreign rule: the Roman East kept Greek, Egypt
             // Demotic under the Achaemenids, the Ottomans' Christians Greek, Cyrillic and Armenian
+            // a written people takes the ruler's script only after generations of the same rule (RULE_LAG years, as
+            // script-history.js): Iberian and Etruscan gave way to Latin some two centuries into Roman rule, while
+            // unwritten Gaul took Latin within the first
+            let held = |cv: i32| fr.frames.iter().filter(|f| f.year > yr - RULE_LAG && f.year <= yr).all(|f| civ_at(f, i) == Some(cv))
+                && fr.frames.iter().any(|f| f.year <= yr - RULE_LAG + 10);
             let r = match (ruled, r) {
                 (Some(li), Some((lo, why))) if lo == li || matches!(why.as_str(), "own" | "colony" | "rule" | "religion") => Some((lo, why)),
+                (Some(_), Some((lo, why))) if !held(civ.unwrap_or(-1)) => Some((lo, why)),
                 (Some(li), old) => {
                     if !snap.known[i] { ruled_unknown += 1; }
                     if let Some((lo, why)) = &old {
