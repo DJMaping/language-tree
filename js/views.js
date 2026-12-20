@@ -53,6 +53,8 @@ import { render as renderEtymDict } from './views/etymdict.js';
 import { render as renderDialects } from './views/dialects.js';
 import { render as renderNameMeanings } from './views/name-meanings.js';
 import { render as renderSigns } from './views/signs.js';
+import { render as renderDrift } from './views/drift.js';
+import { render as renderSpread } from './views/spread.js';
 
 /**
  * The views by what they are for (DJ, 31 Oct 2026: "there's so many pages and
@@ -76,6 +78,7 @@ export const TABS = [
     { id: 'history', label: 'Through time', group: 'Maps', render: renderHistory, needs: ['views'], about: 'Every language on the map year by year, from DJ\u2019s yearly civilisation maps.' },
     { id: 'map', label: 'Language map', group: 'Maps', render: renderMap, needs: ['shapes', 'atlas'], about: 'Who speaks what in each country in 1765, and its chief cities in its own language.' },
     { id: 'typology', label: 'Typology maps', group: 'Maps', render: renderTypology, needs: ['shapes', 'atlas', 'views', 'earthShapes', 'earth'], about: 'Word order, cases, tone and more across Andah, with Earth beneath on the same scale.' },
+    { id: 'drift', label: 'How different are they', group: 'Maps', render: renderDrift, needs: ['shapes', 'atlas', 'views'], about: 'Each living language coloured by how far its basic words and sounds have drifted from its mother or its proto-language, ranked, beside Earth\u2019s rates.' },
     { id: 'eras', label: 'Era snapshots', group: 'Maps', render: renderEras, needs: [], about: 'The languages and families of any year, and a few of their words as they then stood.' },
     { id: 'families', label: 'Families', group: 'Families', render: renderFamilies, needs: ['views'], about: 'Every family side by side: speakers, languages living and dead, and its character.' },
     { id: 'relatedness', label: 'Measured relatedness', group: 'Families', render: renderRelatedness, needs: ['views'], about: 'What the words say about who is related to whom, beside the tree as drawn.' },
@@ -97,6 +100,7 @@ export const TABS = [
     { id: 'namegen', label: 'Name generator', group: 'Words & names', render: renderNamegen, needs: [], about: 'People\u2019s, town and river names for any language in any year of its line, with what each means, its script and a voice, and a button to copy the list.' },
     { id: 'wordbook', label: 'Pocket dictionary', group: 'Words & names', render: renderWordbook, needs: [], about: 'A language\u2019s thousand commonest words, both ways, in its own letter order, with script, IPA, origin and irregular forms, ready to print.' },
     { id: 'people', label: "People's names", group: 'Words & names', render: renderPeople, needs: [], about: 'Given and family names by the family\u2019s customs, with what they mean, or a whole squad.' },
+    { id: 'spread', label: 'Spread of words', group: 'Words & names', render: renderSpread, needs: ['shapes', 'atlas', 'wordspread'], about: 'One meaning (tea, sugar, paper, gun\u2026) on the map by year: who has the word, from whom, and when, with the form in each.' },
     { id: 'places', label: 'Place names', group: 'Words & names', render: renderPlaces, needs: [], about: 'Every canon city read in its country\u2019s languages and written in their scripts.' },
     { id: 'name-meanings', label: 'Name meanings', group: 'Words & names', render: renderNameMeanings, needs: [], about: 'A country\u2019s canon town names split into a language\u2019s words of place, with wiki lines.' },
     { id: 'calendar', label: 'Calendar & numbers', group: 'Words & names', render: renderCalendar, needs: [], about: 'Months, days, dates and any number, said and written in the language.' },
@@ -169,9 +173,10 @@ async function load(key) {
     const url = {
         shapes: 'data/canon/country-shapes.json', atlas: 'data/canon/people-atlas-languages.json', views: 'data/views.json',
         earthShapes: 'data/canon/earth-shapes.json', earth: 'data/canon/earth-typology.json',
+        wordspread: 'data/sim/word-spread.json',
     }[key];
     const res = await fetch(url, { cache: 'no-store' });
-    if (!res.ok) throw new Error(key === 'views' ? 'data/views.json is missing: run npm run views.' : `${url} could not be loaded.`);
+    if (!res.ok) throw new Error(key === 'views' ? 'data/views.json is missing: run npm run views.' : key === 'wordspread' ? 'data/sim/word-spread.json is missing: run node scripts/build-word-spread.js.' : `${url} could not be loaded.`);
     data[key] = await res.json();
     return data[key];
 }
@@ -301,7 +306,7 @@ async function draw() {
     try {
         await tab.render(body, {
             model, doc, presentYear: doc.config.presentYear, state,
-            shapes: data.shapes, atlas: data.atlas, views: data.views, earthShapes: data.earthShapes, earth: data.earth,
+            shapes: data.shapes, atlas: data.atlas, views: data.views, earthShapes: data.earthShapes, earth: data.earth, wordspread: data.wordspread,
             palette: familyPalette(doc), familyOf: familyIndex(doc, model), saveDoc: (d) => app.saveDoc?.(d),
             rerender: () => draw(),
         });
