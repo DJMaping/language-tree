@@ -925,35 +925,49 @@
       "y": 273.1000061035156
     },
     {
-      "branches": true,
+      "branches": false,
       "cells": 321,
-      "changedOwners": false,
+      "changedOwners": true,
       "civilisation": "Dorimi",
       "colony": "Wundry",
-      "from": 1385,
+      "from": 1630,
       "group": "Wundry",
-      "independence": 1485,
+      "independence": 1695,
       "km2": 504659.0,
-      "lastTagged": 1480,
-      "mapsTagged": 23,
-      "mother": "Trian",
-      "motherCivilisation": "Trian",
-      "motherLanguage": "trian",
+      "lastTagged": 1690,
+      "mapsTagged": 13,
+      "mother": "Siana",
+      "motherCivilisation": "Sianan",
+      "motherLanguage": "sianan",
+      "ownerVarieties": [
+        null,
+        null
+      ],
       "owners": [
         {
-          "from": 1385,
-          "lastTagged": 1480,
-          "mother": "Trian",
-          "motherCivilisation": "Trian",
-          "motherLanguage": "trian",
+          "from": 1630,
+          "lastTagged": 1665,
+          "mother": "Taval",
+          "motherCivilisation": "Passonians",
+          "motherLanguage": "passonin",
           "source": "maps",
-          "tag": "(Tr)",
-          "until": 1485
+          "tag": "(Ta)",
+          "until": 1670
+        },
+        {
+          "from": 1670,
+          "lastTagged": 1690,
+          "mother": "Siana",
+          "motherCivilisation": "Sianan",
+          "motherLanguage": "sianan",
+          "source": "maps",
+          "tag": "(Si)",
+          "until": 1695
         }
       ],
       "sameCivilisationAs": null,
-      "tag": "(Tr)",
-      "taggedCells": 321,
+      "tag": "(Si)",
+      "taggedCells": 314,
       "wiki": {
         "independence": 1695,
         "mother": "Siana"
@@ -967,30 +981,30 @@
       "changedOwners": false,
       "civilisation": "Carraam",
       "colony": "Carraam land at 183,311",
-      "from": 1340,
-      "group": "Wundry",
-      "independence": 1530,
+      "from": 1570,
+      "group": "Carraam land at 183,311",
+      "independence": 1590,
       "km2": 503126.0,
-      "lastTagged": 1525,
-      "mapsTagged": 38,
-      "mother": "Trian",
-      "motherCivilisation": "Trian",
-      "motherLanguage": "trian",
+      "lastTagged": 1585,
+      "mapsTagged": 5,
+      "mother": "Taval",
+      "motherCivilisation": "Passonians",
+      "motherLanguage": "passonin",
       "owners": [
         {
-          "from": 1340,
-          "lastTagged": 1525,
-          "mother": "Trian",
-          "motherCivilisation": "Trian",
-          "motherLanguage": "trian",
+          "from": 1570,
+          "lastTagged": 1585,
+          "mother": "Taval",
+          "motherCivilisation": "Passonians",
+          "motherLanguage": "passonin",
           "source": "maps",
-          "tag": "(Tr)",
-          "until": 1530
+          "tag": "(Ta)",
+          "until": 1590
         }
       ],
       "sameCivilisationAs": null,
-      "tag": "(Tr)",
-      "taggedCells": 111,
+      "tag": "(Ta)",
+      "taggedCells": 110,
       "wiki": null,
       "x": 183.3000030517578,
       "y": 311.0
@@ -1296,40 +1310,6 @@
       "y": 364.6000061035156
     },
     {
-      "branches": true,
-      "cells": 179,
-      "changedOwners": false,
-      "civilisation": "Onpheoll",
-      "colony": "Onpheoll land at 239,312",
-      "from": 1340,
-      "group": "Wundry",
-      "independence": 1355,
-      "km2": 264767.0,
-      "lastTagged": 1350,
-      "mapsTagged": 5,
-      "mother": "Trian",
-      "motherCivilisation": "Trian",
-      "motherLanguage": "trian",
-      "owners": [
-        {
-          "from": 1340,
-          "lastTagged": 1350,
-          "mother": "Trian",
-          "motherCivilisation": "Trian",
-          "motherLanguage": "trian",
-          "source": "maps",
-          "tag": "(Tr)",
-          "until": 1355
-        }
-      ],
-      "sameCivilisationAs": null,
-      "tag": "(Tr)",
-      "taggedCells": 107,
-      "wiki": null,
-      "x": 238.89999389648438,
-      "y": 312.20001220703125
-    },
-    {
       "branches": false,
       "cells": 202,
       "changedOwners": false,
@@ -1514,40 +1494,6 @@
       },
       "x": 782.7999877929688,
       "y": 265.1000061035156
-    },
-    {
-      "branches": true,
-      "cells": 104,
-      "changedOwners": false,
-      "civilisation": "Rozush",
-      "colony": "Rozush land at 743,357",
-      "from": 1210,
-      "group": "Rozush land at 743,357",
-      "independence": 1230,
-      "km2": 129683.0,
-      "lastTagged": 1225,
-      "mapsTagged": 4,
-      "mother": "Selaja",
-      "motherCivilisation": "Xailais",
-      "motherLanguage": "lost-kuhn-c",
-      "owners": [
-        {
-          "from": 1210,
-          "lastTagged": 1225,
-          "mother": "Selaja",
-          "motherCivilisation": "Xailais",
-          "motherLanguage": "lost-kuhn-c",
-          "source": "maps",
-          "tag": "(Se)",
-          "until": 1230
-        }
-      ],
-      "sameCivilisationAs": null,
-      "tag": "(Se)",
-      "taggedCells": 97,
-      "wiki": null,
-      "x": 742.5999755859375,
-      "y": 357.5
     },
     {
       "branches": false,
@@ -1816,40 +1762,6 @@
       "y": 161.6999969482422
     },
     {
-      "branches": true,
-      "cells": 24,
-      "changedOwners": false,
-      "civilisation": "Sursian",
-      "colony": "Sursian land at 194,143",
-      "from": 1415,
-      "group": "Sursian land at 194,143",
-      "independence": 1560,
-      "km2": 30198.0,
-      "lastTagged": 1555,
-      "mapsTagged": 29,
-      "mother": "Trian",
-      "motherCivilisation": "Trian",
-      "motherLanguage": "trian",
-      "owners": [
-        {
-          "from": 1415,
-          "lastTagged": 1555,
-          "mother": "Trian",
-          "motherCivilisation": "Trian",
-          "motherLanguage": "trian",
-          "source": "maps",
-          "tag": "(Tr)",
-          "until": 1560
-        }
-      ],
-      "sameCivilisationAs": null,
-      "tag": "(Tr)",
-      "taggedCells": 24,
-      "wiki": null,
-      "x": 193.6999969482422,
-      "y": 143.1999969482422
-    },
-    {
       "branches": false,
       "cells": 22,
       "changedOwners": true,
@@ -1936,40 +1848,6 @@
       "y": 138.3000030517578
     },
     {
-      "branches": true,
-      "cells": 20,
-      "changedOwners": false,
-      "civilisation": "Sursian",
-      "colony": "Sursian land at 190,141",
-      "from": 1415,
-      "group": "Sursian land at 194,143",
-      "independence": 1560,
-      "km2": 24842.0,
-      "lastTagged": 1555,
-      "mapsTagged": 29,
-      "mother": "Trian",
-      "motherCivilisation": "Trian",
-      "motherLanguage": "trian",
-      "owners": [
-        {
-          "from": 1415,
-          "lastTagged": 1555,
-          "mother": "Trian",
-          "motherCivilisation": "Trian",
-          "motherLanguage": "trian",
-          "source": "maps",
-          "tag": "(Tr)",
-          "until": 1560
-        }
-      ],
-      "sameCivilisationAs": null,
-      "tag": "(Tr)",
-      "taggedCells": 20,
-      "wiki": null,
-      "x": 189.60000610351562,
-      "y": 140.6999969482422
-    },
-    {
       "branches": false,
       "cells": 15,
       "changedOwners": false,
@@ -2036,40 +1914,6 @@
       "wiki": null,
       "x": 128.89999389648438,
       "y": 313.3999938964844
-    },
-    {
-      "branches": true,
-      "cells": 10,
-      "changedOwners": false,
-      "civilisation": "Eotish",
-      "colony": "Eotish land at 157,270",
-      "from": 1370,
-      "group": "Eotish land at 157,270",
-      "independence": 1385,
-      "km2": 15896.0,
-      "lastTagged": 1380,
-      "mapsTagged": 3,
-      "mother": "Trian",
-      "motherCivilisation": "Trian",
-      "motherLanguage": "trian",
-      "owners": [
-        {
-          "from": 1370,
-          "lastTagged": 1380,
-          "mother": "Trian",
-          "motherCivilisation": "Trian",
-          "motherLanguage": "trian",
-          "source": "maps",
-          "tag": "(Tr)",
-          "until": 1385
-        }
-      ],
-      "sameCivilisationAs": null,
-      "tag": "(Tr)",
-      "taggedCells": 5,
-      "wiki": null,
-      "x": 157.39999389648438,
-      "y": 269.70001220703125
     },
     {
       "branches": false,
@@ -2464,40 +2308,6 @@
       "y": 127.0999984741211
     },
     {
-      "branches": true,
-      "cells": 8,
-      "changedOwners": false,
-      "civilisation": "Sursian",
-      "colony": "Sursian land at 219,137",
-      "from": 1415,
-      "group": "Sursian land at 219,137",
-      "independence": 1560,
-      "km2": 9755.0,
-      "lastTagged": 1555,
-      "mapsTagged": 29,
-      "mother": "Trian",
-      "motherCivilisation": "Trian",
-      "motherLanguage": "trian",
-      "owners": [
-        {
-          "from": 1415,
-          "lastTagged": 1555,
-          "mother": "Trian",
-          "motherCivilisation": "Trian",
-          "motherLanguage": "trian",
-          "source": "maps",
-          "tag": "(Tr)",
-          "until": 1560
-        }
-      ],
-      "sameCivilisationAs": null,
-      "tag": "(Tr)",
-      "taggedCells": 8,
-      "wiki": null,
-      "x": 218.89999389648438,
-      "y": 137.10000610351562
-    },
-    {
       "branches": false,
       "cells": 7,
       "changedOwners": false,
@@ -2680,40 +2490,6 @@
       "wiki": null,
       "x": 421.79998779296875,
       "y": 234.39999389648438
-    },
-    {
-      "branches": true,
-      "cells": 6,
-      "changedOwners": false,
-      "civilisation": "Sursian",
-      "colony": "Sursian land at 184,146",
-      "from": 1415,
-      "group": "Sursian land at 194,143",
-      "independence": 1560,
-      "km2": 7634.0,
-      "lastTagged": 1555,
-      "mapsTagged": 29,
-      "mother": "Trian",
-      "motherCivilisation": "Trian",
-      "motherLanguage": "trian",
-      "owners": [
-        {
-          "from": 1415,
-          "lastTagged": 1555,
-          "mother": "Trian",
-          "motherCivilisation": "Trian",
-          "motherLanguage": "trian",
-          "source": "maps",
-          "tag": "(Tr)",
-          "until": 1560
-        }
-      ],
-      "sameCivilisationAs": null,
-      "tag": "(Tr)",
-      "taggedCells": 6,
-      "wiki": null,
-      "x": 184.1999969482422,
-      "y": 145.5
     },
     {
       "branches": true,
@@ -2933,35 +2709,35 @@
       "y": 268.5
     },
     {
-      "branches": true,
+      "branches": false,
       "cells": 4,
       "changedOwners": false,
       "civilisation": "Lirali",
       "colony": "Lirali land at 104,294",
-      "from": 1465,
-      "group": "Wundry",
-      "independence": 1485,
+      "from": 1630,
+      "group": "Quidic",
+      "independence": 1695,
       "km2": 6156.0,
-      "lastTagged": 1480,
-      "mapsTagged": 4,
-      "mother": "Trian",
-      "motherCivilisation": "Trian",
-      "motherLanguage": "trian",
+      "lastTagged": 1690,
+      "mapsTagged": 0,
+      "mother": "Kuwana",
+      "motherCivilisation": "Elaian",
+      "motherLanguage": "ashani",
       "owners": [
         {
-          "from": 1465,
-          "lastTagged": 1480,
-          "mother": "Trian",
-          "motherCivilisation": "Trian",
-          "motherLanguage": "trian",
+          "from": 1630,
+          "lastTagged": 1690,
+          "mother": "Kuwana",
+          "motherCivilisation": "Elaian",
+          "motherLanguage": "ashani",
           "source": "maps",
-          "tag": "(Tr)",
-          "until": 1485
+          "tag": "(Ku)",
+          "until": 1695
         }
       ],
-      "sameCivilisationAs": null,
-      "tag": "(Tr)",
-      "taggedCells": 4,
+      "sameCivilisationAs": "Quidic",
+      "tag": "(Ku)",
+      "taggedCells": 0,
       "wiki": null,
       "x": 103.5,
       "y": 294.5
@@ -3034,40 +2810,6 @@
       "wiki": null,
       "x": 328.0,
       "y": 126.0
-    },
-    {
-      "branches": true,
-      "cells": 4,
-      "changedOwners": false,
-      "civilisation": "Sursian",
-      "colony": "Sursian land at 186,140",
-      "from": 1415,
-      "group": "Sursian land at 194,143",
-      "independence": 1560,
-      "km2": 4952.0,
-      "lastTagged": 1555,
-      "mapsTagged": 29,
-      "mother": "Trian",
-      "motherCivilisation": "Trian",
-      "motherLanguage": "trian",
-      "owners": [
-        {
-          "from": 1415,
-          "lastTagged": 1555,
-          "mother": "Trian",
-          "motherCivilisation": "Trian",
-          "motherLanguage": "trian",
-          "source": "maps",
-          "tag": "(Tr)",
-          "until": 1560
-        }
-      ],
-      "sameCivilisationAs": null,
-      "tag": "(Tr)",
-      "taggedCells": 4,
-      "wiki": null,
-      "x": 185.5,
-      "y": 140.0
     },
     {
       "branches": true,
@@ -3466,74 +3208,6 @@
       "wiki": null,
       "x": 247.5,
       "y": 351.0
-    },
-    {
-      "branches": true,
-      "cells": 2,
-      "changedOwners": false,
-      "civilisation": "Sursian",
-      "colony": "Sursian land at 184,143",
-      "from": 1415,
-      "group": "Sursian land at 194,143",
-      "independence": 1560,
-      "km2": 2508.0,
-      "lastTagged": 1555,
-      "mapsTagged": 0,
-      "mother": "Trian",
-      "motherCivilisation": "Trian",
-      "motherLanguage": "trian",
-      "owners": [
-        {
-          "from": 1415,
-          "lastTagged": 1555,
-          "mother": "Trian",
-          "motherCivilisation": "Trian",
-          "motherLanguage": "trian",
-          "source": "maps",
-          "tag": "(Tr)",
-          "until": 1560
-        }
-      ],
-      "sameCivilisationAs": "Sursian land at 194,143",
-      "tag": "(Tr)",
-      "taggedCells": 0,
-      "wiki": null,
-      "x": 184.5,
-      "y": 142.5
-    },
-    {
-      "branches": true,
-      "cells": 2,
-      "changedOwners": false,
-      "civilisation": "Sursian",
-      "colony": "Sursian land at 187,143",
-      "from": 1415,
-      "group": "Sursian land at 194,143",
-      "independence": 1560,
-      "km2": 2508.0,
-      "lastTagged": 1555,
-      "mapsTagged": 0,
-      "mother": "Trian",
-      "motherCivilisation": "Trian",
-      "motherLanguage": "trian",
-      "owners": [
-        {
-          "from": 1415,
-          "lastTagged": 1555,
-          "mother": "Trian",
-          "motherCivilisation": "Trian",
-          "motherLanguage": "trian",
-          "source": "maps",
-          "tag": "(Tr)",
-          "until": 1560
-        }
-      ],
-      "sameCivilisationAs": "Sursian land at 194,143",
-      "tag": "(Tr)",
-      "taggedCells": 0,
-      "wiki": null,
-      "x": 187.0,
-      "y": 142.5
     },
     {
       "branches": false,

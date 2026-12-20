@@ -190,7 +190,13 @@ fn main() -> Result<()> {
             for c in &cs {
                 println!("{:<22} {:<12} of {:<10} ({}) {:>5}-{:<5} indep {:<6} {} {:>8} km2 tagged {}/{} cells, {} maps", c.name, c.civ, c.mother_name, c.code, c.from, c.last_tagged, c.independence.map(|y| y.to_string()).unwrap_or("-".into()), if c.branch { "BRANCH" } else { "same  " }, c.km2, c.tagged_cells, c.cells.len(), c.maps_tagged);
             }
-            println!("\ntags not in DJ's table (mother guessed; ask DJ):");
+            println!("\ntags read from the maps, 20 Dec 2026 (colonies::MAP_TAGS; not DJ-confirmed):");
+            for m in colonies::MAP_TAGS {
+                println!("  ({}) -> {}{}\n      {}", m.code, m.name, if m.from > colonies::FROM { format!(" (tags from {})", m.from) } else { String::new() }, m.evidence);
+            }
+            println!("\ntags the maps could not settle (not read; ask DJ):");
+            for (code, why) in colonies::UNSETTLED { println!("  ({code}) {why}"); }
+            println!("\ntags in neither table (mother guessed; ask DJ):");
             for g in &guesses {
                 println!("  ({}) -> {} [{}]  tagged on {} maps; most often beside {} ({} maps)", g.code, g.mother_name, g.mother_civ_name, g.maps, g.sample, g.sample_maps);
             }
