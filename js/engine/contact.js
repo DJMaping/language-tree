@@ -396,11 +396,21 @@ export function makeLoans(donorState, recipientState, borrowing, rng) {
     // every loan by Earth's borrowability of its field (WOLD, selectLoans): the scripts are locked, so the older words may move (DJ, 30 Oct 2026)
     if (!hasWider(donorState) && !hasWider(recipientState)) return loansFrom(donorState, recipientState, borrowing, rng, { wold: true });
     const part = (st, w) => ({ ...st, entries: st.entries.filter((e) => !!e.wider === w) });
-    const older = loansFrom(part(donorState, false), part(recipientState, false), borrowing, rng, { wold: true });
-    const wd = part(donorState, true), wr = part(recipientState, true);
+    /**
+     * The older words as they stood before any dead dialect's form took a word's place (lexicon/relics.js):
+     * a relic is counted with the wider words, and the word it displaced is still lent and still held, so
+     * no neighbour's loans move for a generated dialect (they are no evidence; adding them changes no word).
+     */
+    const unrelic = (st) => {
+        if (!st.entries.some((e) => e.beforeRelic)) return st;
+        return { ...st, entries: st.entries.map((e) => (e.beforeRelic ? { ...e, retired: false, retiredGloss: undefined, replacedBy: undefined, gloss: e.beforeRelic.gloss, rank: e.beforeRelic.rank } : e)) };
+    };
+    const older = loansFrom(part(unrelic(donorState), false), part(unrelic(recipientState), false), borrowing, rng, { wold: true });
+    // (a dead dialect's word or a holy language's learned one is no word a neighbour takes: they are no evidence, lexicon/relics.js)
+    const wd = { ...donorState, entries: part(donorState, true).entries.filter((e) => !e.loan?.relic && !e.faith?.grammar) }, wr = part(recipientState, true);
     if (!wd.entries.length || !wr.entries.length) return older;
     // and none for a meaning the borrower has among its older words: the wider pass fills the wider meanings only
-    const held = new Set(recipientState.entries.filter((e) => !e.wider && !e.retired).map((e) => `${e.gloss}|${e.pos}`));
+    const held = new Set(unrelic(recipientState).entries.filter((e) => !e.wider && !e.retired).map((e) => `${e.gloss}|${e.pos}`));
     // (each wider meaning by a draw of its own: a later wave of meanings moves none of these either; selectLoans `stable`)
     const wider = loansFrom(wd, wr, borrowing, derive(String(borrowing.id), 'wider-loans'), { wold: true, stable: `${borrowing.id}:wider-loan` }).filter((l) => !held.has(`${l.gloss}|${l.pos}`));
     // a tamed animal or crop the donor has and the borrower lacks travels with the contact (lexicon/species.js):

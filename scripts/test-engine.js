@@ -1358,7 +1358,19 @@ section('Colour terms, number bases, naming customs, script direction (19 Dec 20
 
 section('Dead dialects leave words; holy languages lend written grammar (20 Dec 2026)');
 {
-    const { relicEvents, relicLoans, RELIC_CAP } = await import('../js/engine/lexicon/relics.js');
+    const { relicEvents, relicLoans, relicWins, unwinRelics, RELIC_CAP } = await import('../js/engine/lexicon/relics.js');
+    {
+        // a win retires the standard's word on the finished language only, and unwinds for what it goes on to become
+        const fat = { id: 'r0001', gloss: 'vessel', pos: 'n', rank: 200, form: [], ipa: 'fat' };
+        const vat = { id: 'loan:dialect:x:r0001', gloss: 'vessel', pos: 'n', enteredAt: 1400, wider: true, loan: { displaces: true, relic: { standardWord: 'r0001' } } };
+        const st = { entries: [fat, vat] };
+        eq('a relic win waits for its year', relicWins(st, 1399), st);
+        const won = relicWins(st, 1500);
+        const old = won.entries.find((e) => e.id === 'r0001');
+        ok('a relic win retires the standard word', old.retired && old.gloss === 'vessel (archaic)' && old.replacedBy === vat.id);
+        const back = unwinRelics(won.entries).find((e) => e.id === 'r0001');
+        ok('unwinding gives the word back as it was', !back.retired && back.gloss === 'vessel' && back.rank === 200 && !back.beforeRelic);
+    }
     const { holyGrammar, CONNECTIVES } = await import('../js/engine/lexicon/holy-grammar.js');
     const tree = [
         { id: 'old', name: 'Old', born: 0, diverged: true },

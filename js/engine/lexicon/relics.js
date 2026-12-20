@@ -59,7 +59,16 @@
  * Nothing here is evidence for a family's character (CLAUDE.md: the app's
  * own languages never are): it only adds loans, each a proper loan with its
  * year and source, entering the lexicon where every loan does (project.js
- * evolve), so each gets its own derivation history from then on.
+ * evolve), so each gets its own derivation history from then on. And it
+ * changes no other word. A relic is counted with the wider vocabulary
+ * (`wider`), which follows every change but moves no count the language plans
+ * by; it is kept out of the planning of later changes (project.js steeringOf),
+ * out of the present's pile-up repairs, out of what a neighbour borrows
+ * (contact.js makeLoans), and is no other carrier of its meaning
+ * (replacement.js, semantics.js); its win over the standard's word is laid on
+ * the finished language (`relicWins`). Measured over the 221 living languages
+ * against the same chart without it (20 Dec 2026): no native, paradigm or
+ * compound form changed, and four contact loans in five languages moved.
  */
 
 import { adapt } from '../contact.js';
@@ -193,7 +202,10 @@ export function relicLoans(donorState, recipientState, ev, seed, already = new S
             rank: Math.max(150, w.rank ?? 150), zipf: 0,
             class: w.class && !isIrregularClass(w.class) ? w.class : (w.baseClass && !isIrregularClass(w.baseClass) ? w.baseClass : classOf(c.adapted, w.pos)),
             syllables: syllabify(c.adapted, recipientState.phonotactics).length, irregular: false, derivedFrom: null,
-            ...(w.wider ? { wider: true } : {}),
+            // counted with the wider vocabulary (lexicon/wider.js): it follows every later change but moves no
+            // count the language plans by, so no native word changes for it (a generated dialect is no evidence;
+            // without this, Seljan's relics kept its "have" from being replaced and Galcan lost /kʷ/)
+            wider: true,
             loan: {
                 from: ev.fromId, borrowingId: ev.id, kind: ev.kind, strength: 0.2, year: ev.year, label: ev.label, donorForm: w.ipa,
                 adapted: c.ipa !== w.ipa, displaces: wins || undefined,
@@ -205,4 +217,45 @@ export function relicLoans(donorState, recipientState, ev, seed, already = new S
         });
     }
     return out;
+}
+
+/**
+ * The dead dialects' forms that took a word's place (`loan.displaces`, as
+ * southern *vat* took *fat*'s), applied to a language as it stands in `year`:
+ * the standard's word retires and the relic carries the meaning.
+ *
+ * This runs on the finished state, never inside the evolution: a native word
+ * retired mid-life changes what every later pass counts (therapy coined 395
+ * other compounds differently in Alzuria-Ayuman alone when it ran there), and
+ * a generated dialect is no evidence and may change no other word. The
+ * retired word keeps `beforeRelic`, so a daughter is founded on the language
+ * as it was (`unwinRelics`) and its neighbours borrow from it as they did
+ * (contact.js makeLoans); the daughter, inheriting the relic, has it win again.
+ */
+export function relicWins(state, year = Infinity) {
+    const wins = new Map();
+    for (const e of state?.entries || []) {
+        if (!e.loan?.relic || !e.loan.displaces || e.retired || !e.loan.relic.standardWord) continue;
+        if ((e.enteredAt ?? -Infinity) > year) continue;
+        wins.set(e.loan.relic.standardWord, e);
+    }
+    if (!wins.size) return state;
+    let any = false;
+    const entries = state.entries.map((e) => {
+        const r = wins.get(e.id);
+        if (!r || e.retired || e.gloss !== r.gloss || e.pos !== r.pos) return e;
+        any = true;
+        return { ...e, gloss: `${e.gloss} (archaic)`, retired: true, retiredGloss: e.gloss, replacedBy: r.id, rank: Math.max(e.rank ?? 0, 400), beforeRelic: { gloss: e.gloss, rank: e.rank } };
+    });
+    return any ? { ...state, entries } : state;
+}
+
+/** The entries as they were before any relic won (relicWins), for what the language goes on to become. */
+export function unwinRelics(entries) {
+    if (!entries?.some((e) => e.beforeRelic)) return entries;
+    return entries.map((e) => {
+        if (!e.beforeRelic) return e;
+        const { beforeRelic, retiredGloss, replacedBy, ...rest } = e;
+        return { ...rest, retired: false, gloss: beforeRelic.gloss, rank: beforeRelic.rank };
+    });
 }

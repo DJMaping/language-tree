@@ -61,7 +61,7 @@ import { MODERN, LASTNU_FROM, coinModern, internationalism } from './lexicon/mod
 import { speciesOfFamily, speciesConcepts, coinSpecies, borrowSpecies } from './lexicon/species.js';
 import { TRADE_SHARE, SACRED, faithLoans } from './lexicon/faith.js';
 import { holyGrammar } from './lexicon/holy-grammar.js';
-import { relicEvents, relicLoans } from './lexicon/relics.js';
+import { relicEvents, relicLoans, relicWins, unwinRelics } from './lexicon/relics.js';
 import { environmentConcepts, coinEnvironment } from './lexicon/environment.js';
 import { compoundWider, composeTens } from './lexicon/compounds.js';
 import { generateSyntax } from './syntax/parameters.js';
@@ -456,14 +456,15 @@ export function evolve(parentState, changeSet, opts = {}) {
     const shared = new Set(planned.filter((e) => e.sameWordAs && !e.retired && !e.wider).map((e) => e.sameWordAs));
     for (const l of [...incoming].sort((x, y) => (x.enteredAt ?? 0) - (y.enteredAt ?? 0))) {
         if (!l.loan?.displaces || (l.enteredAt ?? -Infinity) > changeSet.to || taken.has(`${l.gloss}|${l.pos}`)) continue;
+        // (a dead dialect's form that took a word's place does so on the finished language: lexicon/relics.js relicWins)
+        if (l.loan.relic) continue;
         // (a faith's word, lexicon/faith.js, takes over the native wider word whatever the count: it is no basic word)
-        if (!l.faith && !l.loan.relic && loanedNow >= CORE_LOAN_CEILING * basic.length) continue;
-        // (and a dead dialect's form of a word, lexicon/relics.js: southern vat took the place of fat, whatever kind of word it is)
-        const carrier = planned.find((e) => !e.retired && !e.paradigm && !e.sameWordAs && (e.core || (l.faith && e.wider) || l.loan.relic) && e.gloss === l.gloss && e.pos === l.pos && e.id !== l.id);
+        if (!l.faith && loanedNow >= CORE_LOAN_CEILING * basic.length) continue;
+        const carrier = planned.find((e) => !e.retired && !e.paradigm && !e.sameWordAs && (e.core || (l.faith && e.wider)) && e.gloss === l.gloss && e.pos === l.pos && e.id !== l.id);
         if (!carrier || shared.has(carrier.id) || !planned.some((e) => e.id === l.id && !e.retired)) continue;
         taken.add(`${l.gloss}|${l.pos}`);
         loanedNow += carrier.loan || !carrier.core ? 0 : 1;
-        takeovers.push({ year: l.enteredAt, meaning: l.gloss, from: carrier.id, to: l.id, strategy: 'loan', note: l.loan.relic ? 'the old dialect\'s form displaced the standard\'s, as southern vat did fat' : `a word of ${l.loan.label || 'the contact'} displaced the native one, as Norse egg did Old English ey` });
+        takeovers.push({ year: l.enteredAt, meaning: l.gloss, from: carrier.id, to: l.id, strategy: 'loan', note: `a word of ${l.loan.label || 'the contact'} displaced the native one, as Norse egg did Old English ey` });
     }
     const replaced = takeovers.length ? applyReplacements(planned, takeovers, parentState.phonotactics) : planned;
 
@@ -638,7 +639,8 @@ export function evolve(parentState, changeSet, opts = {}) {
         // (the language as spoken now repairs every clash it will not bear; its past as it always did: lexicon/therapy.js)
         thorough: !!opts.present,
         // pile-ups on one form, the wider words among them, in the present only
-        wider: opts.present ? entriesAfterReplacement.filter((e) => e.wider) : [],
+        // (not a dead dialect's words nor a holy language's learned ones: they are no evidence and move no repair, lexicon/relics.js)
+        wider: opts.present ? entriesAfterReplacement.filter((e) => e.wider && !e.loan?.relic && !e.faith?.grammar) : [],
         pileup: !!opts.present,
     });
     const repaired = therapyEvents.length
@@ -1333,6 +1335,8 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
         } else {
             const at = lineageAt(byId.get(node.parentId), node.born);
             st = { ...at, langId: node.id, parentId: node.parentId, isProto: false, founding: undefined, changeSet: null };
+            // (founded on the mother as she was before any dead dialect's form won: lexicon/relics.js relicWins)
+            st.entries = unwinRelics(at.entries);
             const shift = stressShiftOf(node, at.phonotactics?.stress?.rule);
             if (shift) {
                 const rule = STRESS_RULES[shift.to];
@@ -1919,6 +1923,7 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
      */
     function relicsOf(node, cs, upTo) {
         const out = [];
+        if (!relicsTo.get(node.id)?.length) return out;
         // the meanings a relic already carries, from an earlier dialect or from her mother
         const already = new Set();
         for (const e of foundingOf(node).entries) if (e.loan?.relic && !e.retired) already.add(`${e.gloss}|${e.pos}`);
@@ -1968,6 +1973,8 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
         });
         st.langId = node.id; st.parentId = node.parentId; st.node = node; st.rate = cs.rate;
         st.learnedGrammar = learnedGrammarAt(node, year);
+        const won = relicWins(st, year);
+        if (won !== st) st.entries = won.entries;
         atCache.set(key, st);
         return st;
     }
@@ -2007,6 +2014,8 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
             state = { ...founding, changeSet: null, founding };
         }
         state = applyLocks(state, node, cs?.to ?? node.born);
+        // the dead dialects' forms that took a word's place, on the language as made (lexicon/relics.js)
+        state = relicWins(state, cs?.to ?? node.born);
         state.node = node;
         state.rate = cs?.rate ?? rateOfNode(node);
         state.warning = cs ? rateWarning(cs) : null;

@@ -117,7 +117,8 @@ export function holyGrammar(faith, sacred, recipient, year, faithWords, rngFor) 
         out.loans.push({
             id: `faith:${faith}:grammar:${gloss}|conj`, form, ipa, gloss, pos: 'conj', domain: 'grammar', core: false, register: 'formal',
             rank: Math.max(150, w.rank ?? 150), zipf: 0, class: classOf(form, 'conj'), syllables: syllabify(form, recipient.phonotactics).length,
-            irregular: false, derivedFrom: null,
+            // (with the wider vocabulary: a learned word moves no count the language plans by, lexicon/relics.js)
+            irregular: false, derivedFrom: null, wider: true,
             loan: { from: sacred.langId ?? null, borrowingId: `faith:${faith}:grammar`, kind: 'loan', learned: true, strength: 1, year,
                 label: `the ${faith} scriptures' written style`, donorForm: w.ipa, adapted: ipa !== w.ipa, grammar: 'connective' },
             faith: { name: faith, year, sacred: sacred.langId ?? null, grammar: true },

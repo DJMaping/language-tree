@@ -65,7 +65,7 @@ for (const l of langs) {
             dialect: relics.filter((e) => !e.retired && e.loan.relic.type === 'dialect').length,
             lost: relics.filter((e) => !e.retired && e.loan.relic.type === 'lost').length,
             doublets: relics.filter((e) => !e.retired && e.loan.relic.kind === 'doublet').length,
-            replaced: relics.filter((e) => !e.retired && e.loan.displaces).length,
+            replaced: relics.filter((e) => !e.retired && st.entries.some((x) => x.replacedBy === e.id)).length,
             // a relic that later sound change made sound as the standard's own word for it does
             merged: relics.filter((e) => !e.retired && live.some((x) => x !== e && !x.loan?.relic && x.gloss === e.gloss && x.ipa === e.ipa)).length,
             examples,

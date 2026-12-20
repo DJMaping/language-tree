@@ -4,12 +4,12 @@
   "living": 221,
   "relics": {
    "languages": 56,
-   "words": 2057,
-   "dialect": 1804,
-   "lost": 253,
-   "doublets": 1878,
-   "replacedTheStandardWord": 241,
-   "mergedSince": 99,
+   "words": 2082,
+   "dialect": 1828,
+   "lost": 254,
+   "doublets": 1895,
+   "replacedTheStandardWord": 244,
+   "mergedSince": 108,
    "shareOfWords": {
     "median": 0.8,
     "p10": 0.1,
@@ -74,14 +74,14 @@
    "id": "alqiran",
    "name": "Alqiran",
    "generated": null,
-   "words": 7512,
+   "words": 7513,
    "relics": {
-    "total": 54,
-    "dialect": 48,
+    "total": 56,
+    "dialect": 50,
     "lost": 6,
-    "doublets": 36,
+    "doublets": 37,
     "replaced": 8,
-    "merged": 20,
+    "merged": 21,
     "examples": [
      {
       "gloss": "climate",
@@ -103,6 +103,17 @@
       "type": "dialect",
       "kind": "doublet",
       "standard": "le̞ːrəθada˥rə",
+      "standardRetired": false
+     },
+     {
+      "gloss": "Virsha",
+      "domain": "plant",
+      "ipa": "ro",
+      "from": "risavo-alqiran",
+      "year": 1590,
+      "type": "dialect",
+      "kind": "own-word",
+      "standard": "kʰənoɡərəɡa˥ɕ",
       "standardRetired": false
      },
      {
@@ -159,17 +170,6 @@
       "kind": "own-word",
       "standard": "fo",
       "standardRetired": false
-     },
-     {
-      "gloss": "drought",
-      "domain": "agriculture",
-      "ipa": "bro",
-      "from": "risavo-alqiran",
-      "year": 1590,
-      "type": "dialect",
-      "kind": "doublet",
-      "standard": "ba˥ro",
-      "standardRetired": false
      }
     ]
    },
@@ -217,7 +217,7 @@
    "id": "heoan",
    "name": "Heoan",
    "generated": null,
-   "words": 9057,
+   "words": 9058,
    "relics": {
     "total": 0,
     "dialect": 0,
@@ -643,10 +643,10 @@
    "generated": null,
    "words": 9656,
    "relics": {
-    "total": 102,
-    "dialect": 102,
+    "total": 104,
+    "dialect": 104,
     "lost": 0,
-    "doublets": 92,
+    "doublets": 94,
     "replaced": 14,
     "merged": 4,
     "examples": [
@@ -890,7 +890,7 @@
    "id": "estijan",
    "name": "Estijan",
    "generated": null,
-   "words": 7174,
+   "words": 7173,
    "relics": {
     "total": 52,
     "dialect": 52,
@@ -1255,14 +1255,14 @@
    "id": "misosn",
    "name": "Misosn",
    "generated": null,
-   "words": 5062,
+   "words": 5061,
    "relics": {
-    "total": 45,
-    "dialect": 45,
+    "total": 47,
+    "dialect": 47,
     "lost": 0,
     "doublets": 39,
     "replaced": 5,
-    "merged": 5,
+    "merged": 7,
     "examples": [
      {
       "gloss": "safe",
@@ -1507,7 +1507,7 @@
    "id": "taoisian",
    "name": "Taoisian",
    "generated": null,
-   "words": 5657,
+   "words": 5659,
    "relics": {
     "total": 0,
     "dialect": 0,
@@ -1787,7 +1787,7 @@
    "id": "jshainian",
    "name": "Jshainian",
    "generated": null,
-   "words": 6062,
+   "words": 6064,
    "relics": {
     "total": 6,
     "dialect": 0,
@@ -1894,14 +1894,14 @@
    "id": "metndrian-alqiran",
    "name": "Metndrian Alqiran",
    "generated": null,
-   "words": 7517,
+   "words": 7518,
    "relics": {
-    "total": 20,
-    "dialect": 20,
+    "total": 22,
+    "dialect": 22,
     "lost": 0,
-    "doublets": 15,
+    "doublets": 16,
     "replaced": 3,
-    "merged": 7,
+    "merged": 8,
     "examples": [
      {
       "gloss": "climate",
@@ -1923,6 +1923,17 @@
       "type": "dialect",
       "kind": "doublet",
       "standard": "le̞ːrəθada˥rə",
+      "standardRetired": false
+     },
+     {
+      "gloss": "Virsha",
+      "domain": "plant",
+      "ipa": "ro",
+      "from": "risavo-alqiran",
+      "year": 1590,
+      "type": "dialect",
+      "kind": "own-word",
+      "standard": "kʰənoɡərəɡa˥ɕ",
       "standardRetired": false
      },
      {
@@ -1978,17 +1989,6 @@
       "type": "dialect",
       "kind": "own-word",
       "standard": "fo",
-      "standardRetired": false
-     },
-     {
-      "gloss": "drought",
-      "domain": "agriculture",
-      "ipa": "bro",
-      "from": "risavo-alqiran",
-      "year": 1590,
-      "type": "dialect",
-      "kind": "doublet",
-      "standard": "ba˥ro",
       "standardRetired": false
      }
     ]
@@ -2127,7 +2127,7 @@
    "id": "bewilojega",
    "name": "Bewilojega",
    "generated": null,
-   "words": 5368,
+   "words": 5366,
    "relics": {
     "total": 0,
     "dialect": 0,
@@ -2147,7 +2147,7 @@
    "id": "hozutuxepi",
    "name": "Hozutuxepi",
    "generated": null,
-   "words": 5285,
+   "words": 5286,
    "relics": {
     "total": 0,
     "dialect": 0,
@@ -2167,7 +2167,7 @@
    "id": "divopaneyi",
    "name": "Divopaneyi",
    "generated": null,
-   "words": 4946,
+   "words": 4943,
    "relics": {
     "total": 0,
     "dialect": 0,
@@ -2229,10 +2229,10 @@
    "generated": null,
    "words": 5039,
    "relics": {
-    "total": 41,
-    "dialect": 41,
+    "total": 42,
+    "dialect": 42,
     "lost": 0,
-    "doublets": 39,
+    "doublets": 40,
     "replaced": 7,
     "merged": 1,
     "examples": [
@@ -2649,10 +2649,10 @@
    "generated": null,
    "words": 5504,
    "relics": {
-    "total": 48,
-    "dialect": 42,
+    "total": 49,
+    "dialect": 43,
     "lost": 6,
-    "doublets": 43,
+    "doublets": 44,
     "replaced": 7,
     "merged": 5,
     "examples": [
@@ -2776,12 +2776,12 @@
    "generated": null,
    "words": 8366,
    "relics": {
-    "total": 53,
-    "dialect": 39,
+    "total": 56,
+    "dialect": 42,
     "lost": 14,
     "doublets": 26,
     "replaced": 4,
-    "merged": 22,
+    "merged": 25,
     "examples": [
      {
       "gloss": "transparent",
@@ -2828,6 +2828,17 @@
       "standardRetired": false
      },
      {
+      "gloss": "stallion",
+      "domain": "animal",
+      "ipa": "huɾ",
+      "from": "vimano-bayudaiar",
+      "year": 1595,
+      "type": "dialect",
+      "kind": "own-word",
+      "standard": "mehaʔa",
+      "standardRetired": false
+     },
+     {
       "gloss": "page",
       "domain": "craft",
       "ipa": "kʷumʒaɾuɗ",
@@ -2858,17 +2869,6 @@
       "type": "dialect",
       "kind": "own-word",
       "standard": "hejuɗaɡeje",
-      "standardRetired": false
-     },
-     {
-      "gloss": "bear",
-      "domain": "animal",
-      "ipa": "paɡahaja",
-      "from": "vimano-bayudaiar",
-      "year": 1595,
-      "type": "dialect",
-      "kind": "doublet",
-      "standard": "hwejeɗale",
       "standardRetired": false
      }
     ]
@@ -3880,7 +3880,7 @@
       "year": 1635,
       "type": "dialect",
       "kind": "doublet",
-      "standard": "rʲaβ",
+      "standard": "rʲaɸ",
       "standardRetired": false
      },
      {
@@ -4556,10 +4556,10 @@
    "generated": null,
    "words": 4663,
    "relics": {
-    "total": 65,
-    "dialect": 62,
+    "total": 66,
+    "dialect": 63,
     "lost": 3,
-    "doublets": 62,
+    "doublets": 63,
     "replaced": 4,
     "merged": 0,
     "examples": [
@@ -4663,13 +4663,13 @@
    "id": "vesozatan",
    "name": "Vesozatan",
    "generated": null,
-   "words": 6487,
+   "words": 6485,
    "relics": {
-    "total": 83,
-    "dialect": 79,
+    "total": 85,
+    "dialect": 81,
     "lost": 4,
-    "doublets": 78,
-    "replaced": 15,
+    "doublets": 80,
+    "replaced": 16,
     "merged": 0,
     "examples": [
      {
@@ -4703,7 +4703,7 @@
       "type": "dialect",
       "kind": "doublet",
       "standard": "ɡa",
-      "standardRetired": false
+      "standardRetired": true
      },
      {
       "gloss": "cliff",
@@ -5636,7 +5636,7 @@
    "id": "jiloth-inanian",
    "name": "Jiloth Inanian",
    "generated": "old-dialect",
-   "words": 4686,
+   "words": 4685,
    "relics": {
     "total": 0,
     "dialect": 0,
@@ -6485,12 +6485,12 @@
    "generated": null,
    "words": 6989,
    "relics": {
-    "total": 71,
-    "dialect": 71,
+    "total": 72,
+    "dialect": 72,
     "lost": 0,
-    "doublets": 66,
+    "doublets": 67,
     "replaced": 8,
-    "merged": 12,
+    "merged": 13,
     "examples": [
      {
       "gloss": "moss",
@@ -7540,7 +7540,7 @@
    "id": "iainoan",
    "name": "Iainoan",
    "generated": null,
-   "words": 4577,
+   "words": 4576,
    "relics": {
     "total": 36,
     "dialect": 36,
@@ -8047,11 +8047,11 @@
    "generated": null,
    "words": 6823,
    "relics": {
-    "total": 52,
-    "dialect": 52,
+    "total": 54,
+    "dialect": 54,
     "lost": 0,
-    "doublets": 50,
-    "replaced": 11,
+    "doublets": 52,
+    "replaced": 12,
     "merged": 0,
     "examples": [
      {
@@ -8176,10 +8176,10 @@
    "generated": null,
    "words": 5374,
    "relics": {
-    "total": 6,
+    "total": 7,
     "dialect": 0,
-    "lost": 6,
-    "doublets": 6,
+    "lost": 7,
+    "doublets": 7,
     "replaced": 0,
     "merged": 0,
     "examples": [
@@ -8203,6 +8203,17 @@
       "type": "lost",
       "kind": "doublet",
       "standard": "d͡ʑeːhi˥t͡ʃ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "dove",
+      "domain": "animal",
+      "ipa": "i˥t͡ɕ",
+      "from": "proto-pyrru-kanqer",
+      "year": 1720,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "et͡ɕ",
       "standardRetired": false
      },
      {
@@ -8275,13 +8286,13 @@
    "id": "mylanese",
    "name": "Mylanese",
    "generated": null,
-   "words": 6285,
+   "words": 6284,
    "relics": {
-    "total": 81,
-    "dialect": 75,
+    "total": 83,
+    "dialect": 77,
     "lost": 6,
-    "doublets": 75,
-    "replaced": 13,
+    "doublets": 77,
+    "replaced": 14,
     "merged": 0,
     "examples": [
      {
@@ -8662,7 +8673,7 @@
    "id": "loghmi",
    "name": "Loghmi",
    "generated": null,
-   "words": 5029,
+   "words": 5032,
    "relics": {
     "total": 11,
     "dialect": 0,
@@ -8936,7 +8947,7 @@
    "id": "urbiqu",
    "name": "Urbiqu",
    "generated": null,
-   "words": 5976,
+   "words": 5981,
    "relics": {
     "total": 0,
     "dialect": 0,
@@ -9034,12 +9045,12 @@
    "generated": null,
    "words": 8256,
    "relics": {
-    "total": 106,
-    "dialect": 105,
+    "total": 107,
+    "dialect": 106,
     "lost": 1,
-    "doublets": 96,
+    "doublets": 97,
     "replaced": 10,
-    "merged": 2,
+    "merged": 3,
     "examples": [
      {
       "gloss": "current (water)",
@@ -9082,7 +9093,7 @@
       "year": 1600,
       "type": "dialect",
       "kind": "doublet",
-      "standard": "kãnde",
+      "standard": "kãnde˨",
       "standardRetired": false
      },
      {
@@ -9161,7 +9172,7 @@
    "id": "verstian",
    "name": "Verstian",
    "generated": null,
-   "words": 5740,
+   "words": 5739,
    "relics": {
     "total": 53,
     "dialect": 53,
@@ -9184,7 +9195,7 @@
      {
       "gloss": "spring (water)",
       "domain": "nature",
-      "ipa": "hɔriː",
+      "ipa": "hɔː˥riː",
       "from": "ralut-verstian",
       "year": 1615,
       "type": "dialect",
@@ -9272,8 +9283,8 @@
    "generated": null,
    "words": 4732,
    "relics": {
-    "total": 49,
-    "dialect": 48,
+    "total": 50,
+    "dialect": 49,
     "lost": 1,
     "doublets": 47,
     "replaced": 14,
@@ -9379,12 +9390,12 @@
    "id": "hyian",
    "name": "Hyian",
    "generated": null,
-   "words": 4628,
+   "words": 4629,
    "relics": {
-    "total": 56,
-    "dialect": 56,
+    "total": 57,
+    "dialect": 57,
     "lost": 0,
-    "doublets": 51,
+    "doublets": 52,
     "replaced": 4,
     "merged": 0,
     "examples": [
