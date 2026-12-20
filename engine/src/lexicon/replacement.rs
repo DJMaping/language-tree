@@ -332,8 +332,8 @@ pub fn apply_replacements(entries: &[Entry], events: &[Value], pt: Option<&PtVie
             retire(&mut out, fi, &made.id);
             by_id.insert(key(ev.get("from")).unwrap(), fi);
             if from_wider { made.rest.insert("wider".into(), json!(true)); }
-            // and a wider word rebuilt for a clash (therapy.js planWiderTherapy) is no more basic than it was
-            if from_wider && truthy(ev.get("therapeutic")) { made.core = from_core; }
+            // and a word rebuilt for a clash (therapy.js planTherapy, planWiderTherapy) is no more basic than it was
+            if truthy(ev.get("therapeutic")) { made.core = from_core; }
             by_id.insert(made.id.clone(), out.len());
             out.push(made);
             continue;

@@ -199,7 +199,7 @@ where the port reads it as no complex onsets and no codas.
 | classifiers (440 lifetimes planned and applied; every noun's class under 6 systems) | 2,725 | 0 |
 | erosion (112 paradigms: the languages' own, ones built under 12 morphologies, and each worn down; 2,036 merger attributions) | 7,404 | 0 |
 | type-measure (112 paradigms x 4 category variants, 5 functions) | 2,255 | 0 |
-| drift (2,023 edges planned, step 1e subject fronting included, each folded back on) | 5,868 | 0 |
+| drift (2,023 edges planned, step 1e subject fronting included, each folded back on; 530 numerals pulled back after the noun, 20 Dec) | 5,830 | 0 |
 | sentence (27,220 inflections; every sentence in 112 paradigms; 43,616 `readerSafe`) | 1,029 | 0 |
 
 The last seven come from `node --max-old-space-size=8000 scripts/engine-parity/export-morphology.mjs [module ...]`
@@ -226,7 +226,7 @@ place, where the JS appends it last.
 | pronouns (370 specs, 162 builds, `fuseSubject` both sides and on lexicons without verb cells; 418 plans and 459 applies through polite, inclusive and the agreement cycle) | 1,457 | 0 |
 | character (`inferCharacter` as the 8 families call it, 1,150 more across the syllable thresholds and declared settings) | 1,163 | 0 |
 | generate (`node --max-old-space-size=24000 scripts/engine-parity/export-generate.mjs`, about 20 min, then `for f in target/engine-parity/generate/*.json; do ...parity generate $f; done`: every family of lang-config.json derived as the app derives it, changeset cache stubbed, every `generateChangeSet` call recorded with its parent state and re-run on a fresh stream of its label, the case holding the changeset, the stream's next draw and whether the call changed its state (never): 742 recorded calls covering all 542 edges of the golden snapshot (donor projects add the rest); 64 more on made-up edges from living states (contact wear, classifier pressure, keepIsolating, targets, drift); `candidateSequence` 192 under every option, on living states with their own changeset's moves; `retime` 192, `rateWarning` 144) | 1,335 | 0 |
-| generate, golden (`export-generate.mjs --golden`, about 10 min, into `target/engine-parity/generate-golden/`: the families as `scripts/test-generator.js` builds them, every edge; the JS's template sequences checked against `scripts/fixtures/golden-changesets.json`, 542 of 542 as re-recorded after the 19 Dec replacement changes) | 542 | 0 |
+| generate, golden (`export-generate.mjs --golden`, about 10 min, into `target/engine-parity/generate-golden/`: the families as `scripts/test-generator.js` builds them, every edge; the JS's template sequences checked against `scripts/fixtures/golden-changesets.json`, 542 of 542 as re-recorded after the 20 Dec numeral pull-back and therapy fix) | 542 | 0 |
 | dialects (in the generate export: `dialectChanges` 96 on 48 living states, `isoglosses` 144 over 2, 7 and 40 canon cities, `localForm` 3,360) | 3,600 | 0 |
 | colonial (`node --max-old-space-size=12000 scripts/engine-parity/export-colonial.mjs`, about 3 min, 128 MB; then `parity colonial target/engine-parity/colonial.json`: eight real states as the app derives them (`stateOf`, their last changeset with them), the colonies of colonies.json on their 1765 language and six made-up ones around each last edge; `colonialForm` on 50 words each (retired and paradigm cells among them), also with every change missed so the replay through the rules runs on every word) | 136 | 0 |
 
