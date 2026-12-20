@@ -17,7 +17,8 @@ pub const SACRED: &[Sacred] = &[
     Sacred { faith: "Kelhari", lang: "classical-ukhdari", year: -200.0, note: "Classical Ukhdari, of the Alzurian abjad" },
     Sacred { faith: "Imarel", lang: "proto-quaians", year: -400.0, note: "Old Quian, of the Quian letters" },
     Sacred { faith: "Thessovai", lang: "osnealan", year: -300.0, note: "Old Osnealan" },
-    Sacred { faith: "Srivandha", lang: "sakernlesi", year: 500.0, note: "Old Sakernlesi, its old rulers' script" },
+    // DJ, 20 Dec 2026: Verste's language in 500 AFA, where Srivandha began, was "Zanalaric" (faith.js).
+    Sacred { faith: "Srivandha", lang: "proto-zanalaric", year: 500.0, note: "Proto-Zanalaric, as spoken in Verste where the faith began (DJ, 20 Dec 2026)" },
     Sacred { faith: "Passanu", lang: "passonin", year: 500.0, note: "Old Passonin" },
     Sacred { faith: "Tzinalli", lang: "proto-arten", year: -2800.0, note: "Old Arten, of the Arten glyphs of Areoix Lie (founded 3000 BFA, before the language's first year)" },
 ];

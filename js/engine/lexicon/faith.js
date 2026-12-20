@@ -41,7 +41,13 @@ export const SACRED = dict({
     Kelhari: { lang: 'classical-ukhdari', year: -200, note: 'Classical Ukhdari, of the Alzurian abjad' },
     Imarel: { lang: 'proto-quaians', year: -400, note: 'Old Quian, of the Quian letters' },
     Thessovai: { lang: 'osnealan', year: -300, note: 'Old Osnealan' },
-    Srivandha: { lang: 'sakernlesi', year: 500, note: 'Old Sakernlesi, its old rulers\' script' },
+    // DJ, 20 Dec 2026, asked which language was spoken in Verste in 500 AFA,
+    // where Srivandha began (scripts/build-script-history.js `homeland`):
+    // "Zanalaric". So its holy words are Proto-Zanalaric's, not Old
+    // Sakernlesi's (approved 19 Dec): Verstian and the other Zanalaric
+    // languages keep them as their own inherited words, and only believers
+    // outside the family borrow them. Its script is still the Sakernlesi one.
+    Srivandha: { lang: 'proto-zanalaric', year: 500, note: 'Proto-Zanalaric, as spoken in Verste where the faith began (DJ, 20 Dec 2026)' },
     Passanu: { lang: 'passonin', year: 500, note: 'Old Passonin' },
     Tzinalli: { lang: 'proto-arten', year: -2800, note: 'Old Arten, of the Arten glyphs of Areoix Lie (founded 3000 BFA, before the language\'s first year)' },
 });
