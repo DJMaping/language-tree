@@ -255,6 +255,8 @@ for (const stage of [...chosen, ...chosen.filter((s) => s.type !== 'hieroglyphic
     const pendingForms = [];
     const taken = new Set([0, 32]);
     let pua = PUA;
+    // the code points the adapted letters had in the last build are kept for them (below): a sign added since never takes one
+    const reserved = new Set((OLD.get(`data/fonts/${stage.id}.otf`)?.map || []).filter((m) => m.adapted || (m.kind === 'form' && m.name.startsWith('adapt_')) || (m.kind === 'capital' && m.name.startsWith('adapt_cap_'))).map((m) => m.cp));
     const add = (name, strokes, value, kind, codes, { joined = false, fixed = null, dry = false } = {}) => {
         if (!strokes?.length) return null;
         const ink = inkOf(strokes);
@@ -277,6 +279,7 @@ for (const stage of [...chosen, ...chosen.filter((s) => s.type !== 'hieroglyphic
         const unicodes = [];
         for (const c of codes) { const cp = typeof c === 'number' ? c : c.codePointAt(0); if (!taken.has(cp)) { unicodes.push(cp); taken.add(cp); } }
         if (fixed != null && taken.has(fixed)) throw new Error(`${stage.id}: code point ${fixed.toString(16)} is already taken`);
+        if (fixed == null) while (taken.has(pua) || reserved.has(pua)) pua++;
         const cp = fixed ?? pua++; unicodes.push(cp); taken.add(cp);
         glyphs.push(new opentype.Glyph({ name, unicode: unicodes[0], unicodes, advanceWidth: sits ? 0 : Math.max(advance, 80), path: pathOf }));
         map.push({ cp, keys: unicodes.filter((u) => u !== cp).map((u) => String.fromCodePoint(u)), name, value, kind });
