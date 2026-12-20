@@ -780,27 +780,62 @@ for (const s of stages.values()) {
         if (!l) { freshSigns += 1; return x; }
         lockedSigns += 1;
         const glyph = l.d ? decodeStrokes(l.d) : { strokes: l.s };
-        return { ...x, glyph, lockedAs: k, ...(l.u ? { upper: { strokes: l.u } } : {}) };
+        return { ...x, glyph, lockedAs: k, engine: { glyph: x.glyph, upper: x.upper }, ...(l.u ? { upper: { strokes: l.u } } : {}) };
     });
+    /*
+     * Twins inside the lock itself: two keys locked with one shape, the second
+     * a sound the stage did not have when it was locked (ema-mod's s:ɡ held
+     * the shape of s:k, myl's s:d that of s:ɗ, since the first lock, unseen
+     * until the words gave the stage both sounds, 20 Dec 2026). The letter
+     * made from another (`splitFrom`) gives its locked shape up for the
+     * engine's, which carries its mark (k with a ring above, ɗ with a dot
+     * above), as G came from C with a bar; the base keeps its lock. Twins
+     * neither of which was made from another are left as the lock has them.
+     */
+    if (!s.logographic) {
+        const twins = new Map();
+        for (const x of s.signs) if (L.signs[x.lockedAs] && !x.own) {
+            const k = JSON.stringify(x.glyph.strokes);
+            if (!twins.has(k)) twins.set(k, []);
+            twins.get(k).push(x);
+        }
+        for (const group of twins.values()) {
+            if (group.length < 2 || !group.some((x) => !x.splitFrom)) continue;
+            for (const x of group) {
+                if (!x.splitFrom) continue;
+                x.glyph = x.engine.glyph;
+                if (x.engine.upper) x.upper = x.engine.upper; else delete x.upper;
+                x.unlocked = true; lockedSigns -= 1; freshSigns += 1;
+                console.log(`  ${s.id}: ${x.lockedAs} was locked in the shape of another letter; drawn as the engine made it`);
+            }
+        }
+    }
     // a sign drawn afresh beside locked ones must still be told from them: where it matches one, it takes a mark of its own
     // (the telling-apart step ran before the lock, so a new ʃ in Kaalian print came out the shape of the locked a, 30 Oct 2026)
     if (!s.logographic) {
         const ticks = [[[0.8, 0.12], [0.9, 0.24]], [[0.1, 0.12], [0.2, 0.24]], [[0.45, 0.02], [0.55, 0.02]], [[0.86, 0.86], [0.96, 0.96]]];
         s.signs = s.signs.map((x, i) => {
-            if (L.signs[x.lockedAs] || x.own) return x;
+            if ((L.signs[x.lockedAs] && !x.unlocked) || x.own) return x;
             let g = x.glyph, n = 0;
             while (n < ticks.length && s.signs.some((y, j) => j !== i && y.glyph && similarity(g, y.glyph) >= 0.97)) g = { strokes: [...g.strokes, { pts: ticks[n++], curve: false, closed: false, mark: true }] };
             return g === x.glyph ? x : { ...x, glyph: g };
         });
     }
-    for (const x of s.signs) delete x.lockedAs;
+    for (const x of s.signs) { delete x.lockedAs; delete x.engine; delete x.unlocked; }
     if (s.marks && L.marks) for (const [v, m] of Object.entries(s.marks)) if (L.marks[v]) m.glyph = { strokes: L.marks[v] };
     // and a vowel mark made afresh is told from the locked ones the same way: turned over, else given a tick
     if (s.marks && L.marks) {
         const key = (g) => JSON.stringify(g.strokes.map((t) => t.pts.map(([x, y]) => [Math.round(x * 50), Math.round(y * 50)])));
-        const seen = new Set(Object.entries(s.marks).filter(([v]) => L.marks[v]).map(([, m]) => key(m.glyph)));
+        // DJ's own marks (set below) stay his; of two marks locked in one shape, the longer vowel (iː˥ beside iː) is told from the other
+        const mineM = OWN_HAND[s.id]?.marks || {};
+        const seen = new Set(Object.keys(mineM).filter((v) => s.marks[v]).map((v) => key({ strokes: mineM[v].s })));
+        const kept = new Set();
+        for (const [v, m] of Object.entries(s.marks).filter(([u]) => L.marks[u] && !mineM[u]).sort(([a], [b]) => [...a].length - [...b].length || (a < b ? -1 : a > b ? 1 : 0))) {
+            if (seen.has(key(m.glyph))) { console.log(`  ${s.id}: the mark for ${v} was locked in the shape of another; told apart`); continue; }
+            seen.add(key(m.glyph)); kept.add(v);
+        }
         for (const [v, m] of Object.entries(s.marks)) {
-            if (L.marks[v]) continue;
+            if (kept.has(v) || mineM[v]) continue;
             if (seen.has(key(m.glyph))) {
                 const ys = m.glyph.strokes.flatMap((t) => t.pts.map((q) => q[1])), lo = Math.min(...ys), hi = Math.max(...ys);
                 m.glyph = { strokes: m.glyph.strokes.map((t) => ({ ...t, pts: t.pts.map(([x, y]) => [x, lo + hi - y]) })) };
