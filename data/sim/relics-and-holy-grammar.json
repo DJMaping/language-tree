@@ -1,0 +1,9737 @@
+{
+ "_readme": "What dead dialects and lost peoples left in each living language (js/engine/lexicon/relics.js) and the written grammar holy languages lent (js/engine/lexicon/holy-grammar.js); scripts/lang-relics.js. shareOfWords in per cent.",
+ "summary": {
+  "living": 221,
+  "relics": {
+   "languages": 56,
+   "words": 2057,
+   "dialect": 1804,
+   "lost": 253,
+   "doublets": 1878,
+   "replacedTheStandardWord": 241,
+   "mergedSince": 99,
+   "shareOfWords": {
+    "median": 0.8,
+    "p10": 0.1,
+    "p90": 1.3,
+    "max": 1.4
+   }
+  },
+  "holy": {
+   "languages": 28,
+   "connectives": 44,
+   "plurals": 8,
+   "constructions": {
+    "connective": 44,
+    "plural": 8,
+    "order:complementiser": 4,
+    "order:genitive": 1
+   }
+  }
+ },
+ "languages": [
+  {
+   "id": "biorundi",
+   "name": "Biorundi",
+   "generated": null,
+   "words": 4489,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "garlls",
+   "name": "Garlls",
+   "generated": null,
+   "words": 4492,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "alqiran",
+   "name": "Alqiran",
+   "generated": null,
+   "words": 7512,
+   "relics": {
+    "total": 54,
+    "dialect": 48,
+    "lost": 6,
+    "doublets": 36,
+    "replaced": 8,
+    "merged": 20,
+    "examples": [
+     {
+      "gloss": "climate",
+      "domain": "weather",
+      "ipa": "hnəbəloɕɤ̞rʲe̞nlə",
+      "from": "risavo-alqiran",
+      "year": 1590,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "hnəbəloɕərʲe̞ːle̞",
+      "standardRetired": false
+     },
+     {
+      "gloss": "blanket",
+      "domain": "dwelling",
+      "ipa": "le̞nrəθada˥rə",
+      "from": "risavo-alqiran",
+      "year": 1590,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "le̞ːrəθada˥rə",
+      "standardRetired": false
+     },
+     {
+      "gloss": "place of town",
+      "domain": "society",
+      "ipa": "kʰampa",
+      "from": "risavo-alqiran",
+      "year": 1590,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "kʰamp",
+      "standardRetired": false
+     },
+     {
+      "gloss": "dress",
+      "domain": "craft",
+      "ipa": "d͡ʑexo",
+      "from": "risavo-alqiran",
+      "year": 1590,
+      "type": "dialect",
+      "kind": "own-word",
+      "standard": "dəhaɡaɡa˥lə",
+      "standardRetired": false
+     },
+     {
+      "gloss": "pockets collectively",
+      "domain": "craft",
+      "ipa": "memafxa",
+      "from": "risavo-alqiran",
+      "year": 1590,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "memahxa",
+      "standardRetired": false
+     },
+     {
+      "gloss": "great matter",
+      "domain": "cognition",
+      "ipa": "hesu˥",
+      "from": "risavo-alqiran",
+      "year": 1590,
+      "type": "dialect",
+      "kind": "own-word",
+      "standard": "d͡ʑehu˥",
+      "standardRetired": true
+     },
+     {
+      "gloss": "jungles collectively",
+      "domain": "plant",
+      "ipa": "fwu˥nansa",
+      "from": "risavo-alqiran",
+      "year": 1590,
+      "type": "dialect",
+      "kind": "own-word",
+      "standard": "fo",
+      "standardRetired": false
+     },
+     {
+      "gloss": "drought",
+      "domain": "agriculture",
+      "ipa": "bro",
+      "from": "risavo-alqiran",
+      "year": 1590,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ba˥ro",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [
+     {
+      "gloss": "but",
+      "ipa": "ɤ̞ssa",
+      "faith": "Kallimethra",
+      "year": 1330
+     }
+    ],
+    "plurals": [],
+    "constructions": [
+     {
+      "kind": "connective",
+      "gloss": "but",
+      "year": 1330,
+      "faith": "Kallimethra"
+     }
+    ]
+   }
+  },
+  {
+   "id": "eosl",
+   "name": "Eosl",
+   "generated": null,
+   "words": 8775,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "heoan",
+   "name": "Heoan",
+   "generated": null,
+   "words": 9057,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "hkuqoan",
+   "name": "Hkuqoan",
+   "generated": null,
+   "words": 11351,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [
+     {
+      "gloss": "or",
+      "ipa": "pʰi˥wwe",
+      "faith": "Kallimethra",
+      "year": 1235
+     }
+    ],
+    "plurals": [],
+    "constructions": [
+     {
+      "kind": "connective",
+      "gloss": "or",
+      "year": 1235,
+      "faith": "Kallimethra"
+     }
+    ]
+   }
+  },
+  {
+   "id": "kaalsite",
+   "name": "Kaalsite",
+   "generated": null,
+   "words": 10991,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "aiisaran",
+   "name": "Aiisaran",
+   "generated": null,
+   "words": 5655,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "ukhdari",
+   "name": "Ukhdari",
+   "generated": null,
+   "words": 7553,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "ealdorii",
+   "name": "Ealdorii",
+   "generated": null,
+   "words": 10800,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [
+     {
+      "gloss": "and",
+      "ipa": "huhe˥sʲ",
+      "faith": "Kelhari",
+      "year": 1545
+     }
+    ],
+    "plurals": [],
+    "constructions": [
+     {
+      "kind": "connective",
+      "gloss": "and",
+      "year": 1545,
+      "faith": "Kelhari"
+     }
+    ]
+   }
+  },
+  {
+   "id": "paditoran",
+   "name": "Paditoran",
+   "generated": null,
+   "words": 6560,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "tybardan",
+   "name": "Tybardan",
+   "generated": null,
+   "words": 6846,
+   "relics": {
+    "total": 5,
+    "dialect": 0,
+    "lost": 5,
+    "doublets": 5,
+    "replaced": 0,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "sheep",
+      "domain": "animal",
+      "ipa": "kʰar",
+      "from": "proto-alzuria-ayuman",
+      "year": 1090,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "ʃarem",
+      "standardRetired": false
+     },
+     {
+      "gloss": "sail",
+      "domain": "tool",
+      "ipa": "kʰɜru",
+      "from": "proto-alzuria-ayuman",
+      "year": 1090,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "kʰu˥r",
+      "standardRetired": false
+     },
+     {
+      "gloss": "puppy",
+      "domain": "animal",
+      "ipa": "rɜl",
+      "from": "proto-alzuria-ayuman",
+      "year": 1090,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "ra˥l",
+      "standardRetired": true
+     },
+     {
+      "gloss": "deposit",
+      "domain": "nature",
+      "ipa": "bɜmoɡɜkur",
+      "from": "proto-alzuria-ayuman",
+      "year": 1090,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "bamoŋku˥r",
+      "standardRetired": false
+     },
+     {
+      "gloss": "Telso",
+      "domain": "plant",
+      "ipa": "rɜsʲoaɡer",
+      "from": "proto-alzuria-ayuman",
+      "year": 1090,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "rwoaʃa˥rʷ",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "zenashan",
+   "name": "Zenashan",
+   "generated": null,
+   "words": 5270,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [
+     {
+      "gloss": "but",
+      "ipa": "ɖəka",
+      "faith": "Passanu",
+      "year": 1220
+     },
+     {
+      "gloss": "because",
+      "ipa": "ɕafə",
+      "faith": "Passanu",
+      "year": 1220
+     }
+    ],
+    "plurals": [],
+    "constructions": [
+     {
+      "kind": "connective",
+      "gloss": "but",
+      "year": 1220,
+      "faith": "Passanu"
+     },
+     {
+      "kind": "connective",
+      "gloss": "because",
+      "year": 1220,
+      "faith": "Passanu"
+     }
+    ]
+   }
+  },
+  {
+   "id": "acranan",
+   "name": "Acranan",
+   "generated": null,
+   "words": 5409,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [
+     {
+      "gloss": "because",
+      "ipa": "taneatute",
+      "faith": "Tzinalli",
+      "year": 1220
+     }
+    ],
+    "plurals": [],
+    "constructions": [
+     {
+      "kind": "connective",
+      "gloss": "because",
+      "year": 1220,
+      "faith": "Tzinalli"
+     }
+    ]
+   }
+  },
+  {
+   "id": "easuhuran",
+   "name": "Easuhuran",
+   "generated": null,
+   "words": 15004,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "delare",
+   "name": "Delare",
+   "generated": null,
+   "words": 13104,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "elenin",
+   "name": "Elenin",
+   "generated": null,
+   "words": 13104,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "rozoans",
+   "name": "Rozoans",
+   "generated": null,
+   "words": 14994,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "healderem",
+   "name": "Healderem",
+   "generated": null,
+   "words": 13098,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "emaran",
+   "name": "Emaran",
+   "generated": null,
+   "words": 9656,
+   "relics": {
+    "total": 102,
+    "dialect": 102,
+    "lost": 0,
+    "doublets": 92,
+    "replaced": 14,
+    "merged": 4,
+    "examples": [
+     {
+      "gloss": "lizard",
+      "domain": "animal",
+      "ipa": "θaklaθ",
+      "from": "lishka-emaran",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "haklaθ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "bat (animal)",
+      "domain": "animal",
+      "ipa": "nulje̞",
+      "from": "lishka-emaran",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "nuli",
+      "standardRetired": false
+     },
+     {
+      "gloss": "donkey",
+      "domain": "animal",
+      "ipa": "lje̞namje̞θ",
+      "from": "lishka-emaran",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "linamje̞θ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "den",
+      "domain": "animal",
+      "ipa": "kje̞kθamo",
+      "from": "lishka-emaran",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "kikθamo",
+      "standardRetired": false
+     },
+     {
+      "gloss": "storehouse",
+      "domain": "dwelling",
+      "ipa": "napje̞ne˥",
+      "from": "lishka-emaran",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "napine˥",
+      "standardRetired": false
+     },
+     {
+      "gloss": "cloudy",
+      "domain": "weather",
+      "ipa": "lje̞la˥",
+      "from": "lishka-emaran",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "lila˥",
+      "standardRetired": true
+     },
+     {
+      "gloss": "climate",
+      "domain": "weather",
+      "ipa": "nje̞pje̞lojal",
+      "from": "lishka-emaran",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "nipilojal",
+      "standardRetired": true
+     },
+     {
+      "gloss": "sunshine",
+      "domain": "weather",
+      "ipa": "ɕalje̞θakje̞",
+      "from": "lishka-emaran",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "jaliθaki",
+      "standardRetired": true
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "rnerwy",
+   "name": "Rnerwy",
+   "generated": null,
+   "words": 5058,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "sianan",
+   "name": "Sianan",
+   "generated": null,
+   "words": 5450,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "ersuckl",
+   "name": "Ersuckl",
+   "generated": null,
+   "words": 5447,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "eute",
+   "name": "Eute",
+   "generated": null,
+   "words": 5687,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "syrceall",
+   "name": "Syrceall",
+   "generated": null,
+   "words": 5897,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "verusan",
+   "name": "Verusan",
+   "generated": null,
+   "words": 5888,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "uularin",
+   "name": "Uularin",
+   "generated": null,
+   "words": 9205,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "estijan",
+   "name": "Estijan",
+   "generated": null,
+   "words": 7174,
+   "relics": {
+    "total": 52,
+    "dialect": 52,
+    "lost": 0,
+    "doublets": 39,
+    "replaced": 8,
+    "merged": 15,
+    "examples": [
+     {
+      "gloss": "deer",
+      "domain": "animal",
+      "ipa": "tʰube˥",
+      "from": "zhaelis-estijan",
+      "year": 1595,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "tʰube̞",
+      "standardRetired": false
+     },
+     {
+      "gloss": "foal",
+      "domain": "animal",
+      "ipa": "he˥ko̞rã",
+      "from": "zhaelis-estijan",
+      "year": 1595,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "he̞ko̞rã",
+      "standardRetired": false
+     },
+     {
+      "gloss": "bat (animal)",
+      "domain": "animal",
+      "ipa": "rule˥",
+      "from": "zhaelis-estijan",
+      "year": 1595,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "rule̞",
+      "standardRetired": false
+     },
+     {
+      "gloss": "humid",
+      "domain": "weather",
+      "ipa": "fe˥ɕahar",
+      "from": "zhaelis-estijan",
+      "year": 1595,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "fe̞ɕahar",
+      "standardRetired": false
+     },
+     {
+      "gloss": "cost",
+      "domain": "trade",
+      "ipa": "ɕale˥ʒjalni",
+      "from": "zhaelis-estijan",
+      "year": 1595,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ɕale̞ʒjaln",
+      "standardRetired": false
+     },
+     {
+      "gloss": "surf",
+      "domain": "nature",
+      "ipa": "ne˥jarne˥kfal",
+      "from": "zhaelis-estijan",
+      "year": 1595,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ne̞jarne̞kfal",
+      "standardRetired": false
+     },
+     {
+      "gloss": "Fariva",
+      "domain": "animal",
+      "ipa": "ɕabafe˥bal",
+      "from": "zhaelis-estijan",
+      "year": 1595,
+      "type": "dialect",
+      "kind": "own-word",
+      "standard": "ɕabafe̞bal",
+      "standardRetired": false
+     },
+     {
+      "gloss": "judge",
+      "domain": "society",
+      "ipa": "nawijawa",
+      "from": "zhaelis-estijan",
+      "year": 1595,
+      "type": "dialect",
+      "kind": "own-word",
+      "standard": "amujo̞f",
+      "standardRetired": true
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "lydroan",
+   "name": "Lydroan",
+   "generated": null,
+   "words": 7776,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "hadan",
+   "name": "Hadan",
+   "generated": null,
+   "words": 8671,
+   "relics": {
+    "total": 3,
+    "dialect": 0,
+    "lost": 3,
+    "doublets": 3,
+    "replaced": 0,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "firewood",
+      "domain": "plant",
+      "ipa": "nəsəlu",
+      "from": "proto-alzuria-ayuman",
+      "year": 1400,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "nasjalo˥",
+      "standardRetired": false
+     },
+     {
+      "gloss": "horizon",
+      "domain": "nature",
+      "ipa": "sarəlje̞ɕər",
+      "from": "proto-alzuria-ayuman",
+      "year": 1400,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "saraljɜɕar",
+      "standardRetired": false
+     },
+     {
+      "gloss": "sheet",
+      "domain": "craft",
+      "ipa": "laorəhurər",
+      "from": "proto-alzuria-ayuman",
+      "year": 1400,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "laorahuljar",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [
+     {
+      "gloss": "but",
+      "ipa": "ɕɛ˥sa˥r",
+      "faith": "Kelhari",
+      "year": 1220
+     },
+     {
+      "gloss": "than",
+      "ipa": "fɜ̃ralam",
+      "faith": "Kelhari",
+      "year": 1220
+     }
+    ],
+    "plurals": [],
+    "constructions": [
+     {
+      "kind": "connective",
+      "gloss": "but",
+      "year": 1220,
+      "faith": "Kelhari"
+     },
+     {
+      "kind": "connective",
+      "gloss": "than",
+      "year": 1220,
+      "faith": "Kelhari"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fermorian",
+   "name": "Fermorian",
+   "generated": null,
+   "words": 9143,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [
+     {
+      "gloss": "but",
+      "ipa": "ɕɛha˥r",
+      "faith": "Kelhari",
+      "year": 1220
+     },
+     {
+      "gloss": "because",
+      "ipa": "ɕafar",
+      "faith": "Kelhari",
+      "year": 1220
+     },
+     {
+      "gloss": "although",
+      "ipa": "ɳãɳɕi",
+      "faith": "Kelhari",
+      "year": 1220
+     }
+    ],
+    "plurals": [],
+    "constructions": [
+     {
+      "kind": "connective",
+      "gloss": "but",
+      "year": 1220,
+      "faith": "Kelhari"
+     },
+     {
+      "kind": "connective",
+      "gloss": "because",
+      "year": 1220,
+      "faith": "Kelhari"
+     },
+     {
+      "kind": "connective",
+      "gloss": "although",
+      "year": 1220,
+      "faith": "Kelhari"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rakoka",
+   "name": "Rakoka",
+   "generated": null,
+   "words": 5161,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "hujan",
+   "name": "Hujan",
+   "generated": null,
+   "words": 8848,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [
+     {
+      "gloss": "but",
+      "ipa": "ɤ̞t͡ʃsa",
+      "faith": "Kallimethra",
+      "year": 1325
+     },
+     {
+      "gloss": "if",
+      "ipa": "ka",
+      "faith": "Kallimethra",
+      "year": 1325
+     },
+     {
+      "gloss": "unless",
+      "ipa": "pi˥pβɤ̞",
+      "faith": "Kallimethra",
+      "year": 1325
+     }
+    ],
+    "plurals": [],
+    "constructions": [
+     {
+      "kind": "connective",
+      "gloss": "but",
+      "year": 1325,
+      "faith": "Kallimethra"
+     },
+     {
+      "kind": "connective",
+      "gloss": "if",
+      "year": 1325,
+      "faith": "Kallimethra"
+     },
+     {
+      "kind": "connective",
+      "gloss": "unless",
+      "year": 1325,
+      "faith": "Kallimethra"
+     }
+    ]
+   }
+  },
+  {
+   "id": "iroan",
+   "name": "Iroan",
+   "generated": null,
+   "words": 8860,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "misosn",
+   "name": "Misosn",
+   "generated": null,
+   "words": 5062,
+   "relics": {
+    "total": 45,
+    "dialect": 45,
+    "lost": 0,
+    "doublets": 39,
+    "replaced": 5,
+    "merged": 5,
+    "examples": [
+     {
+      "gloss": "safe",
+      "domain": "quality",
+      "ipa": "eŋkʰʷma",
+      "from": "kovasi-misosn",
+      "year": 1595,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "eŋkma",
+      "standardRetired": false
+     },
+     {
+      "gloss": "leech",
+      "domain": "animal",
+      "ipa": "hreal",
+      "from": "kovasi-misosn",
+      "year": 1595,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "hrealk",
+      "standardRetired": true
+     },
+     {
+      "gloss": "fig",
+      "domain": "plant",
+      "ipa": "rərohed",
+      "from": "kovasi-misosn",
+      "year": 1595,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "rəroθed",
+      "standardRetired": false
+     },
+     {
+      "gloss": "pollen",
+      "domain": "plant",
+      "ipa": "kʰɕalpmoɢ",
+      "from": "kovasi-misosn",
+      "year": 1595,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "kʰɕalkpmoɢ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "scythe",
+      "domain": "tool",
+      "ipa": "rəkʰʷkʰʷa˥l",
+      "from": "kovasi-misosn",
+      "year": 1595,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "rəkka˥l",
+      "standardRetired": false
+     },
+     {
+      "gloss": "boulder",
+      "domain": "nature",
+      "ipa": "səŋkʰʷaɡəla",
+      "from": "kovasi-misosn",
+      "year": 1595,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "səŋkaɡəla",
+      "standardRetired": false
+     },
+     {
+      "gloss": "fear (n)",
+      "domain": "cognition",
+      "ipa": "məkʰʷəreɕərje",
+      "from": "kovasi-misosn",
+      "year": 1595,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "məkhəreɕərje",
+      "standardRetired": false
+     },
+     {
+      "gloss": "Raana",
+      "domain": "plant",
+      "ipa": "səɕaləra˥h",
+      "from": "kovasi-misosn",
+      "year": 1595,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "səɕaləra˥θ",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "fravala",
+   "name": "Fravala",
+   "generated": null,
+   "words": 5961,
+   "relics": {
+    "total": 2,
+    "dialect": 0,
+    "lost": 2,
+    "doublets": 2,
+    "replaced": 0,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "bull",
+      "domain": "animal",
+      "ipa": "bampu",
+      "from": "proto-alzuria-ayuman",
+      "year": 1320,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "bambo̞",
+      "standardRetired": false
+     },
+     {
+      "gloss": "monsoon",
+      "domain": "weather",
+      "ipa": "reɡe̞le̞rar",
+      "from": "proto-alzuria-ayuman",
+      "year": 1320,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "reʃealo̞raru",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "danocian",
+   "name": "Danocian",
+   "generated": null,
+   "words": 8597,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "high-verusan",
+   "name": "High Verusan",
+   "generated": null,
+   "words": 5890,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "low-verusan",
+   "name": "Low Verusan",
+   "generated": null,
+   "words": 5890,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "lycroan",
+   "name": "Lycroan",
+   "generated": null,
+   "words": 6414,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "ioithin",
+   "name": "Ioithin",
+   "generated": null,
+   "words": 5880,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "taoisian",
+   "name": "Taoisian",
+   "generated": null,
+   "words": 5657,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [
+     {
+      "gloss": "if",
+      "ipa": "ka",
+      "faith": "Kallimethra",
+      "year": 1220
+     },
+     {
+      "gloss": "or",
+      "ipa": "piwwe",
+      "faith": "Kallimethra",
+      "year": 1220
+     }
+    ],
+    "plurals": [],
+    "constructions": [
+     {
+      "kind": "connective",
+      "gloss": "if",
+      "year": 1220,
+      "faith": "Kallimethra",
+      "inherited": "veruni"
+     },
+     {
+      "kind": "connective",
+      "gloss": "or",
+      "year": 1220,
+      "faith": "Kallimethra",
+      "inherited": "veruni"
+     }
+    ]
+   }
+  },
+  {
+   "id": "eldjan",
+   "name": "Eldjan",
+   "generated": null,
+   "words": 6428,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [
+     {
+      "gloss": "but",
+      "ipa": "o̞tʃa",
+      "faith": "Kallimethra",
+      "year": 1300
+     },
+     {
+      "gloss": "and",
+      "ipa": "kepta",
+      "faith": "Kallimethra",
+      "year": 1300
+     },
+     {
+      "gloss": "than",
+      "ipa": "te",
+      "faith": "Kallimethra",
+      "year": 1300
+     }
+    ],
+    "plurals": [],
+    "constructions": [
+     {
+      "kind": "connective",
+      "gloss": "but",
+      "year": 1300,
+      "faith": "Kallimethra"
+     },
+     {
+      "kind": "connective",
+      "gloss": "and",
+      "year": 1300,
+      "faith": "Kallimethra"
+     },
+     {
+      "kind": "connective",
+      "gloss": "than",
+      "year": 1300,
+      "faith": "Kallimethra"
+     }
+    ]
+   }
+  },
+  {
+   "id": "kizuran-estijan",
+   "name": "Kizuran Estijan",
+   "generated": null,
+   "words": 7050,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "haizan",
+   "name": "Haizan",
+   "generated": null,
+   "words": 9557,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [
+     {
+      "gloss": "but",
+      "ipa": "ossa",
+      "faith": "Kallimethra",
+      "year": 1430
+     },
+     {
+      "gloss": "until",
+      "ipa": "dezzɨ",
+      "faith": "Kallimethra",
+      "year": 1430
+     }
+    ],
+    "plurals": [],
+    "constructions": [
+     {
+      "kind": "connective",
+      "gloss": "but",
+      "year": 1430,
+      "faith": "Kallimethra"
+     },
+     {
+      "kind": "connective",
+      "gloss": "until",
+      "year": 1430,
+      "faith": "Kallimethra"
+     }
+    ]
+   }
+  },
+  {
+   "id": "aplasian-creole",
+   "name": "Aplasian Creole",
+   "generated": null,
+   "words": 5665,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [
+     {
+      "gloss": "but",
+      "ipa": "oɬha",
+      "faith": "Kallimethra",
+      "year": 1220
+     },
+     {
+      "gloss": "and",
+      "ipa": "kepɬa",
+      "faith": "Kallimethra",
+      "year": 1220
+     }
+    ],
+    "plurals": [],
+    "constructions": [
+     {
+      "kind": "connective",
+      "gloss": "but",
+      "year": 1220,
+      "faith": "Kallimethra",
+      "inherited": "saetnde"
+     },
+     {
+      "kind": "connective",
+      "gloss": "and",
+      "year": 1220,
+      "faith": "Kallimethra",
+      "inherited": "saetnde"
+     }
+    ]
+   }
+  },
+  {
+   "id": "canldivese",
+   "name": "Canldivese",
+   "generated": null,
+   "words": 5680,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "hiwushi",
+   "name": "Hiwushi",
+   "generated": null,
+   "words": 15008,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "isarian",
+   "name": "Isarian",
+   "generated": null,
+   "words": 4626,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "jshainian",
+   "name": "Jshainian",
+   "generated": null,
+   "words": 6062,
+   "relics": {
+    "total": 6,
+    "dialect": 0,
+    "lost": 6,
+    "doublets": 5,
+    "replaced": 0,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "yard",
+      "domain": "dwelling",
+      "ipa": "ɬəlerəje̞r",
+      "from": "proto-alzuria-ayuman",
+      "year": 1745,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "ɬərere̞",
+      "standardRetired": false
+     },
+     {
+      "gloss": "painter",
+      "domain": "craft",
+      "ipa": "ɕəforəf",
+      "from": "proto-alzuria-ayuman",
+      "year": 1745,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "ɖfurɤ̞f",
+      "standardRetired": false
+     },
+     {
+      "gloss": "dish (food)",
+      "domain": "food",
+      "ipa": "nəɕukməɡas",
+      "from": "proto-alzuria-ayuman",
+      "year": 1745,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "nəɕukmase̞",
+      "standardRetired": false
+     },
+     {
+      "gloss": "sandbar",
+      "domain": "nature",
+      "ipa": "no˥p",
+      "from": "proto-alzuria-ayuman",
+      "year": 1745,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "no˥h",
+      "standardRetired": false
+     },
+     {
+      "gloss": "little shepherd",
+      "domain": "agriculture",
+      "ipa": "ɕəmap",
+      "from": "proto-alzuria-ayuman",
+      "year": 1745,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "ɕmʲãmp",
+      "standardRetired": false
+     },
+     {
+      "gloss": "Siva",
+      "domain": "animal",
+      "ipa": "fərae",
+      "from": "proto-alzuria-ayuman",
+      "year": 1745,
+      "type": "lost",
+      "kind": "own-word",
+      "standard": "nadhə",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "koruch",
+   "name": "Koruch",
+   "generated": null,
+   "words": 6870,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "metndrian-alqiran",
+   "name": "Metndrian Alqiran",
+   "generated": null,
+   "words": 7517,
+   "relics": {
+    "total": 20,
+    "dialect": 20,
+    "lost": 0,
+    "doublets": 15,
+    "replaced": 3,
+    "merged": 7,
+    "examples": [
+     {
+      "gloss": "climate",
+      "domain": "weather",
+      "ipa": "hnəbəloɕɤ̞rʲe̞nlə",
+      "from": "risavo-alqiran",
+      "year": 1590,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "hnəbəloɕərʲe̞ːle̞",
+      "standardRetired": false
+     },
+     {
+      "gloss": "blanket",
+      "domain": "dwelling",
+      "ipa": "le̞nrəθada˥rə",
+      "from": "risavo-alqiran",
+      "year": 1590,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "le̞ːrəθada˥rə",
+      "standardRetired": false
+     },
+     {
+      "gloss": "place of town",
+      "domain": "society",
+      "ipa": "kʰampa",
+      "from": "risavo-alqiran",
+      "year": 1590,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "kʰamp",
+      "standardRetired": false
+     },
+     {
+      "gloss": "dress",
+      "domain": "craft",
+      "ipa": "d͡ʑexo",
+      "from": "risavo-alqiran",
+      "year": 1590,
+      "type": "dialect",
+      "kind": "own-word",
+      "standard": "dəhaɡaɡa˥lə",
+      "standardRetired": false
+     },
+     {
+      "gloss": "pockets collectively",
+      "domain": "craft",
+      "ipa": "memafxa",
+      "from": "risavo-alqiran",
+      "year": 1590,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "memahxa",
+      "standardRetired": false
+     },
+     {
+      "gloss": "great matter",
+      "domain": "cognition",
+      "ipa": "hesu˥",
+      "from": "risavo-alqiran",
+      "year": 1590,
+      "type": "dialect",
+      "kind": "own-word",
+      "standard": "d͡ʑehu˥",
+      "standardRetired": true
+     },
+     {
+      "gloss": "jungles collectively",
+      "domain": "plant",
+      "ipa": "fwu˥nansa",
+      "from": "risavo-alqiran",
+      "year": 1590,
+      "type": "dialect",
+      "kind": "own-word",
+      "standard": "fo",
+      "standardRetired": false
+     },
+     {
+      "gloss": "drought",
+      "domain": "agriculture",
+      "ipa": "bro",
+      "from": "risavo-alqiran",
+      "year": 1590,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ba˥ro",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [
+     {
+      "gloss": "but",
+      "ipa": "ɤ̞ssa",
+      "faith": "Kallimethra",
+      "year": 1330
+     }
+    ],
+    "plurals": [],
+    "constructions": [
+     {
+      "kind": "connective",
+      "gloss": "but",
+      "year": 1330,
+      "faith": "Kallimethra",
+      "inherited": "alqiran"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rkmepuii-emaran",
+   "name": "Rkmepuii Emaran",
+   "generated": null,
+   "words": 9603,
+   "relics": {
+    "total": 41,
+    "dialect": 41,
+    "lost": 0,
+    "doublets": 37,
+    "replaced": 8,
+    "merged": 3,
+    "examples": [
+     {
+      "gloss": "lizard",
+      "domain": "animal",
+      "ipa": "θaklaθ",
+      "from": "lishka-emaran",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "haklaθ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "bat (animal)",
+      "domain": "animal",
+      "ipa": "nule",
+      "from": "lishka-emaran",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "nuli",
+      "standardRetired": false
+     },
+     {
+      "gloss": "donkey",
+      "domain": "animal",
+      "ipa": "lenameθ",
+      "from": "lishka-emaran",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "linameθ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "den",
+      "domain": "animal",
+      "ipa": "kekθamo",
+      "from": "lishka-emaran",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "kikθamo",
+      "standardRetired": false
+     },
+     {
+      "gloss": "storehouse",
+      "domain": "dwelling",
+      "ipa": "napene˥",
+      "from": "lishka-emaran",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "napine˥",
+      "standardRetired": false
+     },
+     {
+      "gloss": "cloudy",
+      "domain": "weather",
+      "ipa": "lala˥",
+      "from": "lishka-emaran",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "lila˥",
+      "standardRetired": true
+     },
+     {
+      "gloss": "climate",
+      "domain": "weather",
+      "ipa": "nepalojal",
+      "from": "lishka-emaran",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "nipilojal",
+      "standardRetired": true
+     },
+     {
+      "gloss": "sunshine",
+      "domain": "weather",
+      "ipa": "ɕaleθake",
+      "from": "lishka-emaran",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ʃaliθaki",
+      "standardRetired": true
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "bewilojega",
+   "name": "Bewilojega",
+   "generated": null,
+   "words": 5368,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "hozutuxepi",
+   "name": "Hozutuxepi",
+   "generated": null,
+   "words": 5285,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "divopaneyi",
+   "name": "Divopaneyi",
+   "generated": null,
+   "words": 4946,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "pifanobi",
+   "name": "Pifanobi",
+   "generated": null,
+   "words": 5322,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "hiliyite",
+   "name": "Hiliyite",
+   "generated": null,
+   "words": 5800,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "pelugrotoan",
+   "name": "Pelugrotoan",
+   "generated": null,
+   "words": 5039,
+   "relics": {
+    "total": 41,
+    "dialect": 41,
+    "lost": 0,
+    "doublets": 39,
+    "replaced": 7,
+    "merged": 1,
+    "examples": [
+     {
+      "gloss": "have",
+      "domain": "grammar",
+      "ipa": "ʃeteru",
+      "from": "zilvak-pelugrotoan",
+      "year": 1625,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ʃitru",
+      "standardRetired": false
+     },
+     {
+      "gloss": "cave",
+      "domain": "nature",
+      "ipa": "k͡paluhne",
+      "from": "zilvak-pelugrotoan",
+      "year": 1625,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "t͡ʃaluhni",
+      "standardRetired": true
+     },
+     {
+      "gloss": "thing",
+      "domain": "cognition",
+      "ipa": "he",
+      "from": "zilvak-pelugrotoan",
+      "year": 1625,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "hi",
+      "standardRetired": false
+     },
+     {
+      "gloss": "locust",
+      "domain": "animal",
+      "ipa": "hunu",
+      "from": "zilvak-pelugrotoan",
+      "year": 1625,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ɕunu",
+      "standardRetired": false
+     },
+     {
+      "gloss": "chisel",
+      "domain": "tool",
+      "ipa": "twa",
+      "from": "zilvak-pelugrotoan",
+      "year": 1625,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "tʰwa",
+      "standardRetired": false
+     },
+     {
+      "gloss": "dried meat",
+      "domain": "food",
+      "ipa": "ronajuhha˨",
+      "from": "zilvak-pelugrotoan",
+      "year": 1625,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ronajuhxa˨",
+      "standardRetired": false
+     },
+     {
+      "gloss": "ruin",
+      "domain": "dwelling",
+      "ipa": "nlole",
+      "from": "zilvak-pelugrotoan",
+      "year": 1625,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "nloli",
+      "standardRetired": false
+     },
+     {
+      "gloss": "lead (metal)",
+      "domain": "craft",
+      "ipa": "heʃeralekhe",
+      "from": "zilvak-pelugrotoan",
+      "year": 1625,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ɕiʃralekhi",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "sursian",
+   "name": "Sursian",
+   "generated": null,
+   "words": 5007,
+   "relics": {
+    "total": 40,
+    "dialect": 33,
+    "lost": 7,
+    "doublets": 38,
+    "replaced": 4,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "eagle",
+      "domain": "animal",
+      "ipa": "ke̞dil",
+      "from": "talvani-sursian",
+      "year": 1625,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ke̞dile̞",
+      "standardRetired": false
+     },
+     {
+      "gloss": "roof",
+      "domain": "dwelling",
+      "ipa": "ralakahe̞rako",
+      "from": "talvani-sursian",
+      "year": 1625,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ralaɡahe̞raɡo",
+      "standardRetired": false
+     },
+     {
+      "gloss": "branch",
+      "domain": "plant",
+      "ipa": "take̞rikikak",
+      "from": "talvani-sursian",
+      "year": 1625,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "taɡe̞riɡiɡake̞",
+      "standardRetired": false
+     },
+     {
+      "gloss": "meal",
+      "domain": "food",
+      "ipa": "mape̞riku",
+      "from": "talvani-sursian",
+      "year": 1625,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "mape̞riɡu",
+      "standardRetired": false
+     },
+     {
+      "gloss": "shark",
+      "domain": "animal",
+      "ipa": "kakade̞",
+      "from": "talvani-sursian",
+      "year": 1625,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ɡaɡade̞",
+      "standardRetired": false
+     },
+     {
+      "gloss": "squirrel",
+      "domain": "animal",
+      "ipa": "e̞namakar",
+      "from": "talvani-sursian",
+      "year": 1625,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "e̞namaɡare̞",
+      "standardRetired": false
+     },
+     {
+      "gloss": "date (fruit)",
+      "domain": "plant",
+      "ipa": "aparahu",
+      "from": "talvani-sursian",
+      "year": 1625,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "abarahu",
+      "standardRetired": true
+     },
+     {
+      "gloss": "fork",
+      "domain": "tool",
+      "ipa": "take̞wukika",
+      "from": "talvani-sursian",
+      "year": 1625,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "take̞wuɡiɡa",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "aksalshai",
+   "name": "Aksalshai",
+   "generated": null,
+   "words": 6569,
+   "relics": {
+    "total": 4,
+    "dialect": 0,
+    "lost": 4,
+    "doublets": 4,
+    "replaced": 0,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "husk",
+      "domain": "plant",
+      "ipa": "limu",
+      "from": "proto-ankusano-elaian",
+      "year": 1685,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "nalimi",
+      "standardRetired": false
+     },
+     {
+      "gloss": "melon",
+      "domain": "plant",
+      "ipa": "tiliko̞",
+      "from": "proto-ankusano-elaian",
+      "year": 1685,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "tilik͡po̞",
+      "standardRetired": false
+     },
+     {
+      "gloss": "bowl",
+      "domain": "tool",
+      "ipa": "miʃitaki",
+      "from": "proto-ankusano-elaian",
+      "year": 1685,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "mitahi",
+      "standardRetired": false
+     },
+     {
+      "gloss": "shipwreck",
+      "domain": "nature",
+      "ipa": "ʃo̞ʃilo̞rakeju",
+      "from": "proto-ankusano-elaian",
+      "year": 1685,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "o̞lo̞rahiju",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "quidican",
+   "name": "Quidican",
+   "generated": null,
+   "words": 6475,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [
+     {
+      "gloss": "but",
+      "ipa": "pelarai",
+      "faith": "Srivandha",
+      "year": 1520
+     }
+    ],
+    "plurals": [
+     {
+      "gloss": "saint",
+      "ipa": "nakumipawa",
+      "plural": "nakumipawaki"
+     },
+     {
+      "gloss": "virtue",
+      "ipa": "mako̞nihi",
+      "plural": "makonihika"
+     }
+    ],
+    "constructions": [
+     {
+      "kind": "connective",
+      "gloss": "but",
+      "year": 1520,
+      "faith": "Srivandha"
+     },
+     {
+      "kind": "plural",
+      "gloss": "saint",
+      "year": 1520,
+      "faith": "Srivandha"
+     },
+     {
+      "kind": "plural",
+      "gloss": "virtue",
+      "year": 1520,
+      "faith": "Srivandha"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ashani",
+   "name": "Ashani",
+   "generated": null,
+   "words": 4577,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "sunsokuan",
+   "name": "Sunsokuan",
+   "generated": null,
+   "words": 7897,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "lhicurai",
+   "name": "Lhicurai",
+   "generated": null,
+   "words": 6976,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "shomjindian",
+   "name": "Shomjindian",
+   "generated": null,
+   "words": 4582,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "yihnurdan",
+   "name": "Yihnurdan",
+   "generated": null,
+   "words": 5504,
+   "relics": {
+    "total": 48,
+    "dialect": 42,
+    "lost": 6,
+    "doublets": 43,
+    "replaced": 7,
+    "merged": 5,
+    "examples": [
+     {
+      "gloss": "scorpion",
+      "domain": "animal",
+      "ipa": "mobe̞ɡik",
+      "from": "ebheka-yihnurdan",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "mobe̞ɡiɡe̞",
+      "standardRetired": false
+     },
+     {
+      "gloss": "stallion",
+      "domain": "animal",
+      "ipa": "kĩnke̞ne̞ladiha",
+      "from": "ebheka-yihnurdan",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "kĩkke̞ne̞ladiha",
+      "standardRetired": false
+     },
+     {
+      "gloss": "lid",
+      "domain": "tool",
+      "ipa": "ɡale̞n",
+      "from": "ebheka-yihnurdan",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ɡale̞ne̞",
+      "standardRetired": false
+     },
+     {
+      "gloss": "shelter",
+      "domain": "dwelling",
+      "ipa": "he̞ne̞nanihanol",
+      "from": "ebheka-yihnurdan",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "he̞ne̞nanihanole̞",
+      "standardRetired": false
+     },
+     {
+      "gloss": "drizzle",
+      "domain": "weather",
+      "ipa": "hade̞he̞nukmahe̞lul",
+      "from": "ebheka-yihnurdan",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "hade̞he̞nummafe̞lule̞",
+      "standardRetired": false
+     },
+     {
+      "gloss": "channel",
+      "domain": "nature",
+      "ipa": "nĩntinana",
+      "from": "ebheka-yihnurdan",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "nẽdinana",
+      "standardRetired": false
+     },
+     {
+      "gloss": "great water",
+      "domain": "nature",
+      "ipa": "kade̞nu",
+      "from": "ebheka-yihnurdan",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "new-word"
+     },
+     {
+      "gloss": "island",
+      "domain": "nature",
+      "ipa": "lõnkada",
+      "from": "heka-yihnurdan",
+      "year": 1655,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "lõkkaɡa",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "mihkose-sursian",
+   "name": "Mihkose Sursian",
+   "generated": "old-dialect",
+   "words": 6331,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "bayudaiar",
+   "name": "Bayudaiar",
+   "generated": null,
+   "words": 8366,
+   "relics": {
+    "total": 53,
+    "dialect": 39,
+    "lost": 14,
+    "doublets": 26,
+    "replaced": 4,
+    "merged": 22,
+    "examples": [
+     {
+      "gloss": "transparent",
+      "domain": "quality",
+      "ipa": "ʔuɾeɡaɗe",
+      "from": "vimano-bayudaiar",
+      "year": 1595,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ʔo̞ɾeɡaɗe",
+      "standardRetired": true
+     },
+     {
+      "gloss": "mouse",
+      "domain": "animal",
+      "ipa": "kʷuɴ",
+      "from": "vimano-bayudaiar",
+      "year": 1595,
+      "type": "dialect",
+      "kind": "own-word",
+      "standard": "ne",
+      "standardRetired": false
+     },
+     {
+      "gloss": "boat",
+      "domain": "tool",
+      "ipa": "mɾum",
+      "from": "vimano-bayudaiar",
+      "year": 1595,
+      "type": "dialect",
+      "kind": "own-word",
+      "standard": "muʔuhalaɡa",
+      "standardRetired": false
+     },
+     {
+      "gloss": "frost",
+      "domain": "weather",
+      "ipa": "hja",
+      "from": "vimano-bayudaiar",
+      "year": 1595,
+      "type": "dialect",
+      "kind": "own-word",
+      "standard": "eha",
+      "standardRetired": false
+     },
+     {
+      "gloss": "page",
+      "domain": "craft",
+      "ipa": "kʷumʒaɾuɗ",
+      "from": "vimano-bayudaiar",
+      "year": 1595,
+      "type": "dialect",
+      "kind": "own-word",
+      "standard": "ɗaɾahmaɾa",
+      "standardRetired": false
+     },
+     {
+      "gloss": "nature",
+      "domain": "nature",
+      "ipa": "ɗah",
+      "from": "vimano-bayudaiar",
+      "year": 1595,
+      "type": "dialect",
+      "kind": "own-word",
+      "standard": "uɾulaɾehe",
+      "standardRetired": true
+     },
+     {
+      "gloss": "great fishing net",
+      "domain": "nature",
+      "ipa": "ɾalhe",
+      "from": "vimano-bayudaiar",
+      "year": 1595,
+      "type": "dialect",
+      "kind": "own-word",
+      "standard": "hejuɗaɡeje",
+      "standardRetired": false
+     },
+     {
+      "gloss": "bear",
+      "domain": "animal",
+      "ipa": "paɡahaja",
+      "from": "vimano-bayudaiar",
+      "year": 1595,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "hwejeɗale",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "arten",
+   "name": "Arten",
+   "generated": null,
+   "words": 4931,
+   "relics": {
+    "total": 43,
+    "dialect": 43,
+    "lost": 0,
+    "doublets": 38,
+    "replaced": 5,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "nut",
+      "domain": "plant",
+      "ipa": "rehanuɾukʷɔ",
+      "from": "xalavi-arten",
+      "year": 1625,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "rehanuɾutu",
+      "standardRetired": false
+     },
+     {
+      "gloss": "owl",
+      "domain": "animal",
+      "ipa": "t͡ʃeɕet͡ʃarɔɕa",
+      "from": "xalavi-arten",
+      "year": 1625,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "heɕet͡ʃaruɕa",
+      "standardRetired": true
+     },
+     {
+      "gloss": "flea",
+      "domain": "animal",
+      "ipa": "kʷɔʔeput͡ʃa",
+      "from": "xalavi-arten",
+      "year": 1625,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "tuʔepeuha",
+      "standardRetired": false
+     },
+     {
+      "gloss": "cake",
+      "domain": "food",
+      "ipa": "pewɔhene",
+      "from": "xalavi-arten",
+      "year": 1625,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "petuwuhene",
+      "standardRetired": false
+     },
+     {
+      "gloss": "courtyard",
+      "domain": "dwelling",
+      "ipa": "kʷuʔa",
+      "from": "xalavi-arten",
+      "year": 1625,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "tuʔea",
+      "standardRetired": false
+     },
+     {
+      "gloss": "dye",
+      "domain": "craft",
+      "ipa": "hapuwapa",
+      "from": "xalavi-arten",
+      "year": 1625,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "haputɔwapa",
+      "standardRetired": false
+     },
+     {
+      "gloss": "sunshine",
+      "domain": "weather",
+      "ipa": "rewaʔɔpa",
+      "from": "xalavi-arten",
+      "year": 1625,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "rewaʔupa",
+      "standardRetired": false
+     },
+     {
+      "gloss": "kindle",
+      "domain": "action",
+      "ipa": "haɕet͡ʃenaʔa",
+      "from": "xalavi-arten",
+      "year": 1625,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "haɕet͡ɕenaʔa",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "asturian",
+   "name": "Asturian",
+   "generated": null,
+   "words": 4577,
+   "relics": {
+    "total": 36,
+    "dialect": 31,
+    "lost": 5,
+    "doublets": 34,
+    "replaced": 7,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "octopus",
+      "domain": "animal",
+      "ipa": "ʔaʔewo̞ɾeare",
+      "from": "proto-arten",
+      "year": -370,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "ʔaʔo̞leare",
+      "standardRetired": false
+     },
+     {
+      "gloss": "ocean",
+      "domain": "nature",
+      "ipa": "t͡ɕeaɾa",
+      "from": "proto-arten",
+      "year": -370,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "t͡ɕe̞la",
+      "standardRetired": false
+     },
+     {
+      "gloss": "care",
+      "domain": "cognition",
+      "ipa": "ɓenaɾo̞jo̞",
+      "from": "proto-arten",
+      "year": -370,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "ɓenaɾɔjo̞",
+      "standardRetired": false
+     },
+     {
+      "gloss": "Ta",
+      "domain": "plant",
+      "ipa": "no̞wet͡ɕe",
+      "from": "proto-arten",
+      "year": -370,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "no̞so̞t͡ɕu",
+      "standardRetired": false
+     },
+     {
+      "gloss": "little whale",
+      "domain": "animal",
+      "ipa": "ro̞ʔeneʔaɸa",
+      "from": "proto-arten",
+      "year": -370,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "ro̞ʔane̞ʔa",
+      "standardRetired": false
+     },
+     {
+      "gloss": "lake",
+      "domain": "nature",
+      "ipa": "lalealeu",
+      "from": "heipa-asturian",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "own-word",
+      "standard": "lalealut͡ɕa",
+      "standardRetired": false
+     },
+     {
+      "gloss": "rice",
+      "domain": "agriculture",
+      "ipa": "euʔet͡ɕeɸesi",
+      "from": "heipa-asturian",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "uʔet͡ɕesu",
+      "standardRetired": false
+     },
+     {
+      "gloss": "bull",
+      "domain": "animal",
+      "ipa": "ɗarale",
+      "from": "heipa-asturian",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "d͡ʒarale",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "terressin",
+   "name": "Terressin",
+   "generated": null,
+   "words": 7208,
+   "relics": {
+    "total": 82,
+    "dialect": 82,
+    "lost": 0,
+    "doublets": 77,
+    "replaced": 7,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "freeze",
+      "domain": "weather",
+      "ipa": "manʲe̞ʔaj",
+      "from": "kauhuo-terressin",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "manʲe̞ʔəj",
+      "standardRetired": false
+     },
+     {
+      "gloss": "trunk",
+      "domain": "plant",
+      "ipa": "ɕimalʲ",
+      "from": "kauhuo-terressin",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ɕəlʲ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "wall",
+      "domain": "dwelling",
+      "ipa": "hirʲalʲajor",
+      "from": "kauhuo-terressin",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "firʲəlʲajər",
+      "standardRetired": false
+     },
+     {
+      "gloss": "paper",
+      "domain": "craft",
+      "ipa": "me̞ɕa",
+      "from": "kauhuo-terressin",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "me̞ɕ",
+      "standardRetired": true
+     },
+     {
+      "gloss": "beetle",
+      "domain": "animal",
+      "ipa": "ʔahje̞ʃal",
+      "from": "kauhuo-terressin",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ʔəhjəʃal",
+      "standardRetired": false
+     },
+     {
+      "gloss": "fig",
+      "domain": "plant",
+      "ipa": "nʲalʲajohãm",
+      "from": "kauhuo-terressin",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "nʲəlʲajəfãm",
+      "standardRetired": false
+     },
+     {
+      "gloss": "den",
+      "domain": "animal",
+      "ipa": "kaɕe̞ɸ",
+      "from": "kauhuo-terressin",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "t͡ʃaɕəɸ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "chimney",
+      "domain": "dwelling",
+      "ipa": "ɓojomõ",
+      "from": "kauhuo-terressin",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ɓojm",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "feian",
+   "name": "Feian",
+   "generated": null,
+   "words": 7541,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "heisan",
+   "name": "Heisan",
+   "generated": null,
+   "words": 6051,
+   "relics": {
+    "total": 10,
+    "dialect": 0,
+    "lost": 10,
+    "doublets": 10,
+    "replaced": 0,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "roof",
+      "domain": "dwelling",
+      "ipa": "nuʔwe",
+      "from": "proto-arten",
+      "year": 1720,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "nuw",
+      "standardRetired": false
+     },
+     {
+      "gloss": "spirit",
+      "domain": "religion",
+      "ipa": "pʼunu",
+      "from": "proto-arten",
+      "year": 1720,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "pun",
+      "standardRetired": false
+     },
+     {
+      "gloss": "shell",
+      "domain": "animal",
+      "ipa": "tʼʲaɾo̞ːpʼuaʔa",
+      "from": "proto-arten",
+      "year": 1720,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "tʼʲaloɸwas",
+      "standardRetired": false
+     },
+     {
+      "gloss": "armpit",
+      "domain": "body",
+      "ipa": "njematʼo̞ː",
+      "from": "proto-arten",
+      "year": 1720,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "sʲiman",
+      "standardRetired": false
+     },
+     {
+      "gloss": "flock",
+      "domain": "animal",
+      "ipa": "t͡ɕipʼarʲiʔearʲa",
+      "from": "proto-arten",
+      "year": 1720,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "t͡ɕiɸarʲiʔerʲ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "resin",
+      "domain": "plant",
+      "ipa": "pʼearʲi",
+      "from": "proto-arten",
+      "year": 1720,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "perʲe",
+      "standardRetired": false
+     },
+     {
+      "gloss": "jacket",
+      "domain": "craft",
+      "ipa": "tʼʲaʃitʼʲa",
+      "from": "proto-arten",
+      "year": 1720,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "tʼʲaʃisʲ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "place of hearth",
+      "domain": "dwelling",
+      "ipa": "mumi",
+      "from": "proto-arten",
+      "year": 1720,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "mum",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "iquirian",
+   "name": "Iquirian",
+   "generated": null,
+   "words": 4597,
+   "relics": {
+    "total": 34,
+    "dialect": 34,
+    "lost": 0,
+    "doublets": 33,
+    "replaced": 3,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "smoke",
+      "domain": "nature",
+      "ipa": "pahĩʔe̞h",
+      "from": "zolittique-iquirian",
+      "year": 1640,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "pʲaheʔe̞h",
+      "standardRetired": false
+     },
+     {
+      "gloss": "world",
+      "domain": "nature",
+      "ipa": "ʔumjarĩβ",
+      "from": "zolittique-iquirian",
+      "year": 1640,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ʔumʲaraβ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "snail",
+      "domain": "animal",
+      "ipa": "hĩhĩ",
+      "from": "zolittique-iquirian",
+      "year": 1640,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "hehe",
+      "standardRetired": false
+     },
+     {
+      "gloss": "key",
+      "domain": "tool",
+      "ipa": "e̞jĩ",
+      "from": "zolittique-iquirian",
+      "year": 1640,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "e̞z",
+      "standardRetired": false
+     },
+     {
+      "gloss": "scroll",
+      "domain": "craft",
+      "ipa": "ɖĩhe̞nĩ",
+      "from": "zolittique-iquirian",
+      "year": 1640,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ɖe̞he̞na",
+      "standardRetired": false
+     },
+     {
+      "gloss": "slope",
+      "domain": "nature",
+      "ipa": "pe̞nahĩz",
+      "from": "zolittique-iquirian",
+      "year": 1640,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "pʲe̞nahe̞z",
+      "standardRetired": false
+     },
+     {
+      "gloss": "order (command)",
+      "domain": "society",
+      "ipa": "bĩharjuar",
+      "from": "zolittique-iquirian",
+      "year": 1640,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "bʲeharauar",
+      "standardRetired": false
+     },
+     {
+      "gloss": "wetland",
+      "domain": "nature",
+      "ipa": "ʔahĩʔ",
+      "from": "zolittique-iquirian",
+      "year": 1640,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ʔahe̞ʔ",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "jathuan",
+   "name": "Jathuan",
+   "generated": null,
+   "words": 5594,
+   "relics": {
+    "total": 64,
+    "dialect": 64,
+    "lost": 0,
+    "doublets": 58,
+    "replaced": 5,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "meal",
+      "domain": "food",
+      "ipa": "hũha",
+      "from": "remaam-jathuan",
+      "year": 1615,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "hohe̞",
+      "standardRetired": false
+     },
+     {
+      "gloss": "herd (animals)",
+      "domain": "animal",
+      "ipa": "e̞je̞",
+      "from": "remaam-jathuan",
+      "year": 1615,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "iji",
+      "standardRetired": false
+     },
+     {
+      "gloss": "flock",
+      "domain": "animal",
+      "ipa": "hare̞ʔar",
+      "from": "remaam-jathuan",
+      "year": 1615,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "hiarʲiʔiar",
+      "standardRetired": false
+     },
+     {
+      "gloss": "willow",
+      "domain": "plant",
+      "ipa": "ne̞rale̞hã",
+      "from": "remaam-jathuan",
+      "year": 1615,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "nʲirʲalʲih",
+      "standardRetired": true
+     },
+     {
+      "gloss": "palace",
+      "domain": "dwelling",
+      "ipa": "raha",
+      "from": "remaam-jathuan",
+      "year": 1615,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "rah",
+      "standardRetired": true
+     },
+     {
+      "gloss": "scroll",
+      "domain": "craft",
+      "ipa": "ɖahana",
+      "from": "remaam-jathuan",
+      "year": 1615,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ɖe̞he̞nʲa",
+      "standardRetired": false
+     },
+     {
+      "gloss": "seal (stamp)",
+      "domain": "craft",
+      "ipa": "alaʔ",
+      "from": "remaam-jathuan",
+      "year": 1615,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ialʲaʔ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "crop",
+      "domain": "agriculture",
+      "ipa": "orare̞h",
+      "from": "remaam-jathuan",
+      "year": 1615,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "orʲarʲih",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [
+     {
+      "gloss": "if",
+      "ipa": "mijadũja",
+      "faith": "Imarel",
+      "year": 1385
+     },
+     {
+      "gloss": "unless",
+      "ipa": "zidaɳai",
+      "faith": "Imarel",
+      "year": 1385
+     }
+    ],
+    "plurals": [
+     {
+      "gloss": "monk",
+      "ipa": "tonʲa",
+      "plural": "tũzũnan"
+     },
+     {
+      "gloss": "scripture",
+      "ipa": "ɳamʲaija",
+      "plural": "ɳamazijan"
+     }
+    ],
+    "constructions": [
+     {
+      "kind": "connective",
+      "gloss": "if",
+      "year": 1385,
+      "faith": "Imarel"
+     },
+     {
+      "kind": "connective",
+      "gloss": "unless",
+      "year": 1385,
+      "faith": "Imarel"
+     },
+     {
+      "kind": "plural",
+      "gloss": "monk",
+      "year": 1385,
+      "faith": "Imarel"
+     },
+     {
+      "kind": "plural",
+      "gloss": "scripture",
+      "year": 1385,
+      "faith": "Imarel"
+     },
+     {
+      "kind": "order",
+      "parameter": "complementiser",
+      "everyday": "final",
+      "formal": "initial",
+      "year": 1385,
+      "faith": "Imarel"
+     }
+    ]
+   }
+  },
+  {
+   "id": "munagu",
+   "name": "Munagu",
+   "generated": null,
+   "words": 5509,
+   "relics": {
+    "total": 47,
+    "dialect": 47,
+    "lost": 0,
+    "doublets": 45,
+    "replaced": 5,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "mountain",
+      "domain": "nature",
+      "ipa": "bɔrajjɔɾe̞",
+      "from": "arokdan-munagu",
+      "year": 1610,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "bərəjjɔɾ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "bee",
+      "domain": "animal",
+      "ipa": "lamɔle̞",
+      "from": "arokdan-munagu",
+      "year": 1610,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "lamələn",
+      "standardRetired": false
+     },
+     {
+      "gloss": "nest",
+      "domain": "animal",
+      "ipa": "malalare̞",
+      "from": "arokdan-munagu",
+      "year": 1610,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "maləlaː",
+      "standardRetired": false
+     },
+     {
+      "gloss": "lightning",
+      "domain": "weather",
+      "ipa": "are̞",
+      "from": "arokdan-munagu",
+      "year": 1610,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "uar",
+      "standardRetired": false
+     },
+     {
+      "gloss": "stallion",
+      "domain": "animal",
+      "ipa": "məhaʔe̞",
+      "from": "arokdan-munagu",
+      "year": 1610,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ʔaʔ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "straw",
+      "domain": "plant",
+      "ipa": "bəməhe̞",
+      "from": "arokdan-munagu",
+      "year": 1610,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "bmihəɸ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "bush",
+      "domain": "plant",
+      "ipa": "baje̞",
+      "from": "arokdan-munagu",
+      "year": 1610,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "baj",
+      "standardRetired": true
+     },
+     {
+      "gloss": "jungle",
+      "domain": "plant",
+      "ipa": "ahahe̞",
+      "from": "arokdan-munagu",
+      "year": 1610,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "jəhə",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "othyan",
+   "name": "Othyan",
+   "generated": null,
+   "words": 5468,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "sattlean",
+   "name": "Sattlean",
+   "generated": null,
+   "words": 5031,
+   "relics": {
+    "total": 49,
+    "dialect": 39,
+    "lost": 10,
+    "doublets": 48,
+    "replaced": 1,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "rat",
+      "domain": "animal",
+      "ipa": "ɸuɸapu",
+      "from": "proto-arten",
+      "year": 1165,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "wəɸə",
+      "standardRetired": false
+     },
+     {
+      "gloss": "monkey",
+      "domain": "animal",
+      "ipa": "ʔaɕi",
+      "from": "proto-arten",
+      "year": 1165,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "ʔa",
+      "standardRetired": true
+     },
+     {
+      "gloss": "wasp",
+      "domain": "animal",
+      "ipa": "paʔaumo̞",
+      "from": "proto-arten",
+      "year": 1165,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "pəʔũ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "pine",
+      "domain": "plant",
+      "ipa": "niama",
+      "from": "proto-arten",
+      "year": 1165,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "nəma",
+      "standardRetired": false
+     },
+     {
+      "gloss": "yard",
+      "domain": "dwelling",
+      "ipa": "pɔrari",
+      "from": "proto-arten",
+      "year": 1165,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "pəlal",
+      "standardRetired": false
+     },
+     {
+      "gloss": "guard (n)",
+      "domain": "society",
+      "ipa": "aunipi",
+      "from": "proto-arten",
+      "year": 1165,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "aniɸ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "cry (shout)",
+      "domain": "speech",
+      "ipa": "wato̞ɕinima",
+      "from": "proto-arten",
+      "year": 1165,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "wasin",
+      "standardRetired": false
+     },
+     {
+      "gloss": "chalk",
+      "domain": "nature",
+      "ipa": "pɔriniramo̞",
+      "from": "proto-arten",
+      "year": 1165,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "pəlenjil",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "taldi",
+   "name": "Taldi",
+   "generated": null,
+   "words": 5390,
+   "relics": {
+    "total": 48,
+    "dialect": 48,
+    "lost": 0,
+    "doublets": 44,
+    "replaced": 2,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "mill",
+      "domain": "agriculture",
+      "ipa": "twẽ̞s",
+      "from": "junik-taldi",
+      "year": 1635,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "wes",
+      "standardRetired": false
+     },
+     {
+      "gloss": "berry",
+      "domain": "plant",
+      "ipa": "raɸ",
+      "from": "junik-taldi",
+      "year": 1635,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "rʲaβ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "valley",
+      "domain": "nature",
+      "ipa": "lwiɸɔ̃h",
+      "from": "junik-taldi",
+      "year": 1635,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "liβh",
+      "standardRetired": false
+     },
+     {
+      "gloss": "lie (untruth)",
+      "domain": "speech",
+      "ipa": "rẽ̞rah",
+      "from": "junik-taldi",
+      "year": 1635,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "rʲenʔ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "build",
+      "domain": "craft",
+      "ipa": "hɔ̃ris",
+      "from": "junik-taldi",
+      "year": 1635,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ho̞ʂ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "bed",
+      "domain": "dwelling",
+      "ipa": "iriarẽ̞hɔ̃r",
+      "from": "junik-taldi",
+      "year": 1635,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ənʲiarhər",
+      "standardRetired": false
+     },
+     {
+      "gloss": "turtle",
+      "domain": "animal",
+      "ipa": "laʔuʔiruahu",
+      "from": "junik-taldi",
+      "year": 1635,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ʔuʔəruah",
+      "standardRetired": false
+     },
+     {
+      "gloss": "squirrel",
+      "domain": "animal",
+      "ipa": "ʂã",
+      "from": "junik-taldi",
+      "year": 1635,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ɖã",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [
+     {
+      "gloss": "or",
+      "ipa": "ɾa",
+      "faith": "Imarel",
+      "year": 1385
+     }
+    ],
+    "plurals": [
+     {
+      "gloss": "prophet",
+      "ipa": "wəta",
+      "plural": "wutan"
+     }
+    ],
+    "constructions": [
+     {
+      "kind": "connective",
+      "gloss": "or",
+      "year": 1385,
+      "faith": "Imarel"
+     },
+     {
+      "kind": "plural",
+      "gloss": "prophet",
+      "year": 1385,
+      "faith": "Imarel"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mahana-arten",
+   "name": "Mahana Arten",
+   "generated": "old-dialect",
+   "words": 4551,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "yetyialo-asturian",
+   "name": "Yetyialò Asturian",
+   "generated": "old-dialect",
+   "words": 4563,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "raumwo-iquirian",
+   "name": "Raumwo Iquirian",
+   "generated": "old-dialect",
+   "words": 4547,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "reawuhiah-jathuan",
+   "name": "Reawuhiah Jathuan",
+   "generated": "old-dialect",
+   "words": 4548,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "hikorai-munagu",
+   "name": "Hikorai Munagu",
+   "generated": "old-dialect",
+   "words": 4550,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "meau-sattlean",
+   "name": "Meau Sattlean",
+   "generated": "old-dialect",
+   "words": 4549,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "hunakwe-taldi",
+   "name": "Hunakwe Taldi",
+   "generated": "old-dialect",
+   "words": 4567,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "tanidunan",
+   "name": "Tanidunan",
+   "generated": null,
+   "words": 4561,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "bespi",
+   "name": "Bespi",
+   "generated": null,
+   "words": 4547,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "mwunwu",
+   "name": "Mwunwu",
+   "generated": "made-up",
+   "words": 4559,
+   "relics": {
+    "total": 10,
+    "dialect": 0,
+    "lost": 10,
+    "doublets": 10,
+    "replaced": 0,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "rat",
+      "domain": "animal",
+      "ipa": "ɸuɸapua",
+      "from": "proto-arten",
+      "year": 1165,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "huhəɸə",
+      "standardRetired": false
+     },
+     {
+      "gloss": "monkey",
+      "domain": "animal",
+      "ipa": "ʔahi",
+      "from": "proto-arten",
+      "year": 1165,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "ʔah",
+      "standardRetired": false
+     },
+     {
+      "gloss": "wasp",
+      "domain": "animal",
+      "ipa": "paʔaumo̞",
+      "from": "proto-arten",
+      "year": 1165,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "pəʔũ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "pine",
+      "domain": "plant",
+      "ipa": "niama",
+      "from": "proto-arten",
+      "year": 1165,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "nəma",
+      "standardRetired": false
+     },
+     {
+      "gloss": "yard",
+      "domain": "dwelling",
+      "ipa": "po̞rari",
+      "from": "proto-arten",
+      "year": 1165,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "pəlal",
+      "standardRetired": false
+     },
+     {
+      "gloss": "guard (n)",
+      "domain": "society",
+      "ipa": "ahunipi",
+      "from": "proto-arten",
+      "year": 1165,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "aniɸ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "cry (shout)",
+      "domain": "speech",
+      "ipa": "wato̞hinima",
+      "from": "proto-arten",
+      "year": 1165,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "wasəhin",
+      "standardRetired": false
+     },
+     {
+      "gloss": "chalk",
+      "domain": "nature",
+      "ipa": "po̞rinihiramo̞",
+      "from": "proto-arten",
+      "year": 1165,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "pəlenjil",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "laugwala",
+   "name": "Laugwala",
+   "generated": "made-up",
+   "words": 4558,
+   "relics": {
+    "total": 10,
+    "dialect": 0,
+    "lost": 10,
+    "doublets": 10,
+    "replaced": 0,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "rat",
+      "domain": "animal",
+      "ipa": "ɸuɸapua",
+      "from": "proto-arten",
+      "year": 1165,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "huhɸə",
+      "standardRetired": false
+     },
+     {
+      "gloss": "monkey",
+      "domain": "animal",
+      "ipa": "ʔaɕi",
+      "from": "proto-arten",
+      "year": 1165,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "ʔah",
+      "standardRetired": true
+     },
+     {
+      "gloss": "wasp",
+      "domain": "animal",
+      "ipa": "paʔaumo̞",
+      "from": "proto-arten",
+      "year": 1165,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "ʔũ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "pine",
+      "domain": "plant",
+      "ipa": "niama",
+      "from": "proto-arten",
+      "year": 1165,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "ma",
+      "standardRetired": false
+     },
+     {
+      "gloss": "yard",
+      "domain": "dwelling",
+      "ipa": "pɔrari",
+      "from": "proto-arten",
+      "year": 1165,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "pəlal",
+      "standardRetired": false
+     },
+     {
+      "gloss": "guard (n)",
+      "domain": "society",
+      "ipa": "ahunipi",
+      "from": "proto-arten",
+      "year": 1165,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "aniɸ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "cry (shout)",
+      "domain": "speech",
+      "ipa": "wato̞ɕinima",
+      "from": "proto-arten",
+      "year": 1165,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "wahəhĩ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "chalk",
+      "domain": "nature",
+      "ipa": "pɔrinihiramo̞",
+      "from": "proto-arten",
+      "year": 1165,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "pəlẽ̞njil",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "khweham",
+   "name": "Khweham",
+   "generated": "made-up",
+   "words": 4559,
+   "relics": {
+    "total": 10,
+    "dialect": 0,
+    "lost": 10,
+    "doublets": 10,
+    "replaced": 0,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "rat",
+      "domain": "animal",
+      "ipa": "huhapua",
+      "from": "proto-arten",
+      "year": 1165,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "wəhə",
+      "standardRetired": false
+     },
+     {
+      "gloss": "monkey",
+      "domain": "animal",
+      "ipa": "ʔaɕi",
+      "from": "proto-arten",
+      "year": 1165,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "ʔa",
+      "standardRetired": true
+     },
+     {
+      "gloss": "wasp",
+      "domain": "animal",
+      "ipa": "paʔaumo̞",
+      "from": "proto-arten",
+      "year": 1165,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "pəʔũ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "pine",
+      "domain": "plant",
+      "ipa": "niama",
+      "from": "proto-arten",
+      "year": 1165,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "nəma",
+      "standardRetired": false
+     },
+     {
+      "gloss": "yard",
+      "domain": "dwelling",
+      "ipa": "po̞rari",
+      "from": "proto-arten",
+      "year": 1165,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "pəlal",
+      "standardRetired": false
+     },
+     {
+      "gloss": "guard (n)",
+      "domain": "society",
+      "ipa": "aunipi",
+      "from": "proto-arten",
+      "year": 1165,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "anih",
+      "standardRetired": false
+     },
+     {
+      "gloss": "cry (shout)",
+      "domain": "speech",
+      "ipa": "wato̞ɕinima",
+      "from": "proto-arten",
+      "year": 1165,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "wasin",
+      "standardRetired": false
+     },
+     {
+      "gloss": "chalk",
+      "domain": "nature",
+      "ipa": "po̞riniramo̞",
+      "from": "proto-arten",
+      "year": 1165,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "pəlenjil",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "gweham",
+   "name": "Gweham",
+   "generated": "made-up",
+   "words": 4545,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "lauham",
+   "name": "Lauham",
+   "generated": "made-up",
+   "words": 4549,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "hyinil",
+   "name": "Hyinil",
+   "generated": "made-up",
+   "words": 4553,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "inanian",
+   "name": "Inanian",
+   "generated": null,
+   "words": 4663,
+   "relics": {
+    "total": 65,
+    "dialect": 62,
+    "lost": 3,
+    "doublets": 62,
+    "replaced": 4,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "builder",
+      "domain": "craft",
+      "ipa": "piːmuriː",
+      "from": "kirvok-inanian",
+      "year": 1610,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "pemure",
+      "standardRetired": false
+     },
+     {
+      "gloss": "crab",
+      "domain": "animal",
+      "ipa": "se̞wariːɕa",
+      "from": "kirvok-inanian",
+      "year": 1610,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "se̞wareɕa",
+      "standardRetired": false
+     },
+     {
+      "gloss": "rope (thick)",
+      "domain": "tool",
+      "ipa": "le̞pa",
+      "from": "kirvok-inanian",
+      "year": 1610,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "le̞paha",
+      "standardRetired": false
+     },
+     {
+      "gloss": "parrot",
+      "domain": "animal",
+      "ipa": "kiːru",
+      "from": "kirvok-inanian",
+      "year": 1610,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "keru",
+      "standardRetired": false
+     },
+     {
+      "gloss": "melon",
+      "domain": "plant",
+      "ipa": "kurakiːra",
+      "from": "kirvok-inanian",
+      "year": 1610,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "kurakera",
+      "standardRetired": false
+     },
+     {
+      "gloss": "blossom",
+      "domain": "plant",
+      "ipa": "siːɕarapasa",
+      "from": "kirvok-inanian",
+      "year": 1610,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "seɕarapasa",
+      "standardRetired": false
+     },
+     {
+      "gloss": "spade",
+      "domain": "tool",
+      "ipa": "kurakupiː",
+      "from": "kirvok-inanian",
+      "year": 1610,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "kurakupe",
+      "standardRetired": false
+     },
+     {
+      "gloss": "tool",
+      "domain": "tool",
+      "ipa": "jura",
+      "from": "kirvok-inanian",
+      "year": 1610,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ura",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "vesozatan",
+   "name": "Vesozatan",
+   "generated": null,
+   "words": 6487,
+   "relics": {
+    "total": 83,
+    "dialect": 79,
+    "lost": 4,
+    "doublets": 78,
+    "replaced": 15,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "frog",
+      "domain": "animal",
+      "ipa": "amal",
+      "from": "proto-casa-mahean",
+      "year": 1445,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "amɘl",
+      "standardRetired": false
+     },
+     {
+      "gloss": "inland",
+      "domain": "nature",
+      "ipa": "drudukru",
+      "from": "proto-casa-mahean",
+      "year": 1445,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "dluʔrɘ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "bear",
+      "domain": "animal",
+      "ipa": "ka",
+      "from": "tarimav-vesozatan",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ɡa",
+      "standardRetired": false
+     },
+     {
+      "gloss": "cliff",
+      "domain": "nature",
+      "ipa": "ɕlulha",
+      "from": "tarimav-vesozatan",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ɕɘlulhɘ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "storm",
+      "domain": "weather",
+      "ipa": "ruralaru",
+      "from": "tarimav-vesozatan",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "rurɘljarɘ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "colour",
+      "domain": "colour",
+      "ipa": "hufax",
+      "from": "tarimav-vesozatan",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "hufɘx",
+      "standardRetired": false
+     },
+     {
+      "gloss": "cub",
+      "domain": "animal",
+      "ipa": "nəfuɴa",
+      "from": "tarimav-vesozatan",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "nɘfunɘ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "mule",
+      "domain": "animal",
+      "ipa": "nimmaʒwa",
+      "from": "tarimav-vesozatan",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "nɘmmaʒwɘ",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "cenryi",
+   "name": "Cenryi",
+   "generated": null,
+   "words": 4645,
+   "relics": {
+    "total": 62,
+    "dialect": 51,
+    "lost": 11,
+    "doublets": 58,
+    "replaced": 11,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "little erosion",
+      "domain": "nature",
+      "ipa": "t͡ʃrajepe",
+      "from": "proto-casa-mahean",
+      "year": 1045,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "t͡ʃaʃepe̞",
+      "standardRetired": false
+     },
+     {
+      "gloss": "coast",
+      "domain": "nature",
+      "ipa": "t͡ɕakat͡ɕerupa",
+      "from": "hovrith-cenryi",
+      "year": 1590,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "t͡ɕat͡ʃat͡ɕerupa",
+      "standardRetired": false
+     },
+     {
+      "gloss": "cliff",
+      "domain": "nature",
+      "ipa": "keluːʃa",
+      "from": "hovrith-cenryi",
+      "year": 1590,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "eluːʃa",
+      "standardRetired": false
+     },
+     {
+      "gloss": "thigh",
+      "domain": "body",
+      "ipa": "kaːʃuʃa",
+      "from": "hovrith-cenryi",
+      "year": 1590,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "aːʃuʃa",
+      "standardRetired": false
+     },
+     {
+      "gloss": "broth",
+      "domain": "food",
+      "ipa": "laːʃakela",
+      "from": "hovrith-cenryi",
+      "year": 1590,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "laːʃala",
+      "standardRetired": true
+     },
+     {
+      "gloss": "silk",
+      "domain": "craft",
+      "ipa": "ʃekaʃaʃe̞",
+      "from": "hovrith-cenryi",
+      "year": 1590,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ʃet͡ʃaʃaʃe̞",
+      "standardRetired": false
+     },
+     {
+      "gloss": "pasture",
+      "domain": "agriculture",
+      "ipa": "re̞ʃalukeme",
+      "from": "hovrith-cenryi",
+      "year": 1590,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "re̞ʃalut͡ʃeme",
+      "standardRetired": false
+     },
+     {
+      "gloss": "page",
+      "domain": "craft",
+      "ipa": "alume̞rakaʃa",
+      "from": "hovrith-cenryi",
+      "year": 1590,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "alumeraʃaʃa",
+      "standardRetired": true
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "seytinemasi",
+   "name": "Seytinemasi",
+   "generated": null,
+   "words": 5469,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [
+     {
+      "gloss": "but",
+      "ipa": "hrai",
+      "faith": "Thessovai",
+      "year": 1560
+     },
+     {
+      "gloss": "if",
+      "ipa": "palakiruh",
+      "faith": "Thessovai",
+      "year": 1560
+     }
+    ],
+    "plurals": [],
+    "constructions": [
+     {
+      "kind": "connective",
+      "gloss": "but",
+      "year": 1560,
+      "faith": "Thessovai"
+     },
+     {
+      "kind": "connective",
+      "gloss": "if",
+      "year": 1560,
+      "faith": "Thessovai"
+     }
+    ]
+   }
+  },
+  {
+   "id": "lierin",
+   "name": "Lierin",
+   "generated": null,
+   "words": 4597,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "amchan",
+   "name": "Amchan",
+   "generated": null,
+   "words": 5389,
+   "relics": {
+    "total": 4,
+    "dialect": 0,
+    "lost": 4,
+    "doublets": 4,
+    "replaced": 0,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "calf (animal)",
+      "domain": "animal",
+      "ipa": "ɡurudɘdaɕa",
+      "from": "proto-casa-mahean",
+      "year": 1750,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "ɡurwaɕa",
+      "standardRetired": false
+     },
+     {
+      "gloss": "sugar",
+      "domain": "food",
+      "ipa": "hamama",
+      "from": "proto-casa-mahean",
+      "year": 1750,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "hamʲamʲa",
+      "standardRetired": false
+     },
+     {
+      "gloss": "plate",
+      "domain": "tool",
+      "ipa": "alamʃnahli",
+      "from": "proto-casa-mahean",
+      "year": 1750,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "alantnaɬi",
+      "standardRetired": false
+     },
+     {
+      "gloss": "armistice",
+      "domain": "war",
+      "ipa": "pujalaʃɘdru",
+      "from": "proto-casa-mahean",
+      "year": 1750,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "pujalahje̞dru",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [
+     {
+      "gloss": "unless",
+      "ipa": "pipvu",
+      "faith": "Kallimethra",
+      "year": 1560
+     }
+    ],
+    "plurals": [],
+    "constructions": [
+     {
+      "kind": "connective",
+      "gloss": "unless",
+      "year": 1560,
+      "faith": "Kallimethra"
+     },
+     {
+      "kind": "order",
+      "parameter": "complementiser",
+      "everyday": "initial",
+      "formal": "final",
+      "year": 1560,
+      "faith": "Kallimethra"
+     }
+    ]
+   }
+  },
+  {
+   "id": "exilian",
+   "name": "Exilian",
+   "generated": null,
+   "words": 4608,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "galcan",
+   "name": "Galcan",
+   "generated": null,
+   "words": 5319,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "inrean",
+   "name": "Inrean",
+   "generated": null,
+   "words": 4615,
+   "relics": {
+    "total": 6,
+    "dialect": 0,
+    "lost": 6,
+    "doublets": 6,
+    "replaced": 0,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "sail",
+      "domain": "tool",
+      "ipa": "zaliɴiz",
+      "from": "proto-casa-mahean",
+      "year": 1755,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "ɬjə",
+      "standardRetired": false
+     },
+     {
+      "gloss": "scorpion",
+      "domain": "animal",
+      "ipa": "ɕitrakaːladra",
+      "from": "proto-casa-mahean",
+      "year": 1755,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "ɕətralad",
+      "standardRetired": false
+     },
+     {
+      "gloss": "chisel",
+      "domain": "tool",
+      "ipa": "ɕiɴa",
+      "from": "proto-casa-mahean",
+      "year": 1755,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "ɕə",
+      "standardRetired": false
+     },
+     {
+      "gloss": "pillar",
+      "domain": "dwelling",
+      "ipa": "nukiɣʷaɡila",
+      "from": "proto-casa-mahean",
+      "year": 1755,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "nwihil",
+      "standardRetired": false
+     },
+     {
+      "gloss": "dam",
+      "domain": "agriculture",
+      "ipa": "brihuplalilaz",
+      "from": "proto-casa-mahean",
+      "year": 1755,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "brəhupləlilə",
+      "standardRetired": false
+     },
+     {
+      "gloss": "arid",
+      "domain": "weather",
+      "ipa": "vaːzwanizakra",
+      "from": "proto-casa-mahean",
+      "year": 1755,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "vəwanəhaʔ",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "isnti",
+   "name": "Isnti",
+   "generated": null,
+   "words": 5502,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "kiesian",
+   "name": "Kiesian",
+   "generated": null,
+   "words": 4874,
+   "relics": {
+    "total": 9,
+    "dialect": 0,
+    "lost": 9,
+    "doublets": 9,
+    "replaced": 0,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "mouse",
+      "domain": "animal",
+      "ipa": "t͡ɕe̞kkaɡe̞ri",
+      "from": "proto-casa-mahean",
+      "year": 845,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "ɕe̞kkaɡari",
+      "standardRetired": false
+     },
+     {
+      "gloss": "squirrel",
+      "domain": "animal",
+      "ipa": "pʰe̞ɾarji",
+      "from": "proto-casa-mahean",
+      "year": 845,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "pʰararji",
+      "standardRetired": false
+     },
+     {
+      "gloss": "great bay",
+      "domain": "nature",
+      "ipa": "ɡinut͡ɕe̞ruɾɡa",
+      "from": "proto-casa-mahean",
+      "year": 845,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "kʰinuɕarukkara",
+      "standardRetired": false
+     },
+     {
+      "gloss": "garlic",
+      "domain": "plant",
+      "ipa": "se̞rukura",
+      "from": "proto-casa-mahean",
+      "year": 865,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "haruɡ͡burra",
+      "standardRetired": false
+     },
+     {
+      "gloss": "sap",
+      "domain": "plant",
+      "ipa": "se̞ruɾa",
+      "from": "proto-casa-mahean",
+      "year": 865,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "harura",
+      "standardRetired": false
+     },
+     {
+      "gloss": "blizzard",
+      "domain": "weather",
+      "ipa": "naɾkarife̞rai",
+      "from": "proto-casa-mahean",
+      "year": 865,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "ne̞kkarifaraira",
+      "standardRetired": false
+     },
+     {
+      "gloss": "limestone",
+      "domain": "nature",
+      "ipa": "fɾiʃanusa",
+      "from": "proto-casa-mahean",
+      "year": 1745,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "farihanuha",
+      "standardRetired": false
+     },
+     {
+      "gloss": "Cilunta",
+      "domain": "animal",
+      "ipa": "riɾas",
+      "from": "proto-casa-mahean",
+      "year": 1745,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "riraha",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [
+     {
+      "gloss": "or",
+      "ipa": "fe̞ruf",
+      "faith": "Passanu",
+      "year": 1560
+     },
+     {
+      "gloss": "until",
+      "ipa": "ke̞mafe̞ɾe̞",
+      "faith": "Passanu",
+      "year": 1560
+     }
+    ],
+    "plurals": [],
+    "constructions": [
+     {
+      "kind": "connective",
+      "gloss": "or",
+      "year": 1560,
+      "faith": "Passanu"
+     },
+     {
+      "kind": "connective",
+      "gloss": "until",
+      "year": 1560,
+      "faith": "Passanu"
+     },
+     {
+      "kind": "order",
+      "parameter": "complementiser",
+      "everyday": "initial",
+      "formal": "final",
+      "year": 1560,
+      "faith": "Passanu"
+     }
+    ]
+   }
+  },
+  {
+   "id": "kusiernian",
+   "name": "Kusiernian",
+   "generated": null,
+   "words": 5524,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "otiirican",
+   "name": "Otiirican",
+   "generated": null,
+   "words": 5287,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "ozinian",
+   "name": "Ozinian",
+   "generated": null,
+   "words": 4594,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "sivosan",
+   "name": "Sivosan",
+   "generated": null,
+   "words": 4597,
+   "relics": {
+    "total": 11,
+    "dialect": 0,
+    "lost": 11,
+    "doublets": 11,
+    "replaced": 0,
+    "merged": 1,
+    "examples": [
+     {
+      "gloss": "hail",
+      "domain": "weather",
+      "ipa": "tutiŋʔri",
+      "from": "proto-casa-mahean",
+      "year": 1235,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "tətiŋʔre",
+      "standardRetired": false
+     },
+     {
+      "gloss": "hay",
+      "domain": "plant",
+      "ipa": "fritumula",
+      "from": "proto-casa-mahean",
+      "year": 1235,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "fritumula",
+      "standardRetired": false
+     },
+     {
+      "gloss": "little gourd",
+      "domain": "plant",
+      "ipa": "ʔuri",
+      "from": "proto-casa-mahean",
+      "year": 1235,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "kʷure",
+      "standardRetired": false
+     },
+     {
+      "gloss": "gourd",
+      "domain": "plant",
+      "ipa": "ʔuri",
+      "from": "proto-casa-mahean",
+      "year": 1435,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "kʷure",
+      "standardRetired": false
+     },
+     {
+      "gloss": "coal",
+      "domain": "nature",
+      "ipa": "ʃitruʔi",
+      "from": "proto-casa-mahean",
+      "year": 1435,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "hetruhe",
+      "standardRetired": false
+     },
+     {
+      "gloss": "mouse",
+      "domain": "animal",
+      "ipa": "ʔiʔʔaʔri",
+      "from": "proto-casa-mahean",
+      "year": 1485,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "heʔʔaʔri",
+      "standardRetired": false
+     },
+     {
+      "gloss": "bat (animal)",
+      "domain": "animal",
+      "ipa": "plalartaratru",
+      "from": "proto-casa-mahean",
+      "year": 1485,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "plalaltalatru",
+      "standardRetired": false
+     },
+     {
+      "gloss": "beetle",
+      "domain": "animal",
+      "ipa": "litulaplimi",
+      "from": "proto-casa-mahean",
+      "year": 1485,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "letulapljemʲi",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [
+     {
+      "gloss": "but",
+      "ipa": "hrai",
+      "faith": "Thessovai",
+      "year": 1560
+     }
+    ],
+    "plurals": [],
+    "constructions": [
+     {
+      "kind": "connective",
+      "gloss": "but",
+      "year": 1560,
+      "faith": "Thessovai"
+     }
+    ]
+   }
+  },
+  {
+   "id": "taingesez",
+   "name": "Taingesez",
+   "generated": null,
+   "words": 5425,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "trian",
+   "name": "Trian",
+   "generated": null,
+   "words": 6661,
+   "relics": {
+    "total": 52,
+    "dialect": 52,
+    "lost": 0,
+    "doublets": 49,
+    "replaced": 7,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "rice",
+      "domain": "agriculture",
+      "ipa": "fəɕiŋka",
+      "from": "silka-trian",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "fe̞ɕiŋka",
+      "standardRetired": false
+     },
+     {
+      "gloss": "thorn",
+      "domain": "plant",
+      "ipa": "hwafumʲar",
+      "from": "silka-trian",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "hwafumʲa",
+      "standardRetired": false
+     },
+     {
+      "gloss": "cave",
+      "domain": "nature",
+      "ipa": "hitutamru",
+      "from": "silka-trian",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "hituɕamru",
+      "standardRetired": false
+     },
+     {
+      "gloss": "lightning",
+      "domain": "weather",
+      "ipa": "təkumpu",
+      "from": "silka-trian",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ɕe̞k͡pompu",
+      "standardRetired": false
+     },
+     {
+      "gloss": "book",
+      "domain": "craft",
+      "ipa": "hjəkil",
+      "from": "silka-trian",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "hje̞kil",
+      "standardRetired": false
+     },
+     {
+      "gloss": "land",
+      "domain": "nature",
+      "ipa": "hrolafriflar",
+      "from": "silka-trian",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "hrulafrifla",
+      "standardRetired": false
+     },
+     {
+      "gloss": "whale",
+      "domain": "animal",
+      "ipa": "ɕlihiwahahə",
+      "from": "silka-trian",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ɕlihiwahahe̞",
+      "standardRetired": false
+     },
+     {
+      "gloss": "oyster",
+      "domain": "animal",
+      "ipa": "hampʲaturi",
+      "from": "silka-trian",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "hampaturi",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "jiloth-inanian",
+   "name": "Jiloth Inanian",
+   "generated": "old-dialect",
+   "words": 4686,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "qai-qi",
+   "name": "Qai Qi",
+   "generated": null,
+   "words": 4661,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "qai-zhao",
+   "name": "Qai Zhao",
+   "generated": null,
+   "words": 4661,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "qai-pauzuia",
+   "name": "Qai Pauzuia",
+   "generated": null,
+   "words": 4665,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "qai-min",
+   "name": "Qai Min",
+   "generated": null,
+   "words": 4661,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "zhaobiann",
+   "name": "Zhaobiann",
+   "generated": null,
+   "words": 4663,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "haowou",
+   "name": "Haowou",
+   "generated": null,
+   "words": 4665,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "wuhou",
+   "name": "Wuhou",
+   "generated": null,
+   "words": 4664,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "tsjinai",
+   "name": "Tsjinai",
+   "generated": null,
+   "words": 4661,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "xuqilinese",
+   "name": "Xuqilinese",
+   "generated": null,
+   "words": 4663,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "zayliabao",
+   "name": "Zayliabao",
+   "generated": null,
+   "words": 4663,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "northern-wuia",
+   "name": "Northern Wuia",
+   "generated": null,
+   "words": 4663,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "xia",
+   "name": "Xia",
+   "generated": null,
+   "words": 4659,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "southern-wuia",
+   "name": "Southern Wuia",
+   "generated": null,
+   "words": 4658,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "pounai",
+   "name": "Pounai",
+   "generated": null,
+   "words": 4659,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "new-xuandai",
+   "name": "New Xuandai",
+   "generated": null,
+   "words": 4661,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "huouo",
+   "name": "Huouo",
+   "generated": null,
+   "words": 4658,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "qaomian",
+   "name": "Qaomian",
+   "generated": null,
+   "words": 4660,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "shianese",
+   "name": "Shianese",
+   "generated": null,
+   "words": 4668,
+   "relics": {
+    "total": 8,
+    "dialect": 0,
+    "lost": 8,
+    "doublets": 7,
+    "replaced": 0,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "sand",
+      "domain": "nature",
+      "ipa": "no˦",
+      "from": "proto-dahen-kino",
+      "year": 1555,
+      "type": "lost",
+      "kind": "own-word",
+      "standard": "nʲuxa˨",
+      "standardRetired": false
+     },
+     {
+      "gloss": "hare",
+      "domain": "animal",
+      "ipa": "loː˦",
+      "from": "proto-dahen-kino",
+      "year": 1555,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "luː",
+      "standardRetired": false
+     },
+     {
+      "gloss": "bull",
+      "domain": "animal",
+      "ipa": "ʔi˨nuxaː˨",
+      "from": "proto-dahen-kino",
+      "year": 1555,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "tʲanuxaː˨",
+      "standardRetired": false
+     },
+     {
+      "gloss": "picture",
+      "domain": "craft",
+      "ipa": "uɕe˦ho˦",
+      "from": "proto-dahen-kino",
+      "year": 1555,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "uɕe˦sʲu",
+      "standardRetired": false
+     },
+     {
+      "gloss": "husk",
+      "domain": "plant",
+      "ipa": "ɕa˨no˦ɕwo˦",
+      "from": "proto-dahen-kino",
+      "year": 1555,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "ɕa˨nuɕwu",
+      "standardRetired": false
+     },
+     {
+      "gloss": "dictator",
+      "domain": "society",
+      "ipa": "lʲo˦ɕɕe˦",
+      "from": "proto-dahen-kino",
+      "year": 1555,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "lʲuxɕe˦",
+      "standardRetired": false
+     },
+     {
+      "gloss": "little cart",
+      "domain": "tool",
+      "ipa": "uha˦ɸɸi˨",
+      "from": "proto-dahen-kino",
+      "year": 1555,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "usʲa˦tɸe˨",
+      "standardRetired": false
+     },
+     {
+      "gloss": "nuclearness",
+      "domain": "war",
+      "ipa": "ʔi˨ni˨ni˨ɸi˨",
+      "from": "proto-dahen-kino",
+      "year": 1555,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "tʲanʲenʲeɸi˨",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "wan",
+   "name": "Wan",
+   "generated": null,
+   "words": 4662,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "northeastern-dahen",
+   "name": "Northeastern Dahen",
+   "generated": null,
+   "words": 5429,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "southwestern-dahen",
+   "name": "Southwestern Dahen",
+   "generated": null,
+   "words": 6944,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "gyua-dahen",
+   "name": "Gyua Dahen",
+   "generated": null,
+   "words": 5425,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "fekunza-dahen",
+   "name": "Fekunza Dahen",
+   "generated": null,
+   "words": 6418,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "faigan",
+   "name": "Faigan",
+   "generated": null,
+   "words": 8907,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "standard-dahen",
+   "name": "Standard Dahen",
+   "generated": null,
+   "words": 8293,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "atirhan-dahen",
+   "name": "Atirhan Dahen",
+   "generated": null,
+   "words": 6422,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "secssu",
+   "name": "Secssu",
+   "generated": null,
+   "words": 4681,
+   "relics": {
+    "total": 11,
+    "dialect": 0,
+    "lost": 11,
+    "doublets": 10,
+    "replaced": 0,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "potter",
+      "domain": "craft",
+      "ipa": "loahhi˨",
+      "from": "proto-dahen-kino",
+      "year": 1275,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "loarʲʃʷe",
+      "standardRetired": false
+     },
+     {
+      "gloss": "picture",
+      "domain": "craft",
+      "ipa": "uɕe˦ho",
+      "from": "proto-dahen-kino",
+      "year": 1275,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "uɕe˦ʃʷo",
+      "standardRetired": false
+     },
+     {
+      "gloss": "crocodile",
+      "domain": "animal",
+      "ipa": "ʔi˨ni˨ma",
+      "from": "proto-dahen-kino",
+      "year": 1275,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "ʔarʲemʲa",
+      "standardRetired": false
+     },
+     {
+      "gloss": "leech",
+      "domain": "animal",
+      "ipa": "uhu˦wi˨",
+      "from": "proto-dahen-kino",
+      "year": 1275,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "uhu˦we",
+      "standardRetired": false
+     },
+     {
+      "gloss": "otter",
+      "domain": "animal",
+      "ipa": "hi˦ʔi˨rʲuɸɸa˨ʔa˨",
+      "from": "proto-dahen-kino",
+      "year": 1275,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "ʃʷi˦ʔanʲuxɸʲa˩",
+      "standardRetired": false
+     },
+     {
+      "gloss": "willow",
+      "domain": "plant",
+      "ipa": "huxʷa",
+      "from": "proto-dahen-kino",
+      "year": 1275,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "huxʷe",
+      "standardRetired": false
+     },
+     {
+      "gloss": "sickle",
+      "domain": "tool",
+      "ipa": "nʲəɸi˦",
+      "from": "proto-dahen-kino",
+      "year": 1275,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "nʲaɸi˦",
+      "standardRetired": false
+     },
+     {
+      "gloss": "bridegroom",
+      "domain": "kinship",
+      "ipa": "i˨rʲua",
+      "from": "proto-dahen-kino",
+      "year": 1275,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "enʲua",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "ururo",
+   "name": "Ururo",
+   "generated": null,
+   "words": 5161,
+   "relics": {
+    "total": 10,
+    "dialect": 0,
+    "lost": 10,
+    "doublets": 10,
+    "replaced": 0,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "eagle",
+      "domain": "animal",
+      "ipa": "t͡ɕuhwa",
+      "from": "proto-dahen-kino",
+      "year": 1315,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "t͡ɕuːw",
+      "standardRetired": false
+     },
+     {
+      "gloss": "needle",
+      "domain": "tool",
+      "ipa": "nəha˦ʔa˦",
+      "from": "proto-dahen-kino",
+      "year": 1315,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "nuha",
+      "standardRetired": false
+     },
+     {
+      "gloss": "knife",
+      "domain": "tool",
+      "ipa": "kʰʷulʲa",
+      "from": "proto-dahen-kino",
+      "year": 1315,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "kʰʷlʲu",
+      "standardRetired": false
+     },
+     {
+      "gloss": "flax",
+      "domain": "plant",
+      "ipa": "pnia",
+      "from": "proto-dahen-kino",
+      "year": 1315,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "pʰʲi˦rʲi",
+      "standardRetired": false
+     },
+     {
+      "gloss": "ditch",
+      "domain": "agriculture",
+      "ipa": "fəsʲo˨",
+      "from": "proto-dahen-kino",
+      "year": 1315,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "fa˨ho˨",
+      "standardRetired": false
+     },
+     {
+      "gloss": "pebble",
+      "domain": "nature",
+      "ipa": "iː˨po",
+      "from": "proto-dahen-kino",
+      "year": 1315,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "eːpʲ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "little milk",
+      "domain": "food",
+      "ipa": "umafa˦",
+      "from": "proto-dahen-kino",
+      "year": 1315,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "umʲaf",
+      "standardRetired": false
+     },
+     {
+      "gloss": "place of seal (animal)",
+      "domain": "animal",
+      "ipa": "eːʔinanʲeːɕʷa",
+      "from": "proto-dahen-kino",
+      "year": 1315,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "iʔo̞ː˥rʲanʲiɕa",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "kaastini",
+   "name": "Kaastini",
+   "generated": null,
+   "words": 6989,
+   "relics": {
+    "total": 71,
+    "dialect": 71,
+    "lost": 0,
+    "doublets": 66,
+    "replaced": 8,
+    "merged": 12,
+    "examples": [
+     {
+      "gloss": "moss",
+      "domain": "plant",
+      "ipa": "ʔwũ",
+      "from": "rexei-kaastini",
+      "year": 1635,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "wũ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "bridge",
+      "domain": "dwelling",
+      "ipa": "ʔoːrʲanʲih",
+      "from": "rexei-kaastini",
+      "year": 1635,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ʔo̞ː˥rʲaonʲih",
+      "standardRetired": true
+     },
+     {
+      "gloss": "camp",
+      "domain": "dwelling",
+      "ipa": "kʰʷelʲa",
+      "from": "rexei-kaastini",
+      "year": 1635,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "kʰʷlʲa",
+      "standardRetired": false
+     },
+     {
+      "gloss": "carpenter",
+      "domain": "craft",
+      "ipa": "ʔoːrʲã",
+      "from": "rexei-kaastini",
+      "year": 1635,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ʔo̞ː˥rʲã",
+      "standardRetired": false
+     },
+     {
+      "gloss": "tailor",
+      "domain": "craft",
+      "ipa": "lʲixʷʔoːr",
+      "from": "rexei-kaastini",
+      "year": 1635,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "lʲixʷʔo̞ː˥r",
+      "standardRetired": false
+     },
+     {
+      "gloss": "toilet",
+      "domain": "dwelling",
+      "ipa": "ʔi˦ʔoːrʲah",
+      "from": "rexei-kaastini",
+      "year": 1635,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ʔi˦ʔo̞ː˥rʲah",
+      "standardRetired": false
+     },
+     {
+      "gloss": "great trunk",
+      "domain": "plant",
+      "ipa": "ʃaː˨ɸã",
+      "from": "rexei-kaastini",
+      "year": 1635,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "haːhã",
+      "standardRetired": false
+     },
+     {
+      "gloss": "place of dome",
+      "domain": "dwelling",
+      "ipa": "iʔoːrʲo˥",
+      "from": "rexei-kaastini",
+      "year": 1635,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "iʔo̞ː˥rʲo˥",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [
+     {
+      "gloss": "because",
+      "ipa": "hu˦hle",
+      "faith": "Kallimethra",
+      "year": 1210
+     }
+    ],
+    "plurals": [],
+    "constructions": [
+     {
+      "kind": "connective",
+      "gloss": "because",
+      "year": 1210,
+      "faith": "Kallimethra"
+     },
+     {
+      "kind": "order",
+      "parameter": "genitive",
+      "everyday": "NGen",
+      "formal": "GenN",
+      "year": 1210,
+      "faith": "Kallimethra"
+     }
+    ]
+   }
+  },
+  {
+   "id": "hian",
+   "name": "Hian",
+   "generated": null,
+   "words": 5702,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "oulaonese",
+   "name": "Oulaonese",
+   "generated": null,
+   "words": 5698,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "kon-danua",
+   "name": "Kon Danua",
+   "generated": null,
+   "words": 5907,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "xin-kuriang",
+   "name": "Xin Kuriang",
+   "generated": null,
+   "words": 5907,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "hria",
+   "name": "Hria",
+   "generated": null,
+   "words": 5920,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "ashi-ywa",
+   "name": "Ashi Ywa",
+   "generated": null,
+   "words": 4666,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "old-lirali",
+   "name": "Old Lirali",
+   "generated": null,
+   "words": 4668,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "lirali",
+   "name": "Lirali",
+   "generated": null,
+   "words": 4667,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "kwan",
+   "name": "Kwan",
+   "generated": null,
+   "words": 4669,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "pha-hii-dialect",
+   "name": "Pha Hii Dialect",
+   "generated": null,
+   "words": 4661,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "yeszeu",
+   "name": "Yeszeu",
+   "generated": null,
+   "words": 5697,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "liahou",
+   "name": "Liahou",
+   "generated": null,
+   "words": 5697,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "ywa",
+   "name": "Ywa",
+   "generated": null,
+   "words": 4666,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "tivela",
+   "name": "Tivela",
+   "generated": null,
+   "words": 4666,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "haouo",
+   "name": "Haouo",
+   "generated": null,
+   "words": 4666,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "shianwu",
+   "name": "Shianwu",
+   "generated": null,
+   "words": 4664,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "agai",
+   "name": "Agai",
+   "generated": null,
+   "words": 4669,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "baleen",
+   "name": "Baleen",
+   "generated": null,
+   "words": 5636,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "oucuo",
+   "name": "Oucuo",
+   "generated": null,
+   "words": 4669,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "troyssau",
+   "name": "Troyssau",
+   "generated": null,
+   "words": 4671,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "jotoro",
+   "name": "Jotoro",
+   "generated": null,
+   "words": 4732,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "vass",
+   "name": "Vass",
+   "generated": null,
+   "words": 4726,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "cakka-qiowa",
+   "name": "Cakka-Qiowa",
+   "generated": null,
+   "words": 5533,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "liuro",
+   "name": "Liuro",
+   "generated": null,
+   "words": 4672,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "ginupun",
+   "name": "Ginupun",
+   "generated": null,
+   "words": 4674,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "koamontol",
+   "name": "Koamontol",
+   "generated": null,
+   "words": 4670,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "zaahr",
+   "name": "Zaahr",
+   "generated": null,
+   "words": 4674,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "geroai",
+   "name": "Geroai",
+   "generated": null,
+   "words": 4670,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "beluue",
+   "name": "Beluue",
+   "generated": null,
+   "words": 4671,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "tanglea",
+   "name": "Tanglea",
+   "generated": null,
+   "words": 4673,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "kammai",
+   "name": "Kammai",
+   "generated": null,
+   "words": 4671,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "jeha",
+   "name": "Jeha",
+   "generated": null,
+   "words": 5919,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "khela",
+   "name": "Khela",
+   "generated": null,
+   "words": 5920,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "fanian",
+   "name": "Fanian",
+   "generated": null,
+   "words": 5485,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "fijani",
+   "name": "Fijani",
+   "generated": null,
+   "words": 5763,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "migokan",
+   "name": "Migokan",
+   "generated": null,
+   "words": 5594,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "oscairian",
+   "name": "Oscairian",
+   "generated": null,
+   "words": 5882,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "rickeic",
+   "name": "Rickeic",
+   "generated": null,
+   "words": 5695,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [
+     {
+      "gloss": "because",
+      "ipa": "ɕaf",
+      "faith": "Passanu",
+      "year": 650
+     },
+     {
+      "gloss": "than",
+      "ipa": "fəlamp",
+      "faith": "Passanu",
+      "year": 650
+     }
+    ],
+    "plurals": [],
+    "constructions": [
+     {
+      "kind": "connective",
+      "gloss": "because",
+      "year": 650,
+      "faith": "Passanu"
+     },
+     {
+      "kind": "connective",
+      "gloss": "than",
+      "year": 650,
+      "faith": "Passanu"
+     },
+     {
+      "kind": "order",
+      "parameter": "complementiser",
+      "everyday": "initial",
+      "formal": "final",
+      "year": 650,
+      "faith": "Passanu"
+     }
+    ]
+   }
+  },
+  {
+   "id": "shinamese",
+   "name": "Shinamese",
+   "generated": null,
+   "words": 5608,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "silin",
+   "name": "Silin",
+   "generated": null,
+   "words": 6263,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "hwewei-kaastini",
+   "name": "Hwewēi Kaastini",
+   "generated": "old-dialect",
+   "words": 5694,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "suenan",
+   "name": "Suenan",
+   "generated": null,
+   "words": 4727,
+   "relics": {
+    "total": 1,
+    "dialect": 0,
+    "lost": 1,
+    "doublets": 1,
+    "replaced": 0,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "nomadic",
+      "domain": "society",
+      "ipa": "nedel",
+      "from": "proto-irasumi",
+      "year": 1630,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "net͡ɕele",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "sanagaran",
+   "name": "Sanagaran",
+   "generated": null,
+   "words": 6031,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "ayrean",
+   "name": "Ayrean",
+   "generated": null,
+   "words": 5388,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "iainoan",
+   "name": "Iainoan",
+   "generated": null,
+   "words": 4577,
+   "relics": {
+    "total": 36,
+    "dialect": 36,
+    "lost": 0,
+    "doublets": 34,
+    "replaced": 4,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "sun",
+      "domain": "nature",
+      "ipa": "ɖena",
+      "from": "hirvani-iainoan",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ɖe̞ta",
+      "standardRetired": false
+     },
+     {
+      "gloss": "brother",
+      "domain": "kinship",
+      "ipa": "pnatni",
+      "from": "hirvani-iainoan",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "pnatone",
+      "standardRetired": false
+     },
+     {
+      "gloss": "cliff",
+      "domain": "nature",
+      "ipa": "ulni",
+      "from": "hirvani-iainoan",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ulne",
+      "standardRetired": false
+     },
+     {
+      "gloss": "whale",
+      "domain": "animal",
+      "ipa": "munetaːpu",
+      "from": "hirvani-iainoan",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "mune̞taːpu",
+      "standardRetired": false
+     },
+     {
+      "gloss": "statue",
+      "domain": "craft",
+      "ipa": "nenunapneni",
+      "from": "hirvani-iainoan",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ne̞nunapne̞ne",
+      "standardRetired": false
+     },
+     {
+      "gloss": "weather",
+      "domain": "weather",
+      "ipa": "amlo",
+      "from": "hirvani-iainoan",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ame̞lo",
+      "standardRetired": false
+     },
+     {
+      "gloss": "situation",
+      "domain": "cognition",
+      "ipa": "hje̞na",
+      "from": "hirvani-iainoan",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "hjeːta",
+      "standardRetired": false
+     },
+     {
+      "gloss": "cold (n)",
+      "domain": "weather",
+      "ipa": "aːmni",
+      "from": "hirvani-iainoan",
+      "year": 1605,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "aːmne",
+      "standardRetired": true
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "eina-iainoan",
+   "name": "Ẽina Iainoan",
+   "generated": "old-dialect",
+   "words": 4544,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "vayvelean",
+   "name": "Vayvelean",
+   "generated": null,
+   "words": 5650,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "ocunese",
+   "name": "Ocunese",
+   "generated": null,
+   "words": 5485,
+   "relics": {
+    "total": 42,
+    "dialect": 39,
+    "lost": 3,
+    "doublets": 41,
+    "replaced": 7,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "reed",
+      "domain": "plant",
+      "ipa": "naharu",
+      "from": "mureko-ocunese",
+      "year": 1620,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "nahɘru",
+      "standardRetired": false
+     },
+     {
+      "gloss": "cloth",
+      "domain": "craft",
+      "ipa": "seʔusa",
+      "from": "mureko-ocunese",
+      "year": 1620,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "sɘʔusa",
+      "standardRetired": false
+     },
+     {
+      "gloss": "frog",
+      "domain": "animal",
+      "ipa": "abu",
+      "from": "mureko-ocunese",
+      "year": 1620,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "apu",
+      "standardRetired": true
+     },
+     {
+      "gloss": "nut",
+      "domain": "plant",
+      "ipa": "nisaɡʷo̞nna",
+      "from": "mureko-ocunese",
+      "year": 1620,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "nisaɡʷunna",
+      "standardRetired": false
+     },
+     {
+      "gloss": "turtle",
+      "domain": "animal",
+      "ipa": "lat̪o̞",
+      "from": "mureko-ocunese",
+      "year": 1620,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "lat̪t̪u",
+      "standardRetired": false
+     },
+     {
+      "gloss": "bat (animal)",
+      "domain": "animal",
+      "ipa": "sinit͡ʃunni",
+      "from": "mureko-ocunese",
+      "year": 1620,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "sinjunni",
+      "standardRetired": false
+     },
+     {
+      "gloss": "parrot",
+      "domain": "animal",
+      "ipa": "mesahha",
+      "from": "mureko-ocunese",
+      "year": 1620,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "mɘsjaffa",
+      "standardRetired": false
+     },
+     {
+      "gloss": "oats",
+      "domain": "plant",
+      "ipa": "ro̞salassi",
+      "from": "mureko-ocunese",
+      "year": 1620,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "rusjalassi",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "sadainite",
+   "name": "Sadainite",
+   "generated": null,
+   "words": 5060,
+   "relics": {
+    "total": 7,
+    "dialect": 0,
+    "lost": 7,
+    "doublets": 7,
+    "replaced": 0,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "leather",
+      "domain": "craft",
+      "ipa": "harifaripʲa",
+      "from": "proto-kuhn",
+      "year": 1015,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "harifripʲa",
+      "standardRetired": false
+     },
+     {
+      "gloss": "wagon",
+      "domain": "tool",
+      "ipa": "loʃahhu",
+      "from": "proto-kuhn",
+      "year": 1015,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "liʃahhu",
+      "standardRetired": false
+     },
+     {
+      "gloss": "chimney",
+      "domain": "dwelling",
+      "ipa": "t̪ʰopjaloʔwi",
+      "from": "proto-kuhn",
+      "year": 1015,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "t̪ʰipjaloʔwi",
+      "standardRetired": false
+     },
+     {
+      "gloss": "earthquake",
+      "domain": "nature",
+      "ipa": "pə˨fjuhari",
+      "from": "proto-kuhn",
+      "year": 1015,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "pfjuhri",
+      "standardRetired": false
+     },
+     {
+      "gloss": "strait",
+      "domain": "nature",
+      "ipa": "wofaʃʃa",
+      "from": "proto-kuhn",
+      "year": 1015,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "wifaʃʃa",
+      "standardRetired": false
+     },
+     {
+      "gloss": "fossil",
+      "domain": "nature",
+      "ipa": "pʲa˨ruharu",
+      "from": "proto-kuhn",
+      "year": 1015,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "pʲa˨ruhru",
+      "standardRetired": false
+     },
+     {
+      "gloss": "place of date (fruit)",
+      "domain": "plant",
+      "ipa": "aʃu˨hariʃe",
+      "from": "proto-kuhn",
+      "year": 1015,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "aʃu˨hriʃe",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "selajan",
+   "name": "Selajan",
+   "generated": null,
+   "words": 4935,
+   "relics": {
+    "total": 8,
+    "dialect": 0,
+    "lost": 8,
+    "doublets": 7,
+    "replaced": 0,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "rain",
+      "domain": "weather",
+      "ipa": "liro",
+      "from": "proto-kuhn",
+      "year": 1745,
+      "type": "lost",
+      "kind": "own-word",
+      "standard": "t̪ʰaliro",
+      "standardRetired": false
+     },
+     {
+      "gloss": "reed",
+      "domain": "plant",
+      "ipa": "naharu",
+      "from": "proto-kuhn",
+      "year": 1745,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "nahru",
+      "standardRetired": false
+     },
+     {
+      "gloss": "snail",
+      "domain": "animal",
+      "ipa": "t̪ʰjod͡ʒaθaroro",
+      "from": "proto-kuhn",
+      "year": 1745,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "t̪ʰjod͡ʒahroro",
+      "standardRetired": false
+     },
+     {
+      "gloss": "orchard",
+      "domain": "agriculture",
+      "ipa": "ruɡʷaθja",
+      "from": "proto-kuhn",
+      "year": 1745,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "ruɡʷahja",
+      "standardRetired": false
+     },
+     {
+      "gloss": "guilt",
+      "domain": "cognition",
+      "ipa": "nəd͡ʒahariharu",
+      "from": "proto-kuhn",
+      "year": 1745,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "nid͡ʒahriharu",
+      "standardRetired": false
+     },
+     {
+      "gloss": "geography",
+      "domain": "cognition",
+      "ipa": "ʃəθiʔpahi",
+      "from": "proto-kuhn",
+      "year": 1745,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "ʃihiʔpahi",
+      "standardRetired": false
+     },
+     {
+      "gloss": "limestone",
+      "domain": "nature",
+      "ipa": "d͡ʒit̪it̪aθarad͡ʒa",
+      "from": "proto-kuhn",
+      "year": 1745,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "d͡ʒit̪it̪ahrad͡ʒa",
+      "standardRetired": false
+     },
+     {
+      "gloss": "deposit",
+      "domain": "nature",
+      "ipa": "bθalθowi",
+      "from": "proto-kuhn",
+      "year": 1745,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "bhalhowi",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "vekura-ocunese",
+   "name": "Vekura Ocunese",
+   "generated": "old-dialect",
+   "words": 4548,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "dorimian",
+   "name": "Dorimian",
+   "generated": null,
+   "words": 5924,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "anymnan",
+   "name": "Anymnan",
+   "generated": null,
+   "words": 6823,
+   "relics": {
+    "total": 52,
+    "dialect": 52,
+    "lost": 0,
+    "doublets": 50,
+    "replaced": 11,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "build",
+      "domain": "craft",
+      "ipa": "mri˥",
+      "from": "altorg-anymnan",
+      "year": 1600,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "miri˥",
+      "standardRetired": true
+     },
+     {
+      "gloss": "lead",
+      "domain": "society",
+      "ipa": "taːwarut",
+      "from": "altorg-anymnan",
+      "year": 1600,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "taːwerut",
+      "standardRetired": false
+     },
+     {
+      "gloss": "hawk",
+      "domain": "animal",
+      "ipa": "ruʃwi˥kʷ",
+      "from": "altorg-anymnan",
+      "year": 1600,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ruʃiwi˥kʷ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "heron",
+      "domain": "animal",
+      "ipa": "hanuhihilt͡ɕi",
+      "from": "altorg-anymnan",
+      "year": 1600,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "hanuhihit͡ɕt͡ɕi",
+      "standardRetired": false
+     },
+     {
+      "gloss": "fig",
+      "domain": "plant",
+      "ipa": "ĩmhitupaː˥",
+      "from": "altorg-anymnan",
+      "year": 1600,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ĩhhitupaː˥",
+      "standardRetired": false
+     },
+     {
+      "gloss": "hemp",
+      "domain": "plant",
+      "ipa": "niʃarilo˥l",
+      "from": "altorg-anymnan",
+      "year": 1600,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "niʃerilo˥l",
+      "standardRetired": false
+     },
+     {
+      "gloss": "mast",
+      "domain": "tool",
+      "ipa": "wãmlaʃ",
+      "from": "altorg-anymnan",
+      "year": 1600,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "wamilaʃ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "livestock",
+      "domain": "agriculture",
+      "ipa": "rjupahilni",
+      "from": "altorg-anymnan",
+      "year": 1600,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "rjupahini",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "finaean",
+   "name": "Finaean",
+   "generated": null,
+   "words": 5528,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "onphellan",
+   "name": "Onphellan",
+   "generated": null,
+   "words": 5374,
+   "relics": {
+    "total": 6,
+    "dialect": 0,
+    "lost": 6,
+    "doublets": 6,
+    "replaced": 0,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "reap",
+      "domain": "agriculture",
+      "ipa": "mi˥",
+      "from": "proto-pyrru-kanqer",
+      "year": 1720,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "me",
+      "standardRetired": false
+     },
+     {
+      "gloss": "love",
+      "domain": "cognition",
+      "ipa": "jeːhi˥t͡ʃ",
+      "from": "proto-pyrru-kanqer",
+      "year": 1720,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "d͡ʑeːhi˥t͡ʃ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "graze",
+      "domain": "agriculture",
+      "ipa": "ralmjali˥njaː",
+      "from": "proto-pyrru-kanqer",
+      "year": 1720,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "ralmjalẽn",
+      "standardRetired": false
+     },
+     {
+      "gloss": "reef",
+      "domain": "nature",
+      "ipa": "turjaraː˥",
+      "from": "proto-pyrru-kanqer",
+      "year": 1720,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "tuːjaraː˥",
+      "standardRetired": false
+     },
+     {
+      "gloss": "the act of fast (abstain)ing",
+      "domain": "food",
+      "ipa": "tjarjari˥njaː˥",
+      "from": "proto-pyrru-kanqer",
+      "year": 1720,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "tjaːjarẽnjaː˥",
+      "standardRetired": false
+     },
+     {
+      "gloss": "waterfalls collectively",
+      "domain": "nature",
+      "ipa": "i˥t͡ʃjaruhoː˥p",
+      "from": "proto-pyrru-kanqer",
+      "year": 1720,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "et͡ʃjaruhoː˥p",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [
+     {
+      "gloss": "or",
+      "ipa": "pi˥wwe",
+      "faith": "Kallimethra",
+      "year": 1720
+     }
+    ],
+    "plurals": [],
+    "constructions": [
+     {
+      "kind": "connective",
+      "gloss": "or",
+      "year": 1720,
+      "faith": "Kallimethra"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mylanese",
+   "name": "Mylanese",
+   "generated": null,
+   "words": 6285,
+   "relics": {
+    "total": 81,
+    "dialect": 75,
+    "lost": 6,
+    "doublets": 75,
+    "replaced": 13,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "spider",
+      "domain": "animal",
+      "ipa": "kileːfinʲeːl",
+      "from": "jokla-mylanese",
+      "year": 1615,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "kilʲifinʲal",
+      "standardRetired": false
+     },
+     {
+      "gloss": "dew",
+      "domain": "weather",
+      "ipa": "trʲeːθθʲan",
+      "from": "jokla-mylanese",
+      "year": 1615,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "trʲiθθʲan",
+      "standardRetired": false
+     },
+     {
+      "gloss": "cub",
+      "domain": "animal",
+      "ipa": "θʲeːhrʲatti",
+      "from": "jokla-mylanese",
+      "year": 1615,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "θʲihrʲatt",
+      "standardRetired": false
+     },
+     {
+      "gloss": "sausage",
+      "domain": "food",
+      "ipa": "xonneːθ",
+      "from": "jokla-mylanese",
+      "year": 1615,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "xʷonnʲiθ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "box",
+      "domain": "tool",
+      "ipa": "hnʲinʲxeːθ",
+      "from": "jokla-mylanese",
+      "year": 1615,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "hnʲiɴkiθ",
+      "standardRetired": true
+     },
+     {
+      "gloss": "tile",
+      "domain": "dwelling",
+      "ipa": "trʲeːθhaθheːl",
+      "from": "jokla-mylanese",
+      "year": 1615,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "trʲiθhaθhal",
+      "standardRetired": false
+     },
+     {
+      "gloss": "meadow",
+      "domain": "agriculture",
+      "ipa": "ʈeːtrʲaθʲeːx",
+      "from": "jokla-mylanese",
+      "year": 1615,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ʈitʼrʲaθʲix",
+      "standardRetired": false
+     },
+     {
+      "gloss": "crop",
+      "domain": "agriculture",
+      "ipa": "hitɕeːθ",
+      "from": "jokla-mylanese",
+      "year": 1615,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "hitʼɕiθ",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [
+     {
+      "gloss": "scripture",
+      "ipa": "nʲamʲasija",
+      "plural": "namasijan"
+     }
+    ],
+    "constructions": [
+     {
+      "kind": "plural",
+      "gloss": "scripture",
+      "year": 1545,
+      "faith": "Imarel"
+     }
+    ]
+   }
+  },
+  {
+   "id": "hyelenian",
+   "name": "Hyelenian",
+   "generated": null,
+   "words": 4508,
+   "relics": {
+    "total": 5,
+    "dialect": 0,
+    "lost": 5,
+    "doublets": 5,
+    "replaced": 0,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "pea",
+      "domain": "plant",
+      "ipa": "lurefaserex",
+      "from": "proto-tabber-nij",
+      "year": 1745,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "lurefasrex",
+      "standardRetired": false
+     },
+     {
+      "gloss": "boulder",
+      "domain": "nature",
+      "ipa": "ʈe˨mlite˨p",
+      "from": "proto-tabber-nij",
+      "year": 1745,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "he˨mlite˨p",
+      "standardRetired": false
+     },
+     {
+      "gloss": "limestone",
+      "domain": "nature",
+      "ipa": "ake˨ʃe˨sef",
+      "from": "proto-tabber-nij",
+      "year": 1745,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "ake˨ʃi˨sef",
+      "standardRetired": false
+     },
+     {
+      "gloss": "of or like orchard",
+      "domain": "agriculture",
+      "ipa": "ʈeʃa˨ʃe˨heri˥h",
+      "from": "proto-tabber-nij",
+      "year": 1745,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "heha˨ʃe˨heri˥h",
+      "standardRetired": false
+     },
+     {
+      "gloss": "erupt again and again",
+      "domain": "nature",
+      "ipa": "herarehero˨seriːl",
+      "from": "proto-tabber-nij",
+      "year": 1745,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "herareheruseriːl",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "tauber",
+   "name": "Tauber",
+   "generated": null,
+   "words": 5833,
+   "relics": {
+    "total": 75,
+    "dialect": 70,
+    "lost": 5,
+    "doublets": 74,
+    "replaced": 10,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "spring (water)",
+      "domain": "nature",
+      "ipa": "fo˨t͡ɕo̞ʃ",
+      "from": "ethu-tauber",
+      "year": 1630,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "fo̞ɕe˨ʃa",
+      "standardRetired": false
+     },
+     {
+      "gloss": "mule",
+      "domain": "animal",
+      "ipa": "tulli",
+      "from": "ethu-tauber",
+      "year": 1630,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "tulela",
+      "standardRetired": false
+     },
+     {
+      "gloss": "kernel",
+      "domain": "plant",
+      "ipa": "t͡ɕa˨lo̞",
+      "from": "ethu-tauber",
+      "year": 1630,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ɕa˨le",
+      "standardRetired": false
+     },
+     {
+      "gloss": "oats",
+      "domain": "plant",
+      "ipa": "laʃʃiʃʃo̞x",
+      "from": "ethu-tauber",
+      "year": 1630,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "helafeʃiʃʃe˨xa",
+      "standardRetired": false
+     },
+     {
+      "gloss": "resin",
+      "domain": "plant",
+      "ipa": "t͡ɕat͡ɕt͡ɕa˨hhi",
+      "from": "ethu-tauber",
+      "year": 1630,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ɕaleɕa˨reha",
+      "standardRetired": false
+     },
+     {
+      "gloss": "craftsman",
+      "domain": "craft",
+      "ipa": "to˨fo̞ro˨mmo̞",
+      "from": "ethu-tauber",
+      "year": 1630,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "to̞fero̞mme",
+      "standardRetired": false
+     },
+     {
+      "gloss": "pen",
+      "domain": "craft",
+      "ipa": "mat͡ɕo̞na˥l",
+      "from": "ethu-tauber",
+      "year": 1630,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "maɕe˨na˥la",
+      "standardRetired": false
+     },
+     {
+      "gloss": "comet",
+      "domain": "nature",
+      "ipa": "xuʃʃo̞ʃ",
+      "from": "ethu-tauber",
+      "year": 1630,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "xuʃʃe˨ʃa",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "toroait",
+   "name": "Toroait",
+   "generated": null,
+   "words": 5266,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "dalaleru-mylanese",
+   "name": "Dalalëru Mylanese",
+   "generated": "old-dialect",
+   "words": 4508,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "gngikzara-mylanese",
+   "name": "Gngikzara Mylanese",
+   "generated": "old-dialect",
+   "words": 4585,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "hehu-tauber",
+   "name": "Hehu Tauber",
+   "generated": "old-dialect",
+   "words": 4727,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "loghmi",
+   "name": "Loghmi",
+   "generated": null,
+   "words": 5029,
+   "relics": {
+    "total": 11,
+    "dialect": 0,
+    "lost": 11,
+    "doublets": 10,
+    "replaced": 0,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "cloud",
+      "domain": "weather",
+      "ipa": "makete",
+      "from": "proto-tainabide",
+      "year": 1560,
+      "type": "lost",
+      "kind": "own-word",
+      "standard": "ki˨ɾ",
+      "standardRetired": true
+     },
+     {
+      "gloss": "spirit",
+      "domain": "religion",
+      "ipa": "humahu",
+      "from": "proto-tainabide",
+      "year": 1560,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "hũmh",
+      "standardRetired": false
+     },
+     {
+      "gloss": "thorn",
+      "domain": "plant",
+      "ipa": "retete˦n",
+      "from": "proto-tainabide",
+      "year": 1560,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "ti˨ɾ",
+      "standardRetired": true
+     },
+     {
+      "gloss": "glass",
+      "domain": "craft",
+      "ipa": "ja",
+      "from": "proto-tainabide",
+      "year": 1560,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "ha˦",
+      "standardRetired": false
+     },
+     {
+      "gloss": "heat",
+      "domain": "weather",
+      "ipa": "hefelre˦",
+      "from": "proto-tainabide",
+      "year": 1560,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "hi˦l",
+      "standardRetired": false
+     },
+     {
+      "gloss": "willow",
+      "domain": "plant",
+      "ipa": "mahure˦kakar",
+      "from": "proto-tainabide",
+      "year": 1560,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "mahu˦ɾekka˦ɾ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "master",
+      "domain": "society",
+      "ipa": "fe˦he˦kape˦run",
+      "from": "proto-tainabide",
+      "year": 1560,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "fi˦hi˦ka˨pjaɾ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "platform",
+      "domain": "dwelling",
+      "ipa": "re˦ne˦tana",
+      "from": "proto-tainabide",
+      "year": 1560,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "neɾ",
+      "standardRetired": true
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [
+     {
+      "gloss": "because",
+      "ipa": "safaɾ",
+      "faith": "Kelhari",
+      "year": 1325
+     }
+    ],
+    "plurals": [
+     {
+      "gloss": "virtue",
+      "ipa": "tu˨sjaɾuɾsɜ˦s",
+      "plural": "tusjaɾuɾasɜsɾa"
+     }
+    ],
+    "constructions": [
+     {
+      "kind": "connective",
+      "gloss": "because",
+      "year": 1325,
+      "faith": "Kelhari",
+      "inherited": "mintarchesee"
+     },
+     {
+      "kind": "plural",
+      "gloss": "virtue",
+      "year": 1325,
+      "faith": "Kelhari",
+      "inherited": "mintarchesee"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ikzen",
+   "name": "Ikzen",
+   "generated": null,
+   "words": 6778,
+   "relics": {
+    "total": 59,
+    "dialect": 45,
+    "lost": 14,
+    "doublets": 56,
+    "replaced": 4,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "dust",
+      "domain": "nature",
+      "ipa": "zapi˦",
+      "from": "proto-tainabide",
+      "year": 1555,
+      "type": "lost",
+      "kind": "own-word",
+      "standard": "sa˥ɸre",
+      "standardRetired": false
+     },
+     {
+      "gloss": "gourd",
+      "domain": "plant",
+      "ipa": "ti˦ŋki˦njute",
+      "from": "proto-tainabide",
+      "year": 1555,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "ɕĩ˦ŋkĩ˦njus",
+      "standardRetired": false
+     },
+     {
+      "gloss": "hurry",
+      "domain": "motion",
+      "ipa": "hi˦panjan",
+      "from": "proto-tainabide",
+      "year": 1555,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "pãn",
+      "standardRetired": false
+     },
+     {
+      "gloss": "button",
+      "domain": "craft",
+      "ipa": "tɜrfehi˦",
+      "from": "proto-tainabide",
+      "year": 1555,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "tjɜɾfi˦h",
+      "standardRetired": false
+     },
+     {
+      "gloss": "novel",
+      "domain": "craft",
+      "ipa": "eti˦rli˦",
+      "from": "proto-tainabide",
+      "year": 1555,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "eti˨ɾ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "the act of weaving",
+      "domain": "craft",
+      "ipa": "i˦hmanhana",
+      "from": "proto-tainabide",
+      "year": 1555,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "emãnh",
+      "standardRetired": false
+     },
+     {
+      "gloss": "oak",
+      "domain": "plant",
+      "ipa": "rapejaha",
+      "from": "proto-tainabide",
+      "year": 1565,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "ɾapi˨j",
+      "standardRetired": false
+     },
+     {
+      "gloss": "lead (metal)",
+      "domain": "craft",
+      "ipa": "ki˦ŋi˦petunun",
+      "from": "proto-tainabide",
+      "year": 1565,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "ki˦ŋepi˨ɾ",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [
+     {
+      "gloss": "because",
+      "ipa": "safaɾ",
+      "faith": "Kelhari",
+      "year": 1325
+     }
+    ],
+    "plurals": [
+     {
+      "gloss": "virtue",
+      "ipa": "tu˨sjaɾuɾsɜ˦s",
+      "plural": "tusjaɾuɾasɜsɾa"
+     }
+    ],
+    "constructions": [
+     {
+      "kind": "connective",
+      "gloss": "because",
+      "year": 1325,
+      "faith": "Kelhari",
+      "inherited": "mintarchesee"
+     },
+     {
+      "kind": "plural",
+      "gloss": "virtue",
+      "year": 1325,
+      "faith": "Kelhari",
+      "inherited": "mintarchesee"
+     }
+    ]
+   }
+  },
+  {
+   "id": "urbiqu",
+   "name": "Urbiqu",
+   "generated": null,
+   "words": 5976,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [
+     {
+      "gloss": "but",
+      "ipa": "sɜsanɜ",
+      "faith": "Kelhari",
+      "year": 1325
+     },
+     {
+      "gloss": "or",
+      "ipa": "βinoβɜ",
+      "faith": "Kelhari",
+      "year": 1325
+     }
+    ],
+    "plurals": [],
+    "constructions": [
+     {
+      "kind": "connective",
+      "gloss": "but",
+      "year": 1325,
+      "faith": "Kelhari",
+      "inherited": "eserign"
+     },
+     {
+      "kind": "connective",
+      "gloss": "or",
+      "year": 1325,
+      "faith": "Kelhari",
+      "inherited": "eserign"
+     }
+    ]
+   }
+  },
+  {
+   "id": "duhmi",
+   "name": "Duhmi",
+   "generated": null,
+   "words": 5515,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [
+     {
+      "gloss": "but",
+      "ipa": "sɜsan",
+      "faith": "Kelhari",
+      "year": 1325
+     },
+     {
+      "gloss": "or",
+      "ipa": "ɸinoɸ",
+      "faith": "Kelhari",
+      "year": 1325
+     }
+    ],
+    "plurals": [],
+    "constructions": [
+     {
+      "kind": "connective",
+      "gloss": "but",
+      "year": 1325,
+      "faith": "Kelhari",
+      "inherited": "eserign"
+     },
+     {
+      "kind": "connective",
+      "gloss": "or",
+      "year": 1325,
+      "faith": "Kelhari",
+      "inherited": "eserign"
+     }
+    ]
+   }
+  },
+  {
+   "id": "seljan",
+   "name": "Seljan",
+   "generated": null,
+   "words": 8256,
+   "relics": {
+    "total": 106,
+    "dialect": 105,
+    "lost": 1,
+    "doublets": 96,
+    "replaced": 10,
+    "merged": 2,
+    "examples": [
+     {
+      "gloss": "current (water)",
+      "domain": "nature",
+      "ipa": "rarukarnafi",
+      "from": "proto-tainabide",
+      "year": 1480,
+      "type": "lost",
+      "kind": "doublet",
+      "standard": "ɾjaɾuɡjaɾnat",
+      "standardRetired": false
+     },
+     {
+      "gloss": "fog",
+      "domain": "weather",
+      "ipa": "fi˥pɜ",
+      "from": "xiryel-seljan",
+      "year": 1600,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "hi˥p",
+      "standardRetired": false
+     },
+     {
+      "gloss": "pot",
+      "domain": "tool",
+      "ipa": "fwaɡɜ",
+      "from": "xiryel-seljan",
+      "year": 1600,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "hwa",
+      "standardRetired": true
+     },
+     {
+      "gloss": "skull",
+      "domain": "body",
+      "ipa": "kaddeːɲɜ",
+      "from": "xiryel-seljan",
+      "year": 1600,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "kãnde",
+      "standardRetired": false
+     },
+     {
+      "gloss": "home",
+      "domain": "dwelling",
+      "ipa": "faː˥ɕɜ",
+      "from": "xiryel-seljan",
+      "year": 1600,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ha˥ɕ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "ram",
+      "domain": "animal",
+      "ipa": "ahharɜ",
+      "from": "xiryel-seljan",
+      "year": 1600,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "aɾhjaɾ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "cock",
+      "domain": "animal",
+      "ipa": "fuɲɜkɜ",
+      "from": "xiryel-seljan",
+      "year": 1600,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "fuɲɜk",
+      "standardRetired": true
+     },
+     {
+      "gloss": "saw",
+      "domain": "tool",
+      "ipa": "urɜ",
+      "from": "xiryel-seljan",
+      "year": 1600,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "uɾ",
+      "standardRetired": true
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "lyeiryal-ikzen",
+   "name": "Lyeiryal Ikzen",
+   "generated": "old-dialect",
+   "words": 4602,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "verstian",
+   "name": "Verstian",
+   "generated": null,
+   "words": 5740,
+   "relics": {
+    "total": 53,
+    "dialect": 53,
+    "lost": 0,
+    "doublets": 53,
+    "replaced": 11,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "shadow",
+      "domain": "nature",
+      "ipa": "nal",
+      "from": "ralut-verstian",
+      "year": 1615,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "nilu",
+      "standardRetired": true
+     },
+     {
+      "gloss": "spring (water)",
+      "domain": "nature",
+      "ipa": "hɔriː",
+      "from": "ralut-verstian",
+      "year": 1615,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ho̞ːriː",
+      "standardRetired": true
+     },
+     {
+      "gloss": "berry",
+      "domain": "plant",
+      "ipa": "k͡pahure˥jalk͡pi",
+      "from": "ralut-verstian",
+      "year": 1615,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "kahurijakku",
+      "standardRetired": false
+     },
+     {
+      "gloss": "basket",
+      "domain": "tool",
+      "ipa": "le˥m",
+      "from": "ralut-verstian",
+      "year": 1615,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "limu",
+      "standardRetired": false
+     },
+     {
+      "gloss": "news",
+      "domain": "speech",
+      "ipa": "humo̞ːrak͡p",
+      "from": "ralut-verstian",
+      "year": 1615,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "humo̞ːraku",
+      "standardRetired": false
+     },
+     {
+      "gloss": "moth",
+      "domain": "animal",
+      "ipa": "tarahak͡puɴk͡parak͡p",
+      "from": "ralut-verstian",
+      "year": 1615,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "dirahatukkiraku",
+      "standardRetired": true
+     },
+     {
+      "gloss": "apple",
+      "domain": "plant",
+      "ipa": "hoːhjiːlrjal",
+      "from": "ralut-verstian",
+      "year": 1615,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "hoːhjiːlrjalu",
+      "standardRetired": false
+     },
+     {
+      "gloss": "millet",
+      "domain": "plant",
+      "ipa": "uruh",
+      "from": "ralut-verstian",
+      "year": 1615,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "uruhu",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "desakian",
+   "name": "Desakian",
+   "generated": null,
+   "words": 4732,
+   "relics": {
+    "total": 49,
+    "dialect": 48,
+    "lost": 1,
+    "doublets": 47,
+    "replaced": 14,
+    "merged": 2,
+    "examples": [
+     {
+      "gloss": "beer",
+      "domain": "food",
+      "ipa": "lalunaː˥t",
+      "from": "velthura-desakian",
+      "year": 1610,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "lallunaː˥t",
+      "standardRetired": false
+     },
+     {
+      "gloss": "valley",
+      "domain": "nature",
+      "ipa": "rerenato̞ːrete",
+      "from": "velthura-desakian",
+      "year": 1610,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "rerenato̞ːreɕe",
+      "standardRetired": true
+     },
+     {
+      "gloss": "dam",
+      "domain": "agriculture",
+      "ipa": "kurulumlarek",
+      "from": "velthura-desakian",
+      "year": 1610,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "k͡purulumlarek",
+      "standardRetired": false
+     },
+     {
+      "gloss": "drought",
+      "domain": "agriculture",
+      "ipa": "raːnenalnjaːte",
+      "from": "velthura-desakian",
+      "year": 1610,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "raːnenalnjaːɕe",
+      "standardRetired": false
+     },
+     {
+      "gloss": "blizzard",
+      "domain": "weather",
+      "ipa": "le˥le̞˥he",
+      "from": "velthura-desakian",
+      "year": 1610,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ləleːhe",
+      "standardRetired": false
+     },
+     {
+      "gloss": "union",
+      "domain": "society",
+      "ipa": "hɔreha",
+      "from": "velthura-desakian",
+      "year": 1610,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ho̞ːreha",
+      "standardRetired": false
+     },
+     {
+      "gloss": "mistake",
+      "domain": "cognition",
+      "ipa": "hjaraːteral",
+      "from": "velthura-desakian",
+      "year": 1610,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "hjaraːɕerall",
+      "standardRetired": false
+     },
+     {
+      "gloss": "category",
+      "domain": "cognition",
+      "ipa": "kɔjal",
+      "from": "velthura-desakian",
+      "year": 1610,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ko̞ːrjal",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "hyian",
+   "name": "Hyian",
+   "generated": null,
+   "words": 4628,
+   "relics": {
+    "total": 56,
+    "dialect": 56,
+    "lost": 0,
+    "doublets": 51,
+    "replaced": 4,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "reed",
+      "domain": "plant",
+      "ipa": "kuratariːrah",
+      "from": "raraye-hyian",
+      "year": 1610,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "kureriːtuh",
+      "standardRetired": false
+     },
+     {
+      "gloss": "spring (water)",
+      "domain": "nature",
+      "ipa": "hariː",
+      "from": "raraye-hyian",
+      "year": 1610,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "hɔːriː",
+      "standardRetired": false
+     },
+     {
+      "gloss": "cave",
+      "domain": "nature",
+      "ipa": "tajareː˥h",
+      "from": "raraye-hyian",
+      "year": 1610,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "teːjuzeː˥h",
+      "standardRetired": false
+     },
+     {
+      "gloss": "ram",
+      "domain": "animal",
+      "ipa": "kumʲamliːmlajal",
+      "from": "raraye-hyian",
+      "year": 1610,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "kumʲemlemleʃjal",
+      "standardRetired": false
+     },
+     {
+      "gloss": "grove",
+      "domain": "plant",
+      "ipa": "aː˥r",
+      "from": "raraye-hyian",
+      "year": 1610,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "aː˥",
+      "standardRetired": false
+     },
+     {
+      "gloss": "loom",
+      "domain": "tool",
+      "ipa": "mlumlakeːkra",
+      "from": "raraye-hyian",
+      "year": 1610,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "mlumlaʃeːkra",
+      "standardRetired": false
+     },
+     {
+      "gloss": "brick",
+      "domain": "dwelling",
+      "ipa": "taralriːhralak",
+      "from": "raraye-hyian",
+      "year": 1610,
+      "type": "dialect",
+      "kind": "own-word",
+      "standard": "hja˥l",
+      "standardRetired": false
+     },
+     {
+      "gloss": "eclipse",
+      "domain": "nature",
+      "ipa": "jajarwa",
+      "from": "raraye-hyian",
+      "year": 1610,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "je̞jatɔːwe",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "iarevan",
+   "name": "Iarevan",
+   "generated": null,
+   "words": 4633,
+   "relics": {
+    "total": 59,
+    "dialect": 59,
+    "lost": 0,
+    "doublets": 55,
+    "replaced": 5,
+    "merged": 0,
+    "examples": [
+     {
+      "gloss": "shell",
+      "domain": "animal",
+      "ipa": "hoːkʷroː",
+      "from": "yelaru-iarevan",
+      "year": 1635,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "huʔru",
+      "standardRetired": false
+     },
+     {
+      "gloss": "berry",
+      "domain": "plant",
+      "ipa": "tahoːrijalkʷi",
+      "from": "yelaru-iarevan",
+      "year": 1635,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ʔahurijal",
+      "standardRetired": false
+     },
+     {
+      "gloss": "rope (thick)",
+      "domain": "tool",
+      "ipa": "hoːhd͡ʑi",
+      "from": "yelaru-iarevan",
+      "year": 1635,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "huhd͡ʑi",
+      "standardRetired": true
+     },
+     {
+      "gloss": "dream",
+      "domain": "cognition",
+      "ipa": "hihikʷ",
+      "from": "yelaru-iarevan",
+      "year": 1635,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "hihiʔ",
+      "standardRetired": false
+     },
+     {
+      "gloss": "vulture",
+      "domain": "animal",
+      "ipa": "ramlilnital",
+      "from": "yelaru-iarevan",
+      "year": 1635,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "ramlilniʔal",
+      "standardRetired": false
+     },
+     {
+      "gloss": "tea",
+      "domain": "food",
+      "ipa": "niniti",
+      "from": "yelaru-iarevan",
+      "year": 1635,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "niniʔi",
+      "standardRetired": false
+     },
+     {
+      "gloss": "slice",
+      "domain": "food",
+      "ipa": "hiroːtirikʷroːmljaː",
+      "from": "yelaru-iarevan",
+      "year": 1635,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "hiruʔiriʔrumljaː",
+      "standardRetired": false
+     },
+     {
+      "gloss": "tanner",
+      "domain": "craft",
+      "ipa": "hidrakʷirih",
+      "from": "yelaru-iarevan",
+      "year": 1635,
+      "type": "dialect",
+      "kind": "doublet",
+      "standard": "hidratirih",
+      "standardRetired": false
+     }
+    ]
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "mihilian",
+   "name": "Mihilian",
+   "generated": null,
+   "words": 4584,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "ilarara-desakian",
+   "name": "Ilarara Desakian",
+   "generated": "old-dialect",
+   "words": 4608,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "panerira-desakian",
+   "name": "Panerira Desakian",
+   "generated": "old-dialect",
+   "words": 4577,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "yeevu-hyian",
+   "name": "Yeevu Hyian",
+   "generated": "old-dialect",
+   "words": 4576,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "yhyeevu-iarevan",
+   "name": "Yhyeevu Iarevan",
+   "generated": "old-dialect",
+   "words": 4579,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "yerural-iarevan",
+   "name": "Yerural Iarevan",
+   "generated": "old-dialect",
+   "words": 4581,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  },
+  {
+   "id": "trenz",
+   "name": "Trenz",
+   "generated": null,
+   "words": 4406,
+   "relics": {
+    "total": 0,
+    "dialect": 0,
+    "lost": 0,
+    "doublets": 0,
+    "replaced": 0,
+    "merged": 0,
+    "examples": []
+   },
+   "holy": {
+    "connectives": [],
+    "plurals": [],
+    "constructions": []
+   }
+  }
+ ]
+}

@@ -1356,6 +1356,45 @@ section('Colour terms, number bases, naming customs, script direction (19 Dec 20
     eq('a rotated line of writing runs down the page', turnedDirection({ direction: 'ltr' }, { turn: 'rotate', across: 'rtl' }), 'ttb');
 }
 
+section('Dead dialects leave words; holy languages lend written grammar (20 Dec 2026)');
+{
+    const { relicEvents, relicLoans, RELIC_CAP } = await import('../js/engine/lexicon/relics.js');
+    const { holyGrammar, CONNECTIVES } = await import('../js/engine/lexicon/holy-grammar.js');
+    const tree = [
+        { id: 'old', name: 'Old', born: 0, diverged: true },
+        { id: 'std', name: 'Std', born: 500, parentId: 'old', relation: 'branch' },
+        { id: 'north-std', name: 'North Std', born: 450, died: 1400, parentId: 'old', relation: 'branch', generated: 'old-dialect' },
+        { id: 'south-std', name: 'South Std', born: 450, parentId: 'old', relation: 'branch', generated: 'old-dialect' },
+    ];
+    const dialects = { languages: { std: { standard: 'std', dialects: [{ id: 'north-std', died: 1380 }, { id: 'south-std', died: null }] } } };
+    const evs = relicEvents(tree, dialects, null);
+    eq('only a dead dialect leaves words in its standard', evs.map((e) => `${e.fromId}>${e.toId}@${e.year}`).join(), 'north-std>std@1400');
+    ok('  and no more than the cap', evs.every((e) => e.share <= RELIC_CAP));
+    const word = (id, gloss, ipa, domain, pos = 'n') => ({ id, gloss, pos, domain, ipa, form: parseWord(ipa), rank: 500, class: 'n1' });
+    const inv = { consonants: ['p', 't', 'k', 'f', 's', 'v', 'm', 'n', 'l', 'r'].map((x) => parseWord(x)[0]), vowels: ['a', 'e', 'i', 'o', 'u'].map((x) => parseWord(x)[0]) };
+    const pt = { onset: { max: 2, repair: 'epenthesis' }, coda: { max: 1, allowed: ['n', 's', 'r', 'l'] } };
+    const std = { inventory: inv, phonotactics: pt, entries: [word('r0001', 'vat', 'fat', 'tool'), word('r0002', 'oak', 'aik', 'plant'), word('r0003', 'stone', 'stan', 'nature')] };
+    const dial = { inventory: inv, phonotactics: pt, entries: [word('r0001', 'vat', 'vat', 'tool'), word('r0002', 'oak', 'aik', 'plant'), word('r0009', 'stone', 'kar', 'nature')] };
+    const got = relicLoans(dial, std, { id: 'dialect:north-std', fromId: 'north-std', year: 1400, kind: 'dialect', type: 'dialect', share: 1, label: 'x' }, 'seed');
+    ok('a dialect form the standard says the same is never a loan', !got.some((e) => e.gloss === 'oak'), JSON.stringify(got.map((e) => e.gloss)));
+    ok('  a dialect form of the same word is a doublet (vat beside fat)', got.some((e) => e.gloss === 'vat' && e.loan.relic.kind === 'doublet'), JSON.stringify(got.map((e) => [e.gloss, e.loan.relic.kind])));
+    ok('  every relic is a dated loan', got.every((e) => e.enteredAt === 1400 && e.loan.from === 'north-std'));
+    const sacred = { langId: 'holy', inventory: inv, phonotactics: pt, syntax: { genitive: 'NGen' }, paradigm: { categories: { cases: [], numbers: ['SG'] } },
+        entries: CONNECTIVES.map(([g], i) => word(`c${i}`, g, ['lakin', 'ama', 've', 'ki', 'fakat', 'ime', 'ilu', 'ana', 'esa'][i], 'grammar', 'conj')) };
+    const believer = { inventory: inv, phonotactics: pt, syntax: { genitive: 'GenN' }, paradigm: { categories: { cases: [], numbers: ['SG'] } },
+        entries: CONNECTIVES.map(([g], i) => word(`n${i}`, g, ['po', 'te', 'mu', 'nu', 'ru', 'so', 'pi', 'ta', 'ke'][i], 'grammar', 'conj')) };
+    let lent = 0, calques = 0;
+    for (let i = 0; i < 400; i++) {
+        const g = holyGrammar('Faith', sacred, believer, 1200, [], (...k) => derive('t', i, ...k));
+        lent += g.loans.length;
+        calques += g.constructions.filter((c) => c.kind === 'order').length;
+        if (g.loans.some((e) => e.core || e.loan.displaces || e.register !== 'formal')) { ok('a learned connective is formal and never displaces the native one', false); break; }
+    }
+    const want = CONNECTIVES.reduce((s, [, p]) => s + p, 0);
+    ok(`holy connectives at their rates (${(lent / 400).toFixed(2)} a language, expected ${want.toFixed(2)})`, Math.abs(lent / 400 - want) < 0.2);
+    ok(`  a word-order calque where the orders differ, about a third of the time (${(calques / 400).toFixed(2)})`, calques / 400 > 0.2 && calques / 400 < 0.4);
+}
+
 // ===========================================================================
 console.log(`\n${'='.repeat(64)}`);
 if (failures.length) {
