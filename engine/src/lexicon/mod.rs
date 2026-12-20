@@ -38,3 +38,6 @@ pub mod modern;
 mod modern_data;
 pub mod faith;
 pub mod species;
+// --- lexicon/{relics, holy-grammar} (with project.rs) ---
+pub mod relics;
+pub mod holy_grammar;

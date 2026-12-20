@@ -58,6 +58,7 @@ impl World {
             domestication: read_json(root, "data/canon/domestication.json").filter(|v| !v.is_null()).map(Rc::new),
             environment: environment.map(Rc::new),
             faiths: read_json(root, "data/history/script-history.json").and_then(|v| nn(v.get("faiths")).cloned()).map(Rc::new),
+            dialects: read_json(root, "data/history/dialects.json").filter(|v| !v.is_null()).map(Rc::new),
         };
         let w = Rc::new(World {
             root: root.to_path_buf(), doc, configs, by_id, evidence, pinned, inputs,

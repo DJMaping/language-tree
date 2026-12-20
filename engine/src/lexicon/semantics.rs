@@ -218,7 +218,9 @@ pub fn apply_shifts(entries: &[Entry], events: &[ShiftEvent]) -> Vec<Entry> {
         moved.rest.insert("shifted".into(), json!({ "from": ev.from_gloss, "type": ev.kind, "year": ev.year, "attested": ev.attested }));
         let mut landed = ev.id.clone();
         let other_carrier = out.iter().enumerate().any(|(k, x)| k != i && !x.retired() && !truthy(x.get("paradigm")) && x.gloss == ev.from_gloss
-            && !(x.loan().is_some_and(|l| truthy(Some(l))) && !truthy(x.loan().and_then(|l| l.get("displaces")))));
+            && !(x.loan().is_some_and(|l| truthy(Some(l))) && !truthy(x.loan().and_then(|l| l.get("displaces"))))
+            // (a dead dialect's form is no other carrier: lexicon/relics.js relicWins)
+            && !truthy(x.loan().and_then(|l| l.get("relic"))));
         if other_carrier { out[i] = moved; } else {
             let id = format!("{}~{}", e.id, ev.to_gloss);
             if index.contains_key(&id) { continue; }

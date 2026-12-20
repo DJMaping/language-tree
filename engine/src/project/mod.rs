@@ -26,6 +26,7 @@ use crate::soundchange::generate::{generate_change_set, rate_warning, retime, Ed
 use crate::soundchange::rule::{apply_rule, RuleCtx};
 use crate::js::KeyOrder;
 use crate::types::{truthy, Entry, Inventory, Ph, Rest};
+use crate::lexicon::{holy_grammar, relics};
 use evolve::{apply_locks, apply_overrides, build_proto, evolve, nn, numv, rules_of, sget, tn, truncate_change_set, Convention, EvOpts, Phon};
 use indexmap::{IndexMap, IndexSet};
 use serde_json::{json, Map, Value};
@@ -70,6 +71,8 @@ pub struct Inputs {
     pub domestication: Option<Rc<Value>>,
     pub environment: Option<Rc<Value>>,
     pub faiths: Option<Rc<Value>>,
+    /// data/history/dialects.json (lexicon/relics.js)
+    pub dialects: Option<Rc<Value>>,
 }
 
 /// One contact event's raw result (contactEvent).
@@ -145,6 +148,10 @@ pub struct Project {
     places_cache: RefCell<HashMap<usize, Rc<Vec<(String, Value)>>>>,
     line_cache: RefCell<HashMap<String, Rc<HashSet<String>>>>,
     resolving: RefCell<HashSet<String>>,
+    /// The words dead dialects and lost peoples leave, by the language they land in (lexicon/relics.js).
+    relics_to: HashMap<String, Vec<relics::RelicEvent>>,
+    /// The written grammar each language took from a holy language itself (faithOf), by language.
+    holy_cache: RefCell<HashMap<String, Vec<Value>>>,
 }
 
 impl Project {
@@ -267,6 +274,10 @@ impl Project {
                 lost_shifts.entry(tree[i].get("id").map(|v| v.js_str()).unwrap_or_default()).or_default().push(Value::Object(o));
             }
         }
+        let mut relics_to: HashMap<String, Vec<relics::RelicEvent>> = HashMap::new();
+        for ev in relics::relic_events(&tree, inputs.dialects.as_deref(), contact.as_deref(), numv(cfg.get("presentYear"))) {
+            relics_to.entry(ev.to_id.clone()).or_default().push(ev);
+        }
         let mut births: Vec<String> = {
             let mut set: IndexSet<String> = IndexSet::new();
             if let Some(w) = inputs.lastnu.as_ref().and_then(|l| l.get("words")).and_then(|w| w.as_object()) {
@@ -285,6 +296,7 @@ impl Project {
             life_loans_cache: Default::default(), at_cache: Default::default(), rate_cache: Default::default(), target_cache: Default::default(),
             drift_cache: Default::default(), reformism_cache: Default::default(), convention_cache: Default::default(), event_cache: Default::default(),
             shape_cache: Default::default(), places_cache: Default::default(), line_cache: Default::default(), resolving: Default::default(),
+            relics_to, holy_cache: Default::default(),
         }
     }
 
@@ -511,6 +523,8 @@ impl Project {
                 st.set("isProto", F::bool(false));
                 st.set("founding", F::Undef);
                 st.set("changeSet", F::null());
+                // (founded on the mother as she was before any dead dialect's form won: lexicon/relics.js relicWins)
+                if let Some(u) = relics::unwin_relics(&at.entries()) { st.set("entries", F::Entries(Rc::new(u))); }
                 let pt = at.phonotactics();
                 let rule = pt.as_ref().and_then(|p| p.stress.get("rule")).and_then(|r| r.as_str()).map(|s| s.to_string());
                 if let Some(shift) = self.stress_shift_of(node, rule.as_deref()) {
@@ -628,7 +642,12 @@ impl Project {
                     let inv = founding.inventory();
                     let ptt = founding.phonotactics();
                     let pt = founding.pt();
-                    let entries = founding.entries();
+                    // (steeringOf: planned without the relics and the learned connectives, which steer no change)
+                    let entries = {
+                        let all = founding.entries();
+                        let quiet = |e: &Entry| truthy(sget(e.get("loan"), "relic")) || truthy(sget(e.get("faith"), "grammar"));
+                        if all.iter().any(quiet) { Rc::new(all.iter().filter(|e| !quiet(e)).cloned().collect::<Vec<_>>()) } else { all }
+                    };
                     let par = founding.paradigm();
                     let cats = founding.categories();
                     let syn = founding.syntax();
@@ -800,6 +819,8 @@ impl Project {
             res.loans.extend(fa);
             let en = self.environment_of(node, &founding, &res.loans);
             res.loans.extend(en);
+            let rl = self.relics_of(node, cs, up_to)?;
+            res.loans.extend(rl);
         }
         let res = Rc::new(res);
         self.life_loans_cache.borrow_mut().insert(key, res.clone());
@@ -1040,7 +1061,84 @@ impl Project {
         let now = CState::new(&f_entries, &inv, founding.pt(), shape);
         let seed = self.seed();
         let roll = self.roll_of(node);
-        Ok(faith::faith_loans(&fname, se.as_deref().map(|v| &v[..]), &now, &fyear, &|g: &str| rng!(seed, roll, "faith", g), share))
+        let words = faith::faith_loans(&fname, se.as_deref().map(|v| &v[..]), &now, &fyear, &|g: &str| rng!(seed, roll, "faith", g), share);
+        // and its grammar (lexicon/holy-grammar.js): a believer people only, once its own language is written
+        let gy = self.standardised_at.map(|s| jsmath::max(jsnum(&fyear), s));
+        let Some(gy) = gy.filter(|g| !(share < 1.0 || *g > to || *g > up_to)) else { return Ok(words) };
+        let (ginv, gshape) = self.sounds_at(node, founding, gy)?;
+        let gnow = CState::new(&f_entries, &ginv, founding.pt(), gshape);
+        let spar = sacred.as_ref().and_then(|s| s.paradigm());
+        let srom = sacred.as_ref().and_then(|s| s.romanisation());
+        let ssyn = sacred.as_ref().and_then(|s| s.syntax());
+        let sac_view = sacred.as_ref().map(|s| holy_grammar::Sacred {
+            lang_id: s.jv("langId").cloned(), entries: se.as_deref().map(|v| &v[..]).unwrap_or(&[]), paradigm: spar.as_deref(), pt: s.pt(),
+            romanisation: srom.as_deref(), syntax: ssyn.as_ref(),
+        });
+        let rpar = founding.paradigm();
+        let rsyn = founding.syntax();
+        let g = holy_grammar::holy_grammar(&fname, sac_view.as_ref(), &gnow, rpar.as_deref(), rsyn.as_ref(), gy, words,
+            &|k: &[&str]| { let mut parts: Vec<&dyn JsStr> = vec![&seed, &roll, &"holy-grammar"]; for x in k { parts.push(x); } derive_js(&parts) });
+        self.holy_cache.borrow_mut().insert(nid.to_string(), g.constructions);
+        let mut out = g.words;
+        out.extend(g.loans);
+        Ok(out)
+    }
+
+    /// A language's learned grammar as it stood in `year`: its own, and its ancestors' from before each split.
+    fn learned_grammar_at(&self, node: &Value, year: f64) -> Value {
+        let mut out: Vec<Value> = vec![];
+        let mut until = year;
+        let me = self.id(node).to_string();
+        let mut n = Some(node);
+        let mut k = 0;
+        let hc = self.holy_cache.borrow();
+        while let Some(cur) = n {
+            if k >= 60 { break; }
+            let cid = self.id(cur);
+            for c in hc.get(cid).map(|v| &v[..]).unwrap_or(&[]) {
+                if numv(c.get("year")).unwrap_or(f64::NAN) <= until {
+                    if cid == me { out.push(c.clone()); } else { let mut m = c.as_object().cloned().unwrap_or_default(); m.insert("inherited".into(), json!(cid)); out.push(Value::Object(m)); }
+                }
+            }
+            until = jsmath::min(until, self.born(cur));
+            n = self.parent(cur);
+            k += 1;
+        }
+        out.sort_by(|a, b| js::ord(numv(a.get("year")).unwrap_or(f64::NAN) - numv(b.get("year")).unwrap_or(f64::NAN)));
+        Value::Array(out)
+    }
+
+    /// The words the dead dialects and lost peoples whose land this language took left in it (lexicon/relics.js).
+    fn relics_of(&self, node: &Value, cs: &Value, up_to: f64) -> Result<Vec<Entry>, String> {
+        let mut out = vec![];
+        let nid = self.id(node);
+        let Some(evs) = self.relics_to.get(nid).filter(|v| !v.is_empty()) else { return Ok(out) };
+        let mut already: IndexSet<String> = IndexSet::new();
+        for e in self.founding_of(node)?.entries().iter() {
+            if truthy(sget(e.get("loan"), "relic")) && !e.retired() { already.insert(format!("{}|{}", e.gloss, e.pos)); }
+        }
+        let born = self.born(node);
+        let to = numv(cs.get("to")).unwrap_or(f64::NAN);
+        for ev in evs {
+            if ev.year > up_to || ev.year < born || ev.year > to { continue; }
+            let want = format!("{}@{}", ev.from_id, yr(ev.year));
+            if self.resolving.borrow().contains(&want) { continue; }
+            self.resolving.borrow_mut().insert(want.clone());
+            let donor: Option<Rc<PState>> = (|| -> Result<Option<Rc<PState>>, String> {
+                if self.by_id.contains_key(&ev.from_id) { self.lineage_at_year(&ev.from_id, ev.year) }
+                else if let Some(r) = &self.resolve { r(&ev.from_id, ev.year) } else { Ok(None) }
+            })().unwrap_or(None);
+            self.resolving.borrow_mut().remove(&want);
+            let Some(donor) = donor else { continue };
+            let before = self.lineage_at(node, ev.year - 1.0)?;
+            let shape = self.shape_of(&before);
+            let (be, binv) = (before.entries(), before.inventory());
+            let rec = CState::new(&be, &binv, before.pt(), shape);
+            let got = relics::relic_loans(&donor.entries(), &rec, ev, &format!("{}|{}", self.seed(), self.roll_of(node)), &already);
+            for e in &got { already.insert(format!("{}|{}", e.gloss, e.pos)); }
+            out.extend(got);
+        }
+        Ok(out)
     }
 
     fn environment_of(&self, node: &Value, founding: &Rc<PState>, already: &[Entry]) -> Vec<Entry> {
@@ -1078,6 +1176,8 @@ impl Project {
         st.set("parentId", match node.get("parentId") { Some(v) => F::j(v.clone()), None => F::Undef });
         st.set("node", F::j(node.clone()));
         st.set("rate", match cs.get("rate") { Some(v) => F::j(v.clone()), None => F::Undef });
+        st.set("learnedGrammar", F::j(self.learned_grammar_at(node, year)));
+        if let Some(won) = relics::relic_wins(&st.entries(), year) { st.set("entries", F::Entries(Rc::new(won))); }
         let st = Rc::new(st);
         self.at_cache.borrow_mut().insert(key, st.clone());
         Ok(st)
@@ -1116,11 +1216,15 @@ impl Project {
         }
         let end = cs.as_ref().and_then(|c| numv(c.get("to"))).unwrap_or(self.born(node));
         state = apply_locks(state, node.get("locks").and_then(|l| l.as_object()), lang_id, end);
+        // the dead dialects' forms that took a word's place, on the language as made (lexicon/relics.js)
+        if let Some(won) = relics::relic_wins(&state.entries(), end) { state.set("entries", F::Entries(Rc::new(won))); }
         state.set("node", F::j(node.clone()));
         state.set("rate", match cs.as_ref().and_then(|c| nn(c.get("rate"))) { Some(r) => F::j(r.clone()), None => F::num(self.rate_of_node(node)) });
         state.set("warning", match &cs { Some(c) => rate_warning(c).map(|w| F::str(&w)).unwrap_or(F::null()), None => F::null() });
         let ov = sget(self.sidecar.get("nodes"), &self.key_of(node)).filter(|v| !v.is_null()).or_else(|| sget(self.sidecar.get("nodes"), lang_id)).cloned();
         apply_overrides(&mut state, ov.as_ref());
+        // the written grammar it took from a holy language, and its mother before it (lexicon/holy-grammar.js)
+        state.set("learnedGrammar", F::j(self.learned_grammar_at(node, end)));
         let st = Rc::new(state);
         self.cache.borrow_mut().insert(lang_id.to_string(), st.clone());
         Ok(Some(st))

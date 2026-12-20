@@ -376,7 +376,9 @@ pub fn apply_replacements(entries: &[Entry], events: &[Value], pt: Option<&PtVie
         let mut to: String = key(ev.get("to")).unwrap();
         let wider_sense = wider(&from_e) && !wider(&to_e);
         if strategy == Some("neighbour") && (wider_sense || truthy(ev.get("grammatical")) || !out.iter().enumerate().any(|(k, x)| k != tj && !x.retired() && !paradigm(x) && x.gloss == to_e.gloss
-            && !(truthy(x.get("loan")) && !truthy(x.get("loan").and_then(|l| l.get("displaces")))))) {
+            && !(truthy(x.get("loan")) && !truthy(x.get("loan").and_then(|l| l.get("displaces"))))
+            // (a dead dialect's form is no other carrier: it takes a word's place only on the finished language, lexicon/relics.js relicWins)
+            && !truthy(x.get("loan").and_then(|l| l.get("relic"))))) {
             to = format!("{}~{}", to_e.id, meaning);
             if by_id.contains_key(&to) { continue; }
             let mut copy = to_e.clone();

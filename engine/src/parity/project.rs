@@ -129,5 +129,4 @@ pub fn run_file(file: &str, all: bool, full: bool) -> bool {
     use std::io::Write as _;
     let _ = std::io::stdout().flush();
     std::process::exit(if bad == 0 { 0 } else { 1 });
-    bad == 0
 }

@@ -439,6 +439,8 @@ pub fn evolve(parent: &PState, cs: &Value, opts: EvOpts) -> Result<PState, Strin
     for l in inc {
         let key = format!("{}|{}", l.gloss, l.pos);
         if !truthy(sget(l.get("loan"), "displaces")) || entered_at(l).unwrap_or(f64::NEG_INFINITY) > to || taken.contains(&key) { continue; }
+        // (a dead dialect's form that took a word's place does so on the finished language: lexicon/relics.js relicWins)
+        if truthy(sget(l.get("loan"), "relic")) { continue; }
         let faith = etruthy(l, "faith");
         if !faith && loaned_now >= replacement::CORE_LOAN_CEILING * basic.len() as f64 { continue; }
         let carrier = planned.iter().find(|e| !e.retired() && !etruthy(e, "paradigm") && !etruthy(e, "sameWordAs") && (e.core || (faith && etruthy(e, "wider")))
@@ -553,7 +555,7 @@ pub fn evolve(parent: &PState, cs: &Value, opts: EvOpts) -> Result<PState, Strin
     // therapy
     let seed_or = tn(cs.get("seed")).map(|v| v.js_str()).unwrap_or_else(|| stage_id.clone());
     let older: Vec<Entry> = after_replacement.iter().filter(|e| !etruthy(e, "wider")).cloned().collect();
-    let wider_now: Vec<Entry> = if opts.present { after_replacement.iter().filter(|e| etruthy(e, "wider")).cloned().collect() } else { vec![] };
+    let wider_now: Vec<Entry> = if opts.present { after_replacement.iter().filter(|e| etruthy(e, "wider") && !truthy(sget(e.get("loan"), "relic")) && !truthy(sget(e.get("faith"), "grammar"))).cloned().collect() } else { vec![] };
     lap.at("evolve: tidy");
     let therapy_events = therapy::plan_therapy(&older, &mut rng!(seed_or, "therapy"), therapy::TherapyOpts {
         year: Some(to), thorough: opts.present, wider: &wider_now, pileup: opts.present, ..Default::default()

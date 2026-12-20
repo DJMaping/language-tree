@@ -363,8 +363,37 @@ pub(crate) fn new_entry(id: String, form: Vec<Ph>, gloss: String, pos: String, d
         stress_index: None, irregular: false, derived_from: None, rest, key_order: Default::default() }
 }
 
-/// `makeLoans(donorState, recipientState, borrowing, rng)`: the loanwords a contact event delivers.
+fn quiet_relic(e: &Entry) -> bool { truthy(e.loan().and_then(|l| l.get("relic"))) || truthy(e.get("faith").and_then(|f| f.get("grammar"))) }
+
+/// `asNeighboursKnow(st)`'s words a relic displaced, given back (None: the state as it is).
+fn given_back(st: &CState) -> Option<Vec<Entry>> {
+    if !st.entries.iter().any(|e| truthy(e.get("beforeRelic")) || quiet_relic(e)) { return None; }
+    Some(st.entries.iter().filter(|e| !quiet_relic(e) && truthy(e.get("beforeRelic"))).map(|e| crate::lexicon::relics::unwin(e)).collect())
+}
+/// `asNeighboursKnow(st)`: a state without its relic and learned-grammar words, each word a relic displaced given back.
+fn as_neighbours_know<'a>(st: &CState<'a>, back: &'a [Entry]) -> CState<'a> {
+    let mut k = 0;
+    let mut entries = vec![];
+    for e in &st.entries {
+        if quiet_relic(e) { continue; }
+        if !truthy(e.get("beforeRelic")) { entries.push(*e); continue; }
+        entries.push(&back[k]);
+        k += 1;
+    }
+    CState { entries, inventory: st.inventory, pt: st.pt.clone(), shape: st.shape }
+}
+
+/// `makeLoans(donorState, recipientState, borrowing, rng)`: the loanwords a contact event delivers. Both languages as
+/// a neighbour knows them: without the dead dialects' words and the holy languages' learned ones (lexicon/relics.js).
 pub fn make_loans(donor: &CState, rec: &CState, borrowing: &Value, rng: &mut Rng) -> Vec<Entry> {
+    let (db, rb) = (given_back(donor), given_back(rec));
+    if db.is_none() && rb.is_none() { return make_loans_known(donor, rec, borrowing, rng); }
+    let d = match &db { Some(b) => as_neighbours_know(donor, b), None => CState { entries: donor.entries.clone(), inventory: donor.inventory, pt: donor.pt.clone(), shape: donor.shape } };
+    let r = match &rb { Some(b) => as_neighbours_know(rec, b), None => CState { entries: rec.entries.clone(), inventory: rec.inventory, pt: rec.pt.clone(), shape: rec.shape } };
+    make_loans_known(&d, &r, borrowing, rng)
+}
+
+fn make_loans_known(donor: &CState, rec: &CState, borrowing: &Value, rng: &mut Rng) -> Vec<Entry> {
     let has_wider = |st: &CState| st.entries.iter().any(|e| rest_truthy(e, "wider"));
     let wold = SelOpts { wold: true, stable: None };
     if !has_wider(donor) && !has_wider(rec) { return loans_from(donor, rec, borrowing, rng, &wold); }
