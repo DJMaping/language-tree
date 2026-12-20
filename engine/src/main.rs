@@ -26,7 +26,7 @@ fn main() {
     }
 }
 
-/// Small blocks kept on per-thread free lists in front of the system heap. The engine allocates tens of millions
+/// Small blocks kept on per-thread free lists (at most 32 MB a size class) in front of the system heap. The engine allocates tens of millions
 /// of short strings and vectors on one thread; the Windows heap's lock and bookkeeping were a large share of a
 /// derivation. Blocks of up to 256 bytes (alignment up to 16) come in 16-byte classes and are always taken from and
 /// given back to the system heap at their class's size, so a block freed on another thread, or after the thread's
@@ -40,11 +40,15 @@ mod small_alloc {
     const CLASSES: usize = 16;
     const GRAIN: usize = 16;
     const MAX: usize = CLASSES * GRAIN;
+    /// bytes each class keeps on its list at most; the rest go back to the system, so a long run (the parity
+    /// harness) cannot strand freed memory in one size class while another grows
+    const KEEP: usize = 32 << 20;
 
     pub struct SmallAlloc;
 
     thread_local! {
         static FREE: [Cell<*mut u8>; CLASSES] = const { [const { Cell::new(null_mut()) }; CLASSES] };
+        static COUNT: [Cell<usize>; CLASSES] = const { [const { Cell::new(0) }; CLASSES] };
     }
 
     #[inline]
@@ -60,7 +64,7 @@ mod small_alloc {
             let Some(c) = class_of(&l) else { return System.alloc(l) };
             let p = FREE.try_with(|f| {
                 let head = f[c].get();
-                if !head.is_null() { f[c].set(*(head as *mut *mut u8)); }
+                if !head.is_null() { f[c].set(*(head as *mut *mut u8)); COUNT.with(|n| n[c].set(n[c].get() - 1)); }
                 head
             }).unwrap_or(null_mut());
             if !p.is_null() { p } else { System.alloc(class_layout(c)) }
@@ -68,7 +72,13 @@ mod small_alloc {
         #[inline]
         unsafe fn dealloc(&self, p: *mut u8, l: Layout) {
             let Some(c) = class_of(&l) else { return System.dealloc(p, l) };
-            let kept = FREE.try_with(|f| { *(p as *mut *mut u8) = f[c].get(); f[c].set(p); }).is_ok();
+            let kept = COUNT.try_with(|n| {
+                let k = n[c].get();
+                if k >= KEEP / class_layout(c).size() { return false; }
+                n[c].set(k + 1);
+                FREE.with(|f| { *(p as *mut *mut u8) = f[c].get(); f[c].set(p); });
+                true
+            }).unwrap_or(false);
             if !kept { System.dealloc(p, class_layout(c)) }
         }
         #[inline]
