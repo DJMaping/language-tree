@@ -9,7 +9,7 @@
  * --analysis-check); each language is built ONCE in a child process (scripts/translator-export.mjs), which writes
  * the tables Rust reads and the JS reference output; Rust translates the same corpus; the spelling, the IPA, the
  * gloss and the missing words of every sentence are compared; the Rust derive() is checked bit for bit against streams the exporter drew.
- * (--analysis js is a debugging aid only: it skips Rust's analysis, so the derived-word table stays empty and a few coined words show as <word>.) A sentence on which both sides throw counts as agreeing.
+ * (--analysis js is no longer supported: the Rust translator is the engine's, which reads its own analysis.) A sentence on which both sides throw counts as agreeing.
  * One language is built at a time (a build is memory-heavy).
  */
 import fs from 'node:fs';

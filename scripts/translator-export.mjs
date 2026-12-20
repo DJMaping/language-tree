@@ -7,31 +7,22 @@
  *
  *   node --max-old-space-size=8192 scripts/translator-export.mjs <langId> [--year 1765]
  *                                  [--js-out file --corpus file]
- *       -> data/sim/translator/<id>.json: the language as the translator
- *          reads it (entries, the paradigm's cells, the syntax, the segments
- *          the spelling is made of, the calendar's months, each noun's
- *          classifier, the pieces of derive() the translator draws), built
- *          with the engine exactly as the app does (scripts/world.js).
+ *       -> data/sim/translator/<id>.json: the language's state, plain, as the
+ *          engine builds it exactly as the app does (scripts/world.js), and
+ *          checks of derive() for the Rust copy of the generator.
  *          With --js-out and --corpus it also runs js/engine/text/translate.js
  *          over the corpus (a JSON array of English strings) and writes the
- *          reference output the Rust port is compared with.
+ *          reference output the Rust translator is compared with.
  *
- * Rust does not rebuild the language: it reads these tables. Two small
- * helpers it does carry, because they act on forms the translator makes at
- * render time (a verb with "not" fused on, a noun with its article's ending):
- * repairHiatus and inflect (js/engine/text/sentence.js), over the exported
- * segments and paradigm cells.
+ * The Rust translator (translator/, a thin wrapper over andah-engine's
+ * text::translate) reads the state and translates as translate.js does.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { stateInWorld } from './world.js';
-import { vowel, consonant, wordToIpa, sonorityOf } from '../js/engine/features.js';
-import { spellEntry } from '../js/engine/phonology/romanise.js';
-import { classifierOf } from '../js/engine/morphology/classifiers.js';
-import { subjectAgreement } from '../js/engine/morphology/type-measure.js';
-import { monthNames } from '../js/engine/lexicon/calendar.js';
 import { derive } from '../js/engine/rng.js';
+import { plain } from './engine-parity/plain.mjs';
 import { translate, analyseEnglish } from '../js/engine/text/translate.js';
 import { conceptList } from '../js/engine/lexicon/swadesh.js';
 import { MODERN } from '../js/engine/lexicon/modern.js';
@@ -86,75 +77,18 @@ export function exportEnglish() {
     return data;
 }
 
-/** The language as the translator reads it. */
+/**
+ * The language as the translator reads it: the state itself, plain (scripts/engine-parity/plain.mjs; the histories
+ * left out, the translator never reads them), which the engine's translator (andah-engine text::translate) reads as
+ * the JavaScript's does. And checks of the generator (rng.js derive) for the Rust copy: the language's own streams
+ * and the awkward strings (empty, accented, an astral letter, a long one).
+ */
 export function exportLanguage(st) {
-    const segs = [], segIndex = new Map();
-    const spellSeg = (ph) => st.romanisation.spell([ph]);
-    const keyOf = (ph) => `${ph.ipa}\u0001${ph.type}\u0001${JSON.stringify(ph.f)}`;
-    const pending = [];
-    const seg = (ph) => {
-        const k = keyOf(ph);
-        let i = segIndex.get(k);
-        if (i == null) {
-            i = segs.length; segIndex.set(k, i);
-            const f = ph.f || {};
-            segs.push({ i: ph.ipa, t: ph.type, s: spellSeg(ph), h: f.height ?? 0, r: !!f.round, b: f.back ?? 0, st: f.stress || 0, so: sonorityOf(ph),
-                pl: f.place ?? null, pal: !!f.palatalised, lab: !!f.labialised, asp: !!f.aspirated, lg: -1 });
-            if (ph.type === 'V') pending.push([i, ph]);
-        }
-        return i;
-    };
-    const form = (f) => (f || []).map(seg);
-
-    const entries = st.entries.map((e) => {
-        const o = {
-            id: e.id, gloss: e.gloss, pos: e.pos, form: form(e.form), ipa: e.ipa ?? wordToIpa(e.form || []),
-            sp: spellEntry(st, e) || null,
-        };
-        if (e.core) o.core = 1;
-        if (e.retired) o.retired = 1;
-        if (e.paradigm) o.paradigm = 1;
-        if (e.class != null) o.class = e.class;
-        if (e.article) o.article = e.article;
-        if (e.mood) o.mood = e.mood;
-        if (e.bound) o.bound = e.bound;
-        if (e.classifier) o.classifier = e.classifier;
-        if (e.domain) o.domain = e.domain;
-        if (e.gender) o.gender = e.gender;
-        if (e.compoundOf?.incorporated) o.incorp = { head: e.compoundOf.head, modifier: e.compoundOf.modifier };
-        if (e.derivedFrom?.affix) o.derivedFrom = { affix: e.derivedFrom.affix, base: e.derivedFrom.base };
-        return o;
-    });
-    // each noun's classifier, as the language counts it (morphology/classifiers.js; needs the whole lexicon, so precomputed)
-    const sys = st.paradigm?.categories?.classifiers;
-    if (sys) {
-        const byId = new Map(st.entries.map((e) => [e.id, e]));
-        st.entries.forEach((e, k) => { if (e.pos === 'n') { const c = classifierOf(e, sys, byId); if (c) entries[k].clf = c; } });
-    }
-    const classes = {};
-    for (const [k, c] of Object.entries(st.paradigm?.classes || {})) {
-        classes[k] = { pos: c.pos, members: c.members ?? 0, exemplarId: c.exemplarId, cells: Object.fromEntries(Object.entries(c.cells || {}).map(([cell, x]) => [cell, form(x.form)])) };
-    }
-    const months = monthNames(st).map((m) => (m.missing ? { missing: 1, english: m.english } : { english: m.english, meaning: m.meaning, form: form(m.form), ipa: m.ipa, sp: m.spelling }));
-    const clfWords = {};
-    for (const c of ['GEN', ...(sys?.classes || [])]) { const w = st.entries.find((e) => e.classifier === c && !e.retired); if (w) clfWords[c] = w.id; }
-    const syntax = { ...(st.syntax || {}) };
-    delete syntax.changes;
-    // the two draws the translator takes from derive() (relativeStrategy, complementiserFor), exported to check the Rust copy of the generator
-    const r = derive(`${st.langId}`, 'relative-clause');
-    // (checks of the generator itself, for the Rust copy: the language's own streams and the awkward strings: empty, accented, an astral letter, a long one)
+    const state = plain(st);
+    delete state.histories;
     const rngCheck = [[`${st.langId}`, 'relative-clause'], [`${st.langId}`, 'complementiser'], [`${st.langId}`, ''], ['', ''], ['\u00e9'], ['a\u{1F600}b', 'z'], ['x'.repeat(500), st.langId], [`${st.langId}`, 'caf\u00e9', '\u4e2d\u6587']]
         .map((parts) => { const d = derive(...parts); return { parts, floats: [d.float(0, 1), d.float(0, 1), d.float(0, 1), d.float(0, 1)] }; });
-    const rng = { relative: [r.float(0, 1), r.float(0, 1)], complementiser: derive(`${st.langId}`, 'complementiser').float(0, 1) };
-
-    // the glides, the trill and the long vowel repairHiatus and absorbGlides make
-    const aux = { j: seg(consonant({ place: 'palatal', manner: 'approximant', voice: true })), w: seg(consonant({ place: 'labiovelar', manner: 'approximant', voice: true })), trill: seg(consonant({ place: 'alveolar', manner: 'trill', voice: true })) };
-    while (pending.length) { const [i, ph] = pending.pop(); segs[i].lg = seg(vowel({ ...ph.f, long: true })); }
-    return {
-        langId: st.langId, segs, entries, categories: st.paradigm?.categories || {}, classes, syntax,
-        pt: { diphthongs: st.phonotactics?.nucleus?.diphthongs || [], longVowels: st.phonotactics?.nucleus?.longVowels !== false },
-        months, clfWords, rich: !!subjectAgreement(st).rich, rng, rngCheck, aux,
-    };
+    return { langId: st.langId, state, rngCheck };
 }
 
 function arg(name) { const k = process.argv.indexOf(name); return k >= 0 ? process.argv[k + 1] : null; }
@@ -189,7 +123,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         fs.mkdirSync(OUT, { recursive: true });
         const data = exportLanguage(st);
         fs.writeFileSync(path.join(OUT, `${id}.json`), JSON.stringify(data));
-        console.error(`wrote ${id}.json (${data.entries.length} entries)`);
+        console.error(`wrote ${id}.json (${data.state.entries.length} entries)`);
         const jsOut = arg('--js-out'), corpus = arg('--corpus');
         if (jsOut && corpus) {
             const sentences = JSON.parse(fs.readFileSync(corpus, 'utf8'));

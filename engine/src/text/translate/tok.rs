@@ -1,9 +1,9 @@
 //! Analysis, part two: tokenise() (translate.js lines 539-876).
-use crate::an_a::*;
-use crate::data::eng;
-use crate::lex::*;
-use crate::types::*;
-use crate::util::*;
+use super::words::*;
+use super::data::eng;
+use super::lex::*;
+use super::types::*;
+use super::re::*;
 use std::collections::HashSet;
 
 fn quality_w(w: &str) -> bool { adj_of(w).is_some() || adv_of(w).is_some() || ly_adverb(w).is_some() || is_quant(w) }

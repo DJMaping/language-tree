@@ -1,8 +1,8 @@
 //! The English lexicon of the translator (translate.js lines 245-453): which
 //! concept an English word names, by part of speech, and the forms of English
 //! the analyser reads back to a base (plurals, tenses, degrees, derivation).
-use crate::data::eng;
-use crate::util::*;
+use super::data::eng;
+use super::re::*;
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::sync::OnceLock;
@@ -85,10 +85,11 @@ fn british_of(w: &str) -> Option<String> {
     if w.ends_with("ense") { tries.push(rl1(w, r"ense$", "ence")); }
     if w.starts_with("gray") { tries.push(rl1(w, r"^gray", "grey")); }
     if w.ends_with("og") { tries.push(format!("{w}ue")); }
-    // "favorite", "behavior": one "or" inside the word
+    // "favorite", "behavior": one "or" inside the word (for (k = indexOf; k > 0; ...): an "or" first ends it)
     let mut k = w.find("or");
     while let Some(i) = k {
-        if i > 0 {
+        if i == 0 { break; }
+        {
             let prev = w[..i].chars().last().unwrap();
             if !"aeiou".contains(prev) { tries.push(format!("{}our{}", &w[..i], &w[i + 2..])); }
         }
@@ -141,68 +142,18 @@ fn of_pos_raw(w: &str, pos: &str) -> Option<Cand> {
         .or_else(|| if pos == "n" { e.noun_senses.get(w).and_then(|s| lex_get(s)).and_then(|v| v.iter().find(|c| c.pos == "n").cloned()) } else { None })
 }
 
-fn verb3sg(g: &str) -> String {
-    match g { "have" => return "has".into(), "be" => return "is".into(), "do" => return "does".into(), "go" => return "goes".into(), "say" => return "says".into(), _ => {} }
-    if test(r"[^aeiou]y$", g) { return format!("{}ies", chop(g, 1)); }
-    if test(r"(s|x|z|ch|sh|o)$", g) { return format!("{g}es"); }
-    format!("{g}s")
-}
-fn verb_ing(g: &str) -> String {
-    if test(r"[^aeiou]e$", g) { return format!("{}ing", chop(g, 1)); }
-    if test(r"^[^aeiou]*[aeiou][bdgklmnprt]$", g) { return format!("{g}{}ing", last_char(g).unwrap()); }
-    format!("{g}ing")
-}
-/// The gloss a derivation (lexicon/derivation.js) gives: AGENT "one who leads".
-pub fn derivation_gloss(affix: &str, g: &str, pos: &str) -> String {
-    match affix {
-        "AGENT" => format!("one who {}", verb3sg(g)),
-        "ABSTRACT" => if pos == "adj" { format!("{g}ness") } else { format!("the act of {}", verb_ing(g)) },
-        "ADJZ" => format!("of or like {g}"),
-        "PRIV" => format!("without {g}"),
-        "DIM" => format!("little {g}"),
-        _ => panic!("derivation {affix}"),
-    }
-}
-
-struct Suffix { re: &'static str, affix: &'static str, from: &'static str, to: &'static str, min_stem: usize, id: usize }
-const SUFFIXES: [Suffix; 8] = [
-    Suffix { re: r"(?:er|or|ar)$", affix: "AGENT", from: "v", to: "n", min_stem: 2, id: 0 },
-    Suffix { re: r"ist$", affix: "AGENT", from: "v", to: "n", min_stem: 2, id: 1 },
-    Suffix { re: r"(?:ness|ity|ty)$", affix: "ABSTRACT", from: "adj", to: "n", min_stem: 2, id: 2 },
-    Suffix { re: r"(?:ment|ion|ation|ition|ance|ence|al|age)$", affix: "ABSTRACT", from: "v", to: "n", min_stem: 2, id: 3 },
-    Suffix { re: r"(?:en|al|ic|ical|ous|ful|ish|ern|ary|ive|ian)$", affix: "ADJZ", from: "n", to: "adj", min_stem: 2, id: 4 },
-    Suffix { re: r"y$", affix: "ADJZ", from: "n", to: "adj", min_stem: 3, id: 5 },
-    Suffix { re: r"less$", affix: "PRIV", from: "n", to: "adj", min_stem: 2, id: 6 },
-    Suffix { re: r"(?:let|ling|ette)$", affix: "DIM", from: "n", to: "n", min_stem: 2, id: 7 },
-];
-/// s.replace(/(.)\1$/, '$1')
-fn undouble(s: &str) -> String {
-    let c: Vec<char> = s.chars().collect();
-    if c.len() >= 2 && c[c.len() - 1] == c[c.len() - 2] { c[..c.len() - 1].iter().collect() } else { s.to_string() }
-}
-fn i_to_y(s: &str) -> String { if let Some(x) = s.strip_suffix('i') { format!("{x}y") } else { s.to_string() } }
-fn suffix_bases(id: usize, s: &str) -> Vec<String> {
-    match id {
-        0 => vec![s.into(), format!("{s}e"), undouble(s), i_to_y(s)],
-        1 => vec![s.into(), format!("{s}e")],
-        2 => vec![s.into(), i_to_y(s), format!("{s}e"), rl1(s, r"il$", "le")],
-        3 => vec![s.into(), format!("{s}e"), format!("{s}ate"), rl1(s, r"at$", ""), rl1(s, r"s$", "d"), undouble(s)],
-        4 => vec![s.into(), format!("{s}e"), format!("{s}y"), undouble(s), i_to_y(s), rl1(s, r"at$", "e"), rl1(s, r"iv$", "e")],
-        5 => vec![s.into(), undouble(s), format!("{s}e")],
-        6 => vec![s.into(), i_to_y(s)],
-        _ => vec![s.into()],
-    }
-}
+/// The gloss a derivation gives (lexicon/derivation.js): AGENT "one who leads".
+pub fn derivation_gloss(affix: &str, g: &str, pos: &str) -> String { crate::lexicon::derivation::gloss_of(affix, g, pos) }
 
 fn derived_candidates(w: &str) -> Option<Vec<Cand>> {
-    if w.chars().count() < 5 { return None; }
-    for rule in SUFFIXES.iter() {
-        let r = re(rule.re);
-        if !r.is_match(w) { continue; }
-        let stem = replace_lit(&r, w, false, "");
-        if stem.chars().count() < rule.min_stem { continue; }
+    if crate::js::len16(w) < 5 { return None; }
+    for rule in crate::text::english::SUFFIXES.iter() {
+        if !rule.test(w) { continue; }
+        let stem = rule.strip(w);
+        if (crate::js::len16(&stem) as f64) < rule.min_stem.unwrap_or(2.0) { continue; }
+        // ("ran faster", "came closer": a quality's comparative, not one who fasts or closes)
         if rule.affix == "AGENT" && w.ends_with("er") && degree_of(w).is_some() { continue; }
-        for base in suffix_bases(rule.id, &stem) {
+        for base in rule.bases(&stem) {
             let c = lex_get(&base).cloned().or_else(|| via_synonym(&base)).unwrap_or_default().into_iter().find(|x| x.pos == rule.from);
             let Some(c) = c else { continue };
             let gloss = derivation_gloss(rule.affix, &c.gloss, &c.pos);
@@ -322,3 +273,11 @@ pub fn ly_adverb(w: &str) -> Option<String> {
     cands.iter().find_map(|c| adj_of(c))
 }
 pub fn is_english_known_adj(w: &str) -> bool { adj_of(w).is_some() }
+
+/// s.replace(/(.)\1$/, '$1')
+fn undouble(s: &str) -> String {
+    let c: Vec<char> = s.chars().collect();
+    if c.len() >= 2 && c[c.len() - 1] == c[c.len() - 2] && c[c.len() - 1] != '\n' { c[..c.len() - 1].iter().collect() } else { s.to_string() }
+}
+/// s.replace(/i$/, 'y')
+fn i_to_y(s: &str) -> String { if let Some(x) = s.strip_suffix('i') { format!("{x}y") } else { s.to_string() } }

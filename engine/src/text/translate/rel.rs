@@ -1,14 +1,15 @@
-//! Analysis, part four: clause splitting and relative clauses / appositions (translate.js 902-1500).
-use crate::an_a::*;
-use crate::an_clause::read_clause;
-use crate::an_np::*;
-use crate::data::eng;
-use crate::lex::*;
-use crate::types::*;
-use crate::util::*;
+//! Clause splitting, relative clauses and appositions (translate.js 902-1500).
+use super::clause::{makes_into, read_clause};
+use super::data::eng;
+use super::lex::*;
+use super::np::*;
+use super::re::*;
+use super::types::*;
+use super::v::*;
+use super::words::*;
+use crate::jo;
 
 pub fn strip_paren(g: &str) -> String { rl1(g, r"\s*\(.*\)$", "") }
-fn conj_w(t: Option<&Tok>) -> bool { t.map(|t| is_conj(&t.w)).unwrap_or(false) }
 fn is_dig4(w: &str) -> bool { test(r"^\d{4}$", w) }
 fn pron_poss(w: &str) -> bool { eng().pronouns.get(w).map(|p| p.2 == "poss").unwrap_or(false) }
 fn tok(w: &str) -> Tok { Tok::word(w) }
@@ -35,7 +36,7 @@ pub fn complement_at(tokens: &[Tok], i: usize, cur: &[Tok]) -> bool {
     let tw_i = tokens[i].w.as_str();
     let told_wh = is_wh(tw_i) && tw_i != "which"
         && in_list(&strip_paren(&verb_of(&cur[p].w).unwrap().gloss), &["tell", "ask", "show", "teach", "remind", "warn"]) && after.len() <= 4
-        && { let (np, j) = read_np(cur, p + 1, &mut vec![], true, false); np.is_some() && j == cur.len() };
+        && { let (np, j) = read_np(cur, p + 1, &Miss::default(), true, false); np.is_some() && j == cur.len() };
     if !that && !after.is_empty() && !told_wh { return false; }
     if is_wh(tw_i) && tw_i != "which" {
         let rest = &tokens[i + 1..];
@@ -43,7 +44,7 @@ pub fn complement_at(tokens: &[Tok], i: usize, cur: &[Tok]) -> bool {
         let sl = match until { Some(u) => &rest[..u], None => rest };
         return sl.iter().any(|t| is_verbish(Some(t)));
     }
-    let (np, j0) = read_np(tokens, if that { i + 1 } else { i }, &mut vec![], true, false);
+    let (np, j0) = read_np(tokens, if that { i + 1 } else { i }, &Miss::default(), true, false);
     let mut j = j0 as isize;
     while let Some(t) = tk(tokens, j) {
         if (time_word(&t.w) || t.w == "not" || (test(r"ly$", &t.w) && ly_adverb(&t.w).is_some())) && is_verbish(tk(tokens, j + 1)) { j += 1 } else { break }
@@ -65,7 +66,7 @@ pub fn noun_command(toks: &[Tok], i: isize) -> bool {
     if tk(toks, i).is_none() || w.is_empty() || verb_of(w).is_some() || is_pron(w) || time_word(w) || in_list(w, &["the", "a", "an"]) || converted_verb(w).is_none() { return false; }
     if let Some(n) = noun_of(w) { if e.s.time_nouns.contains(&n.gloss) && in_list(after, &["later", "ago", "earlier"]) { return false; } }
     if is_prep(after) {
-        let (pp, j) = read_np(toks, (i + 2) as usize, &mut vec![], true, false);
+        let (pp, j) = read_np(toks, (i + 2) as usize, &Miss::default(), true, false);
         if pp.is_some() && is_verbish(tk(toks, j as isize)) { return false; }
     }
     tk(toks, i + 1).is_none() || is_prep(after) || is_pron(after) || adv_of(after).is_some() || time_word(after) || in_list(after, &["the", "a", "an", "this", "that", ".", "!"])
@@ -214,11 +215,6 @@ pub fn tell_before(toks: &[Tok], h: usize) -> bool {
     verb_of(&toks[k as usize].w).map(|v| e.s.tell_verbs.contains(&strip_paren(&v.gloss))).unwrap_or(false)
 }
 
-fn in_np(prev: &str) -> bool {
-    let e = eng();
-    !prev.is_empty() && (is_det(prev) || is_prep(prev) || number_glosses(prev).is_some() || is_quant(prev) || (adj_of(prev).is_some() && !is_noun(prev)) || (verb_of(prev).is_some() && !aux(prev)))
-        && { let _ = e; true }
-}
 
 pub fn relative_end(toks: &[Tok], s: usize, h: usize) -> isize {
     let stop = |t: &Tok| at_boundary(Some(t)) || (is_conj(&t.w) && !in_list(&t.w, &["and", "or"]) && !is_prep(&t.w));
@@ -269,13 +265,14 @@ pub fn relative_end(toks: &[Tok], s: usize, h: usize) -> isize {
     end as isize
 }
 
-pub fn read_relative(w: &str, body_in: &[Tok], head: &Tok, prep: Option<&str>, missing: &mut Missing) -> Option<Rel> {
+/// `readRelative(w, body, head, prep, missing)` -> `{ gap, prep, clause, word, human }` or null
+pub fn read_relative(w: &str, body_in: &[Tok], head: &Tok, prep: Option<&str>, missing: &Miss) -> Option<Obj> {
     let e = eng();
     let mut body: Vec<Tok> = body_in.iter().filter(|t| !in_list(&t.w, &[".", "!", "?"])).cloned().collect();
     if body.is_empty() || !body.iter().any(|t| is_verbish(Some(t)) || converted_verb(&t.w).is_some()) { return None; }
     let plural = noun_of(&head.w).map(|n| n.plural).unwrap_or(false);
-    let human: Option<bool> = if in_list(w, &["who", "whom", "whose"]) { Some(true) } else if w == "which" { Some(false) } else { None };
-    let gap_pron = Tok::word(if plural { "they" } else if human == Some(true) { "he" } else { "it" });
+    let human: V = if in_list(w, &["who", "whom", "whose"]) { V::B(true) } else if w == "which" { V::B(false) } else { V::Null };
+    let gap_pron = Tok::word(if plural { "they" } else if human.truthy() { "he" } else { "it" });
     let mut trailing: Option<String> = None;
     if prep.is_none() && body.len() > 1 && is_prep(&body[body.len() - 1].w) { trailing = Some(body[body.len() - 1].w.clone()); body.pop(); }
     let time_head = noun_of(&head.w).map(|n| e.s.time_nouns.contains(&n.gloss)).unwrap_or(false);
@@ -286,14 +283,14 @@ pub fn read_relative(w: &str, body_in: &[Tok], head: &Tok, prep: Option<&str>, m
         owned.extend(body.iter().cloned());
         let (np, j) = read_np(&owned, 0, missing, true, false);
         let np = np?;
-        let rest = &owned[j..];
-        if rest.first().map(|r| is_verbish(Some(r)) || r.w == "not").unwrap_or(false) {
-            return Some(Rel { gap: "possessor".into(), owned: Some("subject".into()), clause: read_clause(&owned, missing, false), word: w.into(), human: Some(true), ..Default::default() });
+        let rest = &owned[j.min(owned.len())..];
+        if is_verbish(rest.first()) || rest.first().map(|r| r.w == "not").unwrap_or(false) {
+            return Some(jo! { "gap": "possessor", "owned": "subject", "clause": read_clause(&owned, missing, false), "word": w, "human": true });
         }
-        let mut c = read_clause(rest, missing, false);
-        if c.verb.is_none() || c.object.is_some() || c.subject.is_none() { return None; }
-        c.object = Some(np);
-        return Some(Rel { gap: "possessor".into(), owned: Some("object".into()), clause: c, word: w.into(), human: Some(true), ..Default::default() });
+        let c = read_clause(rest, missing, false);
+        if !c.t("verb") || c.t("object") || !c.t("subject") { return None; }
+        c.set("object", np);
+        return Some(jo! { "gap": "possessor", "owned": "object", "clause": c, "word": w, "human": true });
     }
     let b0 = &body[0];
     let subject_gap = p.is_none() && (is_verbish(Some(b0)) || b0.w == "not" || ((adv_of(&b0.w).is_some() || time_word(&b0.w)) && is_verbish(body.get(1))));
@@ -304,33 +301,29 @@ pub fn read_relative(w: &str, body_in: &[Tok], head: &Tok, prep: Option<&str>, m
         let mut cl_toks = vec![gap_pron.clone()];
         cl_toks.extend(first);
         let c = read_clause(&cl_toks, missing, false);
-        c.verb.as_ref()?;
-        let mut more = vec![];
+        if !c.t("verb") { return None; }
+        let more = Arr::new();
         if let Some(cu) = cut {
             let skip = cu + if again(cu) { 2 } else { 1 };
             let mut mt = vec![gap_pron.clone()];
             mt.extend(body[skip.min(body.len())..].iter().cloned());
             let m = read_clause(&mt, missing, false);
-            if m.verb.is_some() { let gap = if m.passive { "object" } else { "subject" }; more.push(RelMore { link: body[cu].w.clone(), clause: m, gap: gap.into() }); }
+            if m.t("verb") { let gap = if m.t("passive") { "object" } else { "subject" }; more.push(jo! { "link": body[cu].w.as_str(), "clause": m, "gap": gap }); }
         }
-        let gap = if c.passive { "object" } else { "subject" };
-        return Some(Rel { gap: gap.into(), clause: c, word: w.into(), human, more, ..Default::default() });
+        let gap = if c.t("passive") { "object" } else { "subject" };
+        return Some(jo! { "gap": gap, "clause": c, "word": w, "human": human, "more": more });
     }
-    let mut c = read_clause(&body, missing, false);
-    if c.verb.is_none() || c.subject.is_none() || c.imperative { return None; }
-    if let Some(p) = p { return Some(Rel { gap: "oblique".into(), prep: Some(p), clause: c, word: w.into(), human, ..Default::default() }); }
-    if c.object.is_some() && c.predicate.is_none() && c.recipient.is_none() && !c.passive && makes_into(c.verb_form.as_deref().unwrap_or("")) {
-        c.predicate = Some(Pred { np: c.object.take(), ..Default::default() });
-        return Some(Rel { gap: "object".into(), clause: c, word: w.into(), human, ..Default::default() });
+    let c = read_clause(&body, missing, false);
+    if !c.t("verb") || !c.t("subject") || c.t("imperative") { return None; }
+    if let Some(p) = p { return Some(jo! { "gap": "oblique", "prep": p, "clause": c, "word": w, "human": human }); }
+    if c.t("object") && !c.t("predicate") && !c.t("recipient") && !c.t("passive") && makes_into(c.get("verbForm").st()) {
+        c.set("predicate", jo! { "np": c.get("object") }); c.set("object", V::Null);
+        return Some(jo! { "gap": "object", "clause": c, "word": w, "human": human });
     }
-    if c.object.is_some() || c.predicate.is_some() { return if w == "that" { None } else { Some(Rel { gap: "oblique".into(), prep: Some("to".into()), clause: c, word: w.into(), human, ..Default::default() }) }; }
-    Some(Rel { gap: "object".into(), clause: c, word: w.into(), human, ..Default::default() })
+    if c.t("object") || c.t("predicate") { return if w == "that" { None } else { Some(jo! { "gap": "oblique", "prep": "to", "clause": c, "word": w, "human": human }) }; }
+    Some(jo! { "gap": "object", "clause": c, "word": w, "human": human })
 }
 
-pub fn makes_into(w: &str) -> bool {
-    in_list(w, &["make", "makes", "made", "making", "call", "calls", "called", "calling", "name", "names", "named", "naming", "elect", "elects", "elected", "crown", "crowned", "consider", "considers", "considered",
-        "judge", "judged", "deem", "deemed", "declare", "declared", "appoint", "appointed", "rank", "ranks", "ranked", "ranking", "placing"])
-}
 
 pub fn finite_in(toks: &[Tok], h: usize, whole: bool) -> bool {
     let e = eng();
@@ -373,7 +366,7 @@ pub fn aux_after(toks: &[Tok], s: usize) -> bool {
 
 pub fn verb_after_phrase(toks: &[Tok], s: usize) -> bool {
     if !is_prep(tw(toks, s as isize)) { return false; }
-    let (np, j) = read_np(toks, s + 1, &mut vec![], true, false);
+    let (np, j) = read_np(toks, s + 1, &Miss::default(), true, false);
     let jt = tk(toks, j as isize);
     let v = if np.is_some() && jt.is_some() && !at_boundary(jt) { verb_of(&jt.unwrap().w) } else { None };
     let Some(v) = v else { return false };
@@ -392,7 +385,16 @@ fn name_end(toks: &[Tok], k0: isize) -> isize {
     k
 }
 
-pub fn extract_relatives(mut toks: Vec<Tok>, missing: &mut Missing) -> Vec<Tok> {
+/// `{ ...rel, more: [...(rel.more || []), m] }`
+fn with_more(rel: &V, m: Obj) -> V {
+    let o = rel.obj().unwrap().spread();
+    let more = match o.get("more") { V::A(a) if a.len() > 0 => a.items(), _ => vec![] };
+    let mut v = more; v.push(V::O(m));
+    o.set("more", Arr::from(v));
+    V::O(o)
+}
+
+pub fn extract_relatives(mut toks: Vec<Tok>, missing: &Miss) -> Vec<Tok> {
     let e = eng();
     let mut r: usize = 1;
     while r < toks.len() {
@@ -417,18 +419,17 @@ pub fn extract_relatives(mut toks: Vec<Tok>, missing: &mut Missing) -> Vec<Tok> 
                 || (is_prep(tw(&toks, ri + 1)) && tw(&toks, ri + 1) != "of" && !noun_of(&toks[r - 1].w).map(|n| e.s.time_nouns.contains(&n.gloss)).unwrap_or(false) && toks[r - 1].w != "penalty" && finite_in(&toks, r - 1, false)));
         if (!rel_word && !zero && !participle && !reduced && !ing_reduced) || (toks[r].proper && !zero) { r += 1; continue; }
         // a second one on the same noun, after "and"
-        if in_list(w, &["who", "which", "that"]) && in_list(&toks[r - 1].w, &["and", "but", "or"]) && r >= 2 && toks[r - 2].rel.is_some() {
+        if in_list(w, &["who", "which", "that"]) && in_list(&toks[r - 1].w, &["and", "but", "or"]) && r >= 2 && toks[r - 2].rel.truthy() {
             let owner = toks[r - 2].clone();
             let mut end = relative_end(&toks, r + 1, r - 2);
             if end < 0 { end = toks.len() as isize; }
-            let mut lacking: Missing = vec![];
-            let rel2 = read_relative(w, &toks[r + 1..end as usize], &owner, None, &mut lacking);
+            let lacking = Miss::default();
+            let rel2 = read_relative(w, &toks[r + 1..end as usize], &owner, None, &lacking);
             if let Some(rel2) = rel2 {
-                if in_list(&rel2.gap, &["subject", "object"]) {
-                    for m in &lacking { add_missing(missing, m); }
-                    let mut nr = (**owner.rel.as_ref().unwrap()).clone();
-                    nr.more.push(RelMore { link: toks[r - 1].w.clone(), clause: rel2.clause, gap: rel2.gap });
-                    toks[r - 2] = Tok { rel: Some(Box::new(nr)), ..owner };
+                if in_list(rel2.get("gap").st(), &["subject", "object"]) {
+                    missing.merge(&lacking);
+                    let nr = with_more(&owner.rel, jo! { "link": toks[r - 1].w.as_str(), "clause": rel2.get("clause"), "gap": rel2.get("gap") });
+                    toks[r - 2] = Tok { rel: nr, ..owner };
                     toks.drain(r - 1..end as usize);
                     r = r - 2;
                     r += 1; continue;
@@ -460,7 +461,7 @@ pub fn extract_relatives(mut toks: Vec<Tok>, missing: &mut Missing) -> Vec<Tok> 
             else { relative_end(&toks, if zero { r } else { r + 1 }, h) };
         if stop < 0 { stop = toks.len() as isize; }
         if reduced && tw(&toks, stop) == "and" && toks[r..stop as usize].iter().any(|t| t.w == "by") && is_det(tw(&toks, stop + 1)) {
-            let (pair, j2) = read_np(&toks, (stop + 1) as usize, &mut vec![], true, false);
+            let (pair, j2) = read_np(&toks, (stop + 1) as usize, &Miss::default(), true, false);
             if pair.is_some() && aux(tw(&toks, j2 as isize)) { stop = j2 as isize; }
         }
         if (comma || ((reduced || ing_reduced || participle) && tw(&toks, ri - 1) == ",")) && tw(&toks, stop) == "," && tk(&toks, stop + 1).is_some() && !is_verbish(tk(&toks, stop + 1)) {
@@ -483,7 +484,7 @@ pub fn extract_relatives(mut toks: Vec<Tok>, missing: &mut Missing) -> Vec<Tok> 
                 stop = k;
             }
         }
-        let mut lacking: Missing = vec![];
+        let lacking = Miss::default();
         let at_end = (tk(&toks, stop).is_none() || in_list(tw(&toks, stop), &[".", "!", "?", ";"])) && finite_in(&toks, h, true);
         if participle && !((tw(&toks, stop) == "," && is_verbish(tk(&toks, stop + 1))) || at_end) { r += 1; continue; }
         let ing_aux = |toks: &[Tok]| -> &'static str {
@@ -493,17 +494,17 @@ pub fn extract_relatives(mut toks: Vec<Tok>, missing: &mut Missing) -> Vec<Tok> 
         };
         let state_aux = |toks: &[Tok]| -> &'static str { if e.s.state_participles.contains(w) { ing_aux(toks) } else { "was" } };
         let stop_u = stop as usize;
-        let rel: Option<Rel> = if ing_reduced {
+        let rel: Option<Obj> = if ing_reduced {
             let mut b = vec![tok(ing_aux(&toks))]; b.extend(toks[r..stop_u].iter().cloned());
-            read_relative("which", &b, &head, None, &mut lacking)
+            read_relative("which", &b, &head, None, &lacking)
         } else if participle || reduced {
             let mut b = vec![tok(state_aux(&toks))]; b.extend(toks[r..stop_u].iter().cloned());
-            read_relative("which", &b, &head, None, &mut lacking)
+            read_relative("which", &b, &head, None, &lacking)
         } else {
             let from = if zero { r } else { r + 1 };
-            read_relative(if zero { "that" } else { w }, &toks[from.min(stop_u)..stop_u], &head, prep.as_deref(), &mut lacking)
+            read_relative(if zero { "that" } else { w }, &toks[from.min(stop_u)..stop_u], &head, prep.as_deref(), &lacking)
         };
-        let Some(mut rel) = rel else { r += 1; continue };
+        let Some(rel) = rel else { r += 1; continue };
         if zero {
             let mut from = h;
             let mut to = stop_u;
@@ -513,13 +514,12 @@ pub fn extract_relatives(mut toks: Vec<Tok>, missing: &mut Missing) -> Vec<Tok> 
             if !any { r += 1; continue; }
             if noun_of(&head.w).map(|n| e.s.time_nouns.contains(&n.gloss)).unwrap_or(false) && tw(&toks, h_i - 1) != "the" { r += 1; continue; }
         }
-        for m in &lacking { add_missing(missing, m); }
-        rel.restrictive = !comma;
-        if head.rel.is_some() && (participle || naming) && in_list(&rel.gap, &["subject", "object"]) {
-            let mut nr = (**head.rel.as_ref().unwrap()).clone();
-            nr.more.push(RelMore { link: "and".into(), clause: rel.clause.clone(), gap: rel.gap.clone() });
-            toks[h] = Tok { rel: Some(Box::new(nr)), ..head.clone() };
-        } else { toks[h] = Tok { rel: Some(Box::new(rel)), ..head.clone() }; }
+        missing.merge(&lacking);
+        rel.set("restrictive", !comma);
+        if head.rel.truthy() && (participle || naming) && in_list(rel.get("gap").st(), &["subject", "object"]) {
+            let nr = with_more(&head.rel, jo! { "link": "and", "clause": rel.get("clause"), "gap": rel.get("gap") });
+            toks[h] = Tok { rel: nr, ..head.clone() };
+        } else { toks[h] = Tok { rel: V::O(rel), ..head.clone() }; }
         let to = if comma && tw(&toks, stop) == "," { stop_u + 1 } else { stop_u };
         toks.drain(h + 1..to.min(toks.len()));
         r = h;
@@ -528,26 +528,27 @@ pub fn extract_relatives(mut toks: Vec<Tok>, missing: &mut Missing) -> Vec<Tok> 
     toks
 }
 
-pub fn extract_appositions(mut toks: Vec<Tok>, missing: &mut Missing) -> Vec<Tok> {
+pub fn extract_appositions(mut toks: Vec<Tok>, missing: &Miss) -> Vec<Tok> {
     let mut k: usize = 1;
     while k + 2 < toks.len() {
         if toks[k].w != "," { k += 1; continue; }
         let head = toks[k - 1].clone();
         if !(head.proper || (is_noun(&head.w) && !is_pron(&head.w))) { k += 1; continue; }
-        let mut lacking: Missing = vec![];
+        let lacking = Miss::default();
         let ki = k as isize;
         if is_prep(tw(&toks, ki + 1)) && tw(&toks, ki + 1) != "of" {
-            let (pp0, mut j2) = read_np(&toks, k + 2, &mut lacking, true, false);
-            let mut pp = pp0;
-            if pp.is_some() && tw(&toks, j2 as isize) == "," && tk(&toks, j2 as isize + 1).map(|t| t.name).unwrap_or(false) && tw(&toks, j2 as isize + 2) == "," && is_verbish(tk(&toks, j2 as isize + 3)) {
-                pp.as_mut().unwrap().appos = Some(Box::new(Np { proper: Some(toks[j2 + 1].w.clone()), ..Default::default() }));
-                j2 += 2;
+            let (pp, mut j2) = read_np(&toks, k + 2, &lacking, true, false);
+            if let Some(ppn) = &pp {
+                if tw(&toks, j2 as isize) == "," && tk(&toks, j2 as isize + 1).map(|t| t.name).unwrap_or(false) && tw(&toks, j2 as isize + 2) == "," && is_verbish(tk(&toks, j2 as isize + 3)) {
+                    let ap = np_new(); ap.set("proper", toks[j2 + 1].w.as_str());
+                    ppn.set("appos", ap); j2 += 2;
+                }
             }
             if let Some(ppn) = &pp {
-                if (ppn.head.is_some() || ppn.proper.is_some()) && tw(&toks, j2 as isize) == "," && is_verbish(tk(&toks, j2 as isize + 1)) && !test(r"ing$", tw(&toks, j2 as isize + 1)) && !toks[..k].iter().any(|t| is_verbish(Some(t))) {
-                    toks[k - 1] = Tok { pp_aside: Some(Box::new(Pp { prep: toks[k + 1].w.clone(), np: pp.clone().unwrap() })), ..head.clone() };
+                if (ppn.t("head") || ppn.t("proper")) && tw(&toks, j2 as isize) == "," && is_verbish(tk(&toks, j2 as isize + 1)) && !test(r"ing$", tw(&toks, j2 as isize + 1)) && !toks[..k].iter().any(|t| is_verbish(Some(t))) {
+                    toks[k - 1] = Tok { pp_aside: V::O(jo! { "prep": toks[k + 1].w.as_str(), "np": ppn }), ..head.clone() };
                     toks.drain(k..(j2 + 1).min(toks.len()));
-                    for m in &lacking { add_missing(missing, m); }
+                    missing.merge(&lacking);
                     k += 1; continue;
                 }
             }
@@ -570,31 +571,28 @@ pub fn extract_appositions(mut toks: Vec<Tok>, missing: &mut Missing) -> Vec<Tok
         }
         let or_name = if tw(&toks, ki + 1) == "or" && is_det(tw(&toks, ki + 2)) { 1 } else { 0 };
         let once = if or_name == 0 && in_list(tw(&toks, ki + 1), &["formerly", "previously", "once", "originally", "now"]) && is_det(tw(&toks, ki + 2)) { 1 } else { 0 };
-        let (np0, mut j) = read_np(&toks, k + 1 + or_name + once, &mut lacking, true, false);
-        let mut np = np0;
-        if let Some(n) = np.as_mut() {
-            if once == 1 && toks[k + 1].w != "now" { n.adjs.insert(0, adj_of("former").unwrap_or_else(|| "former".into())); }
+        let (np, mut j) = read_np(&toks, k + 1 + or_name + once, &lacking, true, false);
+        if let Some(n) = &np {
+            if once == 1 && toks[k + 1].w != "now" { let mut v = vec![V::from(adj_of("former").unwrap_or_else(|| "former".into()))]; v.extend(n.arr("adjs").items()); n.set("adjs", Arr::from(v)); }
         }
-        if np.is_some() && !head.proper && noun_of(&head.w).map(|n| n.plural).unwrap_or(false) {
-            // (a list said again: only after a plural noun)
-            while tw(&toks, j as isize) == "," && tk(&toks, j as isize + 1).is_some() && !is_verbish(tk(&toks, j as isize + 1)) {
-                let (more, j2) = read_np(&toks, j + 1, &mut lacking, true, false);
+        if let Some(n) = &np {
+            let mut tail = n.clone();
+            while !head.proper && noun_of(&head.w).map(|x| x.plural).unwrap_or(false) && tw(&toks, j as isize) == "," && tk(&toks, j as isize + 1).is_some() && !is_verbish(tk(&toks, j as isize + 1)) {
+                let (more, j2) = read_np(&toks, j + 1, &lacking, true, false);
                 let Some(more) = more else { break };
-                if !(more.head.is_some() || more.proper.is_some()) { break; }
-                let mut tail = np.as_mut().unwrap();
-                while tail.and.is_some() { tail = tail.and.as_mut().unwrap(); }
-                tail.and = Some(Box::new(more));
-                j = j2;
+                if !(more.t("head") || more.t("proper")) { break; }
+                while let Some(a) = tail.o("and") { tail = a; }
+                tail.set("and", more); j = j2;
             }
         }
-        let mut pps: Vec<Pp> = vec![];
+        let mut pps: Vec<Obj> = vec![];
         if let Some(n) = &np {
-            if head.proper && (n.det.is_some() || n.possessor.is_some()) && !toks[k + 1..j.min(toks.len())].iter().any(|t| test(r"ing$", &t.w) && verb_of(&t.w).map(|v| v.tense == "PROG").unwrap_or(false)) {
+            if head.proper && (n.t("det") || n.t("possessor")) && !toks[(k + 1).min(toks.len())..j.min(toks.len()).max((k + 1).min(toks.len()))].iter().any(|t| test(r"ing$", &t.w) && verb_of(&t.w).map(|v| v.tense == "PROG").unwrap_or(false)) {
                 let mut jj = j;
                 while jj < toks.len() && is_prep(&toks[jj].w) && toks[jj].w != "to" {
-                    let (pp, j3) = read_np(&toks, jj + 1, &mut lacking, true, false);
+                    let (pp, j3) = read_np(&toks, jj + 1, &lacking, true, false);
                     let Some(pp) = pp else { break };
-                    pps.push(Pp { prep: toks[jj].w.clone(), np: pp });
+                    pps.push(jo! { "prep": toks[jj].w.as_str(), "np": pp });
                     jj = j3;
                 }
                 if !pps.is_empty() && (jj >= toks.len() || in_list(&toks[jj].w, &[".", "!", "?"])) { j = jj; } else { pps.clear(); }
@@ -608,29 +606,20 @@ pub fn extract_appositions(mut toks: Vec<Tok>, missing: &mut Missing) -> Vec<Tok
             found
         };
         if let Some(n) = &np {
-            if list_opened && (head.proper || (is_noun(&head.w) && k >= 2 && toks[k - 2].proper)) && n.proper.is_some() && n.det.is_none() && n.and.is_some() { k += 1; continue; }
+            if list_opened && (head.proper || (is_noun(&head.w) && k >= 2 && toks[k - 2].proper)) && n.t("proper") && !n.t("det") && n.t("and") { k += 1; continue; }
         }
-        let Some(mut n) = np else { k += 1; continue };
-        if n.pron.is_some() || !(n.head.is_some() || n.proper.is_some()) || !(n.det.is_some() || n.proper.is_some() || n.possessor.is_some() || n.label.is_some())
-            || (last && n.det.is_none() && n.possessor.is_none() && n.and.is_some()) || !((tw(&toks, j as isize) == "," && is_verbish(tk(&toks, j as isize + 1))) || last) { k += 1; continue; }
+        let Some(n) = np else { k += 1; continue };
+        if n.t("pron") || !(n.t("head") || n.t("proper")) || !(n.t("det") || n.t("proper") || n.t("possessor") || n.t("label"))
+            || (last && !n.t("det") && !n.t("possessor") && n.t("and")) || !((tw(&toks, j as isize) == "," && is_verbish(tk(&toks, j as isize + 1))) || last) { k += 1; continue; }
         if !pps.is_empty() {
-            let mut tail = &mut n;
-            while tail.and.is_some() { tail = tail.and.as_mut().unwrap(); }
-            let mut it = pps.into_iter();
-            let first = it.next().unwrap();
-            // (each later one hangs on the one before: pps[q-1].np.pp ??= pps[q])
-            let rest: Vec<Pp> = it.collect();
-            let mut chain = first;
-            // build the chain from the end
-            let mut built: Option<Pp> = None;
-            for mut p in rest.into_iter().rev() { if let Some(b) = built.take() { if p.np.pp.is_none() { p.np.pp = Some(Box::new(b)); } } built = Some(p); }
-            if let Some(b) = built { if chain.np.pp.is_none() { chain.np.pp = Some(Box::new(b)); } }
-            tail.pp = Some(Box::new(chain));
+            let mut tail = n.clone(); while let Some(a) = tail.o("and") { tail = a; }
+            tail.set("pp", pps[0].clone());
+            for q in 1..pps.len() { let pn = pps[q - 1].o("np").unwrap(); if pn.get("pp").is_nullish() { pn.set("pp", pps[q].clone()); } }
         }
-        toks[k - 1] = Tok { appos: Some(Box::new(n)), ..head.clone() };
+        toks[k - 1] = Tok { appos: V::O(n), ..head.clone() };
         let upto = if last { j } else { j + 1 };
-        toks.drain(k..upto.min(toks.len()));
-        for m in &lacking { add_missing(missing, m); }
+        if upto > k { toks.drain(k..upto.min(toks.len())); }
+        missing.merge(&lacking);
         k += 1;
     }
     toks
