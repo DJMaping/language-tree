@@ -13,6 +13,9 @@ import { dialectChanges, isoglosses, localForm } from '../engine/lexicon/dialect
 import { readerJson, readerFrom, readName } from '../engine/text/places.js';
 import { loadGazetteer } from './places.js';
 import { sayButton } from '../speech.js';
+import { loadColonies, varietiesOf, varietyFor, yearsOf } from '../colonies.js';
+import { markStress } from '../engine/phonology/phonotactics.js';
+import { wordToIpa } from '../engine/features.js';
 
 let CITIES = null;
 let SHAPES = null;
@@ -74,13 +77,14 @@ export async function render(el, ctx) {
         <label>Across <input id="dl-country" list="dl-states" value="${esc(state.country ?? '')}" style="width:12em"></label>
         <datalist id="dl-states">${countries.map((s) => `<option value="${esc(s)}">`).join('')}</datalist>
         <label>Changes <input id="dl-count" type="number" min="1" max="12" value="${state.count}" style="width:4em" title="how many changes are spreading"></label>
-      </div><div id="dl-out"><div class="hint">Working it out…</div></div>`;
+      </div><div id="dl-out"><div class="hint">Working it out…</div></div><div id="dl-over"></div>`;
     const again = () => render(el, ctx);
     el.querySelector('#dl-lang').addEventListener('change', (e) => { const l = langs.find((x) => x.name.toLowerCase() === e.target.value.trim().toLowerCase()); if (l) { state.lang = l.id; state.country = null; again(); } });
     el.querySelector('#dl-country').addEventListener('change', (e) => { const v = e.target.value.trim(); state.country = countries.find((s) => s.toLowerCase() === v.toLowerCase()) ?? state.country; again(); });
     el.querySelector('#dl-count').addEventListener('change', (e) => { state.count = Math.max(1, Math.min(12, Math.round(+e.target.value || 6))); again(); });
     if (!lang) return;
     await new Promise((r) => setTimeout(r, 20));
+    await overseas(el.querySelector('#dl-over'), ctx, lang);
     const out = el.querySelector('#dl-out');
     try {
         if (!state.country) { out.innerHTML = `<div class="views-empty">${esc(lang.name)} is official in no country of the gazetteer: choose one to spread it across.</div>`; return; }
@@ -172,6 +176,47 @@ export async function render(el, ctx) {
           <table class="views-table compact"><tr><th>Canon</th><th>Read in the standard</th><th>Said there</th></tr>${names}</table>` : ''}`;
     } catch (err) {
         out.innerHTML = `<div class="views-empty">${esc(err.message)}</div>`;
+        console.error(err);
+    }
+}
+
+/**
+ * Overseas (DJ, 20 Dec 2026): the language as each of its colonies on the
+ * maps speaks it (js/colonies.js, js/engine/lexicon/colonial.js). A colony
+ * keeps some of what the homeland later lost (colonial lag, Marckwardt 1958:
+ * America kept the r after vowels and "fall") and goes on with changes of its
+ * own (Trudgill 2004); a few words of its own, each said with ▶.
+ */
+async function overseas(box, ctx, lang) {
+    if (!box) return;
+    const { model, presentYear } = ctx;
+    const data = await loadColonies();
+    const colonies = varietiesOf(model, lang.id, data);
+    if (!colonies.length) { box.innerHTML = ''; return; }
+    try {
+        const st = projectFor(model, lang.id, presentYear).stateOf(lang.id);
+        const spell = (f) => st.romanisation.spell(f);
+        const vs = colonies.slice(0, 7).map((c) => ({ c, v: varietyFor(model, lang.id, c, st) }));
+        const by = new Map();
+        for (const e of st.entries) if (!e.retired && !e.paradigm && e.form?.length && (!by.has(e.gloss) || (e.core && !by.get(e.gloss).core))) by.set(e.gloss, e);
+        const rows = WORDS.map((g) => by.get(g)).filter(Boolean).map((e) => {
+            const std = markStress(e.form, st.phonotactics), stdIpa = wordToIpa(std);
+            const cells = vs.map(({ v }) => { const f = v.formOf(e); return `<td${f.ipa !== stdIpa ? ' class="dl-diff"' : ''}>${esc(spell(f.form))} ${sayButton(f.ipa)}</td>`; }).join('');
+            return `<tr><td class="hint">${esc(e.gloss.replace(/\s*\(.*\)$/, ''))}</td><td><b>${esc(spell(std))}</b> ${sayButton(stdIpa)}</td>${cells}</tr>`;
+        }).join('');
+        const KIND = { kept: 'kept from before the homeland replaced it', transferred: 'a home name for a native animal or tree', coined: 'a new word for a new land' };
+        const notes = vs.map(({ c, v }) => {
+            const missed = v.lag.filter((l) => l.missed);
+            const own = v.words.map((w) => `<li><b>${esc(spell(w.form))}</b> <span class="hint">/${esc(w.ipa)}/</span> ${sayButton(w.ipa)} "${esc(w.gloss)}" <span class="hint">${esc(KIND[w.kind])}${w.kind === 'kept' ? ` (the homeland says /${esc(w.motherIpa)}/ since c.${w.year})` : ` (as ${esc(w.earth)})`}</span></li>`).join('');
+            return `<div class="dl-colony"><h4 class="ty-head">${esc(c.name)} <span class="hint">${esc(c.mother)}'s ${esc(c.tag)}, ${esc(yearsOf(c))}${c.pieces.length > 1 ? `; ${c.pieces.length} pieces on the maps` : ''}</span></h4>
+              <div class="hint">${v.changed} of ${v.core} core words said otherwise. ${missed.length ? `Never took the homeland's ${missed.map((l) => `${esc(l.label)} (${l.year})`).join(', ')}.` : 'Took every later change of the homeland.'} ${v.innovations.length ? `Its own: ${v.innovations.map((x) => esc(x.label)).join(', ')}.` : ''}</div>
+              ${own ? `<ul class="dl-changes">${own}</ul>` : ''}</div>`;
+        }).join('');
+        box.innerHTML = `<h4 class="ty-head">Overseas: ${esc(lang.name)} in its colonies</h4>
+          <div class="hint">The colonies on DJ's maps that stayed ${esc(lang.name)} (independent after about 1615, or still held in 1765; earlier ones are daughters on the chart). Each keeps some of what the homeland later lost and has changes and words of its own.</div>
+          <table class="views-table compact"><tr><th></th><th>Homeland</th>${vs.map(({ c }) => `<th>${esc(c.name)}</th>`).join('')}</tr>${rows}</table>${notes}`;
+    } catch (err) {
+        box.innerHTML = `<div class="views-empty">${esc(err.message)}</div>`;
         console.error(err);
     }
 }

@@ -58,6 +58,8 @@ mod placenames;
 mod grammar;
 // --- soundchange/generate, lexicon/dialects (export-generate.mjs)
 mod generate;
+// --- lexicon/colonial (export-colonial.mjs)
+mod colonial;
 // --- contact, lexicon/{modern, faith, species}, text/places (export-contact.mjs)
 mod contact;
 // --- project (export-project.mjs: its own runner, project::run_file) ---
@@ -112,6 +114,8 @@ pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types", "script",
     "grammaticalisation", "analogy", "moods", "evidentials", "pronouns", "character",
     // --- soundchange/generate, lexicon/dialects (export-generate.mjs)
     "generate",
+    // --- lexicon/colonial (export-colonial.mjs)
+    "colonial",
     // --- contact, lexicon/{modern, faith, species}, text/places (export-contact.mjs)
     "contact", "modern", "faith", "species", "places",
     // --- text/translate, text/readback over every living language (export-translate.mjs)
@@ -186,6 +190,8 @@ fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, St
         "grammaticalisation" | "analogy" | "moods" | "evidentials" | "pronouns" | "character" => grammar::eval(module, f, args),
         // --- soundchange/generate, lexicon/dialects
         "generate" => generate::eval(f, args),
+        // --- lexicon/colonial
+        "colonial" => colonial::eval(f, args),
         // --- contact, lexicon/{modern, faith, species}, text/places
         "contact" | "modern" | "faith" | "species" | "places" => contact::eval(module, f, args),
         // --- text/translate, text/readback (export-translate.mjs)

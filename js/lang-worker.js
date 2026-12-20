@@ -10,6 +10,7 @@
 import { loadLangConfigs } from './lang-project.js';
 import { langSectionsHtml, langViewState, preloadScripts, forgetPanelScripts } from './lang-panel.js';
 import { buildModel } from './model.js';
+import { loadColonies } from './colonies.js';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 let configs = null;
@@ -34,6 +35,7 @@ async function pump() {
         configs ??= loadLangConfigs();
         await configs;
         await preloadScripts();   // the sample sentence in the language's own script (lang-panel.js scriptPreview)
+        await loadColonies();     // the colonies on the maps, for the colonial varieties (lang-panel.js colonialHtml)
         while (queue.length) {
             const { key, langId, presentYear, view, model: m } = queue.pop();   // the newest first
             queue.length = 0;                                                    // the rest are stale
