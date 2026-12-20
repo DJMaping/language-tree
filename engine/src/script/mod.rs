@@ -16,3 +16,5 @@ pub mod adopt;
 pub mod write;
 pub mod adapt;
 pub mod use_;
+// script/direction (a script turned round on adoption)
+pub mod direction;

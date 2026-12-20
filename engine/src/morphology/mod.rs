@@ -7,3 +7,5 @@ pub mod articles;
 pub mod classifiers;
 pub mod erosion;
 pub mod type_measure;
+// morphology/irregular
+pub mod irregular;

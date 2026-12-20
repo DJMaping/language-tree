@@ -40,6 +40,8 @@ mod doublets;
 mod lexicon;
 // --- script/{adopt, write, adapt, use} ---
 mod script_write;
+// lexicon/{naming, numbase, colour, replacement, colexify}, morphology/irregular
+mod lexrep;
 // --- morphology/{paradigm, articles, classifiers, erosion, type-measure}, syntax/drift, text/sentence
 mod morphology;
 
@@ -71,6 +73,8 @@ pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types", "script",
     "roots", "compounds", "derivation", "environment", "incorporation", "calendar", "people",
     // script/{adopt, write, adapt, use}
     "script-write",
+    // lexicon/{naming, numbase, colour, replacement, colexify}, morphology/irregular (export-replacement.mjs)
+    "naming", "numbase", "colour", "replacement", "colexify", "irregular",
 ];
 
 fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, String> {
@@ -112,6 +116,8 @@ fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, St
         "roots" | "compounds" | "derivation" | "environment" | "incorporation" | "calendar" | "people" => lexicon::eval(module, f, args),
         // script/{adopt, write, adapt, use}
         "script-write" => script_write::eval(f, args),
+        // lexicon/{naming, numbase, colour, replacement, colexify}, morphology/irregular
+        "naming" | "numbase" | "colour" | "replacement" | "colexify" | "irregular" => lexrep::eval(module, f, args),
         // --- morphology/{paradigm, articles, classifiers, erosion, type-measure}, syntax/drift, text/sentence
         "paradigm" => morphology::paradigm(f, args),
         "articles" => morphology::articles(f, args),

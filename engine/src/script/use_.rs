@@ -69,13 +69,46 @@ pub fn stage_in_force(data: &Scripts, ev: &Value, year: f64, lang_id: &str, pare
 /// `{stage, via, reason, since}`: the stage (an index; `adapted` the stage as the language writes it, where it is
 /// adapted), whose script it is and why.
 #[derive(Clone, Debug)]
-pub struct ScriptOf { pub stage: usize, pub adapted: Option<Value>, pub via: Value, pub reason: Option<Value>, pub since: Option<Value> }
+pub struct ScriptOf { pub stage: usize, pub adapted: Option<Value>, pub via: Value, pub reason: Option<Value>, pub since: Option<Value>,
+    /// `turn` (direction.js): set only where a state is given and the people that took the line up turned it
+    pub turn: Option<Value> }
 
 /// The stage a language wrote in `year`; given its state, the stage bent to its sounds.
 pub fn script_of(data: &Scripts, lang_id: &str, year: f64, parent_of: &dyn Fn(&str) -> Option<String>, state: Option<&SState>) -> Result<Option<ScriptOf>, String> {
     let Some(mut r) = script_of_raw(data, lang_id, year, parent_of) else { return Ok(None) };
-    if let Some(st) = state { r.adapted = adapt_stage(&data.stages[r.stage], st, ADAPT_SEED)?; }
+    if let Some(st) = state {
+        let turn = turn_of(data, lang_id, &r);
+        r.adapted = super::adapt::adapt_stage_turned(&data.stages[r.stage], st, ADAPT_SEED, turn.as_ref())?;
+        r.turn = turn;
+    }
     Ok(Some(r))
+}
+
+/// Reasons a people takes up another's script, as against its own or its forebears'.
+const ADOPTED: [&str; 4] = ["rule", "neighbour", "colony", "religion"];
+pub const TURN_SEED: &str = "script-direction/0001";
+/// `turnOf(data, langId, r)`: whether the language writes its script turned round.
+fn turn_of(data: &Scripts, lang_id: &str, r: &ScriptOf) -> Option<Value> {
+    let h = data.history.as_ref().and_then(|h| h.get("languages")).filter(|h| truthy(Some(h)))?;
+    if !truthy(r.since.as_ref()) { return None; }
+    let since = num(r.since.as_ref());
+    let evs = |l: &str| -> Vec<&Value> { h.get(l).and_then(|e| e.as_array()).map(|a| a.iter().collect()).unwrap_or_default() };
+    let mut lang = lang_id.to_string();
+    let mut ev: Option<&Value> = evs(lang_id).into_iter().filter(|e| num(e.get("year")) <= since).last();
+    let mut n = 0;
+    while let Some(e) = ev {
+        if !(e.get("reason").and_then(|x| x.as_str()) == Some("family") && truthy(e.get("via")) && n < 30) { break; }
+        let via = super::obj::js_string(e.get("via"));
+        let up = evs(&via).into_iter().filter(|x| x.get("line") == e.get("line") && num(x.get("year")) <= num(e.get("year"))).last();
+        let Some(up) = up else { break };
+        lang = via;
+        ev = Some(up);
+        n += 1;
+    }
+    let ev = ev?;
+    if !ev.get("reason").and_then(|x| x.as_str()).map_or(false, |x| ADOPTED.contains(&x)) { return None; }
+    let taken = stage_in_force(data, ev, num(ev.get("year")), &lang, &|_: &str| -> Option<String> { None }).or_else(|| data.get(ev.get("tip")));
+    super::direction::turn_on_adoption(taken.map(|i| &data.stages[i]), &format!("{}|{}", super::obj::js_string(ev.get("line")), lang), TURN_SEED)
 }
 fn script_of_raw(data: &Scripts, lang_id: &str, year: f64, parent_of: &dyn Fn(&str) -> Option<String>) -> Option<ScriptOf> {
     if let Some(h) = data.history.as_ref().and_then(|h| h.get("languages")).filter(|h| truthy(Some(h))) {
@@ -84,7 +117,7 @@ fn script_of_raw(data: &Scripts, lang_id: &str, year: f64, parent_of: &dyn Fn(&s
         let stage = stage_in_force(data, ev, year, lang_id, parent_of)?;
         let reason = ev.get("reason").cloned();
         let via = if reason.as_ref().and_then(|r| r.as_str()) == Some("own") { Value::String(lang_id.into()) } else { ev.get("via").filter(|v| !v.is_null()).cloned().unwrap_or(Value::String(lang_id.into())) };
-        return Some(ScriptOf { stage, adapted: None, via, reason, since: ev.get("year").cloned() });
+        return Some(ScriptOf { stage, adapted: None, via, reason, since: ev.get("year").cloned(), turn: None });
     }
     let mut seen = HashSet::new();
     let mut id = Some(lang_id.to_string());
@@ -96,7 +129,7 @@ fn script_of_raw(data: &Scripts, lang_id: &str, year: f64, parent_of: &dyn Fn(&s
         }).collect();
         if !own.is_empty() {
             own.sort_by(|&a, &b| crate::js::ord(num(data.stages[b].get("year")) - num(data.stages[a].get("year"))));
-            return Some(ScriptOf { stage: own[0], adapted: None, via: Value::String(i.clone()), reason: Some(Value::String(if i == lang_id { "own".into() } else { "family".into() })), since: None });
+            return Some(ScriptOf { stage: own[0], adapted: None, via: Value::String(i.clone()), reason: Some(Value::String(if i == lang_id { "own".into() } else { "family".into() })), since: None, turn: None });
         }
         id = parent_of(&i);
     }

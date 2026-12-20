@@ -9,7 +9,9 @@
  * deriveLexemes, incorporate, coinEnvironment, environmentConcepts, classOf) are recorded while nine languages of
  * seven families build; each is re-run here on fresh streams (an rng is written as its seed label, a streamFor as the
  * label it prefixes). Synthetic cases on fixed seeds cover the rest; calendar and people run on real states (tonal,
- * frozen spellings and the built Lastnu among them).
+ * frozen spellings and the built Lastnu among them). People's customs are also merged with a language's own
+ * (lexicon/naming.js customsOf on the chart, as the People's names view merges them) and with made-up ones covering
+ * every second name, line, byname and marriage custom.
  *
  * Phonemes are written once per file: case 0 is `$phonemes` (the table), and every phoneme object anywhere in a case
  * is `{"$ph": index}` (parity/lexicon.rs puts them back, and packs its own output the same way).
@@ -96,6 +98,8 @@ const E = await import('../../js/engine/lexicon/environment.js?orig');
 const I = await import('../../js/engine/morphology/incorporation.js?orig');
 const CAL = await import('../../js/engine/lexicon/calendar.js');
 const PEO = await import('../../js/engine/lexicon/people.js');
+const NAMING = await import('../../js/engine/lexicon/naming.js');
+const CHART = (await import('../../js/model.js')).buildModel(JSON.parse(fs.readFileSync('data/languages.json', 'utf8')));
 const F = await import('../../js/engine/features.js');
 const { derive } = await import('../../js/engine/rng.js');
 
@@ -416,11 +420,18 @@ if (doing('people')) {
             { syntax: 'same', drop: ['god', 'son', 'daughter', 'child', ...HEADS] },
             { syntax: 'same', drop: ['smith', 'farmer', 'fisherman', 'hunter', 'priest', 'shepherd', 'weaver', 'potter', 'carpenter', 'merchant', 'soldier', 'son'] }];
         const runs = [];
-        for (let k = 0; k < 60; k++) {
+        for (let k = 0; k < 140; k++) {
             const spec = g.pick(specs);
             const v = variantOf(st, spec);
-            const customs = g.bool(0.5) ? PEO.namingCustoms(`fam/${id}/${k}`, id, v)
+            let customs = g.bool(0.5) ? PEO.namingCustoms(`fam/${id}/${k}`, id, v)
                 : { given: g.pick(['two', 'one', 'god']), family: g.pick(['inherited', 'parent', 'none']), familyFirst: g.bool(0.5), possessorFirst: g.bool(0.5) };
+            // a language's own customs merged over them (naming.js), from the chart or made up (k < 60 keeps the old cases)
+            if (k >= 60) {
+                const own = g.bool(0.5) && CHART.byId.get(id)
+                    ? NAMING.customsOf(CHART, g.pick([id, ...CHART.languages.map((l) => l.id)]), g.pick([-500, 800, 1200, 1765]), { seedOf: (x) => CHART.familyRootOf.get(x) ?? x, possessorFirst: () => g.bool(0.5) })
+                    : { descent: 'x', second: g.pick(['none', 'parent', 'clan', 'inherited', '', null]), parent: g.pick(['father', 'mother', 'both', undefined, null]), familyFirst: g.bool(0.5), byname: g.pick([true, false, undefined]), marriage: g.pick(['keep', 'husband', 'both', 'wife', undefined]) };
+                customs = { ...customs, ...own, history: undefined };
+            }
             const opts = {};
             if (g.bool(0.7)) opts.count = g.pick([1, 5, 20, 60]);
             if (g.bool(0.6)) opts.sex = g.pick(['mixed', 'women', 'men']);

@@ -71,6 +71,7 @@ const AD = await import('../../js/engine/script/adopt.js');
 const WR = await import('../../js/engine/script/write.js');
 const AP = await import('../../js/engine/script/adapt.js');
 const US = await import('../../js/engine/script/use.js');
+const DI = await import('../../js/engine/script/direction.js');
 const { hydrate } = await import('../../js/engine/script/strokes.js');
 const { parseWord } = await import('../../js/engine/features.js');
 const { stateInWorld } = await import('../world.js');
@@ -183,7 +184,9 @@ const parents = Object.fromEntries(doc.languages.filter((l) => l.parentId).map((
 cases.push({ fn: 'use.parents', args: [parents], out: null });
 const parentOf = (x) => byLang.get(x)?.parentId;
 const idx = (st) => DATA.stages.indexOf(st);
-const ofOut = (r, base) => (r ? { stage: base.stages.indexOf(r.stage) >= 0 ? base.stages.indexOf(r.stage) : -1, adaptedFor: r.stage.adaptedFor ?? null, via: r.via, reason: r.reason, since: r.since } : null);
+// (the stage written in: its index, else -1 with its hash; a turn (direction.js) where the language writes it turned)
+const ofOut = (r, base) => (r ? { stage: base.stages.indexOf(r.stage) >= 0 ? base.stages.indexOf(r.stage) : -1, adaptedFor: r.stage.adaptedFor ?? null, via: r.via, reason: r.reason, since: r.since,
+    turn: r.turn ?? null, turnedFor: r.stage.turnedFor ?? null, direction: r.stage.direction ?? null, hash: base.stages.indexOf(r.stage) >= 0 ? null : hashString(JSON.stringify(r.stage)) } : null);
 
 // scriptOf without a state, every language, many years; with history and without (the fallback)
 const YEARS = [-7000, -3000, -1500, -500, 0, 300, 700, 1000, 1300, 1500, 1700, 1765];
@@ -271,6 +274,15 @@ for (const lang of chosen) {
         cases.push({ fn: 'adapt.adaptStage', args: [idx(s), key, full], out: a === s ? '$same' : full ? { full: a } : { hash: hashString(JSON.stringify(a)), len: JSON.stringify(a).length } });
         if (k % 9 === 0) { const c = AP.coverage(s, st); cases.push({ fn: 'adapt.coverage', args: [idx(s), key], out: { ...c, adapted: c.adapted === s ? '$same' : c.adapted.adaptedFor } }); }
     }
+    // adaptStage with a turn (direction.js): every letter stage, turned each way
+    for (const [k, s] of LETTERS.entries()) {
+        if ((nState + k) % 3) continue;
+        for (const turn of [{ turn: 'mirror', across: 'ltr', era: 'epigraphic' }, { turn: 'rotate', across: r.pick(['ltr', 'rtl']), era: 'manuscript' }]) {
+            const a = AP.adaptStage(s, st, undefined, { turn });
+            const full = FULL || (nState * 5 + k) % 30 === 0;
+            cases.push({ fn: 'adapt.adaptStageTurned', args: [idx(s), key, turn, full], out: a === s ? '$same' : full ? { full: a } : { hash: hashString(JSON.stringify(a)), len: JSON.stringify(a).length } });
+        }
+    }
     // the script it writes in 1765 (and earlier), adapted: its whole lexicon written, and the SVGs
     for (const y of [1765, 1200, 600]) {
         const sc = US.scriptOf(DATA, lang, y, parentOf, st);
@@ -278,7 +290,7 @@ for (const lang of chosen) {
     }
     const sc = US.scriptOf(DATA, lang, 1765, parentOf, st);
     const targets = [];
-    if (sc) targets.push({ stage: sc.stage, adapt: true, base: US.scriptOf(DATA, lang, 1765, parentOf).stage });
+    if (sc) targets.push({ stage: sc.stage, adapt: sc.turn ? { turn: sc.turn } : true, base: US.scriptOf(DATA, lang, 1765, parentOf).stage });
     for (const s of OTHER) if (r.bool(0.5)) targets.push({ stage: s, adapt: false, base: s });
     for (let k = 0; k < 2; k++) { const s = r.pick(LETTERS); targets.push({ stage: AP.adaptStage(s, st), adapt: true, base: s }); }
     for (const [ti, t] of targets.entries()) {
@@ -341,6 +353,27 @@ for (const lang of chosen) {
             const concept = r.bool(0.3) ? r.pick(['sun', 'water', 'king', 'nope', '']) : null, domain = r.pick(['', 'animal', 'person', null]), capital = r.bool(0.5);
             cases.push({ fn: 'write.writeWordData', args: [idx(s), copy(p), concept, domain, capital], out: WR.writeWord(s, p, concept, undefined, { capital, domain }).map((x) => ({ ...x, sign: s.signs.indexOf(x.sign) })) });
         }
+    }
+}
+
+// direction.js: the table, every stage's age, a turn for every stage under many keys, every stage turned
+{
+    const r = derive('parity', 'script-write', 'direction');
+    cases.push({ fn: 'direction.consts', args: [], out: { EARTH_CASES: DI.EARTH_CASES, RATES: DI.RATES } });
+    for (const s of DATA.stages) {
+        cases.push({ fn: 'direction.eraOf', args: [idx(s)], out: DI.eraOf(s) });
+        for (let k = 0; k < 12; k++) { const key = `${s.line ?? s.id}|${r.pick(doc.languages).id}`; cases.push({ fn: 'direction.turnOnAdoption', args: [idx(s), key, k % 3 ? US.TURN_SEED : 'other-seed'], out: DI.turnOnAdoption(s, key, k % 3 ? US.TURN_SEED : 'other-seed') }); }
+        for (const t of [null, { turn: 'mirror', across: 'ltr' }, { turn: 'mirror', across: 'rtl' }, { turn: 'rotate', across: 'ltr' }, { turn: 'rotate', across: 'rtl' }]) {
+            cases.push({ fn: 'direction.turnedDirection', args: [idx(s), t], out: DI.turnedDirection(s, t) ?? '$undefined' });
+            if (!t || !s.signs) continue;
+            const full = FULL || r.bool(0.05);
+            const a = DI.turnStage(s, t, 'lang-x');
+            cases.push({ fn: 'direction.turnStage', args: [idx(s), t, 'lang-x', full], out: a === s ? '$same' : full ? { full: a } : { hash: hashString(JSON.stringify(a)), len: JSON.stringify(a).length } });
+        }
+    }
+    cases.push({ fn: 'direction.turnOnAdoption', args: [null, 'k', 's'], out: DI.turnOnAdoption(null, 'k', 's') });
+    for (const st of [{ direction: 'ltr' }, { direction: 'rtl', ductus: 'pen' }, { direction: 'ttb', ductus: 'type' }, { direction: 'boustrophedon' }, { ductus: 'brush' }, { direction: 'btt', ductus: 'roman' }]) {
+        for (const k of ['a|b', 'c|d', 'e|f', 'g|h', 'i|j', 'k|l']) cases.push({ fn: 'direction.turnOnAdoptionObj', args: [st, k], out: DI.turnOnAdoption(st, k, US.TURN_SEED) });
     }
 }
 
