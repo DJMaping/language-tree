@@ -44,7 +44,7 @@ import { pushStep, newHistory, forkHistory } from './lexicon/etymology.js';
 import { makeLoans, arealFeatures, adapt as adaptLoan } from './contact.js';
 import { buildParadigms, paradigmFromEntries } from './morphology/paradigm.js';
 import { applyReplacements, CORE_LOAN_CEILING } from './lexicon/replacement.js';
-import { planTherapy } from './lexicon/therapy.js';
+import { planTherapy, planWiderTherapy } from './lexicon/therapy.js';
 import { applyShifts } from './lexicon/semantics.js';
 import { erosionReport } from './morphology/erosion.js';
 import { applyLevellings } from './morphology/analogy.js';
@@ -638,9 +638,12 @@ export function evolve(parentState, changeSet, opts = {}) {
         wider: opts.present ? entriesAfterReplacement.filter((e) => e.wider) : [],
         pileup: !!opts.present,
     });
-    const repaired = therapyEvents.length
+    const repairedOlder = therapyEvents.length
         ? applyReplacements(entriesAfterReplacement, therapyEvents, parentPt)
         : entriesAfterReplacement;
+    // and the wider words that clash, rebuilt as wider words on a stream of their own (lexicon/therapy.js planWiderTherapy)
+    const widerTherapy = planWiderTherapy(repairedOlder, derive(changeSet.seed || stageId, 'therapy-wider'), { year: changeSet.to });
+    const repaired = widerTherapy.length ? applyReplacements(repairedOlder, widerTherapy, parentPt) : repairedOlder;
 
     /**
      * Reduction at the frequent end, after therapy has coined whatever compounds
