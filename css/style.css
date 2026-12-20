@@ -1617,6 +1617,21 @@ kbd { font: 600 10.5px/1 var(--sans); color: var(--muted); background: #2a2d33; 
 .pb-talk-title { margin: 14px 0 4px; }
 .pb-who { font-size: 0.85em; color: var(--muted, #666); font-style: italic; }
 .pb-table tr.pb-now td { background: rgba(255, 200, 60, 0.18); }
+/* proverbs (js/views/proverbs.js): each word over its gloss */
+.pv-card > div { margin: 3px 0; }
+.pv-text { font-size: 17px; }
+.pv-gloss { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 4px 0; }
+.pv-w { display: inline-flex; flex-direction: column; }
+.pv-w i { font-size: 11px; font-family: var(--mono, monospace); color: var(--muted, #999); font-style: normal; }
+/* old poems (js/views/poems.js): each syllable under its scansion mark */
+.po-line { margin: 10px 0; }
+.po-text { font-size: 17px; }
+.po-scan { display: flex; flex-wrap: wrap; gap: 0 2px; margin: 3px 0; font-family: var(--mono, monospace); font-size: 12px; }
+.po-syl { display: inline-flex; flex-direction: column; align-items: center; padding: 0 2px; }
+.po-syl .po-mark { color: var(--accent, #c9a227); font-size: 13px; }
+.po-syl.po-stave { font-weight: bold; text-decoration: underline; }
+.po-break { padding: 0 6px; color: var(--muted, #999); align-self: flex-end; }
+.po-miss { color: var(--warn, #d9822b); font-size: 11px; }
 /* the reroll preview (js/views/reroll.js) */
 .rr-table td, .rr-table th { vertical-align: top; }
 .rr-table .rr-keep { margin-left: 6px; font-size: 11px; }

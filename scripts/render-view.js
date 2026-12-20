@@ -34,6 +34,8 @@ const { buildModel } = await import('../js/model.js');
 const { TABS, familyPalette, familyIndex } = await import('../js/views.js');
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+// the families' settings, for the views that derive a language (as the app loads them at start)
+await (await import('../js/lang-project.js')).loadLangConfigs();
 const arg = (name, fallback) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : fallback; };
 const tabId = process.argv[2] || 'typology';
 const state = JSON.parse(arg('--state', '{}'));
@@ -86,3 +88,5 @@ if (process.argv.includes('--png')) {
     execFileSync(edge, ['--headless', '--disable-gpu', '--hide-scrollbars', `--screenshot=${png}`, `--window-size=${arg('--size', '1500,2300')}`, pathToFileURL(out).href], { stdio: 'ignore' });
     console.log(`Wrote ${path.relative(root, png)}`);
 }
+// a view's module may leave a timer or a worker running; the page is written
+process.exit(0);

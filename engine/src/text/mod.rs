@@ -12,3 +12,6 @@ pub mod translate;
 pub mod readback;
 // --- text/proto-texts (export-slang.mjs) ---
 pub mod proto_texts;
+// --- text/proverbs, text/poetry (export-verse.mjs) ---
+pub mod proverbs;
+pub mod poetry;

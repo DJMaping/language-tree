@@ -43,6 +43,8 @@ import { render as renderArtefacts } from './views/artefacts.js';
 import { render as renderInscriptions } from './views/inscriptions.js';
 import { render as renderSlang } from './views/slang.js';
 import { render as renderProtoTexts } from './views/proto-texts.js';
+import { render as renderProverbs } from './views/proverbs.js';
+import { render as renderPoems } from './views/poems.js';
 import { render as renderPeople } from './views/people.js';
 import { render as renderCalendar } from './views/calendar.js';
 import { render as renderTexts } from './views/texts.js';
@@ -112,6 +114,8 @@ export const TABS = [
     { id: 'scripts', label: 'Scripts', group: 'Texts & writing', render: renderScripts, needs: [], about: 'The writing systems as a tree over time: each stage\u2019s signs and where they came from.' },
     { id: 'inscriptions', label: 'Inscriptions', group: 'Texts & writing', render: renderInscriptions, needs: [], about: 'A sentence as a people would have set it down in a given year, in that year\u2019s script.' },
     { id: 'proto-texts', label: 'Ancient texts', group: 'Texts & writing', render: renderProtoTexts, needs: [], about: 'A pot or stone text in a proto-language, then in each living daughter, with what became of each word.' },
+    { id: 'proverbs', label: 'Proverbs', group: 'Texts & writing', render: renderProverbs, needs: [], about: 'A language\u2019s sayings, built on the frames Earth\u2019s proverbs share and filled with its own land, beasts, crops and faith, with gloss and meaning.' },
+    { id: 'poems', label: 'Old poems', group: 'Texts & writing', render: renderPoems, needs: [], about: 'A short verse in an old language, in the form its sounds give it (tone, length, alliteration, counted syllables, rhyme or parallel couplets), scanned.' },
     { id: 'signs', label: 'Sign languages', group: 'Texts & writing', render: renderSigns, needs: [], about: 'Lastnu Sign and the national sign languages: signs as hand diagrams, fingerspelling from each script, school lineages and forty meanings compared.' },
     { id: 'artefacts', label: 'Artefacts', group: 'Texts & writing', render: renderArtefacts, needs: [], about: 'A country\u2019s banknote, coin, stamp, passport and street sign in its own language.' },
 ];
@@ -122,7 +126,7 @@ export const TABS = [
  * on Arten too, where it is spoken today (each view's own first pick stands
  * until a language is chosen).
  */
-const SHARES_LANG = new Set(['profile', 'dictionary', 'biography', 'dialects', 'reroll', 'names', 'namegen', 'wordbook', 'people', 'name-meanings', 'calendar', 'translator', 'texts', 'phrasebook', 'inscriptions', 'slang', 'origins']);
+const SHARES_LANG = new Set(['profile', 'dictionary', 'biography', 'dialects', 'reroll', 'names', 'namegen', 'wordbook', 'people', 'name-meanings', 'calendar', 'translator', 'texts', 'phrasebook', 'inscriptions', 'slang', 'origins', 'proverbs']);
 let sharedLang = null;
 
 let app = null;
