@@ -75,6 +75,8 @@ pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types", "script",
     "script-write",
     // lexicon/{naming, numbase, colour, replacement, colexify}, morphology/irregular (export-replacement.mjs)
     "naming", "numbase", "colour", "replacement", "colexify", "irregular",
+    // export/formats (export-formats.mjs)
+    "formats",
 ];
 
 fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, String> {
@@ -118,6 +120,8 @@ fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, St
         "script-write" => script_write::eval(f, args),
         // lexicon/{naming, numbase, colour, replacement, colexify}, morphology/irregular
         "naming" | "numbase" | "colour" | "replacement" | "colexify" | "irregular" => lexrep::eval(module, f, args),
+        // export/formats
+        "formats" => lexrep::formats(f, args),
         // --- morphology/{paradigm, articles, classifiers, erosion, type-measure}, syntax/drift, text/sentence
         "paradigm" => morphology::paradigm(f, args),
         "articles" => morphology::articles(f, args),

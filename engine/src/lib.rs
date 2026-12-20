@@ -21,3 +21,5 @@ pub mod text;
 pub mod soundchange;
 // lexicon/{roots, compounds, derivation, environment, calendar, people} (+ morphology/incorporation in morphology/mod.rs)
 pub mod lexicon;
+// export/formats (export/mod.rs)
+pub mod export;
