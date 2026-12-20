@@ -1,0 +1,659 @@
+{
+ "TYPES": {
+  "equational": {
+   "name": "A is B",
+   "note": "identificational: the topic is said to be the comment (Dundes 1975), as \"Time is money\""
+  },
+  "negative": {
+   "name": "X does not Y",
+   "note": "oppositional by negation (Dundes 1975), as \"A crow does not peck out a crow's eye\""
+  },
+  "comparative": {
+   "name": "Better X than Y",
+   "note": "oppositional by comparison, one of the commonest frames (Mieder 2004)"
+  },
+  "conditional": {
+   "name": "If X, then Y",
+   "note": "a condition and its result (Mieder 2004), as \"When the cat's away, the mice will play\""
+  },
+  "existential": {
+   "name": "No X without Y",
+   "note": "oppositional by lack (Mieder 2004), as \"No smoke without fire\""
+  },
+  "causal": {
+   "name": "X makes Y",
+   "note": "a cause and its effect said as a truth for all time, as \"Practice makes perfect\""
+  },
+  "imperative": {
+   "name": "Do (not) X",
+   "note": "advice said as a command, as \"Do not count your chickens before they hatch\""
+  },
+  "parallel": {
+   "name": "X, but Y",
+   "note": "two halves set side by side, a mark of proverbs (Arora 1984), as \"Trust in God, but tie your camel\""
+  }
+ },
+ "SLOTS": {
+  "beast": [
+   [
+    "wolf",
+    null
+   ],
+   [
+    "dog",
+    null
+   ],
+   [
+    "bear",
+    "cold"
+   ],
+   [
+    "fox",
+    null
+   ],
+   [
+    "crow",
+    null
+   ],
+   [
+    "hawk",
+    null
+   ],
+   [
+    "snake",
+    "tropical"
+   ],
+   [
+    "lion",
+    "dry"
+   ],
+   [
+    "tiger",
+    "tropical"
+   ],
+   [
+    "crocodile",
+    "tropical"
+   ],
+   [
+    "shark",
+    "coast"
+   ],
+   [
+    "eagle",
+    null
+   ],
+   [
+    "cat",
+    null
+   ],
+   [
+    "leopard",
+    "tropical"
+   ]
+  ],
+  "herd": [
+   [
+    "sheep",
+    "herd"
+   ],
+   [
+    "goat",
+    "herd"
+   ],
+   [
+    "cow",
+    "herd"
+   ],
+   [
+    "horse",
+    "herd"
+   ],
+   [
+    "camel",
+    "dry"
+   ],
+   [
+    "donkey",
+    "herd"
+   ],
+   [
+    "pig",
+    "farm"
+   ],
+   [
+    "ox",
+    "farm"
+   ],
+   [
+    "reindeer",
+    "polar"
+   ],
+   [
+    "buffalo",
+    "tropical"
+   ]
+  ],
+  "crop": [
+   [
+    "grain",
+    "farm"
+   ],
+   [
+    "wheat",
+    "farm"
+   ],
+   [
+    "barley",
+    "farm"
+   ],
+   [
+    "rice",
+    "tropical"
+   ],
+   [
+    "millet",
+    "dry"
+   ],
+   [
+    "fruit",
+    null
+   ],
+   [
+    "bean",
+    "farm"
+   ],
+   [
+    "date",
+    "dry"
+   ]
+  ],
+  "fruit": [
+   [
+    "fruit",
+    null
+   ],
+   [
+    "apple",
+    "cold"
+   ],
+   [
+    "nut",
+    null
+   ],
+   [
+    "plum",
+    null
+   ],
+   [
+    "date",
+    "dry"
+   ],
+   [
+    "fig",
+    "dry"
+   ],
+   [
+    "coconut",
+    "tropical"
+   ],
+   [
+    "berry",
+    "cold"
+   ]
+  ],
+  "water": [
+   [
+    "river",
+    null
+   ],
+   [
+    "lake",
+    null
+   ],
+   [
+    "sea",
+    "coast"
+   ],
+   [
+    "well",
+    "dry"
+   ],
+   [
+    "pool",
+    null
+   ]
+  ],
+  "sacred": [
+   [
+    "god",
+    "faith",
+    "gods"
+   ],
+   [
+    "spirit",
+    null,
+    "spirits"
+   ],
+   [
+    "ancestor",
+    null,
+    "ancestors"
+   ]
+  ],
+  "sailor": [
+   [
+    "sailor",
+    "coast"
+   ],
+   [
+    "fisherman",
+    "coast"
+   ]
+  ]
+ },
+ "PROVERBS": [
+  {
+   "id": "same-kind",
+   "type": "negative",
+   "en": "A {x} does not eat a {x}.",
+   "slots": {
+    "x": "beast"
+   },
+   "meaning": "Those of one kind do not turn on each other.",
+   "earth": [
+    "Latin \"canis caninam non est\", a dog does not eat dog (Varro, De lingua Latina)",
+    "German \"Eine Krähe hackt der anderen kein Auge aus\", a crow does not peck out another crow's eye",
+    "Russian \"Ворон ворону глаз не выклюет\", the same of ravens"
+   ]
+  },
+  {
+   "id": "one-many",
+   "type": "negative",
+   "en": "One {x} does not make a {y}.",
+   "fills": [
+    [
+     {
+      "x": "tree",
+      "y": "forest"
+     },
+     null
+    ],
+    [
+     {
+      "x": "bird",
+      "y": "summer"
+     },
+     null
+    ],
+    [
+     {
+      "x": "stone",
+      "y": "wall"
+     },
+     null
+    ]
+   ],
+   "meaning": "One alone cannot do the work of many; one sign does not prove a thing.",
+   "earth": [
+    "Chinese 独木不成林, a single tree does not make a forest",
+    "Greek \"μία χελιδὼν ἔαρ οὐ ποιεῖ\", one swallow does not make a spring (Aristotle, Nicomachean Ethics 1.7)",
+    "English \"one swallow does not make a summer\""
+   ]
+  },
+  {
+   "id": "bird-hand",
+   "type": "comparative",
+   "en": "Better one {x} in the hand than two in the {y}.",
+   "fills": [
+    [
+     {
+      "x": "bird",
+      "y": "bush"
+     },
+     null
+    ],
+    [
+     {
+      "x": "bird",
+      "y": "tree"
+     },
+     null
+    ],
+    [
+     {
+      "x": "fish",
+      "y": "sea"
+     },
+     "coast"
+    ],
+    [
+     {
+      "x": "fish",
+      "y": "river"
+     },
+     null
+    ]
+   ],
+   "meaning": "A small thing you have is worth more than a big thing you hope for.",
+   "earth": [
+    "English \"a bird in the hand is worth two in the bush\" (Heywood 1546)",
+    "Spanish \"más vale pájaro en mano que cien volando\", better a bird in the hand than a hundred flying",
+    "Italian \"meglio un uovo oggi che una gallina domani\", better an egg today than a hen tomorrow"
+   ]
+  },
+  {
+   "id": "when-away",
+   "type": "conditional",
+   "en": "When the {x} is away, the {y.pl} dance.",
+   "fills": [
+    [
+     {
+      "x": "cat",
+      "y": [
+       "mouse",
+       "mice"
+      ]
+     },
+     null
+    ],
+    [
+     {
+      "x": "hawk",
+      "y": [
+       "bird",
+       "little birds"
+      ]
+     },
+     null
+    ],
+    [
+     {
+      "x": "wolf",
+      "y": [
+       "goat",
+       "goats"
+      ]
+     },
+     "herd"
+    ],
+    [
+     {
+      "x": "snake",
+      "y": [
+       "frog",
+       "frogs"
+      ]
+     },
+     "tropical"
+    ]
+   ],
+   "meaning": "Without the one in charge, the rest do as they please.",
+   "earth": [
+    "French \"quand le chat n'est pas là, les souris dansent\", when the cat is not there the mice dance",
+    "German \"ist die Katze aus dem Haus, tanzen die Mäuse\"",
+    "English \"when the cat's away, the mice will play\""
+   ]
+  },
+  {
+   "id": "still-water",
+   "type": "conditional",
+   "en": "If the {x} is quiet, the water is deep.",
+   "slots": {
+    "x": "water"
+   },
+   "meaning": "Quiet people often have the deepest thoughts.",
+   "earth": [
+    "English \"still waters run deep\"",
+    "Latin \"altissima quaeque flumina minimo sono labuntur\", the deepest rivers flow with least sound (Quintus Curtius Rufus)",
+    "Russian \"в тихом омуте черти водятся\", devils live in a quiet pool"
+   ]
+  },
+  {
+   "id": "no-without",
+   "type": "existential",
+   "en": "There is no {x} without {y}.",
+   "fills": [
+    [
+     {
+      "x": "smoke",
+      "y": "fire"
+     },
+     null,
+     "Every rumour has some truth behind it."
+    ],
+    [
+     {
+      "x": "flower",
+      "y": "a thorn"
+     },
+     null,
+     "There is no good thing without some bad."
+    ],
+    [
+     {
+      "x": "honey",
+      "y": "bees"
+     },
+     null,
+     "Nothing sweet is had without some pain."
+    ],
+    [
+     {
+      "x": "harvest",
+      "y": "rain"
+     },
+     "farm",
+     "Nothing grows without its season's gift."
+    ]
+   ],
+   "meaning": "Every rumour has some truth behind it.",
+   "earth": [
+    "German \"kein Rauch ohne Feuer\", no smoke without fire",
+    "German \"keine Rose ohne Dornen\", no rose without thorns",
+    "Latin \"nulla rosa sine spinis\""
+   ]
+  },
+  {
+   "id": "count-before",
+   "type": "imperative",
+   "en": "Do not count the {x} before the harvest.",
+   "slots": {
+    "x": "crop"
+   },
+   "meaning": "Do not rely on gains you do not yet have.",
+   "earth": [
+    "English \"don't count your chickens before they are hatched\" (after Aesop's milkmaid)",
+    "Russian \"цыплят по осени считают\", chickens are counted in autumn",
+    "German \"man soll den Tag nicht vor dem Abend loben\", do not praise the day before evening"
+   ]
+  },
+  {
+   "id": "fruit-tree",
+   "type": "negative",
+   "en": "The {x} does not fall far from the tree.",
+   "slots": {
+    "x": "fruit"
+   },
+   "meaning": "Children are like their parents.",
+   "earth": [
+    "German \"der Apfel fällt nicht weit vom Stamm\"",
+    "Russian \"яблоко от яблони недалеко падает\", the apple falls not far from the apple tree",
+    "English \"the apple never falls far from the tree\""
+   ]
+  },
+  {
+   "id": "soft-hard",
+   "type": "parallel",
+   "en": "Soft {x} breaks hard stone.",
+   "fills": [
+    [
+     {
+      "x": "water"
+     },
+     null
+    ],
+    [
+     {
+      "x": "rain"
+     },
+     null
+    ],
+    [
+     {
+      "x": "wind"
+     },
+     "dry"
+    ],
+    [
+     {
+      "x": "snow"
+     },
+     "cold"
+    ]
+   ],
+   "meaning": "Patience does what force cannot.",
+   "earth": [
+    "Latin \"gutta cavat lapidem\", the drop hollows the stone (Ovid, Epistulae ex Ponto 4.10.5)",
+    "Swahili \"haba na haba hujaza kibaba\", little by little fills the measure",
+    "Chinese 水滴石穿, dripping water pierces stone"
+   ]
+  },
+  {
+   "id": "trust-tie",
+   "type": "parallel",
+   "en": "Trust the {x.pl}, but tie your {y}.",
+   "slots": {
+    "x": "sacred",
+    "y": "herd"
+   },
+   "meaning": "Have faith, but do your own part.",
+   "earth": [
+    "Arabic, from the hadith \"tie it and trust\" told of a man's camel (al-Tirmidhi 2517)",
+    "Russian \"на Бога надейся, а сам не плошай\", hope in God but do not fail yourself",
+    "Greek \"σὺν Ἀθηνᾷ καὶ χεῖρα κίνει\", with Athena, move your hand too"
+   ]
+  },
+  {
+   "id": "pray-plough",
+   "type": "parallel",
+   "en": "Pray, but plough your field.",
+   "fills": [
+    [
+     {},
+     "faith"
+    ]
+   ],
+   "needs": "faith",
+   "meaning": "Prayer is no substitute for work.",
+   "earth": [
+    "Russian \"Богу молись, а к берегу гребись\", pray to God but row to the shore",
+    "Latin \"ora et labora\", pray and work (the Benedictine rule)"
+   ]
+  },
+  {
+   "id": "eye-master",
+   "type": "causal",
+   "en": "The eye of the master feeds the {x}.",
+   "slots": {
+    "x": "herd"
+   },
+   "meaning": "Things go well only when the owner watches over them.",
+   "earth": [
+    "Greek, \"the eye of the master fattens the horse\" (Aristotle, Oeconomica 1.6)",
+    "Latin \"oculus domini saginat equum\"",
+    "French \"l'œil du maître engraisse le cheval\""
+   ]
+  },
+  {
+   "id": "silver-gold",
+   "type": "equational",
+   "en": "Speech is silver, silence is gold.",
+   "fills": [
+    [
+     {},
+     null
+    ]
+   ],
+   "meaning": "It is often wiser to say nothing.",
+   "earth": [
+    "German \"Reden ist Silber, Schweigen ist Gold\"",
+    "Arabic \"if speech is of silver, silence is of gold\" (إذا كان الكلام من فضة فالسكوت من ذهب)",
+    "English \"speech is silver, silence is golden\" (Carlyle, Sartor Resartus, 1836, from the German)"
+   ]
+  },
+  {
+   "id": "hunger-bread",
+   "type": "causal",
+   "en": "Hunger makes bread sweet.",
+   "fills": [
+    [
+     {},
+     null
+    ]
+   ],
+   "meaning": "To the hungry, any food tastes good.",
+   "earth": [
+    "Latin \"cibi condimentum esse famem\", hunger is the sauce of food (Cicero, De finibus 2.28, after Socrates)",
+    "German \"Hunger ist der beste Koch\"",
+    "Spanish \"a buen hambre no hay pan duro\", to good hunger no bread is hard"
+   ]
+  },
+  {
+   "id": "calm-sea",
+   "type": "negative",
+   "en": "A calm sea does not make a good {x}.",
+   "slots": {
+    "x": "sailor"
+   },
+   "needs": "coast",
+   "meaning": "Hard times make people able.",
+   "earth": [
+    "English \"a smooth sea never made a skilful sailor\" (often called African; its source is unknown)"
+   ]
+  },
+  {
+   "id": "dry-well",
+   "type": "conditional",
+   "en": "When the well is dry, we know the value of water.",
+   "fills": [
+    [
+     {},
+     "dry"
+    ]
+   ],
+   "needs": "dry",
+   "meaning": "We learn what a thing is worth only when we lose it.",
+   "earth": [
+    "English \"we never know the worth of water till the well is dry\" (Thomas Fuller, Gnomologia, 1732)",
+    "Spanish \"nadie sabe lo que tiene hasta que lo pierde\", no one knows what they have until they lose it"
+   ]
+  },
+  {
+   "id": "summer-winter",
+   "type": "imperative",
+   "en": "In summer, think of winter.",
+   "fills": [
+    [
+     {},
+     "cold"
+    ]
+   ],
+   "needs": "cold",
+   "meaning": "Store up in good times for the bad.",
+   "earth": [
+    "Aesop, \"The Ant and the Grasshopper\" (Perry 373)",
+    "English \"make hay while the sun shines\" (Heywood 1546)",
+    "Russian \"готовь сани летом, а телегу зимой\", ready the sledge in summer and the cart in winter"
+   ]
+  }
+ ],
+ "SOURCES": [
+  "Arora, S. L. 1984. The perception of proverbiality. Proverbium 1: 1-38.",
+  "Dundes, A. 1975. On the structure of the proverb. Proverbium 25: 961-973.",
+  "Lauhakangas, O. 2001. The Matti Kuusi International Type System of Proverbs. FF Communications 275. Academia Scientiarum Fennica.",
+  "Mieder, W. 2004. Proverbs: A Handbook. Greenwood.",
+  "Norrick, N. R. 1985. How Proverbs Mean: Semantic Studies in English Proverbs. Mouton.",
+  "Taylor, A. 1931. The Proverb. Harvard University Press."
+ ]
+}

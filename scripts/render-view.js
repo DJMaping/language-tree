@@ -11,9 +11,24 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildModel } from '../js/model.js';
-import { TABS, familyPalette, familyIndex } from '../js/views.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+// Enough of a browser for the views' modules to load: a window to listen on, and a fetch
+// of the app's own files (a relative URL is read from the repo).
+globalThis.window ??= { addEventListener() {}, removeEventListener() {}, dispatchEvent() {} };
+const netFetch = globalThis.fetch;
+globalThis.fetch = async (url, opts) => {
+    if (typeof url === 'string' && !/^[a-z]+:/i.test(url)) {
+        const file = path.join(root, url.split('?')[0]);
+        if (!fs.existsSync(file)) return { ok: false, status: 404, json: async () => null, text: async () => '' };
+        const body = fs.readFileSync(file, 'utf8');
+        return { ok: true, status: 200, json: async () => JSON.parse(body), text: async () => body };
+    }
+    return netFetch(url, opts);
+};
+const { TABS, familyPalette, familyIndex } = await import('../js/views.js');
+// the families' settings, for the views that derive a language (as the app loads them at start)
+await (await import('../js/lang-project.js')).loadLangConfigs();
 const arg = (name, fallback) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : fallback; };
 const tabId = process.argv[2] || 'typology';
 const state = JSON.parse(arg('--state', '{}'));
@@ -65,3 +80,5 @@ if (process.argv.includes('--png')) {
     execFileSync(edge, ['--headless', '--disable-gpu', '--hide-scrollbars', `--screenshot=${png}`, `--window-size=${arg('--size', '1500,2300')}`, pathToFileURL(out).href], { stdio: 'ignore' });
     console.log(`Wrote ${path.relative(root, png)}`);
 }
+// a view's module may leave a timer or a worker running; the page is written
+process.exit(0);
