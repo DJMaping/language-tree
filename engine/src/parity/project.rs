@@ -125,5 +125,9 @@ pub fn run_file(file: &str, all: bool, full: bool) -> bool {
     println!("  by family:");
     for (f, (n, b)) in &fam_stats { println!("  {:<28} {:>7} cases {:>6} differ", f, n, b); }
     println!("project ({}): {} cases, {} differ", mode, cases.len(), bad);
+    // (the world, every family's states and caches, takes longer to free than to build: leave it to the OS)
+    use std::io::Write as _;
+    let _ = std::io::stdout().flush();
+    std::process::exit(if bad == 0 { 0 } else { 1 });
     bad == 0
 }
