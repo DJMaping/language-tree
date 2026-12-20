@@ -41,6 +41,7 @@ fn main() {
         std::fs::write(out, json!({ "ms": ms, "out": res }).to_string()).unwrap();
         return;
     }
+    if get("--analysis-json").is_some() { eprintln!("--analysis-json is gone: the engine reads its own analysis (translator-compare --analysis rust)"); std::process::exit(2); }
     let lang = read(&get("--lang").expect("--lang file.json"));
     let st = TState::from_plain(&lang["state"]);
     let t0 = std::time::Instant::now();
