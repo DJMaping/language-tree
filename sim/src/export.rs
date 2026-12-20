@@ -39,6 +39,10 @@ pub fn matches(land: &Land, h: &History, run: &Run, t: &Targets) -> HashMap<u32,
 
 use crate::sim::MATCH_FLOOR;
 
+/// A run language matches a chart language only if at least this share of
+/// its weight (people, see MATCH_FLOOR) lies on DJ's drawing of it.
+pub const MATCH_MIN_SHARE: f64 = 0.05;
+
 /// by_people = false is the old matching by area alone (kept to compare).
 pub fn matches_by(land: &Land, h: &History, run: &Run, t: &Targets, by_people: bool) -> HashMap<u32, u32> {
     let mut out: HashMap<u32, u32> = HashMap::new(); // run lang -> chart lang
@@ -54,7 +58,17 @@ pub fn matches_by(land: &Land, h: &History, run: &Run, t: &Targets, by_people: b
                 *ov.entry((lab[i], tgt[i])).or_default() += w;
             }
         }
-        let mut pairs: Vec<_> = ov.into_iter().collect();
+        // each run language's whole weight that year: a language almost all of
+        // whose people live outside DJ's drawing of a chart language is not
+        // that language (20 Dec 2026: the 7.9 M km2 language of the Nia colony
+        // was named Isarian for the 24 pixels of Isarian DJ painted at its tip)
+        let mut whole: HashMap<u32, f64> = HashMap::new();
+        for i in 0..land.n {
+            if lab[i] == u32::MAX { continue; }
+            let km = land.km2[i] as f64;
+            *whole.entry(lab[i]).or_default() += if by_people { pop[i].max(0.0) as f64 + MATCH_FLOOR * km } else { km };
+        }
+        let mut pairs: Vec<_> = ov.into_iter().filter(|((r, _), w)| *w >= MATCH_MIN_SHARE * whole.get(r).copied().unwrap_or(0.0)).collect();
         // biggest first; ties by ids, so the same run gives the same matches
         pairs.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap().then(a.0.cmp(&b.0)));
         let taken: std::collections::HashSet<u32> = out.values().cloned().collect();

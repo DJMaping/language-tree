@@ -470,8 +470,21 @@ the blind run is unchanged byte for byte):
   about half its land until 1550 as before; the cities there read as
   Passonin until 700 in both runs (city-languages.json); the Old Passonin
   script along the west coast and in south Acrola is unchanged on the script
-  maps (`data/sim/steered/family-pull-passonin-scripts.png`), and its written
-  land grows (5.7 to 6.9 M km2 in 600).
+  maps (`data/sim/steered/family-pull-passonin-scripts.png`). Its written
+  land: 600 5.7 to 6.9 M km2, 1200 5.5 to 5.7, 1500 9.2 to 6.0, 1765 5.8
+  to 5.7. The 1500 drop is the middle continent's coast, not Acrola: the
+  colonists there (1400-1700) were named "Pre-Isarian" (a Passonin daughter)
+  only because the export matched a small coastal language to DJ's 24 pixels
+  of Isarian; in this run that line is "Pre-Aplasian Creole", which writes
+  Saetnde. Which script those colonists wrote is open (the script maps are
+  moving to follow DJ's rulers maps).
+- **A matching fix that came with it** (`export::MATCH_MIN_SHARE` = 5%): a
+  run language matches a chart language only if at least 5% of its people
+  live on DJ's drawing of it. With the pull, the 7.9 M km2 language of the
+  Nia colony first came out named Isarian, for those 24 pixels at its tip,
+  and its script map turned Passonin. With the rule it is "Nia Alqiran"
+  again; 204 chart languages are still named, and the scores are unchanged
+  (they use their own matching, `score.rs`).
 - **Cost:** fewer refuges (6.6 against 8.1 M km2) and 38 against 49 older
   peoples alive in 1765. A stronger pull (shift 0.006, spread 1.5) brought
   Arten's 1550 land to 92% but cost 8 of DJ's languages (158 of 192) and

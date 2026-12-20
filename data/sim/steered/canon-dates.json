@@ -109,11 +109,9 @@
       "evidence": "none: the line began while the run was being steered toward DJ's maps",
       "name": "Aplasian Creole",
       "runLatestSplit": 1400,
-      "runLineBeganHow": "arrived",
+      "runLineBeganHow": "founded",
       "runLineBegins": 1400,
-      "splitFromLineOf": [
-        "Isarian"
-      ]
+      "splitFromLineOf": []
     },
     {
       "chartBorn": -500,
@@ -1204,12 +1202,10 @@
       "chartParent": "passonin",
       "evidence": "none: the line began while the run was being steered toward DJ's maps",
       "name": "Isarian",
-      "runLatestSplit": 1700,
-      "runLineBeganHow": "stage",
-      "runLineBegins": 1700,
-      "splitFromLineOf": [
-        "Aplasian Creole"
-      ]
+      "runLatestSplit": 1500,
+      "runLineBeganHow": "founded",
+      "runLineBegins": 1500,
+      "splitFromLineOf": []
     },
     {
       "chartBorn": 800,
