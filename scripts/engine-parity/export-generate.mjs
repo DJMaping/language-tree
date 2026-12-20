@@ -19,7 +19,7 @@ import module from 'node:module';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { plain } from './plain.mjs';
+import { plain, YEAR } from './plain.mjs';
 
 const argv = process.argv.slice(2);
 const fi = argv.indexOf('--fam');
@@ -28,7 +28,7 @@ const EDGES = !argv.includes('--no-edges');
 // --golden: the families as scripts/test-generator.js builds them for its golden snapshot (no evidence, contact or
 // donors), checked against scripts/fixtures/golden-changesets.json; no living-state cases
 const GOLDEN = argv.includes('--golden');
-const OUT = GOLDEN ? 'target/engine-parity/generate-golden' : 'target/engine-parity/generate';
+const OUT = (GOLDEN ? 'target/engine-parity/generate-golden' : 'target/engine-parity/generate') + (YEAR === undefined ? '' : `-y${YEAR}`);
 
 // ---------------------------------------------------------------------------------------------------------------
 // Recording generateChangeSet
@@ -167,7 +167,8 @@ for (const fam of families) {
         ? createProject({ tree, names: tree.map((l) => l.name), config: { ...w.configs[fam], rootId: fam, presentYear: w.doc.config.presentYear }, sidecar: {}, borrowings: w.doc.borrowings || [] })
         : world.projectInWorld(rootNode.id);
     recording = EDGES;
-    for (const node of tree) {
+    // (a --year run is only the living states: the recorded edges do not depend on the year, so they are not derived again)
+    if (YEAR === undefined) for (const node of tree) {
         try { project.stateOf(node.id); } catch (e) { console.log(`  ${node.id}: ${e.message}`); }
         if (GOLDEN) {
             const cs = project.changeSetOf(node.id);
@@ -210,7 +211,7 @@ const OPTS = [
 ];
 for (const [li, id] of picks.entries()) {
     let st;
-    try { st = world.stateInWorld(id); } catch (e) { console.log(`  ${id}: ${e.message}`); continue; }
+    try { st = world.stateInWorld(id, YEAR); } catch (e) { console.log(`  ${id}: ${e.message}`); continue; }
     if (!st?.entries) continue;
     const sid = chunk.state(slimText(st));
     const opts = li < 12 ? OPTS : [OPTS[li % OPTS.length], OPTS[(li * 7 + 3) % OPTS.length]];

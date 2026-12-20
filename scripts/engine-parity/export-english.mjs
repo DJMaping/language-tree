@@ -6,7 +6,7 @@
  */
 import * as EN from '../../js/engine/text/english.js';
 import { derive } from '../../js/engine/rng.js';
-import { run, write } from './plain.mjs';
+import { run, write, YEAR } from './plain.mjs';
 
 const cases = [];
 for (const k of ['SENSES', 'MORE_SYNONYMS', 'ADJ_SENSES', 'NOUN_SENSES', 'VERB_SENSES']) cases.push(run(k, [], () => Object.entries(EN[k])));
@@ -18,7 +18,7 @@ for (const k of ['SENSES', 'MORE_SYNONYMS', 'ADJ_SENSES', 'NOUN_SENSES', 'VERB_S
 const li = process.argv.indexOf('--lang');
 const langs = li > 0 ? process.argv[li + 1].split(',') : ['casan', 'dorimian'];
 const { stateInWorld } = await import('../world.js');
-for (const id of langs) for (const e of stateInWorld(id).entries) add(e.gloss);
+for (const id of langs) for (const e of stateInWorld(id, YEAR).entries) add(e.gloss);
 const g = derive('parity', 'english', 'inputs');
 const LET = ['a', 'e', 'i', 'o', 'u', 'y', 'r', 's', 't', 'l', 'n', 'ss', 'tt', 'ion', 'at', 'iv', 'il', 'ness', 'less', 'er', 'ar', 'ism', 'é', 'ʃ', 'ə', '😀', '\n', 'll', 'ee', 'y'];
 for (let i = 0; i < 4000; i++) words.add(Array.from({ length: g.int(1, 6) }, () => g.pick(LET)).join(''));

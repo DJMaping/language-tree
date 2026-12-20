@@ -5,7 +5,7 @@
 import { alike, phonemicConsonants } from '../../js/engine/phonology/phonemes.js';
 import * as F from '../../js/engine/features.js';
 import { derive } from '../../js/engine/rng.js';
-import { run, write, plain } from './plain.mjs';
+import { run, write, plain, YEAR } from './plain.mjs';
 
 const cases = [];
 const g = derive('parity', 'phonemes', 'inputs');
@@ -33,7 +33,7 @@ const li = process.argv.indexOf('--lang');
 if (li > 0) {
     const { stateInWorld } = await import('../world.js');
     for (const id of process.argv[li + 1].split(',')) {
-        const st = stateInWorld(id);
+        const st = stateInWorld(id, YEAR);
         cases.push(run('phonemicConsonants', [st.entries.map((e) => (e.retired ? { retired: true, form: e.form } : { form: e.form }))], phonemicConsonants));
     }
 }

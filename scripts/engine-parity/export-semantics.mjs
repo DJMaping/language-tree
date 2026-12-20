@@ -9,7 +9,7 @@ import * as S from '../../js/engine/lexicon/semantics.js';
 import { conceptList } from '../../js/engine/lexicon/swadesh.js';
 import { WIDER_SHIFTS } from '../../js/engine/lexicon/wider.js';
 import { derive } from '../../js/engine/rng.js';
-import { run, write, plain } from './plain.mjs';
+import { run, write, plain, YEAR } from './plain.mjs';
 import { stateInWorld } from '../world.js';
 
 const li = process.argv.indexOf('--lang');
@@ -54,7 +54,7 @@ const OPTS = () => {
     if (g.bool(0.15)) o.count = g.int(0, 12);
     return o;
 };
-const states = langs.map((id) => [id, stateInWorld(id)]);
+const states = langs.map((id) => [id, stateInWorld(id, YEAR)]);
 // (no function here reads a form: each keeps its first two phonemes, to keep the export small)
 const strip = (e) => ({ ...e, form: e.form.slice(0, 2) });
 const shifted = {};

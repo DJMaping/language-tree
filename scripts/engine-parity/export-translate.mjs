@@ -26,7 +26,7 @@
  *     analyseEnglish  [text]           -> full plain output ({sentences, missing}; non-enumerable verbForm/finite absent)
  *     then, word by word over corpus().words: englishPast [w], englishPlural [w], englishWord [w], shortGloss [w] (full)
  *   per language, in order:
- *     $state            [state]               -> index of the state in this file (0, 1, ...). state = plain(stateInWorld(id))
+ *     $state            [state]               -> index of the state in this file (0, 1, ...). state = plain(stateInWorld(id, YEAR))
  *                                                 without its `histories` (translate/readback never read them);
  *                                                 Maps are [k, v] pairs (spellings), romanisation's functions dropped.
  *     grammarNotes      [stateIdx]            -> full (array of strings)
@@ -54,7 +54,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { plain } from './plain.mjs';
+import { plain, YEAR } from './plain.mjs';
 import { Phonemes } from './pack.mjs';
 import { corpus } from './translate-corpus.mjs';
 
@@ -89,7 +89,7 @@ if (arg('--batch') == null) {
     const passOn = process.argv.slice(2);
     const runOne = (k) => new Promise((resolve) => {
         const p = spawn(process.execPath, ['--max-old-space-size=14000', fileURLToPath(import.meta.url), ...passOn, '--batch', String(k), '--of', String(OF)], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
-        const log = fs.createWriteStream(path.join(OUT_DIR, `translate-${k}.log`));
+        const log = fs.createWriteStream(path.join(OUT_DIR, `translate${YEAR === undefined ? '' : '-y' + YEAR}-${k}.log`));
         p.stdout.pipe(log); p.stderr.pipe(log);
         p.on('close', (code) => { console.log(`batch ${k} done (exit ${code}) at ${((Date.now() - t0) / 1000).toFixed(0)} s`); resolve(code); });
     });
@@ -124,7 +124,7 @@ function enc(v) {
 }
 const hashed = (p) => { const s = JSON.stringify(p); return { hash: hashString(s), len: s.length }; };
 
-const file = path.join(OUT_DIR, `translate-${K}.json`);
+const file = path.join(OUT_DIR, `translate${YEAR === undefined ? '' : '-y' + YEAR}-${K}.json`);
 fs.mkdirSync(OUT_DIR, { recursive: true });
 const tmp = `${file}.tmp`;
 const fd = fs.openSync(tmp, 'w');
@@ -166,7 +166,7 @@ const skipped = [];
 for (const { id, index } of batchOf(languages(), K, OF)) {
     const tl = Date.now();
     let st;
-    try { st = stateInWorld(id); } catch (e) { skipped.push(`${id}: ${e.message}`); continue; }
+    try { st = stateInWorld(id, YEAR); } catch (e) { skipped.push(`${id}: ${e.message}`); continue; }
     if (!st) { skipped.push(`${id}: no state`); continue; }
     const p = plain(st);
     delete p.histories;

@@ -5,14 +5,14 @@
 import * as E from '../../js/engine/lexicon/etymology.js';
 import { parseWord } from '../../js/engine/features.js';
 import { derive } from '../../js/engine/rng.js';
-import { run, write, plain } from './plain.mjs';
+import { run, write, plain, YEAR } from './plain.mjs';
 import { stateInWorld } from '../world.js';
 
 const li = process.argv.indexOf('--lang');
 const langs = li > 0 ? process.argv[li + 1].split(',') : ['casan', 'old-dahen'];
 const g = derive('parity', 'etymology', 'inputs');
 const cases = [];
-const states = langs.map((id) => stateInWorld(id));
+const states = langs.map((id) => stateInWorld(id, YEAR));
 
 const clone = (h) => JSON.parse(JSON.stringify(h));
 for (const st of states) {

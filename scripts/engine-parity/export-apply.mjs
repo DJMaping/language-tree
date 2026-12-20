@@ -102,7 +102,7 @@ module.registerHooks({
 });
 const world = await import('../world.js');
 const states = [];
-for (const id of LANGS) states.push(world.stateInWorld(id));
+for (const id of LANGS) { states.push(world.stateInWorld(id)); states.push(world.stateInWorld(id, 1765)); } // no year: no loans; 1765: the language as the app has it, thousands of loans
 const realCount = cases.length;
 console.log(`${seenLex} evolveLexicon calls while building, ${realCount} recorded`);
 globalThis.__applyRecord = (fn, a, call) => call();

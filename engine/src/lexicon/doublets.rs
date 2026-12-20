@@ -108,7 +108,7 @@ fn escaped_changes(histories: Option<&IndexMap<String, History>>, sorted: &[&Ent
     let mut out: Vec<(f64, Value)> = Vec::new();
     for s in steps_of(first) {
         if late.contains(s.rule_id.as_str()) || seen.contains(s.rule_id.as_str()) { continue; }
-        if s.year.is_nan() || s.year < donor_born || s.year > arrived { continue; }
+        if s.year < donor_born || s.year > arrived { continue; } // (a live undated step is NaN, which `s.year == null` does not catch: it passes both comparisons)
         seen.insert(&s.rule_id);
         out.push((s.year, json!({ "ruleId": s.rule_id, "label": s.label, "year": s.year, "from": s.from, "to": s.to })));
     }

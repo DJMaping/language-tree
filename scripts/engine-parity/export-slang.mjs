@@ -23,13 +23,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { plain, write } from './plain.mjs';
+import { plain, write, YEAR } from './plain.mjs';
 import { Phonemes } from './pack.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const arg = (n, d = null) => { const k = process.argv.indexOf(n); return k >= 0 ? process.argv[k + 1] : d; };
 const OF = +arg('--of', 8), JOBS = +arg('--jobs', 4);
-const OUT_DIR = path.join(root, 'target/engine-parity/slang');
+const OUT_DIR = path.join(root, YEAR === undefined ? 'target/engine-parity/slang' : `target/engine-parity/slang-y${YEAR}`);
 const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8'));
 
 const doc = readJson('data/languages.json');
@@ -64,7 +64,7 @@ if (arg('--batch') == null) {
     fs.mkdirSync(OUT_DIR, { recursive: true });
     const queue = [...Array(OF).keys()];
     const runOne = (k) => new Promise((resolve) => {
-        const p = spawn(process.execPath, ['--max-old-space-size=14000', fileURLToPath(import.meta.url), '--batch', String(k), '--of', String(OF)], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
+        const p = spawn(process.execPath, ['--max-old-space-size=14000', fileURLToPath(import.meta.url), ...process.argv.slice(2).filter((a) => a.startsWith('--year=')), '--batch', String(k), '--of', String(OF)], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
         const log = fs.createWriteStream(path.join(OUT_DIR, `batch-${k}.log`));
         p.stdout.pipe(log); p.stderr.pipe(log);
         p.on('close', (code) => { console.log(`batch ${k} done (exit ${code}) at ${((Date.now() - t0) / 1000).toFixed(0)} s`); resolve(code); });
@@ -160,7 +160,7 @@ const emitState = (cases, which, id, st) => { if (!written[which].has(id)) { wri
 for (const [rootId, living] of mine) {
     const seed = configs[rootId]?.seed ?? rootId;
     for (const id of living) {
-        const st = stateOf(slangCases, id, () => stateInWorld(id));
+        const st = stateOf(slangCases, id, () => stateInWorld(id, YEAR));
         if (!st) continue;
         emitState(slangCases, 'slang', id, st);
         const { rec, say } = recorder();
