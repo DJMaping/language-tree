@@ -4,3 +4,5 @@ pub mod phrasebook;
 pub mod texts;
 // --- sentence ---
 pub mod sentence;
+// --- text/places (with contact.rs) ---
+pub mod places;

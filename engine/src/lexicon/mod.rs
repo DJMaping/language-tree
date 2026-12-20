@@ -31,3 +31,8 @@ pub mod colour;
 // lexicon/{replacement, colexify}
 pub mod replacement;
 pub mod colexify;
+// --- lexicon/{modern, faith, species} (with contact.rs) ---
+pub mod modern;
+mod modern_data;
+pub mod faith;
+pub mod species;

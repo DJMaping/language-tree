@@ -54,6 +54,8 @@ mod toponyms;
 mod placenames;
 // --- morphology/{grammaticalisation, analogy, moods, evidentials, pronouns}, character
 mod grammar;
+// --- contact, lexicon/{modern, faith, species}, text/places (export-contact.mjs)
+mod contact;
 
 pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types", "script",
     // phonology + speech
@@ -96,6 +98,8 @@ pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types", "script",
     "formats",
     // --- morphology/{grammaticalisation, analogy, moods, evidentials, pronouns}, character
     "grammaticalisation", "analogy", "moods", "evidentials", "pronouns", "character",
+    // --- contact, lexicon/{modern, faith, species}, text/places (export-contact.mjs)
+    "contact", "modern", "faith", "species", "places",
 ];
 
 fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, String> {
@@ -158,6 +162,8 @@ fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, St
         "placenames" => placenames::eval(f, args),
         // --- morphology/{grammaticalisation, analogy, moods, evidentials, pronouns}, character
         "grammaticalisation" | "analogy" | "moods" | "evidentials" | "pronouns" | "character" => grammar::eval(module, f, args),
+        // --- contact, lexicon/{modern, faith, species}, text/places
+        "contact" | "modern" | "faith" | "species" | "places" => contact::eval(module, f, args),
         _ => panic!("unknown parity module {:?} (have {:?})", module, MODULES),
     }
 }
