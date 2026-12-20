@@ -62,6 +62,10 @@ mod generate;
 mod contact;
 // --- project (export-project.mjs: its own runner, project::run_file) ---
 pub mod project;
+// --- sign (js/engine/sign/*; export-signs.mjs) ---
+mod sign;
+// --- lexicon/slang, text/proto-texts (export-slang.mjs) ---
+mod slang;
 
 pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types", "script",
     // phonology + speech
@@ -110,6 +114,10 @@ pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types", "script",
     "contact", "modern", "faith", "species", "places",
     // --- text/translate, text/readback over every living language (export-translate.mjs)
     "translate",
+    // --- sign (js/engine/sign/*; export-signs.mjs)
+    "sign",
+    // --- lexicon/slang, text/proto-texts (export-slang.mjs)
+    "slang", "proto-texts",
 ];
 
 fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, String> {
@@ -178,6 +186,11 @@ fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, St
         "contact" | "modern" | "faith" | "species" | "places" => contact::eval(module, f, args),
         // --- text/translate, text/readback (export-translate.mjs)
         "translate" => translate::eval(f, args, want),
+        // --- sign (js/engine/sign/*)
+        "sign" => sign::eval(f, args),
+        // --- lexicon/slang, text/proto-texts
+        "slang" => slang::slang(f, args),
+        "proto-texts" => slang::proto_texts(f, args),
         _ => panic!("unknown parity module {:?} (have {:?})", module, MODULES),
     }
 }
