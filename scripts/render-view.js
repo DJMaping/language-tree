@@ -10,8 +10,28 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { buildModel } from '../js/model.js';
-import { TABS, familyPalette, familyIndex } from '../js/views.js';
+
+// The views are browser modules: several register window listeners (or read
+// document/localStorage) as they load. Give them inert stand-ins first, then
+// import them (dynamically, so the stubs exist before any of them runs).
+const noop = () => {};
+const inertEl = () => ({ addEventListener: noop, removeEventListener: noop, querySelector: () => null, querySelectorAll: () => [], getElementById: () => null, style: {}, dataset: {}, classList: { add: noop, remove: noop, toggle: noop, contains: () => false }, getContext: () => ({}) });
+globalThis.window ??= { addEventListener: noop, removeEventListener: noop, dispatchEvent: noop, matchMedia: () => ({ matches: false, addEventListener: noop }), devicePixelRatio: 1 };
+globalThis.document ??= { ...inertEl(), createElement: inertEl, body: inertEl(), documentElement: inertEl() };
+globalThis.localStorage ??= { getItem: () => null, setItem: noop, removeItem: noop };
+// Relative fetches ('data/x.json') read from the repo, as the server would serve them.
+const realFetch = globalThis.fetch;
+globalThis.fetch = async (url, ...rest) => {
+    if (typeof url === 'string' && !/^[a-z]+:/i.test(url)) {
+        const file = path.join(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), url.split('?')[0]);
+        if (!fs.existsSync(file)) return { ok: false, status: 404, json: async () => ({}), text: async () => '' };
+        const body = fs.readFileSync(file, 'utf8');
+        return { ok: true, status: 200, json: async () => JSON.parse(body), text: async () => body };
+    }
+    return realFetch(url, ...rest);
+};
+const { buildModel } = await import('../js/model.js');
+const { TABS, familyPalette, familyIndex } = await import('../js/views.js');
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (name, fallback) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : fallback; };
@@ -49,6 +69,7 @@ await tab.render(el, {
     model, doc, presentYear: doc.config.presentYear, state,
     shapes: json('data/canon/country-shapes.json'), atlas: json('data/canon/people-atlas-languages.json'),
     views: json('data/views.json'), earthShapes: json('data/canon/earth-shapes.json'), earth: json('data/canon/earth-typology.json'),
+    wordspread: fs.existsSync(path.join(root, 'data/sim/word-spread.json')) ? json('data/sim/word-spread.json') : undefined,
     palette: familyPalette(doc), familyOf: familyIndex(doc, model), rerender() {},
 });
 const css = fs.readFileSync(path.join(root, 'css', 'style.css'), 'utf8');
