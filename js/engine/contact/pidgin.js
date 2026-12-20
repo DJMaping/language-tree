@@ -38,7 +38,7 @@
  *    marked sounds (ejectives, aspirates, secondary articulations, long
  *    consonants), vowel length, nasal vowels and tone go; consonant clusters
  *    are broken by a vowel and the open syllable is preferred (Smith 2008,
- *    "Pidgins sound systems", in Kouwenberg & Singler eds.; Hiri Motu is
+ *    in Kouwenberg & Singler eds., Handbook of Pidgin and Creole Studies; Hiri Motu is
  *    strictly CV).
  *  - GRAMMAR: no inflection (no case, agreement or tense endings), a free
  *    word for negation before the verb, time told by adverbs in a jargon and
@@ -46,16 +46,17 @@
  *    (Tok Pisin pinis, Bakker 2008), no copula, yes-no questions by intonation
  *    alone. Word order: SVO is the commonest (APiCS, Michaelis et al. 2013),
  *    but not universal: Hiri Motu and Mobilian Jargon stay verb-final, like
- *    their inputs. So an order every input shares is kept, else the
- *    lexifier's and the host's shared order, else SVO.
+ *    their inputs. So an order held by three fifths of the trade (by weight)
+ *    is kept, else SVO.
  *  - REDUPLICATION: almost absent from true pidgins (Bakker 2003, "The
  *    absence of reduplication in pidgins"); it comes with expansion and
  *    creolisation (Tok Pisin toktok, liklik). Only an expanded pidgin has it.
  *  - WHAT IS LEFT: when the trade ends, or a bigger common language comes
  *    (here Lastnu, c.1700), the pidgin dies and leaves loans in the languages
  *    of the people who used it (Chinook Jargon's skookum, potlatch and
- *    muckamuck in Pacific Northwest English; Lingua Franca's capire >
- *    "savvy" by way of the Portuguese pidgins).
+ *    muckamuck in Pacific Northwest English; "savvy" from Portuguese sabe
+ *    "knows", by way of the Portuguese pidgins, as the Lingua Franca's
+ *    verb sabir gave that language its other name, Sabir).
  *
  * Every word keeps its derivation (which language, which word, each step).
  * Every draw has a stream of its own: derive(seed, id, purpose, ...).
