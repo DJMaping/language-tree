@@ -6,7 +6,7 @@
 use super::data::{eng, Prep};
 use crate::jo;
 use super::lex::DERIVED;
-use super::re::{capitalised as capitalised_words, re, rf1, rl, rl1, test};
+use super::re::{capitalised as capitalised_words, rf1, rl, rl1, test};
 use super::state::TState;
 use super::v::{Arr, Obj, V};
 use super::words::read_gloss;
@@ -27,7 +27,6 @@ use crate::types::{truthy, DerivedFrom, Entry, Ph};
 use indexmap::{IndexMap, IndexSet};
 use serde_json::Value;
 use std::cell::RefCell;
-use std::collections::HashMap;
 use std::rc::Rc;
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -1235,6 +1234,3 @@ pub fn grammar_notes(st: &TState) -> Vec<String> {
     }
     notes
 }
-
-#[allow(dead_code)]
-fn _unused(_: &HashMap<(), ()>) { let _ = re; }

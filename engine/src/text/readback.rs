@@ -13,7 +13,6 @@ use crate::types::{truthy, Entry};
 use crate::unicode::{nfc, nfd};
 use indexmap::IndexMap;
 use serde_json::{json, Value};
-use std::collections::HashSet;
 use std::rc::Rc;
 
 /// (one way of writing each accented letter)
@@ -459,6 +458,3 @@ pub fn read_back(st: &TState, text: &str) -> Value {
     }
     json!({ "sentences": sentences })
 }
-
-#[allow(dead_code)]
-fn _unused(_: HashSet<()>) {}

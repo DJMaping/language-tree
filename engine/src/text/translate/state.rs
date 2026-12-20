@@ -51,9 +51,21 @@ pub struct TState {
 fn nn(v: Option<&Value>) -> Option<&Value> { v.filter(|x| !x.is_null()) }
 
 impl TState {
-    /// From a plain state (`{langId, entries, paradigm, syntax, phonotactics, romanisation, spellings}`).
-    pub fn from_plain(v: &Value) -> TState {
-        let raw: Vec<Value> = v["entries"].as_array().cloned().unwrap_or_default();
+    /// From a plain state (`{langId, entries, paradigm, syntax, phonotactics, romanisation, spellings}`: a Map as
+    /// plain.mjs writes it, an array of [key, value] pairs). Its entries may be packed (pack.mjs: each form a list of
+    /// indices into `phonemes`, which the state then carries).
+    pub fn from_plain(v: &Value) -> TState { TState::from_packed(v, v.get("phonemes").and_then(|p| p.as_array()).map(|a| a.as_slice())) }
+
+    /// From a plain state whose entries' forms are indices into `phonemes` (pack.mjs), where that is given.
+    pub fn from_packed(v: &Value, phonemes: Option<&[Value]>) -> TState {
+        let mut raw: Vec<Value> = v["entries"].as_array().cloned().unwrap_or_default();
+        if let Some(table) = phonemes {
+            for e in raw.iter_mut() {
+                if let Some(f) = e.get_mut("form").and_then(|f| f.as_array_mut()) {
+                    for p in f.iter_mut() { if let Some(i) = p.as_u64() { *p = table[i as usize].clone(); } }
+                }
+            }
+        }
         let entries: Vec<Entry> = raw.iter().map(|e| serde_json::from_value(e.clone()).unwrap_or_else(|err| panic!("entry {}: {}", e["id"], err))).collect();
         let mut by_gloss: HashMap<String, Vec<usize>> = HashMap::new();
         let mut id_index = HashMap::new();
