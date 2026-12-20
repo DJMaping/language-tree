@@ -55,9 +55,11 @@ dependencies = [
 name = "andah-engine"
 version = "0.1.0"
 dependencies = [
+ "fancy-regex",
  "icu_collator",
  "indexmap",
  "libm",
+ "regex",
  "serde",
  "serde_json",
  "unicode-normalization",

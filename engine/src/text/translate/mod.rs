@@ -16,4 +16,5 @@ pub mod render;
 pub use lex::DERIVED;
 pub use words::{english_past, english_plural, english_word};
 pub use analyse::analyse_english;
-pub use render::{class_for, complementiser_for, grammar_notes, relative_strategy, short_gloss, translate};
+pub use render::{class_for, complementiser_for, grammar_notes, lookup, relative_strategy, short_gloss, translate, translate_text, translate_value, W};
+pub use state::TState;
