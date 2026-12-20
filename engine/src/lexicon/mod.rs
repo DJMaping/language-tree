@@ -33,6 +33,8 @@ pub mod replacement;
 pub mod colexify;
 // --- lexicon/dialects (needs soundchange/generate)
 pub mod dialects;
+// --- lexicon/colonial (needs dialects)
+pub mod colonial;
 // --- lexicon/{modern, faith, species} (with contact.rs) ---
 pub mod modern;
 mod modern_data;

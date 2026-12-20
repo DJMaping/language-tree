@@ -89,7 +89,7 @@ export const TABS = [
     { id: 'dictionary', label: 'Dictionary', group: 'One language', render: renderDictionary, needs: [], about: 'The whole dictionary, searchable, printable, in the language\u2019s letters and script.' },
     { id: 'sounds', label: 'Sounds', group: 'One language', render: renderSounds, needs: [], about: 'Its consonants and vowels as the IPA charts lay them out, and the sound changes behind them.' },
     { id: 'biography', label: 'Word biography', group: 'One language', render: renderBiography, needs: [], about: 'One word on the language\u2019s line, every sound change dated, in each age\u2019s script.' },
-    { id: 'dialects', label: 'Living dialects', group: 'One language', render: renderDialects, needs: [], about: 'The language across its country\u2019s towns, and the lines between its dialects.' },
+    { id: 'dialects', label: 'Living dialects', group: 'One language', render: renderDialects, needs: [], about: 'The language across its country\u2019s towns, the lines between its dialects, and how its colonies overseas speak it.' },
     { id: 'reroll', label: 'Reroll preview', group: 'One language', render: renderReroll, needs: [], about: 'The language beside its next few rolls of sounds, to keep the one that sounds best.' },
     { id: 'names', label: 'Name forge', group: 'Words & names', render: renderNames, needs: [], about: 'Place and personal names coined in a language\u2019s own sounds, for worldbuilding.' },
     { id: 'people', label: "People's names", group: 'Words & names', render: renderPeople, needs: [], about: 'Given and family names by the family\u2019s customs, with what they mean, or a whole squad.' },
