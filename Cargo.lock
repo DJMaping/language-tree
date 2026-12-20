@@ -87,9 +87,6 @@ name = "andah-translate"
 version = "0.1.0"
 dependencies = [
  "andah-engine",
- "fancy-regex",
- "regex",
- "serde",
  "serde_json",
 ]
 

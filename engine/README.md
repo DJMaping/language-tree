@@ -6,7 +6,7 @@ parity harness below. There is no "close enough": a 1-ulp difference in one `Mat
 three stages later, and a whole family comes out different.
 
 The workspace (repo root `Cargo.toml`) has three members: `engine` (this crate, `andah-engine`, lib + bin),
-`translator` (`andah-translate`, the translator port; it takes its rng from here) and `sim` (`andah-sim`).
+`translator` (`andah-translate`, a command-line wrapper over this crate's `text::translate`) and `sim` (`andah-sim`).
 Everything builds into the root `target/`:
 
 ```
@@ -36,6 +36,7 @@ cargo test  --release -p andah-engine    # the math fuzz (needs its data: see be
 | `src/lexicon/{roots,compounds,derivation,environment,calendar,people}.rs`, `src/morphology/incorporation.rs` | `js/engine/lexicon/*.js` and `morphology/incorporation.js` of the same names (ported, 0 diffs). A `streamFor`/`rngFor` is `&dyn Fn(&str) -> Rng` (generateLexicon's None is the main stream, as species.js's `() => rng` is); calendar and people read a `StateView` (entries, phonotactics, romanisation, and the syntax's adjective and genitive). |
 | `src/lexicon/{naming,numbase,colour,replacement,colexify}.rs`, `src/morphology/irregular.rs`, `src/script/direction.rs`, `src/export/formats.rs` | Those JS modules (ported, 0 diffs). Replacement events and the other planners' events are JSON objects (`Value`), as the JS writes them and the planners add to each other's; `applyReplacements` keeps a key the JS sets to `undefined` in its place while it runs (a later value lands there) and drops it before it returns. `naming::customs_of` reads a `NamingModel` (languages and borrowings of the chart) and keeps the JS model's memo. formats reads a state as plain JSON (`FState`); a NaN the state holds (an edge's `to` for a language still spoken) is null in that JSON and printed as NaN. |
 | `src/morphology/{paradigm,articles,classifiers,erosion,type_measure}.rs`, `src/syntax/drift.rs`, `src/text/sentence.rs` | Those JS modules (ported, 0 diffs). Categories and the classifier and article systems are JSON objects (`Value`), as the JS spreads them and adds keys; drift reads and builds the syntax as an ordered JSON object (`serde_json::to_value(&Syntax)` gives one). Functions that took the whole state take the pieces they read (`type_measure::MState`, `sentence::SState`). `apply_articles` and `apply_classifiers` return `Cow` entries, and `None` for the input unchanged. |
+| `src/text/translate/`, `src/text/readback.rs` | `js/engine/text/translate.js` and `js/engine/text/readback.js` (ported, 0 diffs but the known ones below). The analysis and the render work on JS values (`translate/v.rs`: `V`, `Obj` and `Arr` share as the JS objects do, keep key order, hide `verbForm` and `finite` as `Object.defineProperty` does, and throw as strict mode does), so every analysis and translation keeps the JS's keys, order, nulls and shared objects; JS regular expressions through `translate/re.rs` (regex, fancy-regex for lookaround). The private tables are `translate/tables.json`, written by `scripts/engine-parity/gen-translate-data.mjs` from the JS source (rerun it after editing them). A language is `translate::TState` (`from_plain`: the state as plain.mjs writes it). `analyse.rs` analyseEnglish, `clause.rs` readClause, `np.rs` readNP, `rel.rs` splitClauses, the relatives and appositions, `tok.rs` tokenise, `lex.rs`/`words.rs` English's words, `render.rs` translate and the rest. |
 | `src/parity/` | The harness: one `<module>.rs` per ported module. |
 | `src/soundchange/apply.rs` | `js/engine/soundchange/apply.js` (ported, 0 diffs): `evolve_word`, `evolve_lexicon` (over `types::Entry` or any `LexEntry`), `trace`, inventories, the change log. |
 | `src/export/lexurgy.rs` | `js/engine/export/lexurgy.js` (ported, 0 diffs). |
@@ -103,6 +104,8 @@ missing `syllables` and takes it out again, and compares each changed entry in i
 | formats (`node --max-old-space-size=12000 scripts/engine-parity/export-formats.mjs`: 13 real states and 3 with loans, replaced words, an edge's replacements and shifts, speakers' changes added; every export as text, the .pgd and zips as hex) | 165 | 0 |
 | contact, modern, faith, species, places (`node --max-old-space-size=14000 scripts/engine-parity/export-contact.mjs [module ...] [--lang a,b]`, about 6 min: the real calls while eight languages build (seljan, emaran, verstian, mylanese, vesozatan, standard-dahen, hadan, lycroan), with the changeset cache stubbed out so every contact, species and modern word is worked out, re-run on fresh streams with each rng's next draw; then on fixed seeds: makeLoans over every kind and strength, wider words or not, shaped and not (106,963 loans made: 48,480 wider, 625 displacing, 100 species); selectLoans, adapt and nearest across every pair of languages; every MODERN thing in every language, with and without Lastnu, open, origin and its own word coined beside it; every faith; every species; every canon city and 1,500 made names read in each living language and Lastnu) | 2,103, 5,663, 375, 1,355, 116 (places batched: 1,200 names read in each of nine readers) | 0 |
 | (known and not matched: places.js looks English words up in a plain object, so a name word that reduces to `constructor` finds `Object` on its prototype; `readName` then throws given a `wordFor` and the bits functions leave the word out, where the Rust reads it as a name. No canon city has such a word.) | | |
+| translate (translate.js, readback.js; `node scripts/engine-parity/export-translate.mjs --of 12 --jobs 5 --per-lang 500`, about 6 min, twelve files: 222 languages (every living one, and Lastnu) as world.js derives them, each state recorded; 1,616 sentences (`translate-corpus.mjs`: scripts/test-translate.js's lists and texts, the phrasebook, translator-compare's own list, sentences and paragraphs from the wiki copy, and generated ones) analysed, and translated into every language (500 each, the whole corpus into arten, standard-dahen, ocunese and Lastnu) under the seven option sets, each translation read back and a sample of its readings glossed; 7,166 words through englishPast/englishPlural/englishWord/shortGloss; formIndex, classFor, grammarNotes, relativeStrategy and complementiserFor of every language. A large output is compared by its cyrb53 hash and length) | 285,992 (analyseEnglish 1,616, translate 115,464, readBack 121,238, readingGloss 8,810, classFor 9,090, word functions 28,664, formIndex and the three notes 222 each) | 80 |
+| (known and not matched, all 80: the JS looks English words up in plain objects, so the names of `Object.prototype`'s members find its functions: `englishWord` throws on toString, valueOf, __proto__ and hasOwnProperty, `shortGloss` gives the function (null, or {} for __proto__) for those and `constructor`, and "The constructor built a toString." reads `constructor` as no noun (its translations differ in 70 languages). The port treats them as the ordinary words they are. No other diff.) | | |
 
 The data tables of english, phrasebook, texts and name-meanings' TOPONYMIC are generated from the JS by
 `node scripts/engine-parity/gen-text-data.mjs` (rerun it after editing them in the JS). Big lexicons go into an
@@ -289,13 +292,14 @@ but `rng`/`features`):
   morphology/irregular, morphology/moods ✓, morphology/pronouns ✓, script/use
 - **5**: character ✓, lexicon/faith ✓, lexicon/modern ✓, lexicon/placenames, lexicon/species ✓, soundchange/generate,
   text/places ✓
-- **6**: lexicon/dialects, project, text/translate (already ported separately, `translator/`)
-- **7**: text/readback
+- **6**: lexicon/dialects, project, text/translate ✓
+- **7**: text/readback ✓
 
 ## Notes for the other crates
 
-- `translator/src/rng.rs` re-exports this crate's rng. `npm run translator-compare` still gives 278/278 on all
-  six languages with the rng bit-exact.
+- `translator/` is a thin wrapper over `text::translate`: it reads the plain state `scripts/translator-export.mjs`
+  writes and translates with the engine. `npm run translator-compare` gives 278/278 on all six languages, the
+  analysis 278/278, the rng bit-exact (it rewrites the tracked `data/sim/translator/corpus.json`: `git checkout` it).
 - The workspace unifies `serde_json`'s features, so `sim` now gets `preserve_order` too. Wherever the sim
   iterated a JSON object (and relied on `BTreeMap`'s sorted order) or wrote one, it goes through
   `sim/src/jsonord.rs`, which sorts keys as before. Checked: `prep`, `targets` and `run` give identical caches

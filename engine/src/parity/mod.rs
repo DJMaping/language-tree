@@ -10,7 +10,8 @@ use serde_json::{json, Value};
 mod features;
 mod phonemes;
 mod rng;
-mod translate_render;
+// --- text/translate, text/readback (export-translate.mjs)
+mod translate;
 mod types;
 // --- script (js/engine/script/*): one module for all ten ---
 mod script;
@@ -101,8 +102,8 @@ pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types", "script",
     "grammaticalisation", "analogy", "moods", "evidentials", "pronouns", "character",
     // --- contact, lexicon/{modern, faith, species}, text/places (export-contact.mjs)
     "contact", "modern", "faith", "species", "places",
-    // text/translate (render) and text/readback (export-translate-render.mjs)
-    "translate-render",
+    // --- text/translate, text/readback over every living language (export-translate.mjs)
+    "translate",
 ];
 
 fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, String> {
@@ -167,7 +168,8 @@ fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, St
         "grammaticalisation" | "analogy" | "moods" | "evidentials" | "pronouns" | "character" => grammar::eval(module, f, args),
         // --- contact, lexicon/{modern, faith, species}, text/places
         "contact" | "modern" | "faith" | "species" | "places" => contact::eval(module, f, args),
-        "translate-render" => translate_render::eval(f, args),
+        // --- text/translate, text/readback (export-translate.mjs)
+        "translate" => translate::eval(f, args, want),
         _ => panic!("unknown parity module {:?} (have {:?})", module, MODULES),
     }
 }
