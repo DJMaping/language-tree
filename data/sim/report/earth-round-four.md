@@ -27,7 +27,7 @@ sampling floor. Every world and every feature is in `earth-round-four-worlds.csv
 | Numeral and noun (89A) | 9.6 [7-13] | 15.0 [4-27] | 13.7 [3-27] |
 | Adjective and noun (87A) | 9.4 [5-20] | 13.0 [6-21] | 13.0 [5-22] |
 
-**None of the four is a round-three regression.** Round three's range overlaps round two's for
+**No round-three regression shows in any of the four: each is within the re-roll spread.** Round three's range overlaps round two's for
 every row, and no difference in means is larger than about 1.3 standard errors. The scorecard's
 jumps come from the default world rolling badly. Round three changed which words a language
 has. The engine plans each stage's sound changes from the words the stage before left, so
@@ -47,7 +47,7 @@ in the same code, the count is 92 and 96.
 - **Tone**: 37-48% of the genera have no tone; Earth has 58%. Andah has too much tone in every
   world.
 - **Velar nasal at the start of a word**: 6-28% of the genera; Earth has 31%. The proto roots
-  take their onsets from the evidence names, and DJ's names rarely start with "ng".
+  take their onsets from the evidence names, and none of the 2,485 names in `data/evidence.json` begins with "ng" (60 have it inside).
 - **Prefixing**: weakly or strongly prefixing in 0-18% of the genera; Earth has 16%. Most worlds
   fall short. Of the fourteen families of more than one language, only Zanalaric draws person
   markers before the stem in the default world (`npm run character -- --all`).
@@ -65,7 +65,9 @@ Greenberg's Universal 18 pulled the numeral before the noun once the adjective s
 0.25 per 1,000 years. Nothing pulled it back after the adjective moved behind the noun again.
 So every spell of adjective-first order left the numeral before the noun for good.
 
-Earth's counts are from WALS 87A by 89A, as the tests of Universal 18 count them:
+Earth's counts are from WALS 87A by 89A (Dryer). They are quoted from a corpus test of
+Universal 18; of the four, only the 251 was checked against wals.info/combinations/87A_89A.
+The page would not serve the other counts.
 
 | Adjective / numeral | NumN | NNum |
 |---|---|---|
@@ -113,13 +115,20 @@ has one word for both.
 The translator's reading-back took that word for "with" every time. So "The king came and the
 people wept" read back as "king came with people wept".
 
-Now such a word is read as "and" when two conditions hold:
+Now such a word is read as "and" when three conditions hold:
 
+- it opens a clause;
 - it stands between two verbs;
-- no other joining word stands between those verbs.
+- no other joining word, and no relative word, stands between those verbs.
 
-Everywhere else it still reads as "with": "The king came with the people" reads back as "king
-people with came".
+Everywhere else it still reads as "with". "The king came with the people who wept" reads back
+as "king people who wept with came".
+
+**Checking it.** 47 living languages have one word for "with" and "and". The four longer
+texts, plus four test sentences, were translated into each and read back, once with the rule
+and once without (3,807 readings). 361 readings changed. In 359 of them the readings of "and"
+and "with" now match the English, where before they did not. The other 2 change in some other
+way, and none got worse.
 
 ## Files
 

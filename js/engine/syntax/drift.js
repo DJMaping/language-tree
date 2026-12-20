@@ -531,8 +531,9 @@ export function planSyntaxChange(parentState, childCases, rng, { from, to, rate 
         /**
          * And the noun-first side pulls back (20 Dec 2026), the numeral only.
          * Of Earth's noun-adjective languages 510 put the numeral after the
-         * noun and 168 before (WALS 87A by 89A, Dryer: wals.info/combinations/87A_89A,
-         * as counted in the Universal 18 tests): one in four. With the pull one
+         * noun and 168 before (WALS 87A by 89A, Dryer, as a corpus test of
+         * Universal 18 quotes the cross-tabulation; its 251 AdjN-NumN is the
+         * count wals.info/combinations/87A_89A shows): one in four. With the pull one
          * way only, every spell of adjective-first order left its numeral
          * before the noun for good: in eight re-rolled worlds 35-66% of
          * Andah's noun-adjective languages had it there (Earth 25%;
