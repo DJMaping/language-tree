@@ -403,6 +403,7 @@ pub fn evolve(parent: &PState, cs: &Value, opts: EvOpts) -> Result<PState, Strin
     let phist = parent.histories();
     let mut lap = Lap::new();
     let evolved = evolve_lexicon(&starting, &rules, &ApplyOpts { phonotactics: Some(&ppt), stage_id: Some(&stage_id), histories: phist.as_deref() })?;
+    lap.at("evolve: evolveLexicon");
     let mut histories = evolved.histories;
     let stats = evolved.stats;
 
@@ -560,7 +561,7 @@ pub fn evolve(parent: &PState, cs: &Value, opts: EvOpts) -> Result<PState, Strin
     let therapy_events = therapy::plan_therapy(&older, &mut rng!(seed_or, "therapy"), therapy::TherapyOpts {
         year: Some(to), thorough: opts.present, wider: &wider_now, pileup: opts.present, ..Default::default()
     });
-    let repaired_older = if !therapy_events.is_empty() { replacement::apply_replacements(&after_replacement, &therapy_events, Some(&ppt))? } else { after_replacement.clone() };
+    let repaired_older = if !therapy_events.is_empty() { replacement::apply_replacements(&after_replacement, &therapy_events, Some(&ppt))? } else { after_replacement };
     let wider_therapy = therapy::plan_wider_therapy(&repaired_older, &mut rng!(seed_or, "therapy-wider"), Some(to), None);
     let repaired = if !wider_therapy.is_empty() { replacement::apply_replacements(&repaired_older, &wider_therapy, Some(&ppt))? } else { repaired_older };
 
