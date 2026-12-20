@@ -20,14 +20,19 @@
         "name": "Sadainite",
         "family": "Kuhn",
         "host": true,
-        "weight": 12.896
+        "weight": 2.853,
+        "towns": 1.853,
+        "size": 12.896
       },
       {
         "id": "isnti",
         "name": "Isnti",
         "family": "Casa-Mahean",
         "host": false,
-        "weight": 0.734,
+        "weight": 0.284,
+        "towns": 0,
+        "lasts": 1,
+        "size": 0.734,
         "km": 758,
         "contact": [
           955,
@@ -40,6 +45,9 @@
         "family": "Ankusano-Elaian",
         "host": false,
         "weight": 0.416,
+        "towns": 0,
+        "lasts": 1,
+        "size": 0.416,
         "km": 422,
         "contact": [
           815,
@@ -52,6 +60,9 @@
         "family": "Casa-Mahean",
         "host": false,
         "weight": 0.403,
+        "towns": 0,
+        "lasts": 1,
+        "size": 0.403,
         "km": 445,
         "contact": [
           815,
@@ -70,7 +81,7 @@
   "until": 1700,
   "years": 745,
   "stage": "expanded",
-  "lexiconType": "simplified lexifier",
+  "lexiconType": "one lexifier",
   "lexifier": "sadainite",
   "inputs": [
     {
@@ -78,20 +89,10 @@
       "name": "Sadainite",
       "family": "Kuhn",
       "host": true,
-      "weight": 12.896,
-      "share": 0.8925185133919302,
-      "words": 323,
+      "weight": 2.853,
+      "share": 0.7211830131445905,
+      "words": 313,
       "order": "SVO"
-    },
-    {
-      "id": "isnti",
-      "name": "Isnti",
-      "family": "Casa-Mahean",
-      "host": false,
-      "weight": 0.734,
-      "share": 0.050799363277735474,
-      "words": 18,
-      "order": "VSO"
     },
     {
       "id": "pelugrotoan",
@@ -99,8 +100,8 @@
       "family": "Ankusano-Elaian",
       "host": false,
       "weight": 0.416,
-      "share": 0.028790919786836455,
-      "words": 0,
+      "share": 0.1051567239635996,
+      "words": 20,
       "order": "SVO"
     },
     {
@@ -109,9 +110,19 @@
       "family": "Casa-Mahean",
       "host": false,
       "weight": 0.403,
-      "share": 0.02789120354349782,
-      "words": 0,
+      "share": 0.10187057633973712,
+      "words": 6,
       "order": "SVO"
+    },
+    {
+      "id": "isnti",
+      "name": "Isnti",
+      "family": "Casa-Mahean",
+      "host": false,
+      "weight": 0.284,
+      "share": 0.0717896865520728,
+      "words": 2,
+      "order": "VSO"
     }
   ],
   "inventory": {
@@ -163,7 +174,7 @@
     "possession": "noun, then the general preposition shanna, then the possessor (Tok Pisin haus bilong man)",
     "inflection": "none: no case, gender, agreement or tense endings; every word has one form",
     "negation": "bari before the verb",
-    "tense": "khuju after the verb for a finished act; hu'amissi before the verb for a coming one",
+    "tense": "khuju after the verb for a finished act; hu'am before the verb for a coming one",
     "plural": "none, or hara before the noun",
     "copula": "none: \"this boat big\"",
     "questions": "yes-no by rising intonation alone; question words stay where the answer would be (Tok Pisin yu laik wanem?)",
@@ -226,7 +237,7 @@
         "note": "talk, say, word and language in one word (Chinook Jargon wawa)"
       },
       {
-        "word": "ruhirimi",
+        "word": "ruhi",
         "senses": [
           "make",
           "do"
@@ -234,7 +245,7 @@
         "note": "do, make and work in one word (Chinook Jargon mamook)"
       },
       {
-        "word": "lifarissu",
+        "word": "lifa",
         "senses": [
           "big",
           "very",
@@ -252,7 +263,7 @@
         "note": "good, right and pretty in one word (Chinook Jargon kloshe)"
       },
       {
-        "word": "harapashajuju",
+        "word": "harapa",
         "senses": [
           "go",
           "walk",
@@ -296,9 +307,9 @@
           "meaning": "chatter, keep talking"
         },
         {
-          "base": "harapashajuju",
-          "ipa": "harapaʃad͡ʒud͡ʒuharapaʃad͡ʒud͡ʒu",
-          "form": "harapashajujuharapashajuju",
+          "base": "harapa",
+          "ipa": "harapaharapa",
+          "form": "harapaharapa",
           "meaning": "walk about"
         },
         {
@@ -537,38 +548,36 @@
       ],
       "pos": "dem",
       "domain": "grammar",
-      "from": "isnti",
+      "from": "pelugrotoan",
       "source": {
-        "lang": "isnti",
+        "lang": "pelugrotoan",
         "gloss": "that",
-        "ipa": "leleffe",
+        "ipa": "ka˨wa",
         "segs": [
-          "l",
-          "e",
-          "l",
-          "e",
-          "f",
-          "f",
-          "e"
+          "k",
+          "a˨",
+          "w",
+          "a"
         ]
       },
-      "ipa": "lelefefe",
+      "ipa": "xawa",
       "segs": [
-        "l",
-        "e",
-        "l",
-        "e",
-        "f",
-        "e",
-        "f",
-        "e"
+        "x",
+        "a",
+        "w",
+        "a"
       ],
-      "form": "lelefefe",
+      "form": "khawa",
       "steps": [
         {
-          "kind": "cluster broken",
-          "at": 5,
-          "v": "e"
+          "kind": "sound",
+          "from": "k",
+          "to": "x"
+        },
+        {
+          "kind": "sound",
+          "from": "a˨",
+          "to": "a"
         },
         {
           "kind": "homophony avoided",
@@ -1168,20 +1177,22 @@
           "u"
         ]
       },
-      "ipa": "lifarissu",
+      "ipa": "lifa",
       "segs": [
         "l",
         "i",
         "f",
-        "a",
-        "r",
-        "i",
-        "s",
-        "s",
-        "u"
+        "a"
       ],
-      "form": "lifarissu",
-      "steps": []
+      "form": "lifa",
+      "steps": [
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "rissu"
+        }
+      ]
     },
     {
       "gloss": "small",
@@ -1502,24 +1513,26 @@
           "u"
         ]
       },
-      "ipa": "bruhaharu",
+      "ipa": "bruha",
       "segs": [
         "b",
         "r",
         "u",
         "h",
-        "a",
-        "h",
-        "a",
-        "r",
-        "u"
+        "a"
       ],
-      "form": "bruhaharu",
+      "form": "bruha",
       "steps": [
         {
           "kind": "cluster broken",
           "at": 4,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "haru"
         }
       ]
     },
@@ -1576,23 +1589,25 @@
           "u"
         ]
       },
-      "ipa": "xiʃaraʔu",
+      "ipa": "xiʃa",
       "segs": [
         "x",
         "i",
         "ʃ",
-        "a",
-        "r",
-        "a",
-        "ʔ",
-        "u"
+        "a"
       ],
-      "form": "khishara'u",
+      "form": "khisha",
       "steps": [
         {
           "kind": "sound",
           "from": "kʰ",
           "to": "x"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "raʔu"
         }
       ]
     },
@@ -1842,20 +1857,15 @@
           "a"
         ]
       },
-      "ipa": "salujifaja",
+      "ipa": "saluj",
       "segs": [
         "s",
         "a",
         "l",
         "u",
-        "j",
-        "i",
-        "f",
-        "a",
-        "j",
-        "a"
+        "j"
       ],
-      "form": "saluyifaya",
+      "form": "saluy",
       "steps": [
         {
           "kind": "sound",
@@ -1866,6 +1876,12 @@
           "kind": "cluster broken",
           "at": 7,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "ifaja"
         }
       ]
     },
@@ -1926,20 +1942,14 @@
           "x"
         ]
       },
-      "ipa": "neʃeparuxu",
+      "ipa": "neʃe",
       "segs": [
         "n",
         "e",
         "ʃ",
-        "e",
-        "p",
-        "a",
-        "r",
-        "u",
-        "x",
-        "u"
+        "e"
       ],
-      "form": "nesheparukhu",
+      "form": "neshe",
       "steps": [
         {
           "kind": "sound",
@@ -1950,6 +1960,12 @@
           "kind": "final vowel",
           "at": 9,
           "v": "u"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "paruxu"
         }
       ]
     },
@@ -1978,20 +1994,15 @@
           "a"
         ]
       },
-      "ipa": "ripijisad͡ʒa",
+      "ipa": "ripij",
       "segs": [
         "r",
         "i",
         "p",
         "i",
-        "j",
-        "i",
-        "s",
-        "a",
-        "d͡ʒ",
-        "a"
+        "j"
       ],
-      "form": "ripiyisaja",
+      "form": "ripiy",
       "steps": [
         {
           "kind": "sound",
@@ -2002,6 +2013,12 @@
           "kind": "sound",
           "from": "aː",
           "to": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "isad͡ʒa"
         }
       ]
     },
@@ -2080,34 +2097,47 @@
       ],
       "pos": "n",
       "domain": "trade",
-      "from": "sadainite",
+      "from": "galcan",
       "source": {
-        "lang": "sadainite",
+        "lang": "galcan",
         "gloss": "market",
-        "ipa": "riʔlu",
+        "ipa": "hile̞firah",
         "segs": [
-          "r",
+          "h",
           "i",
-          "ʔ",
           "l",
-          "u"
+          "e̞",
+          "f",
+          "i",
+          "r",
+          "a",
+          "h"
         ]
       },
-      "ipa": "riʔulu",
+      "ipa": "hile",
       "segs": [
-        "r",
+        "h",
         "i",
-        "ʔ",
-        "u",
         "l",
-        "u"
+        "e"
       ],
-      "form": "ri'ulu",
+      "form": "hile",
       "steps": [
         {
-          "kind": "cluster broken",
-          "at": 3,
-          "v": "u"
+          "kind": "sound",
+          "from": "e̞",
+          "to": "e"
+        },
+        {
+          "kind": "final vowel",
+          "at": 9,
+          "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "firaha"
         }
       ]
     },
@@ -2135,24 +2165,26 @@
           "i"
         ]
       },
-      "ipa": "barulassi",
+      "ipa": "barul",
       "segs": [
         "b",
         "a",
         "r",
         "u",
-        "l",
-        "a",
-        "s",
-        "s",
-        "i"
+        "l"
       ],
-      "form": "barulassi",
+      "form": "barul",
       "steps": [
         {
           "kind": "sound",
           "from": "bʲ",
           "to": "b"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "assi"
         }
       ]
     },
@@ -2227,28 +2259,14 @@
           "x"
         ]
       },
-      "ipa": "muʃaharipaparupixi",
+      "ipa": "muʃa",
       "segs": [
         "m",
         "u",
         "ʃ",
-        "a",
-        "h",
-        "a",
-        "r",
-        "i",
-        "p",
-        "a",
-        "p",
-        "a",
-        "r",
-        "u",
-        "p",
-        "i",
-        "x",
-        "i"
+        "a"
       ],
-      "form": "mushaharipaparupikhi",
+      "form": "musha",
       "steps": [
         {
           "kind": "sound",
@@ -2264,6 +2282,12 @@
           "kind": "final vowel",
           "at": 17,
           "v": "i"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 9,
+          "kept": 2,
+          "lost": "haripaparupixi"
         }
       ]
     },
@@ -2345,43 +2369,31 @@
       ],
       "pos": "n",
       "domain": "tool",
-      "from": "isnti",
+      "from": "pelugrotoan",
       "source": {
-        "lang": "isnti",
+        "lang": "pelugrotoan",
         "gloss": "sail",
-        "ipa": "halɛnɛh",
+        "ipa": "lonʲa",
         "segs": [
-          "h",
-          "a",
           "l",
-          "ɛ",
-          "n",
-          "ɛ",
-          "h"
+          "o",
+          "nʲ",
+          "a"
         ]
       },
-      "ipa": "halanaha",
+      "ipa": "lona",
       "segs": [
-        "h",
-        "a",
         "l",
-        "a",
+        "o",
         "n",
-        "a",
-        "h",
         "a"
       ],
-      "form": "halanaha",
+      "form": "lona",
       "steps": [
         {
           "kind": "sound",
-          "from": "ɛ",
-          "to": "a"
-        },
-        {
-          "kind": "final vowel",
-          "at": 7,
-          "v": "a"
+          "from": "nʲ",
+          "to": "n"
         },
         {
           "kind": "homophony avoided",
@@ -2413,25 +2425,25 @@
           "a"
         ]
       },
-      "ipa": "iʃajalulra",
+      "ipa": "iʃaj",
       "segs": [
         "i",
         "ʃ",
         "a",
-        "j",
-        "a",
-        "l",
-        "u",
-        "l",
-        "r",
-        "a"
+        "j"
       ],
-      "form": "ishayalulra",
+      "form": "ishay",
       "steps": [
         {
           "kind": "cluster broken",
           "at": 2,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "alulra"
         }
       ]
     },
@@ -2530,26 +2542,26 @@
           "a"
         ]
       },
-      "ipa": "nissahahara",
+      "ipa": "nissa",
       "segs": [
         "n",
         "i",
         "s",
         "s",
-        "a",
-        "h",
-        "a",
-        "h",
-        "a",
-        "r",
         "a"
       ],
-      "form": "nissahahara",
+      "form": "nissa",
       "steps": [
         {
           "kind": "cluster broken",
           "at": 6,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "hahara"
         }
       ]
     },
@@ -2575,18 +2587,14 @@
           "i"
         ]
       },
-      "ipa": "barapipi",
+      "ipa": "bara",
       "segs": [
         "b",
         "a",
         "r",
-        "a",
-        "p",
-        "i",
-        "p",
-        "i"
+        "a"
       ],
-      "form": "barapipi",
+      "form": "bara",
       "steps": [
         {
           "kind": "sound",
@@ -2602,6 +2610,12 @@
           "kind": "cluster broken",
           "at": 5,
           "v": "i"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "pipi"
         }
       ]
     },
@@ -2839,23 +2853,25 @@
           "a"
         ]
       },
-      "ipa": "risaʃaʃa",
+      "ipa": "risa",
       "segs": [
         "r",
         "i",
         "s",
-        "a",
-        "ʃ",
-        "a",
-        "ʃ",
         "a"
       ],
-      "form": "risashasha",
+      "form": "risa",
       "steps": [
         {
           "kind": "cluster broken",
           "at": 5,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "ʃaʃa"
         }
       ]
     },
@@ -2882,24 +2898,25 @@
           "l"
         ]
       },
-      "ipa": "risut̪ut̪ul",
+      "ipa": "risu",
       "segs": [
         "r",
         "i",
         "s",
-        "u",
-        "t̪",
-        "u",
-        "t̪",
-        "u",
-        "l"
+        "u"
       ],
-      "form": "risututul",
+      "form": "risu",
       "steps": [
         {
           "kind": "cluster broken",
           "at": 5,
           "v": "u"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "t̪ut̪ul"
         }
       ]
     },
@@ -3056,25 +3073,36 @@
       ],
       "pos": "n",
       "domain": "society",
-      "from": "isnti",
+      "from": "pelugrotoan",
       "source": {
-        "lang": "isnti",
+        "lang": "pelugrotoan",
         "gloss": "stranger",
-        "ipa": "nal",
+        "ipa": "malʲisu",
         "segs": [
-          "n",
+          "m",
           "a",
-          "l"
+          "lʲ",
+          "i",
+          "s",
+          "u"
         ]
       },
-      "ipa": "nal",
+      "ipa": "malisu",
       "segs": [
-        "n",
+        "m",
         "a",
-        "l"
+        "l",
+        "i",
+        "s",
+        "u"
       ],
-      "form": "nal",
+      "form": "malisu",
       "steps": [
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        },
         {
           "kind": "homophony avoided",
           "note": "Sadainite's word sounded like another pidgin word"
@@ -3105,20 +3133,15 @@
           "l"
         ]
       },
-      "ipa": "xjalafulul",
+      "ipa": "xjala",
       "segs": [
         "x",
         "j",
         "a",
         "l",
-        "a",
-        "f",
-        "u",
-        "l",
-        "u",
-        "l"
+        "a"
       ],
-      "form": "khyalafulul",
+      "form": "khyala",
       "steps": [
         {
           "kind": "sound",
@@ -3129,6 +3152,12 @@
           "kind": "cluster broken",
           "at": 6,
           "v": "u"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "fulul"
         }
       ]
     },
@@ -3255,25 +3284,25 @@
           "u"
         ]
       },
-      "ipa": "ʃaʃat̪afufu",
+      "ipa": "ʃaʃa",
       "segs": [
         "ʃ",
         "a",
         "ʃ",
-        "a",
-        "t̪",
-        "a",
-        "f",
-        "u",
-        "f",
-        "u"
+        "a"
       ],
-      "form": "shashatafufu",
+      "form": "shasha",
       "steps": [
         {
           "kind": "cluster broken",
           "at": 7,
           "v": "u"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "t̪afufu"
         }
       ]
     },
@@ -3409,29 +3438,26 @@
           "i"
         ]
       },
-      "ipa": "xjalihariʔissi",
+      "ipa": "xjali",
       "segs": [
         "x",
         "j",
         "a",
         "l",
-        "i",
-        "h",
-        "a",
-        "r",
-        "i",
-        "ʔ",
-        "i",
-        "s",
-        "s",
         "i"
       ],
-      "form": "khyalihari'issi",
+      "form": "khyali",
       "steps": [
         {
           "kind": "sound",
           "from": "kʰ",
           "to": "x"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 6,
+          "kept": 2,
+          "lost": "hariʔissi"
         }
       ]
     },
@@ -3458,18 +3484,14 @@
           "i"
         ]
       },
-      "ipa": "ruhirimi",
+      "ipa": "ruhi",
       "segs": [
         "r",
         "u",
         "h",
-        "i",
-        "r",
-        "i",
-        "m",
         "i"
       ],
-      "form": "ruhirimi",
+      "form": "ruhi",
       "steps": [
         {
           "kind": "sound",
@@ -3480,6 +3502,12 @@
           "kind": "cluster broken",
           "at": 3,
           "v": "i"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "rimi"
         }
       ]
     },
@@ -3545,23 +3573,16 @@
           "i"
         ]
       },
-      "ipa": "baruʃipupussi",
+      "ipa": "baruʃi",
       "segs": [
         "b",
         "a",
         "r",
         "u",
         "ʃ",
-        "i",
-        "p",
-        "u",
-        "p",
-        "u",
-        "s",
-        "s",
         "i"
       ],
-      "form": "barushipupussi",
+      "form": "barushi",
       "steps": [
         {
           "kind": "sound",
@@ -3572,6 +3593,12 @@
           "kind": "cluster broken",
           "at": 7,
           "v": "u"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 6,
+          "kept": 3,
+          "lost": "pupussi"
         }
       ]
     },
@@ -3604,22 +3631,16 @@
           "u"
         ]
       },
-      "ipa": "harapaʃad͡ʒud͡ʒu",
+      "ipa": "harapa",
       "segs": [
         "h",
         "a",
         "r",
         "a",
         "p",
-        "a",
-        "ʃ",
-        "a",
-        "d͡ʒ",
-        "u",
-        "d͡ʒ",
-        "u"
+        "a"
       ],
-      "form": "harapashajuju",
+      "form": "harapa",
       "steps": [
         {
           "kind": "sound",
@@ -3630,6 +3651,12 @@
           "kind": "cluster broken",
           "at": 9,
           "v": "u"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 6,
+          "kept": 3,
+          "lost": "ʃad͡ʒud͡ʒu"
         }
       ]
     },
@@ -3657,25 +3684,25 @@
           "i"
         ]
       },
-      "ipa": "ʃufariʃiʃi",
+      "ipa": "ʃufa",
       "segs": [
         "ʃ",
         "u",
         "f",
-        "a",
-        "r",
-        "i",
-        "ʃ",
-        "i",
-        "ʃ",
-        "i"
+        "a"
       ],
-      "form": "shufarishishi",
+      "form": "shufa",
       "steps": [
         {
           "kind": "cluster broken",
           "at": 7,
           "v": "i"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "riʃiʃi"
         }
       ]
     },
@@ -3729,53 +3756,49 @@
       ],
       "pos": "v",
       "domain": "action",
-      "from": "isnti",
+      "from": "sadainite",
       "source": {
-        "lang": "isnti",
+        "lang": "sadainite",
         "gloss": "take",
-        "ipa": "haːnaɡʷujuː",
+        "ipa": "salujiːfja",
         "segs": [
-          "h",
-          "aː",
-          "n",
+          "s",
           "a",
-          "ɡʷ",
+          "l",
           "u",
           "j",
-          "uː"
+          "iː",
+          "f",
+          "j",
+          "a"
         ]
       },
-      "ipa": "hanad͡ʒuju",
+      "ipa": "saluji",
       "segs": [
-        "h",
+        "s",
         "a",
-        "n",
-        "a",
-        "d͡ʒ",
+        "l",
         "u",
         "j",
-        "u"
+        "i"
       ],
-      "form": "hanajuyu",
+      "form": "saluyi",
       "steps": [
         {
           "kind": "sound",
-          "from": "aː",
-          "to": "a"
+          "from": "iː",
+          "to": "i"
         },
         {
-          "kind": "sound",
-          "from": "ɡʷ",
-          "to": "d͡ʒ"
+          "kind": "cluster broken",
+          "at": 7,
+          "v": "a"
         },
         {
-          "kind": "sound",
-          "from": "uː",
-          "to": "u"
-        },
-        {
-          "kind": "homophony avoided",
-          "note": "Sadainite's word sounded like another pidgin word"
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 3,
+          "lost": "faja"
         }
       ]
     },
@@ -3838,20 +3861,14 @@
           "i"
         ]
       },
-      "ipa": "red͡ʒiʃaʃiʃi",
+      "ipa": "red͡ʒi",
       "segs": [
         "r",
         "e",
         "d͡ʒ",
-        "i",
-        "ʃ",
-        "a",
-        "ʃ",
-        "i",
-        "ʃ",
         "i"
       ],
-      "form": "rejishashishi",
+      "form": "reji",
       "steps": [
         {
           "kind": "sound",
@@ -3862,6 +3879,12 @@
           "kind": "cluster broken",
           "at": 7,
           "v": "i"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "ʃaʃiʃi"
         }
       ]
     },
@@ -3887,23 +3910,25 @@
           "a"
         ]
       },
-      "ipa": "nit̪id͡ʒad͡ʒa",
+      "ipa": "nit̪i",
       "segs": [
         "n",
         "i",
         "t̪",
-        "i",
-        "d͡ʒ",
-        "a",
-        "d͡ʒ",
-        "a"
+        "i"
       ],
-      "form": "nitijaja",
+      "form": "niti",
       "steps": [
         {
           "kind": "cluster broken",
           "at": 5,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "d͡ʒad͡ʒa"
         }
       ]
     },
@@ -3962,31 +3987,78 @@
       ],
       "pos": "part",
       "domain": "grammar",
-      "from": "sadainite",
+      "from": "pelugrotoan",
       "source": {
-        "lang": "sadainite",
+        "lang": "pelugrotoan",
         "gloss": "yes",
-        "ipa": "t̪ʰipu",
+        "ipa": "kʷro˨ki˨xʷoxisorʲaʃ",
         "segs": [
-          "t̪ʰ",
+          "kʷ",
+          "r",
+          "o˨",
+          "k",
+          "i˨",
+          "xʷ",
+          "o",
+          "x",
           "i",
-          "p",
-          "u"
+          "s",
+          "o",
+          "rʲ",
+          "a",
+          "ʃ"
         ]
       },
-      "ipa": "t̪ipu",
+      "ipa": "xroxi",
       "segs": [
-        "t̪",
-        "i",
-        "p",
-        "u"
+        "x",
+        "r",
+        "o",
+        "x",
+        "i"
       ],
-      "form": "tipu",
+      "form": "khrokhi",
       "steps": [
         {
           "kind": "sound",
-          "from": "t̪ʰ",
-          "to": "t̪"
+          "from": "kʷ",
+          "to": "x"
+        },
+        {
+          "kind": "sound",
+          "from": "o˨",
+          "to": "o"
+        },
+        {
+          "kind": "sound",
+          "from": "k",
+          "to": "x"
+        },
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        },
+        {
+          "kind": "sound",
+          "from": "xʷ",
+          "to": "x"
+        },
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "final vowel",
+          "at": 14,
+          "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 7,
+          "kept": 2,
+          "lost": "xoxisoraʃa"
         }
       ]
     },
@@ -4076,25 +4148,25 @@
           "i"
         ]
       },
-      "ipa": "harihahari",
+      "ipa": "hari",
       "segs": [
-        "h",
-        "a",
-        "r",
-        "i",
-        "h",
-        "a",
         "h",
         "a",
         "r",
         "i"
       ],
-      "form": "harihahari",
+      "form": "hari",
       "steps": [
         {
           "kind": "cluster broken",
           "at": 5,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "hahari"
         }
       ]
     },
@@ -4126,24 +4198,15 @@
           "l"
         ]
       },
-      "ipa": "bid͡ʒiljapaparil",
+      "ipa": "bid͡ʒil",
       "segs": [
         "b",
         "i",
         "d͡ʒ",
         "i",
-        "l",
-        "j",
-        "a",
-        "p",
-        "a",
-        "p",
-        "a",
-        "r",
-        "i",
         "l"
       ],
-      "form": "bijilyapaparil",
+      "form": "bijil",
       "steps": [
         {
           "kind": "sound",
@@ -4159,6 +4222,12 @@
           "kind": "cluster broken",
           "at": 8,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 6,
+          "kept": 2,
+          "lost": "japaparil"
         }
       ]
     },
@@ -4216,19 +4285,15 @@
           "i"
         ]
       },
-      "ipa": "xjaraʃiʃi",
+      "ipa": "xjara",
       "segs": [
         "x",
         "j",
         "a",
         "r",
-        "a",
-        "ʃ",
-        "i",
-        "ʃ",
-        "i"
+        "a"
       ],
-      "form": "khyarashishi",
+      "form": "khyara",
       "steps": [
         {
           "kind": "sound",
@@ -4239,6 +4304,12 @@
           "kind": "cluster broken",
           "at": 6,
           "v": "i"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "ʃiʃi"
         }
       ]
     },
@@ -4266,25 +4337,25 @@
           "a"
         ]
       },
-      "ipa": "ranaʔad͡ʒad͡ʒa",
+      "ipa": "rana",
       "segs": [
         "r",
         "a",
         "n",
-        "a",
-        "ʔ",
-        "a",
-        "d͡ʒ",
-        "a",
-        "d͡ʒ",
         "a"
       ],
-      "form": "rana'ajaja",
+      "form": "rana",
       "steps": [
         {
           "kind": "cluster broken",
           "at": 7,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "ʔad͡ʒad͡ʒa"
         }
       ]
     },
@@ -4312,24 +4383,26 @@
           "i"
         ]
       },
-      "ipa": "huʔamissi",
+      "ipa": "huʔam",
       "segs": [
         "h",
         "u",
         "ʔ",
         "a",
-        "m",
-        "i",
-        "s",
-        "s",
-        "i"
+        "m"
       ],
-      "form": "hu'amissi",
+      "form": "hu'am",
       "steps": [
         {
           "kind": "sound",
           "from": "mʲ",
           "to": "m"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "issi"
         }
       ]
     },
@@ -4392,20 +4465,14 @@
           "i"
         ]
       },
-      "ipa": "lirud͡ʒud͡ʒiri",
+      "ipa": "liru",
       "segs": [
         "l",
         "i",
         "r",
-        "u",
-        "d͡ʒ",
-        "u",
-        "d͡ʒ",
-        "i",
-        "r",
-        "i"
+        "u"
       ],
-      "form": "lirujujiri",
+      "form": "liru",
       "steps": [
         {
           "kind": "sound",
@@ -4416,6 +4483,12 @@
           "kind": "cluster broken",
           "at": 7,
           "v": "i"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "d͡ʒud͡ʒiri"
         }
       ]
     },
@@ -4511,21 +4584,15 @@
           "i"
         ]
       },
-      "ipa": "barinupummi",
+      "ipa": "barin",
       "segs": [
         "b",
         "a",
         "r",
         "i",
-        "n",
-        "u",
-        "p",
-        "u",
-        "m",
-        "m",
-        "i"
+        "n"
       ],
-      "form": "barinupummi",
+      "form": "barin",
       "steps": [
         {
           "kind": "sound",
@@ -4536,6 +4603,12 @@
           "kind": "sound",
           "from": "mʲ",
           "to": "m"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "upummi"
         }
       ]
     },
@@ -4575,28 +4648,33 @@
       ],
       "pos": "adj",
       "domain": "quality",
-      "from": "isnti",
+      "from": "pelugrotoan",
       "source": {
-        "lang": "isnti",
+        "lang": "pelugrotoan",
         "gloss": "long",
-        "ipa": "d͡ʑe",
+        "ipa": "lwaʃaʃa",
         "segs": [
-          "d͡ʑ",
-          "e"
+          "l",
+          "w",
+          "a",
+          "ʃ",
+          "a",
+          "ʃ",
+          "a"
         ]
       },
-      "ipa": "d͡ʒe",
+      "ipa": "lwaʃaʃa",
       "segs": [
-        "d͡ʒ",
-        "e"
+        "l",
+        "w",
+        "a",
+        "ʃ",
+        "a",
+        "ʃ",
+        "a"
       ],
-      "form": "je",
+      "form": "lwashasha",
       "steps": [
-        {
-          "kind": "sound",
-          "from": "d͡ʑ",
-          "to": "d͡ʒ"
-        },
         {
           "kind": "homophony avoided",
           "note": "Sadainite's word sounded like another pidgin word"
@@ -4902,18 +4980,14 @@
           "a"
         ]
       },
-      "ipa": "xinihaha",
+      "ipa": "xini",
       "segs": [
         "x",
         "i",
         "n",
-        "i",
-        "h",
-        "a",
-        "h",
-        "a"
+        "i"
       ],
-      "form": "khinihaha",
+      "form": "khini",
       "steps": [
         {
           "kind": "sound",
@@ -4929,6 +5003,12 @@
           "kind": "cluster broken",
           "at": 5,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "haha"
         }
       ]
     },
@@ -5092,18 +5172,14 @@
           "a"
         ]
       },
-      "ipa": "ʃaʔarama",
+      "ipa": "ʃaʔa",
       "segs": [
         "ʃ",
         "a",
         "ʔ",
-        "a",
-        "r",
-        "a",
-        "m",
         "a"
       ],
-      "form": "sha'arama",
+      "form": "sha'a",
       "steps": [
         {
           "kind": "sound",
@@ -5114,6 +5190,12 @@
           "kind": "cluster broken",
           "at": 3,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "rama"
         }
       ]
     },
@@ -5191,54 +5273,31 @@
       ],
       "pos": "n",
       "domain": "plant",
-      "from": "isnti",
+      "from": "pelugrotoan",
       "source": {
-        "lang": "isnti",
+        "lang": "pelugrotoan",
         "gloss": "tree",
-        "ipa": "ʃnɛzuβɛ",
+        "ipa": "rarori",
         "segs": [
-          "ʃ",
-          "n",
-          "ɛ",
-          "z",
-          "u",
-          "β",
-          "ɛ"
+          "r",
+          "a",
+          "r",
+          "o",
+          "r",
+          "i"
         ]
       },
-      "ipa": "ʃanasufa",
+      "ipa": "rarori",
       "segs": [
-        "ʃ",
+        "r",
         "a",
-        "n",
-        "a",
-        "s",
-        "u",
-        "f",
-        "a"
+        "r",
+        "o",
+        "r",
+        "i"
       ],
-      "form": "shanasufa",
+      "form": "rarori",
       "steps": [
-        {
-          "kind": "sound",
-          "from": "ɛ",
-          "to": "a"
-        },
-        {
-          "kind": "sound",
-          "from": "z",
-          "to": "s"
-        },
-        {
-          "kind": "sound",
-          "from": "β",
-          "to": "f"
-        },
-        {
-          "kind": "cluster broken",
-          "at": 1,
-          "v": "a"
-        },
         {
           "kind": "homophony avoided",
           "note": "Sadainite's word sounded like another pidgin word"
@@ -5266,17 +5325,13 @@
           "u"
         ]
       },
-      "ipa": "at̪at̪amu",
+      "ipa": "at̪a",
       "segs": [
         "a",
         "t̪",
-        "a",
-        "t̪",
-        "a",
-        "m",
-        "u"
+        "a"
       ],
-      "form": "atatamu",
+      "form": "ata",
       "steps": [
         {
           "kind": "sound",
@@ -5287,6 +5342,12 @@
           "kind": "cluster broken",
           "at": 2,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "t̪amu"
         }
       ]
     },
@@ -5385,23 +5446,25 @@
           "i"
         ]
       },
-      "ipa": "ʃisiʔili",
+      "ipa": "ʃisi",
       "segs": [
         "ʃ",
         "i",
         "s",
-        "i",
-        "ʔ",
-        "i",
-        "l",
         "i"
       ],
-      "form": "shisi'ili",
+      "form": "shisi",
       "steps": [
         {
           "kind": "cluster broken",
           "at": 5,
           "v": "i"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "ʔili"
         }
       ]
     },
@@ -5464,23 +5527,25 @@
           "u"
         ]
       },
-      "ipa": "lifiriʔu",
+      "ipa": "lifi",
       "segs": [
         "l",
         "i",
         "f",
-        "i",
-        "r",
-        "i",
-        "ʔ",
-        "u"
+        "i"
       ],
-      "form": "lifiri'u",
+      "form": "lifi",
       "steps": [
         {
           "kind": "cluster broken",
           "at": 3,
           "v": "i"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "riʔu"
         }
       ]
     },
@@ -5587,18 +5652,14 @@
           "a"
         ]
       },
-      "ipa": "rid͡ʒuhaha",
+      "ipa": "rid͡ʒu",
       "segs": [
         "r",
         "i",
         "d͡ʒ",
-        "u",
-        "h",
-        "a",
-        "h",
-        "a"
+        "u"
       ],
-      "form": "rijuhaha",
+      "form": "riju",
       "steps": [
         {
           "kind": "sound",
@@ -5609,6 +5670,12 @@
           "kind": "cluster broken",
           "at": 5,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "haha"
         }
       ]
     },
@@ -5635,18 +5702,15 @@
           "u"
         ]
       },
-      "ipa": "biʃasaʔu",
+      "ipa": "biʃas",
       "segs": [
         "b",
         "i",
         "ʃ",
         "a",
-        "s",
-        "a",
-        "ʔ",
-        "u"
+        "s"
       ],
-      "form": "bishasa'u",
+      "form": "bishas",
       "steps": [
         {
           "kind": "sound",
@@ -5657,6 +5721,12 @@
           "kind": "sound",
           "from": "aː",
           "to": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "aʔu"
         }
       ]
     },
@@ -5713,25 +5783,25 @@
           "a"
         ]
       },
-      "ipa": "d͡ʒifafaraha",
+      "ipa": "d͡ʒifa",
       "segs": [
         "d͡ʒ",
         "i",
         "f",
-        "a",
-        "f",
-        "a",
-        "r",
-        "a",
-        "h",
         "a"
       ],
-      "form": "jifafaraha",
+      "form": "jifa",
       "steps": [
         {
           "kind": "cluster broken",
           "at": 3,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "faraha"
         }
       ]
     },
@@ -5778,27 +5848,44 @@
       ],
       "pos": "n",
       "domain": "body",
-      "from": "sadainite",
+      "from": "isnti",
       "source": {
-        "lang": "sadainite",
+        "lang": "isnti",
         "gloss": "bone",
-        "ipa": "riʃa",
+        "ipa": "wunamaʃɛ",
         "segs": [
-          "r",
-          "i",
+          "w",
+          "u",
+          "n",
+          "a",
+          "m",
+          "a",
           "ʃ",
-          "a"
+          "ɛ"
         ]
       },
-      "ipa": "riʃa",
+      "ipa": "wunam",
       "segs": [
-        "r",
-        "i",
-        "ʃ",
-        "a"
+        "w",
+        "u",
+        "n",
+        "a",
+        "m"
       ],
-      "form": "risha",
-      "steps": []
+      "form": "wunam",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ɛ",
+          "to": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "aʃa"
+        }
+      ]
     },
     {
       "gloss": "fat",
@@ -5888,24 +5975,26 @@
       ],
       "pos": "n",
       "domain": "body",
-      "from": "sadainite",
+      "from": "isnti",
       "source": {
-        "lang": "sadainite",
+        "lang": "isnti",
         "gloss": "horn",
-        "ipa": "aː",
+        "ipa": "ʃɛ",
         "segs": [
-          "aː"
+          "ʃ",
+          "ɛ"
         ]
       },
-      "ipa": "a",
+      "ipa": "ʃa",
       "segs": [
+        "ʃ",
         "a"
       ],
-      "form": "a",
+      "form": "sha",
       "steps": [
         {
           "kind": "sound",
-          "from": "aː",
+          "from": "ɛ",
           "to": "a"
         }
       ]
@@ -6018,25 +6107,27 @@
           "u"
         ]
       },
-      "ipa": "d͡ʒifafariʔu",
+      "ipa": "d͡ʒifafa",
       "segs": [
         "d͡ʒ",
         "i",
         "f",
         "a",
         "f",
-        "a",
-        "r",
-        "i",
-        "ʔ",
-        "u"
+        "a"
       ],
-      "form": "jifafari'u",
+      "form": "jifafa",
       "steps": [
         {
           "kind": "cluster broken",
           "at": 3,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 3,
+          "lost": "riʔu"
         }
       ]
     },
@@ -6064,20 +6155,16 @@
           "a"
         ]
       },
-      "ipa": "barifufuha",
+      "ipa": "barifu",
       "segs": [
         "b",
         "a",
         "r",
         "i",
         "f",
-        "u",
-        "f",
-        "u",
-        "h",
-        "a"
+        "u"
       ],
-      "form": "barifufuha",
+      "form": "barifu",
       "steps": [
         {
           "kind": "sound",
@@ -6088,6 +6175,12 @@
           "kind": "cluster broken",
           "at": 5,
           "v": "u"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 3,
+          "lost": "fuha"
         }
       ]
     },
@@ -6379,24 +6472,15 @@
           "a"
         ]
       },
-      "ipa": "nud͡ʒajanuhuruha",
+      "ipa": "nud͡ʒaj",
       "segs": [
         "n",
         "u",
         "d͡ʒ",
         "a",
-        "j",
-        "a",
-        "n",
-        "u",
-        "h",
-        "u",
-        "r",
-        "u",
-        "h",
-        "a"
+        "j"
       ],
-      "form": "nujayanuhuruha",
+      "form": "nujay",
       "steps": [
         {
           "kind": "cluster broken",
@@ -6407,6 +6491,12 @@
           "kind": "cluster broken",
           "at": 9,
           "v": "u"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 7,
+          "kept": 2,
+          "lost": "anuhuruha"
         }
       ]
     },
@@ -6519,22 +6609,22 @@
           "a"
         ]
       },
-      "ipa": "buharunnaha",
+      "ipa": "buha",
       "segs": [
         "b",
         "u",
         "h",
-        "a",
-        "r",
-        "u",
-        "n",
-        "n",
-        "a",
-        "h",
         "a"
       ],
-      "form": "buharunnaha",
-      "steps": []
+      "form": "buha",
+      "steps": [
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "runnaha"
+        }
+      ]
     },
     {
       "gloss": "wing",
@@ -6582,43 +6672,23 @@
       ],
       "pos": "n",
       "domain": "body",
-      "from": "isnti",
+      "from": "pelugrotoan",
       "source": {
-        "lang": "isnti",
+        "lang": "pelugrotoan",
         "gloss": "belly",
-        "ipa": "fɛβalwɛ",
+        "ipa": "wa",
         "segs": [
-          "f",
-          "ɛ",
-          "β",
-          "a",
-          "l",
           "w",
-          "ɛ"
+          "a"
         ]
       },
-      "ipa": "fafalwa",
+      "ipa": "wa",
       "segs": [
-        "f",
-        "a",
-        "f",
-        "a",
-        "l",
         "w",
         "a"
       ],
-      "form": "fafalwa",
+      "form": "wa",
       "steps": [
-        {
-          "kind": "sound",
-          "from": "ɛ",
-          "to": "a"
-        },
-        {
-          "kind": "sound",
-          "from": "β",
-          "to": "f"
-        },
         {
           "kind": "homophony avoided",
           "note": "Sadainite's word sounded like another pidgin word"
@@ -6725,24 +6795,14 @@
           "a"
         ]
       },
-      "ipa": "rat̪at̪aʃaʃahaha",
+      "ipa": "rat̪a",
       "segs": [
         "r",
         "a",
         "t̪",
-        "a",
-        "t̪",
-        "a",
-        "ʃ",
-        "a",
-        "ʃ",
-        "a",
-        "h",
-        "a",
-        "h",
         "a"
       ],
-      "form": "ratatashashahaha",
+      "form": "rata",
       "steps": [
         {
           "kind": "cluster broken",
@@ -6758,6 +6818,12 @@
           "kind": "cluster broken",
           "at": 11,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 7,
+          "kept": 2,
+          "lost": "t̪aʃaʃahaha"
         }
       ]
     },
@@ -6997,18 +7063,14 @@
           "i"
         ]
       },
-      "ipa": "ʃamafiri",
+      "ipa": "ʃama",
       "segs": [
         "ʃ",
         "a",
         "m",
-        "a",
-        "f",
-        "i",
-        "r",
-        "i"
+        "a"
       ],
-      "form": "shamafiri",
+      "form": "shama",
       "steps": [
         {
           "kind": "sound",
@@ -7029,6 +7091,12 @@
           "kind": "cluster broken",
           "at": 5,
           "v": "i"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "firi"
         }
       ]
     },
@@ -7160,18 +7228,16 @@
           "u"
         ]
       },
-      "ipa": "ʃamat̪ut̪u",
+      "ipa": "ʃamat̪u",
       "segs": [
         "ʃ",
         "a",
         "m",
         "a",
         "t̪",
-        "u",
-        "t̪",
         "u"
       ],
-      "form": "shamatutu",
+      "form": "shamatu",
       "steps": [
         {
           "kind": "sound",
@@ -7187,6 +7253,12 @@
           "kind": "cluster broken",
           "at": 5,
           "v": "u"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 3,
+          "lost": "t̪u"
         }
       ]
     },
@@ -7197,27 +7269,43 @@
       ],
       "pos": "v",
       "domain": "cognition",
-      "from": "sadainite",
+      "from": "galcan",
       "source": {
-        "lang": "sadainite",
+        "lang": "galcan",
         "gloss": "know",
-        "ipa": "hari",
+        "ipa": "mofaraniː",
         "segs": [
-          "h",
+          "m",
+          "o",
+          "f",
           "a",
           "r",
-          "i"
+          "a",
+          "n",
+          "iː"
         ]
       },
-      "ipa": "hari",
+      "ipa": "mofa",
       "segs": [
-        "h",
-        "a",
-        "r",
-        "i"
+        "m",
+        "o",
+        "f",
+        "a"
       ],
-      "form": "hari",
-      "steps": []
+      "form": "mofa",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "iː",
+          "to": "i"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "rani"
+        }
+      ]
     },
     {
       "gloss": "think",
@@ -7304,18 +7392,16 @@
           "u"
         ]
       },
-      "ipa": "xiniθuθu",
+      "ipa": "xiniθu",
       "segs": [
         "x",
         "i",
         "n",
         "i",
         "θ",
-        "u",
-        "θ",
         "u"
       ],
-      "form": "khinithuthu",
+      "form": "khinithu",
       "steps": [
         {
           "kind": "sound",
@@ -7331,6 +7417,12 @@
           "kind": "cluster broken",
           "at": 5,
           "v": "u"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 3,
+          "lost": "θu"
         }
       ]
     },
@@ -7399,28 +7491,14 @@
           "i"
         ]
       },
-      "ipa": "t̪aruharurufififari",
+      "ipa": "t̪aru",
       "segs": [
         "t̪",
         "a",
         "r",
-        "u",
-        "h",
-        "a",
-        "r",
-        "u",
-        "r",
-        "u",
-        "f",
-        "i",
-        "f",
-        "i",
-        "f",
-        "a",
-        "r",
-        "i"
+        "u"
       ],
-      "form": "taruharurufififari",
+      "form": "taru",
       "steps": [
         {
           "kind": "sound",
@@ -7431,6 +7509,12 @@
           "kind": "cluster broken",
           "at": 11,
           "v": "i"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 9,
+          "kept": 2,
+          "lost": "harurufififari"
         }
       ]
     },
@@ -7441,38 +7525,46 @@
       ],
       "pos": "v",
       "domain": "motion",
-      "from": "isnti",
+      "from": "sadainite",
       "source": {
-        "lang": "isnti",
+        "lang": "sadainite",
         "gloss": "die",
-        "ipa": "mufuh",
+        "ipa": "harapaʃad͡ʒd͡ʒu",
         "segs": [
-          "m",
-          "u",
-          "f",
-          "u",
-          "h"
+          "h",
+          "a",
+          "r",
+          "a",
+          "p",
+          "a",
+          "ʃ",
+          "a",
+          "d͡ʒ",
+          "d͡ʒ",
+          "u"
         ]
       },
-      "ipa": "mufuhu",
+      "ipa": "harapaʃad͡ʒud͡ʒu",
       "segs": [
-        "m",
-        "u",
-        "f",
-        "u",
         "h",
+        "a",
+        "r",
+        "a",
+        "p",
+        "a",
+        "ʃ",
+        "a",
+        "d͡ʒ",
+        "u",
+        "d͡ʒ",
         "u"
       ],
-      "form": "mufuhu",
+      "form": "harapashajuju",
       "steps": [
         {
-          "kind": "final vowel",
-          "at": 5,
+          "kind": "cluster broken",
+          "at": 9,
           "v": "u"
-        },
-        {
-          "kind": "homophony avoided",
-          "note": "Sadainite's word sounded like another pidgin word"
         }
       ]
     },
@@ -7630,36 +7722,36 @@
       ],
       "pos": "v",
       "domain": "action",
-      "from": "sadainite",
+      "from": "galcan",
       "source": {
-        "lang": "sadainite",
+        "lang": "galcan",
         "gloss": "cut",
-        "ipa": "kʰaɡʷu",
+        "ipa": "frirha",
         "segs": [
-          "kʰ",
-          "a",
-          "ɡʷ",
-          "u"
+          "f",
+          "r",
+          "i",
+          "r",
+          "h",
+          "a"
         ]
       },
-      "ipa": "xad͡ʒu",
+      "ipa": "friraha",
       "segs": [
-        "x",
+        "f",
+        "r",
+        "i",
+        "r",
         "a",
-        "d͡ʒ",
-        "u"
+        "h",
+        "a"
       ],
-      "form": "khaju",
+      "form": "friraha",
       "steps": [
         {
-          "kind": "sound",
-          "from": "kʰ",
-          "to": "x"
-        },
-        {
-          "kind": "sound",
-          "from": "ɡʷ",
-          "to": "d͡ʒ"
+          "kind": "cluster broken",
+          "at": 4,
+          "v": "a"
         }
       ]
     },
@@ -7718,23 +7810,25 @@
           "a"
         ]
       },
-      "ipa": "ʃid͡ʒiʔara",
+      "ipa": "ʃid͡ʒi",
       "segs": [
         "ʃ",
         "i",
         "d͡ʒ",
-        "i",
-        "ʔ",
-        "a",
-        "r",
-        "a"
+        "i"
       ],
-      "form": "shiji'ara",
+      "form": "shiji",
       "steps": [
         {
           "kind": "cluster broken",
           "at": 5,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "ʔara"
         }
       ]
     },
@@ -7764,22 +7858,15 @@
           "a"
         ]
       },
-      "ipa": "ʃud͡ʒumimud͡ʒad͡ʒa",
+      "ipa": "ʃud͡ʒum",
       "segs": [
         "ʃ",
         "u",
         "d͡ʒ",
         "u",
-        "m",
-        "i",
-        "m",
-        "u",
-        "d͡ʒ",
-        "a",
-        "d͡ʒ",
-        "a"
+        "m"
       ],
-      "form": "shujumimujaja",
+      "form": "shujum",
       "steps": [
         {
           "kind": "sound",
@@ -7795,6 +7882,12 @@
           "kind": "cluster broken",
           "at": 9,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 6,
+          "kept": 2,
+          "lost": "imud͡ʒad͡ʒa"
         }
       ]
     },
@@ -7931,23 +8024,26 @@
           "i"
         ]
       },
-      "ipa": "ʃubajari",
+      "ipa": "ʃubaj",
       "segs": [
         "ʃ",
         "u",
         "b",
         "a",
-        "j",
-        "a",
-        "r",
-        "i"
+        "j"
       ],
-      "form": "shubayari",
+      "form": "shubay",
       "steps": [
         {
           "kind": "cluster broken",
           "at": 3,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "ari"
         }
       ]
     },
@@ -8002,23 +8098,25 @@
           "i"
         ]
       },
-      "ipa": "ʃifuʃiʃi",
+      "ipa": "ʃifu",
       "segs": [
         "ʃ",
         "i",
         "f",
-        "u",
-        "ʃ",
-        "i",
-        "ʃ",
-        "i"
+        "u"
       ],
-      "form": "shifushishi",
+      "form": "shifu",
       "steps": [
         {
           "kind": "cluster broken",
           "at": 5,
           "v": "i"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "ʃiʃi"
         }
       ]
     },
@@ -8029,36 +8127,45 @@
       ],
       "pos": "v",
       "domain": "motion",
-      "from": "sadainite",
+      "from": "galcan",
       "source": {
-        "lang": "sadainite",
+        "lang": "galcan",
         "gloss": "turn",
-        "ipa": "d͡ʒnassa",
+        "ipa": "mokʰʷorir",
         "segs": [
-          "d͡ʒ",
-          "n",
-          "a",
-          "s",
-          "s",
-          "a"
+          "m",
+          "o",
+          "kʰʷ",
+          "o",
+          "r",
+          "i",
+          "r"
         ]
       },
-      "ipa": "d͡ʒanassa",
+      "ipa": "moxo",
       "segs": [
-        "d͡ʒ",
-        "a",
-        "n",
-        "a",
-        "s",
-        "s",
-        "a"
+        "m",
+        "o",
+        "x",
+        "o"
       ],
-      "form": "janassa",
+      "form": "mokho",
       "steps": [
         {
-          "kind": "cluster broken",
-          "at": 1,
-          "v": "a"
+          "kind": "sound",
+          "from": "kʰʷ",
+          "to": "x"
+        },
+        {
+          "kind": "final vowel",
+          "at": 7,
+          "v": "i"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "riri"
         }
       ]
     },
@@ -8148,23 +8255,25 @@
           "u"
         ]
       },
-      "ipa": "ʃuraʔulu",
+      "ipa": "ʃura",
       "segs": [
         "ʃ",
         "u",
         "r",
-        "a",
-        "ʔ",
-        "u",
-        "l",
-        "u"
+        "a"
       ],
-      "form": "shura'ulu",
+      "form": "shura",
       "steps": [
         {
           "kind": "cluster broken",
           "at": 5,
           "v": "u"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "ʔulu"
         }
       ]
     },
@@ -8259,20 +8368,16 @@
           "x"
         ]
       },
-      "ipa": "ʃuʃit̪ut̪uxu",
+      "ipa": "ʃuʃit̪u",
       "segs": [
         "ʃ",
         "u",
         "ʃ",
         "i",
         "t̪",
-        "u",
-        "t̪",
-        "u",
-        "x",
         "u"
       ],
-      "form": "shushitutukhu",
+      "form": "shushitu",
       "steps": [
         {
           "kind": "cluster broken",
@@ -8283,6 +8388,12 @@
           "kind": "final vowel",
           "at": 9,
           "v": "u"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 3,
+          "lost": "t̪uxu"
         }
       ]
     },
@@ -8386,25 +8497,25 @@
           "a"
         ]
       },
-      "ipa": "ʃuʃeʃifara",
+      "ipa": "ʃuʃe",
       "segs": [
         "ʃ",
         "u",
         "ʃ",
-        "e",
-        "ʃ",
-        "i",
-        "f",
-        "a",
-        "r",
-        "a"
+        "e"
       ],
-      "form": "shusheshifara",
+      "form": "shushe",
       "steps": [
         {
           "kind": "cluster broken",
           "at": 7,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "ʃifara"
         }
       ]
     },
@@ -8469,18 +8580,14 @@
           "u"
         ]
       },
-      "ipa": "ʃuwepid͡ʒu",
+      "ipa": "ʃuwe",
       "segs": [
         "ʃ",
         "u",
         "w",
-        "e",
-        "p",
-        "i",
-        "d͡ʒ",
-        "u"
+        "e"
       ],
-      "form": "shuwepiju",
+      "form": "shuwe",
       "steps": [
         {
           "kind": "sound",
@@ -8491,6 +8598,12 @@
           "kind": "sound",
           "from": "ɡʷ",
           "to": "d͡ʒ"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "pid͡ʒu"
         }
       ]
     },
@@ -8655,43 +8768,35 @@
       ],
       "pos": "v",
       "domain": "motion",
-      "from": "isnti",
+      "from": "pelugrotoan",
       "source": {
-        "lang": "isnti",
+        "lang": "pelugrotoan",
         "gloss": "flow",
-        "ipa": "mudmufu",
+        "ipa": "rʲarʲifi",
         "segs": [
-          "m",
-          "u",
-          "d",
-          "m",
-          "u",
+          "rʲ",
+          "a",
+          "rʲ",
+          "i",
           "f",
-          "u"
+          "i"
         ]
       },
-      "ipa": "mut̪umufu",
+      "ipa": "rarifi",
       "segs": [
-        "m",
-        "u",
-        "t̪",
-        "u",
-        "m",
-        "u",
+        "r",
+        "a",
+        "r",
+        "i",
         "f",
-        "u"
+        "i"
       ],
-      "form": "mutumufu",
+      "form": "rarifi",
       "steps": [
         {
           "kind": "sound",
-          "from": "d",
-          "to": "t̪"
-        },
-        {
-          "kind": "cluster broken",
-          "at": 3,
-          "v": "u"
+          "from": "rʲ",
+          "to": "r"
         },
         {
           "kind": "homophony avoided",
@@ -8721,23 +8826,25 @@
           "a"
         ]
       },
-      "ipa": "θahurusa",
+      "ipa": "θahu",
       "segs": [
         "θ",
         "a",
         "h",
-        "u",
-        "r",
-        "u",
-        "s",
-        "a"
+        "u"
       ],
-      "form": "thahurusa",
+      "form": "thahu",
       "steps": [
         {
           "kind": "cluster broken",
           "at": 3,
           "v": "u"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "rusa"
         }
       ]
     },
@@ -8800,23 +8907,25 @@
           "a"
         ]
       },
-      "ipa": "d͡ʒit̪ahaha",
+      "ipa": "d͡ʒit̪a",
       "segs": [
         "d͡ʒ",
         "i",
         "t̪",
-        "a",
-        "h",
-        "a",
-        "h",
         "a"
       ],
-      "form": "jitahaha",
+      "form": "jita",
       "steps": [
         {
           "kind": "cluster broken",
           "at": 5,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "haha"
         }
       ]
     },
@@ -8863,31 +8972,29 @@
       ],
       "pos": "n",
       "domain": "nature",
-      "from": "isnti",
+      "from": "pelugrotoan",
       "source": {
-        "lang": "isnti",
+        "lang": "pelugrotoan",
         "gloss": "star",
-        "ipa": "hahɛ",
+        "ipa": "anʲa",
         "segs": [
-          "h",
           "a",
-          "h",
-          "ɛ"
+          "nʲ",
+          "a"
         ]
       },
-      "ipa": "haha",
+      "ipa": "ana",
       "segs": [
-        "h",
         "a",
-        "h",
+        "n",
         "a"
       ],
-      "form": "haha",
+      "form": "ana",
       "steps": [
         {
           "kind": "sound",
-          "from": "ɛ",
-          "to": "a"
+          "from": "nʲ",
+          "to": "n"
         },
         {
           "kind": "homophony avoided",
@@ -8902,27 +9009,39 @@
       ],
       "pos": "n",
       "domain": "weather",
-      "from": "sadainite",
+      "from": "pelugrotoan",
       "source": {
-        "lang": "sadainite",
+        "lang": "pelugrotoan",
         "gloss": "rain",
-        "ipa": "liru",
+        "ipa": "mrʲaja",
         "segs": [
-          "l",
-          "i",
-          "r",
-          "u"
+          "m",
+          "rʲ",
+          "a",
+          "j",
+          "a"
         ]
       },
-      "ipa": "liru",
+      "ipa": "mraja",
       "segs": [
-        "l",
-        "i",
+        "m",
         "r",
-        "u"
+        "a",
+        "j",
+        "a"
       ],
-      "form": "liru",
-      "steps": []
+      "form": "mraya",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "homophony avoided",
+          "note": "Sadainite's word sounded like another pidgin word"
+        }
+      ]
     },
     {
       "gloss": "river",
@@ -8979,22 +9098,14 @@
           "u"
         ]
       },
-      "ipa": "t̪unarafuruʔu",
+      "ipa": "t̪una",
       "segs": [
         "t̪",
         "u",
         "n",
-        "a",
-        "r",
-        "a",
-        "f",
-        "u",
-        "r",
-        "u",
-        "ʔ",
-        "u"
+        "a"
       ],
-      "form": "tunarafuru'u",
+      "form": "tuna",
       "steps": [
         {
           "kind": "sound",
@@ -9005,6 +9116,12 @@
           "kind": "cluster broken",
           "at": 7,
           "v": "u"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 6,
+          "kept": 2,
+          "lost": "rafuruʔu"
         }
       ]
     },
@@ -9227,23 +9344,25 @@
           "a"
         ]
       },
-      "ipa": "balaraha",
+      "ipa": "bala",
       "segs": [
         "b",
         "a",
         "l",
-        "a",
-        "r",
-        "a",
-        "h",
         "a"
       ],
-      "form": "balaraha",
+      "form": "bala",
       "steps": [
         {
           "kind": "sound",
           "from": "bʲ",
           "to": "b"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "raha"
         }
       ]
     },
@@ -9340,25 +9459,25 @@
           "a"
         ]
       },
-      "ipa": "siʔafafara",
+      "ipa": "siʔa",
       "segs": [
         "s",
         "i",
         "ʔ",
-        "a",
-        "f",
-        "a",
-        "f",
-        "a",
-        "r",
         "a"
       ],
-      "form": "si'afafara",
+      "form": "si'a",
       "steps": [
         {
           "kind": "cluster broken",
           "at": 5,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "fafara"
         }
       ]
     },
@@ -9455,36 +9574,29 @@
       ],
       "pos": "n",
       "domain": "weather",
-      "from": "isnti",
+      "from": "pelugrotoan",
       "source": {
-        "lang": "isnti",
+        "lang": "pelugrotoan",
         "gloss": "ice",
-        "ipa": "hehehɛ",
+        "ipa": "oxija",
         "segs": [
-          "h",
-          "e",
-          "h",
-          "e",
-          "h",
-          "ɛ"
+          "o",
+          "x",
+          "i",
+          "j",
+          "a"
         ]
       },
-      "ipa": "heheha",
+      "ipa": "oxija",
       "segs": [
-        "h",
-        "e",
-        "h",
-        "e",
-        "h",
+        "o",
+        "x",
+        "i",
+        "j",
         "a"
       ],
-      "form": "heheha",
+      "form": "okhiya",
       "steps": [
-        {
-          "kind": "sound",
-          "from": "ɛ",
-          "to": "a"
-        },
         {
           "kind": "homophony avoided",
           "note": "Sadainite's word sounded like another pidgin word"
@@ -9515,25 +9627,25 @@
           "a"
         ]
       },
-      "ipa": "niʔit̪it̪iha",
+      "ipa": "niʔi",
       "segs": [
         "n",
         "i",
         "ʔ",
-        "i",
-        "t̪",
-        "i",
-        "t̪",
-        "i",
-        "h",
-        "a"
+        "i"
       ],
-      "form": "ni'ititiha",
+      "form": "ni'i",
       "steps": [
         {
           "kind": "cluster broken",
           "at": 5,
           "v": "i"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "t̪it̪iha"
         }
       ]
     },
@@ -9558,18 +9670,14 @@
           "u"
         ]
       },
-      "ipa": "d͡ʒud͡ʒud͡ʒulu",
+      "ipa": "d͡ʒud͡ʒu",
       "segs": [
         "d͡ʒ",
         "u",
         "d͡ʒ",
-        "u",
-        "d͡ʒ",
-        "u",
-        "l",
         "u"
       ],
-      "form": "jujujulu",
+      "form": "juju",
       "steps": [
         {
           "kind": "sound",
@@ -9585,6 +9693,12 @@
           "kind": "cluster broken",
           "at": 5,
           "v": "u"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "d͡ʒulu"
         }
       ]
     },
@@ -9657,22 +9771,22 @@
           "i"
         ]
       },
-      "ipa": "ʃud͡ʒifarinni",
+      "ipa": "ʃud͡ʒi",
       "segs": [
         "ʃ",
         "u",
         "d͡ʒ",
-        "i",
-        "f",
-        "a",
-        "r",
-        "i",
-        "n",
-        "n",
         "i"
       ],
-      "form": "shujifarinni",
-      "steps": []
+      "form": "shuji",
+      "steps": [
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "farinni"
+        }
+      ]
     },
     {
       "gloss": "road",
@@ -9741,25 +9855,26 @@
           "i"
         ]
       },
-      "ipa": "nit̪ijid͡ʒid͡ʒi",
+      "ipa": "nit̪ij",
       "segs": [
         "n",
         "i",
         "t̪",
         "i",
-        "j",
-        "i",
-        "d͡ʒ",
-        "i",
-        "d͡ʒ",
-        "i"
+        "j"
       ],
-      "form": "nitiyijiji",
+      "form": "nitiy",
       "steps": [
         {
           "kind": "cluster broken",
           "at": 7,
           "v": "i"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "id͡ʒid͡ʒi"
         }
       ]
     },
@@ -9770,41 +9885,38 @@
       ],
       "pos": "adj",
       "domain": "colour",
-      "from": "sadainite",
+      "from": "galcan",
       "source": {
-        "lang": "sadainite",
+        "lang": "galcan",
         "gloss": "red",
-        "ipa": "harifarinni",
+        "ipa": "ʃaʃifoʃo",
         "segs": [
-          "h",
+          "ʃ",
           "a",
-          "r",
+          "ʃ",
           "i",
           "f",
-          "a",
-          "r",
-          "i",
-          "n",
-          "n",
-          "i"
+          "o",
+          "ʃ",
+          "o"
         ]
       },
-      "ipa": "harifarinni",
+      "ipa": "ʃaʃi",
       "segs": [
-        "h",
+        "ʃ",
         "a",
-        "r",
-        "i",
-        "f",
-        "a",
-        "r",
-        "i",
-        "n",
-        "n",
+        "ʃ",
         "i"
       ],
-      "form": "harifarinni",
-      "steps": []
+      "form": "shashi",
+      "steps": [
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "foʃo"
+        }
+      ]
     },
     {
       "gloss": "green",
@@ -9924,44 +10036,51 @@
       ],
       "pos": "adj",
       "domain": "colour",
-      "from": "isnti",
+      "from": "pelugrotoan",
       "source": {
-        "lang": "isnti",
+        "lang": "pelugrotoan",
         "gloss": "black",
-        "ipa": "rɛhafuzu",
+        "ipa": "tʼo˨tʼloja",
         "segs": [
-          "r",
-          "ɛ",
-          "h",
-          "a",
-          "f",
-          "u",
-          "z",
-          "u"
+          "tʼ",
+          "o˨",
+          "tʼ",
+          "l",
+          "o",
+          "j",
+          "a"
         ]
       },
-      "ipa": "rahafusu",
+      "ipa": "t̪ot̪ol",
       "segs": [
-        "r",
-        "a",
-        "h",
-        "a",
-        "f",
-        "u",
-        "s",
-        "u"
+        "t̪",
+        "o",
+        "t̪",
+        "o",
+        "l"
       ],
-      "form": "rahafusu",
+      "form": "totol",
       "steps": [
         {
           "kind": "sound",
-          "from": "ɛ",
-          "to": "a"
+          "from": "tʼ",
+          "to": "t̪"
         },
         {
           "kind": "sound",
-          "from": "z",
-          "to": "s"
+          "from": "o˨",
+          "to": "o"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 3,
+          "v": "o"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "oja"
         },
         {
           "kind": "homophony avoided",
@@ -10021,24 +10140,25 @@
           "u"
         ]
       },
-      "ipa": "buhurulju",
+      "ipa": "buhu",
       "segs": [
         "b",
         "u",
         "h",
-        "u",
-        "r",
-        "u",
-        "l",
-        "j",
         "u"
       ],
-      "form": "buhurulyu",
+      "form": "buhu",
       "steps": [
         {
           "kind": "cluster broken",
           "at": 3,
           "v": "u"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "rulju"
         }
       ]
     },
@@ -10065,24 +10185,25 @@
           "u"
         ]
       },
-      "ipa": "larad͡ʒud͡ʒju",
+      "ipa": "lara",
       "segs": [
         "l",
         "a",
         "r",
-        "a",
-        "d͡ʒ",
-        "u",
-        "d͡ʒ",
-        "j",
-        "u"
+        "a"
       ],
-      "form": "larajujyu",
+      "form": "lara",
       "steps": [
         {
           "kind": "cluster broken",
           "at": 5,
           "v": "u"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "d͡ʒud͡ʒju"
         }
       ]
     },
@@ -10179,18 +10300,14 @@
           "u"
         ]
       },
-      "ipa": "lat̪aruwu",
+      "ipa": "lat̪a",
       "segs": [
         "l",
         "a",
         "t̪",
-        "a",
-        "r",
-        "u",
-        "w",
-        "u"
+        "a"
       ],
-      "form": "lataruwu",
+      "form": "lata",
       "steps": [
         {
           "kind": "sound",
@@ -10206,6 +10323,12 @@
           "kind": "cluster broken",
           "at": 5,
           "v": "u"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "ruwu"
         }
       ]
     },
@@ -10243,39 +10366,40 @@
       ],
       "pos": "adj",
       "domain": "quality",
-      "from": "sadainite",
+      "from": "pelugrotoan",
       "source": {
-        "lang": "sadainite",
+        "lang": "pelugrotoan",
         "gloss": "dirty",
-        "ipa": "lpʰʲiʃi",
+        "ipa": "tʼrʲaljo",
         "segs": [
+          "tʼ",
+          "rʲ",
+          "a",
           "l",
-          "pʰʲ",
-          "i",
-          "ʃ",
-          "i"
+          "j",
+          "o"
         ]
       },
-      "ipa": "lipiʃi",
+      "ipa": "t̪raljo",
       "segs": [
+        "t̪",
+        "r",
+        "a",
         "l",
-        "i",
-        "p",
-        "i",
-        "ʃ",
-        "i"
+        "j",
+        "o"
       ],
-      "form": "lipishi",
+      "form": "tralyo",
       "steps": [
         {
           "kind": "sound",
-          "from": "pʰʲ",
-          "to": "p"
+          "from": "tʼ",
+          "to": "t̪"
         },
         {
-          "kind": "cluster broken",
-          "at": 1,
-          "v": "i"
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
         }
       ]
     },
@@ -10302,7 +10426,7 @@
           "a"
         ]
       },
-      "ipa": "ʃaʃaʃjala",
+      "ipa": "ʃaʃaʃjal",
       "segs": [
         "ʃ",
         "a",
@@ -10311,15 +10435,20 @@
         "ʃ",
         "j",
         "a",
-        "l",
-        "a"
+        "l"
       ],
-      "form": "shashashyala",
+      "form": "shashashyal",
       "steps": [
         {
           "kind": "cluster broken",
           "at": 3,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 3,
+          "lost": "a"
         }
       ]
     },
@@ -10376,23 +10505,25 @@
           "u"
         ]
       },
-      "ipa": "d͡ʒilud͡ʒud͡ʒu",
+      "ipa": "d͡ʒilu",
       "segs": [
         "d͡ʒ",
         "i",
         "l",
-        "u",
-        "d͡ʒ",
-        "u",
-        "d͡ʒ",
         "u"
       ],
-      "form": "jilujuju",
+      "form": "jilu",
       "steps": [
         {
           "kind": "cluster broken",
           "at": 5,
           "v": "u"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "d͡ʒud͡ʒu"
         }
       ]
     },
@@ -10862,24 +10993,26 @@
           "a"
         ]
       },
-      "ipa": "d͡ʒjalariʃa",
+      "ipa": "d͡ʒjala",
       "segs": [
         "d͡ʒ",
         "j",
         "a",
         "l",
-        "a",
-        "r",
-        "i",
-        "ʃ",
         "a"
       ],
-      "form": "jyalarisha",
+      "form": "jyala",
       "steps": [
         {
           "kind": "sound",
           "from": "iː",
           "to": "i"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "riʃa"
         }
       ]
     },
@@ -10942,18 +11075,14 @@
           "u"
         ]
       },
-      "ipa": "bunuʔuru",
+      "ipa": "bunu",
       "segs": [
         "b",
         "u",
         "n",
-        "u",
-        "ʔ",
-        "u",
-        "r",
         "u"
       ],
-      "form": "bunu'uru",
+      "form": "bunu",
       "steps": [
         {
           "kind": "cluster broken",
@@ -10964,6 +11093,12 @@
           "kind": "cluster broken",
           "at": 5,
           "v": "u"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "ʔuru"
         }
       ]
     },
@@ -11062,18 +11197,14 @@
           "a"
         ]
       },
-      "ipa": "t̪ifafara",
+      "ipa": "t̪ifa",
       "segs": [
         "t̪",
         "i",
         "f",
-        "a",
-        "f",
-        "a",
-        "r",
         "a"
       ],
-      "form": "tifafara",
+      "form": "tifa",
       "steps": [
         {
           "kind": "sound",
@@ -11084,6 +11215,12 @@
           "kind": "cluster broken",
           "at": 3,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "fara"
         }
       ]
     },
@@ -11193,27 +11330,24 @@
           "l"
         ]
       },
-      "ipa": "ad͡ʒiʃat̪it̪it̪il",
+      "ipa": "ad͡ʒi",
       "segs": [
         "a",
         "d͡ʒ",
-        "i",
-        "ʃ",
-        "a",
-        "t̪",
-        "i",
-        "t̪",
-        "i",
-        "t̪",
-        "i",
-        "l"
+        "i"
       ],
-      "form": "ajishatititil",
+      "form": "aji",
       "steps": [
         {
           "kind": "cluster broken",
           "at": 6,
           "v": "i"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 6,
+          "kept": 2,
+          "lost": "ʃat̪it̪it̪il"
         }
       ]
     },
@@ -11474,18 +11608,14 @@
           "i"
         ]
       },
-      "ipa": "bimiʃafi",
+      "ipa": "bimi",
       "segs": [
         "b",
         "i",
         "m",
-        "i",
-        "ʃ",
-        "a",
-        "f",
         "i"
       ],
-      "form": "bimishafi",
+      "form": "bimi",
       "steps": [
         {
           "kind": "sound",
@@ -11501,6 +11631,12 @@
           "kind": "sound",
           "from": "aː",
           "to": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "ʃafi"
         }
       ]
     },
@@ -11559,20 +11695,14 @@
           "u"
         ]
       },
-      "ipa": "sinihajat̪u",
+      "ipa": "sini",
       "segs": [
         "s",
         "i",
         "n",
-        "i",
-        "h",
-        "a",
-        "j",
-        "a",
-        "t̪",
-        "u"
+        "i"
       ],
-      "form": "sinihayatu",
+      "form": "sini",
       "steps": [
         {
           "kind": "sound",
@@ -11583,6 +11713,12 @@
           "kind": "cluster broken",
           "at": 5,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "hajat̪u"
         }
       ]
     },
@@ -11656,22 +11792,22 @@
           "u"
         ]
       },
-      "ipa": "ʃalit̪alraru",
+      "ipa": "ʃali",
       "segs": [
         "ʃ",
         "a",
         "l",
-        "i",
-        "t̪",
-        "a",
-        "l",
-        "r",
-        "a",
-        "r",
-        "u"
+        "i"
       ],
-      "form": "shalitalraru",
-      "steps": []
+      "form": "shali",
+      "steps": [
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "t̪alraru"
+        }
+      ]
     },
     {
       "gloss": "spear",
@@ -11708,50 +11844,26 @@
         "sword"
       ],
       "pos": "n",
-      "domain": "war",
-      "from": "sadainite",
+      "domain": "craft",
+      "from": "pelugrotoan",
       "source": {
-        "lang": "sadainite",
+        "lang": "pelugrotoan",
         "gloss": "sword",
-        "ipa": "bʲaliʃiffi",
+        "ipa": "ami",
         "segs": [
-          "bʲ",
           "a",
-          "l",
-          "i",
-          "ʃ",
-          "i",
-          "f",
-          "f",
+          "m",
           "i"
         ]
       },
-      "ipa": "baliʃififi",
+      "ipa": "ami",
       "segs": [
-        "b",
         "a",
-        "l",
-        "i",
-        "ʃ",
-        "i",
-        "f",
-        "i",
-        "f",
+        "m",
         "i"
       ],
-      "form": "balishififi",
-      "steps": [
-        {
-          "kind": "sound",
-          "from": "bʲ",
-          "to": "b"
-        },
-        {
-          "kind": "cluster broken",
-          "at": 7,
-          "v": "i"
-        }
-      ]
+      "form": "ami",
+      "steps": []
     },
     {
       "gloss": "thing",
@@ -11777,25 +11889,25 @@
           "a"
         ]
       },
-      "ipa": "muharihaha",
+      "ipa": "muha",
       "segs": [
         "m",
         "u",
         "h",
-        "a",
-        "r",
-        "i",
-        "h",
-        "a",
-        "h",
         "a"
       ],
-      "form": "muharihaha",
+      "form": "muha",
       "steps": [
         {
           "kind": "cluster broken",
           "at": 7,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "rihaha"
         }
       ]
     },
@@ -11806,34 +11918,31 @@
       ],
       "pos": "n",
       "domain": "space",
-      "from": "isnti",
+      "from": "pelugrotoan",
       "source": {
-        "lang": "isnti",
+        "lang": "pelugrotoan",
         "gloss": "place",
-        "ipa": "wamer",
+        "ipa": "ʃinʲi",
         "segs": [
-          "w",
-          "a",
-          "m",
-          "e",
-          "r"
+          "ʃ",
+          "i",
+          "nʲ",
+          "i"
         ]
       },
-      "ipa": "wamere",
+      "ipa": "ʃini",
       "segs": [
-        "w",
-        "a",
-        "m",
-        "e",
-        "r",
-        "e"
+        "ʃ",
+        "i",
+        "n",
+        "i"
       ],
-      "form": "wamere",
+      "form": "shini",
       "steps": [
         {
-          "kind": "final vowel",
-          "at": 5,
-          "v": "e"
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
         },
         {
           "kind": "homophony avoided",
@@ -11862,18 +11971,14 @@
           "a"
         ]
       },
-      "ipa": "ʃanaʃaʃa",
+      "ipa": "ʃana",
       "segs": [
         "ʃ",
         "a",
         "n",
-        "a",
-        "ʃ",
-        "a",
-        "ʃ",
         "a"
       ],
-      "form": "shanashasha",
+      "form": "shana",
       "steps": [
         {
           "kind": "cluster broken",
@@ -11884,6 +11989,12 @@
           "kind": "cluster broken",
           "at": 5,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "ʃaʃa"
         }
       ]
     },
@@ -11908,18 +12019,14 @@
           "u"
         ]
       },
-      "ipa": "d͡ʒinipupu",
+      "ipa": "d͡ʒini",
       "segs": [
         "d͡ʒ",
         "i",
         "n",
-        "i",
-        "p",
-        "u",
-        "p",
-        "u"
+        "i"
       ],
-      "form": "jinipupu",
+      "form": "jini",
       "steps": [
         {
           "kind": "cluster broken",
@@ -11930,6 +12037,12 @@
           "kind": "cluster broken",
           "at": 5,
           "v": "u"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "pupu"
         }
       ]
     },
@@ -12046,25 +12159,27 @@
           "i"
         ]
       },
-      "ipa": "harid͡ʒaʔiʔi",
+      "ipa": "harid͡ʒa",
       "segs": [
         "h",
         "a",
         "r",
         "i",
         "d͡ʒ",
-        "a",
-        "ʔ",
-        "i",
-        "ʔ",
-        "i"
+        "a"
       ],
-      "form": "harija'i'i",
+      "form": "harija",
       "steps": [
         {
           "kind": "cluster broken",
           "at": 7,
           "v": "i"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 3,
+          "lost": "ʔiʔi"
         }
       ]
     },
@@ -12170,18 +12285,14 @@
           "u"
         ]
       },
-      "ipa": "rimad͡ʒud͡ʒu",
+      "ipa": "rima",
       "segs": [
         "r",
         "i",
         "m",
-        "a",
-        "d͡ʒ",
-        "u",
-        "d͡ʒ",
-        "u"
+        "a"
       ],
-      "form": "rimajuju",
+      "form": "rima",
       "steps": [
         {
           "kind": "sound",
@@ -12197,6 +12308,12 @@
           "kind": "cluster broken",
           "at": 5,
           "v": "u"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "d͡ʒud͡ʒu"
         }
       ]
     },
@@ -12207,49 +12324,44 @@
       ],
       "pos": "adj",
       "domain": "quality",
-      "from": "sadainite",
+      "from": "galcan",
       "source": {
-        "lang": "sadainite",
+        "lang": "galcan",
         "gloss": "sick",
-        "ipa": "raʃappʲet̪il",
+        "ipa": "lealoʃafale̞",
         "segs": [
-          "r",
+          "l",
+          "e",
           "a",
+          "l",
+          "o",
           "ʃ",
           "a",
-          "p",
-          "pʲ",
-          "e",
-          "t̪",
-          "i",
-          "l"
+          "f",
+          "a",
+          "l",
+          "e̞"
         ]
       },
-      "ipa": "raʃapepet̪il",
+      "ipa": "leal",
       "segs": [
-        "r",
-        "a",
-        "ʃ",
-        "a",
-        "p",
+        "l",
         "e",
-        "p",
-        "e",
-        "t̪",
-        "i",
+        "a",
         "l"
       ],
-      "form": "rashapepetil",
+      "form": "leal",
       "steps": [
         {
           "kind": "sound",
-          "from": "pʲ",
-          "to": "p"
+          "from": "e̞",
+          "to": "e"
         },
         {
-          "kind": "cluster broken",
-          "at": 5,
-          "v": "e"
+          "kind": "clipped",
+          "syllables": 6,
+          "kept": 2,
+          "lost": "oʃafale"
         }
       ]
     },
@@ -12560,25 +12672,25 @@
           "i"
         ]
       },
-      "ipa": "nilid͡ʒahihi",
+      "ipa": "nili",
       "segs": [
         "n",
         "i",
         "l",
-        "i",
-        "d͡ʒ",
-        "a",
-        "h",
-        "i",
-        "h",
         "i"
       ],
-      "form": "nilijahihi",
+      "form": "nili",
       "steps": [
         {
           "kind": "cluster broken",
           "at": 7,
           "v": "i"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "d͡ʒahihi"
         }
       ]
     },
@@ -12664,23 +12776,51 @@
       ],
       "pos": "adj",
       "domain": "perception",
-      "from": "isnti",
+      "from": "pelugrotoan",
       "source": {
-        "lang": "isnti",
+        "lang": "pelugrotoan",
         "gloss": "sweet",
-        "ipa": "fa",
+        "ipa": "lokkʷoʃu",
         "segs": [
-          "f",
-          "a"
+          "l",
+          "o",
+          "k",
+          "kʷ",
+          "o",
+          "ʃ",
+          "u"
         ]
       },
-      "ipa": "fa",
+      "ipa": "loxo",
       "segs": [
-        "f",
-        "a"
+        "l",
+        "o",
+        "x",
+        "o"
       ],
-      "form": "fa",
+      "form": "lokho",
       "steps": [
+        {
+          "kind": "sound",
+          "from": "k",
+          "to": "x"
+        },
+        {
+          "kind": "sound",
+          "from": "kʷ",
+          "to": "x"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 3,
+          "v": "o"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "xoʃu"
+        },
         {
           "kind": "homophony avoided",
           "note": "Sadainite's word sounded like another pidgin word"
@@ -12694,38 +12834,21 @@
       ],
       "pos": "adj",
       "domain": "perception",
-      "from": "isnti",
+      "from": "pelugrotoan",
       "source": {
-        "lang": "isnti",
+        "lang": "pelugrotoan",
         "gloss": "bitter",
-        "ipa": "eʃerulɛ",
+        "ipa": "o",
         "segs": [
-          "e",
-          "ʃ",
-          "e",
-          "r",
-          "u",
-          "l",
-          "ɛ"
+          "o"
         ]
       },
-      "ipa": "eʃerula",
+      "ipa": "o",
       "segs": [
-        "e",
-        "ʃ",
-        "e",
-        "r",
-        "u",
-        "l",
-        "a"
+        "o"
       ],
-      "form": "esherula",
+      "form": "o",
       "steps": [
-        {
-          "kind": "sound",
-          "from": "ɛ",
-          "to": "a"
-        },
         {
           "kind": "homophony avoided",
           "note": "Sadainite's word sounded like another pidgin word"
@@ -12813,27 +12936,42 @@
       ],
       "pos": "num",
       "domain": "quantity",
-      "from": "isnti",
+      "from": "pelugrotoan",
       "source": {
-        "lang": "isnti",
+        "lang": "pelugrotoan",
         "gloss": "eight",
-        "ipa": "nuː",
+        "ipa": "mrʲisosʲa",
         "segs": [
-          "n",
-          "uː"
+          "m",
+          "rʲ",
+          "i",
+          "s",
+          "o",
+          "sʲ",
+          "a"
         ]
       },
-      "ipa": "nu",
+      "ipa": "mrisosa",
       "segs": [
-        "n",
-        "u"
+        "m",
+        "r",
+        "i",
+        "s",
+        "o",
+        "s",
+        "a"
       ],
-      "form": "nu",
+      "form": "mrisosa",
       "steps": [
         {
           "kind": "sound",
-          "from": "uː",
-          "to": "u"
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "sound",
+          "from": "sʲ",
+          "to": "s"
         },
         {
           "kind": "homophony avoided",
@@ -12892,20 +13030,16 @@
           "a"
         ]
       },
-      "ipa": "baruʔufafa",
+      "ipa": "baruʔu",
       "segs": [
         "b",
         "a",
         "r",
         "u",
         "ʔ",
-        "u",
-        "f",
-        "a",
-        "f",
-        "a"
+        "u"
       ],
-      "form": "baru'ufafa",
+      "form": "baru'u",
       "steps": [
         {
           "kind": "sound",
@@ -12916,6 +13050,12 @@
           "kind": "cluster broken",
           "at": 7,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 3,
+          "lost": "fafa"
         }
       ]
     },
@@ -13112,24 +13252,26 @@
           "a"
         ]
       },
-      "ipa": "lirumanna",
+      "ipa": "lirum",
       "segs": [
         "l",
         "i",
         "r",
         "u",
-        "m",
-        "a",
-        "n",
-        "n",
-        "a"
+        "m"
       ],
-      "form": "lirumanna",
+      "form": "lirum",
       "steps": [
         {
           "kind": "sound",
           "from": "mʲ",
           "to": "m"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "anna"
         }
       ]
     },
@@ -13277,25 +13419,25 @@
           "u"
         ]
       },
-      "ipa": "pefaruʃiʔu",
+      "ipa": "pefa",
       "segs": [
         "p",
         "e",
         "f",
-        "a",
-        "r",
-        "u",
-        "ʃ",
-        "i",
-        "ʔ",
-        "u"
+        "a"
       ],
-      "form": "pefarushi'u",
+      "form": "pefa",
       "steps": [
         {
           "kind": "sound",
           "from": "pʰʲ",
           "to": "p"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "ruʃiʔu"
         }
       ]
     },
@@ -13323,25 +13465,25 @@
           "a"
         ]
       },
-      "ipa": "rihuruhara",
+      "ipa": "rihu",
       "segs": [
         "r",
         "i",
         "h",
-        "u",
-        "r",
-        "u",
-        "h",
-        "a",
-        "r",
-        "a"
+        "u"
       ],
-      "form": "rihuruhara",
+      "form": "rihu",
       "steps": [
         {
           "kind": "cluster broken",
           "at": 3,
           "v": "u"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "ruhara"
         }
       ]
     },
@@ -13371,22 +13513,14 @@
           "u"
         ]
       },
-      "ipa": "bunirunad͡ʒud͡ʒu",
+      "ipa": "buni",
       "segs": [
         "b",
         "u",
         "n",
-        "i",
-        "r",
-        "u",
-        "n",
-        "a",
-        "d͡ʒ",
-        "u",
-        "d͡ʒ",
-        "u"
+        "i"
       ],
-      "form": "bunirunajuju",
+      "form": "buni",
       "steps": [
         {
           "kind": "sound",
@@ -13397,6 +13531,12 @@
           "kind": "cluster broken",
           "at": 9,
           "v": "u"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 6,
+          "kept": 2,
+          "lost": "runad͡ʒud͡ʒu"
         }
       ]
     },
@@ -13407,30 +13547,52 @@
       ],
       "pos": "v",
       "domain": "craft",
-      "from": "isnti",
+      "from": "pelugrotoan",
       "source": {
-        "lang": "isnti",
+        "lang": "pelugrotoan",
         "gloss": "build",
-        "ipa": "ler",
+        "ipa": "rʲixaɾorwi",
         "segs": [
-          "l",
-          "e",
-          "r"
+          "rʲ",
+          "i",
+          "x",
+          "a",
+          "ɾ",
+          "o",
+          "r",
+          "w",
+          "i"
         ]
       },
-      "ipa": "lere",
+      "ipa": "rixa",
       "segs": [
-        "l",
-        "e",
         "r",
-        "e"
+        "i",
+        "x",
+        "a"
       ],
-      "form": "lere",
+      "form": "rikha",
       "steps": [
         {
-          "kind": "final vowel",
-          "at": 3,
-          "v": "e"
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "sound",
+          "from": "ɾ",
+          "to": "r"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 7,
+          "v": "i"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "roriwi"
         },
         {
           "kind": "homophony avoided",
@@ -13445,25 +13607,52 @@
       ],
       "pos": "v",
       "domain": "food",
-      "from": "isnti",
+      "from": "pelugrotoan",
       "source": {
-        "lang": "isnti",
+        "lang": "pelugrotoan",
         "gloss": "cook",
-        "ipa": "iː",
+        "ipa": "rʲiŋka˨no",
         "segs": [
-          "iː"
+          "rʲ",
+          "i",
+          "ŋ",
+          "k",
+          "a˨",
+          "n",
+          "o"
         ]
       },
-      "ipa": "i",
+      "ipa": "rinxano",
       "segs": [
-        "i"
+        "r",
+        "i",
+        "n",
+        "x",
+        "a",
+        "n",
+        "o"
       ],
-      "form": "i",
+      "form": "rinkhano",
       "steps": [
         {
           "kind": "sound",
-          "from": "iː",
-          "to": "i"
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "sound",
+          "from": "ŋ",
+          "to": "n"
+        },
+        {
+          "kind": "sound",
+          "from": "k",
+          "to": "x"
+        },
+        {
+          "kind": "sound",
+          "from": "a˨",
+          "to": "a"
         },
         {
           "kind": "homophony avoided",
@@ -13567,18 +13756,14 @@
           "a"
         ]
       },
-      "ipa": "siθuʃaʃa",
+      "ipa": "siθu",
       "segs": [
         "s",
         "i",
         "θ",
-        "u",
-        "ʃ",
-        "a",
-        "ʃ",
-        "a"
+        "u"
       ],
-      "form": "sithushasha",
+      "form": "sithu",
       "steps": [
         {
           "kind": "sound",
@@ -13589,6 +13774,12 @@
           "kind": "cluster broken",
           "at": 5,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "ʃaʃa"
         }
       ]
     },
@@ -13617,26 +13808,24 @@
           "a"
         ]
       },
-      "ipa": "iwuhaharula",
+      "ipa": "iwu",
       "segs": [
         "i",
         "w",
-        "u",
-        "h",
-        "a",
-        "h",
-        "a",
-        "r",
-        "u",
-        "l",
-        "a"
+        "u"
       ],
-      "form": "iwuhaharula",
+      "form": "iwu",
       "steps": [
         {
           "kind": "cluster broken",
           "at": 4,
           "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 6,
+          "kept": 2,
+          "lost": "haharula"
         }
       ]
     },
@@ -13662,18 +13851,22 @@
           "u"
         ]
       },
-      "ipa": "uwasumu",
+      "ipa": "uwas",
       "segs": [
         "u",
         "w",
         "a",
-        "s",
-        "u",
-        "m",
-        "u"
+        "s"
       ],
-      "form": "uwasumu",
-      "steps": []
+      "form": "uwas",
+      "steps": [
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "umu"
+        }
+      ]
     },
     {
       "gloss": "goodbye",
@@ -13783,13 +13976,13 @@
           "gloss": "this"
         },
         {
-          "form": "lifarissu",
-          "ipa": "lifarissu",
+          "form": "lifa",
+          "ipa": "lifa",
           "gloss": "big"
         }
       ],
-      "form": "ju rimu lifarissu.",
-      "ipa": "d͡ʒu rimu lifarissu",
+      "form": "ju rimu lifa.",
+      "ipa": "d͡ʒu rimu lifa",
       "gloss": "boat this big"
     },
     {
@@ -13834,8 +14027,8 @@
           "gloss": "we"
         },
         {
-          "form": "harapashajuju",
-          "ipa": "harapaʃad͡ʒud͡ʒu",
+          "form": "harapa",
+          "ipa": "harapa",
           "gloss": "go"
         },
         {
@@ -13844,13 +14037,13 @@
           "gloss": "to"
         },
         {
-          "form": "ri'ulu",
-          "ipa": "riʔulu",
+          "form": "hile",
+          "ipa": "hile",
           "gloss": "market"
         }
       ],
-      "form": "shyari lahara harapashajuju shanna ri'ulu.",
-      "ipa": "ʃjari lahara harapaʃad͡ʒud͡ʒu ʃanna riʔulu",
+      "form": "shyari lahara harapa shanna hile.",
+      "ipa": "ʃjari lahara harapa ʃanna hile",
       "gloss": "tomorrow we go to market"
     },
     {
@@ -13867,8 +14060,8 @@
           "gloss": "of"
         },
         {
-          "form": "barulassi",
-          "ipa": "barulassi",
+          "form": "barul",
+          "ipa": "barul",
           "gloss": "merchant"
         },
         {
@@ -13877,8 +14070,8 @@
           "gloss": "far"
         }
       ],
-      "form": "baru shanna barulassi rwushishi.",
-      "ipa": "baru ʃanna barulassi rwuʃiʃi",
+      "form": "baru shanna barul rwushishi.",
+      "ipa": "baru ʃanna barul rwuʃiʃi",
       "gloss": "house of merchant far"
     },
     {
@@ -13936,23 +14129,23 @@
           "gloss": "I"
         },
         {
-          "form": "hu'amissi",
-          "ipa": "huʔamissi",
+          "form": "hu'am",
+          "ipa": "huʔam",
           "gloss": "FUT"
         },
         {
-          "form": "bruhaharu",
-          "ipa": "bruhaharu",
+          "form": "bruha",
+          "ipa": "bruha",
           "gloss": "come"
         },
         {
-          "form": "rana'ajaja",
-          "ipa": "ranaʔad͡ʒad͡ʒa",
+          "form": "rana",
+          "ipa": "rana",
           "gloss": "again"
         }
       ],
-      "form": "sari hu'amissi bruhaharu rana'ajaja.",
-      "ipa": "sari huʔamissi bruhaharu ranaʔad͡ʒad͡ʒa",
+      "form": "sari hu'am bruha rana.",
+      "ipa": "sari huʔam bruha rana",
       "gloss": "I FUT come again"
     },
     {
@@ -13969,13 +14162,13 @@
           "gloss": "I"
         },
         {
-          "form": "khishara'u",
-          "ipa": "xiʃaraʔu",
+          "form": "khisha",
+          "ipa": "xiʃa",
           "gloss": "water"
         }
       ],
-      "form": "shushi sari khishara'u.",
-      "ipa": "ʃuʃi sari xiʃaraʔu",
+      "form": "shushi sari khisha.",
+      "ipa": "ʃuʃi sari xiʃa",
       "gloss": "give I water"
     },
     {
@@ -14002,75 +14195,34 @@
       "lang": "sadainite",
       "loans": [
         {
+          "gloss": "market",
+          "form": "hile",
+          "ipa": "hile",
+          "origin": "galcan"
+        },
+        {
           "gloss": "sail",
-          "form": "halanaha",
-          "ipa": "halanaha",
-          "origin": "isnti"
+          "form": "lona",
+          "ipa": "lona",
+          "origin": "pelugrotoan"
+        },
+        {
+          "gloss": "sword",
+          "form": "ami",
+          "ipa": "ami",
+          "origin": "pelugrotoan"
         },
         {
           "gloss": "build",
-          "form": "lere",
-          "ipa": "lere",
-          "origin": "isnti"
+          "form": "rikha",
+          "ipa": "rixa",
+          "origin": "pelugrotoan"
         },
         {
           "gloss": "cook",
-          "form": "i",
-          "ipa": "i",
-          "origin": "isnti"
-        }
-      ]
-    },
-    {
-      "lang": "isnti",
-      "loans": [
-        {
-          "gloss": "sell",
-          "form": "haratha",
-          "ipa": "haraθa",
-          "origin": "sadainite"
-        },
-        {
-          "gloss": "trade",
-          "form": "nesheparukhu",
-          "ipa": "neʃeparuxu",
-          "origin": "sadainite"
-        },
-        {
-          "gloss": "pay",
-          "form": "ripiyisaja",
-          "ipa": "ripijisad͡ʒa",
-          "origin": "sadainite"
-        },
-        {
-          "gloss": "price",
-          "form": "ritu",
-          "ipa": "rit̪u",
-          "origin": "sadainite"
-        },
-        {
-          "gloss": "money",
-          "form": "thalaju",
-          "ipa": "θalad͡ʒu",
-          "origin": "sadainite"
-        },
-        {
-          "gloss": "market",
-          "form": "ri'ulu",
-          "ipa": "riʔulu",
-          "origin": "sadainite"
-        },
-        {
-          "gloss": "merchant",
-          "form": "barulassi",
-          "ipa": "barulassi",
-          "origin": "sadainite"
-        },
-        {
-          "gloss": "gold",
-          "form": "nlashishi",
-          "ipa": "nlaʃiʃi",
-          "origin": "sadainite"
+          "form": "rinkhano",
+          "ipa": "rinxano",
+          "origin": "pelugrotoan"
         }
       ]
     },
@@ -14085,14 +14237,14 @@
         },
         {
           "gloss": "trade",
-          "form": "nesheparukhu",
-          "ipa": "neʃeparuxu",
+          "form": "neshe",
+          "ipa": "neʃe",
           "origin": "sadainite"
         },
         {
           "gloss": "pay",
-          "form": "ripiyisaja",
-          "ipa": "ripijisad͡ʒa",
+          "form": "ripiy",
+          "ipa": "ripij",
           "origin": "sadainite"
         },
         {
@@ -14109,14 +14261,14 @@
         },
         {
           "gloss": "market",
-          "form": "ri'ulu",
-          "ipa": "riʔulu",
-          "origin": "sadainite"
+          "form": "hile",
+          "ipa": "hile",
+          "origin": "galcan"
         },
         {
           "gloss": "merchant",
-          "form": "barulassi",
-          "ipa": "barulassi",
+          "form": "barul",
+          "ipa": "barul",
           "origin": "sadainite"
         },
         {
@@ -14138,14 +14290,67 @@
         },
         {
           "gloss": "trade",
-          "form": "nesheparukhu",
-          "ipa": "neʃeparuxu",
+          "form": "neshe",
+          "ipa": "neʃe",
           "origin": "sadainite"
         },
         {
           "gloss": "pay",
-          "form": "ripiyisaja",
-          "ipa": "ripijisad͡ʒa",
+          "form": "ripiy",
+          "ipa": "ripij",
+          "origin": "sadainite"
+        },
+        {
+          "gloss": "price",
+          "form": "ritu",
+          "ipa": "rit̪u",
+          "origin": "sadainite"
+        },
+        {
+          "gloss": "money",
+          "form": "thalaju",
+          "ipa": "θalad͡ʒu",
+          "origin": "sadainite"
+        },
+        {
+          "gloss": "merchant",
+          "form": "barul",
+          "ipa": "barul",
+          "origin": "sadainite"
+        },
+        {
+          "gloss": "gold",
+          "form": "nlashishi",
+          "ipa": "nlaʃiʃi",
+          "origin": "sadainite"
+        },
+        {
+          "gloss": "silver",
+          "form": "musha",
+          "ipa": "muʃa",
+          "origin": "sadainite"
+        }
+      ]
+    },
+    {
+      "lang": "isnti",
+      "loans": [
+        {
+          "gloss": "sell",
+          "form": "haratha",
+          "ipa": "haraθa",
+          "origin": "sadainite"
+        },
+        {
+          "gloss": "trade",
+          "form": "neshe",
+          "ipa": "neʃe",
+          "origin": "sadainite"
+        },
+        {
+          "gloss": "pay",
+          "form": "ripiy",
+          "ipa": "ripij",
           "origin": "sadainite"
         },
         {
@@ -14162,14 +14367,14 @@
         },
         {
           "gloss": "market",
-          "form": "ri'ulu",
-          "ipa": "riʔulu",
-          "origin": "sadainite"
+          "form": "hile",
+          "ipa": "hile",
+          "origin": "galcan"
         },
         {
           "gloss": "merchant",
-          "form": "barulassi",
-          "ipa": "barulassi",
+          "form": "barul",
+          "ipa": "barul",
           "origin": "sadainite"
         },
         {
@@ -14179,6 +14384,18 @@
           "origin": "sadainite"
         }
       ]
+    }
+  ],
+  "laterCreole": null,
+  "creolesNearby": [
+    {
+      "id": "shiruna-creole",
+      "name": "Shiruna Creole",
+      "born": 1050,
+      "died": 1600,
+      "lexifier": "lhicurai",
+      "laterStage": false,
+      "why": "another lexifier (Lhicurai)"
     }
   ]
 }

@@ -40,6 +40,18 @@
  *    are broken by a vowel and the open syllable is preferred (Smith 2008,
  *    in Kouwenberg & Singler eds., Handbook of Pidgin and Creole Studies; Hiri Motu is
  *    strictly CV).
+ *  - SHORT WORDS: pidgin words are short, one to three syllables. Most of
+ *    Tok Pisin's words have one or two (Mihalic 1971, The Jacaranda
+ *    Dictionary and Grammar of Melanesian Pidgin); Russenorsk's are mostly
+ *    one or two (Broch & Jahr 1984); Chinook Jargon's mostly two or three
+ *    (klatawa, mamook, kloshe, skookum; Gibbs 1863). A long source word is
+ *    cut down in a jargon, its unstressed ends and affixes lost, as learners
+ *    of a language they hear only in the market keep its salient part
+ *    (Mühlhäusler 1997, Pidgin and Creole Linguistics, on jargon reduction).
+ *    The inputs carry no stress or morpheme boundaries, so a word of more
+ *    than three syllables keeps its first two (three where two would sound
+ *    like a word the pidgin has, the whole word where three would too), and
+ *    a coda the pidgin allows after them; each cut is a "clipped" step.
  *  - GRAMMAR: no inflection (no case, agreement or tense endings), a free
  *    word for negation before the verb, time told by adverbs in a jargon and
  *    by a few particles grown from words like "finish" in a stable pidgin
@@ -135,6 +147,9 @@ const GRAMMAR_POS = ['pron', 'interrog', 'part', 'conj', 'adp', 'num', 'quant'];
 const TRADE_DOMAINS = ['trade', 'tool', 'food', 'craft', 'dwelling'];
 
 /** Mühlhäusler's life cycle, by years in use: a jargon, a stable pidgin, an expanded pidgin. */
+/** Syllables a pidgin word may keep whole (see SHORT WORDS in the module note). */
+export const MAX_SYLLABLES = 3;
+
 export function stageOf(years) { return years < 100 ? 'jargon' : years < 250 ? 'stable' : 'expanded'; }
 const SIZE = { jargon: 200, stable: 300, expanded: 400 };
 
@@ -380,6 +395,14 @@ export function makePidgin(spec) {
         return { segs: out, steps };
     }
 
+    /** The first m syllables of an adapted word (one per vowel), and a coda the pidgin allows after them. */
+    function clip(segs, m) {
+        let seen = 0, end = segs.length;
+        for (let i = 0; i < segs.length; i++) if (vFeat.has(segs[i]) && ++seen === m) { end = i + 1; break; }
+        if (end < segs.length && codaOK.has(segs[end])) end++;
+        return segs.slice(0, end);
+    }
+
     // --- the words -----------------------------------------------------------------
     const used = new Map(); // ipa -> gloss
     const words = [];
@@ -391,14 +414,24 @@ export function makePidgin(spec) {
             const sense = p.group ? p.group.senses.find((s) => wordsOf[k].has(s)) : p.gloss;
             const w = wordsOf[k].get(sense);
             const a = adapt(k, w);
-            const ipa = a.segs.join('');
-            const cand = { k, w, sense, a, ipa };
-            if (!chosen) chosen = cand;
-            if (!used.has(ipa)) { chosen = cand; break; }
+            // a word longer than MAX_SYLLABLES is clipped to its first two syllables, or three where two would
+            // sound like a word the pidgin already has, else it is kept whole (see the module note, SHORT WORDS)
+            const n = a.segs.filter((x) => vFeat.has(x)).length;
+            const forms = n > MAX_SYLLABLES ? [2, 3, 0] : [0];
+            let free = false;
+            for (const m of forms) {
+                const segs = m ? clip(a.segs, m) : a.segs;
+                const ipa = segs.join('');
+                const cand = { k, w, sense, a, segs, ipa, clipped: m ? { kind: 'clipped', syllables: n, kept: m, lost: a.segs.slice(segs.length).join('') } : null };
+                if (!chosen) chosen = cand;
+                if (!used.has(ipa)) { chosen = cand; free = true; break; }
+            }
+            if (free) break;
         }
         const clash = used.get(chosen.ipa) ?? null;
         if (!clash) used.set(chosen.ipa, p.gloss);
         const steps = chosen.a.steps.slice();
+        if (chosen.clipped) steps.push(chosen.clipped);
         if (chosen.k !== p.tries[0]) steps.push({ kind: 'homophony avoided', note: `${inputs[p.tries[0]].lang.name}'s word sounded like another pidgin word` });
         counts[chosen.k]++;
         const senses = p.group ? p.group.senses.filter((s) => inputs.some((_, k) => wordsOf[k].has(s))) : [p.gloss];
@@ -409,7 +442,7 @@ export function makePidgin(spec) {
             pos: chosen.w.pos, domain: chosen.w.domain,
             from: inputs[chosen.k].lang.id,
             source: { lang: inputs[chosen.k].lang.id, gloss: chosen.sense, ipa: chosen.w.segs.join(''), segs: chosen.w.segs },
-            ipa: chosen.ipa, segs: chosen.a.segs, form: romanise(chosen.a.segs),
+            ipa: chosen.ipa, segs: chosen.segs, form: romanise(chosen.segs),
             steps,
             ...(clash ? { homophoneOf: clash } : {}),
         });

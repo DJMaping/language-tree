@@ -756,9 +756,18 @@ target/release/pidgins render                                          # map.png
 
 A port is a coastal canon town (the land grid's coast cells, `sim/cache/land.bin`) whose language had sea contact
 (`data/cache/years/contacts.json`, kind sea) with two or more chart languages of other families at once, none ruling
-the others that century (no superstrate batch in `data/sim/steered/contact.json`). Weights: each language's canon
-towns' people that century (`city-languages.json`), the host's times 1.5, a trader's divided by 1 + km/300. The best
-eight are kept, one per host language and per 40 cells of coast, and not the same meeting seen from the other shore.
+the others that century (no superstrate batch in `data/sim/steered/contact.json`). Ports are ranked by each language's
+whole people that century (`city-languages.json`; `size` in ports.json); the best eight are kept, one per host language
+and per 40 cells of coast, and not the same meeting seen from the other shore. Who gives the words is weighed by
+presence at the port (`weight`): each language's coastal towns that century, people / 1e5 / (1 + km to the port / 300)
+(a gravity model of trade; `towns`), plus 1 for the host (its port town counts at distance 0) and, for a trader, its
+sea contact 1 / (1 + km/300) times the share of the pidgin's years the contact lasts (`lasts`). Earth: Russenorsk,
+Chinook Jargon and Hiri Motu took their words from the parties at the site, not from the biggest nations behind
+them, so Silka's host Trian, not Dahen 1,700 km away, is its lexifier. Words over three syllables are clipped to two
+(or three) as Earth's pidgin words are short. `build` also lists the creole proposals (`data/sim/creoles`, run that
+first) on the same coast: one born after the pidgin began with the same lexifier line gets the pidgin as its
+`earlierStage`, and the pidgin a `laterCreole` (none qualify in this run: the nearby creoles are older or have
+another lexifier; each pidgin's `creolesNearby` says why).
 The pidgin itself (lexifier, the common core of the sounds, multifunctional words, grammar, sentences, the loans it
 leaves) is `js/engine/contact/pidgin.js`, ported to `engine/src/contact/pidgin.rs` (0 diffs); the method and its
 Earth sources are in the JS module's note. Shown in the app at Views > Contact > Trade pidgins.
