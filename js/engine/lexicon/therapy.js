@@ -267,7 +267,9 @@ export function planTherapy(entries, rng, { year, budget = REPAIR_BUDGET, thorou
  * 11.0%; the older words alone stayed where they were (16.6%, 16.3%).
  *
  * Only wider words are rebuilt, and as wider words, with a stream of their
- * own: no older word changes.
+ * own, so no older word changes on the edge. On later edges older words do:
+ * replacement counts every word sharing a form (planReplacements
+ * `ambiguityOf`) and takes compound partners from all of them.
  */
 const WIDER_BUDGET = 0.12;
 export function planWiderTherapy(entries, rng, { year, budget = WIDER_BUDGET } = {}) {
@@ -288,7 +290,9 @@ export function planWiderTherapy(entries, rng, { year, budget = WIDER_BUDGET } =
         const ordered = [...members].sort((x, y) => (x.wider ? 1 : 0) - (y.wider ? 1 : 0) || (x.rank ?? 999) - (y.rank ?? 999));
         for (let k = 1; k < ordered.length; k++) {
             const loser = ordered[k];
-            if (!loser.wider) continue;
+            // (a borrowed word is left as it came: rebuilt here it became a native compound, and the
+            // living languages lost 0.4-0.9 points of their borrowed words, already below WOLD's)
+            if (!loser.wider || loser.loan) continue;
             const keeper = ordered.slice(0, k).find((x) => (x.sameWordAs ?? x.id) !== (loser.sameWordAs ?? loser.id)
                 && (x.pos === loser.pos || (x.core && !x.wider)));
             if (keeper) candidates.push({ loser, keeper, core: !!(keeper.core && !keeper.wider) });
