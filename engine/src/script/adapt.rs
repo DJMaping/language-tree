@@ -105,10 +105,15 @@ fn glyph_of(strokes: Option<&Value>) -> Result<Glyph, String> {
 }
 
 /// The stage as `state`'s language writes it (None: the stage itself).
-pub fn adapt_stage(stage: &Value, state: &SState, seed: &str) -> Result<Option<Value>, String> {
+pub fn adapt_stage(stage: &Value, state: &SState, seed: &str) -> Result<Option<Value>, String> { adapt_stage_turned(stage, state, seed, None) }
+
+/// `adaptStage(stage, state, seed, {turn})`: a people that took the script up may write it turned round first
+/// (direction.js). None: the stage itself.
+pub fn adapt_stage_turned(stage: &Value, state: &SState, seed: &str, turn: Option<&Value>) -> Result<Option<Value>, String> {
     if !stage.is_object() || !state.has_inventory || truthy(stage.get("logographic")) || !is_letters(stage.get("type").and_then(|t| t.as_str())) { return Ok(None); }
-    if stage.get("language").and_then(|l| l.as_str()) == Some(state.lang_id.as_str()) || truthy(stage.get("adaptedFor")) { return Ok(None); }
-    build(stage, state, seed)
+    if stage.get("language").and_then(|l| l.as_str()) == Some(state.lang_id.as_str()) || truthy(stage.get("adaptedFor")) || truthy(stage.get("turnedFor")) { return Ok(None); }
+    let turned = match turn.filter(|t| truthy(Some(t))) { Some(t) => super::direction::turn_stage(stage, Some(t), &state.lang_id), None => None };
+    match build(turned.as_ref().unwrap_or(stage), state, seed)? { Some(v) => Ok(Some(v)), None => Ok(turned) }
 }
 
 fn build(stage: &Value, state: &SState, seed: &str) -> Result<Option<Value>, String> {

@@ -24,3 +24,10 @@ pub mod names;
 pub mod register;
 pub mod toponyms;
 pub mod placenames;
+// lexicon/{naming, numbase, colour} (port of the 19 Dec 2026 modules)
+pub mod naming;
+pub mod numbase;
+pub mod colour;
+// lexicon/{replacement, colexify}
+pub mod replacement;
+pub mod colexify;

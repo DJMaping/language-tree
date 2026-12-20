@@ -99,7 +99,8 @@ pub fn format_derivation(history: &History, stage_names: &IndexMap<String, Strin
     let mut l = vec![format!("*{}", history.proto_form)];
     for step in &history.steps {
         let wh = stage_name(stage_names, &step.stage_id).unwrap_or(&step.stage_id);
-        let when = if !step.year.is_nan() { format!("c. {}", num_to_string(step.year)) } else { String::new() };
+        // `step.year != null`: an undated step in a live state is NaN, which prints (a step read from JSON reads its null as that NaN)
+        let when = format!("c. {}", num_to_string(step.year));
         if step.applied {
             let tail = if !wh.is_empty() { format!("  [{}{}]", wh, if !when.is_empty() { format!(", {}", when) } else { String::new() }) } else { String::new() };
             l.push(format!("  {} > {}   {}{}", step.from, step.to, step.label, tail));
