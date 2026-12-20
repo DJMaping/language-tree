@@ -3,7 +3,7 @@
 //! The JS takes the whole parent state; here it is [`GenState`], the part of it generate.js and its planners read.
 //! The changeset comes back as [`GenChangeSet`], whose fields are in the order generateChangeSet writes them (a
 //! stored changeset read from a state is a `types::ChangeSet` or a `Value`).
-use crate::features::{apply_delta, parse_word, word_to_ipa};
+use crate::features::{apply_delta, parse_word};
 use crate::js::{num_to_string, ord, JsStr};
 use crate::jsmath;
 use crate::lexicon::{colexify, colour, numbase, replacement, semantics};
@@ -15,7 +15,7 @@ use crate::phonology::phonemes::phonemic_consonants_of;
 use crate::phonology::phonotactics::{mark_stress, PtView};
 use crate::rng::{derive, Rng};
 use crate::soundchange::catalogue::{applicable, by_id, consonant_effect, pair_chance, paired, CatCtx, PairChance};
-use crate::soundchange::rule::{apply_rule, make_rule, segment_matches, ApplyResult, RuleCtx, Seg};
+use crate::soundchange::rule::{apply_compiled, make_rule, Applied, CompiledRule, RuleCtx, SegMatcher};
 use crate::types::{truthy, Entry, Inventory, Paradigm, Ph, PhType, Phonotactics, Rest, Rule, Word};
 use indexmap::{IndexMap, IndexSet};
 use serde::Serialize;
@@ -119,13 +119,21 @@ fn ctx_of(e: &Entry) -> RuleCtx<'_> {
     RuleCtx { root_id: Some(&e.id), rank: e.rank, domain: Some(&e.domain), pos: Some(&e.pos), diffusion_key: None }
 }
 
+/// The rule on every probe word (None: it did not apply), stopping at the first error as the JS does.
+fn probe_results(rule: &Rule, probe: &[Entry]) -> Result<Vec<Option<Vec<Ph>>>, String> {
+    let cr = CompiledRule::of(rule);
+    probe.iter().map(|e| Ok(match apply_compiled(&e.form, &cr, &ctx_of(e))? { Applied::Yes { segments, .. } => Some(segments), Applied::No(_) => None })).collect()
+}
+
+/// `wordToIpa(a) === wordToIpa(b)`, without building the strings.
+fn same_ipa(a: &[Ph], b: &[Ph]) -> bool {
+    if a.len() == b.len() && a.iter().zip(b).all(|(x, y)| Arc::ptr_eq(x, y)) { return true; }
+    a.iter().flat_map(|p| p.ipa.bytes()).eq(b.iter().flat_map(|p| p.ipa.bytes()))
+}
+
 /// Does this rule actually CHANGE anything in this language? (the probe's forms are already stressed)
-fn has_effect(rule: &Rule, probe: &[Entry]) -> Result<bool, String> {
-    for e in probe {
-        let res = apply_rule(&e.form, rule, &ctx_of(e))?;
-        if res.applied && word_to_ipa(&res.segments) != word_to_ipa(&e.form) { return Ok(true); }
-    }
-    Ok(false)
+fn has_effect_of(probe: &[Entry], results: &[Option<Vec<Ph>>]) -> bool {
+    probe.iter().zip(results).any(|(e, r)| r.as_ref().is_some_and(|s| !same_ipa(s, &e.form)))
 }
 
 struct Counts { v: f64, fr: bool }
@@ -141,18 +149,19 @@ fn system_counts(consonants: &[Ph], vowels: &[Ph]) -> Counts {
 }
 
 /// The inventory plus the segments a change creates in the sample words.
-fn with_probe_delta(inv: &Inv, before: &[&Word], after: &[&Word], rule: &Rule) -> Inv {
-    let seg = |list: &[&Word]| -> IndexMap<String, Ph> {
-        let mut m = IndexMap::new();
-        for f in list { for ph in f.iter() { m.insert(ph.ipa.clone(), ph.clone()); } }
+fn with_probe_delta(inv: &Inv, before: &[&[Ph]], after: &[&[Ph]], rule: &Rule) -> Inv {
+    // (a Map by ipa: the last phoneme seen of each sound, in first-seen order)
+    fn seg<'p>(list: &[&'p [Ph]]) -> IndexMap<&'p str, &'p Ph> {
+        let mut m: IndexMap<&str, &Ph> = IndexMap::new();
+        for f in list { for ph in f.iter() { match m.get_mut(ph.ipa.as_str()) { Some(v) => *v = ph, None => { m.insert(ph.ipa.as_str(), ph); } } } }
         m
-    };
+    }
     let (b, a) = (seg(before), seg(after));
     let unconditioned = unconditioned(rule);
-    let drop: HashSet<&String> = if unconditioned { b.keys().filter(|k| !a.contains_key(*k)).collect() } else { HashSet::new() };
-    let keep = |list: &[Ph]| -> Vec<Ph> { list.iter().filter(|p| !drop.contains(&p.ipa)).cloned().collect() };
+    let drop: HashSet<&str> = if unconditioned { b.keys().filter(|k| !a.contains_key(*k)).copied().collect() } else { HashSet::new() };
+    let keep = |list: &[Ph]| -> Vec<Ph> { list.iter().filter(|p| !drop.contains(p.ipa.as_str())).cloned().collect() };
     let have: HashSet<&str> = inv.consonants.iter().chain(inv.vowels.iter()).map(|p| p.ipa.as_str()).collect();
-    let add: Vec<&Ph> = a.values().filter(|p| !b.contains_key(&p.ipa) && !have.contains(p.ipa.as_str())).collect();
+    let add: Vec<&Ph> = a.values().copied().filter(|p| !b.contains_key(p.ipa.as_str()) && !have.contains(p.ipa.as_str())).collect();
     let mut consonants = keep(&inv.consonants);
     consonants.extend(add.iter().filter(|p| p.kind == PhType::C).map(|p| (*p).clone()));
     let mut vowels = keep(&inv.vowels);
@@ -186,22 +195,26 @@ fn plain_sound(ipa: &str) -> String {
     crate::unicode::nfd(ipa).chars().filter(|c| { let u = *c as u32; !((0x300..=0x36f).contains(&u) || (0x2b0..=0x2ff).contains(&u) || (0x1d2c..=0x1d6a).contains(&u)) }).collect()
 }
 /// Which near-universal sounds a list of words has, as a bit set over `UNIVERSAL`.
-fn universals_in<'w>(forms: impl Iterator<Item = &'w Word>, memo: &mut HashMap<String, u32>) -> u32 {
+fn universals_in<'w>(forms: impl Iterator<Item = &'w [Ph]>, memo: &mut HashMap<String, u32>) -> u32 {
     let mut have = 0u32;
     for f in forms {
         for ph in f {
-            let bits = *memo.entry(ph.ipa.clone()).or_insert_with(|| {
-                let b = plain_sound(&ph.ipa);
-                let mut m = 0u32;
-                for (i, (_, set)) in UNIVERSAL.iter().enumerate() { if set.contains(&b.as_str()) { m |= 1 << i; } }
-                m
-            });
+            let bits = match memo.get(ph.ipa.as_str()) {
+                Some(b) => *b,
+                None => {
+                    let b = plain_sound(&ph.ipa);
+                    let mut m = 0u32;
+                    for (i, (_, set)) in UNIVERSAL.iter().enumerate() { if set.contains(&b.as_str()) { m |= 1 << i; } }
+                    memo.insert(ph.ipa.clone(), m);
+                    m
+                }
+            };
             have |= bits;
         }
     }
     have
 }
-fn top_share<'w>(forms: impl Iterator<Item = &'w Word>) -> f64 {
+fn top_share<'w>(forms: impl Iterator<Item = &'w [Ph]>) -> f64 {
     let mut n: HashMap<&str, f64> = HashMap::new();
     let mut all = 0.0;
     for f in forms { for ph in f { if ph.kind == PhType::C { *n.entry(ph.ipa.as_str()).or_insert(0.0) += 1.0; all += 1.0; } } }
@@ -209,7 +222,7 @@ fn top_share<'w>(forms: impl Iterator<Item = &'w Word>) -> f64 {
     for k in n.values() { if *k > top { top = *k; } }
     if all != 0.0 { top / all } else { 0.0 }
 }
-fn closed_share<'w>(forms: impl Iterator<Item = &'w Word>) -> f64 {
+fn closed_share<'w>(forms: impl Iterator<Item = &'w [Ph]>) -> f64 {
     let (mut words, mut closed) = (0.0, 0.0);
     for f in forms {
         if f.is_empty() || !f.iter().any(|p| p.kind == PhType::V) { continue; }
@@ -226,27 +239,31 @@ fn closed_share<'w>(forms: impl Iterator<Item = &'w Word>) -> f64 {
     }
     if words != 0.0 { closed / words } else { 0.0 }
 }
-fn surf<'w>(forms: impl Iterator<Item = &'w Word>) -> f64 {
+fn surf<'w>(forms: impl Iterator<Item = &'w [Ph]>) -> f64 {
     let mut s: HashSet<&str> = HashSet::new();
     for f in forms { for ph in f { if ph.kind == PhType::C { s.insert(ph.ipa.as_str()); } } }
     s.len() as f64
 }
 
-fn plain_ipa(form: &[Ph]) -> String { word_to_ipa(form).chars().filter(|c| *c != 'ˈ' && *c != 'ˌ').collect() }
 
-fn contrast_loss(probe: &[Entry], results: &[ApplyResult]) -> f64 {
-    let mut before: HashSet<String> = HashSet::new();
-    let mut after: HashSet<String> = HashSet::new();
-    let mut n = 0;
-    for (i, e) in probe.iter().enumerate() {
-        if truthy(e.get("paradigm")) { continue; }
-        n += 1;
-        before.insert(plain_ipa(&e.form));
-        let res = &results[i];
-        after.insert(plain_ipa(if res.applied && !res.segments.is_empty() { &res.segments } else { &e.form }));
+fn contrast_loss(probe: &[Entry], results: &[Option<Vec<Ph>>]) -> f64 {
+    let words: Vec<usize> = (0..probe.len()).filter(|i| !truthy(probe[*i].get("paradigm"))).collect();
+    if words.len() < 20 { return 0.0; }
+    let before = distinct_plain(words.iter().map(|i| &probe[*i].form[..]));
+    let after = distinct_plain(words.iter().map(|i| match &results[*i] { Some(s) if !s.is_empty() => &s[..], _ => &probe[*i].form[..] }));
+    jsmath::max(0.0, before as f64 - after as f64) / before as f64
+}
+
+/// How many different `plainIpa` strings the forms have (built in one buffer).
+fn distinct_plain<'w>(forms: impl Iterator<Item = &'w [Ph]>) -> usize {
+    let mut buf = String::new();
+    let mut spans: Vec<(usize, usize)> = Vec::new();
+    for f in forms {
+        let s = buf.len();
+        for p in f { for c in p.ipa.chars() { if c != 'ˈ' && c != 'ˌ' { buf.push(c); } } }
+        spans.push((s, buf.len()));
     }
-    if n < 20 { return 0.0; }
-    jsmath::max(0.0, before.len() as f64 - after.len() as f64) / before.len() as f64
+    spans.iter().map(|(a, b)| &buf[*a..*b]).collect::<HashSet<&str>>().len()
 }
 
 /// Years per significant change, drawn once per edge.
@@ -269,10 +286,11 @@ fn project_inventory(inv: &Inv, rule: &Rule) -> Inv {
     let unconditioned = unconditioned(rule);
     let delta = rule.b.get("delta").filter(|d| truthy(Some(d)));
     let set = rule.b.get("set").filter(|d| truthy(Some(d)));
+    let target = SegMatcher::of(target);
     let step = |list: &[Ph]| -> Vec<Ph> {
         let mut out: Vec<Ph> = Vec::new();
         for ph in list {
-            let hit = segment_matches(Some(&Seg::P(ph.clone())), target).unwrap_or(false);
+            let hit = target.test_ph(ph).unwrap_or(false);
             if !hit { out.push(ph.clone()); continue; }
             if !unconditioned { out.push(ph.clone()); }
             if let Some(d) = delta {
@@ -360,17 +378,18 @@ pub fn candidate_sequence(parent: &GenState, rng: &mut Rng, opts: &SeqOpts) -> R
     let open = opts.open_syllables;
     let heavy = !open && opts.closed_syllables;
     let forms = |p: &[Entry]| -> Vec<Word> { p.iter().map(|e| e.form.clone()).collect() };
-    let mut closed_now = if open { closed_share(probe.iter().map(|e| &e.form)) } else { 0.0 };
+    let mut closed_now = if open { closed_share(probe.iter().map(|e| &e.form[..])) } else { 0.0 };
     let phonemic = phonemic_consonants_of(parent.entries.iter().filter(|e| !truthy(e.get("wider"))).map(|e| (e.retired(), e.form.as_slice()))).0.len() as f64;
-    let offset = phonemic - surf(probe.iter().map(|e| &e.form));
-    let mut c_now = surf(probe.iter().map(|e| &e.form)) + offset;
-    let mut top_now = top_share(probe.iter().map(|e| &e.form));
+    let offset = phonemic - surf(probe.iter().map(|e| &e.form[..]));
+    let mut c_now = surf(probe.iter().map(|e| &e.form[..])) + offset;
+    let mut top_now = top_share(probe.iter().map(|e| &e.form[..]));
     let mut memo: HashMap<String, u32> = HashMap::new();
-    let mut uni_now = universals_in(probe.iter().map(|e| &e.form), &mut memo);
+    let mut uni_now = universals_in(probe.iter().map(|e| &e.form[..]), &mut memo);
     let prefix = opts.id_prefix.clone().filter(|p| !p.is_empty()).unwrap_or_else(|| "r".into());
     let drift_of = |id: &str| -> f64 { opts.drift.as_ref().and_then(|d| d.get(id)).filter(|v| !v.is_null()).map_or(1.0, |v| v.as_f64().unwrap_or(f64::NAN)) };
 
     while out.len() < CANDIDATE_DEPTH && { guard += 1; guard - 1 } < CANDIDATE_DEPTH * 8 {
+        let mut lap = crate::project::evolve::Lap::new();
         let cap = 2 + out.len() / 16;
         let inventory = inv.inventory();
         let ctx = CatCtx { probe: Some(&probe), morphology, ..Default::default() };
@@ -401,6 +420,7 @@ pub fn candidate_sequence(parent: &GenState, rng: &mut Rng, opts: &SeqOpts) -> R
             match consonant_effect(pool[i].id).filter(|e| *e != 0.0 && !e.is_nan()) { Some(e) => base[i] * jsmath::exp(lean * e) * norm, None => base[i] }
         }).expect("a template");
         let template = pool[ti];
+        lap.at("cand: pool");
         let bctx = CatCtx { probe: Some(&probe), morphology, open, ..Default::default() };
         let spec = (template.build)(&inventory, rng, pt, &bctx).unwrap_or(None);
         let Some(spec) = spec else { *used_counts.entry(template.id).or_insert(0) += 1; continue };
@@ -411,49 +431,56 @@ pub fn candidate_sequence(parent: &GenState, rng: &mut Rng, opts: &SeqOpts) -> R
         let mv = move_of(&rule);
         if undoes(&moves, &mv) { continue; }
 
-        if !probe.is_empty() && !has_effect(&rule, &probe)? { continue; }
-
-        let results: Vec<ApplyResult> = probe.iter().map(|e| apply_rule(&e.form, &rule, &ctx_of(e))).collect::<Result<_, _>>()?;
+        lap.at("cand: build");
+        // every probe word through the rule once (the JS asks hasEffect, then applies again: the same answers and
+        // the same first error); None: not applied
+        let results: Vec<Option<Vec<Ph>>> = probe_results(&rule, &probe)?;
+        if !probe.is_empty() && !has_effect_of(&probe, &results) { lap.at("cand: effect"); continue; }
+        lap.at("cand: results");
 
         let loss = if !probe.is_empty() { contrast_loss(&probe, &results) } else { 0.0 };
         let tolerance = if consonant_effect(template.id) == Some(-1.0) { 1.0 + 2.0 * jsmath::max(0.0, -lean) } else { 1.0 };
         if loss > 0.0 && rng.float(0.0, 1.0) > jsmath::exp(-loss / (FUNCTIONAL_LOAD_SCALE * tolerance)) { continue; }
 
-        let next_forms: Vec<Word> = probe.iter().zip(&results).map(|(e, r)| if r.applied { r.segments.clone() } else { e.form.clone() }).collect();
+        let next_forms: Vec<&[Ph]> = probe.iter().zip(&results).map(|(e, r)| r.as_deref().unwrap_or(&e.form[..])).collect();
+        let mut top_next: Option<f64> = None;
         if !probe.is_empty() {
-            let top_next = top_share(next_forms.iter());
-            if top_next > TOP_SHARE && top_next > top_now
-                && rng.float(0.0, 1.0) > jsmath::exp(-(top_next - jsmath::max(top_now, TOP_SHARE)) * TOP_GATE) { continue; }
+            let tn = top_share(next_forms.iter().copied());
+            top_next = Some(tn);
+            if tn > TOP_SHARE && tn > top_now
+                && rng.float(0.0, 1.0) > jsmath::exp(-(tn - jsmath::max(top_now, TOP_SHARE)) * TOP_GATE) { continue; }
         }
         let mut closed_next = closed_now;
         if open && !probe.is_empty() {
-            closed_next = closed_share(next_forms.iter());
+            closed_next = closed_share(next_forms.iter().copied());
             if closed_next > closed_now && rng.float(0.0, 1.0) > jsmath::exp(-(closed_next - closed_now) * OPEN_GATE) { continue; }
         }
         let mut next = project_inventory(&inv, &rule);
-        let c_next = surf(next_forms.iter()) + offset;
+        let c_next = surf(next_forms.iter().copied()) + offset;
         let pull = opts.typology_pull.unwrap_or(TYPOLOGY_PULL);
         if pull > 0.0 && !probe.is_empty() {
-            let before_forms: Vec<&Word> = probe.iter().map(|e| &e.form).collect();
-            let after_forms: Vec<&Word> = next_forms.iter().collect();
-            next = with_probe_delta(&next, &before_forms, &after_forms, &rule);
+            let before_forms: Vec<&[Ph]> = probe.iter().map(|e| &e.form[..]).collect();
+            next = with_probe_delta(&next, &before_forms, &next_forms, &rule);
             let ratio = typicality(&system_counts(&next.consonants, &next.vowels), c_next, opts.consonant_target, opts.vowel_target)
                 / jsmath::max(1e-9, typicality(&system_counts(&inv.consonants, &inv.vowels), c_now, opts.consonant_target, opts.vowel_target));
             if ratio < 1.0 && rng.float(0.0, 1.0) > jsmath::pow(ratio, pull) { continue; }
         }
         let mut uni_next = uni_now;
         if !probe.is_empty() {
-            uni_next = universals_in(next_forms.iter(), &mut memo);
+            uni_next = universals_in(next_forms.iter().copied(), &mut memo);
             if (uni_now & !uni_next) != 0 && rng.float(0.0, 1.0) > UNIVERSAL_KEEP { continue; }
         }
 
+        lap.at("cand: gates");
+        let top_after = match top_next { Some(t) => t, None => top_share(next_forms.iter().copied()) };
+        drop(next_forms);
         let rule_id_now = rule.id.clone();
         out.push(rule);
-        top_now = top_share(next_forms.iter());
+        top_now = top_after;
         uni_now = uni_next;
         if let Some(m) = mv { moves.insert(m); }
         inv = next;
-        for (e, f) in probe.iter_mut().zip(next_forms) { e.form = f; }
+        for (e, r) in probe.iter_mut().zip(results) { if let Some(s) = r { e.form = s; } }
         c_now = c_next;
         closed_now = closed_next;
 
@@ -470,18 +497,16 @@ pub fn candidate_sequence(parent: &GenState, rng: &mut Rng, opts: &SeqOpts) -> R
             let mut p_rule = spec_rule(&rule_id(&prefix, out.len() + 1), partner.category, partner.id, &p_spec, false);
             p_rule.rest.insert("templateId".into(), json!(partner.id));
             p_rule.rest.insert("pairedWith".into(), json!(rule_id_now));
-            if !probe.is_empty() && !has_effect(&p_rule, &probe)? { continue; }
+            let p_results = probe_results(&p_rule, &probe)?;
+            if !probe.is_empty() && !has_effect_of(&probe, &p_results) { continue; }
             if let Some(m) = move_of(&p_rule) { moves.insert(m); }
             inv = project_inventory(&inv, &p_rule);
-            for e in probe.iter_mut() {
-                let res = apply_rule(&e.form, &p_rule, &ctx_of(e))?;
-                if res.applied { e.form = res.segments; }
-            }
+            for (e, r) in probe.iter_mut().zip(p_results) { if let Some(s) = r { e.form = s; } }
             out.push(p_rule);
-            c_now = surf(probe.iter().map(|e| &e.form)) + offset;
-            top_now = top_share(probe.iter().map(|e| &e.form));
-            uni_now = universals_in(probe.iter().map(|e| &e.form), &mut memo);
-            if open { closed_now = closed_share(probe.iter().map(|e| &e.form)); }
+            c_now = surf(probe.iter().map(|e| &e.form[..])) + offset;
+            top_now = top_share(probe.iter().map(|e| &e.form[..]));
+            uni_now = universals_in(probe.iter().map(|e| &e.form[..]), &mut memo);
+            if open { closed_now = closed_share(probe.iter().map(|e| &e.form[..])); }
         }
     }
     let _ = forms;
@@ -587,10 +612,12 @@ pub fn generate_change_set(edge: &Edge, parent: &GenState, rng: &mut Rng) -> Res
     let interval = interval_for(rng, rate);
     let key = edge.rule_key.clone().unwrap_or_else(|| edge.child_id.clone());
 
+    let mut lap = crate::project::evolve::Lap::new();
     let candidates = candidate_sequence(parent, rng, &SeqOpts {
         id_prefix: Some(key.clone()), edge_from: Some(edge.from), drift: edge.drift.clone(), consonant_target: edge.consonant_target,
         vowel_target: edge.vowel_target, open_syllables: edge.open_syllables, closed_syllables: edge.closed_syllables, typology_pull: None,
     })?;
+    lap.at("gen: candidates");
     let clen = candidates.len() as f64;
     let wanted = jsmath::max(1.0, jsmath::min(clen, jsmath::round(duration / interval)));
     // slice(0, n) with n possibly NaN (0) or fractional (truncated)
@@ -632,6 +659,7 @@ pub fn generate_change_set(edge: &Edge, parent: &GenState, rng: &mut Rng) -> Res
     replacements.extend(numbase::plan_base_shift(&every_word, &mut base_rng, &numbase::ShiftOpts { from: edge.from, to: edge.to, rate, wear, exclude: planned }));
     let mut replacements = colour::keep_colours_on_stage(&replacements, &every_word);
     sort_by_year(&mut replacements);
+    lap.at("gen: replacements");
 
     let sopts = semantics::ShiftOpts { from: edge.from, to: edge.to, rate, count: None };
     let mut shifts: Vec<Value> = semantics::plan_shifts(planning, rng, sopts).iter().map(|x| serde_json::to_value(x).expect("shift")).collect();
@@ -642,6 +670,7 @@ pub fn generate_change_set(edge: &Edge, parent: &GenState, rng: &mut Rng) -> Res
         shifts.push(serde_json::to_value(&x).expect("shift"));
     }
     sort_by_year(&mut shifts);
+    lap.at("gen: shifts");
 
     let gp = parent.g(planning);
     let levellings = analogy::plan_levellings(&gp, &rules, rng, edge.from, edge.to, rate)?;
@@ -656,6 +685,7 @@ pub fn generate_change_set(edge: &Edge, parent: &GenState, rng: &mut Rng) -> Res
     let moods = moods::plan_moods(&gp, &mut derive(&[&label, "moods"]), edge.from, edge.to, rate, &replacements);
     let evidentials = evidentials::plan_evidentials(&gp, &mut derive(&[&label, "evidentials"]), edge.from, edge.to, rate, &grammaticalisations);
 
+    lap.at("gen: grammar plans");
     let candidate_depth = clen;
     Ok(GenChangeSet {
         child_id: edge.child_id.clone(),

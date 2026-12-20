@@ -36,7 +36,7 @@ pub fn push_step<'a>(history: &'a mut History, rule: &StepRule, before: &[Ph], a
     let from = word_to_ipa(before);
     let to = word_to_ipa(after);
     if applied && from == to { return history; }
-    history.steps.push(HistoryStep {
+    history.steps.push(std::sync::Arc::new(HistoryStep {
         rule_id: rule.id.clone(),
         stage_id: rule.stage_id.clone(),
         year: rule.year,
@@ -46,7 +46,7 @@ pub fn push_step<'a>(history: &'a mut History, rule: &StepRule, before: &[Ph], a
         to,
         applied,
         rest: Rest::new(),
-    });
+    }));
     history
 }
 

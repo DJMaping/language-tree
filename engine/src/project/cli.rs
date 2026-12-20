@@ -10,7 +10,9 @@ pub fn derive(args: &[String]) -> bool {
     let id = args[0].clone();
     let opt = |k: &str| args.iter().position(|a| a == k).and_then(|i| args.get(i + 1)).cloned();
     let root = opt("--root").map(PathBuf::from).unwrap_or_else(|| std::env::current_dir().unwrap());
+    let mut lap = super::evolve::Lap::new();
     let world = World::load(&root);
+    lap.at("world: load");
     let res = match opt("--year").map(|y| y.parse::<f64>().unwrap_or(f64::NAN)) {
         Some(y) => world.state_in_world(&id, y),
         None => world.end_state(&id),

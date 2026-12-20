@@ -412,6 +412,167 @@ pub fn matches(ph: Option<&Phoneme>, m: &Value) -> bool {
     true
 }
 
+// ---------------------------------------------------------------------------------------------------------------
+// `matches` compiled: the same tests in the same order, the matcher read once instead of at every segment
+// ---------------------------------------------------------------------------------------------------------------
+
+/// A feature value as JS sees `ph.f[key]`, borrowed.
+#[derive(Clone, Copy, Debug)]
+enum FValR<'a> { Undefined, Null, Bool(bool), Num(f64), Str(&'a str) }
+
+impl<'a> FValR<'a> {
+    fn of_value(v: &'a Value) -> FValR<'a> {
+        match v {
+            Value::Null => FValR::Null,
+            Value::Bool(b) => FValR::Bool(*b),
+            Value::Number(n) => FValR::Num(n.as_f64().unwrap()),
+            Value::String(s) => FValR::Str(s),
+            _ => FValR::Str("[object]"),
+        }
+    }
+    fn to_num(self) -> f64 {
+        match self { FValR::Undefined => f64::NAN, FValR::Null => 0.0, FValR::Bool(b) => b as u8 as f64, FValR::Num(n) => n, FValR::Str(s) => str_to_num(s) }
+    }
+}
+
+/// A feature key, resolved once (an unknown one reads the phoneme's extra features).
+#[derive(Clone, Debug)]
+enum FKey { Place, Manner, Voice, Lateral, Aspirated, Glottalised, Palatalised, Labialised, Long, Height, Back, Round, Nasal, Tone, Stress, Other }
+
+impl FKey {
+    fn of(k: &str) -> FKey {
+        match k {
+            "place" => FKey::Place, "manner" => FKey::Manner, "voice" => FKey::Voice, "lateral" => FKey::Lateral, "aspirated" => FKey::Aspirated,
+            "glottalised" => FKey::Glottalised, "palatalised" => FKey::Palatalised, "labialised" => FKey::Labialised, "long" => FKey::Long,
+            "height" => FKey::Height, "back" => FKey::Back, "round" => FKey::Round, "nasal" => FKey::Nasal, "tone" => FKey::Tone, "stress" => FKey::Stress,
+            _ => FKey::Other,
+        }
+    }
+}
+
+/// `feature(ph, key)` borrowed: the same answers.
+fn feature_r<'a>(ph: &'a Phoneme, key: &FKey, name: &str) -> FValR<'a> {
+    match &ph.f {
+        Features::C(c) => match key {
+            FKey::Place => FValR::Str(&c.place), FKey::Manner => FValR::Str(&c.manner), FKey::Voice => FValR::Bool(c.voice),
+            FKey::Lateral => FValR::Bool(c.lateral), FKey::Aspirated => FValR::Bool(c.aspirated), FKey::Glottalised => FValR::Bool(c.glottalised),
+            FKey::Palatalised => FValR::Bool(c.palatalised), FKey::Labialised => FValR::Bool(c.labialised), FKey::Long => FValR::Bool(c.long),
+            _ => c.extra.get(name).map_or(FValR::Undefined, FValR::of_value),
+        },
+        Features::V(v) => match key {
+            FKey::Height => FValR::Num(v.height), FKey::Back => FValR::Num(v.back), FKey::Round => FValR::Bool(v.round), FKey::Nasal => FValR::Bool(v.nasal),
+            FKey::Long => FValR::Bool(v.long), FKey::Tone => v.tone.map_or(FValR::Null, FValR::Num), FKey::Stress => FValR::Num(v.stress),
+            _ => v.extra.get(name).map_or(FValR::Undefined, FValR::of_value),
+        },
+    }
+}
+
+fn strict_eq_r(have: FValR, want: &Value) -> bool {
+    match (have, want) {
+        (FValR::Null, Value::Null) => true,
+        (FValR::Bool(a), Value::Bool(b)) => a == *b,
+        (FValR::Num(a), Value::Number(b)) => a == b.as_f64().unwrap(),
+        (FValR::Str(a), Value::String(b)) => a == b,
+        _ => false,
+    }
+}
+
+fn rel_r(have: FValR, want: &Value, ge: bool) -> bool {
+    if let (FValR::Str(a), Value::String(b)) = (have, want) {
+        let o = js::cmp16(a, b);
+        return if ge { o != std::cmp::Ordering::Less } else { o != std::cmp::Ordering::Greater };
+    }
+    let a = have.to_num();
+    let b = FValR::of_value(want).to_num();
+    if ge { a >= b } else { a <= b }
+}
+
+fn value_matches_r(have: FValR, want: &Value) -> bool {
+    match want {
+        Value::Object(o) => {
+            if let Some(n) = o.get("not") { return !value_matches_r(have, n); }
+            if let Some(m) = o.get("min") { if !rel_r(have, m, true) { return false; } }
+            if let Some(m) = o.get("max") { if !rel_r(have, m, false) { return false; } }
+            true
+        }
+        Value::Array(a) => a.iter().any(|w| strict_eq_r(have, w)),
+        w => strict_eq_r(have, w),
+    }
+}
+
+/// [`matches`] with its matcher read once: `Matcher::of(m).test(ph) == matches(ph, m)`, an unknown class panicking
+/// at the same point.
+#[derive(Clone, Debug)]
+pub enum Matcher {
+    /// not an object, or an `any` that is truthy but not an array
+    False,
+    /// a truthy `any` array: the rest of the matcher is not read
+    Any(Vec<Matcher>),
+    Obj {
+        is: Option<Vec<Option<String>>>,
+        class: Option<Vec<String>>,
+        ty: Option<Option<String>>,
+        feats: Vec<(FKeyName, Value)>,
+    },
+}
+
+/// A feature key and its name.
+#[derive(Clone, Debug)]
+pub struct FKeyName { key: FKey, name: String }
+
+impl Matcher {
+    pub fn of(m: &Value) -> Matcher {
+        let Some(o) = m.as_object() else { return Matcher::False };
+        Matcher::of_obj(o, &[])
+    }
+    /// The matcher without the keys in `skip` (as if they were removed from the object).
+    pub fn of_obj(o: &Map<String, Value>, skip: &[&str]) -> Matcher {
+        let get = |k: &str| if skip.contains(&k) { None } else { o.get(k) };
+        if let Some(any) = get("any") {
+            if crate::types::truthy(Some(any)) {
+                return match any.as_array() { Some(a) => Matcher::Any(a.iter().map(Matcher::of).collect()), None => Matcher::False };
+            }
+        }
+        let list = |v: &Value| -> Vec<Value> { if let Value::Array(a) = v { a.clone() } else { vec![v.clone()] } };
+        let is = get("is").map(|v| list(v).iter().map(|x| x.as_str().map(|s| s.to_string())).collect());
+        let class = get("class").map(|v| list(v).iter().map(|c| match c { Value::String(s) => s.clone(), other => js::JsStr::js_str(other) }).collect());
+        let ty = get("type").map(|t| t.as_str().map(|s| s.to_string()));
+        let mut feats = Vec::new();
+        for (key, want) in o {
+            if skip.contains(&key.as_str()) || matches!(key.as_str(), "type" | "is" | "class" | "any") { continue; }
+            feats.push((FKeyName { key: FKey::of(key), name: key.clone() }, want.clone()));
+        }
+        Matcher::Obj { is, class, ty, feats }
+    }
+    pub fn test(&self, ph: Option<&Phoneme>) -> bool {
+        let Some(ph) = ph else { return false };
+        match self {
+            Matcher::False => false,
+            Matcher::Any(subs) => subs.iter().any(|s| s.test(Some(ph))),
+            Matcher::Obj { is, class, ty, feats } => {
+                if let Some(is) = is {
+                    if !is.iter().any(|x| x.as_deref() == Some(ph.ipa.as_str())) { return false; }
+                }
+                if let Some(class) = class {
+                    let mut hit = false;
+                    for name in class {
+                        if in_class(ph, name).unwrap_or_else(|e| panic!("{}", e)) { hit = true; break; }
+                    }
+                    if !hit { return false; }
+                }
+                if let Some(t) = ty {
+                    let have = match ph.kind { PhType::C => "C", PhType::V => "V" };
+                    if t.as_deref() != Some(have) { return false; }
+                }
+                for (k, want) in feats {
+                    if !value_matches_r(feature_r(ph, &k.key, &k.name), want) { return false; }
+                }
+                true
+            }
+        }
+    }
+}
+
 pub const NATURAL_CLASSES: [&str; 25] = [
     "vowel", "consonant", "obstruent", "sonorant", "stop", "fricative", "affricate", "nasal", "liquid", "lateral", "rhotic",
     "glide", "voiced", "voiceless", "coronal", "labial", "dorsal", "guttural", "sibilant", "frontVowel", "backVowel",

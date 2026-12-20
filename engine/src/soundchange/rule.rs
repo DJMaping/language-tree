@@ -2,11 +2,11 @@
 //!
 //! Rules apply SIMULTANEOUSLY within themselves (every site is found on the word as it was before the rule ran) and
 //! SEQUENTIALLY to each other. Word edges are real positions: the word is padded with boundary sentinels.
-use crate::features::{apply_delta, consonant, feature, matches, parse_word, vowel, FVal};
+use crate::features::{apply_delta, consonant, feature, parse_word, vowel, FVal, Matcher};
 use crate::js::{is_js_space, num_to_string, JsStr};
 use crate::jsmath;
 use crate::rng::hash_string;
-use crate::types::{truthy, ConsF, Ph, PhType, Rest, Rule, VowF};
+use crate::types::{truthy, ConsF, Ph, PhType, Phoneme, Rest, Rule, VowF};
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
 
@@ -37,75 +37,132 @@ fn t(v: Option<&Value>) -> bool { truthy(v) }
 // Matching
 // ---------------------------------------------------------------------------------------------------------------
 
+/// A padded position, borrowed: `None` is the boundary sentinel.
+type PS<'a> = Option<&'a Ph>;
+
 /// `segmentMatches(seg, m)`. `seg` None is a position past the padded word (JS undefined); Err is the JS TypeError
 /// when a stress condition reads it.
 pub fn segment_matches(seg: Option<&Seg>, m: &Value) -> Result<bool, String> {
-    if !t(Some(m)) { return Ok(true); }
-    // negation and disjunction come before the boundary guard (the spirant law must hold word-initially)
-    if let Some(n) = m.get("not") { return Ok(!segment_matches(seg, n)?); }
-    if t(m.get("any")) {
-        let Some(list) = m.get("any").and_then(|a| a.as_array()) else { return Err("m.any.some is not a function".into()) };
-        for sub in list { if segment_matches(seg, sub)? { return Ok(true); } }
-        return Ok(false);
-    }
-    if m.get("boundary").and_then(|b| b.as_str()) == Some("#") { return Ok(matches!(seg, Some(Seg::B))); }
-    if matches!(seg, Some(Seg::B)) { return Ok(false); }
-    if let Some(st) = m.get("stress") {
-        let Some(seg) = seg else { return Err(UNDEF_TYPE.into()) };
-        let p = seg.ph().unwrap();
-        let s = match p.vow() { Some(v) => if v.stress == 0.0 || v.stress.is_nan() { 0.0 } else { v.stress }, None => -1.0 };
-        if st.as_str() == Some("stressed") && s != 1.0 { return Ok(false); }
-        if st.as_str() == Some("unstressed") && s != 0.0 { return Ok(false); }
-        if let Some(n) = st.as_f64() { if s != n { return Ok(false); } }
-    }
-    // the feature part: the matcher without boundary, stress and optional (null when nothing is left)
-    let obj = match m.as_object() { Some(o) => o, None => return Ok(true) };
-    let strip = obj.contains_key("boundary") || obj.contains_key("stress") || obj.contains_key("optional");
-    let ph = seg.and_then(|s| s.ph()).map(|p| &**p);
-    if !strip { return Ok(if obj.is_empty() { true } else { matches(ph, m) }); }
-    let mut rest = obj.clone();
-    rest.shift_remove("boundary"); rest.shift_remove("stress"); rest.shift_remove("optional");
-    if rest.is_empty() { return Ok(true); }
-    Ok(matches(ph, &Value::Object(rest)))
+    let ps: Option<PS> = seg.map(|s| match s { Seg::B => None, Seg::P(p) => Some(p) });
+    SegMatcher::of(m).test(ps)
 }
 
-fn at(padded: &[Seg], i: isize) -> Option<&Seg> { if i < 0 { None } else { padded.get(i as usize) } }
+/// The stress a matcher asks for.
+#[derive(Clone, Debug)]
+pub struct StressReq { stressed: bool, unstressed: bool, num: Option<f64> }
+
+/// A `segmentMatches` matcher read once: `SegMatcher::of(m).test(seg)` is `segmentMatches(seg, m)`, an `any` that
+/// is not an array failing when it is reached, as in the JS.
+#[derive(Clone, Debug)]
+pub enum SegMatcher {
+    /// `!m`
+    True,
+    Not(Box<SegMatcher>),
+    Any(Vec<SegMatcher>),
+    /// a truthy `any` that is not an array
+    AnyErr,
+    /// `boundary: '#'`
+    Boundary,
+    /// a segment (never the boundary); `stress` present (any value) needs one; `feat` None: no features left
+    Seg { stress: Option<StressReq>, feat: Option<Matcher> },
+}
+
+impl SegMatcher {
+    pub fn of(m: &Value) -> SegMatcher {
+        if !t(Some(m)) { return SegMatcher::True; }
+        if let Some(n) = m.get("not") { return SegMatcher::Not(Box::new(SegMatcher::of(n))); }
+        if t(m.get("any")) {
+            return match m.get("any").and_then(|a| a.as_array()) { Some(list) => SegMatcher::Any(list.iter().map(SegMatcher::of).collect()), None => SegMatcher::AnyErr };
+        }
+        if m.get("boundary").and_then(|b| b.as_str()) == Some("#") { return SegMatcher::Boundary; }
+        let stress = m.get("stress").map(|st| StressReq { stressed: st.as_str() == Some("stressed"), unstressed: st.as_str() == Some("unstressed"), num: st.as_f64() });
+        let feat = match m.as_object() {
+            None => None,
+            Some(obj) => {
+                let strip = obj.contains_key("boundary") || obj.contains_key("stress") || obj.contains_key("optional");
+                if !strip {
+                    if obj.is_empty() { None } else { Some(Matcher::of(m)) }
+                } else if obj.keys().all(|k| k == "boundary" || k == "stress" || k == "optional") { None } else {
+                    Some(Matcher::of_obj(obj, &["boundary", "stress", "optional"]))
+                }
+            }
+        };
+        SegMatcher::Seg { stress, feat }
+    }
+
+    /// `segmentMatches(ph, m)` on a phoneme.
+    pub fn test_ph(&self, ph: &Ph) -> Result<bool, String> { self.test(Some(Some(ph))) }
+
+    /// `seg`: None past the word, `Some(None)` the boundary.
+    fn test(&self, seg: Option<PS>) -> Result<bool, String> {
+        match self {
+            SegMatcher::True => Ok(true),
+            SegMatcher::Not(n) => Ok(!n.test(seg)?),
+            SegMatcher::Any(list) => { for sub in list { if sub.test(seg)? { return Ok(true); } } Ok(false) }
+            SegMatcher::AnyErr => Err("m.any.some is not a function".into()),
+            SegMatcher::Boundary => Ok(matches!(seg, Some(None))),
+            SegMatcher::Seg { stress, feat } => {
+                if matches!(seg, Some(None)) { return Ok(false); }
+                if let Some(st) = stress {
+                    let Some(Some(p)) = seg else { return Err(UNDEF_TYPE.into()) };
+                    let s = match p.vow() { Some(v) => if v.stress == 0.0 || v.stress.is_nan() { 0.0 } else { v.stress }, None => -1.0 };
+                    if st.stressed && s != 1.0 { return Ok(false); }
+                    if st.unstressed && s != 0.0 { return Ok(false); }
+                    if let Some(n) = st.num { if s != n { return Ok(false); } }
+                }
+                match feat {
+                    None => Ok(true),
+                    Some(f) => Ok(f.test(seg.flatten().map(|p| &**p))),
+                }
+            }
+        }
+    }
+}
+
+fn at<'p, 'a>(padded: &'p [PS<'a>], i: isize) -> Option<PS<'a>> { if i < 0 { None } else { padded.get(i as usize).copied() } }
+
+/// `rule.a` read once: `isEmpty(a)`, or the sequence of matchers `matchTarget` walks.
+#[derive(Clone, Debug)]
+enum Target { Empty, Seq(Vec<SegMatcher>) }
+
+impl Target {
+    fn of(a: &Value) -> Target {
+        if is_empty(Some(a)) { return Target::Empty; }
+        if t(a.get("seq")) {
+            return Target::Seq(a["seq"].as_array().map(|v| v.iter().map(SegMatcher::of).collect()).unwrap_or_default());
+        }
+        Target::Seq(vec![SegMatcher::of(if t(a.get("match")) { &a["match"] } else { a })])
+    }
+}
 
 /// `matchTarget(padded, i, a)`: segments consumed, or -1.
-fn match_target(padded: &[Seg], i: isize, a: &Value) -> Result<isize, String> {
-    if is_empty(Some(a)) { return Ok(0); }
-    let one;
-    let seq: &[Value] = if t(a.get("seq")) {
-        a["seq"].as_array().map(|v| v.as_slice()).unwrap_or(&[])
-    } else {
-        one = [if t(a.get("match")) { a["match"].clone() } else { a.clone() }];
-        &one
-    };
+fn match_target(padded: &[PS], i: isize, a: &Target) -> Result<isize, String> {
+    let Target::Seq(seq) = a else { return Ok(0) };
     for (k, m) in seq.iter().enumerate() {
-        if !segment_matches(at(padded, i + k as isize), m)? { return Ok(-1); }
+        if !m.test(at(padded, i + k as isize))? { return Ok(-1); }
     }
     Ok(seq.len() as isize)
 }
 
-/// `matchBefore`: env.before[last] is adjacent to the target.
-fn match_before(padded: &[Seg], i: isize, before: Option<&Value>) -> Result<bool, String> {
-    let Some(list) = before.and_then(|b| b.as_array()) else { return Ok(true) };
+/// `matchBefore`: env.before[last] is adjacent to the target. `before` None: not an array.
+fn match_before(padded: &[PS], i: isize, before: Option<&[SegMatcher]>) -> Result<bool, String> {
+    let Some(list) = before else { return Ok(true) };
     if list.is_empty() { return Ok(true); }
     let n = list.len() as isize;
     for (k, m) in list.iter().enumerate() {
         let idx = i - n + k as isize;
         if idx < 0 { return Ok(false); }
-        if !segment_matches(at(padded, idx), m)? { return Ok(false); }
+        if !m.test(at(padded, idx))? { return Ok(false); }
     }
     Ok(true)
 }
 
 /// `matchAfter`: env.after[0] is adjacent to the target.
-fn match_after(padded: &[Seg], i: isize, after: Option<&Value>) -> Result<bool, String> {
-    let Some(list) = after.and_then(|b| b.as_array()) else { return Ok(true) };
+fn match_after(padded: &[PS], i: isize, after: Option<&[SegMatcher]>) -> Result<bool, String> {
+    let Some(list) = after else { return Ok(true) };
     for (k, m) in list.iter().enumerate() {
         let Some(seg) = at(padded, i + k as isize) else { return Ok(false) };
-        if !segment_matches(Some(seg), m)? { return Ok(false); }
+        if !m.test(Some(seg))? { return Ok(false); }
     }
     Ok(true)
 }
@@ -166,21 +223,21 @@ fn is_relative(s: &str) -> bool {
 }
 
 /// The JS `padded.slice(i, i + len)`.
-fn slice(padded: &[Seg], i: isize, len: isize) -> Vec<Seg> {
+fn slice(padded: &[PS], i: isize, len: isize) -> Vec<Seg> {
     let n = padded.len() as isize;
     let s = i.clamp(0, n) as usize;
     let e = (i + len).clamp(0, n) as usize;
-    if e <= s { Vec::new() } else { padded[s..e].to_vec() }
+    if e <= s { Vec::new() } else { padded[s..e].iter().map(|p| match p { None => Seg::B, Some(p) => Seg::P((*p).clone()) }).collect() }
 }
 
 /// `transform(padded, i, len, b)`: the replacement segments for one match.
-fn transform(padded: &[Seg], i: isize, len: isize, b: &Value) -> Result<Vec<Seg>, String> {
+fn transform(padded: &[PS], i: isize, len: isize, b: &Value, memo: &Memo) -> Result<Vec<Seg>, String> {
     let matched = slice(padded, i, len);
     if is_empty(Some(b)) { return Ok(Vec::new()); }
     if t(b.get("swap")) { let mut m = matched; m.reverse(); return Ok(m); }
     if let Some(set) = b.get("set") {
         let spec = match set { Value::Array(a) => a.iter().map(|v| if v.is_null() { String::new() } else { v.js_str() }).collect::<String>(), v => v.js_str() };
-        let segs = parse_word(&spec)?;
+        let segs: Vec<Phoneme> = memo.set.get_or_init(|| parse_word(&spec)).clone()?;
         // vowels inherit the suprasegmentals (stress, tone) of what they replace; length and nasality do not
         let donor = matched.iter().filter_map(|s| s.ph()).find(|p| p.kind == PhType::V).cloned();
         return Ok(segs.into_iter().map(|s| {
@@ -203,19 +260,19 @@ fn transform(padded: &[Seg], i: isize, len: isize, b: &Value) -> Result<Vec<Seg>
             Some(_) => return Err("features is not iterable".into()),
         };
         let nearest = asm.get("nearest").filter(|v| t(Some(v)));
-        let mut donor: Option<&Seg> = if from_after { at(padded, i + len) } else { at(padded, i - 1) };
+        let mut donor: Option<PS> = if from_after { at(padded, i + len) } else { at(padded, i - 1) };
         if let Some(nr) = nearest {
             let step: isize = if from_after { 1 } else { -1 };
             let mut j: isize = if from_after { i + len } else { i - 1 };
             let want = nr.js_str();
-            while j >= 0 && (j as usize) < padded.len() && !padded[j as usize].is_b() {
-                let ty = match padded[j as usize].ph().unwrap().kind { PhType::C => "C", PhType::V => "V" };
+            while j >= 0 && (j as usize) < padded.len() && padded[j as usize].is_some() {
+                let ty = match padded[j as usize].unwrap().kind { PhType::C => "C", PhType::V => "V" };
                 if ty == want { break; }
                 j += step;
             }
             donor = at(padded, j);
         }
-        let Some(Seg::P(d)) = donor else { return Ok(matched) };
+        let Some(Some(d)) = donor else { return Ok(matched) };
         let mut delta = Map::new();
         for f in &features { if let Some(v) = fval_value(feature(d, f)) { delta.insert(f.clone(), v); } }
         let delta = Value::Object(delta);
@@ -227,10 +284,10 @@ fn transform(padded: &[Seg], i: isize, len: isize, b: &Value) -> Result<Vec<Seg>
             Value::String(s) => s.parse::<usize>().ok().filter(|_| s == &s.parse::<usize>().unwrap().to_string()), _ => None };
         let Some(Seg::P(survivor)) = idx.and_then(|k| matched.get(k)) else { return Ok(matched) };
         let survivor = Seg::P(survivor.clone());
-        return Ok(vec![if t(b.get("delta")) { apply_delta_seg(&survivor, &b["delta"]) } else { survivor }]);
+        return Ok(vec![if t(b.get("delta")) { memo.delta_seg(&survivor, &b["delta"]) } else { survivor }]);
     }
     if t(b.get("delta")) {
-        return Ok(matched.iter().map(|s| if s.is_b() { Seg::B } else { apply_delta_seg(s, &b["delta"]) }).collect());
+        return Ok(matched.iter().map(|s| if s.is_b() { Seg::B } else { memo.delta_seg(s, &b["delta"]) }).collect());
     }
     Ok(matched)
 }
@@ -263,13 +320,115 @@ pub struct ApplyResult {
     pub skipped: Option<&'static str>,
 }
 
+/// What [`apply_compiled`] found: the word changed, or not (and why, as `skipped`).
+#[derive(Clone, Debug)]
+pub enum Applied {
+    Yes { segments: Vec<Ph>, sites: f64 },
+    /// nothing applied: `skipped` is 'conditions', 'diffusion' or None
+    No(Option<&'static str>),
+}
+
+/// The frequency and domain gates, read once.
+#[derive(Clone, Debug)]
+struct Conds { max_rank: Option<f64>, min_rank: Option<f64>, domains: Option<Value>, pos: Option<Value> }
+
+/// A rule read once for applying to many words: `apply_compiled(w, &CompiledRule::of(rule), ctx)` is
+/// `apply_rule(w, rule, ctx)`.
+#[derive(Clone, Debug)]
+pub struct CompiledRule<'r> {
+    pub rule: &'r Rule,
+    insertion: bool,
+    target: Target,
+    before: Option<Vec<SegMatcher>>,
+    after: Option<Vec<SegMatcher>>,
+    conds: Option<Conds>,
+    memo: Memo,
+}
+
+/// What a rule's `b` makes, kept between words: the parsed `set`, and `applyDelta` of each phoneme (by its features;
+/// a new phoneme object is made from it every time, as the JS makes one).
+#[derive(Clone, Debug, Default)]
+struct Memo {
+    set: std::cell::OnceCell<Result<Vec<Phoneme>, String>>,
+    delta: std::cell::RefCell<std::collections::HashMap<PhKey, Phoneme>>,
+}
+
+/// The features `applyDelta` reads of a phoneme (its kind and named features), as a key.
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+enum PhKey { C(PhType, String, String, u8), V(PhType, u64, u64, u8, Option<u64>, u64) }
+
+fn ph_key(p: &Phoneme) -> Option<PhKey> {
+    match &p.f {
+        crate::types::Features::C(c) => {
+            if !c.extra.is_empty() { return None; }
+            let bits = [c.voice, c.lateral, c.aspirated, c.glottalised, c.palatalised, c.labialised, c.long].iter().enumerate().fold(0u8, |m, (i, b)| m | ((*b as u8) << i));
+            Some(PhKey::C(p.kind, c.place.clone(), c.manner.clone(), bits))
+        }
+        crate::types::Features::V(v) => {
+            if !v.extra.is_empty() { return None; }
+            let bits = (v.round as u8) | ((v.nasal as u8) << 1) | ((v.long as u8) << 2);
+            Some(PhKey::V(p.kind, v.height.to_bits(), v.back.to_bits(), bits, v.tone.map(|t| t.to_bits()), v.stress.to_bits()))
+        }
+    }
+}
+
+impl Memo {
+    /// `applyDelta(seg, delta)` for the rule's own delta.
+    fn delta_seg(&self, seg: &Seg, delta: &Value) -> Seg {
+        let Seg::P(p) = seg else { return apply_delta_seg(seg, delta) };
+        let Some(k) = ph_key(p) else { return apply_delta_seg(seg, delta) };
+        if let Some(done) = self.delta.borrow().get(&k) { return Seg::P(Arc::new(done.clone())); }
+        let made = apply_delta(p, Some(delta));
+        self.delta.borrow_mut().insert(k, made.clone());
+        Seg::P(Arc::new(made))
+    }
+}
+
+impl<'r> CompiledRule<'r> {
+    pub fn of(rule: &'r Rule) -> CompiledRule<'r> {
+        let side = |k: &str| env_side(rule, k).and_then(|b| b.as_array()).map(|l| l.iter().map(SegMatcher::of).collect());
+        let c = &rule.conditions;
+        let numv = |v: &Value| v.as_f64().unwrap_or_else(|| crate::js::str_to_num(&v.js_str()));
+        let conds = if !t(Some(c)) { None } else {
+            Some(Conds {
+                max_rank: c.get("maxRank").filter(|v| !v.is_null()).map(numv),
+                min_rank: c.get("minRank").filter(|v| !v.is_null()).map(numv),
+                domains: if t(c.get("domains")) { Some(c["domains"].clone()) } else { None },
+                pos: if t(c.get("pos")) { Some(c["pos"].clone()) } else { None },
+            })
+        };
+        CompiledRule { rule, insertion: is_empty(Some(&rule.a)), target: Target::of(&rule.a), before: side("before"), after: side("after"), conds, memo: Memo::default() }
+    }
+
+    /// Frequency and domain gates.
+    fn passes_conditions(&self, ctx: &RuleCtx) -> bool {
+        let Some(c) = &self.conds else { return true };
+        if let Some(m) = c.max_rank { if !(ctx.rank <= m) { return false; } }
+        if let Some(m) = c.min_rank { if !(ctx.rank >= m) { return false; } }
+        let includes = |list: &Value, x: Option<&str>| -> bool {
+            match (list, x) { (Value::Array(a), Some(x)) => a.iter().any(|v| v.as_str() == Some(x)), (Value::String(s), Some(x)) => s.contains(x), _ => false }
+        };
+        if let Some(d) = &c.domains { if !includes(d, ctx.domain) { return false; } }
+        if let Some(p) = &c.pos { if !includes(p, ctx.pos) { return false; } }
+        true
+    }
+}
+
 /// `applyRule(segments, rule, ctx)`. Err is what the JS would throw (an unparsable `set`, a stress test past the word).
 pub fn apply_rule(segments: &[Ph], rule: &Rule, ctx: &RuleCtx) -> Result<ApplyResult, String> {
-    if !passes_conditions(rule, ctx) { return Ok(ApplyResult { segments: segments.to_vec(), applied: false, sites: 0.0, skipped: Some("conditions") }); }
+    Ok(match apply_compiled(segments, &CompiledRule::of(rule), ctx)? {
+        Applied::Yes { segments, sites } => ApplyResult { segments, applied: true, sites, skipped: None },
+        Applied::No(skipped) => ApplyResult { segments: segments.to_vec(), applied: false, sites: 0.0, skipped },
+    })
+}
+
+/// [`apply_rule`] on a compiled rule, the unchanged word not copied.
+pub fn apply_compiled(segments: &[Ph], rule: &CompiledRule, ctx: &RuleCtx) -> Result<Applied, String> {
+    if !rule.passes_conditions(ctx) { return Ok(Applied::No(Some("conditions"))); }
     // the diffusion draw comes after the match: a word can only escape a change it was eligible for
     let result = match_and_transform(segments, rule)?;
-    if result.applied && !passes_probability(rule, ctx) {
-        return Ok(ApplyResult { segments: segments.to_vec(), applied: false, sites: 0.0, skipped: Some("diffusion") });
+    if let Applied::Yes { .. } = result {
+        if !passes_probability(rule.rule, ctx) { return Ok(Applied::No(Some("diffusion"))); }
     }
     Ok(result)
 }
@@ -277,77 +436,72 @@ pub fn apply_rule(segments: &[Ph], rule: &Rule, ctx: &RuleCtx) -> Result<ApplyRe
 fn env_side<'a>(rule: &'a Rule, k: &str) -> Option<&'a Value> { rule.env.get(k) }
 
 /// `anySite(padded, rule)`: whether the rule has anywhere to apply, without building anything.
-fn any_site(padded: &[Seg], rule: &Rule) -> Result<bool, String> {
-    let insertion = is_empty(Some(&rule.a));
-    let (before, after) = (env_side(rule, "before"), env_side(rule, "after"));
+fn any_site(padded: &[PS], rule: &CompiledRule) -> Result<bool, String> {
+    let insertion = rule.insertion;
+    let (before, after) = (rule.before.as_deref(), rule.after.as_deref());
     for i in 0..padded.len() as isize {
-        if padded[i as usize].is_b() {
+        if padded[i as usize].is_none() {
             if insertion && match_before(padded, i, before)? && match_after(padded, i, after)? { return Ok(true); }
             continue;
         }
-        let len = match_target(padded, i, &rule.a)?;
+        let len = match_target(padded, i, &rule.target)?;
         if len >= 0 && (insertion || len > 0) && match_before(padded, i, before)? && match_after(padded, i + len.max(0), after)? { return Ok(true); }
     }
     Ok(false)
 }
 
-fn match_and_transform(segments: &[Ph], rule: &Rule) -> Result<ApplyResult, String> {
-    let mut padded = Vec::with_capacity(segments.len() + 2);
-    padded.push(Seg::B);
-    padded.extend(segments.iter().map(|p| Seg::P(p.clone())));
-    padded.push(Seg::B);
-    if !any_site(&padded, rule)? { return Ok(ApplyResult { segments: segments.to_vec(), applied: false, sites: 0.0, skipped: None }); }
-    let insertion = is_empty(Some(&rule.a));
-    let (before, after) = (env_side(rule, "before"), env_side(rule, "after"));
+fn match_and_transform(segments: &[Ph], rule: &CompiledRule) -> Result<Applied, String> {
+    // the padded word: on the stack when it fits
+    let mut stack: [PS; 32] = [None; 32];
+    let mut heap: Vec<PS> = Vec::new();
+    let padded: &[PS] = if segments.len() + 2 <= stack.len() {
+        for (k, p) in segments.iter().enumerate() { stack[k + 1] = Some(p); }
+        &stack[..segments.len() + 2]
+    } else {
+        heap.reserve(segments.len() + 2);
+        heap.push(None);
+        heap.extend(segments.iter().map(Some));
+        heap.push(None);
+        &heap
+    };
+    if !any_site(padded, rule)? { return Ok(Applied::No(None)); }
+    let insertion = rule.insertion;
+    let b = &rule.rule.b;
+    let (before, after) = (rule.before.as_deref(), rule.after.as_deref());
     let mut out: Vec<Seg> = Vec::new();
     let mut sites = 0.0;
     let n = padded.len() as isize;
     let mut i: isize = 0;
     while i < n {
-        if padded[i as usize].is_b() {
+        if padded[i as usize].is_none() {
             // boundaries are positions, never emitted; a zero-width insertion may be anchored at one
             if insertion && match_before(&padded, i, before)? && match_after(&padded, i, after)? {
-                out.extend(transform(&padded, i, 0, &rule.b)?);
+                out.extend(transform(&padded, i, 0, b, &rule.memo)?);
                 sites += 1.0;
             }
             i += 1;
             continue;
         }
-        let len = match_target(&padded, i, &rule.a)?;
+        let len = match_target(&padded, i, &rule.target)?;
         let env_ok = len >= 0 && match_before(&padded, i, before)? && match_after(&padded, i + len.max(0), after)?;
         if env_ok && insertion {
-            out.extend(transform(&padded, i, 0, &rule.b)?);
+            out.extend(transform(&padded, i, 0, b, &rule.memo)?);
             sites += 1.0;
-            out.push(padded[i as usize].clone());
+            out.push(Seg::P(padded[i as usize].unwrap().clone()));
             i += 1;
             continue;
         }
         if env_ok && len > 0 {
-            out.extend(transform(&padded, i, len, &rule.b)?);
+            out.extend(transform(&padded, i, len, b, &rule.memo)?);
             sites += 1.0;
             i += len;
             continue;
         }
-        out.push(padded[i as usize].clone());
+        out.push(Seg::P(padded[i as usize].unwrap().clone()));
         i += 1;
     }
     let result: Vec<Ph> = out.into_iter().filter_map(|s| if let Seg::P(p) = s { Some(p) } else { None }).collect();
-    Ok(ApplyResult { segments: result, applied: sites > 0.0, sites, skipped: None })
-}
-
-/// Frequency and domain gates.
-fn passes_conditions(rule: &Rule, ctx: &RuleCtx) -> bool {
-    let c = &rule.conditions;
-    if !t(Some(c)) { return true; }
-    let numv = |v: &Value| v.as_f64().unwrap_or_else(|| crate::js::str_to_num(&v.js_str()));
-    if let Some(m) = c.get("maxRank").filter(|v| !v.is_null()) { if !(ctx.rank <= numv(m)) { return false; } }
-    if let Some(m) = c.get("minRank").filter(|v| !v.is_null()) { if !(ctx.rank >= numv(m)) { return false; } }
-    let includes = |list: &Value, x: Option<&str>| -> bool {
-        match (list, x) { (Value::Array(a), Some(x)) => a.iter().any(|v| v.as_str() == Some(x)), (Value::String(s), Some(x)) => s.contains(x), _ => false }
-    };
-    if t(c.get("domains")) && !includes(&c["domains"], ctx.domain) { return false; }
-    if t(c.get("pos")) && !includes(&c["pos"], ctx.pos) { return false; }
-    true
+    Ok(if sites > 0.0 { Applied::Yes { segments: result, sites } } else { Applied::No(None) })
 }
 
 /// Lexical diffusion: a per-LEXEME draw from the rule id and the word's key, never from a running stream.

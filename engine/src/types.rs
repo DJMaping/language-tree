@@ -17,7 +17,43 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::sync::Arc;
 
-pub type Rest = IndexMap<String, Value>;
+/// The keys of an object beyond its fixed fields, in insertion order. Shared copy-on-write: cloning an entry (which
+/// the lexicon passes do for every word on every edge) copies a pointer; the first change copies the map.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Rest(Arc<IndexMap<String, Value>>);
+
+impl Rest {
+    pub fn new() -> Rest { Rest::default() }
+}
+impl std::ops::Deref for Rest {
+    type Target = IndexMap<String, Value>;
+    fn deref(&self) -> &IndexMap<String, Value> { &self.0 }
+}
+impl std::ops::DerefMut for Rest {
+    fn deref_mut(&mut self) -> &mut IndexMap<String, Value> { Arc::make_mut(&mut self.0) }
+}
+impl From<IndexMap<String, Value>> for Rest {
+    fn from(m: IndexMap<String, Value>) -> Rest { Rest(Arc::new(m)) }
+}
+impl FromIterator<(String, Value)> for Rest {
+    fn from_iter<I: IntoIterator<Item = (String, Value)>>(it: I) -> Rest { Rest(Arc::new(it.into_iter().collect())) }
+}
+impl<'a> IntoIterator for &'a Rest {
+    type Item = (&'a String, &'a Value);
+    type IntoIter = indexmap::map::Iter<'a, String, Value>;
+    fn into_iter(self) -> Self::IntoIter { self.0.iter() }
+}
+impl IntoIterator for Rest {
+    type Item = (String, Value);
+    type IntoIter = indexmap::map::IntoIter<String, Value>;
+    fn into_iter(self) -> Self::IntoIter { Arc::unwrap_or_clone(self.0).into_iter() }
+}
+impl Serialize for Rest {
+    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> { self.0.serialize(s) }
+}
+impl<'de> Deserialize<'de> for Rest {
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Rest, D::Error> { Ok(Rest(Arc::new(IndexMap::deserialize(d)?))) }
+}
 
 fn is_empty(m: &Rest) -> bool { m.is_empty() }
 
@@ -290,7 +326,9 @@ pub struct History {
     pub root_id: String,
     pub proto_form: String,
     pub proto_stage: String,
-    pub steps: Vec<HistoryStep>,
+    /// Shared between a history and its forks (a step is never changed once pushed): forking a word's history on
+    /// every edge copies pointers, not strings.
+    pub steps: Vec<Arc<HistoryStep>>,
     #[serde(flatten, skip_serializing_if = "is_empty", default)]
     pub rest: Rest,
 }
