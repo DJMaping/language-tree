@@ -41,3 +41,6 @@ tools/renamer/source/
 tools/renamer/autonames/
 tools/renamer/current/
 data/placenames/local/
+
+# Rust workspace build output (engine, translator, sim)
+/target/

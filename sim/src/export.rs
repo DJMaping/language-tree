@@ -184,7 +184,7 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, links: &Links, cha
             "accentOf": accent_of.get(&l.id).map(|n| format!("sim-{n}")),
         }));
     }
-    std::fs::write(dir.join("languages.json"), serde_json::to_string(&json!({
+    std::fs::write(dir.join("languages.json"), crate::jsonord::to_string(&json!({
         "_readme": "Languages found by the simulation (sim/). x, y on the 1000 x 500 grid. 'how': split from its parent, arrived (a people's speech new to the area), first (there at the start). 'knownToHistorians': share of its centuries spent inside a named state on DJ's maps. Names: 'chart' = matched to DJ's chart language on his maps; 'ancestor' = the run's ancestor of one; 'invented' = made from two words (the kind of land it sat on, and 'man', 'tongue', 'say', 'mouth' or 'name') in its nearest living chart relative, from data/views.json, so a lost language sounds like its family; 'placeholder' = the nearest canon town (older peoples outside DJ's families). 'accentOf' (living languages only): in 1765 this is an accent of that state's national language, not a separate language (DJ: a modern country has one language with accents).",
         "run": name,
         "params": run.params,
@@ -268,7 +268,7 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, links: &Links, cha
         })
     }).filter(|v| v["share"].as_f64().unwrap_or(0.0) >= 0.02).collect();
     engine.sort_by_key(|v| v["id"].as_str().map(|s| s.to_string()));
-    std::fs::write(dir.join("contact-for-engine.json"), serde_json::to_string_pretty(&json!({
+    std::fs::write(dir.join("contact-for-engine.json"), crate::jsonord::to_string_pretty(&json!({
         "_readme": "The run's contact between chart languages, century by century, in the shape of data/history/contact.json 'map' (kind, from, year, until, share, strength). Many small dated batches instead of one per arrow (DJ: words build up slowly from many sources). NOT wired in: copying it into data/history/contact.json needs DJ's go-ahead. Strength per batch is a first guess (sim/src/export.rs).",
         "map": engine,
     }))?)?;
@@ -289,12 +289,12 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, links: &Links, cha
                 "donorShares": d.iter().map(|(k, x)| json!({"from": k, "share": (x / tot.max(1e-9) * 100.0).round() / 100.0})).collect::<Vec<_>>(),
             }));
         }
-        std::fs::write(dir.join("loan-layers.json"), serde_json::to_string_pretty(&json!({
+        std::fs::write(dir.join("loan-layers.json"), crate::jsonord::to_string_pretty(&json!({
             "_readme": "Per chart language: its loan layers century by century (from contact-for-engine.json) and each donor's share of all its contact. Not wired into the word engine (held for DJ).",
             "languages": out,
         }))?)?;
     }
-    std::fs::write(dir.join("contact.json"), serde_json::to_string(&json!({
+    std::fs::write(dir.join("contact.json"), crate::jsonord::to_string(&json!({
         "_readme": "Contact between languages, a batch per century per pair: substrate = the old speech of people who shifted; superstrate = rulers' speech over their subjects'; areal = a lasting minority beside the main speech. 'speakers' = people involved that century (the weight of the batch). Meant for the word engine as many small dated loan layers (DJ: words build up slowly from many sources); fromChart/toChart where both ends are chart languages.",
         "batches": batches,
     }))?)?;
@@ -405,7 +405,7 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, links: &Links, cha
             }));
         }
         lost.sort_by(|a, b| b["peakKm2"].as_f64().partial_cmp(&a["peakKm2"].as_f64()).unwrap().then_with(|| a["id"].as_str().cmp(&b["id"].as_str())));
-        std::fs::write(dir.join("lost-languages.json"), serde_json::to_string_pretty(&json!({
+        std::fs::write(dir.join("lost-languages.json"), crate::jsonord::to_string_pretty(&json!({
             "_readme": "Languages that covered 50,000 km2 or more at their peak and died out leaving no living descendant, biggest first. 'ending': merged into a kindred language (levelled away, like Occitan into French) or replaced by another people's language (shift). Names are placeholders from the nearest canon town unless the run matched them to the chart. Pictures: maps/lost/.",
             "count": lost.len(),
             "languages": lost,
@@ -513,7 +513,7 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, links: &Links, cha
                 "km2": w.round(),
             }));
         }
-        std::fs::write(dir.join("environment.json"), serde_json::to_string_pretty(&json!({
+        std::fs::write(dir.join("environment.json"), crate::jsonord::to_string_pretty(&json!({
             "_readme": "Where each chart language was spoken: mean annual temperature (rough, from the Koppen climate of its land), tree cover (0-1) and the share of its land that is high ground (DJ's topography bands 6-7). From DJ's 1765 map where the language is on it, else its matched land in the run at the middle of its life. A language not listed takes its parent's. Read by the word engine (data/history/environment.json, a copy).",
             "languages": env,
         }))?)?;
@@ -605,13 +605,13 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, links: &Links, cha
             std::fs::create_dir_all(dir.join("maps"))?;
             crate::render::century_png(run, land, &run.snapshots[k], Some(&h.labels[k]), &labels, &dir.join("maps/creole-proposals.png"))?;
         }
-        std::fs::write(dir.join("creole-proposals.json"), serde_json::to_string_pretty(&json!({
+        std::fs::write(dir.join("creole-proposals.json"), crate::jsonord::to_string_pretty(&json!({
             "_readme": "Proposals only, for DJ to approve (nothing is added to the chart). Where a creole could have formed: kind colony = a coast ruled from another landmass by another people (Earth: Haitian, Mauritian, Krio); kind trade = a coast linked by sea to another landmass's coast of another people (Earth: Lingua Franca, Chinook Jargon). Lasting two centuries or more from 1000 AFA. lexifier = the language giving most words (rulers' or traders'), substrate = the local language (the grammar's main other source). x,y in the 1000x500 grid; near = nearest canon town.",
             "count": n,
             "proposals": props,
         }))?)?;
     }
-    std::fs::write(dir.join("canon-dates.json"), serde_json::to_string_pretty(&json!({
+    std::fs::write(dir.join("canon-dates.json"), crate::jsonord::to_string_pretty(&json!({
         "_readme": "Proposals only (DJ: write the dates of canon languages as proposals to approve). Use only entries whose evidence is \"run\"; the others are listed so nothing is silently missing. For each chart language the run matched on DJ's maps: runLineBegins = when its own line began in the run (the earliest ancestor shared with no other chart language), beside the chart's date; splitFromLineOf = chart languages whose lines it split from then; runLatestSplit = its last split (late ones are often the steering toward DJ's 1765 map drawing his borders, not history). Nothing in data/languages.json is changed.",
         "proposals": props,
     }))?)?;
@@ -691,7 +691,7 @@ impl Namer {
         let v: Value = serde_json::from_str(&std::fs::read_to_string(crate::grid::root().join("data/views.json")).ok()?).ok()?;
         let glosses: Vec<String> = v["glosses"].as_array()?.iter().map(|g| g.as_str().unwrap_or("").to_string()).collect();
         let mut words = HashMap::new();
-        for (id, l) in v["languages"].as_object()? {
+        for (id, l) in crate::jsonord::sorted(v["languages"].as_object()?) {
             let w: Vec<String> = l["words"].as_array()?.iter().map(|x| x.as_str().unwrap_or("").to_string()).collect();
             words.insert(id.clone(), w);
         }

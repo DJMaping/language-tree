@@ -1,3 +1,4 @@
+import { dict } from '../own.js';
 /**
  * Earth's farm species re-labelled as Andah's own (DJ, 30 Oct 2026: "Re-label,
  * you propose", then "Use them" for these matches). Every language keeps the
@@ -15,10 +16,10 @@
  * again by the species layer (lexicon/species.js).
  */
 
-export const RELABEL = {
+export const RELABEL = dict({
     dog: 'Farl', cow: 'Verr', bull: 'Verr bull', sheep: 'Osig', goat: 'Nema', pig: 'Ata',
     chicken: 'Tnsiam', horse: 'Taletana', wheat: 'Vasis', barley: 'Tomeu', rice: 'Kenio',
-};
+});
 /** The species the older words now carry. */
 export const RELABELLED = new Set(Object.values(RELABEL).filter((x) => !x.includes(' ')));
 

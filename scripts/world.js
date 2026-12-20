@@ -55,7 +55,7 @@ function sidecarOf(familyKey) {
  */
 let world = null;
 const inFlight = new Set();
-function worldOf() {
+export function worldOf() {
     if (!world) {
         const doc = readJson('data/languages.json', { languages: [] });
         const configs = readJson('data/lang-config.json', {});
@@ -112,7 +112,7 @@ function projectOfFamily({ key, rootNode }, full) {
             borrowings: w.doc.borrowings || [],
             evidenceNames: EVIDENCE[key]?.cities || [], sidecar: sidecarOf(key),
             // as the app derives a donor (js/lang-project.js): Lastnu and the contact weights too
-            lastnu: LASTNU, contact: CONTACT, contactTypology: CONTACT_TYPOLOGY, domestication: DOMESTICATION, environment: ENVIRONMENT, faiths: FAITHS,
+            lastnu: LASTNU, contact: CONTACT, contactTypology: CONTACT_TYPOLOGY, domestication: DOMESTICATION, environment: ENVIRONMENT, faiths: FAITHS, dialects: DIALECTS,
             resolveExternal: full ? donorsFor(rootNode.id) : null,
             // contact only for a full project: a donor's (shallow) project is derived without its own foreign contact
             ...(() => { const c = storedFor(key); return { cachedEdges: c.edges, cachedEvents: full ? c.events : null }; })(),
@@ -160,6 +160,8 @@ const ENVIRONMENT = (() => {
 })();
 /** Each language's faith and when it took it up (scripts/build-script-history.js). */
 const FAITHS = readJson('data/history/script-history.json', null)?.faiths || null;
+// the old dialects and their standards (scripts/build-dialects.js): the dead ones leave words in the standard (lexicon/relics.js)
+const DIALECTS = readJson('data/history/dialects.json', null);
 
 export function familyInputs(familyKey) {
     const w = worldOf();
@@ -174,6 +176,7 @@ export function familyInputs(familyKey) {
         domestication: DOMESTICATION,
         environment: ENVIRONMENT,
         faiths: FAITHS,
+        dialects: DIALECTS,
     };
 }
 

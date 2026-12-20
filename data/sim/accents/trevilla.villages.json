@@ -1,0 +1,89 @@
+{
+ "country": "Trevilla",
+ "language": "easuhuran",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Peieirahhayi",
+   "ipa": "pe̞ːrahhaji",
+   "meaning": "softness house",
+   "rank": 1,
+   "population": 0.8,
+   "lon": 130.432,
+   "lat": 49.401
+  },
+  {
+   "name": "Hmeipye",
+   "ipa": "hme̞pje",
+   "meaning": "field",
+   "rank": 2,
+   "population": 0.4,
+   "lon": 125.654,
+   "lat": 51.001
+  },
+  {
+   "name": "Hmùhjòhshu",
+   "ipa": "hmu˥hʑo˥ʃu",
+   "meaning": "moon temple",
+   "rank": 3,
+   "population": 0.267,
+   "lon": 125.681,
+   "lat": 51.111
+  },
+  {
+   "name": "Phòhrakhi",
+   "ipa": "pʰo˥rakʰi",
+   "meaning": "Raeda temple",
+   "rank": 4,
+   "population": 0.2,
+   "lon": 125.574,
+   "lat": 51.089
+  },
+  {
+   "name": "Peieiràrìh",
+   "ipa": "pe̞ːra˥ri˥h",
+   "meaning": "weak house",
+   "rank": 5,
+   "population": 0.16,
+   "lon": 130.462,
+   "lat": 49.326
+  },
+  {
+   "name": "Sharihkheikìf",
+   "ipa": "ʃarihkʰe̞ki˥ɸ",
+   "meaning": "dolphin village",
+   "rank": 6,
+   "population": 0.133,
+   "lon": 130.5,
+   "lat": 49.49
+  },
+  {
+   "name": "Naweiph'ihei",
+   "ipa": "nawe̞pʰʼihe̞",
+   "meaning": "great grassland road",
+   "rank": 7,
+   "population": 0.114,
+   "lon": 130.354,
+   "lat": 49.338
+  },
+  {
+   "name": "Khiwweimrày",
+   "ipa": "kʰiwwe̞mra˥j",
+   "meaning": "eastern well",
+   "rank": 8,
+   "population": 0.1,
+   "lon": 130.432,
+   "lat": 49.491
+  },
+  {
+   "name": "Uwai",
+   "ipa": "uwai",
+   "meaning": "well",
+   "rank": 9,
+   "population": 0.089,
+   "lon": 125.555,
+   "lat": 51.015
+  }
+ ]
+}

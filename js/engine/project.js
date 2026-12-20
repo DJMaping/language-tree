@@ -26,6 +26,8 @@ import { derive } from './rng.js';
 import { mineProfile } from './phonology/profile.js';
 import { inferCharacter } from './character.js';
 import { colexifyProto } from './lexicon/colexify.js';
+import { colourStageProto } from './lexicon/colour.js';
+import { composeDigits, composeHundred } from './lexicon/numbase.js';
 import { parseWord, applyDelta, fromIpa, vowel, wordToIpa } from './features.js';
 import { applyRule } from './soundchange/rule.js';
 import { generateInventory } from './phonology/inventory.js';
@@ -42,7 +44,7 @@ import { pushStep, newHistory, forkHistory } from './lexicon/etymology.js';
 import { makeLoans, arealFeatures, adapt as adaptLoan } from './contact.js';
 import { buildParadigms, paradigmFromEntries } from './morphology/paradigm.js';
 import { applyReplacements, CORE_LOAN_CEILING } from './lexicon/replacement.js';
-import { planTherapy } from './lexicon/therapy.js';
+import { planTherapy, planWiderTherapy } from './lexicon/therapy.js';
 import { applyShifts } from './lexicon/semantics.js';
 import { erosionReport } from './morphology/erosion.js';
 import { applyLevellings } from './morphology/analogy.js';
@@ -58,6 +60,8 @@ import { buildEvidentialSystem, applyEvidentials, evidentialState } from './morp
 import { MODERN, LASTNU_FROM, coinModern, internationalism } from './lexicon/modern.js';
 import { speciesOfFamily, speciesConcepts, coinSpecies, borrowSpecies } from './lexicon/species.js';
 import { TRADE_SHARE, SACRED, faithLoans } from './lexicon/faith.js';
+import { holyGrammar } from './lexicon/holy-grammar.js';
+import { relicEvents, relicLoans, relicWins, unwinRelics } from './lexicon/relics.js';
 import { environmentConcepts, coinEnvironment } from './lexicon/environment.js';
 import { compoundWider, composeTens } from './lexicon/compounds.js';
 import { generateSyntax } from './syntax/parameters.js';
@@ -168,7 +172,8 @@ export function buildProto(names, config = {}) {
     // some wider words built as compounds of the proto's own (lexicon/compounds.js), as often as its type compounds
     lex.roots = compoundWider(lex.roots, character.morphology.type, phonotactics, (g) => derive(cfg.seed, 'proto', 'compound', g));
     // the tens of the language's own numbers, by tens or by twenties (lexicon/compounds.js)
-    lex.roots = composeTens(lex.roots, phonotactics, cfg.seed).roots;
+    // (a quinary-decimal family's six to nine first, a pure vigesimal one's hundred after: lexicon/numbase.js)
+    lex.roots = composeHundred(composeTens(composeDigits(lex.roots, phonotactics, cfg.seed), phonotactics, cfg.seed).roots, phonotactics, cfg.seed);
     let entries = lex.roots;
     let affixes = [];
     const pools = buildPools(inventory, profile, inventory.segmentMap);
@@ -194,6 +199,8 @@ export function buildProto(names, config = {}) {
     entries = pronouns.entries;
     // hand and arm, green and blue: one word or two, as often as on Earth (lexicon/colexify.js)
     entries = colexifyProto(entries, derive(cfg.seed, 'proto', 'colexify'), { streamFor: (key) => derive(cfg.seed, 'proto', 'colexify', key) });
+    // brown, grey, purple, pink and orange as far as its Berlin and Kay stage reaches (lexicon/colour.js)
+    entries = colourStageProto(entries, phonotactics, (k) => derive(cfg.seed, 'proto', 'colour-stage', k));
     // the commonest verbs and nouns get paradigms of their own, which is how
     // they come to be irregular (morphology/irregular.js)
     // (an isolating language has no paradigms to be irregular in)
@@ -449,6 +456,8 @@ export function evolve(parentState, changeSet, opts = {}) {
     const shared = new Set(planned.filter((e) => e.sameWordAs && !e.retired && !e.wider).map((e) => e.sameWordAs));
     for (const l of [...incoming].sort((x, y) => (x.enteredAt ?? 0) - (y.enteredAt ?? 0))) {
         if (!l.loan?.displaces || (l.enteredAt ?? -Infinity) > changeSet.to || taken.has(`${l.gloss}|${l.pos}`)) continue;
+        // (a dead dialect's form that took a word's place does so on the finished language: lexicon/relics.js relicWins)
+        if (l.loan.relic) continue;
         // (a faith's word, lexicon/faith.js, takes over the native wider word whatever the count: it is no basic word)
         if (!l.faith && loanedNow >= CORE_LOAN_CEILING * basic.length) continue;
         const carrier = planned.find((e) => !e.retired && !e.paradigm && !e.sameWordAs && (e.core || (l.faith && e.wider)) && e.gloss === l.gloss && e.pos === l.pos && e.id !== l.id);
@@ -630,12 +639,16 @@ export function evolve(parentState, changeSet, opts = {}) {
         // (the language as spoken now repairs every clash it will not bear; its past as it always did: lexicon/therapy.js)
         thorough: !!opts.present,
         // pile-ups on one form, the wider words among them, in the present only
-        wider: opts.present ? entriesAfterReplacement.filter((e) => e.wider) : [],
+        // (not a dead dialect's words nor a holy language's learned ones: they are no evidence and move no repair, lexicon/relics.js)
+        wider: opts.present ? entriesAfterReplacement.filter((e) => e.wider && !e.loan?.relic && !e.faith?.grammar) : [],
         pileup: !!opts.present,
     });
-    const repaired = therapyEvents.length
+    const repairedOlder = therapyEvents.length
         ? applyReplacements(entriesAfterReplacement, therapyEvents, parentPt)
         : entriesAfterReplacement;
+    // and the wider words that clash, rebuilt as wider words on a stream of their own (lexicon/therapy.js planWiderTherapy)
+    const widerTherapy = planWiderTherapy(repairedOlder, derive(changeSet.seed || stageId, 'therapy-wider'), { year: changeSet.to });
+    const repaired = widerTherapy.length ? applyReplacements(repairedOlder, widerTherapy, parentPt) : repairedOlder;
 
     /**
      * Reduction at the frequent end, after therapy has coined whatever compounds
@@ -815,7 +828,7 @@ export function evolve(parentState, changeSet, opts = {}) {
  * memoised. Opening the panel on one leaf of a 112-node family therefore costs
  * one chain, not the whole tree.
  */
-export function createProject({ tree, names, config, sidecar = {}, borrowings: chartBorrowings = [], evidenceNames = [], resolveExternal = null, lastnu = null, contact = null, contactTypology = null, domestication = null, environment = null, faiths = null, cachedEdges = null, cachedEvents = null }) {
+export function createProject({ tree, names, config, sidecar = {}, borrowings: chartBorrowings = [], evidenceNames = [], resolveExternal = null, lastnu = null, contact = null, contactTypology = null, domestication = null, environment = null, faiths = null, dialects = null, cachedEdges = null, cachedEvents = null }) {
     // the family's tamed animals and crops (data/canon/domestication.json, lexicon/species.js)
     const rootNode = tree.find((l) => !l.parentId || !tree.some((x) => x.id === l.parentId));
     const cfg = { ...DEFAULT_CONFIG, ...config, species: speciesOfFamily(domestication, config?.rootId ?? rootNode?.id, rootNode?.uid),
@@ -887,6 +900,19 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
         ...[...(contact?.map || []), ...(contact?.borders || [])].filter((m) => !m.vetoed && !(contact.veto || []).includes(m.id)).map((m) => ({ ...m, source: 'map' })),
         ...expandClassicalSource(cfg, tree, { presentYear: cfg.presentYear }),
     ];
+    /**
+     * The words dead old dialects and lost peoples leave in the language
+     * that took their land (lexicon/relics.js). Kept apart from `borrowings`:
+     * they lend words only, never sounds, grammar or simplification, so
+     * nothing else a language is derived from moves with them.
+     */
+    /** The written grammar each language took from a holy language itself (faithOf, lexicon/holy-grammar.js), by language. */
+    const holyCache = new Map();
+    const relicsTo = new Map();
+    for (const ev of relicEvents(tree, dialects, contact, { presentYear: cfg.presentYear })) {
+        if (!relicsTo.has(ev.toId)) relicsTo.set(ev.toId, []);
+        relicsTo.get(ev.toId).push(ev);
+    }
     const byId = new Map(tree.map((l) => [l.id, l]));
     /**
      * A line the canon keeps isolating (lang-config morphology.isolatingLine:
@@ -1312,6 +1338,8 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
         } else {
             const at = lineageAt(byId.get(node.parentId), node.born);
             st = { ...at, langId: node.id, parentId: node.parentId, isProto: false, founding: undefined, changeSet: null };
+            // (founded on the mother as she was before any dead dialect's form won: lexicon/relics.js relicWins)
+            st.entries = unwinRelics(at.entries);
             const shift = stressShiftOf(node, at.phonotactics?.stress?.rule);
             if (shift) {
                 const rule = STRESS_RULES[shift.to];
@@ -1434,6 +1462,26 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
         return out;
     }
 
+    /**
+     * The state a lineage's changes are planned from: its founding, less the
+     * words dead dialects and lost peoples left in it (lexicon/relics.js) and
+     * the connectives a holy language lent its written register
+     * (lexicon/holy-grammar.js). They go through every change after them as
+     * any word does, but steer none: a handful of words a century, a
+     * hundredth of the lexicon, must not re-roll the sound changes of every
+     * daughter the language has (planning reads the whole lexicon, so one
+     * word more draws other rules).
+     */
+    const steeringCache = new WeakMap();
+    function steeringOf(founding) {
+        if (!founding?.entries) return founding;
+        if (steeringCache.has(founding)) return steeringCache.get(founding);
+        const quiet = (e) => e.loan?.relic || e.faith?.grammar;
+        const out = founding.entries.some(quiet) ? { ...founding, entries: founding.entries.filter((e) => !quiet(e)) } : founding;
+        steeringCache.set(founding, out);
+        return out;
+    }
+
     /** The changes over the language's own lifetime. Pinned changesets are only re-timed. */
     function lifeCsOf(node) {
         if (lifeCsCache.has(node.id)) return lifeCsCache.get(node.id);
@@ -1449,12 +1497,12 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
             };
             cs = changeSets.get(keyOf(node));
             if (!cs) {
-                const sig = edgeSignature(edge, cfg, foundingOf(node));
+                const sig = edgeSignature(edge, cfg, steeringOf(foundingOf(node)));
                 // a key may hold a few variants (a language derived as a donor and in full, say)
                 const kept = [storedEdge(keyOf(node)) || []].flat().find((x) => x?.sig === sig);
                 if (kept) cs = { ...kept.cs };
                 else {
-                    cs = generateChangeSet(edge, foundingOf(node), derive(cfg.seed, rollOf(node), 'lifetime'));
+                    cs = generateChangeSet(edge, steeringOf(foundingOf(node)), derive(cfg.seed, rollOf(node), 'lifetime'));
                     generatedNow.set(keyOf(node), { sig, cs });
                 }
                 changeSets.set(keyOf(node), cs);
@@ -1634,6 +1682,7 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
             res.loans.push(...speciesOf(node, cs, founding, upTo, res.loans));
             res.loans.push(...faithOf(node, cs, founding, upTo));
             res.loans.push(...environmentOf(node, founding, res.loans));
+            res.loans.push(...relicsOf(node, cs, upTo));
         }
         lifeLoansCache.set(cacheKey, res);
         return res;
@@ -1664,8 +1713,14 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
      * overseas from 1350.
      */
     const TRADE_LANGS = [
-        { line: /(^|-)emaran$/, from: 1350, until: 1766, rate: () => 1 },
-        { line: /^(standard-dahen|dahen|atirhan-dahen)$/, from: 1680, until: 1766, rate: (y) => (y >= 1715 ? 1 : 0.4) },
+        { line: /^emaran$/, from: 1350, until: 1766, rate: () => 1 },
+        // Emaran as spoken in its colonies lends nearby, at half the
+        // standard's weight: the metropole's word is the prestige one
+        { line: /-emaran$/, from: 1350, until: 1766, rate: () => 0.5 },
+        // Dahen keeps lending beside Lastnu after 1700: its cultural reach (DJ, 19
+        // Dec 2026: "they have cultural influence after all"), as French kept
+        // lending to Europe's languages beside the century's other sources
+        { line: /^(standard-dahen|atirhan-dahen)$/, from: 1680, until: 1766, rate: (y) => (y >= 1715 ? 1 : 0.4), late: 0.6, far: 2 },
         // the other languages Lastnu was built from (data/languages.json notes), the
         // other big economic languages DJ meant (19 Dec 2026: "or other major
         // economic languages"), at half Emaran's weight: a guess, no dates of
@@ -1721,13 +1776,17 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
         if (here) for (const t of TRADE_LANGS) {
             if (m.year < t.from || m.year >= t.until) continue;
             for (const [id, p] of tradePlaces(t)) {
-                const reach = Math.exp(-Math.hypot(p.x - here.x, p.y - here.y) / TRADE_REACH);
+                const reach = Math.exp(-Math.hypot(p.x - here.x, p.y - here.y) / (TRADE_REACH * (t.far ?? 1)));
                 if (reach > 0.05 && id !== node.id && !onLineOf(id, node.id)) ring.push({ c: { fromId: id, strength: 0 }, t, reach: Math.min(1, reach) });
             }
         }
-        const met = ring.sort((a, b) => b.reach - a.reach || (b.c.strength ?? 0) - (a.c.strength ?? 0) || a.c.fromId.localeCompare(b.c.fromId))[0];
-        // after 1700 Lastnu lends most new words, the trade languages some
-        if (!met || !r.bool(Math.sqrt(open) * (m.year < LASTNU_FROM ? 1 : 0.15) * met.t.rate(m.year) * met.reach)) return null;
+        // the strongest lender for this word and year: nearness times the
+        // language's weight then; after 1700 Lastnu lends most new words, the
+        // trade languages some (Dahen more: its cultural reach, `late`, `far`)
+        const pull = (x) => x.reach * x.t.rate(m.year) * (m.year < LASTNU_FROM ? 1 : x.t.late ?? 0.15);
+        for (const x of ring) x.pull = pull(x);
+        const met = ring.sort((a, b) => b.pull - a.pull || (b.c.strength ?? 0) - (a.c.strength ?? 0) || a.c.fromId.localeCompare(b.c.fromId))[0];
+        if (!met || !r.bool(Math.sqrt(open) * met.pull)) return null;
         const donorNode = byId.get(met.c.fromId);
         const donor = donorNode ? lineageAt(donorNode, m.year) : resolveExternal ? resolveExternal(met.c.fromId, m.year) : null;
         const w = donor?.entries?.find((e) => e.gloss === m.gloss && !e.retired && !e.paradigm);
@@ -1833,7 +1892,61 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
         if (founding.entries.some((e) => e.faith?.name === f.faith)) return [];
         const sacredNode = byId.get(S.lang);
         const sacred = sacredNode ? lineageAt(sacredNode, S.year) : resolveExternal ? resolveExternal(S.lang, S.year) : null;
-        return faithLoans(f.faith, sacred, soundsAt(node, founding, f.year), f.year, (g) => derive(cfg.seed, rollOf(node), 'faith', g), share);
+        const words = faithLoans(f.faith, sacred, soundsAt(node, founding, f.year), f.year, (g) => derive(cfg.seed, rollOf(node), 'faith', g), share);
+        /**
+         * And its grammar (lexicon/holy-grammar.js): a believer people only,
+         * once its own language is written, so in the year both hold.
+         */
+        const gy = standardisedAt == null ? null : Math.max(f.year, standardisedAt);
+        if (share < 1 || gy == null || gy > cs.to || gy > upTo) return words;
+        const g = holyGrammar(f.faith, sacred, soundsAt(node, founding, gy), gy, words, (...k) => derive(cfg.seed, rollOf(node), 'holy-grammar', ...k));
+        holyCache.set(node.id, g.constructions);
+        return [...g.words, ...g.loans];
+    }
+    /**
+     * A language's learned grammar as it stood in `year`: its own, and its
+     * ancestors' from before each split (a daughter inherits the formal
+     * register her mother wrote).
+     */
+    function learnedGrammarAt(node, year) {
+        const out = [];
+        let until = year;
+        for (let n = node, k = 0; n && k < 60; n = byId.get(n.parentId), k++) {
+            for (const c of holyCache.get(n.id) || []) if (c.year <= until) out.push(n === node ? c : { ...c, inherited: n.id });
+            until = Math.min(until, n.born);
+        }
+        return out.sort((a, b) => a.year - b.year);
+    }
+
+    /**
+     * The words the dead dialects and lost peoples whose land this language
+     * took left in it (lexicon/relics.js), each in the year it took them: the
+     * donor as it stood when it died, the language as it stood the year
+     * before (so a dialect word that sounds as its own does is no loan).
+     */
+    function relicsOf(node, cs, upTo) {
+        const out = [];
+        if (!relicsTo.get(node.id)?.length) return out;
+        // the meanings a relic already carries, from an earlier dialect or from her mother
+        const already = new Set();
+        for (const e of foundingOf(node).entries) if (e.loan?.relic && !e.retired) already.add(`${e.gloss}|${e.pos}`);
+        for (const ev of relicsTo.get(node.id) || []) {
+            if (ev.year > upTo || ev.year < node.born || ev.year > cs.to) continue;
+            const want = `${ev.fromId}@${ev.year}`;
+            if (resolving.has(want)) continue;
+            resolving.add(want);
+            let donor = null;
+            try {
+                donor = byId.has(ev.fromId) ? stateAtYear(api, ev.fromId, ev.year) : (resolveExternal ? resolveExternal(ev.fromId, ev.year) : null);
+            } catch { donor = null; }
+            resolving.delete(want);
+            if (!donor) continue;
+            const before = lineageAt(node, ev.year - 1);
+            const got = relicLoans(donor, { ...before, shape: shapeOf_(before) }, ev, `${cfg.seed}|${rollOf(node)}`, already);
+            for (const e of got) already.add(`${e.gloss}|${e.pos}`);
+            out.push(...got);
+        }
+        return out;
     }
 
     /** The fine words of the land the language lives in, coined at its birth where it lacks them (lexicon/environment.js). */
@@ -1862,6 +1975,9 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
             arealSyntax: L.arealSyntax.filter((x) => x.year == null || x.year <= year),
         });
         st.langId = node.id; st.parentId = node.parentId; st.node = node; st.rate = cs.rate;
+        st.learnedGrammar = learnedGrammarAt(node, year);
+        const won = relicWins(st, year);
+        if (won !== st) st.entries = won.entries;
         atCache.set(key, st);
         return st;
     }
@@ -1901,10 +2017,14 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
             state = { ...founding, changeSet: null, founding };
         }
         state = applyLocks(state, node, cs?.to ?? node.born);
+        // the dead dialects' forms that took a word's place, on the language as made (lexicon/relics.js)
+        state = relicWins(state, cs?.to ?? node.born);
         state.node = node;
         state.rate = cs?.rate ?? rateOfNode(node);
         state.warning = cs ? rateWarning(cs) : null;
         applyOverrides(state, sidecar.nodes?.[keyOf(node)] ?? sidecar.nodes?.[langId]);
+        // the written grammar it took from a holy language, and its mother before it (lexicon/holy-grammar.js)
+        state.learnedGrammar = learnedGrammarAt(node, cs?.to ?? node.born);
         cache.set(langId, state);
         return state;
     }

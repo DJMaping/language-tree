@@ -24,21 +24,22 @@
 
 import { fromIpa, parseWord } from '../features.js';
 import { nearest } from '../contact.js';
+import { dict } from '../own.js';
 
 /**
  * Two of DJ's city sheets spell their country unlike the atlas and the map's
  * outlines (sheet name: atlas name).
  */
-export const STATE_ALIAS = { Praesy: 'Praesyu', Yihnurga: 'Yihnurda' };
+export const STATE_ALIAS = dict({ Praesy: 'Praesyu', Yihnurga: 'Yihnurda' });
 
 /** The English words in canon names, and the meanings they are put into. */
-export const ENGLISH = {
+export const ENGLISH = dict({
     new: ['new'], old: ['old'], port: ['harbour', 'port'], fort: ['fortress', 'fort', 'castle'],
     saint: ['holy'], st: ['holy'], east: ['east'], west: ['west'], north: ['north'], south: ['south'],
     upper: ['upper', 'above', 'up'], lower: ['lower', 'below', 'down'], lake: ['lake'], mount: ['mountain'],
     cape: ['cape'], bay: ['bay'], city: ['city', 'town'], island: ['island'], islands: ['island'],
     the: [], of: [],
-};
+});
 /** The English words that are adjectives, set after the noun where the language puts adjectives after. */
 const ADJECTIVES = new Set(['new', 'old', 'saint', 'st', 'east', 'west', 'north', 'south', 'upper', 'lower']);
 

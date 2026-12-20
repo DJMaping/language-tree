@@ -53,6 +53,7 @@ import { DERIVATIONS } from '../lexicon/derivation.js';
 import { SENSES, MORE_SYNONYMS, SUFFIXES, VERB_SENSES, NOUN_SENSES, ADJ_SENSES } from './english.js';
 import { ENGLISH_MONTHS, monthNames } from '../lexicon/calendar.js';
 import { derive } from '../rng.js';
+import { dict } from '../own.js';
 
 /**
  * How the speaker knows (morphology/evidentials.js), read off the English:
@@ -64,18 +65,18 @@ const EVIDENCE_FRAMES = [
     [/^it is said,? (that )?/i, 'reported'], [/^rumou?r has it,? (that )?/i, 'reported'],
     [/^it (seems|seemed|looks|looked),? (like |as if |that )?/i, 'inferred'],
 ];
-const EVIDENCE_WORDS = { reportedly: 'reported', allegedly: 'reported', supposedly: 'reported', apparently: 'inferred', evidently: 'inferred', seemingly: 'inferred' };
+const EVIDENCE_WORDS = dict({ reportedly: 'reported', allegedly: 'reported', supposedly: 'reported', apparently: 'inferred', evidently: 'inferred', seemingly: 'inferred' });
 
 // ---------------------------------------------------------------------------
 // English: the lexicon
 // ---------------------------------------------------------------------------
 
 /** Glosses with a parenthesis: which reading plain English means by default. */
-const DEFAULT_SENSE = {
+const DEFAULT_SENSE = dict({
     man: 'man (human)', you: 'you (sg)', lie: 'lie (down)', right: 'right (side)', left: 'left (side)',
     spring: 'spring (season)', rope: 'rope', heavy: 'heavy', light: 'light',
-};
-const IRREGULAR_VERBS = {
+});
+const IRREGULAR_VERBS = dict({
     was: ['be', 'PST'], were: ['be', 'PST'], been: ['be', 'PRF'], am: ['be', 'PRS'], is: ['be', 'PRS'], are: ['be', 'PRS'], being: ['be', 'PROG'],
     // (the -ie verbs, whose -ing is -ying: "lying on the coast", "dying")
     lying: ['lie', 'PROG'], dying: ['die', 'PROG'],
@@ -116,12 +117,12 @@ const IRREGULAR_VERBS = {
     // "how long did the war last?": go on
     last: ['continue', 'PRS'], lasts: ['continue', 'PRS'], lasted: ['continue', 'PST'],
     sped: ['hurry', 'PST'], dove: ['dive', 'PST'], weaved: ['weave', 'PST'], wove: ['weave', 'PST'], woven: ['weave', 'PRF'], sewn: ['sew', 'PRF'],
-};
-const IRREGULAR_PLURALS = {
+});
+const IRREGULAR_PLURALS = dict({
     men: 'man', women: 'woman', children: 'child', feet: 'foot', teeth: 'tooth', mice: 'mouse', geese: 'goose',
     lice: 'louse', wives: 'wife', knives: 'knife', leaves: 'leaf', wolves: 'wolf', lives: 'life', halves: 'half',
     oxen: 'cow', thieves: 'thief', shelves: 'shelf', hooves: 'hoof',
-};
+});
 const SAME_PLURAL = new Set(['sheep', 'deer', 'fish', 'people']);
 /** English said back (text/readback.js): a verb's past ("went", "walked") and a noun's plural ("men", "birds"). */
 export function englishPast(v) {
@@ -138,7 +139,7 @@ export function englishPlural(n) {
     return /(s|x|z|ch|sh)$/.test(n) ? `${n}es` : /[^aeiou]y$/.test(n) ? `${n.slice(0, -1)}ies` : `${n}s`;
 }
 /** The ordinals: the lexicon's first three, and from the fourth the number itself, as many languages say them (Chinese di-si, Swahili wa nne "of four"). */
-const ORDINALS = { first: 'first', second: 'second (ordinal)', third: 'third', fourth: 'four', fifth: 'five', sixth: 'six', seventh: 'seven', eighth: 'eight', ninth: 'nine', tenth: 'ten' };
+const ORDINALS = dict({ first: 'first', second: 'second (ordinal)', third: 'third', fourth: 'four', fifth: 'five', sixth: 'six', seventh: 'seven', eighth: 'eight', ninth: 'nine', tenth: 'ten' });
 /** The English verbs whose second thing is what the first became or is called ("made them champions", "was judged a success"). */
 /** Verbs nothing is done to ("remained", "died", "travelled"): a bare past of one after a clause done to its subject is still the subject's own. */
 const UNDONE = new Set(['remain', 'exist', 'survive', 'appear', 'happen', 'live', 'die', 'stay', 'rise', 'fall', 'compete', 'qualify', 'retire', 'travel', 'arrive', 'return', 'succeed', 'fail', 'agree', 'belong', 'continue', 'finish', 'end', 'grow', 'last (v)']);
@@ -152,7 +153,7 @@ const TWO_OBJECTS = new Set(['give', 'send', 'show', 'tell', 'offer', 'bring', '
     'crown', 'save', 'keep', 'hand', 'grant', 'deny', 'refuse', 'forgive', 'allow', 'elect', 'say', 'think', 'want', 'see', 'hear', 'let', 'help']);
 /** "The poor", "the rich", "the dead": people of that kind. */
 const PEOPLE_ADJS = new Set(['poor', 'rich', 'old', 'young', 'sick', 'dead', 'living', 'wise', 'brave', 'strong', 'weak', 'blind', 'deaf', 'hungry', 'innocent', 'guilty', 'free', 'faithful', 'wicked']);
-const PRONOUNS = {
+const PRONOUNS = dict({
     i: ['I', '1SG', 'subj'], me: ['I', '1SG', 'obj'], my: ['I', '1SG', 'poss'], mine: ['I', '1SG', 'poss'],
     you: ['you (sg)', '2SG', 'any'], your: ['you (sg)', '2SG', 'poss'], yours: ['you (sg)', '2SG', 'poss'],
     he: ['he', '3SG', 'subj'], him: ['he', '3SG', 'obj'], his: ['he', '3SG', 'poss'],
@@ -163,9 +164,9 @@ const PRONOUNS = {
     yall: ['you (pl)', '2PL', 'any'],
     // "himself", "together" (english.js SENSES): the reflexive and the reciprocal
     self: ['self', '3SG', 'any'], 'each other': ['each other', '3PL', 'any'],
-};
+});
 /** English prepositions: the case that does the job, else the language's adposition for it. */
-const PREPS = {
+const PREPS = dict({
     to: { cases: ['DAT', 'ALL', 'LOC'], adp: 'towards', motionCases: ['ALL', 'DAT', 'LOC'] },
     towards: { cases: ['ALL', 'DAT'], adp: 'towards' },
     into: { cases: ['ILL', 'ALL', 'LOC'], adp: 'in' },
@@ -195,7 +196,7 @@ const PREPS = {
     than: { cases: ['ABL', 'ELA'], adp: 'than' },
     except: { cases: [], adp: 'except' }, despite: { cases: [], adp: 'despite' }, 'instead of': { cases: [], adp: 'instead of' },
     until: { cases: ['TERM'], adp: 'until' },
-};
+});
 const MOTION = new Set(['go', 'come', 'walk', 'run', 'fly', 'swim', 'travel', 'return', 'send', 'bring', 'carry', 'flee', 'climb', 'arrive', 'enter', 'move', 'throw', 'fall', 'lead', 'follow']);
 const SPEECH_TO = new Set(['give', 'say', 'tell', 'speak', 'talk', 'show', 'send', 'pay', 'sell', 'teach', 'call', 'answer', 'bring', 'write', 'sing']);
 const TIME_WORDS = new Set(['last year', 'next year', 'thus', 'later', 'recently', 'sometimes', 'seldom', 'forever', 'ahead', 'upstream', 'downstream', 'today', 'tomorrow', 'yesterday', 'now', 'always', 'never', 'often', 'soon', 'again', 'already', 'still', 'here', 'there', 'then', 'also', 'only', 'very', 'perhaps']);
@@ -210,15 +211,15 @@ const CONJ = new Set(['and', 'but', 'or', 'because', 'if', 'when', 'then', 'alth
 // (the links that make a clause part of another, not one said beside it)
 const SUBORDINATE = new Set(['because', 'if', 'when', 'although', 'unless', 'before', 'after', 'until', 'while']);
 /** A linking word said with another meaning where the language has no word of its own for it: "after" is "behind" (Latin post), "while" is "when". */
-const LINK_WORDS = { after: 'behind', while: 'when' };
+const LINK_WORDS = dict({ after: 'behind', while: 'when' });
 /** Verbs that say what something is or becomes, with a quality or a noun after them, not an object. */
 const COPULAR = new Set(['be', 'become', 'seem', 'remain', 'stay']);
-const WH = { who: 'who', whom: 'who', what: 'what', where: 'where', when: 'when', how: 'how', why: 'why', which: 'which' };
-const NUMBERS = { one: 'one', two: 'two', three: 'three', four: 'four', five: 'five', six: 'six', seven: 'seven', eight: 'eight', nine: 'nine', ten: 'ten',
-    twenty: 'twenty', thirty: 'thirty', forty: 'forty', fifty: 'fifty', sixty: 'sixty', seventy: 'seventy', eighty: 'eighty', ninety: 'ninety', hundred: 'hundred', thousand: 'thousand', million: 'million', billion: 'billion', trillion: 'trillion' };
+const WH = dict({ who: 'who', whom: 'who', what: 'what', where: 'where', when: 'when', how: 'how', why: 'why', which: 'which' });
+const NUMBERS = dict({ one: 'one', two: 'two', three: 'three', four: 'four', five: 'five', six: 'six', seven: 'seven', eight: 'eight', nine: 'nine', ten: 'ten',
+    twenty: 'twenty', thirty: 'thirty', forty: 'forty', fifty: 'fifty', sixty: 'sixty', seventy: 'seventy', eighty: 'eighty', ninety: 'ninety', hundred: 'hundred', thousand: 'thousand', million: 'million', billion: 'billion', trillion: 'trillion' });
 const UNIT_WORDS = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
 const TEN_WORDS = ['', 'ten', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
-const TEENS = { eleven: 1, twelve: 2, thirteen: 3, fourteen: 4, fifteen: 5, sixteen: 6, seventeen: 7, eighteen: 8, nineteen: 9 };
+const TEENS = dict({ eleven: 1, twelve: 2, thirteen: 3, fourteen: 4, fifteen: 5, sixteen: 6, seventeen: 7, eighteen: 8, nineteen: 9 });
 /**
  * A number English writes, as a word, a compound or a figure ("eleven",
  * "twenty-one", "1765") -> the meanings the language says it with, the
@@ -237,10 +238,10 @@ function numberGlosses(w) {
     const n = +w, tn = Math.floor(n / 1e12), bn = Math.floor((n % 1e12) / 1e9), mn = Math.floor((n % 1e9) / 1e6), th = Math.floor((n % 1e6) / 1000);
     return [...(tn ? [...below(tn), 'trillion'] : []), ...(bn ? [...below(bn), 'billion'] : []), ...(mn ? [...below(mn), 'million'] : []), ...(th ? [...(th > 1 || n >= 1e6 ? below(th) : []), 'thousand'] : []), ...below(n % 1000)];
 }
-const QUANT = { any: 'some', all: 'all', every: 'every', each: 'every', some: 'some', many: 'many', few: 'few', much: 'much', more: 'more', most: 'most', less: 'less', both: 'both', no: 'none', none: 'none', enough: 'enough', half: 'half', several: 'some', various: 'many', numerous: 'many', additional: 'more', multiple: 'many', extra: 'more' };
+const QUANT = dict({ any: 'some', all: 'all', every: 'every', each: 'every', some: 'some', many: 'many', few: 'few', much: 'much', more: 'more', most: 'most', less: 'less', both: 'both', no: 'none', none: 'none', enough: 'enough', half: 'half', several: 'some', various: 'many', numerous: 'many', additional: 'more', multiple: 'many', extra: 'more' });
 /** Words people are called by, so a noun phrase of one between commas after a command is the one spoken to. */
 const ADDRESSED = new Set(['child', 'son', 'daughter', 'mother', 'father', 'brother', 'sister', 'friend', 'people', 'man', 'woman', 'boy', 'girl', 'wife', 'husband', 'king', 'queen', 'lord', 'love', 'stranger', 'soldier', 'sailor', 'old man']);
-const INTERJ = { hello: 'hello', hi: 'hello', thanks: 'thanks', thank: 'thanks', 'thank you': 'thanks', please: 'please', goodbye: 'goodbye', bye: 'goodbye', yes: 'yes', no: 'no' };
+const INTERJ = dict({ hello: 'hello', hi: 'hello', thanks: 'thanks', thank: 'thanks', 'thank you': 'thanks', please: 'please', goodbye: 'goodbye', bye: 'goodbye', yes: 'yes', no: 'no' });
 
 let LEX = null;
 /** English word -> the concepts it can name, by part of speech. */
@@ -273,7 +274,7 @@ const PHRASES = () => [...MODERN.map((m) => m.gloss.replace(/\s*\(.*\)$/, '')).f
  * English words with no concept of their own, read as the nearest one: the
  * lexicon is built from meanings, and English has several words for many.
  */
-const SYNONYMS = {
+const SYNONYMS = dict({
     little: 'small', tiny: 'small', large: 'big', huge: 'big', great: 'big', kid: 'child', kids: 'child', mum: 'mother', mom: 'mother',
     mommy: 'mother', dad: 'father', daddy: 'father', lady: 'woman', ladies: 'woman', guy: 'man', ocean: 'sea', woods: 'forest',
     rock: 'stone', rocks: 'stone', wealthy: 'rich', quick: 'fast', rapid: 'fast', glad: 'happy', joyful: 'happy', unhappy: 'sad',
@@ -288,7 +289,7 @@ const SYNONYMS = {
     prince: 'son', fighter: 'warrior', battle: 'war',
     // a goal is made or put in most languages (Spanish meter un gol, French marquer "mark", Chinese 进球 "enter ball")
     score: 'make',
-};
+});
 /** The synonyms above first, then the longer list (english.js). */
 const synonymOf = (w) => SYNONYMS[w] ?? MORE_SYNONYMS[w] ?? null;
 /** A synonym may name a sense ("class": "kind (type)"), not only a plain word. */
@@ -426,7 +427,7 @@ const adjOf = (w) => ofPos(w, 'adj')?.gloss ?? degreeOf(w)?.gloss ?? null;
  * grand, Spanish el más grande).
  */
 /** English's irregular comparatives and superlatives. */
-const IRREGULAR_DEGREE = { better: ['good', 'more'], best: ['good', 'most'], worse: ['bad', 'more'], worst: ['bad', 'most'], further: ['far', 'more'], farther: ['far', 'more'], furthest: ['far', 'most'], farthest: ['far', 'most'], closer: ['near', 'more'], closest: ['near', 'most'], elder: ['old', 'more'], eldest: ['old', 'most'] };
+const IRREGULAR_DEGREE = dict({ better: ['good', 'more'], best: ['good', 'most'], worse: ['bad', 'more'], worst: ['bad', 'most'], further: ['far', 'more'], farther: ['far', 'more'], furthest: ['far', 'most'], farthest: ['far', 'most'], closer: ['near', 'more'], closest: ['near', 'most'], elder: ['old', 'more'], eldest: ['old', 'most'] });
 /** The degree a word says ("bigger": more; "best": most), where it is a comparative or superlative and not a word of its own. */
 const degreeIn = (w) => (IRREGULAR_DEGREE[w] ? { gloss: ofPos(IRREGULAR_DEGREE[w][0], 'adj')?.gloss ?? IRREGULAR_DEGREE[w][0], degree: IRREGULAR_DEGREE[w][1] } : !ofPos(w, 'adj') && degreeOf(w));
 function degreeOf(w) {
@@ -528,10 +529,10 @@ function bordersEach(sentence) {
  * past "tenth" written as its figure's ("12th"), so it is read as one
  * (ORDINALS has the first ten as words).
  */
-const ORD_UNITS = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9 };
-const ORD_TEENS = { eleventh: 11, twelfth: 12, thirteenth: 13, fourteenth: 14, fifteenth: 15, sixteenth: 16, seventeenth: 17, eighteenth: 18, nineteenth: 19 };
-const TENS = { twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
-const ORD_TENS = { twentieth: 20, thirtieth: 30, fortieth: 40, fiftieth: 50, sixtieth: 60, seventieth: 70, eightieth: 80, ninetieth: 90 };
+const ORD_UNITS = dict({ first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9 });
+const ORD_TEENS = dict({ eleventh: 11, twelfth: 12, thirteenth: 13, fourteenth: 14, fifteenth: 15, sixteenth: 16, seventeenth: 17, eighteenth: 18, nineteenth: 19 });
+const TENS = dict({ twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 });
+const ORD_TENS = dict({ twentieth: 20, thirtieth: 30, fortieth: 40, fiftieth: 50, sixtieth: 60, seventieth: 70, eightieth: 80, ninetieth: 90 });
 function ordinalWords(sentence) {
     return sentence.replace(/\b(?:(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)-(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth)|(eleventh|twelfth|thirteenth|fourteenth|fifteenth|sixteenth|seventeenth|eighteenth|nineteenth)|(twentieth|thirtieth|fortieth|fiftieth|sixtieth|seventieth|eightieth|ninetieth))\b/gi,
         (m, tens, unit, teen, tenth) => `${tens ? TENS[tens.toLowerCase()] + ORD_UNITS[unit.toLowerCase()] : teen ? ORD_TEENS[teen.toLowerCase()] : ORD_TENS[tenth.toLowerCase()]}th`);
@@ -1505,7 +1506,7 @@ function nounAhead(toks, k) {
     return (!!toks[j] && !!nounOf(toks[j].w)) || (j > k && !englishWord(toks[j - 1].w));
 }
 /** Words that say how near a number is ("over 62 million", "about 3,000"), and the word the languages say it with. */
-const APPROX = { over: 'more', under: 'less', about: 'almost', around: 'almost', approximately: 'almost', roughly: 'almost', nearly: 'nearly', almost: 'almost' };
+const APPROX = dict({ over: 'more', under: 'less', about: 'almost', around: 'almost', approximately: 'almost', roughly: 'almost', nearly: 'nearly', almost: 'almost' });
 /** How many words at k say how near the number after them is: one ("over"), two ("more than"), or none. */
 function approxAt(toks, k) {
     const num = (t) => !!t && (!!numberGlosses(t.w) || !!t.decimal);
@@ -2433,13 +2434,13 @@ export function analyseEnglish(text) {
 // Rendering
 // ---------------------------------------------------------------------------
 
-const PERSON_OF = { I: '1SG', 'you (sg)': '2SG', he: '3SG', she: '3SG', it: '3SG', we: '1PL', 'you (pl)': '2PL', they: '3PL', 'we (inclusive)': '1PL' };
+const PERSON_OF = dict({ I: '1SG', 'you (sg)': '2SG', he: '3SG', she: '3SG', it: '3SG', we: '1PL', 'you (pl)': '2PL', they: '3PL', 'we (inclusive)': '1PL' });
 
 /**
  * A gloss as Leipzig glossing writes it: "you.SG", not "you (sg)"; "man",
  * not "man (human)".
  */
-const SHORT = { 'you (sg)': 'you.SG', 'you (pl)': 'you.PL', 'you (polite)': 'you.POL', 'we (inclusive)': 'we.INCL' };
+const SHORT = dict({ 'you (sg)': 'you.SG', 'you (pl)': 'you.PL', 'you (polite)': 'you.POL', 'we (inclusive)': 'we.INCL' });
 export const shortGloss = (g) => SHORT[g] ?? String(g).replace(/\s*\([^)]*\)$/, '');
 
 /**
@@ -3100,10 +3101,10 @@ function renderVerb(state, c, opts) {
     return { words, verbAt: words.indexOf(verb), incorporated, objectOnVerb: !!verb.objectOnVerb, dropSubject, evidParticle, evidUnsaid };
 }
 
-const SLOTS = {
+const SLOTS = dict({
     SVO: ['S', 'V', 'O', 'X'], SOV: ['S', 'O', 'X', 'V'], VSO: ['V', 'S', 'O', 'X'],
     VOS: ['V', 'O', 'X', 'S'], OVS: ['O', 'X', 'V', 'S'], OSV: ['O', 'X', 'S', 'V'],
-};
+});
 
 /** One clause in one language: -> words in order. */
 /** Who a clause is about, for the pronouns of the next one: a pronoun's person, else a full noun phrase. */

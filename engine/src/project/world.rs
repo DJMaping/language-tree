@@ -1,0 +1,223 @@
+//! scripts/world.js: every family's project, and any language of any family as it stood in a year. A family's full
+//! project asks its donors in other families of the world (one step of contact: a donor is derived in its own
+//! family's donor project, without that family's foreign contact).
+use super::evolve::{nn, numv, tn};
+use super::state::{PState, F};
+use super::{Inputs, Project, Resolver};
+use crate::features::parse_word;
+use crate::js::JsStr;
+use crate::phonology::romanise::build_romanisation;
+use crate::types::{Entry, Inventory, Ph};
+use serde_json::{json, Map, Value};
+use std::cell::RefCell;
+use std::collections::{HashMap, HashSet};
+use std::path::{Path, PathBuf};
+use std::rc::{Rc, Weak};
+use std::sync::Arc;
+
+pub struct World {
+    pub root: PathBuf,
+    pub doc: Value,
+    pub configs: Map<String, Value>,
+    by_id: HashMap<String, usize>,
+    evidence: Value,
+    pinned: HashSet<String>,
+    pub inputs: Inputs,
+    full: RefCell<HashMap<String, Rc<Project>>>,
+    donors: RefCell<HashMap<String, Rc<Project>>>,
+    in_flight: RefCell<HashSet<String>>,
+    lastnu_cache: RefCell<Option<Rc<PState>>>,
+    me: RefCell<Weak<World>>,
+}
+
+fn read_json(root: &Path, rel: &str) -> Option<Value> {
+    let text = std::fs::read_to_string(root.join(rel)).ok()?;
+    serde_json::from_str(&text).ok()
+}
+
+impl World {
+    /// `worldOf()`, reading the data files under `root` (the repository).
+    pub fn load(root: &Path) -> Rc<World> {
+        let doc = read_json(root, "data/languages.json").unwrap_or_else(|| json!({"languages": []}));
+        let configs = read_json(root, "data/lang-config.json").and_then(|v| v.as_object().cloned()).unwrap_or_default();
+        let langs = doc["languages"].as_array().cloned().unwrap_or_default();
+        let by_id = langs.iter().enumerate().map(|(i, l)| (l.get("id").map(|v| v.js_str()).unwrap_or_default(), i)).collect();
+        let evidence = read_json(root, "data/evidence.json").and_then(|e| e.get("families").cloned()).filter(|v| !v.is_null()).unwrap_or(json!({}));
+        let pinned = read_json(root, "data/lang/index.json").and_then(|i| i.get("pinned").and_then(|p| p.as_array()).cloned()).unwrap_or_default()
+            .iter().map(|v| v.js_str()).collect();
+        let environment = read_json(root, "data/canon/environment.json").map(|env| {
+            let mut m = env.as_object().cloned().unwrap_or_default();
+            if let Some(g) = read_json(root, "data/history/ground.json") { m.insert("ground".into(), g.get("languages").filter(|v| truthy(v)).cloned().unwrap_or(json!({}))); }
+            if let Some(p) = read_json(root, "data/history/positions.json") { m.insert("positions".into(), p.get("languages").filter(|v| truthy(v)).cloned().unwrap_or(json!({}))); }
+            Value::Object(m)
+        });
+        let inputs = Inputs {
+            lastnu: read_json(root, "data/lastnu.json").filter(|v| !v.is_null()).map(Rc::new),
+            contact: read_json(root, "data/history/contact.json").filter(|v| !v.is_null()).map(Rc::new),
+            contact_typology: read_json(root, "data/history/contact-typology.json").and_then(|v| nn(v.get("languages")).cloned()).map(Rc::new),
+            domestication: read_json(root, "data/canon/domestication.json").filter(|v| !v.is_null()).map(Rc::new),
+            environment: environment.map(Rc::new),
+            faiths: read_json(root, "data/history/script-history.json").and_then(|v| nn(v.get("faiths")).cloned()).map(Rc::new),
+            dialects: read_json(root, "data/history/dialects.json").filter(|v| !v.is_null()).map(Rc::new),
+        };
+        let w = Rc::new(World {
+            root: root.to_path_buf(), doc, configs, by_id, evidence, pinned, inputs,
+            full: Default::default(), donors: Default::default(), in_flight: Default::default(), lastnu_cache: Default::default(), me: Default::default(),
+        });
+        *w.me.borrow_mut() = Rc::downgrade(&w);
+        w
+    }
+
+    fn langs(&self) -> &Vec<Value> { self.doc["languages"].as_array().expect("languages") }
+    pub fn node(&self, id: &str) -> Option<&Value> { self.by_id.get(id).map(|&i| &self.langs()[i]) }
+    pub fn root_of<'a>(&'a self, l: &'a Value) -> &'a Value {
+        let mut c = l;
+        let mut seen = 0;
+        while let Some(p) = tn(c.get("parentId")).and_then(|p| self.node(&p.js_str())) { c = p; seen += 1; if seen > 10_000 { break; } }
+        c
+    }
+    fn root_id_of(&self, l: &Value) -> String { self.root_of(l).get("id").map(|v| v.js_str()).unwrap_or_default() }
+
+    /// A config key's root (the key is a root's id, or a renamed root's `uid`).
+    pub fn root_of_key(&self, key: &str) -> Option<String> {
+        let n = self.node(key).or_else(|| self.langs().iter().find(|l| l.get("uid").and_then(|u| u.as_str()) == Some(key)))?;
+        Some(self.root_id_of(n))
+    }
+    /// `familyOfLang(langId)`: its config key and its root.
+    pub fn family_of_lang(&self, lang_id: &str) -> Option<(String, String)> {
+        let node = self.node(lang_id)?;
+        let root = self.root_of(node);
+        let rid = root.get("id").map(|v| v.js_str()).unwrap_or_default();
+        let key = if self.configs.contains_key(&rid) { rid.clone() } else {
+            let uid = root.get("uid").map(|v| v.js_str())?;
+            if self.configs.contains_key(&uid) { uid } else { return None }
+        };
+        Some((key, rid))
+    }
+    /// The config keys, as the parity export orders them by default (smallest family first).
+    pub fn family_keys(&self) -> Vec<String> {
+        let mut keys: Vec<String> = self.configs.keys().filter(|k| !k.starts_with('_') && self.root_of_key(k).is_some()).cloned().collect();
+        let size = |k: &str| { let r = self.root_of_key(k).unwrap(); self.langs().iter().filter(|l| self.root_id_of(l) == r).count() };
+        keys.sort_by(|a, b| size(a).cmp(&size(b)).then_with(|| crate::js::cmp16(a, b)));
+        keys
+    }
+    pub fn tree_of(&self, root_id: &str) -> Vec<Value> { self.langs().iter().filter(|l| self.root_id_of(l) == root_id).cloned().collect() }
+
+    fn sidecar_of(&self, key: &str) -> Value {
+        if self.pinned.contains(key) { read_json(&self.root, &format!("data/lang/{}.lang.json", key)).unwrap_or(json!({})) } else { json!({}) }
+    }
+
+    /// A new project of a family (`createProject` as world.js calls it), asking `resolve` for foreign donors.
+    pub fn make_project(&self, key: &str, root_id: &str, resolve: Option<Resolver>) -> Project {
+        let tree = self.tree_of(root_id);
+        let names: Vec<String> = tree.iter().map(|l| l.get("name").map(|n| n.js_str()).unwrap_or_else(|| "undefined".into())).collect();
+        let mut config = self.configs.get(key).and_then(|c| c.as_object()).cloned().unwrap_or_default();
+        config.insert("rootId".into(), json!(root_id));
+        config.insert("presentYear".into(), self.doc["config"].get("presentYear").cloned().unwrap_or(Value::Null));
+        if self.doc["config"].get("presentYear").is_none() { config.shift_remove("presentYear"); }
+        let borrowings = self.doc.get("borrowings").and_then(|b| b.as_array()).cloned().unwrap_or_default();
+        let cities: Vec<String> = self.evidence.get(key).and_then(|e| e.get("cities")).and_then(|c| c.as_array()).map(|a| a.iter().map(|x| x.js_str()).collect()).unwrap_or_default();
+        Project::new(tree, names, &config, self.sidecar_of(key), &borrowings, cities, resolve, self.inputs.clone())
+    }
+
+    /// `projectOfFamily(fam, full)`.
+    pub fn project_of_family(&self, key: &str, root_id: &str, full: bool) -> Rc<Project> {
+        let cache = if full { &self.full } else { &self.donors };
+        if let Some(p) = cache.borrow().get(key) { return p.clone(); }
+        let resolve = if full { Some(self.donors_for(root_id)) } else { None };
+        let p = Rc::new(self.make_project(key, root_id, resolve));
+        cache.borrow_mut().insert(key.to_string(), p.clone());
+        p
+    }
+
+    /// `donorsFor(rootId)`: any language of another family as it stood in a year, from its donor project.
+    pub fn donors_for(&self, root_id: &str) -> Resolver {
+        let me = self.me.borrow().clone();
+        let root_id = root_id.to_string();
+        Rc::new(move |lang_id: &str, year: f64| {
+            let Some(w) = me.upgrade() else { return Ok(None) };
+            let Some((key, rid)) = w.family_of_lang(lang_id) else { return Ok(None) };
+            if rid == root_id { return Ok(None); }
+            let flight = format!("{}@{}", lang_id, crate::js::num_to_string(year));
+            if w.in_flight.borrow().contains(&flight) { return Ok(None); }
+            w.in_flight.borrow_mut().insert(flight.clone());
+            let p = w.project_of_family(&key, &rid, false);
+            let out = p.lineage_at_year(lang_id, year);
+            w.in_flight.borrow_mut().remove(&flight);
+            out
+        })
+    }
+
+    /// `projectInWorld(langId)`.
+    pub fn project_in_world(&self, lang_id: &str) -> Option<Rc<Project>> {
+        let (key, rid) = self.family_of_lang(lang_id)?;
+        Some(self.project_of_family(&key, &rid, true))
+    }
+
+    /// `stateInWorld(langId, year)`; Lastnu as it was built.
+    pub fn state_in_world(&self, lang_id: &str, year: f64) -> Result<Option<Rc<PState>>, String> {
+        if lang_id == "lastnu" { return Ok(self.lastnu_state()); }
+        match self.project_in_world(lang_id) { Some(p) => p.lineage_at_year(lang_id, year), None => Ok(None) }
+    }
+
+    /// A language's state at the end of its life (the project's `stateOf`), or Lastnu.
+    pub fn end_state(&self, lang_id: &str) -> Result<Option<Rc<PState>>, String> {
+        if lang_id == "lastnu" { return Ok(self.lastnu_state()); }
+        match self.project_in_world(lang_id) { Some(p) => p.state_of(lang_id), None => Ok(None) }
+    }
+
+    /// `lastnuState()` (world.js): Lastnu as scripts/build-lastnu.js built it.
+    pub fn lastnu_state(&self) -> Option<Rc<PState>> {
+        if let Some(s) = self.lastnu_cache.borrow().as_ref() { return Some(s.clone()); }
+        let l = self.inputs.lastnu.as_ref()?.get("language").filter(|v| truthy(v))?.clone();
+        let parse = |ipa: &Value| -> Vec<Ph> { parse_word(&ipa.js_str()).map(|w| w.into_iter().map(Arc::new).collect()).unwrap_or_default() };
+        let list = |k: &str| -> Vec<Ph> { l.get(k).and_then(|v| v.as_array()).into_iter().flatten().flat_map(|x| parse(x)).collect() };
+        let inventory = Inventory { consonants: list("consonants"), vowels: list("vowels"), counts: None, rest: Default::default() };
+        let romanisation = Rc::new(build_romanisation(&inventory.consonants, &inventory.vowels, None));
+        let entries: Vec<Value> = l.get("entries").and_then(|v| v.as_array()).cloned().unwrap_or_default();
+        let mut by_id: HashMap<String, (String, String)> = HashMap::new();
+        let mut out: Vec<Entry> = vec![];
+        for e in &entries {
+            let mut m = e.as_object().cloned().unwrap_or_default();
+            let ipa = m.get("ipa").cloned().unwrap_or(Value::Null);
+            m.insert("form".into(), serde_json::to_value(parse(&ipa)).unwrap());
+            for (k, v) in [("retired", json!(false)), ("paradigm", json!(false)), ("wider", json!(false)), ("irregular", json!(false)), ("derivedFrom", Value::Null)] { m.insert(k.into(), v); }
+            by_id.insert(m.get("id").map(|v| v.js_str()).unwrap_or_default(), (m.get("gloss").map(|v| v.js_str()).unwrap_or_default(), ipa.js_str()));
+            match serde_json::from_value::<Entry>(Value::Object(m)) { Ok(x) => out.push(x), Err(_) => continue }
+        }
+        let classes: Map<String, Value> = l["paradigm"]["classes"].as_object().cloned().unwrap_or_default().into_iter().map(|(k, c)| {
+            let mut m = c.as_object().cloned().unwrap_or_default();
+            let ex = c.get("exemplarId").map(|v| v.js_str()).and_then(|id| by_id.get(&id).cloned());
+            m.insert("exemplarGloss".into(), json!(ex.as_ref().map(|x| x.0.clone()).unwrap_or_default()));
+            m.insert("exemplarForm".into(), json!(ex.as_ref().map(|x| x.1.clone()).unwrap_or_default()));
+            let cells: Map<String, Value> = c.get("cells").and_then(|v| v.as_object()).cloned().unwrap_or_default().into_iter()
+                .map(|(cell, ipa)| (cell, json!({"form": serde_json::to_value(parse(&ipa)).unwrap(), "ipa": ipa}))).collect();
+            m.insert("cells".into(), Value::Object(cells));
+            (k, Value::Object(m))
+        }).collect();
+        let mut st = PState::new();
+        st.set("langId", F::str("lastnu"));
+        st.set("isProto", F::bool(false));
+        st.set("parentId", F::null());
+        st.set("node", F::null());
+        st.set("inventory", F::Inv(Rc::new(inventory)));
+        st.set("phonotactics", F::j(l.get("phonotactics").cloned().unwrap_or(Value::Null)));
+        st.set("romanisation", F::Rom(romanisation.clone()));
+        st.set("phonemicRomanisation", F::Rom(romanisation));
+        st.set("spellings", F::null());
+        st.set("orthographyFrozen", F::bool(false));
+        st.set("entries", F::Entries(Rc::new(out)));
+        st.set("histories", F::Hist(Rc::new(Default::default())));
+        st.set("paradigm", F::j(json!({"categories": l["paradigm"]["categories"].clone(), "classes": classes})));
+        st.set("syntax", F::j(l.get("syntax").cloned().unwrap_or(Value::Null)));
+        st.set("changeSet", F::null());
+        st.set("stats", F::null());
+        st.set("constructed", F::bool(true));
+        let st = Rc::new(st);
+        *self.lastnu_cache.borrow_mut() = Some(st.clone());
+        let _ = numv;
+        Some(st)
+    }
+}
+
+fn truthy(v: &Value) -> bool { crate::types::truthy(Some(v)) }

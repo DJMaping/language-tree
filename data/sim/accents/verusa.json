@@ -9,60 +9,68 @@
  "changes": [
   {
    "n": 1,
-   "label": "syncope (loss of a medial unstressed vowel)",
-   "shareOfBasicWords": 0.2,
+   "label": "loss of the reduced vowel between consonants",
+   "shareOfBasicWords": 0.194,
    "placesWithIt": 0.5308056872037915,
    "example": {
     "gloss": "when",
-    "standard": "t'hanepëne",
-    "local": "t'hanepne"
+    "standard": "helip'",
+    "local": "hlip'"
    }
   },
   {
    "n": 2,
-   "label": "the unstressed vowel of a first syllable is lost (CVCV́ > CCV́)",
-   "shareOfBasicWords": 0.136,
+   "label": "intervocalic voicing",
+   "shareOfBasicWords": 0.104,
    "placesWithIt": 0.46208530805687204,
    "example": {
-    "gloss": "they",
-    "standard": "neno",
-    "local": "nno"
+    "gloss": "five",
+    "standard": "pupe",
+    "local": "pube"
    }
   },
   {
    "n": 3,
-   "label": "intervocalic voicing",
-   "shareOfBasicWords": 0.345,
+   "label": "syncope (loss of a medial unstressed vowel)",
+   "shareOfBasicWords": 0.091,
    "placesWithIt": 0.43838862559241704,
    "example": {
-    "gloss": "when",
-    "standard": "t'hanepëne",
-    "local": "t'hanebëne"
+    "gloss": "mother",
+    "standard": "ilefe",
+    "local": "ilfe"
    }
   },
   {
    "n": 4,
-   "label": "nasal place assimilation",
-   "shareOfBasicWords": 0.055,
+   "label": "e̞ merges into ə",
+   "shareOfBasicWords": 0.121,
    "placesWithIt": 0.2985781990521327,
-   "example": null
+   "example": {
+    "gloss": "this",
+    "standard": "nyei",
+    "local": "nye"
+   }
   },
   {
    "n": 5,
-   "label": "a consonant and the j after it fall together (Cj > Cʲ)",
-   "shareOfBasicWords": 0.05,
+   "label": "loss of coda h with compensatory lengthening",
+   "shareOfBasicWords": 0.088,
    "placesWithIt": 0.25829383886255924,
-   "example": null
+   "example": {
+    "gloss": "here",
+    "standard": "koh",
+    "local": "ko"
+   }
   },
   {
    "n": 6,
-   "label": "loss of coda n with compensatory lengthening",
-   "shareOfBasicWords": 0.059,
+   "label": "epenthesis in a liquid cluster",
+   "shareOfBasicWords": 0.053,
    "placesWithIt": 0.4265402843601896,
    "example": {
-    "gloss": "four",
-    "standard": "t'anna",
-    "local": "t'ana"
+    "gloss": "breathe",
+    "standard": "xlit'",
+    "local": "xëlit'"
    }
   }
  ],
@@ -247,32 +255,32 @@
  "isoglosses": [
   {
    "change": 1,
-   "label": "syncope (loss of a medial unstressed vowel)",
+   "label": "loss of the reduced vowel between consonants",
    "edges": 47
   },
   {
    "change": 2,
-   "label": "the unstressed vowel of a first syllable is lost (CVCV́ > CCV́)",
+   "label": "intervocalic voicing",
    "edges": 43
   },
   {
    "change": 3,
-   "label": "intervocalic voicing",
+   "label": "syncope (loss of a medial unstressed vowel)",
    "edges": 41
   },
   {
    "change": 4,
-   "label": "nasal place assimilation",
+   "label": "e̞ merges into ə",
    "edges": 48
   },
   {
    "change": 5,
-   "label": "a consonant and the j after it fall together (Cj > Cʲ)",
+   "label": "loss of coda h with compensatory lengthening",
    "edges": 53
   },
   {
    "change": 6,
-   "label": "loss of coda n with compensatory lengthening",
+   "label": "epenthesis in a liquid cluster",
    "edges": 42
   }
  ],

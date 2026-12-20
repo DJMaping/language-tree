@@ -1,0 +1,125 @@
+{
+ "country": "Nheyes Si",
+ "language": "toroait",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "Chàk",
+   "ipa": "t͡ʃak",
+   "meaning": "fence",
+   "rank": 2,
+   "population": 0.755,
+   "lon": -79.243,
+   "lat": -35.605
+  },
+  {
+   "name": "Kwohris",
+   "ipa": "kʷohris",
+   "meaning": "bridge",
+   "rank": 3,
+   "population": 0.503,
+   "lon": -75.733,
+   "lat": -40.783
+  },
+  {
+   "name": "Mikhiktrash",
+   "ipa": "mikhikʈaʃ",
+   "meaning": "berry temple",
+   "rank": 4,
+   "population": 0.378,
+   "lon": -81.422,
+   "lat": -36.675
+  },
+  {
+   "name": "Mororusi",
+   "ipa": "mororusi",
+   "meaning": "independent market",
+   "rank": 5,
+   "population": 0.302,
+   "lon": -77.463,
+   "lat": -36.8
+  },
+  {
+   "name": "Rusi",
+   "ipa": "rusi",
+   "meaning": "market",
+   "rank": 6,
+   "population": 0.252,
+   "lon": -77.478,
+   "lat": -39.438
+  },
+  {
+   "name": "Yutrash",
+   "ipa": "juʈaʃ",
+   "meaning": "place of smoke temple",
+   "rank": 7,
+   "population": 0.216,
+   "lon": -75.959,
+   "lat": -39.698
+  },
+  {
+   "name": "Wakkwohris",
+   "ipa": "wakkʷohris",
+   "meaning": "hay bridge",
+   "rank": 8,
+   "population": 0.189,
+   "lon": -74.293,
+   "lat": -41.242
+  },
+  {
+   "name": "Hiprusi",
+   "ipa": "hiprusi",
+   "meaning": "mute market",
+   "rank": 9,
+   "population": 0.168,
+   "lon": -76.805,
+   "lat": -37.727
+  },
+  {
+   "name": "Tràsh",
+   "ipa": "ʈaʃ",
+   "meaning": "temple",
+   "rank": 10,
+   "population": 0.151,
+   "lon": -83.811,
+   "lat": -38.193
+  },
+  {
+   "name": "Kalunit",
+   "ipa": "kalunit",
+   "meaning": "little island house",
+   "rank": 11,
+   "population": 0.137,
+   "lon": -79.239,
+   "lat": -36.877
+  },
+  {
+   "name": "Pekhkwohris",
+   "ipa": "pexkʷohris",
+   "meaning": "good bridge",
+   "rank": 12,
+   "population": 0.126,
+   "lon": -78.349,
+   "lat": -38.585
+  },
+  {
+   "name": "Ifihtrash",
+   "ipa": "ifihʈaʃ",
+   "meaning": "surface temple",
+   "rank": 13,
+   "population": 0.116,
+   "lon": -82.505,
+   "lat": -37.782
+  },
+  {
+   "name": "Fachak",
+   "ipa": "fat͡ʃak",
+   "meaning": "narrow fence",
+   "rank": 14,
+   "population": 0.108,
+   "lon": -83.881,
+   "lat": -37.137
+  }
+ ]
+}

@@ -9,68 +9,68 @@
  "changes": [
   {
    "n": 1,
-   "label": "nn > n (degemination)",
-   "shareOfBasicWords": 0.051,
+   "label": "loss of coda h with compensatory lengthening",
+   "shareOfBasicWords": 0.105,
    "placesWithIt": 0.35795454545454547,
    "example": {
-    "gloss": "snow",
-    "standard": "mannaddei",
-    "local": "manaddei"
+    "gloss": "who",
+    "standard": "shihvnei",
+    "local": "shivnei"
    }
   },
   {
    "n": 2,
-   "label": "intervocalic spirantisation",
-   "shareOfBasicWords": 0.101,
+   "label": "apocope (loss of the final unstressed vowel)",
+   "shareOfBasicWords": 0.301,
    "placesWithIt": 0.28125,
    "example": {
-    "gloss": "one",
-    "standard": "neibabe",
-    "local": "neivave"
+    "gloss": "who",
+    "standard": "shihvnei",
+    "local": "shihvn"
    }
   },
   {
    "n": 3,
-   "label": "loss of intervocalic voiced fricatives",
-   "shareOfBasicWords": 0.083,
+   "label": "epenthesis in a liquid cluster",
+   "shareOfBasicWords": 0.148,
    "placesWithIt": 0.4943181818181818,
    "example": {
-    "gloss": "wife",
-    "standard": "lazha",
-    "local": "laa"
+    "gloss": "two",
+    "standard": "xadru",
+    "local": "xaderu"
    }
   },
   {
    "n": 4,
-   "label": "loss of coda r with compensatory lengthening",
-   "shareOfBasicWords": 0.088,
+   "label": "ai > e",
+   "shareOfBasicWords": 0.038,
    "placesWithIt": 0.6278409090909091,
    "example": {
-    "gloss": "other",
-    "standard": "kamurr",
-    "local": "kamuu"
+    "gloss": "there",
+    "standard": "runaikh",
+    "local": "runekh"
    }
   },
   {
    "n": 5,
-   "label": "ɕ > h",
-   "shareOfBasicWords": 0.111,
+   "label": "stressed e̞ > je̞",
+   "shareOfBasicWords": 0.136,
    "placesWithIt": 0.4346590909090909,
    "example": {
-    "gloss": "two",
-    "standard": "xadrru",
-    "local": "hadrru"
+    "gloss": "some",
+    "standard": "geixi",
+    "local": "gyeixi"
    }
   },
   {
    "n": 6,
-   "label": "metathesis of a coda liquid",
-   "shareOfBasicWords": 0.041,
+   "label": "intervocalic voicing",
+   "shareOfBasicWords": 0.055,
    "placesWithIt": 0.5198863636363636,
    "example": {
-    "gloss": "this",
-    "standard": "dul",
-    "local": "dlu"
+    "gloss": "four",
+    "standard": "nutu",
+    "local": "nudu"
    }
   }
  ],
@@ -392,32 +392,32 @@
  "isoglosses": [
   {
    "change": 1,
-   "label": "nn > n (degemination)",
+   "label": "loss of coda h with compensatory lengthening",
    "edges": 31
   },
   {
    "change": 2,
-   "label": "intervocalic spirantisation",
+   "label": "apocope (loss of the final unstressed vowel)",
    "edges": 37
   },
   {
    "change": 3,
-   "label": "loss of intervocalic voiced fricatives",
+   "label": "epenthesis in a liquid cluster",
    "edges": 28
   },
   {
    "change": 4,
-   "label": "loss of coda r with compensatory lengthening",
+   "label": "ai > e",
    "edges": 25
   },
   {
    "change": 5,
-   "label": "ɕ > h",
+   "label": "stressed e̞ > je̞",
    "edges": 32
   },
   {
    "change": 6,
-   "label": "metathesis of a coda liquid",
+   "label": "intervocalic voicing",
    "edges": 25
   }
  ],

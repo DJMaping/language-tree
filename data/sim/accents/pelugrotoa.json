@@ -9,68 +9,68 @@
  "changes": [
   {
    "n": 1,
-   "label": "the voiced fricatives merge with the voiceless",
-   "shareOfBasicWords": 0.035,
+   "label": "nasal place assimilation",
+   "shareOfBasicWords": 0.057,
    "placesWithIt": 0.3254237288135593,
    "example": {
-    "gloss": "warm",
-    "standard": "azokhonaghama",
-    "local": "asokhonakhama"
+    "gloss": "play",
+    "standard": "bãnkhël",
+    "local": "bãngkhël"
    }
   },
   {
    "n": 2,
-   "label": "x > h",
-   "shareOfBasicWords": 0.06,
+   "label": "loss of the reduced vowel between consonants",
+   "shareOfBasicWords": 0.123,
    "placesWithIt": 0.3864406779661017,
    "example": {
-    "gloss": "all",
-    "standard": "sarrokh",
-    "local": "sarroh"
+    "gloss": "who",
+    "standard": "razër",
+    "local": "razr"
    }
   },
   {
    "n": 3,
-   "label": "oː raises",
-   "shareOfBasicWords": 0.031,
+   "label": "i merges into e",
+   "shareOfBasicWords": 0.378,
    "placesWithIt": 0.6101694915254238,
    "example": {
-    "gloss": "there",
-    "standard": "thhrroo",
-    "local": "thhrru"
+    "gloss": "one",
+    "standard": "chih",
+    "local": "cheh"
    }
   },
   {
    "n": 4,
-   "label": "cluster simplification",
-   "shareOfBasicWords": 0.176,
+   "label": "ə > e",
+   "shareOfBasicWords": 0.322,
    "placesWithIt": 0.2305084745762712,
    "example": {
-    "gloss": "where",
-    "standard": "dakrrarr",
-    "local": "darrarr"
+    "gloss": "who",
+    "standard": "razër",
+    "local": "razer"
    }
   },
   {
    "n": 5,
-   "label": "weakening of final stops",
-   "shareOfBasicWords": 0.053,
+   "label": "backness harmony spreads rightwards",
+   "shareOfBasicWords": 0.175,
    "placesWithIt": 0.3525423728813559,
    "example": {
     "gloss": "who",
-    "standard": "lat",
-    "local": "las"
+    "standard": "razër",
+    "local": "razer"
    }
   },
   {
    "n": 6,
-   "label": "kʰ merges into ɡʰʷ",
-   "shareOfBasicWords": 0.053,
+   "label": "syncope (loss of a medial unstressed vowel)",
+   "shareOfBasicWords": 0.059,
    "placesWithIt": 0.43389830508474575,
    "example": {
-    "gloss": "husband",
-    "standard": "khhwa",
-    "local": "ghwwa"
+    "gloss": "hit",
+    "standard": "rizërë",
+    "local": "rizrë"
    }
   }
  ],
@@ -594,32 +594,32 @@
  "isoglosses": [
   {
    "change": 1,
-   "label": "the voiced fricatives merge with the voiceless",
+   "label": "nasal place assimilation",
    "edges": 91
   },
   {
    "change": 2,
-   "label": "x > h",
+   "label": "loss of the reduced vowel between consonants",
    "edges": 96
   },
   {
    "change": 3,
-   "label": "oː raises",
+   "label": "i merges into e",
    "edges": 79
   },
   {
    "change": 4,
-   "label": "cluster simplification",
+   "label": "ə > e",
    "edges": 79
   },
   {
    "change": 5,
-   "label": "weakening of final stops",
+   "label": "backness harmony spreads rightwards",
    "edges": 103
   },
   {
    "change": 6,
-   "label": "kʰ merges into ɡʰʷ",
+   "label": "syncope (loss of a medial unstressed vowel)",
    "edges": 95
   }
  ],

@@ -65,6 +65,7 @@ import { wordToIpa } from '../features.js';
 import { repairHiatus, repairClusters } from '../phonology/phonotactics.js';
 import { evolveWord } from '../soundchange/apply.js';
 import { generateName, pathChangeSets, coiningState, wearName } from './names.js';
+import { dict } from '../own.js';
 
 /**
  * How deep into the past each kind of name is typically coined.
@@ -73,13 +74,13 @@ import { generateName, pathChangeSets, coiningState, wearName } from './names.js
  * stage (1), and `spread` is how much it varies. Rivers cluster near the root;
  * personal names sit at the leaf.
  */
-export const STRATA = {
+export const STRATA = dict({
     river: { depth: 0.05, spread: 0.15, note: 'River names are the oldest layer in any toponymy. The Thames and the Avon survived two complete language shifts in Britain because the people downstream kept using them.' },
     mountain: { depth: 0.12, spread: 0.18, note: 'Landscape names outlive the people who coined them, for the same reason river names do.' },
     region: { depth: 0.25, spread: 0.25, note: 'A region carries the name of whoever held it first, which is usually not whoever holds it now.' },
     settlement: { depth: 0.55, spread: 0.35, note: 'Settlements are founded, renamed and founded again, so town names spread across every stratum from the oldest to last century.' },
     person: { depth: 0.95, spread: 0.08, note: 'Personal names follow fashion and are re-coined constantly, so they sit in the current language.' },
-};
+});
 
 /** The chain of ancestors from the family root down to a language. */
 export function lineageOf(project, langId) {
@@ -178,12 +179,12 @@ export function analyseOpacity(project, name, ancestorId, targetId) {
     };
 }
 
-const OPACITY_NOTES = {
+const OPACITY_NOTES = dict({
     transparent: 'Every element is still visible and still an ordinary word — a speaker can read this name.',
     'the word died': 'The name is phonologically intact; what is missing is the vocabulary. English "Wednesbury" is perfectly recoverable as Woden\'s fort, and means nothing to anyone, because English has neither Woden nor burh.',
     'worn past recognition': 'The words are still in the language; the sound changes have taken the name past the point where anyone would connect them. Bristol was Brycgstow, "bridge place", and English still has both bridge and stow.',
     'wholly opaque': 'Neither the shape nor the vocabulary survives. This is what London and the Thames are — names carried forward by people who never knew what they meant.',
-};
+});
 
 // ---------------------------------------------------------------------------
 // Building the layer

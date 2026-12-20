@@ -1,3 +1,4 @@
+import { dict } from '../own.js';
 /**
  * More of English for the translator (DJ, 31 Oct 2026: "I want to basically
  * be able to type a sentence and have it in that language and in that text,
@@ -26,7 +27,7 @@
  * Words and phrases said with others the analyser reads (applied to the
  * lower-cased sentence, longest first). An empty string drops the word.
  */
-export const SENSES = {
+export const SENSES = dict({
     'long ago': 'in the old days', 'once upon a time': 'in the old days', 'a long time ago': 'in the old days',
     'no one': 'no person', 'nobody': 'no person', 'everyone': 'all people', 'everybody': 'all people', 'everything': 'all things',
     'anyone': 'someone', 'anybody': 'someone', 'somebody': 'someone', 'anything': 'something', 'others': 'other people',
@@ -67,10 +68,10 @@ export const SENSES = {
     'penalty shoot-out': 'penalty kicking', 'penalty shoot-outs': 'penalty kicking', 'shoot-out': 'penalty kicking', 'shoot-outs': 'penalty kicking', 'penalty kicks': 'penalty kicking',
     'was branded': 'was called', 'were branded': 'were called', 'is branded': 'is called', 'the table below': 'this table', 'the tables below': 'these tables', 'tends to be': 'is usually', 'tend to be': 'are usually', 'tended to be': 'was usually', 'as with': 'like',
     'head-to-head record': 'results between the teams', 'head-to-head records': 'results between the teams', 'health care': 'healthcare', 'military bases': 'military camps', 'military base': 'military camp',
-};
+});
 
 /** English words for a meaning the lexicon has under another word. */
-export const MORE_SYNONYMS = {
+export const MORE_SYNONYMS = dict({
     // a third pass (31 Oct 2026, morning): the commonest words still unknown, to the nearest meaning the languages have
     flask: 'bottle', immediately: 'soon', slate: 'stone', hillside: 'hill', villager: 'person', loaf: 'piece', navigator: 'sailor', regiment: 'army', importance: 'value', significance: 'value', agrarian: 'agricultural',
     'round-robin': 'league (sport)', format: 'form', berth: 'place', massif: 'mountain', consequently: 'thus', classed: 'call', classified: 'call', indices: 'index', 'city-state': 'state', 'city-states': 'state', populous: 'big', denomination: 'faith', organise: 'order', organize: 'order', characterise: 'show', characterize: 'show',
@@ -284,7 +285,7 @@ export const MORE_SYNONYMS = {
     notorious: 'famous', rampant: 'widespread', bureaucratic: 'administrative', riverbed: 'river', comparative: 'comparable', prominence: 'fame', suffrage: 'vote (n)', shrubland: 'bush',
     biome: 'region', mayoralty: 'mayor', catastrophic: 'terrible', resistance: 'defence', archaeological: 'ancient', consolidate: 'join', affiliate: 'join', accede: 'join',
     midfielder: 'player (sport)', striker: 'player (sport)', winger: 'player (sport)', incarcerate: 'imprison', behead: 'kill', demolish: 'destroy', surge: 'rise', excavate: 'dig', decimate: 'destroy', crackdown: 'attack', laud: 'praise', privatise: 'sell', resign: 'leave',
-};
+});
 
 /**
  * English suffixes read back to the base and the language's own derivation
@@ -305,15 +306,15 @@ export const SUFFIXES = [
 ];
 
 /** Qualities English says with a verb's word, where the languages have a quality of their own: "the mean age" (the common one), "live commentary". */
-export const ADJ_SENSES = { individual: 'single', mean: 'common', live: 'alive', overall: 'whole', sole: 'single', direct: 'straight', average: 'common' };
+export const ADJ_SENSES = dict({ individual: 'single', mean: 'common', live: 'alive', overall: 'whole', sole: 'single', direct: 'straight', average: 'common' });
 /** Nouns English makes of its verbs, where the languages have a noun of their own: "a 3–2 win", a victory. */
-export const NOUN_SENSES = { row: 'line', plant: 'herb', reserve: 'supply', score: 'result', preserve: 'park', transport: 'journey', upset: 'surprise', win: 'victory', record: 'result', control: 'power', tie: 'match', average: 'middle', round: 'part', change: 'difference', mean: 'middle', figure: 'number', means: 'way' };
+export const NOUN_SENSES = dict({ row: 'line', plant: 'herb', reserve: 'supply', score: 'result', preserve: 'park', transport: 'journey', upset: 'surprise', win: 'victory', record: 'result', control: 'power', tie: 'match', average: 'middle', round: 'part', change: 'difference', mean: 'middle', figure: 'number', means: 'way' });
 
 /**
  * Verbs English makes of nouns whose synonym above is a noun ("award": a gift;
  * "awarded": given): the verb each is said with, where the word is a verb.
  */
-export const VERB_SENSES = {
+export const VERB_SENSES = dict({
     // (a light that shines or glows burns, the nearest the languages have: "the lights of the harbour burn on the water")
     shine: 'burn', glow: 'burn', gleam: 'burn',
     // ("styled as the Ayuman Continental Tournament": called so; "has experienced stable growth": has seen it)
@@ -326,4 +327,4 @@ export const VERB_SENSES = {
     feature: 'show', mark: 'show', title: 'call', field: 'send', top: 'lead', head: 'lead', house: 'hold', land: 'arrive', ship: 'send', permit: 'allow',
     mine: 'dig', sack: 'drive', decline: 'fall', bomb: 'attack', massacre: 'kill', dispute: 'argue',
     merge: 'join', inherit: 'receive', cluster: 'gather', disintegrate: 'break', seed: 'order',
-};
+});

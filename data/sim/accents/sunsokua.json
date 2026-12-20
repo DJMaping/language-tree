@@ -9,31 +9,9 @@
  "changes": [
   {
    "n": 1,
-   "label": "loss of coda r with compensatory lengthening",
-   "shareOfBasicWords": 0.039,
-   "placesWithIt": 0.3308270676691729,
-   "example": {
-    "gloss": "here",
-    "standard": "aryu",
-    "local": "ayu"
-   }
-  },
-  {
-   "n": 2,
-   "label": "cluster simplification",
-   "shareOfBasicWords": 0.075,
-   "placesWithIt": 0.556390977443609,
-   "example": {
-    "gloss": "fight",
-    "standard": "kwisoshye",
-    "local": "wisoshye"
-   }
-  },
-  {
-   "n": 3,
    "label": "k > t͡ʃ before a front vowel",
-   "shareOfBasicWords": 0.129,
-   "placesWithIt": 0.5137844611528822,
+   "shareOfBasicWords": 0.403,
+   "placesWithIt": 0.3308270676691729,
    "example": {
     "gloss": "one",
     "standard": "kise",
@@ -41,32 +19,58 @@
    }
   },
   {
+   "n": 2,
+   "label": "voiceless stops aspirate word-initially",
+   "shareOfBasicWords": 0.327,
+   "placesWithIt": 0.556390977443609,
+   "example": {
+    "gloss": "one",
+    "standard": "kise",
+    "local": "khise"
+   }
+  },
+  {
+   "n": 3,
+   "label": "t merges into k",
+   "shareOfBasicWords": 0.337,
+   "placesWithIt": 0.5137844611528822,
+   "example": {
+    "gloss": "who",
+    "standard": "ratāri",
+    "local": "rakāri"
+   }
+  },
+  {
    "n": 4,
-   "label": "a consonant and the j after it fall together (Cj > Cʲ)",
-   "shareOfBasicWords": 0.047,
+   "label": "cluster simplification",
+   "shareOfBasicWords": 0.042,
    "placesWithIt": 0.5739348370927319,
-   "example": null
+   "example": {
+    "gloss": "pull",
+    "standard": "traaha",
+    "local": "raaha"
+   }
   },
   {
    "n": 5,
-   "label": "syncope (loss of a medial unstressed vowel)",
-   "shareOfBasicWords": 0.349,
+   "label": "denasalisation of vowels",
+   "shareOfBasicWords": 0.127,
    "placesWithIt": 0.2656641604010025,
    "example": {
-    "gloss": "who",
-    "standard": "radari",
-    "local": "radri"
+    "gloss": "father",
+    "standard": "shararõ",
+    "local": "shararo"
    }
   },
   {
    "n": 6,
-   "label": "ɡ > d͡ʒ before a front vowel",
-   "shareOfBasicWords": 0.129,
+   "label": "velar consonants round before a rounded back vowel",
+   "shareOfBasicWords": 0.131,
    "placesWithIt": 0.5614035087719298,
    "example": {
-    "gloss": "where",
-    "standard": "idagararo",
-    "local": "idajararo"
+    "gloss": "tongue",
+    "standard": "rakūkara",
+    "local": "rakwūkara"
    }
   }
  ],
@@ -422,32 +426,32 @@
  "isoglosses": [
   {
    "change": 1,
-   "label": "loss of coda r with compensatory lengthening",
+   "label": "k > t͡ʃ before a front vowel",
    "edges": 107
   },
   {
    "change": 2,
-   "label": "cluster simplification",
+   "label": "voiceless stops aspirate word-initially",
    "edges": 97
   },
   {
    "change": 3,
-   "label": "k > t͡ʃ before a front vowel",
+   "label": "t merges into k",
    "edges": 102
   },
   {
    "change": 4,
-   "label": "a consonant and the j after it fall together (Cj > Cʲ)",
+   "label": "cluster simplification",
    "edges": 94
   },
   {
    "change": 5,
-   "label": "syncope (loss of a medial unstressed vowel)",
+   "label": "denasalisation of vowels",
    "edges": 93
   },
   {
    "change": 6,
-   "label": "ɡ > d͡ʒ before a front vowel",
+   "label": "velar consonants round before a rounded back vowel",
    "edges": 94
   }
  ],

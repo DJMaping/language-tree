@@ -1,0 +1,663 @@
+{
+  "across_family": {
+    "10to50": 0,
+    "50to80": 0,
+    "80plus": 0,
+    "pairs": 17685,
+    "under10": 17685
+  },
+  "across_least": [
+    {
+      "a": "Biorundi",
+      "a_hears_b": 0.0,
+      "b": "Garlls",
+      "b_hears_a": 0.0,
+      "family_a": "Biorundi",
+      "family_b": "Garlls",
+      "mean": 0.0
+    },
+    {
+      "a": "Biorundi",
+      "a_hears_b": 0.0,
+      "b": "Aplasian Creole",
+      "b_hears_a": 0.0,
+      "family_a": "Biorundi",
+      "family_b": "Alzuria-Ayuman",
+      "mean": 0.0
+    },
+    {
+      "a": "Biorundi",
+      "a_hears_b": 0.0,
+      "b": "Eute",
+      "b_hears_a": 0.0,
+      "family_a": "Biorundi",
+      "family_b": "Alzuria-Ayuman",
+      "mean": 0.0
+    },
+    {
+      "a": "Biorundi",
+      "a_hears_b": 0.0,
+      "b": "Ioithin",
+      "b_hears_a": 0.0,
+      "family_a": "Biorundi",
+      "family_b": "Alzuria-Ayuman",
+      "mean": 0.0
+    },
+    {
+      "a": "Biorundi",
+      "a_hears_b": 0.0,
+      "b": "Syrceall",
+      "b_hears_a": 0.0,
+      "family_a": "Biorundi",
+      "family_b": "Alzuria-Ayuman",
+      "mean": 0.0
+    },
+    {
+      "a": "Biorundi",
+      "a_hears_b": 0.0,
+      "b": "Uularin",
+      "b_hears_a": 0.0,
+      "family_a": "Biorundi",
+      "family_b": "Alzuria-Ayuman",
+      "mean": 0.0
+    },
+    {
+      "a": "Biorundi",
+      "a_hears_b": 0.0,
+      "b": "High Verusan",
+      "b_hears_a": 0.0,
+      "family_a": "Biorundi",
+      "family_b": "Alzuria-Ayuman",
+      "mean": 0.0
+    },
+    {
+      "a": "Biorundi",
+      "a_hears_b": 0.0,
+      "b": "Verusan",
+      "b_hears_a": 0.0,
+      "family_a": "Biorundi",
+      "family_b": "Alzuria-Ayuman",
+      "mean": 0.0
+    },
+    {
+      "a": "Biorundi",
+      "a_hears_b": 0.0,
+      "b": "Rkmepuii Emaran",
+      "b_hears_a": 0.0,
+      "family_a": "Biorundi",
+      "family_b": "Alzuria-Ayuman",
+      "mean": 0.0
+    },
+    {
+      "a": "Biorundi",
+      "a_hears_b": 0.0,
+      "b": "Rnerwy",
+      "b_hears_a": 0.0,
+      "family_a": "Biorundi",
+      "family_b": "Alzuria-Ayuman",
+      "mean": 0.0
+    },
+    {
+      "a": "Biorundi",
+      "a_hears_b": 0.0,
+      "b": "Lycroan",
+      "b_hears_a": 0.0,
+      "family_a": "Biorundi",
+      "family_b": "Alzuria-Ayuman",
+      "mean": 0.0
+    },
+    {
+      "a": "Biorundi",
+      "a_hears_b": 0.0,
+      "b": "Ersuckl",
+      "b_hears_a": 0.0,
+      "family_a": "Biorundi",
+      "family_b": "Alzuria-Ayuman",
+      "mean": 0.0
+    }
+  ],
+  "across_most": [
+    {
+      "a": "Bayudaiar",
+      "a_hears_b": 0.0,
+      "b": "Hian",
+      "b_hears_a": 0.0,
+      "family_a": "Arten",
+      "family_b": "Dahen-Kino",
+      "mean": 0.10000000149011612
+    },
+    {
+      "a": "Bayudaiar",
+      "a_hears_b": 0.0,
+      "b": "Ashi Ywa",
+      "b_hears_a": 0.0,
+      "family_a": "Arten",
+      "family_b": "Dahen-Kino",
+      "mean": 0.10000000149011612
+    },
+    {
+      "a": "Bayudaiar",
+      "a_hears_b": 0.0,
+      "b": "Oulaonese",
+      "b_hears_a": 0.0,
+      "family_a": "Arten",
+      "family_b": "Dahen-Kino",
+      "mean": 0.10000000149011612
+    },
+    {
+      "a": "Bayudaiar",
+      "a_hears_b": 0.0,
+      "b": "Liahou",
+      "b_hears_a": 0.0,
+      "family_a": "Arten",
+      "family_b": "Dahen-Kino",
+      "mean": 0.10000000149011612
+    },
+    {
+      "a": "Bayudaiar",
+      "a_hears_b": 0.0,
+      "b": "Hria",
+      "b_hears_a": 0.0,
+      "family_a": "Arten",
+      "family_b": "Dahen-Kino",
+      "mean": 0.10000000149011612
+    },
+    {
+      "a": "Bayudaiar",
+      "a_hears_b": 0.0,
+      "b": "Khela",
+      "b_hears_a": 0.0,
+      "family_a": "Arten",
+      "family_b": "Dahen-Kino",
+      "mean": 0.10000000149011612
+    },
+    {
+      "a": "Bayudaiar",
+      "a_hears_b": 0.0,
+      "b": "Lirali",
+      "b_hears_a": 0.0,
+      "family_a": "Arten",
+      "family_b": "Dahen-Kino",
+      "mean": 0.10000000149011612
+    },
+    {
+      "a": "Bayudaiar",
+      "a_hears_b": 0.0,
+      "b": "Tivela",
+      "b_hears_a": 0.0,
+      "family_a": "Arten",
+      "family_b": "Dahen-Kino",
+      "mean": 0.10000000149011612
+    },
+    {
+      "a": "Bayudaiar",
+      "a_hears_b": 0.0,
+      "b": "Jeha",
+      "b_hears_a": 0.0,
+      "family_a": "Arten",
+      "family_b": "Dahen-Kino",
+      "mean": 0.0
+    },
+    {
+      "a": "Bayudaiar",
+      "a_hears_b": 0.0,
+      "b": "Kammai",
+      "b_hears_a": 0.0,
+      "family_a": "Arten",
+      "family_b": "Dahen-Kino",
+      "mean": 0.0
+    },
+    {
+      "a": "Bayudaiar",
+      "a_hears_b": 0.0,
+      "b": "Migokan",
+      "b_hears_a": 0.0,
+      "family_a": "Arten",
+      "family_b": "Dahen-Kino",
+      "mean": 0.0
+    },
+    {
+      "a": "Bayudaiar",
+      "a_hears_b": 0.0,
+      "b": "Silin",
+      "b_hears_a": 0.0,
+      "family_a": "Arten",
+      "family_b": "Dahen-Kino",
+      "mean": 0.0
+    }
+  ],
+  "anchors": [
+    {
+      "error": -3.5,
+      "in_fit": true,
+      "leave_one_out": 79.4000015258789,
+      "lexical": 0.07999999821186066,
+      "loo_error": -10.600000381469727,
+      "model": 86.5,
+      "model_all_eight_fit": 77.0999984741211,
+      "pair": "Czech-Slovak",
+      "phonetic": 0.15000000596046448,
+      "phonetic_distance_that_would_match": 0.10000000149011612,
+      "tested": 90.0
+    },
+    {
+      "error": 7.0,
+      "in_fit": true,
+      "leave_one_out": 78.0,
+      "lexical": 0.11999999731779099,
+      "loo_error": 10.0,
+      "model": 75.0,
+      "model_all_eight_fit": 66.0,
+      "pair": "Norwegian-Swedish",
+      "phonetic": 0.2199999988079071,
+      "phonetic_distance_that_would_match": 0.30000001192092896,
+      "tested": 68.0
+    },
+    {
+      "error": 26.0,
+      "in_fit": false,
+      "leave_one_out": 68.5,
+      "lexical": 0.15000000596046448,
+      "loo_error": 26.0,
+      "model": 68.5,
+      "model_all_eight_fit": 59.79999923706055,
+      "pair": "Danish-Norwegian",
+      "phonetic": 0.25,
+      "phonetic_distance_that_would_match": 0.800000011920929,
+      "tested": 42.5
+    },
+    {
+      "error": 30.100000381469727,
+      "in_fit": false,
+      "leave_one_out": 56.099998474121094,
+      "lexical": 0.2199999988079071,
+      "loo_error": 30.100000381469727,
+      "model": 56.099998474121094,
+      "model_all_eight_fit": 47.79999923706055,
+      "pair": "Danish-Swedish",
+      "phonetic": 0.30000001192092896,
+      "phonetic_distance_that_would_match": 1.2000000476837158,
+      "tested": 26.0
+    },
+    {
+      "error": -9.100000381469727,
+      "in_fit": true,
+      "leave_one_out": 32.20000076293945,
+      "lexical": 0.3499999940395355,
+      "loo_error": -13.800000190734863,
+      "model": 36.900001525878906,
+      "model_all_eight_fit": 30.0,
+      "pair": "Dutch-German",
+      "phonetic": 0.4000000059604645,
+      "phonetic_distance_that_would_match": 0.20000000298023224,
+      "tested": 46.0
+    },
+    {
+      "error": 3.700000047683716,
+      "in_fit": true,
+      "leave_one_out": 59.599998474121094,
+      "lexical": 0.20000000298023224,
+      "loo_error": 9.600000381469727,
+      "model": 53.70000076293945,
+      "model_all_eight_fit": 45.900001525878906,
+      "pair": "Spanish-Portuguese",
+      "phonetic": 0.4000000059604645,
+      "phonetic_distance_that_would_match": 0.5,
+      "tested": 50.0
+    },
+    {
+      "error": -4.599999904632568,
+      "in_fit": true,
+      "leave_one_out": 38.29999923706055,
+      "lexical": 0.30000001192092896,
+      "loo_error": -6.699999809265137,
+      "model": 40.400001525878906,
+      "model_all_eight_fit": 33.400001525878906,
+      "pair": "Spanish-Italian",
+      "phonetic": 0.44999998807907104,
+      "phonetic_distance_that_would_match": 0.30000001192092896,
+      "tested": 45.0
+    },
+    {
+      "error": 9.100000381469727,
+      "in_fit": true,
+      "leave_one_out": 32.900001525878906,
+      "lexical": 0.6000000238418579,
+      "loo_error": 27.899999618530273,
+      "model": 14.100000381469727,
+      "model_all_eight_fit": 10.100000381469727,
+      "pair": "Danish-German",
+      "phonetic": 0.5,
+      "phonetic_distance_that_would_match": 1.5,
+      "tested": 5.0
+    }
+  ],
+  "beta": 1.7999993562698364,
+  "biggest_asymmetries": [
+    {
+      "gap": 7.0,
+      "hears": 65.0,
+      "listener": "Hadan",
+      "reverse": 58.0,
+      "speaker": "Rakoka"
+    },
+    {
+      "gap": 7.0,
+      "hears": 64.0,
+      "listener": "Hadan",
+      "reverse": 57.0,
+      "speaker": "Danocian"
+    },
+    {
+      "gap": 7.0,
+      "hears": 52.0,
+      "listener": "Hadan",
+      "reverse": 45.0,
+      "speaker": "High Verusan"
+    },
+    {
+      "gap": 7.0,
+      "hears": 65.0,
+      "listener": "Hadan",
+      "reverse": 58.0,
+      "speaker": "Lydroan"
+    },
+    {
+      "gap": 7.0,
+      "hears": 54.0,
+      "listener": "Hadan",
+      "reverse": 48.0,
+      "speaker": "Aplasian Creole"
+    },
+    {
+      "gap": 6.0,
+      "hears": 54.0,
+      "listener": "Hadan",
+      "reverse": 47.0,
+      "speaker": "Eute"
+    },
+    {
+      "gap": 6.0,
+      "hears": 64.0,
+      "listener": "Reawuhiah Jathuan",
+      "reverse": 57.0,
+      "speaker": "Othyan"
+    },
+    {
+      "gap": 6.0,
+      "hears": 54.0,
+      "listener": "Hadan",
+      "reverse": 48.0,
+      "speaker": "Syrceall"
+    },
+    {
+      "gap": 6.0,
+      "hears": 60.0,
+      "listener": "Terressin",
+      "reverse": 54.0,
+      "speaker": "Othyan"
+    },
+    {
+      "gap": 6.0,
+      "hears": 41.0,
+      "listener": "Seljan",
+      "reverse": 35.0,
+      "speaker": "Duhmi"
+    },
+    {
+      "gap": 6.0,
+      "hears": 47.0,
+      "listener": "Hadan",
+      "reverse": 41.0,
+      "speaker": "Verusan"
+    },
+    {
+      "gap": 6.0,
+      "hears": 50.0,
+      "listener": "Rkmepuii Emaran",
+      "reverse": 45.0,
+      "speaker": "Rnerwy"
+    }
+  ],
+  "cross_family_pairs_over_50": 0,
+  "ctx": 1.1499998569488525,
+  "fit_all_eight": {
+    "beta": 2.049999237060547,
+    "ctx": 1.0499999523162842,
+    "kappa": 0.4500000476837158,
+    "rmse": 13.100000381469727
+  },
+  "fit_rmse_points": 6.599999904632568,
+  "fitted_on": "six pairs: every Earth pair except Danish-Norwegian and Danish-Swedish (Danish-German stays in as the floor for unrelated languages)",
+  "kappa": 0.5000000596046448,
+  "loo_rmse": 19.100000381469727,
+  "mean_asymmetry_for_partial_pairs": 1.0,
+  "n_living": 207,
+  "within_family": {
+    "10to50": 2324,
+    "50to80": 1066,
+    "80plus": 246,
+    "pairs": 3636,
+    "under10": 0
+  },
+  "within_least": [
+    {
+      "a": "Liahou",
+      "a_hears_b": 14.0,
+      "b": "Secssu",
+      "b_hears_a": 15.0,
+      "family_a": "Dahen-Kino",
+      "family_b": "Dahen-Kino",
+      "mean": 14.399999618530273
+    },
+    {
+      "a": "Oulaonese",
+      "a_hears_b": 16.0,
+      "b": "Huouo",
+      "b_hears_a": 16.0,
+      "family_a": "Dahen-Kino",
+      "family_b": "Dahen-Kino",
+      "mean": 15.800000190734863
+    },
+    {
+      "a": "Oulaonese",
+      "a_hears_b": 16.0,
+      "b": "Ururo",
+      "b_hears_a": 16.0,
+      "family_a": "Dahen-Kino",
+      "family_b": "Dahen-Kino",
+      "mean": 15.899999618530273
+    },
+    {
+      "a": "Hian",
+      "a_hears_b": 16.0,
+      "b": "Secssu",
+      "b_hears_a": 16.0,
+      "family_a": "Dahen-Kino",
+      "family_b": "Dahen-Kino",
+      "mean": 16.0
+    },
+    {
+      "a": "Haouo",
+      "a_hears_b": 16.0,
+      "b": "Secssu",
+      "b_hears_a": 16.0,
+      "family_a": "Dahen-Kino",
+      "family_b": "Dahen-Kino",
+      "mean": 16.200000762939453
+    },
+    {
+      "a": "Hian",
+      "a_hears_b": 16.0,
+      "b": "Yeszeu",
+      "b_hears_a": 16.0,
+      "family_a": "Dahen-Kino",
+      "family_b": "Dahen-Kino",
+      "mean": 16.200000762939453
+    },
+    {
+      "a": "Oulaonese",
+      "a_hears_b": 16.0,
+      "b": "Pha Hii Dialect",
+      "b_hears_a": 16.0,
+      "family_a": "Dahen-Kino",
+      "family_b": "Dahen-Kino",
+      "mean": 16.200000762939453
+    },
+    {
+      "a": "Oulaonese",
+      "a_hears_b": 16.0,
+      "b": "Hwewēi Kaastini",
+      "b_hears_a": 17.0,
+      "family_a": "Dahen-Kino",
+      "family_b": "Dahen-Kino",
+      "mean": 16.299999237060547
+    },
+    {
+      "a": "Liahou",
+      "a_hears_b": 17.0,
+      "b": "Kaastini",
+      "b_hears_a": 17.0,
+      "family_a": "Dahen-Kino",
+      "family_b": "Dahen-Kino",
+      "mean": 16.899999618530273
+    },
+    {
+      "a": "Kwan",
+      "a_hears_b": 17.0,
+      "b": "Secssu",
+      "b_hears_a": 17.0,
+      "family_a": "Dahen-Kino",
+      "family_b": "Dahen-Kino",
+      "mean": 17.0
+    },
+    {
+      "a": "Liahou",
+      "a_hears_b": 17.0,
+      "b": "Yeszeu",
+      "b_hears_a": 17.0,
+      "family_a": "Dahen-Kino",
+      "family_b": "Dahen-Kino",
+      "mean": 17.0
+    },
+    {
+      "a": "Agai",
+      "a_hears_b": 17.0,
+      "b": "Secssu",
+      "b_hears_a": 17.0,
+      "family_a": "Dahen-Kino",
+      "family_b": "Dahen-Kino",
+      "mean": 17.100000381469727
+    }
+  ],
+  "within_most": [
+    {
+      "a": "Hiwushi",
+      "a_hears_b": 100.0,
+      "b": "Rozoans",
+      "b_hears_a": 100.0,
+      "family_a": "Alzuria-Ayuman",
+      "family_b": "Alzuria-Ayuman",
+      "mean": 100.0
+    },
+    {
+      "a": "Healderem",
+      "a_hears_b": 100.0,
+      "b": "Delare",
+      "b_hears_a": 100.0,
+      "family_a": "Alzuria-Ayuman",
+      "family_b": "Alzuria-Ayuman",
+      "mean": 100.0
+    },
+    {
+      "a": "Divopaneyi",
+      "a_hears_b": 100.0,
+      "b": "Pifanobi",
+      "b_hears_a": 100.0,
+      "family_a": "Amnant",
+      "family_b": "Amnant",
+      "mean": 100.0
+    },
+    {
+      "a": "Troyssau",
+      "a_hears_b": 100.0,
+      "b": "Ginupun",
+      "b_hears_a": 100.0,
+      "family_a": "Dahen-Kino",
+      "family_b": "Dahen-Kino",
+      "mean": 100.0
+    },
+    {
+      "a": "Troyssau",
+      "a_hears_b": 100.0,
+      "b": "Zaahr",
+      "b_hears_a": 100.0,
+      "family_a": "Dahen-Kino",
+      "family_b": "Dahen-Kino",
+      "mean": 100.0
+    },
+    {
+      "a": "Troyssau",
+      "a_hears_b": 100.0,
+      "b": "Liuro",
+      "b_hears_a": 100.0,
+      "family_a": "Dahen-Kino",
+      "family_b": "Dahen-Kino",
+      "mean": 100.0
+    },
+    {
+      "a": "Beluue",
+      "a_hears_b": 100.0,
+      "b": "Tanglea",
+      "b_hears_a": 100.0,
+      "family_a": "Dahen-Kino",
+      "family_b": "Dahen-Kino",
+      "mean": 100.0
+    },
+    {
+      "a": "Tanglea",
+      "a_hears_b": 100.0,
+      "b": "Geroai",
+      "b_hears_a": 100.0,
+      "family_a": "Dahen-Kino",
+      "family_b": "Dahen-Kino",
+      "mean": 100.0
+    },
+    {
+      "a": "Ginupun",
+      "a_hears_b": 100.0,
+      "b": "Zaahr",
+      "b_hears_a": 100.0,
+      "family_a": "Dahen-Kino",
+      "family_b": "Dahen-Kino",
+      "mean": 100.0
+    },
+    {
+      "a": "Ginupun",
+      "a_hears_b": 100.0,
+      "b": "Koamontol",
+      "b_hears_a": 100.0,
+      "family_a": "Dahen-Kino",
+      "family_b": "Dahen-Kino",
+      "mean": 100.0
+    },
+    {
+      "a": "Ginupun",
+      "a_hears_b": 100.0,
+      "b": "Liuro",
+      "b_hears_a": 100.0,
+      "family_a": "Dahen-Kino",
+      "family_b": "Dahen-Kino",
+      "mean": 100.0
+    },
+    {
+      "a": "Zaahr",
+      "a_hears_b": 100.0,
+      "b": "Koamontol",
+      "b_hears_a": 100.0,
+      "family_a": "Dahen-Kino",
+      "family_b": "Dahen-Kino",
+      "mean": 100.0
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+ "country": "Arbiya",
+ "language": "lycroan",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "Ninànnì",
+   "ipa": "nina˥nni˥",
+   "meaning": "great middle house",
+   "rank": 2,
+   "population": 0.51,
+   "lon": -45.122,
+   "lat": 61.453
+  },
+  {
+   "name": "Rye",
+   "ipa": "rji",
+   "meaning": "bridge",
+   "rank": 3,
+   "population": 0.34,
+   "lon": -51.781,
+   "lat": 58.272
+  },
+  {
+   "name": "Ririyèiki",
+   "ipa": "ririje̞˥ki",
+   "meaning": "pale temple",
+   "rank": 4,
+   "population": 0.255,
+   "lon": -45.724,
+   "lat": 58.614
+  },
+  {
+   "name": "Nweiknipyial",
+   "ipa": "nwe̞knipjial",
+   "meaning": "cows collectively market",
+   "rank": 5,
+   "population": 0.204,
+   "lon": -48.875,
+   "lat": 60.09
+  },
+  {
+   "name": "Lĩnì",
+   "ipa": "lĩni˥",
+   "meaning": "Ibuda house",
+   "rank": 6,
+   "population": 0.17,
+   "lon": -46.694,
+   "lat": 54.652
+  },
+  {
+   "name": "Kikpnaki",
+   "ipa": "kikpnaki",
+   "meaning": "otter temple",
+   "rank": 7,
+   "population": 0.146,
+   "lon": -40.977,
+   "lat": 61.66
+  },
+  {
+   "name": "Nikyiki",
+   "ipa": "nikjiki",
+   "meaning": "dry temple",
+   "rank": 8,
+   "population": 0.128,
+   "lon": -43.025,
+   "lat": 56.307
+  },
+  {
+   "name": "T'ompyei",
+   "ipa": "tʼompje̞",
+   "meaning": "sap field",
+   "rank": 9,
+   "population": 0.113,
+   "lon": -48.548,
+   "lat": 57.242
+  },
+  {
+   "name": "Ĩkmaimpyei",
+   "ipa": "ĩkmaimpje̞",
+   "meaning": "safe field",
+   "rank": 10,
+   "population": 0.102,
+   "lon": -41.238,
+   "lat": 58.121
+  },
+  {
+   "name": "Pwawki",
+   "ipa": "pwawki",
+   "meaning": "angry temple",
+   "rank": 11,
+   "population": 0.093,
+   "lon": -47.958,
+   "lat": 52.785
+  },
+  {
+   "name": "Ki",
+   "ipa": "ki",
+   "meaning": "temple",
+   "rank": 12,
+   "population": 0.085,
+   "lon": -44.227,
+   "lat": 63.603
+  },
+  {
+   "name": "Hĩkimpyei",
+   "ipa": "hĩkimpje̞",
+   "meaning": "widespread field",
+   "rank": 13,
+   "population": 0.078,
+   "lon": -50.369,
+   "lat": 55.38
+  },
+  {
+   "name": "Nì",
+   "ipa": "ni˥",
+   "meaning": "house",
+   "rank": 14,
+   "population": 0.073,
+   "lon": -42.94,
+   "lat": 59.811
+  }
+ ]
+}

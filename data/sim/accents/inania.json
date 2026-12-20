@@ -9,68 +9,68 @@
  "changes": [
   {
    "n": 1,
-   "label": "tʼ > t͡ɕ before a front vowel",
-   "shareOfBasicWords": 0.101,
+   "label": "labials turn soft before front vowels",
+   "shareOfBasicWords": 0.184,
    "placesWithIt": 0.4801864801864802,
    "example": {
-    "gloss": "two",
-    "standard": "xat'ano",
-    "local": "xaqano"
+    "gloss": "one",
+    "standard": "seipapesa",
+    "local": "seipyapyesa"
    }
   },
   {
    "n": 2,
-   "label": "ʃ > h",
-   "shareOfBasicWords": 0.038,
+   "label": "epenthesis in a liquid cluster",
+   "shareOfBasicWords": 0.045,
    "placesWithIt": 0.5617715617715617,
    "example": {
-    "gloss": "louse",
-    "standard": "she",
-    "local": "he"
+    "gloss": "you",
+    "standard": "xrrape",
+    "local": "xeirrape"
    }
   },
   {
    "n": 3,
-   "label": "syncope (loss of a medial unstressed vowel)",
-   "shareOfBasicWords": 0.101,
+   "label": "k > t͡ʃ before a front vowel",
+   "shareOfBasicWords": 0.286,
    "placesWithIt": 0.27972027972027974,
    "example": {
-    "gloss": "two",
-    "standard": "xat'ano",
-    "local": "xat'no"
+    "gloss": "who",
+    "standard": "kesei",
+    "local": "chesei"
    }
   },
   {
    "n": 4,
-   "label": "cluster simplification",
-   "shareOfBasicWords": 0.042,
+   "label": "voiceless stops aspirate word-initially",
+   "shareOfBasicWords": 0.181,
    "placesWithIt": 0.6363636363636364,
    "example": {
-    "gloss": "place of animal",
-    "standard": "kfale",
-    "local": "fale"
+    "gloss": "who",
+    "standard": "kesei",
+    "local": "khesei"
    }
   },
   {
    "n": 5,
-   "label": "breaking before a liquid",
-   "shareOfBasicWords": 0.084,
+   "label": "intervocalic voicing",
+   "shareOfBasicWords": 0.316,
    "placesWithIt": 0.44988344988344986,
    "example": {
-    "gloss": "what",
-    "standard": "xelof",
-    "local": "xealof"
+    "gloss": "one",
+    "standard": "seipapesa",
+    "local": "seibabesa"
    }
   },
   {
    "n": 6,
-   "label": "f > h",
-   "shareOfBasicWords": 0.321,
+   "label": "loss of contrastive vowel length",
+   "shareOfBasicWords": 0.136,
    "placesWithIt": 0.3822843822843823,
    "example": {
-    "gloss": "who",
-    "standard": "cheffne",
-    "local": "chehhne"
+    "gloss": "lie",
+    "standard": "laasearraserra",
+    "local": "lasearraserra"
    }
   }
  ],
@@ -459,32 +459,32 @@
  "isoglosses": [
   {
    "change": 1,
-   "label": "tʼ > t͡ɕ before a front vowel",
+   "label": "labials turn soft before front vowels",
    "edges": 82
   },
   {
    "change": 2,
-   "label": "ʃ > h",
+   "label": "epenthesis in a liquid cluster",
    "edges": 66
   },
   {
    "change": 3,
-   "label": "syncope (loss of a medial unstressed vowel)",
+   "label": "k > t͡ʃ before a front vowel",
    "edges": 86
   },
   {
    "change": 4,
-   "label": "cluster simplification",
+   "label": "voiceless stops aspirate word-initially",
    "edges": 63
   },
   {
    "change": 5,
-   "label": "breaking before a liquid",
+   "label": "intervocalic voicing",
    "edges": 75
   },
   {
    "change": 6,
-   "label": "f > h",
+   "label": "loss of contrastive vowel length",
    "edges": 87
   }
  ],

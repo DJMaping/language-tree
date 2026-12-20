@@ -1,0 +1,26 @@
+{
+ "country": "Rkmepuia",
+ "language": "rkmepuii-emaran",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Këqyaki",
+   "ipa": "kəqjaki",
+   "meaning": "garlic temple",
+   "rank": 1,
+   "population": 0.8,
+   "lon": -14.908,
+   "lat": -24.539
+  },
+  {
+   "name": "Xàhà'yei",
+   "ipa": "ɕa˥ha˥ʔje̞",
+   "meaning": "fly (insect) wall",
+   "rank": 2,
+   "population": 0.4,
+   "lon": -14.636,
+   "lat": -24.613
+  }
+ ]
+}

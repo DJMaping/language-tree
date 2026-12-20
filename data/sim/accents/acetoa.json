@@ -10,67 +10,67 @@
   {
    "n": 1,
    "label": "intervocalic voicing",
-   "shareOfBasicWords": 0.38,
+   "shareOfBasicWords": 0.409,
    "placesWithIt": 0.2323049001814882,
    "example": {
-    "gloss": "how",
-    "standard": "hit'o",
-    "local": "hid'o"
+    "gloss": "we",
+    "standard": "hulupisharra",
+    "local": "hulubisharra"
    }
   },
   {
    "n": 2,
-   "label": "cluster simplification",
-   "shareOfBasicWords": 0.032,
+   "label": "stressed e̞ > je̞",
+   "shareOfBasicWords": 0.211,
    "placesWithIt": 0.6206896551724138,
    "example": {
-    "gloss": "they",
-    "standard": "latta",
-    "local": "lata"
+    "gloss": "other",
+    "standard": "ulehap'u",
+    "local": "ulyehap'u"
    }
   },
   {
    "n": 3,
-   "label": "t merges into ɗ",
-   "shareOfBasicWords": 0.162,
+   "label": "labials turn soft before front vowels",
+   "shareOfBasicWords": 0.34,
    "placesWithIt": 0.515426497277677,
    "example": {
-    "gloss": "they",
-    "standard": "latta",
-    "local": "lad'd'a"
+    "gloss": "we",
+    "standard": "hulupisharra",
+    "local": "hulupyisharra"
    }
   },
   {
    "n": 4,
-   "label": "voiceless stops aspirate word-initially",
-   "shareOfBasicWords": 0.255,
+   "label": "syncope (loss of a medial unstressed vowel)",
+   "shareOfBasicWords": 0.409,
    "placesWithIt": 0.5444646098003629,
    "example": {
-    "gloss": "not",
-    "standard": "p'iilaa",
-    "local": "ph'iilaa"
+    "gloss": "they",
+    "standard": "lahafa",
+    "local": "lahfa"
    }
   },
   {
    "n": 5,
-   "label": "denasalisation of vowels",
-   "shareOfBasicWords": 0.069,
+   "label": "the unstressed vowel of a first syllable is lost (CVCV́ > CCV́)",
+   "shareOfBasicWords": 0.088,
    "placesWithIt": 0.5517241379310345,
    "example": {
-    "gloss": "five",
-    "standard": "p'õroyululo",
-    "local": "p'oroyululo"
+    "gloss": "when",
+    "standard": "hula",
+    "local": "hla"
    }
   },
   {
    "n": 6,
-   "label": "stressed ɔ > wɔ",
-   "shareOfBasicWords": 0.093,
+   "label": "r merges into ɾ",
+   "shareOfBasicWords": 0.39,
    "placesWithIt": 0.38656987295825773,
    "example": {
-    "gloss": "few",
-    "standard": "o",
-    "local": "wo"
+    "gloss": "we",
+    "standard": "hulupisharra",
+    "local": "hulupishara"
    }
   }
  ],
@@ -211,27 +211,27 @@
   },
   {
    "change": 2,
-   "label": "cluster simplification",
+   "label": "stressed e̞ > je̞",
    "edges": 59
   },
   {
    "change": 3,
-   "label": "t merges into ɗ",
+   "label": "labials turn soft before front vowels",
    "edges": 58
   },
   {
    "change": 4,
-   "label": "voiceless stops aspirate word-initially",
+   "label": "syncope (loss of a medial unstressed vowel)",
    "edges": 58
   },
   {
    "change": 5,
-   "label": "denasalisation of vowels",
+   "label": "the unstressed vowel of a first syllable is lost (CVCV́ > CCV́)",
    "edges": 63
   },
   {
    "change": 6,
-   "label": "stressed ɔ > wɔ",
+   "label": "r merges into ɾ",
    "edges": 73
   }
  ],

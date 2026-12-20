@@ -1,0 +1,125 @@
+{
+ "country": "Nia",
+ "language": "alqiran",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "Aryeryoryih",
+   "ipa": "arʲerʲorʲih",
+   "meaning": "place of valley bridge",
+   "rank": 2,
+   "population": 0.645,
+   "lon": -31.238,
+   "lat": 5.899
+  },
+  {
+   "name": "Ryaryakhi",
+   "ipa": "rʲarʲakʰi",
+   "meaning": "middle temple",
+   "rank": 3,
+   "population": 0.43,
+   "lon": -28.164,
+   "lat": 14.11
+  },
+  {
+   "name": "Khi",
+   "ipa": "kʰi",
+   "meaning": "temple",
+   "rank": 4,
+   "population": 0.323,
+   "lon": -31.677,
+   "lat": 12.372
+  },
+  {
+   "name": "Rwohryafi",
+   "ipa": "rwohrʲafi",
+   "meaning": "crookedness fence",
+   "rank": 5,
+   "population": 0.258,
+   "lon": -25.211,
+   "lat": 6.093
+  },
+  {
+   "name": "Ularyaa",
+   "ipa": "ularʲaa",
+   "meaning": "little cow city",
+   "rank": 6,
+   "population": 0.215,
+   "lon": -24.498,
+   "lat": 2.09
+  },
+  {
+   "name": "Ngryikhi",
+   "ipa": "ŋrʲikʰi",
+   "meaning": "flame temple",
+   "rank": 7,
+   "population": 0.184,
+   "lon": -32.936,
+   "lat": 10.055
+  },
+  {
+   "name": "Ryafi",
+   "ipa": "rʲafi",
+   "meaning": "fence",
+   "rank": 8,
+   "population": 0.161,
+   "lon": -28.171,
+   "lat": 6.144
+  },
+  {
+   "name": "Huhuryia",
+   "ipa": "huhurʲia",
+   "meaning": "great continent bridge",
+   "rank": 9,
+   "population": 0.143,
+   "lon": -30.927,
+   "lat": 2.772
+  },
+  {
+   "name": "Exuryia",
+   "ipa": "eɕurʲia",
+   "meaning": "place of cave bridge",
+   "rank": 10,
+   "population": 0.129,
+   "lon": -25.467,
+   "lat": 8.961
+  },
+  {
+   "name": "Ryihi",
+   "ipa": "rʲihi",
+   "meaning": "house",
+   "rank": 11,
+   "population": 0.117,
+   "lon": -34.991,
+   "lat": 5.523
+  },
+  {
+   "name": "Ryękharyihi",
+   "ipa": "rʲɛkʰarʲihi",
+   "meaning": "tropical house",
+   "rank": 12,
+   "population": 0.107,
+   "lon": -28.099,
+   "lat": 10.955
+  },
+  {
+   "name": "Huhufox",
+   "ipa": "huhufoɕ",
+   "meaning": "great continent garden",
+   "rank": 13,
+   "population": 0.099,
+   "lon": -28.073,
+   "lat": 0.705
+  },
+  {
+   "name": "'ryaxi",
+   "ipa": "ʔrʲaɕi",
+   "meaning": "broken market",
+   "rank": 14,
+   "population": 0.092,
+   "lon": -21.527,
+   "lat": 1.557
+  }
+ ]
+}

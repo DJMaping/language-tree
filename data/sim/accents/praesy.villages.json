@@ -1,0 +1,134 @@
+{
+ "country": "Praesy",
+ "language": "fravala",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Srılywochi",
+   "ipa": "ʂɨlʲwo̞t͡ʃi",
+   "meaning": "water temple",
+   "rank": 1,
+   "population": 0.8,
+   "lon": 54.51,
+   "lat": 28.105
+  },
+  {
+   "name": "Shirisra",
+   "ipa": "ʃiriʂa",
+   "meaning": "Abuon bridge",
+   "rank": 2,
+   "population": 0.4,
+   "lon": 52.362,
+   "lat": 27.964
+  },
+  {
+   "name": "Risra",
+   "ipa": "riʂa",
+   "meaning": "bridge",
+   "rank": 3,
+   "population": 0.267,
+   "lon": 57.368,
+   "lat": 26.319
+  },
+  {
+   "name": "Nahakwona",
+   "ipa": "nahakwo̞na",
+   "meaning": "edge temple",
+   "rank": 4,
+   "population": 0.2,
+   "lon": 59.273,
+   "lat": 26.516
+  },
+  {
+   "name": "Rasra",
+   "ipa": "raʂa",
+   "meaning": "city",
+   "rank": 5,
+   "population": 0.16,
+   "lon": 54.541,
+   "lat": 25.157
+  },
+  {
+   "name": "Khhabakwona",
+   "ipa": "kʰabakwo̞na",
+   "meaning": "ground temple",
+   "rank": 6,
+   "population": 0.133,
+   "lon": 59.539,
+   "lat": 28.568
+  },
+  {
+   "name": "Pikhhi",
+   "ipa": "pikʰi",
+   "meaning": "Valnt temple",
+   "rank": 7,
+   "population": 0.114,
+   "lon": 58.303,
+   "lat": 25.205
+  },
+  {
+   "name": "Yëshakwona",
+   "ipa": "jɜʃakwo̞na",
+   "meaning": "slope temple",
+   "rank": 8,
+   "population": 0.1,
+   "lon": 61.87,
+   "lat": 26.108
+  },
+  {
+   "name": "Khhi",
+   "ipa": "kʰi",
+   "meaning": "temple",
+   "rank": 9,
+   "population": 0.089,
+   "lon": 57.106,
+   "lat": 24.126
+  },
+  {
+   "name": "Lërakwona",
+   "ipa": "lɜrakwo̞na",
+   "meaning": "Arna temple",
+   "rank": 10,
+   "population": 0.08,
+   "lon": 60.563,
+   "lat": 27.5
+  },
+  {
+   "name": "Nurisra",
+   "ipa": "nuriʂa",
+   "meaning": "animal bridge",
+   "rank": 11,
+   "population": 0.073,
+   "lon": 55.611,
+   "lat": 30.062
+  },
+  {
+   "name": "Magwochi",
+   "ipa": "maɡwo̞t͡ʃi",
+   "meaning": "white temple",
+   "rank": 12,
+   "population": 0.067,
+   "lon": 56.091,
+   "lat": 25.306
+  },
+  {
+   "name": "Kwona",
+   "ipa": "kwo̞na",
+   "meaning": "temple",
+   "rank": 13,
+   "population": 0.062,
+   "lon": 54.965,
+   "lat": 26.558
+  },
+  {
+   "name": "Chanëmrisra",
+   "ipa": "t͡ʃanɜmriʂa",
+   "meaning": "stable (steady) bridge",
+   "rank": 14,
+   "population": 0.057,
+   "lon": 52.145,
+   "lat": 25.995
+  }
+ ]
+}
