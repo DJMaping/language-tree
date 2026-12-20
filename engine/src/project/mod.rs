@@ -155,6 +155,9 @@ pub struct Project {
     holy_cache: RefCell<HashMap<String, Vec<Value>>>,
 }
 
+/// `quietKid`: a generated daughter (an old dialect, a colonial daughter), not one of the drafted `made-up` languages.
+fn quiet_kid(k: &Value) -> bool { truthy(k.get("generated")) && k.get("generated").and_then(|g| g.as_str()) != Some("made-up") }
+
 impl Project {
     // --- the tree -------------------------------------------------------------------------------------------------
     pub fn node(&self, id: &str) -> Option<&Value> { self.by_id.get(id).map(|&i| &self.tree[i]) }
@@ -169,6 +172,12 @@ impl Project {
     fn seed(&self) -> String { self.cfg.get("seed").map(|v| v.js_str()).unwrap_or_else(|| "undefined".into()) }
     fn present_year(&self) -> Option<f64> { numv(self.cfg.get("presentYear")) }
     fn kids(&self, id: &str) -> Vec<&Value> { self.children.get(id).map(|v| v.iter().map(|&i| &self.tree[i]).collect()).unwrap_or_default() }
+    /// `ownKids`: the daughters that count for a language's own derivation (a generated daughter changes nothing of her
+    /// mother's; the drafted `made-up` languages count as drawn ones).
+    fn own_kids(&self, l: &Value) -> Vec<&Value> {
+        let all = self.kids(self.id(l));
+        if truthy(l.get("generated")) { all } else { all.into_iter().filter(|k| !quiet_kid(k)).collect() }
+    }
 
     /// `createProject({...})`.
     #[allow(clippy::too_many_arguments)]
@@ -237,7 +246,7 @@ impl Project {
 
         // erosionFromNames
         let living: Vec<&Value> = tree.iter().filter(|l| nn(l.get("died")).is_none() && !truthy(l.get("diverged")) && !truthy(l.get("generated"))
-            && !children.contains_key(l.get("id").and_then(|v| v.as_str()).unwrap_or(""))).collect();
+            && !children.get(l.get("id").and_then(|v| v.as_str()).unwrap_or("")).is_some_and(|ks| ks.iter().any(|&i| !quiet_kid(&tree[i])))).collect();
         let ev_living: Option<Vec<String>> = evidence.as_ref().and_then(|e| e.get("living")).and_then(|n| n.as_array()).filter(|a| !a.is_empty()).map(|a| a.iter().map(|x| x.js_str()).collect());
         let leaf_names = ev_living.unwrap_or_else(|| {
             let src: Vec<&Value> = if !living.is_empty() { living.clone() } else { tree.iter().filter(|l| !truthy(l.get("generated"))).collect() };
@@ -304,13 +313,13 @@ impl Project {
     // --- lifetimes ------------------------------------------------------------------------------------------------
     pub fn end_of(&self, l: &Value) -> f64 {
         if let Some(d) = numv(l.get("died")) { return d; }
-        let kids = self.kids(self.id(l));
+        let kids = self.own_kids(l);
         if !kids.is_empty() { return jsmath::max_of(&kids.iter().map(|k| self.born(k)).collect::<Vec<_>>()); }
         self.present_year().unwrap_or(self.born(l))
     }
     fn life_end(&self, l: &Value) -> f64 {
         if let Some(d) = numv(l.get("died")) { return d; }
-        let all = self.kids(self.id(l));
+        let all = self.own_kids(l);
         let kids: Vec<&Value> = if all.iter().any(|k| !truthy(k.get("lost"))) { all.iter().copied().filter(|k| !truthy(k.get("lost"))).collect() } else { all };
         if truthy(l.get("diverged")) || kids.iter().any(|k| k.get("relation").and_then(|r| r.as_str()) == Some("stage")) {
             return if !kids.is_empty() { jsmath::max_of(&kids.iter().map(|k| self.born(k)).collect::<Vec<_>>()) } else { self.present_year().unwrap_or(self.born(l)) };

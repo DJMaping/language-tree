@@ -57,7 +57,8 @@ let world = null;
 const inFlight = new Set();
 export function worldOf() {
     if (!world) {
-        const doc = readJson('data/languages.json', { languages: [] });
+        // ANDAH_CHART: another chart in place of data/languages.json (scripts/check-generated-quiet.js derives a temporary copy)
+        const doc = process.env.ANDAH_CHART ? JSON.parse(fs.readFileSync(process.env.ANDAH_CHART, 'utf8')) : readJson('data/languages.json', { languages: [] });
         const configs = readJson('data/lang-config.json', {});
         const byId = new Map(doc.languages.map((l) => [l.id, l]));
         const rootOf = (l) => { let c = l; while (c.parentId && byId.has(c.parentId)) c = byId.get(c.parentId); return c; };
@@ -88,12 +89,16 @@ function familyOfLang(langId) {
  */
 let ENGINE = null, FINGERPRINTS = null;
 const madeProjects = [];
+// ANDAH_NO_CACHE=1: every edge and contact worked out afresh, and nothing stored
+const NO_CACHE = !!process.env.ANDAH_NO_CACHE;
 function storedFor(key) {
+    if (NO_CACHE) return { edges: {}, events: {} };
     ENGINE ??= engineFingerprint();
     FINGERPRINTS ??= familyFingerprints(worldOf().doc, worldOf().configs);
     return readFamilyCache(key, ENGINE, FINGERPRINTS[key]);
 }
 process.on('exit', () => {
+    if (NO_CACHE) return;
     for (const { key, project, full } of madeProjects) {
         const edges = project.generatedEdges(), events = full ? project.generatedEvents() : {};
         if (!Object.keys(edges).length && !Object.keys(events).length) continue;
