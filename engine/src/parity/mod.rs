@@ -70,6 +70,8 @@ mod sign;
 mod slang;
 // --- text/proverbs, text/poetry (export-verse.mjs) ---
 mod verse;
+// --- contact/pidgin (export-pidgin.mjs) ---
+mod pidgin;
 
 pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types", "script",
     // phonology + speech
@@ -126,6 +128,8 @@ pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types", "script",
     "slang", "proto-texts",
     // --- text/proverbs, text/poetry (export-verse.mjs)
     "proverbs", "poetry",
+    // --- contact/pidgin (export-pidgin.mjs)
+    "pidgin",
 ];
 
 fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, String> {
@@ -203,6 +207,8 @@ fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, St
         "proto-texts" => slang::proto_texts(f, args),
         // --- text/proverbs, text/poetry
         "proverbs" | "poetry" => verse::eval(module, f, args),
+        // --- contact/pidgin
+        "pidgin" => pidgin::eval(f, args),
         _ => panic!("unknown parity module {:?} (have {:?})", module, MODULES),
     }
 }

@@ -1,0 +1,8120 @@
+{
+  "_readme": "A PROPOSED trade pidgin for DJ to approve; nothing here is on the chart. Made by the word engine's pidgin maker (js/engine/contact/pidgin.js; Rust engine/src/contact/pidgin.rs, the same output) from its input languages as they were at the port's middle year. See ports.json for the method.",
+  "port": {
+    "id": "qianzo-trade-pidgin",
+    "name": "Qianzo Trade Pidgin",
+    "city": "Qianzo",
+    "nation": "Dahe",
+    "x": 631,
+    "y": 328,
+    "from": 1650,
+    "until": 1700,
+    "year": 1675,
+    "bornCirca": true,
+    "diedCirca": true,
+    "dateBasis": "derived from the sea contacts on DJ's yearly maps; a proposal",
+    "endsBecause": "Lastnu takes over as the common trade language (c.1700)",
+    "inputs": [
+      {
+        "id": "dahen",
+        "name": "Dahen",
+        "family": "Dahen-Kino",
+        "host": true,
+        "weight": 43.793
+      },
+      {
+        "id": "ayrean",
+        "name": "Ayrean",
+        "family": "Irasumi",
+        "host": false,
+        "weight": 2.91,
+        "km": 107,
+        "contact": [
+          1650,
+          1765
+        ]
+      },
+      {
+        "id": "trian",
+        "name": "Trian",
+        "family": "Casa-Mahean",
+        "host": false,
+        "weight": 2.496,
+        "km": 68,
+        "contact": [
+          1585,
+          1765
+        ]
+      },
+      {
+        "id": "hujan",
+        "name": "Hujan",
+        "family": "Alzuria-Ayuman",
+        "host": false,
+        "weight": 0.738,
+        "km": 434,
+        "contact": [
+          1570,
+          1765
+        ]
+      }
+    ],
+    "score": 19.17,
+    "century": 1600,
+    "laneShare1700": 0.6428,
+    "nearCreoleProposal": "togoro-creole"
+  },
+  "id": "qianzo-trade-pidgin",
+  "name": "Qianzo Trade Pidgin",
+  "from": 1650,
+  "until": 1700,
+  "years": 50,
+  "stage": "jargon",
+  "lexiconType": "simplified lexifier",
+  "lexifier": "dahen",
+  "inputs": [
+    {
+      "id": "dahen",
+      "name": "Dahen",
+      "family": "Dahen-Kino",
+      "host": true,
+      "weight": 43.793,
+      "share": 0.8769649758695955,
+      "words": 191,
+      "order": "SOV"
+    },
+    {
+      "id": "ayrean",
+      "name": "Ayrean",
+      "family": "Irasumi",
+      "host": false,
+      "weight": 2.91,
+      "share": 0.058273424514888754,
+      "words": 9,
+      "order": "SVO"
+    },
+    {
+      "id": "trian",
+      "name": "Trian",
+      "family": "Casa-Mahean",
+      "host": false,
+      "weight": 2.496,
+      "share": 0.049982978552976745,
+      "words": 0,
+      "order": "SVO"
+    },
+    {
+      "id": "hujan",
+      "name": "Hujan",
+      "family": "Alzuria-Ayuman",
+      "host": false,
+      "weight": 0.738,
+      "share": 0.014778621062538798,
+      "words": 0,
+      "order": "SVO"
+    }
+  ],
+  "inventory": {
+    "consonants": [
+      "h",
+      "j",
+      "k",
+      "l",
+      "m",
+      "n",
+      "p",
+      "r",
+      "t",
+      "t͡ɕ",
+      "t͡ʃ",
+      "w",
+      "x",
+      "ɸ",
+      "ʃ",
+      "ʔ"
+    ],
+    "vowels": [
+      "a",
+      "e",
+      "i",
+      "o",
+      "u",
+      "ə"
+    ],
+    "syllable": "(C)(C)V(C)",
+    "codas": [
+      "j",
+      "l",
+      "m",
+      "n",
+      "r",
+      "w"
+    ],
+    "lexifierSizes": {
+      "consonants": 19,
+      "vowels": 12
+    }
+  },
+  "grammar": {
+    "order": "SOV",
+    "orderWhy": "most of the trade (by weight) speaks this order",
+    "adjective": "NAdj",
+    "demonstrative": "NDem",
+    "adposition": "preposition",
+    "possession": "possessor before the noun, no marker",
+    "inflection": "none: no case, gender, agreement or tense endings; every word has one form",
+    "negation": "ru before the verb",
+    "tense": "none: time is told by words like yesterday and tomorrow",
+    "plural": "none, or wir before the noun",
+    "copula": "none: \"this boat big\"",
+    "questions": "yes-no by rising intonation alone; question words stay where the answer would be (Tok Pisin yu laik wanem?)",
+    "pronouns": [
+      {
+        "gloss": "I",
+        "ipa": "taʃaru",
+        "form": "tasharu"
+      },
+      {
+        "gloss": "you (sg)",
+        "ipa": "e",
+        "form": "e"
+      },
+      {
+        "gloss": "he",
+        "ipa": "nu",
+        "form": "nu"
+      },
+      {
+        "gloss": "we",
+        "ipa": "taʃaru wir",
+        "form": "tasharu wir",
+        "analytic": true
+      },
+      {
+        "gloss": "you (pl)",
+        "ipa": "e wir",
+        "form": "e wir",
+        "analytic": true
+      },
+      {
+        "gloss": "they",
+        "ipa": "nu wir",
+        "form": "nu wir",
+        "analytic": true
+      }
+    ],
+    "multifunctional": [
+      {
+        "word": "ha",
+        "senses": [
+          "at",
+          "in",
+          "with",
+          "from",
+          "towards",
+          "for",
+          "about"
+        ],
+        "note": "one general preposition (Russenorsk po, Tok Pisin long, Chinook Jargon kopa)"
+      },
+      {
+        "word": "umne",
+        "senses": [
+          "speak",
+          "talk",
+          "say",
+          "tell",
+          "word",
+          "language"
+        ],
+        "note": "talk, say, word and language in one word (Chinook Jargon wawa)"
+      },
+      {
+        "word": "tru",
+        "senses": [
+          "make",
+          "do"
+        ],
+        "note": "do, make and work in one word (Chinook Jargon mamook)"
+      },
+      {
+        "word": "tula",
+        "senses": [
+          "big",
+          "very",
+          "much"
+        ],
+        "note": "big, very and much in one word (Chinook Jargon hyas)"
+      },
+      {
+        "word": "ir",
+        "senses": [
+          "good",
+          "correct",
+          "beautiful"
+        ],
+        "note": "good, right and pretty in one word (Chinook Jargon kloshe)"
+      },
+      {
+        "word": "un",
+        "senses": [
+          "go",
+          "walk",
+          "travel",
+          "leave"
+        ],
+        "note": "go, walk, travel and leave in one word (Chinook Jargon klatawa)"
+      },
+      {
+        "word": "che'u",
+        "senses": [
+          "give",
+          "gift"
+        ],
+        "note": "give and gift in one word (Chinook Jargon potlatch)"
+      },
+      {
+        "word": "uluncha",
+        "senses": [
+          "man (human)",
+          "person",
+          "people",
+          "man (male)"
+        ],
+        "note": "man, person and people in one word (Tok Pisin man)"
+      }
+    ],
+    "reduplication": null
+  },
+  "words": [
+    {
+      "gloss": "I",
+      "senses": [
+        "I"
+      ],
+      "pos": "pron",
+      "domain": "person",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "I",
+        "ipa": "tʲa˨ʃaru",
+        "segs": [
+          "tʲ",
+          "a˨",
+          "ʃ",
+          "a",
+          "r",
+          "u"
+        ]
+      },
+      "ipa": "taʃaru",
+      "segs": [
+        "t",
+        "a",
+        "ʃ",
+        "a",
+        "r",
+        "u"
+      ],
+      "form": "tasharu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "tʲ",
+          "to": "t"
+        },
+        {
+          "kind": "sound",
+          "from": "a˨",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "you (sg)",
+      "senses": [
+        "you (sg)"
+      ],
+      "pos": "pron",
+      "domain": "person",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "you (sg)",
+        "ipa": "e",
+        "segs": [
+          "e"
+        ]
+      },
+      "ipa": "e",
+      "segs": [
+        "e"
+      ],
+      "form": "e",
+      "steps": []
+    },
+    {
+      "gloss": "he",
+      "senses": [
+        "he"
+      ],
+      "pos": "pron",
+      "domain": "person",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "he",
+        "ipa": "nu",
+        "segs": [
+          "n",
+          "u"
+        ]
+      },
+      "ipa": "nu",
+      "segs": [
+        "n",
+        "u"
+      ],
+      "form": "nu",
+      "steps": []
+    },
+    {
+      "gloss": "we",
+      "senses": [
+        "we"
+      ],
+      "pos": "pron",
+      "domain": "person",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "we",
+        "ipa": "a",
+        "segs": [
+          "a"
+        ]
+      },
+      "ipa": "a",
+      "segs": [
+        "a"
+      ],
+      "form": "a",
+      "steps": []
+    },
+    {
+      "gloss": "you (pl)",
+      "senses": [
+        "you (pl)"
+      ],
+      "pos": "pron",
+      "domain": "person",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "you (pl)",
+        "ipa": "t͡ɕlʲat͡ʃa˦",
+        "segs": [
+          "t͡ɕ",
+          "lʲ",
+          "a",
+          "t͡ʃ",
+          "a˦"
+        ]
+      },
+      "ipa": "t͡ɕlat͡ʃa",
+      "segs": [
+        "t͡ɕ",
+        "l",
+        "a",
+        "t͡ʃ",
+        "a"
+      ],
+      "form": "chlacha",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        },
+        {
+          "kind": "sound",
+          "from": "a˦",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "they",
+      "senses": [
+        "they"
+      ],
+      "pos": "pron",
+      "domain": "person",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "they",
+        "ipa": "tʲa˨",
+        "segs": [
+          "tʲ",
+          "a˨"
+        ]
+      },
+      "ipa": "ta",
+      "segs": [
+        "t",
+        "a"
+      ],
+      "form": "ta",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "tʲ",
+          "to": "t"
+        },
+        {
+          "kind": "sound",
+          "from": "a˨",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "this",
+      "senses": [
+        "this"
+      ],
+      "pos": "dem",
+      "domain": "grammar",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "this",
+        "ipa": "kʃeh",
+        "segs": [
+          "k",
+          "ʃ",
+          "e",
+          "h"
+        ]
+      },
+      "ipa": "keʃehe",
+      "segs": [
+        "k",
+        "e",
+        "ʃ",
+        "e",
+        "h",
+        "e"
+      ],
+      "form": "keshehe",
+      "steps": [
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "e"
+        },
+        {
+          "kind": "final vowel",
+          "at": 5,
+          "v": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "that",
+      "senses": [
+        "that"
+      ],
+      "pos": "dem",
+      "domain": "grammar",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "that",
+        "ipa": "we",
+        "segs": [
+          "w",
+          "e"
+        ]
+      },
+      "ipa": "we",
+      "segs": [
+        "w",
+        "e"
+      ],
+      "form": "we",
+      "steps": []
+    },
+    {
+      "gloss": "here",
+      "senses": [
+        "here"
+      ],
+      "pos": "adv",
+      "domain": "space",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "here",
+        "ipa": "kʃe",
+        "segs": [
+          "k",
+          "ʃ",
+          "e"
+        ]
+      },
+      "ipa": "keʃe",
+      "segs": [
+        "k",
+        "e",
+        "ʃ",
+        "e"
+      ],
+      "form": "keshe",
+      "steps": [
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "there",
+      "senses": [
+        "there"
+      ],
+      "pos": "adv",
+      "domain": "space",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "there",
+        "ipa": "ex",
+        "segs": [
+          "e",
+          "x"
+        ]
+      },
+      "ipa": "exe",
+      "segs": [
+        "e",
+        "x",
+        "e"
+      ],
+      "form": "ekhe",
+      "steps": [
+        {
+          "kind": "final vowel",
+          "at": 2,
+          "v": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "who",
+      "senses": [
+        "who"
+      ],
+      "pos": "interrog",
+      "domain": "grammar",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "who",
+        "ipa": "hi˦rwe",
+        "segs": [
+          "h",
+          "i˦",
+          "r",
+          "w",
+          "e"
+        ]
+      },
+      "ipa": "hirwe",
+      "segs": [
+        "h",
+        "i",
+        "r",
+        "w",
+        "e"
+      ],
+      "form": "hirwe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˦",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "what",
+      "senses": [
+        "what"
+      ],
+      "pos": "interrog",
+      "domain": "grammar",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "what",
+        "ipa": "pt͡ʃi˦",
+        "segs": [
+          "p",
+          "t͡ʃ",
+          "i˦"
+        ]
+      },
+      "ipa": "pit͡ʃi",
+      "segs": [
+        "p",
+        "i",
+        "t͡ʃ",
+        "i"
+      ],
+      "form": "pichi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˦",
+          "to": "i"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "where",
+      "senses": [
+        "where"
+      ],
+      "pos": "interrog",
+      "domain": "space",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "where",
+        "ipa": "lutru",
+        "segs": [
+          "l",
+          "u",
+          "t",
+          "r",
+          "u"
+        ]
+      },
+      "ipa": "luturu",
+      "segs": [
+        "l",
+        "u",
+        "t",
+        "u",
+        "r",
+        "u"
+      ],
+      "form": "luturu",
+      "steps": [
+        {
+          "kind": "cluster broken",
+          "at": 3,
+          "v": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "when",
+      "senses": [
+        "when"
+      ],
+      "pos": "interrog",
+      "domain": "time",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "when",
+        "ipa": "lʲa",
+        "segs": [
+          "lʲ",
+          "a"
+        ]
+      },
+      "ipa": "la",
+      "segs": [
+        "l",
+        "a"
+      ],
+      "form": "la",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        }
+      ]
+    },
+    {
+      "gloss": "how",
+      "senses": [
+        "how"
+      ],
+      "pos": "interrog",
+      "domain": "grammar",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "how",
+        "ipa": "pu˨",
+        "segs": [
+          "p",
+          "u˨"
+        ]
+      },
+      "ipa": "pu",
+      "segs": [
+        "p",
+        "u"
+      ],
+      "form": "pu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˨",
+          "to": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "not",
+      "senses": [
+        "not"
+      ],
+      "pos": "neg",
+      "domain": "grammar",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "not",
+        "ipa": "ru",
+        "segs": [
+          "r",
+          "u"
+        ]
+      },
+      "ipa": "ru",
+      "segs": [
+        "r",
+        "u"
+      ],
+      "form": "ru",
+      "steps": []
+    },
+    {
+      "gloss": "all",
+      "senses": [
+        "all"
+      ],
+      "pos": "quant",
+      "domain": "quantity",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "all",
+        "ipa": "i˦rt͡ɕu",
+        "segs": [
+          "i˦",
+          "r",
+          "t͡ɕ",
+          "u"
+        ]
+      },
+      "ipa": "irt͡ɕu",
+      "segs": [
+        "i",
+        "r",
+        "t͡ɕ",
+        "u"
+      ],
+      "form": "irchu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˦",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "many",
+      "senses": [
+        "many"
+      ],
+      "pos": "quant",
+      "domain": "quantity",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "many",
+        "ipa": "wi˦r",
+        "segs": [
+          "w",
+          "i˦",
+          "r"
+        ]
+      },
+      "ipa": "wir",
+      "segs": [
+        "w",
+        "i",
+        "r"
+      ],
+      "form": "wir",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˦",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "some",
+      "senses": [
+        "some"
+      ],
+      "pos": "quant",
+      "domain": "quantity",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "some",
+        "ipa": "i˦ru˦",
+        "segs": [
+          "i˦",
+          "r",
+          "u˦"
+        ]
+      },
+      "ipa": "iru",
+      "segs": [
+        "i",
+        "r",
+        "u"
+      ],
+      "form": "iru",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˦",
+          "to": "i"
+        },
+        {
+          "kind": "sound",
+          "from": "u˦",
+          "to": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "few",
+      "senses": [
+        "few"
+      ],
+      "pos": "quant",
+      "domain": "quantity",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "few",
+        "ipa": "aʃna",
+        "segs": [
+          "a",
+          "ʃ",
+          "n",
+          "a"
+        ]
+      },
+      "ipa": "aʃana",
+      "segs": [
+        "a",
+        "ʃ",
+        "a",
+        "n",
+        "a"
+      ],
+      "form": "ashana",
+      "steps": [
+        {
+          "kind": "cluster broken",
+          "at": 2,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "other",
+      "senses": [
+        "other"
+      ],
+      "pos": "adj",
+      "domain": "quantity",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "other",
+        "ipa": "t͡ɕe˨lʲa",
+        "segs": [
+          "t͡ɕ",
+          "e˨",
+          "lʲ",
+          "a"
+        ]
+      },
+      "ipa": "t͡ɕela",
+      "segs": [
+        "t͡ɕ",
+        "e",
+        "l",
+        "a"
+      ],
+      "form": "chela",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "e˨",
+          "to": "e"
+        },
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        }
+      ]
+    },
+    {
+      "gloss": "one",
+      "senses": [
+        "one"
+      ],
+      "pos": "num",
+      "domain": "quantity",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "one",
+        "ipa": "ne",
+        "segs": [
+          "n",
+          "e"
+        ]
+      },
+      "ipa": "ne",
+      "segs": [
+        "n",
+        "e"
+      ],
+      "form": "ne",
+      "steps": []
+    },
+    {
+      "gloss": "two",
+      "senses": [
+        "two"
+      ],
+      "pos": "num",
+      "domain": "quantity",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "two",
+        "ipa": "lʲəha˨",
+        "segs": [
+          "lʲ",
+          "ə",
+          "h",
+          "a˨"
+        ]
+      },
+      "ipa": "ləha",
+      "segs": [
+        "l",
+        "ə",
+        "h",
+        "a"
+      ],
+      "form": "leha",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        },
+        {
+          "kind": "sound",
+          "from": "a˨",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "three",
+      "senses": [
+        "three"
+      ],
+      "pos": "num",
+      "domain": "quantity",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "three",
+        "ipa": "ua",
+        "segs": [
+          "u",
+          "a"
+        ]
+      },
+      "ipa": "ua",
+      "segs": [
+        "u",
+        "a"
+      ],
+      "form": "ua",
+      "steps": []
+    },
+    {
+      "gloss": "four",
+      "senses": [
+        "four"
+      ],
+      "pos": "num",
+      "domain": "quantity",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "four",
+        "ipa": "twu",
+        "segs": [
+          "t",
+          "w",
+          "u"
+        ]
+      },
+      "ipa": "twu",
+      "segs": [
+        "t",
+        "w",
+        "u"
+      ],
+      "form": "twu",
+      "steps": []
+    },
+    {
+      "gloss": "five",
+      "senses": [
+        "five"
+      ],
+      "pos": "num",
+      "domain": "quantity",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "five",
+        "ipa": "i˦",
+        "segs": [
+          "i˦"
+        ]
+      },
+      "ipa": "i",
+      "segs": [
+        "i"
+      ],
+      "form": "i",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˦",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "big",
+      "senses": [
+        "big",
+        "very",
+        "much"
+      ],
+      "pos": "adj",
+      "domain": "quality",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "big",
+        "ipa": "tu˦lʲa",
+        "segs": [
+          "t",
+          "u˦",
+          "lʲ",
+          "a"
+        ]
+      },
+      "ipa": "tula",
+      "segs": [
+        "t",
+        "u",
+        "l",
+        "a"
+      ],
+      "form": "tula",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˦",
+          "to": "u"
+        },
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        }
+      ]
+    },
+    {
+      "gloss": "small",
+      "senses": [
+        "small"
+      ],
+      "pos": "adj",
+      "domain": "quality",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "small",
+        "ipa": "hi˨lʲa",
+        "segs": [
+          "h",
+          "i˨",
+          "lʲ",
+          "a"
+        ]
+      },
+      "ipa": "hila",
+      "segs": [
+        "h",
+        "i",
+        "l",
+        "a"
+      ],
+      "form": "hila",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        },
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        }
+      ]
+    },
+    {
+      "gloss": "good",
+      "senses": [
+        "good",
+        "correct",
+        "beautiful"
+      ],
+      "pos": "adj",
+      "domain": "quality",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "good",
+        "ipa": "i˦r",
+        "segs": [
+          "i˦",
+          "r"
+        ]
+      },
+      "ipa": "ir",
+      "segs": [
+        "i",
+        "r"
+      ],
+      "form": "ir",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˦",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "bad",
+      "senses": [
+        "bad"
+      ],
+      "pos": "adj",
+      "domain": "quality",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "bad",
+        "ipa": "tanewe",
+        "segs": [
+          "t",
+          "a",
+          "n",
+          "e",
+          "w",
+          "e"
+        ]
+      },
+      "ipa": "tanewe",
+      "segs": [
+        "t",
+        "a",
+        "n",
+        "e",
+        "w",
+        "e"
+      ],
+      "form": "tanewe",
+      "steps": []
+    },
+    {
+      "gloss": "man (human)",
+      "senses": [
+        "man (human)",
+        "person",
+        "people",
+        "man (male)"
+      ],
+      "pos": "n",
+      "domain": "person",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "man (human)",
+        "ipa": "ulunt͡ʃa˦",
+        "segs": [
+          "u",
+          "l",
+          "u",
+          "n",
+          "t͡ʃ",
+          "a˦"
+        ]
+      },
+      "ipa": "ulunt͡ʃa",
+      "segs": [
+        "u",
+        "l",
+        "u",
+        "n",
+        "t͡ʃ",
+        "a"
+      ],
+      "form": "uluncha",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "a˦",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "woman",
+      "senses": [
+        "woman"
+      ],
+      "pos": "n",
+      "domain": "person",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "woman",
+        "ipa": "uwa",
+        "segs": [
+          "u",
+          "w",
+          "a"
+        ]
+      },
+      "ipa": "uwa",
+      "segs": [
+        "u",
+        "w",
+        "a"
+      ],
+      "form": "uwa",
+      "steps": []
+    },
+    {
+      "gloss": "child",
+      "senses": [
+        "child"
+      ],
+      "pos": "n",
+      "domain": "kinship",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "child",
+        "ipa": "pju",
+        "segs": [
+          "p",
+          "j",
+          "u"
+        ]
+      },
+      "ipa": "pju",
+      "segs": [
+        "p",
+        "j",
+        "u"
+      ],
+      "form": "pyu",
+      "steps": []
+    },
+    {
+      "gloss": "eat",
+      "senses": [
+        "eat"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "ayrean",
+      "source": {
+        "lang": "ayrean",
+        "gloss": "eat",
+        "ipa": "huhaɾãː",
+        "segs": [
+          "h",
+          "u",
+          "h",
+          "a",
+          "ɾ",
+          "ãː"
+        ]
+      },
+      "ipa": "huhara",
+      "segs": [
+        "h",
+        "u",
+        "h",
+        "a",
+        "r",
+        "a"
+      ],
+      "form": "huhara",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ɾ",
+          "to": "r"
+        },
+        {
+          "kind": "sound",
+          "from": "ãː",
+          "to": "a"
+        },
+        {
+          "kind": "homophony avoided",
+          "note": "Dahen's word sounded like another pidgin word"
+        }
+      ]
+    },
+    {
+      "gloss": "drink",
+      "senses": [
+        "drink"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "drink",
+        "ipa": "tu˨nhe˨",
+        "segs": [
+          "t",
+          "u˨",
+          "n",
+          "h",
+          "e˨"
+        ]
+      },
+      "ipa": "tunhe",
+      "segs": [
+        "t",
+        "u",
+        "n",
+        "h",
+        "e"
+      ],
+      "form": "tunhe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˨",
+          "to": "u"
+        },
+        {
+          "kind": "sound",
+          "from": "e˨",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "see",
+      "senses": [
+        "see"
+      ],
+      "pos": "v",
+      "domain": "perception",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "see",
+        "ipa": "t͡ɕnʲahe˨",
+        "segs": [
+          "t͡ɕ",
+          "nʲ",
+          "a",
+          "h",
+          "e˨"
+        ]
+      },
+      "ipa": "t͡ɕanahe",
+      "segs": [
+        "t͡ɕ",
+        "a",
+        "n",
+        "a",
+        "h",
+        "e"
+      ],
+      "form": "chanahe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        },
+        {
+          "kind": "sound",
+          "from": "e˨",
+          "to": "e"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "come",
+      "senses": [
+        "come"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "come",
+        "ipa": "aht͡ʃehe˨",
+        "segs": [
+          "a",
+          "h",
+          "t͡ʃ",
+          "e",
+          "h",
+          "e˨"
+        ]
+      },
+      "ipa": "ahet͡ʃehe",
+      "segs": [
+        "a",
+        "h",
+        "e",
+        "t͡ʃ",
+        "e",
+        "h",
+        "e"
+      ],
+      "form": "ahechehe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "e˨",
+          "to": "e"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 2,
+          "v": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "give",
+      "senses": [
+        "give",
+        "gift"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "give",
+        "ipa": "t͡ɕəʔu˦",
+        "segs": [
+          "t͡ɕ",
+          "ə",
+          "ʔ",
+          "u˦"
+        ]
+      },
+      "ipa": "t͡ɕəʔu",
+      "segs": [
+        "t͡ɕ",
+        "ə",
+        "ʔ",
+        "u"
+      ],
+      "form": "che'u",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˦",
+          "to": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "water",
+      "senses": [
+        "water"
+      ],
+      "pos": "n",
+      "domain": "nature",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "water",
+        "ipa": "nʲwu˦nʲa",
+        "segs": [
+          "nʲ",
+          "w",
+          "u˦",
+          "nʲ",
+          "a"
+        ]
+      },
+      "ipa": "nwuna",
+      "segs": [
+        "n",
+        "w",
+        "u",
+        "n",
+        "a"
+      ],
+      "form": "nwuna",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        },
+        {
+          "kind": "sound",
+          "from": "u˦",
+          "to": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "fish",
+      "senses": [
+        "fish"
+      ],
+      "pos": "n",
+      "domain": "animal",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "fish",
+        "ipa": "wamhe",
+        "segs": [
+          "w",
+          "a",
+          "m",
+          "h",
+          "e"
+        ]
+      },
+      "ipa": "wamhe",
+      "segs": [
+        "w",
+        "a",
+        "m",
+        "h",
+        "e"
+      ],
+      "form": "wamhe",
+      "steps": []
+    },
+    {
+      "gloss": "day",
+      "senses": [
+        "day"
+      ],
+      "pos": "n",
+      "domain": "time",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "day",
+        "ipa": "wəʃu˦",
+        "segs": [
+          "w",
+          "ə",
+          "ʃ",
+          "u˦"
+        ]
+      },
+      "ipa": "wəʃu",
+      "segs": [
+        "w",
+        "ə",
+        "ʃ",
+        "u"
+      ],
+      "form": "weshu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˦",
+          "to": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "night",
+      "senses": [
+        "night"
+      ],
+      "pos": "n",
+      "domain": "time",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "night",
+        "ipa": "nəɸen",
+        "segs": [
+          "n",
+          "ə",
+          "ɸ",
+          "e",
+          "n"
+        ]
+      },
+      "ipa": "nəɸen",
+      "segs": [
+        "n",
+        "ə",
+        "ɸ",
+        "e",
+        "n"
+      ],
+      "form": "nefen",
+      "steps": []
+    },
+    {
+      "gloss": "name",
+      "senses": [
+        "name"
+      ],
+      "pos": "n",
+      "domain": "speech",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "name",
+        "ipa": "tʲi˦nt͡ʃa˦",
+        "segs": [
+          "tʲ",
+          "i˦",
+          "n",
+          "t͡ʃ",
+          "a˦"
+        ]
+      },
+      "ipa": "tint͡ʃa",
+      "segs": [
+        "t",
+        "i",
+        "n",
+        "t͡ʃ",
+        "a"
+      ],
+      "form": "tincha",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "tʲ",
+          "to": "t"
+        },
+        {
+          "kind": "sound",
+          "from": "i˦",
+          "to": "i"
+        },
+        {
+          "kind": "sound",
+          "from": "a˦",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "at",
+      "senses": [
+        "at",
+        "in",
+        "with",
+        "from",
+        "towards",
+        "for",
+        "about"
+      ],
+      "pos": "adp",
+      "domain": "grammar",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "at",
+        "ipa": "ha˦",
+        "segs": [
+          "h",
+          "a˦"
+        ]
+      },
+      "ipa": "ha",
+      "segs": [
+        "h",
+        "a"
+      ],
+      "form": "ha",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "a˦",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "and",
+      "senses": [
+        "and"
+      ],
+      "pos": "conj",
+      "domain": "grammar",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "and",
+        "ipa": "ta˨ɸwun",
+        "segs": [
+          "t",
+          "a˨",
+          "ɸ",
+          "w",
+          "u",
+          "n"
+        ]
+      },
+      "ipa": "taɸuwun",
+      "segs": [
+        "t",
+        "a",
+        "ɸ",
+        "u",
+        "w",
+        "u",
+        "n"
+      ],
+      "form": "tafuwun",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "a˨",
+          "to": "a"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 3,
+          "v": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "buy",
+      "senses": [
+        "buy"
+      ],
+      "pos": "v",
+      "domain": "trade",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "buy",
+        "ipa": "lun",
+        "segs": [
+          "l",
+          "u",
+          "n"
+        ]
+      },
+      "ipa": "lun",
+      "segs": [
+        "l",
+        "u",
+        "n"
+      ],
+      "form": "lun",
+      "steps": []
+    },
+    {
+      "gloss": "sell",
+      "senses": [
+        "sell"
+      ],
+      "pos": "v",
+      "domain": "trade",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "sell",
+        "ipa": "t͡ʃju˦",
+        "segs": [
+          "t͡ʃ",
+          "j",
+          "u˦"
+        ]
+      },
+      "ipa": "t͡ʃju",
+      "segs": [
+        "t͡ʃ",
+        "j",
+        "u"
+      ],
+      "form": "chyu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˦",
+          "to": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "trade",
+      "senses": [
+        "trade"
+      ],
+      "pos": "v",
+      "domain": "trade",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "trade",
+        "ipa": "lʲaʃwat͡ɕa˦",
+        "segs": [
+          "lʲ",
+          "a",
+          "ʃ",
+          "w",
+          "a",
+          "t͡ɕ",
+          "a˦"
+        ]
+      },
+      "ipa": "laʃawat͡ɕa",
+      "segs": [
+        "l",
+        "a",
+        "ʃ",
+        "a",
+        "w",
+        "a",
+        "t͡ɕ",
+        "a"
+      ],
+      "form": "lashawacha",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        },
+        {
+          "kind": "sound",
+          "from": "a˦",
+          "to": "a"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 3,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "pay",
+      "senses": [
+        "pay"
+      ],
+      "pos": "v",
+      "domain": "trade",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "pay",
+        "ipa": "a˦ɸu˨n",
+        "segs": [
+          "a˦",
+          "ɸ",
+          "u˨",
+          "n"
+        ]
+      },
+      "ipa": "aɸun",
+      "segs": [
+        "a",
+        "ɸ",
+        "u",
+        "n"
+      ],
+      "form": "afun",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "a˦",
+          "to": "a"
+        },
+        {
+          "kind": "sound",
+          "from": "u˨",
+          "to": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "price",
+      "senses": [
+        "price"
+      ],
+      "pos": "n",
+      "domain": "trade",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "price",
+        "ipa": "tʲlʲota˨ru",
+        "segs": [
+          "tʲ",
+          "lʲ",
+          "o",
+          "t",
+          "a˨",
+          "r",
+          "u"
+        ]
+      },
+      "ipa": "tlotaru",
+      "segs": [
+        "t",
+        "l",
+        "o",
+        "t",
+        "a",
+        "r",
+        "u"
+      ],
+      "form": "tlotaru",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "tʲ",
+          "to": "t"
+        },
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        },
+        {
+          "kind": "sound",
+          "from": "a˨",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "money",
+      "senses": [
+        "money"
+      ],
+      "pos": "n",
+      "domain": "trade",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "money",
+        "ipa": "mi˨mi˨hi˨t͡ɕaʃu",
+        "segs": [
+          "m",
+          "i˨",
+          "m",
+          "i˨",
+          "h",
+          "i˨",
+          "t͡ɕ",
+          "a",
+          "ʃ",
+          "u"
+        ]
+      },
+      "ipa": "mimihit͡ɕaʃu",
+      "segs": [
+        "m",
+        "i",
+        "m",
+        "i",
+        "h",
+        "i",
+        "t͡ɕ",
+        "a",
+        "ʃ",
+        "u"
+      ],
+      "form": "mimihichashu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "market",
+      "senses": [
+        "market"
+      ],
+      "pos": "n",
+      "domain": "trade",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "market",
+        "ipa": "t͡ɕi˦",
+        "segs": [
+          "t͡ɕ",
+          "i˦"
+        ]
+      },
+      "ipa": "t͡ɕi",
+      "segs": [
+        "t͡ɕ",
+        "i"
+      ],
+      "form": "chi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˦",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "merchant",
+      "senses": [
+        "merchant"
+      ],
+      "pos": "n",
+      "domain": "trade",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "merchant",
+        "ipa": "a˦lʲu",
+        "segs": [
+          "a˦",
+          "lʲ",
+          "u"
+        ]
+      },
+      "ipa": "alu",
+      "segs": [
+        "a",
+        "l",
+        "u"
+      ],
+      "form": "alu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "a˦",
+          "to": "a"
+        },
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        }
+      ]
+    },
+    {
+      "gloss": "gold",
+      "senses": [
+        "gold"
+      ],
+      "pos": "n",
+      "domain": "trade",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "gold",
+        "ipa": "tmut͡ɕwa",
+        "segs": [
+          "t",
+          "m",
+          "u",
+          "t͡ɕ",
+          "w",
+          "a"
+        ]
+      },
+      "ipa": "tumut͡ɕawa",
+      "segs": [
+        "t",
+        "u",
+        "m",
+        "u",
+        "t͡ɕ",
+        "a",
+        "w",
+        "a"
+      ],
+      "form": "tumuchawa",
+      "steps": [
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "u"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 5,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "silver",
+      "senses": [
+        "silver"
+      ],
+      "pos": "n",
+      "domain": "trade",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "silver",
+        "ipa": "napakut͡ɕu",
+        "segs": [
+          "n",
+          "a",
+          "p",
+          "a",
+          "k",
+          "u",
+          "t͡ɕ",
+          "u"
+        ]
+      },
+      "ipa": "napakut͡ɕu",
+      "segs": [
+        "n",
+        "a",
+        "p",
+        "a",
+        "k",
+        "u",
+        "t͡ɕ",
+        "u"
+      ],
+      "form": "napakuchu",
+      "steps": []
+    },
+    {
+      "gloss": "debt",
+      "senses": [
+        "debt"
+      ],
+      "pos": "n",
+      "domain": "trade",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "debt",
+        "ipa": "taʃuhi˨",
+        "segs": [
+          "t",
+          "a",
+          "ʃ",
+          "u",
+          "h",
+          "i˨"
+        ]
+      },
+      "ipa": "taʃuhi",
+      "segs": [
+        "t",
+        "a",
+        "ʃ",
+        "u",
+        "h",
+        "i"
+      ],
+      "form": "tashuhi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "boat",
+      "senses": [
+        "boat"
+      ],
+      "pos": "n",
+      "domain": "tool",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "boat",
+        "ipa": "t͡ɕa˨",
+        "segs": [
+          "t͡ɕ",
+          "a˨"
+        ]
+      },
+      "ipa": "t͡ɕa",
+      "segs": [
+        "t͡ɕ",
+        "a"
+      ],
+      "form": "cha",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "a˨",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "sail",
+      "senses": [
+        "sail"
+      ],
+      "pos": "n",
+      "domain": "tool",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "sail",
+        "ipa": "t͡ɕət͡ɕu˦ʃ",
+        "segs": [
+          "t͡ɕ",
+          "ə",
+          "t͡ɕ",
+          "u˦",
+          "ʃ"
+        ]
+      },
+      "ipa": "t͡ɕət͡ɕuʃu",
+      "segs": [
+        "t͡ɕ",
+        "ə",
+        "t͡ɕ",
+        "u",
+        "ʃ",
+        "u"
+      ],
+      "form": "chechushu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˦",
+          "to": "u"
+        },
+        {
+          "kind": "final vowel",
+          "at": 5,
+          "v": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "oar",
+      "senses": [
+        "oar"
+      ],
+      "pos": "n",
+      "domain": "tool",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "oar",
+        "ipa": "kuhʔi˦",
+        "segs": [
+          "k",
+          "u",
+          "h",
+          "ʔ",
+          "i˦"
+        ]
+      },
+      "ipa": "kuhiʔi",
+      "segs": [
+        "k",
+        "u",
+        "h",
+        "i",
+        "ʔ",
+        "i"
+      ],
+      "form": "kuhi'i",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˦",
+          "to": "i"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 3,
+          "v": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "ship",
+      "senses": [
+        "ship"
+      ],
+      "pos": "n",
+      "domain": "craft",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "ship",
+        "ipa": "phi˦",
+        "segs": [
+          "p",
+          "h",
+          "i˦"
+        ]
+      },
+      "ipa": "pihi",
+      "segs": [
+        "p",
+        "i",
+        "h",
+        "i"
+      ],
+      "form": "pihi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˦",
+          "to": "i"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "cloth",
+      "senses": [
+        "cloth"
+      ],
+      "pos": "n",
+      "domain": "craft",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "cloth",
+        "ipa": "ha˦trun",
+        "segs": [
+          "h",
+          "a˦",
+          "t",
+          "r",
+          "u",
+          "n"
+        ]
+      },
+      "ipa": "haturun",
+      "segs": [
+        "h",
+        "a",
+        "t",
+        "u",
+        "r",
+        "u",
+        "n"
+      ],
+      "form": "haturun",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "a˦",
+          "to": "a"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 3,
+          "v": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "knife",
+      "senses": [
+        "knife"
+      ],
+      "pos": "n",
+      "domain": "tool",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "knife",
+        "ipa": "kulʲa",
+        "segs": [
+          "k",
+          "u",
+          "lʲ",
+          "a"
+        ]
+      },
+      "ipa": "kula",
+      "segs": [
+        "k",
+        "u",
+        "l",
+        "a"
+      ],
+      "form": "kula",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        }
+      ]
+    },
+    {
+      "gloss": "pot",
+      "senses": [
+        "pot"
+      ],
+      "pos": "n",
+      "domain": "craft",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "pot",
+        "ipa": "kahi˨ri˨",
+        "segs": [
+          "k",
+          "a",
+          "h",
+          "i˨",
+          "r",
+          "i˨"
+        ]
+      },
+      "ipa": "kahiri",
+      "segs": [
+        "k",
+        "a",
+        "h",
+        "i",
+        "r",
+        "i"
+      ],
+      "form": "kahiri",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "bag",
+      "senses": [
+        "bag"
+      ],
+      "pos": "n",
+      "domain": "tool",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "bag",
+        "ipa": "eʃulʲe",
+        "segs": [
+          "e",
+          "ʃ",
+          "u",
+          "lʲ",
+          "e"
+        ]
+      },
+      "ipa": "eʃule",
+      "segs": [
+        "e",
+        "ʃ",
+        "u",
+        "l",
+        "e"
+      ],
+      "form": "eshule",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        }
+      ]
+    },
+    {
+      "gloss": "basket",
+      "senses": [
+        "basket"
+      ],
+      "pos": "n",
+      "domain": "tool",
+      "from": "ayrean",
+      "source": {
+        "lang": "ayrean",
+        "gloss": "basket",
+        "ipa": "wutuha",
+        "segs": [
+          "w",
+          "u",
+          "t",
+          "u",
+          "h",
+          "a"
+        ]
+      },
+      "ipa": "wutuha",
+      "segs": [
+        "w",
+        "u",
+        "t",
+        "u",
+        "h",
+        "a"
+      ],
+      "form": "wutuha",
+      "steps": [
+        {
+          "kind": "homophony avoided",
+          "note": "Dahen's word sounded like another pidgin word"
+        }
+      ]
+    },
+    {
+      "gloss": "iron",
+      "senses": [
+        "iron"
+      ],
+      "pos": "n",
+      "domain": "craft",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "iron",
+        "ipa": "trul",
+        "segs": [
+          "t",
+          "r",
+          "u",
+          "l"
+        ]
+      },
+      "ipa": "trul",
+      "segs": [
+        "t",
+        "r",
+        "u",
+        "l"
+      ],
+      "form": "trul",
+      "steps": []
+    },
+    {
+      "gloss": "copper",
+      "senses": [
+        "copper"
+      ],
+      "pos": "n",
+      "domain": "craft",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "copper",
+        "ipa": "li˨hi˨t͡ɕi˨",
+        "segs": [
+          "l",
+          "i˨",
+          "h",
+          "i˨",
+          "t͡ɕ",
+          "i˨"
+        ]
+      },
+      "ipa": "lihit͡ɕi",
+      "segs": [
+        "l",
+        "i",
+        "h",
+        "i",
+        "t͡ɕ",
+        "i"
+      ],
+      "form": "lihichi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "oil",
+      "senses": [
+        "oil"
+      ],
+      "pos": "n",
+      "domain": "food",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "oil",
+        "ipa": "ukupi˨",
+        "segs": [
+          "u",
+          "k",
+          "u",
+          "p",
+          "i˨"
+        ]
+      },
+      "ipa": "ukupi",
+      "segs": [
+        "u",
+        "k",
+        "u",
+        "p",
+        "i"
+      ],
+      "form": "ukupi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "honey",
+      "senses": [
+        "honey"
+      ],
+      "pos": "n",
+      "domain": "food",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "honey",
+        "ipa": "tu˨ʃ",
+        "segs": [
+          "t",
+          "u˨",
+          "ʃ"
+        ]
+      },
+      "ipa": "tuʃu",
+      "segs": [
+        "t",
+        "u",
+        "ʃ",
+        "u"
+      ],
+      "form": "tushu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˨",
+          "to": "u"
+        },
+        {
+          "kind": "final vowel",
+          "at": 3,
+          "v": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "wine",
+      "senses": [
+        "wine"
+      ],
+      "pos": "n",
+      "domain": "food",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "wine",
+        "ipa": "ʃwa",
+        "segs": [
+          "ʃ",
+          "w",
+          "a"
+        ]
+      },
+      "ipa": "ʃwa",
+      "segs": [
+        "ʃ",
+        "w",
+        "a"
+      ],
+      "form": "shwa",
+      "steps": []
+    },
+    {
+      "gloss": "bread",
+      "senses": [
+        "bread"
+      ],
+      "pos": "n",
+      "domain": "food",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "bread",
+        "ipa": "ri˨pumani˨",
+        "segs": [
+          "r",
+          "i˨",
+          "p",
+          "u",
+          "m",
+          "a",
+          "n",
+          "i˨"
+        ]
+      },
+      "ipa": "ripumani",
+      "segs": [
+        "r",
+        "i",
+        "p",
+        "u",
+        "m",
+        "a",
+        "n",
+        "i"
+      ],
+      "form": "ripumani",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "grain",
+      "senses": [
+        "grain"
+      ],
+      "pos": "n",
+      "domain": "agriculture",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "grain",
+        "ipa": "run",
+        "segs": [
+          "r",
+          "u",
+          "n"
+        ]
+      },
+      "ipa": "run",
+      "segs": [
+        "r",
+        "u",
+        "n"
+      ],
+      "form": "run",
+      "steps": []
+    },
+    {
+      "gloss": "rice",
+      "senses": [
+        "rice"
+      ],
+      "pos": "n",
+      "domain": "agriculture",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "rice",
+        "ipa": "hnʲa",
+        "segs": [
+          "h",
+          "nʲ",
+          "a"
+        ]
+      },
+      "ipa": "hana",
+      "segs": [
+        "h",
+        "a",
+        "n",
+        "a"
+      ],
+      "form": "hana",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "food",
+      "senses": [
+        "food"
+      ],
+      "pos": "n",
+      "domain": "food",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "food",
+        "ipa": "wi˦",
+        "segs": [
+          "w",
+          "i˦"
+        ]
+      },
+      "ipa": "wi",
+      "segs": [
+        "w",
+        "i"
+      ],
+      "form": "wi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˦",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "friend",
+      "senses": [
+        "friend"
+      ],
+      "pos": "n",
+      "domain": "society",
+      "from": "ayrean",
+      "source": {
+        "lang": "ayrean",
+        "gloss": "friend",
+        "ipa": "ʃjalamak",
+        "segs": [
+          "ʃ",
+          "j",
+          "a",
+          "l",
+          "a",
+          "m",
+          "a",
+          "k"
+        ]
+      },
+      "ipa": "ʃjalamaka",
+      "segs": [
+        "ʃ",
+        "j",
+        "a",
+        "l",
+        "a",
+        "m",
+        "a",
+        "k",
+        "a"
+      ],
+      "form": "shyalamaka",
+      "steps": [
+        {
+          "kind": "final vowel",
+          "at": 8,
+          "v": "a"
+        },
+        {
+          "kind": "homophony avoided",
+          "note": "Dahen's word sounded like another pidgin word"
+        }
+      ]
+    },
+    {
+      "gloss": "stranger",
+      "senses": [
+        "stranger"
+      ],
+      "pos": "n",
+      "domain": "society",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "stranger",
+        "ipa": "kwuti˨",
+        "segs": [
+          "k",
+          "w",
+          "u",
+          "t",
+          "i˨"
+        ]
+      },
+      "ipa": "kwuti",
+      "segs": [
+        "k",
+        "w",
+        "u",
+        "t",
+        "i"
+      ],
+      "form": "kwuti",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "chief",
+      "senses": [
+        "chief"
+      ],
+      "pos": "n",
+      "domain": "society",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "chief",
+        "ipa": "wan",
+        "segs": [
+          "w",
+          "a",
+          "n"
+        ]
+      },
+      "ipa": "wan",
+      "segs": [
+        "w",
+        "a",
+        "n"
+      ],
+      "form": "wan",
+      "steps": []
+    },
+    {
+      "gloss": "thief",
+      "senses": [
+        "thief"
+      ],
+      "pos": "n",
+      "domain": "society",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "thief",
+        "ipa": "nlu",
+        "segs": [
+          "n",
+          "l",
+          "u"
+        ]
+      },
+      "ipa": "nlu",
+      "segs": [
+        "n",
+        "l",
+        "u"
+      ],
+      "form": "nlu",
+      "steps": []
+    },
+    {
+      "gloss": "house",
+      "senses": [
+        "house"
+      ],
+      "pos": "n",
+      "domain": "dwelling",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "house",
+        "ipa": "taneta˨na",
+        "segs": [
+          "t",
+          "a",
+          "n",
+          "e",
+          "t",
+          "a˨",
+          "n",
+          "a"
+        ]
+      },
+      "ipa": "tanetana",
+      "segs": [
+        "t",
+        "a",
+        "n",
+        "e",
+        "t",
+        "a",
+        "n",
+        "a"
+      ],
+      "form": "tanetana",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "a˨",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "village",
+      "senses": [
+        "village"
+      ],
+      "pos": "n",
+      "domain": "dwelling",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "village",
+        "ipa": "lʲəru",
+        "segs": [
+          "lʲ",
+          "ə",
+          "r",
+          "u"
+        ]
+      },
+      "ipa": "ləru",
+      "segs": [
+        "l",
+        "ə",
+        "r",
+        "u"
+      ],
+      "form": "leru",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        }
+      ]
+    },
+    {
+      "gloss": "town",
+      "senses": [
+        "town"
+      ],
+      "pos": "n",
+      "domain": "society",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "town",
+        "ipa": "ləmuati˨",
+        "segs": [
+          "l",
+          "ə",
+          "m",
+          "u",
+          "a",
+          "t",
+          "i˨"
+        ]
+      },
+      "ipa": "ləmuati",
+      "segs": [
+        "l",
+        "ə",
+        "m",
+        "u",
+        "a",
+        "t",
+        "i"
+      ],
+      "form": "lemuati",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "island",
+      "senses": [
+        "island"
+      ],
+      "pos": "n",
+      "domain": "nature",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "island",
+        "ipa": "rəlʲert͡ʃa˨ʃu˨ʃ",
+        "segs": [
+          "r",
+          "ə",
+          "lʲ",
+          "e",
+          "r",
+          "t͡ʃ",
+          "a˨",
+          "ʃ",
+          "u˨",
+          "ʃ"
+        ]
+      },
+      "ipa": "rəlert͡ʃaʃuʃu",
+      "segs": [
+        "r",
+        "ə",
+        "l",
+        "e",
+        "r",
+        "t͡ʃ",
+        "a",
+        "ʃ",
+        "u",
+        "ʃ",
+        "u"
+      ],
+      "form": "relerchashushu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        },
+        {
+          "kind": "sound",
+          "from": "a˨",
+          "to": "a"
+        },
+        {
+          "kind": "sound",
+          "from": "u˨",
+          "to": "u"
+        },
+        {
+          "kind": "final vowel",
+          "at": 10,
+          "v": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "coast",
+      "senses": [
+        "coast"
+      ],
+      "pos": "n",
+      "domain": "nature",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "coast",
+        "ipa": "truʃ",
+        "segs": [
+          "t",
+          "r",
+          "u",
+          "ʃ"
+        ]
+      },
+      "ipa": "truʃu",
+      "segs": [
+        "t",
+        "r",
+        "u",
+        "ʃ",
+        "u"
+      ],
+      "form": "trushu",
+      "steps": [
+        {
+          "kind": "final vowel",
+          "at": 4,
+          "v": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "want",
+      "senses": [
+        "want"
+      ],
+      "pos": "v",
+      "domain": "cognition",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "want",
+        "ipa": "həɸi˨",
+        "segs": [
+          "h",
+          "ə",
+          "ɸ",
+          "i˨"
+        ]
+      },
+      "ipa": "həɸi",
+      "segs": [
+        "h",
+        "ə",
+        "ɸ",
+        "i"
+      ],
+      "form": "hefi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "have",
+      "senses": [
+        "have"
+      ],
+      "pos": "v",
+      "domain": "grammar",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "have",
+        "ipa": "te˨",
+        "segs": [
+          "t",
+          "e˨"
+        ]
+      },
+      "ipa": "te",
+      "segs": [
+        "t",
+        "e"
+      ],
+      "form": "te",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "e˨",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "make",
+      "senses": [
+        "make",
+        "do"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "make",
+        "ipa": "tʲru",
+        "segs": [
+          "tʲ",
+          "r",
+          "u"
+        ]
+      },
+      "ipa": "tru",
+      "segs": [
+        "t",
+        "r",
+        "u"
+      ],
+      "form": "tru",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "tʲ",
+          "to": "t"
+        }
+      ]
+    },
+    {
+      "gloss": "finish",
+      "senses": [
+        "finish"
+      ],
+      "pos": "v",
+      "domain": "grammar",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "finish",
+        "ipa": "ha˦ta˨ru",
+        "segs": [
+          "h",
+          "a˦",
+          "t",
+          "a˨",
+          "r",
+          "u"
+        ]
+      },
+      "ipa": "hataru",
+      "segs": [
+        "h",
+        "a",
+        "t",
+        "a",
+        "r",
+        "u"
+      ],
+      "form": "hataru",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "a˦",
+          "to": "a"
+        },
+        {
+          "kind": "sound",
+          "from": "a˨",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "already",
+      "senses": [
+        "already"
+      ],
+      "pos": "adv",
+      "domain": "time",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "already",
+        "ipa": "tanaxu˨",
+        "segs": [
+          "t",
+          "a",
+          "n",
+          "a",
+          "x",
+          "u˨"
+        ]
+      },
+      "ipa": "tanaxu",
+      "segs": [
+        "t",
+        "a",
+        "n",
+        "a",
+        "x",
+        "u"
+      ],
+      "form": "tanakhu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˨",
+          "to": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "go",
+      "senses": [
+        "go",
+        "walk",
+        "travel",
+        "leave"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "go",
+        "ipa": "un",
+        "segs": [
+          "u",
+          "n"
+        ]
+      },
+      "ipa": "un",
+      "segs": [
+        "u",
+        "n"
+      ],
+      "form": "un",
+      "steps": []
+    },
+    {
+      "gloss": "carry",
+      "senses": [
+        "carry"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "carry",
+        "ipa": "ku˨n",
+        "segs": [
+          "k",
+          "u˨",
+          "n"
+        ]
+      },
+      "ipa": "kun",
+      "segs": [
+        "k",
+        "u",
+        "n"
+      ],
+      "form": "kun",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˨",
+          "to": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "bring",
+      "senses": [
+        "bring"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "bring",
+        "ipa": "twuwunnʲe",
+        "segs": [
+          "t",
+          "w",
+          "u",
+          "w",
+          "u",
+          "n",
+          "nʲ",
+          "e"
+        ]
+      },
+      "ipa": "twuwunne",
+      "segs": [
+        "t",
+        "w",
+        "u",
+        "w",
+        "u",
+        "n",
+        "n",
+        "e"
+      ],
+      "form": "twuwunne",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        }
+      ]
+    },
+    {
+      "gloss": "take",
+      "senses": [
+        "take"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "take",
+        "ipa": "kuhi˨",
+        "segs": [
+          "k",
+          "u",
+          "h",
+          "i˨"
+        ]
+      },
+      "ipa": "kuhi",
+      "segs": [
+        "k",
+        "u",
+        "h",
+        "i"
+      ],
+      "form": "kuhi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "put",
+      "senses": [
+        "put"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "put",
+        "ipa": "uhu˦",
+        "segs": [
+          "u",
+          "h",
+          "u˦"
+        ]
+      },
+      "ipa": "uhu",
+      "segs": [
+        "u",
+        "h",
+        "u"
+      ],
+      "form": "uhu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˦",
+          "to": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "wait",
+      "senses": [
+        "wait"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "wait",
+        "ipa": "həha˨",
+        "segs": [
+          "h",
+          "ə",
+          "h",
+          "a˨"
+        ]
+      },
+      "ipa": "həha",
+      "segs": [
+        "h",
+        "ə",
+        "h",
+        "a"
+      ],
+      "form": "heha",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "a˨",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "stay",
+      "senses": [
+        "stay"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "stay",
+        "ipa": "t͡ʃətu˨t͡ɕa˦",
+        "segs": [
+          "t͡ʃ",
+          "ə",
+          "t",
+          "u˨",
+          "t͡ɕ",
+          "a˦"
+        ]
+      },
+      "ipa": "t͡ʃətut͡ɕa",
+      "segs": [
+        "t͡ʃ",
+        "ə",
+        "t",
+        "u",
+        "t͡ɕ",
+        "a"
+      ],
+      "form": "chetucha",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˨",
+          "to": "u"
+        },
+        {
+          "kind": "sound",
+          "from": "a˦",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "speak",
+      "senses": [
+        "speak",
+        "talk",
+        "say",
+        "tell",
+        "word",
+        "language"
+      ],
+      "pos": "v",
+      "domain": "speech",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "speak",
+        "ipa": "umnʲe",
+        "segs": [
+          "u",
+          "m",
+          "nʲ",
+          "e"
+        ]
+      },
+      "ipa": "umne",
+      "segs": [
+        "u",
+        "m",
+        "n",
+        "e"
+      ],
+      "form": "umne",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        }
+      ]
+    },
+    {
+      "gloss": "yes",
+      "senses": [
+        "yes"
+      ],
+      "pos": "part",
+      "domain": "grammar",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "yes",
+        "ipa": "tʲa˦n",
+        "segs": [
+          "tʲ",
+          "a˦",
+          "n"
+        ]
+      },
+      "ipa": "tan",
+      "segs": [
+        "t",
+        "a",
+        "n"
+      ],
+      "form": "tan",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "tʲ",
+          "to": "t"
+        },
+        {
+          "kind": "sound",
+          "from": "a˦",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "no",
+      "senses": [
+        "no"
+      ],
+      "pos": "part",
+      "domain": "grammar",
+      "from": "ayrean",
+      "source": {
+        "lang": "ayrean",
+        "gloss": "no",
+        "ipa": "kapil",
+        "segs": [
+          "k",
+          "a",
+          "p",
+          "i",
+          "l"
+        ]
+      },
+      "ipa": "kapil",
+      "segs": [
+        "k",
+        "a",
+        "p",
+        "i",
+        "l"
+      ],
+      "form": "kapil",
+      "steps": [
+        {
+          "kind": "homophony avoided",
+          "note": "Dahen's word sounded like another pidgin word"
+        }
+      ]
+    },
+    {
+      "gloss": "why",
+      "senses": [
+        "why"
+      ],
+      "pos": "interrog",
+      "domain": "grammar",
+      "from": "ayrean",
+      "source": {
+        "lang": "ayrean",
+        "gloss": "why",
+        "ipa": "plaɾãmjuhiː",
+        "segs": [
+          "p",
+          "l",
+          "a",
+          "ɾ",
+          "ã",
+          "m",
+          "j",
+          "u",
+          "h",
+          "iː"
+        ]
+      },
+      "ipa": "plaramjuhi",
+      "segs": [
+        "p",
+        "l",
+        "a",
+        "r",
+        "a",
+        "m",
+        "j",
+        "u",
+        "h",
+        "i"
+      ],
+      "form": "plaramyuhi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ɾ",
+          "to": "r"
+        },
+        {
+          "kind": "sound",
+          "from": "ã",
+          "to": "a"
+        },
+        {
+          "kind": "sound",
+          "from": "iː",
+          "to": "i"
+        },
+        {
+          "kind": "homophony avoided",
+          "note": "Dahen's word sounded like another pidgin word"
+        }
+      ]
+    },
+    {
+      "gloss": "now",
+      "senses": [
+        "now"
+      ],
+      "pos": "adv",
+      "domain": "time",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "now",
+        "ipa": "at͡ɕi˦he˨ɸi˨n",
+        "segs": [
+          "a",
+          "t͡ɕ",
+          "i˦",
+          "h",
+          "e˨",
+          "ɸ",
+          "i˨",
+          "n"
+        ]
+      },
+      "ipa": "at͡ɕiheɸin",
+      "segs": [
+        "a",
+        "t͡ɕ",
+        "i",
+        "h",
+        "e",
+        "ɸ",
+        "i",
+        "n"
+      ],
+      "form": "achihefin",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˦",
+          "to": "i"
+        },
+        {
+          "kind": "sound",
+          "from": "e˨",
+          "to": "e"
+        },
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "today",
+      "senses": [
+        "today"
+      ],
+      "pos": "adv",
+      "domain": "time",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "today",
+        "ipa": "emu",
+        "segs": [
+          "e",
+          "m",
+          "u"
+        ]
+      },
+      "ipa": "emu",
+      "segs": [
+        "e",
+        "m",
+        "u"
+      ],
+      "form": "emu",
+      "steps": []
+    },
+    {
+      "gloss": "tomorrow",
+      "senses": [
+        "tomorrow"
+      ],
+      "pos": "adv",
+      "domain": "time",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "tomorrow",
+        "ipa": "wet͡ɕan",
+        "segs": [
+          "w",
+          "e",
+          "t͡ɕ",
+          "a",
+          "n"
+        ]
+      },
+      "ipa": "wet͡ɕan",
+      "segs": [
+        "w",
+        "e",
+        "t͡ɕ",
+        "a",
+        "n"
+      ],
+      "form": "wechan",
+      "steps": []
+    },
+    {
+      "gloss": "yesterday",
+      "senses": [
+        "yesterday"
+      ],
+      "pos": "adv",
+      "domain": "time",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "yesterday",
+        "ipa": "t͡ɕahuwaʃ",
+        "segs": [
+          "t͡ɕ",
+          "a",
+          "h",
+          "u",
+          "w",
+          "a",
+          "ʃ"
+        ]
+      },
+      "ipa": "t͡ɕahuwaʃa",
+      "segs": [
+        "t͡ɕ",
+        "a",
+        "h",
+        "u",
+        "w",
+        "a",
+        "ʃ",
+        "a"
+      ],
+      "form": "chahuwasha",
+      "steps": [
+        {
+          "kind": "final vowel",
+          "at": 7,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "again",
+      "senses": [
+        "again"
+      ],
+      "pos": "adv",
+      "domain": "time",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "again",
+        "ipa": "hu",
+        "segs": [
+          "h",
+          "u"
+        ]
+      },
+      "ipa": "hu",
+      "segs": [
+        "h",
+        "u"
+      ],
+      "form": "hu",
+      "steps": []
+    },
+    {
+      "gloss": "soon",
+      "senses": [
+        "soon"
+      ],
+      "pos": "adv",
+      "domain": "time",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "soon",
+        "ipa": "t͡ɕi˦jeta˨ruaʃ",
+        "segs": [
+          "t͡ɕ",
+          "i˦",
+          "j",
+          "e",
+          "t",
+          "a˨",
+          "r",
+          "u",
+          "a",
+          "ʃ"
+        ]
+      },
+      "ipa": "t͡ɕijetaruaʃa",
+      "segs": [
+        "t͡ɕ",
+        "i",
+        "j",
+        "e",
+        "t",
+        "a",
+        "r",
+        "u",
+        "a",
+        "ʃ",
+        "a"
+      ],
+      "form": "chiyetaruasha",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˦",
+          "to": "i"
+        },
+        {
+          "kind": "sound",
+          "from": "a˨",
+          "to": "a"
+        },
+        {
+          "kind": "final vowel",
+          "at": 10,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "more",
+      "senses": [
+        "more"
+      ],
+      "pos": "quant",
+      "domain": "quantity",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "more",
+        "ipa": "nwa",
+        "segs": [
+          "n",
+          "w",
+          "a"
+        ]
+      },
+      "ipa": "nwa",
+      "segs": [
+        "n",
+        "w",
+        "a"
+      ],
+      "form": "nwa",
+      "steps": []
+    },
+    {
+      "gloss": "enough",
+      "senses": [
+        "enough"
+      ],
+      "pos": "quant",
+      "domain": "quantity",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "enough",
+        "ipa": "t͡ɕi˨n",
+        "segs": [
+          "t͡ɕ",
+          "i˨",
+          "n"
+        ]
+      },
+      "ipa": "t͡ɕin",
+      "segs": [
+        "t͡ɕ",
+        "i",
+        "n"
+      ],
+      "form": "chin",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "ten",
+      "senses": [
+        "ten"
+      ],
+      "pos": "num",
+      "domain": "quantity",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "ten",
+        "ipa": "muanʲe",
+        "segs": [
+          "m",
+          "u",
+          "a",
+          "nʲ",
+          "e"
+        ]
+      },
+      "ipa": "muane",
+      "segs": [
+        "m",
+        "u",
+        "a",
+        "n",
+        "e"
+      ],
+      "form": "muane",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        }
+      ]
+    },
+    {
+      "gloss": "hundred",
+      "senses": [
+        "hundred"
+      ],
+      "pos": "num",
+      "domain": "quantity",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "hundred",
+        "ipa": "həxi˨",
+        "segs": [
+          "h",
+          "ə",
+          "x",
+          "i˨"
+        ]
+      },
+      "ipa": "həxi",
+      "segs": [
+        "h",
+        "ə",
+        "x",
+        "i"
+      ],
+      "form": "hekhi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "arrive",
+      "senses": [
+        "arrive"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "arrive",
+        "ipa": "eʃu",
+        "segs": [
+          "e",
+          "ʃ",
+          "u"
+        ]
+      },
+      "ipa": "eʃu",
+      "segs": [
+        "e",
+        "ʃ",
+        "u"
+      ],
+      "form": "eshu",
+      "steps": []
+    },
+    {
+      "gloss": "return",
+      "senses": [
+        "return"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "return",
+        "ipa": "pəta˨hi˨",
+        "segs": [
+          "p",
+          "ə",
+          "t",
+          "a˨",
+          "h",
+          "i˨"
+        ]
+      },
+      "ipa": "pətahi",
+      "segs": [
+        "p",
+        "ə",
+        "t",
+        "a",
+        "h",
+        "i"
+      ],
+      "form": "petahi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "a˨",
+          "to": "a"
+        },
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "long",
+      "senses": [
+        "long"
+      ],
+      "pos": "adj",
+      "domain": "quality",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "long",
+        "ipa": "ku˦nlʲa",
+        "segs": [
+          "k",
+          "u˦",
+          "n",
+          "lʲ",
+          "a"
+        ]
+      },
+      "ipa": "kunla",
+      "segs": [
+        "k",
+        "u",
+        "n",
+        "l",
+        "a"
+      ],
+      "form": "kunla",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˦",
+          "to": "u"
+        },
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        }
+      ]
+    },
+    {
+      "gloss": "wide",
+      "senses": [
+        "wide"
+      ],
+      "pos": "adj",
+      "domain": "quality",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "wide",
+        "ipa": "wu",
+        "segs": [
+          "w",
+          "u"
+        ]
+      },
+      "ipa": "wu",
+      "segs": [
+        "w",
+        "u"
+      ],
+      "form": "wu",
+      "steps": []
+    },
+    {
+      "gloss": "thick",
+      "senses": [
+        "thick"
+      ],
+      "pos": "adj",
+      "domain": "quality",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "thick",
+        "ipa": "teʃku˦",
+        "segs": [
+          "t",
+          "e",
+          "ʃ",
+          "k",
+          "u˦"
+        ]
+      },
+      "ipa": "teʃuku",
+      "segs": [
+        "t",
+        "e",
+        "ʃ",
+        "u",
+        "k",
+        "u"
+      ],
+      "form": "teshuku",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˦",
+          "to": "u"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 3,
+          "v": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "heavy",
+      "senses": [
+        "heavy"
+      ],
+      "pos": "adj",
+      "domain": "quality",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "heavy",
+        "ipa": "unt͡ɕa˨",
+        "segs": [
+          "u",
+          "n",
+          "t͡ɕ",
+          "a˨"
+        ]
+      },
+      "ipa": "unt͡ɕa",
+      "segs": [
+        "u",
+        "n",
+        "t͡ɕ",
+        "a"
+      ],
+      "form": "uncha",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "a˨",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "short",
+      "senses": [
+        "short"
+      ],
+      "pos": "adj",
+      "domain": "quality",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "short",
+        "ipa": "ulʲa",
+        "segs": [
+          "u",
+          "lʲ",
+          "a"
+        ]
+      },
+      "ipa": "ula",
+      "segs": [
+        "u",
+        "l",
+        "a"
+      ],
+      "form": "ula",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        }
+      ]
+    },
+    {
+      "gloss": "narrow",
+      "senses": [
+        "narrow"
+      ],
+      "pos": "adj",
+      "domain": "quality",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "narrow",
+        "ipa": "tʲʃulʲalʲa",
+        "segs": [
+          "tʲ",
+          "ʃ",
+          "u",
+          "lʲ",
+          "a",
+          "lʲ",
+          "a"
+        ]
+      },
+      "ipa": "tuʃulala",
+      "segs": [
+        "t",
+        "u",
+        "ʃ",
+        "u",
+        "l",
+        "a",
+        "l",
+        "a"
+      ],
+      "form": "tushulala",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "tʲ",
+          "to": "t"
+        },
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "thin",
+      "senses": [
+        "thin"
+      ],
+      "pos": "adj",
+      "domain": "quality",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "thin",
+        "ipa": "uʃ",
+        "segs": [
+          "u",
+          "ʃ"
+        ]
+      },
+      "ipa": "uʃu",
+      "segs": [
+        "u",
+        "ʃ",
+        "u"
+      ],
+      "form": "ushu",
+      "steps": [
+        {
+          "kind": "final vowel",
+          "at": 2,
+          "v": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "wife",
+      "senses": [
+        "wife"
+      ],
+      "pos": "n",
+      "domain": "kinship",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "wife",
+        "ipa": "trun",
+        "segs": [
+          "t",
+          "r",
+          "u",
+          "n"
+        ]
+      },
+      "ipa": "trun",
+      "segs": [
+        "t",
+        "r",
+        "u",
+        "n"
+      ],
+      "form": "trun",
+      "steps": []
+    },
+    {
+      "gloss": "husband",
+      "senses": [
+        "husband"
+      ],
+      "pos": "n",
+      "domain": "kinship",
+      "from": "ayrean",
+      "source": {
+        "lang": "ayrean",
+        "gloss": "husband",
+        "ipa": "twĩ",
+        "segs": [
+          "t",
+          "w",
+          "ĩ"
+        ]
+      },
+      "ipa": "twi",
+      "segs": [
+        "t",
+        "w",
+        "i"
+      ],
+      "form": "twi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ĩ",
+          "to": "i"
+        },
+        {
+          "kind": "homophony avoided",
+          "note": "Dahen's word sounded like another pidgin word"
+        }
+      ]
+    },
+    {
+      "gloss": "mother",
+      "senses": [
+        "mother"
+      ],
+      "pos": "n",
+      "domain": "kinship",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "mother",
+        "ipa": "uwu",
+        "segs": [
+          "u",
+          "w",
+          "u"
+        ]
+      },
+      "ipa": "uwu",
+      "segs": [
+        "u",
+        "w",
+        "u"
+      ],
+      "form": "uwu",
+      "steps": []
+    },
+    {
+      "gloss": "father",
+      "senses": [
+        "father"
+      ],
+      "pos": "n",
+      "domain": "kinship",
+      "from": "ayrean",
+      "source": {
+        "lang": "ayrean",
+        "gloss": "father",
+        "ipa": "ja",
+        "segs": [
+          "j",
+          "a"
+        ]
+      },
+      "ipa": "ja",
+      "segs": [
+        "j",
+        "a"
+      ],
+      "form": "ya",
+      "steps": [
+        {
+          "kind": "homophony avoided",
+          "note": "Dahen's word sounded like another pidgin word"
+        }
+      ]
+    },
+    {
+      "gloss": "animal",
+      "senses": [
+        "animal"
+      ],
+      "pos": "n",
+      "domain": "animal",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "animal",
+        "ipa": "u˦",
+        "segs": [
+          "u˦"
+        ]
+      },
+      "ipa": "u",
+      "segs": [
+        "u"
+      ],
+      "form": "u",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˦",
+          "to": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "bird",
+      "senses": [
+        "bird"
+      ],
+      "pos": "n",
+      "domain": "animal",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "bird",
+        "ipa": "t͡ɕuwa",
+        "segs": [
+          "t͡ɕ",
+          "u",
+          "w",
+          "a"
+        ]
+      },
+      "ipa": "t͡ɕuwa",
+      "segs": [
+        "t͡ɕ",
+        "u",
+        "w",
+        "a"
+      ],
+      "form": "chuwa",
+      "steps": []
+    },
+    {
+      "gloss": "dog",
+      "senses": [
+        "dog"
+      ],
+      "pos": "n",
+      "domain": "animal",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "dog",
+        "ipa": "uwen",
+        "segs": [
+          "u",
+          "w",
+          "e",
+          "n"
+        ]
+      },
+      "ipa": "uwen",
+      "segs": [
+        "u",
+        "w",
+        "e",
+        "n"
+      ],
+      "form": "uwen",
+      "steps": []
+    },
+    {
+      "gloss": "louse",
+      "senses": [
+        "louse"
+      ],
+      "pos": "n",
+      "domain": "animal",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "louse",
+        "ipa": "t͡ɕwau",
+        "segs": [
+          "t͡ɕ",
+          "w",
+          "a",
+          "u"
+        ]
+      },
+      "ipa": "t͡ɕwau",
+      "segs": [
+        "t͡ɕ",
+        "w",
+        "a",
+        "u"
+      ],
+      "form": "chwau",
+      "steps": []
+    },
+    {
+      "gloss": "snake",
+      "senses": [
+        "snake"
+      ],
+      "pos": "n",
+      "domain": "animal",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "snake",
+        "ipa": "uwamt͡ʃa˦",
+        "segs": [
+          "u",
+          "w",
+          "a",
+          "m",
+          "t͡ʃ",
+          "a˦"
+        ]
+      },
+      "ipa": "uwamt͡ʃa",
+      "segs": [
+        "u",
+        "w",
+        "a",
+        "m",
+        "t͡ʃ",
+        "a"
+      ],
+      "form": "uwamcha",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "a˦",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "worm",
+      "senses": [
+        "worm"
+      ],
+      "pos": "n",
+      "domain": "animal",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "worm",
+        "ipa": "uta˨",
+        "segs": [
+          "u",
+          "t",
+          "a˨"
+        ]
+      },
+      "ipa": "uta",
+      "segs": [
+        "u",
+        "t",
+        "a"
+      ],
+      "form": "uta",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "a˨",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "tree",
+      "senses": [
+        "tree"
+      ],
+      "pos": "n",
+      "domain": "plant",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "tree",
+        "ipa": "tlʲe",
+        "segs": [
+          "t",
+          "lʲ",
+          "e"
+        ]
+      },
+      "ipa": "tle",
+      "segs": [
+        "t",
+        "l",
+        "e"
+      ],
+      "form": "tle",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        }
+      ]
+    },
+    {
+      "gloss": "forest",
+      "senses": [
+        "forest"
+      ],
+      "pos": "n",
+      "domain": "plant",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "forest",
+        "ipa": "ukme",
+        "segs": [
+          "u",
+          "k",
+          "m",
+          "e"
+        ]
+      },
+      "ipa": "ukeme",
+      "segs": [
+        "u",
+        "k",
+        "e",
+        "m",
+        "e"
+      ],
+      "form": "ukeme",
+      "steps": [
+        {
+          "kind": "cluster broken",
+          "at": 2,
+          "v": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "stick",
+      "senses": [
+        "stick"
+      ],
+      "pos": "n",
+      "domain": "plant",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "stick",
+        "ipa": "ewtaru",
+        "segs": [
+          "e",
+          "w",
+          "t",
+          "a",
+          "r",
+          "u"
+        ]
+      },
+      "ipa": "ewtaru",
+      "segs": [
+        "e",
+        "w",
+        "t",
+        "a",
+        "r",
+        "u"
+      ],
+      "form": "ewtaru",
+      "steps": []
+    },
+    {
+      "gloss": "fruit",
+      "senses": [
+        "fruit"
+      ],
+      "pos": "n",
+      "domain": "plant",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "fruit",
+        "ipa": "utaneru",
+        "segs": [
+          "u",
+          "t",
+          "a",
+          "n",
+          "e",
+          "r",
+          "u"
+        ]
+      },
+      "ipa": "utaneru",
+      "segs": [
+        "u",
+        "t",
+        "a",
+        "n",
+        "e",
+        "r",
+        "u"
+      ],
+      "form": "utaneru",
+      "steps": []
+    },
+    {
+      "gloss": "seed",
+      "senses": [
+        "seed"
+      ],
+      "pos": "n",
+      "domain": "plant",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "seed",
+        "ipa": "mtu˨",
+        "segs": [
+          "m",
+          "t",
+          "u˨"
+        ]
+      },
+      "ipa": "mutu",
+      "segs": [
+        "m",
+        "u",
+        "t",
+        "u"
+      ],
+      "form": "mutu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˨",
+          "to": "u"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "leaf",
+      "senses": [
+        "leaf"
+      ],
+      "pos": "n",
+      "domain": "plant",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "leaf",
+        "ipa": "utu˨wa",
+        "segs": [
+          "u",
+          "t",
+          "u˨",
+          "w",
+          "a"
+        ]
+      },
+      "ipa": "utuwa",
+      "segs": [
+        "u",
+        "t",
+        "u",
+        "w",
+        "a"
+      ],
+      "form": "utuwa",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˨",
+          "to": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "root",
+      "senses": [
+        "root"
+      ],
+      "pos": "n",
+      "domain": "plant",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "root",
+        "ipa": "uməku˦",
+        "segs": [
+          "u",
+          "m",
+          "ə",
+          "k",
+          "u˦"
+        ]
+      },
+      "ipa": "uməku",
+      "segs": [
+        "u",
+        "m",
+        "ə",
+        "k",
+        "u"
+      ],
+      "form": "umeku",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˦",
+          "to": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "bark",
+      "senses": [
+        "bark"
+      ],
+      "pos": "n",
+      "domain": "plant",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "bark",
+        "ipa": "umlʲu",
+        "segs": [
+          "u",
+          "m",
+          "lʲ",
+          "u"
+        ]
+      },
+      "ipa": "umlu",
+      "segs": [
+        "u",
+        "m",
+        "l",
+        "u"
+      ],
+      "form": "umlu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        }
+      ]
+    },
+    {
+      "gloss": "flower",
+      "senses": [
+        "flower"
+      ],
+      "pos": "n",
+      "domain": "plant",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "flower",
+        "ipa": "utu˨rwu",
+        "segs": [
+          "u",
+          "t",
+          "u˨",
+          "r",
+          "w",
+          "u"
+        ]
+      },
+      "ipa": "uturwu",
+      "segs": [
+        "u",
+        "t",
+        "u",
+        "r",
+        "w",
+        "u"
+      ],
+      "form": "uturwu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˨",
+          "to": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "grass",
+      "senses": [
+        "grass"
+      ],
+      "pos": "n",
+      "domain": "plant",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "grass",
+        "ipa": "tu˨rt͡ʃa˦",
+        "segs": [
+          "t",
+          "u˨",
+          "r",
+          "t͡ʃ",
+          "a˦"
+        ]
+      },
+      "ipa": "turt͡ʃa",
+      "segs": [
+        "t",
+        "u",
+        "r",
+        "t͡ʃ",
+        "a"
+      ],
+      "form": "turcha",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˨",
+          "to": "u"
+        },
+        {
+          "kind": "sound",
+          "from": "a˦",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "rope",
+      "senses": [
+        "rope"
+      ],
+      "pos": "n",
+      "domain": "tool",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "rope",
+        "ipa": "t͡ʃəta˨nu",
+        "segs": [
+          "t͡ʃ",
+          "ə",
+          "t",
+          "a˨",
+          "n",
+          "u"
+        ]
+      },
+      "ipa": "t͡ʃətanu",
+      "segs": [
+        "t͡ʃ",
+        "ə",
+        "t",
+        "a",
+        "n",
+        "u"
+      ],
+      "form": "chetanu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "a˨",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "skin",
+      "senses": [
+        "skin"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "skin",
+        "ipa": "ʃəha˨nu",
+        "segs": [
+          "ʃ",
+          "ə",
+          "h",
+          "a˨",
+          "n",
+          "u"
+        ]
+      },
+      "ipa": "ʃəhanu",
+      "segs": [
+        "ʃ",
+        "ə",
+        "h",
+        "a",
+        "n",
+        "u"
+      ],
+      "form": "shehanu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "a˨",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "meat",
+      "senses": [
+        "meat"
+      ],
+      "pos": "n",
+      "domain": "food",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "meat",
+        "ipa": "tpa˨",
+        "segs": [
+          "t",
+          "p",
+          "a˨"
+        ]
+      },
+      "ipa": "tapa",
+      "segs": [
+        "t",
+        "a",
+        "p",
+        "a"
+      ],
+      "form": "tapa",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "a˨",
+          "to": "a"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "blood",
+      "senses": [
+        "blood"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "blood",
+        "ipa": "utnent͡ʃa˦",
+        "segs": [
+          "u",
+          "t",
+          "n",
+          "e",
+          "n",
+          "t͡ʃ",
+          "a˦"
+        ]
+      },
+      "ipa": "utenent͡ʃa",
+      "segs": [
+        "u",
+        "t",
+        "e",
+        "n",
+        "e",
+        "n",
+        "t͡ʃ",
+        "a"
+      ],
+      "form": "utenencha",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "a˦",
+          "to": "a"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 2,
+          "v": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "bone",
+      "senses": [
+        "bone"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "bone",
+        "ipa": "ut͡ɕwa",
+        "segs": [
+          "u",
+          "t͡ɕ",
+          "w",
+          "a"
+        ]
+      },
+      "ipa": "ut͡ɕawa",
+      "segs": [
+        "u",
+        "t͡ɕ",
+        "a",
+        "w",
+        "a"
+      ],
+      "form": "uchawa",
+      "steps": [
+        {
+          "kind": "cluster broken",
+          "at": 2,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "fat",
+      "senses": [
+        "fat"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "fat",
+        "ipa": "ut͡ɕu˨",
+        "segs": [
+          "u",
+          "t͡ɕ",
+          "u˨"
+        ]
+      },
+      "ipa": "ut͡ɕu",
+      "segs": [
+        "u",
+        "t͡ɕ",
+        "u"
+      ],
+      "form": "uchu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˨",
+          "to": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "egg",
+      "senses": [
+        "egg"
+      ],
+      "pos": "n",
+      "domain": "food",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "egg",
+        "ipa": "tu˦",
+        "segs": [
+          "t",
+          "u˦"
+        ]
+      },
+      "ipa": "tu",
+      "segs": [
+        "t",
+        "u"
+      ],
+      "form": "tu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˦",
+          "to": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "horn",
+      "senses": [
+        "horn"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "horn",
+        "ipa": "uha˨",
+        "segs": [
+          "u",
+          "h",
+          "a˨"
+        ]
+      },
+      "ipa": "uha",
+      "segs": [
+        "u",
+        "h",
+        "a"
+      ],
+      "form": "uha",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "a˨",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "tail",
+      "senses": [
+        "tail"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "tail",
+        "ipa": "utu˨",
+        "segs": [
+          "u",
+          "t",
+          "u˨"
+        ]
+      },
+      "ipa": "utu",
+      "segs": [
+        "u",
+        "t",
+        "u"
+      ],
+      "form": "utu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˨",
+          "to": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "feather",
+      "senses": [
+        "feather"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "feather",
+        "ipa": "tlua",
+        "segs": [
+          "t",
+          "l",
+          "u",
+          "a"
+        ]
+      },
+      "ipa": "tlua",
+      "segs": [
+        "t",
+        "l",
+        "u",
+        "a"
+      ],
+      "form": "tlua",
+      "steps": []
+    },
+    {
+      "gloss": "hair",
+      "senses": [
+        "hair"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "hair",
+        "ipa": "tnatru",
+        "segs": [
+          "t",
+          "n",
+          "a",
+          "t",
+          "r",
+          "u"
+        ]
+      },
+      "ipa": "tanaturu",
+      "segs": [
+        "t",
+        "a",
+        "n",
+        "a",
+        "t",
+        "u",
+        "r",
+        "u"
+      ],
+      "form": "tanaturu",
+      "steps": [
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "a"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 5,
+          "v": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "head",
+      "senses": [
+        "head"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "ayrean",
+      "source": {
+        "lang": "ayrean",
+        "gloss": "head",
+        "ipa": "tamiɾpa",
+        "segs": [
+          "t",
+          "a",
+          "m",
+          "i",
+          "ɾ",
+          "p",
+          "a"
+        ]
+      },
+      "ipa": "tamirpa",
+      "segs": [
+        "t",
+        "a",
+        "m",
+        "i",
+        "r",
+        "p",
+        "a"
+      ],
+      "form": "tamirpa",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ɾ",
+          "to": "r"
+        },
+        {
+          "kind": "homophony avoided",
+          "note": "Dahen's word sounded like another pidgin word"
+        }
+      ]
+    },
+    {
+      "gloss": "ear",
+      "senses": [
+        "ear"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "ear",
+        "ipa": "t͡ɕrua",
+        "segs": [
+          "t͡ɕ",
+          "r",
+          "u",
+          "a"
+        ]
+      },
+      "ipa": "t͡ɕrua",
+      "segs": [
+        "t͡ɕ",
+        "r",
+        "u",
+        "a"
+      ],
+      "form": "chrua",
+      "steps": []
+    },
+    {
+      "gloss": "eye",
+      "senses": [
+        "eye"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "eye",
+        "ipa": "i˦tu˨",
+        "segs": [
+          "i˦",
+          "t",
+          "u˨"
+        ]
+      },
+      "ipa": "itu",
+      "segs": [
+        "i",
+        "t",
+        "u"
+      ],
+      "form": "itu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˦",
+          "to": "i"
+        },
+        {
+          "kind": "sound",
+          "from": "u˨",
+          "to": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "nose",
+      "senses": [
+        "nose"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "nose",
+        "ipa": "nuxa˨",
+        "segs": [
+          "n",
+          "u",
+          "x",
+          "a˨"
+        ]
+      },
+      "ipa": "nuxa",
+      "segs": [
+        "n",
+        "u",
+        "x",
+        "a"
+      ],
+      "form": "nukha",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "a˨",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "mouth",
+      "senses": [
+        "mouth"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "mouth",
+        "ipa": "ut͡ɕu˦ʃtu˦",
+        "segs": [
+          "u",
+          "t͡ɕ",
+          "u˦",
+          "ʃ",
+          "t",
+          "u˦"
+        ]
+      },
+      "ipa": "ut͡ɕuʃutu",
+      "segs": [
+        "u",
+        "t͡ɕ",
+        "u",
+        "ʃ",
+        "u",
+        "t",
+        "u"
+      ],
+      "form": "uchushutu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˦",
+          "to": "u"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 4,
+          "v": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "tooth",
+      "senses": [
+        "tooth"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "tooth",
+        "ipa": "tnahu",
+        "segs": [
+          "t",
+          "n",
+          "a",
+          "h",
+          "u"
+        ]
+      },
+      "ipa": "tanahu",
+      "segs": [
+        "t",
+        "a",
+        "n",
+        "a",
+        "h",
+        "u"
+      ],
+      "form": "tanahu",
+      "steps": [
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "tongue",
+      "senses": [
+        "tongue"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "tongue",
+        "ipa": "t͡ɕa˨ʃu",
+        "segs": [
+          "t͡ɕ",
+          "a˨",
+          "ʃ",
+          "u"
+        ]
+      },
+      "ipa": "t͡ɕaʃu",
+      "segs": [
+        "t͡ɕ",
+        "a",
+        "ʃ",
+        "u"
+      ],
+      "form": "chashu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "a˨",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "fingernail",
+      "senses": [
+        "fingernail"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "fingernail",
+        "ipa": "nralu",
+        "segs": [
+          "n",
+          "r",
+          "a",
+          "l",
+          "u"
+        ]
+      },
+      "ipa": "nralu",
+      "segs": [
+        "n",
+        "r",
+        "a",
+        "l",
+        "u"
+      ],
+      "form": "nralu",
+      "steps": []
+    },
+    {
+      "gloss": "foot",
+      "senses": [
+        "foot"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "ayrean",
+      "source": {
+        "lang": "ayrean",
+        "gloss": "foot",
+        "ipa": "ɾatwip",
+        "segs": [
+          "ɾ",
+          "a",
+          "t",
+          "w",
+          "i",
+          "p"
+        ]
+      },
+      "ipa": "ratiwipi",
+      "segs": [
+        "r",
+        "a",
+        "t",
+        "i",
+        "w",
+        "i",
+        "p",
+        "i"
+      ],
+      "form": "ratiwipi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ɾ",
+          "to": "r"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 3,
+          "v": "i"
+        },
+        {
+          "kind": "final vowel",
+          "at": 7,
+          "v": "i"
+        },
+        {
+          "kind": "homophony avoided",
+          "note": "Dahen's word sounded like another pidgin word"
+        }
+      ]
+    },
+    {
+      "gloss": "leg",
+      "senses": [
+        "leg"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "leg",
+        "ipa": "uptu˨",
+        "segs": [
+          "u",
+          "p",
+          "t",
+          "u˨"
+        ]
+      },
+      "ipa": "uputu",
+      "segs": [
+        "u",
+        "p",
+        "u",
+        "t",
+        "u"
+      ],
+      "form": "uputu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˨",
+          "to": "u"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 2,
+          "v": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "knee",
+      "senses": [
+        "knee"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "knee",
+        "ipa": "ut͡ɕu˦ʃ",
+        "segs": [
+          "u",
+          "t͡ɕ",
+          "u˦",
+          "ʃ"
+        ]
+      },
+      "ipa": "ut͡ɕuʃu",
+      "segs": [
+        "u",
+        "t͡ɕ",
+        "u",
+        "ʃ",
+        "u"
+      ],
+      "form": "uchushu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˦",
+          "to": "u"
+        },
+        {
+          "kind": "final vowel",
+          "at": 4,
+          "v": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "hand",
+      "senses": [
+        "hand"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "hand",
+        "ipa": "wuʃtu˨",
+        "segs": [
+          "w",
+          "u",
+          "ʃ",
+          "t",
+          "u˨"
+        ]
+      },
+      "ipa": "wuʃutu",
+      "segs": [
+        "w",
+        "u",
+        "ʃ",
+        "u",
+        "t",
+        "u"
+      ],
+      "form": "wushutu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˨",
+          "to": "u"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 3,
+          "v": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "wing",
+      "senses": [
+        "wing"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "wing",
+        "ipa": "kuʃwutu˨",
+        "segs": [
+          "k",
+          "u",
+          "ʃ",
+          "w",
+          "u",
+          "t",
+          "u˨"
+        ]
+      },
+      "ipa": "kuʃuwutu",
+      "segs": [
+        "k",
+        "u",
+        "ʃ",
+        "u",
+        "w",
+        "u",
+        "t",
+        "u"
+      ],
+      "form": "kushuwutu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˨",
+          "to": "u"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 3,
+          "v": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "belly",
+      "senses": [
+        "belly"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "belly",
+        "ipa": "nra",
+        "segs": [
+          "n",
+          "r",
+          "a"
+        ]
+      },
+      "ipa": "nra",
+      "segs": [
+        "n",
+        "r",
+        "a"
+      ],
+      "form": "nra",
+      "steps": []
+    },
+    {
+      "gloss": "guts",
+      "senses": [
+        "guts"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "guts",
+        "ipa": "ulʲəhi˦",
+        "segs": [
+          "u",
+          "lʲ",
+          "ə",
+          "h",
+          "i˦"
+        ]
+      },
+      "ipa": "uləhi",
+      "segs": [
+        "u",
+        "l",
+        "ə",
+        "h",
+        "i"
+      ],
+      "form": "ulehi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        },
+        {
+          "kind": "sound",
+          "from": "i˦",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "neck",
+      "senses": [
+        "neck"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "neck",
+        "ipa": "kuʃu˦",
+        "segs": [
+          "k",
+          "u",
+          "ʃ",
+          "u˦"
+        ]
+      },
+      "ipa": "kuʃu",
+      "segs": [
+        "k",
+        "u",
+        "ʃ",
+        "u"
+      ],
+      "form": "kushu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˦",
+          "to": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "back",
+      "senses": [
+        "back"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "back",
+        "ipa": "t͡ʃa˨",
+        "segs": [
+          "t͡ʃ",
+          "a˨"
+        ]
+      },
+      "ipa": "t͡ʃa",
+      "segs": [
+        "t͡ʃ",
+        "a"
+      ],
+      "form": "cha",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "a˨",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "breast",
+      "senses": [
+        "breast"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "breast",
+        "ipa": "ut͡ɕi˦",
+        "segs": [
+          "u",
+          "t͡ɕ",
+          "i˦"
+        ]
+      },
+      "ipa": "ut͡ɕi",
+      "segs": [
+        "u",
+        "t͡ɕ",
+        "i"
+      ],
+      "form": "uchi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˦",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "heart",
+      "senses": [
+        "heart"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "heart",
+        "ipa": "upu",
+        "segs": [
+          "u",
+          "p",
+          "u"
+        ]
+      },
+      "ipa": "upu",
+      "segs": [
+        "u",
+        "p",
+        "u"
+      ],
+      "form": "upu",
+      "steps": []
+    },
+    {
+      "gloss": "liver",
+      "senses": [
+        "liver"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "liver",
+        "ipa": "ulʲan",
+        "segs": [
+          "u",
+          "lʲ",
+          "a",
+          "n"
+        ]
+      },
+      "ipa": "ulan",
+      "segs": [
+        "u",
+        "l",
+        "a",
+        "n"
+      ],
+      "form": "ulan",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        }
+      ]
+    },
+    {
+      "gloss": "bite",
+      "senses": [
+        "bite"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "bite",
+        "ipa": "hi˦he˨",
+        "segs": [
+          "h",
+          "i˦",
+          "h",
+          "e˨"
+        ]
+      },
+      "ipa": "hihe",
+      "segs": [
+        "h",
+        "i",
+        "h",
+        "e"
+      ],
+      "form": "hihe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˦",
+          "to": "i"
+        },
+        {
+          "kind": "sound",
+          "from": "e˨",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "suck",
+      "senses": [
+        "suck"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "suck",
+        "ipa": "həhe˨",
+        "segs": [
+          "h",
+          "ə",
+          "h",
+          "e˨"
+        ]
+      },
+      "ipa": "həhe",
+      "segs": [
+        "h",
+        "ə",
+        "h",
+        "e"
+      ],
+      "form": "hehe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "e˨",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "spit",
+      "senses": [
+        "spit"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "spit",
+        "ipa": "t͡ʃi˦he˨",
+        "segs": [
+          "t͡ʃ",
+          "i˦",
+          "h",
+          "e˨"
+        ]
+      },
+      "ipa": "t͡ʃihe",
+      "segs": [
+        "t͡ʃ",
+        "i",
+        "h",
+        "e"
+      ],
+      "form": "chihe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˦",
+          "to": "i"
+        },
+        {
+          "kind": "sound",
+          "from": "e˨",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "vomit",
+      "senses": [
+        "vomit"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "vomit",
+        "ipa": "wlʲe",
+        "segs": [
+          "w",
+          "lʲ",
+          "e"
+        ]
+      },
+      "ipa": "wle",
+      "segs": [
+        "w",
+        "l",
+        "e"
+      ],
+      "form": "wle",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        }
+      ]
+    },
+    {
+      "gloss": "blow",
+      "senses": [
+        "blow"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "blow",
+        "ipa": "lʲentʲu",
+        "segs": [
+          "lʲ",
+          "e",
+          "n",
+          "tʲ",
+          "u"
+        ]
+      },
+      "ipa": "lentu",
+      "segs": [
+        "l",
+        "e",
+        "n",
+        "t",
+        "u"
+      ],
+      "form": "lentu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        },
+        {
+          "kind": "sound",
+          "from": "tʲ",
+          "to": "t"
+        }
+      ]
+    },
+    {
+      "gloss": "breathe",
+      "senses": [
+        "breathe"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "breathe",
+        "ipa": "t͡ʃi˦",
+        "segs": [
+          "t͡ʃ",
+          "i˦"
+        ]
+      },
+      "ipa": "t͡ʃi",
+      "segs": [
+        "t͡ʃ",
+        "i"
+      ],
+      "form": "chi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˦",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "laugh",
+      "senses": [
+        "laugh"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "laugh",
+        "ipa": "unhe˨",
+        "segs": [
+          "u",
+          "n",
+          "h",
+          "e˨"
+        ]
+      },
+      "ipa": "unhe",
+      "segs": [
+        "u",
+        "n",
+        "h",
+        "e"
+      ],
+      "form": "unhe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "e˨",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "hear",
+      "senses": [
+        "hear"
+      ],
+      "pos": "v",
+      "domain": "perception",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "hear",
+        "ipa": "t͡ɕu˦",
+        "segs": [
+          "t͡ɕ",
+          "u˦"
+        ]
+      },
+      "ipa": "t͡ɕu",
+      "segs": [
+        "t͡ɕ",
+        "u"
+      ],
+      "form": "chu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˦",
+          "to": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "know",
+      "senses": [
+        "know"
+      ],
+      "pos": "v",
+      "domain": "cognition",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "know",
+        "ipa": "i˨nt͡ɕi˨",
+        "segs": [
+          "i˨",
+          "n",
+          "t͡ɕ",
+          "i˨"
+        ]
+      },
+      "ipa": "int͡ɕi",
+      "segs": [
+        "i",
+        "n",
+        "t͡ɕ",
+        "i"
+      ],
+      "form": "inchi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "think",
+      "senses": [
+        "think"
+      ],
+      "pos": "v",
+      "domain": "cognition",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "think",
+        "ipa": "enku˨he˨",
+        "segs": [
+          "e",
+          "n",
+          "k",
+          "u˨",
+          "h",
+          "e˨"
+        ]
+      },
+      "ipa": "enkuhe",
+      "segs": [
+        "e",
+        "n",
+        "k",
+        "u",
+        "h",
+        "e"
+      ],
+      "form": "enkuhe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˨",
+          "to": "u"
+        },
+        {
+          "kind": "sound",
+          "from": "e˨",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "smell",
+      "senses": [
+        "smell"
+      ],
+      "pos": "v",
+      "domain": "perception",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "smell",
+        "ipa": "pt͡ɕa˦he˨",
+        "segs": [
+          "p",
+          "t͡ɕ",
+          "a˦",
+          "h",
+          "e˨"
+        ]
+      },
+      "ipa": "pat͡ɕahe",
+      "segs": [
+        "p",
+        "a",
+        "t͡ɕ",
+        "a",
+        "h",
+        "e"
+      ],
+      "form": "pachahe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "a˦",
+          "to": "a"
+        },
+        {
+          "kind": "sound",
+          "from": "e˨",
+          "to": "e"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "fear",
+      "senses": [
+        "fear"
+      ],
+      "pos": "v",
+      "domain": "cognition",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "fear",
+        "ipa": "kt͡ʃa",
+        "segs": [
+          "k",
+          "t͡ʃ",
+          "a"
+        ]
+      },
+      "ipa": "kat͡ʃa",
+      "segs": [
+        "k",
+        "a",
+        "t͡ʃ",
+        "a"
+      ],
+      "form": "kacha",
+      "steps": [
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "sleep",
+      "senses": [
+        "sleep"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "sleep",
+        "ipa": "wt͡ʃehe˨",
+        "segs": [
+          "w",
+          "t͡ʃ",
+          "e",
+          "h",
+          "e˨"
+        ]
+      },
+      "ipa": "wet͡ʃehe",
+      "segs": [
+        "w",
+        "e",
+        "t͡ʃ",
+        "e",
+        "h",
+        "e"
+      ],
+      "form": "wechehe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "e˨",
+          "to": "e"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "live",
+      "senses": [
+        "live"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "live",
+        "ipa": "naʃhe˨",
+        "segs": [
+          "n",
+          "a",
+          "ʃ",
+          "h",
+          "e˨"
+        ]
+      },
+      "ipa": "naʃehe",
+      "segs": [
+        "n",
+        "a",
+        "ʃ",
+        "e",
+        "h",
+        "e"
+      ],
+      "form": "nashehe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "e˨",
+          "to": "e"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 3,
+          "v": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "die",
+      "senses": [
+        "die"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "die",
+        "ipa": "huhe˨",
+        "segs": [
+          "h",
+          "u",
+          "h",
+          "e˨"
+        ]
+      },
+      "ipa": "huhe",
+      "segs": [
+        "h",
+        "u",
+        "h",
+        "e"
+      ],
+      "form": "huhe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "e˨",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "kill",
+      "senses": [
+        "kill"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "kill",
+        "ipa": "ti˨nhe˨",
+        "segs": [
+          "t",
+          "i˨",
+          "n",
+          "h",
+          "e˨"
+        ]
+      },
+      "ipa": "tinhe",
+      "segs": [
+        "t",
+        "i",
+        "n",
+        "h",
+        "e"
+      ],
+      "form": "tinhe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        },
+        {
+          "kind": "sound",
+          "from": "e˨",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "fight",
+      "senses": [
+        "fight"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "fight",
+        "ipa": "tʲtʲa˦he˨",
+        "segs": [
+          "tʲ",
+          "tʲ",
+          "a˦",
+          "h",
+          "e˨"
+        ]
+      },
+      "ipa": "tatahe",
+      "segs": [
+        "t",
+        "a",
+        "t",
+        "a",
+        "h",
+        "e"
+      ],
+      "form": "tatahe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "tʲ",
+          "to": "t"
+        },
+        {
+          "kind": "sound",
+          "from": "a˦",
+          "to": "a"
+        },
+        {
+          "kind": "sound",
+          "from": "e˨",
+          "to": "e"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "hunt",
+      "senses": [
+        "hunt"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "hunt",
+        "ipa": "nʲexi˨luɸhe˨",
+        "segs": [
+          "nʲ",
+          "e",
+          "x",
+          "i˨",
+          "l",
+          "u",
+          "ɸ",
+          "h",
+          "e˨"
+        ]
+      },
+      "ipa": "nexiluɸehe",
+      "segs": [
+        "n",
+        "e",
+        "x",
+        "i",
+        "l",
+        "u",
+        "ɸ",
+        "e",
+        "h",
+        "e"
+      ],
+      "form": "nekhilufehe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        },
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        },
+        {
+          "kind": "sound",
+          "from": "e˨",
+          "to": "e"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 7,
+          "v": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "hit",
+      "senses": [
+        "hit"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "hit",
+        "ipa": "ehu˨",
+        "segs": [
+          "e",
+          "h",
+          "u˨"
+        ]
+      },
+      "ipa": "ehu",
+      "segs": [
+        "e",
+        "h",
+        "u"
+      ],
+      "form": "ehu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˨",
+          "to": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "cut",
+      "senses": [
+        "cut"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "cut",
+        "ipa": "wtu˦ʃhe˨",
+        "segs": [
+          "w",
+          "t",
+          "u˦",
+          "ʃ",
+          "h",
+          "e˨"
+        ]
+      },
+      "ipa": "wutuʃehe",
+      "segs": [
+        "w",
+        "u",
+        "t",
+        "u",
+        "ʃ",
+        "e",
+        "h",
+        "e"
+      ],
+      "form": "wutushehe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˦",
+          "to": "u"
+        },
+        {
+          "kind": "sound",
+          "from": "e˨",
+          "to": "e"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "u"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 5,
+          "v": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "split",
+      "senses": [
+        "split"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "split",
+        "ipa": "u˦te˨nhe˨",
+        "segs": [
+          "u˦",
+          "t",
+          "e˨",
+          "n",
+          "h",
+          "e˨"
+        ]
+      },
+      "ipa": "utenhe",
+      "segs": [
+        "u",
+        "t",
+        "e",
+        "n",
+        "h",
+        "e"
+      ],
+      "form": "utenhe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˦",
+          "to": "u"
+        },
+        {
+          "kind": "sound",
+          "from": "e˨",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "stab",
+      "senses": [
+        "stab"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "stab",
+        "ipa": "pja",
+        "segs": [
+          "p",
+          "j",
+          "a"
+        ]
+      },
+      "ipa": "pja",
+      "segs": [
+        "p",
+        "j",
+        "a"
+      ],
+      "form": "pya",
+      "steps": []
+    },
+    {
+      "gloss": "scratch",
+      "senses": [
+        "scratch"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "scratch",
+        "ipa": "lunʲt͡ʃi˨he˨",
+        "segs": [
+          "l",
+          "u",
+          "nʲ",
+          "t͡ʃ",
+          "i˨",
+          "h",
+          "e˨"
+        ]
+      },
+      "ipa": "lunt͡ʃihe",
+      "segs": [
+        "l",
+        "u",
+        "n",
+        "t͡ʃ",
+        "i",
+        "h",
+        "e"
+      ],
+      "form": "lunchihe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        },
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        },
+        {
+          "kind": "sound",
+          "from": "e˨",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "dig",
+      "senses": [
+        "dig"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "dig",
+        "ipa": "pxu˨nhe˨",
+        "segs": [
+          "p",
+          "x",
+          "u˨",
+          "n",
+          "h",
+          "e˨"
+        ]
+      },
+      "ipa": "puxunhe",
+      "segs": [
+        "p",
+        "u",
+        "x",
+        "u",
+        "n",
+        "h",
+        "e"
+      ],
+      "form": "pukhunhe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˨",
+          "to": "u"
+        },
+        {
+          "kind": "sound",
+          "from": "e˨",
+          "to": "e"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "swim",
+      "senses": [
+        "swim"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "swim",
+        "ipa": "tʲluhe˨",
+        "segs": [
+          "tʲ",
+          "l",
+          "u",
+          "h",
+          "e˨"
+        ]
+      },
+      "ipa": "tluhe",
+      "segs": [
+        "t",
+        "l",
+        "u",
+        "h",
+        "e"
+      ],
+      "form": "tluhe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "tʲ",
+          "to": "t"
+        },
+        {
+          "kind": "sound",
+          "from": "e˨",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "fly",
+      "senses": [
+        "fly"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "fly",
+        "ipa": "t͡ʃluhe˨",
+        "segs": [
+          "t͡ʃ",
+          "l",
+          "u",
+          "h",
+          "e˨"
+        ]
+      },
+      "ipa": "t͡ʃluhe",
+      "segs": [
+        "t͡ʃ",
+        "l",
+        "u",
+        "h",
+        "e"
+      ],
+      "form": "chluhe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "e˨",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "lie (down)",
+      "senses": [
+        "lie (down)"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "lie (down)",
+        "ipa": "aht͡ɕi˦nhe˨",
+        "segs": [
+          "a",
+          "h",
+          "t͡ɕ",
+          "i˦",
+          "n",
+          "h",
+          "e˨"
+        ]
+      },
+      "ipa": "ahit͡ɕinhe",
+      "segs": [
+        "a",
+        "h",
+        "i",
+        "t͡ɕ",
+        "i",
+        "n",
+        "h",
+        "e"
+      ],
+      "form": "ahichinhe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˦",
+          "to": "i"
+        },
+        {
+          "kind": "sound",
+          "from": "e˨",
+          "to": "e"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 2,
+          "v": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "sit",
+      "senses": [
+        "sit"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "sit",
+        "ipa": "eha˨he˨",
+        "segs": [
+          "e",
+          "h",
+          "a˨",
+          "h",
+          "e˨"
+        ]
+      },
+      "ipa": "ehahe",
+      "segs": [
+        "e",
+        "h",
+        "a",
+        "h",
+        "e"
+      ],
+      "form": "ehahe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "a˨",
+          "to": "a"
+        },
+        {
+          "kind": "sound",
+          "from": "e˨",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "stand",
+      "senses": [
+        "stand"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "stand",
+        "ipa": "həhe˨ʃhe˨",
+        "segs": [
+          "h",
+          "ə",
+          "h",
+          "e˨",
+          "ʃ",
+          "h",
+          "e˨"
+        ]
+      },
+      "ipa": "həheʃehe",
+      "segs": [
+        "h",
+        "ə",
+        "h",
+        "e",
+        "ʃ",
+        "e",
+        "h",
+        "e"
+      ],
+      "form": "heheshehe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "e˨",
+          "to": "e"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 5,
+          "v": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "turn",
+      "senses": [
+        "turn"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "turn",
+        "ipa": "elhe˨",
+        "segs": [
+          "e",
+          "l",
+          "h",
+          "e˨"
+        ]
+      },
+      "ipa": "elhe",
+      "segs": [
+        "e",
+        "l",
+        "h",
+        "e"
+      ],
+      "form": "elhe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "e˨",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "fall",
+      "senses": [
+        "fall"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "dahen",
+      "source": {
+        "lang": "dahen",
+        "gloss": "fall",
+        "ipa": "el",
+        "segs": [
+          "e",
+          "l"
+        ]
+      },
+      "ipa": "el",
+      "segs": [
+        "e",
+        "l"
+      ],
+      "form": "el",
+      "steps": []
+    }
+  ],
+  "sentences": [
+    {
+      "english": "I give you fish.",
+      "words": [
+        {
+          "form": "tasharu",
+          "ipa": "taʃaru",
+          "gloss": "I"
+        },
+        {
+          "form": "e",
+          "ipa": "e",
+          "gloss": "you (sg)"
+        },
+        {
+          "form": "wamhe",
+          "ipa": "wamhe",
+          "gloss": "fish"
+        },
+        {
+          "form": "che'u",
+          "ipa": "t͡ɕəʔu",
+          "gloss": "give"
+        }
+      ],
+      "form": "tasharu e wamhe che'u.",
+      "ipa": "taʃaru e wamhe t͡ɕəʔu",
+      "gloss": "I you (sg) fish give"
+    },
+    {
+      "english": "Do you want cloth?",
+      "words": [
+        {
+          "form": "e",
+          "ipa": "e",
+          "gloss": "you (sg)"
+        },
+        {
+          "form": "haturun",
+          "ipa": "haturun",
+          "gloss": "cloth"
+        },
+        {
+          "form": "hefi",
+          "ipa": "həɸi",
+          "gloss": "want"
+        }
+      ],
+      "form": "e haturun hefi?",
+      "ipa": "e haturun həɸi?",
+      "gloss": "you (sg) cloth want"
+    },
+    {
+      "english": "This boat is big.",
+      "words": [
+        {
+          "form": "cha",
+          "ipa": "t͡ɕa",
+          "gloss": "boat"
+        },
+        {
+          "form": "keshehe",
+          "ipa": "keʃehe",
+          "gloss": "this"
+        },
+        {
+          "form": "tula",
+          "ipa": "tula",
+          "gloss": "big"
+        }
+      ],
+      "form": "cha keshehe tula.",
+      "ipa": "t͡ɕa keʃehe tula",
+      "gloss": "boat this big"
+    },
+    {
+      "english": "The man did not see the ship.",
+      "words": [
+        {
+          "form": "uluncha",
+          "ipa": "ulunt͡ʃa",
+          "gloss": "man (human)"
+        },
+        {
+          "form": "pihi",
+          "ipa": "pihi",
+          "gloss": "ship"
+        },
+        {
+          "form": "ru",
+          "ipa": "ru",
+          "gloss": "not"
+        },
+        {
+          "form": "chanahe",
+          "ipa": "t͡ɕanahe",
+          "gloss": "see"
+        }
+      ],
+      "form": "uluncha pihi ru chanahe.",
+      "ipa": "ulunt͡ʃa pihi ru t͡ɕanahe",
+      "gloss": "man (human) ship not see"
+    },
+    {
+      "english": "Tomorrow we go to the market.",
+      "words": [
+        {
+          "form": "wechan",
+          "ipa": "wet͡ɕan",
+          "gloss": "tomorrow"
+        },
+        {
+          "form": "tasharu wir",
+          "ipa": "taʃaru wir",
+          "gloss": "we"
+        },
+        {
+          "form": "ha",
+          "ipa": "ha",
+          "gloss": "to"
+        },
+        {
+          "form": "chi",
+          "ipa": "t͡ɕi",
+          "gloss": "market"
+        },
+        {
+          "form": "un",
+          "ipa": "un",
+          "gloss": "go"
+        }
+      ],
+      "form": "wechan tasharu wir ha chi un.",
+      "ipa": "wet͡ɕan taʃaru wir ha t͡ɕi un",
+      "gloss": "tomorrow we to market go"
+    },
+    {
+      "english": "What do you want?",
+      "words": [
+        {
+          "form": "e",
+          "ipa": "e",
+          "gloss": "you (sg)"
+        },
+        {
+          "form": "pichi",
+          "ipa": "pit͡ʃi",
+          "gloss": "what"
+        },
+        {
+          "form": "hefi",
+          "ipa": "həɸi",
+          "gloss": "want"
+        }
+      ],
+      "form": "e pichi hefi?",
+      "ipa": "e pit͡ʃi həɸi?",
+      "gloss": "you (sg) what want"
+    },
+    {
+      "english": "Give me water.",
+      "words": [
+        {
+          "form": "tasharu",
+          "ipa": "taʃaru",
+          "gloss": "I"
+        },
+        {
+          "form": "nwuna",
+          "ipa": "nwuna",
+          "gloss": "water"
+        },
+        {
+          "form": "che'u",
+          "ipa": "t͡ɕəʔu",
+          "gloss": "give"
+        }
+      ],
+      "form": "tasharu nwuna che'u.",
+      "ipa": "taʃaru nwuna t͡ɕəʔu",
+      "gloss": "I water give"
+    },
+    {
+      "english": "The price is good.",
+      "words": [
+        {
+          "form": "tlotaru",
+          "ipa": "tlotaru",
+          "gloss": "price"
+        },
+        {
+          "form": "ir",
+          "ipa": "ir",
+          "gloss": "good"
+        }
+      ],
+      "form": "tlotaru ir.",
+      "ipa": "tlotaru ir",
+      "gloss": "price good"
+    }
+  ],
+  "leaves": [
+    {
+      "lang": "dahen",
+      "loans": [
+        {
+          "gloss": "basket",
+          "form": "wutuha",
+          "ipa": "wutuha",
+          "origin": "ayrean"
+        }
+      ]
+    },
+    {
+      "lang": "ayrean",
+      "loans": [
+        {
+          "gloss": "buy",
+          "form": "lun",
+          "ipa": "lun",
+          "origin": "dahen"
+        },
+        {
+          "gloss": "sell",
+          "form": "chyu",
+          "ipa": "t͡ʃju",
+          "origin": "dahen"
+        },
+        {
+          "gloss": "trade",
+          "form": "lashawacha",
+          "ipa": "laʃawat͡ɕa",
+          "origin": "dahen"
+        },
+        {
+          "gloss": "pay",
+          "form": "afun",
+          "ipa": "aɸun",
+          "origin": "dahen"
+        },
+        {
+          "gloss": "price",
+          "form": "tlotaru",
+          "ipa": "tlotaru",
+          "origin": "dahen"
+        },
+        {
+          "gloss": "money",
+          "form": "mimihichashu",
+          "ipa": "mimihit͡ɕaʃu",
+          "origin": "dahen"
+        },
+        {
+          "gloss": "market",
+          "form": "chi",
+          "ipa": "t͡ɕi",
+          "origin": "dahen"
+        },
+        {
+          "gloss": "merchant",
+          "form": "alu",
+          "ipa": "alu",
+          "origin": "dahen"
+        }
+      ]
+    },
+    {
+      "lang": "trian",
+      "loans": [
+        {
+          "gloss": "buy",
+          "form": "lun",
+          "ipa": "lun",
+          "origin": "dahen"
+        },
+        {
+          "gloss": "sell",
+          "form": "chyu",
+          "ipa": "t͡ʃju",
+          "origin": "dahen"
+        },
+        {
+          "gloss": "trade",
+          "form": "lashawacha",
+          "ipa": "laʃawat͡ɕa",
+          "origin": "dahen"
+        },
+        {
+          "gloss": "pay",
+          "form": "afun",
+          "ipa": "aɸun",
+          "origin": "dahen"
+        },
+        {
+          "gloss": "price",
+          "form": "tlotaru",
+          "ipa": "tlotaru",
+          "origin": "dahen"
+        },
+        {
+          "gloss": "money",
+          "form": "mimihichashu",
+          "ipa": "mimihit͡ɕaʃu",
+          "origin": "dahen"
+        },
+        {
+          "gloss": "market",
+          "form": "chi",
+          "ipa": "t͡ɕi",
+          "origin": "dahen"
+        },
+        {
+          "gloss": "merchant",
+          "form": "alu",
+          "ipa": "alu",
+          "origin": "dahen"
+        }
+      ]
+    },
+    {
+      "lang": "hujan",
+      "loans": [
+        {
+          "gloss": "buy",
+          "form": "lun",
+          "ipa": "lun",
+          "origin": "dahen"
+        },
+        {
+          "gloss": "sell",
+          "form": "chyu",
+          "ipa": "t͡ʃju",
+          "origin": "dahen"
+        },
+        {
+          "gloss": "trade",
+          "form": "lashawacha",
+          "ipa": "laʃawat͡ɕa",
+          "origin": "dahen"
+        },
+        {
+          "gloss": "pay",
+          "form": "afun",
+          "ipa": "aɸun",
+          "origin": "dahen"
+        },
+        {
+          "gloss": "price",
+          "form": "tlotaru",
+          "ipa": "tlotaru",
+          "origin": "dahen"
+        },
+        {
+          "gloss": "money",
+          "form": "mimihichashu",
+          "ipa": "mimihit͡ɕaʃu",
+          "origin": "dahen"
+        },
+        {
+          "gloss": "market",
+          "form": "chi",
+          "ipa": "t͡ɕi",
+          "origin": "dahen"
+        },
+        {
+          "gloss": "merchant",
+          "form": "alu",
+          "ipa": "alu",
+          "origin": "dahen"
+        }
+      ]
+    }
+  ]
+}

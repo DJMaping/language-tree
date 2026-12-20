@@ -1,0 +1,9019 @@
+{
+  "_readme": "A PROPOSED trade pidgin for DJ to approve; nothing here is on the chart. Made by the word engine's pidgin maker (js/engine/contact/pidgin.js; Rust engine/src/contact/pidgin.rs, the same output) from its input languages as they were at the port's middle year. See ports.json for the method.",
+  "port": {
+    "id": "morzelka-trade-pidgin",
+    "name": "Morzelka Trade Pidgin",
+    "city": "Morzelka",
+    "nation": "Oscairia",
+    "x": 670,
+    "y": 285,
+    "from": -200,
+    "until": -145,
+    "year": -172,
+    "bornCirca": true,
+    "diedCirca": true,
+    "dateBasis": "derived from the sea contacts on DJ's yearly maps; a proposal",
+    "endsBecause": "the sea contact that fed it ends",
+    "inputs": [
+      {
+        "id": "proto-kino",
+        "name": "Proto-Kino",
+        "family": "Dahen-Kino",
+        "host": true,
+        "weight": 3.103
+      },
+      {
+        "id": "casan",
+        "name": "Casan",
+        "family": "Casa-Mahean",
+        "host": false,
+        "weight": 2.188,
+        "km": 400,
+        "contact": [
+          -200,
+          -145
+        ]
+      },
+      {
+        "id": "ancient-misosn",
+        "name": "Ancient Misosn",
+        "family": "Alzuria-Ayuman",
+        "host": false,
+        "weight": 1.194,
+        "km": 300,
+        "contact": [
+          -450,
+          -5
+        ]
+      },
+      {
+        "id": "etolic",
+        "name": "Etolic",
+        "family": "Etolic",
+        "host": false,
+        "weight": 0.529,
+        "km": 267,
+        "contact": [
+          -940,
+          85
+        ]
+      }
+    ],
+    "score": 17.22,
+    "century": -200,
+    "laneShare1700": 0,
+    "nearCreoleProposal": null
+  },
+  "id": "morzelka-trade-pidgin",
+  "name": "Morzelka Trade Pidgin",
+  "from": -200,
+  "until": -145,
+  "years": 55,
+  "stage": "jargon",
+  "lexiconType": "mixed",
+  "lexifier": "proto-kino",
+  "inputs": [
+    {
+      "id": "proto-kino",
+      "name": "Proto-Kino",
+      "family": "Dahen-Kino",
+      "host": true,
+      "weight": 3.103,
+      "share": 0.4424009124607927,
+      "words": 100,
+      "order": "SOV"
+    },
+    {
+      "id": "casan",
+      "name": "Casan",
+      "family": "Casa-Mahean",
+      "host": false,
+      "weight": 2.188,
+      "share": 0.3119475335044197,
+      "words": 58,
+      "order": "VSO"
+    },
+    {
+      "id": "ancient-misosn",
+      "name": "Ancient Misosn",
+      "family": "Alzuria-Ayuman",
+      "host": false,
+      "weight": 1.194,
+      "share": 0.17023096663815226,
+      "words": 28,
+      "order": "VOS"
+    },
+    {
+      "id": "etolic",
+      "name": "Etolic",
+      "family": "Etolic",
+      "host": false,
+      "weight": 0.529,
+      "share": 0.0754205873966353,
+      "words": 14,
+      "order": "SOV"
+    }
+  ],
+  "inventory": {
+    "consonants": [
+      "f",
+      "h",
+      "j",
+      "l",
+      "m",
+      "n",
+      "p",
+      "r",
+      "t͡ʃ",
+      "w",
+      "x",
+      "ŋ",
+      "ɕ",
+      "ɳ",
+      "ɸ",
+      "ɾ",
+      "ʃ",
+      "ʔ"
+    ],
+    "vowels": [
+      "a",
+      "e",
+      "i",
+      "o",
+      "u",
+      "ə"
+    ],
+    "syllable": "(C)(C)V(C)",
+    "codas": [
+      "j",
+      "l",
+      "m",
+      "n",
+      "r",
+      "w"
+    ],
+    "lexifierSizes": {
+      "consonants": 28,
+      "vowels": 26
+    }
+  },
+  "grammar": {
+    "order": "SVO",
+    "orderWhy": "the languages disagree; SVO, the commonest pidgin order (APiCS)",
+    "adjective": "NAdj",
+    "demonstrative": "DemN",
+    "adposition": "preposition",
+    "possession": "noun, then the general preposition ngofomaangeshenye, then the possessor (Tok Pisin haus bilong man)",
+    "inflection": "none: no case, gender, agreement or tense endings; every word has one form",
+    "negation": "ru before the verb",
+    "tense": "none: time is told by words like yesterday and tomorrow",
+    "plural": "none, or hri before the noun",
+    "copula": "none: \"this boat big\"",
+    "questions": "yes-no by rising intonation alone; question words stay where the answer would be (Tok Pisin yu laik wanem?)",
+    "pronouns": [
+      {
+        "gloss": "I",
+        "ipa": "t͡ʃaʃeru",
+        "form": "chasheru"
+      },
+      {
+        "gloss": "you (sg)",
+        "ipa": "ɕi",
+        "form": "shi"
+      },
+      {
+        "gloss": "he",
+        "ipa": "nu",
+        "form": "nu"
+      },
+      {
+        "gloss": "we",
+        "ipa": "t͡ʃaʃeru hri",
+        "form": "chasheru hri",
+        "analytic": true
+      },
+      {
+        "gloss": "you (pl)",
+        "ipa": "ɕi hri",
+        "form": "shi hri",
+        "analytic": true
+      },
+      {
+        "gloss": "they",
+        "ipa": "nu hri",
+        "form": "nu hri",
+        "analytic": true
+      }
+    ],
+    "multifunctional": [
+      {
+        "word": "ngofomaangeshenye",
+        "senses": [
+          "at",
+          "in",
+          "with",
+          "from",
+          "towards",
+          "for",
+          "about"
+        ],
+        "note": "one general preposition (Russenorsk po, Tok Pisin long, Chinook Jargon kopa)"
+      },
+      {
+        "word": "shehene",
+        "senses": [
+          "speak",
+          "talk",
+          "say",
+          "tell",
+          "word",
+          "language"
+        ],
+        "note": "talk, say, word and language in one word (Chinook Jargon wawa)"
+      },
+      {
+        "word": "chro",
+        "senses": [
+          "make",
+          "do"
+        ],
+        "note": "do, make and work in one word (Chinook Jargon mamook)"
+      },
+      {
+        "word": "'ola",
+        "senses": [
+          "big",
+          "very",
+          "much"
+        ],
+        "note": "big, very and much in one word (Chinook Jargon hyas)"
+      },
+      {
+        "word": "chifi",
+        "senses": [
+          "good",
+          "correct",
+          "beautiful"
+        ],
+        "note": "good, right and pretty in one word (Chinook Jargon kloshe)"
+      },
+      {
+        "word": "fuhu",
+        "senses": [
+          "go",
+          "walk",
+          "travel",
+          "leave"
+        ],
+        "note": "go, walk, travel and leave in one word (Chinook Jargon klatawa)"
+      },
+      {
+        "word": "chu",
+        "senses": [
+          "give",
+          "gift"
+        ],
+        "note": "give and gift in one word (Chinook Jargon potlatch)"
+      },
+      {
+        "word": "nakhengosho",
+        "senses": [
+          "man (human)",
+          "person",
+          "people",
+          "man (male)"
+        ],
+        "note": "man, person and people in one word (Tok Pisin man)"
+      }
+    ],
+    "reduplication": null
+  },
+  "words": [
+    {
+      "gloss": "I",
+      "senses": [
+        "I"
+      ],
+      "pos": "pron",
+      "domain": "person",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "I",
+        "ipa": "tʲa˨ʃeru˩",
+        "segs": [
+          "tʲ",
+          "a˨",
+          "ʃ",
+          "e",
+          "r",
+          "u˩"
+        ]
+      },
+      "ipa": "t͡ʃaʃeru",
+      "segs": [
+        "t͡ʃ",
+        "a",
+        "ʃ",
+        "e",
+        "r",
+        "u"
+      ],
+      "form": "chasheru",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "tʲ",
+          "to": "t͡ʃ"
+        },
+        {
+          "kind": "sound",
+          "from": "a˨",
+          "to": "a"
+        },
+        {
+          "kind": "sound",
+          "from": "u˩",
+          "to": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "you (sg)",
+      "senses": [
+        "you (sg)"
+      ],
+      "pos": "pron",
+      "domain": "person",
+      "from": "etolic",
+      "source": {
+        "lang": "etolic",
+        "gloss": "you (sg)",
+        "ipa": "ʑi",
+        "segs": [
+          "ʑ",
+          "i"
+        ]
+      },
+      "ipa": "ɕi",
+      "segs": [
+        "ɕ",
+        "i"
+      ],
+      "form": "shi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ʑ",
+          "to": "ɕ"
+        }
+      ]
+    },
+    {
+      "gloss": "he",
+      "senses": [
+        "he"
+      ],
+      "pos": "pron",
+      "domain": "person",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "he",
+        "ipa": "nu",
+        "segs": [
+          "n",
+          "u"
+        ]
+      },
+      "ipa": "nu",
+      "segs": [
+        "n",
+        "u"
+      ],
+      "form": "nu",
+      "steps": []
+    },
+    {
+      "gloss": "we",
+      "senses": [
+        "we"
+      ],
+      "pos": "pron",
+      "domain": "person",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "we",
+        "ipa": "nua",
+        "segs": [
+          "n",
+          "u",
+          "a"
+        ]
+      },
+      "ipa": "nua",
+      "segs": [
+        "n",
+        "u",
+        "a"
+      ],
+      "form": "nua",
+      "steps": []
+    },
+    {
+      "gloss": "you (pl)",
+      "senses": [
+        "you (pl)"
+      ],
+      "pos": "pron",
+      "domain": "person",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "you (pl)",
+        "ipa": "bi",
+        "segs": [
+          "b",
+          "i"
+        ]
+      },
+      "ipa": "pi",
+      "segs": [
+        "p",
+        "i"
+      ],
+      "form": "pi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "b",
+          "to": "p"
+        }
+      ]
+    },
+    {
+      "gloss": "they",
+      "senses": [
+        "they"
+      ],
+      "pos": "pron",
+      "domain": "person",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "they",
+        "ipa": "bləlihf",
+        "segs": [
+          "b",
+          "l",
+          "ə",
+          "l",
+          "i",
+          "h",
+          "f"
+        ]
+      },
+      "ipa": "pləlihifi",
+      "segs": [
+        "p",
+        "l",
+        "ə",
+        "l",
+        "i",
+        "h",
+        "i",
+        "f",
+        "i"
+      ],
+      "form": "plelihifi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "b",
+          "to": "p"
+        },
+        {
+          "kind": "final vowel",
+          "at": 6,
+          "v": "i"
+        },
+        {
+          "kind": "final vowel",
+          "at": 8,
+          "v": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "this",
+      "senses": [
+        "this"
+      ],
+      "pos": "dem",
+      "domain": "grammar",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "this",
+        "ipa": "ʔʃehr",
+        "segs": [
+          "ʔ",
+          "ʃ",
+          "e",
+          "h",
+          "r"
+        ]
+      },
+      "ipa": "ʔeʃehere",
+      "segs": [
+        "ʔ",
+        "e",
+        "ʃ",
+        "e",
+        "h",
+        "e",
+        "r",
+        "e"
+      ],
+      "form": "'eshehere",
+      "steps": [
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "e"
+        },
+        {
+          "kind": "final vowel",
+          "at": 5,
+          "v": "e"
+        },
+        {
+          "kind": "final vowel",
+          "at": 7,
+          "v": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "that",
+      "senses": [
+        "that"
+      ],
+      "pos": "dem",
+      "domain": "grammar",
+      "from": "etolic",
+      "source": {
+        "lang": "etolic",
+        "gloss": "that",
+        "ipa": "inu",
+        "segs": [
+          "i",
+          "n",
+          "u"
+        ]
+      },
+      "ipa": "inu",
+      "segs": [
+        "i",
+        "n",
+        "u"
+      ],
+      "form": "inu",
+      "steps": []
+    },
+    {
+      "gloss": "here",
+      "senses": [
+        "here"
+      ],
+      "pos": "adv",
+      "domain": "space",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "here",
+        "ipa": "ka",
+        "segs": [
+          "k",
+          "a"
+        ]
+      },
+      "ipa": "ŋa",
+      "segs": [
+        "ŋ",
+        "a"
+      ],
+      "form": "nga",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "k",
+          "to": "ŋ"
+        }
+      ]
+    },
+    {
+      "gloss": "there",
+      "senses": [
+        "there"
+      ],
+      "pos": "adv",
+      "domain": "space",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "there",
+        "ipa": "eʔ",
+        "segs": [
+          "e",
+          "ʔ"
+        ]
+      },
+      "ipa": "eʔe",
+      "segs": [
+        "e",
+        "ʔ",
+        "e"
+      ],
+      "form": "e'e",
+      "steps": [
+        {
+          "kind": "final vowel",
+          "at": 2,
+          "v": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "who",
+      "senses": [
+        "who"
+      ],
+      "pos": "interrog",
+      "domain": "grammar",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "who",
+        "ipa": "we",
+        "segs": [
+          "w",
+          "e"
+        ]
+      },
+      "ipa": "we",
+      "segs": [
+        "w",
+        "e"
+      ],
+      "form": "we",
+      "steps": []
+    },
+    {
+      "gloss": "what",
+      "senses": [
+        "what"
+      ],
+      "pos": "interrog",
+      "domain": "grammar",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "what",
+        "ipa": "ʔi˦",
+        "segs": [
+          "ʔ",
+          "i˦"
+        ]
+      },
+      "ipa": "ʔi",
+      "segs": [
+        "ʔ",
+        "i"
+      ],
+      "form": "'i",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˦",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "where",
+      "senses": [
+        "where"
+      ],
+      "pos": "interrog",
+      "domain": "space",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "where",
+        "ipa": "trah",
+        "segs": [
+          "t",
+          "r",
+          "a",
+          "h"
+        ]
+      },
+      "ipa": "t͡ʃraha",
+      "segs": [
+        "t͡ʃ",
+        "r",
+        "a",
+        "h",
+        "a"
+      ],
+      "form": "chraha",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "t",
+          "to": "t͡ʃ"
+        },
+        {
+          "kind": "final vowel",
+          "at": 4,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "when",
+      "senses": [
+        "when"
+      ],
+      "pos": "interrog",
+      "domain": "time",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "when",
+        "ipa": "lʲa",
+        "segs": [
+          "lʲ",
+          "a"
+        ]
+      },
+      "ipa": "la",
+      "segs": [
+        "l",
+        "a"
+      ],
+      "form": "la",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        }
+      ]
+    },
+    {
+      "gloss": "how",
+      "senses": [
+        "how"
+      ],
+      "pos": "interrog",
+      "domain": "grammar",
+      "from": "etolic",
+      "source": {
+        "lang": "etolic",
+        "gloss": "how",
+        "ipa": "uhwe",
+        "segs": [
+          "u",
+          "h",
+          "w",
+          "e"
+        ]
+      },
+      "ipa": "uhewe",
+      "segs": [
+        "u",
+        "h",
+        "e",
+        "w",
+        "e"
+      ],
+      "form": "uhewe",
+      "steps": [
+        {
+          "kind": "cluster broken",
+          "at": 2,
+          "v": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "not",
+      "senses": [
+        "not"
+      ],
+      "pos": "neg",
+      "domain": "grammar",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "not",
+        "ipa": "ru",
+        "segs": [
+          "r",
+          "u"
+        ]
+      },
+      "ipa": "ru",
+      "segs": [
+        "r",
+        "u"
+      ],
+      "form": "ru",
+      "steps": []
+    },
+    {
+      "gloss": "all",
+      "senses": [
+        "all"
+      ],
+      "pos": "quant",
+      "domain": "quantity",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "all",
+        "ipa": "ɕo",
+        "segs": [
+          "ɕ",
+          "o"
+        ]
+      },
+      "ipa": "ɕo",
+      "segs": [
+        "ɕ",
+        "o"
+      ],
+      "form": "sho",
+      "steps": []
+    },
+    {
+      "gloss": "many",
+      "senses": [
+        "many"
+      ],
+      "pos": "quant",
+      "domain": "quantity",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "many",
+        "ipa": "hrʲi˦",
+        "segs": [
+          "h",
+          "rʲ",
+          "i˦"
+        ]
+      },
+      "ipa": "hri",
+      "segs": [
+        "h",
+        "r",
+        "i"
+      ],
+      "form": "hri",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "sound",
+          "from": "i˦",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "some",
+      "senses": [
+        "some"
+      ],
+      "pos": "quant",
+      "domain": "quantity",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "some",
+        "ipa": "hrʲi˦hu˦",
+        "segs": [
+          "h",
+          "rʲ",
+          "i˦",
+          "h",
+          "u˦"
+        ]
+      },
+      "ipa": "hrihu",
+      "segs": [
+        "h",
+        "r",
+        "i",
+        "h",
+        "u"
+      ],
+      "form": "hrihu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "sound",
+          "from": "i˦",
+          "to": "i"
+        },
+        {
+          "kind": "sound",
+          "from": "u˦",
+          "to": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "few",
+      "senses": [
+        "few"
+      ],
+      "pos": "quant",
+      "domain": "quantity",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "few",
+        "ipa": "aʃnʲa",
+        "segs": [
+          "a",
+          "ʃ",
+          "nʲ",
+          "a"
+        ]
+      },
+      "ipa": "aʃana",
+      "segs": [
+        "a",
+        "ʃ",
+        "a",
+        "n",
+        "a"
+      ],
+      "form": "ashana",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 2,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "other",
+      "senses": [
+        "other"
+      ],
+      "pos": "adj",
+      "domain": "quantity",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "other",
+        "ipa": "t͡ɕi˨lʲa",
+        "segs": [
+          "t͡ɕ",
+          "i˨",
+          "lʲ",
+          "a"
+        ]
+      },
+      "ipa": "t͡ʃila",
+      "segs": [
+        "t͡ʃ",
+        "i",
+        "l",
+        "a"
+      ],
+      "form": "chila",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "t͡ɕ",
+          "to": "t͡ʃ"
+        },
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        },
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        }
+      ]
+    },
+    {
+      "gloss": "one",
+      "senses": [
+        "one"
+      ],
+      "pos": "num",
+      "domain": "quantity",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "one",
+        "ipa": "nʲe",
+        "segs": [
+          "nʲ",
+          "e"
+        ]
+      },
+      "ipa": "ne",
+      "segs": [
+        "n",
+        "e"
+      ],
+      "form": "ne",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        },
+        {
+          "kind": "homophony avoided",
+          "note": "Ancient Misosn's word sounded like another pidgin word"
+        }
+      ]
+    },
+    {
+      "gloss": "two",
+      "senses": [
+        "two"
+      ],
+      "pos": "num",
+      "domain": "quantity",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "two",
+        "ipa": "lʲəha˨",
+        "segs": [
+          "lʲ",
+          "ə",
+          "h",
+          "a˨"
+        ]
+      },
+      "ipa": "ləha",
+      "segs": [
+        "l",
+        "ə",
+        "h",
+        "a"
+      ],
+      "form": "leha",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        },
+        {
+          "kind": "sound",
+          "from": "a˨",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "three",
+      "senses": [
+        "three"
+      ],
+      "pos": "num",
+      "domain": "quantity",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "three",
+        "ipa": "oa",
+        "segs": [
+          "o",
+          "a"
+        ]
+      },
+      "ipa": "oa",
+      "segs": [
+        "o",
+        "a"
+      ],
+      "form": "oa",
+      "steps": []
+    },
+    {
+      "gloss": "four",
+      "senses": [
+        "four"
+      ],
+      "pos": "num",
+      "domain": "quantity",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "four",
+        "ipa": "ʔwo",
+        "segs": [
+          "ʔ",
+          "w",
+          "o"
+        ]
+      },
+      "ipa": "ʔwo",
+      "segs": [
+        "ʔ",
+        "w",
+        "o"
+      ],
+      "form": "'wo",
+      "steps": []
+    },
+    {
+      "gloss": "five",
+      "senses": [
+        "five"
+      ],
+      "pos": "num",
+      "domain": "quantity",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "five",
+        "ipa": "he˦",
+        "segs": [
+          "h",
+          "e˦"
+        ]
+      },
+      "ipa": "he",
+      "segs": [
+        "h",
+        "e"
+      ],
+      "form": "he",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "e˦",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "big",
+      "senses": [
+        "big",
+        "very",
+        "much"
+      ],
+      "pos": "adj",
+      "domain": "quality",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "big",
+        "ipa": "ʔo˦lʲa",
+        "segs": [
+          "ʔ",
+          "o˦",
+          "lʲ",
+          "a"
+        ]
+      },
+      "ipa": "ʔola",
+      "segs": [
+        "ʔ",
+        "o",
+        "l",
+        "a"
+      ],
+      "form": "'ola",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "o˦",
+          "to": "o"
+        },
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        }
+      ]
+    },
+    {
+      "gloss": "small",
+      "senses": [
+        "small"
+      ],
+      "pos": "adj",
+      "domain": "quality",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "small",
+        "ipa": "fi˨lʲa",
+        "segs": [
+          "f",
+          "i˨",
+          "lʲ",
+          "a"
+        ]
+      },
+      "ipa": "fila",
+      "segs": [
+        "f",
+        "i",
+        "l",
+        "a"
+      ],
+      "form": "fila",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        },
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        }
+      ]
+    },
+    {
+      "gloss": "good",
+      "senses": [
+        "good",
+        "correct",
+        "beautiful"
+      ],
+      "pos": "adj",
+      "domain": "perception",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "good",
+        "ipa": "tʲɸi˨",
+        "segs": [
+          "tʲ",
+          "ɸ",
+          "i˨"
+        ]
+      },
+      "ipa": "t͡ʃiɸi",
+      "segs": [
+        "t͡ʃ",
+        "i",
+        "ɸ",
+        "i"
+      ],
+      "form": "chifi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "tʲ",
+          "to": "t͡ʃ"
+        },
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "bad",
+      "senses": [
+        "bad"
+      ],
+      "pos": "adj",
+      "domain": "perception",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "bad",
+        "ipa": "ʔu˨",
+        "segs": [
+          "ʔ",
+          "u˨"
+        ]
+      },
+      "ipa": "ʔu",
+      "segs": [
+        "ʔ",
+        "u"
+      ],
+      "form": "'u",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˨",
+          "to": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "man (human)",
+      "senses": [
+        "man (human)",
+        "person",
+        "people",
+        "man (male)"
+      ],
+      "pos": "n",
+      "domain": "person",
+      "from": "ancient-misosn",
+      "source": {
+        "lang": "ancient-misosn",
+        "gloss": "man (human)",
+        "ipa": "naɣekɕo",
+        "segs": [
+          "n",
+          "a",
+          "ɣ",
+          "e",
+          "k",
+          "ɕ",
+          "o"
+        ]
+      },
+      "ipa": "naxeŋoɕo",
+      "segs": [
+        "n",
+        "a",
+        "x",
+        "e",
+        "ŋ",
+        "o",
+        "ɕ",
+        "o"
+      ],
+      "form": "nakhengosho",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ɣ",
+          "to": "x"
+        },
+        {
+          "kind": "sound",
+          "from": "k",
+          "to": "ŋ"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 5,
+          "v": "o"
+        }
+      ]
+    },
+    {
+      "gloss": "woman",
+      "senses": [
+        "woman"
+      ],
+      "pos": "n",
+      "domain": "person",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "woman",
+        "ipa": "əpli˥rə",
+        "segs": [
+          "ə",
+          "p",
+          "l",
+          "i˥",
+          "r",
+          "ə"
+        ]
+      },
+      "ipa": "əpilirə",
+      "segs": [
+        "ə",
+        "p",
+        "i",
+        "l",
+        "i",
+        "r",
+        "ə"
+      ],
+      "form": "epilire",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˥",
+          "to": "i"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 2,
+          "v": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "child",
+      "senses": [
+        "child"
+      ],
+      "pos": "n",
+      "domain": "kinship",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "child",
+        "ipa": "pju",
+        "segs": [
+          "p",
+          "j",
+          "u"
+        ]
+      },
+      "ipa": "pju",
+      "segs": [
+        "p",
+        "j",
+        "u"
+      ],
+      "form": "pyu",
+      "steps": []
+    },
+    {
+      "gloss": "eat",
+      "senses": [
+        "eat"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "eat",
+        "ipa": "tʲwu˩",
+        "segs": [
+          "tʲ",
+          "w",
+          "u˩"
+        ]
+      },
+      "ipa": "t͡ʃwu",
+      "segs": [
+        "t͡ʃ",
+        "w",
+        "u"
+      ],
+      "form": "chwu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "tʲ",
+          "to": "t͡ʃ"
+        },
+        {
+          "kind": "sound",
+          "from": "u˩",
+          "to": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "drink",
+      "senses": [
+        "drink"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "ancient-misosn",
+      "source": {
+        "lang": "ancient-misosn",
+        "gloss": "drink",
+        "ipa": "jfeɕkʰʷu",
+        "segs": [
+          "j",
+          "f",
+          "e",
+          "ɕ",
+          "kʰʷ",
+          "u"
+        ]
+      },
+      "ipa": "jefeɕuŋu",
+      "segs": [
+        "j",
+        "e",
+        "f",
+        "e",
+        "ɕ",
+        "u",
+        "ŋ",
+        "u"
+      ],
+      "form": "yefeshungu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰʷ",
+          "to": "ŋ"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "e"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 5,
+          "v": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "see",
+      "senses": [
+        "see"
+      ],
+      "pos": "v",
+      "domain": "perception",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "see",
+        "ipa": "nʲahi˨",
+        "segs": [
+          "nʲ",
+          "a",
+          "h",
+          "i˨"
+        ]
+      },
+      "ipa": "nahi",
+      "segs": [
+        "n",
+        "a",
+        "h",
+        "i"
+      ],
+      "form": "nahi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        },
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "come",
+      "senses": [
+        "come"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "come",
+        "ipa": "fuhnuː˥f",
+        "segs": [
+          "f",
+          "u",
+          "h",
+          "n",
+          "uː˥",
+          "f"
+        ]
+      },
+      "ipa": "fuhunufu",
+      "segs": [
+        "f",
+        "u",
+        "h",
+        "u",
+        "n",
+        "u",
+        "f",
+        "u"
+      ],
+      "form": "fuhunufu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "uː˥",
+          "to": "u"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 3,
+          "v": "u"
+        },
+        {
+          "kind": "final vowel",
+          "at": 7,
+          "v": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "give",
+      "senses": [
+        "give",
+        "gift"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "give",
+        "ipa": "t͡ɕʼu˦",
+        "segs": [
+          "t͡ɕʼ",
+          "u˦"
+        ]
+      },
+      "ipa": "t͡ʃu",
+      "segs": [
+        "t͡ʃ",
+        "u"
+      ],
+      "form": "chu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "t͡ɕʼ",
+          "to": "t͡ʃ"
+        },
+        {
+          "kind": "sound",
+          "from": "u˦",
+          "to": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "water",
+      "senses": [
+        "water"
+      ],
+      "pos": "n",
+      "domain": "nature",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "water",
+        "ipa": "uhnʲa",
+        "segs": [
+          "u",
+          "h",
+          "nʲ",
+          "a"
+        ]
+      },
+      "ipa": "uhana",
+      "segs": [
+        "u",
+        "h",
+        "a",
+        "n",
+        "a"
+      ],
+      "form": "uhana",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 2,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "fish",
+      "senses": [
+        "fish"
+      ],
+      "pos": "n",
+      "domain": "animal",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "fish",
+        "ipa": "wãɴʔe",
+        "segs": [
+          "w",
+          "ã",
+          "ɴ",
+          "ʔ",
+          "e"
+        ]
+      },
+      "ipa": "waŋeʔe",
+      "segs": [
+        "w",
+        "a",
+        "ŋ",
+        "e",
+        "ʔ",
+        "e"
+      ],
+      "form": "wange'e",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ã",
+          "to": "a"
+        },
+        {
+          "kind": "sound",
+          "from": "ɴ",
+          "to": "ŋ"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 3,
+          "v": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "day",
+      "senses": [
+        "day"
+      ],
+      "pos": "n",
+      "domain": "time",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "day",
+        "ipa": "lfi˥ɡ",
+        "segs": [
+          "l",
+          "f",
+          "i˥",
+          "ɡ"
+        ]
+      },
+      "ipa": "lifiŋi",
+      "segs": [
+        "l",
+        "i",
+        "f",
+        "i",
+        "ŋ",
+        "i"
+      ],
+      "form": "lifingi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˥",
+          "to": "i"
+        },
+        {
+          "kind": "sound",
+          "from": "ɡ",
+          "to": "ŋ"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "i"
+        },
+        {
+          "kind": "final vowel",
+          "at": 5,
+          "v": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "night",
+      "senses": [
+        "night"
+      ],
+      "pos": "n",
+      "domain": "time",
+      "from": "etolic",
+      "source": {
+        "lang": "etolic",
+        "gloss": "night",
+        "ipa": "pe",
+        "segs": [
+          "p",
+          "e"
+        ]
+      },
+      "ipa": "pe",
+      "segs": [
+        "p",
+        "e"
+      ],
+      "form": "pe",
+      "steps": []
+    },
+    {
+      "gloss": "name",
+      "senses": [
+        "name"
+      ],
+      "pos": "n",
+      "domain": "speech",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "name",
+        "ipa": "kihba˥lə",
+        "segs": [
+          "k",
+          "i",
+          "h",
+          "b",
+          "a˥",
+          "l",
+          "ə"
+        ]
+      },
+      "ipa": "ŋihapalə",
+      "segs": [
+        "ŋ",
+        "i",
+        "h",
+        "a",
+        "p",
+        "a",
+        "l",
+        "ə"
+      ],
+      "form": "ngihapale",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "k",
+          "to": "ŋ"
+        },
+        {
+          "kind": "sound",
+          "from": "b",
+          "to": "p"
+        },
+        {
+          "kind": "sound",
+          "from": "a˥",
+          "to": "a"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 3,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "at",
+      "senses": [
+        "at",
+        "in",
+        "with",
+        "from",
+        "towards",
+        "for",
+        "about"
+      ],
+      "pos": "adp",
+      "domain": "grammar",
+      "from": "ancient-misosn",
+      "source": {
+        "lang": "ancient-misosn",
+        "gloss": "at",
+        "ipa": "kʰfomaaksenje̞",
+        "segs": [
+          "kʰ",
+          "f",
+          "o",
+          "m",
+          "a",
+          "a",
+          "k",
+          "s",
+          "e",
+          "n",
+          "j",
+          "e̞"
+        ]
+      },
+      "ipa": "ŋofomaaŋeʃenje",
+      "segs": [
+        "ŋ",
+        "o",
+        "f",
+        "o",
+        "m",
+        "a",
+        "a",
+        "ŋ",
+        "e",
+        "ʃ",
+        "e",
+        "n",
+        "j",
+        "e"
+      ],
+      "form": "ngofomaangeshenye",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "ŋ"
+        },
+        {
+          "kind": "sound",
+          "from": "k",
+          "to": "ŋ"
+        },
+        {
+          "kind": "sound",
+          "from": "s",
+          "to": "ʃ"
+        },
+        {
+          "kind": "sound",
+          "from": "e̞",
+          "to": "e"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "o"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 8,
+          "v": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "and",
+      "senses": [
+        "and"
+      ],
+      "pos": "conj",
+      "domain": "grammar",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "and",
+        "ipa": "hna˥d͡ʒne",
+        "segs": [
+          "h",
+          "n",
+          "a˥",
+          "d͡ʒ",
+          "n",
+          "e"
+        ]
+      },
+      "ipa": "hanat͡ʃene",
+      "segs": [
+        "h",
+        "a",
+        "n",
+        "a",
+        "t͡ʃ",
+        "e",
+        "n",
+        "e"
+      ],
+      "form": "hanachene",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "a˥",
+          "to": "a"
+        },
+        {
+          "kind": "sound",
+          "from": "d͡ʒ",
+          "to": "t͡ʃ"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "a"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 5,
+          "v": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "buy",
+      "senses": [
+        "buy"
+      ],
+      "pos": "v",
+      "domain": "trade",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "buy",
+        "ipa": "loː",
+        "segs": [
+          "l",
+          "oː"
+        ]
+      },
+      "ipa": "lo",
+      "segs": [
+        "l",
+        "o"
+      ],
+      "form": "lo",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "oː",
+          "to": "o"
+        }
+      ]
+    },
+    {
+      "gloss": "sell",
+      "senses": [
+        "sell"
+      ],
+      "pos": "v",
+      "domain": "trade",
+      "from": "ancient-misosn",
+      "source": {
+        "lang": "ancient-misosn",
+        "gloss": "sell",
+        "ipa": "meɕasearoβolbe̞",
+        "segs": [
+          "m",
+          "e",
+          "ɕ",
+          "a",
+          "s",
+          "e",
+          "a",
+          "r",
+          "o",
+          "β",
+          "o",
+          "l",
+          "b",
+          "e̞"
+        ]
+      },
+      "ipa": "meɕaʃearoɸolpe",
+      "segs": [
+        "m",
+        "e",
+        "ɕ",
+        "a",
+        "ʃ",
+        "e",
+        "a",
+        "r",
+        "o",
+        "ɸ",
+        "o",
+        "l",
+        "p",
+        "e"
+      ],
+      "form": "meshashearofolpe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "s",
+          "to": "ʃ"
+        },
+        {
+          "kind": "sound",
+          "from": "β",
+          "to": "ɸ"
+        },
+        {
+          "kind": "sound",
+          "from": "b",
+          "to": "p"
+        },
+        {
+          "kind": "sound",
+          "from": "e̞",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "trade",
+      "senses": [
+        "trade"
+      ],
+      "pos": "v",
+      "domain": "trade",
+      "from": "ancient-misosn",
+      "source": {
+        "lang": "ancient-misosn",
+        "gloss": "trade",
+        "ipa": "noɣarear",
+        "segs": [
+          "n",
+          "o",
+          "ɣ",
+          "a",
+          "r",
+          "e",
+          "a",
+          "r"
+        ]
+      },
+      "ipa": "noxarear",
+      "segs": [
+        "n",
+        "o",
+        "x",
+        "a",
+        "r",
+        "e",
+        "a",
+        "r"
+      ],
+      "form": "nokharear",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ɣ",
+          "to": "x"
+        }
+      ]
+    },
+    {
+      "gloss": "pay",
+      "senses": [
+        "pay"
+      ],
+      "pos": "v",
+      "domain": "trade",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "pay",
+        "ipa": "həɸuː˨",
+        "segs": [
+          "h",
+          "ə",
+          "ɸ",
+          "uː˨"
+        ]
+      },
+      "ipa": "həɸu",
+      "segs": [
+        "h",
+        "ə",
+        "ɸ",
+        "u"
+      ],
+      "form": "hefu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "uː˨",
+          "to": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "price",
+      "senses": [
+        "price"
+      ],
+      "pos": "n",
+      "domain": "trade",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "price",
+        "ipa": "drətrã˥",
+        "segs": [
+          "d",
+          "r",
+          "ə",
+          "t",
+          "r",
+          "ã˥"
+        ]
+      },
+      "ipa": "nrət͡ʃara",
+      "segs": [
+        "n",
+        "r",
+        "ə",
+        "t͡ʃ",
+        "a",
+        "r",
+        "a"
+      ],
+      "form": "nrechara",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "d",
+          "to": "n"
+        },
+        {
+          "kind": "sound",
+          "from": "t",
+          "to": "t͡ʃ"
+        },
+        {
+          "kind": "sound",
+          "from": "ã˥",
+          "to": "a"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 4,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "money",
+      "senses": [
+        "money"
+      ],
+      "pos": "n",
+      "domain": "trade",
+      "from": "ancient-misosn",
+      "source": {
+        "lang": "ancient-misosn",
+        "gloss": "money",
+        "ipa": "baβeare̞˥",
+        "segs": [
+          "b",
+          "a",
+          "β",
+          "e",
+          "a",
+          "r",
+          "e̞˥"
+        ]
+      },
+      "ipa": "paɸeare",
+      "segs": [
+        "p",
+        "a",
+        "ɸ",
+        "e",
+        "a",
+        "r",
+        "e"
+      ],
+      "form": "pafeare",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "b",
+          "to": "p"
+        },
+        {
+          "kind": "sound",
+          "from": "β",
+          "to": "ɸ"
+        },
+        {
+          "kind": "sound",
+          "from": "e̞˥",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "market",
+      "senses": [
+        "market"
+      ],
+      "pos": "n",
+      "domain": "trade",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "market",
+        "ipa": "t͡ɕi˦",
+        "segs": [
+          "t͡ɕ",
+          "i˦"
+        ]
+      },
+      "ipa": "t͡ʃi",
+      "segs": [
+        "t͡ʃ",
+        "i"
+      ],
+      "form": "chi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "t͡ɕ",
+          "to": "t͡ʃ"
+        },
+        {
+          "kind": "sound",
+          "from": "i˦",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "merchant",
+      "senses": [
+        "merchant"
+      ],
+      "pos": "n",
+      "domain": "trade",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "merchant",
+        "ipa": "ehdu˥ɕ",
+        "segs": [
+          "e",
+          "h",
+          "d",
+          "u˥",
+          "ɕ"
+        ]
+      },
+      "ipa": "ehunuɕu",
+      "segs": [
+        "e",
+        "h",
+        "u",
+        "n",
+        "u",
+        "ɕ",
+        "u"
+      ],
+      "form": "ehunushu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "d",
+          "to": "n"
+        },
+        {
+          "kind": "sound",
+          "from": "u˥",
+          "to": "u"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 2,
+          "v": "u"
+        },
+        {
+          "kind": "final vowel",
+          "at": 6,
+          "v": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "gold",
+      "senses": [
+        "gold"
+      ],
+      "pos": "n",
+      "domain": "trade",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "gold",
+        "ipa": "ʔmuot͡ɕwa",
+        "segs": [
+          "ʔ",
+          "m",
+          "u",
+          "o",
+          "t͡ɕ",
+          "w",
+          "a"
+        ]
+      },
+      "ipa": "ʔumuot͡ʃawa",
+      "segs": [
+        "ʔ",
+        "u",
+        "m",
+        "u",
+        "o",
+        "t͡ʃ",
+        "a",
+        "w",
+        "a"
+      ],
+      "form": "'umuochawa",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "t͡ɕ",
+          "to": "t͡ʃ"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "u"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 6,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "silver",
+      "senses": [
+        "silver"
+      ],
+      "pos": "n",
+      "domain": "trade",
+      "from": "etolic",
+      "source": {
+        "lang": "etolic",
+        "gloss": "silver",
+        "ipa": "tehhu",
+        "segs": [
+          "t",
+          "e",
+          "h",
+          "h",
+          "u"
+        ]
+      },
+      "ipa": "t͡ʃehuhu",
+      "segs": [
+        "t͡ʃ",
+        "e",
+        "h",
+        "u",
+        "h",
+        "u"
+      ],
+      "form": "chehuhu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "t",
+          "to": "t͡ʃ"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 3,
+          "v": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "debt",
+      "senses": [
+        "debt"
+      ],
+      "pos": "n",
+      "domain": "trade",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "debt",
+        "ipa": "həxʷo",
+        "segs": [
+          "h",
+          "ə",
+          "xʷ",
+          "o"
+        ]
+      },
+      "ipa": "həxo",
+      "segs": [
+        "h",
+        "ə",
+        "x",
+        "o"
+      ],
+      "form": "hekho",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "xʷ",
+          "to": "x"
+        }
+      ]
+    },
+    {
+      "gloss": "boat",
+      "senses": [
+        "boat"
+      ],
+      "pos": "n",
+      "domain": "tool",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "boat",
+        "ipa": "t͡ɕa˨",
+        "segs": [
+          "t͡ɕ",
+          "a˨"
+        ]
+      },
+      "ipa": "t͡ʃa",
+      "segs": [
+        "t͡ʃ",
+        "a"
+      ],
+      "form": "cha",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "t͡ɕ",
+          "to": "t͡ʃ"
+        },
+        {
+          "kind": "sound",
+          "from": "a˨",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "sail",
+      "senses": [
+        "sail"
+      ],
+      "pos": "n",
+      "domain": "tool",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "sail",
+        "ipa": "t͡ɕɕu˦ʃ",
+        "segs": [
+          "t͡ɕ",
+          "ɕ",
+          "u˦",
+          "ʃ"
+        ]
+      },
+      "ipa": "t͡ʃuɕuʃu",
+      "segs": [
+        "t͡ʃ",
+        "u",
+        "ɕ",
+        "u",
+        "ʃ",
+        "u"
+      ],
+      "form": "chushushu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "t͡ɕ",
+          "to": "t͡ʃ"
+        },
+        {
+          "kind": "sound",
+          "from": "u˦",
+          "to": "u"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "u"
+        },
+        {
+          "kind": "final vowel",
+          "at": 5,
+          "v": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "oar",
+      "senses": [
+        "oar"
+      ],
+      "pos": "n",
+      "domain": "tool",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "oar",
+        "ipa": "kʷuʔʔi˦",
+        "segs": [
+          "kʷ",
+          "u",
+          "ʔ",
+          "ʔ",
+          "i˦"
+        ]
+      },
+      "ipa": "ŋuʔiʔi",
+      "segs": [
+        "ŋ",
+        "u",
+        "ʔ",
+        "i",
+        "ʔ",
+        "i"
+      ],
+      "form": "ngu'i'i",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʷ",
+          "to": "ŋ"
+        },
+        {
+          "kind": "sound",
+          "from": "i˦",
+          "to": "i"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 3,
+          "v": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "ship",
+      "senses": [
+        "ship"
+      ],
+      "pos": "n",
+      "domain": "craft",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "ship",
+        "ipa": "rəd͡ʒid͡ʒbad",
+        "segs": [
+          "r",
+          "ə",
+          "d͡ʒ",
+          "i",
+          "d͡ʒ",
+          "b",
+          "a",
+          "d"
+        ]
+      },
+      "ipa": "rət͡ʃit͡ʃapan",
+      "segs": [
+        "r",
+        "ə",
+        "t͡ʃ",
+        "i",
+        "t͡ʃ",
+        "a",
+        "p",
+        "a",
+        "n"
+      ],
+      "form": "rechichapan",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "d͡ʒ",
+          "to": "t͡ʃ"
+        },
+        {
+          "kind": "sound",
+          "from": "b",
+          "to": "p"
+        },
+        {
+          "kind": "sound",
+          "from": "d",
+          "to": "n"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 5,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "cloth",
+      "senses": [
+        "cloth"
+      ],
+      "pos": "n",
+      "domain": "craft",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "cloth",
+        "ipa": "fa˦ʔeroː",
+        "segs": [
+          "f",
+          "a˦",
+          "ʔ",
+          "e",
+          "r",
+          "oː"
+        ]
+      },
+      "ipa": "faʔero",
+      "segs": [
+        "f",
+        "a",
+        "ʔ",
+        "e",
+        "r",
+        "o"
+      ],
+      "form": "fa'ero",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "a˦",
+          "to": "a"
+        },
+        {
+          "kind": "sound",
+          "from": "oː",
+          "to": "o"
+        }
+      ]
+    },
+    {
+      "gloss": "knife",
+      "senses": [
+        "knife"
+      ],
+      "pos": "n",
+      "domain": "tool",
+      "from": "ancient-misosn",
+      "source": {
+        "lang": "ancient-misosn",
+        "gloss": "knife",
+        "ipa": "ɕanaru˥x",
+        "segs": [
+          "ɕ",
+          "a",
+          "n",
+          "a",
+          "r",
+          "u˥",
+          "x"
+        ]
+      },
+      "ipa": "ɕanaruxu",
+      "segs": [
+        "ɕ",
+        "a",
+        "n",
+        "a",
+        "r",
+        "u",
+        "x",
+        "u"
+      ],
+      "form": "shanarukhu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˥",
+          "to": "u"
+        },
+        {
+          "kind": "final vowel",
+          "at": 7,
+          "v": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "pot",
+      "senses": [
+        "pot"
+      ],
+      "pos": "n",
+      "domain": "tool",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "pot",
+        "ipa": "tʲe˦",
+        "segs": [
+          "tʲ",
+          "e˦"
+        ]
+      },
+      "ipa": "t͡ʃe",
+      "segs": [
+        "t͡ʃ",
+        "e"
+      ],
+      "form": "che",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "tʲ",
+          "to": "t͡ʃ"
+        },
+        {
+          "kind": "sound",
+          "from": "e˦",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "bag",
+      "senses": [
+        "bag"
+      ],
+      "pos": "n",
+      "domain": "tool",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "bag",
+        "ipa": "flaɕri˥h",
+        "segs": [
+          "f",
+          "l",
+          "a",
+          "ɕ",
+          "r",
+          "i˥",
+          "h"
+        ]
+      },
+      "ipa": "flaɕirihi",
+      "segs": [
+        "f",
+        "l",
+        "a",
+        "ɕ",
+        "i",
+        "r",
+        "i",
+        "h",
+        "i"
+      ],
+      "form": "flashirihi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˥",
+          "to": "i"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 4,
+          "v": "i"
+        },
+        {
+          "kind": "final vowel",
+          "at": 8,
+          "v": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "basket",
+      "senses": [
+        "basket"
+      ],
+      "pos": "n",
+      "domain": "tool",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "basket",
+        "ipa": "ɕe˦",
+        "segs": [
+          "ɕ",
+          "e˦"
+        ]
+      },
+      "ipa": "ɕe",
+      "segs": [
+        "ɕ",
+        "e"
+      ],
+      "form": "she",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "e˦",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "iron",
+      "senses": [
+        "iron"
+      ],
+      "pos": "n",
+      "domain": "craft",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "iron",
+        "ipa": "əduk",
+        "segs": [
+          "ə",
+          "d",
+          "u",
+          "k"
+        ]
+      },
+      "ipa": "ənuŋu",
+      "segs": [
+        "ə",
+        "n",
+        "u",
+        "ŋ",
+        "u"
+      ],
+      "form": "enungu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "d",
+          "to": "n"
+        },
+        {
+          "kind": "sound",
+          "from": "k",
+          "to": "ŋ"
+        },
+        {
+          "kind": "final vowel",
+          "at": 4,
+          "v": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "copper",
+      "senses": [
+        "copper"
+      ],
+      "pos": "n",
+      "domain": "craft",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "copper",
+        "ipa": "kəkũ˥",
+        "segs": [
+          "k",
+          "ə",
+          "k",
+          "ũ˥"
+        ]
+      },
+      "ipa": "ŋəŋu",
+      "segs": [
+        "ŋ",
+        "ə",
+        "ŋ",
+        "u"
+      ],
+      "form": "ngengu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "k",
+          "to": "ŋ"
+        },
+        {
+          "kind": "sound",
+          "from": "ũ˥",
+          "to": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "oil",
+      "senses": [
+        "oil"
+      ],
+      "pos": "n",
+      "domain": "food",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "oil",
+        "ipa": "aɸo˨",
+        "segs": [
+          "a",
+          "ɸ",
+          "o˨"
+        ]
+      },
+      "ipa": "aɸo",
+      "segs": [
+        "a",
+        "ɸ",
+        "o"
+      ],
+      "form": "afo",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "o˨",
+          "to": "o"
+        }
+      ]
+    },
+    {
+      "gloss": "honey",
+      "senses": [
+        "honey"
+      ],
+      "pos": "n",
+      "domain": "food",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "honey",
+        "ipa": "ʔu˨ʃ",
+        "segs": [
+          "ʔ",
+          "u˨",
+          "ʃ"
+        ]
+      },
+      "ipa": "ʔuʃu",
+      "segs": [
+        "ʔ",
+        "u",
+        "ʃ",
+        "u"
+      ],
+      "form": "'ushu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˨",
+          "to": "u"
+        },
+        {
+          "kind": "final vowel",
+          "at": 3,
+          "v": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "wine",
+      "senses": [
+        "wine"
+      ],
+      "pos": "n",
+      "domain": "food",
+      "from": "ancient-misosn",
+      "source": {
+        "lang": "ancient-misosn",
+        "gloss": "wine",
+        "ipa": "laβula˥ɕ",
+        "segs": [
+          "l",
+          "a",
+          "β",
+          "u",
+          "l",
+          "a˥",
+          "ɕ"
+        ]
+      },
+      "ipa": "laɸulaɕa",
+      "segs": [
+        "l",
+        "a",
+        "ɸ",
+        "u",
+        "l",
+        "a",
+        "ɕ",
+        "a"
+      ],
+      "form": "lafulasha",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "β",
+          "to": "ɸ"
+        },
+        {
+          "kind": "sound",
+          "from": "a˥",
+          "to": "a"
+        },
+        {
+          "kind": "final vowel",
+          "at": 7,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "bread",
+      "senses": [
+        "bread"
+      ],
+      "pos": "n",
+      "domain": "food",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "bread",
+        "ipa": "axiː˨",
+        "segs": [
+          "a",
+          "x",
+          "iː˨"
+        ]
+      },
+      "ipa": "axi",
+      "segs": [
+        "a",
+        "x",
+        "i"
+      ],
+      "form": "akhi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "iː˨",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "grain",
+      "senses": [
+        "grain"
+      ],
+      "pos": "n",
+      "domain": "agriculture",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "grain",
+        "ipa": "roː",
+        "segs": [
+          "r",
+          "oː"
+        ]
+      },
+      "ipa": "ro",
+      "segs": [
+        "r",
+        "o"
+      ],
+      "form": "ro",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "oː",
+          "to": "o"
+        }
+      ]
+    },
+    {
+      "gloss": "rice",
+      "senses": [
+        "rice"
+      ],
+      "pos": "n",
+      "domain": "agriculture",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "rice",
+        "ipa": "hnʲa",
+        "segs": [
+          "h",
+          "nʲ",
+          "a"
+        ]
+      },
+      "ipa": "hana",
+      "segs": [
+        "h",
+        "a",
+        "n",
+        "a"
+      ],
+      "form": "hana",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "food",
+      "senses": [
+        "food"
+      ],
+      "pos": "n",
+      "domain": "food",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "food",
+        "ipa": "kɕaɕri˥p",
+        "segs": [
+          "k",
+          "ɕ",
+          "a",
+          "ɕ",
+          "r",
+          "i˥",
+          "p"
+        ]
+      },
+      "ipa": "ŋaɕaɕiripi",
+      "segs": [
+        "ŋ",
+        "a",
+        "ɕ",
+        "a",
+        "ɕ",
+        "i",
+        "r",
+        "i",
+        "p",
+        "i"
+      ],
+      "form": "ngashashiripi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "k",
+          "to": "ŋ"
+        },
+        {
+          "kind": "sound",
+          "from": "i˥",
+          "to": "i"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "a"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 5,
+          "v": "i"
+        },
+        {
+          "kind": "final vowel",
+          "at": 9,
+          "v": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "friend",
+      "senses": [
+        "friend"
+      ],
+      "pos": "n",
+      "domain": "society",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "friend",
+        "ipa": "po",
+        "segs": [
+          "p",
+          "o"
+        ]
+      },
+      "ipa": "po",
+      "segs": [
+        "p",
+        "o"
+      ],
+      "form": "po",
+      "steps": []
+    },
+    {
+      "gloss": "stranger",
+      "senses": [
+        "stranger"
+      ],
+      "pos": "n",
+      "domain": "society",
+      "from": "ancient-misosn",
+      "source": {
+        "lang": "ancient-misosn",
+        "gloss": "stranger",
+        "ipa": "farahot͡ʃeare̞",
+        "segs": [
+          "f",
+          "a",
+          "r",
+          "a",
+          "h",
+          "o",
+          "t͡ʃ",
+          "e",
+          "a",
+          "r",
+          "e̞"
+        ]
+      },
+      "ipa": "farahot͡ʃeare",
+      "segs": [
+        "f",
+        "a",
+        "r",
+        "a",
+        "h",
+        "o",
+        "t͡ʃ",
+        "e",
+        "a",
+        "r",
+        "e"
+      ],
+      "form": "farahocheare",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "e̞",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "chief",
+      "senses": [
+        "chief"
+      ],
+      "pos": "n",
+      "domain": "society",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "chief",
+        "ipa": "waː",
+        "segs": [
+          "w",
+          "aː"
+        ]
+      },
+      "ipa": "wa",
+      "segs": [
+        "w",
+        "a"
+      ],
+      "form": "wa",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "aː",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "thief",
+      "senses": [
+        "thief"
+      ],
+      "pos": "n",
+      "domain": "society",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "thief",
+        "ipa": "nluo",
+        "segs": [
+          "n",
+          "l",
+          "u",
+          "o"
+        ]
+      },
+      "ipa": "nluo",
+      "segs": [
+        "n",
+        "l",
+        "u",
+        "o"
+      ],
+      "form": "nluo",
+      "steps": []
+    },
+    {
+      "gloss": "house",
+      "senses": [
+        "house"
+      ],
+      "pos": "n",
+      "domain": "dwelling",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "house",
+        "ipa": "fəpãm",
+        "segs": [
+          "f",
+          "ə",
+          "p",
+          "ã",
+          "m"
+        ]
+      },
+      "ipa": "fəpam",
+      "segs": [
+        "f",
+        "ə",
+        "p",
+        "a",
+        "m"
+      ],
+      "form": "fepam",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ã",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "village",
+      "senses": [
+        "village"
+      ],
+      "pos": "n",
+      "domain": "dwelling",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "village",
+        "ipa": "fe",
+        "segs": [
+          "f",
+          "e"
+        ]
+      },
+      "ipa": "fe",
+      "segs": [
+        "f",
+        "e"
+      ],
+      "form": "fe",
+      "steps": []
+    },
+    {
+      "gloss": "town",
+      "senses": [
+        "town"
+      ],
+      "pos": "n",
+      "domain": "society",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "town",
+        "ipa": "rəmah",
+        "segs": [
+          "r",
+          "ə",
+          "m",
+          "a",
+          "h"
+        ]
+      },
+      "ipa": "rəmaha",
+      "segs": [
+        "r",
+        "ə",
+        "m",
+        "a",
+        "h",
+        "a"
+      ],
+      "form": "remaha",
+      "steps": [
+        {
+          "kind": "final vowel",
+          "at": 5,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "island",
+      "senses": [
+        "island"
+      ],
+      "pos": "n",
+      "domain": "nature",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "island",
+        "ipa": "rəlʲeʔʔa˨ʃo˨ʃ",
+        "segs": [
+          "r",
+          "ə",
+          "lʲ",
+          "e",
+          "ʔ",
+          "ʔ",
+          "a˨",
+          "ʃ",
+          "o˨",
+          "ʃ"
+        ]
+      },
+      "ipa": "rəleʔaʔaʃoʃo",
+      "segs": [
+        "r",
+        "ə",
+        "l",
+        "e",
+        "ʔ",
+        "a",
+        "ʔ",
+        "a",
+        "ʃ",
+        "o",
+        "ʃ",
+        "o"
+      ],
+      "form": "rele'a'ashosho",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        },
+        {
+          "kind": "sound",
+          "from": "a˨",
+          "to": "a"
+        },
+        {
+          "kind": "sound",
+          "from": "o˨",
+          "to": "o"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 5,
+          "v": "a"
+        },
+        {
+          "kind": "final vowel",
+          "at": 11,
+          "v": "o"
+        }
+      ]
+    },
+    {
+      "gloss": "coast",
+      "senses": [
+        "coast"
+      ],
+      "pos": "n",
+      "domain": "nature",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "coast",
+        "ipa": "ʔruʃ",
+        "segs": [
+          "ʔ",
+          "r",
+          "u",
+          "ʃ"
+        ]
+      },
+      "ipa": "ʔruʃu",
+      "segs": [
+        "ʔ",
+        "r",
+        "u",
+        "ʃ",
+        "u"
+      ],
+      "form": "'rushu",
+      "steps": [
+        {
+          "kind": "final vowel",
+          "at": 4,
+          "v": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "want",
+      "senses": [
+        "want"
+      ],
+      "pos": "v",
+      "domain": "cognition",
+      "from": "etolic",
+      "source": {
+        "lang": "etolic",
+        "gloss": "want",
+        "ipa": "iha",
+        "segs": [
+          "i",
+          "h",
+          "a"
+        ]
+      },
+      "ipa": "iha",
+      "segs": [
+        "i",
+        "h",
+        "a"
+      ],
+      "form": "iha",
+      "steps": []
+    },
+    {
+      "gloss": "have",
+      "senses": [
+        "have"
+      ],
+      "pos": "v",
+      "domain": "grammar",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "have",
+        "ipa": "nrihəɕirh",
+        "segs": [
+          "n",
+          "r",
+          "i",
+          "h",
+          "ə",
+          "ɕ",
+          "i",
+          "r",
+          "h"
+        ]
+      },
+      "ipa": "nrihəɕirihi",
+      "segs": [
+        "n",
+        "r",
+        "i",
+        "h",
+        "ə",
+        "ɕ",
+        "i",
+        "r",
+        "i",
+        "h",
+        "i"
+      ],
+      "form": "nriheshirihi",
+      "steps": [
+        {
+          "kind": "final vowel",
+          "at": 8,
+          "v": "i"
+        },
+        {
+          "kind": "final vowel",
+          "at": 10,
+          "v": "i"
+        },
+        {
+          "kind": "homophony avoided",
+          "note": "Proto-Kino's word sounded like another pidgin word"
+        }
+      ]
+    },
+    {
+      "gloss": "make",
+      "senses": [
+        "make",
+        "do"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "make",
+        "ipa": "tʲro",
+        "segs": [
+          "tʲ",
+          "r",
+          "o"
+        ]
+      },
+      "ipa": "t͡ʃro",
+      "segs": [
+        "t͡ʃ",
+        "r",
+        "o"
+      ],
+      "form": "chro",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "tʲ",
+          "to": "t͡ʃ"
+        }
+      ]
+    },
+    {
+      "gloss": "finish",
+      "senses": [
+        "finish"
+      ],
+      "pos": "v",
+      "domain": "grammar",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "finish",
+        "ipa": "ha˦ʔeru",
+        "segs": [
+          "h",
+          "a˦",
+          "ʔ",
+          "e",
+          "r",
+          "u"
+        ]
+      },
+      "ipa": "haʔeru",
+      "segs": [
+        "h",
+        "a",
+        "ʔ",
+        "e",
+        "r",
+        "u"
+      ],
+      "form": "ha'eru",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "a˦",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "already",
+      "senses": [
+        "already"
+      ],
+      "pos": "adv",
+      "domain": "time",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "already",
+        "ipa": "ʔenʲaxʷo˨",
+        "segs": [
+          "ʔ",
+          "e",
+          "nʲ",
+          "a",
+          "xʷ",
+          "o˨"
+        ]
+      },
+      "ipa": "ʔenaxo",
+      "segs": [
+        "ʔ",
+        "e",
+        "n",
+        "a",
+        "x",
+        "o"
+      ],
+      "form": "'enakho",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        },
+        {
+          "kind": "sound",
+          "from": "xʷ",
+          "to": "x"
+        },
+        {
+          "kind": "sound",
+          "from": "o˨",
+          "to": "o"
+        }
+      ]
+    },
+    {
+      "gloss": "go",
+      "senses": [
+        "go",
+        "walk",
+        "travel",
+        "leave"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "go",
+        "ipa": "fuh",
+        "segs": [
+          "f",
+          "u",
+          "h"
+        ]
+      },
+      "ipa": "fuhu",
+      "segs": [
+        "f",
+        "u",
+        "h",
+        "u"
+      ],
+      "form": "fuhu",
+      "steps": [
+        {
+          "kind": "final vowel",
+          "at": 3,
+          "v": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "carry",
+      "senses": [
+        "carry"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "carry",
+        "ipa": "kʷoː",
+        "segs": [
+          "kʷ",
+          "oː"
+        ]
+      },
+      "ipa": "ŋo",
+      "segs": [
+        "ŋ",
+        "o"
+      ],
+      "form": "ngo",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʷ",
+          "to": "ŋ"
+        },
+        {
+          "kind": "sound",
+          "from": "oː",
+          "to": "o"
+        }
+      ]
+    },
+    {
+      "gloss": "bring",
+      "senses": [
+        "bring"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "bring",
+        "ipa": "d͡ʒra˥r",
+        "segs": [
+          "d͡ʒ",
+          "r",
+          "a˥",
+          "r"
+        ]
+      },
+      "ipa": "t͡ʃrar",
+      "segs": [
+        "t͡ʃ",
+        "r",
+        "a",
+        "r"
+      ],
+      "form": "chrar",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "d͡ʒ",
+          "to": "t͡ʃ"
+        },
+        {
+          "kind": "sound",
+          "from": "a˥",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "take",
+      "senses": [
+        "take"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "take",
+        "ipa": "hanɡu˥j",
+        "segs": [
+          "h",
+          "a",
+          "n",
+          "ɡ",
+          "u˥",
+          "j"
+        ]
+      },
+      "ipa": "hanŋuj",
+      "segs": [
+        "h",
+        "a",
+        "n",
+        "ŋ",
+        "u",
+        "j"
+      ],
+      "form": "hannguy",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ɡ",
+          "to": "ŋ"
+        },
+        {
+          "kind": "sound",
+          "from": "u˥",
+          "to": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "put",
+      "senses": [
+        "put"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "ancient-misosn",
+      "source": {
+        "lang": "ancient-misosn",
+        "gloss": "put",
+        "ipa": "kʰeala",
+        "segs": [
+          "kʰ",
+          "e",
+          "a",
+          "l",
+          "a"
+        ]
+      },
+      "ipa": "ŋeala",
+      "segs": [
+        "ŋ",
+        "e",
+        "a",
+        "l",
+        "a"
+      ],
+      "form": "ngeala",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "ŋ"
+        }
+      ]
+    },
+    {
+      "gloss": "wait",
+      "senses": [
+        "wait"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "wait",
+        "ipa": "delɡi˥ɕ",
+        "segs": [
+          "d",
+          "e",
+          "l",
+          "ɡ",
+          "i˥",
+          "ɕ"
+        ]
+      },
+      "ipa": "nelŋiɕi",
+      "segs": [
+        "n",
+        "e",
+        "l",
+        "ŋ",
+        "i",
+        "ɕ",
+        "i"
+      ],
+      "form": "nelngishi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "d",
+          "to": "n"
+        },
+        {
+          "kind": "sound",
+          "from": "ɡ",
+          "to": "ŋ"
+        },
+        {
+          "kind": "sound",
+          "from": "i˥",
+          "to": "i"
+        },
+        {
+          "kind": "final vowel",
+          "at": 6,
+          "v": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "stay",
+      "senses": [
+        "stay"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "stay",
+        "ipa": "ʔəʔo˨t͡ɕa˦",
+        "segs": [
+          "ʔ",
+          "ə",
+          "ʔ",
+          "o˨",
+          "t͡ɕ",
+          "a˦"
+        ]
+      },
+      "ipa": "ʔəʔot͡ʃa",
+      "segs": [
+        "ʔ",
+        "ə",
+        "ʔ",
+        "o",
+        "t͡ʃ",
+        "a"
+      ],
+      "form": "'e'ocha",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "o˨",
+          "to": "o"
+        },
+        {
+          "kind": "sound",
+          "from": "t͡ɕ",
+          "to": "t͡ʃ"
+        },
+        {
+          "kind": "sound",
+          "from": "a˦",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "speak",
+      "senses": [
+        "speak",
+        "talk",
+        "say",
+        "tell",
+        "word",
+        "language"
+      ],
+      "pos": "v",
+      "domain": "speech",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "speak",
+        "ipa": "ɕəhne",
+        "segs": [
+          "ɕ",
+          "ə",
+          "h",
+          "n",
+          "e"
+        ]
+      },
+      "ipa": "ɕəhene",
+      "segs": [
+        "ɕ",
+        "ə",
+        "h",
+        "e",
+        "n",
+        "e"
+      ],
+      "form": "shehene",
+      "steps": [
+        {
+          "kind": "cluster broken",
+          "at": 3,
+          "v": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "yes",
+      "senses": [
+        "yes"
+      ],
+      "pos": "part",
+      "domain": "grammar",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "yes",
+        "ipa": "d͡ʒa˥r",
+        "segs": [
+          "d͡ʒ",
+          "a˥",
+          "r"
+        ]
+      },
+      "ipa": "t͡ʃar",
+      "segs": [
+        "t͡ʃ",
+        "a",
+        "r"
+      ],
+      "form": "char",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "d͡ʒ",
+          "to": "t͡ʃ"
+        },
+        {
+          "kind": "sound",
+          "from": "a˥",
+          "to": "a"
+        },
+        {
+          "kind": "homophony avoided",
+          "note": "Proto-Kino's word sounded like another pidgin word"
+        }
+      ]
+    },
+    {
+      "gloss": "no",
+      "senses": [
+        "no"
+      ],
+      "pos": "part",
+      "domain": "grammar",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "no",
+        "ipa": "khenmumh",
+        "segs": [
+          "k",
+          "h",
+          "e",
+          "n",
+          "m",
+          "u",
+          "m",
+          "h"
+        ]
+      },
+      "ipa": "ŋehenmumuhu",
+      "segs": [
+        "ŋ",
+        "e",
+        "h",
+        "e",
+        "n",
+        "m",
+        "u",
+        "m",
+        "u",
+        "h",
+        "u"
+      ],
+      "form": "ngehenmumuhu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "k",
+          "to": "ŋ"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "e"
+        },
+        {
+          "kind": "final vowel",
+          "at": 8,
+          "v": "u"
+        },
+        {
+          "kind": "final vowel",
+          "at": 10,
+          "v": "u"
+        },
+        {
+          "kind": "homophony avoided",
+          "note": "Proto-Kino's word sounded like another pidgin word"
+        }
+      ]
+    },
+    {
+      "gloss": "why",
+      "senses": [
+        "why"
+      ],
+      "pos": "interrog",
+      "domain": "grammar",
+      "from": "ancient-misosn",
+      "source": {
+        "lang": "ancient-misosn",
+        "gloss": "why",
+        "ipa": "fa˥ɣe",
+        "segs": [
+          "f",
+          "a˥",
+          "ɣ",
+          "e"
+        ]
+      },
+      "ipa": "faxe",
+      "segs": [
+        "f",
+        "a",
+        "x",
+        "e"
+      ],
+      "form": "fakhe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "a˥",
+          "to": "a"
+        },
+        {
+          "kind": "sound",
+          "from": "ɣ",
+          "to": "x"
+        }
+      ]
+    },
+    {
+      "gloss": "now",
+      "senses": [
+        "now"
+      ],
+      "pos": "adv",
+      "domain": "time",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "now",
+        "ipa": "at͡ɕe˦hi˨ɸiː˨",
+        "segs": [
+          "a",
+          "t͡ɕ",
+          "e˦",
+          "h",
+          "i˨",
+          "ɸ",
+          "iː˨"
+        ]
+      },
+      "ipa": "at͡ʃehiɸi",
+      "segs": [
+        "a",
+        "t͡ʃ",
+        "e",
+        "h",
+        "i",
+        "ɸ",
+        "i"
+      ],
+      "form": "achehifi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "t͡ɕ",
+          "to": "t͡ʃ"
+        },
+        {
+          "kind": "sound",
+          "from": "e˦",
+          "to": "e"
+        },
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        },
+        {
+          "kind": "sound",
+          "from": "iː˨",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "today",
+      "senses": [
+        "today"
+      ],
+      "pos": "adv",
+      "domain": "time",
+      "from": "etolic",
+      "source": {
+        "lang": "etolic",
+        "gloss": "today",
+        "ipa": "cappo̞pu",
+        "segs": [
+          "c",
+          "a",
+          "p",
+          "p",
+          "o̞",
+          "p",
+          "u"
+        ]
+      },
+      "ipa": "t͡ʃapopopu",
+      "segs": [
+        "t͡ʃ",
+        "a",
+        "p",
+        "o",
+        "p",
+        "o",
+        "p",
+        "u"
+      ],
+      "form": "chapopopu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "c",
+          "to": "t͡ʃ"
+        },
+        {
+          "kind": "sound",
+          "from": "o̞",
+          "to": "o"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 3,
+          "v": "o"
+        }
+      ]
+    },
+    {
+      "gloss": "tomorrow",
+      "senses": [
+        "tomorrow"
+      ],
+      "pos": "adv",
+      "domain": "time",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "tomorrow",
+        "ipa": "weɕaː",
+        "segs": [
+          "w",
+          "e",
+          "ɕ",
+          "aː"
+        ]
+      },
+      "ipa": "weɕa",
+      "segs": [
+        "w",
+        "e",
+        "ɕ",
+        "a"
+      ],
+      "form": "wesha",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "aː",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "yesterday",
+      "senses": [
+        "yesterday"
+      ],
+      "pos": "adv",
+      "domain": "time",
+      "from": "ancient-misosn",
+      "source": {
+        "lang": "ancient-misosn",
+        "gloss": "yesterday",
+        "ipa": "ʑeɕe̞",
+        "segs": [
+          "ʑ",
+          "e",
+          "ɕ",
+          "e̞"
+        ]
+      },
+      "ipa": "ɕeɕe",
+      "segs": [
+        "ɕ",
+        "e",
+        "ɕ",
+        "e"
+      ],
+      "form": "sheshe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ʑ",
+          "to": "ɕ"
+        },
+        {
+          "kind": "sound",
+          "from": "e̞",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "again",
+      "senses": [
+        "again"
+      ],
+      "pos": "adv",
+      "domain": "time",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "again",
+        "ipa": "fu",
+        "segs": [
+          "f",
+          "u"
+        ]
+      },
+      "ipa": "fu",
+      "segs": [
+        "f",
+        "u"
+      ],
+      "form": "fu",
+      "steps": []
+    },
+    {
+      "gloss": "soon",
+      "senses": [
+        "soon"
+      ],
+      "pos": "adv",
+      "domain": "time",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "soon",
+        "ipa": "ɕi˦jeʔeruaʃ",
+        "segs": [
+          "ɕ",
+          "i˦",
+          "j",
+          "e",
+          "ʔ",
+          "e",
+          "r",
+          "u",
+          "a",
+          "ʃ"
+        ]
+      },
+      "ipa": "ɕijeʔeruaʃa",
+      "segs": [
+        "ɕ",
+        "i",
+        "j",
+        "e",
+        "ʔ",
+        "e",
+        "r",
+        "u",
+        "a",
+        "ʃ",
+        "a"
+      ],
+      "form": "shiye'eruasha",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˦",
+          "to": "i"
+        },
+        {
+          "kind": "final vowel",
+          "at": 10,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "more",
+      "senses": [
+        "more"
+      ],
+      "pos": "quant",
+      "domain": "quantity",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "more",
+        "ipa": "nwa",
+        "segs": [
+          "n",
+          "w",
+          "a"
+        ]
+      },
+      "ipa": "nwa",
+      "segs": [
+        "n",
+        "w",
+        "a"
+      ],
+      "form": "nwa",
+      "steps": []
+    },
+    {
+      "gloss": "enough",
+      "senses": [
+        "enough"
+      ],
+      "pos": "quant",
+      "domain": "quantity",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "enough",
+        "ipa": "d͡ʒwiː",
+        "segs": [
+          "d͡ʒ",
+          "w",
+          "iː"
+        ]
+      },
+      "ipa": "t͡ʃwi",
+      "segs": [
+        "t͡ʃ",
+        "w",
+        "i"
+      ],
+      "form": "chwi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "d͡ʒ",
+          "to": "t͡ʃ"
+        },
+        {
+          "kind": "sound",
+          "from": "iː",
+          "to": "i"
+        },
+        {
+          "kind": "homophony avoided",
+          "note": "Proto-Kino's word sounded like another pidgin word"
+        }
+      ]
+    },
+    {
+      "gloss": "ten",
+      "senses": [
+        "ten"
+      ],
+      "pos": "num",
+      "domain": "quantity",
+      "from": "ancient-misosn",
+      "source": {
+        "lang": "ancient-misosn",
+        "gloss": "ten",
+        "ipa": "kʰe̞najar",
+        "segs": [
+          "kʰ",
+          "e̞",
+          "n",
+          "a",
+          "j",
+          "a",
+          "r"
+        ]
+      },
+      "ipa": "ŋenajar",
+      "segs": [
+        "ŋ",
+        "e",
+        "n",
+        "a",
+        "j",
+        "a",
+        "r"
+      ],
+      "form": "ngenayar",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "ŋ"
+        },
+        {
+          "kind": "sound",
+          "from": "e̞",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "hundred",
+      "senses": [
+        "hundred"
+      ],
+      "pos": "num",
+      "domain": "quantity",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "hundred",
+        "ipa": "fəxi˨",
+        "segs": [
+          "f",
+          "ə",
+          "x",
+          "i˨"
+        ]
+      },
+      "ipa": "fəxi",
+      "segs": [
+        "f",
+        "ə",
+        "x",
+        "i"
+      ],
+      "form": "fekhi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "arrive",
+      "senses": [
+        "arrive"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "arrive",
+        "ipa": "əfa˥k",
+        "segs": [
+          "ə",
+          "f",
+          "a˥",
+          "k"
+        ]
+      },
+      "ipa": "əfaŋa",
+      "segs": [
+        "ə",
+        "f",
+        "a",
+        "ŋ",
+        "a"
+      ],
+      "form": "efanga",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "a˥",
+          "to": "a"
+        },
+        {
+          "kind": "sound",
+          "from": "k",
+          "to": "ŋ"
+        },
+        {
+          "kind": "final vowel",
+          "at": 4,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "return",
+      "senses": [
+        "return"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "return",
+        "ipa": "pa˨hi˨",
+        "segs": [
+          "p",
+          "a˨",
+          "h",
+          "i˨"
+        ]
+      },
+      "ipa": "pahi",
+      "segs": [
+        "p",
+        "a",
+        "h",
+        "i"
+      ],
+      "form": "pahi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "a˨",
+          "to": "a"
+        },
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "long",
+      "senses": [
+        "long"
+      ],
+      "pos": "adj",
+      "domain": "quality",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "long",
+        "ipa": "kʷoːlʲa",
+        "segs": [
+          "kʷ",
+          "oː",
+          "lʲ",
+          "a"
+        ]
+      },
+      "ipa": "ŋola",
+      "segs": [
+        "ŋ",
+        "o",
+        "l",
+        "a"
+      ],
+      "form": "ngola",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʷ",
+          "to": "ŋ"
+        },
+        {
+          "kind": "sound",
+          "from": "oː",
+          "to": "o"
+        },
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        }
+      ]
+    },
+    {
+      "gloss": "wide",
+      "senses": [
+        "wide"
+      ],
+      "pos": "adj",
+      "domain": "quality",
+      "from": "ancient-misosn",
+      "source": {
+        "lang": "ancient-misosn",
+        "gloss": "wide",
+        "ipa": "kʰealʷe̞",
+        "segs": [
+          "kʰ",
+          "e",
+          "a",
+          "lʷ",
+          "e̞"
+        ]
+      },
+      "ipa": "ŋeale",
+      "segs": [
+        "ŋ",
+        "e",
+        "a",
+        "l",
+        "e"
+      ],
+      "form": "ngeale",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "ŋ"
+        },
+        {
+          "kind": "sound",
+          "from": "lʷ",
+          "to": "l"
+        },
+        {
+          "kind": "sound",
+          "from": "e̞",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "thick",
+      "senses": [
+        "thick"
+      ],
+      "pos": "adj",
+      "domain": "quality",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "thick",
+        "ipa": "raɕɡã˥",
+        "segs": [
+          "r",
+          "a",
+          "ɕ",
+          "ɡ",
+          "ã˥"
+        ]
+      },
+      "ipa": "raɕaŋa",
+      "segs": [
+        "r",
+        "a",
+        "ɕ",
+        "a",
+        "ŋ",
+        "a"
+      ],
+      "form": "rashanga",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ɡ",
+          "to": "ŋ"
+        },
+        {
+          "kind": "sound",
+          "from": "ã˥",
+          "to": "a"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 3,
+          "v": "a"
+        },
+        {
+          "kind": "homophony avoided",
+          "note": "Proto-Kino's word sounded like another pidgin word"
+        }
+      ]
+    },
+    {
+      "gloss": "heavy",
+      "senses": [
+        "heavy"
+      ],
+      "pos": "adj",
+      "domain": "quality",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "heavy",
+        "ipa": "oːt͡ɕa˨",
+        "segs": [
+          "oː",
+          "t͡ɕ",
+          "a˨"
+        ]
+      },
+      "ipa": "ot͡ʃa",
+      "segs": [
+        "o",
+        "t͡ʃ",
+        "a"
+      ],
+      "form": "ocha",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "oː",
+          "to": "o"
+        },
+        {
+          "kind": "sound",
+          "from": "t͡ɕ",
+          "to": "t͡ʃ"
+        },
+        {
+          "kind": "sound",
+          "from": "a˨",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "short",
+      "senses": [
+        "short"
+      ],
+      "pos": "adj",
+      "domain": "quality",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "short",
+        "ipa": "ulʲa",
+        "segs": [
+          "u",
+          "lʲ",
+          "a"
+        ]
+      },
+      "ipa": "ula",
+      "segs": [
+        "u",
+        "l",
+        "a"
+      ],
+      "form": "ula",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        }
+      ]
+    },
+    {
+      "gloss": "narrow",
+      "senses": [
+        "narrow"
+      ],
+      "pos": "adj",
+      "domain": "quality",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "narrow",
+        "ipa": "fi˥d͡ʒnu",
+        "segs": [
+          "f",
+          "i˥",
+          "d͡ʒ",
+          "n",
+          "u"
+        ]
+      },
+      "ipa": "fit͡ʃunu",
+      "segs": [
+        "f",
+        "i",
+        "t͡ʃ",
+        "u",
+        "n",
+        "u"
+      ],
+      "form": "fichunu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˥",
+          "to": "i"
+        },
+        {
+          "kind": "sound",
+          "from": "d͡ʒ",
+          "to": "t͡ʃ"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 3,
+          "v": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "thin",
+      "senses": [
+        "thin"
+      ],
+      "pos": "adj",
+      "domain": "quality",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "thin",
+        "ipa": "uʔaː˦",
+        "segs": [
+          "u",
+          "ʔ",
+          "aː˦"
+        ]
+      },
+      "ipa": "uʔa",
+      "segs": [
+        "u",
+        "ʔ",
+        "a"
+      ],
+      "form": "u'a",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "aː˦",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "wife",
+      "senses": [
+        "wife"
+      ],
+      "pos": "n",
+      "domain": "kinship",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "wife",
+        "ipa": "ʔroː",
+        "segs": [
+          "ʔ",
+          "r",
+          "oː"
+        ]
+      },
+      "ipa": "ʔro",
+      "segs": [
+        "ʔ",
+        "r",
+        "o"
+      ],
+      "form": "'ro",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "oː",
+          "to": "o"
+        }
+      ]
+    },
+    {
+      "gloss": "husband",
+      "senses": [
+        "husband"
+      ],
+      "pos": "n",
+      "domain": "kinship",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "husband",
+        "ipa": "rəki˥f",
+        "segs": [
+          "r",
+          "ə",
+          "k",
+          "i˥",
+          "f"
+        ]
+      },
+      "ipa": "rəŋifi",
+      "segs": [
+        "r",
+        "ə",
+        "ŋ",
+        "i",
+        "f",
+        "i"
+      ],
+      "form": "rengifi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "k",
+          "to": "ŋ"
+        },
+        {
+          "kind": "sound",
+          "from": "i˥",
+          "to": "i"
+        },
+        {
+          "kind": "final vowel",
+          "at": 5,
+          "v": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "mother",
+      "senses": [
+        "mother"
+      ],
+      "pos": "n",
+      "domain": "kinship",
+      "from": "ancient-misosn",
+      "source": {
+        "lang": "ancient-misosn",
+        "gloss": "mother",
+        "ipa": "heaɬe̞fe˥fu",
+        "segs": [
+          "h",
+          "e",
+          "a",
+          "ɬ",
+          "e̞",
+          "f",
+          "e˥",
+          "f",
+          "u"
+        ]
+      },
+      "ipa": "heaʃefefu",
+      "segs": [
+        "h",
+        "e",
+        "a",
+        "ʃ",
+        "e",
+        "f",
+        "e",
+        "f",
+        "u"
+      ],
+      "form": "heashefefu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ɬ",
+          "to": "ʃ"
+        },
+        {
+          "kind": "sound",
+          "from": "e̞",
+          "to": "e"
+        },
+        {
+          "kind": "sound",
+          "from": "e˥",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "father",
+      "senses": [
+        "father"
+      ],
+      "pos": "n",
+      "domain": "kinship",
+      "from": "ancient-misosn",
+      "source": {
+        "lang": "ancient-misosn",
+        "gloss": "father",
+        "ipa": "narafearũmp",
+        "segs": [
+          "n",
+          "a",
+          "r",
+          "a",
+          "f",
+          "e",
+          "a",
+          "r",
+          "ũ",
+          "m",
+          "p"
+        ]
+      },
+      "ipa": "narafearumupu",
+      "segs": [
+        "n",
+        "a",
+        "r",
+        "a",
+        "f",
+        "e",
+        "a",
+        "r",
+        "u",
+        "m",
+        "u",
+        "p",
+        "u"
+      ],
+      "form": "narafearumupu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ũ",
+          "to": "u"
+        },
+        {
+          "kind": "final vowel",
+          "at": 10,
+          "v": "u"
+        },
+        {
+          "kind": "final vowel",
+          "at": 12,
+          "v": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "animal",
+      "senses": [
+        "animal"
+      ],
+      "pos": "n",
+      "domain": "animal",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "animal",
+        "ipa": "wəxi˨t͡ɕa˨",
+        "segs": [
+          "w",
+          "ə",
+          "x",
+          "i˨",
+          "t͡ɕ",
+          "a˨"
+        ]
+      },
+      "ipa": "wəxit͡ʃa",
+      "segs": [
+        "w",
+        "ə",
+        "x",
+        "i",
+        "t͡ʃ",
+        "a"
+      ],
+      "form": "wekhicha",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        },
+        {
+          "kind": "sound",
+          "from": "t͡ɕ",
+          "to": "t͡ʃ"
+        },
+        {
+          "kind": "sound",
+          "from": "a˨",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "bird",
+      "senses": [
+        "bird"
+      ],
+      "pos": "n",
+      "domain": "animal",
+      "from": "ancient-misosn",
+      "source": {
+        "lang": "ancient-misosn",
+        "gloss": "bird",
+        "ipa": "kʰaawe̞",
+        "segs": [
+          "kʰ",
+          "a",
+          "a",
+          "w",
+          "e̞"
+        ]
+      },
+      "ipa": "ŋaawe",
+      "segs": [
+        "ŋ",
+        "a",
+        "a",
+        "w",
+        "e"
+      ],
+      "form": "ngaawe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "ŋ"
+        },
+        {
+          "kind": "sound",
+          "from": "e̞",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "dog",
+      "senses": [
+        "dog"
+      ],
+      "pos": "n",
+      "domain": "animal",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "dog",
+        "ipa": "uwiː",
+        "segs": [
+          "u",
+          "w",
+          "iː"
+        ]
+      },
+      "ipa": "uwi",
+      "segs": [
+        "u",
+        "w",
+        "i"
+      ],
+      "form": "uwi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "iː",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "louse",
+      "senses": [
+        "louse"
+      ],
+      "pos": "n",
+      "domain": "animal",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "louse",
+        "ipa": "t͡ɕhu",
+        "segs": [
+          "t͡ɕ",
+          "h",
+          "u"
+        ]
+      },
+      "ipa": "t͡ʃuhu",
+      "segs": [
+        "t͡ʃ",
+        "u",
+        "h",
+        "u"
+      ],
+      "form": "chuhu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "t͡ɕ",
+          "to": "t͡ʃ"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "snake",
+      "senses": [
+        "snake"
+      ],
+      "pos": "n",
+      "domain": "animal",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "snake",
+        "ipa": "həpliː˥f",
+        "segs": [
+          "h",
+          "ə",
+          "p",
+          "l",
+          "iː˥",
+          "f"
+        ]
+      },
+      "ipa": "həpilifi",
+      "segs": [
+        "h",
+        "ə",
+        "p",
+        "i",
+        "l",
+        "i",
+        "f",
+        "i"
+      ],
+      "form": "hepilifi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "iː˥",
+          "to": "i"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 3,
+          "v": "i"
+        },
+        {
+          "kind": "final vowel",
+          "at": 7,
+          "v": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "worm",
+      "senses": [
+        "worm"
+      ],
+      "pos": "n",
+      "domain": "animal",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "worm",
+        "ipa": "fikə",
+        "segs": [
+          "f",
+          "i",
+          "k",
+          "ə"
+        ]
+      },
+      "ipa": "fiŋə",
+      "segs": [
+        "f",
+        "i",
+        "ŋ",
+        "ə"
+      ],
+      "form": "finge",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "k",
+          "to": "ŋ"
+        }
+      ]
+    },
+    {
+      "gloss": "tree",
+      "senses": [
+        "tree"
+      ],
+      "pos": "n",
+      "domain": "plant",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "tree",
+        "ipa": "le˥f",
+        "segs": [
+          "l",
+          "e˥",
+          "f"
+        ]
+      },
+      "ipa": "lefe",
+      "segs": [
+        "l",
+        "e",
+        "f",
+        "e"
+      ],
+      "form": "lefe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "e˥",
+          "to": "e"
+        },
+        {
+          "kind": "final vowel",
+          "at": 3,
+          "v": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "forest",
+      "senses": [
+        "forest"
+      ],
+      "pos": "n",
+      "domain": "plant",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "forest",
+        "ipa": "kʷme",
+        "segs": [
+          "kʷ",
+          "m",
+          "e"
+        ]
+      },
+      "ipa": "ŋeme",
+      "segs": [
+        "ŋ",
+        "e",
+        "m",
+        "e"
+      ],
+      "form": "ngeme",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʷ",
+          "to": "ŋ"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "stick",
+      "senses": [
+        "stick"
+      ],
+      "pos": "n",
+      "domain": "plant",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "stick",
+        "ipa": "ʔro˨ʔru",
+        "segs": [
+          "ʔ",
+          "r",
+          "o˨",
+          "ʔ",
+          "r",
+          "u"
+        ]
+      },
+      "ipa": "ʔroʔuru",
+      "segs": [
+        "ʔ",
+        "r",
+        "o",
+        "ʔ",
+        "u",
+        "r",
+        "u"
+      ],
+      "form": "'ro'uru",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "o˨",
+          "to": "o"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 4,
+          "v": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "fruit",
+      "senses": [
+        "fruit"
+      ],
+      "pos": "n",
+      "domain": "plant",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "fruit",
+        "ipa": "mil",
+        "segs": [
+          "m",
+          "i",
+          "l"
+        ]
+      },
+      "ipa": "mil",
+      "segs": [
+        "m",
+        "i",
+        "l"
+      ],
+      "form": "mil",
+      "steps": []
+    },
+    {
+      "gloss": "seed",
+      "senses": [
+        "seed"
+      ],
+      "pos": "n",
+      "domain": "plant",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "seed",
+        "ipa": "ɴʔu˨",
+        "segs": [
+          "ɴ",
+          "ʔ",
+          "u˨"
+        ]
+      },
+      "ipa": "ŋuʔu",
+      "segs": [
+        "ŋ",
+        "u",
+        "ʔ",
+        "u"
+      ],
+      "form": "ngu'u",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ɴ",
+          "to": "ŋ"
+        },
+        {
+          "kind": "sound",
+          "from": "u˨",
+          "to": "u"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "leaf",
+      "senses": [
+        "leaf"
+      ],
+      "pos": "n",
+      "domain": "plant",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "leaf",
+        "ipa": "uʔowa",
+        "segs": [
+          "u",
+          "ʔ",
+          "o",
+          "w",
+          "a"
+        ]
+      },
+      "ipa": "uʔowa",
+      "segs": [
+        "u",
+        "ʔ",
+        "o",
+        "w",
+        "a"
+      ],
+      "form": "u'owa",
+      "steps": []
+    },
+    {
+      "gloss": "root",
+      "senses": [
+        "root"
+      ],
+      "pos": "n",
+      "domain": "plant",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "root",
+        "ipa": "ŋkʷu˦",
+        "segs": [
+          "ŋ",
+          "kʷ",
+          "u˦"
+        ]
+      },
+      "ipa": "ŋuŋu",
+      "segs": [
+        "ŋ",
+        "u",
+        "ŋ",
+        "u"
+      ],
+      "form": "ngungu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʷ",
+          "to": "ŋ"
+        },
+        {
+          "kind": "sound",
+          "from": "u˦",
+          "to": "u"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "bark",
+      "senses": [
+        "bark"
+      ],
+      "pos": "n",
+      "domain": "plant",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "bark",
+        "ipa": "bwə",
+        "segs": [
+          "b",
+          "w",
+          "ə"
+        ]
+      },
+      "ipa": "pwə",
+      "segs": [
+        "p",
+        "w",
+        "ə"
+      ],
+      "form": "pwe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "b",
+          "to": "p"
+        }
+      ]
+    },
+    {
+      "gloss": "flower",
+      "senses": [
+        "flower"
+      ],
+      "pos": "n",
+      "domain": "plant",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "flower",
+        "ipa": "wu",
+        "segs": [
+          "w",
+          "u"
+        ]
+      },
+      "ipa": "wu",
+      "segs": [
+        "w",
+        "u"
+      ],
+      "form": "wu",
+      "steps": []
+    },
+    {
+      "gloss": "grass",
+      "senses": [
+        "grass"
+      ],
+      "pos": "n",
+      "domain": "plant",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "grass",
+        "ipa": "ʔo˨ʔʔa˦",
+        "segs": [
+          "ʔ",
+          "o˨",
+          "ʔ",
+          "ʔ",
+          "a˦"
+        ]
+      },
+      "ipa": "ʔoʔaʔa",
+      "segs": [
+        "ʔ",
+        "o",
+        "ʔ",
+        "a",
+        "ʔ",
+        "a"
+      ],
+      "form": "'o'a'a",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "o˨",
+          "to": "o"
+        },
+        {
+          "kind": "sound",
+          "from": "a˦",
+          "to": "a"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 3,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "rope",
+      "senses": [
+        "rope"
+      ],
+      "pos": "n",
+      "domain": "tool",
+      "from": "ancient-misosn",
+      "source": {
+        "lang": "ancient-misosn",
+        "gloss": "rope",
+        "ipa": "narar",
+        "segs": [
+          "n",
+          "a",
+          "r",
+          "a",
+          "r"
+        ]
+      },
+      "ipa": "narar",
+      "segs": [
+        "n",
+        "a",
+        "r",
+        "a",
+        "r"
+      ],
+      "form": "narar",
+      "steps": []
+    },
+    {
+      "gloss": "skin",
+      "senses": [
+        "skin"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "skin",
+        "ipa": "nahh",
+        "segs": [
+          "n",
+          "a",
+          "h",
+          "h"
+        ]
+      },
+      "ipa": "nahaha",
+      "segs": [
+        "n",
+        "a",
+        "h",
+        "a",
+        "h",
+        "a"
+      ],
+      "form": "nahaha",
+      "steps": [
+        {
+          "kind": "final vowel",
+          "at": 3,
+          "v": "a"
+        },
+        {
+          "kind": "final vowel",
+          "at": 5,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "meat",
+      "senses": [
+        "meat"
+      ],
+      "pos": "n",
+      "domain": "food",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "meat",
+        "ipa": "fãmf",
+        "segs": [
+          "f",
+          "ã",
+          "m",
+          "f"
+        ]
+      },
+      "ipa": "famafa",
+      "segs": [
+        "f",
+        "a",
+        "m",
+        "a",
+        "f",
+        "a"
+      ],
+      "form": "famafa",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ã",
+          "to": "a"
+        },
+        {
+          "kind": "final vowel",
+          "at": 3,
+          "v": "a"
+        },
+        {
+          "kind": "final vowel",
+          "at": 5,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "blood",
+      "senses": [
+        "blood"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "ancient-misosn",
+      "source": {
+        "lang": "ancient-misosn",
+        "gloss": "blood",
+        "ipa": "faɣe̞˥f",
+        "segs": [
+          "f",
+          "a",
+          "ɣ",
+          "e̞˥",
+          "f"
+        ]
+      },
+      "ipa": "faxefe",
+      "segs": [
+        "f",
+        "a",
+        "x",
+        "e",
+        "f",
+        "e"
+      ],
+      "form": "fakhefe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ɣ",
+          "to": "x"
+        },
+        {
+          "kind": "sound",
+          "from": "e̞˥",
+          "to": "e"
+        },
+        {
+          "kind": "final vowel",
+          "at": 5,
+          "v": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "bone",
+      "senses": [
+        "bone"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "bone",
+        "ipa": "ut͡ɕwa",
+        "segs": [
+          "u",
+          "t͡ɕ",
+          "w",
+          "a"
+        ]
+      },
+      "ipa": "ut͡ʃawa",
+      "segs": [
+        "u",
+        "t͡ʃ",
+        "a",
+        "w",
+        "a"
+      ],
+      "form": "uchawa",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "t͡ɕ",
+          "to": "t͡ʃ"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 2,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "fat",
+      "senses": [
+        "fat"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "fat",
+        "ipa": "falɕe",
+        "segs": [
+          "f",
+          "a",
+          "l",
+          "ɕ",
+          "e"
+        ]
+      },
+      "ipa": "falɕe",
+      "segs": [
+        "f",
+        "a",
+        "l",
+        "ɕ",
+        "e"
+      ],
+      "form": "falshe",
+      "steps": []
+    },
+    {
+      "gloss": "egg",
+      "senses": [
+        "egg"
+      ],
+      "pos": "n",
+      "domain": "food",
+      "from": "etolic",
+      "source": {
+        "lang": "etolic",
+        "gloss": "egg",
+        "ipa": "ko̞ɾwo̞ɾukʷu",
+        "segs": [
+          "k",
+          "o̞",
+          "ɾ",
+          "w",
+          "o̞",
+          "ɾ",
+          "u",
+          "kʷ",
+          "u"
+        ]
+      },
+      "ipa": "ŋoɾowoɾuŋu",
+      "segs": [
+        "ŋ",
+        "o",
+        "ɾ",
+        "o",
+        "w",
+        "o",
+        "ɾ",
+        "u",
+        "ŋ",
+        "u"
+      ],
+      "form": "ngoroworungu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "k",
+          "to": "ŋ"
+        },
+        {
+          "kind": "sound",
+          "from": "o̞",
+          "to": "o"
+        },
+        {
+          "kind": "sound",
+          "from": "kʷ",
+          "to": "ŋ"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 3,
+          "v": "o"
+        }
+      ]
+    },
+    {
+      "gloss": "horn",
+      "senses": [
+        "horn"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "horn",
+        "ipa": "ufa˨",
+        "segs": [
+          "u",
+          "f",
+          "a˨"
+        ]
+      },
+      "ipa": "ufa",
+      "segs": [
+        "u",
+        "f",
+        "a"
+      ],
+      "form": "ufa",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "a˨",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "tail",
+      "senses": [
+        "tail"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "tail",
+        "ipa": "uʔo˨",
+        "segs": [
+          "u",
+          "ʔ",
+          "o˨"
+        ]
+      },
+      "ipa": "uʔo",
+      "segs": [
+        "u",
+        "ʔ",
+        "o"
+      ],
+      "form": "u'o",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "o˨",
+          "to": "o"
+        }
+      ]
+    },
+    {
+      "gloss": "feather",
+      "senses": [
+        "feather"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "ancient-misosn",
+      "source": {
+        "lang": "ancient-misosn",
+        "gloss": "feather",
+        "ipa": "kʰalealre˥fu",
+        "segs": [
+          "kʰ",
+          "a",
+          "l",
+          "e",
+          "a",
+          "l",
+          "r",
+          "e˥",
+          "f",
+          "u"
+        ]
+      },
+      "ipa": "ŋalealrefu",
+      "segs": [
+        "ŋ",
+        "a",
+        "l",
+        "e",
+        "a",
+        "l",
+        "r",
+        "e",
+        "f",
+        "u"
+      ],
+      "form": "ngalealrefu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "ŋ"
+        },
+        {
+          "kind": "sound",
+          "from": "e˥",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "hair",
+      "senses": [
+        "hair"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "hair",
+        "ipa": "ʔru",
+        "segs": [
+          "ʔ",
+          "r",
+          "u"
+        ]
+      },
+      "ipa": "ʔru",
+      "segs": [
+        "ʔ",
+        "r",
+        "u"
+      ],
+      "form": "'ru",
+      "steps": []
+    },
+    {
+      "gloss": "head",
+      "senses": [
+        "head"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "head",
+        "ipa": "ʔja",
+        "segs": [
+          "ʔ",
+          "j",
+          "a"
+        ]
+      },
+      "ipa": "ʔja",
+      "segs": [
+        "ʔ",
+        "j",
+        "a"
+      ],
+      "form": "'ya",
+      "steps": []
+    },
+    {
+      "gloss": "ear",
+      "senses": [
+        "ear"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "ear",
+        "ipa": "d͡ʒa˥f",
+        "segs": [
+          "d͡ʒ",
+          "a˥",
+          "f"
+        ]
+      },
+      "ipa": "t͡ʃafa",
+      "segs": [
+        "t͡ʃ",
+        "a",
+        "f",
+        "a"
+      ],
+      "form": "chafa",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "d͡ʒ",
+          "to": "t͡ʃ"
+        },
+        {
+          "kind": "sound",
+          "from": "a˥",
+          "to": "a"
+        },
+        {
+          "kind": "final vowel",
+          "at": 3,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "eye",
+      "senses": [
+        "eye"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "eye",
+        "ipa": "ɡfi˥w",
+        "segs": [
+          "ɡ",
+          "f",
+          "i˥",
+          "w"
+        ]
+      },
+      "ipa": "ŋifiw",
+      "segs": [
+        "ŋ",
+        "i",
+        "f",
+        "i",
+        "w"
+      ],
+      "form": "ngifiw",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ɡ",
+          "to": "ŋ"
+        },
+        {
+          "kind": "sound",
+          "from": "i˥",
+          "to": "i"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "nose",
+      "senses": [
+        "nose"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "nose",
+        "ipa": "rəraː˥r",
+        "segs": [
+          "r",
+          "ə",
+          "r",
+          "aː˥",
+          "r"
+        ]
+      },
+      "ipa": "rərar",
+      "segs": [
+        "r",
+        "ə",
+        "r",
+        "a",
+        "r"
+      ],
+      "form": "rerar",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "aː˥",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "mouth",
+      "senses": [
+        "mouth"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "etolic",
+      "source": {
+        "lang": "etolic",
+        "gloss": "mouth",
+        "ipa": "pmiʔʔaʃo̞",
+        "segs": [
+          "p",
+          "m",
+          "i",
+          "ʔ",
+          "ʔ",
+          "a",
+          "ʃ",
+          "o̞"
+        ]
+      },
+      "ipa": "pimiʔaʔaʃo",
+      "segs": [
+        "p",
+        "i",
+        "m",
+        "i",
+        "ʔ",
+        "a",
+        "ʔ",
+        "a",
+        "ʃ",
+        "o"
+      ],
+      "form": "pimi'a'asho",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "o̞",
+          "to": "o"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "i"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 5,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "tooth",
+      "senses": [
+        "tooth"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "tooth",
+        "ipa": "balfmik",
+        "segs": [
+          "b",
+          "a",
+          "l",
+          "f",
+          "m",
+          "i",
+          "k"
+        ]
+      },
+      "ipa": "palfimiŋi",
+      "segs": [
+        "p",
+        "a",
+        "l",
+        "f",
+        "i",
+        "m",
+        "i",
+        "ŋ",
+        "i"
+      ],
+      "form": "palfimingi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "b",
+          "to": "p"
+        },
+        {
+          "kind": "sound",
+          "from": "k",
+          "to": "ŋ"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 4,
+          "v": "i"
+        },
+        {
+          "kind": "final vowel",
+          "at": 8,
+          "v": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "tongue",
+      "senses": [
+        "tongue"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "ancient-misosn",
+      "source": {
+        "lang": "ancient-misosn",
+        "gloss": "tongue",
+        "ipa": "se̞˥ɣe˥fu",
+        "segs": [
+          "s",
+          "e̞˥",
+          "ɣ",
+          "e˥",
+          "f",
+          "u"
+        ]
+      },
+      "ipa": "ʃexefu",
+      "segs": [
+        "ʃ",
+        "e",
+        "x",
+        "e",
+        "f",
+        "u"
+      ],
+      "form": "shekhefu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "s",
+          "to": "ʃ"
+        },
+        {
+          "kind": "sound",
+          "from": "e̞˥",
+          "to": "e"
+        },
+        {
+          "kind": "sound",
+          "from": "ɣ",
+          "to": "x"
+        },
+        {
+          "kind": "sound",
+          "from": "e˥",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "fingernail",
+      "senses": [
+        "fingernail"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "ancient-misosn",
+      "source": {
+        "lang": "ancient-misosn",
+        "gloss": "fingernail",
+        "ipa": "nalre˥",
+        "segs": [
+          "n",
+          "a",
+          "l",
+          "r",
+          "e˥"
+        ]
+      },
+      "ipa": "nalre",
+      "segs": [
+        "n",
+        "a",
+        "l",
+        "r",
+        "e"
+      ],
+      "form": "nalre",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "e˥",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "foot",
+      "senses": [
+        "foot"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "foot",
+        "ipa": "uʃu˦",
+        "segs": [
+          "u",
+          "ʃ",
+          "u˦"
+        ]
+      },
+      "ipa": "uʃu",
+      "segs": [
+        "u",
+        "ʃ",
+        "u"
+      ],
+      "form": "ushu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˦",
+          "to": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "leg",
+      "senses": [
+        "leg"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "leg",
+        "ipa": "ke",
+        "segs": [
+          "k",
+          "e"
+        ]
+      },
+      "ipa": "ŋe",
+      "segs": [
+        "ŋ",
+        "e"
+      ],
+      "form": "nge",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "k",
+          "to": "ŋ"
+        }
+      ]
+    },
+    {
+      "gloss": "knee",
+      "senses": [
+        "knee"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "etolic",
+      "source": {
+        "lang": "etolic",
+        "gloss": "knee",
+        "ipa": "pje",
+        "segs": [
+          "p",
+          "j",
+          "e"
+        ]
+      },
+      "ipa": "pje",
+      "segs": [
+        "p",
+        "j",
+        "e"
+      ],
+      "form": "pye",
+      "steps": []
+    },
+    {
+      "gloss": "hand",
+      "senses": [
+        "hand"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "ancient-misosn",
+      "source": {
+        "lang": "ancient-misosn",
+        "gloss": "hand",
+        "ipa": "re̞sne̞˥f",
+        "segs": [
+          "r",
+          "e̞",
+          "s",
+          "n",
+          "e̞˥",
+          "f"
+        ]
+      },
+      "ipa": "reʃenefe",
+      "segs": [
+        "r",
+        "e",
+        "ʃ",
+        "e",
+        "n",
+        "e",
+        "f",
+        "e"
+      ],
+      "form": "reshenefe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "e̞",
+          "to": "e"
+        },
+        {
+          "kind": "sound",
+          "from": "s",
+          "to": "ʃ"
+        },
+        {
+          "kind": "sound",
+          "from": "e̞˥",
+          "to": "e"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 3,
+          "v": "e"
+        },
+        {
+          "kind": "final vowel",
+          "at": 7,
+          "v": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "wing",
+      "senses": [
+        "wing"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "etolic",
+      "source": {
+        "lang": "etolic",
+        "gloss": "wing",
+        "ipa": "ihakʷkʷu",
+        "segs": [
+          "i",
+          "h",
+          "a",
+          "kʷ",
+          "kʷ",
+          "u"
+        ]
+      },
+      "ipa": "ihaŋuŋu",
+      "segs": [
+        "i",
+        "h",
+        "a",
+        "ŋ",
+        "u",
+        "ŋ",
+        "u"
+      ],
+      "form": "ihangungu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʷ",
+          "to": "ŋ"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 4,
+          "v": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "belly",
+      "senses": [
+        "belly"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "belly",
+        "ipa": "nɾʲa",
+        "segs": [
+          "n",
+          "ɾʲ",
+          "a"
+        ]
+      },
+      "ipa": "nɾa",
+      "segs": [
+        "n",
+        "ɾ",
+        "a"
+      ],
+      "form": "nra",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ɾʲ",
+          "to": "ɾ"
+        }
+      ]
+    },
+    {
+      "gloss": "guts",
+      "senses": [
+        "guts"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "guts",
+        "ipa": "lʲəfi˦",
+        "segs": [
+          "lʲ",
+          "ə",
+          "f",
+          "i˦"
+        ]
+      },
+      "ipa": "ləfi",
+      "segs": [
+        "l",
+        "ə",
+        "f",
+        "i"
+      ],
+      "form": "lefi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        },
+        {
+          "kind": "sound",
+          "from": "i˦",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "neck",
+      "senses": [
+        "neck"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "neck",
+        "ipa": "kʷuʃu˦",
+        "segs": [
+          "kʷ",
+          "u",
+          "ʃ",
+          "u˦"
+        ]
+      },
+      "ipa": "ŋuʃu",
+      "segs": [
+        "ŋ",
+        "u",
+        "ʃ",
+        "u"
+      ],
+      "form": "ngushu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʷ",
+          "to": "ŋ"
+        },
+        {
+          "kind": "sound",
+          "from": "u˦",
+          "to": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "back",
+      "senses": [
+        "back"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "back",
+        "ipa": "hnabɡa˥k",
+        "segs": [
+          "h",
+          "n",
+          "a",
+          "b",
+          "ɡ",
+          "a˥",
+          "k"
+        ]
+      },
+      "ipa": "hanapaŋaŋa",
+      "segs": [
+        "h",
+        "a",
+        "n",
+        "a",
+        "p",
+        "a",
+        "ŋ",
+        "a",
+        "ŋ",
+        "a"
+      ],
+      "form": "hanapanganga",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "b",
+          "to": "p"
+        },
+        {
+          "kind": "sound",
+          "from": "ɡ",
+          "to": "ŋ"
+        },
+        {
+          "kind": "sound",
+          "from": "a˥",
+          "to": "a"
+        },
+        {
+          "kind": "sound",
+          "from": "k",
+          "to": "ŋ"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "a"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 5,
+          "v": "a"
+        },
+        {
+          "kind": "final vowel",
+          "at": 9,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "breast",
+      "senses": [
+        "breast"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "breast",
+        "ipa": "ɡe˥r",
+        "segs": [
+          "ɡ",
+          "e˥",
+          "r"
+        ]
+      },
+      "ipa": "ŋer",
+      "segs": [
+        "ŋ",
+        "e",
+        "r"
+      ],
+      "form": "nger",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ɡ",
+          "to": "ŋ"
+        },
+        {
+          "kind": "sound",
+          "from": "e˥",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "heart",
+      "senses": [
+        "heart"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "heart",
+        "ipa": "upu",
+        "segs": [
+          "u",
+          "p",
+          "u"
+        ]
+      },
+      "ipa": "upu",
+      "segs": [
+        "u",
+        "p",
+        "u"
+      ],
+      "form": "upu",
+      "steps": []
+    },
+    {
+      "gloss": "liver",
+      "senses": [
+        "liver"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "liver",
+        "ipa": "twə",
+        "segs": [
+          "t",
+          "w",
+          "ə"
+        ]
+      },
+      "ipa": "t͡ʃwə",
+      "segs": [
+        "t͡ʃ",
+        "w",
+        "ə"
+      ],
+      "form": "chwe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "t",
+          "to": "t͡ʃ"
+        }
+      ]
+    },
+    {
+      "gloss": "bite",
+      "senses": [
+        "bite"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "bite",
+        "ipa": "hi˦hi˨",
+        "segs": [
+          "h",
+          "i˦",
+          "h",
+          "i˨"
+        ]
+      },
+      "ipa": "hihi",
+      "segs": [
+        "h",
+        "i",
+        "h",
+        "i"
+      ],
+      "form": "hihi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˦",
+          "to": "i"
+        },
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "suck",
+      "senses": [
+        "suck"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "suck",
+        "ipa": "həhi˨",
+        "segs": [
+          "h",
+          "ə",
+          "h",
+          "i˨"
+        ]
+      },
+      "ipa": "həhi",
+      "segs": [
+        "h",
+        "ə",
+        "h",
+        "i"
+      ],
+      "form": "hehi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "spit",
+      "senses": [
+        "spit"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "spit",
+        "ipa": "ʔe˦hi˨",
+        "segs": [
+          "ʔ",
+          "e˦",
+          "h",
+          "i˨"
+        ]
+      },
+      "ipa": "ʔehi",
+      "segs": [
+        "ʔ",
+        "e",
+        "h",
+        "i"
+      ],
+      "form": "'ehi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "e˦",
+          "to": "e"
+        },
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "vomit",
+      "senses": [
+        "vomit"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "ancient-misosn",
+      "source": {
+        "lang": "ancient-misosn",
+        "gloss": "vomit",
+        "ipa": "ne̞na˥ɸ",
+        "segs": [
+          "n",
+          "e̞",
+          "n",
+          "a˥",
+          "ɸ"
+        ]
+      },
+      "ipa": "nenaɸa",
+      "segs": [
+        "n",
+        "e",
+        "n",
+        "a",
+        "ɸ",
+        "a"
+      ],
+      "form": "nenafa",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "e̞",
+          "to": "e"
+        },
+        {
+          "kind": "sound",
+          "from": "a˥",
+          "to": "a"
+        },
+        {
+          "kind": "final vowel",
+          "at": 5,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "blow",
+      "senses": [
+        "blow"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "blow",
+        "ipa": "na˥l",
+        "segs": [
+          "n",
+          "a˥",
+          "l"
+        ]
+      },
+      "ipa": "nal",
+      "segs": [
+        "n",
+        "a",
+        "l"
+      ],
+      "form": "nal",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "a˥",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "breathe",
+      "senses": [
+        "breathe"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "breathe",
+        "ipa": "ɕaɡ",
+        "segs": [
+          "ɕ",
+          "a",
+          "ɡ"
+        ]
+      },
+      "ipa": "ɕaŋa",
+      "segs": [
+        "ɕ",
+        "a",
+        "ŋ",
+        "a"
+      ],
+      "form": "shanga",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ɡ",
+          "to": "ŋ"
+        },
+        {
+          "kind": "final vowel",
+          "at": 3,
+          "v": "a"
+        },
+        {
+          "kind": "homophony avoided",
+          "note": "Proto-Kino's word sounded like another pidgin word"
+        }
+      ]
+    },
+    {
+      "gloss": "laugh",
+      "senses": [
+        "laugh"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "laugh",
+        "ipa": "oːhi˨",
+        "segs": [
+          "oː",
+          "h",
+          "i˨"
+        ]
+      },
+      "ipa": "ohi",
+      "segs": [
+        "o",
+        "h",
+        "i"
+      ],
+      "form": "ohi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "oː",
+          "to": "o"
+        },
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "hear",
+      "senses": [
+        "hear"
+      ],
+      "pos": "v",
+      "domain": "perception",
+      "from": "ancient-misosn",
+      "source": {
+        "lang": "ancient-misosn",
+        "gloss": "hear",
+        "ipa": "ʑĩmpeare",
+        "segs": [
+          "ʑ",
+          "ĩ",
+          "m",
+          "p",
+          "e",
+          "a",
+          "r",
+          "e"
+        ]
+      },
+      "ipa": "ɕimpeare",
+      "segs": [
+        "ɕ",
+        "i",
+        "m",
+        "p",
+        "e",
+        "a",
+        "r",
+        "e"
+      ],
+      "form": "shimpeare",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ʑ",
+          "to": "ɕ"
+        },
+        {
+          "kind": "sound",
+          "from": "ĩ",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "know",
+      "senses": [
+        "know"
+      ],
+      "pos": "v",
+      "domain": "cognition",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "know",
+        "ipa": "məfrã˥",
+        "segs": [
+          "m",
+          "ə",
+          "f",
+          "r",
+          "ã˥"
+        ]
+      },
+      "ipa": "məfara",
+      "segs": [
+        "m",
+        "ə",
+        "f",
+        "a",
+        "r",
+        "a"
+      ],
+      "form": "mefara",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ã˥",
+          "to": "a"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 3,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "think",
+      "senses": [
+        "think"
+      ],
+      "pos": "v",
+      "domain": "cognition",
+      "from": "ancient-misosn",
+      "source": {
+        "lang": "ancient-misosn",
+        "gloss": "think",
+        "ipa": "feareare",
+        "segs": [
+          "f",
+          "e",
+          "a",
+          "r",
+          "e",
+          "a",
+          "r",
+          "e"
+        ]
+      },
+      "ipa": "feareare",
+      "segs": [
+        "f",
+        "e",
+        "a",
+        "r",
+        "e",
+        "a",
+        "r",
+        "e"
+      ],
+      "form": "feareare",
+      "steps": []
+    },
+    {
+      "gloss": "smell",
+      "senses": [
+        "smell"
+      ],
+      "pos": "v",
+      "domain": "perception",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "smell",
+        "ipa": "pt͡ɕa˦",
+        "segs": [
+          "p",
+          "t͡ɕ",
+          "a˦"
+        ]
+      },
+      "ipa": "pat͡ʃa",
+      "segs": [
+        "p",
+        "a",
+        "t͡ʃ",
+        "a"
+      ],
+      "form": "pacha",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "t͡ɕ",
+          "to": "t͡ʃ"
+        },
+        {
+          "kind": "sound",
+          "from": "a˦",
+          "to": "a"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "fear",
+      "senses": [
+        "fear"
+      ],
+      "pos": "v",
+      "domain": "cognition",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "fear",
+        "ipa": "kkuh",
+        "segs": [
+          "k",
+          "k",
+          "u",
+          "h"
+        ]
+      },
+      "ipa": "ŋuŋuhu",
+      "segs": [
+        "ŋ",
+        "u",
+        "ŋ",
+        "u",
+        "h",
+        "u"
+      ],
+      "form": "ngunguhu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "k",
+          "to": "ŋ"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "u"
+        },
+        {
+          "kind": "final vowel",
+          "at": 5,
+          "v": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "sleep",
+      "senses": [
+        "sleep"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "sleep",
+        "ipa": "mukhal",
+        "segs": [
+          "m",
+          "u",
+          "k",
+          "h",
+          "a",
+          "l"
+        ]
+      },
+      "ipa": "muŋahal",
+      "segs": [
+        "m",
+        "u",
+        "ŋ",
+        "a",
+        "h",
+        "a",
+        "l"
+      ],
+      "form": "mungahal",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "k",
+          "to": "ŋ"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 3,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "live",
+      "senses": [
+        "live"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "live",
+        "ipa": "wnʲaʃhi˨",
+        "segs": [
+          "w",
+          "nʲ",
+          "a",
+          "ʃ",
+          "h",
+          "i˨"
+        ]
+      },
+      "ipa": "wanaʃihi",
+      "segs": [
+        "w",
+        "a",
+        "n",
+        "a",
+        "ʃ",
+        "i",
+        "h",
+        "i"
+      ],
+      "form": "wanashihi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        },
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "a"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 5,
+          "v": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "die",
+      "senses": [
+        "die"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "die",
+        "ipa": "fohi˨",
+        "segs": [
+          "f",
+          "o",
+          "h",
+          "i˨"
+        ]
+      },
+      "ipa": "fohi",
+      "segs": [
+        "f",
+        "o",
+        "h",
+        "i"
+      ],
+      "form": "fohi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        },
+        {
+          "kind": "homophony avoided",
+          "note": "Casan's word sounded like another pidgin word"
+        }
+      ]
+    },
+    {
+      "gloss": "kill",
+      "senses": [
+        "kill"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "kill",
+        "ipa": "wʔiː˨hi˨",
+        "segs": [
+          "w",
+          "ʔ",
+          "iː˨",
+          "h",
+          "i˨"
+        ]
+      },
+      "ipa": "wiʔihi",
+      "segs": [
+        "w",
+        "i",
+        "ʔ",
+        "i",
+        "h",
+        "i"
+      ],
+      "form": "wi'ihi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "iː˨",
+          "to": "i"
+        },
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "fight",
+      "senses": [
+        "fight"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "fight",
+        "ipa": "tʲhi˨",
+        "segs": [
+          "tʲ",
+          "h",
+          "i˨"
+        ]
+      },
+      "ipa": "t͡ʃihi",
+      "segs": [
+        "t͡ʃ",
+        "i",
+        "h",
+        "i"
+      ],
+      "form": "chihi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "tʲ",
+          "to": "t͡ʃ"
+        },
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "hunt",
+      "senses": [
+        "hunt"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "etolic",
+      "source": {
+        "lang": "etolic",
+        "gloss": "hunt",
+        "ipa": "cwo̞cɾu",
+        "segs": [
+          "c",
+          "w",
+          "o̞",
+          "c",
+          "ɾ",
+          "u"
+        ]
+      },
+      "ipa": "t͡ʃwot͡ʃuɾu",
+      "segs": [
+        "t͡ʃ",
+        "w",
+        "o",
+        "t͡ʃ",
+        "u",
+        "ɾ",
+        "u"
+      ],
+      "form": "chwochuru",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "c",
+          "to": "t͡ʃ"
+        },
+        {
+          "kind": "sound",
+          "from": "o̞",
+          "to": "o"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 4,
+          "v": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "hit",
+      "senses": [
+        "hit"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "hit",
+        "ipa": "həfo˨hi˨",
+        "segs": [
+          "h",
+          "ə",
+          "f",
+          "o˨",
+          "h",
+          "i˨"
+        ]
+      },
+      "ipa": "həfohi",
+      "segs": [
+        "h",
+        "ə",
+        "f",
+        "o",
+        "h",
+        "i"
+      ],
+      "form": "hefohi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "o˨",
+          "to": "o"
+        },
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "cut",
+      "senses": [
+        "cut"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "cut",
+        "ipa": "mura˥h",
+        "segs": [
+          "m",
+          "u",
+          "r",
+          "a˥",
+          "h"
+        ]
+      },
+      "ipa": "muraha",
+      "segs": [
+        "m",
+        "u",
+        "r",
+        "a",
+        "h",
+        "a"
+      ],
+      "form": "muraha",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "a˥",
+          "to": "a"
+        },
+        {
+          "kind": "final vowel",
+          "at": 5,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "split",
+      "senses": [
+        "split"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "ancient-misosn",
+      "source": {
+        "lang": "ancient-misosn",
+        "gloss": "split",
+        "ipa": "nũnre",
+        "segs": [
+          "n",
+          "ũ",
+          "n",
+          "r",
+          "e"
+        ]
+      },
+      "ipa": "nunre",
+      "segs": [
+        "n",
+        "u",
+        "n",
+        "r",
+        "e"
+      ],
+      "form": "nunre",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ũ",
+          "to": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "stab",
+      "senses": [
+        "stab"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "stab",
+        "ipa": "lwaːhr",
+        "segs": [
+          "l",
+          "w",
+          "aː",
+          "h",
+          "r"
+        ]
+      },
+      "ipa": "lwahara",
+      "segs": [
+        "l",
+        "w",
+        "a",
+        "h",
+        "a",
+        "r",
+        "a"
+      ],
+      "form": "lwahara",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "aː",
+          "to": "a"
+        },
+        {
+          "kind": "final vowel",
+          "at": 4,
+          "v": "a"
+        },
+        {
+          "kind": "final vowel",
+          "at": 6,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "scratch",
+      "senses": [
+        "scratch"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "scratch",
+        "ipa": "louʔʔi˨hi˨",
+        "segs": [
+          "l",
+          "o",
+          "u",
+          "ʔ",
+          "ʔ",
+          "i˨",
+          "h",
+          "i˨"
+        ]
+      },
+      "ipa": "louʔiʔihi",
+      "segs": [
+        "l",
+        "o",
+        "u",
+        "ʔ",
+        "i",
+        "ʔ",
+        "i",
+        "h",
+        "i"
+      ],
+      "form": "lou'i'ihi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 4,
+          "v": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "dig",
+      "senses": [
+        "dig"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "dig",
+        "ipa": "kul",
+        "segs": [
+          "k",
+          "u",
+          "l"
+        ]
+      },
+      "ipa": "ŋul",
+      "segs": [
+        "ŋ",
+        "u",
+        "l"
+      ],
+      "form": "ngul",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "k",
+          "to": "ŋ"
+        }
+      ]
+    },
+    {
+      "gloss": "swim",
+      "senses": [
+        "swim"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "swim",
+        "ipa": "ʔləhi˨",
+        "segs": [
+          "ʔ",
+          "l",
+          "ə",
+          "h",
+          "i˨"
+        ]
+      },
+      "ipa": "ʔləhi",
+      "segs": [
+        "ʔ",
+        "l",
+        "ə",
+        "h",
+        "i"
+      ],
+      "form": "'lehi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "fly",
+      "senses": [
+        "fly"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "ancient-misosn",
+      "source": {
+        "lang": "ancient-misosn",
+        "gloss": "fly",
+        "ipa": "həθjarr",
+        "segs": [
+          "h",
+          "ə",
+          "θ",
+          "j",
+          "a",
+          "r",
+          "r"
+        ]
+      },
+      "ipa": "həfajarara",
+      "segs": [
+        "h",
+        "ə",
+        "f",
+        "a",
+        "j",
+        "a",
+        "r",
+        "a",
+        "r",
+        "a"
+      ],
+      "form": "hefayarara",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "θ",
+          "to": "f"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 3,
+          "v": "a"
+        },
+        {
+          "kind": "final vowel",
+          "at": 7,
+          "v": "a"
+        },
+        {
+          "kind": "final vowel",
+          "at": 9,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "lie (down)",
+      "senses": [
+        "lie (down)"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "etolic",
+      "source": {
+        "lang": "etolic",
+        "gloss": "lie (down)",
+        "ipa": "nuwɾu",
+        "segs": [
+          "n",
+          "u",
+          "w",
+          "ɾ",
+          "u"
+        ]
+      },
+      "ipa": "nuwɾu",
+      "segs": [
+        "n",
+        "u",
+        "w",
+        "ɾ",
+        "u"
+      ],
+      "form": "nuwru",
+      "steps": []
+    },
+    {
+      "gloss": "sit",
+      "senses": [
+        "sit"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "etolic",
+      "source": {
+        "lang": "etolic",
+        "gloss": "sit",
+        "ipa": "paɾu",
+        "segs": [
+          "p",
+          "a",
+          "ɾ",
+          "u"
+        ]
+      },
+      "ipa": "paɾu",
+      "segs": [
+        "p",
+        "a",
+        "ɾ",
+        "u"
+      ],
+      "form": "paru",
+      "steps": []
+    },
+    {
+      "gloss": "stand",
+      "senses": [
+        "stand"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "stand",
+        "ipa": "dade",
+        "segs": [
+          "d",
+          "a",
+          "d",
+          "e"
+        ]
+      },
+      "ipa": "nane",
+      "segs": [
+        "n",
+        "a",
+        "n",
+        "e"
+      ],
+      "form": "nane",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "d",
+          "to": "n"
+        }
+      ]
+    },
+    {
+      "gloss": "turn",
+      "senses": [
+        "turn"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "proto-kino",
+      "source": {
+        "lang": "proto-kino",
+        "gloss": "turn",
+        "ipa": "uwho˦hi˨",
+        "segs": [
+          "u",
+          "w",
+          "h",
+          "o˦",
+          "h",
+          "i˨"
+        ]
+      },
+      "ipa": "uwhohi",
+      "segs": [
+        "u",
+        "w",
+        "h",
+        "o",
+        "h",
+        "i"
+      ],
+      "form": "uwhohi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "o˦",
+          "to": "o"
+        },
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "fall",
+      "senses": [
+        "fall"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "casan",
+      "source": {
+        "lang": "casan",
+        "gloss": "fall",
+        "ipa": "mudhunfla˥d",
+        "segs": [
+          "m",
+          "u",
+          "d",
+          "h",
+          "u",
+          "n",
+          "f",
+          "l",
+          "a˥",
+          "d"
+        ]
+      },
+      "ipa": "munhunflan",
+      "segs": [
+        "m",
+        "u",
+        "n",
+        "h",
+        "u",
+        "n",
+        "f",
+        "l",
+        "a",
+        "n"
+      ],
+      "form": "munhunflan",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "d",
+          "to": "n"
+        },
+        {
+          "kind": "sound",
+          "from": "a˥",
+          "to": "a"
+        }
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "english": "I give you fish.",
+      "words": [
+        {
+          "form": "chasheru",
+          "ipa": "t͡ʃaʃeru",
+          "gloss": "I"
+        },
+        {
+          "form": "chu",
+          "ipa": "t͡ʃu",
+          "gloss": "give"
+        },
+        {
+          "form": "shi",
+          "ipa": "ɕi",
+          "gloss": "you (sg)"
+        },
+        {
+          "form": "wange'e",
+          "ipa": "waŋeʔe",
+          "gloss": "fish"
+        }
+      ],
+      "form": "chasheru chu shi wange'e.",
+      "ipa": "t͡ʃaʃeru t͡ʃu ɕi waŋeʔe",
+      "gloss": "I give you (sg) fish"
+    },
+    {
+      "english": "Do you want cloth?",
+      "words": [
+        {
+          "form": "shi",
+          "ipa": "ɕi",
+          "gloss": "you (sg)"
+        },
+        {
+          "form": "iha",
+          "ipa": "iha",
+          "gloss": "want"
+        },
+        {
+          "form": "fa'ero",
+          "ipa": "faʔero",
+          "gloss": "cloth"
+        }
+      ],
+      "form": "shi iha fa'ero?",
+      "ipa": "ɕi iha faʔero?",
+      "gloss": "you (sg) want cloth"
+    },
+    {
+      "english": "This boat is big.",
+      "words": [
+        {
+          "form": "'eshehere",
+          "ipa": "ʔeʃehere",
+          "gloss": "this"
+        },
+        {
+          "form": "cha",
+          "ipa": "t͡ʃa",
+          "gloss": "boat"
+        },
+        {
+          "form": "'ola",
+          "ipa": "ʔola",
+          "gloss": "big"
+        }
+      ],
+      "form": "'eshehere cha 'ola.",
+      "ipa": "ʔeʃehere t͡ʃa ʔola",
+      "gloss": "this boat big"
+    },
+    {
+      "english": "The man did not see the ship.",
+      "words": [
+        {
+          "form": "nakhengosho",
+          "ipa": "naxeŋoɕo",
+          "gloss": "man (human)"
+        },
+        {
+          "form": "ru",
+          "ipa": "ru",
+          "gloss": "not"
+        },
+        {
+          "form": "nahi",
+          "ipa": "nahi",
+          "gloss": "see"
+        },
+        {
+          "form": "rechichapan",
+          "ipa": "rət͡ʃit͡ʃapan",
+          "gloss": "ship"
+        }
+      ],
+      "form": "nakhengosho ru nahi rechichapan.",
+      "ipa": "naxeŋoɕo ru nahi rət͡ʃit͡ʃapan",
+      "gloss": "man (human) not see ship"
+    },
+    {
+      "english": "Tomorrow we go to the market.",
+      "words": [
+        {
+          "form": "wesha",
+          "ipa": "weɕa",
+          "gloss": "tomorrow"
+        },
+        {
+          "form": "chasheru hri",
+          "ipa": "t͡ʃaʃeru hri",
+          "gloss": "we"
+        },
+        {
+          "form": "fuhu",
+          "ipa": "fuhu",
+          "gloss": "go"
+        },
+        {
+          "form": "ngofomaangeshenye",
+          "ipa": "ŋofomaaŋeʃenje",
+          "gloss": "to"
+        },
+        {
+          "form": "chi",
+          "ipa": "t͡ʃi",
+          "gloss": "market"
+        }
+      ],
+      "form": "wesha chasheru hri fuhu ngofomaangeshenye chi.",
+      "ipa": "weɕa t͡ʃaʃeru hri fuhu ŋofomaaŋeʃenje t͡ʃi",
+      "gloss": "tomorrow we go to market"
+    },
+    {
+      "english": "What do you want?",
+      "words": [
+        {
+          "form": "shi",
+          "ipa": "ɕi",
+          "gloss": "you (sg)"
+        },
+        {
+          "form": "iha",
+          "ipa": "iha",
+          "gloss": "want"
+        },
+        {
+          "form": "'i",
+          "ipa": "ʔi",
+          "gloss": "what"
+        }
+      ],
+      "form": "shi iha 'i?",
+      "ipa": "ɕi iha ʔi?",
+      "gloss": "you (sg) want what"
+    },
+    {
+      "english": "Give me water.",
+      "words": [
+        {
+          "form": "chu",
+          "ipa": "t͡ʃu",
+          "gloss": "give"
+        },
+        {
+          "form": "chasheru",
+          "ipa": "t͡ʃaʃeru",
+          "gloss": "I"
+        },
+        {
+          "form": "uhana",
+          "ipa": "uhana",
+          "gloss": "water"
+        }
+      ],
+      "form": "chu chasheru uhana.",
+      "ipa": "t͡ʃu t͡ʃaʃeru uhana",
+      "gloss": "give I water"
+    },
+    {
+      "english": "The price is good.",
+      "words": [
+        {
+          "form": "nrechara",
+          "ipa": "nrət͡ʃara",
+          "gloss": "price"
+        },
+        {
+          "form": "chifi",
+          "ipa": "t͡ʃiɸi",
+          "gloss": "good"
+        }
+      ],
+      "form": "nrechara chifi.",
+      "ipa": "nrət͡ʃara t͡ʃiɸi",
+      "gloss": "price good"
+    }
+  ],
+  "leaves": [
+    {
+      "lang": "proto-kino",
+      "loans": [
+        {
+          "gloss": "sell",
+          "form": "meshashearofolpe",
+          "ipa": "meɕaʃearoɸolpe",
+          "origin": "ancient-misosn"
+        },
+        {
+          "gloss": "trade",
+          "form": "nokharear",
+          "ipa": "noxarear",
+          "origin": "ancient-misosn"
+        },
+        {
+          "gloss": "price",
+          "form": "nrechara",
+          "ipa": "nrət͡ʃara",
+          "origin": "casan"
+        },
+        {
+          "gloss": "money",
+          "form": "pafeare",
+          "ipa": "paɸeare",
+          "origin": "ancient-misosn"
+        },
+        {
+          "gloss": "merchant",
+          "form": "ehunushu",
+          "ipa": "ehunuɕu",
+          "origin": "casan"
+        },
+        {
+          "gloss": "silver",
+          "form": "chehuhu",
+          "ipa": "t͡ʃehuhu",
+          "origin": "etolic"
+        },
+        {
+          "gloss": "ship",
+          "form": "rechichapan",
+          "ipa": "rət͡ʃit͡ʃapan",
+          "origin": "casan"
+        },
+        {
+          "gloss": "knife",
+          "form": "shanarukhu",
+          "ipa": "ɕanaruxu",
+          "origin": "ancient-misosn"
+        }
+      ]
+    },
+    {
+      "lang": "casan",
+      "loans": [
+        {
+          "gloss": "buy",
+          "form": "lo",
+          "ipa": "lo",
+          "origin": "proto-kino"
+        },
+        {
+          "gloss": "sell",
+          "form": "meshashearofolpe",
+          "ipa": "meɕaʃearoɸolpe",
+          "origin": "ancient-misosn"
+        },
+        {
+          "gloss": "trade",
+          "form": "nokharear",
+          "ipa": "noxarear",
+          "origin": "ancient-misosn"
+        },
+        {
+          "gloss": "pay",
+          "form": "hefu",
+          "ipa": "həɸu",
+          "origin": "proto-kino"
+        },
+        {
+          "gloss": "money",
+          "form": "pafeare",
+          "ipa": "paɸeare",
+          "origin": "ancient-misosn"
+        },
+        {
+          "gloss": "market",
+          "form": "chi",
+          "ipa": "t͡ʃi",
+          "origin": "proto-kino"
+        },
+        {
+          "gloss": "gold",
+          "form": "'umuochawa",
+          "ipa": "ʔumuot͡ʃawa",
+          "origin": "proto-kino"
+        },
+        {
+          "gloss": "silver",
+          "form": "chehuhu",
+          "ipa": "t͡ʃehuhu",
+          "origin": "etolic"
+        }
+      ]
+    },
+    {
+      "lang": "ancient-misosn",
+      "loans": [
+        {
+          "gloss": "buy",
+          "form": "lo",
+          "ipa": "lo",
+          "origin": "proto-kino"
+        },
+        {
+          "gloss": "pay",
+          "form": "hefu",
+          "ipa": "həɸu",
+          "origin": "proto-kino"
+        },
+        {
+          "gloss": "price",
+          "form": "nrechara",
+          "ipa": "nrət͡ʃara",
+          "origin": "casan"
+        },
+        {
+          "gloss": "market",
+          "form": "chi",
+          "ipa": "t͡ʃi",
+          "origin": "proto-kino"
+        },
+        {
+          "gloss": "merchant",
+          "form": "ehunushu",
+          "ipa": "ehunuɕu",
+          "origin": "casan"
+        },
+        {
+          "gloss": "gold",
+          "form": "'umuochawa",
+          "ipa": "ʔumuot͡ʃawa",
+          "origin": "proto-kino"
+        },
+        {
+          "gloss": "silver",
+          "form": "chehuhu",
+          "ipa": "t͡ʃehuhu",
+          "origin": "etolic"
+        },
+        {
+          "gloss": "debt",
+          "form": "hekho",
+          "ipa": "həxo",
+          "origin": "proto-kino"
+        }
+      ]
+    },
+    {
+      "lang": "etolic",
+      "loans": [
+        {
+          "gloss": "buy",
+          "form": "lo",
+          "ipa": "lo",
+          "origin": "proto-kino"
+        },
+        {
+          "gloss": "sell",
+          "form": "meshashearofolpe",
+          "ipa": "meɕaʃearoɸolpe",
+          "origin": "ancient-misosn"
+        },
+        {
+          "gloss": "trade",
+          "form": "nokharear",
+          "ipa": "noxarear",
+          "origin": "ancient-misosn"
+        },
+        {
+          "gloss": "pay",
+          "form": "hefu",
+          "ipa": "həɸu",
+          "origin": "proto-kino"
+        },
+        {
+          "gloss": "price",
+          "form": "nrechara",
+          "ipa": "nrət͡ʃara",
+          "origin": "casan"
+        },
+        {
+          "gloss": "money",
+          "form": "pafeare",
+          "ipa": "paɸeare",
+          "origin": "ancient-misosn"
+        },
+        {
+          "gloss": "market",
+          "form": "chi",
+          "ipa": "t͡ʃi",
+          "origin": "proto-kino"
+        },
+        {
+          "gloss": "merchant",
+          "form": "ehunushu",
+          "ipa": "ehunuɕu",
+          "origin": "casan"
+        }
+      ]
+    }
+  ]
+}

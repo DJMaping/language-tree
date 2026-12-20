@@ -70,6 +70,7 @@ name = "andah-sim"
 version = "0.1.0"
 dependencies = [
  "ab_glyph",
+ "andah-engine",
  "anyhow",
  "bincode",
  "image",

@@ -8,6 +8,8 @@
 //! Phoneme identity: `foreignSounds` counts a sound once per word by `new Set(w.form)`, which is by OBJECT; two
 //! objects with the same IPA in one word count twice. Here a form's phonemes are `Arc`s and are told apart by
 //! pointer (`Arc::as_ptr`), so a caller that shares an `Arc` where the JS shares an object gets the same counts.
+pub mod pidgin;
+
 use crate::features::word_to_ipa;
 use crate::js::{self, JsStr};
 use crate::jsmath;
