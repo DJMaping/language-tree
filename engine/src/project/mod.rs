@@ -144,7 +144,8 @@ pub struct Project {
     reformism_cache: RefCell<HashMap<String, f64>>,
     convention_cache: RefCell<HashMap<String, Rc<Convention>>>,
     event_cache: RefCell<HashMap<String, Rc<Event>>>,
-    shape_cache: RefCell<HashMap<*const PState, Option<Shape>>>,
+    /// keyed by the state object, which it keeps alive (a Map keyed by an object), so an address is never reused
+    shape_cache: RefCell<HashMap<*const PState, (Rc<PState>, Option<Shape>)>>,
     places_cache: RefCell<HashMap<usize, Rc<Vec<(String, Value)>>>>,
     line_cache: RefCell<HashMap<String, Rc<HashSet<String>>>>,
     resolving: RefCell<HashSet<String>>,
@@ -701,7 +702,7 @@ impl Project {
     }
     fn shape_of(&self, st: &Rc<PState>) -> Option<Shape> {
         let k = Rc::as_ptr(st);
-        if let Some(s) = self.shape_cache.borrow().get(&k) { return *s; }
+        if let Some(s) = self.shape_cache.borrow().get(&k) { return s.1; }
         let pt = st.pt();
         let mut on: IndexMap<usize, f64> = IndexMap::new();
         let mut co: IndexMap<usize, f64> = IndexMap::new();
@@ -716,7 +717,7 @@ impl Project {
         }
         let top = |m: &IndexMap<usize, f64>| { let mut k = 0; for (len, cnt) in m { if *cnt >= n / 20.0 && *len > k { k = *len; } } k as f64 };
         let out = if n > 0.0 { Some(Shape { onset: top(&on), coda: top(&co) }) } else { None };
-        self.shape_cache.borrow_mut().insert(k, out);
+        self.shape_cache.borrow_mut().insert(k, (st.clone(), out));
         out
     }
 
