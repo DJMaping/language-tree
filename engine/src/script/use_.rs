@@ -87,7 +87,7 @@ pub fn script_of(data: &Scripts, lang_id: &str, year: f64, parent_of: &dyn Fn(&s
 /// Reasons a people takes up another's script, as against its own or its forebears'.
 const ADOPTED: [&str; 4] = ["rule", "neighbour", "colony", "religion"];
 pub const TURN_SEED: &str = "script-direction/0001";
-/// `turnOf(data, langId, r)`: whether the language writes its script turned round.
+/// `turnOf(data, langId, r)`: whether the language writes its script turned round (never where an event is the faith's `homeland`).
 fn turn_of(data: &Scripts, lang_id: &str, r: &ScriptOf) -> Option<Value> {
     let h = data.history.as_ref().and_then(|h| h.get("languages")).filter(|h| truthy(Some(h)))?;
     if !truthy(r.since.as_ref()) { return None; }
@@ -97,7 +97,7 @@ fn turn_of(data: &Scripts, lang_id: &str, r: &ScriptOf) -> Option<Value> {
     let mut ev: Option<&Value> = evs(lang_id).into_iter().filter(|e| num(e.get("year")) <= since).last();
     let mut n = 0;
     while let Some(e) = ev {
-        if !(e.get("reason").and_then(|x| x.as_str()) == Some("family") && truthy(e.get("via")) && n < 30) { break; }
+        if truthy(e.get("homeland")) || !(e.get("reason").and_then(|x| x.as_str()) == Some("family") && truthy(e.get("via")) && n < 30) { break; }
         let via = super::obj::js_string(e.get("via"));
         let up = evs(&via).into_iter().filter(|x| x.get("line") == e.get("line") && num(x.get("year")) <= num(e.get("year"))).last();
         let Some(up) = up else { break };
@@ -106,6 +106,7 @@ fn turn_of(data: &Scripts, lang_id: &str, r: &ScriptOf) -> Option<Value> {
         n += 1;
     }
     let ev = ev?;
+    if truthy(ev.get("homeland")) { return None; }
     if !ev.get("reason").and_then(|x| x.as_str()).map_or(false, |x| ADOPTED.contains(&x)) { return None; }
     let taken = stage_in_force(data, ev, num(ev.get("year")), &lang, &|_: &str| -> Option<String> { None }).or_else(|| data.get(ev.get("tip")));
     super::direction::turn_on_adoption(taken.map(|i| &data.stages[i]), &format!("{}|{}", super::obj::js_string(ev.get("line")), lang), TURN_SEED)
