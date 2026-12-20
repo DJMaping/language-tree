@@ -10,3 +10,5 @@ pub mod places;
 pub mod translate;
 
 pub mod readback;
+// --- text/proto-texts (export-slang.mjs) ---
+pub mod proto_texts;

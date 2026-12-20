@@ -30,3 +30,5 @@ pub mod character;
 pub mod contact;
 // --- project (js/engine/project.js, scripts/world.js) ---
 pub mod project;
+// --- sign (js/engine/sign/*) ---
+pub mod sign;
