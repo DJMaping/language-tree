@@ -129,8 +129,8 @@
     },
     "dabdan": {
       "highGround": 0.0,
-      "km2": 25612.0,
-      "tempC": 15.6,
+      "km2": 25689.0,
+      "tempC": 16.0,
       "treeCover": 0.35
     },
     "dahen": {
@@ -591,7 +591,7 @@
     },
     "kutone": {
       "highGround": 0.0,
-      "km2": 537015.0,
+      "km2": 546064.0,
       "tempC": 4.0,
       "treeCover": 0.5
     },
@@ -663,7 +663,7 @@
     },
     "marame": {
       "highGround": 0.0,
-      "km2": 49827.0,
+      "km2": 55007.0,
       "tempC": 4.0,
       "treeCover": 0.5
     },
@@ -945,7 +945,7 @@
     },
     "sintfghan": {
       "highGround": 0.0,
-      "km2": 57889.0,
+      "km2": 26738.0,
       "tempC": 4.0,
       "treeCover": 0.5
     },
@@ -1023,9 +1023,9 @@
     },
     "therna": {
       "highGround": 0.0,
-      "km2": 37034.0,
-      "tempC": 15.0,
-      "treeCover": 0.39
+      "km2": 30271.0,
+      "tempC": 10.2,
+      "treeCover": 0.59
     },
     "tinikakon": {
       "highGround": 0.0,
@@ -1089,8 +1089,8 @@
     },
     "varer": {
       "highGround": 0.0,
-      "km2": 25577.0,
-      "tempC": 15.1,
+      "km2": 26515.0,
+      "tempC": 15.2,
       "treeCover": 0.36
     },
     "vass": {
@@ -1137,7 +1137,7 @@
     },
     "warumesiy": {
       "highGround": 0.0,
-      "km2": 13883.0,
+      "km2": 13798.0,
       "tempC": 4.0,
       "treeCover": 0.5
     },
@@ -1203,8 +1203,8 @@
     },
     "zarsing": {
       "highGround": 0.0,
-      "km2": 264220.0,
-      "tempC": 2.6,
+      "km2": 269370.0,
+      "tempC": 2.5,
       "treeCover": 0.54
     },
     "zenashan": {

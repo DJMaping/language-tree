@@ -1012,17 +1012,28 @@ pub struct Steer {
     pub refuge: Vec<bool>,
 }
 
+/// People per km2 an empty cell still counts for when a chart language is
+/// placed (the anchors below, and export::matches): DJ painted some languages
+/// over vast, nearly empty colonial land as well as their homeland (Emaran:
+/// 7.7 M of its 8.3 M km2 on his 1765 map hold 30,000 of its 10 M people).
+/// Counted by area, the empty land decided which line was the language and
+/// where its speech sat; counted by people, the homeland does.
+pub const MATCH_FLOOR: f64 = 0.05;
+
 fn make_anchors(w: &World, s: &State, target: &[u32], radius: f32) -> HashMap<u32, [f32; D]> {
     let land = w.land;
+    // each anchor starts at the speech of the people DJ drew the language over
+    // (weighted by people, see MATCH_FLOOR), not of its land
     let mut acc: HashMap<u32, ([f32; D], f32)> = HashMap::new();
     for i in 0..land.n {
         let t = target[i];
         if t == u32::MAX || s.st[i][0] == NONE { continue; }
+        let wt = s.pop[i].max(0.0) + MATCH_FLOOR as f32 * land.km2[i];
         let e = acc.entry(t).or_insert(([0.0; D], 0.0));
-        for k in 0..D { e.0[k] += s.d[i][k]; }
-        e.1 += 1.0;
+        for k in 0..D { e.0[k] += s.d[i][k] * wt; }
+        e.1 += wt;
     }
-    let mut a: HashMap<u32, [f32; D]> = acc.into_iter().map(|(t, (m, c))| (t, m.map(|v| v / c.max(1.0)))).collect();
+    let mut a: HashMap<u32, [f32; D]> = acc.into_iter().map(|(t, (m, c))| (t, m.map(|v| v / c.max(1e-6)))).collect();
     // neighbouring target languages
     // a BTreeSet: the pushes below run in a fixed order, so the same seed
     // gives the same anchors

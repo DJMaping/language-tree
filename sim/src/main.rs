@@ -15,6 +15,7 @@ mod langs;
 mod export;
 mod cities;
 mod standards;
+mod scripts;
 mod lost;
 mod jsonord;
 
@@ -112,6 +113,50 @@ fn main() -> Result<()> {
             let run: sim::Run = prep::load(&format!("run-{name}.bin"))?;
             let hist: langs::History = prep::load(&format!("langs-{name}.bin"))?;
             cities::write(&name, &run, &hist, &land, &ch, &targets)?;
+        }
+        "scripts" => {
+            // century maps of the script each place wrote in: andah-sim scripts [run]
+            let name = args.get(2).cloned().unwrap_or("steered".into());
+            let land: grid::Land = prep::load("land.bin")?;
+            let targets: chart::Targets = prep::load("targets.bin")?;
+            let ch = chart::Chart::load()?;
+            let run: sim::Run = prep::load(&format!("run-{name}.bin"))?;
+            let hist: langs::History = prep::load(&format!("langs-{name}.bin"))?;
+            scripts::write(&name, &run, &hist, &land, &ch, &targets)?;
+        }
+        "matchcmp" => {
+            // the chart matching by people beside the old one by area: andah-sim matchcmp [run]
+            let name = args.get(2).cloned().unwrap_or("steered".into());
+            let land: grid::Land = prep::load("land.bin")?;
+            let targets: chart::Targets = prep::load("targets.bin")?;
+            let ch = chart::Chart::load()?;
+            let run: sim::Run = prep::load(&format!("run-{name}.bin"))?;
+            let hist: langs::History = prep::load(&format!("langs-{name}.bin"))?;
+            let inv = |m: std::collections::HashMap<u32, u32>| -> std::collections::BTreeMap<u32, u32> { m.into_iter().map(|(r, c)| (c, r)).collect() };
+            let old = inv(export::matches_by(&land, &hist, &run, &targets, false));
+            let new = inv(export::matches_by(&land, &hist, &run, &targets, true));
+            let k = run.snapshots.iter().position(|x| x.year == 1765).unwrap();
+            let (lab, pop) = (&hist.labels[k], &run.snapshots[k].pop);
+            // a run language's 1765 people and middle
+            let mut at: std::collections::HashMap<u32, (f64, f64, f64, f64)> = Default::default();
+            for i in 0..land.n { if lab[i] != u32::MAX { let e = at.entry(lab[i]).or_default(); let km = land.km2[i] as f64; e.0 += pop[i] as f64; e.1 += km; e.2 += land.x[i] as f64 * km; e.3 += land.y[i] as f64 * km; } }
+            let desc = |r: Option<&u32>| -> String { match r { None => "none".into(), Some(&r) => { let l = &hist.langs[r as usize]; let (p, km, sx, sy) = at.get(&r).copied().unwrap_or_default(); if km > 0.0 { format!("sim-{r} ({:.0},{:.0}) {:.2} M people {:.0} km2 in 1765", sx / km, sy / km, p / 1e6, km) } else { format!("sim-{r} ({:.0},{:.0}) dead by 1765", l.x, l.y) } } } };
+            let mut moves = vec![];
+            for c in old.keys().chain(new.keys()).collect::<std::collections::BTreeSet<_>>() {
+                let (o, n) = (old.get(c), new.get(c));
+                if o == n { continue; }
+                let pp = |r: Option<&u32>| r.and_then(|r| at.get(r)).map(|v| v.0).unwrap_or(0.0);
+                moves.push(((pp(n) - pp(o)).abs(), *c, o.copied(), n.copied()));
+            }
+            moves.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap().then(a.1.cmp(&b.1)));
+            println!("{} chart languages matched by area, {} by people; {} move", old.len(), new.len(), moves.len());
+            // what DJ's 1765 map holds of each: its land, and the run's people on it
+            let mut dj: std::collections::HashMap<u32, (f64, f64)> = Default::default();
+            for i in 0..land.n { let t = targets.commoners1765[i]; if t != u32::MAX { let e = dj.entry(t).or_default(); e.0 += land.km2[i] as f64; e.1 += pop[i] as f64; } }
+            for (_, c, o, n) in &moves {
+                let (km, p) = dj.get(c).copied().unwrap_or_default();
+                println!("{:<22} [DJ 1765: {:.0} km2, {:.2} M people]  {}  ->  {}", ch.langs[*c as usize].id, km, p / 1e6, desc(o.as_ref()), desc(n.as_ref()));
+            }
         }
         "who" => {
             // who rules given cells in a year: andah-sim who <year> x,y x,y ...
