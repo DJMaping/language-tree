@@ -35,10 +35,11 @@ import { repairHiatus, syllabify } from '../phonology/phonotactics.js';
 import { isParadigmEntry, parseCellId, cellIdOf, makeEnding } from './paradigm.js';
 import { reduce, affixPosition } from './grammaticalisation.js';
 import { weakened } from './articles.js';
+import { dict } from '../own.js';
 
 export const EVIDENTIAL_VALUES = ['none', 'indirect only', 'direct and indirect'];
 export const CODING_VALUES = ['none', 'affix or clitic', 'separate particle', 'part of the tense system', 'modal morpheme', 'mixed'];
-const CODING_LABEL = { affix: 'affix or clitic', particle: 'separate particle', tense: 'part of the tense system', modal: 'modal morpheme' };
+const CODING_LABEL = dict({ affix: 'affix or clitic', particle: 'separate particle', tense: 'part of the tense system', modal: 'modal morpheme' });
 
 /**
  * The states: 0 none; Ip indirect particle(s); Ia indirect affix(es); Im a
@@ -46,39 +47,39 @@ const CODING_LABEL = { affix: 'affix or clitic', particle: 'separate particle', 
  * particles, affixes; Dt a non-firsthand past with the plain past first-hand
  * by contrast; X Dt plus a reportative ending (mixed).
  */
-const PROTO = {
+const PROTO = dict({
     OV: { 0: 0.328, Ip: 0.132, Ia: 0.274, Im: 0.008, It: 0.014, Dp: 0.001, Da: 0.12, Dt: 0.079, X: 0.044 },
     SVO: { 0: 0.658, Ip: 0.101, Ia: 0.156, Im: 0.046, It: 0.005, Dp: 0, Da: 0.014, Dt: 0.018, X: 0.003 },
     V1: { 0: 0.479, Ip: 0.214, Ia: 0.263, Im: 0.001, It: 0, Dp: 0.001, Da: 0.04, Dt: 0.002, X: 0.001 },
     'isolating-SVO': { 0: 0.867, Ip: 0.067, Dp: 0.066 },
     'isolating-other': { 0: 0.619, Ip: 0.238, Dp: 0.143 },
-};
+});
 /** Which terms a state has: second draw. */
-const TERM_SETS = {
+const TERM_SETS = dict({
     Ip: [[['REP'], 0.75], [['INFR'], 0.25]],
     Ia: [[['REP'], 0.55], [['INFR'], 0.25], [['REP', 'INFR'], 0.2]],
     Dp: [[['DIR', 'REP'], 1]],
     Da: [[['DIR', 'REP'], 0.4], [['DIR', 'INFR'], 0.25], [['DIR', 'REP', 'INFR'], 0.35]],
-};
+});
 /** Per thousand years before the branch rate. */
-const LOSS = { lostP: 0.448, lostA: 0.196, lostM: 0.594, dirLost: 0.03, pastPlain: 0.05, mixLostA: 0.367, particleJoin: 0.519 };
-const GAIN = {
+const LOSS = dict({ lostP: 0.448, lostA: 0.196, lostM: 0.594, dirLost: 0.03, pastPlain: 0.05, mixLostA: 0.367, particleJoin: 0.519 });
+const GAIN = dict({
     OV: { rise: 0.362, perfect: 0.064, bond: 0.433, dir: 0.025, modal: 0.052 },
     SVO: { rise: 0.116, perfect: 0.007, bond: 0.308, dir: 0.005, modal: 0.256 },
     V1: { rise: 0.311, perfect: 0.002, bond: 0.247, dir: 0.009, modal: 0.006 },
     free: { rise: 0.252, perfect: 0.007, bond: 0.218, dir: 0.026, modal: 0.295 },
     'isolating-SVO': { rise: 0.069, perfect: 0, bond: 0, dir: 0.478, modal: 0 },
     'isolating-other': { rise: 0.276, perfect: 0, bond: 0, dir: 0.287, modal: 0 },
-};
+});
 const STEP = 250;
 const DIRECT_SHARE = 0.88;
 
 /** Where each marker comes from (Aikhenvald 2004). */
-export const EVIDENTIAL_SOURCES = {
+export const EVIDENTIAL_SOURCES = dict({
     REP: { glosses: ['say', 'tell', 'speak'], attested: 'Lhasa Tibetan reportative from "say"; Quechua -si; Estonian -vat' },
     INFR: { glosses: ['seem', 'think'], attested: 'inferentials from "seem" and "think"; Shipibo -bira' },
     DIR: { glosses: ['see'], attested: 'direct-evidence markers from "see"; Quechua -mi' },
-};
+});
 
 export function evidClass(type, syntax = {}) {
     if (type === 'isolating') return syntax.order === 'SVO' ? 'isolating-SVO' : 'isolating-other';
@@ -187,7 +188,7 @@ export function buildEvidentialSystem(entries, paradigm, spec, { pools, phonotac
 
 // --- change ---------------------------------------------------------------------------------
 
-const NOTE = {
+const NOTE = dict({
     rise: ['a word for "they say" or "it seems" came into use beside the verb', 'Lhasa Tibetan reportative from zer "say"'],
     bond: ['the evidential particle bonded to the verb as an ending', 'Quechua -mi and -si are clitics; many Tibeto-Burman particles became suffixes'],
     'dir-rise': ['a marker for what the speaker saw came into use', 'Quechua -mi "I saw it"'],
@@ -196,7 +197,7 @@ const NOTE = {
     'reanalyse-perfect': ['the perfect came to mean "it seems" or "it is said": a past for what one did not see', 'Turkish -miş, Bulgarian and Macedonian, Georgian: the perfect turned non-firsthand'],
     'past-plain': ['the non-firsthand past became an ordinary past', 'a non-firsthand past can lose its evidential sense (Persian, in part)'],
     modal: ['a modal form came to report hearsay', 'German soll "is said to", the Latvian oblique mood'],
-};
+});
 
 function outgoing(S, ec, elig) {
     const g = GAIN[ec] || GAIN.SVO;

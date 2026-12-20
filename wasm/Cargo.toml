@@ -1,0 +1,13 @@
+[package]
+name = "andah-wasm"
+version = "0.1.0"
+edition = "2021"
+description = "andah-engine as WebAssembly for the app: a hand-written JSON ABI (js/engine-wasm.js loads it)."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+path = "src/lib.rs"
+
+[dependencies]
+andah-engine = { path = "../engine" }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }

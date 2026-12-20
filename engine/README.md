@@ -5,12 +5,15 @@ counts as ported only when its Rust output is **byte for byte** what the JS writ
 parity harness below. There is no "close enough": a 1-ulp difference in one `Math.exp` reorders a weighted pick
 three stages later, and a whole family comes out different.
 
+The workspace (repo root `Cargo.toml`) has four members: `engine` (this crate, `andah-engine`, lib + bin),
+`translator` (`andah-translate`, the translator port; it takes its rng from here), `sim` (`andah-sim`) and `wasm`
+(`andah-wasm`, this engine as WebAssembly for the app: see "WebAssembly" below).
 The workspace (repo root `Cargo.toml`) has three members: `engine` (this crate, `andah-engine`, lib + bin),
-`translator` (`andah-translate`, the translator port; it takes its rng from here) and `sim` (`andah-sim`).
+`translator` (`andah-translate`, a command-line wrapper over this crate's `text::translate`) and `sim` (`andah-sim`).
 Everything builds into the root `target/`:
 
 ```
-cargo build --release                    # all three
+cargo build --release                    # all four (native)
 cargo test  --release -p andah-engine    # the math fuzz (needs its data: see below)
 ```
 
@@ -36,6 +39,7 @@ cargo test  --release -p andah-engine    # the math fuzz (needs its data: see be
 | `src/lexicon/{roots,compounds,derivation,environment,calendar,people}.rs`, `src/morphology/incorporation.rs` | `js/engine/lexicon/*.js` and `morphology/incorporation.js` of the same names (ported, 0 diffs). A `streamFor`/`rngFor` is `&dyn Fn(&str) -> Rng` (generateLexicon's None is the main stream, as species.js's `() => rng` is); calendar and people read a `StateView` (entries, phonotactics, romanisation, and the syntax's adjective and genitive). |
 | `src/lexicon/{naming,numbase,colour,replacement,colexify}.rs`, `src/morphology/irregular.rs`, `src/script/direction.rs`, `src/export/formats.rs` | Those JS modules (ported, 0 diffs). Replacement events and the other planners' events are JSON objects (`Value`), as the JS writes them and the planners add to each other's; `applyReplacements` keeps a key the JS sets to `undefined` in its place while it runs (a later value lands there) and drops it before it returns. `naming::customs_of` reads a `NamingModel` (languages and borrowings of the chart) and keeps the JS model's memo. formats reads a state as plain JSON (`FState`); a NaN the state holds (an edge's `to` for a language still spoken) is null in that JSON and printed as NaN. |
 | `src/morphology/{paradigm,articles,classifiers,erosion,type_measure}.rs`, `src/syntax/drift.rs`, `src/text/sentence.rs` | Those JS modules (ported, 0 diffs). Categories and the classifier and article systems are JSON objects (`Value`), as the JS spreads them and adds keys; drift reads and builds the syntax as an ordered JSON object (`serde_json::to_value(&Syntax)` gives one). Functions that took the whole state take the pieces they read (`type_measure::MState`, `sentence::SState`). `apply_articles` and `apply_classifiers` return `Cow` entries, and `None` for the input unchanged. |
+| `src/text/translate/`, `src/text/readback.rs` | `js/engine/text/translate.js` and `js/engine/text/readback.js` (ported, 0 diffs but the known ones below). The analysis and the render work on JS values (`translate/v.rs`: `V`, `Obj` and `Arr` share as the JS objects do, keep key order, hide `verbForm` and `finite` as `Object.defineProperty` does, and throw as strict mode does), so every analysis and translation keeps the JS's keys, order, nulls and shared objects; JS regular expressions through `translate/re.rs` (regex, fancy-regex for lookaround). The private tables are `translate/tables.json`, written by `scripts/engine-parity/gen-translate-data.mjs` from the JS source (rerun it after editing them). A language is `translate::TState` (`from_plain`: the state as plain.mjs writes it). `analyse.rs` analyseEnglish, `clause.rs` readClause, `np.rs` readNP, `rel.rs` splitClauses, the relatives and appositions, `tok.rs` tokenise, `lex.rs`/`words.rs` English's words, `render.rs` translate and the rest. |
 | `src/parity/` | The harness: one `<module>.rs` per ported module. |
 | `src/soundchange/apply.rs` | `js/engine/soundchange/apply.js` (ported, 0 diffs): `evolve_word`, `evolve_lexicon` (over `types::Entry` or any `LexEntry`), `trace`, inventories, the change log. |
 | `src/export/lexurgy.rs` | `js/engine/export/lexurgy.js` (ported, 0 diffs). |
@@ -114,20 +118,17 @@ missing `syllables` and takes it out again, and compares each changed entry in i
 | formats (`node --max-old-space-size=12000 scripts/engine-parity/export-formats.mjs`: 13 real states and 3 with loans, replaced words, an edge's replacements and shifts, speakers' changes added; every export as text, the .pgd and zips as hex) | 165 | 0 |
 | contact, modern, faith, species, places (`node --max-old-space-size=14000 scripts/engine-parity/export-contact.mjs [module ...] [--lang a,b]`, about 6 min: the real calls while eight languages build (seljan, emaran, verstian, mylanese, vesozatan, standard-dahen, hadan, lycroan), with the changeset cache stubbed out so every contact, species and modern word is worked out, re-run on fresh streams with each rng's next draw; then on fixed seeds: makeLoans over every kind and strength, wider words or not, shaped and not (106,963 loans made: 48,480 wider, 625 displacing, 100 species); selectLoans, adapt and nearest across every pair of languages; every MODERN thing in every language, with and without Lastnu, open, origin and its own word coined beside it; every faith; every species; every canon city and 1,500 made names read in each living language and Lastnu) | 2,103, 5,663, 375, 1,355, 116 (places batched: 1,200 names read in each of nine readers) | 0 |
 | project (`export-project.mjs --fam a,b --mode donor|full --years N`, its own runner: `parity project <file> [--full]`; each language's whole state at its end and at N years between its birth and end as a hash and length of its JSON per key (key order included), each edge's generated change set and contact events in the order they are made, the change set and targets per language; `--dump id@year|id@end|all` writes the JS state whole and `--full` then writes the Rust one beside it and prints the first differing path. Donor mode: one project per family as the exporter makes them (no foreign donors); full mode: the world, every family's donors, Lastnu, faith, species, modern words, trade languages. All 30 families, all 542 derived languages of the chart (Lastnu is opened as built), in each mode. Donor, 3 years: the 16 isolates, isu-omelic, irasumi, quaians, kuhn 301 cases; pyrru-kanqer, amnant, tabber-nij, tainabide, zanalaric, ankusano-elaian, casa-mahean 1,113 (irasumi, quaians, kuhn again); arten, dahen-kino, alzuria-ayuman (1 year) 1,810. Full, 3 years: 27 families (all but the three largest) 1,450; the three largest (1 year) BIGFULL. The JS takes 25 min for all of it, the Rust about twice that) | 4,673 + BIGFULL | 0 |
-| (known and not matched: places.js looks English words up in a plain object, so a name word that reduces to `constructor` finds `Object` on its prototype; `readName` then throws given a `wordFor` and the bits functions leave the word out, where the Rust reads it as a name. No canon city has such a word.) | | |
+| translate (translate.js, readback.js; `node scripts/engine-parity/export-translate.mjs --of 12 --jobs 5 --per-lang 500`, about 6 min, twelve files: 222 languages (every living one, and Lastnu) as world.js derives them, each state recorded; 1,616 sentences (`translate-corpus.mjs`: scripts/test-translate.js's lists and texts, the phrasebook, translator-compare's own list, sentences and paragraphs from the wiki copy, and generated ones) analysed, and translated into every language (500 each, the whole corpus into arten, standard-dahen, ocunese and Lastnu) under the seven option sets, each translation read back and a sample of its readings glossed; 7,166 words through englishPast/englishPlural/englishWord/shortGloss; formIndex, classFor, grammarNotes, relativeStrategy and complementiserFor of every language. A large output is compared by its cyrb53 hash and length) | 285,992 (analyseEnglish 1,616, translate 115,464, readBack 121,238, readingGloss 8,810, classFor 9,090, word functions 28,664, formIndex and the three notes 222 each) | 80 |
 
 The data tables of english, phrasebook, texts and name-meanings' TOPONYMIC are generated from the JS by
 `node scripts/engine-parity/gen-text-data.mjs` (rerun it after editing them in the JS). Big lexicons go into an
 export packed (`scripts/engine-parity/pack.mjs`, `parity/pack.rs`): each phoneme once, forms as indices.
 Known and not matched, on inputs the engine never makes: a noun with no `class` key that `assignGenders` (or "she"
 or "it" in `pronounGender`) gives one gets it in `Entry`'s own place, where the JS appends it after `gender` (every
-word the engine builds has a class); `fillText` reads a name like `{constructor}` from the JS object's prototype,
-the Rust leaves it unfilled. Name-meanings and gender were checked before Lastnu's entries read as `Entry`, so not
+word the engine builds has a class). Name-meanings and gender were checked before Lastnu's entries read as `Entry`, so not
 on Lastnu.
 Not yet portable: export/lexurgy (needs soundchange/rule's `segmentMatches`), lexicon/calendar and lexicon/people
 (need phonology/phonotactics' `repairHiatus`, `syllabify`, `repairClusters`).
-the Rust leaves it unfilled; Lastnu's entries (no `syllables`) do not read as `Entry`, so name-meanings and gender
-are not checked on Lastnu.
 Not yet portable: lexicon/calendar and lexicon/people (need phonology/phonotactics' `repairHiatus`, `syllabify`,
 `repairClusters`). Known and not matched in apply: `evolveWord`/`evolveLexicon` with no `rootId` or `stageId` write null
 or nothing in the JS history and "" here (`History`'s fields are strings); every caller passes both. The modules that
@@ -151,8 +152,7 @@ vigesimal and the built one among them) and re-run on fresh streams (an rng is w
 phonemes once (`$phonemes`, then `{"$ph": i}`), and calendar and people each language once (`$state`). Which calls
 are recorded depends a little on the family cache in `data/cache/`; the cases on fixed seeds do not. Known and not
 matched, on inputs the engine never makes: a phonotactics with no `onset` or `coda` object makes roots.js throw (`pt.onset.max`),
-where the port reads it as no complex onsets and no codas; a wider gloss like `constructor` finds the JS object's
-prototype in WIDER_COMPOUNDS and TENS and throws, the port finds no recipe.
+where the port reads it as no complex onsets and no codas.
 | paradigm (45 `buildParadigms` on real proto lexicons under 14 morphologies, 602 configs; every class's cells split against its stem) | 124,720 | 0 |
 | articles (440 lifetimes planned and applied on 8 languages' lexicons, Lastnu's too) | 2,026 | 0 |
 | classifiers (440 lifetimes planned and applied; every noun's class under 6 systems) | 2,725 | 0 |
@@ -171,8 +171,7 @@ engine could not date is NaN in a live state, which `year ?? x` keeps: erosion.r
 and the export writes its hand-made undated steps as NaN for the same reason.
 Known and not matched, on inputs the engine never makes: a value read in canonical key order and then given a key
 it lacked (`syllables` on a classifier made bound, `baseCells` in `paradigmFromEntries`) writes it in its struct
-place, where the JS appends it last; a gloss such as `constructor`, which the JS finds on the prototype of
-`classifierCandidates`' BORDERLINE table.
+place, where the JS appends it last.
 | apply (49 real `evolveLexicon` calls recorded while deriving 5 families, 40 more on real lexicons with harsh and dated rules; 1,500 `evolveWord`, 500 `trace`; every branch hit: inhibition, merger exemption, minimal word, diffusion, `enteredAt`) | 2,141 | 0 |
 | lexurgy (every edge of 26 families, catalogue-built and odd rules) | 5,241 | 0 |
 | names (5 recorded family projects, 32 states; 2,522 `scoreName` on canon cities and made names) | 3,664 | 0 |
@@ -226,6 +225,58 @@ The test passes with a note when the data is missing. On Node 24.16 (V8 13.6, IC
 | `localeCompare` ASCII | 100,000 | 0 | V8's fast-path weight tables |
 | `localeCompare` IPA | 100,000 | 0 | ICU4X root collation |
 
+**The browser's V8 is not Node's.** Edge 159 and Chrome 159 (Windows x64, Dec 2026), the same 1M cases each, run in
+the page by `node scripts/test-wasm.mjs --browser` (through `scripts/browser-eval.mjs`, headless):
+
+| fn | Edge/Chrome 159 vs Node 24 | why |
+|---|---|---|
+| exp, log, log2, sin, cos, atan2, acos | 57,546, 36,238, 2,925, 30,304, 30,496, 84,412, 61,967 differ | V8 main's `src/base/ieee754.cc` now calls LLVM's libc (`LIBC_NAMESPACE::shared::exp` ...), not fdlibm |
+| pow | 0 | `v8::internal::math::pow` (`src/numbers/ieee754.cc`): its special cases, then `std::pow` (`--use-std-math-pow` is on everywhere but AIX); Chrome links the CRT statically as node.exe does, so it is the same static UCRT `pow`. `base::ieee754::legacy::pow` (LLVM libc's now) is used only with the flag off |
+| hypot, sqrt, round | 0 | V8's own builtins, IEEE |
+
+So the JS engine already gives other numbers in the app than in the Node builds (views.json, the gazetteer, the
+scripts lock). Which host is the reference is DJ's call; the next Node major will likely take V8's LLVM-libc maths too.
+
+## WebAssembly
+
+The app can run the Rust engine in the browser: `js/engine.wasm` (committed, ~330 KB), loaded by
+`js/engine-wasm.js` (no dependency, no generated glue). It is built from the `wasm` crate (`andah-wasm`, a cdylib
+over this one) with a hand-written ABI: `andah_alloc`/`andah_free`, `andah_call(name, json) -> status` with the
+answer in an output buffer (JSON, or the error; a panic traps and leaves its message there, and the loader starts a
+fresh instance), `andah_math` (batch maths, for the fuzz) and `andah_host_math`. Rebuild after changing the engine:
+
+```
+rustup target add wasm32-unknown-unknown       # once
+cargo build -p andah-wasm --target wasm32-unknown-unknown --profile wasm
+cp target/wasm32-unknown-unknown/wasm/andah_wasm.wasm js/engine.wasm
+node --max-old-space-size=8000 scripts/test-wasm.mjs [--browser] [--quick] [--lang a,b]
+```
+
+`[profile.wasm]` (root `Cargo.toml`): opt-level z, fat LTO, one codegen unit, stripped, panic = abort. No wasm-opt.
+
+**Maths in wasm.** wasm has no C library, so there is no UCRT `pow` (Rust's wasm `powf` is musl's: 45,528 of the
+1M pow cases differ from V8). The module imports `exp, log, log2, sin, cos, atan2, acos, pow` (`math.js_*`) and the
+loader passes the host's `Math.*`, so the wasm agrees bit for bit with the JS engine running beside it: Node's in
+Node, Edge's in Edge. `loadEngine({ math: 'node' })` uses this crate's transcriptions instead (Node 24's maths in
+any host; pow is still the host's, which is the same UCRT pow in Node and in Edge/Chrome). Native builds are as
+before. `scripts/test-wasm.mjs`, 1M cases per function: host maths in Node 0 differ from Node, transcriptions 0
+differ from Node (all 13 functions); in Edge 159 the host maths 0 differ from Edge's own `Math.*` and the
+transcriptions 0 from Node's answers.
+
+Offered so far (`wasm/src/lib.rs`, `call`): `write.setStage`/`write.words`/`write.svg` (write.js `writeWord` and
+`wordSvg`; a written sign is an index into `stage.signs`, the loader puts the sign object back),
+`phonotactics.syllabify`, `romanise.spell`, `version`. Checked against the JS on casan, standard-dahen, verstian and
+seljan in 1765: every word in 21 of data/scripts.json's stages (all seven types; logographic stages hydrated as
+`use.js loadScripts` does), phrases and words as SVG, syllables and spellings: 685,537 cases, 0 differ. A view would
+call it as
+
+```js
+import { loadEngine } from '../engine-wasm.js';
+const eng = await loadEngine();                                   // once; reuse it
+const written = eng.writeWord(stage, form, gloss, st.phonotactics, { capital: !!stage.bicameral });
+el.innerHTML = eng.wordSvg(stage, [written], 20);
+```
+
 ## Traps (each of these has already produced a wrong answer once)
 
 - **Numbers are f64.** Every JS number, counts and ranks included. Integer arithmetic is only safe where the JS
@@ -233,7 +284,7 @@ The test passes with a note when the data is missing. On Node 24.16 (V8 13.6, IC
   `Math.max(NaN, 1)` is NaN and `Math.max(-0, 0)` is 0: use `jsmath::max/min`.
 - **Math.\* only through `jsmath`.** Rust's `f64::exp/sin/powf/atan2` and the `libm` crate's newer algorithms
   differ from V8 on 0.01% to 8% of inputs. Node's V8 is built without `V8_USE_LIBM_TRIG_FUNCTIONS`, so sin/cos
-  are fdlibm's, not glibc's. (V8's Chrome builds differ; the reference is Node.)
+  are fdlibm's, not glibc's. (The browser's V8 differs: see "The browser's V8 is not Node's" above.)
 - **pow is the platform's.** V8 calls the C library's `std::pow` after its own special cases. node.exe links
   the CRT statically, and the static UCRT's `pow` differs from `ucrtbase.dll`'s in the last bit on about 0.02%
   of inputs (185 in 1M). `.cargo/config.toml` (`+crt-static`) makes Rust link the same static UCRT, which gives
@@ -306,11 +357,14 @@ but `rng`/`features`):
   text/places ✓
 - **6**: lexicon/dialects ✓, project ✓, text/translate (already ported separately, `translator/`)
 - **7**: text/readback
+- **6**: lexicon/dialects, project, text/translate ✓
+- **7**: text/readback ✓
 
 ## Notes for the other crates
 
-- `translator/src/rng.rs` re-exports this crate's rng. `npm run translator-compare` still gives 278/278 on all
-  six languages with the rng bit-exact.
+- `translator/` is a thin wrapper over `text::translate`: it reads the plain state `scripts/translator-export.mjs`
+  writes and translates with the engine. `npm run translator-compare` gives 278/278 on all six languages, the
+  analysis 278/278, the rng bit-exact (it rewrites the tracked `data/sim/translator/corpus.json`: `git checkout` it).
 - The workspace unifies `serde_json`'s features, so `sim` now gets `preserve_order` too. Wherever the sim
   iterated a JSON object (and relied on `BTreeMap`'s sorted order) or wrote one, it goes through
   `sim/src/jsonord.rs`, which sorts keys as before. Checked: `prep`, `targets` and `run` give identical caches

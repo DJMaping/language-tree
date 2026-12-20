@@ -21,6 +21,7 @@ import { reduce } from '../morphology/grammaticalisation.js';
 import { spellEntry } from '../phonology/romanise.js';
 import { classFor, shortGloss, englishPast, englishPlural, relativeStrategy, complementiserFor } from './translate.js';
 import { monthNames } from '../lexicon/calendar.js';
+import { dict } from '../own.js';
 
 // (one way of writing each accented letter: ë typed as e and a diaeresis is the ë the spelling has)
 const lower = (s) => s.normalize('NFC').toLocaleLowerCase();
@@ -44,7 +45,7 @@ function likelihood(r) {
         + (r.inflected ? 1 : 0) + (!r.inflected ? (r.cell ? -0.1 : 0) : /3SG$/.test(r.cell ?? '') ? 0.2 : /3PL$/.test(r.cell ?? '') ? 0.15 : 0) + Math.min(0.6, (e.zipf ?? 0) * 100) - (e.derivedFrom || /\+/.test(e.id) ? 1 : 0) - (/^loan:/.test(e.id) ? 0.5 : 0) - (e.wider ? 0.2 : 0);
 }
 /** The person and number a reading of a noun or pronoun stands in, as a verb agrees with it ("king.NOM.SG": 3SG). */
-const PERSONS = { I: '1SG', we: '1PL', 'we (inclusive)': '1PL', 'you (sg)': '2SG', 'you (polite)': '2SG', 'you (pl)': '2PL', he: '3SG', she: '3SG', it: '3SG', they: '3PL' };
+const PERSONS = dict({ I: '1SG', we: '1PL', 'we (inclusive)': '1PL', 'you (sg)': '2SG', 'you (polite)': '2SG', 'you (pl)': '2PL', he: '3SG', she: '3SG', it: '3SG', they: '3PL' });
 const personOf = (r) => (r.entry.pos === 'pron' ? PERSONS[r.entry.gloss] ?? null : r.entry.pos === 'n' ? (/(^|\.)PL$/.test(r.cell ?? '') ? '3PL' : '3SG') : null);
 /** A verb in a form that says who and when ("see-PST.3SG"): a clause has one. */
 const finite = (r) => r?.entry.pos === 'v' && /\d(SG|PL)|^IMP|^PROH/.test(r.cell ?? '');

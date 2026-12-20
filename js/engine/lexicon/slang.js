@@ -61,9 +61,10 @@
 import { derive } from '../rng.js';
 import { wordToIpa } from '../features.js';
 import { repairClusters, repairHiatus, syllabify } from '../phonology/phonotactics.js';
+import { dict } from '../own.js';
 
 /** The domains, with the Earth cases a reader can check. */
-export const DOMAINS = {
+export const DOMAINS = dict({
     sacred: { name: 'Religion and the sacred', earth: 'Spanish "me cago en Dios", Quebec sacres, Finnish perkele, Swedish fan' },
     excrement: { name: 'Excrement and bodily effluvia', earth: 'English and German (Scheisse), Danish' },
     sex: { name: 'Sex and the private body (kept mild here)', earth: 'English, Russian mat, Arabic' },
@@ -72,7 +73,7 @@ export const DOMAINS = {
     death: { name: 'Death and the dead', earth: 'Dutch, Italian, many curses ("drop dead")' },
     animal: { name: 'Animals', earth: 'Indonesian anjing "dog", Persian, Korean, Mandarin "turtle egg"' },
     folly: { name: 'Folly and low status', earth: 'Japanese baka "fool", Chinese, Thai' },
-};
+});
 
 /**
  * The swearing cultures, at rough Earth shares (my estimates, see above),
@@ -88,7 +89,7 @@ export const ARCHETYPES = [
 ];
 
 /** The meanings replacement.js treats as taboo-prone, grouped by the domain they touch. */
-const TABOO_DOMAIN = { sacred: ['god', 'spirit', 'curse'], death: ['die', 'kill', 'corpse', 'blood'], disease: ['sickness', 'fear'] };
+const TABOO_DOMAIN = dict({ sacred: ['god', 'spirit', 'curse'], death: ['die', 'kill', 'corpse', 'blood'], disease: ['sickness', 'fear'] });
 
 export const SOURCES = [
     'Allan, K. and Burridge, K. 2006. Forbidden Words: Taboo and the Censoring of Language. Cambridge University Press.',
@@ -232,7 +233,7 @@ export function mince(state, word, seed, tools = toolsOf(state)) {
 
 // ── what a language says ─────────────────────────────────────────────────────
 
-const TEMPLATES = {
+const TEMPLATES = dict({
     sacred: { exclamation: ['The gods see it!', 'God help me!', 'Holy god!', 'Heaven help us!'], curse: ['God curse you!', 'The spirits take you!', 'Go to hell!'], insult: ['You are hated by god.'] },
     excrement: { exclamation: ['Dung!', 'Rotten dung!'], curse: ['Eat dung!'], insult: ['You are full of dung.', 'You are dung.'] },
     sex: { exclamation: ['Bottom!'], curse: ['Kiss the bottom!'], insult: ['You are a big bottom.'] },
@@ -241,10 +242,10 @@ const TEMPLATES = {
     death: { exclamation: ['Corpse!', 'The dead!'], curse: ['Die!', 'Go and die!', 'May the dead take you!'], insult: ['You are a dead man.'] },
     animal: { exclamation: ['Pig!'], curse: ['Go to the dogs!'], insult: ['You are a pig.', 'You are a dog.', 'You are a donkey.', 'You are a louse.', 'You are a toad.'] },
     folly: { exclamation: ['Fool!'], curse: ['Be quiet, fool!'], insult: ['You are a fool.', 'You have an empty head.', 'You are lazy and fat.', 'You are blind.'] },
-};
+});
 
 /** Insult-words made as compounds: [a, b] glosses, said in the language's order. */
-const COMPOUNDS = {
+const COMPOUNDS = dict({
     excrement: [['dung', 'head'], ['dung', 'mouth']],
     sex: [['bottom', 'head']],
     kin: [['dog', 'son'], ['goat', 'son']],
@@ -253,9 +254,9 @@ const COMPOUNDS = {
     animal: [['pig', 'head'], ['dog', 'face'], ['donkey', 'ear']],
     folly: [['empty', 'head'], ['thick', 'head']],
     sacred: [['god', 'enemy'], ['spirit', 'eater']],
-};
+});
 /** The strong word of each domain that gets a minced twin. */
-const HEADWORDS = { sacred: ['god', 'hell', 'spirit'], excrement: ['dung'], sex: ['bottom'], kin: ['mother'], disease: ['plague', 'fever'], death: ['corpse', 'die'], animal: ['pig', 'dog'], folly: ['fool'] };
+const HEADWORDS = dict({ sacred: ['god', 'hell', 'spirit'], excrement: ['dung'], sex: ['bottom'], kin: ['mother'], disease: ['plague', 'fever'], death: ['corpse', 'die'], animal: ['pig', 'dog'], folly: ['fool'] });
 
 /**
  * What a language swears with, in each of its dominant domains.

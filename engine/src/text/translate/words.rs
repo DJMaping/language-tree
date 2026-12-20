@@ -1,8 +1,8 @@
-//! Analysis, part one: the word sets, english_word(), and tokenise().
-use crate::data::eng;
-use crate::lex::*;
-use crate::types::*;
-use crate::util::*;
+//! The word sets, englishPast/englishPlural, numberGlosses, englishWord, markMonths, bordersEach, ordinalWords, isVerbish.
+use super::data::eng;
+use super::lex::*;
+use super::types::*;
+use super::re::*;
 
 pub fn aux(w: &str) -> bool { eng().s.aux.contains(w) }
 pub fn is_det(w: &str) -> bool { eng().s.dets.contains(w) }
@@ -85,12 +85,7 @@ pub fn english_word(w: &str) -> bool {
         || ["the", "a", "an", "this", "that", "these", "those", "not", "will", "do", "does", "did", "can", "could", "should", "would", "shall", "may", "ought", "must", "to", "there", "is", "are", "was", "were", "am", "been", "being", "have", "has", "had"].contains(&w)
 }
 
-pub fn read_gloss(t: &str) -> Option<&'static str> {
-    Some(match t.to_lowercase().as_str() {
-        "farl" => "dog", "verr" => "cow", "verr bull" => "bull", "osig" => "sheep", "nema" => "goat", "ata" => "pig", "tnsiam" => "chicken",
-        "taletana" => "horse", "vasis" => "wheat", "tomeu" => "barley", "kenio" => "rice", _ => return None,
-    })
-}
+pub use crate::lexicon::relabel::read_gloss;
 
 pub fn letters(n: &str) -> String { n.chars().map(|c| if c.is_ascii_digit() { (b'a' + (c as u8 - b'0')) as char } else { c }).collect() }
 pub fn unletters(s: &str) -> String { s.chars().map(|c| if ('a'..='j').contains(&c) { (b'0' + (c as u8 - b'a')) as char } else { c }).collect() }

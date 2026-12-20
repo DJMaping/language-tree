@@ -62,8 +62,9 @@ import { wordToIpa } from '../features.js';
 import { repairHiatus, syllabify } from '../phonology/phonotactics.js';
 import { classOf } from './roots.js';
 import { hashString } from '../rng.js';
+import { dict } from '../own.js';
 
-export const EARTH_131A = { decimal: 125, 'hybrid vigesimal-decimal': 22, 'pure vigesimal': 20, 'other base': 5, 'extended body-part': 4, restricted: 20 };
+export const EARTH_131A = dict({ decimal: 125, 'hybrid vigesimal-decimal': 22, 'pure vigesimal': 20, 'other base': 5, 'extended body-part': 4, restricted: 20 });
 /** Of the vigesimal families, the share pure (WALS 131A: 20 of 42). */
 const PURE = 20 / 42;
 /** Of the decimal families, the share with another base (5 of 130). */
@@ -124,7 +125,7 @@ export function numberBaseOf(entries) {
 /** Whether six to nine are built on five (quinary-decimal digits, which WALS counts as decimal). */
 export const quinaryDigits = (entries) => /^five /.test(said(entries, 'six')) || /^five /.test(said(entries, 'seven'));
 
-const TENS = { thirty: 'three', forty: 'four', fifty: 'five', sixty: 'six', seventy: 'seven', eighty: 'eight', ninety: 'nine' };
+const TENS = dict({ thirty: 'three', forty: 'four', fifty: 'five', sixty: 'six', seventy: 'seven', eighty: 'eight', ninety: 'nine' });
 
 /**
  * A lifetime's shift from twenties to tens under contact, as replacement

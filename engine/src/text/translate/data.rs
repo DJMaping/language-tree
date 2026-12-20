@@ -1,4 +1,8 @@
-//! The language-independent tables, read from data/sim/translator/english.json.
+//! The translator's language-independent tables: translate.js's module-private tables (tables.json, written by
+//! scripts/engine-parity/gen-translate-data.mjs from its source) and the engine's own (english.js, the concept list,
+//! the modern words, the months).
+use crate::lexicon::{calendar::ENGLISH_MONTHS, modern::MODERN, swadesh::concept_list};
+use crate::text::english as ED;
 use serde_json::Value;
 use std::collections::{HashMap, HashSet};
 use std::sync::OnceLock;
@@ -64,16 +68,16 @@ fn map_pairs(t: &Value, n: &str) -> Vec<(String, Value)> {
 }
 fn str_map(t: &Value, n: &str) -> HashMap<String, String> { map_pairs(t, n).into_iter().map(|(k, v)| (k, v.as_str().unwrap_or("").to_string())).collect() }
 fn num_map(t: &Value, n: &str) -> HashMap<String, usize> { map_pairs(t, n).into_iter().map(|(k, v)| (k, v.as_u64().unwrap() as usize)).collect() }
-fn obj_map(v: &Value) -> HashMap<String, String> { v.as_object().unwrap().iter().map(|(k, v)| (k.clone(), v.as_str().unwrap_or("").to_string())).collect() }
 fn strs(v: &Value) -> Vec<String> { v.as_array().map(|a| a.iter().map(|x| x.as_str().unwrap_or("").to_string()).collect()).unwrap_or_default() }
 
 static ENG: OnceLock<Eng> = OnceLock::new();
-pub fn eng() -> &'static Eng { ENG.get().expect("english.json not loaded") }
+pub fn eng() -> &'static Eng { ENG.get_or_init(load) }
 
-pub fn load(path: &str) {
-    let text = std::fs::read_to_string(path).unwrap_or_else(|e| panic!("{path}: {e}"));
-    let v: Value = serde_json::from_str(&text).unwrap();
-    let t = &v["tables"];
+fn pairs_map(p: &[(&str, &str)]) -> HashMap<String, String> { p.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect() }
+
+fn load() -> Eng {
+    let t: Value = serde_json::from_str(include_str!("tables.json")).expect("tables.json");
+    let t = &t;
     let pairs = map_pairs(t, "IRREGULAR_VERBS");
     let irr_verbs_order: Vec<String> = pairs.iter().map(|(k, _)| k.clone()).collect();
     let irr_verbs = pairs.iter().map(|(k, v)| (k.clone(), (v[0].as_str().unwrap().to_string(), v[1].as_str().unwrap().to_string()))).collect();
@@ -87,17 +91,16 @@ pub fn load(path: &str) {
         motion_cases: if v["motionCases"].is_array() { Some(strs(&v["motionCases"])) } else { None } })).collect();
     let pronouns = map_pairs(t, "PRONOUNS").into_iter().map(|(k, v)| (k, (v[0].as_str().unwrap().to_string(), v[1].as_str().unwrap().to_string(), v[2].as_str().unwrap().to_string()))).collect();
     let irr_degree = map_pairs(t, "IRREGULAR_DEGREE").into_iter().map(|(k, v)| (k, (v[0].as_str().unwrap().to_string(), v[1].as_str().unwrap().to_string()))).collect();
-    let senses_list: Vec<(String, String)> = v["senses"].as_object().unwrap().iter().map(|(k, v)| (k.clone(), v.as_str().unwrap().to_string())).collect();
-    let e = Eng {
+    let senses_list: Vec<(String, String)> = ED::SENSES.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect();
+    Eng {
         s: load_sets(t), irr_verbs, irr_verbs_order, irr_plurals, irr_plurals_order, ordinals: str_map(t, "ORDINALS"), pronouns, preps, preps_order,
         link_words: str_map(t, "LINK_WORDS"), wh: str_map(t, "WH"), numbers: str_map(t, "NUMBERS"), quant: str_map(t, "QUANT"), interj: str_map(t, "INTERJ"),
         default_sense: str_map(t, "DEFAULT_SENSE"), synonyms: str_map(t, "SYNONYMS"), evidence_words: str_map(t, "EVIDENCE_WORDS"), irr_degree, approx: str_map(t, "APPROX"),
         person_of: str_map(t, "PERSON_OF"), short: str_map(t, "SHORT"), teens: num_map(t, "TEENS"), tens: num_map(t, "TENS"), ord_units: num_map(t, "ORD_UNITS"),
         ord_teens: num_map(t, "ORD_TEENS"), ord_tens: num_map(t, "ORD_TENS"),
         senses: senses_list.iter().cloned().collect(), senses_list,
-        more_syn: obj_map(&v["moreSynonyms"]), verb_senses: obj_map(&v["verbSenses"]), noun_senses: obj_map(&v["nounSenses"]), adj_senses: obj_map(&v["adjSenses"]),
-        concepts: v["concepts"].as_array().unwrap().iter().map(|c| (c[0].as_str().unwrap().to_string(), c[1].as_str().unwrap().to_string())).collect(),
-        modern: strs(&v["modern"]), months: strs(&v["months"]),
-    };
-    let _ = ENG.set(e);
+        more_syn: pairs_map(ED::MORE_SYNONYMS), verb_senses: pairs_map(ED::VERB_SENSES), noun_senses: pairs_map(ED::NOUN_SENSES), adj_senses: pairs_map(ED::ADJ_SENSES),
+        concepts: concept_list(5000.0).iter().map(|c| (c.gloss.to_string(), c.pos.to_string())).collect(),
+        modern: MODERN.iter().map(|m| m.gloss.to_string()).collect(), months: ENGLISH_MONTHS.iter().map(|m| m.to_string()).collect(),
+    }
 }

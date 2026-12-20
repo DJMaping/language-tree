@@ -1,4 +1,4 @@
-//! Small helpers that make Rust read like the JavaScript it is ported from:
+//! (from translator/src/util.rs) Small helpers that make Rust read like the JavaScript it is ported from:
 //! JS-flavoured regular expressions (ASCII \b \w \d, lookbehind where the
 //! engine has it), replace-with-callback, and JS-like string tests.
 use std::cell::RefCell;
@@ -54,6 +54,7 @@ impl Re {
     }
 }
 
+const JS_SPACE: &str = r"\t\n\x0B\x0C\r \x{a0}\x{1680}\x{2000}-\x{200a}\x{2028}\x{2029}\x{202f}\x{205f}\x{3000}\x{feff}";
 /// Translate a JavaScript pattern: ASCII \d \w \b, `(?<name>` is not used.
 fn translate(p: &str, fancy: bool) -> String {
     let b: Vec<char> = p.chars().collect();
@@ -66,6 +67,8 @@ fn translate(p: &str, fancy: bool) -> String {
             let n = b[i + 1];
             match n {
                 'd' => out.push_str(if in_class { "0-9" } else { "[0-9]" }),
+                's' => out.push_str(if in_class { JS_SPACE } else { concat!('[', r"\t\n\x0B\x0C\r \x{a0}\x{1680}\x{2000}-\x{200a}\x{2028}\x{2029}\x{202f}\x{205f}\x{3000}\x{feff}", ']') }),
+                'S' if !in_class => out.push_str(concat!("[^", r"\t\n\x0B\x0C\r \x{a0}\x{1680}\x{2000}-\x{200a}\x{2028}\x{2029}\x{202f}\x{205f}\x{3000}\x{feff}", ']')),
                 'w' => out.push_str(if in_class { "A-Za-z0-9_" } else { "[A-Za-z0-9_]" }),
                 'b' if !in_class => out.push_str(if fancy { r"(?:(?<![A-Za-z0-9_])(?=[A-Za-z0-9_])|(?<=[A-Za-z0-9_])(?![A-Za-z0-9_]))" } else { r"(?-u:\b)" }),
                 'u' if i + 5 < b.len() + 0 && b[i + 2..i + 6].iter().all(|x| x.is_ascii_hexdigit()) => {
@@ -76,6 +79,7 @@ fn translate(p: &str, fancy: bool) -> String {
             i += 2;
             continue;
         }
+        if c == '.' && !in_class { out.push_str(r"[^\n\r\x{2028}\x{2029}]"); i += 1; continue; }
         if c == '[' && !in_class { in_class = true; }
         else if c == ']' && in_class { in_class = false; }
         out.push(c);
