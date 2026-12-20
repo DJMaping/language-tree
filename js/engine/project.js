@@ -929,6 +929,24 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
         if (!children.has(l.parentId)) children.set(l.parentId, []);
         children.get(l.parentId).push(l);
     }
+    /**
+     * The daughters that count for a language's own derivation. A language the
+     * app made (an old dialect, a colonial daughter: `generated`) is founded on
+     * its mother and changes nothing of hers or anyone's (CLAUDE.md): it does
+     * not end her life, and it does not take her out of the living leaves whose
+     * names say how far the family has worn down. Adding the colonial daughters
+     * (20 Dec 2026) took Ashani, Trian, Kaastini, Alqiran and Emaran out of
+     * those leaves, which moved the erosion lean of four families and with it
+     * every word in them. A generated language's own daughters all count.
+     * The drafted languages DJ kept (`"made-up"`, Oct 2026: Arten's) are boxes
+     * of the chart, and count as daughters drawn by hand do: Arten has been
+     * derived with them since, and leaving them out now would roll it anew.
+     */
+    const quietKid = (k) => k.generated && k.generated !== 'made-up';
+    const ownKids = (l) => {
+        const all = children.get(l.id) || [];
+        return l.generated ? all : all.filter((k) => !quietKid(k));
+    };
 
     const cache = new Map();
     const changeSets = new Map(Object.entries(sidecar.edges || {}));
@@ -958,7 +976,7 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
     /** The end year of a node — when its own edge to each child begins. */
     const endOf = (l) => {
         if (l.died != null) return l.died;
-        const kids = children.get(l.id) || [];
+        const kids = ownKids(l);
         if (kids.length) return Math.max(...kids.map((k) => k.born));
         return cfg.presentYear ?? l.born;
     };
@@ -987,7 +1005,7 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
         if (l.died != null) return l.died;
         // the app's lost branches (scripts/lost-languages.py) do not lengthen their parent's life: one
         // born after its sisters made the proto live on, and redrew the whole family (DJ, 20 Oct 2026)
-        const all = children.get(l.id) || [];
+        const all = ownKids(l);
         const kids = all.some((k) => !k.lost) ? all.filter((k) => !k.lost) : all;
         if (l.diverged || kids.some((k) => k.relation === 'stage')) {
             return kids.length ? Math.max(...kids.map((k) => k.born)) : (cfg.presentYear ?? l.born);
@@ -1161,7 +1179,7 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
      */
     const ERODING = (t) => t.category === 'deletion' || t.id === 'reduction-to-schwa';
     const erosionFromNames = (() => {
-        const living = tree.filter((l) => l.died == null && !l.diverged && !l.generated && !children.has(l.id));
+        const living = tree.filter((l) => l.died == null && !l.diverged && !l.generated && !ownKids(l).length);
         // City names are modern words too, and count as evidence of how far
         // the family has worn down.
         const leafNames = evidence?.living?.length ? evidence.living
@@ -2081,7 +2099,7 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
         },
         /** Everything needed to write the sidecar back out. */
         serialise() {
-            const livingNames = tree.filter((l) => l.died == null && !l.diverged && !l.generated && !children.has(l.id)).map((l) => l.name);
+            const livingNames = tree.filter((l) => l.died == null && !l.diverged && !l.generated && !ownKids(l).length).map((l) => l.name);
             return {
                 schemaVersion: 1,
                 // What the proto was mined from, so a pin can freeze it.

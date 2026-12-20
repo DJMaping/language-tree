@@ -38,7 +38,9 @@ fn read_json(root: &Path, rel: &str) -> Option<Value> {
 impl World {
     /// `worldOf()`, reading the data files under `root` (the repository).
     pub fn load(root: &Path) -> Rc<World> {
-        let doc = read_json(root, "data/languages.json").unwrap_or_else(|| json!({"languages": []}));
+        // ANDAH_CHART: another chart in place of data/languages.json, as scripts/world.js
+        let chart = std::env::var("ANDAH_CHART").ok().filter(|p| !p.is_empty()).and_then(|p| std::fs::read_to_string(p).ok()).and_then(|t| serde_json::from_str::<Value>(&t).ok());
+        let doc = chart.or_else(|| read_json(root, "data/languages.json")).unwrap_or_else(|| json!({"languages": []}));
         let configs = read_json(root, "data/lang-config.json").and_then(|v| v.as_object().cloned()).unwrap_or_default();
         let langs = doc["languages"].as_array().cloned().unwrap_or_default();
         let by_id = langs.iter().enumerate().map(|(i, l)| (l.get("id").map(|v| v.js_str()).unwrap_or_default(), i)).collect();

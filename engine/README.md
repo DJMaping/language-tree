@@ -79,6 +79,9 @@ A language's state as the world gives it, without node (scripts/world.js `projec
 cargo run -p andah-engine --release -- derive <id> [--year Y] [--keys entries,inventory] [--root <repo>]
 ```
 
+The world reads `ANDAH_CHART` (a chart file) in place of `data/languages.json` when it is set, as `scripts/world.js` does, so
+the parity exporters and the Rust can both run on a temporary chart (`scripts/check-generated-quiet.js` writes them).
+
 Current state:
 
 | module | cases | differ |
