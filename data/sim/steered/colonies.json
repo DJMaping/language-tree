@@ -1,14 +1,15 @@
 {
-  "_readme": "Colonies read from DJ's yearly maps (sim/src/colonies.rs): a state of 1765 is a colony of M where M's bracket tag, e.g. (Em), was written on it (OCR of every map from 1100, data/sim/map-labels.json), overseas from M's home landmass. 'from' = first map with the tag, 'lastTagged' = the last, 'independence' = the next map (null = still a colony in 1765); medians over the state's tagged cells. 'branches': independence before 1615 (DJ: 'besides the ones that happened in the past 150 years, those ones stay the same'), so the colony's speech is its own daughter language from that year; otherwise it is a colonial variety of the mother's language. Colour is not used (it is a civilisation; an independent colony keeps its mother's colour). 'wiki' = DJ's Colonial Assignments board (data/canon/colonial-ties.json), shown as a check only.",
+  "_readme": "Colonies read from DJ's yearly maps (sim/src/colonies.rs): a state of 1765 is a colony of M where M's bracket tag, e.g. (Em), was written on it (OCR of every map from 1100, data/sim/map-labels.json), overseas from M's home landmass. 'from' = first map with the tag, 'lastTagged' = the last, 'owners' = who held it in turn (a colony can change owners, DJ 20 Dec 2026: one tag taking over from another on the maps; data/sim/colony-overrides.json holds his own corrections), the mother fields being the last owner's, 'independence' = the next map (null = still a colony in 1765); medians over the state's tagged cells. 'branches': independence before 1615 (DJ: 'besides the ones that happened in the past 150 years, those ones stay the same'), so the colony's speech is its own daughter language from that year; otherwise it is a colonial variety of the mother's language. Colour is not used (it is a civilisation; an independent colony keeps its mother's colour). 'wiki' = DJ's Colonial Assignments board (data/canon/colonial-ties.json), shown as a check only.",
   "branchBefore": 1615,
   "colonies": [
     {
       "branches": true,
       "cells": 8877,
+      "changedOwners": true,
       "civilisation": "Inasara",
       "colony": "Gaeiya",
       "daughter": "sim-36565",
-      "from": 1480,
+      "from": 1450,
       "group": "Gaeiya",
       "independence": 1545,
       "km2": 7755138.0,
@@ -31,6 +32,35 @@
       "motherLanguage": "middle-emaran",
       "motherLanguage1765": "Emaran",
       "motherRunLanguage": "sim-34054",
+      "ownerVarieties": [
+        null,
+        {
+          "runLanguage": "sim-34054",
+          "variety": "Colonial Emaran"
+        }
+      ],
+      "owners": [
+        {
+          "from": 1450,
+          "lastTagged": 1475,
+          "mother": "Lycroa",
+          "motherCivilisation": "Nitrans",
+          "motherLanguage": "nitrans",
+          "source": "maps",
+          "tag": "(Ly)",
+          "until": 1480
+        },
+        {
+          "from": 1480,
+          "lastTagged": 1540,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1545
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Em)",
       "taggedCells": 5145,
@@ -44,6 +74,7 @@
     {
       "branches": false,
       "cells": 6409,
+      "changedOwners": false,
       "civilisation": "Durnate",
       "colony": "Far Lands",
       "from": 1675,
@@ -55,6 +86,18 @@
       "mother": "Emara",
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
+      "owners": [
+        {
+          "from": 1675,
+          "lastTagged": 1700,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1705
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Em)",
       "taggedCells": 1502,
@@ -68,6 +111,7 @@
     {
       "branches": false,
       "cells": 3779,
+      "changedOwners": false,
       "civilisation": "Nhayea",
       "colony": "Zhanshe",
       "from": 1675,
@@ -79,6 +123,18 @@
       "mother": "Emara",
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
+      "owners": [
+        {
+          "from": 1675,
+          "lastTagged": 1700,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1705
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Em)",
       "taggedCells": 3766,
@@ -92,6 +148,7 @@
     {
       "branches": false,
       "cells": 2981,
+      "changedOwners": false,
       "civilisation": "Kilria",
       "colony": "United Mihili",
       "from": 1675,
@@ -103,6 +160,18 @@
       "mother": "Emara",
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
+      "owners": [
+        {
+          "from": 1675,
+          "lastTagged": 1700,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1705
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Em)",
       "taggedCells": 1721,
@@ -113,6 +182,7 @@
     {
       "branches": true,
       "cells": 1249,
+      "changedOwners": false,
       "civilisation": "Valossians",
       "colony": "Andsaudare",
       "from": 1480,
@@ -125,6 +195,18 @@
       "motherCivilisation": "Passonians",
       "motherLanguage": "passonin",
       "motherLanguage1765": "Alqiran",
+      "owners": [
+        {
+          "from": 1480,
+          "lastTagged": 1570,
+          "mother": "Taval",
+          "motherCivilisation": "Passonians",
+          "motherLanguage": "passonin",
+          "source": "maps",
+          "tag": "(Ta)",
+          "until": 1575
+        }
+      ],
       "sameCivilisationAs": "Nia",
       "tag": "(Ta)",
       "taggedCells": 0,
@@ -135,6 +217,7 @@
     {
       "branches": false,
       "cells": 1270,
+      "changedOwners": false,
       "civilisation": "Llaciate",
       "colony": "Yihnurda",
       "from": 1635,
@@ -146,6 +229,18 @@
       "mother": "Emara",
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
+      "owners": [
+        {
+          "from": 1635,
+          "lastTagged": 1690,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1695
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Em)",
       "taggedCells": 1267,
@@ -159,6 +254,7 @@
     {
       "branches": true,
       "cells": 1070,
+      "changedOwners": false,
       "civilisation": "Valossians",
       "colony": "Nia",
       "daughter": "sim-36522",
@@ -181,6 +277,18 @@
       "motherLanguage": "passonin",
       "motherLanguage1765": "Alqiran",
       "motherRunLanguage": "sim-34010",
+      "owners": [
+        {
+          "from": 1480,
+          "lastTagged": 1570,
+          "mother": "Taval",
+          "motherCivilisation": "Passonians",
+          "motherLanguage": "passonin",
+          "source": "maps",
+          "tag": "(Ta)",
+          "until": 1575
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Ta)",
       "taggedCells": 1007,
@@ -191,6 +299,7 @@
     {
       "branches": false,
       "cells": 1089,
+      "changedOwners": false,
       "civilisation": "Sursian",
       "colony": "Ztesh",
       "from": 1630,
@@ -202,6 +311,18 @@
       "mother": "Emara",
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
+      "owners": [
+        {
+          "from": 1630,
+          "lastTagged": 1690,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1695
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Em)",
       "taggedCells": 1089,
@@ -215,6 +336,7 @@
     {
       "branches": false,
       "cells": 2182,
+      "changedOwners": false,
       "civilisation": "Etirhan",
       "colony": "Laselteh",
       "daughter": null,
@@ -234,6 +356,18 @@
       "motherLanguage": "yvian",
       "motherLanguage1765": "Estijan",
       "motherRunLanguage": "sim-32249",
+      "owners": [
+        {
+          "from": 1600,
+          "lastTagged": 1640,
+          "mother": "Estijan",
+          "motherCivilisation": "Yvian",
+          "motherLanguage": "yvian",
+          "source": "maps",
+          "tag": "(Es)",
+          "until": 1645
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Es)",
       "taggedCells": 1477,
@@ -244,20 +378,50 @@
     {
       "branches": false,
       "cells": 1005,
+      "changedOwners": true,
       "civilisation": "Risse",
       "colony": "Deschon",
       "from": 1650,
       "group": "Deschon",
-      "independence": 1690,
+      "independence": 1715,
       "km2": 1603734.0,
-      "lastTagged": 1685,
-      "mapsTagged": 18,
-      "mother": "Kuwana",
-      "motherCivilisation": "Elaian",
-      "motherLanguage": "ashani",
+      "lastTagged": 1710,
+      "mapsTagged": 4,
+      "mother": "Emara",
+      "motherCivilisation": "Emaran",
+      "motherLanguage": "middle-emaran",
+      "ownerVarieties": [
+        {
+          "runLanguage": "sim-36631",
+          "variety": "Colonial Ashani"
+        },
+        null
+      ],
+      "owners": [
+        {
+          "from": 1650,
+          "lastTagged": 1690,
+          "mother": "Ashain",
+          "motherCivilisation": "Elaian",
+          "motherLanguage": "ashani",
+          "source": "override",
+          "tag": "(As)",
+          "until": 1695
+        },
+        {
+          "from": 1695,
+          "lastTagged": 1710,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "override",
+          "tag": "(Em)",
+          "until": 1715
+        }
+      ],
       "sameCivilisationAs": null,
-      "tag": "(Ku)",
-      "taggedCells": 474,
+      "tag": "(Em)",
+      "taggedCells": 987,
       "wiki": {
         "independence": 1711,
         "mother": "Emara"
@@ -268,6 +432,7 @@
     {
       "branches": false,
       "cells": 1361,
+      "changedOwners": false,
       "civilisation": "Laselteh",
       "colony": "Etirha",
       "daughter": null,
@@ -289,6 +454,18 @@
       "motherLanguage": "vestorian",
       "motherLanguage1765": "Ersuckl",
       "motherRunLanguage": "sim-33388",
+      "owners": [
+        {
+          "from": 1480,
+          "lastTagged": 1640,
+          "mother": "Merela Sta",
+          "motherCivilisation": "Vestorian",
+          "motherLanguage": "vestorian",
+          "source": "maps",
+          "tag": "(Me)",
+          "until": 1645
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Me)",
       "taggedCells": 1361,
@@ -302,6 +479,7 @@
     {
       "branches": false,
       "cells": 1195,
+      "changedOwners": false,
       "civilisation": "Tauber",
       "colony": "Volver",
       "from": 1655,
@@ -313,6 +491,18 @@
       "mother": "Emara",
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
+      "owners": [
+        {
+          "from": 1655,
+          "lastTagged": 1700,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1705
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Em)",
       "taggedCells": 1091,
@@ -326,6 +516,7 @@
     {
       "branches": true,
       "cells": 955,
+      "changedOwners": false,
       "civilisation": "Valossians",
       "colony": "Maalle",
       "from": 1350,
@@ -338,6 +529,18 @@
       "motherCivilisation": "Passonians",
       "motherLanguage": "passonin",
       "motherLanguage1765": "Alqiran",
+      "owners": [
+        {
+          "from": 1350,
+          "lastTagged": 1580,
+          "mother": "Taval",
+          "motherCivilisation": "Passonians",
+          "motherLanguage": "passonin",
+          "source": "maps",
+          "tag": "(Ta)",
+          "until": 1585
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Ta)",
       "taggedCells": 901,
@@ -348,6 +551,7 @@
     {
       "branches": true,
       "cells": 790,
+      "changedOwners": false,
       "civilisation": "Valossians",
       "colony": "United Delet",
       "from": 1480,
@@ -360,6 +564,18 @@
       "motherCivilisation": "Passonians",
       "motherLanguage": "passonin",
       "motherLanguage1765": "Alqiran",
+      "owners": [
+        {
+          "from": 1480,
+          "lastTagged": 1530,
+          "mother": "Taval",
+          "motherCivilisation": "Passonians",
+          "motherLanguage": "passonin",
+          "source": "maps",
+          "tag": "(Ta)",
+          "until": 1535
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Ta)",
       "taggedCells": 788,
@@ -370,6 +586,7 @@
     {
       "branches": true,
       "cells": 1062,
+      "changedOwners": false,
       "civilisation": "Valossians",
       "colony": "New Misos",
       "daughter": "sim-36878",
@@ -388,6 +605,18 @@
       "motherLanguage": "passonin",
       "motherLanguage1765": "Alqiran",
       "motherRunLanguage": "sim-34010",
+      "owners": [
+        {
+          "from": 1450,
+          "lastTagged": 1580,
+          "mother": "Taval",
+          "motherCivilisation": "Passonians",
+          "motherLanguage": "passonin",
+          "source": "maps",
+          "tag": "(Ta)",
+          "until": 1585
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Ta)",
       "taggedCells": 969,
@@ -398,6 +627,7 @@
     {
       "branches": false,
       "cells": 541,
+      "changedOwners": false,
       "civilisation": "Elaian",
       "colony": "Sunsokua",
       "from": 1620,
@@ -409,6 +639,18 @@
       "mother": "Emara",
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
+      "owners": [
+        {
+          "from": 1620,
+          "lastTagged": 1665,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1670
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Em)",
       "taggedCells": 541,
@@ -422,6 +664,7 @@
     {
       "branches": true,
       "cells": 415,
+      "changedOwners": false,
       "civilisation": "Valossians",
       "colony": "Ohtina",
       "from": 1480,
@@ -434,6 +677,18 @@
       "motherCivilisation": "Passonians",
       "motherLanguage": "passonin",
       "motherLanguage1765": "Alqiran",
+      "owners": [
+        {
+          "from": 1480,
+          "lastTagged": 1530,
+          "mother": "Taval",
+          "motherCivilisation": "Passonians",
+          "motherLanguage": "passonin",
+          "source": "maps",
+          "tag": "(Ta)",
+          "until": 1535
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Ta)",
       "taggedCells": 280,
@@ -444,6 +699,7 @@
     {
       "branches": false,
       "cells": 424,
+      "changedOwners": false,
       "civilisation": "Lirali",
       "colony": "Quidic",
       "from": 1630,
@@ -455,6 +711,18 @@
       "mother": "Kuwana",
       "motherCivilisation": "Elaian",
       "motherLanguage": "ashani",
+      "owners": [
+        {
+          "from": 1630,
+          "lastTagged": 1690,
+          "mother": "Kuwana",
+          "motherCivilisation": "Elaian",
+          "motherLanguage": "ashani",
+          "source": "maps",
+          "tag": "(Ku)",
+          "until": 1695
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Ku)",
       "taggedCells": 397,
@@ -468,6 +736,7 @@
     {
       "branches": false,
       "cells": 480,
+      "changedOwners": false,
       "civilisation": "Gatsur",
       "colony": "Gatsur land at 881,358",
       "from": 1640,
@@ -479,6 +748,18 @@
       "mother": "Emara",
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
+      "owners": [
+        {
+          "from": 1640,
+          "lastTagged": 1665,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1670
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Em)",
       "taggedCells": 480,
@@ -489,6 +770,7 @@
     {
       "branches": true,
       "cells": 373,
+      "changedOwners": false,
       "civilisation": "Iroyaen",
       "colony": "Ihner",
       "from": 1200,
@@ -500,6 +782,18 @@
       "mother": "Ashain",
       "motherCivilisation": "Elaian",
       "motherLanguage": "ashani",
+      "owners": [
+        {
+          "from": 1200,
+          "lastTagged": 1255,
+          "mother": "Ashain",
+          "motherCivilisation": "Elaian",
+          "motherLanguage": "ashani",
+          "source": "maps",
+          "tag": "(As)",
+          "until": 1260
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(As)",
       "taggedCells": 56,
@@ -513,9 +807,10 @@
     {
       "branches": true,
       "cells": 650,
+      "changedOwners": true,
       "civilisation": "Inasara",
       "colony": "Arbiya",
-      "from": 1480,
+      "from": 1450,
       "group": "Gaeiya",
       "independence": 1545,
       "km2": 550395.0,
@@ -525,6 +820,28 @@
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
       "motherLanguage1765": "Emaran",
+      "owners": [
+        {
+          "from": 1450,
+          "lastTagged": 1475,
+          "mother": "Lycroa",
+          "motherCivilisation": "Nitrans",
+          "motherLanguage": "nitrans",
+          "source": "maps",
+          "tag": "(Ly)",
+          "until": 1480
+        },
+        {
+          "from": 1480,
+          "lastTagged": 1540,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1545
+        }
+      ],
       "sameCivilisationAs": "Gaeiya",
       "tag": "(Em)",
       "taggedCells": 0,
@@ -538,6 +855,7 @@
     {
       "branches": true,
       "cells": 339,
+      "changedOwners": false,
       "civilisation": "Valossians",
       "colony": "Astye",
       "from": 1350,
@@ -550,6 +868,18 @@
       "motherCivilisation": "Passonians",
       "motherLanguage": "passonin",
       "motherLanguage1765": "Alqiran",
+      "owners": [
+        {
+          "from": 1350,
+          "lastTagged": 1530,
+          "mother": "Taval",
+          "motherCivilisation": "Passonians",
+          "motherLanguage": "passonin",
+          "source": "maps",
+          "tag": "(Ta)",
+          "until": 1535
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Ta)",
       "taggedCells": 338,
@@ -560,6 +890,7 @@
     {
       "branches": false,
       "cells": 334,
+      "changedOwners": false,
       "civilisation": "Aksalshai",
       "colony": "Erkizil",
       "from": 1670,
@@ -571,6 +902,18 @@
       "mother": "Emara",
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
+      "owners": [
+        {
+          "from": 1670,
+          "lastTagged": 1690,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1695
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Em)",
       "taggedCells": 179,
@@ -584,6 +927,7 @@
     {
       "branches": true,
       "cells": 321,
+      "changedOwners": false,
       "civilisation": "Dorimi",
       "colony": "Wundry",
       "from": 1385,
@@ -595,6 +939,18 @@
       "mother": "Trian",
       "motherCivilisation": "Trian",
       "motherLanguage": "trian",
+      "owners": [
+        {
+          "from": 1385,
+          "lastTagged": 1480,
+          "mother": "Trian",
+          "motherCivilisation": "Trian",
+          "motherLanguage": "trian",
+          "source": "maps",
+          "tag": "(Tr)",
+          "until": 1485
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Tr)",
       "taggedCells": 321,
@@ -608,6 +964,7 @@
     {
       "branches": true,
       "cells": 339,
+      "changedOwners": false,
       "civilisation": "Carraam",
       "colony": "Carraam land at 183,311",
       "from": 1340,
@@ -619,6 +976,18 @@
       "mother": "Trian",
       "motherCivilisation": "Trian",
       "motherLanguage": "trian",
+      "owners": [
+        {
+          "from": 1340,
+          "lastTagged": 1525,
+          "mother": "Trian",
+          "motherCivilisation": "Trian",
+          "motherLanguage": "trian",
+          "source": "maps",
+          "tag": "(Tr)",
+          "until": 1530
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Tr)",
       "taggedCells": 111,
@@ -628,20 +997,80 @@
     },
     {
       "branches": false,
+      "cells": 286,
+      "changedOwners": false,
+      "civilisation": "Ergene",
+      "colony": "Othya",
+      "from": 1695,
+      "group": "Deschon",
+      "independence": 1715,
+      "km2": 457773.0,
+      "lastTagged": 1710,
+      "mapsTagged": 4,
+      "mother": "Emara",
+      "motherCivilisation": "Emaran",
+      "motherLanguage": "middle-emaran",
+      "owners": [
+        {
+          "from": 1695,
+          "lastTagged": 1710,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1715
+        }
+      ],
+      "sameCivilisationAs": null,
+      "tag": "(Em)",
+      "taggedCells": 286,
+      "wiki": {
+        "independence": 1710,
+        "mother": "Emara"
+      },
+      "x": 790.0999755859375,
+      "y": 256.0
+    },
+    {
+      "branches": false,
       "cells": 306,
+      "changedOwners": true,
       "civilisation": "Pyrruans",
       "colony": "Finae",
       "from": 1640,
-      "group": "Finae",
-      "independence": 1670,
+      "group": "Far Lands",
+      "independence": 1705,
       "km2": 438740.0,
-      "lastTagged": 1665,
-      "mapsTagged": 6,
-      "mother": "Easuhura",
-      "motherCivilisation": "Easuhuran",
-      "motherLanguage": "middle-easuhuran",
+      "lastTagged": 1700,
+      "mapsTagged": 7,
+      "mother": "Emara",
+      "motherCivilisation": "Emaran",
+      "motherLanguage": "middle-emaran",
+      "owners": [
+        {
+          "from": 1640,
+          "lastTagged": 1665,
+          "mother": "Easuhura",
+          "motherCivilisation": "Easuhuran",
+          "motherLanguage": "middle-easuhuran",
+          "source": "maps",
+          "tag": "(Ea)",
+          "until": 1670
+        },
+        {
+          "from": 1670,
+          "lastTagged": 1700,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1705
+        }
+      ],
       "sameCivilisationAs": null,
-      "tag": "(Ea)",
+      "tag": "(Em)",
       "taggedCells": 306,
       "wiki": {
         "independence": 1701,
@@ -653,6 +1082,7 @@
     {
       "branches": true,
       "cells": 272,
+      "changedOwners": false,
       "civilisation": "Valossians",
       "colony": "Valossians land at 411,253",
       "from": 1480,
@@ -665,6 +1095,18 @@
       "motherCivilisation": "Passonians",
       "motherLanguage": "passonin",
       "motherLanguage1765": "Alqiran",
+      "owners": [
+        {
+          "from": 1480,
+          "lastTagged": 1570,
+          "mother": "Taval",
+          "motherCivilisation": "Passonians",
+          "motherLanguage": "passonin",
+          "source": "maps",
+          "tag": "(Ta)",
+          "until": 1575
+        }
+      ],
       "sameCivilisationAs": "Nia",
       "tag": "(Ta)",
       "taggedCells": 0,
@@ -675,6 +1117,7 @@
     {
       "branches": false,
       "cells": 318,
+      "changedOwners": false,
       "civilisation": "Nhayea",
       "colony": "Myla",
       "from": 1640,
@@ -686,6 +1129,18 @@
       "mother": "Emara",
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
+      "owners": [
+        {
+          "from": 1640,
+          "lastTagged": 1700,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1705
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Em)",
       "taggedCells": 318,
@@ -699,6 +1154,7 @@
     {
       "branches": true,
       "cells": 274,
+      "changedOwners": false,
       "civilisation": "Trian",
       "colony": "Trian",
       "from": 1170,
@@ -710,6 +1166,18 @@
       "mother": "Ashain",
       "motherCivilisation": "Elaian",
       "motherLanguage": "ashani",
+      "owners": [
+        {
+          "from": 1170,
+          "lastTagged": 1195,
+          "mother": "Ashain",
+          "motherCivilisation": "Elaian",
+          "motherLanguage": "ashani",
+          "source": "maps",
+          "tag": "(As)",
+          "until": 1200
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(As)",
       "taggedCells": 106,
@@ -723,6 +1191,7 @@
     {
       "branches": true,
       "cells": 213,
+      "changedOwners": false,
       "civilisation": "Valossians",
       "colony": "Valossians land at 453,253",
       "from": 1480,
@@ -735,6 +1204,18 @@
       "motherCivilisation": "Passonians",
       "motherLanguage": "passonin",
       "motherLanguage1765": "Alqiran",
+      "owners": [
+        {
+          "from": 1480,
+          "lastTagged": 1570,
+          "mother": "Taval",
+          "motherCivilisation": "Passonians",
+          "motherLanguage": "passonin",
+          "source": "maps",
+          "tag": "(Ta)",
+          "until": 1575
+        }
+      ],
       "sameCivilisationAs": "Nia",
       "tag": "(Ta)",
       "taggedCells": 0,
@@ -745,6 +1226,7 @@
     {
       "branches": true,
       "cells": 188,
+      "changedOwners": false,
       "civilisation": "Valossians",
       "colony": "Valossians land at 345,228",
       "from": 1480,
@@ -757,6 +1239,18 @@
       "motherCivilisation": "Passonians",
       "motherLanguage": "passonin",
       "motherLanguage1765": "Alqiran",
+      "owners": [
+        {
+          "from": 1480,
+          "lastTagged": 1570,
+          "mother": "Taval",
+          "motherCivilisation": "Passonians",
+          "motherLanguage": "passonin",
+          "source": "maps",
+          "tag": "(Ta)",
+          "until": 1575
+        }
+      ],
       "sameCivilisationAs": "Nia",
       "tag": "(Ta)",
       "taggedCells": 0,
@@ -767,6 +1261,7 @@
     {
       "branches": false,
       "cells": 241,
+      "changedOwners": false,
       "civilisation": "Xailais",
       "colony": "Selaja",
       "from": 1625,
@@ -778,6 +1273,18 @@
       "mother": "Emara",
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
+      "owners": [
+        {
+          "from": 1625,
+          "lastTagged": 1705,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1710
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Em)",
       "taggedCells": 241,
@@ -791,6 +1298,7 @@
     {
       "branches": true,
       "cells": 179,
+      "changedOwners": false,
       "civilisation": "Onpheoll",
       "colony": "Onpheoll land at 239,312",
       "from": 1340,
@@ -802,6 +1310,18 @@
       "mother": "Trian",
       "motherCivilisation": "Trian",
       "motherLanguage": "trian",
+      "owners": [
+        {
+          "from": 1340,
+          "lastTagged": 1350,
+          "mother": "Trian",
+          "motherCivilisation": "Trian",
+          "motherLanguage": "trian",
+          "source": "maps",
+          "tag": "(Tr)",
+          "until": 1355
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Tr)",
       "taggedCells": 107,
@@ -812,6 +1332,7 @@
     {
       "branches": false,
       "cells": 202,
+      "changedOwners": false,
       "civilisation": "Etirhan",
       "colony": "Etirhan land at 488,115",
       "from": 1600,
@@ -824,6 +1345,18 @@
       "motherCivilisation": "Yvian",
       "motherLanguage": "yvian",
       "motherLanguage1765": "Estijan",
+      "owners": [
+        {
+          "from": 1600,
+          "lastTagged": 1640,
+          "mother": "Estijan",
+          "motherCivilisation": "Yvian",
+          "motherLanguage": "yvian",
+          "source": "maps",
+          "tag": "(Es)",
+          "until": 1645
+        }
+      ],
       "sameCivilisationAs": "Laselteh",
       "tag": "(Es)",
       "taggedCells": 0,
@@ -834,6 +1367,7 @@
     {
       "branches": true,
       "cells": 152,
+      "changedOwners": false,
       "civilisation": "Inasara",
       "colony": "Inasara land at 353,134",
       "from": 1450,
@@ -846,6 +1380,18 @@
       "motherCivilisation": "Passonians",
       "motherLanguage": "passonin",
       "motherLanguage1765": "Alqiran",
+      "owners": [
+        {
+          "from": 1450,
+          "lastTagged": 1580,
+          "mother": "Taval",
+          "motherCivilisation": "Passonians",
+          "motherLanguage": "passonin",
+          "source": "maps",
+          "tag": "(Ta)",
+          "until": 1585
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Ta)",
       "taggedCells": 84,
@@ -856,6 +1402,7 @@
     {
       "branches": true,
       "cells": 127,
+      "changedOwners": false,
       "civilisation": "Easuhuran",
       "colony": "Easuhuran land at 472,154",
       "from": 1545,
@@ -868,6 +1415,18 @@
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
       "motherLanguage1765": "Emaran",
+      "owners": [
+        {
+          "from": 1545,
+          "lastTagged": 1590,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1595
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Em)",
       "taggedCells": 127,
@@ -878,6 +1437,7 @@
     {
       "branches": true,
       "cells": 116,
+      "changedOwners": false,
       "civilisation": "Oyreains",
       "colony": "Oyreains land at 604,324",
       "from": 1575,
@@ -889,6 +1449,18 @@
       "mother": "Siana",
       "motherCivilisation": "Sianan",
       "motherLanguage": "sianan",
+      "owners": [
+        {
+          "from": 1575,
+          "lastTagged": 1585,
+          "mother": "Siana",
+          "motherCivilisation": "Sianan",
+          "motherLanguage": "sianan",
+          "source": "maps",
+          "tag": "(Si)",
+          "until": 1590
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Si)",
       "taggedCells": 109,
@@ -899,19 +1471,42 @@
     {
       "branches": false,
       "cells": 100,
+      "changedOwners": true,
       "civilisation": "Ergene",
       "colony": "Yoprioq",
       "from": 1650,
       "group": "Deschon",
-      "independence": 1690,
+      "independence": 1715,
       "km2": 159447.0,
-      "lastTagged": 1685,
-      "mapsTagged": 8,
-      "mother": "Kuwana",
-      "motherCivilisation": "Elaian",
-      "motherLanguage": "ashani",
+      "lastTagged": 1710,
+      "mapsTagged": 4,
+      "mother": "Emara",
+      "motherCivilisation": "Emaran",
+      "motherLanguage": "middle-emaran",
+      "owners": [
+        {
+          "from": 1650,
+          "lastTagged": 1690,
+          "mother": "Ashain",
+          "motherCivilisation": "Elaian",
+          "motherLanguage": "ashani",
+          "source": "override",
+          "tag": "(As)",
+          "until": 1695
+        },
+        {
+          "from": 1695,
+          "lastTagged": 1710,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "override",
+          "tag": "(Em)",
+          "until": 1715
+        }
+      ],
       "sameCivilisationAs": null,
-      "tag": "(Ku)",
+      "tag": "(Em)",
       "taggedCells": 99,
       "wiki": {
         "independence": 1711,
@@ -923,6 +1518,7 @@
     {
       "branches": true,
       "cells": 104,
+      "changedOwners": false,
       "civilisation": "Rozush",
       "colony": "Rozush land at 743,357",
       "from": 1210,
@@ -934,6 +1530,18 @@
       "mother": "Selaja",
       "motherCivilisation": "Xailais",
       "motherLanguage": "lost-kuhn-c",
+      "owners": [
+        {
+          "from": 1210,
+          "lastTagged": 1225,
+          "mother": "Selaja",
+          "motherCivilisation": "Xailais",
+          "motherLanguage": "lost-kuhn-c",
+          "source": "maps",
+          "tag": "(Se)",
+          "until": 1230
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Se)",
       "taggedCells": 97,
@@ -944,6 +1552,7 @@
     {
       "branches": false,
       "cells": 86,
+      "changedOwners": false,
       "civilisation": "Sadain",
       "colony": "Sadain land at 872,344",
       "from": 1635,
@@ -955,6 +1564,18 @@
       "mother": "Emara",
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
+      "owners": [
+        {
+          "from": 1635,
+          "lastTagged": 1665,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1670
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Em)",
       "taggedCells": 86,
@@ -965,6 +1586,7 @@
     {
       "branches": true,
       "cells": 78,
+      "changedOwners": false,
       "civilisation": "Inasara",
       "colony": "Inasara land at 376,135",
       "from": 1415,
@@ -977,6 +1599,18 @@
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
       "motherLanguage1765": "Emaran",
+      "owners": [
+        {
+          "from": 1415,
+          "lastTagged": 1540,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1545
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Em)",
       "taggedCells": 48,
@@ -987,6 +1621,7 @@
     {
       "branches": true,
       "cells": 56,
+      "changedOwners": false,
       "civilisation": "Easuhuran",
       "colony": "Easuhuran land at 632,191",
       "from": 1270,
@@ -998,6 +1633,18 @@
       "mother": "Taval",
       "motherCivilisation": "Passonians",
       "motherLanguage": "passonin",
+      "owners": [
+        {
+          "from": 1270,
+          "lastTagged": 1345,
+          "mother": "Taval",
+          "motherCivilisation": "Passonians",
+          "motherLanguage": "passonin",
+          "source": "maps",
+          "tag": "(Ta)",
+          "until": 1350
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Ta)",
       "taggedCells": 56,
@@ -1008,10 +1655,11 @@
     {
       "branches": false,
       "cells": 72,
+      "changedOwners": true,
       "civilisation": "Nitrans",
       "colony": "Nitrans land at 439,125",
       "daughter": null,
-      "from": 1520,
+      "from": 1340,
       "group": "Nitrans land at 439,125",
       "independence": 1680,
       "km2": 81914.0,
@@ -1023,6 +1671,38 @@
       "motherLanguage": "middle-emaran",
       "motherLanguage1765": "Lycroan",
       "motherRunLanguage": "sim-28373",
+      "ownerVarieties": [
+        {
+          "runLanguage": "sim-28373",
+          "variety": "Colonial Lycroan"
+        },
+        {
+          "runLanguage": "sim-28373",
+          "variety": "Colonial Lycroan"
+        }
+      ],
+      "owners": [
+        {
+          "from": 1340,
+          "lastTagged": 1515,
+          "mother": "Lycroa",
+          "motherCivilisation": "Nitrans",
+          "motherLanguage": "nitrans",
+          "source": "maps",
+          "tag": "(Ly)",
+          "until": 1520
+        },
+        {
+          "from": 1520,
+          "lastTagged": 1675,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1680
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Em)",
       "taggedCells": 72,
@@ -1033,6 +1713,7 @@
     {
       "branches": true,
       "cells": 45,
+      "changedOwners": false,
       "civilisation": "Valossians",
       "colony": "Valossians land at 343,138",
       "from": 1390,
@@ -1045,6 +1726,18 @@
       "motherCivilisation": "Passonians",
       "motherLanguage": "passonin",
       "motherLanguage1765": "Alqiran",
+      "owners": [
+        {
+          "from": 1390,
+          "lastTagged": 1580,
+          "mother": "Taval",
+          "motherCivilisation": "Passonians",
+          "motherLanguage": "passonin",
+          "source": "maps",
+          "tag": "(Ta)",
+          "until": 1585
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Ta)",
       "taggedCells": 45,
@@ -1055,6 +1748,7 @@
     {
       "branches": true,
       "cells": 43,
+      "changedOwners": false,
       "civilisation": "Valossians",
       "colony": "Valossians land at 336,138",
       "from": 1450,
@@ -1067,6 +1761,18 @@
       "motherCivilisation": "Passonians",
       "motherLanguage": "passonin",
       "motherLanguage1765": "Alqiran",
+      "owners": [
+        {
+          "from": 1450,
+          "lastTagged": 1580,
+          "mother": "Taval",
+          "motherCivilisation": "Passonians",
+          "motherLanguage": "passonin",
+          "source": "maps",
+          "tag": "(Ta)",
+          "until": 1585
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Ta)",
       "taggedCells": 43,
@@ -1077,6 +1783,7 @@
     {
       "branches": true,
       "cells": 26,
+      "changedOwners": false,
       "civilisation": "Fravela",
       "colony": "Fravela land at 475,162",
       "from": 1470,
@@ -1089,6 +1796,18 @@
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
       "motherLanguage1765": "Emaran",
+      "owners": [
+        {
+          "from": 1470,
+          "lastTagged": 1545,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1550
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Em)",
       "taggedCells": 26,
@@ -1099,6 +1818,7 @@
     {
       "branches": true,
       "cells": 24,
+      "changedOwners": false,
       "civilisation": "Sursian",
       "colony": "Sursian land at 194,143",
       "from": 1415,
@@ -1110,6 +1830,18 @@
       "mother": "Trian",
       "motherCivilisation": "Trian",
       "motherLanguage": "trian",
+      "owners": [
+        {
+          "from": 1415,
+          "lastTagged": 1555,
+          "mother": "Trian",
+          "motherCivilisation": "Trian",
+          "motherLanguage": "trian",
+          "source": "maps",
+          "tag": "(Tr)",
+          "until": 1560
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Tr)",
       "taggedCells": 24,
@@ -1120,9 +1852,10 @@
     {
       "branches": false,
       "cells": 22,
+      "changedOwners": true,
       "civilisation": "Pardans",
       "colony": "Pardans land at 758,353",
-      "from": 1595,
+      "from": 1575,
       "group": "Pardans land at 758,353",
       "independence": 1695,
       "km2": 28053.0,
@@ -1131,6 +1864,35 @@
       "mother": "Emara",
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
+      "ownerVarieties": [
+        {
+          "runLanguage": "sim-33343",
+          "variety": "Colonial Sianan"
+        },
+        null
+      ],
+      "owners": [
+        {
+          "from": 1575,
+          "lastTagged": 1590,
+          "mother": "Siana",
+          "motherCivilisation": "Sianan",
+          "motherLanguage": "sianan",
+          "source": "maps",
+          "tag": "(Si)",
+          "until": 1595
+        },
+        {
+          "from": 1595,
+          "lastTagged": 1690,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1695
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Em)",
       "taggedCells": 22,
@@ -1141,6 +1903,7 @@
     {
       "branches": true,
       "cells": 21,
+      "changedOwners": false,
       "civilisation": "Valossians",
       "colony": "Valossians land at 327,138",
       "from": 1450,
@@ -1153,6 +1916,18 @@
       "motherCivilisation": "Passonians",
       "motherLanguage": "passonin",
       "motherLanguage1765": "Alqiran",
+      "owners": [
+        {
+          "from": 1450,
+          "lastTagged": 1580,
+          "mother": "Taval",
+          "motherCivilisation": "Passonians",
+          "motherLanguage": "passonin",
+          "source": "maps",
+          "tag": "(Ta)",
+          "until": 1585
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Ta)",
       "taggedCells": 21,
@@ -1163,6 +1938,7 @@
     {
       "branches": true,
       "cells": 20,
+      "changedOwners": false,
       "civilisation": "Sursian",
       "colony": "Sursian land at 190,141",
       "from": 1415,
@@ -1174,6 +1950,18 @@
       "mother": "Trian",
       "motherCivilisation": "Trian",
       "motherLanguage": "trian",
+      "owners": [
+        {
+          "from": 1415,
+          "lastTagged": 1555,
+          "mother": "Trian",
+          "motherCivilisation": "Trian",
+          "motherLanguage": "trian",
+          "source": "maps",
+          "tag": "(Tr)",
+          "until": 1560
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Tr)",
       "taggedCells": 20,
@@ -1184,6 +1972,7 @@
     {
       "branches": false,
       "cells": 15,
+      "changedOwners": false,
       "civilisation": "Tauber",
       "colony": "Tauber land at 234,352",
       "from": 1645,
@@ -1195,6 +1984,18 @@
       "mother": "Emara",
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
+      "owners": [
+        {
+          "from": 1645,
+          "lastTagged": 1700,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1705
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Em)",
       "taggedCells": 15,
@@ -1205,6 +2006,7 @@
     {
       "branches": false,
       "cells": 11,
+      "changedOwners": false,
       "civilisation": "Llaciate",
       "colony": "Llaciate land at 129,313",
       "from": 1635,
@@ -1216,6 +2018,18 @@
       "mother": "Emara",
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
+      "owners": [
+        {
+          "from": 1635,
+          "lastTagged": 1690,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1695
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Em)",
       "taggedCells": 3,
@@ -1226,6 +2040,7 @@
     {
       "branches": true,
       "cells": 10,
+      "changedOwners": false,
       "civilisation": "Eotish",
       "colony": "Eotish land at 157,270",
       "from": 1370,
@@ -1237,6 +2052,18 @@
       "mother": "Trian",
       "motherCivilisation": "Trian",
       "motherLanguage": "trian",
+      "owners": [
+        {
+          "from": 1370,
+          "lastTagged": 1380,
+          "mother": "Trian",
+          "motherCivilisation": "Trian",
+          "motherLanguage": "trian",
+          "source": "maps",
+          "tag": "(Tr)",
+          "until": 1385
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Tr)",
       "taggedCells": 5,
@@ -1247,6 +2074,7 @@
     {
       "branches": false,
       "cells": 12,
+      "changedOwners": false,
       "civilisation": "Kilria",
       "colony": "Kilria land at 110,349",
       "from": 1675,
@@ -1258,6 +2086,18 @@
       "mother": "Emara",
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
+      "owners": [
+        {
+          "from": 1675,
+          "lastTagged": 1700,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1705
+        }
+      ],
       "sameCivilisationAs": "United Mihili",
       "tag": "(Em)",
       "taggedCells": 0,
@@ -1268,9 +2108,10 @@
     {
       "branches": true,
       "cells": 12,
+      "changedOwners": true,
       "civilisation": "Inasara",
       "colony": "Inasara land at 369,118",
-      "from": 1480,
+      "from": 1450,
       "group": "Gaeiya",
       "independence": 1545,
       "km2": 13061.0,
@@ -1280,6 +2121,28 @@
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
       "motherLanguage1765": "Emaran",
+      "owners": [
+        {
+          "from": 1450,
+          "lastTagged": 1475,
+          "mother": "Lycroa",
+          "motherCivilisation": "Nitrans",
+          "motherLanguage": "nitrans",
+          "source": "maps",
+          "tag": "(Ly)",
+          "until": 1480
+        },
+        {
+          "from": 1480,
+          "lastTagged": 1540,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1545
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Em)",
       "taggedCells": 12,
@@ -1290,6 +2153,7 @@
     {
       "branches": true,
       "cells": 8,
+      "changedOwners": false,
       "civilisation": "Valossians",
       "colony": "Valossians land at 378,255",
       "from": 1480,
@@ -1302,6 +2166,18 @@
       "motherCivilisation": "Passonians",
       "motherLanguage": "passonin",
       "motherLanguage1765": "Alqiran",
+      "owners": [
+        {
+          "from": 1480,
+          "lastTagged": 1570,
+          "mother": "Taval",
+          "motherCivilisation": "Passonians",
+          "motherLanguage": "passonin",
+          "source": "maps",
+          "tag": "(Ta)",
+          "until": 1575
+        }
+      ],
       "sameCivilisationAs": "Nia",
       "tag": "(Ta)",
       "taggedCells": 0,
@@ -1312,6 +2188,7 @@
     {
       "branches": true,
       "cells": 8,
+      "changedOwners": false,
       "civilisation": "Easuhuran",
       "colony": "Easuhuran land at 397,193",
       "from": 1350,
@@ -1324,6 +2201,18 @@
       "motherCivilisation": "Passonians",
       "motherLanguage": "passonin",
       "motherLanguage1765": "Alqiran",
+      "owners": [
+        {
+          "from": 1350,
+          "lastTagged": 1410,
+          "mother": "Taval",
+          "motherCivilisation": "Passonians",
+          "motherLanguage": "passonin",
+          "source": "maps",
+          "tag": "(Ta)",
+          "until": 1415
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Ta)",
       "taggedCells": 8,
@@ -1334,6 +2223,7 @@
     {
       "branches": false,
       "cells": 10,
+      "changedOwners": false,
       "civilisation": "Durnate",
       "colony": "Durnate land at 187,365",
       "from": 1675,
@@ -1345,6 +2235,18 @@
       "mother": "Emara",
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
+      "owners": [
+        {
+          "from": 1675,
+          "lastTagged": 1700,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1705
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Em)",
       "taggedCells": 10,
@@ -1355,6 +2257,7 @@
     {
       "branches": true,
       "cells": 13,
+      "changedOwners": false,
       "civilisation": "Inasara",
       "colony": "Inasara land at 442,91",
       "from": 1470,
@@ -1367,6 +2270,18 @@
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
       "motherLanguage1765": "Emaran",
+      "owners": [
+        {
+          "from": 1470,
+          "lastTagged": 1540,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1545
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Em)",
       "taggedCells": 13,
@@ -1377,6 +2292,7 @@
     {
       "branches": true,
       "cells": 8,
+      "changedOwners": false,
       "civilisation": "Emaran",
       "colony": "Emaran land at 469,165",
       "from": 1375,
@@ -1389,6 +2305,18 @@
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
       "motherLanguage1765": "Emaran",
+      "owners": [
+        {
+          "from": 1375,
+          "lastTagged": 1460,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1465
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Em)",
       "taggedCells": 8,
@@ -1399,6 +2327,7 @@
     {
       "branches": false,
       "cells": 8,
+      "changedOwners": false,
       "civilisation": "Nhayea",
       "colony": "Nhayea land at 183,336",
       "from": 1675,
@@ -1410,6 +2339,18 @@
       "mother": "Emara",
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
+      "owners": [
+        {
+          "from": 1675,
+          "lastTagged": 1700,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1705
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Em)",
       "taggedCells": 8,
@@ -1420,6 +2361,7 @@
     {
       "branches": true,
       "cells": 13,
+      "changedOwners": false,
       "civilisation": "Inasara",
       "colony": "Inasara land at 420,87",
       "from": 1470,
@@ -1432,6 +2374,18 @@
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
       "motherLanguage1765": "Emaran",
+      "owners": [
+        {
+          "from": 1470,
+          "lastTagged": 1540,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1545
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Em)",
       "taggedCells": 13,
@@ -1442,6 +2396,7 @@
     {
       "branches": true,
       "cells": 12,
+      "changedOwners": false,
       "civilisation": "Inasara",
       "colony": "Inasara land at 411,91",
       "from": 1470,
@@ -1454,6 +2409,18 @@
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
       "motherLanguage1765": "Emaran",
+      "owners": [
+        {
+          "from": 1470,
+          "lastTagged": 1540,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1545
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Em)",
       "taggedCells": 12,
@@ -1464,6 +2431,7 @@
     {
       "branches": false,
       "cells": 9,
+      "changedOwners": false,
       "civilisation": "Laselteh",
       "colony": "Laselteh land at 471,127",
       "from": 1480,
@@ -1476,6 +2444,18 @@
       "motherCivilisation": "Vestorian",
       "motherLanguage": "vestorian",
       "motherLanguage1765": "Ersuckl",
+      "owners": [
+        {
+          "from": 1480,
+          "lastTagged": 1640,
+          "mother": "Merela Sta",
+          "motherCivilisation": "Vestorian",
+          "motherLanguage": "vestorian",
+          "source": "maps",
+          "tag": "(Me)",
+          "until": 1645
+        }
+      ],
       "sameCivilisationAs": "Etirha",
       "tag": "(Me)",
       "taggedCells": 0,
@@ -1486,6 +2466,7 @@
     {
       "branches": true,
       "cells": 8,
+      "changedOwners": false,
       "civilisation": "Sursian",
       "colony": "Sursian land at 219,137",
       "from": 1415,
@@ -1497,6 +2478,18 @@
       "mother": "Trian",
       "motherCivilisation": "Trian",
       "motherLanguage": "trian",
+      "owners": [
+        {
+          "from": 1415,
+          "lastTagged": 1555,
+          "mother": "Trian",
+          "motherCivilisation": "Trian",
+          "motherLanguage": "trian",
+          "source": "maps",
+          "tag": "(Tr)",
+          "until": 1560
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Tr)",
       "taggedCells": 8,
@@ -1507,6 +2500,7 @@
     {
       "branches": false,
       "cells": 7,
+      "changedOwners": false,
       "civilisation": "Nhayea",
       "colony": "Nhayea land at 210,333",
       "from": 1675,
@@ -1518,6 +2512,18 @@
       "mother": "Emara",
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
+      "owners": [
+        {
+          "from": 1675,
+          "lastTagged": 1700,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1705
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Em)",
       "taggedCells": 7,
@@ -1528,6 +2534,7 @@
     {
       "branches": true,
       "cells": 6,
+      "changedOwners": false,
       "civilisation": "Valossians",
       "colony": "Valossians land at 363,255",
       "from": 1480,
@@ -1540,6 +2547,18 @@
       "motherCivilisation": "Passonians",
       "motherLanguage": "passonin",
       "motherLanguage1765": "Alqiran",
+      "owners": [
+        {
+          "from": 1480,
+          "lastTagged": 1570,
+          "mother": "Taval",
+          "motherCivilisation": "Passonians",
+          "motherLanguage": "passonin",
+          "source": "maps",
+          "tag": "(Ta)",
+          "until": 1575
+        }
+      ],
       "sameCivilisationAs": "Nia",
       "tag": "(Ta)",
       "taggedCells": 0,
@@ -1550,6 +2569,7 @@
     {
       "branches": true,
       "cells": 6,
+      "changedOwners": false,
       "civilisation": "Valossians",
       "colony": "Valossians land at 468,257",
       "from": 1480,
@@ -1562,6 +2582,18 @@
       "motherCivilisation": "Passonians",
       "motherLanguage": "passonin",
       "motherLanguage1765": "Alqiran",
+      "owners": [
+        {
+          "from": 1480,
+          "lastTagged": 1570,
+          "mother": "Taval",
+          "motherCivilisation": "Passonians",
+          "motherLanguage": "passonin",
+          "source": "maps",
+          "tag": "(Ta)",
+          "until": 1575
+        }
+      ],
       "sameCivilisationAs": "Nia",
       "tag": "(Ta)",
       "taggedCells": 0,
@@ -1572,9 +2604,10 @@
     {
       "branches": true,
       "cells": 8,
+      "changedOwners": true,
       "civilisation": "Inasara",
       "colony": "Inasara land at 352,116",
-      "from": 1480,
+      "from": 1450,
       "group": "Gaeiya",
       "independence": 1545,
       "km2": 8561.0,
@@ -1584,6 +2617,28 @@
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
       "motherLanguage1765": "Emaran",
+      "owners": [
+        {
+          "from": 1450,
+          "lastTagged": 1475,
+          "mother": "Lycroa",
+          "motherCivilisation": "Nitrans",
+          "motherLanguage": "nitrans",
+          "source": "maps",
+          "tag": "(Ly)",
+          "until": 1480
+        },
+        {
+          "from": 1480,
+          "lastTagged": 1540,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1545
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Em)",
       "taggedCells": 4,
@@ -1594,6 +2649,7 @@
     {
       "branches": true,
       "cells": 5,
+      "changedOwners": false,
       "civilisation": "Valossians",
       "colony": "Valossians land at 422,234",
       "from": 1480,
@@ -1606,6 +2662,18 @@
       "motherCivilisation": "Passonians",
       "motherLanguage": "passonin",
       "motherLanguage1765": "Alqiran",
+      "owners": [
+        {
+          "from": 1480,
+          "lastTagged": 1570,
+          "mother": "Taval",
+          "motherCivilisation": "Passonians",
+          "motherLanguage": "passonin",
+          "source": "maps",
+          "tag": "(Ta)",
+          "until": 1575
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Ta)",
       "taggedCells": 5,
@@ -1616,6 +2684,7 @@
     {
       "branches": true,
       "cells": 6,
+      "changedOwners": false,
       "civilisation": "Sursian",
       "colony": "Sursian land at 184,146",
       "from": 1415,
@@ -1627,6 +2696,18 @@
       "mother": "Trian",
       "motherCivilisation": "Trian",
       "motherLanguage": "trian",
+      "owners": [
+        {
+          "from": 1415,
+          "lastTagged": 1555,
+          "mother": "Trian",
+          "motherCivilisation": "Trian",
+          "motherLanguage": "trian",
+          "source": "maps",
+          "tag": "(Tr)",
+          "until": 1560
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Tr)",
       "taggedCells": 6,
@@ -1637,6 +2718,7 @@
     {
       "branches": true,
       "cells": 6,
+      "changedOwners": false,
       "civilisation": "Valossians",
       "colony": "Valossians land at 342,141",
       "from": 1375,
@@ -1649,6 +2731,18 @@
       "motherCivilisation": "Passonians",
       "motherLanguage": "passonin",
       "motherLanguage1765": "Alqiran",
+      "owners": [
+        {
+          "from": 1375,
+          "lastTagged": 1580,
+          "mother": "Taval",
+          "motherCivilisation": "Passonians",
+          "motherLanguage": "passonin",
+          "source": "maps",
+          "tag": "(Ta)",
+          "until": 1585
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Ta)",
       "taggedCells": 6,
@@ -1659,6 +2753,7 @@
     {
       "branches": false,
       "cells": 5,
+      "changedOwners": false,
       "civilisation": "Kilria",
       "colony": "Kilria land at 105,348",
       "from": 1675,
@@ -1670,6 +2765,18 @@
       "mother": "Emara",
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
+      "owners": [
+        {
+          "from": 1675,
+          "lastTagged": 1700,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1705
+        }
+      ],
       "sameCivilisationAs": "United Mihili",
       "tag": "(Em)",
       "taggedCells": 0,
@@ -1678,8 +2785,43 @@
       "y": 348.3999938964844
     },
     {
+      "branches": false,
+      "cells": 4,
+      "changedOwners": false,
+      "civilisation": "Risse",
+      "colony": "Risse land at 803,250",
+      "from": 1695,
+      "group": "Deschon",
+      "independence": 1715,
+      "km2": 6410.0,
+      "lastTagged": 1710,
+      "mapsTagged": 4,
+      "mother": "Emara",
+      "motherCivilisation": "Emaran",
+      "motherLanguage": "middle-emaran",
+      "owners": [
+        {
+          "from": 1695,
+          "lastTagged": 1710,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1715
+        }
+      ],
+      "sameCivilisationAs": null,
+      "tag": "(Em)",
+      "taggedCells": 4,
+      "wiki": null,
+      "x": 802.5,
+      "y": 250.5
+    },
+    {
       "branches": true,
       "cells": 4,
+      "changedOwners": false,
       "civilisation": "Valossians",
       "colony": "Valossians land at 354,254",
       "from": 1480,
@@ -1692,6 +2834,18 @@
       "motherCivilisation": "Passonians",
       "motherLanguage": "passonin",
       "motherLanguage1765": "Alqiran",
+      "owners": [
+        {
+          "from": 1480,
+          "lastTagged": 1570,
+          "mother": "Taval",
+          "motherCivilisation": "Passonians",
+          "motherLanguage": "passonin",
+          "source": "maps",
+          "tag": "(Ta)",
+          "until": 1575
+        }
+      ],
       "sameCivilisationAs": "Nia",
       "tag": "(Ta)",
       "taggedCells": 0,
@@ -1702,6 +2856,7 @@
     {
       "branches": true,
       "cells": 4,
+      "changedOwners": false,
       "civilisation": "Valossians",
       "colony": "Valossians land at 397,233",
       "from": 1480,
@@ -1714,6 +2869,18 @@
       "motherCivilisation": "Passonians",
       "motherLanguage": "passonin",
       "motherLanguage1765": "Alqiran",
+      "owners": [
+        {
+          "from": 1480,
+          "lastTagged": 1530,
+          "mother": "Taval",
+          "motherCivilisation": "Passonians",
+          "motherLanguage": "passonin",
+          "source": "maps",
+          "tag": "(Ta)",
+          "until": 1535
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Ta)",
       "taggedCells": 4,
@@ -1724,19 +2891,42 @@
     {
       "branches": false,
       "cells": 4,
+      "changedOwners": true,
       "civilisation": "Risse",
       "colony": "Risse land at 812,268",
       "from": 1650,
       "group": "Deschon",
-      "independence": 1690,
+      "independence": 1715,
       "km2": 6365.0,
-      "lastTagged": 1685,
-      "mapsTagged": 8,
-      "mother": "Kuwana",
-      "motherCivilisation": "Elaian",
-      "motherLanguage": "ashani",
+      "lastTagged": 1710,
+      "mapsTagged": 4,
+      "mother": "Emara",
+      "motherCivilisation": "Emaran",
+      "motherLanguage": "middle-emaran",
+      "owners": [
+        {
+          "from": 1650,
+          "lastTagged": 1690,
+          "mother": "Ashain",
+          "motherCivilisation": "Elaian",
+          "motherLanguage": "ashani",
+          "source": "override",
+          "tag": "(As)",
+          "until": 1695
+        },
+        {
+          "from": 1695,
+          "lastTagged": 1710,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "override",
+          "tag": "(Em)",
+          "until": 1715
+        }
+      ],
       "sameCivilisationAs": null,
-      "tag": "(Ku)",
+      "tag": "(Em)",
       "taggedCells": 4,
       "wiki": null,
       "x": 811.5,
@@ -1745,6 +2935,7 @@
     {
       "branches": true,
       "cells": 4,
+      "changedOwners": false,
       "civilisation": "Lirali",
       "colony": "Lirali land at 104,294",
       "from": 1465,
@@ -1756,6 +2947,18 @@
       "mother": "Trian",
       "motherCivilisation": "Trian",
       "motherLanguage": "trian",
+      "owners": [
+        {
+          "from": 1465,
+          "lastTagged": 1480,
+          "mother": "Trian",
+          "motherCivilisation": "Trian",
+          "motherLanguage": "trian",
+          "source": "maps",
+          "tag": "(Tr)",
+          "until": 1485
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Tr)",
       "taggedCells": 4,
@@ -1766,6 +2969,7 @@
     {
       "branches": false,
       "cells": 4,
+      "changedOwners": false,
       "civilisation": "Llaciate",
       "colony": "Llaciate land at 134,314",
       "from": 1635,
@@ -1777,6 +2981,18 @@
       "mother": "Emara",
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
+      "owners": [
+        {
+          "from": 1635,
+          "lastTagged": 1690,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1695
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Em)",
       "taggedCells": 4,
@@ -1787,6 +3003,7 @@
     {
       "branches": true,
       "cells": 5,
+      "changedOwners": false,
       "civilisation": "Valossians",
       "colony": "Valossians land at 328,126",
       "from": 1450,
@@ -1799,6 +3016,18 @@
       "motherCivilisation": "Passonians",
       "motherLanguage": "passonin",
       "motherLanguage1765": "Alqiran",
+      "owners": [
+        {
+          "from": 1450,
+          "lastTagged": 1580,
+          "mother": "Taval",
+          "motherCivilisation": "Passonians",
+          "motherLanguage": "passonin",
+          "source": "maps",
+          "tag": "(Ta)",
+          "until": 1585
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Ta)",
       "taggedCells": 5,
@@ -1809,6 +3038,7 @@
     {
       "branches": true,
       "cells": 4,
+      "changedOwners": false,
       "civilisation": "Sursian",
       "colony": "Sursian land at 186,140",
       "from": 1415,
@@ -1820,6 +3050,18 @@
       "mother": "Trian",
       "motherCivilisation": "Trian",
       "motherLanguage": "trian",
+      "owners": [
+        {
+          "from": 1415,
+          "lastTagged": 1555,
+          "mother": "Trian",
+          "motherCivilisation": "Trian",
+          "motherLanguage": "trian",
+          "source": "maps",
+          "tag": "(Tr)",
+          "until": 1560
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Tr)",
       "taggedCells": 4,
@@ -1830,6 +3072,7 @@
     {
       "branches": true,
       "cells": 3,
+      "changedOwners": false,
       "civilisation": "Valossians",
       "colony": "Valossians land at 432,234",
       "from": 1480,
@@ -1842,6 +3085,18 @@
       "motherCivilisation": "Passonians",
       "motherLanguage": "passonin",
       "motherLanguage1765": "Alqiran",
+      "owners": [
+        {
+          "from": 1480,
+          "lastTagged": 1570,
+          "mother": "Taval",
+          "motherCivilisation": "Passonians",
+          "motherLanguage": "passonin",
+          "source": "maps",
+          "tag": "(Ta)",
+          "until": 1575
+        }
+      ],
       "sameCivilisationAs": "Nia",
       "tag": "(Ta)",
       "taggedCells": 0,
@@ -1852,6 +3107,7 @@
     {
       "branches": false,
       "cells": 3,
+      "changedOwners": false,
       "civilisation": "Durnate",
       "colony": "Durnate land at 162,366",
       "from": 1675,
@@ -1863,6 +3119,18 @@
       "mother": "Emara",
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
+      "owners": [
+        {
+          "from": 1675,
+          "lastTagged": 1700,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1705
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Em)",
       "taggedCells": 3,
@@ -1873,6 +3141,7 @@
     {
       "branches": false,
       "cells": 3,
+      "changedOwners": false,
       "civilisation": "Emaran",
       "colony": "Emaran land at 990,128",
       "daughter": null,
@@ -1888,6 +3157,18 @@
       "motherLanguage": "middle-emaran",
       "motherLanguage1765": "Emaran",
       "motherRunLanguage": "sim-34054",
+      "owners": [
+        {
+          "from": 1595,
+          "lastTagged": 1765,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": null
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Em)",
       "taggedCells": 3,
@@ -1898,9 +3179,10 @@
     {
       "branches": true,
       "cells": 3,
+      "changedOwners": true,
       "civilisation": "Inasara",
       "colony": "Inasara land at 357,119",
-      "from": 1480,
+      "from": 1450,
       "group": "Gaeiya",
       "independence": 1545,
       "km2": 3287.0,
@@ -1910,6 +3192,28 @@
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
       "motherLanguage1765": "Emaran",
+      "owners": [
+        {
+          "from": 1450,
+          "lastTagged": 1475,
+          "mother": "Lycroa",
+          "motherCivilisation": "Nitrans",
+          "motherLanguage": "nitrans",
+          "source": "maps",
+          "tag": "(Ly)",
+          "until": 1480
+        },
+        {
+          "from": 1480,
+          "lastTagged": 1540,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1545
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Em)",
       "taggedCells": 3,
@@ -1920,6 +3224,7 @@
     {
       "branches": true,
       "cells": 2,
+      "changedOwners": false,
       "civilisation": "Valossians",
       "colony": "Valossians land at 370,256",
       "from": 1480,
@@ -1932,6 +3237,18 @@
       "motherCivilisation": "Passonians",
       "motherLanguage": "passonin",
       "motherLanguage1765": "Alqiran",
+      "owners": [
+        {
+          "from": 1480,
+          "lastTagged": 1570,
+          "mother": "Taval",
+          "motherCivilisation": "Passonians",
+          "motherLanguage": "passonin",
+          "source": "maps",
+          "tag": "(Ta)",
+          "until": 1575
+        }
+      ],
       "sameCivilisationAs": "Nia",
       "tag": "(Ta)",
       "taggedCells": 0,
@@ -1942,6 +3259,7 @@
     {
       "branches": true,
       "cells": 2,
+      "changedOwners": false,
       "civilisation": "Valossians",
       "colony": "Valossians land at 382,256",
       "from": 1480,
@@ -1954,6 +3272,18 @@
       "motherCivilisation": "Passonians",
       "motherLanguage": "passonin",
       "motherLanguage1765": "Alqiran",
+      "owners": [
+        {
+          "from": 1480,
+          "lastTagged": 1570,
+          "mother": "Taval",
+          "motherCivilisation": "Passonians",
+          "motherLanguage": "passonin",
+          "source": "maps",
+          "tag": "(Ta)",
+          "until": 1575
+        }
+      ],
       "sameCivilisationAs": "Nia",
       "tag": "(Ta)",
       "taggedCells": 0,
@@ -1964,6 +3294,7 @@
     {
       "branches": true,
       "cells": 2,
+      "changedOwners": false,
       "civilisation": "Valossians",
       "colony": "Valossians land at 369,219",
       "from": 1480,
@@ -1976,6 +3307,18 @@
       "motherCivilisation": "Passonians",
       "motherLanguage": "passonin",
       "motherLanguage1765": "Alqiran",
+      "owners": [
+        {
+          "from": 1480,
+          "lastTagged": 1570,
+          "mother": "Taval",
+          "motherCivilisation": "Passonians",
+          "motherLanguage": "passonin",
+          "source": "maps",
+          "tag": "(Ta)",
+          "until": 1575
+        }
+      ],
       "sameCivilisationAs": "Nia",
       "tag": "(Ta)",
       "taggedCells": 0,
@@ -1986,6 +3329,7 @@
     {
       "branches": false,
       "cells": 2,
+      "changedOwners": false,
       "civilisation": "Sursian",
       "colony": "Sursian land at 132,292",
       "from": 1630,
@@ -1997,6 +3341,18 @@
       "mother": "Emara",
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
+      "owners": [
+        {
+          "from": 1630,
+          "lastTagged": 1690,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1695
+        }
+      ],
       "sameCivilisationAs": "Ztesh",
       "tag": "(Em)",
       "taggedCells": 0,
@@ -2007,6 +3363,7 @@
     {
       "branches": false,
       "cells": 3,
+      "changedOwners": false,
       "civilisation": "Yvian",
       "colony": "Yvian land at 603,99",
       "daughter": null,
@@ -2022,6 +3379,18 @@
       "motherLanguage": "yvian",
       "motherLanguage1765": "Estijan",
       "motherRunLanguage": "sim-32249",
+      "owners": [
+        {
+          "from": 1515,
+          "lastTagged": 1765,
+          "mother": "Estijan",
+          "motherCivilisation": "Yvian",
+          "motherLanguage": "yvian",
+          "source": "maps",
+          "tag": "(Es)",
+          "until": null
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Es)",
       "taggedCells": 3,
@@ -2032,6 +3401,7 @@
     {
       "branches": false,
       "cells": 3,
+      "changedOwners": false,
       "civilisation": "Etirhan",
       "colony": "Etirhan land at 464,95",
       "from": 1600,
@@ -2044,6 +3414,18 @@
       "motherCivilisation": "Yvian",
       "motherLanguage": "yvian",
       "motherLanguage1765": "Estijan",
+      "owners": [
+        {
+          "from": 1600,
+          "lastTagged": 1640,
+          "mother": "Estijan",
+          "motherCivilisation": "Yvian",
+          "motherLanguage": "yvian",
+          "source": "maps",
+          "tag": "(Es)",
+          "until": 1645
+        }
+      ],
       "sameCivilisationAs": null,
       "tag": "(Es)",
       "taggedCells": 3,
@@ -2054,6 +3436,7 @@
     {
       "branches": false,
       "cells": 2,
+      "changedOwners": false,
       "civilisation": "Tauber",
       "colony": "Tauber land at 248,351",
       "from": 1655,
@@ -2065,6 +3448,18 @@
       "mother": "Emara",
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
+      "owners": [
+        {
+          "from": 1655,
+          "lastTagged": 1700,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1705
+        }
+      ],
       "sameCivilisationAs": "Volver",
       "tag": "(Em)",
       "taggedCells": 0,
@@ -2075,6 +3470,7 @@
     {
       "branches": true,
       "cells": 2,
+      "changedOwners": false,
       "civilisation": "Sursian",
       "colony": "Sursian land at 184,143",
       "from": 1415,
@@ -2086,6 +3482,18 @@
       "mother": "Trian",
       "motherCivilisation": "Trian",
       "motherLanguage": "trian",
+      "owners": [
+        {
+          "from": 1415,
+          "lastTagged": 1555,
+          "mother": "Trian",
+          "motherCivilisation": "Trian",
+          "motherLanguage": "trian",
+          "source": "maps",
+          "tag": "(Tr)",
+          "until": 1560
+        }
+      ],
       "sameCivilisationAs": "Sursian land at 194,143",
       "tag": "(Tr)",
       "taggedCells": 0,
@@ -2096,6 +3504,7 @@
     {
       "branches": true,
       "cells": 2,
+      "changedOwners": false,
       "civilisation": "Sursian",
       "colony": "Sursian land at 187,143",
       "from": 1415,
@@ -2107,6 +3516,18 @@
       "mother": "Trian",
       "motherCivilisation": "Trian",
       "motherLanguage": "trian",
+      "owners": [
+        {
+          "from": 1415,
+          "lastTagged": 1555,
+          "mother": "Trian",
+          "motherCivilisation": "Trian",
+          "motherLanguage": "trian",
+          "source": "maps",
+          "tag": "(Tr)",
+          "until": 1560
+        }
+      ],
       "sameCivilisationAs": "Sursian land at 194,143",
       "tag": "(Tr)",
       "taggedCells": 0,
@@ -2117,6 +3538,7 @@
     {
       "branches": false,
       "cells": 2,
+      "changedOwners": false,
       "civilisation": "Laselteh",
       "colony": "Laselteh land at 489,138",
       "from": 1480,
@@ -2129,6 +3551,18 @@
       "motherCivilisation": "Vestorian",
       "motherLanguage": "vestorian",
       "motherLanguage1765": "Ersuckl",
+      "owners": [
+        {
+          "from": 1480,
+          "lastTagged": 1640,
+          "mother": "Merela Sta",
+          "motherCivilisation": "Vestorian",
+          "motherLanguage": "vestorian",
+          "source": "maps",
+          "tag": "(Me)",
+          "until": 1645
+        }
+      ],
       "sameCivilisationAs": "Etirha",
       "tag": "(Me)",
       "taggedCells": 0,
@@ -2139,9 +3573,10 @@
     {
       "branches": true,
       "cells": 2,
+      "changedOwners": true,
       "civilisation": "Inasara",
       "colony": "Inasara land at 365,117",
-      "from": 1480,
+      "from": 1450,
       "group": "Gaeiya",
       "independence": 1545,
       "km2": 2157.0,
@@ -2151,6 +3586,28 @@
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
       "motherLanguage1765": "Emaran",
+      "owners": [
+        {
+          "from": 1450,
+          "lastTagged": 1475,
+          "mother": "Lycroa",
+          "motherCivilisation": "Nitrans",
+          "motherLanguage": "nitrans",
+          "source": "maps",
+          "tag": "(Ly)",
+          "until": 1480
+        },
+        {
+          "from": 1480,
+          "lastTagged": 1540,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1545
+        }
+      ],
       "sameCivilisationAs": "Gaeiya",
       "tag": "(Em)",
       "taggedCells": 0,
@@ -2161,6 +3618,7 @@
     {
       "branches": false,
       "cells": 2,
+      "changedOwners": false,
       "civilisation": "Etirhan",
       "colony": "Etirhan land at 483,93",
       "from": 1600,
@@ -2173,6 +3631,18 @@
       "motherCivilisation": "Yvian",
       "motherLanguage": "yvian",
       "motherLanguage1765": "Estijan",
+      "owners": [
+        {
+          "from": 1600,
+          "lastTagged": 1640,
+          "mother": "Estijan",
+          "motherCivilisation": "Yvian",
+          "motherLanguage": "yvian",
+          "source": "maps",
+          "tag": "(Es)",
+          "until": 1645
+        }
+      ],
       "sameCivilisationAs": "Laselteh",
       "tag": "(Es)",
       "taggedCells": 0,
@@ -2183,6 +3653,7 @@
     {
       "branches": true,
       "cells": 1,
+      "changedOwners": false,
       "civilisation": "Valossians",
       "colony": "Valossians land at 472,258",
       "from": 1480,
@@ -2195,6 +3666,18 @@
       "motherCivilisation": "Passonians",
       "motherLanguage": "passonin",
       "motherLanguage1765": "Alqiran",
+      "owners": [
+        {
+          "from": 1480,
+          "lastTagged": 1570,
+          "mother": "Taval",
+          "motherCivilisation": "Passonians",
+          "motherLanguage": "passonin",
+          "source": "maps",
+          "tag": "(Ta)",
+          "until": 1575
+        }
+      ],
       "sameCivilisationAs": "Nia",
       "tag": "(Ta)",
       "taggedCells": 0,
@@ -2205,6 +3688,7 @@
     {
       "branches": true,
       "cells": 1,
+      "changedOwners": false,
       "civilisation": "Valossians",
       "colony": "Valossians land at 393,239",
       "from": 1480,
@@ -2217,6 +3701,18 @@
       "motherCivilisation": "Passonians",
       "motherLanguage": "passonin",
       "motherLanguage1765": "Alqiran",
+      "owners": [
+        {
+          "from": 1480,
+          "lastTagged": 1570,
+          "mother": "Taval",
+          "motherCivilisation": "Passonians",
+          "motherLanguage": "passonin",
+          "source": "maps",
+          "tag": "(Ta)",
+          "until": 1575
+        }
+      ],
       "sameCivilisationAs": "Nia",
       "tag": "(Ta)",
       "taggedCells": 0,
@@ -2227,6 +3723,7 @@
     {
       "branches": true,
       "cells": 1,
+      "changedOwners": false,
       "civilisation": "Valossians",
       "colony": "Valossians land at 391,203",
       "from": 1480,
@@ -2239,6 +3736,18 @@
       "motherCivilisation": "Passonians",
       "motherLanguage": "passonin",
       "motherLanguage1765": "Alqiran",
+      "owners": [
+        {
+          "from": 1480,
+          "lastTagged": 1570,
+          "mother": "Taval",
+          "motherCivilisation": "Passonians",
+          "motherLanguage": "passonin",
+          "source": "maps",
+          "tag": "(Ta)",
+          "until": 1575
+        }
+      ],
       "sameCivilisationAs": "Nia",
       "tag": "(Ta)",
       "taggedCells": 0,
@@ -2249,6 +3758,7 @@
     {
       "branches": false,
       "cells": 1,
+      "changedOwners": false,
       "civilisation": "Sursian",
       "colony": "Sursian land at 155,302",
       "from": 1630,
@@ -2260,6 +3770,18 @@
       "mother": "Emara",
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
+      "owners": [
+        {
+          "from": 1630,
+          "lastTagged": 1690,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1695
+        }
+      ],
       "sameCivilisationAs": "Ztesh",
       "tag": "(Em)",
       "taggedCells": 0,
@@ -2270,6 +3792,7 @@
     {
       "branches": false,
       "cells": 1,
+      "changedOwners": false,
       "civilisation": "Xailais",
       "colony": "Xailais land at 901,366",
       "from": 1625,
@@ -2281,6 +3804,18 @@
       "mother": "Emara",
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
+      "owners": [
+        {
+          "from": 1625,
+          "lastTagged": 1705,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1710
+        }
+      ],
       "sameCivilisationAs": "Selaja",
       "tag": "(Em)",
       "taggedCells": 0,
@@ -2291,6 +3826,7 @@
     {
       "branches": true,
       "cells": 1,
+      "changedOwners": false,
       "civilisation": "Valossians",
       "colony": "Valossians land at 309,125",
       "from": 1450,
@@ -2303,6 +3839,18 @@
       "motherCivilisation": "Passonians",
       "motherLanguage": "passonin",
       "motherLanguage1765": "Alqiran",
+      "owners": [
+        {
+          "from": 1450,
+          "lastTagged": 1580,
+          "mother": "Taval",
+          "motherCivilisation": "Passonians",
+          "motherLanguage": "passonin",
+          "source": "maps",
+          "tag": "(Ta)",
+          "until": 1585
+        }
+      ],
       "sameCivilisationAs": "New Misos",
       "tag": "(Ta)",
       "taggedCells": 0,
@@ -2313,9 +3861,10 @@
     {
       "branches": true,
       "cells": 1,
+      "changedOwners": true,
       "civilisation": "Inasara",
       "colony": "Inasara land at 300,116",
-      "from": 1480,
+      "from": 1450,
       "group": "Gaeiya",
       "independence": 1545,
       "km2": 1071.0,
@@ -2325,6 +3874,28 @@
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
       "motherLanguage1765": "Emaran",
+      "owners": [
+        {
+          "from": 1450,
+          "lastTagged": 1475,
+          "mother": "Lycroa",
+          "motherCivilisation": "Nitrans",
+          "motherLanguage": "nitrans",
+          "source": "maps",
+          "tag": "(Ly)",
+          "until": 1480
+        },
+        {
+          "from": 1480,
+          "lastTagged": 1540,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1545
+        }
+      ],
       "sameCivilisationAs": "Gaeiya",
       "tag": "(Em)",
       "taggedCells": 0,
@@ -2335,9 +3906,10 @@
     {
       "branches": true,
       "cells": 1,
+      "changedOwners": true,
       "civilisation": "Inasara",
       "colony": "Inasara land at 364,86",
-      "from": 1480,
+      "from": 1450,
       "group": "Gaeiya",
       "independence": 1545,
       "km2": 829.0,
@@ -2347,6 +3919,28 @@
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
       "motherLanguage1765": "Emaran",
+      "owners": [
+        {
+          "from": 1450,
+          "lastTagged": 1475,
+          "mother": "Lycroa",
+          "motherCivilisation": "Nitrans",
+          "motherLanguage": "nitrans",
+          "source": "maps",
+          "tag": "(Ly)",
+          "until": 1480
+        },
+        {
+          "from": 1480,
+          "lastTagged": 1540,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1545
+        }
+      ],
       "sameCivilisationAs": "Gaeiya",
       "tag": "(Em)",
       "taggedCells": 0,
@@ -2357,6 +3951,7 @@
     {
       "branches": true,
       "cells": 1,
+      "changedOwners": false,
       "civilisation": "Emaran",
       "colony": "Emaran land at 374,57",
       "from": 1375,
@@ -2369,6 +3964,18 @@
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
       "motherLanguage1765": "Emaran",
+      "owners": [
+        {
+          "from": 1375,
+          "lastTagged": 1460,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1465
+        }
+      ],
       "sameCivilisationAs": "Emaran land at 469,165",
       "tag": "(Em)",
       "taggedCells": 0,
@@ -2379,6 +3986,7 @@
     {
       "branches": true,
       "cells": 1,
+      "changedOwners": false,
       "civilisation": "Emaran",
       "colony": "Emaran land at 375,57",
       "from": 1375,
@@ -2391,6 +3999,18 @@
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
       "motherLanguage1765": "Emaran",
+      "owners": [
+        {
+          "from": 1375,
+          "lastTagged": 1460,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1465
+        }
+      ],
       "sameCivilisationAs": "Emaran land at 469,165",
       "tag": "(Em)",
       "taggedCells": 0,
@@ -2401,6 +4021,7 @@
     {
       "branches": true,
       "cells": 1,
+      "changedOwners": false,
       "civilisation": "Emaran",
       "colony": "Emaran land at 376,57",
       "from": 1375,
@@ -2413,6 +4034,18 @@
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
       "motherLanguage1765": "Emaran",
+      "owners": [
+        {
+          "from": 1375,
+          "lastTagged": 1460,
+          "mother": "Emara",
+          "motherCivilisation": "Emaran",
+          "motherLanguage": "middle-emaran",
+          "source": "maps",
+          "tag": "(Em)",
+          "until": 1465
+        }
+      ],
       "sameCivilisationAs": "Emaran land at 469,165",
       "tag": "(Em)",
       "taggedCells": 0,

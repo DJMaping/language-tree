@@ -71,6 +71,10 @@ const GAP: usize = 4;
 /// an island named out at sea: the tag goes to a state of at most this many cells within SEA_R cells
 const ISLAND_CELLS: u32 = 200;
 const SEA_R: i64 = 3;
+/// two owners of one colony may overlap by this many years of median map years
+const OVERLAP: i32 = 5;
+/// one owner takes over from another when its tag follows within this many years
+const SWITCH_GAP: i32 = 30;
 
 #[derive(Serialize, Deserialize, Clone, Debug)]
 pub struct Colony {
@@ -104,6 +108,28 @@ pub struct Colony {
     pub maps_tagged: u32,
     /// never tagged itself: a state of the same civilisation as this colony, on its landmass
     pub joined: Option<String>,
+    /// who owned it, in order (DJ, 20 Dec 2026: colonies change owners). The
+    /// mother fields above are the LAST owner's; independence follows the last.
+    pub owners: Vec<Owner>,
+}
+
+/// One period of a colony's ownership.
+#[derive(Serialize, Deserialize, Clone, Debug)]
+pub struct Owner {
+    pub code: String,
+    pub mother_name: String,
+    pub mother_civ: i32,
+    pub mother_civ_name: String,
+    pub mother_lang: Option<String>,
+    pub mother_cells: Vec<u32>,
+    /// first map with this owner's tag
+    pub from: i32,
+    /// the last map with it
+    pub last_tagged: i32,
+    /// the first map of the next owner, or of independence; None = still owned in 1765
+    pub until: Option<i32>,
+    /// "maps", or "override" (data/sim/colony-overrides.json, DJ's words)
+    pub source: String,
 }
 
 struct Word { t: String, x: f32, y: f32, w: f32, h: f32 }
@@ -405,17 +431,27 @@ pub fn build_with_guesses(land: &Land, fr: &Frames, home_mass: &[u32]) -> Result
     let mut owner: Vec<Vec<i32>> = vec![vec![-1; n]; years.len()];
     for (k, &y) in years.iter().enumerate() {
         let f = &fr.frames[frame_of[&y]];
-        let mut pol_owner: HashMap<u16, i32> = HashMap::new();
+        let mut pol_owner: HashMap<u16, Vec<i32>> = HashMap::new();
         for (code, p) in &tags[&y] {
             let Some(mi) = mlist.iter().position(|m| &m.0 == code) else { continue };
-            pol_owner.entry(*p).or_insert(mi as i32);
+            let e = pol_owner.entry(*p).or_default();
+            if !e.contains(&(mi as i32)) { e.push(mi as i32); }
         }
         for i in 0..n {
             let p = f.polity[i];
             if p == 0 { continue; }
-            if let Some(&m) = pol_owner.get(&p) {
-                // overseas only: a tagged neighbour on the mother's own landmass is a conquest, not a colony
-                if land.mass[i] != home_mass[mlist[m as usize].1 as usize] { owner[k][i] = m; }
+            if let Some(ms) = pol_owner.get(&p) {
+                // overseas only: a tagged neighbour on the mother's own landmass is a conquest, not a colony.
+                // A state can carry several tags (its neighbours', in a merged
+                // state); the first overseas one is its owner.
+                if let Some(&m) = ms.iter().find(|&&m| land.mass[i] != home_mass[mlist[m as usize].1 as usize]) { owner[k][i] = m; }
+                else if k > 0 && (k.saturating_sub(SWITCH_GAP as usize / 5)..k).any(|q| owner[q][i] >= 0) {
+                    // a colony changes owners (DJ, 20 Dec 2026): a state held
+                    // as a colony within the last 30 years passes to a tag DJ
+                    // confirmed even when that mother's own landmass is this
+                    // one (South Acrola, from Ashain to Emara)
+                    if let Some(&m) = ms.iter().find(|&&m| DJ_TAGS.iter().any(|t| t.0 == mlist[m as usize].0)) { owner[k][i] = m; }
+                }
             }
         }
     }
@@ -430,6 +466,12 @@ pub fn build_with_guesses(land: &Land, fr: &Frames, home_mass: &[u32]) -> Result
         }
     }
 
+    if let Ok(v) = std::env::var("COLONY_CELL") {
+        let mut it = v.split(',');
+        let (x, y): (usize, usize) = (it.next().unwrap().parse()?, it.next().unwrap().parse()?);
+        let li = land.of_grid[y * GW + x] as usize;
+        for (k, &yr) in years.iter().enumerate() { if yr >= 1600 { let p = fr.frames[frame_of[&yr]].polity[li]; eprintln!("mass {} homes {:?}", land.mass[li], mlist.iter().map(|m| (m.0.clone(), home_mass[m.1 as usize])).collect::<Vec<_>>()); eprintln!("{yr}: owner {:?} polity {} tags {:?}", if owner[k][li] >= 0 { Some(&mlist[owner[k][li] as usize].0) } else { None }, p, tags[&yr].iter().filter(|t| t.1 == p).map(|t| t.0.clone()).collect::<Vec<_>>()); } }
+    }
     // 3. per 1765 state: its colonial past
     let ln = &words[&lastf.year];
     let mut by_state: BTreeMap<u16, Vec<u32>> = BTreeMap::new();
@@ -499,13 +541,50 @@ pub fn build_with_guesses(land: &Land, fr: &Frames, home_mass: &[u32]) -> Result
             rest.push((pol.civ, mass, name, civ_name, cells, km.round(), (sx / km) as f32, (sy / km) as f32));
             continue;
         }
-        let (m, v) = best.unwrap();
+        let (m0, v0) = best.unwrap();
         // the state's colonial years: medians over its tagged cells
         let med = |mut a: Vec<i32>| { a.sort(); a[a.len() / 2] };
-        let from = med(v.iter().map(|t| t.0).collect());
-        let last_tagged = med(v.iter().map(|t| t.1).collect());
+        // Colonies change owners (DJ, 20 Dec 2026). Owners: the main one, and
+        // any other whose tag stood on the state's land for 3 maps or more,
+        // on 10% of its cells, in years that do not overlap an owner already
+        // taken (5 years of slack): one tag taking over from another across
+        // the maps, OCR gaps bridged above. Cells are the weight.
+        let mut cand: Vec<(i32, usize, i32, i32)> = per_m.iter()
+            .filter(|(m, v)| **m == m0 || (v.len() >= 3 && v.len() as f64 >= 0.1 * cells.len() as f64 && maps_tagged.get(m).map_or(0, |s| s.len()) >= 3))
+            .map(|(m, v)| (*m, v.len(), med(v.iter().map(|t| t.0).collect()), med(v.iter().map(|t| t.1).collect()))).collect();
+        cand.sort_by(|a, b| (b.0 == m0).cmp(&(a.0 == m0)).then(b.1.cmp(&a.1)).then(a.0.cmp(&b.0)));
+        let mut chosen: Vec<(i32, usize, i32, i32)> = vec![];
+        for c in cand {
+            if chosen.iter().all(|o| c.2 >= o.3 - OVERLAP || c.3 <= o.2 + OVERLAP) && c.2 <= c.3 { chosen.push(c); }
+        }
+        chosen.sort_by(|a, b| a.2.cmp(&b.2).then(a.0.cmp(&b.0)));
+        // only owners that follow one another: the chain through the main
+        // owner whose gaps are at most SWITCH_GAP years (an owner 150 years
+        // later is a new colonisation after an independence, not a change)
+        {
+            let ai = chosen.iter().position(|c| c.0 == m0).unwrap();
+            let (mut lo, mut hi) = (ai, ai);
+            while lo > 0 && chosen[lo].2 - chosen[lo - 1].3 <= SWITCH_GAP { lo -= 1; }
+            while hi + 1 < chosen.len() && chosen[hi + 1].2 - chosen[hi].3 <= SWITCH_GAP { hi += 1; }
+            chosen = chosen[lo..=hi].to_vec();
+        }
+        let first_from = chosen[0].2;
+        let &(m, nv, _, last_tagged) = chosen.last().unwrap();
+        let v = per_m[&m].clone();
+        let _ = (v0, nv);
+        let from = first_from;
         let independence = if last_tagged >= lastf.year { None } else { years.iter().copied().find(|&y| y > last_tagged) };
         civ_mass.push((pol.civ, mass, out.len()));
+        let mut owners: Vec<Owner> = vec![];
+        for (k, &(om, _, of, ol)) in chosen.iter().enumerate() {
+            let (oc, on) = (mlist[om as usize].0.clone(), mlist[om as usize].2.clone());
+            let ocv = mlist[om as usize].1;
+            owners.push(Owner {
+                code: oc, mother_cells: countries.get(&on).map(|c| c.2.clone()).unwrap_or_default(), mother_name: on,
+                mother_civ: ocv, mother_civ_name: fr.civs[ocv as usize].name.clone(), mother_lang: fr.civs[ocv as usize].lang.clone(),
+                from: of, last_tagged: ol, until: chosen.get(k + 1).map(|n| n.2).or(independence), source: "maps".into(),
+            });
+        }
         let (code, mname) = (mlist[m as usize].0.clone(), mlist[m as usize].2.clone());
         let mother_cells = countries.get(&mname).map(|c| c.2.clone()).unwrap_or_default();
         let mi = m;
@@ -530,6 +609,7 @@ pub fn build_with_guesses(land: &Land, fr: &Frames, home_mass: &[u32]) -> Result
             x: (sx / km) as f32,
             y: (sy / km) as f32,
             maps_tagged: maps_tagged.get(&mi).map_or(0, |s| s.len() as u32),
+            owners,
         });
     }
     // A state never tagged, of the same civilisation (colour) as a colony on
@@ -544,6 +624,45 @@ pub fn build_with_guesses(land: &Land, fr: &Frames, home_mass: &[u32]) -> Result
         let c = &out[ci];
         let j = Colony { name, civ: civ_name, joined: Some(c.name.clone()), tagged_cells: 0, maps_tagged: 0, cells, km2: km, x, y, ..c.clone() };
         out.push(j);
+    }
+    // DJ's corrections (data/sim/colony-overrides.json): his words, with the
+    // owners and years he gave, win over the maps.
+    {
+        let p = root().join("data/sim/colony-overrides.json");
+        if let Ok(txt) = std::fs::read_to_string(&p) {
+            let v: serde_json::Value = serde_json::from_str(&txt)?;
+            for o in v["overrides"].as_array().cloned().unwrap_or_default() {
+                let names: Vec<String> = match &o["colonies"] { serde_json::Value::Array(a) => a.iter().filter_map(|s| s.as_str().map(|s| s.to_string())).collect(), _ => vec![] };
+                let mut owners: Vec<Owner> = vec![];
+                for w in o["owners"].as_array().cloned().unwrap_or_default() {
+                    let code = w["code"].as_str().unwrap_or("");
+                    let Some(mi) = mlist.iter().position(|m| m.0 == code) else { eprintln!("colony-overrides: code ({code}) has no mother"); continue };
+                    let (oc, ocv, on) = (mlist[mi].0.clone(), mlist[mi].1, mlist[mi].2.clone());
+                    owners.push(Owner {
+                        code: oc, mother_cells: countries.get(&on).map(|c| c.2.clone()).unwrap_or_default(), mother_name: on,
+                        mother_civ: ocv, mother_civ_name: fr.civs[ocv as usize].name.clone(), mother_lang: fr.civs[ocv as usize].lang.clone(),
+                        from: w["from"].as_i64().unwrap_or(0) as i32, last_tagged: w["from"].as_i64().unwrap_or(0) as i32, until: None, source: "override".into(),
+                    });
+                }
+                owners.sort_by_key(|w| w.from);
+                if owners.is_empty() { continue; }
+                for c in out.iter_mut() {
+                    if !(names.contains(&c.name) || c.joined.as_ref().map_or(false, |j| names.contains(j))) { continue; }
+                    let mut ow = owners.clone();
+                    let ind = if o.get("independence").is_some() { o["independence"].as_i64().map(|y| y as i32) } else { c.independence };
+                    for k in 0..ow.len() {
+                        ow[k].until = ow.get(k + 1).map(|n| n.from).or(ind);
+                        ow[k].last_tagged = ow[k].until.map_or(ow[k].from, |u| years.iter().copied().filter(|&y| y < u).last().unwrap_or(u));
+                    }
+                    let l = ow.last().unwrap().clone();
+                    c.code = l.code.clone(); c.mother_name = l.mother_name.clone(); c.mother_civ = l.mother_civ;
+                    c.mother_civ_name = l.mother_civ_name.clone(); c.mother_lang = l.mother_lang.clone(); c.mother_cells = l.mother_cells.clone();
+                    c.from = ow[0].from; c.last_tagged = l.last_tagged; c.independence = ind;
+                    c.branch = ind.map_or(false, |y| y < BRANCH_BEFORE);
+                    c.owners = ow;
+                }
+            }
+        }
     }
     out.sort_by(|a, b| b.km2.partial_cmp(&a.km2).unwrap().then(a.name.cmp(&b.name)));
     let guesses = mother.iter().filter(|(c, _)| !is_dj(c)).map(|(code, (civ, name))| {
@@ -574,11 +693,13 @@ pub fn to_json(cs: &[Colony]) -> serde_json::Value {
             "km2": c.km2, "cells": c.cells.len(), "taggedCells": c.tagged_cells, "mapsTagged": c.maps_tagged,
             "x": (c.x * 10.0).round() / 10.0, "y": (c.y * 10.0).round() / 10.0,
             "sameCivilisationAs": c.joined,
+            "owners": c.owners.iter().map(|o| serde_json::json!({"tag": format!("({})", o.code), "mother": o.mother_name, "motherCivilisation": o.mother_civ_name, "motherLanguage": o.mother_lang, "from": o.from, "lastTagged": o.last_tagged, "until": o.until, "source": o.source})).collect::<Vec<_>>(),
+            "changedOwners": c.owners.len() > 1,
             "wiki": wiki.map(|(m, y)| serde_json::json!({"mother": m, "independence": y})),
         })
     }).collect();
     serde_json::json!({
-        "_readme": format!("Colonies read from DJ's yearly maps (sim/src/colonies.rs): a state of 1765 is a colony of M where M's bracket tag, e.g. (Em), was written on it (OCR of every map from {FROM}, data/sim/map-labels.json), overseas from M's home landmass. 'from' = first map with the tag, 'lastTagged' = the last, 'independence' = the next map (null = still a colony in 1765); medians over the state's tagged cells. 'branches': independence before {BRANCH_BEFORE} (DJ: 'besides the ones that happened in the past 150 years, those ones stay the same'), so the colony's speech is its own daughter language from that year; otherwise it is a colonial variety of the mother's language. Colour is not used (it is a civilisation; an independent colony keeps its mother's colour). 'wiki' = DJ's Colonial Assignments board (data/canon/colonial-ties.json), shown as a check only."),
+        "_readme": format!("Colonies read from DJ's yearly maps (sim/src/colonies.rs): a state of 1765 is a colony of M where M's bracket tag, e.g. (Em), was written on it (OCR of every map from {FROM}, data/sim/map-labels.json), overseas from M's home landmass. 'from' = first map with the tag, 'lastTagged' = the last, 'owners' = who held it in turn (a colony can change owners, DJ 20 Dec 2026: one tag taking over from another on the maps; data/sim/colony-overrides.json holds his own corrections), the mother fields being the last owner's, 'independence' = the next map (null = still a colony in 1765); medians over the state's tagged cells. 'branches': independence before {BRANCH_BEFORE} (DJ: 'besides the ones that happened in the past 150 years, those ones stay the same'), so the colony's speech is its own daughter language from that year; otherwise it is a colonial variety of the mother's language. Colour is not used (it is a civilisation; an independent colony keeps its mother's colour). 'wiki' = DJ's Colonial Assignments board (data/canon/colonial-ties.json), shown as a check only."),
         "branchBefore": BRANCH_BEFORE,
         "colonies": list,
     })

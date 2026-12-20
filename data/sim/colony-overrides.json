@@ -1,0 +1,24 @@
+{
+  "_readme": "DJ's corrections to the colonies read off the yearly maps (sim/src/colonies.rs). Each entry names colonies (as in data/sim/steered/colonies.json), his words, and 'owners': the tag code of each owner and the year (a map year) it took over; the last owner is the mother when the colony became independent, and the variety spoken follows the owner of the time. 'independence' (a map year, or null for still a colony) is optional; left out, the maps' year stands. His words win over the maps. Nothing here is invented: every year is a map year or one DJ gave.",
+  "overrides": [
+    {
+      "colonies": [
+        "Deschon",
+        "Yoprioq",
+        "Risse land at 812,268"
+      ],
+      "dj": "They were ashainian, but became emeran later after the red war (DJ, 20 Dec 2026)",
+      "note": "The maps tag them (Ku) Kuwana from 1650 to 1690, (Em) from 1695 to 1710 (Acrola(Ku) becomes Acrola(Em)), and nothing after 1710; the reading already finds the change (tags of Emara on a landmass that is her own home count when the state was a colony within the 30 years before). Kuwana and Ashain are one civilisation on the maps (Elaian, language ashani), so putting Ashain first, as DJ says, changes no word. The Red War is 22 May 1688 - 3 Dec 1695 on the wiki (Red War article); the first map after it, 1695, is the first with (Em). The wiki board gives independence 1711; the first map after the last (Em) tag, 1710, is 1715, which holds 1711, so independence is left to the maps.",
+      "owners": [
+        {
+          "code": "As",
+          "from": 1650
+        },
+        {
+          "code": "Em",
+          "from": 1695
+        }
+      ]
+    }
+  ]
+}
