@@ -104,7 +104,7 @@ const RELIGIONS = {
     Srivandha: { founded: 500, lag: 150, tips: ['sak-mod'], homeland: ['Verste'], note: "the Sakernlesi script, its old rulers'" },
     Passanu: { founded: 500, lag: 150, tips: ['pas-mod'], note: 'the Passonin script' },
 };
-const STRENGTH = { own: 5, rule: 4, colony: 4, religion: 3, state: 2, family: 1.5, neighbour: 1 };
+const STRENGTH = { own: 5, rule: 4, colony: 4, root: 3.75, religion: 3, state: 2, family: 1.5, neighbour: 1 };
 /** Each language's land by year (km², the commoners' layer of the yearly maps). */
 const codeOf = Object.fromEntries(Object.entries(frames.langs).map(([code, l]) => [l.id, code]));
 const landOf = (id, from, to) => { const c = codeOf[id]; if (!c) return 0; let best = 0; for (const y of frames.meta.years) { if (y < from || y > to) continue; best = Math.max(best, frames.frames[y]?.common?.[c]?.[4] ?? 0); } return best; };
@@ -295,6 +295,20 @@ for (const l of order) {
         if (at && at.strength >= STRENGTH.state && n.weight > bestKm) { bestKm = n.weight; bestEv = { year, line: at.line, tip: at.tip, reason: 'neighbour', via: n.id, strength: STRENGTH.neighbour }; }
     }
     if (bestEv) events.push(bestEv);
+    // a people that grows a script of its own out of another wrote that other first: whatever strangers first brought it, it was the
+    // script its own grew from (the Nabataeans wrote Aramaic before Nabataean grew out of it; the Sogdians, Aramaic before Sogdian).
+    // DJ, 20 Dec 2026, on Passonin writing Dahen until its own Alzurian-grown script: "make it blue from the beginning"
+    {
+        const firstOther = events.filter((e) => e.reason !== 'own').reduce((m, e) => Math.min(m, e.year), Infinity);
+        for (const o of own) {
+            const st = stages.get(o.stage), par = st && stages.get(st.parent);
+            if (!par || par.line === o.line || !(firstOther < o.year)) continue;
+            // a script its forebears handed down stands: only one taken from strangers (a faith's, a neighbour's) gives way
+            if (events.some((e) => e.reason === 'family' && e.year < o.year)) continue;
+            const year = Math.max(firstOther, born, writingFrom.get(par.line) ?? par.year);
+            if (year < o.year) events.push({ year, line: par.line, tip: tipOf(par.id), reason: 'root', via: o.stage, strength: STRENGTH.root });
+        }
+    }
     // resolve in year order: a stronger source replaces, a weaker one does not; a veto strikes a switch
     for (const e of events) if (e.reason !== 'own') e.year = Math.max(e.year, writingFrom.get(e.line) ?? e.year);
     const live = events.filter((e) => e.year <= died);
