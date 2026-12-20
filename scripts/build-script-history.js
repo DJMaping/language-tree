@@ -99,7 +99,9 @@ const RELIGIONS = {
     Imarel: { founded: -400, lag: 150, tips: ['mik-mod', 'ash-mod', 'sak-mod', 'kii-mod'], note: 'the Quian letters, each land in the nearest sister' },
     Thessovai: { founded: -300, lag: 150, tips: ['osn-mod', 'cas-mod'], note: 'Osnealan and Casan' },
     Kelhari: { founded: -200, lag: 150, tips: ['ukh-mod', 'eald-mod', 'est-mod', 'acr-mod', 'zen-mod'], note: 'the Alzurian abjad and the scripts grown from it' },
-    Srivandha: { founded: 500, lag: 150, tips: ['sak-mod'], note: "the Sakernlesi script, its old rulers'" },
+    // homeland: the states where the faith arose. DJ, 20 Dec 2026: "Verstian should have its religions language, it's where the religion
+    // originated" (the wiki's Verste article: the faith "emerged in what is now Verste"; Verste is 96.4% Srivandha)
+    Srivandha: { founded: 500, lag: 150, tips: ['sak-mod'], homeland: ['Verste'], note: "the Sakernlesi script, its old rulers'" },
     Passanu: { founded: 500, lag: 150, tips: ['pas-mod'], note: 'the Passonin script' },
 };
 const STRENGTH = { own: 5, rule: 4, colony: 4, religion: 3, state: 2, family: 1.5, neighbour: 1 };
@@ -220,6 +222,14 @@ for (const l of order) {
     }
     // religion: the faith of its lands, a lag after the faith arose, in the script someone brought with it
     const faiths = {};
+    /**
+     * The faith's homeland (RELIGIONS[f].homeland): a people of the states where its faith arose is no borrower of the faith's
+     * script. The faith was theirs before anyone carried it, so they keep its script against any but a script of their own
+     * making (no ruler's script unseats it, as Arabic held in Arabia under the Ottomans), and it is never turned round: each
+     * of their events on a line of the faith is marked `homeland`, which use.js (turnOf) reads as no adoption. Only the
+     * people itself: a daughter elsewhere inherits the script as any daughter does.
+     */
+    let home = null;
     for (const st of states) { const f = religionOf(st); if (f) faiths[f] = (faiths[f] || 0) + 1; }
     const faith = Object.entries(faiths).sort((a, b) => b[1] - a[1])[0]?.[0];
     if (faith && RELIGIONS[faith]) {
@@ -249,10 +259,21 @@ for (const l of order) {
         const chosen = able[0] || null;
         // a people about to write a script of its own needs no faith to bring it one
         const ownSoon = own.some((e) => e.year >= year0 && e.year - year0 < 300);
-        if (chosen && !ownSoon) events.push({ year: chosen.when, line: chosen.line, tip: chosen.tip, reason: 'religion', via: faith, carrier: chosen.carrier, strength: STRENGTH.religion });
-        // the faith itself, for its words (js/engine/lexicon/faith.js): when someone who held it reached the people, else a lag after it arose
-        const took = chosen ? chosen.when : year0;
-        if (took <= died) faithsOf[l.id] = { faith, year: took, ...(chosen ? { carrier: chosen.carrier } : {}) };
+        // the faith's homeland: the faith arose among this people, so it is theirs from its founding (or their first year), in the
+        // script of the faith they already write by then (no carrier brought it), else the one the earliest carrier brings
+        if ((R.homeland || []).some((st) => states.includes(st))) {
+            home = { faith, carries };
+            const from = Math.max(born, R.founded);
+            const theirs = events.filter((e) => e.year <= from && carries(e.line)).sort((a, b) => a.year - b.year || a.strength - b.strength).pop();
+            const ev = theirs ? { year: from, line: theirs.line, tip: theirs.tip } : chosen && !ownSoon ? { year: chosen.when, line: chosen.line, tip: chosen.tip, carrier: chosen.carrier } : null;
+            if (ev && ev.year <= died) events.push({ ...ev, reason: 'religion', via: faith, strength: STRENGTH.religion });
+            if (from <= died) faithsOf[l.id] = { faith, year: from, homeland: true };
+        } else {
+            if (chosen && !ownSoon) events.push({ year: chosen.when, line: chosen.line, tip: chosen.tip, reason: 'religion', via: faith, carrier: chosen.carrier, strength: STRENGTH.religion });
+            // the faith itself, for its words (js/engine/lexicon/faith.js): when someone who held it reached the people, else a lag after it arose
+            const took = chosen ? chosen.when : year0;
+            if (took <= died) faithsOf[l.id] = { faith, year: took, ...(chosen ? { carrier: chosen.carrier } : {}) };
+        }
     }
     // state: a language official somewhere, beside a fellow official language there that writes for a reason of its own, by 1650
     if ((l.areas || []).some((a) => a.role === 'official')) {
@@ -305,11 +326,14 @@ for (const l of order) {
                 : cur.strength;
             if (e.strength < need) continue;
         }
+        // the faith's homeland keeps the faith's script against all but a script of its own
+        if (cur && home && home.carries(cur.line) && e.reason !== 'own') continue;
         if (cur && vetoes.some((v) => v.lang === l.id && v.year === e.year)) continue;
         if (cur) switches.push({ lang: l.id, name: l.name, year: e.year, from: cur.line, to: e.line, fromTip: cur.tip, toTip: e.tip, reason: e.reason, via: e.via, carrier: e.carrier });
         const entry = { year: e.year, line: e.line, tip: e.tip, reason: e.reason, via: e.via, ...(e.carrier ? { carrier: e.carrier } : {}), strength: e.strength };
         timeline.push(entry);
     }
+    if (home) for (const t of timeline) if (home.carries(t.line)) t.homeland = home.faith;
     if (timeline.length) history[l.id] = timeline;
 }
 }
@@ -333,7 +357,7 @@ for (const s of scripts.stages) {
     lines[s.line] = { name: stages.get(s.line).name, label: allScripts ? `${names.join(' / ')} script` : names.join(' / '), root: rootOf(s.line), year: stages.get(s.line).year, tips: tips.map((t) => t.id) };
 }
 const out = {
-    _readme: 'Which script each language wrote and when (scripts/build-script-history.js): per language, dated events, each a script line (the stage where it was taken up) with the modern stage down its branch (tip), the reason (own, rule, religion, state, family, neighbour), whose script it was (via) and how strong the reason; the stage in force in a year is found along the line (use.js stageInForce). Switches are the replacements proposed for DJ\u2019s veto (data/history/script-vetoes.json). Religion dates are DJ\u2019s (29 Oct 2026).',
+    _readme: 'Which script each language wrote and when (scripts/build-script-history.js): per language, dated events, each a script line (the stage where it was taken up) with the modern stage down its branch (tip), the reason (own, rule, religion, state, family, neighbour), `homeland` (the faith whose homeland it is, where the line is that faith\u2019s: never a borrowed script, so never turned), whose script it was (via) and how strong the reason; the stage in force in a year is found along the line (use.js stageInForce). Switches are the replacements proposed for DJ\u2019s veto (data/history/script-vetoes.json). Religion dates are DJ\u2019s (29 Oct 2026).',
     generatedAt: new Date().toISOString(),
     religions: RELIGIONS,
     // each language's faith and the year it took it up (the faith of its lands; lexicon/faith.js takes its words from it)

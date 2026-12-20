@@ -86,18 +86,20 @@ export const TURN_SEED = 'script-direction/0001';
 /**
  * Whether the language writes its script turned round (direction.js): the
  * people that took the line up, this language or the forebear it has it
- * from, drew once, by the age of the stage it took.
+ * from, drew once, by the age of the stage it took. A people writing its
+ * faith's script in the faith's homeland (the event's `homeland`,
+ * scripts/build-script-history.js) took it from no one, so never turns it.
  */
 function turnOf(data, langId, r) {
     const h = data.history?.languages;
     if (!h || !r.since) return null;
     let lang = langId, ev = (h[langId] || []).filter((e) => e.year <= r.since).pop();
-    for (let n = 0; ev && ev.reason === 'family' && ev.via && n < 30; n++) {
+    for (let n = 0; ev && !ev.homeland && ev.reason === 'family' && ev.via && n < 30; n++) {
         const up = (h[ev.via] || []).filter((e) => e.line === ev.line && e.year <= ev.year).pop();
         if (!up) break;
         lang = ev.via; ev = up;
     }
-    if (!ev || !ADOPTED.has(ev.reason)) return null;
+    if (!ev || ev.homeland || !ADOPTED.has(ev.reason)) return null;
     const byId = data._byId || (data._byId = new Map(data.stages.map((s) => [s.id, s])));
     const taken = stageInForce(data, ev, ev.year, lang, () => null) || byId.get(ev.tip);
     return turnOnAdoption(taken, `${ev.line}|${lang}`, TURN_SEED);
