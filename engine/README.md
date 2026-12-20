@@ -5,12 +5,13 @@ counts as ported only when its Rust output is **byte for byte** what the JS writ
 parity harness below. There is no "close enough": a 1-ulp difference in one `Math.exp` reorders a weighted pick
 three stages later, and a whole family comes out different.
 
-The workspace (repo root `Cargo.toml`) has three members: `engine` (this crate, `andah-engine`, lib + bin),
-`translator` (`andah-translate`, the translator port; it takes its rng from here) and `sim` (`andah-sim`).
+The workspace (repo root `Cargo.toml`) has four members: `engine` (this crate, `andah-engine`, lib + bin),
+`translator` (`andah-translate`, the translator port; it takes its rng from here), `sim` (`andah-sim`) and `wasm`
+(`andah-wasm`, this engine as WebAssembly for the app: see "WebAssembly" below).
 Everything builds into the root `target/`:
 
 ```
-cargo build --release                    # all three
+cargo build --release                    # all four (native)
 cargo test  --release -p andah-engine    # the math fuzz (needs its data: see below)
 ```
 
@@ -211,6 +212,58 @@ The test passes with a note when the data is missing. On Node 24.16 (V8 13.6, IC
 | `localeCompare` ASCII | 100,000 | 0 | V8's fast-path weight tables |
 | `localeCompare` IPA | 100,000 | 0 | ICU4X root collation |
 
+**The browser's V8 is not Node's.** Edge 159 and Chrome 159 (Windows x64, Dec 2026), the same 1M cases each, run in
+the page by `node scripts/test-wasm.mjs --browser` (through `scripts/browser-eval.mjs`, headless):
+
+| fn | Edge/Chrome 159 vs Node 24 | why |
+|---|---|---|
+| exp, log, log2, sin, cos, atan2, acos | 57,546, 36,238, 2,925, 30,304, 30,496, 84,412, 61,967 differ | V8 main's `src/base/ieee754.cc` now calls LLVM's libc (`LIBC_NAMESPACE::shared::exp` ...), not fdlibm |
+| pow | 0 | `v8::internal::math::pow` (`src/numbers/ieee754.cc`): its special cases, then `std::pow` (`--use-std-math-pow` is on everywhere but AIX); Chrome links the CRT statically as node.exe does, so it is the same static UCRT `pow`. `base::ieee754::legacy::pow` (LLVM libc's now) is used only with the flag off |
+| hypot, sqrt, round | 0 | V8's own builtins, IEEE |
+
+So the JS engine already gives other numbers in the app than in the Node builds (views.json, the gazetteer, the
+scripts lock). Which host is the reference is DJ's call; the next Node major will likely take V8's LLVM-libc maths too.
+
+## WebAssembly
+
+The app can run the Rust engine in the browser: `js/engine.wasm` (committed, ~330 KB), loaded by
+`js/engine-wasm.js` (no dependency, no generated glue). It is built from the `wasm` crate (`andah-wasm`, a cdylib
+over this one) with a hand-written ABI: `andah_alloc`/`andah_free`, `andah_call(name, json) -> status` with the
+answer in an output buffer (JSON, or the error; a panic traps and leaves its message there, and the loader starts a
+fresh instance), `andah_math` (batch maths, for the fuzz) and `andah_host_math`. Rebuild after changing the engine:
+
+```
+rustup target add wasm32-unknown-unknown       # once
+cargo build -p andah-wasm --target wasm32-unknown-unknown --profile wasm
+cp target/wasm32-unknown-unknown/wasm/andah_wasm.wasm js/engine.wasm
+node --max-old-space-size=8000 scripts/test-wasm.mjs [--browser] [--quick] [--lang a,b]
+```
+
+`[profile.wasm]` (root `Cargo.toml`): opt-level z, fat LTO, one codegen unit, stripped, panic = abort. No wasm-opt.
+
+**Maths in wasm.** wasm has no C library, so there is no UCRT `pow` (Rust's wasm `powf` is musl's: 45,528 of the
+1M pow cases differ from V8). The module imports `exp, log, log2, sin, cos, atan2, acos, pow` (`math.js_*`) and the
+loader passes the host's `Math.*`, so the wasm agrees bit for bit with the JS engine running beside it: Node's in
+Node, Edge's in Edge. `loadEngine({ math: 'node' })` uses this crate's transcriptions instead (Node 24's maths in
+any host; pow is still the host's, which is the same UCRT pow in Node and in Edge/Chrome). Native builds are as
+before. `scripts/test-wasm.mjs`, 1M cases per function: host maths in Node 0 differ from Node, transcriptions 0
+differ from Node (all 13 functions); in Edge 159 the host maths 0 differ from Edge's own `Math.*` and the
+transcriptions 0 from Node's answers.
+
+Offered so far (`wasm/src/lib.rs`, `call`): `write.setStage`/`write.words`/`write.svg` (write.js `writeWord` and
+`wordSvg`; a written sign is an index into `stage.signs`, the loader puts the sign object back),
+`phonotactics.syllabify`, `romanise.spell`, `version`. Checked against the JS on casan, standard-dahen, verstian and
+seljan in 1765: every word in 21 of data/scripts.json's stages (all seven types; logographic stages hydrated as
+`use.js loadScripts` does), phrases and words as SVG, syllables and spellings: 685,537 cases, 0 differ. A view would
+call it as
+
+```js
+import { loadEngine } from '../engine-wasm.js';
+const eng = await loadEngine();                                   // once; reuse it
+const written = eng.writeWord(stage, form, gloss, st.phonotactics, { capital: !!stage.bicameral });
+el.innerHTML = eng.wordSvg(stage, [written], 20);
+```
+
 ## Traps (each of these has already produced a wrong answer once)
 
 - **Numbers are f64.** Every JS number, counts and ranks included. Integer arithmetic is only safe where the JS
@@ -218,7 +271,7 @@ The test passes with a note when the data is missing. On Node 24.16 (V8 13.6, IC
   `Math.max(NaN, 1)` is NaN and `Math.max(-0, 0)` is 0: use `jsmath::max/min`.
 - **Math.\* only through `jsmath`.** Rust's `f64::exp/sin/powf/atan2` and the `libm` crate's newer algorithms
   differ from V8 on 0.01% to 8% of inputs. Node's V8 is built without `V8_USE_LIBM_TRIG_FUNCTIONS`, so sin/cos
-  are fdlibm's, not glibc's. (V8's Chrome builds differ; the reference is Node.)
+  are fdlibm's, not glibc's. (The browser's V8 differs: see "The browser's V8 is not Node's" above.)
 - **pow is the platform's.** V8 calls the C library's `std::pow` after its own special cases. node.exe links
   the CRT statically, and the static UCRT's `pow` differs from `ucrtbase.dll`'s in the last bit on about 0.02%
   of inputs (185 in 1M). `.cargo/config.toml` (`+crt-static`) makes Rust link the same static UCRT, which gives

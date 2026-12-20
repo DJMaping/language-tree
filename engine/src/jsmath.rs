@@ -12,9 +12,51 @@
 //!   squares (three with one compensation step), more use a Kahan sum; then sqrt × max.
 //! - `sqrt`: IEEE, std.
 //! - `round`, `max`, `min`, `sign`: JS semantics (NaN, -0, ties toward +∞).
+//!
+//! In WebAssembly (`wasm32`) exp, log, log2, sin, cos, atan2, acos and pow come from the host by default: the
+//! module imports them (`js_exp` ... from `math`; js/engine-wasm.js passes `Math.*`), so they agree bit for bit
+//! with the JS engine running beside the module, whichever V8 that is. Edge/Chrome 159 no longer compute them as
+//! Node 24 does (their V8 takes them from LLVM's libc; 3k-84k of 1M fuzz cases differ; pow, hypot, sqrt and round
+//! agree: engine/README.md). `set_host_math(false)` uses this file's transcriptions instead (Node 24's maths in any
+//! host), pow still the host's: wasm has no C library, and V8's pow is the static UCRT's in Node and the browser.
 
+#[cfg(not(target_arch = "wasm32"))]
 pub use crate::fdlibm::{atan2, cos, exp, log2, sin};
 
+#[cfg(target_arch = "wasm32")]
+mod host {
+    #[link(wasm_import_module = "math")]
+    extern "C" {
+        pub fn js_exp(x: f64) -> f64;
+        pub fn js_log(x: f64) -> f64;
+        pub fn js_log2(x: f64) -> f64;
+        pub fn js_sin(x: f64) -> f64;
+        pub fn js_cos(x: f64) -> f64;
+        pub fn js_atan2(y: f64, x: f64) -> f64;
+        pub fn js_acos(x: f64) -> f64;
+        pub fn js_pow(x: f64, y: f64) -> f64;
+    }
+    pub static HOST: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(true);
+    #[inline] pub fn on() -> bool { HOST.load(std::sync::atomic::Ordering::Relaxed) }
+}
+
+/// wasm only: take exp, log, log2, sin, cos, atan2 and acos from the host's `Math` (true, the default) or from the
+/// transcriptions here (false: Node 24's V8 in any host). pow is the host's either way.
+#[cfg(target_arch = "wasm32")]
+pub fn set_host_math(on: bool) { host::HOST.store(on, std::sync::atomic::Ordering::Relaxed); }
+/// wasm only: whether the host's `Math` is in use.
+#[cfg(target_arch = "wasm32")]
+pub fn host_math() -> bool { host::on() }
+
+#[cfg(target_arch = "wasm32")] #[inline] pub fn exp(x: f64) -> f64 { if host::on() { unsafe { host::js_exp(x) } } else { crate::fdlibm::exp(x) } }
+#[cfg(target_arch = "wasm32")] #[inline] pub fn log2(x: f64) -> f64 { if host::on() { unsafe { host::js_log2(x) } } else { crate::fdlibm::log2(x) } }
+#[cfg(target_arch = "wasm32")] #[inline] pub fn sin(x: f64) -> f64 { if host::on() { unsafe { host::js_sin(x) } } else { crate::fdlibm::sin(x) } }
+#[cfg(target_arch = "wasm32")] #[inline] pub fn cos(x: f64) -> f64 { if host::on() { unsafe { host::js_cos(x) } } else { crate::fdlibm::cos(x) } }
+#[cfg(target_arch = "wasm32")] #[inline] pub fn atan2(y: f64, x: f64) -> f64 { if host::on() { unsafe { host::js_atan2(y, x) } } else { crate::fdlibm::atan2(y, x) } }
+#[cfg(target_arch = "wasm32")] #[inline] pub fn log(x: f64) -> f64 { if host::on() { unsafe { host::js_log(x) } } else { log_fdlibm(x) } }
+#[cfg(target_arch = "wasm32")] #[inline] pub fn acos(x: f64) -> f64 { if host::on() { unsafe { host::js_acos(x) } } else { libm::acos(x) } }
+#[cfg(not(target_arch = "wasm32"))] #[inline] pub fn log(x: f64) -> f64 { log_fdlibm(x) }
+#[cfg(not(target_arch = "wasm32"))] 
 // ---------------------------------------------------------------------------------------------------------------
 // The simple ones
 // ---------------------------------------------------------------------------------------------------------------
@@ -77,7 +119,10 @@ pub fn pow(x: f64, y: f64) -> f64 {
     if y.is_infinite() && (x == 1.0 || x == -1.0) { return f64::NAN; }
     if y == 2.0 { return x * x; }
     if y == 0.5 { return if x.is_infinite() { f64::INFINITY } else { (x + 0.0).sqrt() }; }
-    x.powf(y)
+    #[cfg(target_arch = "wasm32")]
+    { unsafe { host::js_pow(x, y) } }
+    #[cfg(not(target_arch = "wasm32"))]
+    { x.powf(y) }
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -147,7 +192,8 @@ pub fn hypot(xs: &[f64]) -> f64 {
 #[inline] fn lo(x: f64) -> u32 { x.to_bits() as u32 }
 #[inline] fn with_hi(x: f64, h: i32) -> f64 { f64::from_bits((x.to_bits() & 0xFFFF_FFFF) | ((h as u32 as u64) << 32)) }
 
-pub fn log(mut x: f64) -> f64 {
+/// fdlibm's log (Node 24's `Math.log`).
+pub fn log_fdlibm(mut x: f64) -> f64 {
     const LN2_HI: f64 = 6.93147180369123816490e-01;
     const LN2_LO: f64 = 1.90821492927058770002e-10;
     const TWO54: f64 = 1.80143985094819840000e+16;
