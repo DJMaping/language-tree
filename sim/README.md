@@ -719,3 +719,23 @@ maps, which put the Passonians' home in their colony.
 | world 1765: DJ's land in its matched language | 73.7% (164 of 192) | 72.1% (162 of 192) |
 
 How alike the two runs are (`compare steered steered-b`): the same family or people on 5% of land in 8000 BFA, 52% in 0 AFA, 70% in 1500, 93% in 1765; about half of each run's languages have a match in the other before 1500. The steering holds the end; the deep past is the simulation's own invention and differs from run to run, as it should where nothing is known. Pictures: `data/sim/second-run-2000_0_AFA.png`, `data/sim/second-run-3000_1000_AFA.png` (top seed 1765, bottom seed 2026).
+
+## Trade pidgins (DJ, 20 Dec 2026: yes)
+
+Simple mixed languages at busy ports before Lastnu (c.1700). Proposals only; nothing goes on the chart.
+
+```
+target/release/pidgins ports                                           # data/sim/pidgins/ports.json
+node --max-old-space-size=12000 sim/node/extract-pidgin-inputs.mjs     # inputs/<id>@<year>.json (the word engine, read-only)
+target/release/pidgins build                                           # <id>.json, index.json (andah_engine::contact::pidgin)
+target/release/pidgins render                                          # map.png
+```
+
+A port is a coastal canon town (the land grid's coast cells, `sim/cache/land.bin`) whose language had sea contact
+(`data/cache/years/contacts.json`, kind sea) with two or more chart languages of other families at once, none ruling
+the others that century (no superstrate batch in `data/sim/steered/contact.json`). Weights: each language's canon
+towns' people that century (`city-languages.json`), the host's times 1.5, a trader's divided by 1 + km/300. The best
+eight are kept, one per host language and per 40 cells of coast, and not the same meeting seen from the other shore.
+The pidgin itself (lexifier, the common core of the sounds, multifunctional words, grammar, sentences, the loans it
+leaves) is `js/engine/contact/pidgin.js`, ported to `engine/src/contact/pidgin.rs` (0 diffs); the method and its
+Earth sources are in the JS module's note. Shown in the app at Views > Contact > Trade pidgins.

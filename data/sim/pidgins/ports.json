@@ -1,0 +1,506 @@
+{
+  "_readme": "PROPOSED trade-pidgin sites for DJ to approve; nothing is on the chart. A port is a coastal canon town (the sim's coast cells) whose language, that century, had sea contact (data/cache/years/contacts.json, kind sea: coasts facing each other across water on DJ's yearly maps) with two or more chart languages of other families at once, so three or more languages met and none ruled the others (no superstrate contact between them that century in data/sim/steered/contact.json). Earth: Whinnom's tertiary hybridization (three or more languages make a stable pidgin; Russenorsk is the two-language exception); the Mediterranean Lingua Franca, Chinook Jargon, Russenorsk, Hiri Motu. The pidgin's years are when the two strongest partners' contacts overlap, cut at c.1700 (Lastnu). Weight of each language: its canon towns' people that century (the sim's city-languages.json), the host's times 1.5 (the market is on its shore), a trader's divided by 1 + km/300 (nearer traders come more often). The town and the years are derived from the data and are proposals, not lore. laneShare1700: the busiest 1700 sea lane of the town's country (data/canon/sea-lanes.json, the atlas trade model; 1700 is its first year, so it only hints at how busy the place stayed). nearCreoleProposal: a creole or two-language trade pidgin already proposed on the same coast (data/sim/creoles).",
+  "candidates": 239,
+  "ports": [
+    {
+      "id": "qianzo-trade-pidgin",
+      "name": "Qianzo Trade Pidgin",
+      "city": "Qianzo",
+      "nation": "Dahe",
+      "x": 631,
+      "y": 328,
+      "from": 1650,
+      "until": 1700,
+      "year": 1675,
+      "bornCirca": true,
+      "diedCirca": true,
+      "dateBasis": "derived from the sea contacts on DJ's yearly maps; a proposal",
+      "endsBecause": "Lastnu takes over as the common trade language (c.1700)",
+      "inputs": [
+        {
+          "id": "dahen",
+          "name": "Dahen",
+          "family": "Dahen-Kino",
+          "host": true,
+          "weight": 43.793
+        },
+        {
+          "id": "ayrean",
+          "name": "Ayrean",
+          "family": "Irasumi",
+          "host": false,
+          "weight": 2.91,
+          "km": 107,
+          "contact": [
+            1650,
+            1765
+          ]
+        },
+        {
+          "id": "trian",
+          "name": "Trian",
+          "family": "Casa-Mahean",
+          "host": false,
+          "weight": 2.496,
+          "km": 68,
+          "contact": [
+            1585,
+            1765
+          ]
+        },
+        {
+          "id": "hujan",
+          "name": "Hujan",
+          "family": "Alzuria-Ayuman",
+          "host": false,
+          "weight": 0.738,
+          "km": 434,
+          "contact": [
+            1570,
+            1765
+          ]
+        }
+      ],
+      "score": 19.17,
+      "century": 1600,
+      "laneShare1700": 0.6428,
+      "nearCreoleProposal": "togoro-creole"
+    },
+    {
+      "id": "varnai-trade-pidgin",
+      "name": "Varnai Trade Pidgin",
+      "city": "Varnai",
+      "nation": "Ashain",
+      "x": 37,
+      "y": 285,
+      "from": 25,
+      "until": 535,
+      "year": 280,
+      "bornCirca": true,
+      "diedCirca": true,
+      "dateBasis": "derived from the sea contacts on DJ's yearly maps; a proposal",
+      "endsBecause": "the sea contact that fed it ends",
+      "inputs": [
+        {
+          "id": "ashonic",
+          "name": "Ashonic",
+          "family": "Ankusano-Elaian",
+          "host": true,
+          "weight": 1.5
+        },
+        {
+          "id": "proto-zanalaric",
+          "name": "Proto-Zanalaric",
+          "family": "Zanalaric",
+          "host": false,
+          "weight": 1.004,
+          "km": 43,
+          "contact": [
+            25,
+            795
+          ]
+        },
+        {
+          "id": "osnealan",
+          "name": "Osnealan",
+          "family": "Casa-Mahean",
+          "host": false,
+          "weight": 0.917,
+          "km": 27,
+          "contact": [
+            -2000,
+            535
+          ]
+        },
+        {
+          "id": "tyrnotean",
+          "name": "Tyrnotean",
+          "family": "Tyrnotean",
+          "host": false,
+          "weight": 0.381,
+          "km": 487,
+          "contact": [
+            -2000,
+            545
+          ]
+        }
+      ],
+      "score": 18.89,
+      "century": 400,
+      "laneShare1700": 0.2119,
+      "nearCreoleProposal": null
+    },
+    {
+      "id": "kharim-trade-pidgin",
+      "name": "Kharim Trade Pidgin",
+      "city": "Kharim",
+      "nation": "Pelugrotoa",
+      "x": 854,
+      "y": 328,
+      "from": 955,
+      "until": 1700,
+      "year": 1327,
+      "bornCirca": true,
+      "diedCirca": true,
+      "dateBasis": "derived from the sea contacts on DJ's yearly maps; a proposal",
+      "endsBecause": "Lastnu takes over as the common trade language (c.1700)",
+      "inputs": [
+        {
+          "id": "sadainite",
+          "name": "Sadainite",
+          "family": "Kuhn",
+          "host": true,
+          "weight": 12.896
+        },
+        {
+          "id": "isnti",
+          "name": "Isnti",
+          "family": "Casa-Mahean",
+          "host": false,
+          "weight": 0.734,
+          "km": 758,
+          "contact": [
+            955,
+            1765
+          ]
+        },
+        {
+          "id": "pelugrotoan",
+          "name": "Pelugrotoan",
+          "family": "Ankusano-Elaian",
+          "host": false,
+          "weight": 0.416,
+          "km": 422,
+          "contact": [
+            815,
+            1765
+          ]
+        },
+        {
+          "id": "galcan",
+          "name": "Galcan",
+          "family": "Casa-Mahean",
+          "host": false,
+          "weight": 0.403,
+          "km": 445,
+          "contact": [
+            815,
+            1765
+          ]
+        }
+      ],
+      "score": 18.4,
+      "century": 1600,
+      "laneShare1700": 0.4238,
+      "nearCreoleProposal": "shiruna-creole"
+    },
+    {
+      "id": "dhamasol-trade-pidgin",
+      "name": "Dhamasol Trade Pidgin",
+      "city": "Dhamasol",
+      "nation": "Hkuqo",
+      "x": 704,
+      "y": 224,
+      "from": -160,
+      "until": 80,
+      "year": -40,
+      "bornCirca": true,
+      "diedCirca": true,
+      "dateBasis": "derived from the sea contacts on DJ's yearly maps; a proposal",
+      "endsBecause": "the sea contact that fed it ends",
+      "inputs": [
+        {
+          "id": "threch",
+          "name": "Threch",
+          "family": "Alzuria-Ayuman",
+          "host": true,
+          "weight": 4.463
+        },
+        {
+          "id": "old-feylau",
+          "name": "Old Feylau",
+          "family": "Dahen-Kino",
+          "host": false,
+          "weight": 0.71,
+          "km": 330,
+          "contact": [
+            -160,
+            460
+          ]
+        },
+        {
+          "id": "etolic",
+          "name": "Etolic",
+          "family": "Etolic",
+          "host": false,
+          "weight": 0.703,
+          "km": 127,
+          "contact": [
+            -200,
+            80
+          ]
+        },
+        {
+          "id": "shrewa",
+          "name": "Shrewa",
+          "family": "Shrewa",
+          "host": false,
+          "weight": 0.703,
+          "km": 127,
+          "contact": [
+            -65,
+            460
+          ]
+        }
+      ],
+      "score": 18.09,
+      "century": 0,
+      "laneShare1700": 0.0973,
+      "nearCreoleProposal": null
+    },
+    {
+      "id": "morzelka-trade-pidgin",
+      "name": "Morzelka Trade Pidgin",
+      "city": "Morzelka",
+      "nation": "Oscairia",
+      "x": 670,
+      "y": 285,
+      "from": -200,
+      "until": -145,
+      "year": -172,
+      "bornCirca": true,
+      "diedCirca": true,
+      "dateBasis": "derived from the sea contacts on DJ's yearly maps; a proposal",
+      "endsBecause": "the sea contact that fed it ends",
+      "inputs": [
+        {
+          "id": "proto-kino",
+          "name": "Proto-Kino",
+          "family": "Dahen-Kino",
+          "host": true,
+          "weight": 3.103
+        },
+        {
+          "id": "casan",
+          "name": "Casan",
+          "family": "Casa-Mahean",
+          "host": false,
+          "weight": 2.188,
+          "km": 400,
+          "contact": [
+            -200,
+            -145
+          ]
+        },
+        {
+          "id": "ancient-misosn",
+          "name": "Ancient Misosn",
+          "family": "Alzuria-Ayuman",
+          "host": false,
+          "weight": 1.194,
+          "km": 300,
+          "contact": [
+            -450,
+            -5
+          ]
+        },
+        {
+          "id": "etolic",
+          "name": "Etolic",
+          "family": "Etolic",
+          "host": false,
+          "weight": 0.529,
+          "km": 267,
+          "contact": [
+            -940,
+            85
+          ]
+        }
+      ],
+      "score": 17.22,
+      "century": -200,
+      "laneShare1700": 0,
+      "nearCreoleProposal": null
+    },
+    {
+      "id": "tirzovik-trade-pidgin",
+      "name": "Tirzovik Trade Pidgin",
+      "city": "Tirzovik",
+      "nation": "Emara",
+      "x": 608,
+      "y": 177,
+      "from": -1000,
+      "until": -310,
+      "year": -655,
+      "bornCirca": true,
+      "diedCirca": true,
+      "dateBasis": "derived from the sea contacts on DJ's yearly maps; a proposal",
+      "endsBecause": "the sea contact that fed it ends",
+      "inputs": [
+        {
+          "id": "saetnde",
+          "name": "Saetnde",
+          "family": "Alzuria-Ayuman",
+          "host": true,
+          "weight": 10.693
+        },
+        {
+          "id": "kastini-ururo",
+          "name": "Kastini-Ururo",
+          "family": "Dahen-Kino",
+          "host": false,
+          "weight": 0.52,
+          "km": 314,
+          "contact": [
+            -1000,
+            -310
+          ]
+        },
+        {
+          "id": "aram",
+          "name": "Aram",
+          "family": "Aram",
+          "host": false,
+          "weight": 0.319,
+          "km": 640,
+          "contact": [
+            -1000,
+            -310
+          ]
+        }
+      ],
+      "score": 16.9,
+      "century": -500,
+      "laneShare1700": 0.8504,
+      "nearCreoleProposal": null
+    },
+    {
+      "id": "chavira-trade-pidgin",
+      "name": "Chavira Trade Pidgin",
+      "city": "Chavira",
+      "nation": "Haiza",
+      "x": 731,
+      "y": 278,
+      "from": 800,
+      "until": 865,
+      "year": 832,
+      "bornCirca": true,
+      "diedCirca": true,
+      "dateBasis": "derived from the sea contacts on DJ's yearly maps; a proposal",
+      "endsBecause": "the sea contact that fed it ends",
+      "inputs": [
+        {
+          "id": "old-iroan",
+          "name": "Old Iroan",
+          "family": "Alzuria-Ayuman",
+          "host": true,
+          "weight": 1.807
+        },
+        {
+          "id": "hian-liahou",
+          "name": "Hian-Liahou",
+          "family": "Dahen-Kino",
+          "host": false,
+          "weight": 0.701,
+          "km": 128,
+          "contact": [
+            800,
+            865
+          ]
+        },
+        {
+          "id": "shrewa",
+          "name": "Shrewa",
+          "family": "Shrewa",
+          "host": false,
+          "weight": 0.421,
+          "km": 412,
+          "contact": [
+            775,
+            905
+          ]
+        },
+        {
+          "id": "middle-bayudaiar",
+          "name": "Middle Bayudaiar",
+          "family": "Arten",
+          "host": false,
+          "weight": 0.374,
+          "km": 502,
+          "contact": [
+            800,
+            905
+          ]
+        }
+      ],
+      "score": 16.52,
+      "century": 800,
+      "laneShare1700": 0.1789,
+      "nearCreoleProposal": null
+    },
+    {
+      "id": "silka-trade-pidgin",
+      "name": "Silka Trade Pidgin",
+      "city": "Silka",
+      "nation": "Trian",
+      "x": 730,
+      "y": 329,
+      "from": 1585,
+      "until": 1700,
+      "year": 1642,
+      "bornCirca": true,
+      "diedCirca": true,
+      "dateBasis": "derived from the sea contacts on DJ's yearly maps; a proposal",
+      "endsBecause": "Lastnu takes over as the common trade language (c.1700)",
+      "inputs": [
+        {
+          "id": "trian",
+          "name": "Trian",
+          "family": "Casa-Mahean",
+          "host": true,
+          "weight": 4.593
+        },
+        {
+          "id": "dahen",
+          "name": "Dahen",
+          "family": "Dahen-Kino",
+          "host": false,
+          "weight": 23.801,
+          "km": 68,
+          "contact": [
+            1585,
+            1765
+          ]
+        },
+        {
+          "id": "lycroan",
+          "name": "Lycroan",
+          "family": "Alzuria-Ayuman",
+          "host": false,
+          "weight": 3.854,
+          "km": 123,
+          "contact": [
+            1400,
+            1765
+          ]
+        },
+        {
+          "id": "fanian",
+          "name": "Fanian",
+          "family": "Dahen-Kino",
+          "host": false,
+          "weight": 1.226,
+          "km": 41,
+          "contact": [
+            690,
+            1765
+          ]
+        }
+      ],
+      "score": 16.09,
+      "century": 1600,
+      "laneShare1700": 0.5062,
+      "nearCreoleProposal": "lutur-creole"
+    }
+  ]
+}

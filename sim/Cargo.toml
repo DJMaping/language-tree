@@ -16,3 +16,4 @@ zip = { version = "2", default-features = false, features = ["deflate"] }
 imageproc = "0.25"
 ab_glyph = "0.2"
 anyhow = "1"
+andah-engine = { path = "../engine" }
