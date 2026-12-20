@@ -19,15 +19,48 @@
 //!
 //! Colour is NOT used: on DJ's maps colour is a civilisation, so an
 //! independent Gaeiya keeps Emaran's colour. Only the tags say who rules.
-//! Nothing here is invented: every year comes from a map, and a code's
-//! mother country is the biggest state that year whose OCR'd name starts with
-//! the code's letters.
+//! Nothing here is invented: every year comes from a map. A code's mother
+//! country is DJ's own answer where he gave one (DJ_TAGS, 18 Dec 2026);
+//! any other code's is still guessed from the country names its letters start
+//! (`andah-sim colonies` lists those guesses, to ask him).
 
 use crate::grid::*;
 use crate::prep::{Frames, Kind};
 use anyhow::Result;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, HashMap};
+
+/// The bracket tags DJ confirmed (18 Dec 2026): code, his name for the mother
+/// country, and how the name is written on the maps and in
+/// data/canon/country-shapes.json (the first spelling found there is the one
+/// used). DJ wrote "Easuhrua"; the maps and his country list write Easuhura.
+/// OCR reads Ioith as "loith". Ka is Ast-Kauria, not Kaastini (which the old
+/// name-prefix rule picked). A code in this table is never voted on.
+pub const DJ_TAGS: &[(&str, &str, &[&str])] = &[
+    ("Em", "Emara", &["Emara"]),
+    ("Ea", "Easuhrua", &["Easuhura", "Easuhrua", "Easuhran"]),
+    ("Me", "Merela Sta", &["Merela Sta", "Merela"]),
+    ("As", "Ashain", &["Ashain"]),
+    ("Ka", "Ast-Kauria", &["Ast-Kauria"]),
+    ("Ku", "Kuwana", &["Kuwana"]),
+    ("Pr", "Praesyu", &["Praesyu"]),
+    ("Ly", "Lycroa", &["Lycroa"]),
+    ("Io", "Ioith", &["Ioith", "loith"]),
+];
+
+/// A code not in DJ_TAGS: its mother is still guessed (a country name it
+/// starts, else votes over the maps). Listed so DJ can be asked.
+#[derive(Clone, Debug)]
+pub struct CodeGuess {
+    pub code: String,
+    pub mother_name: String,
+    pub mother_civ_name: String,
+    /// maps on which the tag was read anywhere
+    pub maps: u32,
+    /// the place it is most often written on, with how many maps
+    pub sample: String,
+    pub sample_maps: u32,
+}
 
 /// DJ: independence within the last 150 years (of 1765) stays the same language.
 pub const BRANCH_BEFORE: i32 = 1765 - 150;
@@ -157,6 +190,25 @@ fn polity_near(land: &Land, f: &crate::prep::Frame, px: f32, py: f32) -> u16 {
     0
 }
 
+/// The nearest state (polity index + 1) to a label point within r cells, any size, or 0.
+fn nearest_civ(land: &Land, f: &crate::prep::Frame, px: f32, py: f32, r: i64) -> u16 {
+    let (gx, gy, _) = cell_at(land, px, py);
+    let mut best: Option<(i64, u16)> = None;
+    for dy in -r..=r {
+        for dx in -r..=r {
+            let (x, y) = ((gx + dx).rem_euclid(GW as i64), gy + dy);
+            if y < 0 || y >= GH as i64 { continue; }
+            let li = land.of_grid[y as usize * GW + x as usize];
+            if li == u32::MAX { continue; }
+            let p = f.polity[li as usize];
+            if p == 0 || f.polities[p as usize - 1].kind != Kind::Civ { continue; }
+            let d = dx * dx + dy * dy;
+            if best.map_or(true, |b| (d, p) < b) { best = Some((d, p)); }
+        }
+    }
+    best.map_or(0, |b| b.1)
+}
+
 /// DJ's 1765 countries (data/canon/country-shapes.json, lon/lat outlines):
 /// each one's civilisation on the 1765 map (most of its cells) and its size.
 fn country_civs(land: &Land, fr: &Frames, lastf: &crate::prep::Frame) -> Result<BTreeMap<String, (i32, u32, Vec<u32>)>> {
@@ -205,7 +257,14 @@ fn country_civs(land: &Land, fr: &Frames, lastf: &crate::prep::Frame) -> Result<
 }
 
 pub fn build(land: &Land, fr: &Frames, home_mass: &[u32]) -> Result<Vec<Colony>> {
+    Ok(build_with_guesses(land, fr, home_mass)?.0)
+}
+
+pub fn build_with_guesses(land: &Land, fr: &Frames, home_mass: &[u32]) -> Result<(Vec<Colony>, Vec<CodeGuess>)> {
     let words = load_words()?;
+    // per code: the place names a tag was written beside, per map
+    let mut tag_places: BTreeMap<String, BTreeMap<String, std::collections::BTreeSet<i32>>> = BTreeMap::new();
+    let mut tag_maps: BTreeMap<String, std::collections::BTreeSet<i32>> = BTreeMap::new();
     let years: Vec<i32> = fr.frames.iter().map(|f| f.year).filter(|&y| y >= FROM && words.contains_key(&y)).collect();
     let frame_of: HashMap<i32, usize> = fr.frames.iter().enumerate().map(|(k, f)| (f.year, k)).collect();
 
@@ -230,6 +289,12 @@ pub fn build(land: &Land, fr: &Frames, home_mass: &[u32]) -> Result<Vec<Colony>>
                 if left || right || above { Some(((vx - tx).powi(2) + (vy - ty).powi(2), vx, vy)) } else { None }
             }).min_by(|a, b| a.0.partial_cmp(&b.0).unwrap());
             let mut p = 0;
+            tag_maps.entry(code.clone()).or_default().insert(y);
+            if let Some((_, vx, vy)) = name {
+                if let Some(v) = ws.iter().find(|v| is_name(&v.t) && v.x + v.w / 2.0 == vx && v.y + v.h / 2.0 == vy) {
+                    tag_places.entry(code.clone()).or_default().entry(v.t.clone()).or_default().insert(y);
+                }
+            }
             if let Some((_, vx, vy)) = name { p = polity_near(land, f, vx, vy); }
             if p == 0 { p = polity_near(land, f, tx, ty); }
             if p != 0 { here.push((code, p)); }
@@ -279,7 +344,36 @@ pub fn build(land: &Land, fr: &Frames, home_mass: &[u32]) -> Result<Vec<Colony>>
     };
     let codes: std::collections::BTreeSet<String> = tags.values().flat_map(|v| v.iter().map(|t| t.0.clone())).collect();
     let mut mother: BTreeMap<String, (i32, String)> = BTreeMap::new();
+    // DJ's table first. The mother's civilisation is the one holding most of
+    // his 1765 country of that name; a country gone by 1765 (Ast-Kauria,
+    // Kuwana, Ioith) is the civilisation most often ruling where its name is
+    // written on the maps.
+    for &(code, dj_name, spellings) in DJ_TAGS {
+        let found = spellings.iter().find_map(|s| countries.iter().find(|(n, c)| n.eq_ignore_ascii_case(s) && c.0 >= 0).map(|(n, c)| (c.0, n.clone())));
+        if let Some(m) = found { mother.insert(code.to_string(), m); continue; }
+        let lows: Vec<String> = spellings.iter().map(|s| s.to_lowercase()).collect();
+        let mut by_civ: BTreeMap<i32, std::collections::BTreeSet<i32>> = BTreeMap::new();
+        for &y in &years {
+            let f = &fr.frames[frame_of[&y]];
+            for w in &words[&y] {
+                let t = w.0.to_lowercase();
+                if !lows.iter().any(|s| t.starts_with(s.as_str())) { continue; }
+                let mut p = polity_near(land, f, w.1 + w.3 / 2.0, w.2 + w.4 / 2.0);
+                // a name written out at sea beside its land (Ioith): the nearest state of any size
+                if p == 0 { p = nearest_civ(land, f, w.1 + w.3 / 2.0, w.2 + w.4 / 2.0, 12); }
+                if p == 0 { continue; }
+                let pol = &f.polities[p as usize - 1];
+                if pol.civ >= 0 { by_civ.entry(pol.civ).or_default().insert(y); }
+            }
+        }
+        match by_civ.iter().max_by(|a, b| a.1.len().cmp(&b.1.len()).then(b.0.cmp(a.0))) {
+            Some((&civ, _)) => { mother.insert(code.to_string(), (civ, dj_name.to_string())); }
+            None => eprintln!("colonies: ({code}) {dj_name}: name not found on the maps"),
+        }
+    }
+    let is_dj = |c: &str| DJ_TAGS.iter().any(|t| t.0 == c);
     for code in &codes {
+        if is_dj(code) { continue; }
         let lc = code.to_lowercase();
         let mut cand: Vec<(&String, &(i32, u32, Vec<u32>))> = countries.iter().filter(|(n, _)| n.to_lowercase().starts_with(&lc)).collect();
         cand.sort_by(|a, b| powers.contains(b.0).cmp(&powers.contains(a.0)).then(written(b.0).cmp(&written(a.0))).then(b.1 .1.cmp(&a.1 .1)).then(a.0.cmp(b.0)));
@@ -452,7 +546,14 @@ pub fn build(land: &Land, fr: &Frames, home_mass: &[u32]) -> Result<Vec<Colony>>
         out.push(j);
     }
     out.sort_by(|a, b| b.km2.partial_cmp(&a.km2).unwrap().then(a.name.cmp(&b.name)));
-    Ok(out)
+    let guesses = mother.iter().filter(|(c, _)| !is_dj(c)).map(|(code, (civ, name))| {
+        let (sample, sample_maps) = tag_places.get(code).and_then(|m| m.iter().max_by(|a, b| a.1.len().cmp(&b.1.len()).then(b.0.cmp(a.0))).map(|(n, s)| (n.clone(), s.len() as u32))).unwrap_or_default();
+        CodeGuess {
+            code: code.clone(), mother_name: name.clone(), mother_civ_name: fr.civs[*civ as usize].name.clone(),
+            maps: tag_maps.get(code).map_or(0, |s| s.len() as u32), sample, sample_maps,
+        }
+    }).collect();
+    Ok((out, guesses))
 }
 
 /// colonies.json: the list, with DJ's wiki years beside where they exist

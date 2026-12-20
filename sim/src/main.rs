@@ -186,9 +186,13 @@ fn main() -> Result<()> {
             // colonies and their independence from the bracket tags on DJ's maps
             let land: grid::Land = prep::load("land.bin")?;
             let fr: prep::Frames = prep::load("frames.bin")?;
-            let cs = colonies::build(&land, &fr, &sim::home_masses(&land, &fr))?;
+            let (cs, guesses) = colonies::build_with_guesses(&land, &fr, &sim::home_masses(&land, &fr))?;
             for c in &cs {
                 println!("{:<22} {:<12} of {:<10} ({}) {:>5}-{:<5} indep {:<6} {} {:>8} km2 tagged {}/{} cells, {} maps", c.name, c.civ, c.mother_name, c.code, c.from, c.last_tagged, c.independence.map(|y| y.to_string()).unwrap_or("-".into()), if c.branch { "BRANCH" } else { "same  " }, c.km2, c.tagged_cells, c.cells.len(), c.maps_tagged);
+            }
+            println!("\ntags not in DJ's table (mother guessed; ask DJ):");
+            for g in &guesses {
+                println!("  ({}) -> {} [{}]  tagged on {} maps; most often beside {} ({} maps)", g.code, g.mother_name, g.mother_civ_name, g.maps, g.sample, g.sample_maps);
             }
         }
         "framecmp" => {
