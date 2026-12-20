@@ -1656,3 +1656,19 @@ kbd { font: 600 10.5px/1 var(--sans); color: var(--muted); background: #2a2d33; 
 #lost-panel .lost-words { columns: 2; font-size: 12px; }
 #lost-panel .lost-words span { display: block; }
 #lost-panel a { color: var(--link); }
+
+/* How different are they, Spread of words */
+.dr-rank, .sp-list { border-collapse: collapse; width: 100%; font-size: 12px; }
+.dr-rank td, .sp-list td { padding: 2px 4px; border-bottom: 1px solid var(--border-soft); vertical-align: middle; }
+.dr-rank tr.sel td, .sp-list tr.sel td { background: var(--bg-sunken); }
+.dr-bar { position: relative; width: 38%; white-space: nowrap; }
+.dr-bar i { display: inline-block; height: 9px; border-radius: 2px; vertical-align: middle; max-width: calc(100% - 38px); }
+.dr-bar b { margin-left: 5px; font-weight: 400; font-variant-numeric: tabular-nums; color: var(--muted); }
+.dr-ex { margin: 0 0 6px; padding-left: 16px; font-size: 12px; }
+.dr-earth td:not(:first-child) { width: 25%; font-variant-numeric: tabular-nums; }
+.sp-year { min-width: 7em; font-variant-numeric: tabular-nums; }
+#sp-year { flex: 1; min-width: 160px; max-width: 420px; }
+.sp-arrows path { vector-effect: non-scaling-stroke; }
+.sp-earth { max-width: 70em; }
+.sp-split .views-side { flex: 0 0 340px; }
+.sp-form { white-space: nowrap; text-align: right; }

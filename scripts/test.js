@@ -8,6 +8,7 @@
 
 import { validateDoc } from '../js/validate.js';
 import { buildModel } from '../js/model.js';
+import { compare, lev } from '../js/views/drift-measure.js';
 
 let pass = 0, fail = 0;
 const ok = (cond, msg) => { if (cond) pass++; else { fail++; console.error(`  FAIL: ${msg}`); } };
@@ -178,6 +179,23 @@ ok(modelOf([{ id: 'x', name: 'X', born: 1000, died: 1500, diverged: true, popula
 
     eq(m.siblingsOf('d1').map(s => s.id).join(','), 'd1,d2', 'siblingsOf matches the layout packing order');
     ok(m.blockersOf('o').length >= 3, 'blockersOf lists the languages that depend on a node');
+}
+
+// --- How different are they: the drift measure ----------------------------
+
+{
+    eq(lev('abc', 'abc'), 0, 'identical words are 0 apart');
+    eq(lev('abc', 'xyz'), 1, 'wholly different words are 1 apart');
+    eq(lev('abcd', 'abxd'), 0.25, 'one segment in four is a quarter');
+    const A = { ids: ['r1', 'r2', 'compound', null, 'r5'], words: ['pa', 'ta', 'kapa', null, 'sa'] };
+    const B = { ids: ['r1', 'loan:x', 'compound', 'r4', 'r5'], words: ['pa', 'zu', 'napa', 'ma', 'so'] };
+    const c = compare(A, B, ['one', 'two', 'three', 'four', 'five']);
+    eq(c.both, 3, 'a gap and two compounds are left out of the count');
+    eq(c.kept, 2, 'two meanings keep their root');
+    eq(+c.lex.toFixed(3), 0.333, 'one meaning in three replaced');
+    eq(c.sound, 0.25, 'sound change is read on the kept words only: pa=pa, sa>so is 0.5, mean 0.25');
+    eq(+c.combined.toFixed(3), 0.292, 'combined is half and half');
+    eq(c.replaced[0].how, 'a loan', 'a replaced word says it was a loan');
 }
 
 // --- report ---------------------------------------------------------------
