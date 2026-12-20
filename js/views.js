@@ -23,6 +23,8 @@ import { render as renderRelatedness } from './views/relatedness.js';
 import { render as renderWords } from './views/words.js';
 import { render as renderNames } from './views/names.js';
 import { render as renderDictionary } from './views/dictionary.js';
+import { render as renderWordbook } from './views/wordbook.js';
+import { render as renderNamegen } from './views/namegen.js';
 import { render as renderTranslator } from './views/translator.js';
 import { render as renderContact } from './views/contact.js';
 import { render as renderEras } from './views/eras.js';
@@ -92,6 +94,8 @@ export const TABS = [
     { id: 'dialects', label: 'Living dialects', group: 'One language', render: renderDialects, needs: [], about: 'The language across its country\u2019s towns, and the lines between its dialects.' },
     { id: 'reroll', label: 'Reroll preview', group: 'One language', render: renderReroll, needs: [], about: 'The language beside its next few rolls of sounds, to keep the one that sounds best.' },
     { id: 'names', label: 'Name forge', group: 'Words & names', render: renderNames, needs: [], about: 'Place and personal names coined in a language\u2019s own sounds, for worldbuilding.' },
+    { id: 'namegen', label: 'Name generator', group: 'Words & names', render: renderNamegen, needs: [], about: 'People\u2019s, town and river names for any language in any year of its line, with what each means, its script and a voice, and a button to copy the list.' },
+    { id: 'wordbook', label: 'Pocket dictionary', group: 'Words & names', render: renderWordbook, needs: [], about: 'A language\u2019s thousand commonest words, both ways, in its own letter order, with script, IPA, origin and irregular forms, ready to print.' },
     { id: 'people', label: "People's names", group: 'Words & names', render: renderPeople, needs: [], about: 'Given and family names by the family\u2019s customs, with what they mean, or a whole squad.' },
     { id: 'places', label: 'Place names', group: 'Words & names', render: renderPlaces, needs: [], about: 'Every canon city read in its country\u2019s languages and written in their scripts.' },
     { id: 'name-meanings', label: 'Name meanings', group: 'Words & names', render: renderNameMeanings, needs: [], about: 'A country\u2019s canon town names split into a language\u2019s words of place, with wiki lines.' },
@@ -114,7 +118,7 @@ export const TABS = [
  * on Arten too, where it is spoken today (each view's own first pick stands
  * until a language is chosen).
  */
-const SHARES_LANG = new Set(['profile', 'dictionary', 'biography', 'dialects', 'reroll', 'names', 'people', 'name-meanings', 'calendar', 'translator', 'texts', 'phrasebook', 'inscriptions', 'slang', 'origins']);
+const SHARES_LANG = new Set(['profile', 'dictionary', 'biography', 'dialects', 'reroll', 'names', 'namegen', 'wordbook', 'people', 'name-meanings', 'calendar', 'translator', 'texts', 'phrasebook', 'inscriptions', 'slang', 'origins']);
 let sharedLang = null;
 
 let app = null;
