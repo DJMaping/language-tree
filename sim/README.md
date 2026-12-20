@@ -645,9 +645,24 @@ same."
     Pr Praesyu, Ly Lycroa, Io Ioith (`DJ_TAGS`). The mother's civilisation is
     the one holding most of his 1765 country of that name, or, for a country
     gone by 1765, the one most often ruling where its name is written.
+  - **Read from the maps** (20 Dec 2026, not DJ-confirmed; DJ: "look at the
+    map"): `MAP_TAGS`, each with its evidence (map year, what the tagged land
+    shows). No legend explains the codes; the legends list civilisations
+    only. A code stands when the tagged land has the candidate's colour or
+    borders it, no other state of that colour has a name starting with those
+    letters, and the wiki's colony pages agree where they exist: Ta Taval,
+    Ar Areoix Lie, Am Amcha, Es Estijan, Si Siana (from 1560; earlier (Si)
+    tags are on Sivoso Empire land and are not read), In Inania, Su Sunsokua,
+    Ga Gaeiya, Ac Acrana, Ve Verusa, Ya Yaxuto, Er Erkizil, Se Seytinemas
+    (the old guess, Selaja, was wrong). The crops are in
+    `data/sim/colonies/tag-evidence.png`.
+  - **Unsettled** (`UNSETTLED`, not read): (Tr), 1340-1555, small posts in
+    Taval's pink (#e72372) on the west continent's north coast. No state
+    named Tr... has that colour in those years. The old guess, Trian, is red
+    and first appears on the maps in 1630. Ask DJ.
   - Any other code's mother is still a guess: the country whose name it
     starts, among DJ's countries and the colonial powers on the wiki's board.
-    `andah-sim colonies` lists these guesses, to ask DJ.
+    `andah-sim colonies` lists all three groups, to ask DJ.
   - Land counts as a colony only when it lies on another landmass than the
     mother's home. Home is the landmass where the mother had most land
     before 1300.

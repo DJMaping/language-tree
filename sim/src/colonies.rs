@@ -20,9 +20,11 @@
 //! Colour is NOT used: on DJ's maps colour is a civilisation, so an
 //! independent Gaeiya keeps Emaran's colour. Only the tags say who rules.
 //! Nothing here is invented: every year comes from a map. A code's mother
-//! country is DJ's own answer where he gave one (DJ_TAGS, 18 Dec 2026);
-//! any other code's is still guessed from the country names its letters start
-//! (`andah-sim colonies` lists those guesses, to ask him).
+//! country is DJ's own answer where he gave one (DJ_TAGS, 18 Dec 2026), else
+//! one read off the maps themselves (MAP_TAGS, 20 Dec 2026, with the evidence
+//! for each; UNSETTLED codes are not read); any other code's is still guessed
+//! from the country names its letters start (`andah-sim colonies` lists all
+//! three, to ask him).
 
 use crate::grid::*;
 use crate::prep::{Frames, Kind};
@@ -46,6 +48,61 @@ pub const DJ_TAGS: &[(&str, &str, &[&str])] = &[
     ("Pr", "Praesyu", &["Praesyu"]),
     ("Ly", "Lycroa", &["Lycroa"]),
     ("Io", "Ioith", &["Ioith", "loith"]),
+];
+
+/// A bracket tag read from the maps themselves (Claude, 20 Dec 2026), NOT
+/// confirmed by DJ: DJ asked to "look at the map" rather than guess. Each
+/// was checked on the yearly maps: no legend explains the codes (the legends
+/// of 1340, 1450, 1600 and 1765 list civilisations only), so a code stands
+/// when the tagged land has the candidate's colour or sits on or beside its
+/// land, the candidate's name on the maps begins with those letters while no
+/// other state of that colour does, and, where the wiki has one, a colony
+/// page names it. `from`: tags before this map year are another owner's and
+/// are not read (Si). Crops: data/sim/colonies/tag-evidence.png.
+pub struct MapTag {
+    pub code: &'static str,
+    pub name: &'static str,
+    /// as written on the maps and in data/canon/country-shapes.json
+    pub spellings: &'static [&'static str],
+    pub from: i32,
+    pub evidence: &'static str,
+}
+
+/// Read from the maps, 20 Dec 2026 (not DJ-confirmed). Codes in this table
+/// are never voted on.
+pub const MAP_TAGS: &[MapTag] = &[
+    MapTag { code: "Ta", name: "Taval", spellings: &["Taval"], from: FROM,
+        evidence: "1450: 'Taval' is written on the pink (#e72372) coast and island chain west of Oucuo; New Ayre (Ta) and the islands tagged (Ta) are the same pink. Wiki: Hiwush, Isari, Mendereide were Tavalan / New Ayre colonies." },
+    MapTag { code: "Ar", name: "Areoix Lie", spellings: &["Areoix Lie", "Areoix"], from: FROM,
+        evidence: "1125: Asnaria (Ar) and Terressin (Ar) are Areoix Lie's yellow (#ffd800) and border it; 1500: Terressin (Ar), Acetoa (Ar) the same. No other yellow state's name begins Ar." },
+    MapTag { code: "Am", name: "Amcha", spellings: &["Amcha"], from: FROM,
+        evidence: "1355, 1580: the (Am) islet in Ocaun's bay and the (Am) island to the south are Amcha's brown (#9e482d). Amrosaqu, the other Am- name of those years, is far north and not that colour." },
+    MapTag { code: "Es", name: "Estijan", spellings: &["Estijan", "Estijan Huan"], from: FROM,
+        evidence: "1450: Aravoria (Es); 1630: Bparu, Taquall, Mii Lands (Es); 1675: Umendel, Ingewan, Saa (Es): all Estijan's olive. Esduna (orange) and Esereign are other colours. Wiki: Koruch, Niretui and Anulan, Saa were Estijan colonies." },
+    MapTag { code: "Si", name: "Siana", spellings: &["Siana"], from: 1560,
+        evidence: "From 1560 the (Si) land is Sianan blue (#0d96d1): Hkuqo 1600, Samasaa 1575 and 1650, Ebril 1640, Letan 1690, Aircumi Pastosc 1675. Wiki: Sanagara (1612-1717) and Wundry ('Sianan Ebril Colony', 1624-1695) were Sianan colonies. Before that (Si) marks Sivoso Empire land (Cia 1330, Toxem and Fracele 1525, Dual Cenryia to 1615, Sivoso's mauve), so earlier tags are not read; Sivoso's tags after 1560 lie on Siana's own landmass and the overseas rule drops them." },
+    MapTag { code: "In", name: "Inania", spellings: &["Inania", "Inanian"], from: FROM,
+        evidence: "1195, 1355: Dea (In) is the Inanian Empire's pink and borders it; the tag starts in 1150, when 'Inanian Empire' first appears. Inrea (brown) is another colour." },
+    MapTag { code: "Su", name: "Sunsokua", spellings: &["Sunsokua"], from: FROM,
+        evidence: "1195: Pta (Su) is a part of Sunsokua, its gold (#c69c03)." },
+    MapTag { code: "Ga", name: "Gaeiya", spellings: &["Gaeiya"], from: FROM,
+        evidence: "1630: Northern Territory (Ga) and Pelan (Ga) are Gaeiya's grey-blue and border it." },
+    MapTag { code: "Ac", name: "Acrana", spellings: &["Acrana"], from: FROM,
+        evidence: "1680: the (Ac) land by Chaenia is Acranan tan (#c59a46). Wiki: Eparia, there, was 'Acranan Eparia' 1633-1724. Acbard (salmon) and Acetoa (yellow) are other colours." },
+    MapTag { code: "Ve", name: "Verusa", spellings: &["Verusa"], from: FROM,
+        evidence: "1630, 1660: Yantat (Ve) and Nametama (Ve) are Verusa's dark blue (#0b6a9e); the tags begin in 1630, the year 'Verusa' first appears (wiki: unified 1629-30). Vesozara and Veelmit are other colours." },
+    MapTag { code: "Ya", name: "Yaxuto", spellings: &["Yaxuto"], from: FROM,
+        evidence: "1675: Pelines (Ya) is Yaxuto's dark blue (#0b6a9e). Wiki: Pelines was a 'Yaxutan Colony' 1644-1695, then Emaran." },
+    MapTag { code: "Er", name: "Erkizil", spellings: &["Erkizil"], from: FROM,
+        evidence: "1620: Tahuria (Er) is Erkizil's green (#2a864b) and borders it; Erkizil is the only Er- name on the maps." },
+    MapTag { code: "Se", name: "Seytinemas", spellings: &["Seytinemas"], from: FROM,
+        evidence: "1220: the (Se) island lies just off Seytinemas and is its colour (#af6068); Selaja, the old guess, is far to the east and another colour." },
+];
+
+/// Codes the maps could not settle: their tags are not read (no mother is
+/// guessed for them). Ask DJ.
+pub const UNSETTLED: &[(&str, &str)] = &[
+    ("Tr", "1340-1555: small Passonian-pink (#e72372, Taval's colour) posts on the west continent's north coast and islands (Ebril, Cogean, Undovila, Phrus). No state on the maps of those years has a name beginning Tr in that colour (Trian is first written in 1630 and is red, #d25661; Traapja, labelled until 1330, is unknown grey land; Trorait is mauve). Undovila and Phrus become Phuris (Ta) in 1560, and (Ta) and (Tr) appear on one map (1450), so it may be a second Passonian state."),
 ];
 
 /// A code not in DJ_TAGS: its mother is still guessed (a country name it
@@ -305,6 +362,8 @@ pub fn build_with_guesses(land: &Land, fr: &Frames, home_mass: &[u32]) -> Result
         let mut here = vec![];
         for (k, w) in ws.iter().enumerate() {
             let Some(code) = tag_code(&w.t) else { continue };
+            // a code the maps could not settle, or a map-read code before its owner's years
+            if UNSETTLED.iter().any(|u| u.0 == code) || MAP_TAGS.iter().any(|m| m.code == code && y < m.from) { continue; }
             // the name it belongs to: just left of it on its line, or just above it
             let (tx, ty) = (w.x + w.w / 2.0, w.y + w.h / 2.0);
             let name = ws.iter().enumerate().filter(|(j, v)| *j != k && is_name(&v.t)).filter_map(|(_, v)| {
@@ -374,7 +433,10 @@ pub fn build_with_guesses(land: &Land, fr: &Frames, home_mass: &[u32]) -> Result
     // his 1765 country of that name; a country gone by 1765 (Ast-Kauria,
     // Kuwana, Ioith) is the civilisation most often ruling where its name is
     // written on the maps.
-    for &(code, dj_name, spellings) in DJ_TAGS {
+    // then the codes read from the maps (MAP_TAGS), resolved the same way
+    let fixed: Vec<(&str, &str, &[&str])> = DJ_TAGS.iter().map(|t| (t.0, t.1, t.2))
+        .chain(MAP_TAGS.iter().map(|m| (m.code, m.name, m.spellings))).collect();
+    for &(code, dj_name, spellings) in &fixed {
         let found = spellings.iter().find_map(|s| countries.iter().find(|(n, c)| n.eq_ignore_ascii_case(s) && c.0 >= 0).map(|(n, c)| (c.0, n.clone())));
         if let Some(m) = found { mother.insert(code.to_string(), m); continue; }
         let lows: Vec<String> = spellings.iter().map(|s| s.to_lowercase()).collect();
@@ -399,7 +461,7 @@ pub fn build_with_guesses(land: &Land, fr: &Frames, home_mass: &[u32]) -> Result
     }
     let is_dj = |c: &str| DJ_TAGS.iter().any(|t| t.0 == c);
     for code in &codes {
-        if is_dj(code) { continue; }
+        if is_dj(code) || MAP_TAGS.iter().any(|m| m.code == code) { continue; }
         let lc = code.to_lowercase();
         let mut cand: Vec<(&String, &(i32, u32, Vec<u32>))> = countries.iter().filter(|(n, _)| n.to_lowercase().starts_with(&lc)).collect();
         cand.sort_by(|a, b| powers.contains(b.0).cmp(&powers.contains(a.0)).then(written(b.0).cmp(&written(a.0))).then(b.1 .1.cmp(&a.1 .1)).then(a.0.cmp(b.0)));
@@ -665,7 +727,7 @@ pub fn build_with_guesses(land: &Land, fr: &Frames, home_mass: &[u32]) -> Result
         }
     }
     out.sort_by(|a, b| b.km2.partial_cmp(&a.km2).unwrap().then(a.name.cmp(&b.name)));
-    let guesses = mother.iter().filter(|(c, _)| !is_dj(c)).map(|(code, (civ, name))| {
+    let guesses = mother.iter().filter(|(c, _)| !is_dj(c) && !MAP_TAGS.iter().any(|m| m.code == c.as_str())).map(|(code, (civ, name))| {
         let (sample, sample_maps) = tag_places.get(code).and_then(|m| m.iter().max_by(|a, b| a.1.len().cmp(&b.1.len()).then(b.0.cmp(a.0))).map(|(n, s)| (n.clone(), s.len() as u32))).unwrap_or_default();
         CodeGuess {
             code: code.clone(), mother_name: name.clone(), mother_civ_name: fr.civs[*civ as usize].name.clone(),
