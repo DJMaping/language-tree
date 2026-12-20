@@ -125,7 +125,7 @@ gave, and the Rust panics on a call the JS never made.
 | semantics | 5,840 | 0 |
 | swadesh, wider, relabel (`export-swadesh.mjs`) | 64, 3, 2,733 | 0 |
 | idioms | 11 | 0 |
-| therapy | 37 | 0 |
+| therapy (planTherapy 36; planWiderTherapy 27: real and collapsed lexicons, 108 runs, 31,002 events) | 64 | 0 |
 | doublets, learned (`export-doublets.mjs`) | 11,598, 458 | 0 |
 Not yet portable: export/lexurgy (needs soundchange/rule's `segmentMatches`).
 
@@ -171,6 +171,9 @@ place, where the JS appends it last; a gloss such as `constructor`, which the JS
 | evidentials (850 specs; 202 builds over every state incl. the non-firsthand past; 588 plans with pending perfects, 851 applies, hand-made chains: bond, reanalysed perfect, modal, dir-lost) | 3,098 | 0 |
 | pronouns (370 specs, 162 builds, `fuseSubject` both sides and on lexicons without verb cells; 418 plans and 459 applies through polite, inclusive and the agreement cycle) | 1,457 | 0 |
 | character (`inferCharacter` as the 8 families call it, 1,150 more across the syllable thresholds and declared settings) | 1,163 | 0 |
+| generate (`node --max-old-space-size=24000 scripts/engine-parity/export-generate.mjs`, about 20 min, then `for f in target/engine-parity/generate/*.json; do ...parity generate $f; done`: every family of lang-config.json derived as the app derives it, changeset cache stubbed, every `generateChangeSet` call recorded with its parent state and re-run on a fresh stream of its label, the case holding the changeset, the stream's next draw and whether the call changed its state (never): 742 recorded calls covering all 542 edges of the golden snapshot (donor projects add the rest); 64 more on made-up edges from living states (contact wear, classifier pressure, keepIsolating, targets, drift); `candidateSequence` 192 under every option, on living states with their own changeset's moves; `retime` 192, `rateWarning` 144) | 1,335 | 0 |
+| generate, golden (`export-generate.mjs --golden`, about 10 min, into `target/engine-parity/generate-golden/`: the families as `scripts/test-generator.js` builds them, every edge; the JS's template sequences checked against `scripts/fixtures/golden-changesets.json`, 542 of 542) | 542 | 0 |
+| dialects (in the generate export: `dialectChanges` 96 on 48 living states, `isoglosses` 144 over 2, 7 and 40 canon cities, `localForm` 3,360) | 3,600 | 0 |
 
 To add a module:
 

@@ -24,6 +24,15 @@ pub fn eval(f: &str, a: &[Value]) -> Result<Value, String> {
                 json!({ "events": ev, "next": rng.next(), "log": format_therapy(&ev) })
             }).collect())
         }
+        "planWiderTherapy" => {
+            let (id, name) = (a[0].as_str().unwrap(), a[1].as_str().unwrap());
+            let all = entries(&a[2]);
+            Value::Array(a[3].as_array().unwrap().iter().enumerate().map(|(k, o)| {
+                let mut rng = derive!("parity", "therapy-wider", id, name, k as f64);
+                let ev = plan_wider_therapy(&all, &mut rng, o.get("year").and_then(|v| v.as_f64()), o.get("budget").and_then(|v| v.as_f64()));
+                json!({ "events": ev, "next": rng.next() })
+            }).collect())
+        }
         _ => panic!("therapy has no {}", f),
     })
 }

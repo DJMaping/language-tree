@@ -113,6 +113,55 @@ pub fn plan_therapy(entries: &[Entry], rng: &mut Rng, o: TherapyOpts) -> Vec<Val
     events
 }
 
+/// The wider vocabulary's clashes (19 Dec 2026): a wider word gives way to any basic word it shares a form with, and
+/// to an older or commoner word of its own part of speech; only wider words are rebuilt, as wider words.
+const WIDER_BUDGET: f64 = 0.12;
+/// `planWiderTherapy(entries, rng, {year, budget = WIDER_BUDGET})`: events in planTherapy's shape.
+pub fn plan_wider_therapy(entries: &[Entry], rng: &mut Rng, year: Option<f64>, budget: Option<f64>) -> Vec<Value> {
+    let budget = budget.unwrap_or(WIDER_BUDGET);
+    let live: Vec<&Entry> = entries.iter().filter(|e| !e.retired() && !e.form.is_empty() && !paradigm(e)).collect();
+    let wider = |e: &Entry| truthy(e.get("wider"));
+    let n_wider = live.iter().filter(|e| wider(e)).count();
+    if n_wider == 0 { return Vec::new(); }
+    let mut groups: IndexMap<String, Vec<&Entry>> = IndexMap::new();
+    for e in &live { groups.entry(e.form.iter().map(|p| p.ipa.as_str()).collect::<String>()).or_default().push(e); }
+    let older: Vec<&Entry> = live.iter().copied().filter(|e| !wider(e)).collect();
+    let word = |e: &Entry| -> String { e.get("sameWordAs").filter(|v| !v.is_null()).map_or_else(|| e.id.clone(), |v| crate::js::JsStr::js_str(v)) };
+    let mut candidates: Vec<(&Entry, &Entry, bool)> = Vec::new();
+    for members in groups.values() {
+        if members.len() < 2 || !members.iter().any(|e| wider(e)) { continue; }
+        let mut ordered = members.clone();
+        ordered.sort_by(|x, y| crate::js::ord(or_cmp((wider(x) as i32 - wider(y) as i32) as f64, || x.rank - y.rank)));
+        for k in 1..ordered.len() {
+            let loser = ordered[k];
+            if !wider(loser) || truthy(loser.get("loan")) { continue; }
+            let keeper = ordered[..k].iter().find(|x| word(x) != word(loser) && (x.pos == loser.pos || (x.core && !wider(x))));
+            if let Some(keeper) = keeper { candidates.push((loser, keeper, keeper.core && !wider(keeper))); }
+        }
+    }
+    if candidates.is_empty() { return Vec::new(); }
+    candidates.sort_by(|x, y| crate::js::ord(or_cmp((y.2 as i32 - x.2 as i32) as f64, || x.0.rank - y.0.rank)));
+    let cap = jsmath::max(1.0, jsmath::round(n_wider as f64 * budget));
+    let mut events: Vec<Value> = Vec::new();
+    let mut spent: HashSet<&str> = HashSet::new();
+    for (loser, keeper, _) in candidates {
+        if events.len() as f64 >= cap { break; }
+        if spent.contains(loser.id.as_str()) { continue; }
+        let Some(modifier) = pick_modifier(loser, keeper, &older, rng) else { continue };
+        spent.insert(&loser.id);
+        let mut ev = Map::new();
+        ev.insert("from".into(), json!(loser.id));
+        let rg = loser.get("retiredGloss").filter(|v| truthy(Some(v)));
+        ev.insert("meaning".into(), rg.cloned().unwrap_or_else(|| json!(loser.gloss)));
+        ev.insert("strategy".into(), json!("compound"));
+        if let Some(y) = year { ev.insert("year".into(), json!(y)); }
+        ev.insert("compound".into(), json!({"head": loser.id, "modifier": modifier.id}));
+        ev.insert("therapeutic".into(), json!({"clashedWith": keeper.gloss, "form": loser.ipa}));
+        events.push(Value::Object(ev));
+    }
+    events
+}
+
 /// A human-readable account of what was repaired, for the change log.
 pub fn format_therapy(events: &[Value]) -> Vec<String> {
     events.iter().filter(|e| truthy(e.get("therapeutic"))).map(|e| {

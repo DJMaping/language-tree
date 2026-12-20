@@ -2,7 +2,7 @@
  * Parity export for js/engine/lexicon/therapy.js: node scripts/engine-parity/export-therapy.mjs [--lang a,b]
  * planTherapy on real states as project.js calls it (the older words, the wider ones apart), past and present
  * (thorough, pileup), at several budgets, and on the states with their forms collapsed (one phoneme, or the first
- * vowel dropped) so that clashes are many; the next draw after each; formatTherapy of each result; the constants.
+ * vowel dropped) so that clashes are many; planWiderTherapy on the whole lexicons the same way; the next draw after each; formatTherapy of each result; the constants.
  */
 import * as T from '../../js/engine/lexicon/therapy.js';
 import { derive } from '../../js/engine/rng.js';
@@ -34,6 +34,16 @@ for (const id of langs) {
             runs.push({ o: { ...o, wider: o.wider.length > 0 }, out: { events: ev, next: rng.next(), log: T.formatTherapy(ev) } });
         }
         cases.push({ fn: 'planTherapy', args: plain([id, name, older, wider, runs.map((r) => r.o)]), out: plain(runs.map((r) => r.out)) });
+        // the wider words' clashes (planWiderTherapy), over the whole lexicon as project.js calls it
+        const wruns = [];
+        for (let k = 0; k < 4; k++) {
+            const o = { year: g.pick([undefined, 1765, g.int(-2000, 1700)]) };
+            if (k >= 2) o.budget = g.pick([0, 0.05, 0.12, 0.5]);
+            const rng = derive('parity', 'therapy-wider', id, name, k);
+            const ev = T.planWiderTherapy(all, rng, o);
+            wruns.push({ o, out: { events: ev, next: rng.next() } });
+        }
+        cases.push({ fn: 'planWiderTherapy', args: plain([id, name, all, wruns.map((r) => r.o)]), out: plain(wruns.map((r) => r.out)) });
     }
     // too few words
     cases.push({ fn: 'planTherapy', args: plain([id, 'tiny', st.entries.slice(0, 1), [], [{ wider: false }]]), out: plain([{ events: T.planTherapy(st.entries.slice(0, 1), derive('parity', 'therapy', id, 'tiny', 0), {}), next: derive('parity', 'therapy', id, 'tiny', 0).next(), log: [] }]) });
