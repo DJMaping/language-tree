@@ -84,6 +84,7 @@ The Scripts window's own calls: `POST /api/scripts/own` (DJ's drawn signs, marks
 | `scripts/fingerprint.js`, `scripts/refresh.js` | **Rerolls are cheap**: each family's fingerprint of everything it is derived from; `npm run refresh` rebuilds only what changed (views `--changed`, the gazetteer from its cache in `data/cache/builds/`, the scripts, lock and fonts), and the server runs it by itself 90 s after a change (`--no-refresh` to stop it). A box's `reroll` count rolls its sounds anew (docs/schema.md). |
 | `data/scripts-own.json` | DJ's drawn signs, vowel marks and numerals, and picked hands. They win over the engine and over `data/scripts-lock.json`; written only through the app. |
 | `docs/overhaul-plan.md` | The language-tree overhaul plan (Oct 2026): findings, phases, review gates and what each phase delivered. |
+| `js/engine.wasm`, `js/engine-wasm.js`, `wasm/` | The Rust engine as committed WebAssembly for the app (no build step for DJ): `wasm/` (`andah-wasm`) is a hand-written JSON ABI over `engine/`, `engine-wasm.js` the zero-dependency loader (`loadEngine()` -> `writeWord`, `wordSvg`, `syllabify`, `spell`, `call`). Its maths come from the host's `Math`, so it agrees with the JS beside it (Edge's V8 maths differ from Node's). Rebuild and `npm run test:wasm` after engine changes: engine/README.md, "WebAssembly". No view uses it yet. |
 | `backups/` | Server-managed rolling backups. **Never edit, never commit** (gitignored). |
 
 ## The data file (condensed — full rules in docs/schema.md)
