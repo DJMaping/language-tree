@@ -66,6 +66,8 @@ import { render as renderRefuges } from './views/refuges.js';
 import { render as renderMigrations } from './views/migrations.js';
 import { render as renderLiturgical } from './views/liturgical.js';
 import { render as renderPlaceLayers } from './views/placelayers.js';
+import { render as renderAcademies } from './views/academies.js';
+import { render as renderMisreadings } from './views/misreadings.js';
 
 /**
  * The views by what they are for (DJ, 31 Oct 2026: "there's so many pages and
@@ -125,6 +127,7 @@ export const TABS = [
     { id: 'name-meanings', label: 'Name meanings', group: 'Words & names', render: renderNameMeanings, needs: [], about: 'A country\u2019s canon town names split into a language\u2019s words of place, with wiki lines.' },
     { id: 'calendar', label: 'Calendar & numbers', group: 'Words & names', render: renderCalendar, needs: [], about: 'Months, days, dates and any number, said and written in the language.' },
     { id: 'slang', label: 'Slang & oaths', group: 'Words & names', render: renderSlang, needs: [], about: 'What a language swears and talks slang with, in its own words: oaths, insults, minced oaths and street words, placed by Earth\u2019s swearing cultures.' },
+    { id: 'academies', label: 'Language academies', group: 'Words & names', render: renderAcademies, needs: [], about: 'Who guards each standard language and since when, the foreign words they would replace, and with what.' },
     { id: 'translator', label: 'Translator', group: 'Texts & writing', render: renderTranslator, needs: [], about: 'English into any language, in its own words, order and script, and read back again.' },
     { id: 'texts', label: 'Longer texts', group: 'Texts & writing', render: renderTexts, needs: [], about: 'A news report, a letter, a folk tale or your own English, printed as a page in the script.' },
     { id: 'phrasebook', label: 'Phrasebook', group: 'Texts & writing', render: renderPhrasebook, needs: [], about: 'A traveller\u2019s phrasebook of any language, with the numbers, ready to print.' },
@@ -133,6 +136,7 @@ export const TABS = [
     { id: 'inscriptions', label: 'Inscriptions', group: 'Texts & writing', render: renderInscriptions, needs: [], about: 'A sentence as a people would have set it down in a given year, in that year\u2019s script.' },
     { id: 'proto-texts', label: 'Ancient texts', group: 'Texts & writing', render: renderProtoTexts, needs: [], about: 'A pot or stone text in a proto-language, then in each living daughter, with what became of each word.' },
     { id: 'proverbs', label: 'Proverbs', group: 'Texts & writing', render: renderProverbs, needs: [], about: 'A language\u2019s sayings, built on the frames Earth\u2019s proverbs share and filled with its own land, beasts, crops and faith, with gloss and meaning.' },
+    { id: 'misreadings', label: 'Famous mistranslations', group: 'Texts & writing', render: renderMisreadings, needs: [], about: 'Treaties and slogans that turned on one word with two meanings, from the languages as they stood that year.' },
     { id: 'poems', label: 'Old poems', group: 'Texts & writing', render: renderPoems, needs: [], about: 'A short verse in an old language, in the form its sounds give it (tone, length, alliteration, counted syllables, rhyme or parallel couplets), scanned.' },
     { id: 'signs', label: 'Sign languages', group: 'Texts & writing', render: renderSigns, needs: [], about: 'Lastnu Sign and the national sign languages: signs as hand diagrams, fingerspelling from each script, school lineages and forty meanings compared.' },
     { id: 'artefacts', label: 'Artefacts', group: 'Texts & writing', render: renderArtefacts, needs: [], about: 'A country\u2019s banknote, coin, stamp, passport and street sign in its own language.' },
