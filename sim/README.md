@@ -19,6 +19,7 @@ cargo build --release
 ../target/release/andah-sim run             # the blind run: scores printed, nothing written
 ../target/release/andah-sim run --steer --export   # the steered run, written to data/sim/steered
 ../target/release/andah-sim run --export --seed 7 --name blind-7   # another independent run
+../target/release/andah-sim timeline steered       # the steered run as Views > Maps > Through time, into data/sim/timeline (after every new steered run)
 ../target/release/andah-sim who 1765 392,229       # who rules a grid cell in a year
 ../target/release/andah-sim ayuma-cmp steered      # the run's Ayuma languages beside DJ's, as a picture
 ../target/release/andah-sim colonies               # the colonies read off the yearly maps' bracket tags

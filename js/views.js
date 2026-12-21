@@ -88,7 +88,7 @@ const GROUP_ABOUT = {
 };
 
 export const TABS = [
-    { id: 'history', label: 'Through time', group: 'Maps', render: renderHistory, needs: ['views'], about: 'Every language on the map year by year, from DJ\u2019s yearly civilisation maps.' },
+    { id: 'history', label: 'Through time', group: 'Maps', render: renderHistory, needs: ['views'], about: 'What people spoke, century by century from the history simulation, and who ruled, from DJ\u2019s yearly civilisation maps.' },
     { id: 'map', label: 'Language map', group: 'Maps', render: renderMap, needs: ['shapes', 'atlas'], about: 'Who speaks what in each country in 1765, and its chief cities in its own language.' },
     { id: 'typology', label: 'Typology maps', group: 'Maps', render: renderTypology, needs: ['shapes', 'atlas', 'views', 'earthShapes', 'earth'], about: 'Word order, cases, tone and more across Andah, with Earth beneath on the same scale.' },
     { id: 'drift', label: 'How different are they', group: 'Maps', render: renderDrift, needs: ['shapes', 'atlas', 'views'], about: 'Each living language coloured by how far its basic words and sounds have drifted from its mother or its proto-language, ranked, beside Earth\u2019s rates.' },
