@@ -5,7 +5,9 @@
 //! nearest matched relative, which named Raledria's towns in Aplasian Creole.
 //! data/history/city-language-rules.json says for such a country which chart
 //! language its towns were named in before and after it split off; town by
-//! town where data/history/regional-layers.json gives a donor's share.
+//! town where data/history/regional-layers.json gives a donor's share. The same
+//! file gives other countries' towns their official language from the year its
+//! state first held them on DJ's yearly maps.
 
 use crate::chart::Chart;
 use crate::grid::root;
@@ -35,12 +37,19 @@ impl Rules {
         })
     }
 
-    pub fn town(&self, chart: &Chart, state: &str, city: &str) -> Result<Option<Town>> {
+    pub fn town(&self, chart: &Chart, state: &str, city: &str, index: usize) -> Result<Option<Town>> {
         let Some(r) = self.rules.iter().find(|r| r["state"] == state) else { return Ok(None) };
         let lang = |v: &Value| -> Result<u32> {
             let id = v.as_str().with_context(|| format!("{state}: a language is missing"))?;
             Ok(chart.langs.iter().position(|l| l.id == id).with_context(|| format!("{state}: {id} is not on the chart"))? as u32)
         };
+        // one language all along, from the year its state first held the town on DJ's yearly maps
+        if !r["language"].is_null() {
+            if r["skip"].as_array().is_some_and(|s| s.iter().any(|i| i.as_u64() == Some(index as u64))) { return Ok(None); }
+            let Some(from) = r["towns"][city].as_i64() else { return Ok(None) };
+            let own = lang(&r["language"])?;
+            return Ok(Some(Town { from: from as i32, before: own, own, split: from as i32, founded: false }));
+        }
         let before = lang(before_of(&r["before"], &self.layers, city).with_context(|| format!("{state}: no share for {city}"))?)?;
         let own = lang(&r["own"])?;
         let founded = r["founded"][city].as_i64();

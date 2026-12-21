@@ -219,7 +219,8 @@ node --max-old-space-size=32000 scripts/build-city-names.mjs steered   # npm run
   the 591 canon cities and each century from when its cell first held 200
   people (1 where it never did), the run language there and the chart language
   stage it stands for (matched / ancestor / nearest family relative, `via`;
-  `rule` for Raledria and six colonies whose own language the run has not got:
+  `rule` for Raledria, six colonies and 19 more countries whose language the run
+  has not got or guessed wrong:
   `data/history/city-language-rules.json`, `cityrules.rs`),
   and `cont`, whether the people are the same as the century before.
 - `scripts/build-city-names.mjs` coins a name at the first century in that
