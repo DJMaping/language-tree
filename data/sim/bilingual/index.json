@@ -1,0 +1,4048 @@
+{
+  "_readme": "Bilingual zones from the steered history run (sim/src/bilingual.rs): a place is bilingual where its second speech community is at least minShare of its people. Each year's map draws those places in stripes of the two families, the second family's stripe as wide as its share. speakers = people speaking the second language there. Made by `andah-sim bilingual steered all`; changes no language.",
+  "minShare": 0.15000000596046448,
+  "years": [
+    {
+      "year": -3000,
+      "file": "-3000.png",
+      "bilingualShare": 0.033,
+      "bilingualKm2": 33594417.0,
+      "pairs": [
+        {
+          "main": "Isu-Omelic",
+          "second": "older peoples",
+          "speakers": 233528.0,
+          "km2": 448549.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "older peoples",
+          "speakers": 225136.0,
+          "km2": 1482997.0
+        },
+        {
+          "main": "Irasumi",
+          "second": "Dahen-Kino",
+          "speakers": 198558.0,
+          "km2": 70425.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 160337.0,
+          "km2": 621108.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 145291.0,
+          "km2": 50171.0
+        },
+        {
+          "main": "older peoples",
+          "second": "older peoples",
+          "speakers": 120905.0,
+          "km2": 23748027.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "older peoples",
+          "speakers": 107925.0,
+          "km2": 750665.0
+        },
+        {
+          "main": "older peoples",
+          "second": "Isu-Omelic",
+          "speakers": 97747.0,
+          "km2": 519655.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Quaians",
+          "speakers": 96932.0,
+          "km2": 58899.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "older peoples",
+          "speakers": 88186.0,
+          "km2": 526578.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 87427.0,
+          "km2": 49967.0
+        },
+        {
+          "main": "Casa-Mahean",
+          "second": "older peoples",
+          "speakers": 63622.0,
+          "km2": 698647.0
+        }
+      ]
+    },
+    {
+      "year": -2900,
+      "file": "-2900.png",
+      "bilingualShare": 0.033,
+      "bilingualKm2": 33455159.0,
+      "pairs": [
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "older peoples",
+          "speakers": 236192.0,
+          "km2": 1497452.0
+        },
+        {
+          "main": "Isu-Omelic",
+          "second": "older peoples",
+          "speakers": 226119.0,
+          "km2": 438948.0
+        },
+        {
+          "main": "Irasumi",
+          "second": "Dahen-Kino",
+          "speakers": 190113.0,
+          "km2": 66593.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 175465.0,
+          "km2": 658712.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 163808.0,
+          "km2": 55218.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "older peoples",
+          "speakers": 122886.0,
+          "km2": 782702.0
+        },
+        {
+          "main": "older peoples",
+          "second": "older peoples",
+          "speakers": 119659.0,
+          "km2": 23433589.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Quaians",
+          "speakers": 115140.0,
+          "km2": 64722.0
+        },
+        {
+          "main": "older peoples",
+          "second": "Isu-Omelic",
+          "speakers": 111084.0,
+          "km2": 532435.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "older peoples",
+          "speakers": 102017.0,
+          "km2": 568475.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 91533.0,
+          "km2": 50967.0
+        },
+        {
+          "main": "older peoples",
+          "second": "Alzuria-Ayuman",
+          "speakers": 66536.0,
+          "km2": 1211299.0
+        }
+      ]
+    },
+    {
+      "year": -2800,
+      "file": "-2800.png",
+      "bilingualShare": 0.034,
+      "bilingualKm2": 33243712.0,
+      "pairs": [
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "older peoples",
+          "speakers": 241180.0,
+          "km2": 1516877.0
+        },
+        {
+          "main": "Isu-Omelic",
+          "second": "older peoples",
+          "speakers": 231449.0,
+          "km2": 442136.0
+        },
+        {
+          "main": "Irasumi",
+          "second": "Dahen-Kino",
+          "speakers": 199900.0,
+          "km2": 67812.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 193119.0,
+          "km2": 699677.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 164926.0,
+          "km2": 55230.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Quaians",
+          "speakers": 134785.0,
+          "km2": 71409.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "older peoples",
+          "speakers": 134121.0,
+          "km2": 801295.0
+        },
+        {
+          "main": "older peoples",
+          "second": "Isu-Omelic",
+          "speakers": 117964.0,
+          "km2": 540400.0
+        },
+        {
+          "main": "older peoples",
+          "second": "older peoples",
+          "speakers": 117716.0,
+          "km2": 23020858.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "older peoples",
+          "speakers": 114806.0,
+          "km2": 615790.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 99428.0,
+          "km2": 56979.0
+        },
+        {
+          "main": "older peoples",
+          "second": "Alzuria-Ayuman",
+          "speakers": 71578.0,
+          "km2": 1240000.0
+        }
+      ]
+    },
+    {
+      "year": -2700,
+      "file": "-2700.png",
+      "bilingualShare": 0.034,
+      "bilingualKm2": 33100940.0,
+      "pairs": [
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "older peoples",
+          "speakers": 247116.0,
+          "km2": 1523932.0
+        },
+        {
+          "main": "Irasumi",
+          "second": "Dahen-Kino",
+          "speakers": 231164.0,
+          "km2": 72985.0
+        },
+        {
+          "main": "Isu-Omelic",
+          "second": "older peoples",
+          "speakers": 226964.0,
+          "km2": 430926.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 210394.0,
+          "km2": 728482.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 142999.0,
+          "km2": 51308.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Quaians",
+          "speakers": 142953.0,
+          "km2": 77046.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "older peoples",
+          "speakers": 136387.0,
+          "km2": 799356.0
+        },
+        {
+          "main": "older peoples",
+          "second": "Isu-Omelic",
+          "speakers": 131062.0,
+          "km2": 549986.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 122865.0,
+          "km2": 66140.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "older peoples",
+          "speakers": 122327.0,
+          "km2": 626947.0
+        },
+        {
+          "main": "older peoples",
+          "second": "older peoples",
+          "speakers": 116335.0,
+          "km2": 22596976.0
+        },
+        {
+          "main": "older peoples",
+          "second": "Alzuria-Ayuman",
+          "speakers": 75234.0,
+          "km2": 1278737.0
+        }
+      ]
+    },
+    {
+      "year": -2600,
+      "file": "-2600.png",
+      "bilingualShare": 0.034,
+      "bilingualKm2": 32746382.0,
+      "pairs": [
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "older peoples",
+          "speakers": 244814.0,
+          "km2": 1511720.0
+        },
+        {
+          "main": "Isu-Omelic",
+          "second": "older peoples",
+          "speakers": 235230.0,
+          "km2": 435716.0
+        },
+        {
+          "main": "Irasumi",
+          "second": "Dahen-Kino",
+          "speakers": 225967.0,
+          "km2": 71613.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 225757.0,
+          "km2": 761447.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 155605.0,
+          "km2": 52715.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Quaians",
+          "speakers": 151859.0,
+          "km2": 77859.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 139148.0,
+          "km2": 70450.0
+        },
+        {
+          "main": "older peoples",
+          "second": "Isu-Omelic",
+          "speakers": 135534.0,
+          "km2": 553160.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "older peoples",
+          "speakers": 132684.0,
+          "km2": 789830.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "older peoples",
+          "speakers": 129734.0,
+          "km2": 651814.0
+        },
+        {
+          "main": "older peoples",
+          "second": "older peoples",
+          "speakers": 114964.0,
+          "km2": 22150619.0
+        },
+        {
+          "main": "Casa-Mahean",
+          "second": "older peoples",
+          "speakers": 77035.0,
+          "km2": 728704.0
+        }
+      ]
+    },
+    {
+      "year": -2500,
+      "file": "-2500.png",
+      "bilingualShare": 0.035,
+      "bilingualKm2": 32450565.0,
+      "pairs": [
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "older peoples",
+          "speakers": 246042.0,
+          "km2": 1496184.0
+        },
+        {
+          "main": "Isu-Omelic",
+          "second": "older peoples",
+          "speakers": 240725.0,
+          "km2": 437315.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 239520.0,
+          "km2": 771735.0
+        },
+        {
+          "main": "Irasumi",
+          "second": "Dahen-Kino",
+          "speakers": 223153.0,
+          "km2": 70314.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Quaians",
+          "speakers": 166408.0,
+          "km2": 83999.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 164201.0,
+          "km2": 52715.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 154024.0,
+          "km2": 76219.0
+        },
+        {
+          "main": "older peoples",
+          "second": "Isu-Omelic",
+          "speakers": 143420.0,
+          "km2": 556322.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "older peoples",
+          "speakers": 138152.0,
+          "km2": 677011.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "older peoples",
+          "speakers": 131210.0,
+          "km2": 800158.0
+        },
+        {
+          "main": "older peoples",
+          "second": "older peoples",
+          "speakers": 112338.0,
+          "km2": 21687640.0
+        },
+        {
+          "main": "Casa-Mahean",
+          "second": "older peoples",
+          "speakers": 83037.0,
+          "km2": 742279.0
+        }
+      ]
+    },
+    {
+      "year": -2400,
+      "file": "-2400.png",
+      "bilingualShare": 0.035,
+      "bilingualKm2": 32125325.0,
+      "pairs": [
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 252631.0,
+          "km2": 783678.0
+        },
+        {
+          "main": "Isu-Omelic",
+          "second": "older peoples",
+          "speakers": 244999.0,
+          "km2": 437301.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "older peoples",
+          "speakers": 241962.0,
+          "km2": 1443167.0
+        },
+        {
+          "main": "Irasumi",
+          "second": "Dahen-Kino",
+          "speakers": 218543.0,
+          "km2": 67790.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Quaians",
+          "speakers": 191215.0,
+          "km2": 94914.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 178884.0,
+          "km2": 56425.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 162626.0,
+          "km2": 80994.0
+        },
+        {
+          "main": "older peoples",
+          "second": "Isu-Omelic",
+          "speakers": 149916.0,
+          "km2": 556305.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "older peoples",
+          "speakers": 131927.0,
+          "km2": 674863.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "older peoples",
+          "speakers": 127723.0,
+          "km2": 795594.0
+        },
+        {
+          "main": "older peoples",
+          "second": "older peoples",
+          "speakers": 110059.0,
+          "km2": 21246358.0
+        },
+        {
+          "main": "Casa-Mahean",
+          "second": "older peoples",
+          "speakers": 88077.0,
+          "km2": 760714.0
+        }
+      ]
+    },
+    {
+      "year": -2300,
+      "file": "-2300.png",
+      "bilingualShare": 0.035,
+      "bilingualKm2": 31730017.0,
+      "pairs": [
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 262024.0,
+          "km2": 777814.0
+        },
+        {
+          "main": "Isu-Omelic",
+          "second": "older peoples",
+          "speakers": 246114.0,
+          "km2": 434102.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "older peoples",
+          "speakers": 240809.0,
+          "km2": 1409949.0
+        },
+        {
+          "main": "Irasumi",
+          "second": "Dahen-Kino",
+          "speakers": 218854.0,
+          "km2": 67790.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 195337.0,
+          "km2": 91581.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 190072.0,
+          "km2": 57731.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Quaians",
+          "speakers": 188133.0,
+          "km2": 94993.0
+        },
+        {
+          "main": "older peoples",
+          "second": "Isu-Omelic",
+          "speakers": 160379.0,
+          "km2": 564290.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "older peoples",
+          "speakers": 116326.0,
+          "km2": 774829.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "older peoples",
+          "speakers": 116100.0,
+          "km2": 669379.0
+        },
+        {
+          "main": "older peoples",
+          "second": "older peoples",
+          "speakers": 108419.0,
+          "km2": 20804368.0
+        },
+        {
+          "main": "Casa-Mahean",
+          "second": "older peoples",
+          "speakers": 89945.0,
+          "km2": 756753.0
+        }
+      ]
+    },
+    {
+      "year": -2200,
+      "file": "-2200.png",
+      "bilingualShare": 0.034,
+      "bilingualKm2": 31373787.0,
+      "pairs": [
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 272441.0,
+          "km2": 780898.0
+        },
+        {
+          "main": "Isu-Omelic",
+          "second": "older peoples",
+          "speakers": 253808.0,
+          "km2": 434253.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "older peoples",
+          "speakers": 250511.0,
+          "km2": 1402220.0
+        },
+        {
+          "main": "Irasumi",
+          "second": "Dahen-Kino",
+          "speakers": 234728.0,
+          "km2": 70365.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 205499.0,
+          "km2": 95311.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Quaians",
+          "speakers": 203202.0,
+          "km2": 98286.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 190874.0,
+          "km2": 60115.0
+        },
+        {
+          "main": "older peoples",
+          "second": "Isu-Omelic",
+          "speakers": 160928.0,
+          "km2": 565862.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "older peoples",
+          "speakers": 108592.0,
+          "km2": 652668.0
+        },
+        {
+          "main": "older peoples",
+          "second": "older peoples",
+          "speakers": 107100.0,
+          "km2": 20409035.0
+        },
+        {
+          "main": "Amnant",
+          "second": "Quaians",
+          "speakers": 98976.0,
+          "km2": 52714.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "older peoples",
+          "speakers": 98065.0,
+          "km2": 752310.0
+        }
+      ]
+    },
+    {
+      "year": -2100,
+      "file": "-2100.png",
+      "bilingualShare": 0.034,
+      "bilingualKm2": 31015221.0,
+      "pairs": [
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 283568.0,
+          "km2": 779404.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "older peoples",
+          "speakers": 262763.0,
+          "km2": 1414179.0
+        },
+        {
+          "main": "Isu-Omelic",
+          "second": "older peoples",
+          "speakers": 259849.0,
+          "km2": 435907.0
+        },
+        {
+          "main": "Irasumi",
+          "second": "Dahen-Kino",
+          "speakers": 247221.0,
+          "km2": 70499.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Quaians",
+          "speakers": 220450.0,
+          "km2": 102387.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 209034.0,
+          "km2": 96024.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 182486.0,
+          "km2": 57504.0
+        },
+        {
+          "main": "older peoples",
+          "second": "Isu-Omelic",
+          "speakers": 166576.0,
+          "km2": 578555.0
+        },
+        {
+          "main": "Amnant",
+          "second": "Quaians",
+          "speakers": 112031.0,
+          "km2": 54737.0
+        },
+        {
+          "main": "Amnant",
+          "second": "Alzuria-Ayuman",
+          "speakers": 110623.0,
+          "km2": 73754.0
+        },
+        {
+          "main": "older peoples",
+          "second": "older peoples",
+          "speakers": 104631.0,
+          "km2": 19971891.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "older peoples",
+          "speakers": 104343.0,
+          "km2": 628957.0
+        }
+      ]
+    },
+    {
+      "year": -2000,
+      "file": "-2000.png",
+      "bilingualShare": 0.035,
+      "bilingualKm2": 30746883.0,
+      "pairs": [
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 295919.0,
+          "km2": 782362.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "older peoples",
+          "speakers": 278454.0,
+          "km2": 1459575.0
+        },
+        {
+          "main": "Isu-Omelic",
+          "second": "older peoples",
+          "speakers": 263867.0,
+          "km2": 434652.0
+        },
+        {
+          "main": "Irasumi",
+          "second": "Dahen-Kino",
+          "speakers": 249008.0,
+          "km2": 70499.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 229481.0,
+          "km2": 104025.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Quaians",
+          "speakers": 223936.0,
+          "km2": 101937.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 192194.0,
+          "km2": 58749.0
+        },
+        {
+          "main": "older peoples",
+          "second": "Isu-Omelic",
+          "speakers": 170210.0,
+          "km2": 575396.0
+        },
+        {
+          "main": "Amnant",
+          "second": "Alzuria-Ayuman",
+          "speakers": 140991.0,
+          "km2": 82626.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Amnant",
+          "speakers": 129424.0,
+          "km2": 83246.0
+        },
+        {
+          "main": "Amnant",
+          "second": "Quaians",
+          "speakers": 122094.0,
+          "km2": 57623.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "older peoples",
+          "speakers": 103367.0,
+          "km2": 619209.0
+        }
+      ]
+    },
+    {
+      "year": -1900,
+      "file": "-1900.png",
+      "bilingualShare": 0.035,
+      "bilingualKm2": 30470226.0,
+      "pairs": [
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 312460.0,
+          "km2": 801937.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "older peoples",
+          "speakers": 291314.0,
+          "km2": 1490572.0
+        },
+        {
+          "main": "Isu-Omelic",
+          "second": "older peoples",
+          "speakers": 266282.0,
+          "km2": 428325.0
+        },
+        {
+          "main": "Irasumi",
+          "second": "Dahen-Kino",
+          "speakers": 262474.0,
+          "km2": 72975.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 243790.0,
+          "km2": 109420.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Quaians",
+          "speakers": 234333.0,
+          "km2": 104144.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 193341.0,
+          "km2": 58728.0
+        },
+        {
+          "main": "older peoples",
+          "second": "Isu-Omelic",
+          "speakers": 174983.0,
+          "km2": 581752.0
+        },
+        {
+          "main": "Amnant",
+          "second": "Alzuria-Ayuman",
+          "speakers": 166247.0,
+          "km2": 92826.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Amnant",
+          "speakers": 155925.0,
+          "km2": 92259.0
+        },
+        {
+          "main": "Amnant",
+          "second": "Quaians",
+          "speakers": 134343.0,
+          "km2": 61596.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Amnant",
+          "speakers": 108352.0,
+          "km2": 52053.0
+        }
+      ]
+    },
+    {
+      "year": -1800,
+      "file": "-1800.png",
+      "bilingualShare": 0.039,
+      "bilingualKm2": 30240671.0,
+      "pairs": [
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Arten",
+          "speakers": 330807.0,
+          "km2": 60980.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 328748.0,
+          "km2": 809231.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "older peoples",
+          "speakers": 302594.0,
+          "km2": 1512436.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 285919.0,
+          "km2": 125818.0
+        },
+        {
+          "main": "Isu-Omelic",
+          "second": "older peoples",
+          "speakers": 272847.0,
+          "km2": 429914.0
+        },
+        {
+          "main": "Irasumi",
+          "second": "Dahen-Kino",
+          "speakers": 259658.0,
+          "km2": 75162.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Quaians",
+          "speakers": 228077.0,
+          "km2": 104340.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 215993.0,
+          "km2": 62391.0
+        },
+        {
+          "main": "Amnant",
+          "second": "Alzuria-Ayuman",
+          "speakers": 203464.0,
+          "km2": 105451.0
+        },
+        {
+          "main": "older peoples",
+          "second": "Isu-Omelic",
+          "speakers": 180320.0,
+          "km2": 584934.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Amnant",
+          "speakers": 179354.0,
+          "km2": 99976.0
+        },
+        {
+          "main": "Arten",
+          "second": "Alzuria-Ayuman",
+          "speakers": 156179.0,
+          "km2": 41469.0
+        }
+      ]
+    },
+    {
+      "year": -1700,
+      "file": "-1700.png",
+      "bilingualShare": 0.041,
+      "bilingualKm2": 29983105.0,
+      "pairs": [
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 344751.0,
+          "km2": 822904.0
+        },
+        {
+          "main": "Arten",
+          "second": "Alzuria-Ayuman",
+          "speakers": 327165.0,
+          "km2": 74591.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "older peoples",
+          "speakers": 298319.0,
+          "km2": 1484748.0
+        },
+        {
+          "main": "Irasumi",
+          "second": "Dahen-Kino",
+          "speakers": 293886.0,
+          "km2": 83842.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 290269.0,
+          "km2": 125379.0
+        },
+        {
+          "main": "Isu-Omelic",
+          "second": "older peoples",
+          "speakers": 285366.0,
+          "km2": 433118.0
+        },
+        {
+          "main": "Amnant",
+          "second": "Alzuria-Ayuman",
+          "speakers": 252769.0,
+          "km2": 124297.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Quaians",
+          "speakers": 249452.0,
+          "km2": 111350.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 211520.0,
+          "km2": 60040.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Amnant",
+          "speakers": 204673.0,
+          "km2": 107694.0
+        },
+        {
+          "main": "older peoples",
+          "second": "Isu-Omelic",
+          "speakers": 178853.0,
+          "km2": 589699.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Arten",
+          "speakers": 169925.0,
+          "km2": 54077.0
+        }
+      ]
+    },
+    {
+      "year": -1600,
+      "file": "-1600.png",
+      "bilingualShare": 0.041,
+      "bilingualKm2": 29595227.0,
+      "pairs": [
+        {
+          "main": "Irasumi",
+          "second": "Dahen-Kino",
+          "speakers": 367158.0,
+          "km2": 89735.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 359540.0,
+          "km2": 832738.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 314071.0,
+          "km2": 128470.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "older peoples",
+          "speakers": 294792.0,
+          "km2": 1485890.0
+        },
+        {
+          "main": "Amnant",
+          "second": "Alzuria-Ayuman",
+          "speakers": 290776.0,
+          "km2": 130678.0
+        },
+        {
+          "main": "Isu-Omelic",
+          "second": "older peoples",
+          "speakers": 283907.0,
+          "km2": 429905.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 273677.0,
+          "km2": 65268.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Quaians",
+          "speakers": 251850.0,
+          "km2": 111932.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Amnant",
+          "speakers": 238729.0,
+          "km2": 116665.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Arten",
+          "speakers": 214294.0,
+          "km2": 63758.0
+        },
+        {
+          "main": "Arten",
+          "second": "Alzuria-Ayuman",
+          "speakers": 209358.0,
+          "km2": 59499.0
+        },
+        {
+          "main": "older peoples",
+          "second": "Isu-Omelic",
+          "speakers": 188854.0,
+          "km2": 596067.0
+        }
+      ]
+    },
+    {
+      "year": -1500,
+      "file": "-1500.png",
+      "bilingualShare": 0.043,
+      "bilingualKm2": 29190438.0,
+      "pairs": [
+        {
+          "main": "Irasumi",
+          "second": "Dahen-Kino",
+          "speakers": 595030.0,
+          "km2": 109170.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 465188.0,
+          "km2": 88762.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 369516.0,
+          "km2": 839444.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 338897.0,
+          "km2": 137687.0
+        },
+        {
+          "main": "Amnant",
+          "second": "Alzuria-Ayuman",
+          "speakers": 312862.0,
+          "km2": 130632.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Amnant",
+          "speakers": 298164.0,
+          "km2": 134339.0
+        },
+        {
+          "main": "Isu-Omelic",
+          "second": "older peoples",
+          "speakers": 288042.0,
+          "km2": 425144.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "older peoples",
+          "speakers": 277027.0,
+          "km2": 1418033.0
+        },
+        {
+          "main": "Arten",
+          "second": "Alzuria-Ayuman",
+          "speakers": 273239.0,
+          "km2": 77572.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Quaians",
+          "speakers": 258767.0,
+          "km2": 112028.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Arten",
+          "speakers": 239012.0,
+          "km2": 73507.0
+        },
+        {
+          "main": "older peoples",
+          "second": "Isu-Omelic",
+          "speakers": 186425.0,
+          "km2": 596042.0
+        }
+      ]
+    },
+    {
+      "year": -1400,
+      "file": "-1400.png",
+      "bilingualShare": 0.045,
+      "bilingualKm2": 28749876.0,
+      "pairs": [
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 724228.0,
+          "km2": 141737.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 382229.0,
+          "km2": 844387.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 359606.0,
+          "km2": 148183.0
+        },
+        {
+          "main": "Amnant",
+          "second": "Alzuria-Ayuman",
+          "speakers": 344792.0,
+          "km2": 133012.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Amnant",
+          "speakers": 335751.0,
+          "km2": 144523.0
+        },
+        {
+          "main": "Arten",
+          "second": "Alzuria-Ayuman",
+          "speakers": 320429.0,
+          "km2": 91647.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Arten",
+          "speakers": 300197.0,
+          "km2": 89438.0
+        },
+        {
+          "main": "Isu-Omelic",
+          "second": "older peoples",
+          "speakers": 289817.0,
+          "km2": 423535.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Quaians",
+          "speakers": 275391.0,
+          "km2": 113241.0
+        },
+        {
+          "main": "Irasumi",
+          "second": "Dahen-Kino",
+          "speakers": 274485.0,
+          "km2": 77506.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "older peoples",
+          "speakers": 251212.0,
+          "km2": 1350782.0
+        },
+        {
+          "main": "Casa-Mahean",
+          "second": "Kuhn",
+          "speakers": 201323.0,
+          "km2": 63727.0
+        }
+      ]
+    },
+    {
+      "year": -1300,
+      "file": "-1300.png",
+      "bilingualShare": 0.043,
+      "bilingualKm2": 28259152.0,
+      "pairs": [
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 464315.0,
+          "km2": 115043.0
+        },
+        {
+          "main": "Arten",
+          "second": "Alzuria-Ayuman",
+          "speakers": 396960.0,
+          "km2": 110332.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 394538.0,
+          "km2": 846705.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Amnant",
+          "speakers": 382314.0,
+          "km2": 162058.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 380063.0,
+          "km2": 153857.0
+        },
+        {
+          "main": "Amnant",
+          "second": "Alzuria-Ayuman",
+          "speakers": 375096.0,
+          "km2": 134281.0
+        },
+        {
+          "main": "Isu-Omelic",
+          "second": "older peoples",
+          "speakers": 295849.0,
+          "km2": 418749.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Quaians",
+          "speakers": 284948.0,
+          "km2": 114878.0
+        },
+        {
+          "main": "Casa-Mahean",
+          "second": "Kuhn",
+          "speakers": 276296.0,
+          "km2": 81590.0
+        },
+        {
+          "main": "Irasumi",
+          "second": "Dahen-Kino",
+          "speakers": 267592.0,
+          "km2": 75813.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Arten",
+          "speakers": 263161.0,
+          "km2": 78015.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "Casa-Mahean",
+          "speakers": 231403.0,
+          "km2": 73189.0
+        }
+      ]
+    },
+    {
+      "year": -1200,
+      "file": "-1200.png",
+      "bilingualShare": 0.043,
+      "bilingualKm2": 27881346.0,
+      "pairs": [
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Amnant",
+          "speakers": 494377.0,
+          "km2": 190615.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 403542.0,
+          "km2": 853104.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 397647.0,
+          "km2": 159471.0
+        },
+        {
+          "main": "Arten",
+          "second": "Alzuria-Ayuman",
+          "speakers": 392287.0,
+          "km2": 114475.0
+        },
+        {
+          "main": "Amnant",
+          "second": "Alzuria-Ayuman",
+          "speakers": 386823.0,
+          "km2": 138982.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 363350.0,
+          "km2": 96370.0
+        },
+        {
+          "main": "Casa-Mahean",
+          "second": "Kuhn",
+          "speakers": 321053.0,
+          "km2": 93008.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "Casa-Mahean",
+          "speakers": 305603.0,
+          "km2": 90974.0
+        },
+        {
+          "main": "Isu-Omelic",
+          "second": "older peoples",
+          "speakers": 302319.0,
+          "km2": 420365.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Quaians",
+          "speakers": 289247.0,
+          "km2": 113880.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Arten",
+          "speakers": 281134.0,
+          "km2": 81847.0
+        },
+        {
+          "main": "Irasumi",
+          "second": "Dahen-Kino",
+          "speakers": 264120.0,
+          "km2": 78942.0
+        }
+      ]
+    },
+    {
+      "year": -1100,
+      "file": "-1100.png",
+      "bilingualShare": 0.097,
+      "bilingualKm2": 29462854.0,
+      "pairs": [
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Amnant",
+          "speakers": 5154094.0,
+          "km2": 2448775.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Quaians",
+          "speakers": 622751.0,
+          "km2": 346704.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 419666.0,
+          "km2": 868549.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 406183.0,
+          "km2": 161780.0
+        },
+        {
+          "main": "Arten",
+          "second": "Alzuria-Ayuman",
+          "speakers": 389960.0,
+          "km2": 115245.0
+        },
+        {
+          "main": "Casa-Mahean",
+          "second": "Kuhn",
+          "speakers": 389867.0,
+          "km2": 109410.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Arten",
+          "speakers": 362495.0,
+          "km2": 100243.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "Casa-Mahean",
+          "speakers": 357042.0,
+          "km2": 102457.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 334484.0,
+          "km2": 91130.0
+        },
+        {
+          "main": "Isu-Omelic",
+          "second": "older peoples",
+          "speakers": 303934.0,
+          "km2": 418766.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Quaians",
+          "speakers": 289894.0,
+          "km2": 108966.0
+        },
+        {
+          "main": "Irasumi",
+          "second": "Dahen-Kino",
+          "speakers": 237622.0,
+          "km2": 76062.0
+        }
+      ]
+    },
+    {
+      "year": -1000,
+      "file": "-1000.png",
+      "bilingualShare": 0.038,
+      "bilingualKm2": 26289186.0,
+      "pairs": [
+        {
+          "main": "Arten",
+          "second": "Alzuria-Ayuman",
+          "speakers": 478735.0,
+          "km2": 136043.0
+        },
+        {
+          "main": "Casa-Mahean",
+          "second": "Kuhn",
+          "speakers": 443795.0,
+          "km2": 123191.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 434572.0,
+          "km2": 874741.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "Casa-Mahean",
+          "speakers": 417209.0,
+          "km2": 112309.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 413240.0,
+          "km2": 161904.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Arten",
+          "speakers": 369948.0,
+          "km2": 109881.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 341330.0,
+          "km2": 98010.0
+        },
+        {
+          "main": "Isu-Omelic",
+          "second": "older peoples",
+          "speakers": 305104.0,
+          "km2": 415583.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Quaians",
+          "speakers": 289087.0,
+          "km2": 112526.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "older peoples",
+          "speakers": 222093.0,
+          "km2": 1240368.0
+        },
+        {
+          "main": "older peoples",
+          "second": "Isu-Omelic",
+          "speakers": 200457.0,
+          "km2": 595949.0
+        },
+        {
+          "main": "Irasumi",
+          "second": "Dahen-Kino",
+          "speakers": 191477.0,
+          "km2": 70571.0
+        }
+      ]
+    },
+    {
+      "year": -900,
+      "file": "-900.png",
+      "bilingualShare": 0.038,
+      "bilingualKm2": 25916582.0,
+      "pairs": [
+        {
+          "main": "Arten",
+          "second": "Alzuria-Ayuman",
+          "speakers": 552734.0,
+          "km2": 161689.0
+        },
+        {
+          "main": "Casa-Mahean",
+          "second": "Kuhn",
+          "speakers": 521931.0,
+          "km2": 136633.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 441821.0,
+          "km2": 861672.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "Casa-Mahean",
+          "speakers": 437678.0,
+          "km2": 115371.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 410356.0,
+          "km2": 157704.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Arten",
+          "speakers": 344646.0,
+          "km2": 125524.0
+        },
+        {
+          "main": "Isu-Omelic",
+          "second": "older peoples",
+          "speakers": 303601.0,
+          "km2": 409190.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Quaians",
+          "speakers": 281666.0,
+          "km2": 110662.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 273759.0,
+          "km2": 99022.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "older peoples",
+          "speakers": 233765.0,
+          "km2": 1312859.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Quaians",
+          "speakers": 210626.0,
+          "km2": 68066.0
+        },
+        {
+          "main": "older peoples",
+          "second": "Isu-Omelic",
+          "speakers": 205023.0,
+          "km2": 597538.0
+        }
+      ]
+    },
+    {
+      "year": -800,
+      "file": "-800.png",
+      "bilingualShare": 0.038,
+      "bilingualKm2": 25670412.0,
+      "pairs": [
+        {
+          "main": "Casa-Mahean",
+          "second": "Kuhn",
+          "speakers": 576967.0,
+          "km2": 147995.0
+        },
+        {
+          "main": "Arten",
+          "second": "Alzuria-Ayuman",
+          "speakers": 537212.0,
+          "km2": 181469.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "Casa-Mahean",
+          "speakers": 477103.0,
+          "km2": 130527.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 455194.0,
+          "km2": 881660.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 399200.0,
+          "km2": 152180.0
+        },
+        {
+          "main": "Isu-Omelic",
+          "second": "older peoples",
+          "speakers": 312350.0,
+          "km2": 407700.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Quaians",
+          "speakers": 301839.0,
+          "km2": 115426.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 292743.0,
+          "km2": 103171.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Arten",
+          "speakers": 288012.0,
+          "km2": 118977.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "older peoples",
+          "speakers": 251094.0,
+          "km2": 1372403.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Quaians",
+          "speakers": 206502.0,
+          "km2": 72006.0
+        },
+        {
+          "main": "older peoples",
+          "second": "Isu-Omelic",
+          "speakers": 205336.0,
+          "km2": 605495.0
+        }
+      ]
+    },
+    {
+      "year": -700,
+      "file": "-700.png",
+      "bilingualShare": 0.038,
+      "bilingualKm2": 25401891.0,
+      "pairs": [
+        {
+          "main": "Casa-Mahean",
+          "second": "Kuhn",
+          "speakers": 627150.0,
+          "km2": 161284.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "Casa-Mahean",
+          "speakers": 505212.0,
+          "km2": 134392.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 472140.0,
+          "km2": 897583.0
+        },
+        {
+          "main": "Arten",
+          "second": "Alzuria-Ayuman",
+          "speakers": 426263.0,
+          "km2": 181519.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 410385.0,
+          "km2": 154249.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Arten",
+          "speakers": 339539.0,
+          "km2": 133296.0
+        },
+        {
+          "main": "Isu-Omelic",
+          "second": "older peoples",
+          "speakers": 324497.0,
+          "km2": 407692.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Quaians",
+          "speakers": 300256.0,
+          "km2": 110405.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "older peoples",
+          "speakers": 263278.0,
+          "km2": 1379870.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 250237.0,
+          "km2": 91164.0
+        },
+        {
+          "main": "Irasumi",
+          "second": "Dahen-Kino",
+          "speakers": 237971.0,
+          "km2": 80849.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Alzuria-Ayuman",
+          "speakers": 213126.0,
+          "km2": 65083.0
+        }
+      ]
+    },
+    {
+      "year": -600,
+      "file": "-600.png",
+      "bilingualShare": 0.038,
+      "bilingualKm2": 25018395.0,
+      "pairs": [
+        {
+          "main": "Casa-Mahean",
+          "second": "Kuhn",
+          "speakers": 696667.0,
+          "km2": 176735.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "Casa-Mahean",
+          "speakers": 485863.0,
+          "km2": 138235.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 481081.0,
+          "km2": 900830.0
+        },
+        {
+          "main": "Arten",
+          "second": "Alzuria-Ayuman",
+          "speakers": 457717.0,
+          "km2": 186617.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 408858.0,
+          "km2": 151642.0
+        },
+        {
+          "main": "Irasumi",
+          "second": "Dahen-Kino",
+          "speakers": 360868.0,
+          "km2": 94593.0
+        },
+        {
+          "main": "Isu-Omelic",
+          "second": "older peoples",
+          "speakers": 324410.0,
+          "km2": 404495.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Arten",
+          "speakers": 305782.0,
+          "km2": 119745.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Quaians",
+          "speakers": 293677.0,
+          "km2": 108310.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "older peoples",
+          "speakers": 271034.0,
+          "km2": 1363861.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 255090.0,
+          "km2": 97310.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Quaians",
+          "speakers": 245273.0,
+          "km2": 80394.0
+        }
+      ]
+    },
+    {
+      "year": -500,
+      "file": "-500.png",
+      "bilingualShare": 0.036,
+      "bilingualKm2": 24671964.0,
+      "pairs": [
+        {
+          "main": "Casa-Mahean",
+          "second": "Kuhn",
+          "speakers": 723398.0,
+          "km2": 186969.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 492255.0,
+          "km2": 904115.0
+        },
+        {
+          "main": "Arten",
+          "second": "Alzuria-Ayuman",
+          "speakers": 462810.0,
+          "km2": 195127.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "Casa-Mahean",
+          "speakers": 441001.0,
+          "km2": 132863.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 394069.0,
+          "km2": 147467.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 352735.0,
+          "km2": 107661.0
+        },
+        {
+          "main": "Isu-Omelic",
+          "second": "older peoples",
+          "speakers": 333585.0,
+          "km2": 407669.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Arten",
+          "speakers": 300335.0,
+          "km2": 109005.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Alzuria-Ayuman",
+          "speakers": 296637.0,
+          "km2": 124523.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Quaians",
+          "speakers": 280682.0,
+          "km2": 90451.0
+        },
+        {
+          "main": "Irasumi",
+          "second": "Dahen-Kino",
+          "speakers": 280214.0,
+          "km2": 89710.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Quaians",
+          "speakers": 279354.0,
+          "km2": 102620.0
+        }
+      ]
+    },
+    {
+      "year": -400,
+      "file": "-400.png",
+      "bilingualShare": 0.036,
+      "bilingualKm2": 24329932.0,
+      "pairs": [
+        {
+          "main": "Casa-Mahean",
+          "second": "Kuhn",
+          "speakers": 657310.0,
+          "km2": 188528.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 507505.0,
+          "km2": 912798.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "Casa-Mahean",
+          "speakers": 475294.0,
+          "km2": 138870.0
+        },
+        {
+          "main": "Arten",
+          "second": "Alzuria-Ayuman",
+          "speakers": 442456.0,
+          "km2": 180716.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 407140.0,
+          "km2": 121701.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 373586.0,
+          "km2": 137014.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Arten",
+          "speakers": 368305.0,
+          "km2": 140175.0
+        },
+        {
+          "main": "Isu-Omelic",
+          "second": "older peoples",
+          "speakers": 338741.0,
+          "km2": 407655.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Quaians",
+          "speakers": 294294.0,
+          "km2": 98561.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Alzuria-Ayuman",
+          "speakers": 291583.0,
+          "km2": 118134.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Dahen-Kino",
+          "speakers": 279330.0,
+          "km2": 111871.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Quaians",
+          "speakers": 272995.0,
+          "km2": 100508.0
+        }
+      ]
+    },
+    {
+      "year": -300,
+      "file": "-300.png",
+      "bilingualShare": 0.035,
+      "bilingualKm2": 23895956.0,
+      "pairs": [
+        {
+          "main": "Casa-Mahean",
+          "second": "Kuhn",
+          "speakers": 627567.0,
+          "km2": 184457.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 508425.0,
+          "km2": 900076.0
+        },
+        {
+          "main": "Arten",
+          "second": "Alzuria-Ayuman",
+          "speakers": 507424.0,
+          "km2": 183751.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "Casa-Mahean",
+          "speakers": 490460.0,
+          "km2": 146714.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 461163.0,
+          "km2": 142289.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Arten",
+          "speakers": 423017.0,
+          "km2": 148453.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 363266.0,
+          "km2": 128998.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Alzuria-Ayuman",
+          "speakers": 351170.0,
+          "km2": 126230.0
+        },
+        {
+          "main": "Isu-Omelic",
+          "second": "older peoples",
+          "speakers": 341914.0,
+          "km2": 402859.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Quaians",
+          "speakers": 273536.0,
+          "km2": 98676.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "older peoples",
+          "speakers": 267969.0,
+          "km2": 1286588.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Quaians",
+          "speakers": 255824.0,
+          "km2": 88806.0
+        }
+      ]
+    },
+    {
+      "year": -200,
+      "file": "-200.png",
+      "bilingualShare": 0.037,
+      "bilingualKm2": 23584405.0,
+      "pairs": [
+        {
+          "main": "Casa-Mahean",
+          "second": "Kuhn",
+          "speakers": 633571.0,
+          "km2": 184604.0
+        },
+        {
+          "main": "Arten",
+          "second": "Alzuria-Ayuman",
+          "speakers": 539388.0,
+          "km2": 214300.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "Casa-Mahean",
+          "speakers": 523371.0,
+          "km2": 150640.0
+        },
+        {
+          "main": "Casa-Mahean",
+          "second": "Alzuria-Ayuman",
+          "speakers": 516935.0,
+          "km2": 117775.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 512468.0,
+          "km2": 882774.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 385032.0,
+          "km2": 138059.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Arten",
+          "speakers": 384466.0,
+          "km2": 119306.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Dahen-Kino",
+          "speakers": 364286.0,
+          "km2": 105527.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Alzuria-Ayuman",
+          "speakers": 351251.0,
+          "km2": 113480.0
+        },
+        {
+          "main": "Isu-Omelic",
+          "second": "older peoples",
+          "speakers": 344207.0,
+          "km2": 401260.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 323971.0,
+          "km2": 135147.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "older peoples",
+          "speakers": 267694.0,
+          "km2": 1245760.0
+        }
+      ]
+    },
+    {
+      "year": -100,
+      "file": "-100.png",
+      "bilingualShare": 0.035,
+      "bilingualKm2": 23131494.0,
+      "pairs": [
+        {
+          "main": "Casa-Mahean",
+          "second": "Kuhn",
+          "speakers": 638839.0,
+          "km2": 198469.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 517713.0,
+          "km2": 865035.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "Casa-Mahean",
+          "speakers": 513323.0,
+          "km2": 141770.0
+        },
+        {
+          "main": "Arten",
+          "second": "Alzuria-Ayuman",
+          "speakers": 437009.0,
+          "km2": 161573.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Dahen-Kino",
+          "speakers": 423125.0,
+          "km2": 121559.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Alzuria-Ayuman",
+          "speakers": 408604.0,
+          "km2": 123112.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Arten",
+          "speakers": 398451.0,
+          "km2": 123461.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 373930.0,
+          "km2": 130637.0
+        },
+        {
+          "main": "Isu-Omelic",
+          "second": "older peoples",
+          "speakers": 341496.0,
+          "km2": 393277.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 287213.0,
+          "km2": 130639.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "older peoples",
+          "speakers": 271913.0,
+          "km2": 1224643.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Quaians",
+          "speakers": 254205.0,
+          "km2": 95055.0
+        }
+      ]
+    },
+    {
+      "year": 0,
+      "file": "0.png",
+      "bilingualShare": 0.034,
+      "bilingualKm2": 21616636.0,
+      "pairs": [
+        {
+          "main": "Casa-Mahean",
+          "second": "Kuhn",
+          "speakers": 603127.0,
+          "km2": 196400.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "Casa-Mahean",
+          "speakers": 577409.0,
+          "km2": 152799.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 524533.0,
+          "km2": 851111.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Dahen-Kino",
+          "speakers": 501847.0,
+          "km2": 139162.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Alzuria-Ayuman",
+          "speakers": 446437.0,
+          "km2": 121549.0
+        },
+        {
+          "main": "Arten",
+          "second": "Alzuria-Ayuman",
+          "speakers": 435415.0,
+          "km2": 146668.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 366753.0,
+          "km2": 130129.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 323262.0,
+          "km2": 119604.0
+        },
+        {
+          "main": "Irasumi",
+          "second": "Dahen-Kino",
+          "speakers": 290046.0,
+          "km2": 98898.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "older peoples",
+          "speakers": 279674.0,
+          "km2": 1198811.0
+        },
+        {
+          "main": "Casa-Mahean",
+          "second": "Dahen-Kino",
+          "speakers": 271548.0,
+          "km2": 70633.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Arten",
+          "speakers": 246684.0,
+          "km2": 91586.0
+        }
+      ]
+    },
+    {
+      "year": 100,
+      "file": "100.png",
+      "bilingualShare": 0.033,
+      "bilingualKm2": 24888839.0,
+      "pairs": [
+        {
+          "main": "Casa-Mahean",
+          "second": "Kuhn",
+          "speakers": 641370.0,
+          "km2": 192100.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "Casa-Mahean",
+          "speakers": 629307.0,
+          "km2": 161629.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Dahen-Kino",
+          "speakers": 555253.0,
+          "km2": 151954.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 537305.0,
+          "km2": 847533.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Alzuria-Ayuman",
+          "speakers": 486808.0,
+          "km2": 121556.0
+        },
+        {
+          "main": "Arten",
+          "second": "Alzuria-Ayuman",
+          "speakers": 401041.0,
+          "km2": 141165.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 377875.0,
+          "km2": 131359.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 333694.0,
+          "km2": 120668.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "older peoples",
+          "speakers": 283447.0,
+          "km2": 1165397.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Quaians",
+          "speakers": 260452.0,
+          "km2": 72864.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Quaians",
+          "speakers": 256894.0,
+          "km2": 96405.0
+        },
+        {
+          "main": "Irasumi",
+          "second": "Dahen-Kino",
+          "speakers": 243647.0,
+          "km2": 76954.0
+        }
+      ]
+    },
+    {
+      "year": 200,
+      "file": "200.png",
+      "bilingualShare": 0.032,
+      "bilingualKm2": 24894153.0,
+      "pairs": [
+        {
+          "main": "Casa-Mahean",
+          "second": "Kuhn",
+          "speakers": 663152.0,
+          "km2": 197197.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "Casa-Mahean",
+          "speakers": 621825.0,
+          "km2": 151118.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Dahen-Kino",
+          "speakers": 588229.0,
+          "km2": 164742.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 545834.0,
+          "km2": 847610.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 421133.0,
+          "km2": 119575.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Alzuria-Ayuman",
+          "speakers": 420434.0,
+          "km2": 103912.0
+        },
+        {
+          "main": "Arten",
+          "second": "Alzuria-Ayuman",
+          "speakers": 339350.0,
+          "km2": 102334.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 316282.0,
+          "km2": 114550.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Quaians",
+          "speakers": 288048.0,
+          "km2": 84692.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Quaians",
+          "speakers": 280195.0,
+          "km2": 103685.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "older peoples",
+          "speakers": 274501.0,
+          "km2": 1134580.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Arten",
+          "speakers": 222036.0,
+          "km2": 78009.0
+        }
+      ]
+    },
+    {
+      "year": 300,
+      "file": "300.png",
+      "bilingualShare": 0.03,
+      "bilingualKm2": 24501735.0,
+      "pairs": [
+        {
+          "main": "Casa-Mahean",
+          "second": "Kuhn",
+          "speakers": 674812.0,
+          "km2": 190961.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "Casa-Mahean",
+          "speakers": 642490.0,
+          "km2": 160526.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 551301.0,
+          "km2": 830567.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Dahen-Kino",
+          "speakers": 517999.0,
+          "km2": 145498.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 394917.0,
+          "km2": 94407.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Alzuria-Ayuman",
+          "speakers": 355975.0,
+          "km2": 92686.0
+        },
+        {
+          "main": "Arten",
+          "second": "Alzuria-Ayuman",
+          "speakers": 340452.0,
+          "km2": 105758.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 314980.0,
+          "km2": 111683.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Quaians",
+          "speakers": 306512.0,
+          "km2": 90039.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Quaians",
+          "speakers": 291421.0,
+          "km2": 107797.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "older peoples",
+          "speakers": 265973.0,
+          "km2": 1084929.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Arten",
+          "speakers": 244441.0,
+          "km2": 83110.0
+        }
+      ]
+    },
+    {
+      "year": 400,
+      "file": "400.png",
+      "bilingualShare": 0.029,
+      "bilingualKm2": 24063233.0,
+      "pairs": [
+        {
+          "main": "Casa-Mahean",
+          "second": "Kuhn",
+          "speakers": 755654.0,
+          "km2": 189285.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "Casa-Mahean",
+          "speakers": 683781.0,
+          "km2": 158003.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 561785.0,
+          "km2": 829460.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Dahen-Kino",
+          "speakers": 493178.0,
+          "km2": 132641.0
+        },
+        {
+          "main": "Arten",
+          "second": "Alzuria-Ayuman",
+          "speakers": 361902.0,
+          "km2": 112434.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 329753.0,
+          "km2": 85442.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 319432.0,
+          "km2": 111254.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Arten",
+          "speakers": 317321.0,
+          "km2": 98430.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Quaians",
+          "speakers": 313580.0,
+          "km2": 88902.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Quaians",
+          "speakers": 295492.0,
+          "km2": 106101.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Alzuria-Ayuman",
+          "speakers": 279907.0,
+          "km2": 75062.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "older peoples",
+          "speakers": 262248.0,
+          "km2": 1031332.0
+        }
+      ]
+    },
+    {
+      "year": 500,
+      "file": "500.png",
+      "bilingualShare": 0.032,
+      "bilingualKm2": 24098395.0,
+      "pairs": [
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 1174331.0,
+          "km2": 205141.0
+        },
+        {
+          "main": "Casa-Mahean",
+          "second": "Kuhn",
+          "speakers": 745303.0,
+          "km2": 176809.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "Casa-Mahean",
+          "speakers": 737686.0,
+          "km2": 163958.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 574433.0,
+          "km2": 832389.0
+        },
+        {
+          "main": "Arten",
+          "second": "Alzuria-Ayuman",
+          "speakers": 454731.0,
+          "km2": 141527.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Dahen-Kino",
+          "speakers": 414460.0,
+          "km2": 118190.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Arten",
+          "speakers": 337411.0,
+          "km2": 120356.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 319527.0,
+          "km2": 108302.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Quaians",
+          "speakers": 299890.0,
+          "km2": 105740.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Quaians",
+          "speakers": 285982.0,
+          "km2": 86211.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "older peoples",
+          "speakers": 254876.0,
+          "km2": 973486.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Alzuria-Ayuman",
+          "speakers": 248739.0,
+          "km2": 65460.0
+        }
+      ]
+    },
+    {
+      "year": 600,
+      "file": "600.png",
+      "bilingualShare": 0.034,
+      "bilingualKm2": 24085546.0,
+      "pairs": [
+        {
+          "main": "Irasumi",
+          "second": "Dahen-Kino",
+          "speakers": 1191109.0,
+          "km2": 161898.0
+        },
+        {
+          "main": "Casa-Mahean",
+          "second": "Kuhn",
+          "speakers": 827602.0,
+          "km2": 186358.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "Casa-Mahean",
+          "speakers": 763465.0,
+          "km2": 174969.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 579852.0,
+          "km2": 822466.0
+        },
+        {
+          "main": "Arten",
+          "second": "Alzuria-Ayuman",
+          "speakers": 521298.0,
+          "km2": 175594.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 486745.0,
+          "km2": 111902.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Arten",
+          "speakers": 471152.0,
+          "km2": 151614.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Dahen-Kino",
+          "speakers": 364164.0,
+          "km2": 105354.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 343140.0,
+          "km2": 110709.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Quaians",
+          "speakers": 284082.0,
+          "km2": 81448.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Quaians",
+          "speakers": 280403.0,
+          "km2": 99064.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "older peoples",
+          "speakers": 248561.0,
+          "km2": 933066.0
+        }
+      ]
+    },
+    {
+      "year": 700,
+      "file": "700.png",
+      "bilingualShare": 0.035,
+      "bilingualKm2": 24230038.0,
+      "pairs": [
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 1239241.0,
+          "km2": 190930.0
+        },
+        {
+          "main": "Casa-Mahean",
+          "second": "Kuhn",
+          "speakers": 936829.0,
+          "km2": 200362.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "Casa-Mahean",
+          "speakers": 890159.0,
+          "km2": 203995.0
+        },
+        {
+          "main": "Arten",
+          "second": "Alzuria-Ayuman",
+          "speakers": 770122.0,
+          "km2": 234895.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 591092.0,
+          "km2": 817585.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Arten",
+          "speakers": 450225.0,
+          "km2": 156954.0
+        },
+        {
+          "main": "Irasumi",
+          "second": "Dahen-Kino",
+          "speakers": 361489.0,
+          "km2": 81262.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 360854.0,
+          "km2": 114099.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Dahen-Kino",
+          "speakers": 304625.0,
+          "km2": 94135.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Alzuria-Ayuman",
+          "speakers": 290440.0,
+          "km2": 80356.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Quaians",
+          "speakers": 286730.0,
+          "km2": 83978.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Quaians",
+          "speakers": 271211.0,
+          "km2": 94878.0
+        }
+      ]
+    },
+    {
+      "year": 800,
+      "file": "800.png",
+      "bilingualShare": 0.038,
+      "bilingualKm2": 24180591.0,
+      "pairs": [
+        {
+          "main": "Casa-Mahean",
+          "second": "Kuhn",
+          "speakers": 1133620.0,
+          "km2": 231003.0
+        },
+        {
+          "main": "Irasumi",
+          "second": "Dahen-Kino",
+          "speakers": 1018768.0,
+          "km2": 152763.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "Casa-Mahean",
+          "speakers": 1015978.0,
+          "km2": 214072.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 814217.0,
+          "km2": 161426.0
+        },
+        {
+          "main": "Arten",
+          "second": "Alzuria-Ayuman",
+          "speakers": 791861.0,
+          "km2": 234829.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 608350.0,
+          "km2": 821883.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Arten",
+          "speakers": 577766.0,
+          "km2": 166443.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 365041.0,
+          "km2": 110918.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Quaians",
+          "speakers": 359354.0,
+          "km2": 97177.0
+        },
+        {
+          "main": "Casa-Mahean",
+          "second": "Alzuria-Ayuman",
+          "speakers": 295603.0,
+          "km2": 92203.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Alzuria-Ayuman",
+          "speakers": 268901.0,
+          "km2": 72787.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Quaians",
+          "speakers": 264652.0,
+          "km2": 92161.0
+        }
+      ]
+    },
+    {
+      "year": 900,
+      "file": "900.png",
+      "bilingualShare": 0.047,
+      "bilingualKm2": 24418622.0,
+      "pairs": [
+        {
+          "main": "Kuhn",
+          "second": "Ankusano-Elaian",
+          "speakers": 1935056.0,
+          "km2": 283108.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Arten",
+          "speakers": 1314243.0,
+          "km2": 243106.0
+        },
+        {
+          "main": "Casa-Mahean",
+          "second": "Kuhn",
+          "speakers": 1256324.0,
+          "km2": 247265.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "Casa-Mahean",
+          "speakers": 1137490.0,
+          "km2": 223334.0
+        },
+        {
+          "main": "Arten",
+          "second": "Alzuria-Ayuman",
+          "speakers": 1007702.0,
+          "km2": 263596.0
+        },
+        {
+          "main": "Irasumi",
+          "second": "Dahen-Kino",
+          "speakers": 624601.0,
+          "km2": 114379.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 622652.0,
+          "km2": 833219.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 552903.0,
+          "km2": 118767.0
+        },
+        {
+          "main": "Casa-Mahean",
+          "second": "Alzuria-Ayuman",
+          "speakers": 457988.0,
+          "km2": 117630.0
+        },
+        {
+          "main": "Ankusano-Elaian",
+          "second": "Kuhn",
+          "speakers": 442280.0,
+          "km2": 62858.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Quaians",
+          "speakers": 376206.0,
+          "km2": 102196.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Tainabide",
+          "speakers": 337015.0,
+          "km2": 100525.0
+        }
+      ]
+    },
+    {
+      "year": 1000,
+      "file": "1000.png",
+      "bilingualShare": 0.047,
+      "bilingualKm2": 23900689.0,
+      "pairs": [
+        {
+          "main": "Ankusano-Elaian",
+          "second": "Kuhn",
+          "speakers": 1604982.0,
+          "km2": 224812.0
+        },
+        {
+          "main": "Casa-Mahean",
+          "second": "Kuhn",
+          "speakers": 1391137.0,
+          "km2": 264605.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "Ankusano-Elaian",
+          "speakers": 1384924.0,
+          "km2": 176207.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "Casa-Mahean",
+          "speakers": 1339088.0,
+          "km2": 236528.0
+        },
+        {
+          "main": "Arten",
+          "second": "Alzuria-Ayuman",
+          "speakers": 1320025.0,
+          "km2": 324320.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 624528.0,
+          "km2": 818670.0
+        },
+        {
+          "main": "Irasumi",
+          "second": "Dahen-Kino",
+          "speakers": 590185.0,
+          "km2": 116399.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Arten",
+          "speakers": 565695.0,
+          "km2": 169770.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 461747.0,
+          "km2": 111731.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Quaians",
+          "speakers": 398026.0,
+          "km2": 105573.0
+        },
+        {
+          "main": "Tabber-Nij",
+          "second": "Pyrru-Kanqer",
+          "speakers": 325701.0,
+          "km2": 96331.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Alzuria-Ayuman",
+          "speakers": 318165.0,
+          "km2": 84054.0
+        }
+      ]
+    },
+    {
+      "year": 1100,
+      "file": "1100.png",
+      "bilingualShare": 0.056,
+      "bilingualKm2": 23866881.0,
+      "pairs": [
+        {
+          "main": "Kuhn",
+          "second": "Casa-Mahean",
+          "speakers": 2782192.0,
+          "km2": 462833.0
+        },
+        {
+          "main": "Irasumi",
+          "second": "Dahen-Kino",
+          "speakers": 2214480.0,
+          "km2": 305803.0
+        },
+        {
+          "main": "Ankusano-Elaian",
+          "second": "Kuhn",
+          "speakers": 1977804.0,
+          "km2": 236369.0
+        },
+        {
+          "main": "Casa-Mahean",
+          "second": "Kuhn",
+          "speakers": 1526140.0,
+          "km2": 261183.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "Ankusano-Elaian",
+          "speakers": 1164997.0,
+          "km2": 134488.0
+        },
+        {
+          "main": "Arten",
+          "second": "Alzuria-Ayuman",
+          "speakers": 894787.0,
+          "km2": 262124.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 623806.0,
+          "km2": 816526.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Arten",
+          "speakers": 603179.0,
+          "km2": 170009.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Quaians",
+          "speakers": 421687.0,
+          "km2": 116976.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Alzuria-Ayuman",
+          "speakers": 397020.0,
+          "km2": 98204.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 392864.0,
+          "km2": 106945.0
+        },
+        {
+          "main": "Zanalaric",
+          "second": "Ankusano-Elaian",
+          "speakers": 365965.0,
+          "km2": 88925.0
+        }
+      ]
+    },
+    {
+      "year": 1200,
+      "file": "1200.png",
+      "bilingualShare": 0.062,
+      "bilingualKm2": 23496766.0,
+      "pairs": [
+        {
+          "main": "Kuhn",
+          "second": "Casa-Mahean",
+          "speakers": 6493335.0,
+          "km2": 997812.0
+        },
+        {
+          "main": "Ankusano-Elaian",
+          "second": "Kuhn",
+          "speakers": 1862123.0,
+          "km2": 212991.0
+        },
+        {
+          "main": "Casa-Mahean",
+          "second": "Kuhn",
+          "speakers": 1593444.0,
+          "km2": 259654.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "Ankusano-Elaian",
+          "speakers": 1117374.0,
+          "km2": 112679.0
+        },
+        {
+          "main": "Arten",
+          "second": "Alzuria-Ayuman",
+          "speakers": 955702.0,
+          "km2": 265574.0
+        },
+        {
+          "main": "Irasumi",
+          "second": "Dahen-Kino",
+          "speakers": 932395.0,
+          "km2": 153995.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 641808.0,
+          "km2": 852334.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Arten",
+          "speakers": 572879.0,
+          "km2": 161000.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Quaians",
+          "speakers": 507087.0,
+          "km2": 135171.0
+        },
+        {
+          "main": "Ankusano-Elaian",
+          "second": "Zanalaric",
+          "speakers": 446999.0,
+          "km2": 108965.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "older peoples",
+          "speakers": 333403.0,
+          "km2": 437379.0
+        },
+        {
+          "main": "Quaians",
+          "second": "Alzuria-Ayuman",
+          "speakers": 326716.0,
+          "km2": 83370.0
+        }
+      ]
+    },
+    {
+      "year": 1300,
+      "file": "1300.png",
+      "bilingualShare": 0.07,
+      "bilingualKm2": 24040995.0,
+      "pairs": [
+        {
+          "main": "Kuhn",
+          "second": "Casa-Mahean",
+          "speakers": 10554035.0,
+          "km2": 1270889.0
+        },
+        {
+          "main": "Casa-Mahean",
+          "second": "Kuhn",
+          "speakers": 2228843.0,
+          "km2": 323827.0
+        },
+        {
+          "main": "Ankusano-Elaian",
+          "second": "Kuhn",
+          "speakers": 1452815.0,
+          "km2": 167522.0
+        },
+        {
+          "main": "Ankusano-Elaian",
+          "second": "Pyrru-Kanqer",
+          "speakers": 1010555.0,
+          "km2": 221128.0
+        },
+        {
+          "main": "Arten",
+          "second": "Alzuria-Ayuman",
+          "speakers": 765719.0,
+          "km2": 239742.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Arten",
+          "speakers": 740971.0,
+          "km2": 180256.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "Ankusano-Elaian",
+          "speakers": 691580.0,
+          "km2": 66323.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 646587.0,
+          "km2": 952080.0
+        },
+        {
+          "main": "Pyrru-Kanqer",
+          "second": "Ankusano-Elaian",
+          "speakers": 640259.0,
+          "km2": 136692.0
+        },
+        {
+          "main": "Casa-Mahean",
+          "second": "Dahen-Kino",
+          "speakers": 566870.0,
+          "km2": 122978.0
+        },
+        {
+          "main": "Irasumi",
+          "second": "Dahen-Kino",
+          "speakers": 539975.0,
+          "km2": 81795.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Tainabide",
+          "speakers": 425043.0,
+          "km2": 117858.0
+        }
+      ]
+    },
+    {
+      "year": 1400,
+      "file": "1400.png",
+      "bilingualShare": 0.076,
+      "bilingualKm2": 27492456.0,
+      "pairs": [
+        {
+          "main": "Kuhn",
+          "second": "Casa-Mahean",
+          "speakers": 12358766.0,
+          "km2": 1343176.0
+        },
+        {
+          "main": "Casa-Mahean",
+          "second": "Kuhn",
+          "speakers": 3379422.0,
+          "km2": 443815.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Alzuria-Ayuman",
+          "speakers": 1607793.0,
+          "km2": 743472.0
+        },
+        {
+          "main": "Pyrru-Kanqer",
+          "second": "Ankusano-Elaian",
+          "speakers": 1512598.0,
+          "km2": 233682.0
+        },
+        {
+          "main": "Arten",
+          "second": "Alzuria-Ayuman",
+          "speakers": 1216528.0,
+          "km2": 410902.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Arten",
+          "speakers": 1038543.0,
+          "km2": 299904.0
+        },
+        {
+          "main": "Ankusano-Elaian",
+          "second": "Pyrru-Kanqer",
+          "speakers": 863793.0,
+          "km2": 304502.0
+        },
+        {
+          "main": "Ankusano-Elaian",
+          "second": "Kuhn",
+          "speakers": 861844.0,
+          "km2": 101609.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Tainabide",
+          "speakers": 853241.0,
+          "km2": 304915.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Casa-Mahean",
+          "speakers": 716669.0,
+          "km2": 161239.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 715451.0,
+          "km2": 1970188.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Irasumi",
+          "speakers": 376897.0,
+          "km2": 70910.0
+        }
+      ]
+    },
+    {
+      "year": 1500,
+      "file": "1500.png",
+      "bilingualShare": 0.083,
+      "bilingualKm2": 23189084.0,
+      "pairs": [
+        {
+          "main": "Kuhn",
+          "second": "Casa-Mahean",
+          "speakers": 12715589.0,
+          "km2": 1300099.0
+        },
+        {
+          "main": "Casa-Mahean",
+          "second": "Kuhn",
+          "speakers": 5394485.0,
+          "km2": 592394.0
+        },
+        {
+          "main": "Ankusano-Elaian",
+          "second": "Pyrru-Kanqer",
+          "speakers": 2428158.0,
+          "km2": 572243.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Arten",
+          "speakers": 1884856.0,
+          "km2": 315438.0
+        },
+        {
+          "main": "Arten",
+          "second": "Alzuria-Ayuman",
+          "speakers": 1515053.0,
+          "km2": 341722.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Casa-Mahean",
+          "speakers": 1471501.0,
+          "km2": 327610.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Casa-Mahean",
+          "speakers": 728421.0,
+          "km2": 473935.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "older peoples",
+          "speakers": 670723.0,
+          "km2": 845102.0
+        },
+        {
+          "main": "Pyrru-Kanqer",
+          "second": "Ankusano-Elaian",
+          "speakers": 586384.0,
+          "km2": 137047.0
+        },
+        {
+          "main": "Ankusano-Elaian",
+          "second": "Kuhn",
+          "speakers": 478135.0,
+          "km2": 56479.0
+        },
+        {
+          "main": "Casa-Mahean",
+          "second": "Irasumi",
+          "speakers": 432663.0,
+          "km2": 233108.0
+        },
+        {
+          "main": "Zanalaric",
+          "second": "older peoples",
+          "speakers": 421870.0,
+          "km2": 747144.0
+        }
+      ]
+    },
+    {
+      "year": 1600,
+      "file": "1600.png",
+      "bilingualShare": 0.178,
+      "bilingualKm2": 31787301.0,
+      "pairs": [
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Arten",
+          "speakers": 19248186.0,
+          "km2": 4091678.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "Casa-Mahean",
+          "speakers": 11593499.0,
+          "km2": 1571810.0
+        },
+        {
+          "main": "Casa-Mahean",
+          "second": "Kuhn",
+          "speakers": 6333427.0,
+          "km2": 716830.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "Ankusano-Elaian",
+          "speakers": 5398153.0,
+          "km2": 736684.0
+        },
+        {
+          "main": "Casa-Mahean",
+          "second": "Ankusano-Elaian",
+          "speakers": 3595846.0,
+          "km2": 493078.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Alzuria-Ayuman",
+          "speakers": 3523146.0,
+          "km2": 2019568.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Ankusano-Elaian",
+          "speakers": 2492114.0,
+          "km2": 539469.0
+        },
+        {
+          "main": "Casa-Mahean",
+          "second": "Arten",
+          "speakers": 2420974.0,
+          "km2": 1233743.0
+        },
+        {
+          "main": "Arten",
+          "second": "Alzuria-Ayuman",
+          "speakers": 2205843.0,
+          "km2": 634592.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Casa-Mahean",
+          "speakers": 1436833.0,
+          "km2": 452316.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Casa-Mahean",
+          "speakers": 982294.0,
+          "km2": 794002.0
+        },
+        {
+          "main": "Ankusano-Elaian",
+          "second": "Pyrru-Kanqer",
+          "speakers": 907462.0,
+          "km2": 259101.0
+        }
+      ]
+    },
+    {
+      "year": 1700,
+      "file": "1700.png",
+      "bilingualShare": 0.243,
+      "bilingualKm2": 23619674.0,
+      "pairs": [
+        {
+          "main": "Casa-Mahean",
+          "second": "Alzuria-Ayuman",
+          "speakers": 22191914.0,
+          "km2": 2619053.0
+        },
+        {
+          "main": "Arten",
+          "second": "Alzuria-Ayuman",
+          "speakers": 16561753.0,
+          "km2": 3198786.0
+        },
+        {
+          "main": "Ankusano-Elaian",
+          "second": "Alzuria-Ayuman",
+          "speakers": 10637870.0,
+          "km2": 2459848.0
+        },
+        {
+          "main": "Pyrru-Kanqer",
+          "second": "Alzuria-Ayuman",
+          "speakers": 7880781.0,
+          "km2": 1348525.0
+        },
+        {
+          "main": "Tabber-Nij",
+          "second": "Alzuria-Ayuman",
+          "speakers": 6989883.0,
+          "km2": 1655034.0
+        },
+        {
+          "main": "Kuhn",
+          "second": "Alzuria-Ayuman",
+          "speakers": 5362805.0,
+          "km2": 599389.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Quaians",
+          "speakers": 4543337.0,
+          "km2": 683379.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Alzuria-Ayuman",
+          "speakers": 4342797.0,
+          "km2": 1072714.0
+        },
+        {
+          "main": "Zanalaric",
+          "second": "Ankusano-Elaian",
+          "speakers": 3955089.0,
+          "km2": 463353.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Tainabide",
+          "speakers": 3390633.0,
+          "km2": 807753.0
+        },
+        {
+          "main": "Ankusano-Elaian",
+          "second": "Casa-Mahean",
+          "speakers": 2371951.0,
+          "km2": 372007.0
+        },
+        {
+          "main": "Irasumi",
+          "second": "Alzuria-Ayuman",
+          "speakers": 2345000.0,
+          "km2": 294170.0
+        }
+      ]
+    },
+    {
+      "year": 1765,
+      "file": "1765.png",
+      "bilingualShare": 0.014,
+      "bilingualKm2": 5016920.0,
+      "pairs": [
+        {
+          "main": "Kuhn",
+          "second": "Ankusano-Elaian",
+          "speakers": 4813633.0,
+          "km2": 581012.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "Tainabide",
+          "speakers": 112581.0,
+          "km2": 43859.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Casa-Mahean",
+          "speakers": 96990.0,
+          "km2": 76457.0
+        },
+        {
+          "main": "Irasumi",
+          "second": "Dahen-Kino",
+          "speakers": 40456.0,
+          "km2": 9765.0
+        },
+        {
+          "main": "Amnant",
+          "second": "Alzuria-Ayuman",
+          "speakers": 39564.0,
+          "km2": 8259.0
+        },
+        {
+          "main": "older peoples",
+          "second": "Alzuria-Ayuman",
+          "speakers": 34714.0,
+          "km2": 1667978.0
+        },
+        {
+          "main": "Tainabide",
+          "second": "Alzuria-Ayuman",
+          "speakers": 34558.0,
+          "km2": 38005.0
+        },
+        {
+          "main": "Ankusano-Elaian",
+          "second": "older peoples",
+          "speakers": 28895.0,
+          "km2": 263076.0
+        },
+        {
+          "main": "Arten",
+          "second": "Alzuria-Ayuman",
+          "speakers": 26767.0,
+          "km2": 28585.0
+        },
+        {
+          "main": "Dahen-Kino",
+          "second": "Zanalaric",
+          "speakers": 25292.0,
+          "km2": 13440.0
+        },
+        {
+          "main": "Alzuria-Ayuman",
+          "second": "older peoples",
+          "speakers": 22874.0,
+          "km2": 101804.0
+        },
+        {
+          "main": "older peoples",
+          "second": "Ankusano-Elaian",
+          "speakers": 18178.0,
+          "km2": 217592.0
+        }
+      ]
+    }
+  ],
+  "families": [
+    {
+      "name": "Isu-Omelic",
+      "rgb": [
+        206,
+        186,
+        130
+      ]
+    },
+    {
+      "name": "Alzuria-Ayuman",
+      "rgb": [
+        117,
+        174,
+        178
+      ]
+    },
+    {
+      "name": "Tainabide",
+      "rgb": [
+        228,
+        155,
+        75
+      ]
+    },
+    {
+      "name": "Dahen-Kino",
+      "rgb": [
+        94,
+        81,
+        78
+      ]
+    },
+    {
+      "name": "Zanalaric",
+      "rgb": [
+        175,
+        128,
+        128
+      ]
+    },
+    {
+      "name": "Tabber-Nij",
+      "rgb": [
+        118,
+        132,
+        102
+      ]
+    },
+    {
+      "name": "Ankusano-Elaian",
+      "rgb": [
+        224,
+        199,
+        89
+      ]
+    },
+    {
+      "name": "Pyrru-Kanqer",
+      "rgb": [
+        114,
+        150,
+        204
+      ]
+    },
+    {
+      "name": "Casa-Mahean",
+      "rgb": [
+        168,
+        178,
+        103
+      ]
+    },
+    {
+      "name": "Kuhn",
+      "rgb": [
+        247,
+        168,
+        168
+      ]
+    },
+    {
+      "name": "Irasumi",
+      "rgb": [
+        167,
+        144,
+        204
+      ]
+    },
+    {
+      "name": "Quaians",
+      "rgb": [
+        245,
+        243,
+        222
+      ]
+    },
+    {
+      "name": "Amnant",
+      "rgb": [
+        218,
+        255,
+        127
+      ]
+    },
+    {
+      "name": "Arten",
+      "rgb": [
+        216,
+        136,
+        125
+      ]
+    },
+    {
+      "name": "older peoples",
+      "rgb": [
+        160,
+        150,
+        135
+      ]
+    }
+  ]
+}

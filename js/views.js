@@ -58,6 +58,8 @@ import { render as renderNameMeanings } from './views/name-meanings.js';
 import { render as renderSigns } from './views/signs.js';
 import { render as renderDrift } from './views/drift.js';
 import { render as renderSpread } from './views/spread.js';
+import { render as renderBilingual } from './views/bilingual.js';
+import { render as renderRulers } from './views/rulers.js';
 
 /**
  * The views by what they are for (DJ, 31 Oct 2026: "there's so many pages and
@@ -82,6 +84,8 @@ export const TABS = [
     { id: 'map', label: 'Language map', group: 'Maps', render: renderMap, needs: ['shapes', 'atlas'], about: 'Who speaks what in each country in 1765, and its chief cities in its own language.' },
     { id: 'typology', label: 'Typology maps', group: 'Maps', render: renderTypology, needs: ['shapes', 'atlas', 'views', 'earthShapes', 'earth'], about: 'Word order, cases, tone and more across Andah, with Earth beneath on the same scale.' },
     { id: 'drift', label: 'How different are they', group: 'Maps', render: renderDrift, needs: ['shapes', 'atlas', 'views'], about: 'Each living language coloured by how far its basic words and sounds have drifted from its mother or its proto-language, ranked, beside Earth\u2019s rates.' },
+{ id: 'bilingual', label: 'Bilingual zones', group: 'Maps', render: renderBilingual, needs: [], about: 'Where people spoke two languages, century by century from 3000 BFA, from the history simulation.' },
+{ id: 'rulers', label: 'Rulers and ruled', group: 'Maps', render: renderRulers, needs: [], about: 'What the people spoke against what their rulers spoke, and where the borders of rule and of speech disagree, century by century.' },
     { id: 'eras', label: 'Era snapshots', group: 'Maps', render: renderEras, needs: [], about: 'The languages and families of any year, and a few of their words as they then stood.' },
     { id: 'families', label: 'Families', group: 'Families', render: renderFamilies, needs: ['views'], about: 'Every family side by side: speakers, languages living and dead, and its character.' },
     { id: 'relatedness', label: 'Measured relatedness', group: 'Families', render: renderRelatedness, needs: ['views'], about: 'What the words say about who is related to whom, beside the tree as drawn.' },
