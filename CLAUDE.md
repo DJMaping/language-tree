@@ -164,6 +164,66 @@ Key rules (all machine-enforced; violations block the save and name the path):
 - `config.polyglotPath` (optional): full path to `PolyGlot.exe`/`.jar` for the
   launch feature; the `ANDAH_POLYGLOT_PATH` env var overrides it.
 
+## Reading DJ's maps and history (DJ, 18 Dec 2026)
+
+DJ's own account of what his maps mean and what the language history should
+be. He said the through-time simulation "has been shit every time"; these are
+the reasons he gave. Read this before touching `scripts/build_years_*.py`,
+`js/views/history.js` or `js/engine/contact.js`.
+
+- **Colour is a civilisation, not a language and not kinship.** "There isn't
+  directly a connection in colours of cultures. For example, two cultures next
+  to each other could have completely different colours, or the same colour and
+  be different cultures, or the same culture. You kind of just have to guess."
+  Colour groups are a loose hint only: in Ayuma the peoples from Alzuria, from
+  Estijan and from Vestoria each look alike, but Taval (pink) "has barely any
+  similarities, even though all of the alzurian colours are like the purpley
+  pinks".
+- **Grey and white mean lack of knowledge, not lack of language.** Advanced
+  Culture, Embryonic Civilisation and Homo sapiens areas are where Andah's own
+  historians don't know what happened. People lived and spoke there. Simulate
+  what really happened and keep it apart from what the world knows: "when I
+  write it and document it, I will pretend I don't have the knowledge."
+- **Read the words on the maps, not only the colours** (Claude's finding; DJ
+  picked "only colours are read" as one of the faults): country names, bracket
+  tags such as (Ta) and (Em) that mark whose colony or possession a place is,
+  and the event boxes along the bottom.
+- **No hard edges before modern times.** "It's not like there was a boundary
+  where one language just stops and another one begins." There were chains of
+  dialects and many small in-between languages that later died (he named
+  Occitan, and the Balkans in the 1700s: "every other town was a different
+  language"). The app's maps are "too simple".
+- **Peoples spread differently.** The app "treats all cultures the same".
+  Latin and Arabic spread across their empires; Mongolian mostly stayed in
+  Mongolia.
+- **Invention is wanted, at scale.** "I like that they're inventing languages
+  ... it's physically impossible for a human to do the amount of work necessary
+  to make this in depth." (The rule below still stands: never invent history
+  or dates for his real lore names without asking.)
+- **Words should build up slowly from many sources.** "Most of words in English
+  come from all different languages. Meanwhile, an English equivalent would be
+  like 90% stuff that has existed for 100,000 years in this sort of format that
+  you have. And also, the words all appear in one big go instead of slow
+  additions."
+- **Sound and word change:** "it seems good to me, but I don't know enough to
+  know if it's good." He wants an honest check against Earth's families.
+- **No more maps from DJ.** "I won't be able to paint more maps." His only
+  language maps are `data/language-maps/sources/1565 AFA - Ayuma (DJ).png` and
+  his edit of `data/language-maps/AFA/commoners/1765 AFA - commoners.png`.
+  Everything else has to come from a method, tested against those two.
+- **Religion is a guide.** `Documents/Andah Hisotry/Relisogus history` (about
+  31 maps, 3,000 BFA to 1765 AFA) is "more or less accurate"; languages "will
+  kind of follow those ... only if they do on earth". The wiki copy is at
+  `Documents/miraheze-local/Andah-Wiki`.
+- **Measured the same day** (from `data/cache/years/frames.json` and
+  `data/languages.json`): 47 of the 50 commoners keyframes are the app's own
+  starters; on the rulers layer a language over 100,000 km2 halves or doubles
+  in one 5-10 year step 670 times (commoners layer 359); 83 of 543 languages
+  are born in 650 AFA, 70 in 800 and 308 on a round century;
+  `scripts/build_years_commoners.py` has 30 commits, many from 20-22 Oct 2026,
+  each adjusting the spread rules. Claude's reading, not DJ's words: replace
+  the method instead of adjusting it again.
+
 ## When DJ asks you to generate languages/families
 
 - Edit `data/languages.json` directly, then run `npm run validate`. If the app is
