@@ -1275,7 +1275,11 @@ pub fn development(civ_years: f32, settled_years: f32, p: &Params) -> f32 {
 }
 
 fn d_refuge_share() -> f32 { 0.8 }
-fn d_refuge_band() -> u8 { 6 }
+/// Height band from which older peoples are protected. 4 is where the refuge map's highland starts
+/// (refuges.rs HIGHLAND); it was 6 until 21 Dec 2026, which left about 84% of highland unprotected.
+/// DJ, 21 Dec 2026: more old mountain languages, even if the 1765 match drops a little. Earth:
+/// Nichols' residual zones (Linguistic Diversity in Space and Time, 1992), as the Caucasus.
+fn d_refuge_band() -> u8 { 4 }
 fn d_refuge_dev() -> f32 { 0.2 }
 fn d_family_pull() -> f32 { 1.0 }
 fn d_family_pull_from() -> i32 { -2000 }

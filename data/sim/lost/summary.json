@@ -1,94 +1,16 @@
 {
   "_readme": "Lost languages of the steered run, with why each died. Causes come from the run's own record at each language's last century (see sim/src/lost.rs). The sim has no plague, famine or massacre, so no language is recorded as dying of one.",
+  "count": 2138,
   "byCause": {
-    "chain-levelling": 1416,
-    "farmers": 168,
-    "neighbour-spread": 50,
-    "ruled-by-others": 3,
-    "rulers-language": 31,
-    "settlers": 34,
+    "chain-levelling": 1388,
+    "farmers": 182,
+    "neighbour-spread": 67,
+    "ruled-by-others": 8,
+    "rulers-language": 42,
+    "settlers": 64,
     "speakers-gone": 73,
-    "state-levelling": 343
+    "state-levelling": 314
   },
-  "byFamily": {
-    "chain-levelling": {
-      "Alzuria-Ayuman": 108,
-      "Amnant": 13,
-      "Arten": 11,
-      "Casa-Mahean": 32,
-      "Dahen-Kino": 61,
-      "Irasumi": 8,
-      "Isu-Omelic": 86,
-      "Kuhn": 34,
-      "Pyrru-Kanqer": 1,
-      "Quaians": 10,
-      "Tabber-Nij": 4,
-      "Tainabide": 20,
-      "Zanalaric": 2,
-      "older peoples": 1026
-    },
-    "farmers": {
-      "older peoples": 168
-    },
-    "neighbour-spread": {
-      "Alzuria-Ayuman": 9,
-      "Amnant": 32,
-      "Arten": 2,
-      "Quaians": 1,
-      "Tainabide": 4,
-      "older peoples": 2
-    },
-    "ruled-by-others": {
-      "Alzuria-Ayuman": 1,
-      "older peoples": 2
-    },
-    "rulers-language": {
-      "Alzuria-Ayuman": 7,
-      "Arten": 3,
-      "Kuhn": 1,
-      "Tainabide": 1,
-      "older peoples": 19
-    },
-    "settlers": {
-      "Irasumi": 1,
-      "older peoples": 33
-    },
-    "speakers-gone": {
-      "Isu-Omelic": 72,
-      "older peoples": 1
-    },
-    "state-levelling": {
-      "Alzuria-Ayuman": 105,
-      "Amnant": 1,
-      "Arten": 66,
-      "Casa-Mahean": 47,
-      "Dahen-Kino": 68,
-      "Kuhn": 26,
-      "Pyrru-Kanqer": 2,
-      "Quaians": 1,
-      "Zanalaric": 1,
-      "older peoples": 26
-    }
-  },
-  "byMillennium": {
-    "-1000": 215,
-    "-10000": 96,
-    "-11000": 37,
-    "-12000": 7,
-    "-2000": 201,
-    "-3000": 179,
-    "-4000": 130,
-    "-5000": 153,
-    "-6000": 135,
-    "-7000": 118,
-    "-8000": 102,
-    "-9000": 91,
-    "0": 362,
-    "1000": 292
-  },
-  "count": 2118,
-  "earth": "Most Earth language death is gradual shift to a dominant language: speakers live on but children stop learning it (Campbell & Muntzel 1989; Crystal 2000; Nettle & Romaine 2000). Death by loss of speakers (epidemic, genocide: Tasmanian, Taino) is the minority; the sim models only shift, so 'speakers gone' is the only analogue.",
-  "faithHelpedAmongReplaced": 62,
   "labels": {
     "chain-levelling": "Levelled in a dialect chain",
     "farmers": "Farmers outgrew foragers",
@@ -100,10 +22,93 @@
     "state-levelling": "Levelled toward a state's standard",
     "unknown": "Unknown"
   },
-  "languagesWithNamesLeft": 154,
-  "namesLeft": 143,
+  "byMillennium": {
+    "-12000": 8,
+    "-11000": 36,
+    "-10000": 94,
+    "-9000": 95,
+    "-8000": 100,
+    "-7000": 118,
+    "-6000": 134,
+    "-5000": 149,
+    "-4000": 127,
+    "-3000": 175,
+    "-2000": 195,
+    "-1000": 214,
+    "0": 367,
+    "1000": 326
+  },
   "wordMethod": {
-    "family: chart relative's words plus sound changes of its own": 841,
-    "older people: invented from its own sound inventory, no ancestry on the chart": 1277
+    "family: chart relative's words plus sound changes of its own": 845,
+    "older people: invented from its own sound inventory, no ancestry on the chart": 1293
+  },
+  "faithHelpedAmongReplaced": 100,
+  "languagesWithNamesLeft": 148,
+  "namesLeft": 181,
+  "earth": "Most Earth language death is gradual shift to a dominant language: speakers live on but children stop learning it (Campbell & Muntzel 1989; Crystal 2000; Nettle & Romaine 2000). Death by loss of speakers (epidemic, genocide: Tasmanian, Taino) is the minority; the sim models only shift, so 'speakers gone' is the only analogue.",
+  "byFamily": {
+    "chain-levelling": {
+      "Alzuria-Ayuman": 100,
+      "Amnant": 11,
+      "Arten": 10,
+      "Casa-Mahean": 32,
+      "Dahen-Kino": 56,
+      "Irasumi": 8,
+      "Isu-Omelic": 86,
+      "Kuhn": 36,
+      "Pyrru-Kanqer": 4,
+      "Quaians": 11,
+      "Tabber-Nij": 5,
+      "Tainabide": 22,
+      "Zanalaric": 5,
+      "older peoples": 1002
+    },
+    "farmers": {
+      "older peoples": 182
+    },
+    "neighbour-spread": {
+      "Alzuria-Ayuman": 17,
+      "Amnant": 33,
+      "Irasumi": 3,
+      "Kuhn": 5,
+      "Quaians": 3,
+      "Tainabide": 3,
+      "older peoples": 3
+    },
+    "ruled-by-others": {
+      "Alzuria-Ayuman": 1,
+      "older peoples": 7
+    },
+    "rulers-language": {
+      "Alzuria-Ayuman": 8,
+      "Ankusano-Elaian": 1,
+      "Dahen-Kino": 1,
+      "Kuhn": 2,
+      "Pyrru-Kanqer": 1,
+      "older peoples": 29
+    },
+    "settlers": {
+      "Casa-Mahean": 1,
+      "Dahen-Kino": 2,
+      "Irasumi": 3,
+      "Kuhn": 8,
+      "older peoples": 50
+    },
+    "speakers-gone": {
+      "Isu-Omelic": 72,
+      "older peoples": 1
+    },
+    "state-levelling": {
+      "Alzuria-Ayuman": 104,
+      "Ankusano-Elaian": 3,
+      "Arten": 63,
+      "Casa-Mahean": 41,
+      "Dahen-Kino": 59,
+      "Kuhn": 20,
+      "Pyrru-Kanqer": 2,
+      "Tabber-Nij": 1,
+      "Zanalaric": 2,
+      "older peoples": 19
+    }
   }
 }
