@@ -36,6 +36,41 @@
 
 /// Years of one civ's rule before a written people takes its script (script-history.js's lag under a ruler).
 const RULE_LAG: i32 = 130;
+/// Years a state stands before it writes, in its neighbours' script, where its own language has none.
+const LASTING: i32 = 300;
+
+/// DJ's 1765 countries (data/canon/country-shapes.json) and the land cells inside each.
+fn country_cells(land: &Land) -> Result<(Vec<String>, Vec<Vec<u32>>)> {
+    let v: Value = serde_json::from_str(&std::fs::read_to_string(root().join("data/canon/country-shapes.json"))?)?;
+    let (mut names, mut cells) = (vec![], vec![]);
+    for (name, polys) in v["shapes"].as_object().into_iter().flatten() {
+        let rings: Vec<Vec<(f64, f64)>> = polys.as_array().into_iter().flatten()
+            .map(|r| r.as_array().into_iter().flatten().map(|p| (p[0].as_f64().unwrap_or(0.0), p[1].as_f64().unwrap_or(0.0))).collect()).collect();
+        let (mut x0, mut x1, mut y0, mut y1) = (f64::MAX, f64::MIN, f64::MAX, f64::MIN);
+        for r in &rings { for &(a, b) in r { x0 = x0.min(a); x1 = x1.max(a); y0 = y0.min(b); y1 = y1.max(b); } }
+        let mut list = vec![];
+        for gy in (((90.0 - y1) / 0.36).floor().max(0.0) as usize)..=(((90.0 - y0) / 0.36).ceil() as usize).min(GH - 1) {
+            for gx in (((x0 + 180.0) / 0.36).floor().max(0.0) as usize)..=(((x1 + 180.0) / 0.36).ceil() as usize).min(GW - 1) {
+                let (lon, lat) = ((gx as f64 + 0.5) * 0.36 - 180.0, 90.0 - (gy as f64 + 0.5) * 0.36);
+                let mut inside = false;
+                for r in &rings {
+                    if r.is_empty() { continue; }
+                    let mut j = r.len() - 1;
+                    for i in 0..r.len() {
+                        let (xi, yi, xj, yj) = (r[i].0, r[i].1, r[j].0, r[j].1);
+                        if (yi > lat) != (yj > lat) && lon < (xj - xi) * (lat - yi) / (yj - yi) + xi { inside = !inside; }
+                        j = i;
+                    }
+                }
+                let li = land.of_grid[gy * GW + gx];
+                if inside && li != u32::MAX { list.push(li); }
+            }
+        }
+        names.push(name.clone());
+        cells.push(list);
+    }
+    Ok((names, cells))
+}
 use crate::chart::{Chart, Targets};
 use crate::grid::*;
 use crate::langs::History;
@@ -168,18 +203,53 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, chart: &Chart, t: 
         let p = &f.polities[pi - 1];
         if p.kind != crate::prep::Kind::Civ || p.civ < 0 { None } else { Some(p.civ) }
     };
+    // each land cell's colonial owners, in order: (from, the mother's chart language, the year it stopped owning it)
+    let mut colony_of: Vec<Vec<(i32, usize, i32)>> = vec![vec![]; land.n];
+    for c in crate::colonies::build(land, &fr, &crate::sim::home_masses(land, &fr))? {
+        for o in &c.owners {
+            let Some(m) = o.mother_lang.as_ref().and_then(|id| chart.index.get(id).cloned()) else { continue };
+            for &i in &c.cells { colony_of[i as usize].push((o.from, m, o.until.unwrap_or(i32::MAX))); }
+        }
+    }
+    for v in colony_of.iter_mut() { v.sort(); }
+    // how long a civ has stood by a year (its first frame on DJ's maps)
+    let civ_from: Vec<i32> = fr.civs.iter().map(|c| civs_json["civs"][&c.key]["from"].as_i64().map(|v| v as i32).unwrap_or(i32::MAX)).collect();
+    let civ_years = |cv: i32, yr: i32| -> i32 { civ_from.get(cv as usize).map_or(0, |&f| yr - f) };
+    // DJ's 1765 countries and their official languages (the chart's `areas`)
+    let (country_names, country_cells) = country_cells(land)?;
+    let doc: Value = serde_json::from_str(&std::fs::read_to_string(root().join("data/languages.json"))?)?;
+    let mut officials: Vec<(usize, Vec<usize>)> = vec![];
+    for (ci, name) in country_names.iter().enumerate() {
+        let langs: Vec<usize> = doc["languages"].as_array().into_iter().flatten()
+            .filter(|l| l["areas"].as_array().map_or(false, |a| a.iter().any(|a| a["state"].as_str() == Some(name) && a["role"].as_str() == Some("official"))))
+            .filter_map(|l| l["id"].as_str().and_then(|id| chart.index.get(id).cloned())).collect();
+        if !langs.is_empty() { officials.push((ci, langs)); }
+    }
+    // ANDAH_PROBE="year:lon:lat[:tag],...": print how those places got their script (for DJ's notes on the maps)
+    let probe: Vec<(i32, usize, String)> = std::env::var("ANDAH_PROBE").unwrap_or_default().split(',').filter_map(|p| {
+        let f: Vec<&str> = p.trim().split(':').collect();
+        if f.len() < 3 { return None; }
+        let (yr, lon, lat): (i32, f64, f64) = (f[0].parse().ok()?, f[1].parse().ok()?, f[2].parse().ok()?);
+        let (x, y) = (((lon + 180.0) / 0.36) as usize, ((90.0 - lat) / 0.36) as usize);
+        let i = land.of_grid.get(y.min(GH - 1) * GW + x.min(GW - 1)).cloned().filter(|&o| o != u32::MAX)? as usize;
+        Some((yr, i, f.get(3).map_or(p.to_string(), |t| t.to_string())))
+    }).collect();
     for (k, snap) in run.snapshots.iter().enumerate() {
         let yr = snap.year;
-        if yr % 100 != 0 && yr != 1765 { continue; }
+        if yr % 100 != 0 && yr != 1765 && !probe.iter().any(|p| p.0 == yr) { continue; }
         // per cell: Some(line, reason) | None (unwritten)
         let mut memo: HashMap<(u32, i32), Option<(usize, String)>> = HashMap::new();
         // the ruling civ's script this century, from the latest rulers map at or before it
         let frame = fr.frames.iter().rev().find(|f| f.year <= yr);
-        let mut civ_memo: HashMap<i32, Option<usize>> = HashMap::new();
+        // each civ's script this century (its language in civs.json, where that language writes)
+        let civ_lines: Vec<Option<usize>> = civ_lang.iter().map(|c| c.and_then(|c| sh.script(chart, chart_at(c as u32, yr), yr).map(|(li, _)| li))).collect();
+        let civ_line = |cv: i32| -> Option<usize> { civ_lines.get(cv as usize).cloned().flatten() };
         let mut ruled_unknown = 0usize;
         let mut switched = 0f64;
         let mut switches: HashMap<(String, String, String, String), f64> = HashMap::new();
         let mut cell: Vec<Option<(usize, String)>> = vec![None; land.n];
+        let mut who: Vec<Option<usize>> = vec![None; land.n];
+        let mut civ_of: Vec<Option<i32>> = vec![None; land.n];
         let mut area = vec![0f64; nl];
         let mut by_reason: BTreeMap<String, f64> = BTreeMap::new();
         let (mut unw, mut tot) = (0f64, 0f64);
@@ -192,21 +262,20 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, chart: &Chart, t: 
                 resolve(l).and_then(|c| { let ci = chart_at(c, yr); sh.script(chart, ci, yr).map(|(li, why)| (li, why.to_string())) })
             }).clone();
             let civ = frame.and_then(|f| civ_at(f, i));
-            let ruled = civ.and_then(|cv| *civ_memo.entry(cv).or_insert_with(|| {
-                let c = civ_lang.get(cv as usize).cloned().flatten()?;
-                sh.script(chart, chart_at(c as u32, yr), yr).map(|(li, _)| li)
-            }));
+            let ruled = civ.and_then(civ_line);
             // a people with a script of its own, its colonists', its faith's, or one script-history.json
             // already gives it from a ruler, keeps it under foreign rule: the Roman East kept Greek, Egypt
             // Demotic under the Achaemenids, the Ottomans' Christians Greek, Cyrillic and Armenian
             // a written people takes the ruler's script only after generations of the same rule (RULE_LAG years, as
             // script-history.js): Iberian and Etruscan gave way to Latin some two centuries into Roman rule, while
             // unwritten Gaul took Latin within the first
-            let held = |cv: i32| fr.frames.iter().filter(|f| f.year > yr - RULE_LAG && f.year <= yr).all(|f| civ_at(f, i) == Some(cv))
+            // the same SCRIPT ruling the place all that time, whoever wrote it (DJ, 21 Dec 2026, on New Ayre: Passonians
+            // and then Valossians both wrote Old Passonin, and the change of ruler sent the land back to Saetnde for a century)
+            let held = |li: usize| fr.frames.iter().filter(|f| f.year > yr - RULE_LAG && f.year <= yr).all(|f| civ_at(f, i).and_then(civ_line) == Some(li))
                 && fr.frames.iter().any(|f| f.year <= yr - RULE_LAG + 10);
             let r = match (ruled, r) {
                 (Some(li), Some((lo, why))) if lo == li || matches!(why.as_str(), "own" | "colony" | "rule" | "religion") => Some((lo, why)),
-                (Some(_), Some((lo, why))) if !held(civ.unwrap_or(-1)) => Some((lo, why)),
+                (Some(li), Some((lo, why))) if !held(li) => Some((lo, why)),
                 (Some(li), old) => {
                     if !snap.known[i] { ruled_unknown += 1; }
                     if let Some((lo, why)) = &old {
@@ -222,8 +291,165 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, chart: &Chart, t: 
                 Some((li, why)) => { area[*li] += km; *by_reason.entry(why.clone()).or_default() += km; }
                 None => unw += km,
             }
+            if let Some(tag) = probe.iter().find(|(py, pi, _)| *py == yr && *pi == i).map(|p| &p.2) {
+                let c = resolve(l);
+                let ca = c.map(|c| chart_at(c, yr));
+                let own = memo.get(&(l, 0)).cloned().flatten();
+                let nm = |li: usize| sh.lines[li].name.clone();
+                eprintln!("PROBE {tag} {yr}: run lang {l} (born {}), chart {:?} -> alive {:?}, own script {:?}; civ {:?} (lang {:?}) script {:?}; held {}; final {:?}",
+                    h.langs[l as usize].born, c.map(|c| chart.langs[c as usize].id.clone()), ca.map(|a| chart.langs[a].id.clone()),
+                    own.as_ref().map(|(li, w)| format!("{} ({w})", nm(*li))),
+                    civ.map(|cv| fr.civs[cv as usize].name.clone()), civ.and_then(|cv| civ_lang.get(cv as usize).cloned().flatten()).map(|c| chart.langs[c].id.clone()),
+                    ruled.map(nm), ruled.map_or(false, |li| held(li)), r.as_ref().map(|(li, w)| format!("{} ({w})", nm(*li))));
+            }
+            who[i] = resolve(l).map(|c| chart_at(c, yr));
+            civ_of[i] = civ;
             cell[i] = r;
         }
+        let weak = |r: &Option<(usize, String)>| match r { None => true, Some((_, w)) => w == "family" || w == "neighbour" };
+        let live = |i: usize| h.labels[k][i] != u32::MAX && snap.pop[i] > 0.0;
+        // a colony writes its colonists' script at once where its own speech wrote none, or only through family or a
+        // neighbour (DJ, 21 Dec 2026: "a lot of this area in the north was colonies by Emera, they would not be using the
+        // dark blue script"; after colonisation Acrola writes Saetnde "or the scripts of their colonisers"), and keeps it
+        // after independence, as Africa and the Americas kept Latin
+        for i in 0..land.n {
+            if !live(i) || !weak(&cell[i]) { continue; }
+            let Some(o) = colony_of[i].iter().filter(|o| o.0 <= yr).last() else { continue };
+            if let Some((li, _)) = sh.script(chart, chart_at(o.1 as u32, yr.min(o.2)), yr.min(o.2)) {
+                if sh.lines[li].year <= yr { cell[i] = Some((li, "colony".to_string())); }
+            }
+        }
+        // a script kept in a colony while its home no longer writes it gives way to the ruler's (DJ, on Vesozata in
+        // 1600: "Acranan writing exists here but goes extinct in its home of Acrana? what?")
+        let mut home = vec![false; nl];
+        for i in 0..land.n { if let Some((li, w)) = &cell[i] { if w != "colony" { home[*li] = true; } } }
+        for i in 0..land.n {
+            let Some((li, w)) = &cell[i] else { continue };
+            if w != "colony" || home[*li] || colony_of[i].iter().any(|o| o.0 <= yr) { continue; }
+            if let Some(r) = civ_of[i].and_then(civ_line) { cell[i] = Some((r, "rule".to_string())); }
+        }
+        // a state that has lasted LASTING years writes, in the script most written on its borders, where its own
+        // language has none (DJ: "why no writing here?" on Carraam's land in 1000 and 1100 AFA): on Earth nearly every
+        // lasting state became literate through a neighbour, as Japan through Chinese and the Gauls through Greek
+        {
+            let mut border: HashMap<i32, HashMap<usize, f64>> = HashMap::new();
+            for i in 0..land.n {
+                let Some(cv) = civ_of[i] else { continue };
+                if civ_line(cv).is_some() || civ_years(cv, yr) < LASTING { continue; }
+                let (gx, gy) = (land.x[i] as i32, land.y[i] as i32);
+                for (dx, dy) in [(1, 0), (-1, 0), (0, 1), (0, -1)] {
+                    let (xx, yy) = (gx + dx * 3, gy + dy * 3);
+                    if xx < 0 || yy < 0 || xx >= GW as i32 || yy >= GH as i32 { continue; }
+                    let o = land.of_grid[yy as usize * GW + xx as usize];
+                    if o == u32::MAX || civ_of[o as usize] == Some(cv) { continue; }
+                    if let Some((li, _)) = &cell[o as usize] { *border.entry(cv).or_default().entry(*li).or_default() += land.km2[o as usize] as f64; }
+                }
+            }
+            let pick: HashMap<i32, usize> = border.into_iter().filter_map(|(cv, m)| m.into_iter().max_by(|a, b| a.1.partial_cmp(&b.1).unwrap().then(b.0.cmp(&a.0))).map(|(li, _)| (cv, li))).collect();
+            for i in 0..land.n {
+                if !live(i) || cell[i].is_some() { continue; }
+                if let Some(&li) = civ_of[i].and_then(|cv| pick.get(&cv)) { cell[i] = Some((li, "neighbour".to_string())); }
+            }
+        }
+        // proto-writing gives way to a full script written in the same state: a people that only ever marked things
+        // with signs takes the state's letters (DJ, on Sattle in 1700: after colonisation most of these languages
+        // "would use the Saetnde script, or the scripts of their colonisers"), as Earth's last proto-writing did
+        {
+            let proto = |li: usize| sh.lines[li].name.contains("proto-writing");
+            let mut full: HashMap<i32, HashMap<usize, f64>> = HashMap::new();
+            for i in 0..land.n { if let (Some(cv), Some((li, _))) = (civ_of[i], &cell[i]) { if !proto(*li) { *full.entry(cv).or_default().entry(*li).or_default() += land.km2[i] as f64; } } }
+            let top: HashMap<i32, usize> = full.into_iter().filter_map(|(cv, m)| m.into_iter().max_by(|a, b| a.1.partial_cmp(&b.1).unwrap().then(b.0.cmp(&a.0))).map(|(li, _)| (cv, li))).collect();
+            for i in 0..land.n {
+                let Some((li, _)) = &cell[i] else { continue };
+                if !proto(*li) || !weak(&cell[i]) { continue; }
+                if let Some(&t) = civ_of[i].and_then(|cv| top.get(&cv)) { cell[i] = Some((t, "state".to_string())); }
+            }
+        }
+        // one language, one script in a state (DJ, on Pelugrotoa in 1765: "it's not common to see the same language
+        // written in different scripts in the same countries"): each language takes, across a civ, the script most of
+        // its written land in that civ uses
+        {
+            let mut votes: HashMap<(usize, i32), HashMap<usize, f64>> = HashMap::new();
+            for i in 0..land.n {
+                if let (Some(w), Some(cv), Some((li, _))) = (who[i], civ_of[i], &cell[i]) { *votes.entry((w, cv)).or_default().entry(*li).or_default() += land.km2[i] as f64; }
+            }
+            let best: HashMap<(usize, i32), usize> = votes.into_iter().filter_map(|(key, m)| m.into_iter().max_by(|a, b| a.1.partial_cmp(&b.1).unwrap().then(b.0.cmp(&a.0))).map(|(li, _)| (key, li))).collect();
+            for i in 0..land.n {
+                if !live(i) { continue; }
+                let (Some(w), Some(cv)) = (who[i], civ_of[i]) else { continue };
+                let Some(&li) = best.get(&(w, cv)) else { continue };
+                match &cell[i] { Some((lo, _)) if *lo == li => {} Some((_, why)) => { let why = why.clone(); cell[i] = Some((li, why)); } None => cell[i] = Some((li, "state".to_string())) }
+            }
+        }
+        // in 1765, a country of DJ's writes its official language's script wherever its speech has none of its own
+        // (DJ: "all of Yihnurda should use the Yihnurda script")
+        if yr == 1765 {
+            for (ci, langs) in &officials {
+                let mut m: HashMap<usize, f64> = HashMap::new();
+                for &i in &country_cells[*ci] { let i = i as usize; if let (Some(w), Some((li, _))) = (who[i], &cell[i]) { if langs.contains(&w) { *m.entry(*li).or_default() += land.km2[i] as f64; } } }
+                // a full script before proto-writing: the official language's own if it has one, else the country's commonest
+                let proto = |li: usize| sh.lines[li].name.contains("proto-writing");
+                if m.keys().all(|&li| proto(li)) {
+                    let mut f: HashMap<usize, f64> = HashMap::new();
+                    for &i in &country_cells[*ci] { if let Some((li, _)) = &cell[i as usize] { if !proto(*li) { *f.entry(*li).or_default() += land.km2[i as usize] as f64; } } }
+                    if !f.is_empty() { m = f; }
+                }
+                let li = m.into_iter().max_by(|a, b| a.1.partial_cmp(&b.1).unwrap().then(b.0.cmp(&a.0))).map(|e| e.0)
+                    .or_else(|| langs.iter().find_map(|&c| sh.script(chart, c, yr).map(|e| e.0)));
+                let Some(li) = li else { continue };
+                for &i in &country_cells[*ci] {
+                    let i = i as usize;
+                    if !live(i) { continue; }
+                    // only a people writing a script of its own keeps it: the state's letters reach everyone else
+                    let ours = who[i].map_or(false, |w| langs.contains(&w));
+                    let own = matches!(&cell[i], Some((_, w)) if w == "own");
+                    if ours || !own { if cell[i].as_ref().map(|c| c.0) != Some(li) { cell[i] = Some((li, "state".to_string())); } }
+                }
+            }
+        }
+        // and again, for what the country's letters brought into a state
+        {
+            let proto = |li: usize| sh.lines[li].name.contains("proto-writing");
+            let mut full: HashMap<i32, HashMap<usize, f64>> = HashMap::new();
+            for i in 0..land.n { if let (Some(cv), Some((li, _))) = (civ_of[i], &cell[i]) { if !proto(*li) { *full.entry(cv).or_default().entry(*li).or_default() += land.km2[i] as f64; } } }
+            let top: HashMap<i32, usize> = full.into_iter().filter_map(|(cv, m)| m.into_iter().max_by(|a, b| a.1.partial_cmp(&b.1).unwrap().then(b.0.cmp(&a.0))).map(|(li, _)| (cv, li))).collect();
+            for i in 0..land.n {
+                let Some((li, _)) = &cell[i] else { continue };
+                if !proto(*li) || !weak(&cell[i]) { continue; }
+                if let Some(&t) = civ_of[i].and_then(|cv| top.get(&cv)) { cell[i] = Some((t, "state".to_string())); }
+            }
+        }
+        // the map's areas, now final
+        area.iter_mut().for_each(|a| *a = 0.0);
+        by_reason.clear();
+        unw = 0.0;
+        for i in 0..land.n {
+            if !live(i) { continue; }
+            match &cell[i] { Some((li, why)) => { area[*li] += land.km2[i] as f64; *by_reason.entry(why.clone()).or_default() += land.km2[i] as f64; } None => unw += land.km2[i] as f64 }
+        }
+        // the land round each probed place: who speaks what, and what it writes, by area
+        for (_, pi, tag) in probe.iter().filter(|p| p.0 == yr) {
+            let (px, py) = (land.x[*pi] as i32, land.y[*pi] as i32);
+            let mut tally: BTreeMap<String, f64> = BTreeMap::new();
+            let mut tot = 0f64;
+            for i in 0..land.n {
+                let (dx, dy) = (land.x[i] as i32 - px, land.y[i] as i32 - py);
+                if dx * dx + dy * dy > 36 || h.labels[k][i] == u32::MAX || snap.pop[i] <= 0.0 { continue; }
+                let km = land.km2[i] as f64;
+                tot += km;
+                let civ = civ_of[i].map_or("-".to_string(), |cv| fr.civs[cv as usize].name.clone());
+                let sc = cell[i].as_ref().map_or("unwritten".to_string(), |(li, w)| format!("{} ({w})", sh.lines[*li].name));
+                *tally.entry(format!("{} | civ {civ} | {sc}", who[i].map_or("?".to_string(), |a| chart.langs[a].id.clone()))).or_default() += km;
+            }
+            let mut v: Vec<_> = tally.into_iter().collect();
+            v.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap());
+            for (key, km) in v.iter().take(6) { eprintln!("AREA {tag} {yr}: {:>3.0}%  {key}", 100.0 * km / tot); }
+            let mut by: BTreeMap<String, f64> = BTreeMap::new();
+            if let Some((li, _)) = &cell[*pi] { for i in 0..land.n { if let Some((lo, w)) = &cell[i] { if lo == li { *by.entry(format!("{} {}", w, who[i].map_or("?".into(), |a| chart.langs[a].id.clone()))).or_default() += land.km2[i] as f64 / 1000.0; } } } }
+            let mut by: Vec<_> = by.into_iter().collect(); by.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap());
+            eprintln!("LINE {tag} {yr}: colony owners here {:?}; this script elsewhere (kkm2): {:?}", colony_of[*pi].iter().map(|o| (o.0, chart.langs[o.1].id.clone(), o.2)).collect::<Vec<_>>(), by.iter().take(6).map(|(a, b)| format!("{a} {b:.0}")).collect::<Vec<_>>());
+        }
+        if !probe.is_empty() { continue; } // probing writes nothing
         if area.iter().sum::<f64>() <= 0.0 && first_written.is_none() { continue; }
         first_written.get_or_insert(yr);
         let mut img = RgbImage::from_pixel(GW as u32 * scale, GH as u32 * scale, Rgb(SEA));
@@ -329,6 +555,7 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, chart: &Chart, t: 
                 sw.iter().take(if yr == 1765 || yr == 1200 || yr == 400 { 10 } else { 3 }).map(|((c, a, w, b), km)| format!("{c}: {a} ({w}) -> {b} {:.0}k", km / 1000.0)).collect::<Vec<_>>().join("; "));
         }
     }
+    if !probe.is_empty() { return Ok(()); }
     // GIF
     {
         use image::codecs::gif::{GifEncoder, Repeat};

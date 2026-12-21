@@ -844,6 +844,21 @@ Land switched from a family or neighbour script to the ruler's is under
 and 19.5 million in 1765 (largest: Valossians, Saetnde -> Old Passonin,
 7.9 million; both Alzurian-line, so the hue barely moves).
 
+**DJ's 13 notes (21 Dec 2026)** changed the rules after the cell pass, in this order:
+the 130-year clock counts years under the same SCRIPT, not the same ruler (New Ayre
+flickered back to Saetnde when the Valossians took over from the Passonians, both
+writing Old Passonin); a colony on the maps (`colonies::build`'s owners) writes its
+colonisers' script at once where its speech had none or only a family or neighbour
+script, and keeps it after independence; a colony's script with no home left gives way
+to the ruler's; a civ standing 300 years whose language writes nothing takes the script
+most written on its borders (Carraam); proto-writing held through family gives way to
+the commonest full script in its state; one language writes one script in a civ (its
+majority there); in 1765 each of DJ's countries writes its official language's script
+except where a people writes its own (Yihnurda); then proto-writing again. The
+Ayuman "Sursians" (515-690) were matched to Quia's Sursian by name; civs.json now
+gives them Femere. `ANDAH_PROBE="year:lon:lat[:tag],..."` prints how places got their
+script and the land round them, and writes nothing.
+
 ## Reading the yearly maps: a fix (20 Dec 2026)
 
 `prep::read_frame` dropped any colour within 14 of the sea's blue as sea, and

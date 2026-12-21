@@ -7,7 +7,7 @@
   },
   "proposals": [
     {
-      "include": true,
+      "include": false,
       "nameIsLabel": true,
       "colony": "Trian",
       "group": "Ihner",
@@ -36,10 +36,11 @@
         "dateBasis": "estimate",
         "dateSource": "DJ's yearly maps: (As) tag on Trian 1170-1195, gone 1200",
         "notes": "Colonial daughter, proposed from DJ's yearly maps (data/sim/steered/colonies.json): Trian carried Ashain's tag (As) on the maps from 1170 to 1195; it is gone on the 1200 map, so it was independent by 1200. DJ's rule (20 Dec 2026): a colony independent before 1615 becomes its own language at independence. \"Trian Ashani\" is a descriptive label, not a canon name. Trian (1170-1195, 7 maps, 386,174 km²)."
-      }
+      },
+      "djDecision": "DJ, 21 Dec 2026: removed (\"these are not real\" for the Ashani splits; Easuhuran Emaran dropped)"
     },
     {
-      "include": true,
+      "include": false,
       "nameIsLabel": true,
       "colony": "Ihner",
       "group": "Ihner",
@@ -67,7 +68,8 @@
         "dateBasis": "estimate",
         "dateSource": "DJ's yearly maps: (As) tag on Ihner 1200-1255, gone 1260",
         "notes": "Colonial daughter, proposed from DJ's yearly maps (data/sim/steered/colonies.json): Ihner carried Ashain's tag (As) on the maps from 1200 to 1255; it is gone on the 1260 map, so it was independent by 1260. DJ's rule (20 Dec 2026): a colony independent before 1615 becomes its own language at independence. \"Ihner Ashani\" is a descriptive label, not a canon name. Ihner (1200-1255, 12 maps, 551,870 km²)."
-      }
+      },
+      "djDecision": "DJ, 21 Dec 2026: removed (\"these are not real\" for the Ashani splits; Easuhuran Emaran dropped)"
     },
     {
       "include": true,
@@ -536,7 +538,7 @@
       }
     },
     {
-      "include": true,
+      "include": false,
       "nameIsLabel": true,
       "colony": "Easuhuran land at 472,154",
       "group": "Gaeiya",
@@ -564,7 +566,8 @@
         "dateBasis": "estimate",
         "dateSource": "DJ's yearly maps: (Em) tag on Easuhuran land at 472,154 1545-1590, gone 1595",
         "notes": "Colonial daughter, proposed from DJ's yearly maps (data/sim/steered/colonies.json): Easuhuran land at 472,154 carried Emara's tag (Em) on the maps from 1545 to 1590; it is gone on the 1595 map, so it was independent by 1595. DJ's rule (20 Dec 2026): a colony independent before 1615 becomes its own language at independence. \"Easuhuran Emaran\" is a descriptive label, not a canon name. Easuhuran land at 472,154 (1545-1590, 20 maps, 167,624 km²)."
-      }
+      },
+      "djDecision": "DJ, 21 Dec 2026: removed (\"these are not real\" for the Ashani splits; Easuhuran Emaran dropped)"
     }
   ]
 }

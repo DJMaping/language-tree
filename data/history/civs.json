@@ -655,8 +655,9 @@
    "from": 515,
    "to": 690,
    "frames": 36,
-   "lang": "sursian",
-   "how": "auto"
+   "lang": "femere",
+   "how": "place",
+   "note": "Was matched to Quia's Sursian by its name alone; this people ruled in Ayuma (around Walfrei, Verusa), where the land speaks Femere. DJ, 21 Dec 2026, on the 600 AFA script map: \"how did this get here from Quia\"."
   },
   "#0b6a9e|Vulime": {
    "name": "Vulime",
