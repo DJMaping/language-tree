@@ -77,6 +77,7 @@ export function render(el, ctx) {
     const E = earth.languages;
     const earthMain = (iso) => E[earth.countries[iso]] || null;
     const earthValue = (iso) => earthMain(iso)?.v[key] ?? null;
+    const noEarth = living && !earthMeasures[key];
     const showCountries = state.earthLayer !== 'dots';
     const showDots = state.earthLayer !== 'countries';
     const dots = !showDots ? [] : living ? (earthMeasures[key] || []).map(([n, lat, lon, v], i) => ({ key: `m${i}`, lon, lat, color: colorFor(key, v), title: `${n}: ${v}` })) : Object.entries(E)
@@ -130,8 +131,8 @@ export function render(el, ctx) {
         <div class="views-main">
           <h4 class="ty-head">Andah <span class="hint">each country by its main language</span></h4>
           ${andahMap}
-          <h4 class="ty-head">Earth <span class="hint">${showCountries ? 'countries by their main language' : ''}${showCountries && showDots ? ', ' : ''}${showDots ? `${dots.length} ${key === 'kinship' ? 'societies' : 'WALS languages'} as dots` : ''}</span></h4>
-          ${earthMap}
+          ${noEarth ? '<p class="hint">No map of Earth: nobody has counted this for enough languages.</p>' : `<h4 class="ty-head">Earth <span class="hint">${showCountries ? 'countries by their main language' : ''}${showCountries && showDots ? ', ' : ''}${showDots ? `${dots.length} ${key === 'kinship' ? 'societies' : 'WALS languages'} as dots` : ''}</span></h4>
+          ${earthMap}`}
           <h4 class="ty-head">Andah against Earth <span class="hint">share of each</span></h4>
           ${table}
         </div>
@@ -158,14 +159,14 @@ export function render(el, ctx) {
     }
 
     makeZoomable(el.querySelector('.ty-andah'), state, 'andah');
-    makeZoomable(el.querySelector('.ty-earth'), state, 'earth');
+    if (!noEarth) makeZoomable(el.querySelector('.ty-earth'), state, 'earth');
     el.querySelector('#ty-feature').addEventListener('change', (e) => { state.feature = e.target.value; render(el, ctx); });
     el.querySelector('#ty-layer').addEventListener('change', (e) => { state.earthLayer = e.target.value; render(el, ctx); });
     el.querySelector('.ty-andah').addEventListener('click', (e) => {
         const c = e.target.closest('[data-country]');
         if (c) { state.selected = c.getAttribute('data-country'); state.earthSel = null; render(el, ctx); }
     });
-    el.querySelector('.ty-earth').addEventListener('click', (e) => {
+    el.querySelector('.ty-earth')?.addEventListener('click', (e) => {
         const d = e.target.closest('[data-dot]');
         const c = e.target.closest('[data-country]');
         if (d && living) return;   // its name and value are in the dot's title
