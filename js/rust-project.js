@@ -145,7 +145,12 @@ function sounds(x) {
     if (x && typeof x === 'object') for (const k in x) x[k] = sounds(x[k]);
     return x;
 }
-const LAZY = ['histories', 'founding'];
+/**
+ * The keys that cross only when first read: the histories, the founding state, the words, the loans and the
+ * paradigm (all but a few kilobytes of a state). Many views read only a state's sounds or grammar (the panel's vowel
+ * space walks every ancestor for its inventory), and then the words never cross.
+ */
+const LAZY = ['histories', 'founding', 'entries', 'loansReceived', 'paradigm'];
 const GLOSS = new Map(DERIVATIONS.map((d) => [d.key, d.gloss]));
 
 /** A romanisation's `spell` from its `map` and `toneMark`: buildRomanisation's own speller, over these tables. */
@@ -228,7 +233,7 @@ export function rustProjectFor(model, rootId, presentYear, config, tree) {
                     if (!had) {
                         ensureWorld(model, presentYear, rootId);
                         const got = sounds(ENGINE.call('world.state', { id, keys: [k], compact: true, ...at }) || {})[k];
-                        v = k === 'histories' ? toMap(got || []) : revive(got, model);
+                        v = k === 'histories' ? toMap(got || []) : k === 'founding' ? revive(got, model) : got;
                         had = true;
                     }
                     return v;
