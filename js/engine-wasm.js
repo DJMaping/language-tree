@@ -69,7 +69,10 @@ export async function loadEngine({ bytes = null, math = 'host', read = null } = 
     };
 
     /** Run the engine's function `name` on `input` (anything JSON.stringify takes); its answer, parsed. */
-    function call(name, input) {
+    function call(name, input) { return JSON.parse(callText(name, input)); }
+
+    /** `call`, its answer as the JSON text the engine wrote (to keep it as it is, js/rust-project.js). */
+    function callText(name, input) {
         const [np, nl] = put(name);
         const [ip, il] = put(JSON.stringify(input ?? null));
         let status;
@@ -86,7 +89,7 @@ export async function loadEngine({ bytes = null, math = 'host', read = null } = 
         ex.andah_free(ip, il);
         const text = out();
         if (status !== 0) throw new Error(`engine ${name}: ${text}`);
-        return JSON.parse(text);
+        return text;
     }
 
     /** A stage's key inside the instance: the stage crosses once. */
@@ -102,6 +105,7 @@ export async function loadEngine({ bytes = null, math = 'host', read = null } = 
         call,
         /** Which instance this is: it goes up when a trap or `reset` starts a fresh one, with nothing open in it. */
         instance: () => instance,
+        callText,
         /** The instance's memory now (it only grows). */
         memoryBytes: () => ex.memory.buffer.byteLength,
         /** A fresh instance, its memory given back (anything kept inside, such as an open world, is gone). */

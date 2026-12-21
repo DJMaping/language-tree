@@ -146,7 +146,7 @@ export function langSectionsHtml(model, lang, presentYear) {
     ${snapshotHtml(state, model, lang, presentYear)}
     ${characterHtml(project, rootId)}
     ${section('phonology', 'Phonology', phonologyHtml(state), scriptToggle)}
-    ${section('vowelspace', 'Vowel space', vowelSpaceHtml(project, model, lang.id))}
+    ${section('vowelspace', 'Vowel space', lazy('vowelspace', () => vowelSpaceHtml(project, model, lang.id)))}
     ${state.changeSet ? section('changes', `Sound changes (${state.changeSet.rules.length})`, changesHtml(state)) : ''}
     ${grammarHtml(state)}
     ${syntaxHtml(state)}
@@ -157,7 +157,7 @@ export function langSectionsHtml(model, lang, presentYear) {
     ${section('lexicon', 'Lexicon', lexiconHtml(state, model), scriptToggle)}
     ${section('sayings', 'Sayings', sayingsHtml(state, rootId, lang.id))}
     ${namesHtml(project, state, config)}
-    ${section('compare', 'Compare with sisters', compareHtml(project, model, lang.id))}
+    ${section('compare', 'Compare with sisters', lazy('compare', () => compareHtml(project, model, lang.id)))}
   </div>`;
 }
 
