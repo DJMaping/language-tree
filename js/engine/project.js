@@ -27,7 +27,7 @@ import { mineProfile } from './phonology/profile.js';
 import { inferCharacter } from './character.js';
 import { colexifyProto } from './lexicon/colexify.js';
 import { colourStageProto } from './lexicon/colour.js';
-import { composeDigits, composeHundred } from './lexicon/numbase.js';
+import { composeDigits, composeHundred, numberBaseKey } from './lexicon/numbase.js';
 import { parseWord, applyDelta, fromIpa, vowel, wordToIpa } from './features.js';
 import { applyRule } from './soundchange/rule.js';
 import { generateInventory } from './phonology/inventory.js';
@@ -173,7 +173,8 @@ export function buildProto(names, config = {}) {
     lex.roots = compoundWider(lex.roots, character.morphology.type, phonotactics, (g) => derive(cfg.seed, 'proto', 'compound', g));
     // the tens of the language's own numbers, by tens or by twenties (lexicon/compounds.js)
     // (a quinary-decimal family's six to nine first, a pure vigesimal one's hundred after: lexicon/numbase.js)
-    lex.roots = composeHundred(composeTens(composeDigits(lex.roots, phonotactics, cfg.seed), phonotactics, cfg.seed).roots, phonotactics, cfg.seed);
+    const baseKey = numberBaseKey(cfg);
+    lex.roots = composeHundred(composeTens(composeDigits(lex.roots, phonotactics, baseKey), phonotactics, baseKey).roots, phonotactics, baseKey);
     let entries = lex.roots;
     let affixes = [];
     const pools = buildPools(inventory, profile, inventory.segmentMap);

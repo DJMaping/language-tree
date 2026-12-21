@@ -72,8 +72,25 @@ const OTHER = 5 / 130;
 /** A vigesimal language turning decimal, per thousand years of full contact (an estimate: see the header). */
 export const SHIFT = 0.15;
 
+/**
+ * A family's number base set by hand (lang-config `numberBase`: 'decimal',
+ * 'hybrid', 'pure' or 'quinary'; DJ, 21 Dec 2026: Alzuria-Ayuman counts in
+ * fives) rides on its key as `<seed>|base:<base>`, so every function here and
+ * composeTens keep their one key argument and the Rust port reads it the same way.
+ */
+const SET = '|base:';
+const BASES = new Set(['decimal', 'hybrid', 'pure', 'quinary']);
+/** The key the proto's numerals are built with: the seed, and the hand-set base if there is one. */
+export function numberBaseKey(cfg) {
+    if (cfg.numberBase == null) return cfg.seed;
+    if (!BASES.has(cfg.numberBase)) throw new Error(`numberBase must be one of ${[...BASES].join(', ')}: got ${cfg.numberBase}`);
+    return `${cfg.seed}${SET}${cfg.numberBase}`;
+}
+
 /** The base a family's proto counts in: 'decimal', 'hybrid', 'pure' or 'quinary'. */
 export function familyBase(baseKey) {
+    const at = String(baseKey).indexOf(SET);
+    if (at >= 0) return String(baseKey).slice(at + SET.length);
     // the 210 in 1000 composeTens has always used, so its tens are unchanged
     if (hashString(`${baseKey}:number-base`) % 1000 < 210) return hashString(`${baseKey}:number-base-pure`) % 1000 < PURE * 1000 ? 'pure' : 'hybrid';
     return hashString(`${baseKey}:number-base-other`) % 1000 < OTHER * 1000 ? 'quinary' : 'decimal';

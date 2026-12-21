@@ -181,9 +181,11 @@ fn build_proto_(names: &[String], config: &Map<String, Value>) -> Result<PState,
     let lex_stream = |g: &str| rng!(seed, "proto", "lexicon", g);
     let lex = roots::generate_lexicon(&concepts, &lex_phon, &mut rng!(seed, "proto", "lexicon"), &RootOpts { stream_for: Some(&lex_stream), ..Default::default() });
     let mut lex_roots = compounds::compound_wider(&lex.roots, &kind, &pt, &|g: &str| rng!(seed, "proto", "compound", g));
-    let digits = numbase::compose_digits(&lex_roots, &pt, &seed);
-    let tens = compounds::compose_tens(&digits, &pt, &seed).1;
-    lex_roots = numbase::compose_hundred(&tens, &pt, &seed);
+    // the seed, and lang-config's hand-set numberBase where there is one (numbase.rs number_base_key)
+    let base_key = numbase::number_base_key(&seed, declared.get("numberBase").and_then(|v| v.as_str()))?;
+    let digits = numbase::compose_digits(&lex_roots, &pt, &base_key);
+    let tens = compounds::compose_tens(&digits, &pt, &base_key).1;
+    lex_roots = numbase::compose_hundred(&tens, &pt, &base_key);
     let mut entries: Vec<Entry> = lex_roots.clone();
     let mut affixes: Vec<Value> = vec![];
     let pools = roots::build_pools(&inventory, &profile, &segment_map);

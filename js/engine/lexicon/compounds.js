@@ -13,7 +13,7 @@
 import { wordToIpa } from '../features.js';
 import { repairHiatus, syllabify } from '../phonology/phonotactics.js';
 import { classOf } from './roots.js';
-import { hashString } from '../rng.js';
+import { familyBase } from './numbase.js';
 import { dict } from '../own.js';
 
 export const WIDER_COMPOUNDS = dict({
@@ -136,7 +136,8 @@ const DIGIT = dict({ 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 's
 export function composeTens(roots, pt, baseKey) {
     const byGloss = new Map(roots.map((r) => [r.gloss, r]));
     // (a hash of the family's key: the first draw of a fresh stream chose twenties for 13 of 30 families)
-    const vigesimal = hashString(`${baseKey}:number-base`) % 1000 < 210;
+    // (familyBase draws exactly this, and honours a hand-set base: lexicon/numbase.js)
+    const vigesimal = ['hybrid', 'pure'].includes(familyBase(baseKey));
     const join = (...parts) => repairHiatus(parts.flatMap((p, i) => {
         if (i === parts.length - 1) return p.form;
         const syl = syllabify(p.form, pt);
