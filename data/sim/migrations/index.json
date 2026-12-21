@@ -882,19 +882,19 @@
         {
           "family": "Casa-Mahean",
           "km": 23.0,
-          "people": 54030002.0,
+          "people": 54029910.0,
           "crossing": false
         },
         {
           "family": "Alzuria-Ayuman",
           "km": 22.0,
-          "people": 74911205.0,
+          "people": 74910985.0,
           "crossing": false
         },
         {
           "family": "Dahen-Kino",
           "km": 17.0,
-          "people": 62560041.0,
+          "people": 62559973.0,
           "crossing": false
         },
         {
@@ -912,19 +912,19 @@
         {
           "family": "Amnant",
           "km": 12.0,
-          "people": 20566547.0,
+          "people": 20566546.0,
           "crossing": false
         },
         {
           "family": "Zanalaric",
           "km": 11.0,
-          "people": 2446926.0,
+          "people": 2446683.0,
           "crossing": false
         },
         {
           "family": "Arten",
           "km": 6.0,
-          "people": 5356307.0,
+          "people": 5356306.0,
           "crossing": false
         },
         {
@@ -936,7 +936,7 @@
         {
           "family": "Irasumi",
           "km": 3.0,
-          "people": 5669073.0,
+          "people": 5669067.0,
           "crossing": false
         }
       ]
@@ -960,7 +960,7 @@
         {
           "family": "Casa-Mahean",
           "km": 22.0,
-          "people": 56786072.0,
+          "people": 56785364.0,
           "crossing": false
         },
         {
@@ -972,13 +972,13 @@
         {
           "family": "Alzuria-Ayuman",
           "km": 17.0,
-          "people": 78208396.0,
+          "people": 78206959.0,
           "crossing": false
         },
         {
           "family": "Dahen-Kino",
           "km": 14.0,
-          "people": 64580851.0,
+          "people": 64580438.0,
           "crossing": false
         },
         {
@@ -990,25 +990,25 @@
         {
           "family": "Amnant",
           "km": 12.0,
-          "people": 21665387.0,
+          "people": 21665373.0,
           "crossing": false
         },
         {
           "family": "Arten",
           "km": 9.0,
-          "people": 7313421.0,
+          "people": 7313274.0,
           "crossing": false
         },
         {
           "family": "Zanalaric",
           "km": 8.0,
-          "people": 2763630.0,
+          "people": 2760700.0,
           "crossing": false
         },
         {
           "family": "Irasumi",
           "km": 6.0,
-          "people": 5728481.0,
+          "people": 5728447.0,
           "crossing": false
         },
         {
@@ -1038,19 +1038,19 @@
         {
           "family": "Arten",
           "km": 25.0,
-          "people": 9939527.0,
+          "people": 9939384.0,
           "crossing": false
         },
         {
           "family": "Alzuria-Ayuman",
           "km": 21.0,
-          "people": 80842421.0,
+          "people": 80838478.0,
           "crossing": false
         },
         {
           "family": "Casa-Mahean",
           "km": 20.0,
-          "people": 59511564.0,
+          "people": 59504289.0,
           "crossing": false
         },
         {
@@ -1062,13 +1062,13 @@
         {
           "family": "Dahen-Kino",
           "km": 14.0,
-          "people": 66767265.0,
+          "people": 66771913.0,
           "crossing": false
         },
         {
           "family": "Amnant",
           "km": 12.0,
-          "people": 22723875.0,
+          "people": 22723845.0,
           "crossing": false
         },
         {
@@ -1080,19 +1080,19 @@
         {
           "family": "Irasumi",
           "km": 8.0,
-          "people": 5826629.0,
+          "people": 5826526.0,
+          "crossing": false
+        },
+        {
+          "family": "Zanalaric",
+          "km": 5.0,
+          "people": 3081106.0,
           "crossing": false
         },
         {
           "family": "Pyrru-Kanqer",
           "km": 4.0,
           "people": 7506.0,
-          "crossing": false
-        },
-        {
-          "family": "Zanalaric",
-          "km": 4.0,
-          "people": 3096304.0,
           "crossing": false
         }
       ]
@@ -1116,7 +1116,7 @@
         {
           "family": "Casa-Mahean",
           "km": 19.0,
-          "people": 62183139.0,
+          "people": 62180613.0,
           "crossing": false
         },
         {
@@ -1128,13 +1128,13 @@
         {
           "family": "Alzuria-Ayuman",
           "km": 16.0,
-          "people": 83964349.0,
+          "people": 83965251.0,
           "crossing": false
         },
         {
           "family": "Amnant",
           "km": 11.0,
-          "people": 23749030.0,
+          "people": 23748976.0,
           "crossing": false
         },
         {
@@ -1146,25 +1146,25 @@
         {
           "family": "Arten",
           "km": 10.0,
-          "people": 11823003.0,
+          "people": 11812814.0,
           "crossing": false
         },
         {
           "family": "Irasumi",
           "km": 9.0,
-          "people": 6091409.0,
+          "people": 6091229.0,
           "crossing": false
         },
         {
           "family": "Dahen-Kino",
-          "km": 7.0,
-          "people": 69799917.0,
+          "km": 6.0,
+          "people": 69797215.0,
           "crossing": false
         },
         {
           "family": "Zanalaric",
           "km": 3.0,
-          "people": 3444317.0,
+          "people": 3424678.0,
           "crossing": false
         },
         {
@@ -1182,7 +1182,7 @@
         {
           "family": "Irasumi",
           "km": 33.0,
-          "people": 5777383.0,
+          "people": 5777105.0,
           "crossing": false
         },
         {
@@ -1199,14 +1199,8 @@
         },
         {
           "family": "Casa-Mahean",
-          "km": 19.0,
-          "people": 64900671.0,
-          "crossing": false
-        },
-        {
-          "family": "Alzuria-Ayuman",
-          "km": 16.0,
-          "people": 87229138.0,
+          "km": 18.0,
+          "people": 64914683.0,
           "crossing": false
         },
         {
@@ -1216,15 +1210,21 @@
           "crossing": false
         },
         {
+          "family": "Alzuria-Ayuman",
+          "km": 16.0,
+          "people": 87203134.0,
+          "crossing": false
+        },
+        {
           "family": "Dahen-Kino",
           "km": 13.0,
-          "people": 73273991.0,
+          "people": 73270152.0,
           "crossing": false
         },
         {
           "family": "Amnant",
-          "km": 13.0,
-          "people": 24686137.0,
+          "km": 12.0,
+          "people": 24702195.0,
           "crossing": false
         },
         {
@@ -1236,7 +1236,7 @@
         {
           "family": "Arten",
           "km": 9.0,
-          "people": 14223309.0,
+          "people": 14199006.0,
           "crossing": false
         },
         {
@@ -1246,9 +1246,9 @@
           "crossing": false
         },
         {
-          "family": "Isu-Omelic",
+          "family": "Zanalaric",
           "km": 2.0,
-          "people": 58016123.0,
+          "people": 3784393.0,
           "crossing": false
         }
       ]
@@ -1260,7 +1260,7 @@
         {
           "family": "Irasumi",
           "km": 70.0,
-          "people": 4788454.0,
+          "people": 4788838.0,
           "crossing": false
         },
         {
@@ -1282,27 +1282,27 @@
           "crossing": false
         },
         {
-          "family": "Alzuria-Ayuman",
-          "km": 18.0,
-          "people": 90964441.0,
+          "family": "Dahen-Kino",
+          "km": 17.0,
+          "people": 76981569.0,
           "crossing": false
         },
         {
-          "family": "Dahen-Kino",
+          "family": "Alzuria-Ayuman",
           "km": 17.0,
-          "people": 76975028.0,
+          "people": 90900612.0,
           "crossing": false
         },
         {
           "family": "Casa-Mahean",
           "km": 17.0,
-          "people": 67603250.0,
+          "people": 67624983.0,
           "crossing": false
         },
         {
           "family": "Tainabide",
           "km": 16.0,
-          "people": 13820315.0,
+          "people": 13820313.0,
           "crossing": false
         },
         {
@@ -1314,18 +1314,18 @@
         {
           "family": "Amnant",
           "km": 10.0,
-          "people": 25613727.0,
+          "people": 25634519.0,
           "crossing": false
         },
         {
           "family": "Arten",
-          "km": 9.0,
-          "people": 16650781.0,
+          "km": 8.0,
+          "people": 16626236.0,
           "crossing": false
         },
         {
           "family": "Pyrru-Kanqer",
-          "km": 3.0,
+          "km": 4.0,
           "people": 7592.0,
           "crossing": false
         }
@@ -1344,7 +1344,7 @@
         {
           "family": "Irasumi",
           "km": 33.0,
-          "people": 4656469.0,
+          "people": 4656000.0,
           "crossing": false
         },
         {
@@ -1367,32 +1367,32 @@
         },
         {
           "family": "Casa-Mahean",
-          "km": 15.0,
-          "people": 70533200.0,
+          "km": 16.0,
+          "people": 70529865.0,
           "crossing": false
         },
         {
           "family": "Alzuria-Ayuman",
           "km": 14.0,
-          "people": 94641892.0,
+          "people": 94659240.0,
           "crossing": false
         },
         {
           "family": "Arten",
-          "km": 11.0,
-          "people": 19167913.0,
+          "km": 13.0,
+          "people": 19056127.0,
           "crossing": false
         },
         {
           "family": "Amnant",
-          "km": 11.0,
-          "people": 26460945.0,
+          "km": 10.0,
+          "people": 26494996.0,
           "crossing": false
         },
         {
           "family": "Dahen-Kino",
           "km": 10.0,
-          "people": 79647272.0,
+          "people": 79652878.0,
           "crossing": false
         },
         {
@@ -1416,13 +1416,13 @@
         {
           "family": "Tabber-Nij",
           "km": 136.0,
-          "people": 18828.0,
+          "people": 18826.0,
           "crossing": false
         },
         {
           "family": "Irasumi",
           "km": 37.0,
-          "people": 4514482.0,
+          "people": 4516828.0,
           "crossing": false
         },
         {
@@ -1434,7 +1434,7 @@
         {
           "family": "Amnant",
           "km": 19.0,
-          "people": 26925924.0,
+          "people": 26951216.0,
           "crossing": false
         },
         {
@@ -1446,25 +1446,25 @@
         {
           "family": "Casa-Mahean",
           "km": 16.0,
-          "people": 73520765.0,
+          "people": 73515152.0,
+          "crossing": false
+        },
+        {
+          "family": "Arten",
+          "km": 14.0,
+          "people": 21522462.0,
           "crossing": false
         },
         {
           "family": "Tainabide",
           "km": 14.0,
-          "people": 14390255.0,
-          "crossing": false
-        },
-        {
-          "family": "Arten",
-          "km": 13.0,
-          "people": 21709324.0,
+          "people": 14390254.0,
           "crossing": false
         },
         {
           "family": "Dahen-Kino",
           "km": 11.0,
-          "people": 82383481.0,
+          "people": 82385909.0,
           "crossing": false
         },
         {
@@ -1475,14 +1475,14 @@
         },
         {
           "family": "Alzuria-Ayuman",
-          "km": 5.0,
-          "people": 98452094.0,
+          "km": 3.0,
+          "people": 98526089.0,
           "crossing": false
         },
         {
           "family": "Pyrru-Kanqer",
-          "km": 3.0,
-          "people": 7702.0,
+          "km": 2.0,
+          "people": 7699.0,
           "crossing": false
         }
       ]
@@ -1493,14 +1493,14 @@
       "moves": [
         {
           "family": "Amnant",
-          "km": 847.0,
+          "km": 846.0,
           "people": 543712.0,
           "crossing": false
         },
         {
           "family": "Alzuria-Ayuman",
           "km": 841.0,
-          "people": 132586450.0,
+          "people": 132732415.0,
           "crossing": false
         },
         {
@@ -1512,13 +1512,13 @@
         {
           "family": "Tabber-Nij",
           "km": 118.0,
-          "people": 41547.0,
+          "people": 41544.0,
           "crossing": false
         },
         {
           "family": "Irasumi",
           "km": 42.0,
-          "people": 4358537.0,
+          "people": 4361363.0,
           "crossing": false
         },
         {
@@ -1529,8 +1529,8 @@
         },
         {
           "family": "Arten",
-          "km": 17.0,
-          "people": 24877757.0,
+          "km": 19.0,
+          "people": 24574952.0,
           "crossing": false
         },
         {
@@ -1542,25 +1542,25 @@
         {
           "family": "Tainabide",
           "km": 16.0,
-          "people": 14634155.0,
+          "people": 14634152.0,
           "crossing": false
         },
         {
           "family": "Casa-Mahean",
           "km": 15.0,
-          "people": 77152744.0,
+          "people": 77153208.0,
           "crossing": false
         },
         {
           "family": "Dahen-Kino",
           "km": 5.0,
-          "people": 85653527.0,
+          "people": 85676638.0,
           "crossing": false
         },
         {
           "family": "Zanalaric",
-          "km": 5.0,
-          "people": 5614070.0,
+          "km": 4.0,
+          "people": 5501365.0,
           "crossing": false
         }
       ]
@@ -1572,13 +1572,13 @@
         {
           "family": "Tabber-Nij",
           "km": 76.0,
-          "people": 114858.0,
+          "people": 114856.0,
           "crossing": false
         },
         {
           "family": "Irasumi",
           "km": 44.0,
-          "people": 4190143.0,
+          "people": 4192996.0,
           "crossing": false
         },
         {
@@ -1589,26 +1589,26 @@
         },
         {
           "family": "Arten",
-          "km": 17.0,
-          "people": 27319463.0,
+          "km": 19.0,
+          "people": 26865486.0,
           "crossing": false
         },
         {
           "family": "Tainabide",
           "km": 16.0,
-          "people": 14869626.0,
+          "people": 14869618.0,
           "crossing": false
         },
         {
           "family": "Kuhn",
           "km": 15.0,
-          "people": 51756966.0,
+          "people": 51756942.0,
           "crossing": false
         },
         {
           "family": "Casa-Mahean",
-          "km": 15.0,
-          "people": 80874849.0,
+          "km": 14.0,
+          "people": 80886688.0,
           "crossing": false
         },
         {
@@ -1626,19 +1626,19 @@
         {
           "family": "Dahen-Kino",
           "km": 8.0,
-          "people": 88696151.0,
+          "people": 88708447.0,
           "crossing": false
         },
         {
           "family": "Zanalaric",
-          "km": 5.0,
-          "people": 6127078.0,
+          "km": 4.0,
+          "people": 5990058.0,
           "crossing": false
         },
         {
-          "family": "Alzuria-Ayuman",
-          "km": 5.0,
-          "people": 136616329.0,
+          "family": "Pyrru-Kanqer",
+          "km": 4.0,
+          "people": 7759.0,
           "crossing": false
         }
       ]
@@ -1656,19 +1656,19 @@
         {
           "family": "Irasumi",
           "km": 25.0,
-          "people": 4183537.0,
+          "people": 4186983.0,
           "crossing": false
         },
         {
           "family": "Arten",
           "km": 22.0,
-          "people": 30317052.0,
+          "people": 29712625.0,
           "crossing": false
         },
         {
           "family": "Quaians",
           "km": 18.0,
-          "people": 11136417.0,
+          "people": 11144877.0,
           "crossing": false
         },
         {
@@ -1680,43 +1680,43 @@
         {
           "family": "Kuhn",
           "km": 16.0,
-          "people": 53347709.0,
+          "people": 53347651.0,
           "crossing": false
         },
         {
           "family": "Casa-Mahean",
           "km": 16.0,
-          "people": 84492896.0,
+          "people": 84485678.0,
           "crossing": false
         },
         {
           "family": "Tainabide",
           "km": 14.0,
-          "people": 15096364.0,
+          "people": 15087877.0,
           "crossing": false
         },
         {
           "family": "Dahen-Kino",
           "km": 12.0,
-          "people": 91351536.0,
+          "people": 91367013.0,
           "crossing": false
         },
         {
           "family": "Alzuria-Ayuman",
-          "km": 8.0,
-          "people": 141159523.0,
-          "crossing": false
-        },
-        {
-          "family": "Zanalaric",
           "km": 7.0,
-          "people": 6659688.0,
+          "people": 141472559.0,
           "crossing": false
         },
         {
           "family": "Tabber-Nij",
           "km": 7.0,
           "people": 248409.0,
+          "crossing": false
+        },
+        {
+          "family": "Zanalaric",
+          "km": 6.0,
+          "people": 6503951.0,
           "crossing": false
         }
       ]
@@ -1728,7 +1728,7 @@
         {
           "family": "Irasumi",
           "km": 45.0,
-          "people": 4090364.0,
+          "people": 4097441.0,
           "crossing": false
         },
         {
@@ -1752,25 +1752,25 @@
         {
           "family": "Arten",
           "km": 22.0,
-          "people": 33629860.0,
+          "people": 32839967.0,
+          "crossing": false
+        },
+        {
+          "family": "Casa-Mahean",
+          "km": 16.0,
+          "people": 87975241.0,
           "crossing": false
         },
         {
           "family": "Kuhn",
           "km": 16.0,
-          "people": 54861441.0,
-          "crossing": false
-        },
-        {
-          "family": "Casa-Mahean",
-          "km": 15.0,
-          "people": 88064385.0,
+          "people": 54861305.0,
           "crossing": false
         },
         {
           "family": "Tainabide",
           "km": 13.0,
-          "people": 15351033.0,
+          "people": 15350966.0,
           "crossing": false
         },
         {
@@ -1781,20 +1781,20 @@
         },
         {
           "family": "Zanalaric",
-          "km": 9.0,
-          "people": 7209108.0,
-          "crossing": false
-        },
-        {
-          "family": "Alzuria-Ayuman",
           "km": 7.0,
-          "people": 146233380.0,
+          "people": 7025065.0,
           "crossing": false
         },
         {
           "family": "Dahen-Kino",
-          "km": 6.0,
-          "people": 94285085.0,
+          "km": 7.0,
+          "people": 94315234.0,
+          "crossing": false
+        },
+        {
+          "family": "Alzuria-Ayuman",
+          "km": 5.0,
+          "people": 146693632.0,
           "crossing": false
         }
       ]
@@ -1806,13 +1806,7 @@
         {
           "family": "Tabber-Nij",
           "km": 52.0,
-          "people": 854693.0,
-          "crossing": false
-        },
-        {
-          "family": "Arten",
-          "km": 26.0,
-          "people": 37206481.0,
+          "people": 854688.0,
           "crossing": false
         },
         {
@@ -1822,21 +1816,33 @@
           "crossing": false
         },
         {
+          "family": "Arten",
+          "km": 25.0,
+          "people": 36352198.0,
+          "crossing": false
+        },
+        {
+          "family": "Amnant",
+          "km": 23.0,
+          "people": 168507.0,
+          "crossing": false
+        },
+        {
           "family": "Kuhn",
           "km": 16.0,
-          "people": 56241385.0,
+          "people": 56241382.0,
           "crossing": false
         },
         {
           "family": "Casa-Mahean",
-          "km": 14.0,
-          "people": 91630840.0,
+          "km": 15.0,
+          "people": 91522076.0,
           "crossing": false
         },
         {
           "family": "Tainabide",
           "km": 14.0,
-          "people": 15587728.0,
+          "people": 15587608.0,
           "crossing": false
         },
         {
@@ -1847,32 +1853,26 @@
         },
         {
           "family": "Alzuria-Ayuman",
-          "km": 10.0,
-          "people": 151907620.0,
+          "km": 12.0,
+          "people": 152298276.0,
           "crossing": false
         },
         {
           "family": "Irasumi",
           "km": 9.0,
-          "people": 4202915.0,
+          "people": 4205750.0,
           "crossing": false
         },
         {
           "family": "Zanalaric",
           "km": 9.0,
-          "people": 7771475.0,
-          "crossing": false
-        },
-        {
-          "family": "Amnant",
-          "km": 9.0,
-          "people": 173194.0,
+          "people": 7569850.0,
           "crossing": false
         },
         {
           "family": "Dahen-Kino",
-          "km": 7.0,
-          "people": 97793139.0,
+          "km": 6.0,
+          "people": 97875890.0,
           "crossing": false
         }
       ]
@@ -1884,25 +1884,25 @@
         {
           "family": "Tabber-Nij",
           "km": 66.0,
-          "people": 1438944.0,
+          "people": 1438673.0,
           "crossing": false
         },
         {
           "family": "Irasumi",
           "km": 47.0,
-          "people": 4044212.0,
+          "people": 4048402.0,
           "crossing": false
         },
         {
           "family": "Arten",
           "km": 34.0,
-          "people": 41747744.0,
+          "people": 40754102.0,
           "crossing": false
         },
         {
           "family": "Pyrru-Kanqer",
           "km": 30.0,
-          "people": 8487.0,
+          "people": 8451.0,
           "crossing": false
         },
         {
@@ -1913,44 +1913,44 @@
         },
         {
           "family": "Amnant",
-          "km": 21.0,
-          "people": 81087.0,
+          "km": 24.0,
+          "people": 74755.0,
           "crossing": false
         },
         {
           "family": "Quaians",
-          "km": 18.0,
-          "people": 12019131.0,
+          "km": 17.0,
+          "people": 12028110.0,
           "crossing": false
         },
         {
           "family": "Kuhn",
           "km": 17.0,
-          "people": 57433060.0,
+          "people": 57432718.0,
           "crossing": false
         },
         {
           "family": "Casa-Mahean",
-          "km": 14.0,
-          "people": 95244417.0,
+          "km": 15.0,
+          "people": 95117604.0,
           "crossing": false
         },
         {
           "family": "Tainabide",
-          "km": 13.0,
-          "people": 15859961.0,
+          "km": 14.0,
+          "people": 15850232.0,
           "crossing": false
         },
         {
           "family": "Zanalaric",
           "km": 10.0,
-          "people": 8350596.0,
+          "people": 8131789.0,
           "crossing": false
         },
         {
           "family": "Alzuria-Ayuman",
-          "km": 7.0,
-          "people": 157368794.0,
+          "km": 8.0,
+          "people": 157811151.0,
           "crossing": false
         }
       ]
@@ -1960,33 +1960,27 @@
       "file": "-500.png",
       "moves": [
         {
-          "family": "Amnant",
-          "km": 130.0,
-          "people": 47461.0,
-          "crossing": false
-        },
-        {
           "family": "Pyrru-Kanqer",
-          "km": 91.0,
-          "people": 11809.0,
+          "km": 92.0,
+          "people": 11787.0,
           "crossing": false
         },
         {
           "family": "Irasumi",
           "km": 83.0,
-          "people": 3667946.0,
+          "people": 3676264.0,
           "crossing": false
         },
         {
           "family": "Tabber-Nij",
           "km": 69.0,
-          "people": 2291007.0,
+          "people": 2290607.0,
           "crossing": false
         },
         {
           "family": "Arten",
-          "km": 32.0,
-          "people": 45917600.0,
+          "km": 31.0,
+          "people": 44795696.0,
           "crossing": false
         },
         {
@@ -1996,39 +1990,45 @@
           "crossing": false
         },
         {
+          "family": "Amnant",
+          "km": 22.0,
+          "people": 34243.0,
+          "crossing": false
+        },
+        {
           "family": "Kuhn",
-          "km": 19.0,
-          "people": 58527507.0,
+          "km": 20.0,
+          "people": 58544840.0,
           "crossing": false
         },
         {
           "family": "Quaians",
           "km": 16.0,
-          "people": 12149854.0,
+          "people": 12158989.0,
           "crossing": false
         },
         {
           "family": "Casa-Mahean",
-          "km": 13.0,
-          "people": 99162721.0,
+          "km": 14.0,
+          "people": 98984652.0,
           "crossing": false
         },
         {
           "family": "Tainabide",
           "km": 12.0,
-          "people": 16138338.0,
+          "people": 16128399.0,
           "crossing": false
         },
         {
           "family": "Zanalaric",
           "km": 10.0,
-          "people": 8948860.0,
+          "people": 8714473.0,
           "crossing": false
         },
         {
           "family": "Alzuria-Ayuman",
-          "km": 6.0,
-          "people": 163166997.0,
+          "km": 7.0,
+          "people": 163648975.0,
           "crossing": false
         }
       ]
@@ -2038,39 +2038,33 @@
       "file": "-400.png",
       "moves": [
         {
-          "family": "Amnant",
-          "km": 101.0,
-          "people": 48611.0,
-          "crossing": false
-        },
-        {
           "family": "Pyrru-Kanqer",
           "km": 94.0,
-          "people": 24500.0,
+          "people": 24477.0,
           "crossing": false
         },
         {
           "family": "Irasumi",
           "km": 79.0,
-          "people": 3395744.0,
+          "people": 3400837.0,
           "crossing": false
         },
         {
           "family": "Tabber-Nij",
           "km": 63.0,
-          "people": 3400011.0,
+          "people": 3398731.0,
           "crossing": false
         },
         {
           "family": "Arten",
-          "km": 28.0,
-          "people": 50566939.0,
+          "km": 27.0,
+          "people": 49386278.0,
           "crossing": false
         },
         {
           "family": "Alzuria-Ayuman",
           "km": 24.0,
-          "people": 171429441.0,
+          "people": 171873510.0,
           "crossing": false
         },
         {
@@ -2082,31 +2076,37 @@
         {
           "family": "Kuhn",
           "km": 18.0,
-          "people": 59740997.0,
+          "people": 59763199.0,
           "crossing": false
         },
         {
           "family": "Dahen-Kino",
-          "km": 16.0,
-          "people": 106127687.0,
+          "km": 15.0,
+          "people": 106391991.0,
           "crossing": false
         },
         {
           "family": "Quaians",
           "km": 14.0,
-          "people": 12241626.0,
+          "people": 12249905.0,
+          "crossing": false
+        },
+        {
+          "family": "Amnant",
+          "km": 12.0,
+          "people": 27918.0,
           "crossing": false
         },
         {
           "family": "Tainabide",
-          "km": 11.0,
-          "people": 16495137.0,
+          "km": 12.0,
+          "people": 16487290.0,
           "crossing": false
         },
         {
           "family": "Zanalaric",
           "km": 11.0,
-          "people": 9571113.0,
+          "people": 9323705.0,
           "crossing": false
         }
       ]
@@ -2118,37 +2118,31 @@
         {
           "family": "Irasumi",
           "km": 55.0,
-          "people": 3174071.0,
+          "people": 3179509.0,
           "crossing": false
         },
         {
           "family": "Tabber-Nij",
           "km": 50.0,
-          "people": 4651045.0,
+          "people": 4648652.0,
           "crossing": false
         },
         {
           "family": "Pyrru-Kanqer",
           "km": 48.0,
-          "people": 64723.0,
+          "people": 64694.0,
           "crossing": false
         },
         {
           "family": "Arten",
           "km": 34.0,
-          "people": 55998791.0,
+          "people": 54690778.0,
           "crossing": false
         },
         {
           "family": "Alzuria-Ayuman",
-          "km": 27.0,
-          "people": 178336622.0,
-          "crossing": false
-        },
-        {
-          "family": "Dahen-Kino",
           "km": 24.0,
-          "people": 108677367.0,
+          "people": 178660665.0,
           "crossing": false
         },
         {
@@ -2160,31 +2154,37 @@
         {
           "family": "Kuhn",
           "km": 21.0,
-          "people": 60874053.0,
+          "people": 60909926.0,
+          "crossing": false
+        },
+        {
+          "family": "Dahen-Kino",
+          "km": 19.0,
+          "people": 109277292.0,
           "crossing": false
         },
         {
           "family": "Quaians",
           "km": 15.0,
-          "people": 12359070.0,
+          "people": 12367491.0,
           "crossing": false
         },
         {
           "family": "Tainabide",
           "km": 13.0,
-          "people": 16913199.0,
+          "people": 16906127.0,
           "crossing": false
         },
         {
           "family": "Zanalaric",
-          "km": 11.0,
-          "people": 10216862.0,
+          "km": 12.0,
+          "people": 9968052.0,
           "crossing": false
         },
         {
           "family": "Casa-Mahean",
-          "km": 6.0,
-          "people": 107864156.0,
+          "km": 9.0,
+          "people": 107484912.0,
           "crossing": false
         }
       ]
@@ -2195,32 +2195,32 @@
       "moves": [
         {
           "family": "Irasumi",
-          "km": 105.0,
-          "people": 3569788.0,
+          "km": 104.0,
+          "people": 3586627.0,
           "crossing": false
         },
         {
           "family": "Tabber-Nij",
-          "km": 35.0,
-          "people": 5888691.0,
+          "km": 36.0,
+          "people": 5883906.0,
           "crossing": false
         },
         {
           "family": "Pyrru-Kanqer",
-          "km": 35.0,
-          "people": 179944.0,
-          "crossing": false
-        },
-        {
-          "family": "Arten",
-          "km": 26.0,
-          "people": 62129403.0,
+          "km": 34.0,
+          "people": 179686.0,
           "crossing": false
         },
         {
           "family": "Alzuria-Ayuman",
+          "km": 26.0,
+          "people": 185518192.0,
+          "crossing": false
+        },
+        {
+          "family": "Arten",
           "km": 25.0,
-          "people": 185660679.0,
+          "people": 60984618.0,
           "crossing": false
         },
         {
@@ -2230,39 +2230,39 @@
           "crossing": false
         },
         {
+          "family": "Dahen-Kino",
+          "km": 21.0,
+          "people": 109248451.0,
+          "crossing": false
+        },
+        {
           "family": "Kuhn",
-          "km": 18.0,
-          "people": 62113641.0,
+          "km": 19.0,
+          "people": 62199578.0,
           "crossing": false
         },
         {
           "family": "Tainabide",
           "km": 15.0,
-          "people": 17287650.0,
+          "people": 17284653.0,
           "crossing": false
         },
         {
           "family": "Quaians",
           "km": 14.0,
-          "people": 12493390.0,
-          "crossing": false
-        },
-        {
-          "family": "Dahen-Kino",
-          "km": 13.0,
-          "people": 108160570.0,
+          "people": 12501952.0,
           "crossing": false
         },
         {
           "family": "Zanalaric",
           "km": 12.0,
-          "people": 10885859.0,
+          "people": 10634416.0,
           "crossing": false
         },
         {
           "family": "Casa-Mahean",
-          "km": 5.0,
-          "people": 111766384.0,
+          "km": 8.0,
+          "people": 111175344.0,
           "crossing": false
         }
       ]
@@ -2272,21 +2272,21 @@
       "file": "-100.png",
       "moves": [
         {
-          "family": "Irasumi",
+          "family": "Alzuria-Ayuman",
           "km": 46.0,
-          "people": 3858462.0,
+          "people": 195396335.0,
           "crossing": false
         },
         {
-          "family": "Alzuria-Ayuman",
-          "km": 41.0,
-          "people": 195938832.0,
+          "family": "Irasumi",
+          "km": 46.0,
+          "people": 3877752.0,
           "crossing": false
         },
         {
           "family": "Arten",
-          "km": 30.0,
-          "people": 68055170.0,
+          "km": 28.0,
+          "people": 67479800.0,
           "crossing": false
         },
         {
@@ -2296,51 +2296,51 @@
           "crossing": false
         },
         {
-          "family": "Tabber-Nij",
+          "family": "Dahen-Kino",
           "km": 23.0,
-          "people": 7013224.0,
+          "people": 111266263.0,
           "crossing": false
         },
         {
-          "family": "Dahen-Kino",
-          "km": 22.0,
-          "people": 110072985.0,
+          "family": "Tabber-Nij",
+          "km": 23.0,
+          "people": 7006001.0,
           "crossing": false
         },
         {
           "family": "Tainabide",
-          "km": 14.0,
-          "people": 17696534.0,
+          "km": 15.0,
+          "people": 17680351.0,
           "crossing": false
         },
         {
-          "family": "Amnant",
-          "km": 12.0,
-          "people": 52545.0,
+          "family": "Casa-Mahean",
+          "km": 14.0,
+          "people": 116202014.0,
+          "crossing": false
+        },
+        {
+          "family": "Kuhn",
+          "km": 13.0,
+          "people": 63979754.0,
           "crossing": false
         },
         {
           "family": "Zanalaric",
           "km": 12.0,
-          "people": 11577301.0,
-          "crossing": false
-        },
-        {
-          "family": "Kuhn",
-          "km": 12.0,
-          "people": 63788861.0,
-          "crossing": false
-        },
-        {
-          "family": "Casa-Mahean",
-          "km": 11.0,
-          "people": 117107909.0,
+          "people": 11323702.0,
           "crossing": false
         },
         {
           "family": "Quaians",
           "km": 10.0,
-          "people": 12642248.0,
+          "people": 12660725.0,
+          "crossing": false
+        },
+        {
+          "family": "Pyrru-Kanqer",
+          "km": 3.0,
+          "people": 431665.0,
           "crossing": false
         }
       ]
@@ -2351,26 +2351,26 @@
       "moves": [
         {
           "family": "Dahen-Kino",
-          "km": 39.0,
-          "people": 112683599.0,
+          "km": 38.0,
+          "people": 114272328.0,
           "crossing": false
         },
         {
           "family": "Casa-Mahean",
-          "km": 30.0,
-          "people": 127049247.0,
+          "km": 31.0,
+          "people": 125754033.0,
           "crossing": false
         },
         {
           "family": "Alzuria-Ayuman",
-          "km": 25.0,
-          "people": 207164154.0,
+          "km": 27.0,
+          "people": 206454618.0,
           "crossing": false
         },
         {
           "family": "Arten",
-          "km": 23.0,
-          "people": 74438453.0,
+          "km": 24.0,
+          "people": 73947637.0,
           "crossing": false
         },
         {
@@ -2382,43 +2382,43 @@
         {
           "family": "Pyrru-Kanqer",
           "km": 17.0,
-          "people": 919874.0,
+          "people": 919199.0,
           "crossing": false
         },
         {
           "family": "Tabber-Nij",
-          "km": 15.0,
-          "people": 8014467.0,
+          "km": 16.0,
+          "people": 8003639.0,
           "crossing": false
         },
         {
           "family": "Irasumi",
           "km": 15.0,
-          "people": 3865761.0,
-          "crossing": false
-        },
-        {
-          "family": "Zanalaric",
-          "km": 12.0,
-          "people": 12289064.0,
+          "people": 3881742.0,
           "crossing": false
         },
         {
           "family": "Tainabide",
-          "km": 11.0,
-          "people": 18189045.0,
+          "km": 13.0,
+          "people": 18190891.0,
           "crossing": false
         },
         {
-          "family": "Amnant",
-          "km": 10.0,
-          "people": 54992.0,
+          "family": "Zanalaric",
+          "km": 13.0,
+          "people": 12035436.0,
+          "crossing": false
+        },
+        {
+          "family": "Kuhn",
+          "km": 7.0,
+          "people": 66182343.0,
           "crossing": false
         },
         {
           "family": "Quaians",
           "km": 7.0,
-          "people": 12793782.0,
+          "people": 12812566.0,
           "crossing": false
         }
       ]
@@ -2428,45 +2428,45 @@
       "file": "100.png",
       "moves": [
         {
-          "family": "Amnant",
-          "km": 61.0,
-          "people": 66025.0,
-          "crossing": false
-        },
-        {
           "family": "Dahen-Kino",
-          "km": 35.0,
-          "people": 115095717.0,
+          "km": 37.0,
+          "people": 116424090.0,
           "crossing": false
         },
         {
           "family": "Irasumi",
-          "km": 34.0,
-          "people": 3706055.0,
-          "crossing": false
-        },
-        {
-          "family": "Casa-Mahean",
-          "km": 30.0,
-          "people": 136635058.0,
+          "km": 33.0,
+          "people": 3713977.0,
           "crossing": false
         },
         {
           "family": "Pyrru-Kanqer",
           "km": 29.0,
-          "people": 1724062.0,
+          "people": 1723061.0,
+          "crossing": false
+        },
+        {
+          "family": "Casa-Mahean",
+          "km": 27.0,
+          "people": 135464561.0,
           "crossing": false
         },
         {
           "family": "Arten",
           "km": 23.0,
-          "people": 80103931.0,
+          "people": 79537943.0,
           "crossing": false
         },
         {
           "family": "Alzuria-Ayuman",
           "km": 20.0,
-          "people": 218201705.0,
+          "people": 217587037.0,
+          "crossing": false
+        },
+        {
+          "family": "Zanalaric",
+          "km": 20.0,
+          "people": 12791173.0,
           "crossing": false
         },
         {
@@ -2476,27 +2476,27 @@
           "crossing": false
         },
         {
-          "family": "Zanalaric",
-          "km": 19.0,
-          "people": 13040685.0,
-          "crossing": false
-        },
-        {
           "family": "Tabber-Nij",
           "km": 11.0,
-          "people": 8926285.0,
+          "people": 8911723.0,
           "crossing": false
         },
         {
           "family": "Tainabide",
           "km": 10.0,
-          "people": 18791746.0,
+          "people": 18782509.0,
           "crossing": false
         },
         {
           "family": "Quaians",
           "km": 7.0,
-          "people": 12704009.0,
+          "people": 12723102.0,
+          "crossing": false
+        },
+        {
+          "family": "Kuhn",
+          "km": 6.0,
+          "people": 68243246.0,
           "crossing": false
         }
       ]
@@ -2508,31 +2508,37 @@
         {
           "family": "Irasumi",
           "km": 60.0,
-          "people": 3524170.0,
+          "people": 3530963.0,
+          "crossing": false
+        },
+        {
+          "family": "Amnant",
+          "km": 53.0,
+          "people": 33380.0,
           "crossing": false
         },
         {
           "family": "Zanalaric",
-          "km": 42.0,
-          "people": 13886009.0,
+          "km": 43.0,
+          "people": 13638276.0,
           "crossing": false
         },
         {
           "family": "Pyrru-Kanqer",
           "km": 36.0,
-          "people": 2826009.0,
+          "people": 2824551.0,
           "crossing": false
         },
         {
           "family": "Dahen-Kino",
-          "km": 25.0,
-          "people": 116069484.0,
+          "km": 27.0,
+          "people": 117100903.0,
           "crossing": false
         },
         {
           "family": "Arten",
-          "km": 23.0,
-          "people": 84860906.0,
+          "km": 24.0,
+          "people": 84348955.0,
           "crossing": false
         },
         {
@@ -2543,38 +2549,32 @@
         },
         {
           "family": "Casa-Mahean",
-          "km": 15.0,
-          "people": 144476160.0,
+          "km": 14.0,
+          "people": 143564108.0,
           "crossing": false
         },
         {
           "family": "Tabber-Nij",
           "km": 9.0,
-          "people": 9796101.0,
+          "people": 9776374.0,
+          "crossing": false
+        },
+        {
+          "family": "Tainabide",
+          "km": 7.0,
+          "people": 19360532.0,
+          "crossing": false
+        },
+        {
+          "family": "Alzuria-Ayuman",
+          "km": 7.0,
+          "people": 227240878.0,
           "crossing": false
         },
         {
           "family": "Quaians",
           "km": 7.0,
-          "people": 12601779.0,
-          "crossing": false
-        },
-        {
-          "family": "Tainabide",
-          "km": 6.0,
-          "people": 19326192.0,
-          "crossing": false
-        },
-        {
-          "family": "Kuhn",
-          "km": 6.0,
-          "people": 69373225.0,
-          "crossing": false
-        },
-        {
-          "family": "Alzuria-Ayuman",
-          "km": 6.0,
-          "people": 227912735.0,
+          "people": 12621185.0,
           "crossing": false
         }
       ]
@@ -2585,32 +2585,32 @@
       "moves": [
         {
           "family": "Zanalaric",
-          "km": 82.0,
-          "people": 14903880.0,
+          "km": 80.0,
+          "people": 14651187.0,
+          "crossing": false
+        },
+        {
+          "family": "Amnant",
+          "km": 53.0,
+          "people": 31334.0,
           "crossing": false
         },
         {
           "family": "Pyrru-Kanqer",
           "km": 40.0,
-          "people": 4255193.0,
-          "crossing": false
-        },
-        {
-          "family": "Amnant",
-          "km": 37.0,
-          "people": 61985.0,
+          "people": 4253466.0,
           "crossing": false
         },
         {
           "family": "Arten",
-          "km": 27.0,
-          "people": 89858277.0,
+          "km": 26.0,
+          "people": 89323251.0,
           "crossing": false
         },
         {
           "family": "Dahen-Kino",
-          "km": 24.0,
-          "people": 117266987.0,
+          "km": 25.0,
+          "people": 118094970.0,
           "crossing": false
         },
         {
@@ -2622,37 +2622,37 @@
         {
           "family": "Kuhn",
           "km": 17.0,
-          "people": 72542542.0,
+          "people": 72982573.0,
           "crossing": false
         },
         {
           "family": "Casa-Mahean",
-          "km": 15.0,
-          "people": 151165265.0,
+          "km": 14.0,
+          "people": 150448631.0,
           "crossing": false
         },
         {
           "family": "Alzuria-Ayuman",
           "km": 14.0,
-          "people": 236996619.0,
+          "people": 236284930.0,
           "crossing": false
         },
         {
           "family": "Quaians",
           "km": 8.0,
-          "people": 12461616.0,
+          "people": 12470908.0,
           "crossing": false
         },
         {
           "family": "Tabber-Nij",
           "km": 7.0,
-          "people": 10661728.0,
+          "people": 10636748.0,
           "crossing": false
         },
         {
-          "family": "Tainabide",
-          "km": 4.0,
-          "people": 19782963.0,
+          "family": "Irasumi",
+          "km": 6.0,
+          "people": 3597505.0,
           "crossing": false
         }
       ]
@@ -2669,44 +2669,38 @@
         },
         {
           "family": "Zanalaric",
-          "km": 152.0,
-          "people": 16249266.0,
+          "km": 151.0,
+          "people": 15989329.0,
           "crossing": false
         },
         {
           "family": "Irasumi",
-          "km": 39.0,
-          "people": 3795780.0,
+          "km": 41.0,
+          "people": 3799388.0,
           "crossing": false
         },
         {
           "family": "Pyrru-Kanqer",
           "km": 33.0,
-          "people": 5826506.0,
+          "people": 5824461.0,
           "crossing": false
         },
         {
           "family": "Dahen-Kino",
-          "km": 28.0,
-          "people": 119328475.0,
+          "km": 29.0,
+          "people": 120029473.0,
           "crossing": false
         },
         {
           "family": "Arten",
-          "km": 25.0,
-          "people": 94451456.0,
+          "km": 26.0,
+          "people": 93963246.0,
           "crossing": false
         },
         {
           "family": "Alzuria-Ayuman",
-          "km": 23.0,
-          "people": 244789157.0,
-          "crossing": false
-        },
-        {
-          "family": "Casa-Mahean",
-          "km": 19.0,
-          "people": 157649228.0,
+          "km": 22.0,
+          "people": 244014955.0,
           "crossing": false
         },
         {
@@ -2716,21 +2710,27 @@
           "crossing": false
         },
         {
-          "family": "Amnant",
-          "km": 12.0,
-          "people": 65217.0,
+          "family": "Casa-Mahean",
+          "km": 17.0,
+          "people": 157016664.0,
           "crossing": false
         },
         {
           "family": "Quaians",
-          "km": 9.0,
+          "km": 8.0,
           "people": 12289455.0,
           "crossing": false
         },
         {
           "family": "Kuhn",
+          "km": 8.0,
+          "people": 77124618.0,
+          "crossing": false
+        },
+        {
+          "family": "Tabber-Nij",
           "km": 7.0,
-          "people": 76700551.0,
+          "people": 11541782.0,
           "crossing": false
         }
       ]
@@ -2741,50 +2741,44 @@
       "moves": [
         {
           "family": "Zanalaric",
-          "km": 267.0,
-          "people": 18231094.0,
-          "crossing": false
-        },
-        {
-          "family": "Amnant",
-          "km": 32.0,
-          "people": 59989.0,
+          "km": 265.0,
+          "people": 17946356.0,
           "crossing": false
         },
         {
           "family": "Arten",
-          "km": 26.0,
-          "people": 99103387.0,
+          "km": 25.0,
+          "people": 98613743.0,
           "crossing": false
         },
         {
           "family": "Pyrru-Kanqer",
           "km": 25.0,
-          "people": 7095563.0,
+          "people": 7093097.0,
           "crossing": false
         },
         {
           "family": "Dahen-Kino",
-          "km": 23.0,
-          "people": 121559441.0,
+          "km": 25.0,
+          "people": 122140576.0,
           "crossing": false
         },
         {
           "family": "Casa-Mahean",
-          "km": 22.0,
-          "people": 164670927.0,
+          "km": 20.0,
+          "people": 164056569.0,
           "crossing": false
         },
         {
           "family": "Alzuria-Ayuman",
-          "km": 20.0,
-          "people": 251081658.0,
+          "km": 18.0,
+          "people": 250238464.0,
           "crossing": false
         },
         {
           "family": "Irasumi",
-          "km": 17.0,
-          "people": 3863433.0,
+          "km": 16.0,
+          "people": 3870301.0,
           "crossing": false
         },
         {
@@ -2795,20 +2789,26 @@
         },
         {
           "family": "Tainabide",
-          "km": 13.0,
-          "people": 20568576.0,
+          "km": 15.0,
+          "people": 20588416.0,
           "crossing": false
         },
         {
           "family": "Kuhn",
-          "km": 12.0,
-          "people": 77994054.0,
+          "km": 10.0,
+          "people": 78559121.0,
           "crossing": false
         },
         {
           "family": "Tabber-Nij",
           "km": 9.0,
-          "people": 12586059.0,
+          "people": 12550676.0,
+          "crossing": false
+        },
+        {
+          "family": "Quaians",
+          "km": 9.0,
+          "people": 12174896.0,
           "crossing": false
         }
       ]
@@ -2820,55 +2820,49 @@
         {
           "family": "Irasumi",
           "km": 777.0,
-          "people": 6996136.0,
+          "people": 7003107.0,
           "crossing": false
         },
         {
           "family": "Zanalaric",
-          "km": 402.0,
-          "people": 21255449.0,
+          "km": 397.0,
+          "people": 20908494.0,
           "crossing": false
         },
         {
           "family": "Ankusano-Elaian",
-          "km": 215.0,
-          "people": 215149.0,
-          "crossing": false
-        },
-        {
-          "family": "Amnant",
-          "km": 38.0,
-          "people": 68634.0,
+          "km": 218.0,
+          "people": 210564.0,
           "crossing": false
         },
         {
           "family": "Dahen-Kino",
-          "km": 31.0,
-          "people": 121144995.0,
-          "crossing": false
-        },
-        {
-          "family": "Alzuria-Ayuman",
-          "km": 27.0,
-          "people": 256218924.0,
+          "km": 30.0,
+          "people": 121589749.0,
           "crossing": false
         },
         {
           "family": "Arten",
-          "km": 27.0,
-          "people": 104574023.0,
+          "km": 28.0,
+          "people": 104066988.0,
           "crossing": false
         },
         {
-          "family": "Tainabide",
-          "km": 20.0,
-          "people": 20851185.0,
+          "family": "Alzuria-Ayuman",
+          "km": 25.0,
+          "people": 255264100.0,
           "crossing": false
         },
         {
           "family": "Pyrru-Kanqer",
           "km": 19.0,
-          "people": 7978861.0,
+          "people": 7975832.0,
+          "crossing": false
+        },
+        {
+          "family": "Tainabide",
+          "km": 19.0,
+          "people": 20887597.0,
           "crossing": false
         },
         {
@@ -2880,13 +2874,19 @@
         {
           "family": "Casa-Mahean",
           "km": 15.0,
-          "people": 171825059.0,
+          "people": 171480606.0,
           "crossing": false
         },
         {
           "family": "Tabber-Nij",
           "km": 13.0,
-          "people": 13709841.0,
+          "people": 13668687.0,
+          "crossing": false
+        },
+        {
+          "family": "Quaians",
+          "km": 12.0,
+          "people": 12045471.0,
           "crossing": false
         }
       ]
@@ -2897,38 +2897,44 @@
       "moves": [
         {
           "family": "Zanalaric",
-          "km": 411.0,
-          "people": 25075555.0,
+          "km": 404.0,
+          "people": 24626673.0,
           "crossing": false
         },
         {
           "family": "Ankusano-Elaian",
-          "km": 42.0,
-          "people": 623789.0,
+          "km": 53.0,
+          "people": 603832.0,
           "crossing": false
         },
         {
           "family": "Arten",
-          "km": 42.0,
-          "people": 113154354.0,
+          "km": 41.0,
+          "people": 112490569.0,
           "crossing": false
         },
         {
           "family": "Tainabide",
           "km": 28.0,
-          "people": 21234823.0,
+          "people": 21268823.0,
           "crossing": false
         },
         {
           "family": "Tabber-Nij",
-          "km": 18.0,
-          "people": 14947296.0,
+          "km": 19.0,
+          "people": 14898411.0,
           "crossing": false
         },
         {
           "family": "Kuhn",
-          "km": 18.0,
-          "people": 84983141.0,
+          "km": 17.0,
+          "people": 85445653.0,
+          "crossing": false
+        },
+        {
+          "family": "Dahen-Kino",
+          "km": 15.0,
+          "people": 124554413.0,
           "crossing": false
         },
         {
@@ -2938,27 +2944,21 @@
           "crossing": false
         },
         {
-          "family": "Dahen-Kino",
-          "km": 14.0,
-          "people": 124176211.0,
-          "crossing": false
-        },
-        {
           "family": "Irasumi",
-          "km": 13.0,
-          "people": 7329022.0,
+          "km": 12.0,
+          "people": 7337726.0,
           "crossing": false
         },
         {
           "family": "Pyrru-Kanqer",
           "km": 11.0,
-          "people": 8665425.0,
+          "people": 8661499.0,
           "crossing": false
         },
         {
           "family": "Casa-Mahean",
           "km": 10.0,
-          "people": 180442509.0,
+          "people": 180265887.0,
           "crossing": false
         },
         {
@@ -2975,32 +2975,32 @@
       "moves": [
         {
           "family": "Irasumi",
-          "km": 1535.0,
-          "people": 2472190.0,
+          "km": 1547.0,
+          "people": 2264776.0,
           "crossing": true
         },
         {
           "family": "Zanalaric",
-          "km": 333.0,
-          "people": 29178226.0,
+          "km": 330.0,
+          "people": 28627834.0,
           "crossing": false
         },
         {
           "family": "Ankusano-Elaian",
-          "km": 48.0,
-          "people": 1608520.0,
+          "km": 50.0,
+          "people": 1555518.0,
           "crossing": false
         },
         {
           "family": "Arten",
           "km": 45.0,
-          "people": 122304710.0,
+          "people": 121600234.0,
           "crossing": false
         },
         {
           "family": "Tainabide",
           "km": 42.0,
-          "people": 21641228.0,
+          "people": 21659684.0,
           "crossing": false
         },
         {
@@ -3011,20 +3011,14 @@
         },
         {
           "family": "Kuhn",
-          "km": 33.0,
-          "people": 92847722.0,
-          "crossing": false
-        },
-        {
-          "family": "Amnant",
-          "km": 26.0,
-          "people": 65640.0,
+          "km": 32.0,
+          "people": 93295410.0,
           "crossing": false
         },
         {
           "family": "Tabber-Nij",
           "km": 23.0,
-          "people": 16258766.0,
+          "people": 16206162.0,
           "crossing": false
         },
         {
@@ -3035,14 +3029,20 @@
         },
         {
           "family": "Casa-Mahean",
-          "km": 19.0,
-          "people": 188816377.0,
+          "km": 18.0,
+          "people": 188846730.0,
+          "crossing": false
+        },
+        {
+          "family": "Dahen-Kino",
+          "km": 16.0,
+          "people": 129102935.0,
           "crossing": false
         },
         {
           "family": "Alzuria-Ayuman",
-          "km": 17.0,
-          "people": 268678413.0,
+          "km": 16.0,
+          "people": 267760721.0,
           "crossing": false
         }
       ]
@@ -3053,32 +3053,20 @@
       "moves": [
         {
           "family": "Zanalaric",
-          "km": 228.0,
-          "people": 33131202.0,
-          "crossing": false
-        },
-        {
-          "family": "Amnant",
-          "km": 141.0,
-          "people": 55612.0,
+          "km": 230.0,
+          "people": 32529511.0,
           "crossing": false
         },
         {
           "family": "Alzuria-Ayuman",
-          "km": 66.0,
-          "people": 280269571.0,
+          "km": 64.0,
+          "people": 279585241.0,
           "crossing": false
         },
         {
           "family": "Arten",
-          "km": 60.0,
-          "people": 132517378.0,
-          "crossing": false
-        },
-        {
-          "family": "Irasumi",
-          "km": 43.0,
-          "people": 3463320.0,
+          "km": 56.0,
+          "people": 131608561.0,
           "crossing": false
         },
         {
@@ -3089,14 +3077,26 @@
         },
         {
           "family": "Tainabide",
-          "km": 39.0,
-          "people": 22069494.0,
+          "km": 42.0,
+          "people": 22036765.0,
+          "crossing": false
+        },
+        {
+          "family": "Irasumi",
+          "km": 35.0,
+          "people": 3435475.0,
           "crossing": false
         },
         {
           "family": "Tabber-Nij",
           "km": 33.0,
-          "people": 17769679.0,
+          "people": 17712587.0,
+          "crossing": false
+        },
+        {
+          "family": "Casa-Mahean",
+          "km": 26.0,
+          "people": 201291329.0,
           "crossing": false
         },
         {
@@ -3106,21 +3106,21 @@
           "crossing": false
         },
         {
-          "family": "Casa-Mahean",
-          "km": 25.0,
-          "people": 201197680.0,
-          "crossing": false
-        },
-        {
           "family": "Dahen-Kino",
           "km": 17.0,
-          "people": 133855532.0,
+          "people": 134082728.0,
           "crossing": false
         },
         {
           "family": "Ankusano-Elaian",
-          "km": 15.0,
-          "people": 3579881.0,
+          "km": 16.0,
+          "people": 3448421.0,
+          "crossing": false
+        },
+        {
+          "family": "Amnant",
+          "km": 14.0,
+          "people": 17211.0,
           "crossing": false
         }
       ]
@@ -3137,20 +3137,14 @@
         },
         {
           "family": "Zanalaric",
-          "km": 156.0,
-          "people": 37019318.0,
-          "crossing": false
-        },
-        {
-          "family": "Amnant",
-          "km": 97.0,
-          "people": 50904.0,
+          "km": 157.0,
+          "people": 36372525.0,
           "crossing": false
         },
         {
           "family": "Alzuria-Ayuman",
-          "km": 89.0,
-          "people": 289857351.0,
+          "km": 87.0,
+          "people": 289396888.0,
           "crossing": false
         },
         {
@@ -3161,14 +3155,14 @@
         },
         {
           "family": "Arten",
-          "km": 62.0,
-          "people": 142478504.0,
+          "km": 60.0,
+          "people": 141213749.0,
           "crossing": false
         },
         {
           "family": "Tabber-Nij",
           "km": 51.0,
-          "people": 19622871.0,
+          "people": 19559697.0,
           "crossing": false
         },
         {
@@ -3179,26 +3173,32 @@
         },
         {
           "family": "Tainabide",
-          "km": 40.0,
-          "people": 22283719.0,
-          "crossing": false
-        },
-        {
-          "family": "Irasumi",
-          "km": 35.0,
-          "people": 3890562.0,
+          "km": 36.0,
+          "people": 22310413.0,
           "crossing": false
         },
         {
           "family": "Pyrru-Kanqer",
-          "km": 35.0,
-          "people": 9722973.0,
+          "km": 34.0,
+          "people": 9694399.0,
+          "crossing": false
+        },
+        {
+          "family": "Irasumi",
+          "km": 29.0,
+          "people": 3802029.0,
           "crossing": false
         },
         {
           "family": "Casa-Mahean",
-          "km": 27.0,
-          "people": 212568973.0,
+          "km": 26.0,
+          "people": 212753215.0,
+          "crossing": false
+        },
+        {
+          "family": "Irasumi",
+          "km": 21.0,
+          "people": 7989797.0,
           "crossing": false
         }
       ]
@@ -3209,14 +3209,14 @@
       "moves": [
         {
           "family": "Zanalaric",
-          "km": 109.0,
-          "people": 41160972.0,
+          "km": 110.0,
+          "people": 40436995.0,
           "crossing": false
         },
         {
           "family": "Quaians",
           "km": 84.0,
-          "people": 10483594.0,
+          "people": 10483593.0,
           "crossing": false
         },
         {
@@ -3226,15 +3226,15 @@
           "crossing": false
         },
         {
-          "family": "Ankusano-Elaian",
-          "km": 59.0,
-          "people": 10983424.0,
+          "family": "Tabber-Nij",
+          "km": 57.0,
+          "people": 21630707.0,
           "crossing": false
         },
         {
-          "family": "Tabber-Nij",
-          "km": 56.0,
-          "people": 21699205.0,
+          "family": "Ankusano-Elaian",
+          "km": 54.0,
+          "people": 10533631.0,
           "crossing": false
         },
         {
@@ -3245,38 +3245,38 @@
         },
         {
           "family": "Pyrru-Kanqer",
-          "km": 43.0,
-          "people": 9634539.0,
+          "km": 41.0,
+          "people": 9581037.0,
           "crossing": false
         },
         {
           "family": "Tainabide",
-          "km": 39.0,
-          "people": 22802950.0,
+          "km": 41.0,
+          "people": 22801212.0,
           "crossing": false
         },
         {
           "family": "Arten",
           "km": 38.0,
-          "people": 150095090.0,
+          "people": 148832884.0,
+          "crossing": false
+        },
+        {
+          "family": "Irasumi",
+          "km": 32.0,
+          "people": 8409693.0,
           "crossing": false
         },
         {
           "family": "Alzuria-Ayuman",
-          "km": 32.0,
-          "people": 299375234.0,
+          "km": 31.0,
+          "people": 298942525.0,
           "crossing": false
         },
         {
           "family": "Irasumi",
-          "km": 28.0,
-          "people": 8356523.0,
-          "crossing": false
-        },
-        {
-          "family": "Irasumi",
-          "km": 26.0,
-          "people": 4187168.0,
+          "km": 19.0,
+          "people": 4056721.0,
           "crossing": false
         }
       ]
@@ -3287,14 +3287,8 @@
       "moves": [
         {
           "family": "Ankusano-Elaian",
-          "km": 306.0,
-          "people": 16727644.0,
-          "crossing": false
-        },
-        {
-          "family": "Amnant",
-          "km": 119.0,
-          "people": 45232.0,
+          "km": 311.0,
+          "people": 16017188.0,
           "crossing": false
         },
         {
@@ -3305,14 +3299,14 @@
         },
         {
           "family": "Zanalaric",
-          "km": 63.0,
-          "people": 45133419.0,
+          "km": 62.0,
+          "people": 44280387.0,
           "crossing": false
         },
         {
           "family": "Tainabide",
-          "km": 50.0,
-          "people": 23150679.0,
+          "km": 49.0,
+          "people": 23161844.0,
           "crossing": false
         },
         {
@@ -3323,38 +3317,44 @@
         },
         {
           "family": "Tabber-Nij",
-          "km": 44.0,
-          "people": 23678255.0,
-          "crossing": false
-        },
-        {
-          "family": "Pyrru-Kanqer",
-          "km": 34.0,
-          "people": 9763788.0,
+          "km": 45.0,
+          "people": 23602802.0,
           "crossing": false
         },
         {
           "family": "Arten",
           "km": 34.0,
-          "people": 157563018.0,
+          "people": 156124006.0,
+          "crossing": false
+        },
+        {
+          "family": "Pyrru-Kanqer",
+          "km": 30.0,
+          "people": 9673578.0,
           "crossing": false
         },
         {
           "family": "Alzuria-Ayuman",
           "km": 19.0,
-          "people": 308324602.0,
-          "crossing": false
-        },
-        {
-          "family": "Irasumi",
-          "km": 16.0,
-          "people": 8865348.0,
+          "people": 308003239.0,
           "crossing": false
         },
         {
           "family": "Quaians",
           "km": 16.0,
           "people": 9694320.0,
+          "crossing": false
+        },
+        {
+          "family": "Irasumi",
+          "km": 16.0,
+          "people": 8920679.0,
+          "crossing": false
+        },
+        {
+          "family": "Irasumi",
+          "km": 15.0,
+          "people": 4249964.0,
           "crossing": false
         }
       ]
@@ -3365,20 +3365,20 @@
       "moves": [
         {
           "family": "Pyrru-Kanqer",
-          "km": 598.0,
-          "people": 11690829.0,
+          "km": 575.0,
+          "people": 11369901.0,
           "crossing": false
         },
         {
           "family": "Ankusano-Elaian",
-          "km": 137.0,
-          "people": 20157750.0,
+          "km": 110.0,
+          "people": 19287905.0,
           "crossing": false
         },
         {
           "family": "Zanalaric",
-          "km": 103.0,
-          "people": 52114360.0,
+          "km": 101.0,
+          "people": 51064868.0,
           "crossing": false
         },
         {
@@ -3390,25 +3390,25 @@
         {
           "family": "Tainabide",
           "km": 63.0,
-          "people": 23433127.0,
+          "people": 23423483.0,
           "crossing": false
         },
         {
           "family": "Tabber-Nij",
-          "km": 48.0,
-          "people": 25868124.0,
+          "km": 49.0,
+          "people": 25778840.0,
           "crossing": false
         },
         {
           "family": "Alzuria-Ayuman",
-          "km": 42.0,
-          "people": 318906368.0,
+          "km": 45.0,
+          "people": 318817939.0,
           "crossing": false
         },
         {
           "family": "Irasumi",
-          "km": 33.0,
-          "people": 8933675.0,
+          "km": 32.0,
+          "people": 8987712.0,
           "crossing": false
         },
         {
@@ -3418,21 +3418,21 @@
           "crossing": false
         },
         {
-          "family": "Arten",
-          "km": 27.0,
-          "people": 163820223.0,
-          "crossing": false
-        },
-        {
           "family": "Casa-Mahean",
           "km": 26.0,
-          "people": 240033603.0,
+          "people": 239990625.0,
           "crossing": false
         },
         {
           "family": "Quaians",
           "km": 26.0,
           "people": 9400847.0,
+          "crossing": false
+        },
+        {
+          "family": "Arten",
+          "km": 25.0,
+          "people": 162249481.0,
           "crossing": false
         }
       ]
@@ -3443,44 +3443,38 @@
       "moves": [
         {
           "family": "Pyrru-Kanqer",
-          "km": 1118.0,
-          "people": 17042629.0,
+          "km": 1126.0,
+          "people": 16589199.0,
           "crossing": false
         },
         {
           "family": "Tainabide",
-          "km": 368.0,
-          "people": 26703592.0,
+          "km": 361.0,
+          "people": 26567740.0,
           "crossing": false
         },
         {
           "family": "Ankusano-Elaian",
           "km": 218.0,
-          "people": 20584773.0,
+          "people": 19416835.0,
           "crossing": false
         },
         {
           "family": "Zanalaric",
-          "km": 104.0,
-          "people": 61600391.0,
+          "km": 103.0,
+          "people": 60266991.0,
           "crossing": false
         },
         {
           "family": "Irasumi",
-          "km": 71.0,
-          "people": 8733050.0,
+          "km": 70.0,
+          "people": 8784891.0,
           "crossing": false
         },
         {
           "family": "Tabber-Nij",
-          "km": 48.0,
-          "people": 28179332.0,
-          "crossing": false
-        },
-        {
-          "family": "Arten",
-          "km": 43.0,
-          "people": 172122035.0,
+          "km": 49.0,
+          "people": 28080083.0,
           "crossing": false
         },
         {
@@ -3490,15 +3484,15 @@
           "crossing": false
         },
         {
-          "family": "Casa-Mahean",
-          "km": 30.0,
-          "people": 252573989.0,
+          "family": "Arten",
+          "km": 35.0,
+          "people": 169710998.0,
           "crossing": false
         },
         {
-          "family": "Amnant",
-          "km": 26.0,
-          "people": 134446.0,
+          "family": "Casa-Mahean",
+          "km": 28.0,
+          "people": 252470520.0,
           "crossing": false
         },
         {
@@ -3510,7 +3504,13 @@
         {
           "family": "Kuhn",
           "km": 18.0,
-          "people": 103486897.0,
+          "people": 103933553.0,
+          "crossing": false
+        },
+        {
+          "family": "Ankusano-Elaian",
+          "km": 17.0,
+          "people": 22250594.0,
           "crossing": false
         }
       ]
@@ -3521,68 +3521,68 @@
       "moves": [
         {
           "family": "Amnant",
-          "km": 779.0,
+          "km": 771.0,
           "people": 463713.0,
           "crossing": false
         },
         {
           "family": "Pyrru-Kanqer",
-          "km": 422.0,
-          "people": 20328800.0,
+          "km": 452.0,
+          "people": 20089455.0,
           "crossing": false
         },
         {
           "family": "Irasumi",
-          "km": 378.0,
-          "people": 7626674.0,
+          "km": 369.0,
+          "people": 7697752.0,
           "crossing": false
         },
         {
           "family": "Ankusano-Elaian",
-          "km": 172.0,
-          "people": 24542429.0,
+          "km": 156.0,
+          "people": 22633041.0,
           "crossing": false
         },
         {
           "family": "Tainabide",
-          "km": 137.0,
-          "people": 28910376.0,
+          "km": 143.0,
+          "people": 28863795.0,
           "crossing": false
         },
         {
           "family": "Zanalaric",
-          "km": 118.0,
-          "people": 78048469.0,
+          "km": 116.0,
+          "people": 76290091.0,
           "crossing": false
         },
         {
           "family": "Arten",
-          "km": 72.0,
-          "people": 185455517.0,
+          "km": 79.0,
+          "people": 183776032.0,
           "crossing": false
         },
         {
           "family": "Tabber-Nij",
-          "km": 56.0,
-          "people": 31246257.0,
+          "km": 57.0,
+          "people": 31128055.0,
+          "crossing": false
+        },
+        {
+          "family": "Alzuria-Ayuman",
+          "km": 51.0,
+          "people": 327113590.0,
           "crossing": false
         },
         {
           "family": "Kuhn",
           "km": 46.0,
-          "people": 99648680.0,
-          "crossing": false
-        },
-        {
-          "family": "Alzuria-Ayuman",
-          "km": 41.0,
-          "people": 327930506.0,
+          "people": 100139966.0,
           "crossing": false
         },
         {
           "family": "Casa-Mahean",
-          "km": 33.0,
-          "people": 270571750.0,
+          "km": 30.0,
+          "people": 270838262.0,
           "crossing": false
         },
         {
@@ -3599,56 +3599,62 @@
       "moves": [
         {
           "family": "Pyrru-Kanqer",
-          "km": 347.0,
-          "people": 25205723.0,
+          "km": 371.0,
+          "people": 24551795.0,
           "crossing": false
         },
         {
           "family": "Ankusano-Elaian",
-          "km": 198.0,
-          "people": 28892990.0,
+          "km": 171.0,
+          "people": 26233193.0,
           "crossing": false
         },
         {
           "family": "Arten",
-          "km": 93.0,
-          "people": 202168299.0,
+          "km": 86.0,
+          "people": 199553764.0,
           "crossing": false
         },
         {
           "family": "Kuhn",
-          "km": 68.0,
-          "people": 92326454.0,
+          "km": 72.0,
+          "people": 92555910.0,
           "crossing": false
         },
         {
           "family": "Zanalaric",
-          "km": 65.0,
-          "people": 90825763.0,
+          "km": 62.0,
+          "people": 88687031.0,
           "crossing": false
         },
         {
-          "family": "Alzuria-Ayuman",
-          "km": 56.0,
-          "people": 330551235.0,
+          "family": "Casa-Mahean",
+          "km": 52.0,
+          "people": 290360696.0,
           "crossing": false
         },
         {
           "family": "Tainabide",
-          "km": 52.0,
-          "people": 30098712.0,
+          "km": 51.0,
+          "people": 30041622.0,
           "crossing": false
         },
         {
           "family": "Tabber-Nij",
           "km": 50.0,
-          "people": 34084809.0,
+          "people": 33957046.0,
           "crossing": false
         },
         {
-          "family": "Casa-Mahean",
-          "km": 50.0,
-          "people": 290097183.0,
+          "family": "Alzuria-Ayuman",
+          "km": 44.0,
+          "people": 330870855.0,
+          "crossing": false
+        },
+        {
+          "family": "Irasumi",
+          "km": 31.0,
+          "people": 8105829.0,
           "crossing": false
         },
         {
@@ -3658,15 +3664,9 @@
           "crossing": false
         },
         {
-          "family": "Irasumi",
-          "km": 22.0,
-          "people": 8070039.0,
-          "crossing": false
-        },
-        {
           "family": "Dahen-Kino",
-          "km": 14.0,
-          "people": 162534630.0,
+          "km": 18.0,
+          "people": 10116027.0,
           "crossing": false
         }
       ]
@@ -3678,19 +3678,19 @@
         {
           "family": "Ankusano-Elaian",
           "km": 2033.0,
-          "people": 77455323.0,
+          "people": 77455451.0,
           "crossing": true
         },
         {
           "family": "Tainabide",
-          "km": 1016.0,
-          "people": 13239014.0,
+          "km": 1028.0,
+          "people": 13044611.0,
           "crossing": false
         },
         {
           "family": "Alzuria-Ayuman",
-          "km": 978.0,
-          "people": 314018813.0,
+          "km": 971.0,
+          "people": 313855762.0,
           "crossing": false
         },
         {
@@ -3707,32 +3707,32 @@
         },
         {
           "family": "Arten",
-          "km": 803.0,
-          "people": 298533127.0,
+          "km": 820.0,
+          "people": 297486131.0,
           "crossing": false
         },
         {
           "family": "Ankusano-Elaian",
-          "km": 556.0,
-          "people": 52656795.0,
+          "km": 659.0,
+          "people": 50253803.0,
           "crossing": false
         },
         {
           "family": "Casa-Mahean",
-          "km": 201.0,
-          "people": 281369153.0,
+          "km": 206.0,
+          "people": 280599861.0,
+          "crossing": false
+        },
+        {
+          "family": "Pyrru-Kanqer",
+          "km": 204.0,
+          "people": 26838689.0,
           "crossing": false
         },
         {
           "family": "Zanalaric",
           "km": 190.0,
-          "people": 98625677.0,
-          "crossing": false
-        },
-        {
-          "family": "Pyrru-Kanqer",
-          "km": 179.0,
-          "people": 27008580.0,
+          "people": 96278001.0,
           "crossing": false
         },
         {
@@ -3743,8 +3743,8 @@
         },
         {
           "family": "Dahen-Kino",
-          "km": 91.0,
-          "people": 174067308.0,
+          "km": 90.0,
+          "people": 174012391.0,
           "crossing": false
         }
       ]
@@ -3755,50 +3755,50 @@
       "moves": [
         {
           "family": "Isu-Omelic",
-          "km": 347.0,
-          "people": 11301.0,
+          "km": 352.0,
+          "people": 11250.0,
           "crossing": false
         },
         {
           "family": "Pyrru-Kanqer",
-          "km": 82.0,
-          "people": 28535857.0,
+          "km": 76.0,
+          "people": 28339405.0,
           "crossing": false
         },
         {
           "family": "Arten",
           "km": 51.0,
-          "people": 314210227.0,
+          "people": 313075972.0,
           "crossing": false
         },
         {
           "family": "Dahen-Kino",
           "km": 47.0,
-          "people": 182276752.0,
+          "people": 182258840.0,
           "crossing": false
         },
         {
           "family": "Alzuria-Ayuman",
           "km": 32.0,
-          "people": 322803099.0,
-          "crossing": false
-        },
-        {
-          "family": "Casa-Mahean",
-          "km": 32.0,
-          "people": 290851135.0,
+          "people": 322665388.0,
           "crossing": false
         },
         {
           "family": "Tabber-Nij",
           "km": 32.0,
-          "people": 41089915.0,
+          "people": 41048510.0,
+          "crossing": false
+        },
+        {
+          "family": "Casa-Mahean",
+          "km": 32.0,
+          "people": 290000750.0,
           "crossing": false
         },
         {
           "family": "Ankusano-Elaian",
           "km": 28.0,
-          "people": 58623499.0,
+          "people": 56291172.0,
           "crossing": false
         },
         {
@@ -3809,14 +3809,14 @@
         },
         {
           "family": "Tainabide",
-          "km": 22.0,
-          "people": 14331191.0,
+          "km": 20.0,
+          "people": 14089320.0,
           "crossing": false
         },
         {
           "family": "Zanalaric",
           "km": 17.0,
-          "people": 106180438.0,
+          "people": 103706509.0,
           "crossing": false
         },
         {
@@ -8278,7 +8278,7 @@
         689.8,
         197.8
       ],
-      "people": 74911205.0,
+      "people": 74910985.0,
       "crossing": false
     },
     {
@@ -8292,7 +8292,7 @@
         643.6,
         124.5
       ],
-      "people": 20566547.0,
+      "people": 20566546.0,
       "crossing": false
     },
     {
@@ -8306,7 +8306,7 @@
         762.8,
         162.4
       ],
-      "people": 5356307.0,
+      "people": 5356306.0,
       "crossing": false
     },
     {
@@ -8320,7 +8320,7 @@
         768.9,
         329.0
       ],
-      "people": 54030002.0,
+      "people": 54029910.0,
       "crossing": false
     },
     {
@@ -8334,7 +8334,7 @@
         664.5,
         317.3
       ],
-      "people": 62560041.0,
+      "people": 62559973.0,
       "crossing": false
     },
     {
@@ -8348,7 +8348,7 @@
         635.8,
         362.8
       ],
-      "people": 5669073.0,
+      "people": 5669067.0,
       "crossing": false
     },
     {
@@ -8362,7 +8362,7 @@
         402.5,
         221.5
       ],
-      "people": 53598536.0,
+      "people": 53598415.0,
       "crossing": false
     },
     {
@@ -8460,7 +8460,7 @@
         180.1,
         410.6
       ],
-      "people": 2446926.0,
+      "people": 2446683.0,
       "crossing": false
     },
     {
@@ -8474,7 +8474,7 @@
         690.2,
         198.0
       ],
-      "people": 78208396.0,
+      "people": 78206959.0,
       "crossing": false
     },
     {
@@ -8488,7 +8488,7 @@
         643.2,
         124.4
       ],
-      "people": 21665387.0,
+      "people": 21665373.0,
       "crossing": false
     },
     {
@@ -8502,7 +8502,7 @@
         762.5,
         162.4
       ],
-      "people": 7313421.0,
+      "people": 7313274.0,
       "crossing": false
     },
     {
@@ -8516,7 +8516,7 @@
         769.5,
         329.0
       ],
-      "people": 56786072.0,
+      "people": 56785364.0,
       "crossing": false
     },
     {
@@ -8530,7 +8530,7 @@
         664.7,
         317.0
       ],
-      "people": 64580851.0,
+      "people": 64580438.0,
       "crossing": false
     },
     {
@@ -8544,7 +8544,7 @@
         635.9,
         362.9
       ],
-      "people": 5728481.0,
+      "people": 5728447.0,
       "crossing": false
     },
     {
@@ -8558,7 +8558,7 @@
         402.6,
         221.5
       ],
-      "people": 54677409.0,
+      "people": 54676605.0,
       "crossing": false
     },
     {
@@ -8656,7 +8656,7 @@
         180.4,
         410.8
       ],
-      "people": 2763630.0,
+      "people": 2760700.0,
       "crossing": false
     },
     {
@@ -8670,7 +8670,7 @@
         690.1,
         198.5
       ],
-      "people": 80842421.0,
+      "people": 80838478.0,
       "crossing": false
     },
     {
@@ -8684,7 +8684,7 @@
         642.8,
         124.4
       ],
-      "people": 22723875.0,
+      "people": 22723845.0,
       "crossing": false
     },
     {
@@ -8698,7 +8698,7 @@
         761.8,
         162.5
       ],
-      "people": 9939527.0,
+      "people": 9939384.0,
       "crossing": false
     },
     {
@@ -8712,7 +8712,7 @@
         770.1,
         329.1
       ],
-      "people": 59511564.0,
+      "people": 59504289.0,
       "crossing": false
     },
     {
@@ -8726,7 +8726,7 @@
         664.9,
         316.7
       ],
-      "people": 66767265.0,
+      "people": 66771913.0,
       "crossing": false
     },
     {
@@ -8740,7 +8740,7 @@
         636.0,
         363.1
       ],
-      "people": 5826629.0,
+      "people": 5826526.0,
       "crossing": false
     },
     {
@@ -8754,7 +8754,7 @@
         402.6,
         221.5
       ],
-      "people": 55783660.0,
+      "people": 55781442.0,
       "crossing": false
     },
     {
@@ -8850,9 +8850,9 @@
       ],
       "to": [
         180.5,
-        410.8
+        410.9
       ],
-      "people": 3096304.0,
+      "people": 3081106.0,
       "crossing": false
     },
     {
@@ -8866,7 +8866,7 @@
         690.4,
         198.8
       ],
-      "people": 83964349.0,
+      "people": 83965251.0,
       "crossing": false
     },
     {
@@ -8880,7 +8880,7 @@
         642.4,
         124.3
       ],
-      "people": 23749030.0,
+      "people": 23748976.0,
       "crossing": false
     },
     {
@@ -8894,7 +8894,7 @@
         762.0,
         162.7
       ],
-      "people": 11823003.0,
+      "people": 11812814.0,
       "crossing": false
     },
     {
@@ -8908,7 +8908,7 @@
         770.6,
         329.1
       ],
-      "people": 62183139.0,
+      "people": 62180613.0,
       "crossing": false
     },
     {
@@ -8922,7 +8922,7 @@
         664.9,
         316.8
       ],
-      "people": 69799917.0,
+      "people": 69797215.0,
       "crossing": false
     },
     {
@@ -8936,7 +8936,7 @@
         636.2,
         363.2
       ],
-      "people": 6091409.0,
+      "people": 6091229.0,
       "crossing": false
     },
     {
@@ -8950,7 +8950,7 @@
         402.6,
         221.6
       ],
-      "people": 56880753.0,
+      "people": 56876213.0,
       "crossing": false
     },
     {
@@ -9042,13 +9042,13 @@
       "year": -1600,
       "from": [
         180.5,
-        410.8
+        410.9
       ],
       "to": [
         180.6,
         410.9
       ],
-      "people": 3444317.0,
+      "people": 3424678.0,
       "crossing": false
     },
     {
@@ -9062,7 +9062,7 @@
         690.6,
         199.2
       ],
-      "people": 87229138.0,
+      "people": 87203134.0,
       "crossing": false
     },
     {
@@ -9076,7 +9076,7 @@
         642.0,
         124.2
       ],
-      "people": 24686137.0,
+      "people": 24702195.0,
       "crossing": false
     },
     {
@@ -9090,7 +9090,7 @@
         762.3,
         162.7
       ],
-      "people": 14223309.0,
+      "people": 14199006.0,
       "crossing": false
     },
     {
@@ -9104,7 +9104,7 @@
         771.1,
         329.1
       ],
-      "people": 64900671.0,
+      "people": 64914683.0,
       "crossing": false
     },
     {
@@ -9118,7 +9118,7 @@
         664.7,
         317.1
       ],
-      "people": 73273991.0,
+      "people": 73270152.0,
       "crossing": false
     },
     {
@@ -9132,7 +9132,7 @@
         635.9,
         364.0
       ],
-      "people": 5777383.0,
+      "people": 5777105.0,
       "crossing": false
     },
     {
@@ -9146,7 +9146,7 @@
         402.7,
         221.6
       ],
-      "people": 58016123.0,
+      "people": 58007473.0,
       "crossing": false
     },
     {
@@ -9185,10 +9185,10 @@
         322.1
       ],
       "to": [
-        265.1,
-        322.2
+        265.2,
+        322.1
       ],
-      "people": 7538.0,
+      "people": 7524.0,
       "crossing": false
     },
     {
@@ -9242,9 +9242,9 @@
       ],
       "to": [
         180.6,
-        410.9
+        411.0
       ],
-      "people": 3817337.0,
+      "people": 3784393.0,
       "crossing": false
     },
     {
@@ -9256,9 +9256,9 @@
       ],
       "to": [
         690.8,
-        199.6
+        199.5
       ],
-      "people": 90964441.0,
+      "people": 90900612.0,
       "crossing": false
     },
     {
@@ -9272,7 +9272,7 @@
         641.6,
         124.1
       ],
-      "people": 25613727.0,
+      "people": 25634519.0,
       "crossing": false
     },
     {
@@ -9286,7 +9286,7 @@
         762.5,
         162.7
       ],
-      "people": 16650781.0,
+      "people": 16626236.0,
       "crossing": false
     },
     {
@@ -9300,7 +9300,7 @@
         771.6,
         329.0
       ],
-      "people": 67603250.0,
+      "people": 67624983.0,
       "crossing": false
     },
     {
@@ -9314,7 +9314,7 @@
         664.5,
         317.5
       ],
-      "people": 76975028.0,
+      "people": 76981569.0,
       "crossing": false
     },
     {
@@ -9328,7 +9328,7 @@
         635.6,
         365.8
       ],
-      "people": 4788454.0,
+      "people": 4788838.0,
       "crossing": false
     },
     {
@@ -9342,7 +9342,7 @@
         402.7,
         221.6
       ],
-      "people": 59144412.0,
+      "people": 59131833.0,
       "crossing": false
     },
     {
@@ -9377,8 +9377,8 @@
       "family": "Pyrru-Kanqer",
       "year": -1400,
       "from": [
-        265.1,
-        322.2
+        265.2,
+        322.1
       ],
       "to": [
         265.1,
@@ -9426,7 +9426,7 @@
         716.5,
         103.7
       ],
-      "people": 13820315.0,
+      "people": 13820313.0,
       "crossing": false
     },
     {
@@ -9434,13 +9434,13 @@
       "year": -1400,
       "from": [
         180.6,
-        410.9
+        411.0
       ],
       "to": [
         180.6,
-        410.9
+        411.0
       ],
-      "people": 4222609.0,
+      "people": 4171133.0,
       "crossing": false
     },
     {
@@ -9448,13 +9448,13 @@
       "year": -1300,
       "from": [
         690.8,
-        199.6
+        199.5
       ],
       "to": [
-        690.9,
+        691.0,
         199.9
       ],
-      "people": 94641892.0,
+      "people": 94659240.0,
       "crossing": false
     },
     {
@@ -9466,9 +9466,9 @@
       ],
       "to": [
         641.3,
-        123.9
+        124.0
       ],
-      "people": 26460945.0,
+      "people": 26494996.0,
       "crossing": false
     },
     {
@@ -9479,10 +9479,10 @@
         162.7
       ],
       "to": [
-        762.7,
+        762.8,
         163.0
       ],
-      "people": 19167913.0,
+      "people": 19056127.0,
       "crossing": false
     },
     {
@@ -9496,7 +9496,7 @@
         772.0,
         328.9
       ],
-      "people": 70533200.0,
+      "people": 70529865.0,
       "crossing": false
     },
     {
@@ -9510,7 +9510,7 @@
         664.6,
         317.3
       ],
-      "people": 79647272.0,
+      "people": 79652878.0,
       "crossing": false
     },
     {
@@ -9524,7 +9524,7 @@
         635.9,
         366.6
       ],
-      "people": 4656469.0,
+      "people": 4656000.0,
       "crossing": false
     },
     {
@@ -9536,9 +9536,9 @@
       ],
       "to": [
         402.7,
-        221.7
+        221.6
       ],
-      "people": 60300101.0,
+      "people": 60280971.0,
       "crossing": false
     },
     {
@@ -9630,27 +9630,27 @@
       "year": -1300,
       "from": [
         180.6,
-        410.9
+        411.0
       ],
       "to": [
-        180.5,
-        410.9
+        180.6,
+        411.1
       ],
-      "people": 4655736.0,
+      "people": 4584616.0,
       "crossing": false
     },
     {
       "family": "Alzuria-Ayuman",
       "year": -1200,
       "from": [
-        690.9,
+        691.0,
         199.9
       ],
       "to": [
-        690.9,
+        691.0,
         200.0
       ],
-      "people": 98452094.0,
+      "people": 98526089.0,
       "crossing": false
     },
     {
@@ -9658,27 +9658,27 @@
       "year": -1200,
       "from": [
         641.3,
-        123.9
+        124.0
       ],
       "to": [
         641.0,
-        123.5
+        123.6
       ],
-      "people": 26925924.0,
+      "people": 26951216.0,
       "crossing": false
     },
     {
       "family": "Arten",
       "year": -1200,
       "from": [
-        762.7,
+        762.8,
         163.0
       ],
       "to": [
-        762.8,
+        763.0,
         163.3
       ],
-      "people": 21709324.0,
+      "people": 21522462.0,
       "crossing": false
     },
     {
@@ -9692,7 +9692,7 @@
         772.4,
         328.7
       ],
-      "people": 73520765.0,
+      "people": 73515152.0,
       "crossing": false
     },
     {
@@ -9706,7 +9706,7 @@
         664.7,
         317.0
       ],
-      "people": 82383481.0,
+      "people": 82385909.0,
       "crossing": false
     },
     {
@@ -9720,7 +9720,7 @@
         636.2,
         367.5
       ],
-      "people": 4514482.0,
+      "people": 4516828.0,
       "crossing": false
     },
     {
@@ -9728,13 +9728,13 @@
       "year": -1200,
       "from": [
         402.7,
-        221.7
+        221.6
       ],
       "to": [
         402.7,
         221.7
       ],
-      "people": 61468500.0,
+      "people": 61447848.0,
       "crossing": false
     },
     {
@@ -9774,9 +9774,9 @@
       ],
       "to": [
         265.0,
-        322.4
+        322.3
       ],
-      "people": 7702.0,
+      "people": 7699.0,
       "crossing": false
     },
     {
@@ -9804,7 +9804,7 @@
         220.0,
         350.0
       ],
-      "people": 18828.0,
+      "people": 18826.0,
       "crossing": false
     },
     {
@@ -9818,35 +9818,35 @@
         717.7,
         103.3
       ],
-      "people": 14390255.0,
+      "people": 14390254.0,
       "crossing": false
     },
     {
       "family": "Zanalaric",
       "year": -1200,
       "from": [
-        180.5,
-        410.9
+        180.6,
+        411.1
       ],
       "to": [
         180.5,
-        410.9
+        411.0
       ],
-      "people": 5116588.0,
+      "people": 5027749.0,
       "crossing": false
     },
     {
       "family": "Alzuria-Ayuman",
       "year": -1100,
       "from": [
-        690.9,
+        691.0,
         200.0
       ],
       "to": [
-        679.6,
-        181.8
+        679.7,
+        181.6
       ],
-      "people": 132586450.0,
+      "people": 132732415.0,
       "crossing": false
     },
     {
@@ -9854,7 +9854,7 @@
       "year": -1100,
       "from": [
         641.0,
-        123.5
+        123.6
       ],
       "to": [
         670.9,
@@ -9867,14 +9867,14 @@
       "family": "Arten",
       "year": -1100,
       "from": [
-        762.8,
+        763.0,
         163.3
       ],
       "to": [
-        763.0,
+        763.2,
         163.7
       ],
-      "people": 24877757.0,
+      "people": 24574952.0,
       "crossing": false
     },
     {
@@ -9886,9 +9886,9 @@
       ],
       "to": [
         772.8,
-        328.7
+        328.6
       ],
-      "people": 77152744.0,
+      "people": 77153208.0,
       "crossing": false
     },
     {
@@ -9902,7 +9902,7 @@
         664.7,
         316.9
       ],
-      "people": 85653527.0,
+      "people": 85676638.0,
       "crossing": false
     },
     {
@@ -9914,9 +9914,9 @@
       ],
       "to": [
         636.7,
-        368.4
+        368.5
       ],
-      "people": 4358537.0,
+      "people": 4361363.0,
       "crossing": false
     },
     {
@@ -9927,10 +9927,10 @@
         221.7
       ],
       "to": [
-        402.7,
+        402.8,
         221.7
       ],
-      "people": 62635048.0,
+      "people": 62601717.0,
       "crossing": false
     },
     {
@@ -9966,13 +9966,13 @@
       "year": -1100,
       "from": [
         265.0,
-        322.4
+        322.3
       ],
       "to": [
-        264.9,
-        322.4
+        265.0,
+        322.3
       ],
-      "people": 7750.0,
+      "people": 7699.0,
       "crossing": false
     },
     {
@@ -10000,7 +10000,7 @@
         216.5,
         350.9
       ],
-      "people": 41547.0,
+      "people": 41544.0,
       "crossing": false
     },
     {
@@ -10014,7 +10014,7 @@
         718.3,
         103.1
       ],
-      "people": 14634155.0,
+      "people": 14634152.0,
       "crossing": false
     },
     {
@@ -10022,27 +10022,27 @@
       "year": -1100,
       "from": [
         180.5,
-        410.9
+        411.0
       ],
       "to": [
         180.4,
-        410.8
+        411.0
       ],
-      "people": 5614070.0,
+      "people": 5501365.0,
       "crossing": false
     },
     {
       "family": "Alzuria-Ayuman",
       "year": -1000,
       "from": [
-        679.6,
-        181.8
+        679.7,
+        181.6
       ],
       "to": [
-        679.5,
-        181.9
+        679.6,
+        181.7
       ],
-      "people": 136616329.0,
+      "people": 136847057.0,
       "crossing": false
     },
     {
@@ -10063,14 +10063,14 @@
       "family": "Arten",
       "year": -1000,
       "from": [
-        763.0,
+        763.2,
         163.7
       ],
       "to": [
-        763.2,
+        763.4,
         164.1
       ],
-      "people": 27319463.0,
+      "people": 26865486.0,
       "crossing": false
     },
     {
@@ -10078,13 +10078,13 @@
       "year": -1000,
       "from": [
         772.8,
-        328.7
+        328.6
       ],
       "to": [
         773.2,
         328.6
       ],
-      "people": 80874849.0,
+      "people": 80886688.0,
       "crossing": false
     },
     {
@@ -10098,7 +10098,7 @@
         664.8,
         316.7
       ],
-      "people": 88696151.0,
+      "people": 88708447.0,
       "crossing": false
     },
     {
@@ -10106,27 +10106,27 @@
       "year": -1000,
       "from": [
         636.7,
-        368.4
+        368.5
       ],
       "to": [
         637.2,
         369.5
       ],
-      "people": 4190143.0,
+      "people": 4192996.0,
       "crossing": false
     },
     {
       "family": "Isu-Omelic",
       "year": -1000,
       "from": [
-        402.7,
+        402.8,
         221.7
       ],
       "to": [
         402.8,
         221.7
       ],
-      "people": 63809824.0,
+      "people": 63781957.0,
       "crossing": false
     },
     {
@@ -10140,7 +10140,7 @@
         830.5,
         347.2
       ],
-      "people": 51756966.0,
+      "people": 51756942.0,
       "crossing": false
     },
     {
@@ -10161,14 +10161,14 @@
       "family": "Pyrru-Kanqer",
       "year": -1000,
       "from": [
-        264.9,
-        322.4
+        265.0,
+        322.3
       ],
       "to": [
         264.9,
         322.4
       ],
-      "people": 7773.0,
+      "people": 7759.0,
       "crossing": false
     },
     {
@@ -10196,7 +10196,7 @@
         214.2,
         351.3
       ],
-      "people": 114858.0,
+      "people": 114856.0,
       "crossing": false
     },
     {
@@ -10210,7 +10210,7 @@
         718.9,
         103.0
       ],
-      "people": 14869626.0,
+      "people": 14869618.0,
       "crossing": false
     },
     {
@@ -10218,27 +10218,27 @@
       "year": -1000,
       "from": [
         180.4,
-        410.8
+        411.0
       ],
       "to": [
         180.3,
-        410.7
+        410.9
       ],
-      "people": 6127078.0,
+      "people": 5990058.0,
       "crossing": false
     },
     {
       "family": "Alzuria-Ayuman",
       "year": -900,
       "from": [
-        679.5,
-        181.9
-      ],
-      "to": [
-        679.3,
+        679.6,
         181.7
       ],
-      "people": 141159523.0,
+      "to": [
+        679.5,
+        181.5
+      ],
+      "people": 141472559.0,
       "crossing": false
     },
     {
@@ -10259,14 +10259,14 @@
       "family": "Arten",
       "year": -900,
       "from": [
-        763.2,
+        763.4,
         164.1
       ],
       "to": [
-        763.4,
-        164.6
+        763.6,
+        164.7
       ],
-      "people": 30317052.0,
+      "people": 29712625.0,
       "crossing": false
     },
     {
@@ -10280,7 +10280,7 @@
         773.7,
         328.5
       ],
-      "people": 84492896.0,
+      "people": 84485678.0,
       "crossing": false
     },
     {
@@ -10292,9 +10292,9 @@
       ],
       "to": [
         665.0,
-        316.5
+        316.4
       ],
-      "people": 91351536.0,
+      "people": 91367013.0,
       "crossing": false
     },
     {
@@ -10308,7 +10308,7 @@
         637.7,
         370.0
       ],
-      "people": 4183537.0,
+      "people": 4186983.0,
       "crossing": false
     },
     {
@@ -10320,9 +10320,9 @@
       ],
       "to": [
         402.8,
-        221.8
+        221.7
       ],
-      "people": 64998174.0,
+      "people": 64959392.0,
       "crossing": false
     },
     {
@@ -10336,7 +10336,7 @@
         830.5,
         346.8
       ],
-      "people": 53347709.0,
+      "people": 53347651.0,
       "crossing": false
     },
     {
@@ -10364,7 +10364,7 @@
         264.9,
         322.4
       ],
-      "people": 7799.0,
+      "people": 7769.0,
       "crossing": false
     },
     {
@@ -10376,9 +10376,9 @@
       ],
       "to": [
         683.5,
-        95.3
+        95.4
       ],
-      "people": 11136417.0,
+      "people": 11144877.0,
       "crossing": false
     },
     {
@@ -10403,10 +10403,10 @@
         103.0
       ],
       "to": [
-        719.4,
+        719.5,
         103.0
       ],
-      "people": 15096364.0,
+      "people": 15087877.0,
       "crossing": false
     },
     {
@@ -10414,27 +10414,27 @@
       "year": -900,
       "from": [
         180.3,
-        410.7
+        410.9
       ],
       "to": [
         180.1,
-        410.5
+        410.8
       ],
-      "people": 6659688.0,
+      "people": 6503951.0,
       "crossing": false
     },
     {
       "family": "Alzuria-Ayuman",
       "year": -800,
       "from": [
-        679.3,
-        181.7
+        679.5,
+        181.5
       ],
       "to": [
-        679.2,
-        181.6
+        679.4,
+        181.5
       ],
-      "people": 146233380.0,
+      "people": 146693632.0,
       "crossing": false
     },
     {
@@ -10455,14 +10455,14 @@
       "family": "Arten",
       "year": -800,
       "from": [
-        763.4,
-        164.6
+        763.6,
+        164.7
       ],
       "to": [
-        763.6,
+        763.9,
         165.2
       ],
-      "people": 33629860.0,
+      "people": 32839967.0,
       "crossing": false
     },
     {
@@ -10474,9 +10474,9 @@
       ],
       "to": [
         774.1,
-        328.4
+        328.5
       ],
-      "people": 88064385.0,
+      "people": 87975241.0,
       "crossing": false
     },
     {
@@ -10484,13 +10484,13 @@
       "year": -800,
       "from": [
         665.0,
-        316.5
+        316.4
       ],
       "to": [
         665.0,
         316.3
       ],
-      "people": 94285085.0,
+      "people": 94315234.0,
       "crossing": false
     },
     {
@@ -10504,7 +10504,7 @@
         638.4,
         371.0
       ],
-      "people": 4090364.0,
+      "people": 4097441.0,
       "crossing": false
     },
     {
@@ -10512,13 +10512,13 @@
       "year": -800,
       "from": [
         402.8,
-        221.8
+        221.7
       ],
       "to": [
         402.8,
         221.8
       ],
-      "people": 66203968.0,
+      "people": 66161108.0,
       "crossing": false
     },
     {
@@ -10532,7 +10532,7 @@
         830.6,
         346.4
       ],
-      "people": 54861441.0,
+      "people": 54861305.0,
       "crossing": false
     },
     {
@@ -10560,7 +10560,7 @@
         264.9,
         322.4
       ],
-      "people": 7799.0,
+      "people": 7783.0,
       "crossing": false
     },
     {
@@ -10568,7 +10568,7 @@
       "year": -800,
       "from": [
         683.5,
-        95.3
+        95.4
       ],
       "to": [
         683.9,
@@ -10595,14 +10595,14 @@
       "family": "Tainabide",
       "year": -800,
       "from": [
-        719.4,
+        719.5,
         103.0
       ],
       "to": [
         720.0,
         102.9
       ],
-      "people": 15351033.0,
+      "people": 15350966.0,
       "crossing": false
     },
     {
@@ -10610,27 +10610,27 @@
       "year": -800,
       "from": [
         180.1,
-        410.5
+        410.8
       ],
       "to": [
-        180.0,
-        410.3
+        179.9,
+        410.6
       ],
-      "people": 7209108.0,
+      "people": 7025065.0,
       "crossing": false
     },
     {
       "family": "Alzuria-Ayuman",
       "year": -700,
       "from": [
-        679.2,
-        181.6
+        679.4,
+        181.5
       ],
       "to": [
-        679.1,
-        181.4
+        679.3,
+        181.2
       ],
-      "people": 151907620.0,
+      "people": 152298276.0,
       "crossing": false
     },
     {
@@ -10641,24 +10641,24 @@
         124.6
       ],
       "to": [
-        672.5,
-        124.8
+        673.1,
+        124.9
       ],
-      "people": 173194.0,
+      "people": 168507.0,
       "crossing": false
     },
     {
       "family": "Arten",
       "year": -700,
       "from": [
-        763.6,
+        763.9,
         165.2
       ],
       "to": [
-        763.9,
+        764.2,
         165.8
       ],
-      "people": 37206481.0,
+      "people": 36352198.0,
       "crossing": false
     },
     {
@@ -10666,13 +10666,13 @@
       "year": -700,
       "from": [
         774.1,
-        328.4
+        328.5
       ],
       "to": [
         774.5,
         328.4
       ],
-      "people": 91630840.0,
+      "people": 91522076.0,
       "crossing": false
     },
     {
@@ -10686,7 +10686,7 @@
         664.8,
         316.3
       ],
-      "people": 97793139.0,
+      "people": 97875890.0,
       "crossing": false
     },
     {
@@ -10700,7 +10700,7 @@
         638.7,
         371.0
       ],
-      "people": 4202915.0,
+      "people": 4205750.0,
       "crossing": false
     },
     {
@@ -10714,7 +10714,7 @@
         402.8,
         221.8
       ],
-      "people": 67420745.0,
+      "people": 67366108.0,
       "crossing": false
     },
     {
@@ -10728,7 +10728,7 @@
         830.7,
         346.0
       ],
-      "people": 56241385.0,
+      "people": 56241382.0,
       "crossing": false
     },
     {
@@ -10753,10 +10753,10 @@
         322.4
       ],
       "to": [
-        264.8,
-        322.6
+        264.9,
+        322.5
       ],
-      "people": 7902.0,
+      "people": 7865.0,
       "crossing": false
     },
     {
@@ -10784,7 +10784,7 @@
         217.1,
         351.1
       ],
-      "people": 854693.0,
+      "people": 854688.0,
       "crossing": false
     },
     {
@@ -10798,63 +10798,63 @@
         720.6,
         103.0
       ],
-      "people": 15587728.0,
+      "people": 15587608.0,
       "crossing": false
     },
     {
       "family": "Zanalaric",
       "year": -700,
       "from": [
-        180.0,
-        410.3
+        179.9,
+        410.6
       ],
       "to": [
-        179.8,
-        410.1
+        179.7,
+        410.4
       ],
-      "people": 7771475.0,
+      "people": 7569850.0,
       "crossing": false
     },
     {
       "family": "Alzuria-Ayuman",
       "year": -600,
       "from": [
-        679.1,
-        181.4
-      ],
-      "to": [
-        679.1,
+        679.3,
         181.2
       ],
-      "people": 157368794.0,
+      "to": [
+        679.3,
+        181.0
+      ],
+      "people": 157811151.0,
       "crossing": false
     },
     {
       "family": "Amnant",
       "year": -600,
       "from": [
-        672.5,
-        124.8
+        673.1,
+        124.9
       ],
       "to": [
-        672.0,
-        124.4
+        673.9,
+        124.6
       ],
-      "people": 81087.0,
+      "people": 74755.0,
       "crossing": false
     },
     {
       "family": "Arten",
       "year": -600,
       "from": [
-        763.9,
+        764.2,
         165.8
       ],
       "to": [
-        764.0,
+        764.4,
         166.6
       ],
-      "people": 41747744.0,
+      "people": 40754102.0,
       "crossing": false
     },
     {
@@ -10868,7 +10868,7 @@
         774.9,
         328.3
       ],
-      "people": 95244417.0,
+      "people": 95117604.0,
       "crossing": false
     },
     {
@@ -10879,10 +10879,10 @@
         316.3
       ],
       "to": [
-        664.7,
+        664.8,
         316.3
       ],
-      "people": 100904527.0,
+      "people": 100999229.0,
       "crossing": false
     },
     {
@@ -10896,7 +10896,7 @@
         639.5,
         372.1
       ],
-      "people": 4044212.0,
+      "people": 4048402.0,
       "crossing": false
     },
     {
@@ -10910,7 +10910,7 @@
         402.8,
         221.8
       ],
-      "people": 68623035.0,
+      "people": 68573890.0,
       "crossing": false
     },
     {
@@ -10924,7 +10924,7 @@
         830.8,
         345.6
       ],
-      "people": 57433060.0,
+      "people": 57432718.0,
       "crossing": false
     },
     {
@@ -10945,14 +10945,14 @@
       "family": "Pyrru-Kanqer",
       "year": -600,
       "from": [
-        264.8,
-        322.6
+        264.9,
+        322.5
       ],
       "to": [
-        264.4,
+        264.5,
         323.2
       ],
-      "people": 8487.0,
+      "people": 8451.0,
       "crossing": false
     },
     {
@@ -10966,7 +10966,7 @@
         685.2,
         94.9
       ],
-      "people": 12019131.0,
+      "people": 12028110.0,
       "crossing": false
     },
     {
@@ -10980,7 +10980,7 @@
         219.1,
         350.8
       ],
-      "people": 1438944.0,
+      "people": 1438673.0,
       "crossing": false
     },
     {
@@ -10994,63 +10994,63 @@
         721.1,
         103.1
       ],
-      "people": 15859961.0,
+      "people": 15850232.0,
       "crossing": false
     },
     {
       "family": "Zanalaric",
       "year": -600,
       "from": [
-        179.8,
-        410.1
+        179.7,
+        410.4
       ],
       "to": [
-        179.6,
-        409.9
+        179.5,
+        410.2
       ],
-      "people": 8350596.0,
+      "people": 8131789.0,
       "crossing": false
     },
     {
       "family": "Alzuria-Ayuman",
       "year": -500,
       "from": [
-        679.1,
-        181.2
+        679.3,
+        181.0
       ],
       "to": [
-        679.2,
-        181.3
+        679.4,
+        181.1
       ],
-      "people": 163166997.0,
+      "people": 163648975.0,
       "crossing": false
     },
     {
       "family": "Amnant",
       "year": -500,
       "from": [
-        672.0,
-        124.4
+        673.9,
+        124.6
       ],
       "to": [
-        667.6,
-        123.5
+        674.4,
+        124.2
       ],
-      "people": 47461.0,
+      "people": 34243.0,
       "crossing": false
     },
     {
       "family": "Arten",
       "year": -500,
       "from": [
-        764.0,
+        764.4,
         166.6
       ],
       "to": [
-        764.4,
+        764.8,
         167.3
       ],
-      "people": 45917600.0,
+      "people": 44795696.0,
       "crossing": false
     },
     {
@@ -11061,24 +11061,24 @@
         328.3
       ],
       "to": [
-        775.2,
+        775.3,
         328.3
       ],
-      "people": 99162721.0,
+      "people": 98984652.0,
       "crossing": false
     },
     {
       "family": "Dahen-Kino",
       "year": -500,
       "from": [
-        664.7,
+        664.8,
         316.3
       ],
       "to": [
-        664.6,
-        316.3
+        664.7,
+        316.4
       ],
-      "people": 103833982.0,
+      "people": 103978174.0,
       "crossing": false
     },
     {
@@ -11092,7 +11092,7 @@
         640.6,
         374.0
       ],
-      "people": 3667946.0,
+      "people": 3676264.0,
       "crossing": false
     },
     {
@@ -11103,10 +11103,10 @@
         221.8
       ],
       "to": [
-        402.8,
-        221.9
+        402.9,
+        221.8
       ],
-      "people": 69854424.0,
+      "people": 69790440.0,
       "crossing": false
     },
     {
@@ -11120,7 +11120,7 @@
         831.0,
         345.2
       ],
-      "people": 58527507.0,
+      "people": 58544840.0,
       "crossing": false
     },
     {
@@ -11141,14 +11141,14 @@
       "family": "Pyrru-Kanqer",
       "year": -500,
       "from": [
-        264.4,
+        264.5,
         323.2
       ],
       "to": [
         263.5,
         325.3
       ],
-      "people": 11809.0,
+      "people": 11787.0,
       "crossing": false
     },
     {
@@ -11162,7 +11162,7 @@
         685.8,
         94.7
       ],
-      "people": 12149854.0,
+      "people": 12158989.0,
       "crossing": false
     },
     {
@@ -11176,7 +11176,7 @@
         221.2,
         350.5
       ],
-      "people": 2291007.0,
+      "people": 2290607.0,
       "crossing": false
     },
     {
@@ -11190,91 +11190,91 @@
         721.6,
         103.2
       ],
-      "people": 16138338.0,
+      "people": 16128399.0,
       "crossing": false
     },
     {
       "family": "Zanalaric",
       "year": -500,
       "from": [
-        179.6,
-        409.9
+        179.5,
+        410.2
       ],
       "to": [
-        179.3,
-        409.6
+        179.2,
+        410.0
       ],
-      "people": 8948860.0,
+      "people": 8714473.0,
       "crossing": false
     },
     {
       "family": "Alzuria-Ayuman",
       "year": -400,
       "from": [
-        679.2,
-        181.3
+        679.4,
+        181.1
       ],
       "to": [
-        679.5,
-        181.8
+        679.7,
+        181.6
       ],
-      "people": 171429441.0,
+      "people": 171873510.0,
       "crossing": false
     },
     {
       "family": "Amnant",
       "year": -400,
       "from": [
-        667.6,
-        123.5
+        674.4,
+        124.2
       ],
       "to": [
-        664.0,
-        123.4
+        674.5,
+        124.5
       ],
-      "people": 48611.0,
+      "people": 27918.0,
       "crossing": false
     },
     {
       "family": "Arten",
       "year": -400,
       "from": [
-        764.4,
+        764.8,
         167.3
       ],
       "to": [
-        765.0,
+        765.3,
         167.8
       ],
-      "people": 50566939.0,
+      "people": 49386278.0,
       "crossing": false
     },
     {
       "family": "Casa-Mahean",
       "year": -400,
       "from": [
-        775.2,
+        775.3,
         328.3
       ],
       "to": [
-        775.4,
+        775.6,
         328.3
       ],
-      "people": 103130872.0,
+      "people": 102876311.0,
       "crossing": false
     },
     {
       "family": "Dahen-Kino",
       "year": -400,
       "from": [
-        664.6,
-        316.3
+        664.7,
+        316.4
       ],
       "to": [
-        664.4,
+        664.5,
         316.7
       ],
-      "people": 106127687.0,
+      "people": 106391991.0,
       "crossing": false
     },
     {
@@ -11288,21 +11288,21 @@
         641.8,
         375.8
       ],
-      "people": 3395744.0,
+      "people": 3400837.0,
       "crossing": false
     },
     {
       "family": "Isu-Omelic",
       "year": -400,
       "from": [
-        402.8,
-        221.9
+        402.9,
+        221.8
       ],
       "to": [
         402.9,
         221.9
       ],
-      "people": 71096109.0,
+      "people": 71029776.0,
       "crossing": false
     },
     {
@@ -11316,7 +11316,7 @@
         831.1,
         344.7
       ],
-      "people": 59740997.0,
+      "people": 59763199.0,
       "crossing": false
     },
     {
@@ -11344,7 +11344,7 @@
         262.9,
         327.6
       ],
-      "people": 24500.0,
+      "people": 24477.0,
       "crossing": false
     },
     {
@@ -11358,7 +11358,7 @@
         686.4,
         94.6
       ],
-      "people": 12241626.0,
+      "people": 12249905.0,
       "crossing": false
     },
     {
@@ -11372,7 +11372,7 @@
         223.1,
         350.2
       ],
-      "people": 3400011.0,
+      "people": 3398731.0,
       "crossing": false
     },
     {
@@ -11386,91 +11386,91 @@
         722.0,
         103.3
       ],
-      "people": 16495137.0,
+      "people": 16487290.0,
       "crossing": false
     },
     {
       "family": "Zanalaric",
       "year": -400,
       "from": [
-        179.3,
-        409.6
+        179.2,
+        410.0
       ],
       "to": [
-        179.1,
-        409.4
+        178.9,
+        409.8
       ],
-      "people": 9571113.0,
+      "people": 9323705.0,
       "crossing": false
     },
     {
       "family": "Alzuria-Ayuman",
       "year": -300,
       "from": [
-        679.5,
-        181.8
+        679.7,
+        181.6
       ],
       "to": [
-        679.7,
-        182.5
+        679.9,
+        182.2
       ],
-      "people": 178336622.0,
+      "people": 178660665.0,
       "crossing": false
     },
     {
       "family": "Amnant",
       "year": -300,
       "from": [
-        664.0,
-        123.4
+        674.5,
+        124.5
       ],
       "to": [
-        664.0,
-        123.4
+        674.5,
+        124.5
       ],
-      "people": 49439.0,
+      "people": 28394.0,
       "crossing": false
     },
     {
       "family": "Arten",
       "year": -300,
       "from": [
-        765.0,
+        765.3,
         167.8
       ],
       "to": [
-        765.7,
-        168.4
+        766.1,
+        168.3
       ],
-      "people": 55998791.0,
+      "people": 54690778.0,
       "crossing": false
     },
     {
       "family": "Casa-Mahean",
       "year": -300,
       "from": [
-        775.4,
-        328.3
-      ],
-      "to": [
         775.6,
         328.3
       ],
-      "people": 107864156.0,
+      "to": [
+        775.8,
+        328.3
+      ],
+      "people": 107484912.0,
       "crossing": false
     },
     {
       "family": "Dahen-Kino",
       "year": -300,
       "from": [
-        664.4,
+        664.5,
         316.7
       ],
       "to": [
-        664.2,
-        317.3
+        664.4,
+        317.1
       ],
-      "people": 108677367.0,
+      "people": 109277292.0,
       "crossing": false
     },
     {
@@ -11484,7 +11484,7 @@
         642.6,
         377.1
       ],
-      "people": 3174071.0,
+      "people": 3179509.0,
       "crossing": false
     },
     {
@@ -11498,7 +11498,7 @@
         402.9,
         221.9
       ],
-      "people": 72343095.0,
+      "people": 72282320.0,
       "crossing": false
     },
     {
@@ -11512,7 +11512,7 @@
         831.3,
         344.2
       ],
-      "people": 60874053.0,
+      "people": 60909926.0,
       "crossing": false
     },
     {
@@ -11540,7 +11540,7 @@
         262.6,
         328.8
       ],
-      "people": 64723.0,
+      "people": 64694.0,
       "crossing": false
     },
     {
@@ -11554,7 +11554,7 @@
         686.9,
         94.3
       ],
-      "people": 12359070.0,
+      "people": 12367491.0,
       "crossing": false
     },
     {
@@ -11568,7 +11568,7 @@
         224.6,
         349.9
       ],
-      "people": 4651045.0,
+      "people": 4648652.0,
       "crossing": false
     },
     {
@@ -11582,91 +11582,91 @@
         722.4,
         103.5
       ],
-      "people": 16913199.0,
+      "people": 16906127.0,
       "crossing": false
     },
     {
       "family": "Zanalaric",
       "year": -300,
       "from": [
-        179.1,
-        409.4
+        178.9,
+        409.8
       ],
       "to": [
-        178.8,
-        409.2
+        178.6,
+        409.5
       ],
-      "people": 10216862.0,
+      "people": 9968052.0,
       "crossing": false
     },
     {
       "family": "Alzuria-Ayuman",
       "year": -200,
       "from": [
-        679.7,
-        182.5
+        679.9,
+        182.2
       ],
       "to": [
         679.3,
-        182.9
+        182.5
       ],
-      "people": 185660679.0,
+      "people": 185518192.0,
       "crossing": false
     },
     {
       "family": "Amnant",
       "year": -200,
       "from": [
-        664.0,
-        123.4
+        674.5,
+        124.5
       ],
       "to": [
-        664.0,
-        123.4
+        674.5,
+        124.5
       ],
-      "people": 50275.0,
+      "people": 28873.0,
       "crossing": false
     },
     {
       "family": "Arten",
       "year": -200,
       "from": [
-        765.7,
-        168.4
+        766.1,
+        168.3
       ],
       "to": [
-        766.1,
-        169.0
+        766.4,
+        168.9
       ],
-      "people": 62129403.0,
+      "people": 60984618.0,
       "crossing": false
     },
     {
       "family": "Casa-Mahean",
       "year": -200,
       "from": [
-        775.6,
+        775.8,
         328.3
       ],
       "to": [
-        775.7,
+        776.0,
         328.2
       ],
-      "people": 111766384.0,
+      "people": 111175344.0,
       "crossing": false
     },
     {
       "family": "Dahen-Kino",
       "year": -200,
       "from": [
-        664.2,
-        317.3
-      ],
-      "to": [
-        664.5,
+        664.4,
         317.1
       ],
-      "people": 108160570.0,
+      "to": [
+        664.8,
+        316.8
+      ],
+      "people": 109248451.0,
       "crossing": false
     },
     {
@@ -11680,7 +11680,7 @@
         640.6,
         374.9
       ],
-      "people": 3569788.0,
+      "people": 3586627.0,
       "crossing": false
     },
     {
@@ -11694,7 +11694,7 @@
         402.9,
         221.9
       ],
-      "people": 73595607.0,
+      "people": 73530447.0,
       "crossing": false
     },
     {
@@ -11705,10 +11705,10 @@
         344.2
       ],
       "to": [
-        831.5,
-        343.8
+        831.4,
+        343.7
       ],
-      "people": 62113641.0,
+      "people": 62199578.0,
       "crossing": false
     },
     {
@@ -11736,7 +11736,7 @@
         262.2,
         329.6
       ],
-      "people": 179944.0,
+      "people": 179686.0,
       "crossing": false
     },
     {
@@ -11747,10 +11747,10 @@
         94.3
       ],
       "to": [
-        687.4,
+        687.5,
         94.1
       ],
-      "people": 12493390.0,
+      "people": 12501952.0,
       "crossing": false
     },
     {
@@ -11764,7 +11764,7 @@
         225.7,
         349.8
       ],
-      "people": 5888691.0,
+      "people": 5883906.0,
       "crossing": false
     },
     {
@@ -11775,24 +11775,24 @@
         103.5
       ],
       "to": [
-        722.9,
+        723.0,
         103.7
       ],
-      "people": 17287650.0,
+      "people": 17284653.0,
       "crossing": false
     },
     {
       "family": "Zanalaric",
       "year": -200,
       "from": [
-        178.8,
-        409.2
+        178.6,
+        409.5
       ],
       "to": [
-        178.5,
-        408.9
+        178.3,
+        409.3
       ],
-      "people": 10885859.0,
+      "people": 10634416.0,
       "crossing": false
     },
     {
@@ -11800,69 +11800,69 @@
       "year": -100,
       "from": [
         679.3,
-        182.9
+        182.5
       ],
       "to": [
         679.1,
-        183.9
+        183.6
       ],
-      "people": 195938832.0,
+      "people": 195396335.0,
       "crossing": false
     },
     {
       "family": "Amnant",
       "year": -100,
       "from": [
-        664.0,
-        123.4
+        674.5,
+        124.5
       ],
       "to": [
-        663.6,
-        123.3
+        674.5,
+        124.5
       ],
-      "people": 52545.0,
+      "people": 29357.0,
       "crossing": false
     },
     {
       "family": "Arten",
       "year": -100,
       "from": [
-        766.1,
-        169.0
+        766.4,
+        168.9
       ],
       "to": [
         766.5,
         169.6
       ],
-      "people": 68055170.0,
+      "people": 67479800.0,
       "crossing": false
     },
     {
       "family": "Casa-Mahean",
       "year": -100,
       "from": [
-        775.7,
+        776.0,
         328.2
       ],
       "to": [
-        775.9,
-        328.3
+        776.3,
+        328.4
       ],
-      "people": 117107909.0,
+      "people": 116202014.0,
       "crossing": false
     },
     {
       "family": "Dahen-Kino",
       "year": -100,
       "from": [
-        664.5,
-        317.1
+        664.8,
+        316.8
       ],
       "to": [
-        664.2,
-        317.5
+        664.6,
+        317.3
       ],
-      "people": 110072985.0,
+      "people": 111266263.0,
       "crossing": false
     },
     {
@@ -11873,10 +11873,10 @@
         374.9
       ],
       "to": [
-        639.6,
+        639.7,
         374.0
       ],
-      "people": 3858462.0,
+      "people": 3877752.0,
       "crossing": false
     },
     {
@@ -11888,23 +11888,23 @@
       ],
       "to": [
         402.9,
-        222.0
+        221.9
       ],
-      "people": 74855781.0,
+      "people": 74793624.0,
       "crossing": false
     },
     {
       "family": "Kuhn",
       "year": -100,
       "from": [
-        831.5,
-        343.8
+        831.4,
+        343.7
       ],
       "to": [
         831.6,
         343.5
       ],
-      "people": 63788861.0,
+      "people": 63979754.0,
       "crossing": false
     },
     {
@@ -11930,23 +11930,23 @@
       ],
       "to": [
         262.3,
-        329.7
+        329.6
       ],
-      "people": 432092.0,
+      "people": 431665.0,
       "crossing": false
     },
     {
       "family": "Quaians",
       "year": -100,
       "from": [
-        687.4,
+        687.5,
         94.1
       ],
       "to": [
         687.9,
         94.0
       ],
-      "people": 12642248.0,
+      "people": 12660725.0,
       "crossing": false
     },
     {
@@ -11960,35 +11960,35 @@
         226.4,
         349.7
       ],
-      "people": 7013224.0,
+      "people": 7006001.0,
       "crossing": false
     },
     {
       "family": "Tainabide",
       "year": -100,
       "from": [
-        722.9,
+        723.0,
         103.7
       ],
       "to": [
         723.5,
         103.8
       ],
-      "people": 17696534.0,
+      "people": 17680351.0,
       "crossing": false
     },
     {
       "family": "Zanalaric",
       "year": -100,
       "from": [
-        178.5,
-        408.9
+        178.3,
+        409.3
       ],
       "to": [
-        178.1,
-        408.7
+        177.9,
+        409.0
       ],
-      "people": 11577301.0,
+      "people": 11323702.0,
       "crossing": false
     },
     {
@@ -11996,27 +11996,27 @@
       "year": 0,
       "from": [
         679.1,
-        183.9
+        183.6
       ],
       "to": [
-        678.4,
-        184.1
+        678.3,
+        183.8
       ],
-      "people": 207164154.0,
+      "people": 206454618.0,
       "crossing": false
     },
     {
       "family": "Amnant",
       "year": 0,
       "from": [
-        663.6,
-        123.3
+        674.5,
+        124.5
       ],
       "to": [
-        663.2,
-        123.2
+        674.5,
+        124.5
       ],
-      "people": 54992.0,
+      "people": 29845.0,
       "crossing": false
     },
     {
@@ -12030,49 +12030,49 @@
         766.9,
         170.1
       ],
-      "people": 74438453.0,
+      "people": 73947637.0,
       "crossing": false
     },
     {
       "family": "Casa-Mahean",
       "year": 0,
       "from": [
-        775.9,
-        328.3
+        776.3,
+        328.4
       ],
       "to": [
-        776.2,
-        327.6
+        776.7,
+        327.7
       ],
-      "people": 127049247.0,
+      "people": 125754033.0,
       "crossing": false
     },
     {
       "family": "Dahen-Kino",
       "year": 0,
       "from": [
-        664.2,
-        317.5
+        664.6,
+        317.3
       ],
       "to": [
-        663.8,
-        318.5
+        664.3,
+        318.3
       ],
-      "people": 112683599.0,
+      "people": 114272328.0,
       "crossing": false
     },
     {
       "family": "Irasumi",
       "year": 0,
       "from": [
-        639.6,
+        639.7,
         374.0
       ],
       "to": [
-        639.4,
+        639.5,
         374.3
       ],
-      "people": 3865761.0,
+      "people": 3881742.0,
       "crossing": false
     },
     {
@@ -12083,10 +12083,10 @@
         343.5
       ],
       "to": [
-        831.7,
-        343.4
+        831.6,
+        343.3
       ],
-      "people": 65897283.0,
+      "people": 66182343.0,
       "crossing": false
     },
     {
@@ -12108,13 +12108,13 @@
       "year": 0,
       "from": [
         262.3,
-        329.7
+        329.6
       ],
       "to": [
         262.6,
         329.3
       ],
-      "people": 919874.0,
+      "people": 919199.0,
       "crossing": false
     },
     {
@@ -12128,7 +12128,7 @@
         688.2,
         94.0
       ],
-      "people": 12793782.0,
+      "people": 12812566.0,
       "crossing": false
     },
     {
@@ -12142,7 +12142,7 @@
         226.9,
         349.8
       ],
-      "people": 8014467.0,
+      "people": 8003639.0,
       "crossing": false
     },
     {
@@ -12153,52 +12153,52 @@
         103.8
       ],
       "to": [
-        723.8,
+        723.9,
         104.0
       ],
-      "people": 18189045.0,
+      "people": 18190891.0,
       "crossing": false
     },
     {
       "family": "Zanalaric",
       "year": 0,
       "from": [
-        178.1,
-        408.7
+        177.9,
+        409.0
       ],
       "to": [
-        177.8,
-        408.5
+        177.6,
+        408.8
       ],
-      "people": 12289064.0,
+      "people": 12035436.0,
       "crossing": false
     },
     {
       "family": "Alzuria-Ayuman",
       "year": 100,
       "from": [
-        678.4,
-        184.1
+        678.3,
+        183.8
       ],
       "to": [
-        677.9,
-        184.0
+        677.8,
+        183.7
       ],
-      "people": 218201705.0,
+      "people": 217587037.0,
       "crossing": false
     },
     {
       "family": "Amnant",
       "year": 100,
       "from": [
-        663.2,
-        123.2
+        674.5,
+        124.5
       ],
       "to": [
-        661.1,
-        123.2
+        674.5,
+        124.5
       ],
-      "people": 66025.0,
+      "people": 30337.0,
       "crossing": false
     },
     {
@@ -12209,66 +12209,66 @@
         170.1
       ],
       "to": [
-        767.1,
+        767.2,
         170.6
       ],
-      "people": 80103931.0,
+      "people": 79537943.0,
       "crossing": false
     },
     {
       "family": "Casa-Mahean",
       "year": 100,
       "from": [
-        776.2,
-        327.6
+        776.7,
+        327.7
       ],
       "to": [
-        776.7,
+        777.0,
         327.0
       ],
-      "people": 136635058.0,
+      "people": 135464561.0,
       "crossing": false
     },
     {
       "family": "Dahen-Kino",
       "year": 100,
       "from": [
-        663.8,
-        318.5
+        664.3,
+        318.3
       ],
       "to": [
-        663.6,
-        319.3
+        664.0,
+        319.1
       ],
-      "people": 115095717.0,
+      "people": 116424090.0,
       "crossing": false
     },
     {
       "family": "Irasumi",
       "year": 100,
       "from": [
-        639.4,
+        639.5,
         374.3
       ],
       "to": [
         639.8,
         375.1
       ],
-      "people": 3706055.0,
+      "people": 3713977.0,
       "crossing": false
     },
     {
       "family": "Kuhn",
       "year": 100,
       "from": [
-        831.7,
-        343.4
-      ],
-      "to": [
-        831.8,
+        831.6,
         343.3
       ],
-      "people": 67808486.0,
+      "to": [
+        831.7,
+        343.1
+      ],
+      "people": 68243246.0,
       "crossing": false
     },
     {
@@ -12296,7 +12296,7 @@
         263.1,
         328.7
       ],
-      "people": 1724062.0,
+      "people": 1723061.0,
       "crossing": false
     },
     {
@@ -12310,7 +12310,7 @@
         688.5,
         94.0
       ],
-      "people": 12704009.0,
+      "people": 12723102.0,
       "crossing": false
     },
     {
@@ -12321,108 +12321,108 @@
         349.8
       ],
       "to": [
-        227.2,
+        227.3,
         349.8
       ],
-      "people": 8926285.0,
+      "people": 8911723.0,
       "crossing": false
     },
     {
       "family": "Tainabide",
       "year": 100,
       "from": [
-        723.8,
+        723.9,
         104.0
       ],
       "to": [
-        723.7,
+        723.8,
         104.3
       ],
-      "people": 18791746.0,
+      "people": 18782509.0,
       "crossing": false
     },
     {
       "family": "Zanalaric",
       "year": 100,
       "from": [
-        177.8,
-        408.5
+        177.6,
+        408.8
       ],
       "to": [
-        177.3,
-        408.1
+        177.0,
+        408.4
       ],
-      "people": 13040685.0,
+      "people": 12791173.0,
       "crossing": false
     },
     {
       "family": "Alzuria-Ayuman",
       "year": 200,
       "from": [
-        677.9,
-        184.0
+        677.8,
+        183.7
       ],
       "to": [
-        677.8,
-        184.1
+        677.7,
+        183.8
       ],
-      "people": 227912735.0,
+      "people": 227240878.0,
       "crossing": false
     },
     {
       "family": "Amnant",
       "year": 200,
       "from": [
-        661.1,
-        123.2
+        674.5,
+        124.5
       ],
       "to": [
-        661.1,
-        123.2
+        672.6,
+        124.3
       ],
-      "people": 67105.0,
+      "people": 33380.0,
       "crossing": false
     },
     {
       "family": "Arten",
       "year": 200,
       "from": [
-        767.1,
+        767.2,
         170.6
       ],
       "to": [
         767.3,
         171.2
       ],
-      "people": 84860906.0,
+      "people": 84348955.0,
       "crossing": false
     },
     {
       "family": "Casa-Mahean",
       "year": 200,
       "from": [
-        776.7,
+        777.0,
         327.0
       ],
       "to": [
-        776.8,
+        777.0,
         326.7
       ],
-      "people": 144476160.0,
+      "people": 143564108.0,
       "crossing": false
     },
     {
       "family": "Dahen-Kino",
       "year": 200,
       "from": [
-        663.6,
-        319.3
+        664.0,
+        319.1
       ],
       "to": [
-        663.3,
-        319.9
+        663.6,
+        319.7
       ],
-      "people": 116069484.0,
+      "people": 117100903.0,
       "crossing": false
     },
     {
@@ -12436,21 +12436,21 @@
         640.6,
         376.5
       ],
-      "people": 3524170.0,
+      "people": 3530963.0,
       "crossing": false
     },
     {
       "family": "Kuhn",
       "year": 200,
       "from": [
-        831.8,
-        343.3
+        831.7,
+        343.1
       ],
       "to": [
-        832.0,
-        343.3
+        831.9,
+        343.1
       ],
-      "people": 69373225.0,
+      "people": 69786392.0,
       "crossing": false
     },
     {
@@ -12478,7 +12478,7 @@
         263.7,
         328.0
       ],
-      "people": 2826009.0,
+      "people": 2824551.0,
       "crossing": false
     },
     {
@@ -12490,79 +12490,79 @@
       ],
       "to": [
         688.8,
-        94.0
+        94.1
       ],
-      "people": 12601779.0,
+      "people": 12621185.0,
       "crossing": false
     },
     {
       "family": "Tabber-Nij",
       "year": 200,
       "from": [
-        227.2,
+        227.3,
         349.8
       ],
       "to": [
         227.5,
         349.9
       ],
-      "people": 9796101.0,
+      "people": 9776374.0,
       "crossing": false
     },
     {
       "family": "Tainabide",
       "year": 200,
       "from": [
-        723.7,
+        723.8,
         104.3
       ],
       "to": [
-        723.6,
+        723.8,
         104.4
       ],
-      "people": 19326192.0,
+      "people": 19360532.0,
       "crossing": false
     },
     {
       "family": "Zanalaric",
       "year": 200,
       "from": [
-        177.3,
-        408.1
+        177.0,
+        408.4
       ],
       "to": [
-        176.3,
-        407.2
+        176.0,
+        407.5
       ],
-      "people": 13886009.0,
+      "people": 13638276.0,
       "crossing": false
     },
     {
       "family": "Alzuria-Ayuman",
       "year": 300,
       "from": [
-        677.8,
-        184.1
+        677.7,
+        183.8
       ],
       "to": [
-        678.1,
-        184.3
+        678.0,
+        184.0
       ],
-      "people": 236996619.0,
+      "people": 236284930.0,
       "crossing": false
     },
     {
       "family": "Amnant",
       "year": 300,
       "from": [
-        661.1,
-        123.2
+        672.6,
+        124.3
       ],
       "to": [
-        662.4,
-        123.1
+        674.5,
+        124.5
       ],
-      "people": 61985.0,
+      "people": 31334.0,
       "crossing": false
     },
     {
@@ -12576,35 +12576,35 @@
         767.5,
         171.8
       ],
-      "people": 89858277.0,
+      "people": 89323251.0,
       "crossing": false
     },
     {
       "family": "Casa-Mahean",
       "year": 300,
       "from": [
-        776.8,
+        777.0,
         326.7
       ],
       "to": [
         777.0,
         326.3
       ],
-      "people": 151165265.0,
+      "people": 150448631.0,
       "crossing": false
     },
     {
       "family": "Dahen-Kino",
       "year": 300,
       "from": [
-        663.3,
-        319.9
+        663.6,
+        319.7
       ],
       "to": [
-        663.0,
-        320.4
+        663.3,
+        320.2
       ],
-      "people": 117266987.0,
+      "people": 118094970.0,
       "crossing": false
     },
     {
@@ -12615,24 +12615,24 @@
         376.5
       ],
       "to": [
-        640.7,
+        640.8,
         376.6
       ],
-      "people": 3584279.0,
+      "people": 3597505.0,
       "crossing": false
     },
     {
       "family": "Kuhn",
       "year": 300,
       "from": [
-        832.0,
-        343.3
+        831.9,
+        343.1
       ],
       "to": [
-        832.3,
-        343.5
+        832.2,
+        343.4
       ],
-      "people": 72542542.0,
+      "people": 72982573.0,
       "crossing": false
     },
     {
@@ -12660,7 +12660,7 @@
         264.3,
         327.2
       ],
-      "people": 4255193.0,
+      "people": 4253466.0,
       "crossing": false
     },
     {
@@ -12668,13 +12668,13 @@
       "year": 300,
       "from": [
         688.8,
-        94.0
+        94.1
       ],
       "to": [
         689.1,
         94.2
       ],
-      "people": 12461616.0,
+      "people": 12470908.0,
       "crossing": false
     },
     {
@@ -12686,65 +12686,65 @@
       ],
       "to": [
         227.7,
-        350.1
+        350.0
       ],
-      "people": 10661728.0,
+      "people": 10636748.0,
       "crossing": false
     },
     {
       "family": "Tainabide",
       "year": 300,
       "from": [
-        723.6,
+        723.8,
         104.4
       ],
       "to": [
-        723.6,
+        723.7,
         104.5
       ],
-      "people": 19782963.0,
+      "people": 19812442.0,
       "crossing": false
     },
     {
       "family": "Zanalaric",
       "year": 300,
       "from": [
-        176.3,
-        407.2
+        176.0,
+        407.5
       ],
       "to": [
-        174.4,
-        405.4
+        174.3,
+        405.7
       ],
-      "people": 14903880.0,
+      "people": 14651187.0,
       "crossing": false
     },
     {
       "family": "Alzuria-Ayuman",
       "year": 400,
       "from": [
-        678.1,
-        184.3
+        678.0,
+        184.0
       ],
       "to": [
-        678.6,
-        184.6
+        678.5,
+        184.3
       ],
-      "people": 244789157.0,
+      "people": 244014955.0,
       "crossing": false
     },
     {
       "family": "Amnant",
       "year": 400,
       "from": [
-        662.4,
-        123.1
+        674.5,
+        124.5
       ],
       "to": [
-        661.9,
-        123.1
+        674.5,
+        124.5
       ],
-      "people": 65217.0,
+      "people": 31838.0,
       "crossing": false
     },
     {
@@ -12784,9 +12784,9 @@
       ],
       "to": [
         767.6,
-        172.5
+        172.4
       ],
-      "people": 94451456.0,
+      "people": 93963246.0,
       "crossing": false
     },
     {
@@ -12800,49 +12800,49 @@
         777.3,
         326.0
       ],
-      "people": 157649228.0,
+      "people": 157016664.0,
       "crossing": false
     },
     {
       "family": "Dahen-Kino",
       "year": 400,
       "from": [
-        663.0,
-        320.4
+        663.3,
+        320.2
       ],
       "to": [
-        662.6,
-        321.0
+        662.8,
+        320.8
       ],
-      "people": 119328475.0,
+      "people": 120029473.0,
       "crossing": false
     },
     {
       "family": "Irasumi",
       "year": 400,
       "from": [
-        640.7,
+        640.8,
         376.6
       ],
       "to": [
         640.3,
         375.6
       ],
-      "people": 3795780.0,
+      "people": 3799388.0,
       "crossing": false
     },
     {
       "family": "Kuhn",
       "year": 400,
       "from": [
-        832.3,
-        343.5
-      ],
-      "to": [
-        832.4,
+        832.2,
         343.4
       ],
-      "people": 76700551.0,
+      "to": [
+        832.3,
+        343.2
+      ],
+      "people": 77124618.0,
       "crossing": false
     },
     {
@@ -12870,7 +12870,7 @@
         264.9,
         326.5
       ],
-      "people": 5826506.0,
+      "people": 5824461.0,
       "crossing": false
     },
     {
@@ -12892,69 +12892,69 @@
       "year": 400,
       "from": [
         227.7,
-        350.1
+        350.0
       ],
       "to": [
-        227.8,
+        227.9,
         350.1
       ],
-      "people": 11571625.0,
+      "people": 11541782.0,
       "crossing": false
     },
     {
       "family": "Tainabide",
       "year": 400,
       "from": [
-        723.6,
+        723.7,
         104.5
       ],
       "to": [
-        723.3,
-        104.5
+        723.5,
+        104.6
       ],
-      "people": 20143976.0,
+      "people": 20199734.0,
       "crossing": false
     },
     {
       "family": "Zanalaric",
       "year": 400,
       "from": [
-        174.4,
-        405.4
+        174.3,
+        405.7
       ],
       "to": [
-        171.1,
-        402.1
+        171.0,
+        402.5
       ],
-      "people": 16249266.0,
+      "people": 15989329.0,
       "crossing": false
     },
     {
       "family": "Alzuria-Ayuman",
       "year": 500,
       "from": [
-        678.6,
-        184.6
+        678.5,
+        184.3
       ],
       "to": [
-        679.0,
-        185.0
+        678.8,
+        184.6
       ],
-      "people": 251081658.0,
+      "people": 250238464.0,
       "crossing": false
     },
     {
       "family": "Amnant",
       "year": 500,
       "from": [
-        661.9,
-        123.1
+        674.5,
+        124.5
       ],
       "to": [
-        663.1,
-        123.2
+        674.5,
+        124.5
       ],
-      "people": 59989.0,
+      "people": 32347.0,
       "crossing": false
     },
     {
@@ -12962,13 +12962,13 @@
       "year": 500,
       "from": [
         767.6,
-        172.5
+        172.4
       ],
       "to": [
-        767.5,
+        767.6,
         173.1
       ],
-      "people": 99103387.0,
+      "people": 98613743.0,
       "crossing": false
     },
     {
@@ -12979,24 +12979,24 @@
         326.0
       ],
       "to": [
-        777.8,
+        777.6,
         325.6
       ],
-      "people": 164670927.0,
+      "people": 164056569.0,
       "crossing": false
     },
     {
       "family": "Dahen-Kino",
       "year": 500,
       "from": [
-        662.6,
-        321.0
+        662.8,
+        320.8
       ],
       "to": [
-        662.3,
-        321.5
+        662.5,
+        321.4
       ],
-      "people": 121559441.0,
+      "people": 122140576.0,
       "crossing": false
     },
     {
@@ -13007,24 +13007,24 @@
         375.6
       ],
       "to": [
-        640.0,
+        640.1,
         375.3
       ],
-      "people": 3863433.0,
+      "people": 3870301.0,
       "crossing": false
     },
     {
       "family": "Kuhn",
       "year": 500,
       "from": [
-        832.4,
-        343.4
+        832.3,
+        343.2
       ],
       "to": [
-        832.7,
-        343.5
+        832.6,
+        343.3
       ],
-      "people": 77994054.0,
+      "people": 78559121.0,
       "crossing": false
     },
     {
@@ -13052,7 +13052,7 @@
         265.2,
         325.9
       ],
-      "people": 7095563.0,
+      "people": 7093097.0,
       "crossing": false
     },
     {
@@ -13073,70 +13073,70 @@
       "family": "Tabber-Nij",
       "year": 500,
       "from": [
-        227.8,
+        227.9,
         350.1
       ],
       "to": [
         228.1,
-        350.2
+        350.1
       ],
-      "people": 12586059.0,
+      "people": 12550676.0,
       "crossing": false
     },
     {
       "family": "Tainabide",
       "year": 500,
       "from": [
-        723.3,
-        104.5
+        723.5,
+        104.6
       ],
       "to": [
         722.9,
         104.7
       ],
-      "people": 20568576.0,
+      "people": 20588416.0,
       "crossing": false
     },
     {
       "family": "Zanalaric",
       "year": 500,
       "from": [
-        171.1,
-        402.1
+        171.0,
+        402.5
       ],
       "to": [
         165.3,
-        396.5
+        396.8
       ],
-      "people": 18231094.0,
+      "people": 17946356.0,
       "crossing": false
     },
     {
       "family": "Alzuria-Ayuman",
       "year": 600,
       "from": [
-        679.0,
-        185.0
+        678.8,
+        184.6
       ],
       "to": [
-        679.6,
-        185.4
+        679.3,
+        185.0
       ],
-      "people": 256218924.0,
+      "people": 255264100.0,
       "crossing": false
     },
     {
       "family": "Amnant",
       "year": 600,
       "from": [
-        663.1,
-        123.2
+        674.5,
+        124.5
       ],
       "to": [
-        661.7,
-        123.1
+        674.5,
+        124.5
       ],
-      "people": 68634.0,
+      "people": 32859.0,
       "crossing": false
     },
     {
@@ -13144,83 +13144,83 @@
       "year": 600,
       "from": [
         153.4,
-        287.5
+        287.3
       ],
       "to": [
-        157.7,
-        290.9
+        157.9,
+        290.6
       ],
-      "people": 215149.0,
+      "people": 210564.0,
       "crossing": false
     },
     {
       "family": "Arten",
       "year": 600,
       "from": [
-        767.5,
+        767.6,
         173.1
       ],
       "to": [
         767.6,
         173.8
       ],
-      "people": 104574023.0,
+      "people": 104066988.0,
       "crossing": false
     },
     {
       "family": "Casa-Mahean",
       "year": 600,
       "from": [
-        777.8,
+        777.6,
         325.6
       ],
       "to": [
-        778.0,
+        777.8,
         325.3
       ],
-      "people": 171825059.0,
+      "people": 171480606.0,
       "crossing": false
     },
     {
       "family": "Dahen-Kino",
       "year": 600,
       "from": [
-        662.3,
-        321.5
+        662.5,
+        321.4
       ],
       "to": [
-        663.1,
-        321.8
+        663.2,
+        321.7
       ],
-      "people": 121144995.0,
+      "people": 121589749.0,
       "crossing": false
     },
     {
       "family": "Irasumi",
       "year": 600,
       "from": [
-        640.0,
+        640.1,
         375.3
       ],
       "to": [
         632.6,
-        356.7
+        356.8
       ],
-      "people": 6996136.0,
+      "people": 7003107.0,
       "crossing": false
     },
     {
       "family": "Kuhn",
       "year": 600,
       "from": [
-        832.7,
-        343.5
+        832.6,
+        343.3
       ],
       "to": [
-        832.9,
-        343.6
+        832.8,
+        343.4
       ],
-      "people": 80451323.0,
+      "people": 80952442.0,
       "crossing": false
     },
     {
@@ -13248,7 +13248,7 @@
         265.3,
         325.5
       ],
-      "people": 7978861.0,
+      "people": 7975832.0,
       "crossing": false
     },
     {
@@ -13270,13 +13270,13 @@
       "year": 600,
       "from": [
         228.1,
-        350.2
+        350.1
       ],
       "to": [
-        228.5,
-        350.2
+        228.6,
+        350.1
       ],
-      "people": 13709841.0,
+      "people": 13668687.0,
       "crossing": false
     },
     {
@@ -13287,10 +13287,10 @@
         104.7
       ],
       "to": [
-        722.1,
+        722.2,
         104.9
       ],
-      "people": 20851185.0,
+      "people": 20887597.0,
       "crossing": false
     },
     {
@@ -13298,55 +13298,55 @@
       "year": 600,
       "from": [
         165.3,
-        396.5
+        396.8
       ],
       "to": [
-        156.8,
-        388.0
+        156.9,
+        388.5
       ],
-      "people": 21255449.0,
+      "people": 20908494.0,
       "crossing": false
     },
     {
       "family": "Alzuria-Ayuman",
       "year": 700,
       "from": [
-        679.6,
-        185.4
+        679.3,
+        185.0
       ],
       "to": [
-        679.6,
-        185.6
+        679.4,
+        185.2
       ],
-      "people": 262476591.0,
+      "people": 261577181.0,
       "crossing": false
     },
     {
       "family": "Amnant",
       "year": 700,
       "from": [
-        661.7,
-        123.1
+        674.5,
+        124.5
       ],
       "to": [
-        661.7,
-        123.1
+        674.5,
+        124.5
       ],
-      "people": 69848.0,
+      "people": 33376.0,
       "crossing": false
     },
     {
       "family": "Ankusano-Elaian",
       "year": 700,
       "from": [
-        157.7,
-        290.9
+        157.9,
+        290.6
       ],
       "to": [
-        158.2,
-        291.8
+        158.8,
+        291.6
       ],
-      "people": 623789.0,
+      "people": 603832.0,
       "crossing": false
     },
     {
@@ -13360,35 +13360,35 @@
         767.8,
         174.8
       ],
-      "people": 113154354.0,
+      "people": 112490569.0,
       "crossing": false
     },
     {
       "family": "Casa-Mahean",
       "year": 700,
       "from": [
-        778.0,
+        777.8,
         325.3
       ],
       "to": [
-        778.3,
+        778.1,
         325.2
       ],
-      "people": 180442509.0,
+      "people": 180265887.0,
       "crossing": false
     },
     {
       "family": "Dahen-Kino",
       "year": 700,
       "from": [
-        663.1,
-        321.8
+        663.2,
+        321.7
       ],
       "to": [
-        663.0,
-        322.2
+        663.1,
+        322.1
       ],
-      "people": 124176211.0,
+      "people": 124554413.0,
       "crossing": false
     },
     {
@@ -13396,27 +13396,27 @@
       "year": 700,
       "from": [
         632.6,
-        356.7
+        356.8
       ],
       "to": [
         632.5,
-        356.4
+        356.5
       ],
-      "people": 7329022.0,
+      "people": 7337726.0,
       "crossing": false
     },
     {
       "family": "Kuhn",
       "year": 700,
       "from": [
-        832.9,
-        343.6
+        832.8,
+        343.4
       ],
       "to": [
-        832.8,
-        343.1
+        832.7,
+        343.0
       ],
-      "people": 84983141.0,
+      "people": 85445653.0,
       "crossing": false
     },
     {
@@ -13444,7 +13444,7 @@
         265.3,
         325.2
       ],
-      "people": 8665425.0,
+      "people": 8661499.0,
       "crossing": false
     },
     {
@@ -13465,84 +13465,84 @@
       "family": "Tabber-Nij",
       "year": 700,
       "from": [
-        228.5,
-        350.2
+        228.6,
+        350.1
       ],
       "to": [
         229.1,
-        350.1
+        350.0
       ],
-      "people": 14947296.0,
+      "people": 14898411.0,
       "crossing": false
     },
     {
       "family": "Tainabide",
       "year": 700,
       "from": [
-        722.1,
+        722.2,
         104.9
       ],
       "to": [
-        721.1,
+        721.2,
         105.2
       ],
-      "people": 21234823.0,
+      "people": 21268823.0,
       "crossing": false
     },
     {
       "family": "Zanalaric",
       "year": 700,
       "from": [
-        156.8,
-        388.0
+        156.9,
+        388.5
       ],
       "to": [
-        148.3,
-        379.6
+        148.5,
+        380.2
       ],
-      "people": 25075555.0,
+      "people": 24626673.0,
       "crossing": false
     },
     {
       "family": "Alzuria-Ayuman",
       "year": 800,
       "from": [
-        679.6,
-        185.6
+        679.4,
+        185.2
       ],
       "to": [
-        680.0,
-        185.9
+        679.8,
+        185.4
       ],
-      "people": 268678413.0,
+      "people": 267760721.0,
       "crossing": false
     },
     {
       "family": "Amnant",
       "year": 800,
       "from": [
-        661.7,
-        123.1
+        674.5,
+        124.5
       ],
       "to": [
-        662.6,
-        123.2
+        674.5,
+        124.5
       ],
-      "people": 65640.0,
+      "people": 33897.0,
       "crossing": false
     },
     {
       "family": "Ankusano-Elaian",
       "year": 800,
       "from": [
-        158.2,
-        291.8
+        158.8,
+        291.6
       ],
       "to": [
-        158.6,
-        293.0
+        159.3,
+        292.7
       ],
-      "people": 1608520.0,
+      "people": 1555518.0,
       "crossing": false
     },
     {
@@ -13553,38 +13553,38 @@
         174.8
       ],
       "to": [
-        767.9,
+        768.0,
         175.9
       ],
-      "people": 122304710.0,
+      "people": 121600234.0,
       "crossing": false
     },
     {
       "family": "Casa-Mahean",
       "year": 800,
       "from": [
-        778.3,
+        778.1,
         325.2
       ],
       "to": [
-        778.6,
+        778.4,
         325.6
       ],
-      "people": 188816377.0,
+      "people": 188846730.0,
       "crossing": false
     },
     {
       "family": "Dahen-Kino",
       "year": 800,
       "from": [
-        663.0,
-        322.2
+        663.1,
+        322.1
       ],
       "to": [
         662.7,
         322.4
       ],
-      "people": 128873451.0,
+      "people": 129102935.0,
       "crossing": false
     },
     {
@@ -13592,13 +13592,13 @@
       "year": 800,
       "from": [
         632.5,
-        356.4
+        356.5
       ],
       "to": [
-        632.5,
-        356.6
+        632.6,
+        356.7
       ],
-      "people": 7686187.0,
+      "people": 7697828.0,
       "crossing": false
     },
     {
@@ -13606,27 +13606,27 @@
       "year": 800,
       "from": [
         632.5,
-        356.4
+        356.5
       ],
       "to": [
-        606.5,
-        325.8
+        606.3,
+        325.6
       ],
-      "people": 2472190.0,
+      "people": 2264776.0,
       "crossing": true
     },
     {
       "family": "Kuhn",
       "year": 800,
       "from": [
-        832.8,
-        343.1
+        832.7,
+        343.0
       ],
       "to": [
         832.7,
-        342.3
+        342.2
       ],
-      "people": 92847722.0,
+      "people": 93295410.0,
       "crossing": false
     },
     {
@@ -13652,9 +13652,9 @@
       ],
       "to": [
         265.3,
-        325.1
+        325.2
       ],
-      "people": 9263269.0,
+      "people": 9254523.0,
       "crossing": false
     },
     {
@@ -13676,111 +13676,111 @@
       "year": 800,
       "from": [
         229.1,
-        350.1
+        350.0
       ],
       "to": [
         229.8,
-        350.0
+        349.9
       ],
-      "people": 16258766.0,
+      "people": 16206162.0,
       "crossing": false
     },
     {
       "family": "Tainabide",
       "year": 800,
       "from": [
-        721.1,
+        721.2,
         105.2
       ],
       "to": [
-        719.7,
+        719.8,
         105.8
       ],
-      "people": 21641228.0,
+      "people": 21659684.0,
       "crossing": false
     },
     {
       "family": "Zanalaric",
       "year": 800,
       "from": [
-        148.3,
-        379.6
+        148.5,
+        380.2
       ],
       "to": [
-        141.5,
-        372.8
+        141.8,
+        373.5
       ],
-      "people": 29178226.0,
+      "people": 28627834.0,
       "crossing": false
     },
     {
       "family": "Alzuria-Ayuman",
       "year": 900,
       "from": [
-        680.0,
-        185.9
+        679.8,
+        185.4
       ],
       "to": [
-        679.2,
-        184.4
+        679.0,
+        184.0
       ],
-      "people": 280269571.0,
+      "people": 279585241.0,
       "crossing": false
     },
     {
       "family": "Amnant",
       "year": 900,
       "from": [
-        662.6,
-        123.2
+        674.5,
+        124.5
       ],
       "to": [
-        657.7,
-        122.6
+        675.0,
+        124.5
       ],
-      "people": 55612.0,
+      "people": 17211.0,
       "crossing": false
     },
     {
       "family": "Ankusano-Elaian",
       "year": 900,
       "from": [
-        158.6,
-        293.0
+        159.3,
+        292.7
       ],
       "to": [
-        158.5,
-        293.3
+        159.3,
+        293.1
       ],
-      "people": 3579881.0,
+      "people": 3448421.0,
       "crossing": false
     },
     {
       "family": "Arten",
       "year": 900,
       "from": [
-        767.9,
+        768.0,
         175.9
       ],
       "to": [
-        767.8,
-        177.4
+        767.9,
+        177.3
       ],
-      "people": 132517378.0,
+      "people": 131608561.0,
       "crossing": false
     },
     {
       "family": "Casa-Mahean",
       "year": 900,
       "from": [
-        778.6,
+        778.4,
         325.6
       ],
       "to": [
-        779.2,
+        779.0,
         325.9
       ],
-      "people": 201197680.0,
+      "people": 201291329.0,
       "crossing": false
     },
     {
@@ -13791,38 +13791,38 @@
         322.4
       ],
       "to": [
-        662.3,
+        662.4,
         322.7
       ],
-      "people": 133855532.0,
+      "people": 134082728.0,
       "crossing": false
     },
     {
       "family": "Irasumi",
       "year": 900,
       "from": [
-        632.5,
-        356.6
+        632.6,
+        356.7
       ],
       "to": [
-        632.7,
-        356.8
+        632.8,
+        356.9
       ],
-      "people": 7873192.0,
+      "people": 7886804.0,
       "crossing": false
     },
     {
       "family": "Irasumi",
       "year": 900,
       "from": [
-        606.5,
-        325.8
+        606.3,
+        325.6
       ],
       "to": [
-        606.2,
-        324.7
+        606.3,
+        324.8
       ],
-      "people": 3463320.0,
+      "people": 3435475.0,
       "crossing": false
     },
     {
@@ -13830,13 +13830,13 @@
       "year": 900,
       "from": [
         832.7,
-        342.3
+        342.2
       ],
       "to": [
         832.5,
-        342.4
+        342.3
       ],
-      "people": 95527602.0,
+      "people": 95890927.0,
       "crossing": false
     },
     {
@@ -13858,13 +13858,13 @@
       "year": 900,
       "from": [
         265.3,
-        325.1
+        325.2
       ],
       "to": [
-        265.2,
+        265.3,
         324.9
       ],
-      "people": 9520702.0,
+      "people": 9504792.0,
       "crossing": false
     },
     {
@@ -13886,83 +13886,83 @@
       "year": 900,
       "from": [
         229.8,
-        350.0
+        349.9
       ],
       "to": [
         230.8,
         349.8
       ],
-      "people": 17769679.0,
+      "people": 17712587.0,
       "crossing": false
     },
     {
       "family": "Tainabide",
       "year": 900,
       "from": [
-        719.7,
+        719.8,
         105.8
       ],
       "to": [
-        718.4,
+        718.3,
         106.3
       ],
-      "people": 22069494.0,
+      "people": 22036765.0,
       "crossing": false
     },
     {
       "family": "Zanalaric",
       "year": 900,
       "from": [
-        141.5,
-        372.8
+        141.8,
+        373.5
       ],
       "to": [
-        136.7,
-        368.3
+        137.0,
+        368.9
       ],
-      "people": 33131202.0,
+      "people": 32529511.0,
       "crossing": false
     },
     {
       "family": "Alzuria-Ayuman",
       "year": 1000,
       "from": [
-        679.2,
-        184.4
+        679.0,
+        184.0
       ],
       "to": [
-        678.0,
-        182.5
+        677.8,
+        182.1
       ],
-      "people": 289857351.0,
+      "people": 289396888.0,
       "crossing": false
     },
     {
       "family": "Amnant",
       "year": 1000,
       "from": [
-        657.7,
-        122.6
+        675.0,
+        124.5
       ],
       "to": [
-        654.2,
-        122.3
+        675.0,
+        125.0
       ],
-      "people": 50904.0,
+      "people": 8765.0,
       "crossing": false
     },
     {
       "family": "Ankusano-Elaian",
       "year": 1000,
       "from": [
-        158.5,
-        293.3
+        159.3,
+        293.1
       ],
       "to": [
-        158.2,
-        293.7
+        159.1,
+        293.5
       ],
-      "people": 6801500.0,
+      "people": 6548818.0,
       "crossing": false
     },
     {
@@ -13983,70 +13983,70 @@
       "family": "Arten",
       "year": 1000,
       "from": [
-        767.8,
-        177.4
+        767.9,
+        177.3
       ],
       "to": [
-        767.5,
-        179.0
+        767.7,
+        178.8
       ],
-      "people": 142478504.0,
+      "people": 141213749.0,
       "crossing": false
     },
     {
       "family": "Casa-Mahean",
       "year": 1000,
       "from": [
-        779.2,
+        779.0,
         325.9
       ],
       "to": [
-        780.0,
-        326.0
+        779.7,
+        325.9
       ],
-      "people": 212568973.0,
+      "people": 212753215.0,
       "crossing": false
     },
     {
       "family": "Dahen-Kino",
       "year": 1000,
       "from": [
-        662.3,
+        662.4,
         322.7
       ],
       "to": [
-        662.0,
-        322.7
+        662.1,
+        322.6
       ],
-      "people": 139135956.0,
+      "people": 139295829.0,
       "crossing": false
     },
     {
       "family": "Irasumi",
       "year": 1000,
       "from": [
-        632.7,
-        356.8
+        632.8,
+        356.9
       ],
       "to": [
-        633.1,
-        357.2
+        633.2,
+        357.3
       ],
-      "people": 7961439.0,
+      "people": 7989797.0,
       "crossing": false
     },
     {
       "family": "Irasumi",
       "year": 1000,
       "from": [
-        606.2,
-        324.7
+        606.3,
+        324.8
       ],
       "to": [
-        605.4,
-        324.3
+        605.6,
+        324.4
       ],
-      "people": 3890562.0,
+      "people": 3802029.0,
       "crossing": false
     },
     {
@@ -14054,13 +14054,13 @@
       "year": 1000,
       "from": [
         832.5,
-        342.4
-      ],
-      "to": [
-        832.8,
         342.3
       ],
-      "people": 99193698.0,
+      "to": [
+        832.7,
+        342.2
+      ],
+      "people": 99540679.0,
       "crossing": false
     },
     {
@@ -14081,14 +14081,14 @@
       "family": "Pyrru-Kanqer",
       "year": 1000,
       "from": [
-        265.2,
+        265.3,
         324.9
       ],
       "to": [
         265.0,
-        324.0
+        324.1
       ],
-      "people": 9722973.0,
+      "people": 9694399.0,
       "crossing": false
     },
     {
@@ -14113,80 +14113,80 @@
         349.8
       ],
       "to": [
-        232.3,
+        232.4,
         349.5
       ],
-      "people": 19622871.0,
+      "people": 19559697.0,
       "crossing": false
     },
     {
       "family": "Tainabide",
       "year": 1000,
       "from": [
-        718.4,
+        718.3,
         106.3
       ],
       "to": [
-        716.9,
+        717.0,
         106.7
       ],
-      "people": 22283719.0,
+      "people": 22310413.0,
       "crossing": false
     },
     {
       "family": "Zanalaric",
       "year": 1000,
       "from": [
-        136.7,
-        368.3
+        137.0,
+        368.9
       ],
       "to": [
-        133.3,
-        365.4
+        133.5,
+        366.0
       ],
-      "people": 37019318.0,
+      "people": 36372525.0,
       "crossing": false
     },
     {
       "family": "Alzuria-Ayuman",
       "year": 1100,
       "from": [
-        678.0,
-        182.5
+        677.8,
+        182.1
       ],
       "to": [
-        677.8,
-        181.7
+        677.7,
+        181.3
       ],
-      "people": 299375234.0,
+      "people": 298942525.0,
       "crossing": false
     },
     {
       "family": "Amnant",
       "year": 1100,
       "from": [
-        654.2,
-        122.3
+        675.0,
+        125.0
       ],
       "to": [
-        654.1,
-        122.2
+        675.0,
+        125.0
       ],
-      "people": 52973.0,
+      "people": 8899.0,
       "crossing": false
     },
     {
       "family": "Ankusano-Elaian",
       "year": 1100,
       "from": [
-        158.2,
-        293.7
+        159.1,
+        293.5
       ],
       "to": [
-        156.7,
-        294.0
+        157.7,
+        293.9
       ],
-      "people": 10983424.0,
+      "people": 10533631.0,
       "crossing": false
     },
     {
@@ -14207,84 +14207,84 @@
       "family": "Arten",
       "year": 1100,
       "from": [
-        767.5,
-        179.0
+        767.7,
+        178.8
       ],
       "to": [
-        767.4,
-        179.9
+        767.6,
+        179.7
       ],
-      "people": 150095090.0,
+      "people": 148832884.0,
       "crossing": false
     },
     {
       "family": "Casa-Mahean",
       "year": 1100,
       "from": [
-        780.0,
-        326.0
+        779.7,
+        325.9
       ],
       "to": [
-        780.3,
+        780.1,
         326.0
       ],
-      "people": 221813741.0,
+      "people": 221883489.0,
       "crossing": false
     },
     {
       "family": "Dahen-Kino",
       "year": 1100,
       "from": [
-        662.0,
-        322.7
+        662.1,
+        322.6
       ],
       "to": [
-        662.0,
+        662.1,
         322.9
       ],
-      "people": 143456866.0,
+      "people": 143577658.0,
       "crossing": false
     },
     {
       "family": "Irasumi",
       "year": 1100,
       "from": [
-        633.1,
-        357.2
+        633.2,
+        357.3
       ],
       "to": [
-        633.6,
-        357.7
+        633.8,
+        357.9
       ],
-      "people": 8356523.0,
+      "people": 8409693.0,
       "crossing": false
     },
     {
       "family": "Irasumi",
       "year": 1100,
       "from": [
-        605.4,
-        324.3
+        605.6,
+        324.4
       ],
       "to": [
-        604.7,
-        324.0
+        605.1,
+        324.2
       ],
-      "people": 4187168.0,
+      "people": 4056721.0,
       "crossing": false
     },
     {
       "family": "Kuhn",
       "year": 1100,
       "from": [
-        832.8,
-        342.3
+        832.7,
+        342.2
       ],
       "to": [
-        833.1,
-        342.1
+        833.0,
+        342.0
       ],
-      "people": 101942651.0,
+      "people": 102336555.0,
       "crossing": false
     },
     {
@@ -14306,13 +14306,13 @@
       "year": 1100,
       "from": [
         265.0,
-        324.0
+        324.1
       ],
       "to": [
-        264.6,
-        323.0
+        264.7,
+        323.1
       ],
-      "people": 9634539.0,
+      "people": 9581037.0,
       "crossing": false
     },
     {
@@ -14326,91 +14326,77 @@
         689.8,
         100.7
       ],
-      "people": 10483594.0,
+      "people": 10483593.0,
       "crossing": false
     },
     {
       "family": "Tabber-Nij",
       "year": 1100,
       "from": [
-        232.3,
+        232.4,
         349.5
       ],
       "to": [
-        234.0,
-        349.3
+        234.1,
+        349.2
       ],
-      "people": 21699205.0,
+      "people": 21630707.0,
       "crossing": false
     },
     {
       "family": "Tainabide",
       "year": 1100,
       "from": [
-        716.9,
+        717.0,
         106.7
       ],
       "to": [
         715.8,
         107.4
       ],
-      "people": 22802950.0,
+      "people": 22801212.0,
       "crossing": false
     },
     {
       "family": "Zanalaric",
       "year": 1100,
       "from": [
-        133.3,
-        365.4
+        133.5,
+        366.0
       ],
       "to": [
-        130.4,
-        363.8
+        130.6,
+        364.3
       ],
-      "people": 41160972.0,
+      "people": 40436995.0,
       "crossing": false
     },
     {
       "family": "Alzuria-Ayuman",
       "year": 1200,
       "from": [
-        677.8,
-        181.7
+        677.7,
+        181.3
       ],
       "to": [
-        678.2,
-        181.4
+        678.1,
+        181.0
       ],
-      "people": 308324602.0,
-      "crossing": false
-    },
-    {
-      "family": "Amnant",
-      "year": 1200,
-      "from": [
-        654.1,
-        122.2
-      ],
-      "to": [
-        649.9,
-        121.7
-      ],
-      "people": 45232.0,
+      "people": 308003239.0,
       "crossing": false
     },
     {
       "family": "Ankusano-Elaian",
       "year": 1200,
       "from": [
-        156.7,
-        294.0
+        157.7,
+        293.9
       ],
       "to": [
-        148.8,
+        149.6,
         294.3
       ],
-      "people": 16727644.0,
+      "people": 16017188.0,
       "crossing": false
     },
     {
@@ -14431,84 +14417,84 @@
       "family": "Arten",
       "year": 1200,
       "from": [
-        767.4,
-        179.9
+        767.6,
+        179.7
       ],
       "to": [
-        767.4,
-        180.7
+        767.6,
+        180.6
       ],
-      "people": 157563018.0,
+      "people": 156124006.0,
       "crossing": false
     },
     {
       "family": "Casa-Mahean",
       "year": 1200,
       "from": [
-        780.3,
+        780.1,
         326.0
       ],
       "to": [
-        780.6,
+        780.3,
         326.0
       ],
-      "people": 230357740.0,
+      "people": 230512984.0,
       "crossing": false
     },
     {
       "family": "Dahen-Kino",
       "year": 1200,
       "from": [
-        662.0,
+        662.1,
         322.9
       ],
       "to": [
-        662.1,
-        323.3
+        662.2,
+        323.2
       ],
-      "people": 147470639.0,
+      "people": 147471923.0,
       "crossing": false
     },
     {
       "family": "Irasumi",
       "year": 1200,
       "from": [
-        633.6,
-        357.7
+        633.8,
+        357.9
       ],
       "to": [
-        634.2,
-        357.7
+        634.3,
+        357.9
       ],
-      "people": 8865348.0,
+      "people": 8920679.0,
       "crossing": false
     },
     {
       "family": "Irasumi",
       "year": 1200,
       "from": [
+        605.1,
+        324.2
+      ],
+      "to": [
         604.7,
         324.0
       ],
-      "to": [
-        604.4,
-        323.8
-      ],
-      "people": 4380950.0,
+      "people": 4249964.0,
       "crossing": false
     },
     {
       "family": "Kuhn",
       "year": 1200,
       "from": [
-        833.1,
-        342.1
+        833.0,
+        342.0
       ],
       "to": [
         833.2,
-        342.0
+        341.9
       ],
-      "people": 103917176.0,
+      "people": 104287544.0,
       "crossing": false
     },
     {
@@ -14529,14 +14515,14 @@
       "family": "Pyrru-Kanqer",
       "year": 1200,
       "from": [
-        264.6,
-        323.0
+        264.7,
+        323.1
       ],
       "to": [
-        264.0,
-        322.4
+        264.2,
+        322.5
       ],
-      "people": 9763788.0,
+      "people": 9673578.0,
       "crossing": false
     },
     {
@@ -14557,14 +14543,14 @@
       "family": "Tabber-Nij",
       "year": 1200,
       "from": [
-        234.0,
-        349.3
+        234.1,
+        349.2
       ],
       "to": [
         235.4,
-        349.1
+        349.0
       ],
-      "people": 23678255.0,
+      "people": 23602802.0,
       "crossing": false
     },
     {
@@ -14575,66 +14561,52 @@
         107.4
       ],
       "to": [
-        714.7,
+        714.8,
         108.4
       ],
-      "people": 23150679.0,
+      "people": 23161844.0,
       "crossing": false
     },
     {
       "family": "Zanalaric",
       "year": 1200,
       "from": [
-        130.4,
-        363.8
+        130.6,
+        364.3
       ],
       "to": [
-        128.8,
-        364.8
+        129.1,
+        365.3
       ],
-      "people": 45133419.0,
+      "people": 44280387.0,
       "crossing": false
     },
     {
       "family": "Alzuria-Ayuman",
       "year": 1300,
       "from": [
-        678.2,
-        181.4
+        678.1,
+        181.0
       ],
       "to": [
-        679.2,
-        181.9
+        679.1,
+        181.6
       ],
-      "people": 318906368.0,
-      "crossing": false
-    },
-    {
-      "family": "Amnant",
-      "year": 1300,
-      "from": [
-        649.9,
-        121.7
-      ],
-      "to": [
-        649.9,
-        121.7
-      ],
-      "people": 46092.0,
+      "people": 318817939.0,
       "crossing": false
     },
     {
       "family": "Ankusano-Elaian",
       "year": 1300,
       "from": [
-        148.8,
+        149.6,
         294.3
       ],
       "to": [
-        145.2,
-        294.6
+        146.8,
+        294.7
       ],
-      "people": 20157750.0,
+      "people": 19287905.0,
       "crossing": false
     },
     {
@@ -14655,64 +14627,64 @@
       "family": "Arten",
       "year": 1300,
       "from": [
-        767.4,
-        180.7
+        767.6,
+        180.6
       ],
       "to": [
-        767.5,
-        181.4
+        767.7,
+        181.2
       ],
-      "people": 163820223.0,
+      "people": 162249481.0,
       "crossing": false
     },
     {
       "family": "Casa-Mahean",
       "year": 1300,
       "from": [
-        780.6,
+        780.3,
         326.0
       ],
       "to": [
-        781.3,
+        781.0,
         325.9
       ],
-      "people": 240033603.0,
+      "people": 239990625.0,
       "crossing": false
     },
     {
       "family": "Dahen-Kino",
       "year": 1300,
       "from": [
-        662.1,
-        323.3
+        662.2,
+        323.2
       ],
       "to": [
         662.0,
-        323.4
+        323.3
       ],
-      "people": 149220751.0,
+      "people": 149210002.0,
       "crossing": false
     },
     {
       "family": "Irasumi",
       "year": 1300,
       "from": [
-        634.2,
-        357.7
+        634.3,
+        357.9
       ],
       "to": [
-        634.8,
-        358.4
+        634.9,
+        358.6
       ],
-      "people": 8933675.0,
+      "people": 8987712.0,
       "crossing": false
     },
     {
       "family": "Irasumi",
       "year": 1300,
       "from": [
-        604.4,
-        323.8
+        604.7,
+        324.0
       ],
       "to": [
         604.4,
@@ -14726,13 +14698,13 @@
       "year": 1300,
       "from": [
         833.2,
-        342.0
+        341.9
       ],
       "to": [
-        833.4,
-        342.0
+        833.3,
+        341.9
       ],
-      "people": 104263242.0,
+      "people": 104622517.0,
       "crossing": false
     },
     {
@@ -14753,14 +14725,14 @@
       "family": "Pyrru-Kanqer",
       "year": 1300,
       "from": [
-        264.0,
-        322.4
+        264.2,
+        322.5
       ],
       "to": [
-        248.7,
-        316.9
+        249.6,
+        317.2
       ],
-      "people": 11690829.0,
+      "people": 11369901.0,
       "crossing": false
     },
     {
@@ -14782,83 +14754,69 @@
       "year": 1300,
       "from": [
         235.4,
-        349.1
+        349.0
       ],
       "to": [
         236.9,
-        349.0
+        348.9
       ],
-      "people": 25868124.0,
+      "people": 25778840.0,
       "crossing": false
     },
     {
       "family": "Tainabide",
       "year": 1300,
       "from": [
-        714.7,
+        714.8,
         108.4
       ],
       "to": [
         714.0,
         109.9
       ],
-      "people": 23433127.0,
+      "people": 23423483.0,
       "crossing": false
     },
     {
       "family": "Zanalaric",
       "year": 1300,
       "from": [
-        128.8,
-        364.8
+        129.1,
+        365.3
       ],
       "to": [
-        125.4,
-        364.9
+        125.7,
+        365.3
       ],
-      "people": 52114360.0,
+      "people": 51064868.0,
       "crossing": false
     },
     {
       "family": "Alzuria-Ayuman",
       "year": 1400,
       "from": [
-        679.2,
-        181.9
+        679.1,
+        181.6
       ],
       "to": [
-        679.5,
-        182.0
+        679.4,
+        181.7
       ],
-      "people": 323848192.0,
-      "crossing": false
-    },
-    {
-      "family": "Amnant",
-      "year": 1400,
-      "from": [
-        649.9,
-        121.7
-      ],
-      "to": [
-        649.0,
-        121.8
-      ],
-      "people": 134446.0,
+      "people": 324416114.0,
       "crossing": false
     },
     {
       "family": "Ankusano-Elaian",
       "year": 1400,
       "from": [
-        145.2,
-        294.6
+        146.8,
+        294.7
       ],
       "to": [
-        139.6,
-        295.3
+        141.2,
+        295.7
       ],
-      "people": 20584773.0,
+      "people": 19416835.0,
       "crossing": false
     },
     {
@@ -14879,28 +14837,28 @@
       "family": "Arten",
       "year": 1400,
       "from": [
-        767.5,
-        181.4
+        767.7,
+        181.2
       ],
       "to": [
-        767.3,
-        182.4
+        767.8,
+        182.1
       ],
-      "people": 172122035.0,
+      "people": 169710998.0,
       "crossing": false
     },
     {
       "family": "Casa-Mahean",
       "year": 1400,
       "from": [
-        781.3,
+        781.0,
         325.9
       ],
       "to": [
-        782.1,
+        781.8,
         325.9
       ],
-      "people": 252573989.0,
+      "people": 252470520.0,
       "crossing": false
     },
     {
@@ -14908,27 +14866,27 @@
       "year": 1400,
       "from": [
         662.0,
-        323.4
+        323.3
       ],
       "to": [
         661.9,
-        323.4
+        323.3
       ],
-      "people": 151588680.0,
+      "people": 151569778.0,
       "crossing": false
     },
     {
       "family": "Irasumi",
       "year": 1400,
       "from": [
-        634.8,
-        358.4
+        634.9,
+        358.6
       ],
       "to": [
-        636.0,
-        359.9
+        636.1,
+        360.1
       ],
-      "people": 8733050.0,
+      "people": 8784891.0,
       "crossing": false
     },
     {
@@ -14949,14 +14907,14 @@
       "family": "Kuhn",
       "year": 1400,
       "from": [
-        833.4,
-        342.0
+        833.3,
+        341.9
       ],
       "to": [
         833.5,
-        342.5
+        342.3
       ],
-      "people": 103486897.0,
+      "people": 103933553.0,
       "crossing": false
     },
     {
@@ -14977,14 +14935,14 @@
       "family": "Pyrru-Kanqer",
       "year": 1400,
       "from": [
-        248.7,
-        316.9
+        249.6,
+        317.2
       ],
       "to": [
-        220.3,
+        221.0,
         308.1
       ],
-      "people": 17042629.0,
+      "people": 16589199.0,
       "crossing": false
     },
     {
@@ -15006,13 +14964,13 @@
       "year": 1400,
       "from": [
         236.9,
-        349.0
+        348.9
       ],
       "to": [
-        238.3,
+        238.4,
         349.1
       ],
-      "people": 28179332.0,
+      "people": 28080083.0,
       "crossing": false
     },
     {
@@ -15023,46 +14981,46 @@
         109.9
       ],
       "to": [
-        710.6,
-        118.8
+        710.7,
+        118.6
       ],
-      "people": 26703592.0,
+      "people": 26567740.0,
       "crossing": false
     },
     {
       "family": "Zanalaric",
       "year": 1400,
       "from": [
-        125.4,
-        364.9
+        125.7,
+        365.3
       ],
       "to": [
-        121.9,
-        365.2
+        122.3,
+        365.5
       ],
-      "people": 61600391.0,
+      "people": 60266991.0,
       "crossing": false
     },
     {
       "family": "Alzuria-Ayuman",
       "year": 1500,
       "from": [
-        679.5,
-        182.0
+        679.4,
+        181.7
       ],
       "to": [
-        679.1,
-        181.1
+        678.9,
+        180.6
       ],
-      "people": 327930506.0,
+      "people": 327113590.0,
       "crossing": false
     },
     {
       "family": "Amnant",
       "year": 1500,
       "from": [
-        649.0,
-        121.8
+        648.7,
+        121.9
       ],
       "to": [
         633.4,
@@ -15075,14 +15033,14 @@
       "family": "Ankusano-Elaian",
       "year": 1500,
       "from": [
-        139.6,
-        295.3
+        141.2,
+        295.7
       ],
       "to": [
-        135.3,
-        294.2
+        137.3,
+        294.7
       ],
-      "people": 24542429.0,
+      "people": 22633041.0,
       "crossing": false
     },
     {
@@ -15103,28 +15061,28 @@
       "family": "Arten",
       "year": 1500,
       "from": [
-        767.3,
-        182.4
+        767.8,
+        182.1
       ],
       "to": [
-        767.1,
-        184.3
+        767.4,
+        184.0
       ],
-      "people": 185455517.0,
+      "people": 183776032.0,
       "crossing": false
     },
     {
       "family": "Casa-Mahean",
       "year": 1500,
       "from": [
-        782.1,
+        781.8,
         325.9
       ],
       "to": [
-        782.6,
+        782.3,
         326.6
       ],
-      "people": 270571750.0,
+      "people": 270838262.0,
       "crossing": false
     },
     {
@@ -15132,27 +15090,27 @@
       "year": 1500,
       "from": [
         661.9,
-        323.4
+        323.3
       ],
       "to": [
         662.0,
-        323.3
+        323.2
       ],
-      "people": 157258567.0,
+      "people": 157243804.0,
       "crossing": false
     },
     {
       "family": "Irasumi",
       "year": 1500,
       "from": [
-        636.0,
-        359.9
+        636.1,
+        360.1
       ],
       "to": [
-        627.6,
-        353.2
+        627.9,
+        353.5
       ],
-      "people": 7626674.0,
+      "people": 7697752.0,
       "crossing": false
     },
     {
@@ -15174,13 +15132,13 @@
       "year": 1500,
       "from": [
         833.5,
-        342.5
+        342.3
       ],
       "to": [
         833.5,
-        343.6
+        343.5
       ],
-      "people": 99648680.0,
+      "people": 100139966.0,
       "crossing": false
     },
     {
@@ -15201,14 +15159,14 @@
       "family": "Pyrru-Kanqer",
       "year": 1500,
       "from": [
-        220.3,
+        221.0,
         308.1
       ],
       "to": [
         209.5,
-        305.1
+        305.0
       ],
-      "people": 20328800.0,
+      "people": 20089455.0,
       "crossing": false
     },
     {
@@ -15229,56 +15187,56 @@
       "family": "Tabber-Nij",
       "year": 1500,
       "from": [
-        238.3,
+        238.4,
         349.1
       ],
       "to": [
-        240.0,
-        349.5
+        240.1,
+        349.4
       ],
-      "people": 31246257.0,
+      "people": 31128055.0,
       "crossing": false
     },
     {
       "family": "Tainabide",
       "year": 1500,
       "from": [
-        710.6,
-        118.8
+        710.7,
+        118.6
       ],
       "to": [
         709.0,
-        122.1
+        122.0
       ],
-      "people": 28910376.0,
+      "people": 28863795.0,
       "crossing": false
     },
     {
       "family": "Zanalaric",
       "year": 1500,
       "from": [
-        121.9,
-        365.2
+        122.3,
+        365.5
       ],
       "to": [
-        123.0,
-        368.1
+        123.4,
+        368.3
       ],
-      "people": 78048469.0,
+      "people": 76290091.0,
       "crossing": false
     },
     {
       "family": "Alzuria-Ayuman",
       "year": 1600,
       "from": [
-        679.1,
-        181.1
+        678.9,
+        180.6
       ],
       "to": [
         678.1,
-        180.0
+        179.7
       ],
-      "people": 330551235.0,
+      "people": 330870855.0,
       "crossing": false
     },
     {
@@ -15299,14 +15257,14 @@
       "family": "Ankusano-Elaian",
       "year": 1600,
       "from": [
-        135.3,
-        294.2
+        137.3,
+        294.7
       ],
       "to": [
-        130.3,
-        293.0
+        133.0,
+        293.8
       ],
-      "people": 28892990.0,
+      "people": 26233193.0,
       "crossing": false
     },
     {
@@ -15327,28 +15285,28 @@
       "family": "Arten",
       "year": 1600,
       "from": [
-        767.1,
-        184.3
+        767.4,
+        184.0
       ],
       "to": [
-        766.6,
-        186.5
+        767.0,
+        186.1
       ],
-      "people": 202168299.0,
+      "people": 199553764.0,
       "crossing": false
     },
     {
       "family": "Casa-Mahean",
       "year": 1600,
       "from": [
-        782.6,
+        782.3,
         326.6
       ],
       "to": [
-        783.9,
+        783.6,
         327.2
       ],
-      "people": 290097183.0,
+      "people": 290360696.0,
       "crossing": false
     },
     {
@@ -15356,27 +15314,41 @@
       "year": 1600,
       "from": [
         662.0,
-        323.3
+        323.2
       ],
       "to": [
         662.0,
-        323.0
+        322.9
       ],
-      "people": 162534630.0,
+      "people": 162464010.0,
+      "crossing": false
+    },
+    {
+      "family": "Dahen-Kino",
+      "year": 1600,
+      "from": [
+        99.1,
+        280.6
+      ],
+      "to": [
+        99.5,
+        280.4
+      ],
+      "people": 10116027.0,
       "crossing": false
     },
     {
       "family": "Irasumi",
       "year": 1600,
       "from": [
-        627.6,
-        353.2
+        627.9,
+        353.5
       ],
       "to": [
-        627.4,
-        352.7
+        627.5,
+        352.8
       ],
-      "people": 8070039.0,
+      "people": 8105829.0,
       "crossing": false
     },
     {
@@ -15398,13 +15370,13 @@
       "year": 1600,
       "from": [
         833.5,
-        343.6
+        343.5
       ],
       "to": [
         832.8,
         345.2
       ],
-      "people": 92326454.0,
+      "people": 92555910.0,
       "crossing": false
     },
     {
@@ -15426,13 +15398,13 @@
       "year": 1600,
       "from": [
         209.5,
-        305.1
+        305.0
       ],
       "to": [
-        200.8,
-        302.4
+        200.1,
+        302.2
       ],
-      "people": 25205723.0,
+      "people": 24551795.0,
       "crossing": false
     },
     {
@@ -15453,14 +15425,14 @@
       "family": "Tabber-Nij",
       "year": 1600,
       "from": [
-        240.0,
-        349.5
+        240.1,
+        349.4
       ],
       "to": [
-        241.5,
-        349.9
+        241.6,
+        349.8
       ],
-      "people": 34084809.0,
+      "people": 33957046.0,
       "crossing": false
     },
     {
@@ -15468,27 +15440,27 @@
       "year": 1600,
       "from": [
         709.0,
-        122.1
+        122.0
       ],
       "to": [
-        708.1,
-        123.2
+        708.2,
+        123.1
       ],
-      "people": 30098712.0,
+      "people": 30041622.0,
       "crossing": false
     },
     {
       "family": "Zanalaric",
       "year": 1600,
       "from": [
-        123.0,
-        368.1
+        123.4,
+        368.3
       ],
       "to": [
-        124.0,
-        369.5
+        124.4,
+        369.7
       ],
-      "people": 90825763.0,
+      "people": 88687031.0,
       "crossing": false
     },
     {
@@ -15496,13 +15468,13 @@
       "year": 1700,
       "from": [
         678.1,
-        180.0
+        179.7
       ],
       "to": [
         666.9,
-        157.4
+        157.3
       ],
-      "people": 314018813.0,
+      "people": 313855762.0,
       "crossing": false
     },
     {
@@ -15530,21 +15502,21 @@
         824.8,
         324.1
       ],
-      "people": 77455323.0,
+      "people": 77455451.0,
       "crossing": true
     },
     {
       "family": "Ankusano-Elaian",
       "year": 1700,
       "from": [
-        130.3,
-        293.0
+        133.0,
+        293.8
       ],
       "to": [
-        116.8,
+        117.0,
         288.4
       ],
-      "people": 52656795.0,
+      "people": 50253803.0,
       "crossing": false
     },
     {
@@ -15565,28 +15537,28 @@
       "family": "Arten",
       "year": 1700,
       "from": [
-        766.6,
-        186.5
+        767.0,
+        186.1
       ],
       "to": [
-        764.6,
+        764.7,
         206.5
       ],
-      "people": 298533127.0,
+      "people": 297486131.0,
       "crossing": false
     },
     {
       "family": "Casa-Mahean",
       "year": 1700,
       "from": [
-        783.9,
+        783.6,
         327.2
       ],
       "to": [
-        783.4,
-        332.2
+        783.3,
+        332.3
       ],
-      "people": 281369153.0,
+      "people": 280599861.0,
       "crossing": false
     },
     {
@@ -15594,27 +15566,27 @@
       "year": 1700,
       "from": [
         662.0,
-        323.0
+        322.9
       ],
       "to": [
         663.4,
         321.1
       ],
-      "people": 174067308.0,
+      "people": 174012391.0,
       "crossing": false
     },
     {
       "family": "Irasumi",
       "year": 1700,
       "from": [
-        627.4,
-        352.7
+        627.5,
+        352.8
       ],
       "to": [
         627.6,
         352.7
       ],
-      "people": 8947070.0,
+      "people": 8950301.0,
       "crossing": false
     },
     {
@@ -15663,14 +15635,14 @@
       "family": "Pyrru-Kanqer",
       "year": 1700,
       "from": [
-        200.8,
-        302.4
+        200.1,
+        302.2
       ],
       "to": [
-        203.8,
-        305.9
+        204.0,
+        305.7
       ],
-      "people": 27008580.0,
+      "people": 26838689.0,
       "crossing": false
     },
     {
@@ -15691,42 +15663,42 @@
       "family": "Tabber-Nij",
       "year": 1700,
       "from": [
-        241.5,
-        349.9
+        241.6,
+        349.8
       ],
       "to": [
         242.2,
         349.6
       ],
-      "people": 37085190.0,
+      "people": 37038799.0,
       "crossing": false
     },
     {
       "family": "Tainabide",
       "year": 1700,
       "from": [
-        708.1,
-        123.2
+        708.2,
+        123.1
       ],
       "to": [
-        693.5,
+        693.0,
         145.8
       ],
-      "people": 13239014.0,
+      "people": 13044611.0,
       "crossing": false
     },
     {
       "family": "Zanalaric",
       "year": 1700,
       "from": [
-        124.0,
-        369.5
+        124.4,
+        369.7
       ],
       "to": [
-        127.1,
-        373.7
+        127.5,
+        373.9
       ],
-      "people": 98625677.0,
+      "people": 96278001.0,
       "crossing": false
     },
     {
@@ -15734,13 +15706,13 @@
       "year": 1765,
       "from": [
         666.9,
-        157.4
+        157.3
       ],
       "to": [
         667.9,
         157.4
       ],
-      "people": 322803099.0,
+      "people": 322665388.0,
       "crossing": false
     },
     {
@@ -15768,21 +15740,21 @@
         824.8,
         324.0
       ],
-      "people": 78550126.0,
+      "people": 78554221.0,
       "crossing": false
     },
     {
       "family": "Ankusano-Elaian",
       "year": 1765,
       "from": [
-        116.8,
+        117.0,
         288.4
       ],
       "to": [
-        116.2,
-        288.1
+        116.4,
+        288.0
       ],
-      "people": 58623499.0,
+      "people": 56291172.0,
       "crossing": false
     },
     {
@@ -15803,28 +15775,28 @@
       "family": "Arten",
       "year": 1765,
       "from": [
-        764.6,
+        764.7,
         206.5
       ],
       "to": [
-        764.8,
+        764.9,
         207.7
       ],
-      "people": 314210227.0,
+      "people": 313075972.0,
       "crossing": false
     },
     {
       "family": "Casa-Mahean",
       "year": 1765,
       "from": [
-        783.4,
-        332.2
+        783.3,
+        332.3
       ],
       "to": [
-        782.7,
-        332.7
+        782.6,
+        332.8
       ],
-      "people": 290851135.0,
+      "people": 290000750.0,
       "crossing": false
     },
     {
@@ -15838,7 +15810,7 @@
         664.2,
         320.1
       ],
-      "people": 182276752.0,
+      "people": 182258840.0,
       "crossing": false
     },
     {
@@ -15852,7 +15824,7 @@
         627.6,
         352.7
       ],
-      "people": 9037643.0,
+      "people": 9037640.0,
       "crossing": false
     },
     {
@@ -15873,14 +15845,14 @@
       "family": "Isu-Omelic",
       "year": 1765,
       "from": [
-        400.3,
-        239.3
+        400.2,
+        239.2
       ],
       "to": [
-        405.9,
-        232.7
+        406.0,
+        232.6
       ],
-      "people": 11301.0,
+      "people": 11250.0,
       "crossing": false
     },
     {
@@ -15915,14 +15887,14 @@
       "family": "Pyrru-Kanqer",
       "year": 1765,
       "from": [
-        203.8,
-        305.9
+        204.0,
+        305.7
       ],
       "to": [
-        201.7,
-        306.1
+        202.0,
+        305.9
       ],
-      "people": 28535857.0,
+      "people": 28339405.0,
       "crossing": false
     },
     {
@@ -15962,37 +15934,37 @@
       ],
       "to": [
         241.3,
-        349.9
+        349.8
       ],
-      "people": 41089915.0,
+      "people": 41048510.0,
       "crossing": false
     },
     {
       "family": "Tainabide",
       "year": 1765,
       "from": [
-        693.5,
+        693.0,
         145.8
       ],
       "to": [
-        694.2,
+        693.6,
         145.7
       ],
-      "people": 14331191.0,
+      "people": 14089320.0,
       "crossing": false
     },
     {
       "family": "Zanalaric",
       "year": 1765,
       "from": [
-        127.1,
-        373.7
-      ],
-      "to": [
-        127.6,
+        127.5,
         373.9
       ],
-      "people": 106180438.0,
+      "to": [
+        128.0,
+        374.1
+      ],
+      "people": 103706509.0,
       "crossing": false
     }
   ],

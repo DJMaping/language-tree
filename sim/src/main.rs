@@ -14,6 +14,7 @@ mod score;
 mod langs;
 mod export;
 mod cities;
+mod cityrules;
 mod standards;
 mod scripts;
 mod lost;
