@@ -74,7 +74,7 @@ Checked against `claude/save-pc-work-2026-12-21` (PR 4) with PR 3 merged in.
 | Swearing, faith-based only in some cultures | **done** | Slang & oaths reads the religion map |
 | Holy languages lend grammar; Srivandha's is Zanalaric | **done** | `holy-grammar.js` / `holy_grammar.rs` |
 | Scripts: 130-year rule, colonies write the coloniser's, one script per language per state, Areoix Lie/Ztesh/Dahe keep theirs | **done** | script history and script maps (PR 2, in PR 4) |
-| Creoles with mostly the coloniser's words, map with both parents | **partly** | the creoles are built (`data/sim/creoles/`) but shown only as a loose HTML page, not in the app |
+| Creoles with mostly the coloniser's words, map with both parents | **done** | Views > Contact > Creoles (`js/views/creoles.js`, from `data/sim/creoles/`) |
 | Alzuria-Ayuman counts in fives | **gap** | the engine draws the family as twenty-based (`familyBase("alzuria-ayuman/0001")` = hybrid vigesimal). Fix: a `numberBase` setting in `lang-config.json`, read by both engines. Changes that family's number words, so it needs DJ's yes (data/) |
 
 ## Build order for everything still open
