@@ -74,7 +74,31 @@ pub struct Inputs {
     pub faiths: Option<Rc<Value>>,
     /// data/history/dialects.json (lexicon/relics.js)
     pub dialects: Option<Rc<Value>>,
+    /// the world's trade words, shared by its projects ([`TradeWords`])
+    pub trade_words: Rc<TradeWords>,
 }
+
+/// A trade language's words for modern things as it stood in the year each arrived, once worked out: every borrower
+/// in the world asks for the same few hundred, and the whole language behind each need not be kept for them.
+/// `language@year` -> meaning -> its word (None: it had none).
+#[derive(Default)]
+pub struct TradeWords(RefCell<HashMap<String, Rc<HashMap<&'static str, Option<Entry>>>>>);
+
+impl TradeWords {
+    fn get(&self, key: &str) -> Option<Rc<HashMap<&'static str, Option<Entry>>>> { self.0.borrow().get(key).cloned() }
+    /// Read the words for everything that arrived in `year` off the lender as it then stood.
+    fn put(&self, key: String, year: f64, donor: &PState) -> Rc<HashMap<&'static str, Option<Entry>>> {
+        let entries = donor.entries();
+        let words = MODERN.iter().filter(|m| m.year == year)
+            .map(|m| (m.gloss, entries.iter().find(|e| e.gloss == m.gloss && !e.retired() && !truthy(e.get("paradigm"))).cloned())).collect();
+        let words = Rc::new(words);
+        self.0.borrow_mut().insert(key, Rc::clone(&words));
+        words
+    }
+}
+
+/// How many part-way states a project keeps ([`Project::lineage_at`]).
+const AT_KEPT: usize = 24;
 
 /// One contact event's raw result (contactEvent).
 pub struct Event { pub year: f64, pub loans: Vec<Entry>, pub areal: Vec<Value>, pub areal_syntax: Option<Value> }
@@ -138,7 +162,10 @@ pub struct Project {
     founding_cache: RefCell<HashMap<String, Rc<PState>>>,
     life_cs_cache: RefCell<HashMap<String, Option<Rc<Value>>>>,
     life_loans_cache: RefCell<HashMap<String, Rc<Loans>>>,
-    at_cache: RefCell<HashMap<String, Rc<PState>>>,
+    /// languages part-way through their lives, the last [`AT_KEPT`] asked for (each holds a whole lexicon)
+    at_cache: RefCell<IndexMap<String, Rc<PState>>>,
+    /// this project's own languages' trade words (a full project's differ from the world's: they have foreign contact)
+    own_trade: TradeWords,
     rate_cache: RefCell<HashMap<String, f64>>,
     target_cache: RefCell<HashMap<String, Rc<Map<String, Value>>>>,
     drift_cache: RefCell<HashMap<String, Rc<IndexMap<String, f64>>>>,
@@ -317,7 +344,7 @@ impl Project {
         Project {
             tree, by_id, children, cfg, sidecar, proto_names, borrowings, isolating_line, erosion_from_names, standardised_at, lost_shifts, births, inputs, resolve,
             cache: Default::default(), change_sets: Default::default(), founding_cache: Default::default(), life_cs_cache: Default::default(),
-            life_loans_cache: Default::default(), at_cache: Default::default(), rate_cache: Default::default(), target_cache: Default::default(),
+            life_loans_cache: Default::default(), at_cache: Default::default(), own_trade: Default::default(), rate_cache: Default::default(), target_cache: Default::default(),
             drift_cache: Default::default(), reformism_cache: Default::default(), convention_cache: Default::default(), event_cache: Default::default(),
             shape_cache: Default::default(), places_cache: Default::default(), line_cache: Default::default(), resolving: Default::default(),
             relics_to, holy_cache: Default::default(),
@@ -993,13 +1020,21 @@ impl Project {
         ring.sort_by(|a, b| js::ord(js::or_cmp(b.pull - a.pull, || js::or_cmp(b.strength - a.strength, || js::locale_compare(&a.from, &b.from)))));
         let Some(met) = ring.first() else { return Ok(None) };
         if !r.bool(jsmath::sqrt(open) * met.pull) { return Ok(None); }
-        let donor: Option<Rc<PState>> = match self.node(&met.from) {
-            Some(dn) => Some(self.lineage_at(dn, m.year)?),
-            None => match &self.resolve { Some(rs) => rs(&met.from, m.year)?, None => None },
+        let own = self.node(&met.from);
+        let kept = if own.is_some() { &self.own_trade } else { &self.inputs.trade_words };
+        let at = format!("{}@{}", met.from, yr(m.year));
+        let words = match kept.get(&at) {
+            Some(w) => w,
+            None => {
+                let donor: Option<Rc<PState>> = match own {
+                    Some(dn) => Some(self.lineage_at(dn, m.year)?),
+                    None => match &self.resolve { Some(rs) => rs(&met.from, m.year)?, None => None },
+                };
+                let Some(donor) = donor else { return Ok(None) };
+                kept.put(at, m.year, &donor)
+            }
         };
-        let Some(donor) = donor else { return Ok(None) };
-        let d_entries = donor.entries();
-        let Some(w) = d_entries.iter().find(|e| e.gloss == m.gloss && !e.retired() && !truthy(e.get("paradigm"))) else { return Ok(None) };
+        let Some(Some(w)) = words.get(m.gloss) else { return Ok(None) };
         if now.entries.iter().any(|e| e.gloss == m.gloss && !e.retired()) { return Ok(None); }
         let form = adapt(&w.form, now, None);
         if form.is_empty() { return Ok(None); }
@@ -1308,7 +1343,14 @@ impl Project {
         if year <= self.born(node) { return Ok(founding); }
         if year >= numv(cs.get("to")).unwrap_or(f64::NAN) { return self.state_of(self.id(node)).map(|s| s.expect("node")); }
         let key = format!("{}@{}", self.id(node), yr(year));
-        if let Some(s) = self.at_cache.borrow().get(&key) { return Ok(s.clone()); }
+        {
+            let mut kept = self.at_cache.borrow_mut();
+            if let Some(i) = kept.get_index_of(&key) {
+                let last = kept.len() - 1;
+                kept.move_index(i, last);
+                return Ok(kept[last].clone());
+            }
+        }
         let l = self.life_loans_of(node, year)?;
         let sp = self.spelling_opts(node, &cs, year)?;
         if std::env::var("ANDAH_TRACE").is_ok() { eprintln!("evolve lineage_at {} @{}", self.id(node), year); }
@@ -1328,7 +1370,10 @@ impl Project {
         st.set("learnedGrammar", F::j(self.learned_grammar_at(node, year)));
         if let Some(won) = relics::relic_wins(&st.entries(), year) { st.set("entries", F::Entries(Rc::new(won))); }
         let st = Rc::new(st);
-        self.at_cache.borrow_mut().insert(key, st.clone());
+        let mut kept = self.at_cache.borrow_mut();
+        kept.insert(key, st.clone());
+        while kept.len() > AT_KEPT { kept.shift_remove_index(0); }
+        drop(kept);
         Ok(st)
     }
 

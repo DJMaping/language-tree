@@ -88,6 +88,7 @@ impl World {
             environment: environment.map(Rc::new),
             faiths: read_json(&read, "data/history/script-history.json").and_then(|v| nn(v.get("faiths")).cloned()).map(Rc::new),
             dialects: read_json(&read, "data/history/dialects.json").filter(|v| !v.is_null()).map(Rc::new),
+            trade_words: Default::default(),
         };
         let w = Rc::new(World {
             root: root.to_path_buf(), read, opts, doc, configs, by_id, evidence, pinned, inputs,
@@ -284,6 +285,12 @@ impl World {
     pub fn project_in_world(&self, lang_id: &str) -> Option<Rc<Project>> {
         let (key, rid) = self.family_of_lang(lang_id)?;
         Some(self.project_of_family(&key, &rid, true))
+    }
+
+    /// Lets go of a family's full project (every state it holds): a build done with one family makes room for the next.
+    /// What it worked out for the stores goes with it, so save those first.
+    pub fn release_family(&self, lang_id: &str) {
+        if let Some((key, _)) = self.family_of_lang(lang_id) { self.full.borrow_mut().remove(&key); }
     }
 
     /// `stateInWorld(langId, year)`; Lastnu as it was built.
