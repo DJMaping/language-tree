@@ -44,6 +44,11 @@ const TURNOVER: f32 = 0.5;
 const ISLAND_CELLS: u32 = 400;
 /// highland from this height band up (0 lowest, 7 ice-capped peaks)
 const HIGHLAND: u8 = 4;
+/// Smallest pocket kept, in cells (about 16,000 km2 at the equator): a residual zone is a region, not a valley
+/// (Nichols' smallest, the Pyrenees' Basque country, is about 20,000 km2).
+const MIN_POCKET: usize = 10;
+/// How far back a missing snapshot may be looked for (1765 has no 1265 to compare with; the run saved 1200).
+const SLACK: i32 = 100;
 
 pub const GROUNDS: [&str; 5] = ["highland", "island", "forest or jungle", "desert", "open lowland"];
 
@@ -92,7 +97,44 @@ pub fn refuges(land: &Land, now: &Snapshot, then: &Snapshot) -> (Vec<Option<bool
         let c = sum(&chg, x0, y0, x1, y1);
         out[i] = Some(b > 8 && c as f32 / b as f32 >= TURNOVER);
     }
+    open_up(land, now, &mut out);
     (out, changed)
+}
+
+/// Morphological opening (erode, then grow back inside the old refuge land) and a minimum pocket size.
+/// Without it a stable language border beside a changed neighbour shows as a strip one or two cells
+/// wide: the cell kept its speech and half its neighbourhood changed, but nothing went round it.
+fn open_up(land: &Land, now: &Snapshot, out: &mut [Option<bool>]) {
+    let mut nb = Vec::new();
+    let core: Vec<bool> = (0..land.n).map(|i| {
+        if out[i] != Some(true) { return false; }
+        land.neighbours(i, &mut nb);
+        nb.len() == 8 && nb.iter().all(|&j| out[j] == Some(true) && now.main[j] == now.main[i])
+    }).collect();
+    let mut kept: Vec<bool> = (0..land.n).map(|i| {
+        if out[i] != Some(true) { return false; }
+        if core[i] { return true; }
+        land.neighbours(i, &mut nb);
+        nb.iter().any(|&j| core[j] && now.main[j] == now.main[i])
+    }).collect();
+    // drop pockets below MIN_POCKET
+    let mut seen = vec![false; land.n];
+    for s in 0..land.n {
+        if seen[s] || !kept[s] { continue; }
+        let mut comp = vec![s];
+        let mut stack = vec![s];
+        seen[s] = true;
+        while let Some(i) = stack.pop() {
+            land.neighbours(i, &mut nb);
+            for &j in &nb {
+                if !seen[j] && kept[j] && now.main[j] == now.main[s] { seen[j] = true; stack.push(j); comp.push(j); }
+            }
+        }
+        if comp.len() < MIN_POCKET { for i in comp { kept[i] = false; } }
+    }
+    for i in 0..land.n {
+        if out[i] == Some(true) && !kept[i] { out[i] = Some(false); }
+    }
 }
 
 pub struct Pocket {
@@ -171,12 +213,14 @@ pub fn map(run: &Run, land: &Land, now: &Snapshot, is: &[Option<bool>], changed:
     img
 }
 
-fn snapshot_at(run: &Run, year: i32) -> Option<&Snapshot> {
-    run.snapshots.iter().find(|s| s.year == year)
+/// The snapshot `WINDOW` years before `year`, or the latest one up to `SLACK` years earlier still.
+pub fn then_of(run: &Run, year: i32) -> Option<&Snapshot> {
+    let want = year - WINDOW;
+    run.snapshots.iter().filter(|s| s.year <= want && s.year >= want - SLACK).max_by_key(|s| s.year)
 }
 
 pub fn png(run: &Run, land: &Land, now: &Snapshot, path: &std::path::Path, labelled: bool) -> Result<Option<(Vec<Pocket>, [Option<f64>; 5])>> {
-    let Some(then) = snapshot_at(run, now.year - WINDOW) else { return Ok(None) };
+    let Some(then) = then_of(run, now.year) else { return Ok(None) };
     let (is, changed) = refuges(land, now, then);
     let mut img = map(run, land, now, &is, &changed);
     let ps = pockets(run, land, now, &is);
@@ -212,7 +256,7 @@ pub fn all(run: &Run, land: &Land) -> Result<()> {
         let mut by_family: BTreeMap<String, f64> = BTreeMap::new();
         for p in &ps { *by_family.entry(p.family.clone()).or_default() += p.km2; }
         years.push(json!({
-            "year": s.year, "file": file,
+            "year": s.year, "file": file, "since": then_of(run, s.year).map(|t| t.year),
             "refugeKm2": total.round(),
             "enrichment": GROUNDS.iter().zip(en.iter()).map(|(g, e)| json!({ "ground": g, "ratio": e.map(|x| (x * 100.0).round() / 100.0) })).collect::<Vec<_>>(),
             "byFamily": by_family.iter().map(|(f, k)| json!({ "family": f, "km2": k.round() })).collect::<Vec<_>>(),
@@ -224,8 +268,8 @@ pub fn all(run: &Run, land: &Land) -> Result<()> {
         eprintln!("{}", year_label(s.year));
     }
     std::fs::write(dir.join("index.json"), serde_json::to_string_pretty(&json!({
-        "_readme": "Language refuges from the steered history run (sim/src/refuges.rs): a place is a refuge when its people speak what they spoke `window` years before while at least `turnover` of the lived land within about 330 km changed speech. enrichment = a kind of ground's share of refuge land over its share of all land lived in both years (above 1: refuges gather there; Nichols' residual zones predict highland and islands). pockets: connected refuge land of one people, x and y on the 1000x500 grid. Made by `andah-sim refuges steered all`; changes no language.",
-        "window": WINDOW, "turnover": TURNOVER, "years": years,
+        "_readme": "Language refuges from the steered history run (sim/src/refuges.rs): a place is a refuge when its people speak what they spoke `window` years before (`since`: the year compared with) while at least `turnover` of the lived land within about 330 km changed speech, in a pocket at least `minPocket` cells across after strips two cells wide are opened away. enrichment = a kind of ground's share of refuge land over its share of all land lived in both years (above 1: refuges gather there; Nichols' residual zones predict highland and islands). pockets: connected refuge land of one people, x and y on the 1000x500 grid. Made by `andah-sim refuges steered all`; changes no language.",
+        "window": WINDOW, "turnover": TURNOVER, "minPocket": MIN_POCKET, "years": years,
         "families": run.families.iter().enumerate().map(|(k, n)| json!({ "name": n, "rgb": run.stocks[k].rgb })).chain(std::iter::once(json!({ "name": "older peoples", "rgb": [160, 150, 135] }))).collect::<Vec<_>>(),
     }))?)?;
     Ok(())
