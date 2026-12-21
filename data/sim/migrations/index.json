@@ -1,7 +1,9 @@
 {
-  "_readme": "Migration arrows from the steered history run (sim/src/migrations.rs): every family's population-weighted centre of speakers on each landmass (where it holds at least minShare of the family), joined century to century; a family new to a landmass is joined to its nearest earlier centre (crossing). Each map draws the last `trail` years of tracks. tracks: every step, x and y on the 1000x500 grid. Made by `andah-sim migrations steered all`; changes no language.",
+  "_readme": "Migration arrows from the steered history run (sim/src/migrations.rs): every family's population-weighted centre of speakers on each landmass (where it holds at least minShare of the family), joined century to century; a family new to a landmass is joined to its nearest earlier centre (crossing). Steps longer than maxStepKm on one landmass, or maxCrossingKm by sea, are dropped as a centre flipping between groups. Each map draws the last `trail` years of tracks. tracks: every step, x and y on the 1000x500 grid. Made by `andah-sim migrations steered all`; changes no language.",
   "minShare": 0.05,
   "trail": 1500,
+  "maxStepKm": 1500.0,
+  "maxCrossingKm": 4000.0,
   "years": [
     {
       "year": -3000,
@@ -2738,12 +2740,6 @@
       "file": "500.png",
       "moves": [
         {
-          "family": "Ankusano-Elaian",
-          "km": 4559.0,
-          "people": 39537.0,
-          "crossing": true
-        },
-        {
           "family": "Zanalaric",
           "km": 267.0,
           "people": 18231094.0,
@@ -2807,6 +2803,12 @@
           "family": "Kuhn",
           "km": 12.0,
           "people": 77994054.0,
+          "crossing": false
+        },
+        {
+          "family": "Tabber-Nij",
+          "km": 9.0,
+          "people": 12586059.0,
           "crossing": false
         }
       ]
@@ -3050,12 +3052,6 @@
       "file": "900.png",
       "moves": [
         {
-          "family": "Ankusano-Elaian",
-          "km": 9852.0,
-          "people": 955078.0,
-          "crossing": true
-        },
-        {
           "family": "Zanalaric",
           "km": 228.0,
           "people": 33131202.0,
@@ -3119,6 +3115,12 @@
           "family": "Dahen-Kino",
           "km": 17.0,
           "people": 133855532.0,
+          "crossing": false
+        },
+        {
+          "family": "Ankusano-Elaian",
+          "km": 15.0,
+          "people": 3579881.0,
           "crossing": false
         }
       ]
@@ -3596,12 +3598,6 @@
       "file": "1600.png",
       "moves": [
         {
-          "family": "Dahen-Kino",
-          "km": 17284.0,
-          "people": 9419108.0,
-          "crossing": true
-        },
-        {
           "family": "Pyrru-Kanqer",
           "km": 347.0,
           "people": 25205723.0,
@@ -3666,6 +3662,12 @@
           "km": 22.0,
           "people": 8070039.0,
           "crossing": false
+        },
+        {
+          "family": "Dahen-Kino",
+          "km": 14.0,
+          "people": 162534630.0,
+          "crossing": false
         }
       ]
     },
@@ -3673,12 +3675,6 @@
       "year": 1700,
       "file": "1700.png",
       "moves": [
-        {
-          "family": "Quaians",
-          "km": 16648.0,
-          "people": 27649.0,
-          "crossing": true
-        },
         {
           "family": "Ankusano-Elaian",
           "km": 2033.0,
@@ -3743,6 +3739,12 @@
           "family": "Amnant",
           "km": 160.0,
           "people": 602227.0,
+          "crossing": false
+        },
+        {
+          "family": "Dahen-Kino",
+          "km": 91.0,
+          "people": 174067308.0,
           "crossing": false
         }
       ]
@@ -12956,20 +12958,6 @@
       "crossing": false
     },
     {
-      "family": "Ankusano-Elaian",
-      "year": 500,
-      "from": [
-        36.2,
-        284.6
-      ],
-      "to": [
-        153.4,
-        287.5
-      ],
-      "people": 39537.0,
-      "crossing": true
-    },
-    {
       "family": "Arten",
       "year": 500,
       "from": [
@@ -13766,20 +13754,6 @@
       ],
       "people": 3579881.0,
       "crossing": false
-    },
-    {
-      "family": "Ankusano-Elaian",
-      "year": 900,
-      "from": [
-        158.6,
-        293.0
-      ],
-      "to": [
-        876.5,
-        334.8
-      ],
-      "people": 955078.0,
-      "crossing": true
     },
     {
       "family": "Arten",
@@ -15392,20 +15366,6 @@
       "crossing": false
     },
     {
-      "family": "Dahen-Kino",
-      "year": 1600,
-      "from": [
-        662.0,
-        323.3
-      ],
-      "to": [
-        100.0,
-        280.8
-      ],
-      "people": 9419108.0,
-      "crossing": true
-    },
-    {
       "family": "Irasumi",
       "year": 1600,
       "from": [
@@ -15726,20 +15686,6 @@
       ],
       "people": 59665.0,
       "crossing": false
-    },
-    {
-      "family": "Quaians",
-      "year": 1700,
-      "from": [
-        690.5,
-        102.9
-      ],
-      "to": [
-        160.6,
-        388.2
-      ],
-      "people": 27649.0,
-      "crossing": true
     },
     {
       "family": "Tabber-Nij",
