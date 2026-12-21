@@ -47,3 +47,4 @@ pub mod relics;
 pub mod holy_grammar;
 // --- lexicon/slang (export-slang.mjs) ---
 pub mod slang;
+pub mod kinship;

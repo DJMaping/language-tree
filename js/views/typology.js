@@ -16,7 +16,7 @@
 
 import { esc } from '../views.js';
 import { countryMap, majorityBranch } from './geo.js';
-import { FEATURES, andahValue, valueHsl } from './typology-bins.js';
+import { FEATURES, LIVING_FEATURES, andahValue, livingValue, speechRates, valueHsl } from './typology-bins.js';
 import { makeZoomable } from './zoom.js';
 
 function colorFor(feature, value) {
@@ -25,13 +25,18 @@ function colorFor(feature, value) {
 }
 
 export function render(el, ctx) {
-    const { atlas, shapes, doc, views, state, earth, earthShapes } = ctx;
+    const { atlas, shapes, doc, views, state, earth, earthShapes, measures, earthMeasures } = ctx;
     state.feature ??= 'order';
     state.earthLayer ??= 'both';
     const S = atlas.states;
     const byId = ctx.model.byId;
     const key = state.feature;
-    const feat = FEATURES[key];
+    const ALL = { ...FEATURES, ...LIVING_FEATURES };
+    const feat = ALL[key];
+    const living = !!LIVING_FEATURES[key];
+    const M = measures.languages;
+    const rates = speechRates(M);
+    const valueFor = (id, k) => { if (LIVING_FEATURES[k]) return livingValue(k, M[id], rates.get(id)); const L = views.languages[id]; return L ? andahValue(k, L.features, views.families[L.family]) : null; };
 
     // --- Andah: each country's main language --------------------------------
     const officialIn = new Map();
@@ -65,7 +70,7 @@ export function render(el, ctx) {
         if (!id) { id = pick('colonial') || null; how = 'colonial language'; }
         if (id) mainOf.set(country, { id, how });
     }
-    const andahOf = (id) => { const L = views.languages[id]; return L ? andahValue(key, L.features, views.families[L.family]) : null; };
+    const andahOf = (id) => valueFor(id, key);
     const valueOf = (country) => { const m = mainOf.get(country); return m ? andahOf(m.id) : null; };
 
     // --- Earth --------------------------------------------------------------
@@ -74,9 +79,9 @@ export function render(el, ctx) {
     const earthValue = (iso) => earthMain(iso)?.v[key] ?? null;
     const showCountries = state.earthLayer !== 'dots';
     const showDots = state.earthLayer !== 'countries';
-    const dots = showDots ? Object.entries(E)
+    const dots = !showDots ? [] : living ? (earthMeasures[key] || []).map(([n, lat, lon, v], i) => ({ key: `m${i}`, lon, lat, color: colorFor(key, v), title: `${n}: ${v}` })) : Object.entries(E)
         .filter(([, l]) => l.lat != null && (l.src[key] === 'w' || l.src[key] === 'd'))
-        .map(([id, l]) => ({ key: id, lon: l.lon, lat: l.lat, color: colorFor(key, l.v[key]), title: `${l.n} (${l.fam}): ${l.v[key]}` })) : [];
+        .map(([id, l]) => ({ key: id, lon: l.lon, lat: l.lat, color: colorFor(key, l.v[key]), title: `${l.n} (${l.fam}): ${l.v[key]}` }));
 
     // --- shares, for the comparison table -----------------------------------
     const tally = (list) => { const m = new Map(); let n = 0; for (const v of list) if (v) { m.set(v, (m.get(v) || 0) + 1); n++; } return { m, n }; };
@@ -84,7 +89,7 @@ export function render(el, ctx) {
         ['Andah languages', tally(Object.keys(views.languages).filter((id) => byId.get(id)?.died == null).map(andahOf))],
         ['Andah countries', tally(Object.keys(shapes.shapes).map(valueOf))],
         ['Earth countries', tally(Object.keys(earthShapes.shapes).map(earthValue))],
-        ['Earth languages (WALS)', tally(Object.values(E).filter((l) => l.lat != null && (l.src[key] === 'w' || l.src[key] === 'd')).map((l) => l.v[key]))],
+        [key === 'kinship' ? 'Earth societies' : 'Earth languages (WALS)', tally(living ? (earthMeasures[key] || []).map((r) => r[3]) : Object.values(E).filter((l) => l.lat != null && (l.src[key] === 'w' || l.src[key] === 'd')).map((l) => l.v[key]))],
     ];
     const seen = feat.values.filter((v) => cols.some(([, t]) => t.m.has(v)));
     const pct = (t, v) => (t.n ? Math.round((100 * (t.m.get(v) || 0)) / t.n) : 0);
@@ -107,13 +112,13 @@ export function render(el, ctx) {
         selected: state.earthSel?.startsWith('c:') ? state.earthSel.slice(2) : null,
         dots, selectedDot: state.earthSel?.startsWith('d:') ? state.earthSel.slice(2) : null, cls: 'ty-earth',
     });
-    const walsNote = feat.wals
+    const walsNote = feat.note ? feat.note.replace(/^./, (c) => c.toUpperCase()) : feat.wals
         ? `WALS chapter ${feat.wals}${key === 'morphology' ? ' (WALS has no single type; read from fusion, exponence and verb synthesis)' : ''}`
         : 'WALS has no chapter for this; Earth countries use handbook estimates and there are no dots';
 
     el.innerHTML = `
       <div class="views-controls">
-        <label>Feature <select id="ty-feature">${Object.entries(FEATURES).map(([k, f]) => `<option value="${k}"${k === key ? ' selected' : ''}>${f.label}</option>`).join('')}</select></label>
+        <label>Feature <select id="ty-feature">${Object.entries(ALL).map(([k, f]) => `<option value="${k}"${k === key ? ' selected' : ''}>${f.label}</option>`).join('')}</select></label>
         <label>Earth shows <select id="ty-layer">
           <option value="both"${state.earthLayer === 'both' ? ' selected' : ''}>countries + WALS dots</option>
           <option value="countries"${state.earthLayer === 'countries' ? ' selected' : ''}>countries (main language)</option>
@@ -125,7 +130,7 @@ export function render(el, ctx) {
         <div class="views-main">
           <h4 class="ty-head">Andah <span class="hint">each country by its main language</span></h4>
           ${andahMap}
-          <h4 class="ty-head">Earth <span class="hint">${showCountries ? 'countries by their main language' : ''}${showCountries && showDots ? ', ' : ''}${showDots ? `${dots.length} WALS languages as dots` : ''}</span></h4>
+          <h4 class="ty-head">Earth <span class="hint">${showCountries ? 'countries by their main language' : ''}${showCountries && showDots ? ', ' : ''}${showDots ? `${dots.length} ${key === 'kinship' ? 'societies' : 'WALS languages'} as dots` : ''}</span></h4>
           ${earthMap}
           <h4 class="ty-head">Andah against Earth <span class="hint">share of each</span></h4>
           ${table}
@@ -146,11 +151,10 @@ export function render(el, ctx) {
         }
         const sel = state.selected && mainOf.get(state.selected);
         if (!sel) return '<div class="hint">Click a country or dot on either map.</div>';
-        const L = views.languages[sel.id];
         return `<h3>${esc(state.selected)}</h3>
           <div class="kv"><b>Main language:</b> <button class="linklike" data-focus-lang="${esc(sel.id)}">${esc(byId.get(sel.id)?.name)}</button> <span class="hint">${sel.how}</span></div>
           <div class="kv"><b>${feat.label}:</b> ${esc(valueOf(state.selected) ?? '?')}</div>
-          <table class="kv-table">${Object.entries(FEATURES).map(([k, f]) => `<tr><td>${f.label}</td><td>${esc(andahValue(k, L.features, views.families[L.family]) ?? '?')}</td></tr>`).join('')}</table>`;
+          <table class="kv-table">${Object.entries(ALL).map(([k, f]) => `<tr><td>${f.label}</td><td>${esc(valueFor(sel.id, k) ?? '?')}</td></tr>`).join('')}</table>`;
     }
 
     makeZoomable(el.querySelector('.ty-andah'), state, 'andah');
@@ -164,6 +168,7 @@ export function render(el, ctx) {
     el.querySelector('.ty-earth').addEventListener('click', (e) => {
         const d = e.target.closest('[data-dot]');
         const c = e.target.closest('[data-country]');
+        if (d && living) return;   // its name and value are in the dot's title
         if (d) state.earthSel = `d:${d.getAttribute('data-dot')}`;
         else if (c) state.earthSel = `c:${c.getAttribute('data-country')}`;
         else return;
