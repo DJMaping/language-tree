@@ -59,6 +59,7 @@ import { render as renderNameMeanings } from './views/name-meanings.js';
 import { render as renderSigns } from './views/signs.js';
 import { render as renderDrift } from './views/drift.js';
 import { render as renderSpread } from './views/spread.js';
+import { render as renderLingua } from './views/lingua.js';
 import { render as renderBilingual } from './views/bilingual.js';
 import { render as renderRulers } from './views/rulers.js';
 import { render as renderGradients } from './views/gradients.js';
@@ -93,6 +94,7 @@ export const TABS = [
     { id: 'typology', label: 'Typology maps', group: 'Maps', render: renderTypology, needs: ['shapes', 'atlas', 'views', 'earthShapes', 'earth'], about: 'Word order, cases, tone and more across Andah, with Earth beneath on the same scale.' },
     { id: 'drift', label: 'How different are they', group: 'Maps', render: renderDrift, needs: ['shapes', 'atlas', 'views'], about: 'Each living language coloured by how far its basic words and sounds have drifted from its mother or its proto-language, ranked, beside Earth\u2019s rates.' },
 { id: 'bilingual', label: 'Bilingual zones', group: 'Maps', render: renderBilingual, needs: [], about: 'Where people spoke two languages, century by century from 3000 BFA, from the history simulation.' },
+    { id: 'lingua', label: 'Lingua francas', group: 'Maps', render: renderLingua, needs: [], about: 'The language strangers spoke to each other in, century by century from 3000 BFA to Lastnu.' },
 { id: 'rulers', label: 'Rulers and ruled', group: 'Maps', render: renderRulers, needs: [], about: 'What the people spoke against what their rulers spoke, and where the borders of rule and of speech disagree, century by century.' },
     { id: 'gradients', label: 'Dialect gradients', group: 'Maps', render: renderGradients, needs: [], about: 'Each people\u2019s speech as a colour from place to place, century by century: dialect chains blend, standards are flat, language edges are lines.' },
     { id: 'refuges', label: 'Refuges', group: 'Maps', render: renderRefuges, needs: [], about: 'Places that kept their language for five hundred years while the land around them changed, and the ground they hold.' },
