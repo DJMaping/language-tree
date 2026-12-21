@@ -558,7 +558,7 @@ const server = http.createServer(async (req, res) => {
     if (pathname.startsWith('/api/history/')) return historyApi(pathname, req, res);
     if (pathname.startsWith('/api/scripts/')) return scriptsApi(pathname, req, res);
 
-    serveStatic(pathname, res);
+    serveStatic(pathname, res, req);
 });
 
 // --- the yearly language map (scripts/build-years.py) --------------------------
@@ -866,16 +866,24 @@ async function scriptsApi(pathname, req, res) {
     return sendJson(res, 404, { error: 'No such scripts call.' });
 }
 
-function serveStatic(pathname, res) {
+function serveStatic(pathname, res, req) {
     const rel = pathname === '/' ? '/index.html' : pathname;
     const full = path.resolve(ROOT, '.' + rel);
     if (full !== ROOT && !full.startsWith(ROOT + path.sep)) { res.writeHead(403); return res.end('Forbidden'); }
     const mime = MIME[path.extname(full).toLowerCase()];
     if (!mime) { res.writeHead(404); return res.end('Not found'); }
-    fs.readFile(full, (err, buf) => {
-        if (err) { res.writeHead(404); return res.end('Not found'); }
-        res.writeHead(200, { 'content-type': mime, 'cache-control': 'no-store' });
-        res.end(buf);
+    // the browser keeps a copy and asks each time whether it is still current (no-cache, not no-store): an unchanged
+    // file is a 304 with no body, so a reload does not fetch the 5 MB engine and every module again, and an edited one
+    // is sent at once
+    fs.stat(full, (err, st) => {
+        if (err || !st.isFile()) { res.writeHead(404); return res.end('Not found'); }
+        const etag = `"${st.size.toString(36)}-${st.mtimeMs}"`;
+        if (req?.headers['if-none-match'] === etag) { res.writeHead(304, { etag, 'cache-control': 'no-cache' }); return res.end(); }
+        fs.readFile(full, (err2, buf) => {
+            if (err2) { res.writeHead(404); return res.end('Not found'); }
+            res.writeHead(200, { 'content-type': mime, 'cache-control': 'no-cache', etag });
+            res.end(buf);
+        });
     });
 }
 
