@@ -4,6 +4,28 @@
 use crate::js::JsStr;
 use crate::jsmath;
 
+/// [`hash_string`] fed piece by piece: `HashString::new().push("a|").push("b").done()` is `hash_string("a|b")`.
+#[derive(Clone, Copy, Debug)]
+pub struct HashString(u32, u32);
+impl HashString {
+    pub fn new() -> HashString { HashString(0xdeadbeef, 0x41c6ce57) }
+    #[inline]
+    pub fn push(self, s: &str) -> HashString {
+        let HashString(mut h1, mut h2) = self;
+        let mut unit = |ch: u32| {
+            h1 = (h1 ^ ch).wrapping_mul(2654435761);
+            h2 = (h2 ^ ch).wrapping_mul(1597334677);
+        };
+        if s.is_ascii() { for b in s.bytes() { unit(b as u32); } } else { for c in s.encode_utf16() { unit(c as u32); } }
+        HashString(h1, h2)
+    }
+    pub fn done(self) -> u32 {
+        let HashString(h1, h2) = self;
+        (h1 ^ (h1 >> 16)).wrapping_mul(2246822507) ^ (h2 ^ (h2 >> 13)).wrapping_mul(3266489909)
+    }
+}
+impl Default for HashString { fn default() -> Self { HashString::new() } }
+
 /// cyrb53 as rng.js uses it: `(4294967296 * (2097151 & h2) + (h1 >>> 0)) >>> 0`, which is h1 >>> 0.
 /// Hashes UTF-16 code units, as `charCodeAt` does.
 pub fn hash_string(s: &str) -> u32 {

@@ -42,7 +42,7 @@ pub fn push_step<'a>(history: &'a mut History, rule: &StepRule, before: &[Ph], a
 /// [`push_step`] with the two forms already spelled out.
 pub fn push_step_ipa(history: &mut History, rule: &StepRule, from: &Arc<str>, to: &Arc<str>, applied: bool) {
     if applied && from == to { return; }
-    history.steps.push(Arc::new(HistoryStep {
+    history.steps.push(HistoryStep {
         rule_id: rule.id.clone(),
         stage_id: rule.stage_id.clone(),
         year: rule.year,
@@ -52,7 +52,7 @@ pub fn push_step_ipa(history: &mut History, rule: &StepRule, from: &Arc<str>, to
         to: to.clone(),
         applied,
         rest: Rest::new(),
-    }));
+    });
 }
 
 /// `forkHistory(history)`: daughters must not share step arrays.

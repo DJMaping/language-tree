@@ -150,7 +150,7 @@ fn analogy(f: &str, a: &[Value]) -> Result<Value, String> {
             let before: HashMap<String, usize> = hs.as_ref().map(|h| h.iter().map(|(k, v)| (k.clone(), v.steps.len())).collect()).unwrap_or_default();
             let stage = ostr(a.get(3)).unwrap_or_else(|| "undefined".into());
             let r = AN::apply_levellings(&l.entries, &events(&a[1]), hs.as_mut(), &stage);
-            let added: Vec<Value> = hs.map(|h| h.iter().filter(|(k, v)| v.steps.len() > before[*k]).map(|(k, v)| json!([k, to(&v.steps[before[k]..].to_vec())])).collect()).unwrap_or_default();
+            let added: Vec<Value> = hs.map(|h| h.iter().filter(|(k, v)| v.steps.len() > before[*k]).map(|(k, v)| json!([k, to(&v.steps.iter().skip(before[k]).collect::<Vec<_>>())])).collect()).unwrap_or_default();
             json!({"entries": enc(&l, &r.entries), "applied": r.applied, "histories": added})
         }
         "formatLevellings" => json!(AN::format_levellings(&events(&a[0]))),

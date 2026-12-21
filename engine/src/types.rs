@@ -351,28 +351,52 @@ pub struct HistoryStep {
     pub rest: Rest,
 }
 
-/// A history's steps, shared copy-on-write: a fork is a pointer until the word next changes.
-#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
-#[serde(transparent)]
-pub struct Steps(Arc<Vec<Arc<HistoryStep>>>);
+/// A history's steps. A daughter's word carries on its mother's list: a fork is two pointers, and what the daughter
+/// adds goes in a list of its own on top of the shared one (a step is never changed once pushed), so forty edges down
+/// a line no step has been copied.
+#[derive(Clone, Debug, Default)]
+pub struct Steps { base: Option<Arc<Steps>>, own: Arc<Vec<HistoryStep>>, len: usize }
+
 impl Steps {
-    pub fn push(&mut self, s: Arc<HistoryStep>) {
-        if Arc::get_mut(&mut self.0).is_none() {
-            let mut v = Vec::with_capacity(self.0.len() + 8);
-            v.extend(self.0.iter().cloned());
-            self.0 = Arc::new(v);
-        }
-        Arc::get_mut(&mut self.0).unwrap().push(s);
+    pub fn push(&mut self, s: HistoryStep) {
+        self.len += 1;
+        if let Some(own) = Arc::get_mut(&mut self.own) { own.push(s); return; }
+        let below = Steps { base: self.base.take(), own: std::mem::replace(&mut self.own, Arc::new(vec![s])), len: self.len - 1 };
+        self.base = if below.own.is_empty() { below.base } else { Some(Arc::new(below)) };
+    }
+    pub fn len(&self) -> usize { self.len }
+    pub fn is_empty(&self) -> bool { self.len == 0 }
+    /// Oldest first.
+    pub fn iter(&self) -> std::vec::IntoIter<&HistoryStep> {
+        let mut lists: Vec<&Vec<HistoryStep>> = vec![&self.own];
+        let mut at = &self.base;
+        while let Some(b) = at { lists.push(&b.own); at = &b.base; }
+        let mut out = Vec::with_capacity(self.len);
+        for l in lists.into_iter().rev() { out.extend(l.iter()); }
+        out.into_iter()
+    }
+    /// Every step, in no order that matters.
+    pub fn each(&self, mut f: impl FnMut(&HistoryStep)) {
+        let mut at = Some(self);
+        while let Some(s) = at { for x in s.own.iter() { f(x); } at = s.base.as_deref(); }
     }
 }
-impl std::ops::Deref for Steps {
-    type Target = Vec<Arc<HistoryStep>>;
-    fn deref(&self) -> &Vec<Arc<HistoryStep>> { &self.0 }
+impl PartialEq for Steps {
+    fn eq(&self, o: &Steps) -> bool { self.len == o.len && self.iter().eq(o.iter()) }
 }
 impl<'a> IntoIterator for &'a Steps {
-    type Item = &'a Arc<HistoryStep>;
-    type IntoIter = std::slice::Iter<'a, Arc<HistoryStep>>;
-    fn into_iter(self) -> Self::IntoIter { self.0.iter() }
+    type Item = &'a HistoryStep;
+    type IntoIter = std::vec::IntoIter<&'a HistoryStep>;
+    fn into_iter(self) -> Self::IntoIter { self.iter() }
+}
+impl Serialize for Steps {
+    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> { s.collect_seq(self.iter()) }
+}
+impl<'de> Deserialize<'de> for Steps {
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Steps, D::Error> {
+        let own = Vec::<HistoryStep>::deserialize(d)?;
+        Ok(Steps { base: None, len: own.len(), own: Arc::new(own) })
+    }
 }
 
 /// A word's derivation history (state.histories: entry id -> History).
@@ -382,8 +406,6 @@ pub struct History {
     pub root_id: Arc<str>,
     pub proto_form: Arc<str>,
     pub proto_stage: Arc<str>,
-    /// Shared between a history and its forks (a step is never changed once pushed): forking a word's history on
-    /// every edge copies pointers, not strings.
     pub steps: Steps,
     #[serde(flatten, skip_serializing_if = "is_empty", default)]
     pub rest: Rest,
