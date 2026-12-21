@@ -37,6 +37,7 @@ import { syllabify } from '../js/engine/phonology/phonotactics.js';
 import { readerJson, readerFrom, readName, syllableBreaks, trigramModel, bitsPerLetter, soundModel, typicality, pairsJson, modelToJson, modelFromJson, ENGLISH, STATE_ALIAS } from '../js/engine/text/places.js';
 import { parseWord } from '../js/engine/features.js';
 import { familyFingerprints } from './fingerprint.js';
+import { gazetteerOfFamily } from './gazetteer-family.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8'));
@@ -92,29 +93,13 @@ for (const fam of Object.keys(configs).filter((k) => !k.startsWith('_'))) {
         continue;
     }
     derivedFamilies += 1;
-    const forCache = [];
     const project = createProject({
         tree, names: tree.map((l) => l.name),
         config: { ...configs[fam], rootId: fam, presentYear: doc.config.presentYear },
         borrowings: doc.borrowings || [], ...familyInputs(fam),
     });
-    for (const l of tree.filter(living)) {
-        let st;
-        try { st = project.stateOf(l.id); } catch { continue; }
-        if (!st) continue;
-        const live = st.entries.filter((e) => !e.retired && !e.paradigm);
-        // only plain copies are kept: an entry holds its derivation, and keeping one keeps the whole family's
-        const words = {};
-        for (const g of NAME_GLOSSES) {
-            const e = live.find((x) => x.gloss === g && x.core) || live.find((x) => x.gloss === g);
-            if (e) words[g] = e.form.map((ph) => ph.ipa).join('');
-        }
-        const json = JSON.parse(JSON.stringify(readerJson(st)));
-        const x = { id: l.id, name: l.name, family: familyName.get(fam) ?? fam, json, words,
-            model: modelToJson(trigramModel(live.map((e) => spellEntry(st, e)))), sounds: modelToJson(soundModel(live.map((e) => e.form || []))) };
-        forCache.push(x);
-        langs.set(l.id, toLang(x));
-    }
+    const forCache = gazetteerOfFamily({ fam, tree, project, doc });
+    for (const x of forCache) langs.set(x.id, toLang(x));
     fs.writeFileSync(path.join(CACHE, `${fam}.json`), JSON.stringify({ fingerprint: FINGERPRINTS[fam], languages: forCache }));
     process.stdout.write(`${(familyName.get(fam) ?? fam).padEnd(18)} ${String(tree.filter(living).length).padStart(3)} living\n`);
 }

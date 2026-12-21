@@ -56,8 +56,8 @@ pub fn attribute_merger(histories: &IndexMap<String, History>, a: &str, b: &str)
     }
     let steps_a: Vec<&HistoryStep> = a.steps.iter().map(|s| &**s).filter(|s| s.applied).collect();
     let steps_b: Vec<&HistoryStep> = b.steps.iter().map(|s| &**s).filter(|s| s.applied).collect();
-    let seq_a: Vec<&str> = std::iter::once(a.proto_form.as_str()).chain(steps_a.iter().map(|s| s.to.as_str())).collect();
-    let seq_b: Vec<&str> = std::iter::once(b.proto_form.as_str()).chain(steps_b.iter().map(|s| s.to.as_str())).collect();
+    let seq_a: Vec<&str> = std::iter::once(&*a.proto_form).chain(steps_a.iter().map(|s| &*s.to)).collect();
+    let seq_b: Vec<&str> = std::iter::once(&*b.proto_form).chain(steps_b.iter().map(|s| &*s.to)).collect();
     let (mut i, mut j) = (0usize, 0usize);
     while i < seq_a.len() && j < seq_b.len() {
         if seq_a[i] == seq_b[j] {

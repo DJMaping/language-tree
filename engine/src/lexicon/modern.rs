@@ -75,10 +75,10 @@ fn base(m: &Modern, form: Vec<Ph>, pt: &crate::phonology::phonotactics::PtView, 
     for (k, v) in extra { rest.insert(k, v); }
     let ko: Vec<&str> = extra_keys.iter().map(|s| s.as_str()).collect();
     keys.extend(ko);
-    Entry {
+    Entry::new(crate::types::EntryData {
         id, ipa: word_to_ipa(&form), class: Some(class_of(&form, "n")), form, gloss: m.gloss.into(), pos: "n".into(), domain: "modern".into(), core: false, rank,
         zipf: Some(0.0), syllables: Some(syl), shape: None, stress_index: None, irregular: false, derived_from: None, rest, key_order: order(&keys),
-    }
+    })
 }
 
 fn parse(ipa: &Value) -> Result<Vec<Ph>, String> {
@@ -194,9 +194,9 @@ pub fn internationalism(m: &Modern, state: &CState, node_born: Option<&Value>, r
     rest.insert("enteredAt".into(), json!(year));
     rest.insert("wider".into(), json!(true));
     let syl = syllabify(&form, &state.pt).len() as f64;
-    Ok(Some(Entry {
+    Ok(Some(Entry::new(crate::types::EntryData {
         id, ipa: word_to_ipa(&form), class: Some(class_of(&form, "n")), form, gloss: m.gloss.into(), pos: "n".into(), domain: "modern".into(), core: false, rank,
         zipf: Some(0.0), syllables: Some(syl), shape: None, stress_index: None, irregular: false, derived_from: None, rest, key_order: Default::default(),
-    }))
+    })))
 }
 

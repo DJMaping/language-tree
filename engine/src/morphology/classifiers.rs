@@ -193,7 +193,7 @@ pub fn make_classifier(cls: &str, source: &Entry, pt: &PtView, bound: bool, year
     rest.insert("classifier".into(), json!(cls));
     rest.insert("paradigm".into(), json!({"cls": "clf", "cell": format!("CLF.{}", cls), "stem": source.id, "stemGloss": source.gloss}));
     rest.insert("grammaticalisedFrom".into(), json!({"lexeme": source.id, "gloss": source.gloss, "year": year, "cline": format!("classifier-{}", cls), "attested": c.attested}));
-    Entry {
+    Entry::new(crate::types::EntryData {
         id: format!("clf:{}:{}", cls, source.id),
         ipa: word_to_ipa(&form),
         syllables: Some(syllabify(&form, pt).len() as f64),
@@ -211,7 +211,7 @@ pub fn make_classifier(cls: &str, source: &Entry, pt: &PtView, bound: bool, year
         derived_from: None,
         rest,
         key_order: KeyOrder::default(),
-    }
+    })
 }
 
 /// `drawClassifierSpec(rng, type, gender, declared)`: `{spec, reason}` (spec null for none).

@@ -257,8 +257,8 @@ pub fn apply_levellings(entries: &[Entry], events: &[Value], mut histories: Opti
             out[i].form = form.clone();
             out[i].rest.insert("levelled".into(), Value::Object(lv));
             if let Some(h) = histories.as_deref_mut().and_then(|hs| hs.get_mut(id)) {
-                let rule = StepRule { id: format!("{}-{}", stage_id, jstr(e_v.get("id"))), stage_id: stage_id.into(), year: num(e_v.get("year")),
-                    label: Some(label), template: None, category: Some("analogy".into()) };
+                let rule = StepRule { id: format!("{}-{}", stage_id, jstr(e_v.get("id"))).into(), stage_id: stage_id.into(), year: num(e_v.get("year")),
+                    label: Some(label.into()), template: None, category: Some("analogy".into()) };
                 push_step(h, &rule, &before, &form, true);
             }
             true

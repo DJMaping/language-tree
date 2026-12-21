@@ -160,6 +160,8 @@ pub struct Project {
     events_now: RefCell<IndexMap<String, (String, EventOut)>>,
     /// Rust's own store (data/cache/rust/<family>.json): what this run worked out afresh, key -> value stored short
     own_now: RefCell<IndexMap<String, Value>>,
+    /// the config's part of every signature (cache::signer_of)
+    signer: std::cell::OnceCell<cache::Signer>,
 }
 
 /// A worked-out result kept to be stored: a contact event, or a lifetime's tamed species.
@@ -180,6 +182,7 @@ impl Project {
     fn roll_of(&self, n: &Value) -> String {
         match tn(n.get("reroll")) { Some(r) => format!("{}~r{}", self.key_of(n), r.js_str()), None => self.key_of(n) }
     }
+    fn signer(&self) -> cache::Signer { *self.signer.get_or_init(|| cache::signer_of(&self.cfg)) }
     fn seed(&self) -> String { self.cfg.get("seed").map(|v| v.js_str()).unwrap_or_else(|| "undefined".into()) }
     fn present_year(&self) -> Option<f64> { numv(self.cfg.get("presentYear")) }
     fn kids(&self, id: &str) -> Vec<&Value> { self.children.get(id).map(|v| v.iter().map(|&i| &self.tree[i]).collect()).unwrap_or_default() }
@@ -318,7 +321,7 @@ impl Project {
             drift_cache: Default::default(), reformism_cache: Default::default(), convention_cache: Default::default(), event_cache: Default::default(),
             shape_cache: Default::default(), places_cache: Default::default(), line_cache: Default::default(), resolving: Default::default(),
             relics_to, holy_cache: Default::default(),
-            stored: Default::default(), generated_now: Default::default(), events_now: Default::default(), own_now: Default::default(),
+            stored: Default::default(), generated_now: Default::default(), events_now: Default::default(), own_now: Default::default(), signer: Default::default(),
         }
     }
 
@@ -681,7 +684,7 @@ impl Project {
                     let cats = founding.categories();
                     let syn = founding.syntax();
                     // a stored one, made for this very edge (a key may hold a few variants: a donor's and a full one's)
-                    let sig = cache::edge_signature(&edge, &self.cfg, Some(cache::Founding { state: &founding, entries: &entries }));
+                    let sig = cache::edge_signature(&edge, self.signer(), Some(cache::Founding { state: &founding, entries: &entries }));
                     let stored = self.stored.borrow().clone();
                     if let Some(k) = stored.as_ref().and_then(|f| cache::kept(&f(&key, "edge"), &sig).and_then(|x| x.get("cs")).cloned()) {
                         evolve::count("cache hit: edge");
@@ -773,7 +776,7 @@ impl Project {
             edge.insert("contact".into(), b.clone());
             edge.insert("year".into(), num(year));
             edge.insert("roll".into(), json!(self.roll_of(node)));
-            cache::edge_signature(&Value::Object(edge), &self.cfg, Some(cache::Founding { state: founding, entries: &founding.entries() }))
+            cache::edge_signature(&Value::Object(edge), self.signer(), Some(cache::Founding { state: founding, entries: &founding.entries() }))
         };
         let stored = self.stored.borrow().clone();
         if let Some(out) = stored.as_ref().and_then(|f| cache::kept(&f(&store_key, "event"), &sig).and_then(|x| x.get("out")).cloned()) {
@@ -1010,11 +1013,11 @@ impl Project {
         rest.insert("modern".into(), json!({"year": num(m.year), "strategy": "loan", "analogue": m.analogue, "trade": met.from}));
         rest.insert("enteredAt".into(), num(m.year));
         let keys = ["form", "ipa", "gloss", "pos", "domain", "core", "rank", "zipf", "class", "syllables", "irregular", "derivedFrom", "wider", "id", "loan", "modern", "enteredAt"];
-        Ok(Some(Entry {
+        Ok(Some(Entry::new(crate::types::EntryData {
             id: format!("modern:{}:trade", m.gloss), ipa, class: Some(crate::lexicon::roots::class_of(&form, "n")), form, gloss: m.gloss.into(), pos: "n".into(),
             domain: "modern".into(), core: false, rank, zipf: Some(0.0), syllables: Some(syl), shape: None, stress_index: None, irregular: false, derived_from: None,
             rest, key_order: KeyOrder(Some(keys.iter().map(|k| k.to_string()).collect::<Vec<_>>().into())),
-        }))
+        })))
     }
 
     /// The modern words (kept in Rust's own store: the trade languages lending them are derived for each).
@@ -1071,7 +1074,7 @@ impl Project {
             if let Some(t) = cs.get("to") { edge.insert("to".into(), t.clone()); }
             if let Some(b) = node.get("born") { edge.insert("born".into(), b.clone()); }
             edge.insert("already".into(), json!(glosses));
-            cache::edge_signature(&Value::Object(edge), &self.cfg, Some(cache::Founding { state: founding, entries: &founding.entries() }))
+            cache::edge_signature(&Value::Object(edge), self.signer(), Some(cache::Founding { state: founding, entries: &founding.entries() }))
         };
         if self.resolve.is_some() {
             let stored = self.stored.borrow().clone();

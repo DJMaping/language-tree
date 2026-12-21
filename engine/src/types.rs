@@ -251,7 +251,7 @@ pub struct DerivedFrom {
 /// order: `key_order` keeps it, so they are written back as read (see [`KeyOrder`]).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", remote = "Self")]
-pub struct Entry {
+pub struct EntryData {
     pub id: String,
     pub form: Word,
     pub ipa: String,
@@ -280,8 +280,34 @@ pub struct Entry {
     pub key_order: KeyOrder,
 }
 
-keyed_serde!(Entry, &["id", "form", "ipa", "gloss", "pos", "domain", "core", "rank", "zipf", "class", "syllables", "shape", "stressIndex",
+keyed_serde!(EntryData, &["id", "form", "ipa", "gloss", "pos", "domain", "core", "rank", "zipf", "class", "syllables", "shape", "stressIndex",
     "irregular", "derivedFrom"]);
+
+/// A lexical entry ([`EntryData`]), shared copy-on-write: every pass over the lexicon copies every word, and most
+/// words it leaves alone, so a copy is a pointer and only the first change to one copies its strings.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Entry(Arc<EntryData>);
+
+impl Entry {
+    pub fn new(data: EntryData) -> Entry { Entry(Arc::new(data)) }
+    /// The entry's own data, to take apart (copied only if it is shared).
+    pub fn into_data(self) -> EntryData { Arc::unwrap_or_clone(self.0) }
+}
+impl std::ops::Deref for Entry {
+    type Target = EntryData;
+    fn deref(&self) -> &EntryData { &self.0 }
+}
+impl std::ops::DerefMut for Entry {
+    fn deref_mut(&mut self) -> &mut EntryData { Arc::make_mut(&mut self.0) }
+}
+impl Serialize for Entry {
+    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> { Serialize::serialize(self.0.as_ref(), s) }
+}
+impl<'de> Deserialize<'de> for Entry {
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Entry, D::Error> {
+        Ok(Entry::new(<EntryData as Deserialize>::deserialize(d)?))
+    }
+}
 
 /// JS truthiness of a JSON value.
 pub fn truthy(v: Option<&Value>) -> bool {
@@ -306,29 +332,53 @@ impl Entry {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct HistoryStep {
-    pub rule_id: String,
-    pub stage_id: String,
+    pub rule_id: Arc<str>,
+    pub stage_id: Arc<str>,
     #[serde(with = "nan_null")]
     pub year: f64,
-    pub label: String,
-    pub category: Option<String>,
-    pub from: String,
-    pub to: String,
+    pub label: Arc<str>,
+    pub category: Option<Arc<str>>,
+    pub from: Arc<str>,
+    pub to: Arc<str>,
     pub applied: bool,
     #[serde(flatten, skip_serializing_if = "is_empty", default)]
     pub rest: Rest,
+}
+
+/// A history's steps, shared copy-on-write: a fork is a pointer until the word next changes.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(transparent)]
+pub struct Steps(Arc<Vec<Arc<HistoryStep>>>);
+impl Steps {
+    pub fn push(&mut self, s: Arc<HistoryStep>) {
+        if Arc::get_mut(&mut self.0).is_none() {
+            let mut v = Vec::with_capacity(self.0.len() + 8);
+            v.extend(self.0.iter().cloned());
+            self.0 = Arc::new(v);
+        }
+        Arc::get_mut(&mut self.0).unwrap().push(s);
+    }
+}
+impl std::ops::Deref for Steps {
+    type Target = Vec<Arc<HistoryStep>>;
+    fn deref(&self) -> &Vec<Arc<HistoryStep>> { &self.0 }
+}
+impl<'a> IntoIterator for &'a Steps {
+    type Item = &'a Arc<HistoryStep>;
+    type IntoIter = std::slice::Iter<'a, Arc<HistoryStep>>;
+    fn into_iter(self) -> Self::IntoIter { self.0.iter() }
 }
 
 /// A word's derivation history (state.histories: entry id -> History).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct History {
-    pub root_id: String,
-    pub proto_form: String,
-    pub proto_stage: String,
+    pub root_id: Arc<str>,
+    pub proto_form: Arc<str>,
+    pub proto_stage: Arc<str>,
     /// Shared between a history and its forks (a step is never changed once pushed): forking a word's history on
     /// every edge copies pointers, not strings.
-    pub steps: Vec<Arc<HistoryStep>>,
+    pub steps: Steps,
     #[serde(flatten, skip_serializing_if = "is_empty", default)]
     pub rest: Rest,
 }

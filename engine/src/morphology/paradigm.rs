@@ -542,7 +542,7 @@ pub fn build_paradigms(entries: &[Entry], pt: &PtView, pools: &Pools, rng: &mut 
             cells.insert(cell.clone(), Cell { form: joined.clone(), ipa: word_to_ipa(&joined), key: Some(word_to_ipa_stressed(&joined)), rest, key_order: cell_order() });
             let mut erest = Rest::new();
             erest.insert("paradigm".into(), json!({"cls": cls, "cell": cell, "stem": exemplar.id, "stemGloss": exemplar.gloss}));
-            cell_entries.push(Entry {
+            cell_entries.push(Entry::new(crate::types::EntryData {
                 id: cell_id_of(cls, cell),
                 form: joined.clone(),
                 ipa: word_to_ipa(&joined),
@@ -560,7 +560,7 @@ pub fn build_paradigms(entries: &[Entry], pt: &PtView, pools: &Pools, rng: &mut 
                 derived_from: None,
                 rest: erest,
                 key_order: KeyOrder::default(),
-            });
+            }));
         }
         let members = entries.iter().filter(|e| class_is(e, cls) && !truthy(e.get("wider"))).count() as f64;
         classes.insert(cls.clone(), InflectionClass {

@@ -91,16 +91,16 @@ pub fn colonial_form(entry: &Entry, history: Option<&History>, variety: &Variety
         for s in &h.steps {
             if !s.applied { continue; }
             let Some(cur) = &f else {
-                if missed.contains(s.rule_id.as_str()) {
+                if missed.contains(&*s.rule_id) {
                     match parse(&s.from) { Some(w) => f = Some(mark_stress(&w, pt, false)), None => break }
                 }
                 continue;
             };
-            if missed.contains(s.rule_id.as_str()) { continue; }
+            if missed.contains(&*s.rule_id) { continue; }
             // where the colony's word is still what the mother's was, it goes the same way (repairs and all)
-            let next = if word_to_ipa(cur) == s.from {
+            let next = if *word_to_ipa(cur) == *s.from {
                 parse(&s.to).map(|w| mark_stress(&w, pt, false))
-            } else if let Some(rule) = rules.get(s.rule_id.as_str()) {
+            } else if let Some(rule) = rules.get(&*s.rule_id) {
                 let res = apply_rule(cur, rule, &ctx)?;
                 if res.applied && !res.segments.is_empty() { Some(res.segments) } else { None }
             } else { None };

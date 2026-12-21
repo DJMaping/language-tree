@@ -4,50 +4,55 @@ use crate::js::num_to_string;
 use crate::types::{History, HistoryStep, Ph, Rest};
 use indexmap::IndexMap;
 use serde_json::{json, Map, Value};
+use std::sync::Arc;
 
 /// The rule-like object `pushStep` reads: a sound-change rule, or the ad hoc `{id, stageId, year, label}` that
 /// project.js and analogy.js pass. `year` NaN is `undefined`/null; a None label/template/category is absent.
 #[derive(Clone, Debug, Default)]
 pub struct StepRule {
-    pub id: String,
+    pub id: Arc<str>,
     /// `rule.stageId ?? null`: every caller passes one (HistoryStep.stageId is a string in every state).
-    pub stage_id: String,
+    pub stage_id: Arc<str>,
     pub year: f64,
-    pub label: Option<String>,
-    pub template: Option<String>,
-    pub category: Option<String>,
+    pub label: Option<Arc<str>>,
+    pub template: Option<Arc<str>>,
+    pub category: Option<Arc<str>>,
 }
 
 impl StepRule {
     /// From a sound-change rule (types::Rule) and the stage it applied in (apply.js: `rule.stageId ?? ctx.stageId`).
     pub fn of_rule(rule: &crate::types::Rule, stage_id: &str) -> StepRule {
-        let sid = rule.rest.get("stageId").and_then(|v| v.as_str()).map(|s| s.to_string()).unwrap_or_else(|| stage_id.to_string());
-        StepRule { id: rule.id.clone(), stage_id: sid, year: rule.year, label: Some(rule.label.clone()), template: rule.template.clone(), category: rule.category.clone() }
+        let sid = rule.rest.get("stageId").and_then(|v| v.as_str()).unwrap_or(stage_id);
+        let arc = |s: &Option<String>| s.as_deref().map(Arc::from);
+        StepRule { id: rule.id.as_str().into(), stage_id: sid.into(), year: rule.year, label: Some(rule.label.as_str().into()), template: arc(&rule.template), category: arc(&rule.category) }
     }
 }
 
 /// `newHistory(rootId, form, stageId)`.
 pub fn new_history(root_id: &str, form: &[Ph], stage_id: &str) -> History {
-    History { root_id: root_id.to_string(), proto_form: word_to_ipa(form), proto_stage: stage_id.to_string(), steps: Vec::new(), rest: Rest::new() }
+    History { root_id: root_id.into(), proto_form: word_to_ipa(form).into(), proto_stage: stage_id.into(), steps: Default::default(), rest: Rest::new() }
 }
 
 /// `pushStep(history, rule, before, after, applied = true)`.
 pub fn push_step<'a>(history: &'a mut History, rule: &StepRule, before: &[Ph], after: &[Ph], applied: bool) -> &'a mut History {
-    let from = word_to_ipa(before);
-    let to = word_to_ipa(after);
-    if applied && from == to { return history; }
-    history.steps.push(std::sync::Arc::new(HistoryStep {
+    push_step_ipa(history, rule, &word_to_ipa(before).into(), &word_to_ipa(after).into(), applied);
+    history
+}
+
+/// [`push_step`] with the two forms already spelled out.
+pub fn push_step_ipa(history: &mut History, rule: &StepRule, from: &Arc<str>, to: &Arc<str>, applied: bool) {
+    if applied && from == to { return; }
+    history.steps.push(Arc::new(HistoryStep {
         rule_id: rule.id.clone(),
         stage_id: rule.stage_id.clone(),
         year: rule.year,
         label: rule.label.clone().or_else(|| rule.template.clone()).or_else(|| rule.category.clone()).unwrap_or_else(|| rule.id.clone()),
         category: rule.category.clone(),
-        from,
-        to,
+        from: from.clone(),
+        to: to.clone(),
         applied,
         rest: Rest::new(),
     }));
-    history
 }
 
 /// `forkHistory(history)`: daughters must not share step arrays.
@@ -55,8 +60,8 @@ pub fn fork_history(history: &History) -> History { history.clone() }
 
 /// `currentForm(history)`.
 pub fn current_form(history: &History) -> String {
-    for s in history.steps.iter().rev() { if s.applied { return s.to.clone(); } }
-    history.proto_form.clone()
+    for s in history.steps.iter().rev() { if s.applied { return s.to.to_string(); } }
+    history.proto_form.to_string()
 }
 
 /// One line of `byStage`.
@@ -71,12 +76,12 @@ pub fn by_stage(history: &History) -> Vec<StageForm> {
     for step in &history.steps {
         if !step.applied { continue; }
         if step.stage_id != stage {
-            out.push(StageForm { stage_id: stage.clone(), form: current.clone() });
+            out.push(StageForm { stage_id: stage.to_string(), form: current.to_string() });
             stage = step.stage_id.clone();
         }
         current = step.to.clone();
     }
-    out.push(StageForm { stage_id: stage, form: current });
+    out.push(StageForm { stage_id: stage.to_string(), form: current.to_string() });
     out
 }
 

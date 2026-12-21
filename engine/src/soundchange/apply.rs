@@ -3,14 +3,14 @@
 //! the change log.
 use crate::features::{word_to_ipa, word_to_ipa_stressed};
 use crate::js::{len16, num_to_string};
-use crate::lexicon::etymology::{fork_history, new_history, push_step, StepRule};
+use crate::lexicon::etymology::{fork_history, new_history, push_step, push_step_ipa, StepRule};
 use crate::phonology::phonotactics::{mark_stress, PtView};
 use crate::rng::hash_string;
-use crate::soundchange::rule::{apply_compiled, apply_rule, rule_line, Applied, CompiledRule, RuleCtx};
+use crate::js::FxMap;
+use crate::soundchange::rule::{apply_compiled, apply_rule, apply_sited, rule_line, Applied, CompiledRule, PhIds, RuleCtx, SiteFinder};
 use crate::types::{truthy, History, Inventory, Ph, PhType, Rest, Rule};
 use indexmap::IndexMap;
 use serde_json::{Map, Value};
-use std::collections::HashMap;
 use std::sync::Arc;
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -187,7 +187,17 @@ fn is_merger(rule: &Rule) -> bool {
 }
 
 /// `wordToIpa(form).replace(/[ˈˌ]/gu, '')`
-fn plain_key(form: &[Ph]) -> String { word_to_ipa(form).chars().filter(|c| *c != 'ˈ' && *c != 'ˌ').collect() }
+fn plain_key(ipa: &Arc<str>) -> Arc<str> {
+    // (both marks are two bytes, the first 0xCB)
+    if !ipa.as_bytes().contains(&0xCB) || !ipa.contains(['ˈ', 'ˌ']) { return ipa.clone(); }
+    ipa.chars().filter(|c| *c != 'ˈ' && *c != 'ˌ').collect::<String>().into()
+}
+/// `wordToIpa(form)`, in a buffer kept between words.
+fn ipa_of(form: &[Ph], buf: &mut String) -> Arc<str> {
+    buf.clear();
+    for p in form { buf.push_str(&p.ipa); }
+    buf.as_str().into()
+}
 
 /// `opts` of `evolveLexicon`.
 #[derive(Clone, Debug, Default)]
@@ -211,14 +221,23 @@ struct Word<'a, E> {
     history: History,
     diffusion_key: &'a str,
     /// `plainKey(form)` of the current form (competing words only) and the entry's `pos` key
-    key: String,
-    pos_key: String,
+    key: Arc<str>,
+    /// `wordToIpa(form)` of the current form
+    ipa: Arc<str>,
+    pos_key: Arc<str>,
     entered_at: Option<f64>,
+    /// the form's phonemes numbered ([`PhIds`]), empty when one could not be
+    ids: Vec<u16>,
 }
 
 /// `evolveLexicon(entries, rules, opts)`: rule by rule over the whole lexicon, carrying each word's history.
 pub fn evolve_lexicon<E: LexEntry>(entries: &[E], rules: &[Rule], opts: &LexOpts) -> Result<EvolvedLexicon<E>, String> {
     let stage = opts.stage_id;
+    let mut lap = crate::project::evolve::Lap::new();
+    let mut buf = String::new();
+    let none: Arc<str> = "".into();
+    let mut ids = PhIds::default();
+    let mut pos_keys: FxMap<String, Arc<str>> = FxMap::default();
     let mut words: Vec<Word<E>> = entries.iter().map(|entry| {
         let form = match opts.phonotactics { Some(pt) => mark_stress(entry.form(), pt, false), None => entry.form().to_vec() };
         let history = match opts.histories.and_then(|h| h.get(entry.id())) {
@@ -226,39 +245,52 @@ pub fn evolve_lexicon<E: LexEntry>(entries: &[E], rules: &[Rule], opts: &LexOpts
             None => new_history(entry.id(), entry.form(), stage.unwrap_or("")),
         };
         let competes = !entry.has_paradigm() && !entry.is_retired();
-        let key = if competes { plain_key(&form) } else { String::new() };
-        Word { entry, competes, form, history, diffusion_key: entry.paradigm_stem().unwrap_or(entry.id()), key, pos_key: entry.pos_key(), entered_at: entry.entered_at() }
+        let ipa = ipa_of(&form, &mut buf);
+        let key = if competes { plain_key(&ipa) } else { none.clone() };
+        let mut numbered = Vec::with_capacity(form.len() + 2);
+        ids.word(&form, &mut numbered);
+        let pos_key = entry.pos_key();
+        let pos_key = match pos_keys.get(&pos_key) { Some(p) => p.clone(), None => { let p: Arc<str> = pos_key.as_str().into(); pos_keys.insert(pos_key, p.clone()); p } };
+        Word { entry, competes, form, history, diffusion_key: entry.paradigm_stem().unwrap_or(entry.id()), key, ipa, pos_key, entered_at: entry.entered_at(), ids: numbered }
     }).collect();
 
+    lap.at("lex: read");
     // which parts of speech own each form, among competing words
-    let mut owners: HashMap<String, IndexMap<String, i64>> = HashMap::new();
-    fn own(owners: &mut HashMap<String, IndexMap<String, i64>>, key: &str, pos: &str, d: i64) {
-        let m = match owners.get_mut(key) { Some(m) => m, None => owners.entry(key.to_string()).or_default() };
-        match m.get_mut(pos) { Some(n) => *n += d, None => { m.insert(pos.to_string(), d); } }
+    type Owners = FxMap<Arc<str>, Vec<(Arc<str>, i64)>>;
+    let mut owners: Owners = FxMap::with_capacity_and_hasher(words.len(), Default::default());
+    fn own(owners: &mut Owners, key: &Arc<str>, pos: &Arc<str>, d: i64) {
+        let m = match owners.get_mut(key) { Some(m) => m, None => owners.entry(key.clone()).or_default() };
+        match m.iter_mut().find(|x| x.0 == *pos) { Some(x) => x.1 += d, None => { m.push((pos.clone(), d)); } }
     }
     for w in &words { if w.competes && !w.entry.is_wider() { own(&mut owners, &w.key, &w.pos_key, 1); } }
 
+    lap.at("lex: owners");
     for rule in rules {
         let step = step_of(rule, stage);
         let merger = is_merger(rule);
         let cr = CompiledRule::of(rule);
+        let mut finder = SiteFinder::of(&cr);
         for w in words.iter_mut() {
             if before_arrival(rule, w.entered_at) { continue; }
+            // most rules find nothing in most words: the numbered word says so without touching its phonemes
+            // (a word its conditions leave out is passed over either way)
+            let sited = !w.ids.is_empty() && match finder.any_site(&w.ids, &ids) { Ok(false) => continue, Ok(true) => true, Err(_) => false };
             let rctx = RuleCtx { root_id: Some(w.entry.id()), rank: w.entry.rank(), domain: w.entry.domain(), pos: w.entry.pos(), diffusion_key: Some(w.diffusion_key) };
-            match apply_compiled(&w.form, &cr, &rctx)? {
+            match apply_sited(&w.form, &cr, &rctx, sited)? {
                 Applied::Yes { segments, .. } => {
                     if segments.is_empty() && !w.form.is_empty() { continue; }
+                    let to_ipa = ipa_of(&segments, &mut buf);
                     if w.competes {
-                        let to = plain_key(&segments);
+                        let to = plain_key(&to_ipa);
                         let rivals = if to != w.key && !merger { owners.get(&to) } else { None };
                         if let Some(rivals) = rivals {
-                            let same_pos = rivals.get(&w.pos_key).copied().unwrap_or(0) > 0;
-                            let any_pos = rivals.values().any(|n| *n > 0);
+                            let same_pos = rivals.iter().any(|x| x.0 == w.pos_key && x.1 > 0);
+                            let any_pos = rivals.iter().any(|x| x.1 > 0);
                             let p = if same_pos { INHIBIT_SAME_POS } else if any_pos { INHIBIT_OTHER_POS } else { 0.0 };
                             if p > 0.0 && ((hash_string(&format!("inhibit|{}|{}", rule.id, w.entry.id())) % 100000) as f64) / 100000.0 < p {
                                 let mut blocked = step.clone();
-                                blocked.label = Some(format!("{} (blocked: would merge with an existing word)", rule.label));
-                                push_step(&mut w.history, &blocked, &w.form, &w.form, false);
+                                blocked.label = Some(format!("{} (blocked: would merge with an existing word)", rule.label).into());
+                                push_step_ipa(&mut w.history, &blocked, &w.ipa, &w.ipa, false);
                                 continue;
                             }
                         }
@@ -268,32 +300,37 @@ pub fn evolve_lexicon<E: LexEntry>(entries: &[E], rules: &[Rule], opts: &LexOpts
                         }
                         w.key = to;
                     }
-                    push_step(&mut w.history, &step, &w.form, &segments, true);
+                    push_step_ipa(&mut w.history, &step, &w.ipa, &to_ipa, true);
                     w.form = segments;
+                    w.ipa = to_ipa;
+                    ids.word(&w.form, &mut w.ids);
                 }
-                Applied::No(Some("diffusion")) => { push_step(&mut w.history, &step, &w.form, &w.form, false); }
+                Applied::No(Some("diffusion")) => { push_step_ipa(&mut w.history, &step, &w.ipa, &w.ipa, false); }
                 Applied::No(_) => {}
             }
         }
     }
 
+    lap.at("lex: rules");
     let mut stats = LexStats::default();
     let mut out = Vec::with_capacity(words.len());
-    let mut histories: IndexMap<String, History> = IndexMap::new();
+    let mut histories: IndexMap<String, History> = IndexMap::with_capacity(words.len());
     for w in words {
-        let ipa = word_to_ipa(&w.form);
-        if ipa != word_to_ipa(w.entry.form()) { stats.changed += 1.0; } else { stats.unchanged += 1.0; }
+        let ipa = w.ipa.to_string();
+        if w.ipa != ipa_of(w.entry.form(), &mut buf) { stats.changed += 1.0; } else { stats.unchanged += 1.0; }
         histories.insert(w.entry.id().to_string(), w.history);
         out.push(w.entry.with_form(w.form, ipa));
     }
+    lap.at("lex: write");
     // per-rule impact for the change log (inherited steps with the same rule id count too, as in the JS)
-    let mut applied: HashMap<&str, usize> = HashMap::new();
+    let mut applied: FxMap<&str, usize> = FxMap::default();
     for h in histories.values() {
-        for s in &h.steps { if s.applied { *applied.entry(s.rule_id.as_str()).or_insert(0) += 1; } }
+        for s in &h.steps { if s.applied { *applied.entry(&*s.rule_id).or_insert(0) += 1; } }
     }
     for rule in rules {
         stats.by_rule.insert(rule.id.clone(), applied.get(rule.id.as_str()).copied().unwrap_or(0) as f64);
     }
+    lap.at("lex: stats");
     Ok(EvolvedLexicon { entries: out, histories, stats })
 }
 

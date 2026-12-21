@@ -61,7 +61,7 @@ pub fn pick_keys(o: &Value, keys: &[(&str, &str)]) -> Value {
 /// zipf, [class], syllables, irregular, derivedFrom, then `rest` in order).
 #[allow(clippy::too_many_arguments)]
 pub fn grammar_entry(id: String, form: Word, gloss: String, pos: &str, core: bool, rank: f64, class: Option<Option<String>>, pt: &PtView, irregular: bool, rest: Rest) -> Entry {
-    Entry {
+    Entry::new(crate::types::EntryData {
         id,
         ipa: word_to_ipa(&form),
         syllables: Some(syllabify(&form, pt).len() as f64),
@@ -79,7 +79,7 @@ pub fn grammar_entry(id: String, form: Word, gloss: String, pos: &str, core: boo
         derived_from: None,
         rest,
         key_order: Default::default(),
-    }
+    })
 }
 
 /// `[...a, ...b]`

@@ -319,12 +319,12 @@ pub fn apply_replacements(entries: &[Entry], events: &[Value], pt: Option<&PtVie
             let mut joined: Vec<Ph> = modifier.form.clone();
             joined.extend(head.form.iter().cloned());
             let form = match pt { Some(p) => repair_hiatus(&joined, Some(p)), None => joined };
-            let mut made = Entry {
+            let mut made = Entry::new(crate::types::EntryData {
                 id: format!("cmp:{}+{}", s_of(c.get("modifier")), s_of(c.get("head"))),
                 ipa: word_to_ipa(&form), gloss: meaning.clone(), pos: head.pos.clone(), domain: head.domain.clone(), core: true, rank: head.rank, zipf: Some(0.0),
                 class: regular_class(&head), syllables: Some(match pt { Some(p) => syllabify(&form, p).len() as f64, None => head.syllables.unwrap_or(1.0) }),
                 shape: None, stress_index: None, irregular: false, derived_from: None, rest: Default::default(), key_order: Default::default(), form,
-            };
+            });
             made.rest.insert("compoundOf".into(), Value::Object(with_year(json_map(&[("head", c.get("head").cloned()), ("headGloss", Some(json!(head.gloss))), ("modifier", c.get("modifier").cloned()), ("modifierGloss", Some(json!(modifier.gloss)))]))));
             made.rest.insert("replaced".into(), Value::Object(with_year(json_map(&[("of", ev.get("from").cloned()), ("strategy", Some(json!("compound")))]))));
             let from_wider = wider(&out[fi]);
@@ -351,14 +351,14 @@ pub fn apply_replacements(entries: &[Entry], events: &[Value], pt: Option<&PtVie
             let from_e = out[fi].clone();
             let joined: Vec<Ph> = if position == Some("prefix") { morph.iter().chain(from_e.form.iter()).cloned().collect() } else { from_e.form.iter().chain(morph.iter()).cloned().collect() };
             let form = match pt { Some(p) => repair_hiatus(&joined, Some(p)), None => joined };
-            let mut made = Entry {
+            let mut made = Entry::new(crate::types::EntryData {
                 id: format!("{}+{}@{}", s_of(ev.get("from")), affix, s_of(ev.get("year"))),
                 ipa: word_to_ipa(&form), gloss: meaning.clone(), pos: from_e.pos.clone(), domain: from_e.domain.clone(), core: true, rank: from_e.rank, zipf: Some(0.0),
                 class: regular_class(&from_e), syllables: Some(match pt { Some(p) => syllabify(&form, p).len() as f64, None => from_e.syllables.unwrap_or(1.0) }),
                 shape: None, stress_index: None, irregular: false,
                 derived_from: Some(crate::types::DerivedFrom { base: s_of(ev.get("from")), affix: affix.clone(), rest: { let mut r = crate::types::Rest::new(); if let Some(y) = &year { r.insert("year".into(), y.clone()); } r } }),
                 rest: Default::default(), key_order: Default::default(), form,
-            };
+            });
             made.rest.insert("replaced".into(), Value::Object(with_year(json_map(&[("of", ev.get("from").cloned()), ("strategy", Some(json!("fresh")))]))));
             let from_wider = wider(&from_e);
             retire(&mut out, fi, &made.id);

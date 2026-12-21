@@ -265,11 +265,11 @@ pub fn renew_irregulars(entries: &[Entry], paradigm: Option<&Paradigm>, pt: Opti
             for cell in &cells {
                 let Some(form) = form_in(&out, paradigm, &carrier, cell, pt).filter(|f| !f.is_empty()) else { continue };
                 let Some(pt) = pt else { return Err("Cannot read properties of undefined".into()) };
-                let mut e = Entry {
+                let mut e = Entry::new(crate::types::EntryData {
                     id: cell_id_of(&cls, cell), ipa: word_to_ipa(&form), gloss: format!("{}.{}", carrier.gloss, cell), pos: pos.into(), domain: "grammar".into(), core: true,
                     rank: jsmath::max(1.0, carrier.rank), zipf: Some(0.0), class: Some(Some(cls.clone())), syllables: Some(syllabify(&form, pt).len() as f64),
                     shape: None, stress_index: None, irregular: true, derived_from: None, rest: Default::default(), key_order: Default::default(), form,
-                };
+                });
                 e.rest.insert("paradigm".into(), json!({"cls": cls, "cell": cell, "stem": carrier.id, "stemGloss": carrier.gloss}));
                 fresh.push(e);
             }

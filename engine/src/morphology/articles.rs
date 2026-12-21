@@ -56,7 +56,7 @@ pub fn make_article(kind: &str, source: &Entry, pt: &PtView, year: Value) -> Ent
         "lexeme": source.id, "gloss": source.gloss, "year": year, "cline": if def { "definite-article" } else { "indefinite-article" },
         "attested": if def { "Latin ille gave French le; Old English se, s\u{113}o, \u{fe}\u{e6}t gave the" } else { "Old English \u{101}n \"one\" gave a and an; German ein is both" },
     }));
-    Entry {
+    Entry::new(crate::types::EntryData {
         id: format!("art:{}:{}", kind, source.id),
         ipa: word_to_ipa(&form),
         syllables: Some(syllabify(&form, pt).len() as f64),
@@ -74,7 +74,7 @@ pub fn make_article(kind: &str, source: &Entry, pt: &PtView, year: Value) -> Ent
         derived_from: None,
         rest,
         key_order: KeyOrder::default(),
-    }
+    })
 }
 
 /// `buildArticleSystem(entries, spec, pt)`: the proto's articles. The entries (the same words, and any article

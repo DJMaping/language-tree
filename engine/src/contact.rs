@@ -361,8 +361,8 @@ fn put(m: &mut Map<String, Value>, k: &str, v: Option<&Value>) { if let Some(v) 
 /// A new entry with the fixed keys contact.js writes in its order (`id, form, ipa, gloss, pos, domain, core, rank,
 /// zipf, class, syllables, irregular, derivedFrom`), the rest after.
 pub(crate) fn new_entry(id: String, form: Vec<Ph>, gloss: String, pos: String, domain: String, rank: f64, class: Option<Option<String>>, syllables: f64, rest: Rest) -> Entry {
-    Entry { id, ipa: word_to_ipa(&form), form, gloss, pos, domain, core: false, rank, zipf: Some(0.0), class, syllables: Some(syllables), shape: None,
-        stress_index: None, irregular: false, derived_from: None, rest, key_order: Default::default() }
+    Entry::new(crate::types::EntryData { id, ipa: word_to_ipa(&form), form, gloss, pos, domain, core: false, rank, zipf: Some(0.0), class, syllables: Some(syllables), shape: None,
+        stress_index: None, irregular: false, derived_from: None, rest, key_order: Default::default() })
 }
 
 fn quiet_relic(e: &Entry) -> bool { truthy(e.loan().and_then(|l| l.get("relic"))) || truthy(e.get("faith").and_then(|f| f.get("grammar"))) }

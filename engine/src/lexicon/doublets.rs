@@ -103,11 +103,11 @@ fn escaped_changes(histories: Option<&IndexMap<String, History>>, sorted: &[&Ent
     let donor_born = born_of.and_then(|f| f(l.get("from").unwrap_or(&Value::Null)));
     let (Some(arrived), Some(donor_born)) = (arrived, donor_born) else { return Vec::new() };
     let steps_of = |e: &Entry| histories.get(&e.id).map(|h| h.steps.iter().filter(|s| s.applied).collect::<Vec<_>>()).unwrap_or_default();
-    let late: HashSet<&str> = steps_of(last).iter().map(|s| s.rule_id.as_str()).collect();
+    let late: HashSet<&str> = steps_of(last).iter().map(|s| &*s.rule_id).collect();
     let mut seen: IndexSet<&str> = IndexSet::new();
     let mut out: Vec<(f64, Value)> = Vec::new();
     for s in steps_of(first) {
-        if late.contains(s.rule_id.as_str()) || seen.contains(s.rule_id.as_str()) { continue; }
+        if late.contains(&*s.rule_id) || seen.contains(&*s.rule_id) { continue; }
         if s.year < donor_born || s.year > arrived { continue; } // (a live undated step is NaN, which `s.year == null` does not catch: it passes both comparisons)
         seen.insert(&s.rule_id);
         out.push((s.year, json!({ "ruleId": s.rule_id, "label": s.label, "year": s.year, "from": s.from, "to": s.to })));

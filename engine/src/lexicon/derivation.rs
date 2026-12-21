@@ -206,7 +206,7 @@ pub fn derive_lexemes(roots: &[Entry], affixes: &[Affix], pt: &PtView, shared_rn
                 let rank = jsmath::round(base.rank * (1.6 + rng.next()));
                 let mut rest = Rest::new();
                 if wider(base) { rest.insert("wider".into(), Value::Bool(true)); }
-                out.push(Entry {
+                out.push(Entry::new(crate::types::EntryData {
                     id: format!("{}+{}", base.id, affix.d.key),
                     ipa: word_to_ipa(&form),
                     class: Some(class_of(&form, affix.d.to)),
@@ -224,7 +224,7 @@ pub fn derive_lexemes(roots: &[Entry], affixes: &[Affix], pt: &PtView, shared_rn
                     irregular: false,
                     derived_from: Some(DerivedFrom { base: base.id.clone(), affix: affix.d.key.into(), rest: Rest::new() }),
                     rest,
-                });
+                }));
             }
         }
     }

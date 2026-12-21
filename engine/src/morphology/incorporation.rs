@@ -46,7 +46,7 @@ pub fn incorporate(entries: &[Entry], pt: &PtView, rng: &mut Rng, share: Option<
         let form = repair_hiatus(&joined, Some(pt));
         let mut rest = Rest::new();
         rest.insert("compoundOf".into(), json!({"head": verb.id, "headGloss": verb.gloss, "modifier": noun.id, "modifierGloss": noun.gloss, "year": null, "incorporated": true}));
-        out.push(Entry {
+        out.push(Entry::new(crate::types::EntryData {
             id: format!("inc:{}+{}", noun.id, verb.id),
             ipa: word_to_ipa(&form),
             class: Some(class_of(&form, "v")),
@@ -64,7 +64,7 @@ pub fn incorporate(entries: &[Entry], pt: &PtView, rng: &mut Rng, share: Option<
             irregular: false,
             derived_from: None,
             rest,
-        });
+        }));
     }
     out
 }

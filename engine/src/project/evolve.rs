@@ -67,7 +67,7 @@ fn shares_array(entries: &[Entry], i: usize) -> bool {
 fn same_form(a: &[Ph], b: &[Ph]) -> bool { a.len() == b.len() && a.iter().zip(b).all(|(x, y)| Arc::ptr_eq(x, y)) }
 
 fn step(id: String, stage: &str, year: f64, label: &str) -> StepRule {
-    StepRule { id, stage_id: stage.to_string(), year, label: Some(label.to_string()), template: None, category: None }
+    StepRule { id: id.into(), stage_id: stage.into(), year, label: Some(label.into()), template: None, category: None }
 }
 
 fn segment_map_of(inv: &Inventory) -> IndexMap<String, String> {

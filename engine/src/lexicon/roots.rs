@@ -297,7 +297,7 @@ pub fn generate_lexicon(concepts: &[Concept], phonology: &Phonology, rng: &mut R
         if concept.wider { rest.insert("wider".into(), Value::Bool(true)); }
         if let Some(s) = &concept.species { rest.insert("species".into(), s.clone()); }
         if let Some(e) = &concept.environment { rest.insert("environment".into(), e.clone()); }
-        roots.push(Entry {
+        roots.push(Entry::new(crate::types::EntryData {
             id: format!("r{}", pad(roots.len())),
             ipa: word_to_ipa(&form),
             class: Some(class_of(&form, &concept.pos)),
@@ -315,7 +315,7 @@ pub fn generate_lexicon(concepts: &[Concept], phonology: &Phonology, rng: &mut R
             irregular: SUPPLETION_CANDIDATES.contains(&concept.gloss.as_str()),
             derived_from: None,
             rest,
-        });
+        }));
     }
     let stats = summarise(&roots, homophones);
     Lexicon { roots, stats }
