@@ -1,0 +1,17 @@
+{
+ "_readme": "Countries whose towns are named by who is known to have held them, where the simulated run has no such language and its nearest-relative guess is wrong (sim/src/cityrules.rs). Each rule: from its year `from`, a town of `state` is named in the language of `before`; from the year `own` was born on the chart, in `own`. `before` is a chart language, or { layers, donor, atLeast, else }: the donor's language where the town's share in data/history/regional-layers.json is at least `atLeast`, otherwise `else`. `founded`: towns founded later than `from` (no name before). Centuries before `from` stay the run's. City names only: changes no language and no history.",
+ "rules": [
+  {
+   "state": "Raledria", "from": 1500, "own": "raledrian",
+   "before": { "layers": "raledrian", "donor": "lycroan", "atLeast": 0.5, "else": "emaran" },
+   "founded": { "Lijar": 1555 },
+   "source": "DJ, 21 Dec 2026: Lycroan north beside Arbiya, Emaran south, a language of its own from 1549 (shares: regional-layers.json; Pikvor Emaran)"
+  },
+  { "state": "Gaeiya", "from": 1450, "before": "emaran", "own": "gaeiya-emaran-1545", "source": "DJ's yearly maps: (Em) tag to 1540; chart: Gaeiya Emaran" },
+  { "state": "New Misos", "from": 1450, "before": "alqiran", "own": "new-misos-alqiran-1585", "source": "DJ's yearly maps: (Ta) tag 1450-1580; chart: New Misos Alqiran" },
+  { "state": "Maalle", "from": 1350, "before": "alqiran", "own": "maalle-alqiran-1585", "source": "DJ's yearly maps: (Ta) tag 1350-1580; chart: Maalle Alqiran" },
+  { "state": "United Delet", "from": 1480, "before": "alqiran", "own": "united-delet-alqiran-1535", "source": "DJ's yearly maps: (Ta) tag 1480-1530; chart: United Delet Alqiran" },
+  { "state": "Ohtina", "from": 1480, "before": "alqiran", "own": "united-delet-alqiran-1535", "source": "DJ's yearly maps: (Ta) tag 1480-1530; a piece of United Delet Alqiran on the chart" },
+  { "state": "Astye", "from": 1350, "before": "alqiran", "own": "united-delet-alqiran-1535", "source": "DJ's yearly maps: (Ta) tag 1350-1530; a piece of United Delet Alqiran on the chart" }
+ ]
+}

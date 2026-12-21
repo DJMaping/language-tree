@@ -12,6 +12,8 @@
 //!              (as the invented names are made, export.rs Namer); the
 //!              nearest few are given, the first is the best
 //!   none       an older people with no chart relative: no chart language
+//!   rule       a country that split off with a language the run has not got
+//!              (data/history/city-language-rules.json, cityrules.rs)
 //!
 //! `chart` is the chart language STAGE alive that century (the matched
 //! language, or the ancestor of it that was alive then, the same rule as
@@ -122,6 +124,8 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, chart: &Chart, t: 
         out
     };
 
+    let rules = crate::cityrules::Rules::load()?;
+    let mut ruled_rows = 0usize;
     let mut out_cities = vec![];
     let mut counts = (0usize, 0usize, 0usize, 0usize, 0usize); // matched, ancestor, relative, none, changes
     for (ci, (cname, nation, x, y, capital)) in cities.iter().enumerate() {
@@ -133,10 +137,27 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, chart: &Chart, t: 
         // a place that never held a town's worth of people is named from the first century anyone was there
         let reaches = run.snapshots.iter().any(|s| s.pop[li] >= SETTLED);
         let floor = if reaches { SETTLED } else { 1.0 };
+        let rule = rules.town(chart, nation, cname)?;
         for (k, s) in run.snapshots.iter().enumerate() {
             let yr = s.year;
             if yr % 100 != 0 { continue; }
             let l = h.labels[k][li];
+            // the country's own rule, whatever the run guessed there; before a town was founded it has no name
+            if let Some(t) = &rule {
+                if let Some(c) = t.at(yr) {
+                    first.get_or_insert(yr);
+                    ruled_rows += 1;
+                    let started = rows.last().map(|r| r["via"] == "rule").unwrap_or(true);
+                    let id = chart.langs[chart_at(c, yr) as usize].id.clone();
+                    rows.push(json!({
+                        "year": yr, "sim": Value::Null, "runSim": (l != u32::MAX).then(|| format!("sim-{l}")), "family": chart.family_branch(c as usize).0,
+                        "via": "rule", "cont": started, "line": id, "chart": id, "alt": Vec::<String>::new(),
+                        "pop": ((s.pop[li] * 10.0).round() as f64) / 10.0,
+                    }));
+                    continue;
+                }
+                if t.founded { continue; }
+            }
             if l == u32::MAX || s.pop[li] < floor { continue; }
             first.get_or_insert(yr);
             let fam = run.stocks[h.langs[l as usize].stock as usize].family.map(|f| run.families[f].clone());
@@ -158,11 +179,11 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, chart: &Chart, t: 
         }
         out_cities.push(json!({ "index": ci, "name": cname, "nation": nation, "x": x, "y": y, "capital": capital, "pop": (pop * 100.0).round() / 100.0, "first": first, "centuries": rows }));
     }
-    eprintln!("city-languages: {} cities; rows matched {} ancestor {} relative {} none {}; {} changes of people", out_cities.len(), counts.0, counts.1, counts.2, counts.3, counts.4);
+    eprintln!("city-languages: {} cities; rows matched {} ancestor {} relative {} none {} rule {ruled_rows}; {} changes of people", out_cities.len(), counts.0, counts.1, counts.2, counts.3, counts.4);
     let dir = out_dir().join(name);
     std::fs::create_dir_all(&dir)?;
     std::fs::write(dir.join("city-languages.json"), crate::jsonord::to_string(&json!({
-        "_readme": "For each canon city (data/canon/cities.json, in file order) and each century from the first one its cell held people (200 people or more, or 1 where a place never had that many), the run language spoken there and the chart language stage it stands for. via: matched (the run's language is matched to a chart language), ancestor (an ancestor of a matched one), relative (the nearest matched language of the same family; alt = the next nearest), none (an older people with no chart relative: chart is null). chart = the chart language stage alive that century. cont = the same people as the century before (false = the place changed language). scripts/build-city-names.mjs turns this into data/sim/city-names.json. Made by `andah-sim cities`.",
+        "_readme": "For each canon city (data/canon/cities.json, in file order) and each century from the first one its cell held people (200 people or more, or 1 where a place never had that many), the run language spoken there and the chart language stage it stands for. via: matched (the run's language is matched to a chart language), ancestor (an ancestor of a matched one), relative (the nearest matched language of the same family; alt = the next nearest), none (an older people with no chart relative: chart is null), rule (a country that split off with a language the run has not got: data/history/city-language-rules.json; runSim = what the run had there). chart = the chart language stage alive that century. cont = the same people as the century before (false = the place changed language). scripts/build-city-names.mjs turns this into data/sim/city-names.json. Made by `andah-sim cities`.",
         "run": name,
         "cities": out_cities,
     }))?)?;
