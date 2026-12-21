@@ -26,6 +26,9 @@ pub struct World {
     full: RefCell<HashMap<String, Rc<Project>>>,
     donors: RefCell<HashMap<String, Rc<Project>>>,
     in_flight: RefCell<HashSet<String>>,
+    stamps_memo: RefCell<Option<Option<Rc<Value>>>>,
+    store_files: RefCell<HashMap<String, Option<Rc<Value>>>>,
+    own_files: RefCell<HashMap<String, Option<Rc<Value>>>>,
     lastnu_cache: RefCell<Option<Rc<PState>>>,
     me: RefCell<Weak<World>>,
 }
@@ -64,7 +67,7 @@ impl World {
         };
         let w = Rc::new(World {
             root: root.to_path_buf(), doc, configs, by_id, evidence, pinned, inputs,
-            full: Default::default(), donors: Default::default(), in_flight: Default::default(), lastnu_cache: Default::default(), me: Default::default(),
+            full: Default::default(), donors: Default::default(), in_flight: Default::default(), stamps_memo: Default::default(), store_files: Default::default(), own_files: Default::default(), lastnu_cache: Default::default(), me: Default::default(),
         });
         *w.me.borrow_mut() = Rc::downgrade(&w);
         w
@@ -139,15 +142,75 @@ impl World {
     /// `{ engine, families: { key: fingerprint } }`); without it, or with ANDAH_NO_CACHE, nothing is reused.
     fn stores_of(&self, key: &str, full: bool) -> Option<super::cache::Stored> {
         if std::env::var("ANDAH_NO_CACHE").is_ok_and(|v| !v.is_empty()) { return None; }
-        let mut lap = super::evolve::Lap::new();
-        let stamps = std::env::var("ANDAH_CACHE_STAMPS").ok().and_then(|p| std::fs::read_to_string(p).ok()).and_then(|t| serde_json::from_str::<Value>(&t).ok())?;
-        let file = read_json(&self.root, &format!("data/cache/changesets/{}.json", key))?;
+        let stamps = self.stamps()?;
+        let file = self.store_file(key)?;
         if file.get("engine") != stamps.get("engine") { return None; }
-        let events_ok = full && stamps.get("families").and_then(|f| f.get(key)).is_some_and(|fp| file.get("fingerprint") == Some(fp));
-        let edges = Rc::new(file.get("edges").cloned().unwrap_or(json!({})));
+        let fp_ok = full && stamps.get("families").and_then(|f| f.get(key)).is_some_and(|fp| file.get("fingerprint") == Some(fp));
+        let edges = file.clone();
+        let events = if fp_ok { Some(file) } else { None };
+        // Rust's own (relics, modern words, a donor project's contact): kept while the whole world and this build are
+        let own = self.own_file(key).and_then(|o| o.get(if full { "full" } else { "donor" }).cloned());
+        Some(Rc::new(move |k: &str, kind: &str| match kind {
+            "edge" => edges.get("edges").and_then(|e| e.get(k)).cloned(),
+            "own" => own.as_ref().and_then(|o| o.get(k)).cloned(),
+            _ => events.as_ref().and_then(|f| f.get("events")).and_then(|e| e.get(k)).cloned(),
+        }))
+    }
+
+    /// The stamp Rust's own store is kept under: every family's fingerprint and the engine's (ANDAH_CACHE_STAMPS), and
+    /// this build of the Rust engine. A change anywhere makes it anew: the trade languages that lend modern words, and a
+    /// dialect's relics, reach beyond what one family's fingerprint covers.
+    fn world_stamp(&self) -> Option<String> {
+        let s = self.stamps()?;
+        Some(format!("{}.{}", super::cache::sign(&crate::js::stringify(&s)), env!("ANDAH_RUST_STAMP")))
+    }
+
+    fn own_file(&self, key: &str) -> Option<Rc<Value>> {
+        let w = self.world_stamp()?;
+        if let Some(f) = self.own_files.borrow().get(key) { return f.clone(); }
+        let f = read_json(&self.root, &format!("data/cache/rust/{}.json", key)).filter(|f| f.get("world").and_then(|v| v.as_str()) == Some(w.as_str())).map(Rc::new);
+        self.own_files.borrow_mut().insert(key.to_string(), f.clone());
+        f
+    }
+
+    fn stamps(&self) -> Option<Rc<Value>> {
+        if let Some(s) = self.stamps_memo.borrow().as_ref() { return s.clone(); }
+        let s = std::env::var("ANDAH_CACHE_STAMPS").ok().and_then(|p| std::fs::read_to_string(p).ok())
+            .and_then(|t| serde_json::from_str::<Value>(&t).ok()).map(Rc::new);
+        *self.stamps_memo.borrow_mut() = Some(s.clone());
+        s
+    }
+
+    /// data/cache/changesets/<family>.json, read once for the full project and the donor project alike.
+    fn store_file(&self, key: &str) -> Option<Rc<Value>> {
+        if let Some(f) = self.store_files.borrow().get(key) { return f.clone(); }
+        let mut lap = super::evolve::Lap::new();
+        let f = read_json(&self.root, &format!("data/cache/changesets/{}.json", key)).map(Rc::new);
         lap.at("cache: read file");
-        let events = Rc::new(if events_ok { file.get("events").cloned().unwrap_or(json!({})) } else { json!({}) });
-        Some(Rc::new(move |k: &str, kind: &str| if kind == "edge" { edges.get(k).cloned() } else { events.get(k).cloned() }))
+        self.store_files.borrow_mut().insert(key.to_string(), f.clone());
+        f
+    }
+
+    /// Writes what this run put in Rust's own store into data/cache/rust/<family>.json, beside what is kept there.
+    pub fn save_stores(&self) {
+        if std::env::var("ANDAH_NO_CACHE").is_ok_and(|v| !v.is_empty()) { return; }
+        let Some(world) = self.world_stamp() else { return };
+        let mut keys: Vec<String> = self.full.borrow().keys().chain(self.donors.borrow().keys()).cloned().collect();
+        keys.sort(); keys.dedup();
+        for key in keys {
+            let full = self.full.borrow().get(&key).map(|p| p.generated_own()).unwrap_or_default();
+            let donor = self.donors.borrow().get(&key).map(|p| p.generated_own()).unwrap_or_default();
+            if full.is_empty() && donor.is_empty() { continue; }
+            let old = self.own_file(&key);
+            let mut out = json!({"world": world, "full": old.as_ref().and_then(|o| o.get("full").cloned()).unwrap_or(json!({})),
+                "donor": old.as_ref().and_then(|o| o.get("donor").cloned()).unwrap_or(json!({}))});
+            for (k, v) in full { out["full"].as_object_mut().unwrap().insert(k, v); }
+            for (k, v) in donor { out["donor"].as_object_mut().unwrap().insert(k, v); }
+            let dir = self.root.join("data/cache/rust");
+            let _ = std::fs::create_dir_all(&dir);
+            let tmp = dir.join(format!("{}.json.tmp", key));
+            if std::fs::write(&tmp, serde_json::to_string(&out).unwrap()).is_ok() { let _ = std::fs::rename(&tmp, dir.join(format!("{}.json", key))); }
+        }
     }
 
     /// `donorsFor(rootId)`: any language of another family as it stood in a year, from its donor project.

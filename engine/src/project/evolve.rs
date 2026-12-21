@@ -397,6 +397,8 @@ fn ph_word(v: &Value) -> Word { serde_json::from_value::<Vec<crate::types::Phone
 
 /// `evolve(parentState, changeSet, opts)`.
 pub fn evolve(parent: &PState, cs: &Value, opts: EvOpts) -> Result<PState, String> {
+    let _sp = span("self evolve");
+    let mut lap0 = Lap::new();
     let stage_id = cs.get("childId").map(|v| v.js_str()).unwrap_or_else(|| "undefined".into());
     let to = cs_num(cs, "to");
     let incoming = opts.loans;
@@ -406,8 +408,11 @@ pub fn evolve(parent: &PState, cs: &Value, opts: EvOpts) -> Result<PState, Strin
     let parent_pt_t = parent.phonotactics().expect("a parent state has phonotactics");
     let ppt = PtView::from(&*parent_pt_t);
     let rules = rules_of(cs)?;
-    let phist = parent.histories();
+    lap0.at("evolve: entries+rules");
+    if std::env::var("ANDAH_CLONETEST").is_ok() { let t = std::time::Instant::now(); let mut n = 0; for _ in 0..20 { let c = pentries.as_ref().clone(); n += c.len(); } eprintln!("clone x20 of {} entries: {:.1} ms each", n / 20, t.elapsed().as_secs_f64() * 50.0); }
     let mut lap = Lap::new();
+    let phist = parent.histories();
+    lap.at("evolve: setup");
     let evolved = evolve_lexicon(&starting, &rules, &ApplyOpts { phonotactics: Some(&ppt), stage_id: Some(&stage_id), histories: phist.as_deref() })?;
     lap.at("evolve: evolveLexicon");
     let mut histories = evolved.histories;
@@ -482,27 +487,36 @@ pub fn evolve(parent: &PState, cs: &Value, opts: EvOpts) -> Result<PState, Strin
     let ppar = parent.paradigm();
     let pcats = parent.categories();
     let renewal = grammaticalisation::apply_grammaticalisation(&levelling.entries, &list(cs, "grammaticalisations"), &ppt, pcats.as_ref());
+    lap.at("g: grammaticalisation");
     let cats1 = renewal.categories.clone().or_else(|| pcats.clone());
     let clf = classifiers::apply_classifiers(&renewal.entries, &list(cs, "classifiers"), &ppt, cats1.as_ref());
+    lap.at("g: classifiers");
     let clf_applied = clf.applied.clone();
     let clf_categories = clf.categories.clone();
     let clf_entries: Vec<Entry> = match clf.entries { Some(v) => cows(v), None => renewal.entries.clone() };
     let cats2 = clf_categories.clone().or_else(|| renewal.categories.clone()).or_else(|| pcats.clone());
+    lap.at("g: clf entries");
     let pron = pronouns::apply_pronouns(&clf_entries, &list(cs, "pronouns"), &ppt, cats2.as_ref());
+    lap.at("g: pronouns");
     let supp = irregular::apply_suppletion(&pron.entries, &list(cs, "suppletions"), Some(&ppt), ppar.as_deref());
+    lap.at("g: suppletion");
     let (fc_articles, fc_evidentials) = contact_grammar(cs, pcats.as_ref(), &opts.areal_syntax);
     let cats3 = pron.categories.clone().or_else(|| clf_categories.clone()).or_else(|| renewal.categories.clone()).or_else(|| pcats.clone());
     let art = articles::apply_articles(&supp.entries, &fc_articles, &ppt, cats3.as_ref());
+    lap.at("g: articles");
     let art_applied = art.applied.clone();
     let art_made = art.made.clone().unwrap_or_default();
     let art_categories = art.categories.clone();
     let art_entries: Vec<Entry> = match art.entries { Some(v) => cows(v), None => supp.entries.clone() };
     let cats4 = art_categories.clone().or_else(|| pron.categories.clone()).or_else(|| clf_categories.clone()).or_else(|| renewal.categories.clone()).or_else(|| pcats.clone());
+    lap.at("g: art entries");
     let md = moods::apply_moods(&art_entries, &list(cs, "moods"), &ppt, ppar.as_deref(), cats4.as_ref());
     let cats5 = md.categories.clone().or_else(|| art_categories.clone()).or_else(|| pron.categories.clone()).or_else(|| clf_categories.clone())
         .or_else(|| renewal.categories.clone()).or_else(|| pcats.clone());
+    lap.at("g: moods");
     let psyntax = parent.syntax();
     let ev = evidentials::apply_evidentials(&md.entries, &fc_evidentials, &ppt, cats5.as_ref(), psyntax.as_ref());
+    lap.at("g: evidentials");
     let before_grammar: HashSet<&str> = renewal.entries.iter().map(|e| e.id.as_str()).collect();
     for e in &ev.entries { if !before_grammar.contains(e.id.as_str()) { histories.shift_remove(&e.id); } }
     for id in art_made.iter().chain(md.made.iter()).chain(ev.made.iter()) { histories.shift_remove(id); }
@@ -639,6 +653,7 @@ pub fn evolve(parent: &PState, cs: &Value, opts: EvOpts) -> Result<PState, Strin
     }
 
     lap.at("evolve: syntax");
+    let mut lap = Lap::new();
     let mut st = PState::new();
     st.set("langId", F::str(&stage_id));
     st.set("isProto", F::bool(false));
@@ -679,8 +694,10 @@ pub fn evolve(parent: &PState, cs: &Value, opts: EvOpts) -> Result<PState, Strin
     st.set("entriesShifted", F::num(shifts.len() as f64));
     st.set("syntax", F::j(syntax.unwrap_or(Value::Null)));
     st.set("syntaxChanges", F::j(Value::Array(syntax_changes)));
-    st.set("loansReceived", F::j(serde_json::to_value(&incoming).unwrap()));
+    lap.at("evolve: state fields");
+    st.set("loansReceived", F::Entries(Rc::new(incoming)));
     st.set("arealFeatures", F::j(Value::Array(opts.areal_features.unwrap_or_default())));
+    lap.at("evolve: loansReceived");
     Ok(st)
 }
 
@@ -767,6 +784,24 @@ impl Lap {
     }
 }
 impl Default for Lap { fn default() -> Self { Lap::new() } }
+thread_local! { static STACK: std::cell::RefCell<Vec<(std::time::Instant, f64)>> = const { std::cell::RefCell::new(Vec::new()) }; }
+/// Self time under a name (time inside nested spans is charged to them), when profiling.
+pub struct Span { name: &'static str, on: bool }
+pub fn span(name: &'static str) -> Span {
+    let on = PROFILING.with(|p| *p);
+    if on { STACK.with(|s| s.borrow_mut().push((std::time::Instant::now(), 0.0))); }
+    Span { name, on }
+}
+impl Drop for Span {
+    fn drop(&mut self) {
+        if !self.on { return; }
+        let (t, kids) = STACK.with(|s| s.borrow_mut().pop().unwrap());
+        let d = t.elapsed().as_secs_f64();
+        STACK.with(|s| if let Some(top) = s.borrow_mut().last_mut() { top.1 += d; });
+        let name = self.name;
+        PROFILE.with(|p| { let mut p = p.borrow_mut(); let e = p.entry(name).or_insert((0.0, 0)); e.0 += d - kids; e.1 += 1; });
+    }
+}
 /// Count an occurrence under a name (shown by print_profile when profiling).
 pub fn count(name: &'static str) {
     if !PROFILING.with(|p| *p) { return; }

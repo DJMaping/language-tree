@@ -158,6 +158,8 @@ pub struct Project {
     stored: RefCell<Option<cache::Stored>>,
     generated_now: RefCell<IndexMap<String, Value>>,
     events_now: RefCell<IndexMap<String, (String, EventOut)>>,
+    /// Rust's own store (data/cache/rust/<family>.json): what this run worked out afresh, key -> value stored short
+    own_now: RefCell<IndexMap<String, Value>>,
 }
 
 /// A worked-out result kept to be stored: a contact event, or a lifetime's tamed species.
@@ -316,7 +318,7 @@ impl Project {
             drift_cache: Default::default(), reformism_cache: Default::default(), convention_cache: Default::default(), event_cache: Default::default(),
             shape_cache: Default::default(), places_cache: Default::default(), line_cache: Default::default(), resolving: Default::default(),
             relics_to, holy_cache: Default::default(),
-            stored: Default::default(), generated_now: Default::default(), events_now: Default::default(),
+            stored: Default::default(), generated_now: Default::default(), events_now: Default::default(), own_now: Default::default(),
         }
     }
 
@@ -357,6 +359,7 @@ impl Project {
     }
 
     pub fn targets_of(&self, node: &Value) -> Result<Rc<Map<String, Value>>, String> {
+        let _sp = evolve::span("self targets_of");
         let id = self.id(node).to_string();
         if let Some(t) = self.target_cache.borrow().get(&id) { return Ok(t.clone()); }
         let mut t = Map::new();
@@ -414,6 +417,7 @@ impl Project {
     }
 
     fn drift_of(&self, node: &Value) -> Rc<IndexMap<String, f64>> {
+        let _sp = evolve::span("self drift_of");
         let id = self.id(node).to_string();
         if let Some(d) = self.drift_cache.borrow().get(&id) { return d.clone(); }
         let mut out: IndexMap<String, f64> = IndexMap::new();
@@ -457,6 +461,7 @@ impl Project {
         if self.born(node) < s && self.life_end(node) > s { Some(s) } else { None }
     }
     fn convention_at(&self, node: &Value, year: f64) -> Result<Rc<Convention>, String> {
+        let _sp = evolve::span("self convention_at");
         let key = format!("{}@{}", self.id(node), yr(year));
         if let Some(c) = self.convention_cache.borrow().get(&key) { return Ok(c.clone()); }
         let cs = self.life_cs_of(node)?;
@@ -478,6 +483,7 @@ impl Project {
         Ok(out)
     }
     fn spelling_opts(&self, node: &Value, cs: &Value, year: f64) -> Result<Spelling, String> {
+        let _sp = evolve::span("self spelling_opts");
         if !self.frozen_for(node) { return Ok(Spelling::default()); }
         let reform = self.reform_of(node, Some(cs));
         if let Some(r) = reform.filter(|r| *r <= year) { return Ok(Spelling { frozen: true, from: Some(self.convention_at(node, r)?), reform: Some(r) }); }
@@ -526,6 +532,7 @@ impl Project {
 
     /// The language as it stood the year it was named.
     pub fn founding_of(&self, node: &Value) -> Result<Rc<PState>, String> {
+        let _sp = evolve::span("self founding_of");
         let id = self.id(node).to_string();
         if let Some(f) = self.founding_cache.borrow().get(&id) { return Ok(f.clone()); }
         let mut st: PState;
@@ -569,6 +576,7 @@ impl Project {
 
     // --- contact pressure -----------------------------------------------------------------------------------------
     fn contact_pressure_of(&self, node: &Value, end: f64) -> Option<Value> {
+        let _sp = evolve::span("self contact_pressure_of");
         let typ = self.inputs.contact_typology.as_ref()?;
         let lo = match self.parent(node) { Some(p) => self.born(p), None => self.born(node) };
         let (mut tone, mut clf, mut wear) = (0.0, 0.0, 0.0);
@@ -629,6 +637,7 @@ impl Project {
 
     /// The changes over the language's own lifetime.
     pub fn life_cs_of(&self, node: &Value) -> Result<Option<Rc<Value>>, String> {
+        let _sp = evolve::span("self life_cs_of");
         let id = self.id(node).to_string();
         if let Some(c) = self.life_cs_cache.borrow().get(&id) { return Ok(c.clone()); }
         let end = self.life_end(node);
@@ -705,6 +714,7 @@ impl Project {
     // --- contact ----------------------------------------------------------------------------------------------------
     /// soundsAt: the borrower's inventory in the year of contact, and its word shape.
     fn sounds_at(&self, node: &Value, founding: &Rc<PState>, year: f64) -> Result<(Rc<Inventory>, Option<Shape>), String> {
+        let _sp = evolve::span("self sounds_at");
         let cs = self.life_cs_of(node)?;
         let rules = match &cs { Some(c) => rules_of(c)?, None => vec![] };
         let moves: Vec<&crate::types::Rule> = rules.iter().filter(|r| {
@@ -753,6 +763,7 @@ impl Project {
     }
 
     fn contact_event(&self, node: &Value, b: &Value, founding: &Rc<PState>, year: f64) -> Result<Option<Rc<Event>>, String> {
+        let _sp = evolve::span("self contact_event");
         let key = format!("{}|{}", self.id(node), b.get("id").map(|v| v.js_str()).unwrap_or_else(|| "undefined".into()));
         if let Some(e) = self.event_cache.borrow().get(&key) { return Ok(Some(e.clone())); }
         let bid = b.get("id").map(|v| v.js_str()).unwrap_or_else(|| "undefined".into());
@@ -768,16 +779,19 @@ impl Project {
         if let Some(out) = stored.as_ref().and_then(|f| cache::kept(&f(&store_key, "event"), &sig).and_then(|x| x.get("out")).cloned()) {
             evolve::count("cache hit: event");
             let mut lap = evolve::Lap::new();
-            let out = cache::revive(&out);
-            let ev = Rc::new(Event {
-                year: numv(out.get("year")).unwrap_or(year),
-                loans: serde_json::from_value(out.get("loans").cloned().unwrap_or(json!([]))).map_err(|e| format!("stored loans: {}", e))?,
-                areal: out.get("areal").and_then(|a| a.as_array()).cloned().unwrap_or_default(),
-                areal_syntax: nn(out.get("arealSyntax")).cloned(),
-            });
+            let ev = Rc::new(event_from(&cache::revive(&out), year)?);
             lap.at("cache: revive event");
             self.event_cache.borrow_mut().insert(key, ev.clone());
             return Ok(Some(ev));
+        }
+        let own_key = format!("event|{}|{}", store_key, sig);
+        if self.resolve.is_none() {
+            if let Some(out) = self.own_kept::<Value>(&own_key) {
+                evolve::count("own hit: donor event");
+                let ev = Rc::new(event_from(&out, year)?);
+                self.event_cache.borrow_mut().insert(key, ev.clone());
+                return Ok(Some(ev));
+            }
         }
         evolve::count("cache miss: event");
         if std::env::var("ANDAH_CACHE_DEBUG").is_ok() { eprintln!("event miss {} sig {} stored {:?}", store_key, sig, stored.as_ref().map(|f| f(&store_key, "event").map(|v| crate::js::stringify(&v).chars().take(120).collect::<String>()))); }
@@ -840,11 +854,13 @@ impl Project {
         let out = Rc::new(out);
         self.event_cache.borrow_mut().insert(key, out.clone());
         if had_donor { self.events_now.borrow_mut().insert(store_key, (sig, EventOut::Contact(out.clone()))); }
+        if self.resolve.is_none() { self.own_put(own_key, &event_value(&out)); }
         Ok(Some(out))
     }
 
     /// Contact during a language's lifetime, up to a year (Infinity: all of it).
     pub fn life_loans_of(&self, node: &Value, up_to: f64) -> Result<Rc<Loans>, String> {
+        let _sp = evolve::span("self life_loans_of");
         let id = self.id(node).to_string();
         let key = if up_to == f64::INFINITY { id.clone() } else { format!("{}@{}", id, yr(up_to)) };
         if let Some(l) = self.life_loans_cache.borrow().get(&key) { return Ok(l.clone()); }
@@ -935,6 +951,7 @@ impl Project {
     fn is_lender(&self, id: &str) -> bool { TRADE_LANGS.iter().any(|t| t.test(id)) || self.births.iter().any(|b| self.on_line_of(b, id)) }
 
     fn trade_modern(&self, m: &Modern, now: &CState, node: &Value, open: f64) -> Result<Option<Entry>, String> {
+        let _sp = evolve::span("self trade_modern");
         let nid = self.id(node);
         if self.is_lender(nid) { return Ok(None); }
         let mut r = rng!(self.seed(), self.roll_of(node), "modern-trade", m.gloss);
@@ -1000,7 +1017,18 @@ impl Project {
         }))
     }
 
+    /// The modern words (kept in Rust's own store: the trade languages lending them are derived for each).
     fn modern_of(&self, node: &Value, cs: &Value, founding: &Rc<PState>, up_to: f64) -> Result<Vec<Entry>, String> {
+        let key = format!("modern|{}|{}", self.key_of(node), yr(up_to));
+        if let Some(v) = self.own_kept(&key) { evolve::count("own hit: modern"); return Ok(v); }
+        evolve::count("own miss: modern");
+        let out = self.modern_fresh(node, cs, founding, up_to)?;
+        self.own_put(key, &out);
+        Ok(out)
+    }
+
+    fn modern_fresh(&self, node: &Value, cs: &Value, founding: &Rc<PState>, up_to: f64) -> Result<Vec<Entry>, String> {
+        let _sp = evolve::span("self modern_of");
         let mut out: Vec<Entry> = vec![];
         let open = rng!(self.seed(), self.roll_of(node), "modern-openness").float(0.0, 1.0);
         let f_entries = founding.entries();
@@ -1031,6 +1059,7 @@ impl Project {
     }
 
     fn species_of(&self, node: &Value, cs: &Value, founding: &Rc<PState>, up_to: f64, already: &[Entry]) -> Result<Vec<Entry>, String> {
+        let _sp = evolve::span("self species_of");
         // kept like contact (the lenders are other families, covered by the family's fingerprint); a full project's only
         let store_key = format!("species|{}|{}", self.key_of(node), yr(up_to));
         let sig = {
@@ -1098,6 +1127,7 @@ impl Project {
     }
 
     fn faith_of(&self, node: &Value, cs: &Value, founding: &Rc<PState>, up_to: f64) -> Result<Vec<Entry>, String> {
+        let _sp = evolve::span("self faith_of");
         let faiths = self.inputs.faiths.as_deref();
         let nid = self.id(node);
         let to = numv(cs.get("to")).unwrap_or(f64::NAN);
@@ -1173,6 +1203,7 @@ impl Project {
 
     /// A language's learned grammar as it stood in `year`: its own, and its ancestors' from before each split.
     fn learned_grammar_at(&self, node: &Value, year: f64) -> Value {
+        let _sp = evolve::span("self learned_grammar_at");
         let mut out: Vec<Value> = vec![];
         let mut until = year;
         let me = self.id(node).to_string();
@@ -1196,7 +1227,32 @@ impl Project {
     }
 
     /// The words the dead dialects and lost peoples whose land this language took left in it (lexicon/relics.js).
+    /// Something kept in Rust's own store (kept while the whole world and this build of the engine are the ones it was
+    /// made under: see World::stores_of), by key.
+    fn own_kept<T: serde::de::DeserializeOwned>(&self, key: &str) -> Option<T> {
+        let stored = self.stored.borrow().clone();
+        let out = stored.as_ref().and_then(|f| f(key, "own"))?;
+        serde_json::from_value(cache::revive(&out)).ok()
+    }
+    fn own_put<T: serde::Serialize>(&self, key: String, v: &T) {
+        if self.stored.borrow().is_none() { return; }
+        self.own_now.borrow_mut().insert(key, cache::compact(&serde_json::to_value(v).expect("own store")));
+    }
+
+    /// The dead dialects' words this language took up to `up_to`: each costs the dialect's whole life and this
+    /// language's to the dialect's death, so they are kept in Rust's own store.
     fn relics_of(&self, node: &Value, cs: &Value, up_to: f64) -> Result<Vec<Entry>, String> {
+        if self.relics_to.get(self.id(node)).is_none_or(|v| v.is_empty()) { return Ok(vec![]); }
+        let key = format!("relic|{}|{}", self.key_of(node), yr(up_to));
+        if let Some(v) = self.own_kept(&key) { evolve::count("own hit: relics"); return Ok(v); }
+        evolve::count("own miss: relics");
+        let out = self.relics_fresh(node, cs, up_to)?;
+        self.own_put(key, &out);
+        Ok(out)
+    }
+
+    fn relics_fresh(&self, node: &Value, cs: &Value, up_to: f64) -> Result<Vec<Entry>, String> {
+        let _sp = evolve::span("self relics_of");
         let mut out = vec![];
         let nid = self.id(node);
         let Some(evs) = self.relics_to.get(nid).filter(|v| !v.is_empty()) else { return Ok(out) };
@@ -1229,6 +1285,7 @@ impl Project {
     }
 
     fn environment_of(&self, node: &Value, founding: &Rc<PState>, already: &[Entry]) -> Vec<Entry> {
+        let _sp = evolve::span("self environment_of");
         let flags = self.inputs.environment.as_ref().and_then(|e| e.get("languages")).and_then(|l| l.get(self.id(node))).filter(|f| truthy(Some(f)));
         if flags.is_none() || self.parent_id(node).is_none() { return vec![]; }
         let entries: Vec<Entry> = founding.entries().iter().cloned().chain(already.iter().cloned()).collect();
@@ -1241,6 +1298,7 @@ impl Project {
     // --- states -----------------------------------------------------------------------------------------------------
     /// One language part-way through its own lifetime.
     pub fn lineage_at(&self, node: &Value, year: f64) -> Result<Rc<PState>, String> {
+        let _sp = evolve::span("self lineage_at");
         let cs = self.life_cs_of(node)?;
         let founding = self.founding_of(node)?;
         let Some(cs) = cs else { return Ok(founding) };
@@ -1250,6 +1308,7 @@ impl Project {
         if let Some(s) = self.at_cache.borrow().get(&key) { return Ok(s.clone()); }
         let l = self.life_loans_of(node, year)?;
         let sp = self.spelling_opts(node, &cs, year)?;
+        if std::env::var("ANDAH_TRACE").is_ok() { eprintln!("evolve lineage_at {} @{}", self.id(node), year); }
         let mut st = evolve(&founding, &truncate_change_set(&cs, year), EvOpts {
             orthography_frozen: sp.frozen, spellings_from: sp.from, spelling_reform: sp.reform,
             standardised_at: self.standardised_at,
@@ -1271,6 +1330,7 @@ impl Project {
     }
 
     pub fn state_of(&self, lang_id: &str) -> Result<Option<Rc<PState>>, String> {
+        let _sp = evolve::span("self state_of");
         if let Some(s) = self.cache.borrow().get(lang_id) { return Ok(Some(s.clone())); }
         let Some(node) = self.node(lang_id) else { return Ok(None) };
         let founding = self.founding_of(node)?;
@@ -1281,6 +1341,7 @@ impl Project {
                 let l = self.life_loans_of(node, f64::INFINITY)?;
                 let sp = self.spelling_opts(node, cs, f64::INFINITY)?;
                 let present = matches!(self.present_year(), Some(p) if numv(cs.get("to")).unwrap_or(f64::NAN) >= p);
+                if std::env::var("ANDAH_TRACE").is_ok() { eprintln!("evolve state_of {}", lang_id); }
                 let life = evolve(&founding, cs, EvOpts {
                     present, orthography_frozen: sp.frozen, spellings_from: sp.from, spelling_reform: sp.reform, standardised_at: self.standardised_at,
                     loans: l.loans.clone(), areal_features: Some(l.areal.clone()),
@@ -1335,6 +1396,9 @@ impl Project {
     }
 
     /// Hand the project a run's stores (`cachedEdges`/`cachedEvents`), before anything is derived.
+    /// The relics worked out afresh, `{ key: { sig, out } }`, sounds stored short (data/cache/relics/<family>.json).
+    /// What this run put in Rust's own store, `{ key: value }`, sounds stored short.
+    pub fn generated_own(&self) -> Map<String, Value> { self.own_now.borrow().iter().map(|(k, v)| (k.clone(), v.clone())).collect() }
     pub fn use_stores(&self, stored: Option<cache::Stored>) { *self.stored.borrow_mut() = stored; }
     /// `generatedEdges()`: the sound changes made afresh, `{ key: { sig, cs } }`.
     pub fn generated_edges(&self) -> Value { Value::Object(self.generated_now.borrow().iter().map(|(k, v)| (k.clone(), v.clone())).collect()) }
@@ -1342,19 +1406,30 @@ impl Project {
     pub fn generated_events(&self) -> Value {
         Value::Object(self.events_now.borrow().iter().map(|(k, (sig, out))| {
             let out = match out {
-                EventOut::Contact(e) => {
-                    let mut m = Map::new();
-                    m.insert("year".into(), num(e.year));
-                    m.insert("loans".into(), serde_json::to_value(&e.loans).expect("loans"));
-                    m.insert("areal".into(), Value::Array(e.areal.clone()));
-                    m.insert("arealSyntax".into(), e.areal_syntax.clone().unwrap_or(Value::Null));
-                    Value::Object(m)
-                }
+                EventOut::Contact(e) => event_value(e),
                 EventOut::Species(w) => serde_json::to_value(w).expect("species"),
             };
             (k.clone(), json!({"sig": sig, "out": cache::compact(&out)}))
         }).collect())
     }
+}
+
+/// A contact event as the stores keep it.
+fn event_value(e: &Event) -> Value {
+    let mut m = Map::new();
+    m.insert("year".into(), num(e.year));
+    m.insert("loans".into(), serde_json::to_value(&e.loans).expect("loans"));
+    m.insert("areal".into(), Value::Array(e.areal.clone()));
+    m.insert("arealSyntax".into(), e.areal_syntax.clone().unwrap_or(Value::Null));
+    Value::Object(m)
+}
+fn event_from(out: &Value, year: f64) -> Result<Event, String> {
+    Ok(Event {
+        year: numv(out.get("year")).unwrap_or(year),
+        loans: serde_json::from_value(out.get("loans").cloned().unwrap_or(json!([]))).map_err(|e| format!("stored loans: {}", e))?,
+        areal: out.get("areal").and_then(|a| a.as_array()).cloned().unwrap_or_default(),
+        areal_syntax: nn(out.get("arealSyntax")).cloned(),
+    })
 }
 
 /// `+x` as a comparison reads it (null 0, undefined NaN).

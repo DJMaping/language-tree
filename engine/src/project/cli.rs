@@ -18,6 +18,7 @@ pub fn derive(args: &[String]) -> bool {
         None => world.end_state(&id),
     };
     lap.at("derive (all)");
+    world.save_stores();
     let res = res.map(|o| o.map(|st| { let v = st.to_value(); lap.at("state to JSON"); v }));
     if std::env::var("ANDAH_PROFILE").is_ok_and(|v| !v.is_empty()) { super::evolve::print_profile(); }
     match res {

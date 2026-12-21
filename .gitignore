@@ -44,3 +44,5 @@ data/placenames/local/
 
 # Rust workspace build output (engine, translator, sim)
 /target/
+# Rust engine's own store (relics, modern words, donor contact), remade when anything changes
+data/cache/rust/
