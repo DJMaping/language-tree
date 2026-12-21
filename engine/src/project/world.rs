@@ -231,6 +231,27 @@ impl World {
         res
     }
 
+    /// The sound changes, contact and species this world worked out afresh, per family, in the shape the JS engine
+    /// keeps them (data/cache/changesets/<family>.json, scripts/cs-cache.js; PUT /api/cache/changesets): `{ key: {
+    /// edges, events } }`. Edges from the full and the donor projects alike (a sound change is the same whichever
+    /// asked for it); events only from the full project, whose contact is the one the store keeps. Only while the
+    /// stamps hold, as the stores are read.
+    pub fn store_updates(&self) -> Vec<(String, Value)> {
+        if self.opts.no_cache || self.stamps().is_none() { return vec![]; }
+        let mut keys: Vec<String> = self.full.borrow().keys().chain(self.donors.borrow().keys()).cloned().collect();
+        keys.sort(); keys.dedup();
+        let mut res = vec![];
+        for key in keys {
+            let mut edges = Map::new();
+            if let Some(p) = self.donors.borrow().get(&key) { if let Value::Object(m) = p.generated_edges() { edges.extend(m); } }
+            if let Some(p) = self.full.borrow().get(&key) { if let Value::Object(m) = p.generated_edges() { edges.extend(m); } }
+            let events = self.full.borrow().get(&key).map(|p| p.generated_events()).unwrap_or(json!({}));
+            if edges.is_empty() && events.as_object().is_none_or(|m| m.is_empty()) { continue; }
+            res.push((key, json!({ "edges": Value::Object(edges), "events": events })));
+        }
+        res
+    }
+
     /// Writes `own_updates` to disk (native).
     pub fn save_stores(&self) {
         for (key, out) in self.own_updates() {

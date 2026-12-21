@@ -32,6 +32,24 @@ globalThis.fetch = async (url) => {
     return { ok: true, status: 200, json: async () => JSON.parse(text), text: async () => text };
 };
 
+/**
+ * The Rust engine, the app's default, reads the repository through synchronous
+ * requests, which Node does not have: files are served off disk, and the
+ * server's own calls (/api/...) answer 404, so no kept stores are used and
+ * every word is worked out afresh.
+ */
+globalThis.XMLHttpRequest = class {
+    open(method, url) { this.url = String(url); }
+    send() {
+        const rel = decodeURIComponent(this.url.split('?')[0]).replace(/^\.?\//, '');
+        const file = path.join(root, rel);
+        const found = !rel.startsWith('api/') && fs.existsSync(file) && fs.statSync(file).isFile();
+        this.status = found ? 200 : 404;
+        this.responseText = found ? fs.readFileSync(file, 'utf8') : '';
+    }
+    getResponseHeader() { return null; }
+};
+
 const { buildModel } = await import('../js/model.js');
 const { loadLangConfigs } = await import('../js/lang-project.js');
 const { langSectionsHtml, langViewState } = await import('../js/lang-panel.js');

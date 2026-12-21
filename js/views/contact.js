@@ -3,8 +3,7 @@
  * descent. Borrowings, substrates and superstrates, areal contact, a creole's
  * second parent, a constructed language's sources (Lastnu), and each family's
  * classical stratum. Drawn on a circle with the languages grouped by family,
- * arcs coloured by kind, and listed beneath. It fills out as Phase 5 adds the
- * world's history.
+ * arcs coloured by kind, and listed beneath.
  */
 
 import { esc } from '../views.js';
@@ -60,7 +59,7 @@ export function render(el, ctx) {
 
     const name = (id) => esc(model.byId.get(id)?.name ?? id);
     el.innerHTML = `
-      <div class="views-controls"><span class="hint">${valid.length} contacts between ${ids.length} languages. Phase 5 drafts the world's history (conquests, colonies, trade), which will fill this out.</span></div>
+      <div class="views-controls"><span class="hint">${valid.length} contacts between ${ids.length} languages, as drawn on the chart.</span></div>
       <div class="views-split">
         <div class="views-main"><svg class="contact-svg" viewBox="0 0 660 600">${svg}</svg>
           <div class="views-legend">${Object.values(KINDS).map((k) => `<span class="lg"><i style="background:${k.color}"></i>${k.label}</span>`).join('')}</div></div>

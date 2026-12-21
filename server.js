@@ -302,7 +302,8 @@ async function rustStoreApi(req, res, pathname) {
     if (pathname === '/api/rust/stamps' && req.method === 'GET') {
         // (the chart revision they are of in a header: the body is hashed by the engine as it is, so nothing else goes in it)
         const { engine, fps, rev: of } = fingerprintsNow();
-        res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-chart-rev': String(of) });
+        // (and which build of js/engine.wasm is serving: the finished-state store below is valid for one build only)
+        res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-chart-rev': String(of), 'x-engine-wasm': wasmHash() });
         return res.end(JSON.stringify({ engine, families: fps }));
     }
     if (pathname === '/api/rust/store' && req.method === 'PUT') {
@@ -316,6 +317,78 @@ async function rustStoreApi(req, res, pathname) {
         fs.writeFileSync(tmp, JSON.stringify(body.file));
         fs.renameSync(tmp, file);
         return sendJson(res, 200, { kept: true });
+    }
+    res.writeHead(405); return res.end();
+}
+
+// --- finished languages (js/rust-project.js) -------------------------------------
+// data/cache/rust/states/<stamp>/<id>@<year|end>/<part>.json.gz: a language's state exactly as `world.state` gave it
+// (compact JSON), one file per part (the base, and each key that crosses only when first read), so a language opened
+// again is read instead of evolved again. <stamp> is the page's hash of every family's fingerprint, this build of the
+// engine and the browser's maths (rust-project.js storeStamp): anything that could change a word gives a new stamp, and
+// only the newest STATE_STAMPS_KEPT stamps are kept.
+const STATES_DIR = path.join(ROOT, 'data', 'cache', 'rust', 'states');
+const STATE_STAMPS_KEPT = 2;
+let wasmMemo = { key: '', hash: '' };
+function wasmHash() {
+    const file = path.join(ROOT, 'js', 'engine.wasm');
+    try {
+        const st = fs.statSync(file);
+        const key = `${st.size}.${st.mtimeMs}`;
+        if (wasmMemo.key !== key) wasmMemo = { key, hash: sha1(fs.readFileSync(file)).slice(0, 16) };
+    } catch { wasmMemo = { key: '', hash: 'none' }; }
+    return wasmMemo.hash;
+}
+const STATE_ARG = { s: /^[a-z0-9]{8,40}$/, id: /^[\w-]{1,120}$/, at: /^(end|-?\d{1,6})$/, part: /^[a-zA-Z]{1,24}$/ };
+function statePath(q) {
+    const a = {};
+    for (const [k, re] of Object.entries(STATE_ARG)) { a[k] = String(q.get(k) || ''); if (!re.test(a[k])) return null; }
+    return { dir: path.join(STATES_DIR, a.s), file: path.join(STATES_DIR, a.s, `${a.id}@${a.at}`, `${a.part}.json.gz`) };
+}
+function pruneStates(keep) {
+    let dirs = [];
+    try { dirs = fs.readdirSync(STATES_DIR).map((d) => ({ d, t: fs.statSync(path.join(STATES_DIR, d)).mtimeMs })); } catch { return; }
+    dirs.sort((a, b) => b.t - a.t);
+    for (const { d } of dirs.slice(STATE_STAMPS_KEPT)) if (d !== keep) fs.rm(path.join(STATES_DIR, d), { recursive: true, force: true }, () => {});
+}
+async function rustStateApi(req, res) {
+    const q = new URL(req.url, 'http://x').searchParams;
+    // GET ?s=<stamp>&list=1: which parts are kept under a stamp ({ "<id>@<at>": [parts] }), for the background deriving
+    if (req.method === 'GET' && q.get('list')) {
+        const s = String(q.get('s') || '');
+        if (!STATE_ARG.s.test(s)) return sendJson(res, 400, { error: 'Bad stamp.' });
+        const out = {};
+        try { for (const d of fs.readdirSync(path.join(STATES_DIR, s))) out[d] = fs.readdirSync(path.join(STATES_DIR, s, d)).filter((f) => f.endsWith('.json.gz')).map((f) => f.slice(0, -8)); } catch { /* none yet */ }
+        return sendJson(res, 200, out);
+    }
+    const where = statePath(q);
+    if (!where) return sendJson(res, 400, { error: 'Bad state address.' });
+    if (req.method === 'GET') {
+        // stored gzipped, sent as it is: the browser inflates it
+        fs.readFile(where.file, (err, buf) => {
+            if (err) { res.writeHead(404, { 'cache-control': 'no-store' }); return res.end(); }
+            res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'content-encoding': 'gzip', 'cache-control': 'no-store' });
+            res.end(buf);
+        });
+        return;
+    }
+    if (req.method === 'PUT') {
+        let body;
+        try { body = await readBody(req, 400 * 1024 * 1024); } catch { return sendJson(res, 413, { error: 'Too large.' }); }
+        if (!body.startsWith('{') && body !== 'null') return sendJson(res, 400, { error: 'Not a state.' });
+        const fresh = !fs.existsSync(where.dir);
+        zlib.gzip(body, { level: 4 }, (err, gz) => {
+            if (err) return sendJson(res, 500, { error: err.message });
+            try {
+                fs.mkdirSync(path.dirname(where.file), { recursive: true });
+                const tmp = `${where.file}.${process.pid}.tmp`;
+                fs.writeFileSync(tmp, gz);
+                fs.renameSync(tmp, where.file);
+            } catch (e) { return sendJson(res, 500, { error: e.message }); }
+            if (fresh) pruneStates(path.basename(where.dir));
+            sendJson(res, 200, { kept: true });
+        });
+        return;
     }
     res.writeHead(405); return res.end();
 }
@@ -480,10 +553,12 @@ const server = http.createServer(async (req, res) => {
     if (pathname === '/api/cache/changesets') return changesetsApi(req, res);
     // GET /api/rust/stamps: what the Rust engine's own stores are valid for; PUT /api/rust/store {family, file}: keep one
     if (pathname === '/api/rust/stamps' || pathname === '/api/rust/store') return rustStoreApi(req, res, pathname);
+    // GET/PUT /api/rust/state?s&id&at&part: a finished language's state, kept (rustStateApi)
+    if (pathname === '/api/rust/state') return rustStateApi(req, res);
     if (pathname.startsWith('/api/history/')) return historyApi(pathname, req, res);
     if (pathname.startsWith('/api/scripts/')) return scriptsApi(pathname, req, res);
 
-    serveStatic(pathname, res);
+    serveStatic(pathname, res, req);
 });
 
 // --- the yearly language map (scripts/build-years.py) --------------------------
@@ -791,16 +866,24 @@ async function scriptsApi(pathname, req, res) {
     return sendJson(res, 404, { error: 'No such scripts call.' });
 }
 
-function serveStatic(pathname, res) {
+function serveStatic(pathname, res, req) {
     const rel = pathname === '/' ? '/index.html' : pathname;
     const full = path.resolve(ROOT, '.' + rel);
     if (full !== ROOT && !full.startsWith(ROOT + path.sep)) { res.writeHead(403); return res.end('Forbidden'); }
     const mime = MIME[path.extname(full).toLowerCase()];
     if (!mime) { res.writeHead(404); return res.end('Not found'); }
-    fs.readFile(full, (err, buf) => {
-        if (err) { res.writeHead(404); return res.end('Not found'); }
-        res.writeHead(200, { 'content-type': mime, 'cache-control': 'no-store' });
-        res.end(buf);
+    // the browser keeps a copy and asks each time whether it is still current (no-cache, not no-store): an unchanged
+    // file is a 304 with no body, so a reload does not fetch the 5 MB engine and every module again, and an edited one
+    // is sent at once
+    fs.stat(full, (err, st) => {
+        if (err || !st.isFile()) { res.writeHead(404); return res.end('Not found'); }
+        const etag = `"${st.size.toString(36)}-${st.mtimeMs}"`;
+        if (req?.headers['if-none-match'] === etag) { res.writeHead(304, { etag, 'cache-control': 'no-cache' }); return res.end(); }
+        fs.readFile(full, (err2, buf) => {
+            if (err2) { res.writeHead(404); return res.end('Not found'); }
+            res.writeHead(200, { 'content-type': mime, 'cache-control': 'no-cache', etag });
+            res.end(buf);
+        });
     });
 }
 

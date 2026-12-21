@@ -36,6 +36,7 @@ import { SCRIPTS_CHANGED } from './engine/script/use.js';
 import './speech.js';
 import { BUILDS_CHANGED } from './views.js';
 import { loadLangConfigs } from './lang-project.js';
+import { warmSoon } from './rust-warm.js';
 
 const els = {
     svg: document.getElementById('tree'),
@@ -264,6 +265,8 @@ function rebuild() {
     state.model = buildModel(state.doc);
     // the saved revision this chart is (lang-project.js keeps stored contact for the revision it was stored under)
     state.model.rev = state.rev;
+    // the languages worked out in the background for this chart, a while after it settles (js/rust-warm.js)
+    warmSoon(state.model, state.doc);
     // Drop collapse ids that no longer exist, then lay out with the rest folded.
     for (const id of [...state.collapsed]) if (!state.model.byId.has(id)) state.collapsed.delete(id);
     for (const id of [...state.multi]) if (!state.model.byId.has(id)) state.multi.delete(id);
