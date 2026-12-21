@@ -16,11 +16,12 @@
 import { loadEngine } from './engine-wasm.js';
 import { buildRomanisation } from './engine/phonology/romanise.js';
 import { DERIVATIONS } from './engine/lexicon/derivation.js';
+import { fromIpa, vowel } from './engine/features.js';
 
 let ENGINE = null;
 let opened = null;          // the chart the world was opened on (its JSON text)
 let chartText = '';         // the chart host.read gives as data/languages.json
-const sent = new Map();     // family -> the store text last sent, so an unchanged one is not sent again
+const sent = new Map();     // family -> a hash of the store last sent, so an unchanged one is not sent again (not the text: tens of MB)
 let saveTimer = null;
 /** Above this the instance is replaced (wasm memory never shrinks; 4 GB is the ceiling). */
 const MEMORY_LIMIT = 2.0e9;
@@ -48,6 +49,9 @@ export async function prepareRust() {
     }
 }
 export const rustReady = () => !!ENGINE;
+const counts = { opens: 0, resets: 0, states: 0, saves: 0, openMs: 0, stateMs: 0, saveMs: 0 };
+/** For the console: the instance's memory, and how often the world was opened, reset, asked and saved (and how long). */
+export const rustInfo = () => ({ memory: ENGINE?.memoryBytes() ?? 0, ...counts });
 
 function getText(url) {
     const x = new XMLHttpRequest();
@@ -87,15 +91,45 @@ function ensureWorld(model, presentYear, family) {
     lastFamily = family;
     if (opened === text && !high) return;
     if (opened != null) saveStores();
-    if (high) ENGINE.reset();
+    if (high) { ENGINE.reset(); counts.resets++; }
+    const t0 = performance.now();
     chartText = text;
     let stamps = null;
     try { stamps = JSON.parse(getText('/api/rust/stamps') || 'null'); } catch { /* no stamps: Rust's own stores are not used */ }
     ENGINE.call('world.open', stamps ? { stamps } : {});
     opened = text;
+    counts.opens++;
+    counts.openMs += performance.now() - t0;
 }
 
 const toMap = (a) => (Array.isArray(a) ? new Map(a) : a);
+
+/**
+ * A state's sounds as the JS engine's own phonemes. The module sends a word's sounds as one string (`compact`, as
+ * engine/src/project/cache.rs and js/engine/project.js `compactPhonemes` store them): each sound's IPA, a vowel's
+ * stress, an inferred mark. They are read back with `fromIpa`, the frozen phoneme the JS engine itself would hold,
+ * shared by every word (a fifth the text, and far less memory, than a whole feature set on every sound).
+ */
+const PH = '\u0001', ST = '\u0002', SEP = '\u0003', INF = '\u0004';
+const soundMemo = new Map();
+function soundOf(tok) {
+    let ph = soundMemo.get(tok);
+    if (ph) return ph;
+    const inferred = tok.endsWith(INF);
+    const [ipa, stress] = (inferred ? tok.slice(0, -1) : tok).split(ST);
+    ph = fromIpa(ipa);
+    if (stress) ph = vowel({ ...ph.f, stress: Number(stress) });
+    if (inferred) ph = Object.freeze({ ...ph, inferred: true });
+    soundMemo.set(tok, ph);
+    return ph;
+}
+function sounds(x) {
+    if (typeof x === 'string') return x[0] === PH ? x.slice(1).split(SEP).map(soundOf) : x;
+    if (Array.isArray(x)) { for (let i = 0; i < x.length; i++) x[i] = sounds(x[i]); return x; }
+    if (x && typeof x === 'object') for (const k in x) x[k] = sounds(x[k]);
+    return x;
+}
+const LAZY = ['histories', 'founding'];
 const GLOSS = new Map(DERIVATIONS.map((d) => [d.key, d.gloss]));
 
 /** A romanisation's `spell` from its `map` and `toneMark`: buildRomanisation's own speller, over these tables. */
@@ -125,19 +159,29 @@ function revive(st, model) {
     return st;
 }
 
+function hashOf(text) {
+    let h = 0x811c9dc5;
+    for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619) >>> 0;
+    return h.toString(36);
+}
+
 /** Rust's own stores, sent to the server to keep (only those that changed since last sent). */
 function saveStores() {
     clearTimeout(saveTimer);
     lastSave = Date.now();
+    const t0 = performance.now();
+    counts.saves++;
     if (!ENGINE || opened == null) return;
     let updates = {};
     try { updates = ENGINE.call('world.ownUpdates', null) || {}; } catch { return; }
     for (const [family, file] of Object.entries(updates)) {
         const body = JSON.stringify({ family, file });
-        if (sent.get(family) === body) continue;
-        sent.set(family, body);
+        const sig = `${body.length}.${hashOf(body)}`;
+        if (sent.get(family) === sig) continue;
+        sent.set(family, sig);
         fetch('/api/rust/store', { method: 'PUT', headers: { 'content-type': 'application/json' }, body }).catch(() => sent.delete(family));
     }
+    counts.saveMs += performance.now() - t0;
 }
 
 /**
@@ -153,20 +197,27 @@ export function rustProjectFor(model, rootId, presentYear, config, tree) {
         const key = `${id}@${year ?? 'end'}`;
         if (memo.has(key)) return memo.get(key);
         ensureWorld(model, presentYear, rootId);
-        const ask = { id, omit: ['histories'], ...(year == null ? {} : { year }) };
-        const st = revive(ENGINE.call('world.state', ask), model);
-        if (st) {
-            let histories = null;
-            Object.defineProperty(st, 'histories', {
+        const at = year == null ? {} : { year };
+        const ask = { id, omit: LAZY, compact: true, ...at };
+        const t0 = performance.now();
+        const st = revive(sounds(ENGINE.call('world.state', ask)), model);
+        counts.states++;
+        counts.stateMs += performance.now() - t0;
+        // the histories and the founding state (most of a state's size) cross only when first read
+        if (st) for (const k of LAZY) {
+            let v, had = false;
+            Object.defineProperty(st, k, {
                 configurable: true, enumerable: true,
                 get() {
-                    if (!histories) {
+                    if (!had) {
                         ensureWorld(model, presentYear, rootId);
-                        histories = toMap(ENGINE.call('world.state', { id, keys: ['histories'], ...(year == null ? {} : { year }) })?.histories || []);
+                        const got = sounds(ENGINE.call('world.state', { id, keys: [k], compact: true, ...at }) || {})[k];
+                        v = k === 'histories' ? toMap(got || []) : revive(got, model);
+                        had = true;
                     }
-                    return histories;
+                    return v;
                 },
-                set(v) { histories = v; },
+                set(x) { v = x; had = x != null; },
             });
         }
         memo.set(key, st);

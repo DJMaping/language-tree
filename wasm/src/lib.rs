@@ -258,7 +258,7 @@ pub fn call(name: &str, a: &Value) -> Result<Value, String> {
             json!({ "families": n })
         }
         "world.close" => { WORLD.with(|x| *x.borrow_mut() = None); Value::Null }
-        // {id, year?, keys?, omit?}: a language's state (`stateInWorld(id, year)`, or at the end of its life), only
+        // {id, year?, keys?, omit?, compact?}: a language's state (`stateInWorld(id, year)`, or at the end of its life), only
         // the keys asked for, or all but `omit`
         "world.state" => {
             let w = world()?;
@@ -267,11 +267,13 @@ pub fn call(name: &str, a: &Value) -> Result<Value, String> {
             let Some(st) = st else { return Ok(Value::Null) };
             let keys: Option<Vec<&str>> = a.get("keys").and_then(|k| k.as_array()).map(|k| k.iter().filter_map(|x| x.as_str()).collect());
             let omit: Vec<&str> = a.get("omit").and_then(|k| k.as_array()).map(|k| k.iter().filter_map(|x| x.as_str()).collect()).unwrap_or_default();
+            let compact = truthy(a.get("compact"));
             // only the keys wanted are made JSON (a whole state is tens of megabytes, most of it the histories)
             let mut m = serde_json::Map::new();
             for (k, f) in &st.keys {
                 if keys.as_ref().is_some_and(|ks| !ks.contains(&k.as_str())) || omit.contains(&k.as_str()) { continue; }
-                if let Some(v) = f.to_value() { m.insert(k.clone(), v); }
+                // compact: a word's sounds as one short string (cache.rs `compact`), read back by js/rust-project.js
+                if let Some(v) = f.to_value() { m.insert(k.clone(), if compact { andah_engine::project::cache::compact(&v) } else { v }); }
             }
             Value::Object(m)
         }

@@ -1,6 +1,7 @@
 //! `andah-engine derive <id> [--year Y] [--keys a,b] [--root DIR]`: a language's state from the world, as
 //! scripts/world.js gives it (`projectInWorld(id).stateOf(id)`, or `stateInWorld(id, Y)`; Lastnu as built),
-//! printed as JSON on stdout (only the keys asked for, with `--keys`).
+//! printed as JSON on stdout (only the keys asked for, with `--keys`). `--first a,b`: derive these in the same world
+//! before it (each timed under ANDAH_PROFILE), to see what a world already holding them still has to do.
 use super::world::World;
 use crate::js::stringify;
 use serde_json::Value;
@@ -13,6 +14,10 @@ pub fn derive(args: &[String]) -> bool {
     let mut lap = super::evolve::Lap::new();
     let world = World::load(&root);
     lap.at("world: load");
+    for other in opt("--first").unwrap_or_default().split(',').filter(|x| !x.is_empty()) {
+        let _ = match opt("--year").map(|y| y.parse::<f64>().unwrap_or(f64::NAN)) { Some(y) => world.state_in_world(other, y), None => world.end_state(other) };
+        lap.at(Box::leak(format!("first: {}", other).into_boxed_str()));
+    }
     let res = match opt("--year").map(|y| y.parse::<f64>().unwrap_or(f64::NAN)) {
         Some(y) => world.state_in_world(&id, y),
         None => world.end_state(&id),
