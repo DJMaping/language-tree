@@ -1,0 +1,5204 @@
+{
+  "_readme": "Dialect gradients from the steered history run (sim/src/gradients.rs): each place's dialect position, within its own people, as a colour: the family's colour turned around the hue circle and lighter or darker by the two directions that people's speech varies most in, on an absolute scale (radius = how far a language may spread). Per family and year: spread (people-weighted, in radii), edgeShare (neighbouring places of one people too far apart to be one language) and isoglossShare (past half of that). Made by `andah-sim gradients steered all`; changes no language.",
+  "radius": 0.15000000596046448,
+  "edge": 0.12000000476837158,
+  "years": [
+    {
+      "year": -3000,
+      "file": "-3000.png",
+      "families": [
+        {
+          "name": "Dahen-Kino",
+          "people": 44844875.0,
+          "spread": 2.78,
+          "edgeShare": 0.024,
+          "isoglossShare": 0.33
+        },
+        {
+          "name": "Isu-Omelic",
+          "people": 42654131.0,
+          "spread": 3.2,
+          "edgeShare": 0.048,
+          "isoglossShare": 0.458
+        },
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 38843964.0,
+          "spread": 3.89,
+          "edgeShare": 0.025,
+          "isoglossShare": 0.343
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 27695810.0,
+          "spread": 2.1,
+          "edgeShare": 0.013,
+          "isoglossShare": 0.285
+        },
+        {
+          "name": "Kuhn",
+          "people": 19046711.0,
+          "spread": 1.99,
+          "edgeShare": 0.009,
+          "isoglossShare": 0.265
+        },
+        {
+          "name": "Amnant",
+          "people": 8618220.0,
+          "spread": 1.87,
+          "edgeShare": 0.024,
+          "isoglossShare": 0.408
+        },
+        {
+          "name": "Tainabide",
+          "people": 7872403.0,
+          "spread": 2.33,
+          "edgeShare": 0.005,
+          "isoglossShare": 0.223
+        },
+        {
+          "name": "Irasumi",
+          "people": 4292362.0,
+          "spread": 1.77,
+          "edgeShare": 0.059,
+          "isoglossShare": 0.329
+        },
+        {
+          "name": "Quaians",
+          "people": 4136306.0,
+          "spread": 1.2,
+          "edgeShare": 0.005,
+          "isoglossShare": 0.351
+        },
+        {
+          "name": "older peoples",
+          "people": 1721507.0,
+          "spread": 1.65,
+          "edgeShare": 0.016,
+          "isoglossShare": 0.269
+        },
+        {
+          "name": "Zanalaric",
+          "people": 23116.0,
+          "spread": 0.93,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.088
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 7242.0,
+          "spread": 1.06,
+          "edgeShare": 0.001,
+          "isoglossShare": 0.171
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 7126.0,
+          "spread": 1.56,
+          "edgeShare": 0.023,
+          "isoglossShare": 0.33
+        }
+      ]
+    },
+    {
+      "year": -2900,
+      "file": "-2900.png",
+      "families": [
+        {
+          "name": "Dahen-Kino",
+          "people": 46401624.0,
+          "spread": 2.74,
+          "edgeShare": 0.02,
+          "isoglossShare": 0.335
+        },
+        {
+          "name": "Isu-Omelic",
+          "people": 43607016.0,
+          "spread": 3.27,
+          "edgeShare": 0.062,
+          "isoglossShare": 0.465
+        },
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 41204427.0,
+          "spread": 3.88,
+          "edgeShare": 0.024,
+          "isoglossShare": 0.344
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 29551293.0,
+          "spread": 2.16,
+          "edgeShare": 0.02,
+          "isoglossShare": 0.33
+        },
+        {
+          "name": "Kuhn",
+          "people": 20311261.0,
+          "spread": 2.01,
+          "edgeShare": 0.015,
+          "isoglossShare": 0.278
+        },
+        {
+          "name": "Amnant",
+          "people": 9728673.0,
+          "spread": 1.92,
+          "edgeShare": 0.026,
+          "isoglossShare": 0.4
+        },
+        {
+          "name": "Tainabide",
+          "people": 8219245.0,
+          "spread": 2.33,
+          "edgeShare": 0.003,
+          "isoglossShare": 0.197
+        },
+        {
+          "name": "Quaians",
+          "people": 4550925.0,
+          "spread": 1.19,
+          "edgeShare": 0.017,
+          "isoglossShare": 0.382
+        },
+        {
+          "name": "Irasumi",
+          "people": 4407431.0,
+          "spread": 1.88,
+          "edgeShare": 0.078,
+          "isoglossShare": 0.348
+        },
+        {
+          "name": "older peoples",
+          "people": 1768600.0,
+          "spread": 1.65,
+          "edgeShare": 0.016,
+          "isoglossShare": 0.266
+        },
+        {
+          "name": "Zanalaric",
+          "people": 55527.0,
+          "spread": 1.01,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.138
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 7308.0,
+          "spread": 1.08,
+          "edgeShare": 0.004,
+          "isoglossShare": 0.151
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 7175.0,
+          "spread": 1.37,
+          "edgeShare": 0.016,
+          "isoglossShare": 0.382
+        }
+      ]
+    },
+    {
+      "year": -2800,
+      "file": "-2800.png",
+      "families": [
+        {
+          "name": "Dahen-Kino",
+          "people": 47974188.0,
+          "spread": 2.75,
+          "edgeShare": 0.022,
+          "isoglossShare": 0.338
+        },
+        {
+          "name": "Isu-Omelic",
+          "people": 44583556.0,
+          "spread": 3.28,
+          "edgeShare": 0.064,
+          "isoglossShare": 0.481
+        },
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 43869902.0,
+          "spread": 3.9,
+          "edgeShare": 0.027,
+          "isoglossShare": 0.329
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 31541253.0,
+          "spread": 2.16,
+          "edgeShare": 0.018,
+          "isoglossShare": 0.318
+        },
+        {
+          "name": "Kuhn",
+          "people": 21688424.0,
+          "spread": 2.03,
+          "edgeShare": 0.01,
+          "isoglossShare": 0.274
+        },
+        {
+          "name": "Amnant",
+          "people": 10862102.0,
+          "spread": 1.85,
+          "edgeShare": 0.014,
+          "isoglossShare": 0.34
+        },
+        {
+          "name": "Tainabide",
+          "people": 8575839.0,
+          "spread": 2.4,
+          "edgeShare": 0.002,
+          "isoglossShare": 0.182
+        },
+        {
+          "name": "Quaians",
+          "people": 4976934.0,
+          "spread": 1.19,
+          "edgeShare": 0.006,
+          "isoglossShare": 0.29
+        },
+        {
+          "name": "Irasumi",
+          "people": 4548081.0,
+          "spread": 1.85,
+          "edgeShare": 0.06,
+          "isoglossShare": 0.345
+        },
+        {
+          "name": "older peoples",
+          "people": 1786148.0,
+          "spread": 1.66,
+          "edgeShare": 0.014,
+          "isoglossShare": 0.261
+        },
+        {
+          "name": "Zanalaric",
+          "people": 124741.0,
+          "spread": 0.88,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.095
+        },
+        {
+          "name": "Arten",
+          "people": 13231.0,
+          "spread": 0.22,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.0
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 7413.0,
+          "spread": 1.2,
+          "edgeShare": 0.004,
+          "isoglossShare": 0.206
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 7253.0,
+          "spread": 1.43,
+          "edgeShare": 0.01,
+          "isoglossShare": 0.317
+        }
+      ]
+    },
+    {
+      "year": -2700,
+      "file": "-2700.png",
+      "families": [
+        {
+          "name": "Dahen-Kino",
+          "people": 49601934.0,
+          "spread": 2.74,
+          "edgeShare": 0.023,
+          "isoglossShare": 0.352
+        },
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 46590222.0,
+          "spread": 3.98,
+          "edgeShare": 0.023,
+          "isoglossShare": 0.33
+        },
+        {
+          "name": "Isu-Omelic",
+          "people": 45558454.0,
+          "spread": 3.27,
+          "edgeShare": 0.055,
+          "isoglossShare": 0.484
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 33651454.0,
+          "spread": 2.17,
+          "edgeShare": 0.016,
+          "isoglossShare": 0.315
+        },
+        {
+          "name": "Kuhn",
+          "people": 23174186.0,
+          "spread": 2.1,
+          "edgeShare": 0.009,
+          "isoglossShare": 0.282
+        },
+        {
+          "name": "Amnant",
+          "people": 11989350.0,
+          "spread": 1.87,
+          "edgeShare": 0.015,
+          "isoglossShare": 0.339
+        },
+        {
+          "name": "Tainabide",
+          "people": 8905995.0,
+          "spread": 2.35,
+          "edgeShare": 0.003,
+          "isoglossShare": 0.183
+        },
+        {
+          "name": "Quaians",
+          "people": 5452886.0,
+          "spread": 1.26,
+          "edgeShare": 0.007,
+          "isoglossShare": 0.324
+        },
+        {
+          "name": "Irasumi",
+          "people": 4724632.0,
+          "spread": 1.61,
+          "edgeShare": 0.038,
+          "isoglossShare": 0.338
+        },
+        {
+          "name": "older peoples",
+          "people": 1830588.0,
+          "spread": 1.68,
+          "edgeShare": 0.015,
+          "isoglossShare": 0.263
+        },
+        {
+          "name": "Zanalaric",
+          "people": 234340.0,
+          "spread": 0.9,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.095
+        },
+        {
+          "name": "Arten",
+          "people": 43111.0,
+          "spread": 0.47,
+          "edgeShare": 0.014,
+          "isoglossShare": 0.163
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 7454.0,
+          "spread": 1.34,
+          "edgeShare": 0.002,
+          "isoglossShare": 0.154
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 7281.0,
+          "spread": 1.54,
+          "edgeShare": 0.016,
+          "isoglossShare": 0.355
+        }
+      ]
+    },
+    {
+      "year": -2600,
+      "file": "-2600.png",
+      "families": [
+        {
+          "name": "Dahen-Kino",
+          "people": 51731291.0,
+          "spread": 2.75,
+          "edgeShare": 0.028,
+          "isoglossShare": 0.327
+        },
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 49507926.0,
+          "spread": 4.05,
+          "edgeShare": 0.024,
+          "isoglossShare": 0.341
+        },
+        {
+          "name": "Isu-Omelic",
+          "people": 46560727.0,
+          "spread": 3.27,
+          "edgeShare": 0.057,
+          "isoglossShare": 0.463
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 35860780.0,
+          "spread": 2.17,
+          "edgeShare": 0.014,
+          "isoglossShare": 0.305
+        },
+        {
+          "name": "Kuhn",
+          "people": 24772861.0,
+          "spread": 2.04,
+          "edgeShare": 0.009,
+          "isoglossShare": 0.279
+        },
+        {
+          "name": "Amnant",
+          "people": 13089929.0,
+          "spread": 1.99,
+          "edgeShare": 0.021,
+          "isoglossShare": 0.364
+        },
+        {
+          "name": "Tainabide",
+          "people": 9261575.0,
+          "spread": 2.38,
+          "edgeShare": 0.004,
+          "isoglossShare": 0.195
+        },
+        {
+          "name": "Quaians",
+          "people": 5929710.0,
+          "spread": 1.25,
+          "edgeShare": 0.017,
+          "isoglossShare": 0.379
+        },
+        {
+          "name": "Irasumi",
+          "people": 4833655.0,
+          "spread": 1.69,
+          "edgeShare": 0.033,
+          "isoglossShare": 0.365
+        },
+        {
+          "name": "older peoples",
+          "people": 1849115.0,
+          "spread": 1.69,
+          "edgeShare": 0.018,
+          "isoglossShare": 0.266
+        },
+        {
+          "name": "Zanalaric",
+          "people": 398835.0,
+          "spread": 0.8,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.084
+        },
+        {
+          "name": "Arten",
+          "people": 116748.0,
+          "spread": 0.6,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.196
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 7513.0,
+          "spread": 1.29,
+          "edgeShare": 0.006,
+          "isoglossShare": 0.202
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 7281.0,
+          "spread": 1.32,
+          "edgeShare": 0.003,
+          "isoglossShare": 0.292
+        }
+      ]
+    },
+    {
+      "year": -2500,
+      "file": "-2500.png",
+      "families": [
+        {
+          "name": "Dahen-Kino",
+          "people": 53510423.0,
+          "spread": 2.84,
+          "edgeShare": 0.029,
+          "isoglossShare": 0.345
+        },
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 53240250.0,
+          "spread": 4.07,
+          "edgeShare": 0.026,
+          "isoglossShare": 0.374
+        },
+        {
+          "name": "Isu-Omelic",
+          "people": 47566334.0,
+          "spread": 3.28,
+          "edgeShare": 0.063,
+          "isoglossShare": 0.446
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 38179705.0,
+          "spread": 2.15,
+          "edgeShare": 0.016,
+          "isoglossShare": 0.287
+        },
+        {
+          "name": "Kuhn",
+          "people": 26471984.0,
+          "spread": 2.12,
+          "edgeShare": 0.016,
+          "isoglossShare": 0.279
+        },
+        {
+          "name": "Amnant",
+          "people": 14170702.0,
+          "spread": 1.93,
+          "edgeShare": 0.015,
+          "isoglossShare": 0.371
+        },
+        {
+          "name": "Tainabide",
+          "people": 9633479.0,
+          "spread": 2.26,
+          "edgeShare": 0.004,
+          "isoglossShare": 0.172
+        },
+        {
+          "name": "Quaians",
+          "people": 6413362.0,
+          "spread": 1.18,
+          "edgeShare": 0.009,
+          "isoglossShare": 0.305
+        },
+        {
+          "name": "Irasumi",
+          "people": 4940917.0,
+          "spread": 1.57,
+          "edgeShare": 0.034,
+          "isoglossShare": 0.335
+        },
+        {
+          "name": "older peoples",
+          "people": 1864446.0,
+          "spread": 1.67,
+          "edgeShare": 0.018,
+          "isoglossShare": 0.263
+        },
+        {
+          "name": "Zanalaric",
+          "people": 615988.0,
+          "spread": 0.86,
+          "edgeShare": 0.001,
+          "isoglossShare": 0.1
+        },
+        {
+          "name": "Arten",
+          "people": 280946.0,
+          "spread": 0.58,
+          "edgeShare": 0.007,
+          "isoglossShare": 0.22
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 7567.0,
+          "spread": 1.15,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.113
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 7309.0,
+          "spread": 1.15,
+          "edgeShare": 0.009,
+          "isoglossShare": 0.208
+        }
+      ]
+    },
+    {
+      "year": -2400,
+      "file": "-2400.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 56741404.0,
+          "spread": 4.13,
+          "edgeShare": 0.022,
+          "isoglossShare": 0.359
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 55280703.0,
+          "spread": 2.93,
+          "edgeShare": 0.036,
+          "isoglossShare": 0.359
+        },
+        {
+          "name": "Isu-Omelic",
+          "people": 48583820.0,
+          "spread": 3.24,
+          "edgeShare": 0.053,
+          "isoglossShare": 0.441
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 40617623.0,
+          "spread": 2.14,
+          "edgeShare": 0.011,
+          "isoglossShare": 0.296
+        },
+        {
+          "name": "Kuhn",
+          "people": 28257692.0,
+          "spread": 2.13,
+          "edgeShare": 0.019,
+          "isoglossShare": 0.321
+        },
+        {
+          "name": "Amnant",
+          "people": 15239633.0,
+          "spread": 1.9,
+          "edgeShare": 0.015,
+          "isoglossShare": 0.335
+        },
+        {
+          "name": "Tainabide",
+          "people": 10024497.0,
+          "spread": 2.31,
+          "edgeShare": 0.005,
+          "isoglossShare": 0.19
+        },
+        {
+          "name": "Quaians",
+          "people": 6867691.0,
+          "spread": 1.27,
+          "edgeShare": 0.012,
+          "isoglossShare": 0.314
+        },
+        {
+          "name": "Irasumi",
+          "people": 5047276.0,
+          "spread": 1.7,
+          "edgeShare": 0.06,
+          "isoglossShare": 0.318
+        },
+        {
+          "name": "older peoples",
+          "people": 1889791.0,
+          "spread": 1.67,
+          "edgeShare": 0.017,
+          "isoglossShare": 0.263
+        },
+        {
+          "name": "Zanalaric",
+          "people": 878714.0,
+          "spread": 0.93,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.084
+        },
+        {
+          "name": "Arten",
+          "people": 597644.0,
+          "spread": 0.7,
+          "edgeShare": 0.03,
+          "isoglossShare": 0.304
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 7607.0,
+          "spread": 1.36,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.183
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 7334.0,
+          "spread": 1.24,
+          "edgeShare": 0.006,
+          "isoglossShare": 0.35
+        }
+      ]
+    },
+    {
+      "year": -2300,
+      "file": "-2300.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 60194482.0,
+          "spread": 4.18,
+          "edgeShare": 0.024,
+          "isoglossShare": 0.351
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 57056881.0,
+          "spread": 2.92,
+          "edgeShare": 0.031,
+          "isoglossShare": 0.36
+        },
+        {
+          "name": "Isu-Omelic",
+          "people": 49603059.0,
+          "spread": 3.25,
+          "edgeShare": 0.059,
+          "isoglossShare": 0.455
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 43178359.0,
+          "spread": 2.21,
+          "edgeShare": 0.015,
+          "isoglossShare": 0.303
+        },
+        {
+          "name": "Kuhn",
+          "people": 30132708.0,
+          "spread": 2.26,
+          "edgeShare": 0.02,
+          "isoglossShare": 0.313
+        },
+        {
+          "name": "Amnant",
+          "people": 16280678.0,
+          "spread": 2.13,
+          "edgeShare": 0.018,
+          "isoglossShare": 0.358
+        },
+        {
+          "name": "Tainabide",
+          "people": 10379607.0,
+          "spread": 2.35,
+          "edgeShare": 0.007,
+          "isoglossShare": 0.193
+        },
+        {
+          "name": "Quaians",
+          "people": 7366485.0,
+          "spread": 1.28,
+          "edgeShare": 0.013,
+          "isoglossShare": 0.324
+        },
+        {
+          "name": "Irasumi",
+          "people": 5153754.0,
+          "spread": 1.52,
+          "edgeShare": 0.036,
+          "isoglossShare": 0.322
+        },
+        {
+          "name": "older peoples",
+          "people": 1934258.0,
+          "spread": 1.66,
+          "edgeShare": 0.017,
+          "isoglossShare": 0.258
+        },
+        {
+          "name": "Zanalaric",
+          "people": 1168774.0,
+          "spread": 1.25,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.141
+        },
+        {
+          "name": "Arten",
+          "people": 1104872.0,
+          "spread": 0.68,
+          "edgeShare": 0.027,
+          "isoglossShare": 0.219
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 7626.0,
+          "spread": 1.42,
+          "edgeShare": 0.005,
+          "isoglossShare": 0.19
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 7348.0,
+          "spread": 1.32,
+          "edgeShare": 0.018,
+          "isoglossShare": 0.309
+        }
+      ]
+    },
+    {
+      "year": -2200,
+      "file": "-2200.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 63939494.0,
+          "spread": 4.23,
+          "edgeShare": 0.03,
+          "isoglossShare": 0.37
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 58832841.0,
+          "spread": 2.95,
+          "edgeShare": 0.028,
+          "isoglossShare": 0.357
+        },
+        {
+          "name": "Isu-Omelic",
+          "people": 50652387.0,
+          "spread": 3.17,
+          "edgeShare": 0.048,
+          "isoglossShare": 0.47
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 45816014.0,
+          "spread": 2.23,
+          "edgeShare": 0.02,
+          "isoglossShare": 0.31
+        },
+        {
+          "name": "Kuhn",
+          "people": 32099177.0,
+          "spread": 2.21,
+          "edgeShare": 0.013,
+          "isoglossShare": 0.291
+        },
+        {
+          "name": "Amnant",
+          "people": 17348797.0,
+          "spread": 2.1,
+          "edgeShare": 0.018,
+          "isoglossShare": 0.401
+        },
+        {
+          "name": "Tainabide",
+          "people": 10787629.0,
+          "spread": 2.48,
+          "edgeShare": 0.007,
+          "isoglossShare": 0.217
+        },
+        {
+          "name": "Quaians",
+          "people": 7813197.0,
+          "spread": 1.33,
+          "edgeShare": 0.012,
+          "isoglossShare": 0.32
+        },
+        {
+          "name": "Irasumi",
+          "people": 5291791.0,
+          "spread": 1.55,
+          "edgeShare": 0.033,
+          "isoglossShare": 0.335
+        },
+        {
+          "name": "older peoples",
+          "people": 1960316.0,
+          "spread": 1.67,
+          "edgeShare": 0.016,
+          "isoglossShare": 0.256
+        },
+        {
+          "name": "Arten",
+          "people": 1827542.0,
+          "spread": 0.86,
+          "edgeShare": 0.03,
+          "isoglossShare": 0.334
+        },
+        {
+          "name": "Zanalaric",
+          "people": 1478867.0,
+          "spread": 1.49,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.151
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 7699.0,
+          "spread": 1.33,
+          "edgeShare": 0.005,
+          "isoglossShare": 0.217
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 7354.0,
+          "spread": 1.44,
+          "edgeShare": 0.026,
+          "isoglossShare": 0.348
+        }
+      ]
+    },
+    {
+      "year": -2100,
+      "file": "-2100.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 67810219.0,
+          "spread": 4.28,
+          "edgeShare": 0.032,
+          "isoglossShare": 0.352
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 60636219.0,
+          "spread": 2.94,
+          "edgeShare": 0.029,
+          "isoglossShare": 0.37
+        },
+        {
+          "name": "Isu-Omelic",
+          "people": 51702163.0,
+          "spread": 3.26,
+          "edgeShare": 0.052,
+          "isoglossShare": 0.441
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 48523787.0,
+          "spread": 2.31,
+          "edgeShare": 0.019,
+          "isoglossShare": 0.336
+        },
+        {
+          "name": "Kuhn",
+          "people": 34162289.0,
+          "spread": 2.19,
+          "edgeShare": 0.008,
+          "isoglossShare": 0.287
+        },
+        {
+          "name": "Amnant",
+          "people": 18406481.0,
+          "spread": 2.18,
+          "edgeShare": 0.032,
+          "isoglossShare": 0.422
+        },
+        {
+          "name": "Tainabide",
+          "people": 11215155.0,
+          "spread": 2.49,
+          "edgeShare": 0.007,
+          "isoglossShare": 0.227
+        },
+        {
+          "name": "Quaians",
+          "people": 8242857.0,
+          "spread": 1.39,
+          "edgeShare": 0.006,
+          "isoglossShare": 0.322
+        },
+        {
+          "name": "Irasumi",
+          "people": 5434871.0,
+          "spread": 1.64,
+          "edgeShare": 0.035,
+          "isoglossShare": 0.35
+        },
+        {
+          "name": "Arten",
+          "people": 2771639.0,
+          "spread": 1.01,
+          "edgeShare": 0.036,
+          "isoglossShare": 0.301
+        },
+        {
+          "name": "older peoples",
+          "people": 1991713.0,
+          "spread": 1.68,
+          "edgeShare": 0.017,
+          "isoglossShare": 0.258
+        },
+        {
+          "name": "Zanalaric",
+          "people": 1805179.0,
+          "spread": 1.45,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.114
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 7719.0,
+          "spread": 1.23,
+          "edgeShare": 0.001,
+          "isoglossShare": 0.227
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 7366.0,
+          "spread": 1.46,
+          "edgeShare": 0.042,
+          "isoglossShare": 0.333
+        }
+      ]
+    },
+    {
+      "year": -2000,
+      "file": "-2000.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 71557011.0,
+          "spread": 4.3,
+          "edgeShare": 0.034,
+          "isoglossShare": 0.348
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 62480040.0,
+          "spread": 2.95,
+          "edgeShare": 0.032,
+          "isoglossShare": 0.369
+        },
+        {
+          "name": "Isu-Omelic",
+          "people": 52766325.0,
+          "spread": 3.32,
+          "edgeShare": 0.061,
+          "isoglossShare": 0.458
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 51264330.0,
+          "spread": 2.33,
+          "edgeShare": 0.02,
+          "isoglossShare": 0.349
+        },
+        {
+          "name": "Kuhn",
+          "people": 36322470.0,
+          "spread": 2.28,
+          "edgeShare": 0.015,
+          "isoglossShare": 0.309
+        },
+        {
+          "name": "Amnant",
+          "people": 19487130.0,
+          "spread": 2.17,
+          "edgeShare": 0.012,
+          "isoglossShare": 0.397
+        },
+        {
+          "name": "Tainabide",
+          "people": 11614586.0,
+          "spread": 2.45,
+          "edgeShare": 0.004,
+          "isoglossShare": 0.186
+        },
+        {
+          "name": "Quaians",
+          "people": 8705092.0,
+          "spread": 1.54,
+          "edgeShare": 0.012,
+          "isoglossShare": 0.349
+        },
+        {
+          "name": "Irasumi",
+          "people": 5549406.0,
+          "spread": 1.67,
+          "edgeShare": 0.049,
+          "isoglossShare": 0.346
+        },
+        {
+          "name": "Arten",
+          "people": 3929241.0,
+          "spread": 1.0,
+          "edgeShare": 0.014,
+          "isoglossShare": 0.264
+        },
+        {
+          "name": "Zanalaric",
+          "people": 2129982.0,
+          "spread": 1.66,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.111
+        },
+        {
+          "name": "older peoples",
+          "people": 2022898.0,
+          "spread": 1.68,
+          "edgeShare": 0.017,
+          "isoglossShare": 0.259
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 7835.0,
+          "spread": 1.08,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.172
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 7396.0,
+          "spread": 1.3,
+          "edgeShare": 0.036,
+          "isoglossShare": 0.356
+        }
+      ]
+    },
+    {
+      "year": -1900,
+      "file": "-1900.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 75244851.0,
+          "spread": 4.36,
+          "edgeShare": 0.029,
+          "isoglossShare": 0.375
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 64331846.0,
+          "spread": 2.93,
+          "edgeShare": 0.036,
+          "isoglossShare": 0.374
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 54030002.0,
+          "spread": 2.38,
+          "edgeShare": 0.024,
+          "isoglossShare": 0.355
+        },
+        {
+          "name": "Isu-Omelic",
+          "people": 53839398.0,
+          "spread": 3.28,
+          "edgeShare": 0.058,
+          "isoglossShare": 0.438
+        },
+        {
+          "name": "Kuhn",
+          "people": 38584739.0,
+          "spread": 2.37,
+          "edgeShare": 0.015,
+          "isoglossShare": 0.308
+        },
+        {
+          "name": "Amnant",
+          "people": 20566547.0,
+          "spread": 2.24,
+          "edgeShare": 0.02,
+          "isoglossShare": 0.403
+        },
+        {
+          "name": "Tainabide",
+          "people": 12024837.0,
+          "spread": 2.42,
+          "edgeShare": 0.006,
+          "isoglossShare": 0.208
+        },
+        {
+          "name": "Quaians",
+          "people": 9155044.0,
+          "spread": 1.49,
+          "edgeShare": 0.011,
+          "isoglossShare": 0.332
+        },
+        {
+          "name": "Irasumi",
+          "people": 5669073.0,
+          "spread": 1.74,
+          "edgeShare": 0.047,
+          "isoglossShare": 0.366
+        },
+        {
+          "name": "Arten",
+          "people": 5356307.0,
+          "spread": 1.04,
+          "edgeShare": 0.018,
+          "isoglossShare": 0.279
+        },
+        {
+          "name": "Zanalaric",
+          "people": 2446926.0,
+          "spread": 1.77,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.133
+        },
+        {
+          "name": "older peoples",
+          "people": 2048235.0,
+          "spread": 1.74,
+          "edgeShare": 0.017,
+          "isoglossShare": 0.259
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 7879.0,
+          "spread": 1.2,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.198
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 7446.0,
+          "spread": 1.31,
+          "edgeShare": 0.027,
+          "isoglossShare": 0.335
+        }
+      ]
+    },
+    {
+      "year": -1800,
+      "file": "-1800.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 78718448.0,
+          "spread": 4.36,
+          "edgeShare": 0.025,
+          "isoglossShare": 0.353
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 66421270.0,
+          "spread": 2.96,
+          "edgeShare": 0.039,
+          "isoglossShare": 0.36
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 56786072.0,
+          "spread": 2.35,
+          "edgeShare": 0.02,
+          "isoglossShare": 0.358
+        },
+        {
+          "name": "Isu-Omelic",
+          "people": 54923983.0,
+          "spread": 3.32,
+          "edgeShare": 0.069,
+          "isoglossShare": 0.458
+        },
+        {
+          "name": "Kuhn",
+          "people": 40950660.0,
+          "spread": 2.45,
+          "edgeShare": 0.015,
+          "isoglossShare": 0.325
+        },
+        {
+          "name": "Amnant",
+          "people": 21665387.0,
+          "spread": 2.16,
+          "edgeShare": 0.022,
+          "isoglossShare": 0.415
+        },
+        {
+          "name": "Tainabide",
+          "people": 12375826.0,
+          "spread": 2.41,
+          "edgeShare": 0.005,
+          "isoglossShare": 0.199
+        },
+        {
+          "name": "Quaians",
+          "people": 9650576.0,
+          "spread": 1.59,
+          "edgeShare": 0.015,
+          "isoglossShare": 0.347
+        },
+        {
+          "name": "Arten",
+          "people": 7313421.0,
+          "spread": 1.22,
+          "edgeShare": 0.03,
+          "isoglossShare": 0.284
+        },
+        {
+          "name": "Irasumi",
+          "people": 5728481.0,
+          "spread": 1.78,
+          "edgeShare": 0.058,
+          "isoglossShare": 0.322
+        },
+        {
+          "name": "Zanalaric",
+          "people": 2763630.0,
+          "spread": 1.78,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.122
+        },
+        {
+          "name": "older peoples",
+          "people": 2080723.0,
+          "spread": 1.76,
+          "edgeShare": 0.016,
+          "isoglossShare": 0.258
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 7976.0,
+          "spread": 1.21,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.219
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 7446.0,
+          "spread": 1.41,
+          "edgeShare": 0.024,
+          "isoglossShare": 0.314
+        }
+      ]
+    },
+    {
+      "year": -1700,
+      "file": "-1700.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 81534016.0,
+          "spread": 4.33,
+          "edgeShare": 0.024,
+          "isoglossShare": 0.349
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 68681273.0,
+          "spread": 2.99,
+          "edgeShare": 0.038,
+          "isoglossShare": 0.365
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 59511564.0,
+          "spread": 2.41,
+          "edgeShare": 0.029,
+          "isoglossShare": 0.372
+        },
+        {
+          "name": "Isu-Omelic",
+          "people": 56035967.0,
+          "spread": 3.34,
+          "edgeShare": 0.059,
+          "isoglossShare": 0.459
+        },
+        {
+          "name": "Kuhn",
+          "people": 43396732.0,
+          "spread": 2.49,
+          "edgeShare": 0.015,
+          "isoglossShare": 0.313
+        },
+        {
+          "name": "Amnant",
+          "people": 22723875.0,
+          "spread": 2.16,
+          "edgeShare": 0.018,
+          "isoglossShare": 0.361
+        },
+        {
+          "name": "Tainabide",
+          "people": 12785282.0,
+          "spread": 2.42,
+          "edgeShare": 0.007,
+          "isoglossShare": 0.213
+        },
+        {
+          "name": "Quaians",
+          "people": 10120735.0,
+          "spread": 1.69,
+          "edgeShare": 0.013,
+          "isoglossShare": 0.377
+        },
+        {
+          "name": "Arten",
+          "people": 9939527.0,
+          "spread": 1.33,
+          "edgeShare": 0.021,
+          "isoglossShare": 0.298
+        },
+        {
+          "name": "Irasumi",
+          "people": 5826629.0,
+          "spread": 1.94,
+          "edgeShare": 0.068,
+          "isoglossShare": 0.362
+        },
+        {
+          "name": "Zanalaric",
+          "people": 3096304.0,
+          "spread": 1.79,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.103
+        },
+        {
+          "name": "older peoples",
+          "people": 2082457.0,
+          "spread": 1.81,
+          "edgeShare": 0.018,
+          "isoglossShare": 0.266
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 8051.0,
+          "spread": 1.3,
+          "edgeShare": 0.004,
+          "isoglossShare": 0.212
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 7506.0,
+          "spread": 1.29,
+          "edgeShare": 0.022,
+          "isoglossShare": 0.334
+        }
+      ]
+    },
+    {
+      "year": -1600,
+      "file": "-1600.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 84825677.0,
+          "spread": 4.32,
+          "edgeShare": 0.02,
+          "isoglossShare": 0.329
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 71790674.0,
+          "spread": 2.92,
+          "edgeShare": 0.029,
+          "isoglossShare": 0.361
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 62183139.0,
+          "spread": 2.37,
+          "edgeShare": 0.022,
+          "isoglossShare": 0.365
+        },
+        {
+          "name": "Isu-Omelic",
+          "people": 57138816.0,
+          "spread": 3.33,
+          "edgeShare": 0.064,
+          "isoglossShare": 0.44
+        },
+        {
+          "name": "Kuhn",
+          "people": 45900560.0,
+          "spread": 2.5,
+          "edgeShare": 0.015,
+          "isoglossShare": 0.296
+        },
+        {
+          "name": "Amnant",
+          "people": 23749030.0,
+          "spread": 2.12,
+          "edgeShare": 0.023,
+          "isoglossShare": 0.396
+        },
+        {
+          "name": "Tainabide",
+          "people": 13136519.0,
+          "spread": 2.55,
+          "edgeShare": 0.008,
+          "isoglossShare": 0.205
+        },
+        {
+          "name": "Arten",
+          "people": 11823003.0,
+          "spread": 1.27,
+          "edgeShare": 0.018,
+          "isoglossShare": 0.283
+        },
+        {
+          "name": "Quaians",
+          "people": 10649507.0,
+          "spread": 1.63,
+          "edgeShare": 0.012,
+          "isoglossShare": 0.337
+        },
+        {
+          "name": "Irasumi",
+          "people": 6091409.0,
+          "spread": 1.95,
+          "edgeShare": 0.075,
+          "isoglossShare": 0.318
+        },
+        {
+          "name": "Zanalaric",
+          "people": 3444317.0,
+          "spread": 1.96,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.102
+        },
+        {
+          "name": "older peoples",
+          "people": 2104885.0,
+          "spread": 1.81,
+          "edgeShare": 0.02,
+          "isoglossShare": 0.265
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 8100.0,
+          "spread": 1.29,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.186
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 7506.0,
+          "spread": 1.37,
+          "edgeShare": 0.033,
+          "isoglossShare": 0.316
+        }
+      ]
+    },
+    {
+      "year": -1500,
+      "file": "-1500.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 88251575.0,
+          "spread": 4.33,
+          "edgeShare": 0.023,
+          "isoglossShare": 0.344
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 75340350.0,
+          "spread": 2.99,
+          "edgeShare": 0.04,
+          "isoglossShare": 0.376
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 64900671.0,
+          "spread": 2.41,
+          "edgeShare": 0.026,
+          "isoglossShare": 0.338
+        },
+        {
+          "name": "Isu-Omelic",
+          "people": 58279967.0,
+          "spread": 3.31,
+          "edgeShare": 0.065,
+          "isoglossShare": 0.432
+        },
+        {
+          "name": "Kuhn",
+          "people": 48349730.0,
+          "spread": 2.48,
+          "edgeShare": 0.014,
+          "isoglossShare": 0.322
+        },
+        {
+          "name": "Amnant",
+          "people": 24686137.0,
+          "spread": 2.14,
+          "edgeShare": 0.017,
+          "isoglossShare": 0.376
+        },
+        {
+          "name": "Arten",
+          "people": 14223309.0,
+          "spread": 1.31,
+          "edgeShare": 0.017,
+          "isoglossShare": 0.292
+        },
+        {
+          "name": "Tainabide",
+          "people": 13480416.0,
+          "spread": 2.56,
+          "edgeShare": 0.007,
+          "isoglossShare": 0.207
+        },
+        {
+          "name": "Quaians",
+          "people": 11205269.0,
+          "spread": 1.68,
+          "edgeShare": 0.025,
+          "isoglossShare": 0.341
+        },
+        {
+          "name": "Irasumi",
+          "people": 5777383.0,
+          "spread": 1.89,
+          "edgeShare": 0.064,
+          "isoglossShare": 0.326
+        },
+        {
+          "name": "Zanalaric",
+          "people": 3817337.0,
+          "spread": 2.0,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.132
+        },
+        {
+          "name": "older peoples",
+          "people": 2111879.0,
+          "spread": 1.79,
+          "edgeShare": 0.017,
+          "isoglossShare": 0.263
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 8304.0,
+          "spread": 1.16,
+          "edgeShare": 0.001,
+          "isoglossShare": 0.163
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 7538.0,
+          "spread": 1.3,
+          "edgeShare": 0.016,
+          "isoglossShare": 0.334
+        }
+      ]
+    },
+    {
+      "year": -1400,
+      "file": "-1400.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 92132870.0,
+          "spread": 4.37,
+          "edgeShare": 0.023,
+          "isoglossShare": 0.338
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 79113798.0,
+          "spread": 3.06,
+          "edgeShare": 0.048,
+          "isoglossShare": 0.356
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 67603250.0,
+          "spread": 2.42,
+          "edgeShare": 0.03,
+          "isoglossShare": 0.347
+        },
+        {
+          "name": "Isu-Omelic",
+          "people": 59414063.0,
+          "spread": 3.27,
+          "edgeShare": 0.07,
+          "isoglossShare": 0.433
+        },
+        {
+          "name": "Kuhn",
+          "people": 50846286.0,
+          "spread": 2.48,
+          "edgeShare": 0.017,
+          "isoglossShare": 0.322
+        },
+        {
+          "name": "Amnant",
+          "people": 25613727.0,
+          "spread": 2.2,
+          "edgeShare": 0.018,
+          "isoglossShare": 0.397
+        },
+        {
+          "name": "Arten",
+          "people": 16650781.0,
+          "spread": 1.3,
+          "edgeShare": 0.019,
+          "isoglossShare": 0.271
+        },
+        {
+          "name": "Tainabide",
+          "people": 13820315.0,
+          "spread": 2.51,
+          "edgeShare": 0.003,
+          "isoglossShare": 0.18
+        },
+        {
+          "name": "Quaians",
+          "people": 11774730.0,
+          "spread": 1.7,
+          "edgeShare": 0.017,
+          "isoglossShare": 0.328
+        },
+        {
+          "name": "Irasumi",
+          "people": 4788454.0,
+          "spread": 1.85,
+          "edgeShare": 0.048,
+          "isoglossShare": 0.288
+        },
+        {
+          "name": "Zanalaric",
+          "people": 4222609.0,
+          "spread": 2.0,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.143
+        },
+        {
+          "name": "older peoples",
+          "people": 2134741.0,
+          "spread": 1.79,
+          "edgeShare": 0.016,
+          "isoglossShare": 0.261
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 9016.0,
+          "spread": 1.35,
+          "edgeShare": 0.002,
+          "isoglossShare": 0.216
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 7592.0,
+          "spread": 1.24,
+          "edgeShare": 0.014,
+          "isoglossShare": 0.261
+        }
+      ]
+    },
+    {
+      "year": -1300,
+      "file": "-1300.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 95945565.0,
+          "spread": 4.43,
+          "edgeShare": 0.026,
+          "isoglossShare": 0.329
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 81857446.0,
+          "spread": 2.97,
+          "edgeShare": 0.038,
+          "isoglossShare": 0.377
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 70533200.0,
+          "spread": 2.54,
+          "edgeShare": 0.028,
+          "isoglossShare": 0.384
+        },
+        {
+          "name": "Isu-Omelic",
+          "people": 60575586.0,
+          "spread": 3.24,
+          "edgeShare": 0.067,
+          "isoglossShare": 0.45
+        },
+        {
+          "name": "Kuhn",
+          "people": 53285837.0,
+          "spread": 2.47,
+          "edgeShare": 0.014,
+          "isoglossShare": 0.325
+        },
+        {
+          "name": "Amnant",
+          "people": 26460945.0,
+          "spread": 2.15,
+          "edgeShare": 0.014,
+          "isoglossShare": 0.378
+        },
+        {
+          "name": "Arten",
+          "people": 19167913.0,
+          "spread": 1.56,
+          "edgeShare": 0.037,
+          "isoglossShare": 0.288
+        },
+        {
+          "name": "Tainabide",
+          "people": 14100884.0,
+          "spread": 2.53,
+          "edgeShare": 0.002,
+          "isoglossShare": 0.179
+        },
+        {
+          "name": "Quaians",
+          "people": 12406089.0,
+          "spread": 1.8,
+          "edgeShare": 0.022,
+          "isoglossShare": 0.324
+        },
+        {
+          "name": "Irasumi",
+          "people": 4656469.0,
+          "spread": 1.91,
+          "edgeShare": 0.06,
+          "isoglossShare": 0.343
+        },
+        {
+          "name": "Zanalaric",
+          "people": 4655736.0,
+          "spread": 2.08,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.107
+        },
+        {
+          "name": "older peoples",
+          "people": 2147759.0,
+          "spread": 1.8,
+          "edgeShare": 0.019,
+          "isoglossShare": 0.259
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 11515.0,
+          "spread": 1.51,
+          "edgeShare": 0.005,
+          "isoglossShare": 0.235
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 7659.0,
+          "spread": 1.47,
+          "edgeShare": 0.005,
+          "isoglossShare": 0.285
+        }
+      ]
+    },
+    {
+      "year": -1200,
+      "file": "-1200.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 99883074.0,
+          "spread": 4.45,
+          "edgeShare": 0.036,
+          "isoglossShare": 0.352
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 84662251.0,
+          "spread": 3.02,
+          "edgeShare": 0.036,
+          "isoglossShare": 0.351
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 73520765.0,
+          "spread": 2.52,
+          "edgeShare": 0.03,
+          "isoglossShare": 0.368
+        },
+        {
+          "name": "Isu-Omelic",
+          "people": 61749849.0,
+          "spread": 3.25,
+          "edgeShare": 0.077,
+          "isoglossShare": 0.453
+        },
+        {
+          "name": "Kuhn",
+          "people": 55782768.0,
+          "spread": 2.51,
+          "edgeShare": 0.017,
+          "isoglossShare": 0.319
+        },
+        {
+          "name": "Amnant",
+          "people": 26925924.0,
+          "spread": 2.19,
+          "edgeShare": 0.027,
+          "isoglossShare": 0.344
+        },
+        {
+          "name": "Arten",
+          "people": 21709324.0,
+          "spread": 1.43,
+          "edgeShare": 0.023,
+          "isoglossShare": 0.322
+        },
+        {
+          "name": "Tainabide",
+          "people": 14390255.0,
+          "spread": 2.49,
+          "edgeShare": 0.002,
+          "isoglossShare": 0.18
+        },
+        {
+          "name": "Quaians",
+          "people": 13080060.0,
+          "spread": 1.8,
+          "edgeShare": 0.021,
+          "isoglossShare": 0.375
+        },
+        {
+          "name": "Zanalaric",
+          "people": 5116588.0,
+          "spread": 2.2,
+          "edgeShare": 0.001,
+          "isoglossShare": 0.11
+        },
+        {
+          "name": "Irasumi",
+          "people": 4514482.0,
+          "spread": 1.87,
+          "edgeShare": 0.048,
+          "isoglossShare": 0.318
+        },
+        {
+          "name": "older peoples",
+          "people": 2155164.0,
+          "spread": 1.86,
+          "edgeShare": 0.018,
+          "isoglossShare": 0.256
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 18828.0,
+          "spread": 1.43,
+          "edgeShare": 0.003,
+          "isoglossShare": 0.24
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 7702.0,
+          "spread": 1.57,
+          "edgeShare": 0.025,
+          "isoglossShare": 0.303
+        }
+      ]
+    },
+    {
+      "year": -1100,
+      "file": "-1100.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 134135772.0,
+          "spread": 4.1,
+          "edgeShare": 0.101,
+          "isoglossShare": 0.37
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 88003554.0,
+          "spread": 3.01,
+          "edgeShare": 0.034,
+          "isoglossShare": 0.349
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 77152744.0,
+          "spread": 2.53,
+          "edgeShare": 0.024,
+          "isoglossShare": 0.354
+        },
+        {
+          "name": "Isu-Omelic",
+          "people": 62922293.0,
+          "spread": 3.17,
+          "edgeShare": 0.06,
+          "isoglossShare": 0.459
+        },
+        {
+          "name": "Kuhn",
+          "people": 58250634.0,
+          "spread": 2.58,
+          "edgeShare": 0.018,
+          "isoglossShare": 0.313
+        },
+        {
+          "name": "Arten",
+          "people": 24877757.0,
+          "spread": 1.4,
+          "edgeShare": 0.03,
+          "isoglossShare": 0.308
+        },
+        {
+          "name": "Tainabide",
+          "people": 14634155.0,
+          "spread": 2.4,
+          "edgeShare": 0.003,
+          "isoglossShare": 0.158
+        },
+        {
+          "name": "Quaians",
+          "people": 10419154.0,
+          "spread": 1.67,
+          "edgeShare": 0.017,
+          "isoglossShare": 0.367
+        },
+        {
+          "name": "Zanalaric",
+          "people": 5614070.0,
+          "spread": 2.39,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.114
+        },
+        {
+          "name": "Irasumi",
+          "people": 4358537.0,
+          "spread": 2.01,
+          "edgeShare": 0.054,
+          "isoglossShare": 0.34
+        },
+        {
+          "name": "older peoples",
+          "people": 2145667.0,
+          "spread": 1.87,
+          "edgeShare": 0.018,
+          "isoglossShare": 0.255
+        },
+        {
+          "name": "Amnant",
+          "people": 543712.0,
+          "spread": 0.55,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.112
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 41547.0,
+          "spread": 1.31,
+          "edgeShare": 0.001,
+          "isoglossShare": 0.192
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 7750.0,
+          "spread": 1.65,
+          "edgeShare": 0.014,
+          "isoglossShare": 0.318
+        }
+      ]
+    },
+    {
+      "year": -1000,
+      "file": "-1000.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 138262811.0,
+          "spread": 4.02,
+          "edgeShare": 0.058,
+          "isoglossShare": 0.41
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 91122378.0,
+          "spread": 2.95,
+          "edgeShare": 0.03,
+          "isoglossShare": 0.346
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 80874849.0,
+          "spread": 2.55,
+          "edgeShare": 0.025,
+          "isoglossShare": 0.369
+        },
+        {
+          "name": "Isu-Omelic",
+          "people": 64103001.0,
+          "spread": 3.19,
+          "edgeShare": 0.071,
+          "isoglossShare": 0.458
+        },
+        {
+          "name": "Kuhn",
+          "people": 60779429.0,
+          "spread": 2.56,
+          "edgeShare": 0.022,
+          "isoglossShare": 0.297
+        },
+        {
+          "name": "Arten",
+          "people": 27319463.0,
+          "spread": 1.46,
+          "edgeShare": 0.022,
+          "isoglossShare": 0.318
+        },
+        {
+          "name": "Tainabide",
+          "people": 14869626.0,
+          "spread": 2.46,
+          "edgeShare": 0.006,
+          "isoglossShare": 0.171
+        },
+        {
+          "name": "Quaians",
+          "people": 10932118.0,
+          "spread": 1.62,
+          "edgeShare": 0.015,
+          "isoglossShare": 0.355
+        },
+        {
+          "name": "Zanalaric",
+          "people": 6127078.0,
+          "spread": 2.63,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.125
+        },
+        {
+          "name": "Irasumi",
+          "people": 4190143.0,
+          "spread": 1.96,
+          "edgeShare": 0.064,
+          "isoglossShare": 0.318
+        },
+        {
+          "name": "older peoples",
+          "people": 2144019.0,
+          "spread": 1.87,
+          "edgeShare": 0.019,
+          "isoglossShare": 0.255
+        },
+        {
+          "name": "Amnant",
+          "people": 462798.0,
+          "spread": 0.64,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.279
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 114858.0,
+          "spread": 1.17,
+          "edgeShare": 0.003,
+          "isoglossShare": 0.171
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 7773.0,
+          "spread": 1.51,
+          "edgeShare": 0.014,
+          "isoglossShare": 0.283
+        }
+      ]
+    },
+    {
+      "year": -900,
+      "file": "-900.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 142878818.0,
+          "spread": 3.98,
+          "edgeShare": 0.038,
+          "isoglossShare": 0.404
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 93859357.0,
+          "spread": 2.84,
+          "edgeShare": 0.033,
+          "isoglossShare": 0.338
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 84492896.0,
+          "spread": 2.55,
+          "edgeShare": 0.027,
+          "isoglossShare": 0.353
+        },
+        {
+          "name": "Isu-Omelic",
+          "people": 65297324.0,
+          "spread": 3.18,
+          "edgeShare": 0.052,
+          "isoglossShare": 0.46
+        },
+        {
+          "name": "Kuhn",
+          "people": 63210267.0,
+          "spread": 2.61,
+          "edgeShare": 0.017,
+          "isoglossShare": 0.316
+        },
+        {
+          "name": "Arten",
+          "people": 30317052.0,
+          "spread": 1.59,
+          "edgeShare": 0.027,
+          "isoglossShare": 0.329
+        },
+        {
+          "name": "Tainabide",
+          "people": 15096364.0,
+          "spread": 2.57,
+          "edgeShare": 0.004,
+          "isoglossShare": 0.169
+        },
+        {
+          "name": "Quaians",
+          "people": 11136417.0,
+          "spread": 1.63,
+          "edgeShare": 0.017,
+          "isoglossShare": 0.341
+        },
+        {
+          "name": "Zanalaric",
+          "people": 6659688.0,
+          "spread": 2.7,
+          "edgeShare": 0.001,
+          "isoglossShare": 0.129
+        },
+        {
+          "name": "Irasumi",
+          "people": 4183537.0,
+          "spread": 1.95,
+          "edgeShare": 0.052,
+          "isoglossShare": 0.301
+        },
+        {
+          "name": "older peoples",
+          "people": 2158062.0,
+          "spread": 1.99,
+          "edgeShare": 0.018,
+          "isoglossShare": 0.261
+        },
+        {
+          "name": "Amnant",
+          "people": 365263.0,
+          "spread": 0.69,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.267
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 248409.0,
+          "spread": 1.04,
+          "edgeShare": 0.007,
+          "isoglossShare": 0.195
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 7799.0,
+          "spread": 1.67,
+          "edgeShare": 0.016,
+          "isoglossShare": 0.282
+        }
+      ]
+    },
+    {
+      "year": -800,
+      "file": "-800.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 148018914.0,
+          "spread": 3.99,
+          "edgeShare": 0.04,
+          "isoglossShare": 0.395
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 96876198.0,
+          "spread": 2.71,
+          "edgeShare": 0.039,
+          "isoglossShare": 0.338
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 88064385.0,
+          "spread": 2.6,
+          "edgeShare": 0.026,
+          "isoglossShare": 0.346
+        },
+        {
+          "name": "Isu-Omelic",
+          "people": 66509132.0,
+          "spread": 3.17,
+          "edgeShare": 0.053,
+          "isoglossShare": 0.443
+        },
+        {
+          "name": "Kuhn",
+          "people": 65633385.0,
+          "spread": 2.66,
+          "edgeShare": 0.016,
+          "isoglossShare": 0.313
+        },
+        {
+          "name": "Arten",
+          "people": 33629860.0,
+          "spread": 1.55,
+          "edgeShare": 0.029,
+          "isoglossShare": 0.342
+        },
+        {
+          "name": "Tainabide",
+          "people": 15351033.0,
+          "spread": 2.6,
+          "edgeShare": 0.002,
+          "isoglossShare": 0.17
+        },
+        {
+          "name": "Quaians",
+          "people": 11499659.0,
+          "spread": 1.65,
+          "edgeShare": 0.009,
+          "isoglossShare": 0.325
+        },
+        {
+          "name": "Zanalaric",
+          "people": 7209108.0,
+          "spread": 2.49,
+          "edgeShare": 0.001,
+          "isoglossShare": 0.131
+        },
+        {
+          "name": "Irasumi",
+          "people": 4090364.0,
+          "spread": 2.28,
+          "edgeShare": 0.046,
+          "isoglossShare": 0.296
+        },
+        {
+          "name": "older peoples",
+          "people": 2149409.0,
+          "spread": 2.0,
+          "edgeShare": 0.018,
+          "isoglossShare": 0.256
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 478111.0,
+          "spread": 1.13,
+          "edgeShare": 0.001,
+          "isoglossShare": 0.176
+        },
+        {
+          "name": "Amnant",
+          "people": 264624.0,
+          "spread": 0.32,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.021
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 7799.0,
+          "spread": 1.73,
+          "edgeShare": 0.02,
+          "isoglossShare": 0.314
+        }
+      ]
+    },
+    {
+      "year": -700,
+      "file": "-700.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 153775614.0,
+          "spread": 3.96,
+          "edgeShare": 0.038,
+          "isoglossShare": 0.398
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 100466511.0,
+          "spread": 2.65,
+          "edgeShare": 0.044,
+          "isoglossShare": 0.327
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 91630840.0,
+          "spread": 2.62,
+          "edgeShare": 0.029,
+          "isoglossShare": 0.361
+        },
+        {
+          "name": "Kuhn",
+          "people": 67992212.0,
+          "spread": 2.73,
+          "edgeShare": 0.017,
+          "isoglossShare": 0.303
+        },
+        {
+          "name": "Isu-Omelic",
+          "people": 67731958.0,
+          "spread": 3.16,
+          "edgeShare": 0.058,
+          "isoglossShare": 0.467
+        },
+        {
+          "name": "Arten",
+          "people": 37206481.0,
+          "spread": 1.6,
+          "edgeShare": 0.035,
+          "isoglossShare": 0.324
+        },
+        {
+          "name": "Tainabide",
+          "people": 15587728.0,
+          "spread": 2.59,
+          "edgeShare": 0.004,
+          "isoglossShare": 0.175
+        },
+        {
+          "name": "Quaians",
+          "people": 11820027.0,
+          "spread": 1.65,
+          "edgeShare": 0.01,
+          "isoglossShare": 0.325
+        },
+        {
+          "name": "Zanalaric",
+          "people": 7771475.0,
+          "spread": 2.5,
+          "edgeShare": 0.001,
+          "isoglossShare": 0.129
+        },
+        {
+          "name": "Irasumi",
+          "people": 4202915.0,
+          "spread": 2.53,
+          "edgeShare": 0.056,
+          "isoglossShare": 0.243
+        },
+        {
+          "name": "older peoples",
+          "people": 2150536.0,
+          "spread": 1.97,
+          "edgeShare": 0.021,
+          "isoglossShare": 0.253
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 854693.0,
+          "spread": 1.27,
+          "edgeShare": 0.001,
+          "isoglossShare": 0.155
+        },
+        {
+          "name": "Amnant",
+          "people": 173194.0,
+          "spread": 0.27,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.016
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 7902.0,
+          "spread": 1.5,
+          "edgeShare": 0.016,
+          "isoglossShare": 0.311
+        }
+      ]
+    },
+    {
+      "year": -600,
+      "file": "-600.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 159384818.0,
+          "spread": 3.93,
+          "edgeShare": 0.036,
+          "isoglossShare": 0.403
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 103655410.0,
+          "spread": 2.68,
+          "edgeShare": 0.041,
+          "isoglossShare": 0.335
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 95244417.0,
+          "spread": 2.64,
+          "edgeShare": 0.025,
+          "isoglossShare": 0.357
+        },
+        {
+          "name": "Kuhn",
+          "people": 70232896.0,
+          "spread": 2.79,
+          "edgeShare": 0.021,
+          "isoglossShare": 0.323
+        },
+        {
+          "name": "Isu-Omelic",
+          "people": 68940332.0,
+          "spread": 3.06,
+          "edgeShare": 0.064,
+          "isoglossShare": 0.457
+        },
+        {
+          "name": "Arten",
+          "people": 41747744.0,
+          "spread": 1.63,
+          "edgeShare": 0.033,
+          "isoglossShare": 0.362
+        },
+        {
+          "name": "Tainabide",
+          "people": 15859961.0,
+          "spread": 2.65,
+          "edgeShare": 0.005,
+          "isoglossShare": 0.15
+        },
+        {
+          "name": "Quaians",
+          "people": 12019131.0,
+          "spread": 1.67,
+          "edgeShare": 0.009,
+          "isoglossShare": 0.334
+        },
+        {
+          "name": "Zanalaric",
+          "people": 8350596.0,
+          "spread": 2.72,
+          "edgeShare": 0.001,
+          "isoglossShare": 0.153
+        },
+        {
+          "name": "Irasumi",
+          "people": 4044212.0,
+          "spread": 2.79,
+          "edgeShare": 0.076,
+          "isoglossShare": 0.27
+        },
+        {
+          "name": "older peoples",
+          "people": 2180682.0,
+          "spread": 1.98,
+          "edgeShare": 0.02,
+          "isoglossShare": 0.25
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 1438944.0,
+          "spread": 1.36,
+          "edgeShare": 0.003,
+          "isoglossShare": 0.175
+        },
+        {
+          "name": "Amnant",
+          "people": 81087.0,
+          "spread": 0.45,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.069
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 8487.0,
+          "spread": 1.46,
+          "edgeShare": 0.003,
+          "isoglossShare": 0.301
+        }
+      ]
+    },
+    {
+      "year": -500,
+      "file": "-500.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 165464485.0,
+          "spread": 3.93,
+          "edgeShare": 0.039,
+          "isoglossShare": 0.367
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 106658010.0,
+          "spread": 2.71,
+          "edgeShare": 0.035,
+          "isoglossShare": 0.35
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 99162721.0,
+          "spread": 2.67,
+          "edgeShare": 0.029,
+          "isoglossShare": 0.345
+        },
+        {
+          "name": "Kuhn",
+          "people": 72439553.0,
+          "spread": 2.82,
+          "edgeShare": 0.016,
+          "isoglossShare": 0.312
+        },
+        {
+          "name": "Isu-Omelic",
+          "people": 70177838.0,
+          "spread": 3.15,
+          "edgeShare": 0.076,
+          "isoglossShare": 0.467
+        },
+        {
+          "name": "Arten",
+          "people": 45917600.0,
+          "spread": 1.58,
+          "edgeShare": 0.034,
+          "isoglossShare": 0.338
+        },
+        {
+          "name": "Tainabide",
+          "people": 16138338.0,
+          "spread": 2.64,
+          "edgeShare": 0.004,
+          "isoglossShare": 0.153
+        },
+        {
+          "name": "Quaians",
+          "people": 12149854.0,
+          "spread": 1.79,
+          "edgeShare": 0.022,
+          "isoglossShare": 0.338
+        },
+        {
+          "name": "Zanalaric",
+          "people": 8948860.0,
+          "spread": 2.99,
+          "edgeShare": 0.003,
+          "isoglossShare": 0.174
+        },
+        {
+          "name": "Irasumi",
+          "people": 3667946.0,
+          "spread": 2.91,
+          "edgeShare": 0.089,
+          "isoglossShare": 0.255
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 2291007.0,
+          "spread": 1.63,
+          "edgeShare": 0.003,
+          "isoglossShare": 0.237
+        },
+        {
+          "name": "older peoples",
+          "people": 2216716.0,
+          "spread": 1.96,
+          "edgeShare": 0.02,
+          "isoglossShare": 0.259
+        },
+        {
+          "name": "Amnant",
+          "people": 47461.0,
+          "spread": 0.89,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.0
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 11809.0,
+          "spread": 1.47,
+          "edgeShare": 0.014,
+          "isoglossShare": 0.278
+        }
+      ]
+    },
+    {
+      "year": -400,
+      "file": "-400.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 173983867.0,
+          "spread": 3.93,
+          "edgeShare": 0.039,
+          "isoglossShare": 0.351
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 109020757.0,
+          "spread": 2.67,
+          "edgeShare": 0.033,
+          "isoglossShare": 0.327
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 103130872.0,
+          "spread": 2.74,
+          "edgeShare": 0.03,
+          "isoglossShare": 0.353
+        },
+        {
+          "name": "Kuhn",
+          "people": 74838309.0,
+          "spread": 2.88,
+          "edgeShare": 0.012,
+          "isoglossShare": 0.298
+        },
+        {
+          "name": "Isu-Omelic",
+          "people": 71425676.0,
+          "spread": 3.07,
+          "edgeShare": 0.061,
+          "isoglossShare": 0.444
+        },
+        {
+          "name": "Arten",
+          "people": 50566939.0,
+          "spread": 1.67,
+          "edgeShare": 0.025,
+          "isoglossShare": 0.381
+        },
+        {
+          "name": "Tainabide",
+          "people": 16495137.0,
+          "spread": 2.48,
+          "edgeShare": 0.003,
+          "isoglossShare": 0.164
+        },
+        {
+          "name": "Quaians",
+          "people": 12241626.0,
+          "spread": 1.75,
+          "edgeShare": 0.018,
+          "isoglossShare": 0.357
+        },
+        {
+          "name": "Zanalaric",
+          "people": 9571113.0,
+          "spread": 3.0,
+          "edgeShare": 0.004,
+          "isoglossShare": 0.188
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 3400011.0,
+          "spread": 1.88,
+          "edgeShare": 0.001,
+          "isoglossShare": 0.191
+        },
+        {
+          "name": "Irasumi",
+          "people": 3395744.0,
+          "spread": 3.1,
+          "edgeShare": 0.082,
+          "isoglossShare": 0.263
+        },
+        {
+          "name": "older peoples",
+          "people": 2254060.0,
+          "spread": 1.84,
+          "edgeShare": 0.018,
+          "isoglossShare": 0.252
+        },
+        {
+          "name": "Amnant",
+          "people": 48611.0,
+          "spread": 1.09,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.12
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 24500.0,
+          "spread": 1.46,
+          "edgeShare": 0.023,
+          "isoglossShare": 0.296
+        }
+      ]
+    },
+    {
+      "year": -300,
+      "file": "-300.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 181063408.0,
+          "spread": 3.92,
+          "edgeShare": 0.038,
+          "isoglossShare": 0.362
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 111635562.0,
+          "spread": 2.62,
+          "edgeShare": 0.029,
+          "isoglossShare": 0.313
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 107864156.0,
+          "spread": 2.81,
+          "edgeShare": 0.033,
+          "isoglossShare": 0.35
+        },
+        {
+          "name": "Kuhn",
+          "people": 77245854.0,
+          "spread": 2.99,
+          "edgeShare": 0.016,
+          "isoglossShare": 0.306
+        },
+        {
+          "name": "Isu-Omelic",
+          "people": 72678850.0,
+          "spread": 3.04,
+          "edgeShare": 0.059,
+          "isoglossShare": 0.432
+        },
+        {
+          "name": "Arten",
+          "people": 55998791.0,
+          "spread": 1.61,
+          "edgeShare": 0.022,
+          "isoglossShare": 0.332
+        },
+        {
+          "name": "Tainabide",
+          "people": 16913199.0,
+          "spread": 2.51,
+          "edgeShare": 0.002,
+          "isoglossShare": 0.165
+        },
+        {
+          "name": "Quaians",
+          "people": 12359070.0,
+          "spread": 1.69,
+          "edgeShare": 0.018,
+          "isoglossShare": 0.348
+        },
+        {
+          "name": "Zanalaric",
+          "people": 10216862.0,
+          "spread": 2.98,
+          "edgeShare": 0.003,
+          "isoglossShare": 0.186
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 4651045.0,
+          "spread": 1.98,
+          "edgeShare": 0.001,
+          "isoglossShare": 0.192
+        },
+        {
+          "name": "Irasumi",
+          "people": 3174071.0,
+          "spread": 3.28,
+          "edgeShare": 0.082,
+          "isoglossShare": 0.285
+        },
+        {
+          "name": "older peoples",
+          "people": 2275820.0,
+          "spread": 1.81,
+          "edgeShare": 0.018,
+          "isoglossShare": 0.246
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 64723.0,
+          "spread": 1.37,
+          "edgeShare": 0.006,
+          "isoglossShare": 0.314
+        },
+        {
+          "name": "Amnant",
+          "people": 49439.0,
+          "spread": 1.33,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.12
+        }
+      ]
+    },
+    {
+      "year": -200,
+      "file": "-200.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 188548677.0,
+          "spread": 3.86,
+          "edgeShare": 0.034,
+          "isoglossShare": 0.344
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 111766384.0,
+          "spread": 2.82,
+          "edgeShare": 0.037,
+          "isoglossShare": 0.359
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 111180081.0,
+          "spread": 2.67,
+          "edgeShare": 0.035,
+          "isoglossShare": 0.318
+        },
+        {
+          "name": "Kuhn",
+          "people": 79862276.0,
+          "spread": 3.07,
+          "edgeShare": 0.014,
+          "isoglossShare": 0.319
+        },
+        {
+          "name": "Isu-Omelic",
+          "people": 73937682.0,
+          "spread": 3.13,
+          "edgeShare": 0.053,
+          "isoglossShare": 0.435
+        },
+        {
+          "name": "Arten",
+          "people": 62129403.0,
+          "spread": 1.48,
+          "edgeShare": 0.026,
+          "isoglossShare": 0.327
+        },
+        {
+          "name": "Tainabide",
+          "people": 17287650.0,
+          "spread": 2.49,
+          "edgeShare": 0.001,
+          "isoglossShare": 0.13
+        },
+        {
+          "name": "Quaians",
+          "people": 12493390.0,
+          "spread": 1.75,
+          "edgeShare": 0.021,
+          "isoglossShare": 0.354
+        },
+        {
+          "name": "Zanalaric",
+          "people": 10885859.0,
+          "spread": 3.03,
+          "edgeShare": 0.004,
+          "isoglossShare": 0.176
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 5888691.0,
+          "spread": 1.99,
+          "edgeShare": 0.001,
+          "isoglossShare": 0.223
+        },
+        {
+          "name": "Irasumi",
+          "people": 3569788.0,
+          "spread": 3.33,
+          "edgeShare": 0.069,
+          "isoglossShare": 0.291
+        },
+        {
+          "name": "older peoples",
+          "people": 2307583.0,
+          "spread": 1.79,
+          "edgeShare": 0.017,
+          "isoglossShare": 0.237
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 179944.0,
+          "spread": 1.47,
+          "edgeShare": 0.013,
+          "isoglossShare": 0.295
+        },
+        {
+          "name": "Amnant",
+          "people": 50275.0,
+          "spread": 1.32,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.04
+        }
+      ]
+    },
+    {
+      "year": -100,
+      "file": "-100.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 199021301.0,
+          "spread": 3.82,
+          "edgeShare": 0.038,
+          "isoglossShare": 0.354
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 117107909.0,
+          "spread": 2.75,
+          "edgeShare": 0.043,
+          "isoglossShare": 0.357
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 113150488.0,
+          "spread": 2.57,
+          "edgeShare": 0.034,
+          "isoglossShare": 0.307
+        },
+        {
+          "name": "Kuhn",
+          "people": 82998747.0,
+          "spread": 3.04,
+          "edgeShare": 0.018,
+          "isoglossShare": 0.336
+        },
+        {
+          "name": "Isu-Omelic",
+          "people": 75204153.0,
+          "spread": 3.14,
+          "edgeShare": 0.061,
+          "isoglossShare": 0.434
+        },
+        {
+          "name": "Arten",
+          "people": 68055170.0,
+          "spread": 1.52,
+          "edgeShare": 0.031,
+          "isoglossShare": 0.319
+        },
+        {
+          "name": "Tainabide",
+          "people": 17696534.0,
+          "spread": 2.57,
+          "edgeShare": 0.003,
+          "isoglossShare": 0.146
+        },
+        {
+          "name": "Quaians",
+          "people": 12642248.0,
+          "spread": 1.73,
+          "edgeShare": 0.012,
+          "isoglossShare": 0.324
+        },
+        {
+          "name": "Zanalaric",
+          "people": 11577301.0,
+          "spread": 3.15,
+          "edgeShare": 0.005,
+          "isoglossShare": 0.195
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 7013224.0,
+          "spread": 1.94,
+          "edgeShare": 0.003,
+          "isoglossShare": 0.192
+        },
+        {
+          "name": "Irasumi",
+          "people": 3858462.0,
+          "spread": 3.2,
+          "edgeShare": 0.061,
+          "isoglossShare": 0.266
+        },
+        {
+          "name": "older peoples",
+          "people": 2327323.0,
+          "spread": 1.82,
+          "edgeShare": 0.018,
+          "isoglossShare": 0.24
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 432092.0,
+          "spread": 1.67,
+          "edgeShare": 0.017,
+          "isoglossShare": 0.365
+        },
+        {
+          "name": "Amnant",
+          "people": 52545.0,
+          "spread": 1.13,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.0
+        }
+      ]
+    },
+    {
+      "year": 0,
+      "file": "0.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 209435473.0,
+          "spread": 3.67,
+          "edgeShare": 0.042,
+          "isoglossShare": 0.315
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 127049247.0,
+          "spread": 2.55,
+          "edgeShare": 0.032,
+          "isoglossShare": 0.34
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 115817363.0,
+          "spread": 2.56,
+          "edgeShare": 0.044,
+          "isoglossShare": 0.299
+        },
+        {
+          "name": "Kuhn",
+          "people": 86595683.0,
+          "spread": 3.07,
+          "edgeShare": 0.015,
+          "isoglossShare": 0.319
+        },
+        {
+          "name": "Arten",
+          "people": 74438453.0,
+          "spread": 1.34,
+          "edgeShare": 0.024,
+          "isoglossShare": 0.271
+        },
+        {
+          "name": "Tainabide",
+          "people": 18189045.0,
+          "spread": 2.53,
+          "edgeShare": 0.001,
+          "isoglossShare": 0.154
+        },
+        {
+          "name": "Quaians",
+          "people": 12793782.0,
+          "spread": 1.67,
+          "edgeShare": 0.005,
+          "isoglossShare": 0.353
+        },
+        {
+          "name": "Zanalaric",
+          "people": 12289064.0,
+          "spread": 3.16,
+          "edgeShare": 0.004,
+          "isoglossShare": 0.191
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 8014467.0,
+          "spread": 1.96,
+          "edgeShare": 0.001,
+          "isoglossShare": 0.171
+        },
+        {
+          "name": "Irasumi",
+          "people": 3865761.0,
+          "spread": 3.19,
+          "edgeShare": 0.063,
+          "isoglossShare": 0.252
+        },
+        {
+          "name": "older peoples",
+          "people": 1540778.0,
+          "spread": 1.62,
+          "edgeShare": 0.017,
+          "isoglossShare": 0.241
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 919874.0,
+          "spread": 1.61,
+          "edgeShare": 0.017,
+          "isoglossShare": 0.34
+        },
+        {
+          "name": "Amnant",
+          "people": 54992.0,
+          "spread": 1.33,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.065
+        }
+      ]
+    },
+    {
+      "year": 100,
+      "file": "100.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 220512197.0,
+          "spread": 3.75,
+          "edgeShare": 0.043,
+          "isoglossShare": 0.311
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 136635058.0,
+          "spread": 2.44,
+          "edgeShare": 0.037,
+          "isoglossShare": 0.349
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 118284875.0,
+          "spread": 2.57,
+          "edgeShare": 0.043,
+          "isoglossShare": 0.302
+        },
+        {
+          "name": "Kuhn",
+          "people": 89943121.0,
+          "spread": 3.13,
+          "edgeShare": 0.018,
+          "isoglossShare": 0.329
+        },
+        {
+          "name": "Arten",
+          "people": 80103931.0,
+          "spread": 1.49,
+          "edgeShare": 0.028,
+          "isoglossShare": 0.307
+        },
+        {
+          "name": "Tainabide",
+          "people": 18791746.0,
+          "spread": 2.48,
+          "edgeShare": 0.005,
+          "isoglossShare": 0.177
+        },
+        {
+          "name": "Zanalaric",
+          "people": 13040685.0,
+          "spread": 3.02,
+          "edgeShare": 0.004,
+          "isoglossShare": 0.182
+        },
+        {
+          "name": "Quaians",
+          "people": 12704009.0,
+          "spread": 1.72,
+          "edgeShare": 0.011,
+          "isoglossShare": 0.351
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 8926285.0,
+          "spread": 1.85,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.132
+        },
+        {
+          "name": "Irasumi",
+          "people": 3706055.0,
+          "spread": 3.13,
+          "edgeShare": 0.056,
+          "isoglossShare": 0.257
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 1724062.0,
+          "spread": 1.65,
+          "edgeShare": 0.014,
+          "isoglossShare": 0.345
+        },
+        {
+          "name": "older peoples",
+          "people": 1535841.0,
+          "spread": 1.63,
+          "edgeShare": 0.039,
+          "isoglossShare": 0.242
+        },
+        {
+          "name": "Amnant",
+          "people": 66025.0,
+          "spread": 0.6,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.059
+        }
+      ]
+    },
+    {
+      "year": 200,
+      "file": "200.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 230261716.0,
+          "spread": 3.96,
+          "edgeShare": 0.044,
+          "isoglossShare": 0.318
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 144476160.0,
+          "spread": 2.36,
+          "edgeShare": 0.04,
+          "isoglossShare": 0.353
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 119312979.0,
+          "spread": 2.61,
+          "edgeShare": 0.039,
+          "isoglossShare": 0.313
+        },
+        {
+          "name": "Kuhn",
+          "people": 92830764.0,
+          "spread": 3.16,
+          "edgeShare": 0.02,
+          "isoglossShare": 0.324
+        },
+        {
+          "name": "Arten",
+          "people": 84860906.0,
+          "spread": 1.66,
+          "edgeShare": 0.025,
+          "isoglossShare": 0.293
+        },
+        {
+          "name": "Tainabide",
+          "people": 19326192.0,
+          "spread": 2.51,
+          "edgeShare": 0.004,
+          "isoglossShare": 0.171
+        },
+        {
+          "name": "Zanalaric",
+          "people": 13886009.0,
+          "spread": 2.97,
+          "edgeShare": 0.004,
+          "isoglossShare": 0.201
+        },
+        {
+          "name": "Quaians",
+          "people": 12601779.0,
+          "spread": 1.79,
+          "edgeShare": 0.007,
+          "isoglossShare": 0.347
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 9796101.0,
+          "spread": 2.06,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.173
+        },
+        {
+          "name": "Irasumi",
+          "people": 3524170.0,
+          "spread": 3.29,
+          "edgeShare": 0.035,
+          "isoglossShare": 0.269
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 2826009.0,
+          "spread": 1.64,
+          "edgeShare": 0.016,
+          "isoglossShare": 0.32
+        },
+        {
+          "name": "older peoples",
+          "people": 1533200.0,
+          "spread": 1.74,
+          "edgeShare": 0.039,
+          "isoglossShare": 0.258
+        },
+        {
+          "name": "Amnant",
+          "people": 67105.0,
+          "spread": 0.44,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.088
+        }
+      ]
+    },
+    {
+      "year": 300,
+      "file": "300.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 239384411.0,
+          "spread": 4.14,
+          "edgeShare": 0.045,
+          "isoglossShare": 0.306
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 151165265.0,
+          "spread": 2.34,
+          "edgeShare": 0.043,
+          "isoglossShare": 0.343
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 120599934.0,
+          "spread": 2.5,
+          "edgeShare": 0.043,
+          "isoglossShare": 0.314
+        },
+        {
+          "name": "Kuhn",
+          "people": 97207309.0,
+          "spread": 3.19,
+          "edgeShare": 0.019,
+          "isoglossShare": 0.321
+        },
+        {
+          "name": "Arten",
+          "people": 89858277.0,
+          "spread": 1.75,
+          "edgeShare": 0.028,
+          "isoglossShare": 0.332
+        },
+        {
+          "name": "Tainabide",
+          "people": 19782963.0,
+          "spread": 2.56,
+          "edgeShare": 0.003,
+          "isoglossShare": 0.179
+        },
+        {
+          "name": "Zanalaric",
+          "people": 14903880.0,
+          "spread": 3.11,
+          "edgeShare": 0.005,
+          "isoglossShare": 0.225
+        },
+        {
+          "name": "Quaians",
+          "people": 12461616.0,
+          "spread": 1.85,
+          "edgeShare": 0.006,
+          "isoglossShare": 0.329
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 10661728.0,
+          "spread": 1.91,
+          "edgeShare": 0.002,
+          "isoglossShare": 0.17
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 4255193.0,
+          "spread": 1.7,
+          "edgeShare": 0.022,
+          "isoglossShare": 0.339
+        },
+        {
+          "name": "Irasumi",
+          "people": 3584279.0,
+          "spread": 3.18,
+          "edgeShare": 0.02,
+          "isoglossShare": 0.219
+        },
+        {
+          "name": "older peoples",
+          "people": 1549695.0,
+          "spread": 1.77,
+          "edgeShare": 0.04,
+          "isoglossShare": 0.263
+        },
+        {
+          "name": "Amnant",
+          "people": 61985.0,
+          "spread": 0.49,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.129
+        },
+        {
+          "name": "Ankusano-Elaian",
+          "people": 641.0,
+          "spread": 0.81,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.216
+        }
+      ]
+    },
+    {
+      "year": 400,
+      "file": "400.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 247215746.0,
+          "spread": 4.17,
+          "edgeShare": 0.046,
+          "isoglossShare": 0.322
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 157649228.0,
+          "spread": 2.29,
+          "edgeShare": 0.039,
+          "isoglossShare": 0.328
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 123066767.0,
+          "spread": 2.48,
+          "edgeShare": 0.045,
+          "isoglossShare": 0.307
+        },
+        {
+          "name": "Kuhn",
+          "people": 102484518.0,
+          "spread": 3.18,
+          "edgeShare": 0.018,
+          "isoglossShare": 0.308
+        },
+        {
+          "name": "Arten",
+          "people": 94451456.0,
+          "spread": 1.68,
+          "edgeShare": 0.026,
+          "isoglossShare": 0.328
+        },
+        {
+          "name": "Tainabide",
+          "people": 20143976.0,
+          "spread": 2.55,
+          "edgeShare": 0.004,
+          "isoglossShare": 0.185
+        },
+        {
+          "name": "Zanalaric",
+          "people": 16249266.0,
+          "spread": 3.22,
+          "edgeShare": 0.007,
+          "isoglossShare": 0.202
+        },
+        {
+          "name": "Quaians",
+          "people": 12289455.0,
+          "spread": 1.96,
+          "edgeShare": 0.018,
+          "isoglossShare": 0.355
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 11571625.0,
+          "spread": 1.88,
+          "edgeShare": 0.002,
+          "isoglossShare": 0.162
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 5826506.0,
+          "spread": 1.47,
+          "edgeShare": 0.013,
+          "isoglossShare": 0.259
+        },
+        {
+          "name": "Irasumi",
+          "people": 3795780.0,
+          "spread": 3.23,
+          "edgeShare": 0.045,
+          "isoglossShare": 0.241
+        },
+        {
+          "name": "older peoples",
+          "people": 1619381.0,
+          "spread": 1.83,
+          "edgeShare": 0.038,
+          "isoglossShare": 0.268
+        },
+        {
+          "name": "Amnant",
+          "people": 65217.0,
+          "spread": 0.52,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.258
+        },
+        {
+          "name": "Ankusano-Elaian",
+          "people": 1206.0,
+          "spread": 0.81,
+          "edgeShare": 0.014,
+          "isoglossShare": 0.186
+        }
+      ]
+    },
+    {
+      "year": 500,
+      "file": "500.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 253547316.0,
+          "spread": 4.22,
+          "edgeShare": 0.044,
+          "isoglossShare": 0.315
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 164670927.0,
+          "spread": 2.28,
+          "edgeShare": 0.039,
+          "isoglossShare": 0.317
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 125715096.0,
+          "spread": 2.53,
+          "edgeShare": 0.04,
+          "isoglossShare": 0.305
+        },
+        {
+          "name": "Kuhn",
+          "people": 105137074.0,
+          "spread": 3.16,
+          "edgeShare": 0.011,
+          "isoglossShare": 0.311
+        },
+        {
+          "name": "Arten",
+          "people": 99103387.0,
+          "spread": 1.71,
+          "edgeShare": 0.028,
+          "isoglossShare": 0.338
+        },
+        {
+          "name": "Tainabide",
+          "people": 20568576.0,
+          "spread": 2.54,
+          "edgeShare": 0.006,
+          "isoglossShare": 0.169
+        },
+        {
+          "name": "Zanalaric",
+          "people": 18231094.0,
+          "spread": 3.07,
+          "edgeShare": 0.007,
+          "isoglossShare": 0.2
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 12586059.0,
+          "spread": 1.92,
+          "edgeShare": 0.002,
+          "isoglossShare": 0.169
+        },
+        {
+          "name": "Quaians",
+          "people": 12174896.0,
+          "spread": 2.02,
+          "edgeShare": 0.015,
+          "isoglossShare": 0.359
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 7095563.0,
+          "spread": 1.4,
+          "edgeShare": 0.014,
+          "isoglossShare": 0.31
+        },
+        {
+          "name": "Irasumi",
+          "people": 3863433.0,
+          "spread": 3.37,
+          "edgeShare": 0.026,
+          "isoglossShare": 0.239
+        },
+        {
+          "name": "older peoples",
+          "people": 1732337.0,
+          "spread": 1.82,
+          "edgeShare": 0.036,
+          "isoglossShare": 0.275
+        },
+        {
+          "name": "Amnant",
+          "people": 59989.0,
+          "spread": 0.83,
+          "edgeShare": 0.125,
+          "isoglossShare": 0.083
+        },
+        {
+          "name": "Ankusano-Elaian",
+          "people": 41410.0,
+          "spread": 0.77,
+          "edgeShare": 0.003,
+          "isoglossShare": 0.174
+        }
+      ]
+    },
+    {
+      "year": 600,
+      "file": "600.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 258723853.0,
+          "spread": 4.22,
+          "edgeShare": 0.041,
+          "isoglossShare": 0.327
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 171825059.0,
+          "spread": 2.25,
+          "edgeShare": 0.037,
+          "isoglossShare": 0.342
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 125580081.0,
+          "spread": 2.42,
+          "edgeShare": 0.035,
+          "isoglossShare": 0.295
+        },
+        {
+          "name": "Kuhn",
+          "people": 109475087.0,
+          "spread": 3.0,
+          "edgeShare": 0.011,
+          "isoglossShare": 0.299
+        },
+        {
+          "name": "Arten",
+          "people": 104574023.0,
+          "spread": 1.53,
+          "edgeShare": 0.03,
+          "isoglossShare": 0.249
+        },
+        {
+          "name": "Zanalaric",
+          "people": 21255449.0,
+          "spread": 2.99,
+          "edgeShare": 0.004,
+          "isoglossShare": 0.185
+        },
+        {
+          "name": "Tainabide",
+          "people": 20851185.0,
+          "spread": 2.63,
+          "edgeShare": 0.004,
+          "isoglossShare": 0.177
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 13709841.0,
+          "spread": 1.79,
+          "edgeShare": 0.003,
+          "isoglossShare": 0.166
+        },
+        {
+          "name": "Quaians",
+          "people": 12045471.0,
+          "spread": 2.0,
+          "edgeShare": 0.016,
+          "isoglossShare": 0.353
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 7978861.0,
+          "spread": 1.37,
+          "edgeShare": 0.014,
+          "isoglossShare": 0.255
+        },
+        {
+          "name": "Irasumi",
+          "people": 6996136.0,
+          "spread": 2.48,
+          "edgeShare": 0.027,
+          "isoglossShare": 0.204
+        },
+        {
+          "name": "older peoples",
+          "people": 1756656.0,
+          "spread": 1.86,
+          "edgeShare": 0.034,
+          "isoglossShare": 0.278
+        },
+        {
+          "name": "Ankusano-Elaian",
+          "people": 217769.0,
+          "spread": 1.15,
+          "edgeShare": 0.019,
+          "isoglossShare": 0.274
+        },
+        {
+          "name": "Amnant",
+          "people": 68634.0,
+          "spread": 0.49,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.161
+        }
+      ]
+    },
+    {
+      "year": 700,
+      "file": "700.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 265021001.0,
+          "spread": 4.26,
+          "edgeShare": 0.04,
+          "isoglossShare": 0.329
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 180442509.0,
+          "spread": 2.17,
+          "edgeShare": 0.041,
+          "isoglossShare": 0.319
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 128993153.0,
+          "spread": 2.35,
+          "edgeShare": 0.042,
+          "isoglossShare": 0.28
+        },
+        {
+          "name": "Kuhn",
+          "people": 116564179.0,
+          "spread": 2.97,
+          "edgeShare": 0.013,
+          "isoglossShare": 0.307
+        },
+        {
+          "name": "Arten",
+          "people": 113154354.0,
+          "spread": 1.47,
+          "edgeShare": 0.024,
+          "isoglossShare": 0.245
+        },
+        {
+          "name": "Zanalaric",
+          "people": 25075580.0,
+          "spread": 2.83,
+          "edgeShare": 0.005,
+          "isoglossShare": 0.19
+        },
+        {
+          "name": "Tainabide",
+          "people": 21234823.0,
+          "spread": 2.7,
+          "edgeShare": 0.004,
+          "isoglossShare": 0.182
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 14947296.0,
+          "spread": 1.87,
+          "edgeShare": 0.01,
+          "isoglossShare": 0.179
+        },
+        {
+          "name": "Quaians",
+          "people": 11887162.0,
+          "spread": 2.02,
+          "edgeShare": 0.015,
+          "isoglossShare": 0.362
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 8665425.0,
+          "spread": 1.37,
+          "edgeShare": 0.011,
+          "isoglossShare": 0.254
+        },
+        {
+          "name": "Irasumi",
+          "people": 7406744.0,
+          "spread": 2.09,
+          "edgeShare": 0.029,
+          "isoglossShare": 0.243
+        },
+        {
+          "name": "older peoples",
+          "people": 1814542.0,
+          "spread": 1.79,
+          "edgeShare": 0.035,
+          "isoglossShare": 0.27
+        },
+        {
+          "name": "Ankusano-Elaian",
+          "people": 631531.0,
+          "spread": 1.18,
+          "edgeShare": 0.009,
+          "isoglossShare": 0.318
+        },
+        {
+          "name": "Amnant",
+          "people": 69848.0,
+          "spread": 0.56,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.097
+        }
+      ]
+    },
+    {
+      "year": 800,
+      "file": "800.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 271262563.0,
+          "spread": 4.3,
+          "edgeShare": 0.036,
+          "isoglossShare": 0.331
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 188816377.0,
+          "spread": 2.11,
+          "edgeShare": 0.038,
+          "isoglossShare": 0.323
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 131668295.0,
+          "spread": 2.29,
+          "edgeShare": 0.041,
+          "isoglossShare": 0.27
+        },
+        {
+          "name": "Kuhn",
+          "people": 128941859.0,
+          "spread": 2.92,
+          "edgeShare": 0.015,
+          "isoglossShare": 0.319
+        },
+        {
+          "name": "Arten",
+          "people": 122304710.0,
+          "spread": 1.54,
+          "edgeShare": 0.028,
+          "isoglossShare": 0.225
+        },
+        {
+          "name": "Zanalaric",
+          "people": 29178523.0,
+          "spread": 2.63,
+          "edgeShare": 0.003,
+          "isoglossShare": 0.205
+        },
+        {
+          "name": "Tainabide",
+          "people": 21641228.0,
+          "spread": 2.79,
+          "edgeShare": 0.004,
+          "isoglossShare": 0.194
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 16258766.0,
+          "spread": 2.03,
+          "edgeShare": 0.006,
+          "isoglossShare": 0.171
+        },
+        {
+          "name": "Quaians",
+          "people": 11541290.0,
+          "spread": 1.86,
+          "edgeShare": 0.007,
+          "isoglossShare": 0.302
+        },
+        {
+          "name": "Irasumi",
+          "people": 10192081.0,
+          "spread": 1.77,
+          "edgeShare": 0.013,
+          "isoglossShare": 0.195
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 9263269.0,
+          "spread": 1.41,
+          "edgeShare": 0.029,
+          "isoglossShare": 0.264
+        },
+        {
+          "name": "older peoples",
+          "people": 1836835.0,
+          "spread": 1.84,
+          "edgeShare": 0.033,
+          "isoglossShare": 0.275
+        },
+        {
+          "name": "Ankusano-Elaian",
+          "people": 1636147.0,
+          "spread": 1.26,
+          "edgeShare": 0.016,
+          "isoglossShare": 0.175
+        },
+        {
+          "name": "Amnant",
+          "people": 65640.0,
+          "spread": 0.74,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.032
+        }
+      ]
+    },
+    {
+      "year": 900,
+      "file": "900.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 282893898.0,
+          "spread": 4.39,
+          "edgeShare": 0.035,
+          "isoglossShare": 0.318
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 201197680.0,
+          "spread": 2.02,
+          "edgeShare": 0.037,
+          "isoglossShare": 0.313
+        },
+        {
+          "name": "Kuhn",
+          "people": 136814271.0,
+          "spread": 2.96,
+          "edgeShare": 0.015,
+          "isoglossShare": 0.301
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 136125428.0,
+          "spread": 2.16,
+          "edgeShare": 0.033,
+          "isoglossShare": 0.256
+        },
+        {
+          "name": "Arten",
+          "people": 132517378.0,
+          "spread": 1.52,
+          "edgeShare": 0.033,
+          "isoglossShare": 0.238
+        },
+        {
+          "name": "Zanalaric",
+          "people": 33131227.0,
+          "spread": 2.54,
+          "edgeShare": 0.005,
+          "isoglossShare": 0.178
+        },
+        {
+          "name": "Tainabide",
+          "people": 22069494.0,
+          "spread": 2.7,
+          "edgeShare": 0.003,
+          "isoglossShare": 0.165
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 17769679.0,
+          "spread": 1.88,
+          "edgeShare": 0.004,
+          "isoglossShare": 0.165
+        },
+        {
+          "name": "Irasumi",
+          "people": 11370791.0,
+          "spread": 1.72,
+          "edgeShare": 0.022,
+          "isoglossShare": 0.217
+        },
+        {
+          "name": "Quaians",
+          "people": 11317333.0,
+          "spread": 1.86,
+          "edgeShare": 0.006,
+          "isoglossShare": 0.298
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 9520702.0,
+          "spread": 1.39,
+          "edgeShare": 0.019,
+          "isoglossShare": 0.297
+        },
+        {
+          "name": "Ankusano-Elaian",
+          "people": 4587247.0,
+          "spread": 1.11,
+          "edgeShare": 0.008,
+          "isoglossShare": 0.233
+        },
+        {
+          "name": "older peoples",
+          "people": 1929439.0,
+          "spread": 1.82,
+          "edgeShare": 0.029,
+          "isoglossShare": 0.268
+        },
+        {
+          "name": "Amnant",
+          "people": 55612.0,
+          "spread": 0.48,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.0
+        }
+      ]
+    },
+    {
+      "year": 1000,
+      "file": "1000.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 292523321.0,
+          "spread": 4.34,
+          "edgeShare": 0.038,
+          "isoglossShare": 0.296
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 212568973.0,
+          "spread": 1.87,
+          "edgeShare": 0.029,
+          "isoglossShare": 0.321
+        },
+        {
+          "name": "Arten",
+          "people": 142478504.0,
+          "spread": 1.4,
+          "edgeShare": 0.022,
+          "isoglossShare": 0.235
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 141688442.0,
+          "spread": 2.12,
+          "edgeShare": 0.031,
+          "isoglossShare": 0.272
+        },
+        {
+          "name": "Kuhn",
+          "people": 139668534.0,
+          "spread": 2.83,
+          "edgeShare": 0.016,
+          "isoglossShare": 0.271
+        },
+        {
+          "name": "Zanalaric",
+          "people": 37019344.0,
+          "spread": 2.57,
+          "edgeShare": 0.006,
+          "isoglossShare": 0.205
+        },
+        {
+          "name": "Tainabide",
+          "people": 22283719.0,
+          "spread": 2.72,
+          "edgeShare": 0.005,
+          "isoglossShare": 0.187
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 19622871.0,
+          "spread": 1.84,
+          "edgeShare": 0.002,
+          "isoglossShare": 0.164
+        },
+        {
+          "name": "Ankusano-Elaian",
+          "people": 12438960.0,
+          "spread": 0.93,
+          "edgeShare": 0.006,
+          "isoglossShare": 0.2
+        },
+        {
+          "name": "Irasumi",
+          "people": 11886826.0,
+          "spread": 1.65,
+          "edgeShare": 0.019,
+          "isoglossShare": 0.187
+        },
+        {
+          "name": "Quaians",
+          "people": 10916140.0,
+          "spread": 1.91,
+          "edgeShare": 0.006,
+          "isoglossShare": 0.291
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 9722973.0,
+          "spread": 1.16,
+          "edgeShare": 0.015,
+          "isoglossShare": 0.247
+        },
+        {
+          "name": "older peoples",
+          "people": 1982609.0,
+          "spread": 1.76,
+          "edgeShare": 0.027,
+          "isoglossShare": 0.253
+        },
+        {
+          "name": "Amnant",
+          "people": 50904.0,
+          "spread": 0.74,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.16
+        }
+      ]
+    },
+    {
+      "year": 1100,
+      "file": "1100.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 302082634.0,
+          "spread": 4.39,
+          "edgeShare": 0.035,
+          "isoglossShare": 0.298
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 221813741.0,
+          "spread": 1.75,
+          "edgeShare": 0.029,
+          "isoglossShare": 0.286
+        },
+        {
+          "name": "Arten",
+          "people": 150095125.0,
+          "spread": 1.29,
+          "edgeShare": 0.017,
+          "isoglossShare": 0.217
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 146805136.0,
+          "spread": 2.16,
+          "edgeShare": 0.027,
+          "isoglossShare": 0.291
+        },
+        {
+          "name": "Kuhn",
+          "people": 139677315.0,
+          "spread": 2.75,
+          "edgeShare": 0.014,
+          "isoglossShare": 0.258
+        },
+        {
+          "name": "Zanalaric",
+          "people": 41160972.0,
+          "spread": 2.64,
+          "edgeShare": 0.006,
+          "isoglossShare": 0.211
+        },
+        {
+          "name": "Tainabide",
+          "people": 22802950.0,
+          "spread": 2.88,
+          "edgeShare": 0.012,
+          "isoglossShare": 0.201
+        },
+        {
+          "name": "Ankusano-Elaian",
+          "people": 21896812.0,
+          "spread": 1.09,
+          "edgeShare": 0.012,
+          "isoglossShare": 0.223
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 21699205.0,
+          "spread": 1.84,
+          "edgeShare": 0.002,
+          "isoglossShare": 0.186
+        },
+        {
+          "name": "Irasumi",
+          "people": 12579054.0,
+          "spread": 1.69,
+          "edgeShare": 0.017,
+          "isoglossShare": 0.193
+        },
+        {
+          "name": "Quaians",
+          "people": 10483594.0,
+          "spread": 1.92,
+          "edgeShare": 0.008,
+          "isoglossShare": 0.292
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 9634539.0,
+          "spread": 1.19,
+          "edgeShare": 0.02,
+          "isoglossShare": 0.257
+        },
+        {
+          "name": "older peoples",
+          "people": 2117289.0,
+          "spread": 1.74,
+          "edgeShare": 0.027,
+          "isoglossShare": 0.254
+        },
+        {
+          "name": "Amnant",
+          "people": 52973.0,
+          "spread": 0.75,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.16
+        }
+      ]
+    },
+    {
+      "year": 1200,
+      "file": "1200.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 311074645.0,
+          "spread": 4.49,
+          "edgeShare": 0.035,
+          "isoglossShare": 0.298
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 230358440.0,
+          "spread": 1.58,
+          "edgeShare": 0.024,
+          "isoglossShare": 0.273
+        },
+        {
+          "name": "Arten",
+          "people": 157563052.0,
+          "spread": 1.22,
+          "edgeShare": 0.022,
+          "isoglossShare": 0.222
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 151787069.0,
+          "spread": 2.22,
+          "edgeShare": 0.025,
+          "isoglossShare": 0.257
+        },
+        {
+          "name": "Kuhn",
+          "people": 138535473.0,
+          "spread": 2.65,
+          "edgeShare": 0.016,
+          "isoglossShare": 0.271
+        },
+        {
+          "name": "Zanalaric",
+          "people": 45133419.0,
+          "spread": 2.62,
+          "edgeShare": 0.01,
+          "isoglossShare": 0.221
+        },
+        {
+          "name": "Ankusano-Elaian",
+          "people": 32745512.0,
+          "spread": 1.22,
+          "edgeShare": 0.009,
+          "isoglossShare": 0.246
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 23678255.0,
+          "spread": 1.76,
+          "edgeShare": 0.003,
+          "isoglossShare": 0.187
+        },
+        {
+          "name": "Tainabide",
+          "people": 23150679.0,
+          "spread": 2.95,
+          "edgeShare": 0.007,
+          "isoglossShare": 0.209
+        },
+        {
+          "name": "Irasumi",
+          "people": 13566905.0,
+          "spread": 1.97,
+          "edgeShare": 0.005,
+          "isoglossShare": 0.216
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 9763788.0,
+          "spread": 1.25,
+          "edgeShare": 0.035,
+          "isoglossShare": 0.288
+        },
+        {
+          "name": "Quaians",
+          "people": 9694320.0,
+          "spread": 1.85,
+          "edgeShare": 0.009,
+          "isoglossShare": 0.286
+        },
+        {
+          "name": "older peoples",
+          "people": 2366340.0,
+          "spread": 1.7,
+          "edgeShare": 0.027,
+          "isoglossShare": 0.256
+        },
+        {
+          "name": "Amnant",
+          "people": 45232.0,
+          "spread": 0.48,
+          "edgeShare": 0.16,
+          "isoglossShare": 0.36
+        }
+      ]
+    },
+    {
+      "year": 1300,
+      "file": "1300.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 321700656.0,
+          "spread": 4.53,
+          "edgeShare": 0.033,
+          "isoglossShare": 0.278
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 240036206.0,
+          "spread": 1.53,
+          "edgeShare": 0.025,
+          "isoglossShare": 0.269
+        },
+        {
+          "name": "Arten",
+          "people": 163820258.0,
+          "spread": 1.29,
+          "edgeShare": 0.023,
+          "isoglossShare": 0.232
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 154628249.0,
+          "spread": 2.16,
+          "edgeShare": 0.028,
+          "isoglossShare": 0.249
+        },
+        {
+          "name": "Kuhn",
+          "people": 136251112.0,
+          "spread": 2.66,
+          "edgeShare": 0.012,
+          "isoglossShare": 0.253
+        },
+        {
+          "name": "Zanalaric",
+          "people": 52114360.0,
+          "spread": 2.51,
+          "edgeShare": 0.009,
+          "isoglossShare": 0.226
+        },
+        {
+          "name": "Ankusano-Elaian",
+          "people": 40559346.0,
+          "spread": 1.3,
+          "edgeShare": 0.012,
+          "isoglossShare": 0.263
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 25868124.0,
+          "spread": 1.81,
+          "edgeShare": 0.005,
+          "isoglossShare": 0.193
+        },
+        {
+          "name": "Tainabide",
+          "people": 23433127.0,
+          "spread": 3.04,
+          "edgeShare": 0.006,
+          "isoglossShare": 0.182
+        },
+        {
+          "name": "Irasumi",
+          "people": 14180223.0,
+          "spread": 2.12,
+          "edgeShare": 0.025,
+          "isoglossShare": 0.243
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 11690829.0,
+          "spread": 1.12,
+          "edgeShare": 0.03,
+          "isoglossShare": 0.231
+        },
+        {
+          "name": "Quaians",
+          "people": 9400847.0,
+          "spread": 1.9,
+          "edgeShare": 0.007,
+          "isoglossShare": 0.299
+        },
+        {
+          "name": "older peoples",
+          "people": 2758890.0,
+          "spread": 1.57,
+          "edgeShare": 0.025,
+          "isoglossShare": 0.264
+        },
+        {
+          "name": "Amnant",
+          "people": 46092.0,
+          "spread": 0.3,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.28
+        }
+      ]
+    },
+    {
+      "year": 1400,
+      "file": "1400.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 327185684.0,
+          "spread": 4.57,
+          "edgeShare": 0.043,
+          "isoglossShare": 0.22
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 252579133.0,
+          "spread": 1.52,
+          "edgeShare": 0.022,
+          "isoglossShare": 0.256
+        },
+        {
+          "name": "Arten",
+          "people": 172122069.0,
+          "spread": 1.25,
+          "edgeShare": 0.027,
+          "isoglossShare": 0.234
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 158271343.0,
+          "spread": 2.11,
+          "edgeShare": 0.025,
+          "isoglossShare": 0.261
+        },
+        {
+          "name": "Kuhn",
+          "people": 134567164.0,
+          "spread": 2.63,
+          "edgeShare": 0.013,
+          "isoglossShare": 0.224
+        },
+        {
+          "name": "Zanalaric",
+          "people": 61600391.0,
+          "spread": 2.35,
+          "edgeShare": 0.005,
+          "isoglossShare": 0.219
+        },
+        {
+          "name": "Ankusano-Elaian",
+          "people": 43457978.0,
+          "spread": 1.38,
+          "edgeShare": 0.019,
+          "isoglossShare": 0.255
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 28179332.0,
+          "spread": 1.8,
+          "edgeShare": 0.003,
+          "isoglossShare": 0.168
+        },
+        {
+          "name": "Tainabide",
+          "people": 26703592.0,
+          "spread": 3.4,
+          "edgeShare": 0.094,
+          "isoglossShare": 0.21
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 17042629.0,
+          "spread": 0.95,
+          "edgeShare": 0.019,
+          "isoglossShare": 0.182
+        },
+        {
+          "name": "Irasumi",
+          "people": 14452416.0,
+          "spread": 2.04,
+          "edgeShare": 0.006,
+          "isoglossShare": 0.211
+        },
+        {
+          "name": "Quaians",
+          "people": 9448567.0,
+          "spread": 1.7,
+          "edgeShare": 0.005,
+          "isoglossShare": 0.17
+        },
+        {
+          "name": "older peoples",
+          "people": 2865342.0,
+          "spread": 1.39,
+          "edgeShare": 0.022,
+          "isoglossShare": 0.255
+        },
+        {
+          "name": "Amnant",
+          "people": 134446.0,
+          "spread": 0.81,
+          "edgeShare": 0.268,
+          "isoglossShare": 0.39
+        }
+      ]
+    },
+    {
+      "year": 1500,
+      "file": "1500.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 331960343.0,
+          "spread": 4.74,
+          "edgeShare": 0.049,
+          "isoglossShare": 0.151
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 270582297.0,
+          "spread": 1.59,
+          "edgeShare": 0.026,
+          "isoglossShare": 0.253
+        },
+        {
+          "name": "Arten",
+          "people": 185455576.0,
+          "spread": 1.23,
+          "edgeShare": 0.024,
+          "isoglossShare": 0.187
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 165581975.0,
+          "spread": 2.1,
+          "edgeShare": 0.021,
+          "isoglossShare": 0.208
+        },
+        {
+          "name": "Kuhn",
+          "people": 130938492.0,
+          "spread": 2.61,
+          "edgeShare": 0.012,
+          "isoglossShare": 0.226
+        },
+        {
+          "name": "Zanalaric",
+          "people": 78048469.0,
+          "spread": 1.99,
+          "edgeShare": 0.008,
+          "isoglossShare": 0.182
+        },
+        {
+          "name": "Ankusano-Elaian",
+          "people": 48420122.0,
+          "spread": 1.42,
+          "edgeShare": 0.012,
+          "isoglossShare": 0.254
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 31246257.0,
+          "spread": 1.72,
+          "edgeShare": 0.004,
+          "isoglossShare": 0.166
+        },
+        {
+          "name": "Tainabide",
+          "people": 28910376.0,
+          "spread": 3.22,
+          "edgeShare": 0.044,
+          "isoglossShare": 0.129
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 20328800.0,
+          "spread": 1.12,
+          "edgeShare": 0.011,
+          "isoglossShare": 0.229
+        },
+        {
+          "name": "Irasumi",
+          "people": 13359349.0,
+          "spread": 1.62,
+          "edgeShare": 0.015,
+          "isoglossShare": 0.218
+        },
+        {
+          "name": "Quaians",
+          "people": 11235221.0,
+          "spread": 1.38,
+          "edgeShare": 0.028,
+          "isoglossShare": 0.04
+        },
+        {
+          "name": "older peoples",
+          "people": 2442741.0,
+          "spread": 1.4,
+          "edgeShare": 0.016,
+          "isoglossShare": 0.245
+        },
+        {
+          "name": "Amnant",
+          "people": 463713.0,
+          "spread": 0.95,
+          "edgeShare": 0.243,
+          "isoglossShare": 0.216
+        }
+      ]
+    },
+    {
+      "year": 1600,
+      "file": "1600.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 333817549.0,
+          "spread": 4.83,
+          "edgeShare": 0.076,
+          "isoglossShare": 0.144
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 290116910.0,
+          "spread": 1.59,
+          "edgeShare": 0.023,
+          "isoglossShare": 0.187
+        },
+        {
+          "name": "Arten",
+          "people": 202168358.0,
+          "spread": 1.34,
+          "edgeShare": 0.034,
+          "isoglossShare": 0.165
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 172054257.0,
+          "spread": 2.05,
+          "edgeShare": 0.028,
+          "isoglossShare": 0.213
+        },
+        {
+          "name": "Kuhn",
+          "people": 124053744.0,
+          "spread": 2.65,
+          "edgeShare": 0.014,
+          "isoglossShare": 0.182
+        },
+        {
+          "name": "Zanalaric",
+          "people": 90825763.0,
+          "spread": 1.7,
+          "edgeShare": 0.013,
+          "isoglossShare": 0.154
+        },
+        {
+          "name": "Ankusano-Elaian",
+          "people": 53822720.0,
+          "spread": 1.27,
+          "edgeShare": 0.008,
+          "isoglossShare": 0.189
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 34084809.0,
+          "spread": 1.65,
+          "edgeShare": 0.011,
+          "isoglossShare": 0.165
+        },
+        {
+          "name": "Tainabide",
+          "people": 30098712.0,
+          "spread": 3.01,
+          "edgeShare": 0.05,
+          "isoglossShare": 0.119
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 25205723.0,
+          "spread": 1.35,
+          "edgeShare": 0.038,
+          "isoglossShare": 0.205
+        },
+        {
+          "name": "Irasumi",
+          "people": 13858171.0,
+          "spread": 1.67,
+          "edgeShare": 0.015,
+          "isoglossShare": 0.172
+        },
+        {
+          "name": "Quaians",
+          "people": 12390940.0,
+          "spread": 1.3,
+          "edgeShare": 0.035,
+          "isoglossShare": 0.035
+        },
+        {
+          "name": "older peoples",
+          "people": 1767565.0,
+          "spread": 1.26,
+          "edgeShare": 0.017,
+          "isoglossShare": 0.263
+        },
+        {
+          "name": "Amnant",
+          "people": 470574.0,
+          "spread": 1.29,
+          "edgeShare": 0.338,
+          "isoglossShare": 0.23
+        }
+      ]
+    },
+    {
+      "year": 1700,
+      "file": "1700.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 317173599.0,
+          "spread": 4.3,
+          "edgeShare": 0.049,
+          "isoglossShare": 0.07
+        },
+        {
+          "name": "Arten",
+          "people": 298533186.0,
+          "spread": 3.9,
+          "edgeShare": 0.083,
+          "isoglossShare": 0.121
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 281404713.0,
+          "spread": 2.31,
+          "edgeShare": 0.054,
+          "isoglossShare": 0.035
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 174298111.0,
+          "spread": 2.47,
+          "edgeShare": 0.142,
+          "isoglossShare": 0.114
+        },
+        {
+          "name": "Ankusano-Elaian",
+          "people": 156362231.0,
+          "spread": 1.95,
+          "edgeShare": 0.044,
+          "isoglossShare": 0.072
+        },
+        {
+          "name": "Zanalaric",
+          "people": 98625677.0,
+          "spread": 1.94,
+          "edgeShare": 0.04,
+          "isoglossShare": 0.056
+        },
+        {
+          "name": "Kuhn",
+          "people": 61338960.0,
+          "spread": 3.09,
+          "edgeShare": 0.015,
+          "isoglossShare": 0.023
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 37099234.0,
+          "spread": 1.72,
+          "edgeShare": 0.053,
+          "isoglossShare": 0.046
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 27008580.0,
+          "spread": 1.83,
+          "edgeShare": 0.09,
+          "isoglossShare": 0.128
+        },
+        {
+          "name": "Irasumi",
+          "people": 14997261.0,
+          "spread": 1.7,
+          "edgeShare": 0.047,
+          "isoglossShare": 0.07
+        },
+        {
+          "name": "Tainabide",
+          "people": 13239014.0,
+          "spread": 2.28,
+          "edgeShare": 0.086,
+          "isoglossShare": 0.134
+        },
+        {
+          "name": "Amnant",
+          "people": 602227.0,
+          "spread": 1.56,
+          "edgeShare": 0.423,
+          "isoglossShare": 0.225
+        },
+        {
+          "name": "older peoples",
+          "people": 278971.0,
+          "spread": 1.16,
+          "edgeShare": 0.046,
+          "isoglossShare": 0.249
+        },
+        {
+          "name": "Quaians",
+          "people": 87334.0,
+          "spread": 2.67,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.0
+        },
+        {
+          "name": "Isu-Omelic",
+          "people": 8982.0,
+          "spread": 3.41,
+          "edgeShare": 0.092,
+          "isoglossShare": 0.129
+        }
+      ]
+    },
+    {
+      "year": 1765,
+      "file": "1765.png",
+      "families": [
+        {
+          "name": "Alzuria-Ayuman",
+          "people": 326015408.0,
+          "spread": 4.21,
+          "edgeShare": 0.049,
+          "isoglossShare": 0.025
+        },
+        {
+          "name": "Arten",
+          "people": 314210286.0,
+          "spread": 4.69,
+          "edgeShare": 0.079,
+          "isoglossShare": 0.042
+        },
+        {
+          "name": "Casa-Mahean",
+          "people": 290894012.0,
+          "spread": 2.74,
+          "edgeShare": 0.06,
+          "isoglossShare": 0.008
+        },
+        {
+          "name": "Dahen-Kino",
+          "people": 182518012.0,
+          "spread": 2.87,
+          "edgeShare": 0.16,
+          "isoglossShare": 0.073
+        },
+        {
+          "name": "Ankusano-Elaian",
+          "people": 163833140.0,
+          "spread": 2.63,
+          "edgeShare": 0.044,
+          "isoglossShare": 0.032
+        },
+        {
+          "name": "Zanalaric",
+          "people": 106180438.0,
+          "spread": 2.4,
+          "edgeShare": 0.041,
+          "isoglossShare": 0.038
+        },
+        {
+          "name": "Kuhn",
+          "people": 62303244.0,
+          "spread": 3.42,
+          "edgeShare": 0.017,
+          "isoglossShare": 0.007
+        },
+        {
+          "name": "Tabber-Nij",
+          "people": 41104238.0,
+          "spread": 2.05,
+          "edgeShare": 0.059,
+          "isoglossShare": 0.04
+        },
+        {
+          "name": "Pyrru-Kanqer",
+          "people": 28535857.0,
+          "spread": 1.97,
+          "edgeShare": 0.018,
+          "isoglossShare": 0.017
+        },
+        {
+          "name": "Irasumi",
+          "people": 15151887.0,
+          "spread": 1.8,
+          "edgeShare": 0.001,
+          "isoglossShare": 0.005
+        },
+        {
+          "name": "Tainabide",
+          "people": 14331191.0,
+          "spread": 2.33,
+          "edgeShare": 0.098,
+          "isoglossShare": 0.054
+        },
+        {
+          "name": "Amnant",
+          "people": 608295.0,
+          "spread": 1.53,
+          "edgeShare": 0.352,
+          "isoglossShare": 0.099
+        },
+        {
+          "name": "older peoples",
+          "people": 272861.0,
+          "spread": 1.12,
+          "edgeShare": 0.017,
+          "isoglossShare": 0.241
+        },
+        {
+          "name": "Quaians",
+          "people": 91979.0,
+          "spread": 2.64,
+          "edgeShare": 0.0,
+          "isoglossShare": 0.0
+        },
+        {
+          "name": "Isu-Omelic",
+          "people": 11301.0,
+          "spread": 4.94,
+          "edgeShare": 0.012,
+          "isoglossShare": 0.011
+        }
+      ]
+    }
+  ],
+  "families": [
+    {
+      "name": "Isu-Omelic",
+      "rgb": [
+        206,
+        186,
+        130
+      ]
+    },
+    {
+      "name": "Alzuria-Ayuman",
+      "rgb": [
+        117,
+        174,
+        178
+      ]
+    },
+    {
+      "name": "Tainabide",
+      "rgb": [
+        228,
+        155,
+        75
+      ]
+    },
+    {
+      "name": "Dahen-Kino",
+      "rgb": [
+        94,
+        81,
+        78
+      ]
+    },
+    {
+      "name": "Zanalaric",
+      "rgb": [
+        175,
+        128,
+        128
+      ]
+    },
+    {
+      "name": "Tabber-Nij",
+      "rgb": [
+        118,
+        132,
+        102
+      ]
+    },
+    {
+      "name": "Ankusano-Elaian",
+      "rgb": [
+        224,
+        199,
+        89
+      ]
+    },
+    {
+      "name": "Pyrru-Kanqer",
+      "rgb": [
+        114,
+        150,
+        204
+      ]
+    },
+    {
+      "name": "Casa-Mahean",
+      "rgb": [
+        168,
+        178,
+        103
+      ]
+    },
+    {
+      "name": "Kuhn",
+      "rgb": [
+        247,
+        168,
+        168
+      ]
+    },
+    {
+      "name": "Irasumi",
+      "rgb": [
+        167,
+        144,
+        204
+      ]
+    },
+    {
+      "name": "Quaians",
+      "rgb": [
+        245,
+        243,
+        222
+      ]
+    },
+    {
+      "name": "Amnant",
+      "rgb": [
+        218,
+        255,
+        127
+      ]
+    },
+    {
+      "name": "Arten",
+      "rgb": [
+        216,
+        136,
+        125
+      ]
+    },
+    {
+      "name": "older peoples",
+      "rgb": [
+        160,
+        150,
+        135
+      ]
+    }
+  ]
+}
