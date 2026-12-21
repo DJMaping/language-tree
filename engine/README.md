@@ -304,7 +304,7 @@ memory grown a quarter at a time (at least 16 MiB, never to the 65,536th page): 
 page by page, took 23.6 of Emaran's 27 s. The loader reads every pointer unsigned (`>>> 0`): past 2 GB they are
 negative as i32.
 
-**Projects in the app** (`js/rust-project.js`, off unless `?rust=1` or localStorage `andah-rust` = "1"). The module
+**Projects in the app** (`js/rust-project.js`; the app's engine since 21 Dec 2026, the JS engine kept as a backup: `?rust=0`, or when the module fails to load). The module
 imports `host.read(path)`: the world (`world.open {stamps?, noCache?}`) reads the repository's files through it,
 synchronously, the loader putting the bytes into its memory (`andah_give`); in the app a synchronous request to the
 server, except `data/languages.json`, which is the page's own chart. `world.state {id, year?, keys?, omit?}` gives a

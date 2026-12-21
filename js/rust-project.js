@@ -5,8 +5,9 @@
  * makes them, and turned back into what the views expect (Maps, a romanisation's `spell`, an affix's `gloss`, the
  * chart's own node).
  *
- * Off unless asked for: `?rust=1` in the address, or localStorage `andah-rust` = "1" (`?rust=0` clears it). The JS
- * engine stays the default until every living language has come out the same both ways in the app.
+ * The default since 21 Dec 2026, when all 181 living languages came out the same both ways in the app (words,
+ * spellings, histories, inventories, grammar; Rust 273 s for all, the JS engine 428 s). The JS engine is the backup:
+ * `?rust=0` in the address (kept in localStorage `andah-rust` until `?rust=1`), and whenever the module fails to load.
  *
  * The world reads the repository's files through `host.read` (a synchronous request to the server, as lang-project
  * fetches a language's stores), except the chart, which is the page's own: an edit is seen at once. It keeps the
@@ -27,14 +28,21 @@ let saveTimer = null;
 const MEMORY_LIMIT = 2.0e9;
 let lastSave = Date.now();
 
-/** Whether the app should derive with Rust: `?rust=1` (kept), `?rust=0` (cleared), else as kept. */
+/**
+ * Whether the app derives with Rust: yes (DJ, 21 Dec 2026: "make rust the default engine"), unless `?rust=0` (kept
+ * until `?rust=1`), the backup while the old engine is kept. A worker or a page without the engine falls back to JS.
+ */
+let WANT = null;
+/** A worker has no localStorage: the page tells it (js/lang-worker.js), or it keeps to JS (js/reroll-worker.js). */
+export function setRustWanted(v) { WANT = v; }
 export function rustWanted() {
+    if (WANT != null) return WANT;
     try {
         const q = new URLSearchParams(globalThis.location?.search || '').get('rust');
-        if (q === '1') localStorage.setItem('andah-rust', '1');
-        if (q === '0') localStorage.removeItem('andah-rust');
-        return localStorage.getItem('andah-rust') === '1';
-    } catch { return false; }
+        if (q === '0') localStorage.setItem('andah-rust', '0');
+        if (q === '1') localStorage.removeItem('andah-rust');
+        return localStorage.getItem('andah-rust') !== '0';
+    } catch { return true; }
 }
 
 /** Load the engine (once); false if it cannot be had, and the JS engine carries on. */
@@ -49,7 +57,7 @@ export async function prepareRust() {
     }
 }
 export const rustReady = () => !!ENGINE;
-const counts = { opens: 0, resets: 0, states: 0, saves: 0, openMs: 0, stateMs: 0, saveMs: 0 };
+const counts = { stamped: false, opens: 0, resets: 0, states: 0, saves: 0, openMs: 0, stateMs: 0, saveMs: 0 };
 /** For the console: the instance's memory, and how often the world was opened, reset, asked and saved (and how long). */
 export const rustInfo = () => ({ memory: ENGINE?.memoryBytes() ?? 0, ...counts });
 
@@ -94,8 +102,16 @@ function ensureWorld(model, presentYear, family) {
     if (high) { ENGINE.reset(); counts.resets++; }
     const t0 = performance.now();
     chartText = text;
+    // the stores are valid for the stamps, and the stamps for the chart on disk: only when this chart is that one (its
+    // revision), else none (a reroll preview, a chart not yet saved): everything worked out afresh
     let stamps = null;
-    try { stamps = JSON.parse(getText('/api/rust/stamps') || 'null'); } catch { /* no stamps: Rust's own stores are not used */ }
+    try {
+        const x = new XMLHttpRequest();
+        x.open('GET', '/api/rust/stamps', false);
+        x.send();
+        if (x.status === 200 && model.rev != null && String(model.rev) === x.getResponseHeader('x-chart-rev')) stamps = JSON.parse(x.responseText);
+    } catch { /* no stamps: no stores */ }
+    counts.stamped = !!stamps;
     ENGINE.call('world.open', stamps ? { stamps } : {});
     opened = text;
     counts.opens++;

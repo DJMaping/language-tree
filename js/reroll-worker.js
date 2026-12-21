@@ -9,6 +9,10 @@
  */
 
 import { loadLangConfigs, projectFor } from './lang-project.js';
+import { setRustWanted } from './rust-project.js';
+
+// each roll is a chart no store was made for: the JS engine, with its sound changes kept by signature, is quicker here
+setRustWanted(false);
 import { buildModel } from './model.js';
 import { spellEntry } from './engine/phonology/romanise.js';
 import { SENTENCES, renderSentence } from './engine/text/sentence.js';

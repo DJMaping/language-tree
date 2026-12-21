@@ -300,8 +300,10 @@ async function changesetsApi(req, res) {
 // scripts/fingerprint.js gives them) and the engine build it names hold; the engine checks that itself.
 async function rustStoreApi(req, res, pathname) {
     if (pathname === '/api/rust/stamps' && req.method === 'GET') {
-        const { engine, fps } = fingerprintsNow();
-        return sendJson(res, 200, { engine, families: fps });
+        // (the chart revision they are of in a header: the body is hashed by the engine as it is, so nothing else goes in it)
+        const { engine, fps, rev: of } = fingerprintsNow();
+        res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-chart-rev': String(of) });
+        return res.end(JSON.stringify({ engine, families: fps }));
     }
     if (pathname === '/api/rust/store' && req.method === 'PUT') {
         let body;

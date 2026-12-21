@@ -5,6 +5,7 @@
 import { VITALITY_LEVELS } from './model.js';
 import { langSectionsHtml, langViewState } from './lang-panel.js';
 import { SCRIPTS_CHANGED } from './engine/script/use.js';
+import { rustWanted } from './rust-project.js';
 
 const esc = s => String(s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -407,7 +408,7 @@ function langSectionsNow(model, l, presentYear) {
     if (!worker) startWorker();
     if (workerBroken) return langSectionsNow(model, l, presentYear);
     const msg = { key, langId: l.id, presentYear, view: langViewState() };
-    if (sentModel !== model) { msg.doc = { languages: model.languages, borrowings: model.borrowings, events: model.events, groups: model.groups }; sentModel = model; }
+    if (sentModel !== model) { msg.doc = { languages: model.languages, borrowings: model.borrowings, events: model.events, groups: model.groups }; msg.rev = model.rev; msg.rust = rustWanted(); sentModel = model; }
     asked += 1;
     worker.postMessage(msg);
     // mark the box once it is in the page, so a late answer for another language is ignored
