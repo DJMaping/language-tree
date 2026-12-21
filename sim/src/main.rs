@@ -21,6 +21,7 @@ mod jsonord;
 mod colonies;
 mod bilingual;
 mod rulers;
+mod gradients;
 
 use anyhow::Result;
 
@@ -441,7 +442,21 @@ fn main() -> Result<()> {
                 for (a, b, p, km) in rulers::pairs(&run, &land, &run.snapshots[k]).iter().take(15) { eprintln!("{a:>22} over {b:<22} {:>10.0} people {:>10.0} km2", p, km); }
                 rulers::png(&run, &land, &run.snapshots[k], std::path::Path::new(&args[4]), true)?;
             }
-        }        "render" => {
+        }
+        "gradients" => {
+            // andah-sim gradients <run> <year> <out.png> | andah-sim gradients <run> all
+            let name = &args[2];
+            let land: grid::Land = prep::load("land.bin")?;
+            let run: sim::Run = prep::load(&format!("run-{name}.bin"))?;
+            // the same languages the run was measured with (the run command's LangParams)
+            let lp = langs::LangParams { radius: run.params.radius, edge: run.params.radius * 0.8, ..Default::default() };
+            if args.get(3).map(|s| s.as_str()) == Some("all") { gradients::all(&run, &land, &lp)?; } else {
+                let yr: i32 = args[3].parse()?;
+                let k = run.snapshots.iter().position(|x| x.year == yr).ok_or_else(|| anyhow::anyhow!("no snapshot in {yr}"))?;
+                gradients::png(&run, &land, &run.snapshots[k], &lp, std::path::Path::new(&args[4]), true)?;
+            }
+        }
+        "render" => {
             // andah-sim render <run name> <year> <out.png> [--plain]: one labelled map
             let name = &args[2];
             let yr: i32 = args[3].parse()?;
