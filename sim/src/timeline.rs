@@ -246,7 +246,7 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, chart: &Chart, t: 
     let doc = json!({
         "meta": {
             "_readme": "The people's languages through time from the simulation (sim/src/timeline.rs), in the shape of data/cache/years/frames.json, for Views > Maps > Through time. Codes under 300000 are the yearly maps' own; 300000+ chart languages the yearly maps never had; 400000+ the run's own languages (id sim-<n>, as in data/sim/<run>/languages.json; near = the nearest relative on the chart). Pictures: a pixel a cell, the coast to be cut from meta.coast (code 0 is sea); 1565 and 1765 at full size. Areas: [pixels, name x, name y, room, km2] on 2000 x 1000. 1765 is DJ's own map, and Ayuma in 1565 DJ's own drawing. Made by `andah-sim timeline steered`; changes no language.",
-            "run": name, "years": years, "size": [GW * UNITS, GH * UNITS], "image": [iw, ih], "coast": "data/cache/years/common/1765.png",
+            "run": name, "years": years, "size": [GW * UNITS, GH * UNITS], "image": [iw, ih], "cells": GW, "coast": "data/cache/years/common/1765.png",
             "lang0": old["meta"]["lang0"], "civ0": old["meta"]["civ0"], "special": old["meta"]["special"],
             "keyframes": {
                 "commoners:1565": { "layer": "commoners", "year": 1565, "kind": "dj" },

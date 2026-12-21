@@ -562,16 +562,18 @@ async function drawFrame(g, F, year, state, fast = false, views = null) {
     if (origEl) origEl.hidden = true;
     const out = new ImageData(w, h);
     const d = out.data;
+    // frames drawn a pixel a cell have borders a cell wide: a thinner line falls between the screen's pixels in stripes
+    const b = F.meta.coast ? Math.max(1, Math.round(w / F.meta.cells)) : 1, bw = b * w, soft = F.meta.coast ? 0.72 : 0.55;
     let last = -1, rgb = null;
     for (let p = 0, q = 0; p < n; p++, q += 4) {
         const c = (src[q] << 16) | (src[q + 1] << 8) | src[q + 2];
         cs[p] = c;
         if (c !== last) { rgb = colourOf(c); last = c; }
         // a line where two languages meet (left or above differs)
-        const edge = c >= L0 && ((p % w && cs[p - 1] !== c && cs[p - 1] >= L0) || (p >= w && cs[p - w] !== c && cs[p - w] >= L0));
+        const edge = c >= L0 && ((p % w >= b && cs[p - b] !== c && cs[p - b] >= L0) || (p >= bw && cs[p - bw] !== c && cs[p - bw] >= L0));
         // an isogloss: where the category itself changes, a heavy dark line
-        const iso = state.iso && edge && ((p % w && cs[p - 1] !== c && catOf(cs[p - 1]) !== catOf(c)) || (p >= w && cs[p - w] !== c && catOf(cs[p - w]) !== catOf(c)));
-        const k = iso ? 0.1 : edge ? (byCategory ? 0.8 : 0.55) : 1;
+        const iso = state.iso && edge && ((p % w >= b && cs[p - b] !== c && catOf(cs[p - b]) !== catOf(c)) || (p >= bw && cs[p - bw] !== c && catOf(cs[p - bw]) !== catOf(c)));
+        const k = iso ? 0.1 : edge ? (byCategory ? 0.8 : soft) : 1;
         d[q] = rgb[0] * k; d[q + 1] = rgb[1] * k; d[q + 2] = rgb[2] * k; d[q + 3] = 255;
     }
     codes = fast ? null : cs;
