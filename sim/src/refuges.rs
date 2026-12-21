@@ -109,7 +109,9 @@ fn open_up(land: &Land, now: &Snapshot, out: &mut [Option<bool>]) {
     let core: Vec<bool> = (0..land.n).map(|i| {
         if out[i] != Some(true) { return false; }
         land.neighbours(i, &mut nb);
-        nb.len() == 8 && nb.iter().all(|&j| out[j] == Some(true) && now.main[j] == now.main[i])
+        // sea around a coast or a small island does not count against it: every land neighbour must
+        // be the same refuge, and there must be a few of them (a one-cell spit is still a strip)
+        nb.len() >= 3 && nb.iter().all(|&j| out[j] == Some(true) && now.main[j] == now.main[i])
     }).collect();
     let mut kept: Vec<bool> = (0..land.n).map(|i| {
         if out[i] != Some(true) { return false; }

@@ -24,6 +24,7 @@ mod rulers;
 mod gradients;
 mod refuges;
 mod migrations;
+mod placelayers;
 
 use anyhow::Result;
 
@@ -520,6 +521,10 @@ fn main() -> Result<()> {
                 let (l, half, nt) = score::lang_score(&land, &ha.labels[ka], &hb.labels[kb]);
                 eprintln!("{:>6}: same family or people on {:.0}% of land; {:.0}% of land in matching languages; {half} of {nt} languages of {b} matched over half", yr, same_stock / tot * 100.0, l * 100.0);
             }
+        }
+        "placelayers" => {
+            // andah-sim placelayers: each canon city's name layers and ghost names (reads JSON only)
+            placelayers::all()?;
         }
         "lost" => {
             // andah-sim lost [run]: wordlists, causes of death and place names for the lost languages

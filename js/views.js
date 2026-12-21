@@ -65,6 +65,7 @@ import { render as renderGradients } from './views/gradients.js';
 import { render as renderRefuges } from './views/refuges.js';
 import { render as renderMigrations } from './views/migrations.js';
 import { render as renderLiturgical } from './views/liturgical.js';
+import { render as renderPlaceLayers } from './views/placelayers.js';
 
 /**
  * The views by what they are for (DJ, 31 Oct 2026: "there's so many pages and
@@ -95,6 +96,7 @@ export const TABS = [
     { id: 'refuges', label: 'Refuges', group: 'Maps', render: renderRefuges, needs: [], about: 'Places that kept their language for five hundred years while the land around them changed, and the ground they hold.' },
     { id: 'migrations', label: 'Migration arrows', group: 'Maps', render: renderMigrations, needs: [], about: 'Where each family\u2019s speakers moved, century by century, and which lands they reached by sea.' },
     { id: 'liturgical', label: 'Liturgical languages', group: 'Maps', render: renderLiturgical, needs: ['shapes', 'atlas'], about: 'Each country by the holy language of its faith, and whether that is its people\u2019s own old tongue, a related one or a foreign one.' },
+    { id: 'placelayers', label: 'Place-name layers', group: 'Words & names', render: renderPlaceLayers, needs: ['shapes'], about: 'Every town\u2019s 1765 name and where it came from: its own language, an older people it was taken over from, or a ghost from a language now lost.' },
     { id: 'eras', label: 'Era snapshots', group: 'Maps', render: renderEras, needs: [], about: 'The languages and families of any year, and a few of their words as they then stood.' },
     { id: 'families', label: 'Families', group: 'Families', render: renderFamilies, needs: ['views'], about: 'Every family side by side: speakers, languages living and dead, and its character.' },
     { id: 'relatedness', label: 'Measured relatedness', group: 'Families', render: renderRelatedness, needs: ['views'], about: 'What the words say about who is related to whom, beside the tree as drawn.' },
