@@ -112,7 +112,7 @@ export async function render(el, ctx) {
         ['clashes', `Clashes (${S.clashes.filter((c) => c.kind !== 'never-on-map').length})`], ['keyframes', 'Keyframes']];
     el.innerHTML = `
       <div class="views-controls hist-modes">${modes.map(([k, t]) => `<button class="views-tab${state.mode === k ? ' on' : ''}" data-mode="${k}">${esc(t)}</button>`).join('')}
-        <span class="hint">built ${esc(S.frames.meta.built.replace('T', ' '))}</span>
+        <span class="hint">yearly maps built ${esc(S.frames.meta.built.replace('T', ' '))}</span>
         <button class="btn" id="hist-rebuild" title="Rerun the languages stage after changing civilisations, keyframes or the chart (about 8 minutes)">Apply changes</button>
       </div>
       <div id="hist-body"></div>`;
@@ -176,7 +176,7 @@ function renderMap(body, ctx, S) {
         <label title="Lines where the colour's category changes: isoglosses for a feature or a word"><input type="checkbox" id="h-iso"${state.iso ? ' checked' : ''}> isoglosses</label>
         <input list="h-find-list" id="h-find" placeholder="Find a language…" title="Type a language: the map goes to a year it is spoken, selects it and zooms onto it" style="width:170px">
         <datalist id="h-find-list">${[...new Set(Object.values(F.langs).map((l) => l.name))].sort().map((n) => `<option value="${esc(n)}">`).join('')}</datalist>
-        <label><input type="checkbox" id="h-labels"${state.labels ? ' checked' : ''}> names</label>
+        <label><input type="checkbox" id="h-names"${state.labels ? ' checked' : ''}> names</label>
         <label title="Contacts on the chart (borrowings) active in this year, from donor to borrower"><input type="checkbox" id="h-flows"${state.flows ? ' checked' : ''}> contact arrows</label>
         <label title="Borders your maps suggest, not yet decided"><input type="checkbox" id="h-sugg"${state.sugg ? ' checked' : ''}> suggested</label>
       </div>
@@ -302,7 +302,7 @@ function renderMap(body, ctx, S) {
         if (state.colour === 'sound' && !state.sound) { state.sound = body.querySelector('#h-sound').value; show(state.i); }
     });
     body.querySelector('#h-sound').addEventListener('change', (e) => { state.sound = e.target.value; show(state.i); });
-    body.querySelector('#h-labels').addEventListener('change', (e) => { state.labels = e.target.checked; show(state.i); });
+    body.querySelector('#h-names').addEventListener('change', (e) => { state.labels = e.target.checked; show(state.i); });
     body.querySelector('#h-flows').addEventListener('change', (e) => { state.flows = e.target.checked; show(state.i); });
     body.querySelector('#h-sugg').addEventListener('change', (e) => { state.sugg = e.target.checked; show(state.i); });
     const pos = (e) => {
