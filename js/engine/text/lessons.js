@@ -36,6 +36,8 @@ const soundNote = (ph) => {
 export const ORDER = { SVO: 'doer, action, thing, as in English', SOV: 'doer, thing, action: the verb comes last, as in Japanese and Turkish', VSO: 'action, doer, thing: the verb comes first, as in Irish and Welsh', VOS: 'action, thing, doer, as in Malagasy', OVS: 'thing, action, doer, a rare order', OSV: 'thing, doer, action, the rarest order' };
 
 export const POLAR = { 'particle-final': 'has a small word at its end', 'particle-initial': 'has a small word at its start', 'particle-second': 'has a small word after its first word', 'verb-suffix': 'puts an ending on the verb', inversion: 'puts the verb first, as in English \u201cis he?\u201d' };
+/** The two stress rules whose own notes a beginner could not read. */
+export const STRESS = { moraicTrochee: 'Lean on the second-to-last syllable if it is long or ends in a consonant, otherwise on the one before it, as in Latin.', iambic: 'Lean on every second beat, counting from the start of the word.' };
 export const NOT = { before: 'a word before the verb', after: 'a word after the verb', prefix: 'a piece on the front of the verb', suffix: 'an ending on the verb', double: 'two words, one on each side of the verb, as in French', aux: 'a verb of its own, which takes the endings' };
 
 /** One lesson: { id, title, rules: [text], words: [gloss], say: [English] }, before it is said. */
@@ -45,7 +47,7 @@ function plan(st) {
     const times = { PST: 'the past', FUT: 'the future', PRF: 'what is done and still matters', PRS: 'the present', NPST: 'now and later', IPFV: 'what goes on', PFV: 'what is finished' };
     return [
         { id: 'sounds', title: 'Sounds', rules: [
-            st.phonotactics?.stress?.note ? `${st.phonotactics.stress.note.split(/(?<=\.) /)[0].replace(/ — /g, ': ')}` : null,
+STRESS[st.phonotactics?.stress?.rule] ?? (st.phonotactics?.stress?.note ? `${st.phonotactics.stress.note.split(/(?<=\.) /)[0].replace(/ — /g, ': ')}` : null),
             st.inventory.vowels.some((v) => v.f?.tone) || st.entries.some((e) => e.core && !e.retired && e.form?.some((p) => p.f?.tone)) ? 'The pitch of a syllable is part of the word: said on another note it may be another word.' : null,
         ], words: ['water', 'fire', 'sun', 'moon', 'mother', 'father'], say: [] },
         { id: 'hello', title: 'Hello', rules: [], words: ['yes', 'no', 'good', 'name'], say: ['Hello.', 'How are you?', 'I am well, thank you.', 'What is your name?', 'Goodbye.'] },

@@ -37,8 +37,8 @@ fn plans(st: &Spoken, g: &Grammar) -> Vec<Plan> {
     let table = |t: &str, k: &str| data()[t].get(k).and_then(|v| v.as_str());
     let art = c.get("articles").cloned().unwrap_or(Value::Null);
     // the first sentence of the stress rule's note
-    let weight = g.phonotactics.pointer("/stress/note").and_then(|v| v.as_str()).filter(|n| !n.is_empty())
-        .map(|n| n.find(". ").map_or(n, |i| &n[..=i]).replace(" \u{2014} ", ": "));
+    let weight = g.phonotactics.pointer("/stress/rule").and_then(|v| v.as_str()).and_then(|k| table("STRESS", k)).map(|s| s.to_string()).or_else(|| g.phonotactics.pointer("/stress/note").and_then(|v| v.as_str()).filter(|n| !n.is_empty())
+        .map(|n| n.find(". ").map_or(n, |i| &n[..=i]).replace(" \u{2014} ", ": ")));
     let toned = g.vowels.iter().any(tone) || st.entries.iter().any(|e| e.core && !e.retired() && e.form.iter().any(tone));
     let time = |t: &str| match t { "PST" => Some("the past"), "FUT" => Some("the future"), "PRF" => Some("what is done and still matters"), "PRS" => Some("the present"),
         "NPST" => Some("now and later"), "IPFV" => Some("what goes on"), "PFV" => Some("what is finished"), _ => None };

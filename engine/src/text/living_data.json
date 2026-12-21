@@ -651,5 +651,9 @@
   "suffix": "an ending on the verb",
   "double": "two words, one on each side of the verb, as in French",
   "aux": "a verb of its own, which takes the endings"
+ },
+ "STRESS": {
+  "moraicTrochee": "Lean on the second-to-last syllable if it is long or ends in a consonant, otherwise on the one before it, as in Latin.",
+  "iambic": "Lean on every second beat, counting from the start of the word."
  }
 }
