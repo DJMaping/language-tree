@@ -338,8 +338,8 @@ function renderMap(body, ctx, S) {
         const c = codeAt(e);
         let t = nameOf(F, c);
         if (t && state.colour === 'script' && F.langs[c]) {
-            const sc = scriptIn(F.langs[c].id, years[state.i]);
-            t += sc ? ` · writes the ${sc.stage.name}${sc.since != null ? ` since ${label(sc.since)}` : ''}${sc.reason && sc.reason !== 'own' ? ` (${scriptHow(sc)})` : ''}` : offChart(F.langs[c].id) ? '' : ' · unwritten';
+            const sc = scriptIn(standIn(F.langs[c], years[state.i]), years[state.i]);
+            t += sc ? ` · writes the ${sc.stage.name}${sc.since != null ? ` since ${label(sc.since)}` : ''}${sc.reason && sc.reason !== 'own' ? ` (${scriptHow(sc)})` : ''}` : ' · unwritten';
         }
         tip.hidden = !t;
         if (t) {
@@ -392,6 +392,19 @@ async function decode(url, w, h) {
     return { off, og, data: og.getImageData(0, 0, w, h).data };
 }
 
+/** The sea by the picture's size, for frames drawn a pixel a cell (meta.coast): 1 where the yearly maps have water. */
+const coasts = new Map();
+function coastOf(F, w, h) {
+    if (!F.meta.coast) return null;
+    const key = `${w}x${h}`;
+    if (!coasts.has(key)) coasts.set(key, decode(F.meta.coast, w, h).then(({ data }) => {
+        const sea = new Uint8Array(w * h);
+        for (let p = 0, q = 0; p < sea.length; p++, q += 4) sea[p] = data[q] | data[q + 1] | data[q + 2] ? 0 : 1;
+        return sea;
+    }));
+    return coasts.get(key);
+}
+
 /**
  * What a colour mode says about a language: its typology value, or the root
  * its word for the chosen meaning comes from (a loan counts as its donor's).
@@ -406,13 +419,29 @@ function scriptHow(sc) {
 /** A language the simulation made, which the tree has not got. */
 const offChart = (id) => id.startsWith('sim-');
 
+/**
+ * The chart language whose words, script and grammar a language on the map has: itself, or for one the tree has not
+ * got its nearest relative there, as that one's line stood in the year. Null for older peoples, who have none.
+ */
+function standIn(L, year) {
+    if (!offChart(L.id)) return L.id;
+    let id = L.near;
+    for (let n = 0; year != null && id && n < 60; n++) {
+        const l = modelRef?.byId.get(id);
+        if (!l || l.born <= year || !l.parentId) break;
+        id = l.parentId;
+    }
+    return id ?? null;
+}
+
 function categoryOf(F, views, state, c, year = null) {
-    const L = F.langs[c];
-    if (!L) return null;
+    if (!F.langs[c]) return null;
+    const L = { id: standIn(F.langs[c], year) };
+    if (!L.id) return null;   // an older people with no relative on the tree
     if (state.colour === 'change') return year != null && changes ? changeValue(changes, (id) => modelRef?.byId.get(id)?.parentId, (id) => modelRef?.byId.get(id)?.born, L.id, state.change ?? 0, year) : null;
-    if (state.colour.startsWith('w:')) return year != null && !offChart(L.id) ? writingValue(state.colour.slice(2), scriptIn, L.id, year) : null;
+    if (state.colour.startsWith('w:')) return year != null ? writingValue(state.colour.slice(2), scriptIn, L.id, year) : null;
     // the script: the line a language wrote in that year (kindred scripts share a line), or none
-    if (state.colour === 'script') { const sc = year != null ? scriptIn(L.id, year) : null; return sc ? sc.stage.line : offChart(L.id) ? null : 'unwritten'; }   // the script history knows only the chart's languages
+    if (state.colour === 'script') { const sc = year != null ? scriptIn(L.id, year) : null; return sc ? sc.stage.line : 'unwritten'; }
     if (!views) return null;
     const V = views.languages[L.id];
     if (!V) return null;
@@ -482,6 +511,8 @@ async function drawFrame(g, F, year, state, fast = false, views = null) {
     const { off, og, data: src } = await decode(`${F.meta.base}${folder}/${year}.png`, w, h);
     const n = w * h;
     const cs = new Uint32Array(n);
+    const sea = await coastOf(F, w, h);
+    if (sea) for (let p = 0, q = 0; p < n; p++, q += 4) if (sea[p]) src[q] = src[q + 1] = src[q + 2] = 0;
 
     if (state.colour === 'map') {
         for (let p = 0, q = 0; p < n; p++, q += 4) cs[p] = (src[q] << 16) | (src[q + 1] << 8) | src[q + 2];
@@ -675,7 +706,7 @@ function drawLabels(svg, F, year, state, under = '', views = null) {
     const k = state.zoom?.hist?.k ?? 1;
     const items = [];
     for (const [c, [px, x, y, room]] of Object.entries(areas)) {
-        const word = state.colour === 'word' && F.langs[c] && views?.languages[F.langs[c].id]?.words[state.word ?? 0];
+        const word = state.colour === 'word' && F.langs[c] && views?.languages[standIn(F.langs[c], year)]?.words[state.word ?? 0];
         const name = word || (F.langs[c]?.name ?? (F.civs[c] ? `${F.civs[c].name}?` : null));
         if (!name || px * k * k < 120) continue;
         // sized in map units, so on screen a name is at most as big zoomed as not
@@ -700,7 +731,7 @@ function legendFor(el, ctx, S, year) {
         const t = tally.get(cat) || { km2: 0, langs: [], stages: new Map() };
         t.km2 += a[4];
         t.langs.push(c);
-        if (state.colour === 'script') { const sc = scriptIn(F.langs[c].id, year); if (sc) t.stages.set(sc.stage.name, (t.stages.get(sc.stage.name) || 0) + 1); }
+        if (state.colour === 'script') { const sc = scriptIn(standIn(F.langs[c], year), year); if (sc) t.stages.set(sc.stage.name, (t.stages.get(sc.stage.name) || 0) + 1); }
         tally.set(cat, t);
     }
     const w = state.colour.startsWith('w:') ? WRITING[state.colour.slice(2)] : null;
@@ -712,12 +743,12 @@ function legendFor(el, ctx, S, year) {
     const title = change ? `${change[0]}: had it happened by ${label(year)}?` : w ? `${w.label} in ${label(year)}` : state.colour === 'word' ? `"${views.glosses[state.word ?? 0]}" in ${label(year)}` : state.colour === 'sound' ? `/${state.sound}/ in ${label(year)}` : state.colour === 'script' ? `Scripts in ${label(year)}` : `${FEATURES[state.colour.slice(2)].label} in ${label(year)}`;
     const lines = store?.scripts?.lines || {};
     const catLabel = (cat, t) => state.colour === 'word'
-        ? t.langs.map((c) => views.languages[F.langs[c].id]?.words[state.word ?? 0]).filter((v, i, a) => a.indexOf(v) === i).slice(0, 4).join(', ') + (String(cat).startsWith('loan:') ? ` (from ${ctx.model.byId.get(String(cat).slice(5))?.name ?? '?'})` : '')
-        : state.colour === 'script' ? (cat === 'unwritten' ? 'unwritten' : (lines[cat]?.label ?? cat ?? 'not on the tree: script not worked out')) : (cat ?? 'no data');
+        ? t.langs.map((c) => views.languages[standIn(F.langs[c], year)]?.words[state.word ?? 0]).filter((v, i, a) => a.indexOf(v) === i).slice(0, 4).join(', ') + (String(cat).startsWith('loan:') ? ` (from ${ctx.model.byId.get(String(cat).slice(5))?.name ?? '?'})` : '')
+        : state.colour === 'script' ? (cat === 'unwritten' ? 'unwritten' : (lines[cat]?.label ?? cat ?? 'older peoples, nothing known')) : (cat ?? (state.layer === 'sim' ? 'older peoples, nothing known' : 'no data'));
     const stagesNote = (t) => (state.colour === 'script' && t.stages?.size ? `<br><small class="hint">${esc([...t.stages.entries()].sort((a, b) => b[1] - a[1]).map(([n]) => n).join(', '))}</small>` : '');
     el.innerHTML = `<h3>${esc(title)}</h3>
       <table class="kv-table">${rows.map(([cat, t]) => `<tr><td><i class="sw" style="background:${swatch(cat)}"></i>${esc(catLabel(cat, t))}${stagesNote(t)}</td><td class="num">${t.langs.length} lang.</td><td class="num">${Math.round(t.km2 / 1000).toLocaleString('en-GB')}k km²</td></tr>`).join('')}</table>
-      <div class="hint">${change ? `A language has the change if it made it, or its mother had made it before it was born. ${change[3] ? `On Earth: ${esc(change[3])}.` : ''}` : w ? esc(w.note) : state.colour === 'word' ? 'One colour per root: languages sharing a colour use words from the same source (cognates, or loans from the same donor).' : state.colour === 'script' ? 'Each language in the script it wrote that year (the script history: its own, its rulers\', its faith\'s, its mother\'s, a neighbour\'s); kindred scripts share a hue, and an arrow runs from each script to the ones made from it. Hover for since when and by what road.' : 'Each language as it stood in that year, measured as on the Typology maps.'} Tick isoglosses for the lines between them.</div>
+      <div class="hint">${change ? `A language has the change if it made it, or its mother had made it before it was born. ${change[3] ? `On Earth: ${esc(change[3])}.` : ''}` : w ? esc(w.note) : state.colour === 'word' ? 'One colour per root: languages sharing a colour use words from the same source (cognates, or loans from the same donor).' : state.colour === 'script' ? 'Each language in the script it wrote that year (the script history: its own, its rulers\', its faith\'s, its mother\'s, a neighbour\'s); kindred scripts share a hue, and an arrow runs from each script to the ones made from it. Hover for since when and by what road.' : 'Each language as it stood in that year, measured as on the Typology maps.'} Tick isoglosses for the lines between them.${state.layer === 'sim' ? ' A language that is not on the tree is shown as its nearest relative there.' : ''}</div>
       <h4>Through history <span class="hint">share of the land in each category</span></h4>
       ${historyStream(ctx, S, year, swatch, order)}`;
 }
