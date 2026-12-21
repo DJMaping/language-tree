@@ -29,19 +29,19 @@ const PERIOD: u32 = 8;
 const SEA: [u8; 3] = [196, 214, 230];
 const EMPTY: [u8; 3] = [246, 245, 240];
 
-fn family_name(run: &Run, stock: u16) -> String {
+pub fn family_name(run: &Run, stock: u16) -> String {
     let st = &run.stocks[stock as usize];
     match st.family { Some(f) => run.families[f].clone(), None => "older peoples".into() }
 }
 
-fn family_rgb(run: &Run, stock: u16) -> [u8; 3] {
+pub fn family_rgb(run: &Run, stock: u16) -> [u8; 3] {
     let st = &run.stocks[stock as usize];
     // the older peoples each have their own colour in the run; on this map they
     // share one, so the families stand out
     match st.family { Some(_) => st.rgb, None => [160, 150, 135] }
 }
 
-fn wash(c: [u8; 3], k: f32) -> [u8; 3] {
+pub fn wash(c: [u8; 3], k: f32) -> [u8; 3] {
     [0, 1, 2].map(|i| (c[i] as f32 * (1.0 - k) + 238.0 * k) as u8)
 }
 

@@ -16,8 +16,8 @@ Order: maps whose data the history simulation already holds come first.
 | # | Idea | Status | Where the data comes from |
 |---|---|---|---|
 | 1 | Bilingual zones | **done** (Views > Maps > Bilingual zones) | steered run: each cell's second speech community and its share |
-| 2 | Language borders against political borders | new | steered run: `ruler` (whose state rules a cell) against `main` (what its people speak) |
-| 11 | Prestige: what the elite spoke against what commoners spoke | new | the same two layers, side by side; shares a view with 2 |
+| 2 | Language borders against political borders | **done** (Views > Maps > Rulers and ruled) | steered run: `ruler` (whose state rules a cell) against `main` (what its people speak) |
+| 11 | Prestige: what the elite spoke against what commoners spoke | **done** (the same view: dots in the rulers' family) | the same two layers, side by side; shares a view with 2 |
 | 3 | Dialect continuums as gradients, through history | new | steered run: each cell's dialect position `d` (four numbers), drawn as a smooth colour |
 | 13 | Language refuges (mountains, islands, swamps) | new | steered run: places where an older people outlasted the stocks around it, against height, coast and terrain |
 | 14 | Migration arrows: where each family came from | new | steered run: each family's centre of mass century by century |
