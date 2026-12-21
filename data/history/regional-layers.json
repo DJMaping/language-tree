@@ -1,0 +1,83 @@
+{
+ "_readme": "Regional word layers: each town's share of its vocabulary from a donor layer, for Living dialects (js/engine/lexicon/regional.js). Where a town's share is below the standard's, some of the standard's loans from that donor give way to the older word; above it, some native words give way to the donor's. Shares are DJ-approved proposals, not measured.",
+ "raledrian": {
+  "_source": "DJ, 21 Dec 2026: Raledria as two settler peoples smashed together (Lycroan north beside Arbiya, Emaran south; Rovik about half and half since 1580, Tirna Emaran since 1610, Pikvor Emaran; the west mixed, with New Misos (Taval, Alqiran) words where New Misos held it 1545-1695). Maps: docs/raledrian/split-proposal.png.",
+  "year": 1765,
+  "layers": {
+   "lycroan": "Lycroan",
+   "alqiran": "Alqiran (New Misos)"
+  },
+  "towns": {
+   "Pusko": {
+    "lycroan": 0.82
+   },
+   "Lijar": {
+    "lycroan": 0.84
+   },
+   "Druvka": {
+    "lycroan": 0.8
+   },
+   "Komiros": {
+    "lycroan": 0.84
+   },
+   "Bodhar": {
+    "lycroan": 0.53,
+    "alqiran": 0.03
+   },
+   "Zhoshi": {
+    "lycroan": 0.54,
+    "alqiran": 0.05
+   },
+   "Pekrin-Vavlen": {
+    "lycroan": 0.74
+   },
+   "Rovik": {
+    "lycroan": 0.49
+   },
+   "Vadja": {
+    "lycroan": 0.53
+   },
+   "Tirna": {
+    "lycroan": 0.19
+   },
+   "Nirun": {
+    "lycroan": 0.35
+   },
+   "Fryokar": {
+    "lycroan": 0.31
+   },
+   "Tsamir": {
+    "lycroan": 0.24
+   },
+   "Yaltra": {
+    "lycroan": 0.31
+   },
+   "Pikvor": {
+    "lycroan": 0.14,
+    "alqiran": 0.28
+   },
+   "Sarvek": {
+    "lycroan": 0.24
+   },
+   "Tavik": {
+    "lycroan": 0.22
+   },
+   "Gorchi": {
+    "lycroan": 0.2
+   },
+   "Zunle": {
+    "lycroan": 0.28
+   },
+   "Birska": {
+    "lycroan": 0.19,
+    "alqiran": 0.05
+   },
+   "Dhalpavishka": {
+    "lycroan": 0.23
+   },
+   "Jitana": {
+    "lycroan": 0.29
+   }
+  }
+ }
+}
