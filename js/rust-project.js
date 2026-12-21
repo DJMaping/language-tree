@@ -93,10 +93,13 @@ function chartText_(model, presentYear) {
  * every language).
  */
 let lastFamily = null;
+let openedIn = null;   // the engine instance `opened` is open in
 function ensureWorld(model, presentYear, family) {
     const text = chartOf(model, presentYear);
     const high = ENGINE.memoryBytes() >= MEMORY_LIMIT && family !== lastFamily;
     lastFamily = family;
+    // a trap (memory run out, most often) leaves a fresh instance with no world in it
+    if (openedIn !== ENGINE.instance()) opened = null;
     if (opened === text && !high) return;
     if (opened != null) saveStores();
     if (high) { ENGINE.reset(); counts.resets++; }
@@ -114,8 +117,27 @@ function ensureWorld(model, presentYear, family) {
     counts.stamped = !!stamps;
     ENGINE.call('world.open', stamps ? { stamps } : {});
     opened = text;
+    openedIn = ENGINE.instance();
     counts.opens++;
     counts.openMs += performance.now() - t0;
+}
+
+/**
+ * A state from the world. Where the engine traps part-way (a large family can fill its memory), it is asked once more
+ * in a fresh instance: the states already made are kept on this side, so only this one is worked out again.
+ */
+function askState(model, presentYear, family, ask) {
+    ensureWorld(model, presentYear, family);
+    const inst = ENGINE.instance();
+    try {
+        return ENGINE.call('world.state', ask);
+    } catch (err) {
+        if (ENGINE.instance() === inst) throw err;   // refused, not a trap: asking again gives the same answer
+        console.warn(`Rust engine: ${ask.id} asked again in a fresh instance after:`, err);
+        ensureWorld(model, presentYear, family);
+        counts.resets++;
+        return ENGINE.call('world.state', ask);
+    }
 }
 
 const toMap = (a) => (Array.isArray(a) ? new Map(a) : a);
@@ -217,11 +239,10 @@ export function rustProjectFor(model, rootId, presentYear, config, tree) {
     function state(id, year) {
         const key = `${id}@${year ?? 'end'}`;
         if (memo.has(key)) return memo.get(key);
-        ensureWorld(model, presentYear, rootId);
         const at = year == null ? {} : { year };
         const ask = { id, omit: LAZY, compact: true, ...at };
         const t0 = performance.now();
-        const st = revive(sounds(ENGINE.call('world.state', ask)), model);
+        const st = revive(sounds(askState(model, presentYear, rootId, ask)), model);
         counts.states++;
         counts.stateMs += performance.now() - t0;
         // the histories and the founding state (most of a state's size) cross only when first read
@@ -231,8 +252,7 @@ export function rustProjectFor(model, rootId, presentYear, config, tree) {
                 configurable: true, enumerable: true,
                 get() {
                     if (!had) {
-                        ensureWorld(model, presentYear, rootId);
-                        const got = sounds(ENGINE.call('world.state', { id, keys: [k], compact: true, ...at }) || {})[k];
+                        const got = sounds(askState(model, presentYear, rootId, { id, keys: [k], compact: true, ...at }) || {})[k];
                         v = k === 'histories' ? toMap(got || []) : k === 'founding' ? revive(got, model) : got;
                         had = true;
                     }
