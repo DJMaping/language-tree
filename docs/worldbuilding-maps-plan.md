@@ -161,7 +161,7 @@ Name: **Nemila**, Iainoan *nəmiːla* "writing" (the engine's own word). Start: 
 | none in Dahe | | Dahen borrows and lends freely, which is why it keeps lending after 1715 | English, which never had one |
 
 ### Famous mistranslations (built: Views > Texts & writing)
-`js/views/misreadings.js`, `data/history/misreadings.json`. The Red War guest/enemy story waits on who occupied Lycroa.
+`js/views/misreadings.js`, `data/history/misreadings.json`.
 
 Not invented anecdotes: each is found in the languages. For a real war or treaty between two speech communities (Great Imperial War 1661-1666, Red War 1688-1695, Backstab War 1654-1655, the Etirhan and Laseltshen independence wars), the engine looks for a pair of related or borrowed words whose meanings drifted apart (its false friends, `lexicon/semantics.js`) in the vocabulary a treaty uses (protect, rule, land, give, own, peace). The clause is written in both languages, and the gap between the two readings is the story, as in the Treaty of Wuchale (1889: Article 17 "may" in Amharic, "must" in Italian) or Waitangi (1840: *kawanatanga* against "sovereignty"). Pairs that find no telling gap are dropped.
 
@@ -170,8 +170,8 @@ Not invented anecdotes: each is found in the languages. For a real war or treaty
 | Year | Words | The gap |
 |---|---|---|
 | 1695, Treaty of Freedom (occupation of Dahe) | Dahen *uaqu* is "gift", and since 836 also "tribute"; Easuhuran keeps two words, *mrealëmràr* "gift" and *lărëlurë* "tribute" | Easuhura's text speaks of Dahe's "gifts"; the Dahen text can be read as Dahe owing tribute |
-| 1688-1695, Red War | Easuhuran *manënèh* is "guest, stranger"; the same inherited word in Lycroan, *manënī*, also came to mean "enemy" (950) | "We come as guests", heard in Lycroan as "we come as enemies" (Latin *hostis*). Needs DJ: did Easuhura occupy Lycroa? |
-| 1556, Treaty of Brimasha (Estijan and Ikzen) | Ikzen *tìp* is three words fallen together: "rule", "truth" and "perhaps" | "Estijan rules" and "Estijan, perhaps" end on the same word |
+| 1661, Great Imperial War | Easuhuran *manënèh* is "guest, stranger"; the same inherited word in Lycroan, *manënī*, also came to mean "enemy" (950) | Lycroa mobilised in Easuhura's defence (wiki); the Easuhurans' welcome to their guests is heard as a welcome to enemies (Latin *hostis*). Not the Red War: the wiki has the two on opposite sides there |
+| 1556, Estijan's conquest of Ikzen | Ikzen *tìp* is three words fallen together: "rule", "truth" and "perhaps" | "Estijan rules" and "Estijan, perhaps" end on the same word. Not the Treaty of Brimasha itself: the wiki has that treaty free Acrana |
 | 1549, Raledrian republic | *līk* is both "king" and "abolish" in Emaran and in Lycroan | Not a mistranslation but a slogan: *līk līk* |
 
 Checked and dropped: Emaran against Lycroan in 1549 has no inherited word whose meanings parted, so a treaty between those two gives nothing.
