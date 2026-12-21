@@ -208,7 +208,7 @@
       "relation": "branch",
       "bornCirca": true,
       "diverged": true,
-      "order": 4,
+      "order": 8,
       "diedCirca": true,
       "dateBasis": "anchored",
       "dateSource": "wiki: Hkuqo (Ealdorii annexation, 2nd century BFA)"
@@ -508,7 +508,7 @@
       "died": 1100,
       "diedCirca": true,
       "diverged": true,
-      "order": 2
+      "order": 5
     },
     {
       "id": "western-alzurian",
@@ -1970,7 +1970,7 @@
       "relation": "branch",
       "died": 982,
       "bornCirca": true,
-      "order": 3
+      "order": 6
     },
     {
       "id": "middle-zarsing",
@@ -1999,7 +1999,8 @@
       "born": 1506,
       "parentId": "mintarchesee",
       "relation": "branch",
-      "bornCirca": true
+      "bornCirca": true,
+      "order": 1
     },
     {
       "id": "ikzen",
@@ -2007,8 +2008,7 @@
       "born": 1424,
       "parentId": "mintarchesee",
       "relation": "branch",
-      "bornCirca": true,
-      "order": 1
+      "bornCirca": true
     },
     {
       "id": "eserign",
@@ -2075,7 +2075,7 @@
       "relation": "branch",
       "bornCirca": true,
       "diverged": true,
-      "order": 6
+      "order": 13
     },
     {
       "id": "ancient-bayudaiar",
@@ -2324,7 +2324,7 @@
       "relation": "branch",
       "bornCirca": true,
       "diedCirca": true,
-      "order": 3
+      "order": 1
     },
     {
       "id": "chioan",
@@ -2335,7 +2335,7 @@
       "relation": "branch",
       "bornCirca": true,
       "diedCirca": true,
-      "order": 3,
+      "order": 2,
       "diverged": true
     },
     {
@@ -2363,7 +2363,7 @@
       "born": 220,
       "parentId": "ancient-misosn",
       "relation": "branch",
-      "order": 2,
+      "order": 3,
       "bornCirca": true,
       "died": 1600,
       "diedCirca": true,
@@ -3237,15 +3237,15 @@
       "born": 600,
       "parentId": "upper-dahen",
       "relation": "branch",
-      "died": 1000
+      "died": 1000,
+      "order": 1
     },
     {
       "id": "wan",
       "name": "Wan",
       "born": 700,
       "parentId": "upper-dahen",
-      "relation": "branch",
-      "order": 1
+      "relation": "branch"
     },
     {
       "id": "dahen",
@@ -3253,7 +3253,7 @@
       "born": 300,
       "parentId": "upper-dahen",
       "relation": "branch",
-      "order": 2,
+      "order": 5,
       "bornCirca": true,
       "diverged": true,
       "areas": [
@@ -3536,7 +3536,7 @@
       "born": -1000,
       "parentId": "proto-kino",
       "relation": "branch",
-      "order": 2,
+      "order": 9,
       "reconstructed": true,
       "bornCirca": true,
       "diverged": true
@@ -3683,7 +3683,7 @@
       "relation": "branch",
       "bornCirca": true,
       "diverged": true,
-      "order": 1,
+      "order": 8,
       "diedCirca": true,
       "reconstructed": true
     },
@@ -3744,7 +3744,8 @@
       "relation": "branch",
       "reconstructed": true,
       "bornCirca": true,
-      "diverged": true
+      "diverged": true,
+      "order": 7
     },
     {
       "id": "old-baleen",
@@ -3833,7 +3834,8 @@
       "born": 800,
       "parentId": "cutrans",
       "relation": "branch",
-      "bornCirca": true
+      "bornCirca": true,
+      "order": 4
     },
     {
       "id": "liahou",
@@ -4160,7 +4162,7 @@
           "share": 0.95
         }
       ],
-      "order": 4
+      "order": 9
     },
     {
       "id": "asturian",
@@ -4177,7 +4179,7 @@
           "share": 0.28
         }
       ],
-      "order": 2
+      "order": 7
     },
     {
       "id": "daisti",
@@ -4214,7 +4216,7 @@
           "share": 0.92
         }
       ],
-      "order": 3
+      "order": 8
     },
     {
       "id": "irrans",
@@ -4342,7 +4344,7 @@
           "share": 0.8
         }
       ],
-      "order": 1
+      "order": 6
     },
     {
       "id": "proto-casa-mahean",
@@ -4980,7 +4982,8 @@
       "bornCirca": true,
       "born": -1500,
       "parentId": "proto-tabber-nij",
-      "relation": "branch"
+      "relation": "branch",
+      "order": 7
     },
     {
       "id": "pelugrotoan",
@@ -5022,7 +5025,8 @@
         "l1": 193,
         "l2": 128,
         "source": "wiki: List of languages by number of native speakers"
-      }
+      },
+      "order": 1
     },
     {
       "id": "inanian",
@@ -5048,7 +5052,8 @@
         "l1": 137,
         "l2": 89,
         "source": "wiki: List of languages by number of native speakers"
-      }
+      },
+      "order": 4
     },
     {
       "id": "vesozatan",
@@ -5095,7 +5100,8 @@
         "l1": 120,
         "l2": 39,
         "source": "wiki: List of languages by number of native speakers"
-      }
+      },
+      "order": 3
     },
     {
       "id": "cenryi",
@@ -5116,7 +5122,8 @@
         "l1": 113,
         "l2": 5,
         "source": "wiki: List of languages by number of native speakers"
-      }
+      },
+      "order": 5
     },
     {
       "id": "aksalshai",
@@ -5214,7 +5221,8 @@
         "l1": 82,
         "l2": 19,
         "source": "wiki: List of languages by number of native speakers"
-      }
+      },
+      "order": 3
     },
     {
       "id": "suenan",
@@ -5391,7 +5399,8 @@
         "l1": 49,
         "l2": 3,
         "source": "wiki: List of languages by number of native speakers"
-      }
+      },
+      "order": 3
     },
     {
       "id": "sanagaran",
@@ -5458,7 +5467,8 @@
           "continent": "Mahea",
           "role": "official"
         }
-      ]
+      ],
+      "order": 4
     },
     {
       "id": "anymnan",
@@ -5473,7 +5483,8 @@
           "continent": "Quia",
           "role": "official"
         }
-      ]
+      ],
+      "order": 1
     },
     {
       "id": "aplasian-creole",
@@ -5519,7 +5530,8 @@
           "continent": "Massir",
           "role": "official"
         }
-      ]
+      ],
+      "order": 3
     },
     {
       "id": "desakian",
@@ -5539,7 +5551,8 @@
           "continent": "Quia",
           "role": "official"
         }
-      ]
+      ],
+      "order": 4
     },
     {
       "id": "exilian",
@@ -5554,7 +5567,8 @@
           "continent": "Mahea",
           "role": "official"
         }
-      ]
+      ],
+      "order": 3
     },
     {
       "id": "fanian",
@@ -5571,7 +5585,8 @@
         }
       ],
       "dateBasis": "estimate",
-      "dateSource": "split: Proto-Kino's people reached its land about -126; daughters split some 600 years after (DJ, 21 Oct 2026)"
+      "dateSource": "split: Proto-Kino's people reached its land about -126; daughters split some 600 years after (DJ, 21 Oct 2026)",
+      "order": 6
     },
     {
       "id": "feian",
@@ -5586,7 +5601,8 @@
           "continent": "Acrola",
           "role": "official"
         }
-      ]
+      ],
+      "order": 1
     },
     {
       "id": "fijani",
@@ -5601,7 +5617,8 @@
           "continent": "Massir",
           "role": "official"
         }
-      ]
+      ],
+      "order": 5
     },
     {
       "id": "finaean",
@@ -5616,7 +5633,8 @@
           "continent": "Quia",
           "role": "official"
         }
-      ]
+      ],
+      "order": 2
     },
     {
       "id": "galcan",
@@ -5676,7 +5694,8 @@
           "continent": "Quia",
           "role": "official"
         }
-      ]
+      ],
+      "order": 1
     },
     {
       "id": "hyian",
@@ -5691,7 +5710,8 @@
           "continent": "Quia",
           "role": "official"
         }
-      ]
+      ],
+      "order": 3
     },
     {
       "id": "iainoan",
@@ -5721,7 +5741,8 @@
           "continent": "Quia",
           "role": "official"
         }
-      ]
+      ],
+      "order": 2
     },
     {
       "id": "inrean",
@@ -5736,7 +5757,8 @@
           "continent": "Mahea",
           "role": "official"
         }
-      ]
+      ],
+      "order": 1
     },
     {
       "id": "iquirian",
@@ -5751,7 +5773,8 @@
           "continent": "Acrola",
           "role": "official"
         }
-      ]
+      ],
+      "order": 1
     },
     {
       "id": "isarian",
@@ -5766,7 +5789,8 @@
           "continent": "New Ayre",
           "role": "official"
         }
-      ]
+      ],
+      "order": 4
     },
     {
       "id": "isnti",
@@ -5796,7 +5820,8 @@
           "continent": "Acrola",
           "role": "official"
         }
-      ]
+      ],
+      "order": 2
     },
     {
       "id": "jshainian",
@@ -5811,7 +5836,8 @@
           "continent": "Acrola",
           "role": "official"
         }
-      ]
+      ],
+      "order": 5
     },
     {
       "id": "kiesian",
@@ -5857,7 +5883,8 @@
           "continent": "Massir",
           "role": "official"
         }
-      ]
+      ],
+      "order": 2
     },
     {
       "id": "lhicurai",
@@ -5872,7 +5899,8 @@
           "continent": "Quia",
           "role": "official"
         }
-      ]
+      ],
+      "order": 3
     },
     {
       "id": "metndrian-alqiran",
@@ -5904,7 +5932,8 @@
         }
       ],
       "dateBasis": "estimate",
-      "dateSource": "split: Proto-Kino's people reached its land about -906; daughters split some 600 years after (DJ, 21 Oct 2026)"
+      "dateSource": "split: Proto-Kino's people reached its land about -906; daughters split some 600 years after (DJ, 21 Oct 2026)",
+      "order": 4
     },
     {
       "id": "mihilian",
@@ -5919,7 +5948,8 @@
           "continent": "Quia",
           "role": "official"
         }
-      ]
+      ],
+      "order": 1
     },
     {
       "id": "munagu",
@@ -5934,7 +5964,8 @@
           "continent": "Acrola",
           "role": "official"
         }
-      ]
+      ],
+      "order": 3
     },
     {
       "id": "onphellan",
@@ -5966,7 +5997,8 @@
         }
       ],
       "dateBasis": "estimate",
-      "dateSource": "split: Proto-Kino's people reached its land about -99; daughters split some 600 years after (DJ, 21 Oct 2026)"
+      "dateSource": "split: Proto-Kino's people reached its land about -99; daughters split some 600 years after (DJ, 21 Oct 2026)",
+      "order": 3
     },
     {
       "id": "othyan",
@@ -5996,7 +6028,8 @@
           "continent": "Mahea",
           "role": "official"
         }
-      ]
+      ],
+      "order": 2
     },
     {
       "id": "ozinian",
@@ -6028,7 +6061,8 @@
         }
       ],
       "dateBasis": "estimate",
-      "dateSource": "split: Proto-Kino's people reached its land about -46; daughters split some 600 years after (DJ, 21 Oct 2026)"
+      "dateSource": "split: Proto-Kino's people reached its land about -46; daughters split some 600 years after (DJ, 21 Oct 2026)",
+      "order": 2
     },
     {
       "id": "rkmepuii-emaran",
@@ -6058,7 +6092,8 @@
           "continent": "Mahea",
           "role": "official"
         }
-      ]
+      ],
+      "order": 1
     },
     {
       "id": "sattlean",
@@ -6073,7 +6108,8 @@
           "continent": "Acrola",
           "role": "official"
         }
-      ]
+      ],
+      "order": 4
     },
     {
       "id": "selajan",
@@ -6088,7 +6124,8 @@
           "continent": "Mahea",
           "role": "official"
         }
-      ]
+      ],
+      "order": 2
     },
     {
       "id": "shinamese",
@@ -6105,7 +6142,8 @@
         }
       ],
       "dateBasis": "estimate",
-      "dateSource": "split: Proto-Kino's people reached its land about -78; daughters split some 600 years after (DJ, 21 Oct 2026)"
+      "dateSource": "split: Proto-Kino's people reached its land about -78; daughters split some 600 years after (DJ, 21 Oct 2026)",
+      "order": 1
     },
     {
       "id": "shomjindian",
@@ -6120,7 +6158,8 @@
           "continent": "Quia",
           "role": "official"
         }
-      ]
+      ],
+      "order": 2
     },
     {
       "id": "silin",
@@ -6167,7 +6206,8 @@
           "continent": "Mahea",
           "role": "official"
         }
-      ]
+      ],
+      "order": 1
     },
     {
       "id": "taldi",
@@ -6182,7 +6222,8 @@
           "continent": "Acrola",
           "role": "official"
         }
-      ]
+      ],
+      "order": 5
     },
     {
       "id": "tauber",
@@ -6197,7 +6238,8 @@
           "continent": "Quia",
           "role": "official"
         }
-      ]
+      ],
+      "order": 2
     },
     {
       "id": "toroait",
@@ -6560,7 +6602,8 @@
       "generated": "old-dialect",
       "note": "The app's (provisional): an old regional language of Alqiran around Lirika, New Misos, still spoken in 1765 beside the standard.",
       "died": 1620,
-      "diedCirca": true
+      "diedCirca": true,
+      "order": 2
     },
     {
       "id": "kavlira-alqiran",
@@ -6572,7 +6615,8 @@
       "parentId": "evhalis-alqiran",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Alqiran around Kavlira, Etirha, replaced by the standard by 1680 AFA."
+      "note": "The app's (provisional): an old regional language of Alqiran around Kavlira, Etirha, replaced by the standard by 1680 AFA.",
+      "order": 1
     },
     {
       "id": "ternyu-alqiran",
@@ -6584,7 +6628,8 @@
       "parentId": "evhalis-alqiran",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Alqiran around Ternyu, Tomscilus, replaced by the standard by 1755 AFA."
+      "note": "The app's (provisional): an old regional language of Alqiran around Ternyu, Tomscilus, replaced by the standard by 1755 AFA.",
+      "order": 5
     },
     {
       "id": "minafi-alqiran",
@@ -6596,7 +6641,8 @@
       "generated": "old-dialect",
       "note": "The app's (provisional): an old regional language of Alqiran around Minafi, New Misos, still spoken in 1765 beside the standard.",
       "died": 1660,
-      "diedCirca": true
+      "diedCirca": true,
+      "order": 3
     },
     {
       "id": "risavo-alqiran",
@@ -6608,7 +6654,8 @@
       "parentId": "evhalis-alqiran",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Alqiran around Risavo, Crila Republic, replaced by the standard by 1600 AFA."
+      "note": "The app's (provisional): an old regional language of Alqiran around Risavo, Crila Republic, replaced by the standard by 1600 AFA.",
+      "order": 4
     },
     {
       "id": "rovik-emaran",
@@ -6813,7 +6860,8 @@
       "parentId": "mintarchesee",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Ikzen in the region its name gives (forged by the engine), still spoken in 1765 beside the standard."
+      "note": "The app's (provisional): an old regional language of Ikzen in the region its name gives (forged by the engine), still spoken in 1765 beside the standard.",
+      "order": 2
     },
     {
       "id": "xilil-ikzen",
@@ -6825,7 +6873,8 @@
       "parentId": "mintarchesee",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Ikzen in the region its name gives (forged by the engine), replaced by the standard by 1755 AFA."
+      "note": "The app's (provisional): an old regional language of Ikzen in the region its name gives (forged by the engine), replaced by the standard by 1755 AFA.",
+      "order": 4
     },
     {
       "id": "teik-ikzen",
@@ -6837,7 +6886,8 @@
       "parentId": "mintarchesee",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Ikzen in the region its name gives (forged by the engine), replaced by the standard by 1600 AFA."
+      "note": "The app's (provisional): an old regional language of Ikzen in the region its name gives (forged by the engine), replaced by the standard by 1600 AFA.",
+      "order": 3
     },
     {
       "id": "vimano-bayudaiar",
@@ -6897,7 +6947,8 @@
       "parentId": "ancient-misosn",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Unseir around Zadira, United Delet, replaced by the standard by 1680 AFA."
+      "note": "The app's (provisional): an old regional language of Unseir around Zadira, United Delet, replaced by the standard by 1680 AFA.",
+      "order": 7
     },
     {
       "id": "ravohni-unseir",
@@ -6909,7 +6960,8 @@
       "parentId": "ancient-misosn",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Unseir around Ravohni, United Delet, replaced by the standard by 1600 AFA."
+      "note": "The app's (provisional): an old regional language of Unseir around Ravohni, United Delet, replaced by the standard by 1600 AFA.",
+      "order": 6
     },
     {
       "id": "hefgal-unseir",
@@ -6921,7 +6973,8 @@
       "generated": "old-dialect",
       "note": "The app's (provisional): an old regional language of Unseir in the region its name gives (forged by the engine), still spoken in 1765 beside the standard.",
       "died": 1640,
-      "diedCirca": true
+      "diedCirca": true,
+      "order": 5
     },
     {
       "id": "drangra-unseir",
@@ -6933,7 +6986,8 @@
       "parentId": "ancient-misosn",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Unseir in the region its name gives (forged by the engine), replaced by the standard by 1755 AFA."
+      "note": "The app's (provisional): an old regional language of Unseir in the region its name gives (forged by the engine), replaced by the standard by 1755 AFA.",
+      "order": 4
     },
     {
       "id": "vesnadi-misosn",
@@ -7043,7 +7097,8 @@
       "generated": "old-dialect",
       "note": "The app's (provisional): an old regional language of Dahen around Zoluhano, Dahe, still spoken in 1765 beside the standard.",
       "died": 1620,
-      "diedCirca": true
+      "diedCirca": true,
+      "order": 4
     },
     {
       "id": "vukwazi-dahen",
@@ -7055,7 +7110,8 @@
       "parentId": "upper-dahen",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Dahen around Vukwazi, Dahe, replaced by the standard by 1755 AFA."
+      "note": "The app's (provisional): an old regional language of Dahen around Vukwazi, Dahe, replaced by the standard by 1755 AFA.",
+      "order": 3
     },
     {
       "id": "haldinji-dahen",
@@ -7067,7 +7123,8 @@
       "parentId": "upper-dahen",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Dahen around Haldinji, Dahe, replaced by the standard by 1600 AFA."
+      "note": "The app's (provisional): an old regional language of Dahen around Haldinji, Dahe, replaced by the standard by 1600 AFA.",
+      "order": 2
     },
     {
       "id": "hwewei-kaastini",
@@ -7089,7 +7146,8 @@
       "parentId": "cutrans",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Kaastini in the region its name gives (forged by the engine), replaced by the standard by 1755 AFA."
+      "note": "The app's (provisional): an old regional language of Kaastini in the region its name gives (forged by the engine), replaced by the standard by 1755 AFA.",
+      "order": 2
     },
     {
       "id": "yawu-kaastini",
@@ -7101,7 +7159,8 @@
       "parentId": "cutrans",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Kaastini in the region its name gives (forged by the engine), replaced by the standard by 1680 AFA."
+      "note": "The app's (provisional): an old regional language of Kaastini in the region its name gives (forged by the engine), replaced by the standard by 1680 AFA.",
+      "order": 3
     },
     {
       "id": "rexei-kaastini",
@@ -7113,7 +7172,8 @@
       "parentId": "cutrans",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Kaastini in the region its name gives (forged by the engine), replaced by the standard by 1600 AFA."
+      "note": "The app's (provisional): an old regional language of Kaastini in the region its name gives (forged by the engine), replaced by the standard by 1600 AFA.",
+      "order": 1
     },
     {
       "id": "zirohu-arten",
@@ -7125,7 +7185,8 @@
       "parentId": "proto-arten",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Arten around Zirohu, Areoix Lie, replaced by the standard by 1755 AFA."
+      "note": "The app's (provisional): an old regional language of Arten around Zirohu, Areoix Lie, replaced by the standard by 1755 AFA.",
+      "order": 2
     },
     {
       "id": "mahana-arten",
@@ -7135,7 +7196,8 @@
       "parentId": "proto-arten",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Arten around Mahana, Areoix Lie, still spoken in 1765 beside the standard."
+      "note": "The app's (provisional): an old regional language of Arten around Mahana, Areoix Lie, still spoken in 1765 beside the standard.",
+      "order": 4
     },
     {
       "id": "tianoro-arten",
@@ -7147,7 +7209,8 @@
       "parentId": "proto-arten",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Arten around Tianoro, Areoix Lie, replaced by the standard by 1680 AFA."
+      "note": "The app's (provisional): an old regional language of Arten around Tianoro, Areoix Lie, replaced by the standard by 1680 AFA.",
+      "order": 3
     },
     {
       "id": "xalavi-arten",
@@ -7159,7 +7222,8 @@
       "parentId": "proto-arten",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Arten around Xalavi, Areoix Lie, replaced by the standard by 1600 AFA."
+      "note": "The app's (provisional): an old regional language of Arten around Xalavi, Areoix Lie, replaced by the standard by 1600 AFA.",
+      "order": 1
     },
     {
       "id": "yetyialo-asturian",
@@ -7169,7 +7233,8 @@
       "parentId": "proto-arten",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Asturian in the region its name gives (forged by the engine), still spoken in 1765 beside the standard."
+      "note": "The app's (provisional): an old regional language of Asturian in the region its name gives (forged by the engine), still spoken in 1765 beside the standard.",
+      "order": 10
     },
     {
       "id": "ryoo-asturian",
@@ -7181,7 +7246,8 @@
       "parentId": "proto-arten",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Asturian in the region its name gives (forged by the engine), replaced by the standard by 1755 AFA."
+      "note": "The app's (provisional): an old regional language of Asturian in the region its name gives (forged by the engine), replaced by the standard by 1755 AFA.",
+      "order": 12
     },
     {
       "id": "heipa-asturian",
@@ -7193,7 +7259,8 @@
       "parentId": "proto-arten",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Asturian in the region its name gives (forged by the engine), replaced by the standard by 1600 AFA."
+      "note": "The app's (provisional): an old regional language of Asturian in the region its name gives (forged by the engine), replaced by the standard by 1600 AFA.",
+      "order": 11
     },
     {
       "id": "havok-pelugrotoan",
@@ -7205,7 +7272,8 @@
       "parentId": "mikrolean",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Pelugrotoan around Havok, Pelugrotoa, replaced by the standard by 1755 AFA."
+      "note": "The app's (provisional): an old regional language of Pelugrotoan around Havok, Pelugrotoa, replaced by the standard by 1755 AFA.",
+      "order": 2
     },
     {
       "id": "varnan-pelugrotoan",
@@ -7217,7 +7285,8 @@
       "parentId": "mikrolean",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Pelugrotoan around Varnan, Inania, replaced by the standard by 1680 AFA."
+      "note": "The app's (provisional): an old regional language of Pelugrotoan around Varnan, Inania, replaced by the standard by 1680 AFA.",
+      "order": 3
     },
     {
       "id": "zilvak-pelugrotoan",
@@ -7229,7 +7298,8 @@
       "parentId": "mikrolean",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Pelugrotoan around Zilvak, Pelugrotoa, replaced by the standard by 1600 AFA."
+      "note": "The app's (provisional): an old regional language of Pelugrotoan around Zilvak, Pelugrotoa, replaced by the standard by 1600 AFA.",
+      "order": 4
     },
     {
       "id": "balsor-pelugrotoan",
@@ -7241,7 +7311,8 @@
       "generated": "old-dialect",
       "note": "The app's (provisional): an old regional language of Pelugrotoan around Balsor, Pelugrotoa, still spoken in 1765 beside the standard.",
       "died": 1645,
-      "diedCirca": true
+      "diedCirca": true,
+      "order": 1
     },
     {
       "id": "mihkose-sursian",
@@ -7251,7 +7322,8 @@
       "parentId": "sakernlesi",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Sursian around Mihkose, Ztesh, still spoken in 1765 beside the standard."
+      "note": "The app's (provisional): an old regional language of Sursian around Mihkose, Ztesh, still spoken in 1765 beside the standard.",
+      "order": 6
     },
     {
       "id": "talvani-sursian",
@@ -7263,7 +7335,8 @@
       "parentId": "sakernlesi",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Sursian around Talvani, Quidic, replaced by the standard by 1600 AFA."
+      "note": "The app's (provisional): an old regional language of Sursian around Talvani, Quidic, replaced by the standard by 1600 AFA.",
+      "order": 10
     },
     {
       "id": "wiskot-sursian",
@@ -7275,7 +7348,8 @@
       "parentId": "sakernlesi",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Sursian around Wiskot, Ztesh, replaced by the standard by 1755 AFA."
+      "note": "The app's (provisional): an old regional language of Sursian around Wiskot, Ztesh, replaced by the standard by 1755 AFA.",
+      "order": 11
     },
     {
       "id": "jiloth-inanian",
@@ -7285,7 +7359,8 @@
       "parentId": "huan",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Inanian around Jiloth, Inania, still spoken in 1765 beside the standard."
+      "note": "The app's (provisional): an old regional language of Inanian around Jiloth, Inania, still spoken in 1765 beside the standard.",
+      "order": 8
     },
     {
       "id": "hondir-inanian",
@@ -7297,7 +7372,8 @@
       "parentId": "huan",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Inanian around Hondir, Inania, replaced by the standard by 1755 AFA."
+      "note": "The app's (provisional): an old regional language of Inanian around Hondir, Inania, replaced by the standard by 1755 AFA.",
+      "order": 6
     },
     {
       "id": "kirvok-inanian",
@@ -7309,7 +7385,8 @@
       "parentId": "huan",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Inanian around Kirvok, Inania, replaced by the standard by 1600 AFA."
+      "note": "The app's (provisional): an old regional language of Inanian around Kirvok, Inania, replaced by the standard by 1600 AFA.",
+      "order": 9
     },
     {
       "id": "zinthi-inanian",
@@ -7321,7 +7398,8 @@
       "parentId": "huan",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Inanian around Zinthi, Inania, replaced by the standard by 1680 AFA."
+      "note": "The app's (provisional): an old regional language of Inanian around Zinthi, Inania, replaced by the standard by 1680 AFA.",
+      "order": 12
     },
     {
       "id": "lijola-vesozatan",
@@ -7333,7 +7411,8 @@
       "generated": "old-dialect",
       "note": "The app's (provisional): an old regional language of Vesozatan around Lijola, Vesozata, still spoken in 1765 beside the standard.",
       "died": 1730,
-      "diedCirca": true
+      "diedCirca": true,
+      "order": 5
     },
     {
       "id": "tarimav-vesozatan",
@@ -7345,7 +7424,8 @@
       "parentId": "secsuu",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Vesozatan around Tarimav, Eparia, replaced by the standard by 1600 AFA."
+      "note": "The app's (provisional): an old regional language of Vesozatan around Tarimav, Eparia, replaced by the standard by 1600 AFA.",
+      "order": 7
     },
     {
       "id": "mataro-vesozatan",
@@ -7357,7 +7437,8 @@
       "parentId": "secsuu",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Vesozatan around Mataro, Vesozata, replaced by the standard by 1755 AFA."
+      "note": "The app's (provisional): an old regional language of Vesozatan around Mataro, Vesozata, replaced by the standard by 1755 AFA.",
+      "order": 6
     },
     {
       "id": "stravik-cenryi",
@@ -7369,7 +7450,8 @@
       "generated": "old-dialect",
       "note": "The app's (provisional): an old regional language of Cenryi around Stravik, Dual Cenryia, still spoken in 1765 beside the standard.",
       "died": 1690,
-      "diedCirca": true
+      "diedCirca": true,
+      "order": 11
     },
     {
       "id": "pardesh-cenryi",
@@ -7381,7 +7463,8 @@
       "parentId": "huan",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Cenryi around Pardesh, Dual Cenryia, replaced by the standard by 1755 AFA."
+      "note": "The app's (provisional): an old regional language of Cenryi around Pardesh, Dual Cenryia, replaced by the standard by 1755 AFA.",
+      "order": 10
     },
     {
       "id": "hovrith-cenryi",
@@ -7393,7 +7476,8 @@
       "parentId": "huan",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Cenryi around Hovrith, Dual Cenryia, replaced by the standard by 1600 AFA."
+      "note": "The app's (provisional): an old regional language of Cenryi around Hovrith, Dual Cenryia, replaced by the standard by 1600 AFA.",
+      "order": 7
     },
     {
       "id": "muntai-terressin",
@@ -7407,7 +7491,8 @@
       "died": 1745,
       "diedCirca": true,
       "dateBasis": "estimate",
-      "dateSource": "DJ's 1765 commoners map shows only stray pixels of it (DJ, 18 Oct 2026: dead): replaced by the standard by c. 1745; the year is inferred"
+      "dateSource": "DJ's 1765 commoners map shows only stray pixels of it (DJ, 18 Oct 2026: dead): replaced by the standard by c. 1745; the year is inferred",
+      "order": 6
     },
     {
       "id": "fanitia-terressin",
@@ -7419,7 +7504,8 @@
       "parentId": "daisti",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Terressin around Fanitia, Terressin, replaced by the standard by 1680 AFA."
+      "note": "The app's (provisional): an old regional language of Terressin around Fanitia, Terressin, replaced by the standard by 1680 AFA.",
+      "order": 3
     },
     {
       "id": "kauhuo-terressin",
@@ -7431,7 +7517,8 @@
       "parentId": "daisti",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Terressin around Kauhuo, Terressin, replaced by the standard by 1600 AFA."
+      "note": "The app's (provisional): an old regional language of Terressin around Kauhuo, Terressin, replaced by the standard by 1600 AFA.",
+      "order": 4
     },
     {
       "id": "lakrumiao-terressin",
@@ -7443,7 +7530,8 @@
       "parentId": "daisti",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Terressin in the region its name gives (forged by the engine), replaced by the standard by 1755 AFA."
+      "note": "The app's (provisional): an old regional language of Terressin in the region its name gives (forged by the engine), replaced by the standard by 1755 AFA.",
+      "order": 5
     },
     {
       "id": "ariar-terressin",
@@ -7457,7 +7545,8 @@
       "died": 1745,
       "diedCirca": true,
       "dateBasis": "estimate",
-      "dateSource": "DJ's 1765 commoners map shows only stray pixels of it (DJ, 18 Oct 2026: dead): replaced by the standard by c. 1745; the year is inferred"
+      "dateSource": "DJ's 1765 commoners map shows only stray pixels of it (DJ, 18 Oct 2026: dead): replaced by the standard by c. 1745; the year is inferred",
+      "order": 2
     },
     {
       "id": "vekura-ocunese",
@@ -7467,7 +7556,8 @@
       "parentId": "proto-kuhn",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Ocunese around Vekura, Ocaun, still spoken in 1765 beside the standard."
+      "note": "The app's (provisional): an old regional language of Ocunese around Vekura, Ocaun, still spoken in 1765 beside the standard.",
+      "order": 6
     },
     {
       "id": "mojalun-ocunese",
@@ -7479,7 +7569,8 @@
       "parentId": "proto-kuhn",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Ocunese around Mojalun, Ocaun, replaced by the standard by 1755 AFA."
+      "note": "The app's (provisional): an old regional language of Ocunese around Mojalun, Ocaun, replaced by the standard by 1755 AFA.",
+      "order": 4
     },
     {
       "id": "mureko-ocunese",
@@ -7491,7 +7582,8 @@
       "parentId": "proto-kuhn",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Ocunese around Mureko, Ocaun, replaced by the standard by 1600 AFA."
+      "note": "The app's (provisional): an old regional language of Ocunese around Mureko, Ocaun, replaced by the standard by 1600 AFA.",
+      "order": 5
     },
     {
       "id": "minoan-verstian",
@@ -7505,7 +7597,8 @@
       "died": 1745,
       "diedCirca": true,
       "dateBasis": "estimate",
-      "dateSource": "DJ's 1765 commoners map shows only stray pixels of it (DJ, 18 Oct 2026: dead): replaced by the standard by c. 1745; the year is inferred"
+      "dateSource": "DJ's 1765 commoners map shows only stray pixels of it (DJ, 18 Oct 2026: dead): replaced by the standard by c. 1745; the year is inferred",
+      "order": 8
     },
     {
       "id": "mikori-verstian",
@@ -7517,7 +7610,8 @@
       "parentId": "proto-zanalaric",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Verstian around Mikori, Quidic, replaced by the standard by 1755 AFA."
+      "note": "The app's (provisional): an old regional language of Verstian around Mikori, Quidic, replaced by the standard by 1755 AFA.",
+      "order": 7
     },
     {
       "id": "ralut-verstian",
@@ -7529,7 +7623,8 @@
       "parentId": "proto-zanalaric",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Verstian around Ralut, Verste, replaced by the standard by 1600 AFA."
+      "note": "The app's (provisional): an old regional language of Verstian around Ralut, Verste, replaced by the standard by 1600 AFA.",
+      "order": 11
     },
     {
       "id": "tumnar-mylanese",
@@ -7541,7 +7636,8 @@
       "parentId": "tabber",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Mylanese around Tumnar, Zhanshe, replaced by the standard by 1755 AFA."
+      "note": "The app's (provisional): an old regional language of Mylanese around Tumnar, Zhanshe, replaced by the standard by 1755 AFA.",
+      "order": 4
     },
     {
       "id": "jokla-mylanese",
@@ -7553,7 +7649,8 @@
       "parentId": "tabber",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Mylanese around Jokla, Myla, replaced by the standard by 1600 AFA."
+      "note": "The app's (provisional): an old regional language of Mylanese around Jokla, Myla, replaced by the standard by 1600 AFA.",
+      "order": 3
     },
     {
       "id": "dalaleru-mylanese",
@@ -7563,7 +7660,8 @@
       "parentId": "tabber",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Mylanese in the region its name gives (forged by the engine), still spoken in 1765 beside the standard."
+      "note": "The app's (provisional): an old regional language of Mylanese in the region its name gives (forged by the engine), still spoken in 1765 beside the standard.",
+      "order": 1
     },
     {
       "id": "zarabans-mylanese",
@@ -7575,7 +7673,8 @@
       "parentId": "tabber",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Mylanese in the region its name gives (forged by the engine), replaced by the standard by 1680 AFA."
+      "note": "The app's (provisional): an old regional language of Mylanese in the region its name gives (forged by the engine), replaced by the standard by 1680 AFA.",
+      "order": 5
     },
     {
       "id": "gngikzara-mylanese",
@@ -7585,7 +7684,8 @@
       "parentId": "tabber",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Mylanese in the region its name gives (forged by the engine), still spoken in 1765 beside the standard."
+      "note": "The app's (provisional): an old regional language of Mylanese in the region its name gives (forged by the engine), still spoken in 1765 beside the standard.",
+      "order": 2
     },
     {
       "id": "vurekh-anymnan",
@@ -7597,7 +7697,8 @@
       "parentId": "proto-pyrru-kanqer",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Anymnan around Vurekh, Anymna, replaced by the standard by 1680 AFA."
+      "note": "The app's (provisional): an old regional language of Anymnan around Vurekh, Anymna, replaced by the standard by 1680 AFA.",
+      "order": 5
     },
     {
       "id": "altorg-anymnan",
@@ -7609,7 +7710,8 @@
       "parentId": "proto-pyrru-kanqer",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Anymnan around Altorg, Anymna, replaced by the standard by 1600 AFA."
+      "note": "The app's (provisional): an old regional language of Anymnan around Altorg, Anymna, replaced by the standard by 1600 AFA.",
+      "order": 4
     },
     {
       "id": "zebyenu-anymnan",
@@ -7621,7 +7723,8 @@
       "generated": "old-dialect",
       "note": "The app's (provisional): an old regional language of Anymnan in the region its name gives (forged by the engine), still spoken in 1765 beside the standard.",
       "died": 1730,
-      "diedCirca": true
+      "diedCirca": true,
+      "order": 7
     },
     {
       "id": "xangra-anymnan",
@@ -7633,7 +7736,8 @@
       "parentId": "proto-pyrru-kanqer",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Anymnan in the region its name gives (forged by the engine), replaced by the standard by 1755 AFA."
+      "note": "The app's (provisional): an old regional language of Anymnan in the region its name gives (forged by the engine), replaced by the standard by 1755 AFA.",
+      "order": 6
     },
     {
       "id": "yshtra-desakian",
@@ -7645,7 +7749,8 @@
       "parentId": "proto-zanalaric",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Desakian around Yshtra, Desaki, replaced by the standard by 1680 AFA."
+      "note": "The app's (provisional): an old regional language of Desakian around Yshtra, Desaki, replaced by the standard by 1680 AFA.",
+      "order": 21
     },
     {
       "id": "velthura-desakian",
@@ -7657,7 +7762,8 @@
       "parentId": "proto-zanalaric",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Desakian around Velthura, Desaki, replaced by the standard by 1600 AFA."
+      "note": "The app's (provisional): an old regional language of Desakian around Velthura, Desaki, replaced by the standard by 1600 AFA.",
+      "order": 16
     },
     {
       "id": "ilarara-desakian",
@@ -7667,7 +7773,8 @@
       "parentId": "proto-zanalaric",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Desakian in the region its name gives (forged by the engine), still spoken in 1765 beside the standard."
+      "note": "The app's (provisional): an old regional language of Desakian in the region its name gives (forged by the engine), still spoken in 1765 beside the standard.",
+      "order": 6
     },
     {
       "id": "panerira-desakian",
@@ -7677,7 +7784,8 @@
       "parentId": "proto-zanalaric",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Desakian in the region its name gives (forged by the engine), still spoken in 1765 beside the standard."
+      "note": "The app's (provisional): an old regional language of Desakian in the region its name gives (forged by the engine), still spoken in 1765 beside the standard.",
+      "order": 9
     },
     {
       "id": "parri-desakian",
@@ -7689,7 +7797,8 @@
       "parentId": "proto-zanalaric",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Desakian in the region its name gives (forged by the engine), replaced by the standard by 1755 AFA."
+      "note": "The app's (provisional): an old regional language of Desakian in the region its name gives (forged by the engine), replaced by the standard by 1755 AFA.",
+      "order": 10
     },
     {
       "id": "yeevu-hyian",
@@ -7699,7 +7808,8 @@
       "parentId": "proto-zanalaric",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Hyian in the region its name gives (forged by the engine), still spoken in 1765 beside the standard."
+      "note": "The app's (provisional): an old regional language of Hyian in the region its name gives (forged by the engine), still spoken in 1765 beside the standard.",
+      "order": 17
     },
     {
       "id": "hirara-hyian",
@@ -7711,7 +7821,8 @@
       "parentId": "proto-zanalaric",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Hyian in the region its name gives (forged by the engine), replaced by the standard by 1755 AFA."
+      "note": "The app's (provisional): an old regional language of Hyian in the region its name gives (forged by the engine), replaced by the standard by 1755 AFA.",
+      "order": 5
     },
     {
       "id": "rimaye-hyian",
@@ -7723,7 +7834,8 @@
       "parentId": "proto-zanalaric",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Hyian in the region its name gives (forged by the engine), replaced by the standard by 1680 AFA."
+      "note": "The app's (provisional): an old regional language of Hyian in the region its name gives (forged by the engine), replaced by the standard by 1680 AFA.",
+      "order": 14
     },
     {
       "id": "raraye-hyian",
@@ -7735,7 +7847,8 @@
       "parentId": "proto-zanalaric",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Hyian in the region its name gives (forged by the engine), replaced by the standard by 1600 AFA."
+      "note": "The app's (provisional): an old regional language of Hyian in the region its name gives (forged by the engine), replaced by the standard by 1600 AFA.",
+      "order": 12
     },
     {
       "id": "hirvani-iainoan",
@@ -7747,7 +7860,8 @@
       "parentId": "proto-isu-omelic",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Iainoan around Hirvani, Umarcia, replaced by the standard by 1600 AFA."
+      "note": "The app's (provisional): an old regional language of Iainoan around Hirvani, Umarcia, replaced by the standard by 1600 AFA.",
+      "order": 2
     },
     {
       "id": "eina-iainoan",
@@ -7757,7 +7871,8 @@
       "parentId": "proto-isu-omelic",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Iainoan in the region its name gives (forged by the engine), still spoken in 1765 beside the standard."
+      "note": "The app's (provisional): an old regional language of Iainoan in the region its name gives (forged by the engine), still spoken in 1765 beside the standard.",
+      "order": 1
     },
     {
       "id": "pwip-iainoan",
@@ -7769,7 +7884,8 @@
       "parentId": "proto-isu-omelic",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Iainoan in the region its name gives (forged by the engine), replaced by the standard by 1755 AFA."
+      "note": "The app's (provisional): an old regional language of Iainoan in the region its name gives (forged by the engine), replaced by the standard by 1755 AFA.",
+      "order": 3
     },
     {
       "id": "yhyeevu-iarevan",
@@ -7779,7 +7895,8 @@
       "parentId": "proto-zanalaric",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Iarevan in the region its name gives (forged by the engine), still spoken in 1765 beside the standard."
+      "note": "The app's (provisional): an old regional language of Iarevan in the region its name gives (forged by the engine), still spoken in 1765 beside the standard.",
+      "order": 20
     },
     {
       "id": "tupalaru-iarevan",
@@ -7791,7 +7908,8 @@
       "parentId": "proto-zanalaric",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Iarevan in the region its name gives (forged by the engine), replaced by the standard by 1755 AFA."
+      "note": "The app's (provisional): an old regional language of Iarevan in the region its name gives (forged by the engine), replaced by the standard by 1755 AFA.",
+      "order": 15
     },
     {
       "id": "yerural-iarevan",
@@ -7801,7 +7919,8 @@
       "parentId": "proto-zanalaric",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Iarevan in the region its name gives (forged by the engine), still spoken in 1765 beside the standard."
+      "note": "The app's (provisional): an old regional language of Iarevan in the region its name gives (forged by the engine), still spoken in 1765 beside the standard.",
+      "order": 19
     },
     {
       "id": "rimarara-iarevan",
@@ -7813,7 +7932,8 @@
       "parentId": "proto-zanalaric",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Iarevan in the region its name gives (forged by the engine), replaced by the standard by 1680 AFA."
+      "note": "The app's (provisional): an old regional language of Iarevan in the region its name gives (forged by the engine), replaced by the standard by 1680 AFA.",
+      "order": 13
     },
     {
       "id": "yelaru-iarevan",
@@ -7825,7 +7945,8 @@
       "parentId": "proto-zanalaric",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Iarevan in the region its name gives (forged by the engine), replaced by the standard by 1600 AFA."
+      "note": "The app's (provisional): an old regional language of Iarevan in the region its name gives (forged by the engine), replaced by the standard by 1600 AFA.",
+      "order": 18
     },
     {
       "id": "pelviret-iquirian",
@@ -7837,7 +7958,8 @@
       "parentId": "irrans",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Iquirian around Pelviret, Taniduna, replaced by the standard by 1755 AFA."
+      "note": "The app's (provisional): an old regional language of Iquirian around Pelviret, Taniduna, replaced by the standard by 1755 AFA.",
+      "order": 17
     },
     {
       "id": "zolittique-iquirian",
@@ -7849,7 +7971,8 @@
       "parentId": "irrans",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Iquirian around Zolittique, Taniduna, replaced by the standard by 1600 AFA."
+      "note": "The app's (provisional): an old regional language of Iquirian around Zolittique, Taniduna, replaced by the standard by 1600 AFA.",
+      "order": 22
     },
     {
       "id": "raumwo-iquirian",
@@ -7859,7 +7982,8 @@
       "parentId": "irrans",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Iquirian in the region its name gives (forged by the engine), still spoken in 1765 beside the standard."
+      "note": "The app's (provisional): an old regional language of Iquirian in the region its name gives (forged by the engine), still spoken in 1765 beside the standard.",
+      "order": 18
     },
     {
       "id": "reawuhiah-jathuan",
@@ -7869,7 +7993,8 @@
       "parentId": "irrans",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Jathuan in the region its name gives (forged by the engine), still spoken in 1765 beside the standard."
+      "note": "The app's (provisional): an old regional language of Jathuan in the region its name gives (forged by the engine), still spoken in 1765 beside the standard.",
+      "order": 19
     },
     {
       "id": "miau-jathuan",
@@ -7881,7 +8006,8 @@
       "parentId": "irrans",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Jathuan in the region its name gives (forged by the engine), replaced by the standard by 1755 AFA."
+      "note": "The app's (provisional): an old regional language of Jathuan in the region its name gives (forged by the engine), replaced by the standard by 1755 AFA.",
+      "order": 15
     },
     {
       "id": "midilweal-jathuan",
@@ -7893,7 +8019,8 @@
       "parentId": "irrans",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Jathuan in the region its name gives (forged by the engine), replaced by the standard by 1680 AFA."
+      "note": "The app's (provisional): an old regional language of Jathuan in the region its name gives (forged by the engine), replaced by the standard by 1680 AFA.",
+      "order": 16
     },
     {
       "id": "remaam-jathuan",
@@ -7905,7 +8032,8 @@
       "parentId": "irrans",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Jathuan in the region its name gives (forged by the engine), replaced by the standard by 1600 AFA."
+      "note": "The app's (provisional): an old regional language of Jathuan in the region its name gives (forged by the engine), replaced by the standard by 1600 AFA.",
+      "order": 20
     },
     {
       "id": "hikorai-munagu",
@@ -7915,7 +8043,8 @@
       "parentId": "irrans",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Munagu around Hikorai, Areoix Lie, still spoken in 1765 beside the standard."
+      "note": "The app's (provisional): an old regional language of Munagu around Hikorai, Areoix Lie, still spoken in 1765 beside the standard.",
+      "order": 10
     },
     {
       "id": "halumbaro-munagu",
@@ -7927,7 +8056,8 @@
       "parentId": "irrans",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Munagu around Halumbaro, Reerica, replaced by the standard by 1755 AFA."
+      "note": "The app's (provisional): an old regional language of Munagu around Halumbaro, Reerica, replaced by the standard by 1755 AFA.",
+      "order": 8
     },
     {
       "id": "arokdan-munagu",
@@ -7939,7 +8069,8 @@
       "parentId": "irrans",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Munagu around Arokdan, Pelines, replaced by the standard by 1600 AFA."
+      "note": "The app's (provisional): an old regional language of Munagu around Arokdan, Pelines, replaced by the standard by 1600 AFA.",
+      "order": 7
     },
     {
       "id": "lunfrix-sattlean",
@@ -7951,7 +8082,8 @@
       "parentId": "irrans",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Sattlean around Lunfrix, Eldavpir, replaced by the standard by 1755 AFA."
+      "note": "The app's (provisional): an old regional language of Sattlean around Lunfrix, Eldavpir, replaced by the standard by 1755 AFA.",
+      "order": 13
     },
     {
       "id": "harlitak-sattlean",
@@ -7963,7 +8095,8 @@
       "parentId": "irrans",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Sattlean around Harlitak, Othya, replaced by the standard by 1600 AFA."
+      "note": "The app's (provisional): an old regional language of Sattlean around Harlitak, Othya, replaced by the standard by 1600 AFA.",
+      "order": 9
     },
     {
       "id": "meau-sattlean",
@@ -7973,7 +8106,8 @@
       "parentId": "irrans",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Sattlean in the region its name gives (forged by the engine), still spoken in 1765 beside the standard."
+      "note": "The app's (provisional): an old regional language of Sattlean in the region its name gives (forged by the engine), still spoken in 1765 beside the standard.",
+      "order": 14
     },
     {
       "id": "hunakwe-taldi",
@@ -7983,7 +8117,8 @@
       "parentId": "irrans",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Taldi around Hunakwe, Deschon, still spoken in 1765 beside the standard."
+      "note": "The app's (provisional): an old regional language of Taldi around Hunakwe, Deschon, still spoken in 1765 beside the standard.",
+      "order": 11
     },
     {
       "id": "ulamsik-taldi",
@@ -7995,7 +8130,8 @@
       "parentId": "irrans",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Taldi around Ulamsik, Deschon, replaced by the standard by 1755 AFA."
+      "note": "The app's (provisional): an old regional language of Taldi around Ulamsik, Deschon, replaced by the standard by 1755 AFA.",
+      "order": 21
     },
     {
       "id": "junik-taldi",
@@ -8007,7 +8143,8 @@
       "parentId": "irrans",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Taldi around Junik, Inania, replaced by the standard by 1600 AFA."
+      "note": "The app's (provisional): an old regional language of Taldi around Junik, Inania, replaced by the standard by 1600 AFA.",
+      "order": 12
     },
     {
       "id": "tanidunan",
@@ -8024,7 +8161,8 @@
         }
       ],
       "note": "Taniduna's regional language (wiki: Taniduna)",
-      "dateBasis": "placeholder"
+      "dateBasis": "placeholder",
+      "order": 6
     },
     {
       "id": "bespi",
@@ -8159,7 +8297,8 @@
       "parentId": "proto-tabber-nij",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Tauber in the region its name gives (forged by the engine), still spoken in 1765 beside the standard."
+      "note": "The app's (provisional): an old regional language of Tauber in the region its name gives (forged by the engine), still spoken in 1765 beside the standard.",
+      "order": 4
     },
     {
       "id": "hetbesag-tauber",
@@ -8171,7 +8310,8 @@
       "parentId": "proto-tabber-nij",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Tauber in the region its name gives (forged by the engine), replaced by the standard by 1680 AFA."
+      "note": "The app's (provisional): an old regional language of Tauber in the region its name gives (forged by the engine), replaced by the standard by 1680 AFA.",
+      "order": 5
     },
     {
       "id": "lwishilwe-tauber",
@@ -8183,7 +8323,8 @@
       "parentId": "proto-tabber-nij",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Tauber in the region its name gives (forged by the engine), replaced by the standard by 1755 AFA."
+      "note": "The app's (provisional): an old regional language of Tauber in the region its name gives (forged by the engine), replaced by the standard by 1755 AFA.",
+      "order": 6
     },
     {
       "id": "ethu-tauber",
@@ -8195,7 +8336,8 @@
       "parentId": "proto-tabber-nij",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Tauber in the region its name gives (forged by the engine), replaced by the standard by 1600 AFA."
+      "note": "The app's (provisional): an old regional language of Tauber in the region its name gives (forged by the engine), replaced by the standard by 1600 AFA.",
+      "order": 3
     },
     {
       "id": "zajkovi-trian",
@@ -8245,7 +8387,8 @@
       "died": 1745,
       "diedCirca": true,
       "dateBasis": "estimate",
-      "dateSource": "DJ's 1765 commoners map shows only stray pixels of it (DJ, 18 Oct 2026: dead): replaced by the standard by c. 1745; the year is inferred"
+      "dateSource": "DJ's 1765 commoners map shows only stray pixels of it (DJ, 18 Oct 2026: dead): replaced by the standard by c. 1745; the year is inferred",
+      "order": 9
     },
     {
       "id": "heka-yihnurdan",
@@ -8257,7 +8400,8 @@
       "generated": "old-dialect",
       "note": "The app's (provisional): an old regional language of Yihnurdan in the region its name gives (forged by the engine), still spoken in 1765 beside the standard.",
       "died": 1655,
-      "diedCirca": true
+      "diedCirca": true,
+      "order": 5
     },
     {
       "id": "raza-yihnurdan",
@@ -8269,7 +8413,8 @@
       "parentId": "sakernlesi",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Yihnurdan in the region its name gives (forged by the engine), replaced by the standard by 1755 AFA."
+      "note": "The app's (provisional): an old regional language of Yihnurdan in the region its name gives (forged by the engine), replaced by the standard by 1755 AFA.",
+      "order": 8
     },
     {
       "id": "rashza-yihnurdan",
@@ -8281,7 +8426,8 @@
       "parentId": "sakernlesi",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Yihnurdan in the region its name gives (forged by the engine), replaced by the standard by 1680 AFA."
+      "note": "The app's (provisional): an old regional language of Yihnurdan in the region its name gives (forged by the engine), replaced by the standard by 1680 AFA.",
+      "order": 7
     },
     {
       "id": "ebheka-yihnurdan",
@@ -8293,7 +8439,139 @@
       "parentId": "sakernlesi",
       "relation": "branch",
       "generated": "old-dialect",
-      "note": "The app's (provisional): an old regional language of Yihnurdan in the region its name gives (forged by the engine), replaced by the standard by 1600 AFA."
+      "note": "The app's (provisional): an old regional language of Yihnurdan in the region its name gives (forged by the engine), replaced by the standard by 1600 AFA.",
+      "order": 4
+    },
+    {
+      "id": "easuhuran-alqiran-1350",
+      "name": "Easuhuran Alqiran",
+      "born": 1350,
+      "parentId": "alqiran",
+      "relation": "branch",
+      "generated": "colonial-daughter",
+      "bornCirca": true,
+      "dateBasis": "estimate",
+      "dateSource": "DJ's yearly maps: (Ta) tag on Easuhuran land at 632,191 1270-1345, gone 1350",
+      "notes": "Colonial daughter, proposed from DJ's yearly maps (data/sim/steered/colonies.json): Easuhuran land at 632,191 carried Taval's tag (Ta) on the maps from 1270 to 1345; it is gone on the 1350 map, so it was independent by 1350. DJ's rule (20 Dec 2026): a colony independent before 1615 becomes its own language at independence. \"Easuhuran Alqiran\" is a descriptive label, not a canon name. Easuhuran land at 632,191 (1270-1345, 9 maps, 83,716 km²)."
+    },
+    {
+      "id": "onpheoll-alqiran-1355",
+      "name": "Onpheoll Alqiran",
+      "born": 1355,
+      "parentId": "alqiran",
+      "relation": "branch",
+      "generated": "colonial-daughter",
+      "bornCirca": true,
+      "dateBasis": "estimate",
+      "dateSource": "DJ's yearly maps: (Tr) tag on Onpheoll land at 239,312 1340-1350, gone 1355",
+      "notes": "Colonial daughter, proposed from DJ's yearly maps (data/sim/steered/colonies.json): Onpheoll land at 239,312 carried Taval's tag (Tr) on the maps from 1340 to 1350; it is gone on the 1355 map, so it was independent by 1355. DJ's rule (20 Dec 2026): a colony independent before 1615 becomes its own language at independence. \"Onpheoll Alqiran\" is a descriptive label, not a canon name. Onpheoll land at 239,312 (1340-1350, 5 maps, 264,767 km²)."
+    },
+    {
+      "id": "wundry-alqiran-1485",
+      "name": "Wundry Alqiran",
+      "born": 1485,
+      "parentId": "alqiran",
+      "relation": "branch",
+      "generated": "colonial-daughter",
+      "bornCirca": true,
+      "dateBasis": "estimate",
+      "dateSource": "DJ's yearly maps: (Tr) tag on Wundry 1385-1480, gone 1485",
+      "notes": "Colonial daughter, proposed from DJ's yearly maps (data/sim/steered/colonies.json): Wundry carried Taval's tag (Tr) on the maps from 1385 to 1480; it is gone on the 1485 map, so it was independent by 1485. DJ's rule (20 Dec 2026): a colony independent before 1615 becomes its own language at independence. \"Wundry Alqiran\" is a descriptive label, not a canon name. Pieces: Wundry (1385-1480, 23 maps, 504,659 km²); Lirali land at 104,294 (1465-1480, 4 maps, 6,156 km²)."
+    },
+    {
+      "id": "carraam-alqiran-1530",
+      "name": "Carraam Alqiran",
+      "born": 1530,
+      "parentId": "alqiran",
+      "relation": "branch",
+      "generated": "colonial-daughter",
+      "bornCirca": true,
+      "dateBasis": "estimate",
+      "dateSource": "DJ's yearly maps: (Tr) tag on Carraam land at 183,311 1340-1525, gone 1530",
+      "notes": "Colonial daughter, proposed from DJ's yearly maps (data/sim/steered/colonies.json): Carraam land at 183,311 carried Taval's tag (Tr) on the maps from 1340 to 1525; it is gone on the 1530 map, so it was independent by 1530. DJ's rule (20 Dec 2026): a colony independent before 1615 becomes its own language at independence. \"Carraam Alqiran\" is a descriptive label, not a canon name. Carraam land at 183,311 (1340-1525, 38 maps, 503,126 km²)."
+    },
+    {
+      "id": "united-delet-alqiran-1535",
+      "name": "United Delet Alqiran",
+      "born": 1535,
+      "parentId": "alqiran",
+      "relation": "branch",
+      "generated": "colonial-daughter",
+      "bornCirca": true,
+      "dateBasis": "estimate",
+      "dateSource": "DJ's yearly maps: (Ta) tag on United Delet 1480-1530, gone 1535",
+      "notes": "Colonial daughter, proposed from DJ's yearly maps (data/sim/steered/colonies.json): United Delet carried Taval's tag (Ta) on the maps from 1480 to 1530; it is gone on the 1535 map, so it was independent by 1535. DJ's rule (20 Dec 2026): a colony independent before 1615 becomes its own language at independence. \"United Delet Alqiran\" is a descriptive label, not a canon name. Pieces: United Delet (1480-1530, 36 maps, 1,257,559 km²); Ohtina (1480-1530, 27 maps, 657,178 km²); Astye (1350-1530, 27 maps, 535,120 km²); Valossians land at 397,233 (1480-1530, 11 maps, 6,374 km²)."
+    },
+    {
+      "id": "gaeiya-emaran-1545",
+      "name": "Gaeiya Emaran",
+      "born": 1545,
+      "parentId": "emaran",
+      "relation": "branch",
+      "generated": "colonial-daughter",
+      "bornCirca": true,
+      "dateBasis": "estimate",
+      "dateSource": "DJ's yearly maps: (Em) tag on Gaeiya 1450-1540, gone 1545",
+      "notes": "Colonial daughter, proposed from DJ's yearly maps (data/sim/steered/colonies.json): Gaeiya carried Emara's tag (Em) on the maps from 1450 to 1540; it is gone on the 1545 map, so it was independent by 1545. DJ's rule (20 Dec 2026): a colony independent before 1615 becomes its own language at independence. \"Gaeiya Emaran\" is a descriptive label, not a canon name. Pieces: Gaeiya (1450-1540, 58 maps, 7,755,138 km²); Arbiya (with Gaeiya, 550,395 km²); Inasara land at 376,135 (1415-1540, 26 maps, 94,138 km²); Inasara land at 369,118 (1450-1540, 13 maps, 13,061 km²); Inasara land at 442,91 (1470-1540, 15 maps, 11,353 km²); Inasara land at 420,87 (1470-1540, 16 maps, 10,877 km²); Inasara land at 411,91 (1470-1540, 16 maps, 10,490 km²); Inasara land at 352,116 (1450-1540, 13 maps, 8,561 km²); Inasara land at 357,119 (1450-1540, 13 maps, 3,287 km²); Inasara land at 365,117 (with Gaeiya, 2,157 km²); Inasara land at 300,116 (with Gaeiya, 1,071 km²); Inasara land at 364,86 (with Gaeiya, 829 km²). The wiki's Colonial Assignments board gives 1540."
+    },
+    {
+      "id": "sursian-alqiran-1560",
+      "name": "Sursian Alqiran",
+      "born": 1560,
+      "parentId": "alqiran",
+      "relation": "branch",
+      "generated": "colonial-daughter",
+      "bornCirca": true,
+      "dateBasis": "estimate",
+      "dateSource": "DJ's yearly maps: (Tr) tag on Sursian land at 194,143 1415-1555, gone 1560",
+      "notes": "Colonial daughter, proposed from DJ's yearly maps (data/sim/steered/colonies.json): Sursian land at 194,143 carried Taval's tag (Tr) on the maps from 1415 to 1555; it is gone on the 1560 map, so it was independent by 1560. DJ's rule (20 Dec 2026): a colony independent before 1615 becomes its own language at independence. \"Sursian Alqiran\" is a descriptive label, not a canon name. Pieces: Sursian land at 194,143 (1415-1555, 29 maps, 30,198 km²); Sursian land at 190,141 (1415-1555, 29 maps, 24,842 km²); Sursian land at 184,146 (1415-1555, 29 maps, 7,634 km²); Sursian land at 186,140 (1415-1555, 29 maps, 4,952 km²); Sursian land at 184,143 (with Sursian land at 194,143, 2,508 km²); Sursian land at 187,143 (with Sursian land at 194,143, 2,508 km²). Also: Sursian land at 219,137 (Sursian land at 219,137), 9,755 km²."
+    },
+    {
+      "id": "andsaudare-alqiran-1575",
+      "name": "Andsaudare Alqiran",
+      "born": 1575,
+      "parentId": "alqiran",
+      "relation": "branch",
+      "generated": "colonial-daughter",
+      "bornCirca": true,
+      "dateBasis": "estimate",
+      "dateSource": "DJ's yearly maps: (Ta) tag on Andsaudare 1480-1570, gone 1575",
+      "notes": "Colonial daughter, proposed from DJ's yearly maps (data/sim/steered/colonies.json): Andsaudare carried Taval's tag (Ta) on the maps from 1480 to 1570; it is gone on the 1575 map, so it was independent by 1575. DJ's rule (20 Dec 2026): a colony independent before 1615 becomes its own language at independence. \"Andsaudare Alqiran\" is a descriptive label, not a canon name. Pieces: Andsaudare (with Nia, 1,997,565 km²); Nia (1480-1570, 28 maps, 1,698,193 km²); Valossians land at 411,253 (with Nia, 435,601 km²); Valossians land at 453,253 (with Nia, 341,059 km²); Valossians land at 345,228 (with Nia, 297,705 km²); Valossians land at 378,255 (with Nia, 12,812 km²); Valossians land at 363,255 (with Nia, 9,609 km²); Valossians land at 468,257 (with Nia, 9,604 km²); Valossians land at 422,234 (1480-1570, 19 maps, 7,977 km²); Valossians land at 354,254 (with Nia, 6,407 km²); Valossians land at 432,234 (with Nia, 4,785 km²); Valossians land at 370,256 (with Nia, 3,202 km²); Valossians land at 382,256 (with Nia, 3,202 km²); Valossians land at 369,219 (with Nia, 3,144 km²); Valossians land at 472,258 (with Nia, 1,600 km²); Valossians land at 393,239 (with Nia, 1,599 km²); Valossians land at 391,203 (with Nia, 1,535 km²)."
+    },
+    {
+      "id": "new-misos-alqiran-1585",
+      "name": "New Misos Alqiran",
+      "born": 1585,
+      "parentId": "alqiran",
+      "relation": "branch",
+      "generated": "colonial-daughter",
+      "bornCirca": true,
+      "dateBasis": "estimate",
+      "dateSource": "DJ's yearly maps: (Ta) tag on New Misos 1450-1580, gone 1585",
+      "notes": "Colonial daughter, proposed from DJ's yearly maps (data/sim/steered/colonies.json): New Misos carried Taval's tag (Ta) on the maps from 1450 to 1580; it is gone on the 1585 map, so it was independent by 1585. DJ's rule (20 Dec 2026): a colony independent before 1615 becomes its own language at independence. \"New Misos Alqiran\" is a descriptive label, not a canon name. Pieces: New Misos (1450-1580, 29 maps, 1,194,741 km²); Inasara land at 353,134 (1450-1580, 29 maps, 182,558 km²); Valossians land at 343,138 (1390-1580, 32 maps, 54,984 km²); Valossians land at 336,138 (1450-1580, 29 maps, 52,559 km²); Valossians land at 327,138 (1450-1580, 27 maps, 25,773 km²); Valossians land at 342,141 (1375-1580, 32 maps, 7,479 km²); Valossians land at 328,126 (1450-1580, 27 maps, 5,719 km²); Valossians land at 309,125 (with New Misos, 1,137 km²)."
+    },
+    {
+      "id": "maalle-alqiran-1585",
+      "name": "Maalle Alqiran",
+      "born": 1585,
+      "parentId": "alqiran",
+      "relation": "branch",
+      "generated": "colonial-daughter",
+      "bornCirca": true,
+      "dateBasis": "estimate",
+      "dateSource": "DJ's yearly maps: (Ta) tag on Maalle 1350-1580, gone 1585",
+      "notes": "Colonial daughter, proposed from DJ's yearly maps (data/sim/steered/colonies.json): Maalle carried Taval's tag (Ta) on the maps from 1350 to 1580; it is gone on the 1585 map, so it was independent by 1585. DJ's rule (20 Dec 2026): a colony independent before 1615 becomes its own language at independence. \"Maalle Alqiran\" is a descriptive label, not a canon name. Maalle (1350-1580, 37 maps, 1,462,683 km²)."
+    },
+    {
+      "id": "raledrian",
+      "name": "Raledrian",
+      "born": 1549,
+      "parentId": "emaran",
+      "relation": "branch",
+      "reroll": 1,
+      "dateBasis": "anchored",
+      "dateSource": "wiki: Raledria (republic declared 1549 AFA)",
+      "notes": "DJ, 21 Dec 2026: a new language, a national decision to distance Raledria from the Emaran and Lycroan monarchies; born with the republic (1549). More different from Emaran than a colonial variety, less than Norwegian from Danish (reroll 1 chosen for that). Lycroan, the regional language, lends to it. DJ (21 Dec 2026): mostly Emaran with lots of Lycroan mixed in, more Lycroan in the north and more Emaran in the south."
     }
   ],
   "borrowings": [
@@ -9187,6 +9465,15 @@
       "year": 1545,
       "kind": "superstrate",
       "label": "Siana rule of Wundry until 1695 (start a placeholder: 150 years before) (Colonial Assignments)"
+    },
+    {
+      "id": "b-lycroan-raledrian",
+      "fromId": "lycroan",
+      "toId": "raledrian",
+      "year": 1549,
+      "kind": "loan",
+      "label": "Lycroan mixed in heavily (DJ: mostly Emaran with lots of Lycroan; more Lycroan in the north)",
+      "strength": 3
     }
   ],
   "events": [
