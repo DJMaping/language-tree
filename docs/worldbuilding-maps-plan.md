@@ -23,7 +23,7 @@ Order: maps whose data the history simulation already holds come first.
 | 14 | Migration arrows: where each family came from | new | steered run: each family's centre of mass century by century |
 | 19 | Ghost languages in place names | new | `data/sim/steered/lost-languages.json` + the gazetteer's name roots |
 | 7 | Liturgical language areas | new | religion maps (`data/canon/religion-map.json`) + holy languages (`data/sim/holy-languages.png`) |
-| 18 | Lingua francas by century | new | steered run contact + sea trade lanes; Lastnu from its date |
+| 18 | Lingua francas by century | **done** (Views > Maps > Lingua francas) | steered run contact + sea trade lanes; Lastnu from its date |
 | 12 | Isoglosses for one sound change | extend | Through time already draws isoglosses for a feature; add "one sound change" |
 | 4 | The word for "bread" (any word) across the world | exists | Through time > colour by one word, and Words & names > Spread of words. Add a one-click world map at 1765 |
 | 8 | Word order map | exists | Maps > Typology maps > Basic word order (1765). Extend: through time |
