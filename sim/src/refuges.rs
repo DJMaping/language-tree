@@ -110,8 +110,8 @@ fn open_up(land: &Land, now: &Snapshot, out: &mut [Option<bool>]) {
         if out[i] != Some(true) { return false; }
         land.neighbours(i, &mut nb);
         // sea around a coast or a small island does not count against it: every land neighbour must
-        // be the same refuge, and there must be a few of them (a one-cell spit is still a strip)
-        nb.len() >= 3 && nb.iter().all(|&j| out[j] == Some(true) && now.main[j] == now.main[i])
+        // be the same refuge, and there must be at least five (fewer and a coastal strip passes as a pocket)
+        nb.len() >= 5 && nb.iter().all(|&j| out[j] == Some(true) && now.main[j] == now.main[i])
     }).collect();
     let mut kept: Vec<bool> = (0..land.n).map(|i| {
         if out[i] != Some(true) { return false; }
@@ -179,6 +179,21 @@ pub fn pockets(run: &Run, land: &Land, now: &Snapshot, is: &[Option<bool>]) -> V
     out
 }
 
+/// Each kind of ground's share of land that kept its speech over the window against the share of all
+/// lived land that did (1 = as stable as anywhere). Islands seldom count as refuges, since the land
+/// around an island is mostly the island itself; this is their test (Nichols: islands keep old speech).
+pub fn kept(land: &Land, is: &[Option<bool>], changed: &[bool]) -> [Option<f64>; 5] {
+    let (mut all, mut k) = ([0.0f64; 5], [0.0f64; 5]);
+    for i in 0..land.n {
+        if is[i].is_none() { continue; }
+        let g = ground(land, i);
+        all[g] += land.km2[i] as f64;
+        if !changed[i] { k[g] += land.km2[i] as f64; }
+    }
+    let (ta, tk) = (all.iter().sum::<f64>(), k.iter().sum::<f64>());
+    std::array::from_fn(|g| if all[g] <= 0.0 || tk <= 0.0 { None } else { Some((k[g] / all[g]) / (tk / ta)) })
+}
+
 /// Each kind of ground's share of refuge land against its share of all lived land (1 = no preference).
 pub fn enrichment(land: &Land, is: &[Option<bool>]) -> [Option<f64>; 5] {
     let (mut all, mut refu) = ([0.0f64; 5], [0.0f64; 5]);
@@ -221,12 +236,13 @@ pub fn then_of(run: &Run, year: i32) -> Option<&Snapshot> {
     run.snapshots.iter().filter(|s| s.year <= want && s.year >= want - SLACK).max_by_key(|s| s.year)
 }
 
-pub fn png(run: &Run, land: &Land, now: &Snapshot, path: &std::path::Path, labelled: bool) -> Result<Option<(Vec<Pocket>, [Option<f64>; 5])>> {
+pub fn png(run: &Run, land: &Land, now: &Snapshot, path: &std::path::Path, labelled: bool) -> Result<Option<(Vec<Pocket>, [Option<f64>; 5], [Option<f64>; 5])>> {
     let Some(then) = then_of(run, now.year) else { return Ok(None) };
     let (is, changed) = refuges(land, now, then);
     let mut img = map(run, land, now, &is, &changed);
     let ps = pockets(run, land, now, &is);
     let en = enrichment(land, &is);
+    let kp = kept(land, &is, &changed);
     if let Some(f) = font().filter(|_| labelled) {
         let ink = [20, 20, 30];
         text(&mut img, &f, 20, 14, 44.0, &year_label(now.year), ink);
@@ -242,7 +258,7 @@ pub fn png(run: &Run, land: &Land, now: &Snapshot, path: &std::path::Path, label
         }
     }
     img.save(path)?;
-    Ok(Some((ps, en)))
+    Ok(Some((ps, en, kp)))
 }
 
 /// Every century from FROM_YEAR, and 1765, as data/sim/refuges/<year>.png and index.json.
@@ -253,7 +269,7 @@ pub fn all(run: &Run, land: &Land) -> Result<()> {
     for s in &run.snapshots {
         if s.year < FROM_YEAR || (s.year % 100 != 0 && s.year != 1765) { continue; }
         let file = format!("{}.png", s.year);
-        let Some((ps, en)) = png(run, land, s, &dir.join(&file), false)? else { continue };
+        let Some((ps, en, kp)) = png(run, land, s, &dir.join(&file), false)? else { continue };
         let total: f64 = ps.iter().map(|p| p.km2).sum();
         let mut by_family: BTreeMap<String, f64> = BTreeMap::new();
         for p in &ps { *by_family.entry(p.family.clone()).or_default() += p.km2; }
@@ -261,6 +277,7 @@ pub fn all(run: &Run, land: &Land) -> Result<()> {
             "year": s.year, "file": file, "since": then_of(run, s.year).map(|t| t.year),
             "refugeKm2": total.round(),
             "enrichment": GROUNDS.iter().zip(en.iter()).map(|(g, e)| json!({ "ground": g, "ratio": e.map(|x| (x * 100.0).round() / 100.0) })).collect::<Vec<_>>(),
+            "kept": GROUNDS.iter().zip(kp.iter()).map(|(g, e)| json!({ "ground": g, "ratio": e.map(|x| (x * 100.0).round() / 100.0) })).collect::<Vec<_>>(),
             "byFamily": by_family.iter().map(|(f, k)| json!({ "family": f, "km2": k.round() })).collect::<Vec<_>>(),
             "pockets": ps.iter().take(15).map(|p| {
                 let g = (0..5).max_by(|&a, &b| p.ground[a].partial_cmp(&p.ground[b]).unwrap()).unwrap();
@@ -270,7 +287,7 @@ pub fn all(run: &Run, land: &Land) -> Result<()> {
         eprintln!("{}", year_label(s.year));
     }
     std::fs::write(dir.join("index.json"), serde_json::to_string_pretty(&json!({
-        "_readme": "Language refuges from the steered history run (sim/src/refuges.rs): a place is a refuge when its people speak what they spoke `window` years before (`since`: the year compared with) while at least `turnover` of the lived land within about 330 km changed speech, in a pocket at least `minPocket` cells across after strips two cells wide are opened away. enrichment = a kind of ground's share of refuge land over its share of all land lived in both years (above 1: refuges gather there; Nichols' residual zones predict highland and islands). pockets: connected refuge land of one people, x and y on the 1000x500 grid. Made by `andah-sim refuges steered all`; changes no language.",
+        "_readme": "Language refuges from the steered history run (sim/src/refuges.rs): a place is a refuge when its people speak what they spoke `window` years before (`since`: the year compared with) while at least `turnover` of the lived land within about 330 km changed speech, in a pocket at least `minPocket` cells across after strips are opened away (a core cell has at least five land neighbours, all the same refuge). enrichment = a kind of ground's share of refuge land over its share of all land lived in both years (above 1: refuges gather there; Nichols' residual zones predict highland and islands). kept = a kind of ground's share of land that kept its speech over the window against all land's (the island test: an island's surroundings are mostly itself, so it is seldom a refuge by turnover). pockets: connected refuge land of one people, x and y on the 1000x500 grid. Made by `andah-sim refuges steered all`; changes no language.",
         "window": WINDOW, "turnover": TURNOVER, "minPocket": MIN_POCKET, "years": years,
         "families": run.families.iter().enumerate().map(|(k, n)| json!({ "name": n, "rgb": run.stocks[k].rgb })).chain(std::iter::once(json!({ "name": "older peoples", "rgb": [160, 150, 135] }))).collect::<Vec<_>>(),
     }))?)?;

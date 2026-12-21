@@ -33,7 +33,8 @@ export async function render(el, ctx) {
         const h = Math.max(1, Math.round((y.refugeKm2 / max) * 40));
         return `<rect x="${i * 6}" y="${42 - h}" width="5" height="${h}" fill="${i === k ? 'var(--accent, #a82d64)' : 'var(--text-muted, #9a917f)'}" data-k="${i}"><title>${yearLabel(y.year)}: ${Math.round(y.refugeKm2).toLocaleString()} km²</title></rect>`;
     }).join('');
-    const ground = Y.enrichment.map((g) => `<tr><td>${esc(g.ground)}</td><td>${g.ratio == null ? '<span class="hint">none lived in</span>' : `${g.ratio.toFixed(2)}×`}</td></tr>`).join('');
+    const ratio = (r) => (r == null ? '<span class="hint">none lived in</span>' : `${r.toFixed(2)}×`);
+    const ground = Y.enrichment.map((g, k) => `<tr><td>${esc(g.ground)}</td><td>${ratio(g.ratio)}</td><td>${Y.kept ? ratio(Y.kept[k]?.ratio) : ''}</td></tr>`).join('');
     const pockets = Y.pockets.map((p) => `<tr><td>${swatch(p.family)} ${esc(p.people)}</td><td>${esc(p.family)}</td><td>${Math.round(p.km2).toLocaleString()} km²</td><td>${esc(p.ground)}</td></tr>`).join('') || '<tr><td class="hint" colspan="4">none</td></tr>';
     el.innerHTML = `
       <div class="views-controls">
@@ -48,7 +49,7 @@ export async function render(el, ctx) {
         <div class="views-split">
           <div>
             <h4>Where refuges are, ${yearLabel(Y.year)}</h4>
-            <table class="kv-table"><tr><th>Ground</th><th title="Its share of refuge land over its share of all land lived in">Refuges per share of land</th></tr>${ground}</table>
+            <table class="kv-table"><tr><th>Ground</th><th title="Its share of refuge land over its share of all land lived in">Refuges per share of land</th><th title="Its share of land that kept its speech over the window, against all land: the island test, since an island is seldom surrounded by change">Kept its speech</th></tr>${ground}</table>
             <div class="hint">Above 1×: refuges gather on that ground.</div>
             <h4>Largest pockets</h4>
             <table class="kv-table"><tr><th>People</th><th>Family</th><th>Land</th><th>Mostly</th></tr>${pockets}</table>
