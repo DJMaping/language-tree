@@ -31,7 +31,7 @@ export const THOUGHTS = [
     ['to be in real trouble',
         ['coast', 'The water is at his neck.', 'German das Wasser steht ihm bis zum Hals'], ['tropical', 'The water is at his neck.', 'German das Wasser steht ihm bis zum Hals'], ['cold', 'He walks on thin ice.', 'English and Russian'], ['dry', 'His well is dry.', 'English until the well runs dry']],
     ['old news',
-        ['cold', 'It is the snow of yesterday.', 'German Schnee von gestern'], [null, 'The water went past the bridge.', 'English water under the bridge']],
+        ['cold', 'It is the snow of yesterday.', 'German Schnee von gestern'], [null, 'It is old bread.', 'Dutch oude koek, "old cake"']],
     ['to make a first friendly move', ['cold', 'She broke the ice.', 'Latin scindere glaciem, in Erasmus; English, German, Russian']],
     ['to refuse to see a danger', ['dry', 'He hides his head in the sand.', 'told of the ostrich from Rome to China']],
     ['to pay critics no heed', ['dry', 'The dog barks but the camel walks.', 'Arabic, Turkish and Persian: the dogs bark, the caravan passes']],

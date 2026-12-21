@@ -158,11 +158,13 @@ export function oldMonths(state, familySeed, { tropical = false } = {}) {
             const n = numberWords(state, i + 1);
             if (!n || !moon) return { english, meaning: `moon ${i + 1}`, missing: true };
             const forms = modFirst ? [...n.forms, moon.form] : [moon.form, ...n.forms];
-            return { english, meaning: `moon ${i + 1}`, ...say(forms) };
+            const signs = [{ form: moon.form, concept: moon.gloss }];
+            return { english, meaning: `moon ${i + 1}`, ...say(forms), signs: modFirst ? [...n.signs, ...signs] : [...signs, ...n.signs] };
         }
         const e = by.get(list[i]);
         if (!e || !moon) return { english, meaning: `${list[i]} moon`, missing: true };
-        return { english, meaning: `${list[i]} moon`, ...say([modFirst ? compound(e, moon) : compound(moon, e)]) };
+        const pair = modFirst ? [e, moon] : [moon, e];
+        return { english, meaning: `${list[i]} moon`, ...say([compound(...pair)]), signs: pair.map((x) => ({ form: x.form, concept: x.gloss })) };
     });
     return { kind, months };
 }

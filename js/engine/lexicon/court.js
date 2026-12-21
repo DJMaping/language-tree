@@ -39,6 +39,7 @@
 import { derive } from '../rng.js';
 import { dict } from '../own.js';
 import { parseWord } from '../features.js';
+import { spellEntry } from '../phonology/romanise.js';
 
 export const COURTS = [
     { id: 'whole', share: 0.2, name: 'A court language of its own', earth: 'Thai, Javanese, Tibetan', note: 'the ruler\u2019s body, food, sleep and speech all have words nobody else is given' },
@@ -99,7 +100,7 @@ export function courtSpeech(state, familySeed, langKey, year, { lag = 300 } = {}
     const rng = (...k) => derive(familySeed, langKey, 'court', ...k);
     const spell = (form) => state.romanisation.spell(form);
     const adjFirst = state.syntax?.adjective === 'AdjN', ownerFirst = state.syntax?.genitive === 'GenN';
-    const say = (e) => ({ ipa: e.ipa, spelling: spell(e.form), gloss: e.gloss });
+    const say = (e) => ({ ipa: e.ipa, spelling: spellEntry(state, e) || spell(e.form), gloss: e.gloss });
     const plain = (g) => (by.has(g) ? say(by.get(g)) : null);
     const phrase = (glosses) => {
         const es = glosses.map((g) => by.get(g));
@@ -107,7 +108,7 @@ export function courtSpeech(state, familySeed, langKey, year, { lag = 300 } = {}
         // a describing word or an owner before its noun or after it, as the language sets them; a verb by its clause order
         const verbLast = es[1]?.pos === 'v', first = es[0]?.pos === 'adj' ? adjFirst : verbLast ? !/^V/.test(state.syntax?.order || 'SVO') : ownerFirst;
         const seq = es.length < 2 || first ? es : [es[1], es[0]];
-        return { ipa: seq.map((e) => e.ipa).join(' '), spelling: seq.map((e) => spell(e.form)).join(' '), gloss: seq.map((e) => e.gloss).join(' ') };
+        return { ipa: seq.map((e) => e.ipa).join(' '), spelling: seq.map((e) => spellEntry(state, e) || spell(e.form)).join(' '), gloss: seq.map((e) => e.gloss).join(' ') };
     };
     const picture = (key) => {
         const able = PICTURES[key].map(([g, literal, earth]) => ({ said: phrase(g), literal, earth })).filter((x) => x.said);

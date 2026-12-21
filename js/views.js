@@ -70,6 +70,7 @@ import { render as renderPlaceLayers } from './views/placelayers.js';
 import { render as renderAcademies } from './views/academies.js';
 import { render as renderCourt } from './views/court.js';
 import { render as renderQuarters } from './views/quarters.js';
+import { render as renderLessons } from './views/lessons.js';
 import { render as renderKinship } from './views/kinship.js';
 import { render as renderDeadLoans } from './views/deadloans.js';
 import { render as renderMisreadings } from './views/misreadings.js';
@@ -140,6 +141,7 @@ export const TABS = [
     { id: 'academies', label: 'Language academies', group: 'Words & names', render: renderAcademies, needs: [], about: 'Who guards each standard language and since when, the foreign words they would replace, and with what.' },
     { id: 'translator', label: 'Translator', group: 'Texts & writing', render: renderTranslator, needs: [], about: 'English into any language, in its own words, order and script, and read back again.' },
     { id: 'texts', label: 'Longer texts', group: 'Texts & writing', render: renderTexts, needs: [], about: 'A news report, a letter, a folk tale or your own English, printed as a page in the script.' },
+    { id: 'lessons', label: 'Lessons', group: 'Texts & writing', render: renderLessons, needs: [], about: 'Learn any language in eight short lessons, with questions.' },
     { id: 'phrasebook', label: 'Phrasebook', group: 'Texts & writing', render: renderPhrasebook, needs: [], about: 'A traveller\u2019s phrasebook of any language, with the numbers, ready to print.' },
     { id: 'songs', label: 'Songs', group: 'Texts & writing', render: renderSongs, needs: [], about: 'Your English lyrics translated and sung by the AI voice, to a tune made for the words, over a band.' },
     { id: 'scripts', label: 'Scripts', group: 'Texts & writing', render: renderScripts, needs: [], about: 'The writing systems as a tree over time: each stage\u2019s signs and where they came from.' },
@@ -158,7 +160,7 @@ export const TABS = [
  * on Arten too, where it is spoken today (each view's own first pick stands
  * until a language is chosen).
  */
-const SHARES_LANG = new Set(['profile', 'dictionary', 'biography', 'dialects', 'reroll', 'names', 'namegen', 'wordbook', 'people', 'name-meanings', 'calendar', 'translator', 'texts', 'phrasebook', 'inscriptions', 'slang', 'origins', 'proverbs', 'kinship', 'court']);
+const SHARES_LANG = new Set(['profile', 'dictionary', 'biography', 'dialects', 'reroll', 'names', 'namegen', 'wordbook', 'people', 'name-meanings', 'calendar', 'translator', 'texts', 'phrasebook', 'inscriptions', 'slang', 'origins', 'proverbs', 'kinship', 'court', 'lessons']);
 let sharedLang = null;
 
 let app = null;
