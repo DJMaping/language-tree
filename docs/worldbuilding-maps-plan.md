@@ -127,6 +127,38 @@ Each is an `andah-sim <name> all` subcommand writing `data/sim/<name>/` every ce
 - **Language academies** (Académie française 1635, Real Academia 1713, Turkish Language Association 1932). *Needs DJ: which countries had one.* Raledrian "national reform" fits here.
 - **Famous mistranslations**. *Needs DJ's lore: which wars, treaties or splits.*
 
+## DJ's answers (21 Dec 2026, 19:11) and what follows from them
+
+- **Sattle**: a Lycroan colony for a decade or two, independent in the Great Imperial War (1661-1666). Done: the Lycroan superstrate on Sattlean runs c.1646-1666 (was a 1525-1675 placeholder). Independent under 150 years before 1765 and with its own language (Sattlean), so no split.
+- **Alzuria-Ayuman counts in fives**: done (lang-config `numberBase: quinary`, both engines).
+- **Raledrian north and south dialects**: yes. Design below, for DJ.
+- **Raledrian national reform**: yes. Design below, for DJ.
+- **Evue's native script**: DJ doesn't know; proposal below.
+- **Academies**: DJ wants examples; Estijan has one for certain.
+- **Mistranslations**: Claude's choice, drop any that are generic.
+
+### Raledrian north and south
+On Earth a contact language's loans thin out with distance from the donor: Norse words are thickest in the old Danelaw (northern and eastern England: *kirk*, *bairn*, *beck*). Raledrian's Lycroan loans are the same. Living dialects splits Raledria's canon towns at the middle of their north-south spread; the northern dialect keeps every Lycroan loan and takes a few more (the next Lycroan words the contact would have brought); the southern one says a share of those meanings with the inherited Emaran word instead, the share rising toward the south. Both stay accents of one standard (DJ's end-state rule). Nothing on the chart changes.
+
+### Raledrian national reform (1549)
+Two Earth models. Spelling: Webster's American spelling (1828) and the Norwegian reforms of 1907 and 1917 wrote the nation's own speech and broke on purpose with the old shared spelling. Words: Turkey's Language Association (1932) and Nynorsk swapped words seen as foreign for native ones or coinages. The reform gives Raledrian (1) its own spelling rules where Emaran's are historical (silent letters dropped, one letter per sound), and (2) a list of everyday words that matched Emaran too closely, swapped for the Lycroan word or a native compound, each swap a dated step in the word's history. Written Raledrian ends further from Emaran than spoken Raledrian, as Bokmal and Danish do.
+
+### The native script near Evue (proposal)
+Name: **Nemila**, Iainoan *nəmiːla* "writing" (the engine's own word). Start: **c.1150 AFA**, a logo-syllabary cut into wood and stone for temple and tribute records, as the Maya script and Rongorongo were. It gives way to the Passonin script after Kallimethra and Tavalan rule (Iainoan writes Passonin from 1440 in the script history, the switch held by rule from 1460), and is out of use by c.1590, the 130-year rule and the Mayan precedent under Spain. Alternative: a script invented after contact by stimulus diffusion (Cherokee 1821, Vai 1830s), c.1600 AFA.
+
+### Language academies (examples for DJ)
+| Academy | Founded (proposed) | What it does | Earth model |
+|---|---|---|---|
+| Estijan Academy | c.1480 | purist: coins Estijan words for new things instead of borrowing | Icelandic language committees |
+| Emaran Academy (South Emara) | c.1400 | the prestige dictionary and grammar; fights Lycroan and later Lastnu loans | Académie française (1635) |
+| Tavalan Academy, later the Association of Alqiran Academies | c.1460; colonies' academies after independence | keeps the nine Alqirans one written standard, so they stay mutually intelligible | Real Academia Española (1713) and ASALE (1951) |
+| Raledrian Board of the National Tongue | 1549 | carries out the national reform above | Norway's language boards, the Turkish Language Association |
+| Lastnu Academy | c.1700 | guards the one Lastnu standard | Akademio de Esperanto (1905) |
+| none in Dahe | | Dahen borrows and lends freely, which is why it keeps lending after 1715 | English, which never had one |
+
+### Famous mistranslations (design)
+Not invented anecdotes: each is found in the languages. For a real war or treaty between two speech communities (Great Imperial War 1661-1666, Red War 1688-1695, Backstab War 1654-1655, the Etirhan and Laseltshen independence wars), the engine looks for a pair of related or borrowed words whose meanings drifted apart (its false friends, `lexicon/semantics.js`) in the vocabulary a treaty uses (protect, rule, land, give, own, peace). The clause is written in both languages, and the gap between the two readings is the story, as in the Treaty of Wuchale (1889: Article 17 "may" in Amharic, "must" in Italian) or Waitangi (1840: *kawanatanga* against "sovereignty"). Pairs that find no telling gap are dropped.
+
 ## Open questions (DJ)
 1. Sattle: a colony, and of whom? (Phase B colonies and splits.)
 2. The native script near Evue: its name and start date? (Phase E script maps.)
