@@ -19,6 +19,7 @@ mod scripts;
 mod lost;
 mod jsonord;
 mod colonies;
+mod bilingual;
 
 use anyhow::Result;
 
@@ -417,7 +418,18 @@ fn main() -> Result<()> {
                 eprintln!("languages peaking at {:.0}-{:.0} km2: {} ended; lifespan median {} years, quarter {}-{}", lo, hi, life.len(), life[life.len() / 2], life[life.len() / 4], life[3 * life.len() / 4]);
             }
         }
-        "render" => {
+        "bilingual" => {
+            // andah-sim bilingual <run> <year> <out.png> | andah-sim bilingual <run> all
+            let name = &args[2];
+            let land: grid::Land = prep::load("land.bin")?;
+            let run: sim::Run = prep::load(&format!("run-{name}.bin"))?;
+            if args.get(3).map(|s| s.as_str()) == Some("all") { bilingual::all(&run, &land)?; } else {
+                let yr: i32 = args[3].parse()?;
+                let k = run.snapshots.iter().position(|x| x.year == yr).ok_or_else(|| anyhow::anyhow!("no snapshot in {yr}"))?;
+                for (a, b, p, km) in bilingual::pairs(&run, &land, &run.snapshots[k]).iter().take(15) { eprintln!("{a:>22} + {b:<22} {:>10.0} speakers {:>10.0} km2", p, km); }
+                bilingual::png(&run, &land, &run.snapshots[k], std::path::Path::new(&args[4]), true)?;
+            }
+        }        "render" => {
             // andah-sim render <run name> <year> <out.png> [--plain]: one labelled map
             let name = &args[2];
             let yr: i32 = args[3].parse()?;
