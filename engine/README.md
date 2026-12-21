@@ -284,7 +284,7 @@ scripts lock). Which host is the reference is DJ's call; the next Node major wil
 
 ## WebAssembly
 
-The app can run the Rust engine in the browser: `js/engine.wasm` (committed, ~330 KB), loaded by
+The app can run the Rust engine in the browser: `js/engine.wasm` (committed, ~5 MB), loaded by
 `js/engine-wasm.js` (no dependency, no generated glue). It is built from the `wasm` crate (`andah-wasm`, a cdylib
 over this one) with a hand-written ABI: `andah_alloc`/`andah_free`, `andah_call(name, json) -> status` with the
 answer in an output buffer (JSON, or the error; a panic traps and leaves its message there, and the loader starts a
@@ -297,7 +297,24 @@ cp target/wasm32-unknown-unknown/wasm/andah_wasm.wasm js/engine.wasm
 node --max-old-space-size=8000 scripts/test-wasm.mjs [--browser] [--quick] [--lang a,b]
 ```
 
-`[profile.wasm]` (root `Cargo.toml`): opt-level z, fat LTO, one codegen unit, stripped, panic = abort. No wasm-opt.
+`[profile.wasm]` (root `Cargo.toml`): opt-level 3, fat LTO, one codegen unit, stripped, panic = abort. No wasm-opt.
+Opt-level 3 rather than z since the module derives whole languages (Emaran in 1765: 3.1 s against 5.3 s);
+`--profile wasm-fast` is the same with the function names kept, for `node --cpu-prof`. The allocator is talc, its
+memory grown a quarter at a time (at least 16 MiB, never to the 65,536th page): Rust's default allocator, growing
+page by page, took 23.6 of Emaran's 27 s. The loader reads every pointer unsigned (`>>> 0`): past 2 GB they are
+negative as i32.
+
+**Projects in the app** (`js/rust-project.js`, off unless `?rust=1` or localStorage `andah-rust` = "1"). The module
+imports `host.read(path)`: the world (`world.open {stamps?, noCache?}`) reads the repository's files through it,
+synchronously, the loader putting the bytes into its memory (`andah_give`); in the app a synchronous request to the
+server, except `data/languages.json`, which is the page's own chart. `world.state {id, year?, keys?, omit?}` gives a
+language's state as `stateInWorld` (only the keys asked for are made JSON; the app takes the histories, most of a
+state's size, on first reading), and `world.ownUpdates` Rust's own stores to keep (`PUT /api/rust/store`, valid for
+the stamps `GET /api/rust/stamps` gives: the same text as `scripts/fingerprint.js`, byte for byte, or every store
+misses). `rust-project.js` turns a state back into the JS shapes: Maps (histories, spellings, inventory counts, a
+romanisation's tables, stats by rule, the same inside `founding`), a romanisation's `spell`, an affix's `gloss`
+(`DERIVATIONS` by key) and the chart's own node. Above 2 GB the instance is replaced and the world reopened.
+
 
 **Maths in wasm.** wasm has no C library, so there is no UCRT `pow` (Rust's wasm `powf` is musl's: 45,528 of the
 1M pow cases differ from V8). The module imports `exp, log, log2, sin, cos, atan2, acos, pow` (`math.js_*`) and the

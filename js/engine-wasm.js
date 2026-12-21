@@ -30,22 +30,38 @@ async function wasmBytes() {
     return res.arrayBuffer();
 }
 
-/** The engine. `bytes`: the module's bytes, if already read; `math`: 'host' (default) or 'node'. */
-export async function loadEngine({ bytes = null, math = 'host' } = {}) {
+/**
+ * The engine. `bytes`: the module's bytes, if already read; `math`: 'host' (default) or 'node'; `read(path)`: a
+ * repository file for the Rust world (`world.open`), as a string or bytes, or null when there is none. It is called
+ * synchronously, in the middle of a derivation.
+ */
+export async function loadEngine({ bytes = null, math = 'host', read = null } = {}) {
     const module = await WebAssembly.compile(bytes || await (bytesPromise ||= wasmBytes()));
     let ex = null;
     let stages = new WeakMap();
     let nextStage = 0;
     const start = () => {
-        ex = new WebAssembly.Instance(module, { math: MATH }).exports;
+        ex = new WebAssembly.Instance(module, { math: MATH, host: { read: hostRead } }).exports;
         ex.andah_host_math(math === 'node' ? 0 : 1);
         stages = new WeakMap();
     };
+    // host.read: the file's bytes put into the module's memory and handed over (andah_give) before returning
+    function hostRead(ptr, len) {
+        const path = dec.decode(new Uint8Array(ex.memory.buffer, ptr >>> 0, len >>> 0));
+        const got = read ? read(path) : null;
+        if (got == null) return 0;
+        const b = typeof got === 'string' ? enc.encode(got) : got;
+        const q = ex.andah_alloc(b.length) >>> 0;
+        new Uint8Array(ex.memory.buffer, q, b.length).set(b);
+        ex.andah_give(q, b.length);
+        ex.andah_free(q, b.length);
+        return 1;
+    }
     start();
-    const out = () => dec.decode(new Uint8Array(ex.memory.buffer, ex.andah_out_ptr(), ex.andah_out_len()));
+    const out = () => dec.decode(new Uint8Array(ex.memory.buffer, ex.andah_out_ptr() >>> 0, ex.andah_out_len() >>> 0));
     const put = (s) => {
         const b = enc.encode(s);
-        const p = ex.andah_alloc(b.length);
+        const p = ex.andah_alloc(b.length) >>> 0;
         new Uint8Array(ex.memory.buffer, p, b.length).set(b);   // the buffer anew each time: memory may have grown
         return [p, b.length];
     };
@@ -80,6 +96,10 @@ export async function loadEngine({ bytes = null, math = 'host' } = {}) {
 
     return {
         call,
+        /** The instance's memory now (it only grows). */
+        memoryBytes: () => ex.memory.buffer.byteLength,
+        /** A fresh instance, its memory given back (anything kept inside, such as an open world, is gone). */
+        reset() { start(); },
         /** write.js writeWord: the signs for a word (each `sign` the stage's own sign object, as in the JS). */
         writeWord(stage, form, concept = null, pt = null, { capital = false, domain = null } = {}) {
             return withSigns(stage, call('write.words', { stage: stageKey(stage), pt, words: [{ form, concept, capital, domain }] })[0]);
@@ -103,7 +123,7 @@ export async function loadEngine({ bytes = null, math = 'host' } = {}) {
         /** For the maths fuzz: `records` holds n records of arity + 1 doubles; the last of each is overwritten. */
         math(fn, arity, records) {
             const bytes = records.length * 8;
-            const p = ex.andah_alloc(bytes);
+            const p = ex.andah_alloc(bytes) >>> 0;
             new Float64Array(ex.memory.buffer, p, records.length).set(records);
             ex.andah_math(fn, arity, p, records.length / (arity + 1));
             records.set(new Float64Array(ex.memory.buffer, p, records.length));

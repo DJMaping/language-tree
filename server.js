@@ -43,6 +43,7 @@ const MIME = {
     '.woff2': 'font/woff2',
     '.jpg': 'image/jpeg',
     '.ico': 'image/x-icon',
+    '.wasm': 'application/wasm',
     '.md': 'text/plain; charset=utf-8',
 };
 
@@ -293,6 +294,30 @@ async function changesetsApi(req, res) {
     res.writeHead(405); return res.end();
 }
 
+// --- the Rust engine's own stores (js/rust-project.js) --------------------------
+// data/cache/rust/<family>.json: a family's dead dialects' relics, modern words and donors' contact as the Rust
+// engine worked them out, valid while the stamps (the engine's and every family's fingerprints, in the order
+// scripts/fingerprint.js gives them) and the engine build it names hold; the engine checks that itself.
+async function rustStoreApi(req, res, pathname) {
+    if (pathname === '/api/rust/stamps' && req.method === 'GET') {
+        const { engine, fps } = fingerprintsNow();
+        return sendJson(res, 200, { engine, families: fps });
+    }
+    if (pathname === '/api/rust/store' && req.method === 'PUT') {
+        let body;
+        try { body = JSON.parse(await readBody(req, 200 * 1024 * 1024)); } catch { return sendJson(res, 400, { error: 'Body must be JSON: { family, file }.' }); }
+        const family = String(body?.family || '');
+        if (!/^[\w-]+$/.test(family) || !body.file || typeof body.file.world !== 'string') return sendJson(res, 400, { error: 'Not a family store.' });
+        const dir = path.join(ROOT, 'data', 'cache', 'rust');
+        fs.mkdirSync(dir, { recursive: true });
+        const file = path.join(dir, `${family}.json`), tmp = `${file}.tmp`;
+        fs.writeFileSync(tmp, JSON.stringify(body.file));
+        fs.renameSync(tmp, file);
+        return sendJson(res, 200, { kept: true });
+    }
+    res.writeHead(405); return res.end();
+}
+
 // bumped when the voice's way of speaking changes, so old recordings are not reused
 const VOICE_VERSION = 2;
 
@@ -301,13 +326,13 @@ function sendJson(res, status, obj) {
     res.end(JSON.stringify(obj));
 }
 
-function readBody(req) {
+function readBody(req, limit = BODY_LIMIT) {
     return new Promise((resolve, reject) => {
         let size = 0;
         const chunks = [];
         req.on('data', c => {
             size += c.length;
-            if (size > BODY_LIMIT) { reject(new Error('Body too large')); req.destroy(); return; }
+            if (size > limit) { reject(new Error('Body too large')); req.destroy(); return; }
             chunks.push(c);
         });
         req.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
@@ -451,6 +476,8 @@ const server = http.createServer(async (req, res) => {
     if (pathname === '/api/sing' && req.method === 'POST') return singApi(req, res);
     // GET /api/cache/changesets: every family's kept sound changes for this engine; PUT { engine, family, edges }: keep more
     if (pathname === '/api/cache/changesets') return changesetsApi(req, res);
+    // GET /api/rust/stamps: what the Rust engine's own stores are valid for; PUT /api/rust/store {family, file}: keep one
+    if (pathname === '/api/rust/stamps' || pathname === '/api/rust/store') return rustStoreApi(req, res, pathname);
     if (pathname.startsWith('/api/history/')) return historyApi(pathname, req, res);
     if (pathname.startsWith('/api/scripts/')) return scriptsApi(pathname, req, res);
 

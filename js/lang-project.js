@@ -11,6 +11,7 @@
  */
 
 import { createProject, stateAtYear, cognateSet, diffStages } from './engine/project.js';
+import { rustWanted, prepareRust, rustReady, rustProjectFor } from './rust-project.js';
 import { parseWord } from './engine/features.js';
 import { buildRomanisation } from './engine/phonology/romanise.js';
 
@@ -155,6 +156,8 @@ export async function loadLangConfigs() {
             if (res.ok) SIDECARS[rootId] = await res.json();
         } catch { /* unreadable pin: the family regenerates */ }
     }));
+    // the Rust engine, when asked for (?rust=1): js/rust-project.js
+    if (rustWanted()) await prepareRust();
     configsLoaded = true;
     return CONFIGS;
 }
@@ -240,6 +243,12 @@ export function projectFor(model, langId, presentYear, { shallow = false } = {})
     }
 
     const tree = model.languages.filter((l) => familyRootOf(model, l.id) === rootId);
+    if (!shallow && rustReady()) {
+        const project = rustProjectFor(model, rootId, presentYear, config, tree);
+        projects.set(cacheKey, project);
+        while (projects.size > PROJECTS_KEPT) projects.delete(projects.keys().next().value);
+        return project;
+    }
     // the family's name for its stored derivations, as the scripts name it (scripts/world.js familyOfLang): its id where configured, else its first id
     const familyKey = CONFIGS[rootId] ? rootId : keyOfRoot(model, rootId);
     // the language's own line fetched at once (its stores and its ancestors'), the rest as the engine asks

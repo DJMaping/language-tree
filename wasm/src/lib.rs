@@ -39,7 +39,10 @@ impl talc::OomHandler for BigSteps {
         const PAGE: usize = 64 * 1024;
         let required = (layout.size() + 8).max(layout.align() * 2);
         let have = core::arch::wasm32::memory_size::<0>();
-        let mut delta = ((required + PAGE - 1) / PAGE).max(have / 4).max(256);
+        // never to the 65536th page: its end, 2^32, wraps to 0 in a 32-bit address
+        const MAX_PAGES: usize = 65535;
+        if have >= MAX_PAGES { return Err(()); }
+        let mut delta = ((required + PAGE - 1) / PAGE).max(have / 4).max(256).min(MAX_PAGES - have);
         let prev = loop {
             if delta == 0 { return Err(()); }
             let r = core::arch::wasm32::memory_grow::<0>(delta);
@@ -262,13 +265,15 @@ pub fn call(name: &str, a: &Value) -> Result<Value, String> {
             let id = a.get("id").and_then(|v| v.as_str()).ok_or("world.state: id")?;
             let st = match a.get("year").and_then(|y| y.as_f64()) { Some(y) => w.state_in_world(id, y)?, None => w.end_state(id)? };
             let Some(st) = st else { return Ok(Value::Null) };
-            let v = st.to_value();
             let keys: Option<Vec<&str>> = a.get("keys").and_then(|k| k.as_array()).map(|k| k.iter().filter_map(|x| x.as_str()).collect());
             let omit: Vec<&str> = a.get("omit").and_then(|k| k.as_array()).map(|k| k.iter().filter_map(|x| x.as_str()).collect()).unwrap_or_default();
-            match v {
-                Value::Object(m) => Value::Object(m.into_iter().filter(|(k, _)| keys.as_ref().is_none_or(|ks| ks.contains(&k.as_str())) && !omit.contains(&k.as_str())).collect()),
-                v => v,
+            // only the keys wanted are made JSON (a whole state is tens of megabytes, most of it the histories)
+            let mut m = serde_json::Map::new();
+            for (k, f) in &st.keys {
+                if keys.as_ref().is_some_and(|ks| !ks.contains(&k.as_str())) || omit.contains(&k.as_str()) { continue; }
+                if let Some(v) = f.to_value() { m.insert(k.clone(), v); }
             }
+            Value::Object(m)
         }
         // what this world worked out for Rust's own store, each family's file as it should now be
         "world.ownUpdates" => {
