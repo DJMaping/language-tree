@@ -148,17 +148,21 @@ Two Earth models. Spelling: Webster's American spelling (1828) and the Norwegian
 ### The native script near Evue (proposal)
 Name: **Nemila**, Iainoan *nəmiːla* "writing" (the engine's own word). Start: **c.1150 AFA**, a logo-syllabary cut into wood and stone for temple and tribute records, as the Maya script and Rongorongo were. It gives way to the Passonin script after Kallimethra and Tavalan rule (Iainoan writes Passonin from 1440 in the script history, the switch held by rule from 1460), and is out of use by c.1590, the 130-year rule and the Mayan precedent under Spain. Alternative: a script invented after contact by stimulus diffusion (Cherokee 1821, Vai 1830s), c.1600 AFA.
 
-### Language academies (examples for DJ)
+### Language academies (built: Views > Words & names)
+`js/views/academies.js`, `js/engine/lexicon/academy.js`, `data/history/academies.json`. JS only so far, no Rust port.
+
 | Academy | Founded (proposed) | What it does | Earth model |
 |---|---|---|---|
-| Estijan Academy | c.1480 | purist: coins Estijan words for new things instead of borrowing | Icelandic language committees |
+| Estijan Academy | c.1670 (DJ: the latter 1600s, once very nationalistic) | purist: coins Estijan words for new things instead of borrowing | The Turkish Language Association (1932) |
 | Emaran Academy (South Emara) | c.1400 | the prestige dictionary and grammar; fights Lycroan and later Lastnu loans | Académie française (1635) |
 | Tavalan Academy, later the Association of Alqiran Academies | c.1460; colonies' academies after independence | keeps the nine Alqirans one written standard, so they stay mutually intelligible | Real Academia Española (1713) and ASALE (1951) |
 | Raledrian Board of the National Tongue | c.1660 | settles the spelling by 1690, after a century of everyone writing their own way | Norway's language boards, the Turkish Language Association |
 | Lastnu Academy | c.1700 | guards the one Lastnu standard | Akademio de Esperanto (1905) |
 | none in Dahe | | Dahen borrows and lends freely, which is why it keeps lending after 1715 | English, which never had one |
 
-### Famous mistranslations (design)
+### Famous mistranslations (built: Views > Texts & writing)
+`js/views/misreadings.js`, `data/history/misreadings.json`. The Red War guest/enemy story waits on who occupied Lycroa.
+
 Not invented anecdotes: each is found in the languages. For a real war or treaty between two speech communities (Great Imperial War 1661-1666, Red War 1688-1695, Backstab War 1654-1655, the Etirhan and Laseltshen independence wars), the engine looks for a pair of related or borrowed words whose meanings drifted apart (its false friends, `lexicon/semantics.js`) in the vocabulary a treaty uses (protect, rule, land, give, own, peace). The clause is written in both languages, and the gap between the two readings is the story, as in the Treaty of Wuchale (1889: Article 17 "may" in Amharic, "must" in Italian) or Waitangi (1840: *kawanatanga* against "sovereignty"). Pairs that find no telling gap are dropped.
 
 **Found (21 Dec 2026), for DJ.** Each language derived at the year of the treaty (`andah-engine derive <id> --year Y`); the words are the engine's own, the story round them is a proposal.

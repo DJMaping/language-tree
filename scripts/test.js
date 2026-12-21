@@ -6,6 +6,8 @@
 // Zero-dependency, same spirit as scripts/validate.js — just imports the shared
 // browser modules (they are DOM-free) and asserts against them.
 
+import { rulings, oneWordFor } from '../js/engine/lexicon/academy.js';
+import { parseWord } from '../js/engine/features.js';
 import { validateDoc } from '../js/validate.js';
 import { buildModel } from '../js/model.js';
 import { compare, lev } from '../js/views/drift-measure.js';
@@ -196,6 +198,30 @@ ok(modelOf([{ id: 'x', name: 'X', born: 1000, died: 1500, diverged: true, popula
     eq(c.sound, 0.25, 'sound change is read on the kept words only: pa=pa, sa>so is 0.5, mean 0.25');
     eq(+c.combined.toFixed(3), 0.292, 'combined is half and half');
     eq(c.replaced[0].how, 'a loan', 'a replaced word says it was a loan');
+}
+
+// --- Language academies and mistranslations -------------------------------
+
+{
+    const w = (id, ipa, gloss, extra = {}) => ({ id, ipa, gloss, rank: 1, form: parseWord(ipa), ...extra });
+    const loan = (from, year, kind = 'loan', borrowingId = 'b') => ({ loan: { from, year, kind, borrowingId } });
+    const st = {
+        phonotactics: { onset: { max: 1 }, coda: { max: 1 } },
+        entries: [
+            w('r1', 'pata', 'king'), w('r2', 'pata', 'abolish'), w('r3', 'sami', 'move'), w('r4', 'kilu', 'picture'),
+            w('l1', 'rone', 'king', loan('x', 1600)), w('l2', 'fide', 'video', loan('lastnu', 1700)), w('l3', 'ɡosu', 'tea', loan('x', 1650)),
+            w('l4', 'vin', 'wine', loan('x', 900)), w('l5', 'beli', 'wine', loan('y', 1700)),
+            w('l6', 'dodo', 'picture', loan('d', 1700, 'dialect')), w('l7', 'nonu', 'move', loan('old', 1600, 'superstrate', 'learned:z:1600')),
+        ],
+    };
+    const by = new Map(rulings(st, 1500).map((r) => [r.foreign.gloss, r]));
+    eq([...by.keys()].sort().join(), 'king,tea,video,wine', 'dialect and learned words are not foreign');
+    eq(by.get('king').entry.id, 'r1', 'its own word is put forward');
+    eq(by.get('wine').entry.id, 'l4', 'a loan older than the window counts as home');
+    eq(by.get('video').ruling, 'coined', 'a modern thing gets a compound of its own words');
+    eq(by.get('tea').ruling, 'kept', 'with no word of its own the foreign one stays');
+    eq(oneWordFor(st, ['king', 'abolish']).ipa, 'pata', 'two meanings on one sound are found');
+    eq(oneWordFor(st, ['king', 'move']), null, 'and two sounds are not');
 }
 
 // --- report ---------------------------------------------------------------
