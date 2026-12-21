@@ -22,7 +22,50 @@ use std::cell::RefCell;
 use std::collections::HashMap;
 use std::sync::Arc;
 
+/// The project engine makes and drops millions of small values; the default allocator (dlmalloc) spent most of a
+/// derivation finding them room (23 of 27 s for Emaran). Talc is fast at it.
+/// Memory is grown in big steps (a quarter of what there is, at least 16 MiB): growing it page by page as talc's own
+/// handler does cost 18 of 22 s, the host making each small growth anew.
+#[cfg(target_arch = "wasm32")]
+#[global_allocator]
+static ALLOC: talc::Talck<talc::locking::AssumeUnlockable, BigSteps> = talc::Talc::new(BigSteps { prev_heap: talc::Span::empty() }).lock();
+
+#[cfg(target_arch = "wasm32")]
+struct BigSteps { prev_heap: talc::Span }
+
+#[cfg(target_arch = "wasm32")]
+impl talc::OomHandler for BigSteps {
+    fn handle_oom(talc: &mut talc::Talc<Self>, layout: std::alloc::Layout) -> Result<(), ()> {
+        const PAGE: usize = 64 * 1024;
+        let required = (layout.size() + 8).max(layout.align() * 2);
+        let have = core::arch::wasm32::memory_size::<0>();
+        let mut delta = ((required + PAGE - 1) / PAGE).max(have / 4).max(256);
+        let prev = loop {
+            if delta == 0 { return Err(()); }
+            let r = core::arch::wasm32::memory_grow::<0>(delta);
+            if r != usize::MAX { break r; }
+            // near the 4 GiB ceiling: no more than needed
+            let need = (required + PAGE - 1) / PAGE;
+            delta = if delta > need { need.max(delta / 2) } else { delta / 2 };
+        };
+        let old_acme = (prev * PAGE) as *mut u8;
+        let new_acme = old_acme.wrapping_add(delta * PAGE);
+        if let Some((base, acme)) = talc.oom_handler.prev_heap.get_base_acme() {
+            if acme == old_acme {
+                talc.oom_handler.prev_heap = unsafe { talc.extend(talc.oom_handler.prev_heap, talc::Span::new(base, new_acme)) };
+                return Ok(());
+            }
+        }
+        talc.oom_handler.prev_heap = unsafe { talc.claim(talc::Span::new(old_acme, new_acme)).unwrap() };
+        Ok(())
+    }
+}
+
 thread_local! {
+    /// The world (`world.open`): every family's project, kept between calls, as the app's lang-project keeps its own.
+    static WORLD: RefCell<Option<std::rc::Rc<andah_engine::project::world::World>>> = const { RefCell::new(None) };
+    /// A file the host handed over (`andah_give`) while answering `host.read`.
+    static GIVEN: RefCell<Option<Vec<u8>>> = const { RefCell::new(None) };
     static OUT: RefCell<Vec<u8>> = RefCell::new(Vec::new());
     /// Stages sent once (`write.setStage`) and named by the caller's key.
     static STAGES: RefCell<HashMap<String, Arc<Value>>> = RefCell::new(HashMap::new());
@@ -71,6 +114,38 @@ pub unsafe extern "C" fn andah_call(name_ptr: *const u8, name_len: usize, in_ptr
         Ok(v) => { set_out(serde_json::to_vec(&v).unwrap()); 0 }
         Err(e) => { set_out(e.into_bytes()); 1 }
     }
+}
+
+#[cfg(target_arch = "wasm32")]
+#[link(wasm_import_module = "host")]
+extern "C" {
+    /// The host reads the data file at this repository path and, if it has it, hands its bytes over with `andah_give`
+    /// before returning (1: given, 0: no such file).
+    fn read(path_ptr: *const u8, path_len: usize) -> u32;
+}
+
+/// # Safety
+/// `ptr` and `len` must come from one `andah_alloc`; the bytes are copied, and the host frees them.
+#[no_mangle]
+pub unsafe extern "C" fn andah_give(ptr: *const u8, len: usize) {
+    let b = std::slice::from_raw_parts(ptr, len).to_vec();
+    GIVEN.with(|g| *g.borrow_mut() = Some(b));
+}
+
+/// A data file from the host.
+fn host_read(path: &str) -> Option<String> {
+    #[cfg(target_arch = "wasm32")]
+    {
+        GIVEN.with(|g| *g.borrow_mut() = None);
+        if unsafe { read(path.as_ptr(), path.len()) } == 0 { return None; }
+        return GIVEN.with(|g| g.borrow_mut().take()).and_then(|b| String::from_utf8(b).ok());
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    { std::fs::read_to_string(path).ok() }
+}
+
+fn world() -> Result<std::rc::Rc<andah_engine::project::world::World>, String> {
+    WORLD.with(|w| w.borrow().clone()).ok_or_else(|| "world.open first".to_string())
 }
 
 /// The math functions by number, for `andah_math`: as scripts/jsmath-fuzz.mjs names them.
@@ -168,6 +243,37 @@ pub fn call(name: &str, a: &Value) -> Result<Value, String> {
             let mut out = vec![];
             for f in a.get("forms").and_then(|f| f.as_array()).ok_or("romanise.spell: forms")? { out.push(Value::String(rom.spell(&phonemes(f)?))); }
             Value::Array(out)
+        }
+        // {stamps?, noCache?}: open the world, reading its data files through `host.read` (as `World::load` reads the
+        // disk); `stamps` is ANDAH_CACHE_STAMPS's file, which lets the stores be read
+        "world.open" => {
+            use andah_engine::project::world::{World, WorldOpts};
+            let opts = WorldOpts { no_cache: truthy(a.get("noCache")), stamps: a.get("stamps").filter(|s| s.is_object()).cloned().map(std::rc::Rc::new) };
+            let w = World::load_with(std::path::Path::new(""), std::rc::Rc::new(host_read), opts);
+            let n = w.family_keys().len();
+            WORLD.with(|x| *x.borrow_mut() = Some(w));
+            json!({ "families": n })
+        }
+        "world.close" => { WORLD.with(|x| *x.borrow_mut() = None); Value::Null }
+        // {id, year?, keys?, omit?}: a language's state (`stateInWorld(id, year)`, or at the end of its life), only
+        // the keys asked for, or all but `omit`
+        "world.state" => {
+            let w = world()?;
+            let id = a.get("id").and_then(|v| v.as_str()).ok_or("world.state: id")?;
+            let st = match a.get("year").and_then(|y| y.as_f64()) { Some(y) => w.state_in_world(id, y)?, None => w.end_state(id)? };
+            let Some(st) = st else { return Ok(Value::Null) };
+            let v = st.to_value();
+            let keys: Option<Vec<&str>> = a.get("keys").and_then(|k| k.as_array()).map(|k| k.iter().filter_map(|x| x.as_str()).collect());
+            let omit: Vec<&str> = a.get("omit").and_then(|k| k.as_array()).map(|k| k.iter().filter_map(|x| x.as_str()).collect()).unwrap_or_default();
+            match v {
+                Value::Object(m) => Value::Object(m.into_iter().filter(|(k, _)| keys.as_ref().is_none_or(|ks| ks.contains(&k.as_str())) && !omit.contains(&k.as_str())).collect()),
+                v => v,
+            }
+        }
+        // what this world worked out for Rust's own store, each family's file as it should now be
+        "world.ownUpdates" => {
+            let w = world()?;
+            Value::Object(w.own_updates().into_iter().collect())
         }
         _ => return Err(format!("no function {:?}", name)),
     })

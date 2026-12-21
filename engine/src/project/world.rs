@@ -15,8 +15,22 @@ use std::path::{Path, PathBuf};
 use std::rc::{Rc, Weak};
 use std::sync::Arc;
 
+/// Reads a data file by its path in the repository (`data/languages.json`): the disk, or what a host handed in.
+pub type Reader = Rc<dyn Fn(&str) -> Option<String>>;
+
+/// What the native build takes from its environment, and a host hands in.
+#[derive(Default, Clone)]
+pub struct WorldOpts {
+    /// ANDAH_NO_CACHE: nothing kept is read or written.
+    pub no_cache: bool,
+    /// ANDAH_CACHE_STAMPS: `{ engine, families: { key: fingerprint } }` (scripts/fingerprint.js), without which no store is read.
+    pub stamps: Option<Rc<Value>>,
+}
+
 pub struct World {
     pub root: PathBuf,
+    read: Reader,
+    opts: WorldOpts,
     pub doc: Value,
     pub configs: Map<String, Value>,
     by_id: HashMap<String, usize>,
@@ -26,48 +40,58 @@ pub struct World {
     full: RefCell<HashMap<String, Rc<Project>>>,
     donors: RefCell<HashMap<String, Rc<Project>>>,
     in_flight: RefCell<HashSet<String>>,
-    stamps_memo: RefCell<Option<Option<Rc<Value>>>>,
     store_files: RefCell<HashMap<String, Option<Rc<Value>>>>,
     own_files: RefCell<HashMap<String, Option<Rc<Value>>>>,
     lastnu_cache: RefCell<Option<Rc<PState>>>,
     me: RefCell<Weak<World>>,
 }
 
-fn read_json(root: &Path, rel: &str) -> Option<Value> {
-    let text = std::fs::read_to_string(root.join(rel)).ok()?;
-    serde_json::from_str(&text).ok()
-}
+fn read_json(read: &Reader, rel: &str) -> Option<Value> { serde_json::from_str(&read(rel)?).ok() }
 
 impl World {
     /// `worldOf()`, reading the data files under `root` (the repository).
     pub fn load(root: &Path) -> Rc<World> {
         // ANDAH_CHART: another chart in place of data/languages.json, as scripts/world.js
-        let chart = std::env::var("ANDAH_CHART").ok().filter(|p| !p.is_empty()).and_then(|p| std::fs::read_to_string(p).ok()).and_then(|t| serde_json::from_str::<Value>(&t).ok());
-        let doc = chart.or_else(|| read_json(root, "data/languages.json")).unwrap_or_else(|| json!({"languages": []}));
-        let configs = read_json(root, "data/lang-config.json").and_then(|v| v.as_object().cloned()).unwrap_or_default();
+        let chart = std::env::var("ANDAH_CHART").ok().filter(|p| !p.is_empty());
+        let base = root.to_path_buf();
+        let read: Reader = Rc::new(move |rel: &str| {
+            if rel == "data/languages.json" { if let Some(c) = &chart { return std::fs::read_to_string(c).ok(); } }
+            std::fs::read_to_string(base.join(rel)).ok()
+        });
+        let opts = WorldOpts {
+            no_cache: std::env::var("ANDAH_NO_CACHE").is_ok_and(|v| !v.is_empty()),
+            stamps: std::env::var("ANDAH_CACHE_STAMPS").ok().and_then(|p| std::fs::read_to_string(p).ok()).and_then(|t| serde_json::from_str::<Value>(&t).ok()).map(Rc::new),
+        };
+        Self::load_with(root, read, opts)
+    }
+
+    /// A world from data files a host hands in (the app's WebAssembly), the same files `load` reads from disk.
+    pub fn load_with(root: &Path, read: Reader, opts: WorldOpts) -> Rc<World> {
+        let doc = read_json(&read, "data/languages.json").unwrap_or_else(|| json!({"languages": []}));
+        let configs = read_json(&read, "data/lang-config.json").and_then(|v| v.as_object().cloned()).unwrap_or_default();
         let langs = doc["languages"].as_array().cloned().unwrap_or_default();
         let by_id = langs.iter().enumerate().map(|(i, l)| (l.get("id").map(|v| v.js_str()).unwrap_or_default(), i)).collect();
-        let evidence = read_json(root, "data/evidence.json").and_then(|e| e.get("families").cloned()).filter(|v| !v.is_null()).unwrap_or(json!({}));
-        let pinned = read_json(root, "data/lang/index.json").and_then(|i| i.get("pinned").and_then(|p| p.as_array()).cloned()).unwrap_or_default()
+        let evidence = read_json(&read, "data/evidence.json").and_then(|e| e.get("families").cloned()).filter(|v| !v.is_null()).unwrap_or(json!({}));
+        let pinned = read_json(&read, "data/lang/index.json").and_then(|i| i.get("pinned").and_then(|p| p.as_array()).cloned()).unwrap_or_default()
             .iter().map(|v| v.js_str()).collect();
-        let environment = read_json(root, "data/canon/environment.json").map(|env| {
+        let environment = read_json(&read, "data/canon/environment.json").map(|env| {
             let mut m = env.as_object().cloned().unwrap_or_default();
-            if let Some(g) = read_json(root, "data/history/ground.json") { m.insert("ground".into(), g.get("languages").filter(|v| truthy(v)).cloned().unwrap_or(json!({}))); }
-            if let Some(p) = read_json(root, "data/history/positions.json") { m.insert("positions".into(), p.get("languages").filter(|v| truthy(v)).cloned().unwrap_or(json!({}))); }
+            if let Some(g) = read_json(&read, "data/history/ground.json") { m.insert("ground".into(), g.get("languages").filter(|v| truthy(v)).cloned().unwrap_or(json!({}))); }
+            if let Some(p) = read_json(&read, "data/history/positions.json") { m.insert("positions".into(), p.get("languages").filter(|v| truthy(v)).cloned().unwrap_or(json!({}))); }
             Value::Object(m)
         });
         let inputs = Inputs {
-            lastnu: read_json(root, "data/lastnu.json").filter(|v| !v.is_null()).map(Rc::new),
-            contact: read_json(root, "data/history/contact.json").filter(|v| !v.is_null()).map(Rc::new),
-            contact_typology: read_json(root, "data/history/contact-typology.json").and_then(|v| nn(v.get("languages")).cloned()).map(Rc::new),
-            domestication: read_json(root, "data/canon/domestication.json").filter(|v| !v.is_null()).map(Rc::new),
+            lastnu: read_json(&read, "data/lastnu.json").filter(|v| !v.is_null()).map(Rc::new),
+            contact: read_json(&read, "data/history/contact.json").filter(|v| !v.is_null()).map(Rc::new),
+            contact_typology: read_json(&read, "data/history/contact-typology.json").and_then(|v| nn(v.get("languages")).cloned()).map(Rc::new),
+            domestication: read_json(&read, "data/canon/domestication.json").filter(|v| !v.is_null()).map(Rc::new),
             environment: environment.map(Rc::new),
-            faiths: read_json(root, "data/history/script-history.json").and_then(|v| nn(v.get("faiths")).cloned()).map(Rc::new),
-            dialects: read_json(root, "data/history/dialects.json").filter(|v| !v.is_null()).map(Rc::new),
+            faiths: read_json(&read, "data/history/script-history.json").and_then(|v| nn(v.get("faiths")).cloned()).map(Rc::new),
+            dialects: read_json(&read, "data/history/dialects.json").filter(|v| !v.is_null()).map(Rc::new),
         };
         let w = Rc::new(World {
-            root: root.to_path_buf(), doc, configs, by_id, evidence, pinned, inputs,
-            full: Default::default(), donors: Default::default(), in_flight: Default::default(), stamps_memo: Default::default(), store_files: Default::default(), own_files: Default::default(), lastnu_cache: Default::default(), me: Default::default(),
+            root: root.to_path_buf(), read, opts, doc, configs, by_id, evidence, pinned, inputs,
+            full: Default::default(), donors: Default::default(), in_flight: Default::default(), store_files: Default::default(), own_files: Default::default(), lastnu_cache: Default::default(), me: Default::default(),
         });
         *w.me.borrow_mut() = Rc::downgrade(&w);
         w
@@ -109,7 +133,7 @@ impl World {
     pub fn tree_of(&self, root_id: &str) -> Vec<Value> { self.langs().iter().filter(|l| self.root_id_of(l) == root_id).cloned().collect() }
 
     fn sidecar_of(&self, key: &str) -> Value {
-        if self.pinned.contains(key) { read_json(&self.root, &format!("data/lang/{}.lang.json", key)).unwrap_or(json!({})) } else { json!({}) }
+        if self.pinned.contains(key) { read_json(&self.read, &format!("data/lang/{}.lang.json", key)).unwrap_or(json!({})) } else { json!({}) }
     }
 
     /// A new project of a family (`createProject` as world.js calls it), asking `resolve` for foreign donors.
@@ -141,7 +165,7 @@ impl World {
     /// engine's and the families' fingerprints are scripts/fingerprint.js's, handed in as ANDAH_CACHE_STAMPS (a file:
     /// `{ engine, families: { key: fingerprint } }`); without it, or with ANDAH_NO_CACHE, nothing is reused.
     fn stores_of(&self, key: &str, full: bool) -> Option<super::cache::Stored> {
-        if std::env::var("ANDAH_NO_CACHE").is_ok_and(|v| !v.is_empty()) { return None; }
+        if self.opts.no_cache { return None; }
         let stamps = self.stamps()?;
         let file = self.store_file(key)?;
         if file.get("engine") != stamps.get("engine") { return None; }
@@ -168,35 +192,31 @@ impl World {
     fn own_file(&self, key: &str) -> Option<Rc<Value>> {
         let w = self.world_stamp()?;
         if let Some(f) = self.own_files.borrow().get(key) { return f.clone(); }
-        let f = read_json(&self.root, &format!("data/cache/rust/{}.json", key)).filter(|f| f.get("world").and_then(|v| v.as_str()) == Some(w.as_str())).map(Rc::new);
+        let f = read_json(&self.read, &format!("data/cache/rust/{}.json", key)).filter(|f| f.get("world").and_then(|v| v.as_str()) == Some(w.as_str())).map(Rc::new);
         self.own_files.borrow_mut().insert(key.to_string(), f.clone());
         f
     }
 
-    fn stamps(&self) -> Option<Rc<Value>> {
-        if let Some(s) = self.stamps_memo.borrow().as_ref() { return s.clone(); }
-        let s = std::env::var("ANDAH_CACHE_STAMPS").ok().and_then(|p| std::fs::read_to_string(p).ok())
-            .and_then(|t| serde_json::from_str::<Value>(&t).ok()).map(Rc::new);
-        *self.stamps_memo.borrow_mut() = Some(s.clone());
-        s
-    }
+    fn stamps(&self) -> Option<Rc<Value>> { self.opts.stamps.clone() }
 
     /// data/cache/changesets/<family>.json, read once for the full project and the donor project alike.
     fn store_file(&self, key: &str) -> Option<Rc<Value>> {
         if let Some(f) = self.store_files.borrow().get(key) { return f.clone(); }
         let mut lap = super::evolve::Lap::new();
-        let f = read_json(&self.root, &format!("data/cache/changesets/{}.json", key)).map(Rc::new);
+        let f = read_json(&self.read, &format!("data/cache/changesets/{}.json", key)).map(Rc::new);
         lap.at("cache: read file");
         self.store_files.borrow_mut().insert(key.to_string(), f.clone());
         f
     }
 
-    /// Writes what this run put in Rust's own store into data/cache/rust/<family>.json, beside what is kept there.
-    pub fn save_stores(&self) {
-        if std::env::var("ANDAH_NO_CACHE").is_ok_and(|v| !v.is_empty()) { return; }
-        let Some(world) = self.world_stamp() else { return };
+    /// What this run put in Rust's own store, added to what is kept: each family's file as it should now be
+    /// (data/cache/rust/<family>.json), for the families that gained something.
+    pub fn own_updates(&self) -> Vec<(String, Value)> {
+        if self.opts.no_cache { return vec![]; }
+        let Some(world) = self.world_stamp() else { return vec![] };
         let mut keys: Vec<String> = self.full.borrow().keys().chain(self.donors.borrow().keys()).cloned().collect();
         keys.sort(); keys.dedup();
+        let mut res = vec![];
         for key in keys {
             let full = self.full.borrow().get(&key).map(|p| p.generated_own()).unwrap_or_default();
             let donor = self.donors.borrow().get(&key).map(|p| p.generated_own()).unwrap_or_default();
@@ -206,6 +226,14 @@ impl World {
                 "donor": old.as_ref().and_then(|o| o.get("donor").cloned()).unwrap_or(json!({}))});
             for (k, v) in full { out["full"].as_object_mut().unwrap().insert(k, v); }
             for (k, v) in donor { out["donor"].as_object_mut().unwrap().insert(k, v); }
+            res.push((key, out));
+        }
+        res
+    }
+
+    /// Writes `own_updates` to disk (native).
+    pub fn save_stores(&self) {
+        for (key, out) in self.own_updates() {
             let dir = self.root.join("data/cache/rust");
             let _ = std::fs::create_dir_all(&dir);
             let tmp = dir.join(format!("{}.json.tmp", key));

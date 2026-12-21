@@ -11,3 +11,4 @@ path = "src/lib.rs"
 [dependencies]
 andah-engine = { path = "../engine" }
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+talc = { version = "4", default-features = false, features = ["lock_api"] }
