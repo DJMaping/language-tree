@@ -55,9 +55,10 @@ function sidecarOf(familyKey) {
  */
 let world = null;
 const inFlight = new Set();
-function worldOf() {
+export function worldOf() {
     if (!world) {
-        const doc = readJson('data/languages.json', { languages: [] });
+        // ANDAH_CHART: another chart in place of data/languages.json (scripts/check-generated-quiet.js derives a temporary copy)
+        const doc = process.env.ANDAH_CHART ? JSON.parse(fs.readFileSync(process.env.ANDAH_CHART, 'utf8')) : readJson('data/languages.json', { languages: [] });
         const configs = readJson('data/lang-config.json', {});
         const byId = new Map(doc.languages.map((l) => [l.id, l]));
         const rootOf = (l) => { let c = l; while (c.parentId && byId.has(c.parentId)) c = byId.get(c.parentId); return c; };
@@ -88,12 +89,16 @@ function familyOfLang(langId) {
  */
 let ENGINE = null, FINGERPRINTS = null;
 const madeProjects = [];
+// ANDAH_NO_CACHE=1: every edge and contact worked out afresh, and nothing stored
+const NO_CACHE = !!process.env.ANDAH_NO_CACHE;
 function storedFor(key) {
+    if (NO_CACHE) return { edges: {}, events: {} };
     ENGINE ??= engineFingerprint();
     FINGERPRINTS ??= familyFingerprints(worldOf().doc, worldOf().configs);
     return readFamilyCache(key, ENGINE, FINGERPRINTS[key]);
 }
 process.on('exit', () => {
+    if (NO_CACHE) return;
     for (const { key, project, full } of madeProjects) {
         const edges = project.generatedEdges(), events = full ? project.generatedEvents() : {};
         if (!Object.keys(edges).length && !Object.keys(events).length) continue;
@@ -112,7 +117,7 @@ function projectOfFamily({ key, rootNode }, full) {
             borrowings: w.doc.borrowings || [],
             evidenceNames: EVIDENCE[key]?.cities || [], sidecar: sidecarOf(key),
             // as the app derives a donor (js/lang-project.js): Lastnu and the contact weights too
-            lastnu: LASTNU, contact: CONTACT, contactTypology: CONTACT_TYPOLOGY, domestication: DOMESTICATION, environment: ENVIRONMENT, faiths: FAITHS,
+            lastnu: LASTNU, contact: CONTACT, contactTypology: CONTACT_TYPOLOGY, domestication: DOMESTICATION, environment: ENVIRONMENT, faiths: FAITHS, dialects: DIALECTS,
             resolveExternal: full ? donorsFor(rootNode.id) : null,
             // contact only for a full project: a donor's (shallow) project is derived without its own foreign contact
             ...(() => { const c = storedFor(key); return { cachedEdges: c.edges, cachedEvents: full ? c.events : null }; })(),
@@ -151,9 +156,17 @@ const CONTACT_TYPOLOGY = readJson('data/history/contact-typology.json', null)?.l
 /** Andah's tamed animals and crops, their hearths and spread (scripts/build-domestication.js). */
 const DOMESTICATION = readJson('data/canon/domestication.json', null);
 /** Where each language lives: cold, dry, tropical, by the sea (scripts/build-environment.js). */
-const ENVIRONMENT = readJson('data/canon/environment.json', null);
+const ENVIRONMENT = (() => {
+    const env = readJson('data/canon/environment.json', null);
+    // high ground per language (sim/ export), as js/lang-project.js adds it
+    const ground = readJson('data/history/ground.json', null);
+    const positions = readJson('data/history/positions.json', null);
+    return env ? { ...env, ...(ground ? { ground: ground.languages || {} } : {}), ...(positions ? { positions: positions.languages || {} } : {}) } : env;
+})();
 /** Each language's faith and when it took it up (scripts/build-script-history.js). */
 const FAITHS = readJson('data/history/script-history.json', null)?.faiths || null;
+// the old dialects and their standards (scripts/build-dialects.js): the dead ones leave words in the standard (lexicon/relics.js)
+const DIALECTS = readJson('data/history/dialects.json', null);
 
 export function familyInputs(familyKey) {
     const w = worldOf();
@@ -168,6 +181,7 @@ export function familyInputs(familyKey) {
         domestication: DOMESTICATION,
         environment: ENVIRONMENT,
         faiths: FAITHS,
+        dialects: DIALECTS,
     };
 }
 

@@ -1,0 +1,5 @@
+# Link the C runtime statically on Windows, as node.exe does. Math.pow is the C library's pow, and the static
+# libucrt's pow differs from ucrtbase.dll's in the last bit on ~0.02% of inputs; with this the engine matches Node
+# bit for bit (engine/tests/jsmath_fuzz.rs).
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

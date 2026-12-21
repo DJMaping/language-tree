@@ -1,0 +1,125 @@
+{
+ "country": "Lieri",
+ "language": "seytinemasi",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "Fápyrír",
+   "ipa": "fa˥pʲri˥r",
+   "meaning": "region fence",
+   "rank": 2,
+   "population": 2.19,
+   "lon": 99.453,
+   "lat": -23.554
+  },
+  {
+   "name": "Riri",
+   "ipa": "ri˥r",
+   "meaning": "fence",
+   "rank": 3,
+   "population": 1.46,
+   "lon": 102.591,
+   "lat": -22.725
+  },
+  {
+   "name": "Aykifyei",
+   "ipa": "ajkifje̞",
+   "meaning": "little fruit village",
+   "rank": 4,
+   "population": 1.095,
+   "lon": 101.105,
+   "lat": -26.092
+  },
+  {
+   "name": "Hihfyei",
+   "ipa": "hihfje̞",
+   "meaning": "salt flat city",
+   "rank": 5,
+   "population": 0.876,
+   "lon": 101.12,
+   "lat": -23.877
+  },
+  {
+   "name": "Imwakfyei",
+   "ipa": "imwakfje̞",
+   "meaning": "parrot city",
+   "rank": 6,
+   "population": 0.73,
+   "lon": 98.223,
+   "lat": -19.726
+  },
+  {
+   "name": "Úwfyei",
+   "ipa": "u˥wfje̞",
+   "meaning": "cliff village",
+   "rank": 7,
+   "population": 0.626,
+   "lon": 102.802,
+   "lat": -24.76
+  },
+  {
+   "name": "Fyei",
+   "ipa": "fje̞",
+   "meaning": "village",
+   "rank": 8,
+   "population": 0.547,
+   "lon": 106.26,
+   "lat": -25.973
+  },
+  {
+   "name": "Akka",
+   "ipa": "akka",
+   "meaning": "bridge",
+   "rank": 9,
+   "population": 0.487,
+   "lon": 100.328,
+   "lat": -20.222
+  },
+  {
+   "name": "Fárrír",
+   "ipa": "fa˥rri˥r",
+   "meaning": "quality fence",
+   "rank": 10,
+   "population": 0.438,
+   "lon": 106.887,
+   "lat": -24.003
+  },
+  {
+   "name": "Ryeim",
+   "ipa": "rje̞m",
+   "meaning": "rat field",
+   "rank": 11,
+   "population": 0.398,
+   "lon": 104.573,
+   "lat": -25.844
+  },
+  {
+   "name": "Fihurfyei",
+   "ipa": "fihurfje̞",
+   "meaning": "entire city",
+   "rank": 12,
+   "population": 0.365,
+   "lon": 104.016,
+   "lat": -23.618
+  },
+  {
+   "name": "Huprír",
+   "ipa": "hupri˥r",
+   "meaning": "duck fence",
+   "rank": 13,
+   "population": 0.337,
+   "lon": 101.518,
+   "lat": -21.291
+  },
+  {
+   "name": "Fufteim",
+   "ipa": "fufte̞m",
+   "meaning": "bee field",
+   "rank": 14,
+   "population": 0.313,
+   "lon": 98.217,
+   "lat": -18.174
+  }
+ ]
+}

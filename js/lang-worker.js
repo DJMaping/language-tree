@@ -8,8 +8,10 @@
  */
 
 import { loadLangConfigs } from './lang-project.js';
+import { setRustWanted } from './rust-project.js';
 import { langSectionsHtml, langViewState, preloadScripts, forgetPanelScripts } from './lang-panel.js';
 import { buildModel } from './model.js';
+import { loadColonies } from './colonies.js';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 let configs = null;
@@ -20,7 +22,8 @@ let busy = false;
 self.onmessage = (e) => {
     const msg = e.data;
     if (msg.forgetScripts) { forgetPanelScripts(); return; }   // a save rewrote data/scripts.json (js/panel.js)
-    if (msg.doc) model = buildModel(msg.doc);   // a new chart: later asks use it
+    if ('rust' in msg) setRustWanted(msg.rust);   // the page's choice of engine (js/rust-project.js)
+    if (msg.doc) { model = buildModel(msg.doc); model.rev = msg.rev; }   // a new chart: later asks use it (its revision: Rust's stores)
     // only the newest ask for a language matters: drop older ones still waiting
     for (let i = queue.length - 1; i >= 0; i--) if (queue[i].langId === msg.langId) queue.splice(i, 1);
     queue.push({ ...msg, model });
@@ -34,6 +37,7 @@ async function pump() {
         configs ??= loadLangConfigs();
         await configs;
         await preloadScripts();   // the sample sentence in the language's own script (lang-panel.js scriptPreview)
+        await loadColonies();     // the colonies on the maps, for the colonial varieties (lang-panel.js colonialHtml)
         while (queue.length) {
             const { key, langId, presentYear, view, model: m } = queue.pop();   // the newest first
             queue.length = 0;                                                    // the rest are stale

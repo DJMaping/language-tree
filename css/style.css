@@ -1617,6 +1617,21 @@ kbd { font: 600 10.5px/1 var(--sans); color: var(--muted); background: #2a2d33; 
 .pb-talk-title { margin: 14px 0 4px; }
 .pb-who { font-size: 0.85em; color: var(--muted, #666); font-style: italic; }
 .pb-table tr.pb-now td { background: rgba(255, 200, 60, 0.18); }
+/* proverbs (js/views/proverbs.js): each word over its gloss */
+.pv-card > div { margin: 3px 0; }
+.pv-text { font-size: 17px; }
+.pv-gloss { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 4px 0; }
+.pv-w { display: inline-flex; flex-direction: column; }
+.pv-w i { font-size: 11px; font-family: var(--mono, monospace); color: var(--muted, #999); font-style: normal; }
+/* old poems (js/views/poems.js): each syllable under its scansion mark */
+.po-line { margin: 10px 0; }
+.po-text { font-size: 17px; }
+.po-scan { display: flex; flex-wrap: wrap; gap: 0 2px; margin: 3px 0; font-family: var(--mono, monospace); font-size: 12px; }
+.po-syl { display: inline-flex; flex-direction: column; align-items: center; padding: 0 2px; }
+.po-syl .po-mark { color: var(--accent, #c9a227); font-size: 13px; }
+.po-syl.po-stave { font-weight: bold; text-decoration: underline; }
+.po-break { padding: 0 6px; color: var(--muted, #999); align-self: flex-end; }
+.po-miss { color: var(--warn, #d9822b); font-size: 11px; }
 /* the reroll preview (js/views/reroll.js) */
 .rr-table td, .rr-table th { vertical-align: top; }
 .rr-table .rr-keep { margin-left: 6px; font-size: 11px; }
@@ -1638,3 +1653,37 @@ kbd { font: 600 10.5px/1 var(--sans); color: var(--muted); background: #2a2d33; 
 .views-card:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
 /* the language panel's buttons in three rows: the chart, its sounds, the language in the Views (js/panel.js) */
 .btn-label { margin: 12px 0 -4px; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+
+/* Lost languages overlay (js/lost-overlay.js): a view-only list, off by default */
+#lost-panel { position: absolute; left: 12px; top: 12px; bottom: 12px; width: 330px; z-index: 30; display: flex; flex-direction: column; gap: 6px;
+    padding: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-pop); color: var(--text); font-size: 13px; overflow: hidden; }
+#lost-panel[hidden] { display: none; }
+#lost-panel header { display: flex; gap: 8px; align-items: center; }
+#lost-panel .lost-count, #lost-panel .lost-m { color: var(--muted); font-size: 12px; margin: 0; }
+#lost-panel .lost-close { margin-left: auto; background: none; border: 0; color: var(--muted); font-size: 18px; cursor: pointer; }
+#lost-panel input, #lost-panel select { background: var(--bg-sunken); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 4px 6px; font: inherit; }
+#lost-panel .lost-list { overflow-y: auto; flex: 1; }
+#lost-panel .lost-row { display: block; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--border-soft); padding: 5px 2px; color: var(--text); cursor: pointer; font: inherit; }
+#lost-panel .lost-row span { display: block; color: var(--muted); font-size: 11px; }
+#lost-panel .lost-row:hover { background: var(--accent-soft); }
+#lost-panel .lost-detail { position: absolute; inset: 0; background: var(--surface); padding: 10px; overflow-y: auto; }
+#lost-panel .lost-detail[hidden] { display: none; }
+#lost-panel .lost-words { columns: 2; font-size: 12px; }
+#lost-panel .lost-words span { display: block; }
+#lost-panel a { color: var(--link); }
+
+/* How different are they, Spread of words */
+.dr-rank, .sp-list { border-collapse: collapse; width: 100%; font-size: 12px; }
+.dr-rank td, .sp-list td { padding: 2px 4px; border-bottom: 1px solid var(--border-soft); vertical-align: middle; }
+.dr-rank tr.sel td, .sp-list tr.sel td { background: var(--bg-sunken); }
+.dr-bar { position: relative; width: 38%; white-space: nowrap; }
+.dr-bar i { display: inline-block; height: 9px; border-radius: 2px; vertical-align: middle; max-width: calc(100% - 38px); }
+.dr-bar b { margin-left: 5px; font-weight: 400; font-variant-numeric: tabular-nums; color: var(--muted); }
+.dr-ex { margin: 0 0 6px; padding-left: 16px; font-size: 12px; }
+.dr-earth td:not(:first-child) { width: 25%; font-variant-numeric: tabular-nums; }
+.sp-year { min-width: 7em; font-variant-numeric: tabular-nums; }
+#sp-year { flex: 1; min-width: 160px; max-width: 420px; }
+.sp-arrows path { vector-effect: non-scaling-stroke; }
+.sp-earth { max-width: 70em; }
+.sp-split .views-side { flex: 0 0 340px; }
+.sp-form { white-space: nowrap; text-align: right; }

@@ -1,0 +1,134 @@
+{
+ "country": "Veelmit",
+ "language": "emaran",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Piunanì",
+   "ipa": "piunani˥",
+   "meaning": "serious house",
+   "rank": 1,
+   "population": 0.8,
+   "lon": -23.318,
+   "lat": 13.501
+  },
+  {
+   "name": "Qlìkknria",
+   "ipa": "qli˥kkɳia",
+   "meaning": "border village",
+   "rank": 2,
+   "population": 0.4,
+   "lon": -24.404,
+   "lat": 11.922
+  },
+  {
+   "name": "Këkìp",
+   "ipa": "kəki˥p",
+   "meaning": "village",
+   "rank": 3,
+   "population": 0.267,
+   "lon": -24.13,
+   "lat": 10.627
+  },
+  {
+   "name": "'uknyë",
+   "ipa": "ʔuknjə",
+   "meaning": "wolf bridge",
+   "rank": 4,
+   "population": 0.2,
+   "lon": -24.654,
+   "lat": 13.35
+  },
+  {
+   "name": "Myèikki",
+   "ipa": "mje̞˥kki",
+   "meaning": "grapes collectively temple",
+   "rank": 5,
+   "population": 0.16,
+   "lon": -21.835,
+   "lat": 12.452
+  },
+  {
+   "name": "Imap",
+   "ipa": "imap",
+   "meaning": "dove road",
+   "rank": 6,
+   "population": 0.133,
+   "lon": -23.053,
+   "lat": 9.705
+  },
+  {
+   "name": "Uiwwëmnày",
+   "ipa": "uiwwəmna˥j",
+   "meaning": "cloud well",
+   "rank": 7,
+   "population": 0.114,
+   "lon": -23.379,
+   "lat": 8.828
+  },
+  {
+   "name": "Ahu",
+   "ipa": "ahu",
+   "meaning": "well",
+   "rank": 8,
+   "population": 0.1,
+   "lon": -23.699,
+   "lat": 12.676
+  },
+  {
+   "name": "Uyyap",
+   "ipa": "ujjap",
+   "meaning": "little hemp road",
+   "rank": 9,
+   "population": 0.089,
+   "lon": -23.178,
+   "lat": 11.813
+  },
+  {
+   "name": "Nënyë'yei",
+   "ipa": "nənjəʔje̞",
+   "meaning": "flame wall",
+   "rank": 10,
+   "population": 0.08,
+   "lon": -22.474,
+   "lat": 8.971
+  },
+  {
+   "name": "Hawània",
+   "ipa": "hawa˥nia",
+   "meaning": "wolf bridge",
+   "rank": 11,
+   "population": 0.073,
+   "lon": -22.159,
+   "lat": 13.222
+  },
+  {
+   "name": "Pwaawkëkìp",
+   "ipa": "pwaːwkəki˥p",
+   "meaning": "angry village",
+   "rank": 12,
+   "population": 0.067,
+   "lon": -22.816,
+   "lat": 12.714
+  },
+  {
+   "name": "Ki",
+   "ipa": "ki",
+   "meaning": "temple",
+   "rank": 13,
+   "population": 0.062,
+   "lon": -22.567,
+   "lat": 10.47
+  },
+  {
+   "name": "Nanì",
+   "ipa": "nani˥",
+   "meaning": "house",
+   "rank": 14,
+   "population": 0.057,
+   "lon": -21.96,
+   "lat": 14.124
+  }
+ ]
+}

@@ -14,8 +14,9 @@ import { wordToIpa } from '../features.js';
 import { repairHiatus, syllabify } from '../phonology/phonotactics.js';
 import { classOf } from './roots.js';
 import { hashString } from '../rng.js';
+import { dict } from '../own.js';
 
-export const WIDER_COMPOUNDS = {
+export const WIDER_COMPOUNDS = dict({
     "kitchen": ["fire", "house"],
     "granary": ["grain", "house"],
     "storehouse": ["thing", "house"],
@@ -94,9 +95,9 @@ export const WIDER_COMPOUNDS = {
     "palm (of hand)": ["hand", "belly"],
     "calf (leg)": ["leg", "belly"],
     "spine": ["back", "bone"],
-};
+});
 
-const SHARE = { isolating: 0.75, polysynthetic: 0.6, agglutinative: 0.55, fusional: 0.35 };
+const SHARE = dict({ isolating: 0.75, polysynthetic: 0.6, agglutinative: 0.55, fusional: 0.35 });
 
 /** The proto's wider roots, some rebuilt as compounds of its words. */
 export function compoundWider(roots, type, pt, streamFor) {
@@ -130,8 +131,8 @@ export function compoundWider(roots, type, pt, streamFor) {
  * (`baseKey`, hashed); each ten is built where the language has the parts, the
  * multiplier first, as most of Earth's numerals put it.
  */
-const TENS = { twenty: 2, thirty: 3, forty: 4, fifty: 5, sixty: 6, seventy: 7, eighty: 8, ninety: 9 };
-const DIGIT = { 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine' };
+const TENS = dict({ twenty: 2, thirty: 3, forty: 4, fifty: 5, sixty: 6, seventy: 7, eighty: 8, ninety: 9 });
+const DIGIT = dict({ 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine' });
 export function composeTens(roots, pt, baseKey) {
     const byGloss = new Map(roots.map((r) => [r.gloss, r]));
     // (a hash of the family's key: the first draw of a fresh stream chose twenties for 13 of 30 families)

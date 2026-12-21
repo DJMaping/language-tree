@@ -1,0 +1,301 @@
+{
+  "_readme": "Ready-to-paste language entries (docs/schema.md) for DJ to approve. NOT in data/languages.json. Parents are the chart ancestor alive at each creole's birth of the stand-in language of each sim parent. Dates are placeholders.",
+  "languages": [
+    {
+      "born": 1050,
+      "bornCirca": true,
+      "dateBasis": "placeholder",
+      "died": 1300,
+      "diedCirca": true,
+      "id": "damsiri-creole",
+      "kind": "creole",
+      "name": "Damsiri Creole",
+      "notes": "PROPOSAL from the sim (andah-sim), not canon. A creole formed on the coast near Damsiri (a colony) where Tushupa (Suenan, the Irasumi people) met a forager-19 language (sim-30742) (Isarian). Words: 88% from the lexifier, 12% from the substrate; sounds simplified, no inflection, SVO with preverbal particles. Dates are placeholders.",
+      "parentId": "suenan",
+      "relation": "branch"
+    },
+    {
+      "born": 1050,
+      "bornCirca": true,
+      "dateBasis": "placeholder",
+      "died": 1600,
+      "diedCirca": true,
+      "extraParents": [
+        {
+          "id": "sadainite",
+          "role": "substrate",
+          "weight": 0.64
+        }
+      ],
+      "id": "shiruna-creole",
+      "kind": "creole",
+      "name": "Shiruna Creole",
+      "notes": "PROPOSAL from the sim (andah-sim), not canon. A creole formed on the coast near Shiruna (a colony) where Lhicurai (Lhicurai, the Ankusano-Elaian people) met Bylarrode (Sadainite). Words: 87% from the lexifier, 13% from the substrate; sounds simplified, no inflection, SVO with preverbal particles. Dates are placeholders.",
+      "parentId": "lhicurai",
+      "relation": "branch",
+      "secondaryParentId": "sadainite"
+    },
+    {
+      "born": 1050,
+      "bornCirca": true,
+      "dateBasis": "placeholder",
+      "died": 1500,
+      "diedCirca": true,
+      "extraParents": [
+        {
+          "id": "dahen",
+          "role": "substrate",
+          "weight": 0.64
+        }
+      ],
+      "id": "togoro-creole",
+      "kind": "creole",
+      "name": "Togoro Creole",
+      "notes": "PROPOSAL from the sim (andah-sim), not canon. A creole formed on the coast near Togoro (a colony) where Tushupa (Suenan, the Irasumi people) met a Dahen-Kino language (sim-27505) (Dahen). Words: 87% from the lexifier, 13% from the substrate; sounds simplified, no inflection, SVO with preverbal particles. Dates are placeholders.",
+      "parentId": "suenan",
+      "relation": "branch",
+      "secondaryParentId": "dahen"
+    },
+    {
+      "born": 1650,
+      "bornCirca": true,
+      "dateBasis": "placeholder",
+      "died": 1700,
+      "diedCirca": true,
+      "extraParents": [
+        {
+          "id": "ayrean",
+          "role": "substrate",
+          "weight": 0.36
+        }
+      ],
+      "id": "togoro-creole-ii",
+      "kind": "creole",
+      "name": "Togoro Creole II",
+      "notes": "PROPOSAL from the sim (andah-sim), not canon. A creole formed on the coast near Togoro (a colony) where Pre-Estijan (Estijan, the Alzuria-Ayuman people) met a Irasumi language (sim-33672) (Ayrean). Words: 91% from the lexifier, 9% from the substrate; sounds simplified, no inflection, SVO with preverbal particles. Dates are placeholders.",
+      "parentId": "estijan",
+      "relation": "branch",
+      "secondaryParentId": "ayrean"
+    },
+    {
+      "born": 1450,
+      "bornCirca": true,
+      "dateBasis": "placeholder",
+      "died": 1500,
+      "diedCirca": true,
+      "id": "kovasi-creole",
+      "kind": "creole",
+      "name": "Kovasi Creole",
+      "notes": "PROPOSAL from the sim (andah-sim), not canon. A creole formed on the coast near Kovasi (a colony) where Pre-Sianan (Sianan, the Alzuria-Ayuman people) met a forager-79 language (sim-30162) (Ersuckl). Words: 93% from the lexifier, 7% from the substrate; sounds simplified, no inflection, SVO with preverbal particles. Dates are placeholders.",
+      "parentId": "sianan",
+      "relation": "branch"
+    },
+    {
+      "born": 1050,
+      "bornCirca": true,
+      "dateBasis": "placeholder",
+      "died": 1500,
+      "diedCirca": true,
+      "id": "teeneval-creole",
+      "kind": "creole",
+      "name": "Teeneval Creole",
+      "notes": "PROPOSAL from the sim (andah-sim), not canon. A creole formed on the coast near Teeneval (a colony) where Lhicurai (Lhicurai, the Ankusano-Elaian people) met a forager-246 language (sim-30731) (Anymnan). Words: 90% from the lexifier, 10% from the substrate; sounds simplified, no inflection, SVO with preverbal particles. Dates are placeholders.",
+      "parentId": "lhicurai",
+      "relation": "branch"
+    },
+    {
+      "born": 1450,
+      "bornCirca": true,
+      "dateBasis": "placeholder",
+      "died": 1700,
+      "diedCirca": true,
+      "extraParents": [
+        {
+          "id": "ayrean",
+          "role": "substrate",
+          "weight": 0.36
+        }
+      ],
+      "id": "kokema-creole",
+      "kind": "creole",
+      "name": "Kokema Creole",
+      "notes": "PROPOSAL from the sim (andah-sim), not canon. A creole formed on the coast near Kokema (a colony) where Pre-Sianan (Sianan, the Alzuria-Ayuman people) met a Irasumi language (sim-32606) (Ayrean). Words: 91% from the lexifier, 9% from the substrate; sounds simplified, no inflection, SVO with preverbal particles. Dates are placeholders.",
+      "parentId": "sianan",
+      "relation": "branch",
+      "secondaryParentId": "ayrean"
+    },
+    {
+      "born": 1250,
+      "bornCirca": true,
+      "dateBasis": "placeholder",
+      "died": 1300,
+      "diedCirca": true,
+      "id": "tovani-creole",
+      "kind": "creole",
+      "name": "Tovani Creole",
+      "notes": "PROPOSAL from the sim (andah-sim), not canon. A creole formed on the coast near Tovani (a colony) where Hehupwash (Suenan, the Irasumi people) met a forager-19 language (sim-29031) (Isarian). Words: 88% from the lexifier, 12% from the substrate; sounds simplified, no inflection, SVO with preverbal particles. Dates are placeholders.",
+      "parentId": "suenan",
+      "relation": "branch"
+    },
+    {
+      "born": 1050,
+      "bornCirca": true,
+      "dateBasis": "placeholder",
+      "died": 1300,
+      "diedCirca": true,
+      "extraParents": [
+        {
+          "id": "wan",
+          "role": "substrate",
+          "weight": 0.52
+        }
+      ],
+      "id": "walsi-creole",
+      "kind": "creole",
+      "name": "Walsi Creole",
+      "notes": "PROPOSAL from the sim (andah-sim), not canon. A creole formed on the coast near Walsi (a colony) where Tushupa (Suenan, the Irasumi people) met Tsazhin (Wan). Words: 89% from the lexifier, 11% from the substrate; sounds simplified, no inflection, SVO with preverbal particles. Dates are placeholders.",
+      "parentId": "suenan",
+      "relation": "branch",
+      "secondaryParentId": "wan"
+    },
+    {
+      "born": 1050,
+      "bornCirca": true,
+      "dateBasis": "placeholder",
+      "died": 1300,
+      "diedCirca": true,
+      "extraParents": [
+        {
+          "id": "jshainian",
+          "role": "substrate",
+          "weight": 0.52
+        }
+      ],
+      "id": "lutur-creole",
+      "kind": "creole",
+      "name": "Lutur Creole",
+      "notes": "PROPOSAL from the sim (andah-sim), not canon. A creole formed on the coast near Lutur (a colony) where Shamapale (Inanian, the Casa-Mahean people) met a Alzuria-Ayuman language (sim-31212) (Jshainian). Words: 86% from the lexifier, 14% from the substrate; sounds simplified, no inflection, SVO with preverbal particles. Dates are placeholders.",
+      "parentId": "inanian",
+      "relation": "branch",
+      "secondaryParentId": "jshainian"
+    },
+    {
+      "born": 1050,
+      "bornCirca": true,
+      "dateBasis": "placeholder",
+      "died": 1300,
+      "diedCirca": true,
+      "extraParents": [
+        {
+          "id": "wan",
+          "role": "substrate",
+          "weight": 0.52
+        }
+      ],
+      "id": "kebenta-creole",
+      "kind": "creole",
+      "name": "Kebenta Creole",
+      "notes": "PROPOSAL from the sim (andah-sim), not canon. A creole formed on the coast near Kebenta (a colony) where Tushupa (Suenan, the Irasumi people) met Tsawanu (Wan). Words: 86% from the lexifier, 14% from the substrate; sounds simplified, no inflection, SVO with preverbal particles. Dates are placeholders.",
+      "parentId": "suenan",
+      "relation": "branch",
+      "secondaryParentId": "wan"
+    },
+    {
+      "born": 1450,
+      "bornCirca": true,
+      "dateBasis": "placeholder",
+      "died": 1500,
+      "diedCirca": true,
+      "extraParents": [
+        {
+          "id": "ayrean",
+          "role": "substrate",
+          "weight": 0.72
+        }
+      ],
+      "id": "walsi-trade-pidgin",
+      "kind": "pidgin",
+      "name": "Walsi Trade Pidgin",
+      "notes": "PROPOSAL from the sim (andah-sim), not canon. A trade pidgin formed on the coast near Walsi (a trading coast) where Dahen (Dahen, the Dahen-Kino people) met Pre-Sanagaran (Ayrean). Words: 80% from the lexifier, 20% from the substrate; sounds simplified, no inflection, SVO with preverbal particles. Dates are placeholders.",
+      "parentId": "dahen",
+      "relation": "branch",
+      "secondaryParentId": "ayrean"
+    },
+    {
+      "born": 1050,
+      "bornCirca": true,
+      "dateBasis": "placeholder",
+      "died": 1300,
+      "diedCirca": true,
+      "id": "damsiri-creole-ii",
+      "kind": "creole",
+      "name": "Damsiri Creole II",
+      "notes": "PROPOSAL from the sim (andah-sim), not canon. A creole formed on the coast near Damsiri (a colony) where Tushupa (Suenan, the Irasumi people) met a forager-19 language (sim-28718) (Isarian). Words: 84% from the lexifier, 16% from the substrate; sounds simplified, no inflection, SVO with preverbal particles. Dates are placeholders.",
+      "parentId": "suenan",
+      "relation": "branch"
+    },
+    {
+      "born": 1450,
+      "bornCirca": true,
+      "dateBasis": "placeholder",
+      "died": 1500,
+      "diedCirca": true,
+      "extraParents": [
+        {
+          "id": "lhicurai",
+          "role": "substrate",
+          "weight": 0.72
+        }
+      ],
+      "id": "teeneval-trade-pidgin",
+      "kind": "pidgin",
+      "name": "Teeneval Trade Pidgin",
+      "notes": "PROPOSAL from the sim (andah-sim), not canon. A trade pidgin formed on the coast near Teeneval (a trading coast) where Pre-Sianan (Sianan, the Alzuria-Ayuman people) met Kupakaka (Lhicurai). Words: 85% from the lexifier, 15% from the substrate; sounds simplified, no inflection, SVO with preverbal particles. Dates are placeholders.",
+      "parentId": "sianan",
+      "relation": "branch",
+      "secondaryParentId": "lhicurai"
+    },
+    {
+      "born": 1450,
+      "bornCirca": true,
+      "dateBasis": "placeholder",
+      "died": 1500,
+      "diedCirca": true,
+      "extraParents": [
+        {
+          "id": "mihkose-sursian",
+          "role": "substrate",
+          "weight": 0.72
+        }
+      ],
+      "id": "altorg-trade-pidgin",
+      "kind": "pidgin",
+      "name": "Altorg Trade Pidgin",
+      "notes": "PROPOSAL from the sim (andah-sim), not canon. A trade pidgin formed on the coast near Altorg (a trading coast) where Pre-Sianan (Sianan, the Alzuria-Ayuman people) met Rowili (Mihkose Sursian). Words: 85% from the lexifier, 15% from the substrate; sounds simplified, no inflection, SVO with preverbal particles. Dates are placeholders.",
+      "parentId": "sianan",
+      "relation": "branch",
+      "secondaryParentId": "mihkose-sursian"
+    },
+    {
+      "born": 1550,
+      "bornCirca": true,
+      "dateBasis": "placeholder",
+      "died": 1600,
+      "diedCirca": true,
+      "extraParents": [
+        {
+          "id": "ayrean",
+          "role": "substrate",
+          "weight": 0.72
+        }
+      ],
+      "id": "kebenta-trade-pidgin",
+      "kind": "pidgin",
+      "name": "Kebenta Trade Pidgin",
+      "notes": "PROPOSAL from the sim (andah-sim), not canon. A trade pidgin formed on the coast near Kebenta (a trading coast) where Verusan (Verusan, the Alzuria-Ayuman people) met Pre-Sanagaran (Ayrean). Words: 89% from the lexifier, 11% from the substrate; sounds simplified, no inflection, SVO with preverbal particles. Dates are placeholders.",
+      "parentId": "verusan",
+      "relation": "branch",
+      "secondaryParentId": "ayrean"
+    }
+  ]
+}

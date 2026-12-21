@@ -1,0 +1,162 @@
+//! What a family's derivation worked out that need not be worked out again (js/engine/project.js `cachedEdges`,
+//! `cachedEvents`; scripts/cs-cache.js keeps them in data/cache/changesets/<family>.json): a language's generated
+//! sound changes, reused only for the very edge they were made for, and its contact and tamed species, reused while
+//! the family's fingerprint holds. The signatures, the short form of a stored word's sounds and the stored form of a
+//! change set are the JS's own, so a store either engine wrote serves the other.
+use super::state::PState;
+use crate::features::{from_ipa, vowel};
+use crate::js::{stringify, JsStr};
+use crate::types::{Entry, Features};
+use serde_json::{json, Map, Value};
+
+/// A lookup into the stores: `(key, kind)` with kind "edge" or "event", answering the kept variants (one or an array).
+pub type Stored = std::rc::Rc<dyn Fn(&str, &str) -> Option<Value>>;
+
+/// FNV-1a over UTF-16 code units in two lanes, as edgeSignature: `h1.h2.length`, base 36.
+pub fn sign(text: &str) -> String {
+    let (mut h1, mut h2): (u32, u32) = (0x811c9dc5, 0x01000193);
+    let mut n = 0usize;
+    for c in text.encode_utf16() {
+        h1 = (h1 ^ c as u32).wrapping_mul(16777619);
+        h2 = (h2 ^ c as u32).wrapping_mul(2246822519);
+        n += 1;
+    }
+    format!("{}.{}.{}", base36(h1), base36(h2), n)
+}
+
+fn base36(mut x: u32) -> String {
+    if x == 0 { return "0".into(); }
+    let digits = b"0123456789abcdefghijklmnopqrstuvwxyz";
+    let mut out = vec![];
+    while x > 0 { out.push(digits[(x % 36) as usize]); x /= 36; }
+    out.reverse();
+    String::from_utf8(out).unwrap()
+}
+
+/// The parts of a founding state a signature reads, the entries as given (steeringOf filters some out).
+pub struct Founding<'a> { pub state: &'a PState, pub entries: &'a [Entry] }
+
+/// `edgeSignature(edge, cfg, founding)`.
+pub fn edge_signature(edge: &Value, cfg: &Map<String, Value>, founding: Option<Founding>) -> String {
+    let mut lap = super::evolve::Lap::new();
+    let out = edge_signature_(edge, cfg, founding);
+    lap.at("cache: signature");
+    out
+}
+fn edge_signature_(edge: &Value, cfg: &Map<String, Value>, founding: Option<Founding>) -> String {
+    let mut rest = Map::new();
+    for (k, v) in cfg { if k != "species" && k != "environment" { rest.insert(k.clone(), v.clone()); } }
+    let pick = |k: &str| cfg.get(k).cloned().unwrap_or(Value::Null);
+    let (syntax, cats, pt, cons, vows, words) = match &founding {
+        None => (Value::Null, Value::Null, Value::Null, Value::Null, Value::Null, String::new()),
+        Some(f) => {
+            let st = f.state;
+            let inv = st.inventory();
+            let words: Vec<String> = f.entries.iter().map(|e| format!("{}:{}:{}:{}:{}", e.id, e.ipa, e.gloss, e.pos, if e.retired() { 1 } else { 0 })).collect();
+            (st.json("syntax").unwrap_or(Value::Null),
+             st.json("paradigm").and_then(|p| p.get("categories").cloned()).unwrap_or(Value::Null),
+             st.json("phonotactics").unwrap_or(Value::Null),
+             Value::Array(inv.consonants.iter().map(|p| json!(p.ipa)).collect()),
+             Value::Array(inv.vowels.iter().map(|p| json!(p.ipa)).collect()),
+             words.join(","))
+        }
+    };
+    let text = stringify(&Value::Array(vec![Value::Object(rest), pick("species"), pick("environment"), edge.clone(), syntax, cats, pt, cons, vows])) + &words;
+    sign(&text)
+}
+
+/// The kept variant with this signature (`[stored].flat().find((x) => x?.sig === sig)`).
+pub fn kept<'a>(stored: &'a Option<Value>, sig: &str) -> Option<&'a Value> {
+    match stored {
+        Some(Value::Array(a)) => a.iter().find(|x| x.get("sig").and_then(|s| s.as_str()) == Some(sig)),
+        Some(x) if x.get("sig").and_then(|s| s.as_str()) == Some(sig) => Some(x),
+        _ => None,
+    }
+}
+
+const PH: char = '\u{1}';
+const ST: char = '\u{2}';
+const SEP: char = '\u{3}';
+const INF: char = '\u{4}';
+
+/// `revivePhonemes`: a stored result's sounds as the engine's own.
+pub fn revive(x: &Value) -> Value {
+    match x {
+        Value::String(s) if s.starts_with(PH) => Value::Array(s[PH.len_utf8()..].split(SEP).map(|tok| {
+            let inferred = tok.ends_with(INF);
+            let tok = if inferred { &tok[..tok.len() - INF.len_utf8()] } else { tok };
+            let mut parts = tok.splitn(2, ST);
+            let ipa = parts.next().unwrap_or("");
+            let stress = parts.next();
+            let mut ph = from_ipa(ipa);
+            if let (Some(st), Some(p)) = (stress.filter(|s| !s.is_empty()), ph.as_ref()) {
+                if let Features::V(f) = &p.f {
+                    let mut f = f.clone();
+                    f.stress = st.parse::<f64>().unwrap_or(f64::NAN);
+                    ph = Some(vowel(f));
+                }
+            }
+            let mut v = ph.map(|p| serde_json::to_value(p).expect("phoneme")).unwrap_or(Value::Null);
+            if inferred { if let Value::Object(m) = &mut v { m.insert("inferred".into(), Value::Bool(true)); } }
+            v
+        }).collect()),
+        Value::Array(a) => Value::Array(a.iter().map(revive).collect()),
+        Value::Object(m) => Value::Object(m.iter().map(|(k, v)| (k.clone(), revive(v))).collect()),
+        _ => x.clone(),
+    }
+}
+
+fn plain_phoneme(p: &Map<String, Value>) -> bool {
+    let ipa = match p.get("ipa").and_then(|v| v.as_str()) { Some(s) => s, None => return false };
+    let ty = p.get("type").and_then(|v| v.as_str());
+    if !(ty == Some("C") || ty == Some("V")) || !p.get("f").map_or(false, |f| f.is_object()) || p.get("id").and_then(|v| v.as_str()) != Some(ipa) { return false; }
+    let keys: Vec<&String> = p.keys().collect();
+    if !(keys.len() == 4 || (keys.len() == 5 && keys[4] == "inferred" && p.get("inferred") == Some(&Value::Bool(true)))) { return false; }
+    let f = &p["f"];
+    let mut back = match from_ipa(ipa) { Some(b) => b, None => return false };
+    let stress = f.get("stress").and_then(|s| s.as_f64()).unwrap_or(0.0);
+    if ty == Some("V") && stress != 0.0 {
+        if let Features::V(vf) = &back.f { let mut vf = vf.clone(); vf.stress = stress; back = vowel(vf); }
+    }
+    let back_ty = if matches!(back.f, Features::V(_)) { "V" } else { "C" };
+    back_ty == ty.unwrap() && stringify(&serde_json::to_value(&back.f).expect("f")) == stringify(f)
+}
+
+/// `compactPhonemes`: a word's sounds stored short.
+pub fn compact(x: &Value) -> Value {
+    match x {
+        Value::Array(a) => {
+            if !a.is_empty() && a.iter().all(|p| p.as_object().map_or(false, plain_phoneme)) {
+                let toks: Vec<String> = a.iter().map(|p| {
+                    let mut t = p["ipa"].js_str();
+                    let stress = p["f"].get("stress").and_then(|s| s.as_f64()).unwrap_or(0.0);
+                    if p["type"] == "V" && stress != 0.0 { t.push(ST); t.push_str(&crate::js::num_to_string(stress)); }
+                    if p.get("inferred") == Some(&Value::Bool(true)) { t.push(INF); }
+                    t
+                }).collect();
+                return Value::String(format!("{}{}", PH, toks.join(&SEP.to_string())));
+            }
+            Value::Array(a.iter().map(compact).collect())
+        }
+        Value::Object(m) => Value::Object(m.iter().map(|(k, v)| (k.clone(), compact(v))).collect()),
+        _ => x.clone(),
+    }
+}
+
+/// `serialiseChangeSet(cs)`: a change set as it is stored.
+pub fn serialise_change_set(cs: &Value) -> Value {
+    let g = |k: &str| cs.get(k).cloned();
+    let list = |k: &str| cs.get(k).filter(|v| crate::types::truthy(Some(v))).cloned().unwrap_or(json!([]));
+    let mut m = Map::new();
+    for k in ["childId", "parentId", "from", "to", "rate", "interval", "generated", "seed"] { if let Some(v) = g(k) { m.insert(k.into(), v); } }
+    for k in ["replacements", "shifts", "levellings", "grammaticalisations", "classifiers", "pronouns", "suppletions", "articles", "moods", "evidentials"] { m.insert(k.into(), list(k)); }
+    let rules = cs.get("rules").and_then(|r| r.as_array()).cloned().unwrap_or_default().into_iter().map(|r| {
+        let mut o = Map::new();
+        for k in ["id", "year", "category", "template", "label", "a", "b", "env", "probability", "conditions", "analogue", "note"] {
+            if let Some(v) = r.get(k) { o.insert(k.into(), v.clone()); }
+        }
+        Value::Object(o)
+    }).collect();
+    m.insert("rules".into(), Value::Array(rules));
+    Value::Object(m)
+}

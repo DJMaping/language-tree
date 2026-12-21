@@ -1,0 +1,125 @@
+{
+ "country": "Jau",
+ "language": "arten",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "Pule'washa",
+   "ipa": "pule̞ʔwaʃa",
+   "meaning": "cedar garden",
+   "rank": 2,
+   "population": 0.515,
+   "lon": 79.998,
+   "lat": 5.232
+  },
+  {
+   "name": "Hirralayurru",
+   "ipa": "hiralajuru",
+   "meaning": "wall",
+   "rank": 3,
+   "population": 0.343,
+   "lon": 83.602,
+   "lat": 5.26
+  },
+  {
+   "name": "She'u'washa",
+   "ipa": "ʃe̞ʔuʔwaʃa",
+   "meaning": "scale (fish) garden",
+   "rank": 4,
+   "population": 0.258,
+   "lon": 82.178,
+   "lat": 13.308
+  },
+  {
+   "name": "Pulapitu",
+   "ipa": "pulapitu",
+   "meaning": "cedar bridge",
+   "rank": 5,
+   "population": 0.206,
+   "lon": 84.722,
+   "lat": 11.645
+  },
+  {
+   "name": "Puhaumurray",
+   "ipa": "puhaumuraj",
+   "meaning": "region well",
+   "rank": 6,
+   "population": 0.172,
+   "lon": 75.497,
+   "lat": 11.291
+  },
+  {
+   "name": "Leshe'i'a",
+   "ipa": "le̞ʃe̞ʔiʔa",
+   "meaning": "hawk well",
+   "rank": 7,
+   "population": 0.147,
+   "lon": 86.938,
+   "lat": 9.174
+  },
+  {
+   "name": "Ma'wapitu",
+   "ipa": "maʔwapitu",
+   "meaning": "Fireja bridge",
+   "rank": 8,
+   "population": 0.129,
+   "lon": 88.061,
+   "lat": 5.648
+  },
+  {
+   "name": "Pule'i'a",
+   "ipa": "pule̞ʔiʔa",
+   "meaning": "cedar well",
+   "rank": 9,
+   "population": 0.114,
+   "lon": 76.958,
+   "lat": 5.949
+  },
+  {
+   "name": "Piashyushrriwalasha",
+   "ipa": "piaʃjuʃriwalaʃa",
+   "meaning": "mosquito road",
+   "rank": 10,
+   "population": 0.103,
+   "lon": 84.104,
+   "lat": 7.902
+  },
+  {
+   "name": "Miyap'alarrarriha",
+   "ipa": "mijapʼalarariha",
+   "meaning": "distance field",
+   "rank": 11,
+   "population": 0.094,
+   "lon": 81.982,
+   "lat": 3.09
+  },
+  {
+   "name": "Lwatu",
+   "ipa": "lwatu",
+   "meaning": "grove temple",
+   "rank": 12,
+   "population": 0.086,
+   "lon": 79.312,
+   "lat": 10.289
+  },
+  {
+   "name": "Ialumuyehi",
+   "ipa": "ialumuje̞hi",
+   "meaning": "frost fence",
+   "rank": 13,
+   "population": 0.079,
+   "lon": 79.182,
+   "lat": 2.729
+  },
+  {
+   "name": "Irrepa",
+   "ipa": "ire̞pa",
+   "meaning": "city",
+   "rank": 14,
+   "population": 0.074,
+   "lon": 89.587,
+   "lat": 7.863
+  }
+ ]
+}

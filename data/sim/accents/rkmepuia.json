@@ -1,0 +1,230 @@
+{
+ "country": "Rkmepuia",
+ "language": "rkmepuii-emaran",
+ "languageName": "Rkmepuii Emaran",
+ "otherOfficial": [],
+ "year": 1765,
+ "seed": "rkmepuii-emaran|0|Rkmepuia|accents",
+ "model": "gravity diffusion from a big town (Trudgill 1974); coast shortens distance; isogloss = edge between neighbouring land cells that differ",
+ "changes": [
+  {
+   "n": 1,
+   "label": "velar consonants round before a rounded back vowel",
+   "shareOfBasicWords": 0.091,
+   "placesWithIt": 0.5714285714285714,
+   "example": {
+    "gloss": "here",
+    "standard": "ko",
+    "local": "kwo"
+   }
+  },
+  {
+   "n": 2,
+   "label": "intervocalic voicing",
+   "shareOfBasicWords": 0.16,
+   "placesWithIt": 0.42857142857142855,
+   "example": {
+    "gloss": "know",
+    "standard": "këpò̃",
+    "local": "këbò̃"
+   }
+  },
+  {
+   "n": 3,
+   "label": "k > t͡ʃ before a front vowel",
+   "shareOfBasicWords": 0.118,
+   "placesWithIt": 0.42857142857142855,
+   "example": {
+    "gloss": "bird",
+    "standard": "kaw",
+    "local": "chaw"
+   }
+  },
+  {
+   "n": 4,
+   "label": "ə merges into e̞",
+   "shareOfBasicWords": 0.221,
+   "placesWithIt": 0.7142857142857143,
+   "example": {
+    "gloss": "they",
+    "standard": "nëno",
+    "local": "neino"
+   }
+  },
+  {
+   "n": 5,
+   "label": "loss of coda h with compensatory lengthening",
+   "shareOfBasicWords": 0.038,
+   "placesWithIt": 0.42857142857142855,
+   "example": {
+    "gloss": "father",
+    "standard": "nëhyaampwo",
+    "local": "nëyaampwo"
+   }
+  },
+  {
+   "n": 6,
+   "label": "syncope (loss of a medial unstressed vowel)",
+   "shareOfBasicWords": 0.034,
+   "placesWithIt": 0.5714285714285714,
+   "example": {
+    "gloss": "mist",
+    "standard": "lëlahëyei",
+    "local": "lëlahyei"
+   }
+  }
+ ],
+ "groups": [
+  {
+   "id": 0,
+   "name": "Centre accent",
+   "colour": "#0072B2",
+   "changes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "cellShare": 0.2,
+   "towns": [
+    "Këqyaki",
+    "Xàhà'yei"
+   ]
+  },
+  {
+   "id": 1,
+   "name": "South-west accent",
+   "colour": "#E69F00",
+   "changes": [],
+   "cellShare": 0.4,
+   "towns": []
+  },
+  {
+   "id": 2,
+   "name": "Centre (2) accent",
+   "colour": "#009E73",
+   "changes": [
+    1,
+    4,
+    6
+   ],
+   "cellShare": 0.2,
+   "towns": []
+  },
+  {
+   "id": 3,
+   "name": "Centre (3) accent",
+   "colour": "#CC79A7",
+   "changes": [
+    4
+   ],
+   "cellShare": 0.2,
+   "towns": []
+  }
+ ],
+ "towns": [
+  {
+   "name": "Këqyaki",
+   "invented": true,
+   "population": 0.8,
+   "capital": false,
+   "lon": -14.908,
+   "lat": -24.539,
+   "group": 0,
+   "changes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "name": "Xàhà'yei",
+   "invented": true,
+   "population": 0.4,
+   "capital": false,
+   "lon": -14.636,
+   "lat": -24.613,
+   "group": 0,
+   "changes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  }
+ ],
+ "isoglosses": [
+  {
+   "change": 1,
+   "label": "velar consonants round before a rounded back vowel",
+   "edges": 0
+  },
+  {
+   "change": 2,
+   "label": "intervocalic voicing",
+   "edges": 1
+  },
+  {
+   "change": 3,
+   "label": "k > t͡ʃ before a front vowel",
+   "edges": 1
+  },
+  {
+   "change": 4,
+   "label": "ə merges into e̞",
+   "edges": 0
+  },
+  {
+   "change": 5,
+   "label": "loss of coda h with compensatory lengthening",
+   "edges": 1
+  },
+  {
+   "change": 6,
+   "label": "syncope (loss of a medial unstressed vowel)",
+   "edges": 0
+  }
+ ],
+ "bundles": {
+  "edges": 1,
+  "changesInvolved": [
+   2,
+   3,
+   5
+  ]
+ },
+ "cells": [
+  {
+   "lon": -37.742,
+   "lat": -36.143,
+   "group": 1
+  },
+  {
+   "lon": -16.735,
+   "lat": -27.859,
+   "group": 1
+  },
+  {
+   "lon": -14.664,
+   "lat": -24.9,
+   "group": 2
+  },
+  {
+   "lon": -14.664,
+   "lat": -24.604,
+   "group": 0
+  },
+  {
+   "lon": -14.368,
+   "lat": -24.013,
+   "group": 3
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "country": "Rethern",
+ "language": "lycroan",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Iyalnì",
+   "ipa": "ijalni˥",
+   "meaning": "lamb house",
+   "rank": 1,
+   "population": 0.8,
+   "lon": -10.057,
+   "lat": 17.014
+  },
+  {
+   "name": "Kyeikki",
+   "ipa": "kje̞kki",
+   "meaning": "slope temple",
+   "rank": 2,
+   "population": 0.4,
+   "lon": -10.092,
+   "lat": 16.819
+  },
+  {
+   "name": "T'ikuiki",
+   "ipa": "tʼikuiki",
+   "meaning": "oak temple",
+   "rank": 3,
+   "population": 0.267,
+   "lon": -10.205,
+   "lat": 16.645
+  },
+  {
+   "name": "Kuilaki",
+   "ipa": "kuilaki",
+   "meaning": "purple temple",
+   "rank": 4,
+   "population": 0.2,
+   "lon": -9.974,
+   "lat": 16.947
+  },
+  {
+   "name": "Rìkki",
+   "ipa": "ri˥kki",
+   "meaning": "stream temple",
+   "rank": 5,
+   "population": 0.16,
+   "lon": -9.977,
+   "lat": 17.081
+  },
+  {
+   "name": "Hyit'iki",
+   "ipa": "hjitʼiki",
+   "meaning": "little ash temple",
+   "rank": 6,
+   "population": 0.133,
+   "lon": -9.959,
+   "lat": 17.307
+  },
+  {
+   "name": "Nũnipyial",
+   "ipa": "nũnipjial",
+   "meaning": "fish market",
+   "rank": 7,
+   "population": 0.114,
+   "lon": -10.129,
+   "lat": 16.609
+  },
+  {
+   "name": "Empyei",
+   "ipa": "impje̞",
+   "meaning": "field",
+   "rank": 8,
+   "population": 0.1,
+   "lon": -10.2,
+   "lat": 16.509
+  },
+  {
+   "name": "Nì",
+   "ipa": "ni˥",
+   "meaning": "house",
+   "rank": 9,
+   "population": 0.089,
+   "lon": -10.306,
+   "lat": 16.694
+  },
+  {
+   "name": "Màki",
+   "ipa": "ma˥ki",
+   "meaning": "Byzaruso temple",
+   "rank": 10,
+   "population": 0.08,
+   "lon": -9.909,
+   "lat": 17.145
+  },
+  {
+   "name": "Nayeimpyei",
+   "ipa": "naje̞mpje̞",
+   "meaning": "wind field",
+   "rank": 11,
+   "population": 0.073,
+   "lon": -10.069,
+   "lat": 17.264
+  },
+  {
+   "name": "Hanìnì",
+   "ipa": "hani˥ni˥",
+   "meaning": "Grunanea house",
+   "rank": 12,
+   "population": 0.067,
+   "lon": -10.002,
+   "lat": 17.201
+  },
+  {
+   "name": "Hòhrùki",
+   "ipa": "ho̞˥ru˥ki",
+   "meaning": "Samvor temple",
+   "rank": 13,
+   "population": 0.062,
+   "lon": -10.053,
+   "lat": 16.906
+  },
+  {
+   "name": "Rye",
+   "ipa": "rji",
+   "meaning": "bridge",
+   "rank": 14,
+   "population": 0.057,
+   "lon": -9.902,
+   "lat": 17.038
+  }
+ ]
+}

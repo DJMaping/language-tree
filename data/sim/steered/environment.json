@@ -1,0 +1,1205 @@
+{
+  "_readme": "Where each chart language was spoken: mean annual temperature (rough, from the Koppen climate of its land), tree cover (0-1) and the share of its land that is high ground (DJ's topography bands 6-7). From DJ's 1765 map where the language is on it, else its matched land in the run at the middle of its life. A language not listed takes its parent's. Read by the word engine (data/history/environment.json, a copy).",
+  "languages": {
+    "acranan": {
+      "highGround": 0.0,
+      "km2": 137817.0,
+      "tempC": 19.3,
+      "treeCover": 0.33
+    },
+    "agai": {
+      "highGround": 0.0,
+      "km2": 157496.0,
+      "tempC": 20.5,
+      "treeCover": 0.03
+    },
+    "aiisaran": {
+      "highGround": 0.33,
+      "km2": 4545.0,
+      "tempC": 7.3,
+      "treeCover": 0.25
+    },
+    "aksalshai": {
+      "highGround": 0.0,
+      "km2": 672887.0,
+      "tempC": 21.4,
+      "treeCover": 0.44
+    },
+    "alqiran": {
+      "highGround": 0.04,
+      "km2": 9703062.0,
+      "tempC": 20.1,
+      "treeCover": 0.49
+    },
+    "amchan": {
+      "highGround": 0.0,
+      "km2": 376168.0,
+      "tempC": 4.2,
+      "treeCover": 0.33
+    },
+    "anymnan": {
+      "highGround": 0.28,
+      "km2": 1482972.0,
+      "tempC": 10.3,
+      "treeCover": 0.11
+    },
+    "aplasian-creole": {
+      "highGround": 0.0,
+      "km2": 40908.0,
+      "tempC": 26.0,
+      "treeCover": 0.9
+    },
+    "arten": {
+      "highGround": 0.1,
+      "km2": 4840595.0,
+      "tempC": 11.6,
+      "treeCover": 0.25
+    },
+    "ashani": {
+      "highGround": 0.0,
+      "km2": 656453.0,
+      "tempC": 18.4,
+      "treeCover": 0.7
+    },
+    "ashi-ywa": {
+      "highGround": 0.0,
+      "km2": 6281.0,
+      "tempC": 22.0,
+      "treeCover": 0.02
+    },
+    "asturian": {
+      "highGround": 0.0,
+      "km2": 811236.0,
+      "tempC": 16.5,
+      "treeCover": 0.5
+    },
+    "ayrean": {
+      "highGround": 0.0,
+      "km2": 291143.0,
+      "tempC": 22.6,
+      "treeCover": 0.7
+    },
+    "baleen": {
+      "highGround": 0.0,
+      "km2": 24283.0,
+      "tempC": 24.0,
+      "treeCover": 0.3
+    },
+    "bayudaiar": {
+      "highGround": 0.02,
+      "km2": 1947759.0,
+      "tempC": 17.2,
+      "treeCover": 0.12
+    },
+    "beluue": {
+      "highGround": 0.0,
+      "km2": 69646.0,
+      "tempC": 22.0,
+      "treeCover": 0.02
+    },
+    "bewilojega": {
+      "highGround": 0.0,
+      "km2": 12034.0,
+      "tempC": -8.5,
+      "treeCover": 0.17
+    },
+    "cakka-qiowa": {
+      "highGround": 0.0,
+      "km2": 21895.0,
+      "tempC": 20.4,
+      "treeCover": 0.03
+    },
+    "canldivese": {
+      "highGround": 0.0,
+      "km2": 7836.0,
+      "tempC": 26.0,
+      "treeCover": 0.9
+    },
+    "cenryi": {
+      "highGround": 0.0,
+      "km2": 1088384.0,
+      "tempC": 10.5,
+      "treeCover": 0.5
+    },
+    "cicaecu": {
+      "highGround": 0.0,
+      "km2": 64557.0,
+      "tempC": 4.0,
+      "treeCover": 0.5
+    },
+    "dahen": {
+      "highGround": 0.0,
+      "km2": 2116882.0,
+      "tempC": 13.0,
+      "treeCover": 0.5
+    },
+    "dalaleru-mylanese": {
+      "highGround": 0.0,
+      "km2": 500685.0,
+      "tempC": 16.3,
+      "treeCover": 0.11
+    },
+    "danocian": {
+      "highGround": 0.0,
+      "km2": 719417.0,
+      "tempC": -0.1,
+      "treeCover": 0.63
+    },
+    "delare": {
+      "highGround": 0.0,
+      "km2": 10596.0,
+      "tempC": 26.0,
+      "treeCover": 0.9
+    },
+    "desakian": {
+      "highGround": 0.0,
+      "km2": 2371354.0,
+      "tempC": 4.7,
+      "treeCover": 0.52
+    },
+    "divopaneyi": {
+      "highGround": 0.0,
+      "km2": 3280.0,
+      "tempC": -4.6,
+      "treeCover": 0.48
+    },
+    "dorimian": {
+      "highGround": 0.0,
+      "km2": 1970489.0,
+      "tempC": 18.4,
+      "treeCover": 0.15
+    },
+    "duhmi": {
+      "highGround": 0.0,
+      "km2": 418832.0,
+      "tempC": 21.5,
+      "treeCover": 0.02
+    },
+    "ealdorii": {
+      "highGround": 0.0,
+      "km2": 703887.0,
+      "tempC": 14.7,
+      "treeCover": 0.22
+    },
+    "easuhuran": {
+      "highGround": 0.0,
+      "km2": 298128.0,
+      "tempC": 15.6,
+      "treeCover": 0.66
+    },
+    "eina-iainoan": {
+      "highGround": 0.0,
+      "km2": 291317.0,
+      "tempC": 26.0,
+      "treeCover": 0.9
+    },
+    "elenin": {
+      "highGround": 0.0,
+      "km2": 3026.0,
+      "tempC": 26.0,
+      "treeCover": 0.9
+    },
+    "emaran": {
+      "highGround": 0.04,
+      "km2": 8294719.0,
+      "tempC": 1.6,
+      "treeCover": 0.41
+    },
+    "eosl": {
+      "highGround": 0.02,
+      "km2": 71948.0,
+      "tempC": 18.3,
+      "treeCover": 0.39
+    },
+    "ersuckl": {
+      "highGround": 0.0,
+      "km2": 2016490.0,
+      "tempC": 8.7,
+      "treeCover": 0.67
+    },
+    "estijan": {
+      "highGround": 0.0,
+      "km2": 8060454.0,
+      "tempC": 3.8,
+      "treeCover": 0.42
+    },
+    "eute": {
+      "highGround": 0.0,
+      "km2": 16749.0,
+      "tempC": 10.0,
+      "treeCover": 0.6
+    },
+    "exilian": {
+      "highGround": 0.0,
+      "km2": 439928.0,
+      "tempC": 9.0,
+      "treeCover": 0.52
+    },
+    "faigan": {
+      "highGround": 0.0,
+      "km2": 11683.0,
+      "tempC": 10.0,
+      "treeCover": 0.6
+    },
+    "fanian": {
+      "highGround": 0.0,
+      "km2": 453377.0,
+      "tempC": 22.4,
+      "treeCover": 0.6
+    },
+    "feian": {
+      "highGround": 0.0,
+      "km2": 578318.0,
+      "tempC": 24.5,
+      "treeCover": 0.8
+    },
+    "fermorian": {
+      "highGround": 0.0,
+      "km2": 198589.0,
+      "tempC": 12.2,
+      "treeCover": 0.42
+    },
+    "fijani": {
+      "highGround": 0.0,
+      "km2": 440417.0,
+      "tempC": 26.0,
+      "treeCover": 0.9
+    },
+    "finaean": {
+      "highGround": 0.04,
+      "km2": 548467.0,
+      "tempC": 7.8,
+      "treeCover": 0.3
+    },
+    "fravala": {
+      "highGround": 0.0,
+      "km2": 619402.0,
+      "tempC": 14.5,
+      "treeCover": 0.25
+    },
+    "galcan": {
+      "highGround": 0.0,
+      "km2": 253596.0,
+      "tempC": 10.0,
+      "treeCover": 0.6
+    },
+    "geroai": {
+      "highGround": 0.0,
+      "km2": 25495.0,
+      "tempC": 14.2,
+      "treeCover": 0.07
+    },
+    "ginupun": {
+      "highGround": 0.0,
+      "km2": 22824.0,
+      "tempC": 17.5,
+      "treeCover": 0.21
+    },
+    "gngikzara-mylanese": {
+      "highGround": 0.0,
+      "km2": 497680.0,
+      "tempC": 9.4,
+      "treeCover": 0.32
+    },
+    "gyua-dahen": {
+      "highGround": 0.0,
+      "km2": 127246.0,
+      "tempC": 10.2,
+      "treeCover": 0.45
+    },
+    "hadan": {
+      "highGround": 0.0,
+      "km2": 781896.0,
+      "tempC": 11.9,
+      "treeCover": 0.27
+    },
+    "haizan": {
+      "highGround": 0.02,
+      "km2": 1142124.0,
+      "tempC": 20.2,
+      "treeCover": 0.06
+    },
+    "haouo": {
+      "highGround": 0.0,
+      "km2": 15476.0,
+      "tempC": 24.0,
+      "treeCover": 0.3
+    },
+    "healderem": {
+      "highGround": 0.0,
+      "km2": 4479.0,
+      "tempC": 24.0,
+      "treeCover": 0.3
+    },
+    "hehu-tauber": {
+      "highGround": 0.0,
+      "km2": 375708.0,
+      "tempC": -2.2,
+      "treeCover": 0.46
+    },
+    "heisan": {
+      "highGround": 0.0,
+      "km2": 490471.0,
+      "tempC": 8.2,
+      "treeCover": 0.29
+    },
+    "heoan": {
+      "highGround": 0.15,
+      "km2": 81506.0,
+      "tempC": 11.0,
+      "treeCover": 0.36
+    },
+    "hian": {
+      "highGround": 0.0,
+      "km2": 43138.0,
+      "tempC": 21.9,
+      "treeCover": 0.27
+    },
+    "hikorai-munagu": {
+      "highGround": 0.0,
+      "km2": 314351.0,
+      "tempC": 26.0,
+      "treeCover": 0.9
+    },
+    "hiliyite": {
+      "highGround": 0.0,
+      "km2": 11630.0,
+      "tempC": 10.0,
+      "treeCover": 0.6
+    },
+    "hiwushi": {
+      "highGround": 0.0,
+      "km2": 6410.0,
+      "tempC": 26.0,
+      "treeCover": 0.9
+    },
+    "hkuqoan": {
+      "highGround": 0.04,
+      "km2": 167063.0,
+      "tempC": 20.7,
+      "treeCover": 0.5
+    },
+    "hozutuxepi": {
+      "highGround": 0.0,
+      "km2": 6763.0,
+      "tempC": -4.7,
+      "treeCover": 0.48
+    },
+    "hria": {
+      "highGround": 0.0,
+      "km2": 150839.0,
+      "tempC": 17.3,
+      "treeCover": 0.2
+    },
+    "hujan": {
+      "highGround": 0.04,
+      "km2": 568077.0,
+      "tempC": 23.8,
+      "treeCover": 0.67
+    },
+    "hunakwe-taldi": {
+      "highGround": 0.16,
+      "km2": 251396.0,
+      "tempC": 9.1,
+      "treeCover": 0.32
+    },
+    "huouo": {
+      "highGround": 0.07,
+      "km2": 128491.0,
+      "tempC": 13.4,
+      "treeCover": 0.19
+    },
+    "hwewei-kaastini": {
+      "highGround": 0.0,
+      "km2": 320026.0,
+      "tempC": 15.4,
+      "treeCover": 0.05
+    },
+    "hyelenian": {
+      "highGround": 0.0,
+      "km2": 185895.0,
+      "tempC": -2.0,
+      "treeCover": 0.7
+    },
+    "hyian": {
+      "highGround": 0.0,
+      "km2": 1852484.0,
+      "tempC": -4.1,
+      "treeCover": 0.53
+    },
+    "iainoan": {
+      "highGround": 0.44,
+      "km2": 1072982.0,
+      "tempC": 12.4,
+      "treeCover": 0.25
+    },
+    "iapima": {
+      "highGround": 0.0,
+      "km2": 12127.0,
+      "tempC": 4.0,
+      "treeCover": 0.5
+    },
+    "iarevan": {
+      "highGround": 0.0,
+      "km2": 3038193.0,
+      "tempC": -2.7,
+      "treeCover": 0.57
+    },
+    "ikzen": {
+      "highGround": 0.01,
+      "km2": 2163118.0,
+      "tempC": 20.8,
+      "treeCover": 0.03
+    },
+    "ilarara-desakian": {
+      "highGround": 0.0,
+      "km2": 602449.0,
+      "tempC": -6.0,
+      "treeCover": 0.36
+    },
+    "inanian": {
+      "highGround": 0.02,
+      "km2": 2833794.0,
+      "tempC": 14.8,
+      "treeCover": 0.6
+    },
+    "inrean": {
+      "highGround": 0.0,
+      "km2": 433665.0,
+      "tempC": 4.5,
+      "treeCover": 0.3
+    },
+    "ioithin": {
+      "highGround": 0.0,
+      "km2": 170492.0,
+      "tempC": 10.0,
+      "treeCover": 0.6
+    },
+    "iquirian": {
+      "highGround": 0.0,
+      "km2": 386995.0,
+      "tempC": 23.4,
+      "treeCover": 0.3
+    },
+    "iroan": {
+      "highGround": 0.0,
+      "km2": 8008.0,
+      "tempC": 26.0,
+      "treeCover": 0.9
+    },
+    "isarian": {
+      "highGround": 0.0,
+      "km2": 38363.0,
+      "tempC": 25.3,
+      "treeCover": 0.89
+    },
+    "isnti": {
+      "highGround": 0.0,
+      "km2": 263685.0,
+      "tempC": 10.0,
+      "treeCover": 0.59
+    },
+    "jathuan": {
+      "highGround": 0.07,
+      "km2": 2761391.0,
+      "tempC": 16.5,
+      "treeCover": 0.21
+    },
+    "jeha": {
+      "highGround": 0.0,
+      "km2": 125801.0,
+      "tempC": 24.1,
+      "treeCover": 0.32
+    },
+    "jiloth-inanian": {
+      "highGround": 0.0,
+      "km2": 7541.0,
+      "tempC": 26.0,
+      "treeCover": 0.9
+    },
+    "jotoro": {
+      "highGround": 0.0,
+      "km2": 35232.0,
+      "tempC": 20.0,
+      "treeCover": 0.03
+    },
+    "jshainian": {
+      "highGround": 0.2,
+      "km2": 284908.0,
+      "tempC": 12.4,
+      "treeCover": 0.46
+    },
+    "kaalsite": {
+      "highGround": 0.38,
+      "km2": 43713.0,
+      "tempC": 1.1,
+      "treeCover": 0.3
+    },
+    "kaastini": {
+      "highGround": 0.08,
+      "km2": 1006909.0,
+      "tempC": 3.5,
+      "treeCover": 0.08
+    },
+    "kammai": {
+      "highGround": 0.0,
+      "km2": 62123.0,
+      "tempC": 16.5,
+      "treeCover": 0.08
+    },
+    "khela": {
+      "highGround": 0.0,
+      "km2": 9511.0,
+      "tempC": 24.0,
+      "treeCover": 0.3
+    },
+    "kiesian": {
+      "highGround": 0.0,
+      "km2": 499132.0,
+      "tempC": 16.1,
+      "treeCover": 0.1
+    },
+    "kinsamfer": {
+      "highGround": 0.0,
+      "km2": 107795.0,
+      "tempC": 10.0,
+      "treeCover": 0.6
+    },
+    "kizuran-estijan": {
+      "highGround": 0.2,
+      "km2": 360859.0,
+      "tempC": -18.8,
+      "treeCover": 0.01
+    },
+    "koamontol": {
+      "highGround": 0.0,
+      "km2": 7625.0,
+      "tempC": 10.0,
+      "treeCover": 0.1
+    },
+    "kon-danua": {
+      "highGround": 0.0,
+      "km2": 60425.0,
+      "tempC": 25.6,
+      "treeCover": 0.79
+    },
+    "koruch": {
+      "highGround": 0.0,
+      "km2": 431536.0,
+      "tempC": -6.3,
+      "treeCover": 0.4
+    },
+    "kusiernian": {
+      "highGround": 0.0,
+      "km2": 615881.0,
+      "tempC": 1.2,
+      "treeCover": 0.48
+    },
+    "kutone": {
+      "highGround": 0.0,
+      "km2": 547912.0,
+      "tempC": 4.0,
+      "treeCover": 0.5
+    },
+    "kwan": {
+      "highGround": 0.0,
+      "km2": 101361.0,
+      "tempC": 26.0,
+      "treeCover": 0.9
+    },
+    "lhicurai": {
+      "highGround": 0.0,
+      "km2": 45895.0,
+      "tempC": 25.0,
+      "treeCover": 0.59
+    },
+    "liahou": {
+      "highGround": 0.02,
+      "km2": 135466.0,
+      "tempC": 14.8,
+      "treeCover": 0.13
+    },
+    "lierin": {
+      "highGround": 0.0,
+      "km2": 1046819.0,
+      "tempC": 12.3,
+      "treeCover": 0.4
+    },
+    "lirali": {
+      "highGround": 0.0,
+      "km2": 70655.0,
+      "tempC": 17.3,
+      "treeCover": 0.05
+    },
+    "liuro": {
+      "highGround": 0.0,
+      "km2": 22235.0,
+      "tempC": 22.0,
+      "treeCover": 0.02
+    },
+    "loghmi": {
+      "highGround": 0.0,
+      "km2": 501915.0,
+      "tempC": 18.1,
+      "treeCover": 0.05
+    },
+    "lycroan": {
+      "highGround": 0.0,
+      "km2": 1473052.0,
+      "tempC": 6.3,
+      "treeCover": 0.49
+    },
+    "lydroan": {
+      "highGround": 0.0,
+      "km2": 229479.0,
+      "tempC": 4.0,
+      "treeCover": 0.5
+    },
+    "lyeiryal-ikzen": {
+      "highGround": 0.0,
+      "km2": 172693.0,
+      "tempC": 18.8,
+      "treeCover": 0.04
+    },
+    "mahana-arten": {
+      "highGround": 0.0,
+      "km2": 53770.0,
+      "tempC": 10.0,
+      "treeCover": 0.44
+    },
+    "marame": {
+      "highGround": 0.0,
+      "km2": 54013.0,
+      "tempC": 4.0,
+      "treeCover": 0.5
+    },
+    "meau-sattlean": {
+      "highGround": 0.0,
+      "km2": 368118.0,
+      "tempC": 26.0,
+      "treeCover": 0.9
+    },
+    "metndrian-alqiran": {
+      "highGround": 0.0,
+      "km2": 13193.0,
+      "tempC": 10.0,
+      "treeCover": 0.6
+    },
+    "migokan": {
+      "highGround": 0.0,
+      "km2": 450272.0,
+      "tempC": 21.3,
+      "treeCover": 0.02
+    },
+    "mihilian": {
+      "highGround": 0.0,
+      "km2": 795973.0,
+      "tempC": 12.1,
+      "treeCover": 0.27
+    },
+    "mihkose-sursian": {
+      "highGround": 0.0,
+      "km2": 172654.0,
+      "tempC": 23.7,
+      "treeCover": 0.36
+    },
+    "misosn": {
+      "highGround": 0.23,
+      "km2": 20638.0,
+      "tempC": 16.9,
+      "treeCover": 0.6
+    },
+    "munagu": {
+      "highGround": 0.0,
+      "km2": 1057902.0,
+      "tempC": 25.9,
+      "treeCover": 0.87
+    },
+    "mylanese": {
+      "highGround": 0.0,
+      "km2": 2329257.0,
+      "tempC": 16.5,
+      "treeCover": 0.12
+    },
+    "new-xuandai": {
+      "highGround": 0.0,
+      "km2": 163630.0,
+      "tempC": 22.2,
+      "treeCover": 0.56
+    },
+    "northeastern-dahen": {
+      "highGround": 0.0,
+      "km2": 262134.0,
+      "tempC": 26.0,
+      "treeCover": 0.89
+    },
+    "ocunese": {
+      "highGround": 0.0,
+      "km2": 1348992.0,
+      "tempC": 14.1,
+      "treeCover": 0.3
+    },
+    "onphellan": {
+      "highGround": 0.39,
+      "km2": 596652.0,
+      "tempC": 3.5,
+      "treeCover": 0.18
+    },
+    "oscairian": {
+      "highGround": 0.0,
+      "km2": 287125.0,
+      "tempC": 25.9,
+      "treeCover": 0.87
+    },
+    "othyan": {
+      "highGround": 0.0,
+      "km2": 587031.0,
+      "tempC": 23.5,
+      "treeCover": 0.32
+    },
+    "otiirican": {
+      "highGround": 0.0,
+      "km2": 217779.0,
+      "tempC": 9.9,
+      "treeCover": 0.6
+    },
+    "oucuo": {
+      "highGround": 0.0,
+      "km2": 21278.0,
+      "tempC": 22.0,
+      "treeCover": 0.02
+    },
+    "oulaonese": {
+      "highGround": 0.0,
+      "km2": 22392.0,
+      "tempC": 24.0,
+      "treeCover": 0.3
+    },
+    "ozinian": {
+      "highGround": 0.0,
+      "km2": 195329.0,
+      "tempC": 10.2,
+      "treeCover": 0.48
+    },
+    "paditoran": {
+      "highGround": 0.0,
+      "km2": 10281.0,
+      "tempC": 13.4,
+      "treeCover": 0.24
+    },
+    "panerira-desakian": {
+      "highGround": 0.0,
+      "km2": 600585.0,
+      "tempC": -1.6,
+      "treeCover": 0.64
+    },
+    "pelugrotoan": {
+      "highGround": 0.0,
+      "km2": 2413919.0,
+      "tempC": 15.8,
+      "treeCover": 0.62
+    },
+    "pha-hii-dialect": {
+      "highGround": 0.0,
+      "km2": 5180.0,
+      "tempC": 10.0,
+      "treeCover": 0.6
+    },
+    "pifanobi": {
+      "highGround": 0.0,
+      "km2": 5569.0,
+      "tempC": 0.0,
+      "treeCover": 0.45
+    },
+    "pounai": {
+      "highGround": 0.0,
+      "km2": 92012.0,
+      "tempC": 25.5,
+      "treeCover": 0.75
+    },
+    "quidican": {
+      "highGround": 0.0,
+      "km2": 529078.0,
+      "tempC": 24.3,
+      "treeCover": 0.51
+    },
+    "rakoka": {
+      "highGround": 0.0,
+      "km2": 339636.0,
+      "tempC": -2.2,
+      "treeCover": 0.67
+    },
+    "raumwo-iquirian": {
+      "highGround": 0.0,
+      "km2": 320048.0,
+      "tempC": 24.7,
+      "treeCover": 0.5
+    },
+    "reawuhiah-jathuan": {
+      "highGround": 0.0,
+      "km2": 460798.0,
+      "tempC": 22.9,
+      "treeCover": 0.28
+    },
+    "rickeic": {
+      "highGround": 0.0,
+      "km2": 252608.0,
+      "tempC": 20.1,
+      "treeCover": 0.25
+    },
+    "rkmepuii-emaran": {
+      "highGround": 0.2,
+      "km2": 7228.0,
+      "tempC": 26.0,
+      "treeCover": 0.9
+    },
+    "rnerwy": {
+      "highGround": 0.0,
+      "km2": 18878.0,
+      "tempC": 10.0,
+      "treeCover": 0.6
+    },
+    "rozoans": {
+      "highGround": 0.0,
+      "km2": 4352.0,
+      "tempC": 10.0,
+      "treeCover": 0.6
+    },
+    "ryemza-yihnurdan": {
+      "highGround": 0.0,
+      "km2": 930.0,
+      "tempC": -10.0,
+      "treeCover": 0.05
+    },
+    "sadainite": {
+      "highGround": 0.0,
+      "km2": 76580.0,
+      "tempC": 16.0,
+      "treeCover": 0.35
+    },
+    "sanagaran": {
+      "highGround": 0.0,
+      "km2": 116277.0,
+      "tempC": 14.5,
+      "treeCover": 0.5
+    },
+    "sattlean": {
+      "highGround": 0.0,
+      "km2": 1341512.0,
+      "tempC": 25.6,
+      "treeCover": 0.77
+    },
+    "secssu": {
+      "highGround": 0.02,
+      "km2": 1274389.0,
+      "tempC": 16.0,
+      "treeCover": 0.05
+    },
+    "selajan": {
+      "highGround": 0.0,
+      "km2": 288346.0,
+      "tempC": 16.0,
+      "treeCover": 0.35
+    },
+    "seljan": {
+      "highGround": 0.0,
+      "km2": 563132.0,
+      "tempC": 20.7,
+      "treeCover": 0.03
+    },
+    "seytinemasi": {
+      "highGround": 0.0,
+      "km2": 751705.0,
+      "tempC": 10.3,
+      "treeCover": 0.55
+    },
+    "shianese": {
+      "highGround": 0.0,
+      "km2": 336889.0,
+      "tempC": 14.9,
+      "treeCover": 0.04
+    },
+    "shianwu": {
+      "highGround": 0.0,
+      "km2": 3045.0,
+      "tempC": 10.0,
+      "treeCover": 0.1
+    },
+    "shinamese": {
+      "highGround": 0.0,
+      "km2": 178033.0,
+      "tempC": 23.4,
+      "treeCover": 0.37
+    },
+    "shomjindian": {
+      "highGround": 0.0,
+      "km2": 187280.0,
+      "tempC": 14.2,
+      "treeCover": 0.68
+    },
+    "sianan": {
+      "highGround": 0.0,
+      "km2": 284745.0,
+      "tempC": 10.0,
+      "treeCover": 0.6
+    },
+    "silin": {
+      "highGround": 0.0,
+      "km2": 333355.0,
+      "tempC": 26.0,
+      "treeCover": 0.9
+    },
+    "sivosan": {
+      "highGround": 0.0,
+      "km2": 813804.0,
+      "tempC": 15.9,
+      "treeCover": 0.2
+    },
+    "southwestern-dahen": {
+      "highGround": 0.0,
+      "km2": 98580.0,
+      "tempC": 10.0,
+      "treeCover": 0.5
+    },
+    "suenan": {
+      "highGround": 0.18,
+      "km2": 319258.0,
+      "tempC": -1.1,
+      "treeCover": 0.37
+    },
+    "sunsokuan": {
+      "highGround": 0.0,
+      "km2": 772855.0,
+      "tempC": 16.1,
+      "treeCover": 0.46
+    },
+    "sursian": {
+      "highGround": 0.08,
+      "km2": 1488621.0,
+      "tempC": 21.0,
+      "treeCover": 0.46
+    },
+    "syrceall": {
+      "highGround": 0.0,
+      "km2": 46657.0,
+      "tempC": 10.0,
+      "treeCover": 0.6
+    },
+    "taingesez": {
+      "highGround": 0.0,
+      "km2": 253248.0,
+      "tempC": 13.8,
+      "treeCover": 0.16
+    },
+    "taldi": {
+      "highGround": 0.23,
+      "km2": 860188.0,
+      "tempC": 12.5,
+      "treeCover": 0.53
+    },
+    "tanglea": {
+      "highGround": 0.0,
+      "km2": 28642.0,
+      "tempC": 24.7,
+      "treeCover": 0.52
+    },
+    "taoisian": {
+      "highGround": 0.1,
+      "km2": 998188.0,
+      "tempC": 13.1,
+      "treeCover": 0.22
+    },
+    "tauber": {
+      "highGround": 0.0,
+      "km2": 1759615.0,
+      "tempC": 0.2,
+      "treeCover": 0.61
+    },
+    "terressin": {
+      "highGround": 0.0,
+      "km2": 1038669.0,
+      "tempC": 22.3,
+      "treeCover": 0.36
+    },
+    "tinikakon": {
+      "highGround": 0.0,
+      "km2": 13065.0,
+      "tempC": 4.0,
+      "treeCover": 0.5
+    },
+    "tivela": {
+      "highGround": 0.0,
+      "km2": 163400.0,
+      "tempC": 14.8,
+      "treeCover": 0.07
+    },
+    "toroait": {
+      "highGround": 0.0,
+      "km2": 270242.0,
+      "tempC": 3.1,
+      "treeCover": 0.55
+    },
+    "trian": {
+      "highGround": 0.0,
+      "km2": 1438076.0,
+      "tempC": 13.4,
+      "treeCover": 0.3
+    },
+    "troyssau": {
+      "highGround": 0.0,
+      "km2": 22652.0,
+      "tempC": 13.7,
+      "treeCover": 0.15
+    },
+    "tybardan": {
+      "highGround": 0.0,
+      "km2": 121321.0,
+      "tempC": 13.5,
+      "treeCover": 0.11
+    },
+    "ukhdari": {
+      "highGround": 0.13,
+      "km2": 796399.0,
+      "tempC": 8.6,
+      "treeCover": 0.29
+    },
+    "urbiqu": {
+      "highGround": 0.0,
+      "km2": 673087.0,
+      "tempC": 20.6,
+      "treeCover": 0.03
+    },
+    "ururo": {
+      "highGround": 0.0,
+      "km2": 763615.0,
+      "tempC": 21.8,
+      "treeCover": 0.02
+    },
+    "uularin": {
+      "highGround": 0.0,
+      "km2": 105108.0,
+      "tempC": 8.8,
+      "treeCover": 0.44
+    },
+    "vass": {
+      "highGround": 0.0,
+      "km2": 44528.0,
+      "tempC": 24.3,
+      "treeCover": 0.38
+    },
+    "vayvelean": {
+      "highGround": 0.0,
+      "km2": 616388.0,
+      "tempC": 16.0,
+      "treeCover": 0.35
+    },
+    "vekura-ocunese": {
+      "highGround": 0.0,
+      "km2": 146300.0,
+      "tempC": 10.3,
+      "treeCover": 0.3
+    },
+    "verstian": {
+      "highGround": 0.11,
+      "km2": 1204110.0,
+      "tempC": 10.8,
+      "treeCover": 0.42
+    },
+    "verusan": {
+      "highGround": 0.0,
+      "km2": 702138.0,
+      "tempC": 10.9,
+      "treeCover": 0.56
+    },
+    "vesozatan": {
+      "highGround": 0.0,
+      "km2": 1692221.0,
+      "tempC": 12.6,
+      "treeCover": 0.3
+    },
+    "wan": {
+      "highGround": 0.0,
+      "km2": 196444.0,
+      "tempC": 13.0,
+      "treeCover": 0.56
+    },
+    "warumesiy": {
+      "highGround": 0.0,
+      "km2": 24170.0,
+      "tempC": 5.3,
+      "treeCover": 0.48
+    },
+    "xia": {
+      "highGround": 0.0,
+      "km2": 206905.0,
+      "tempC": 26.0,
+      "treeCover": 0.89
+    },
+    "xin-kuriang": {
+      "highGround": 0.0,
+      "km2": 118715.0,
+      "tempC": 25.7,
+      "treeCover": 0.82
+    },
+    "yeevu-hyian": {
+      "highGround": 0.03,
+      "km2": 414646.0,
+      "tempC": -5.6,
+      "treeCover": 0.43
+    },
+    "yerural-iarevan": {
+      "highGround": 0.0,
+      "km2": 572433.0,
+      "tempC": -3.5,
+      "treeCover": 0.58
+    },
+    "yeszeu": {
+      "highGround": 0.0,
+      "km2": 524481.0,
+      "tempC": 17.7,
+      "treeCover": 0.05
+    },
+    "yetyialo-asturian": {
+      "highGround": 0.0,
+      "km2": 232467.0,
+      "tempC": 19.0,
+      "treeCover": 0.61
+    },
+    "yhyeevu-iarevan": {
+      "highGround": 0.0,
+      "km2": 621873.0,
+      "tempC": -6.2,
+      "treeCover": 0.37
+    },
+    "yihnurdan": {
+      "highGround": 0.51,
+      "km2": 3932057.0,
+      "tempC": 4.1,
+      "treeCover": 0.05
+    },
+    "ywa": {
+      "highGround": 0.0,
+      "km2": 99623.0,
+      "tempC": 17.4,
+      "treeCover": 0.09
+    },
+    "zaahr": {
+      "highGround": 0.0,
+      "km2": 6090.0,
+      "tempC": 22.0,
+      "treeCover": 0.02
+    },
+    "zarsing": {
+      "highGround": 0.0,
+      "km2": 267792.0,
+      "tempC": 2.6,
+      "treeCover": 0.54
+    },
+    "zenashan": {
+      "highGround": 0.0,
+      "km2": 49233.0,
+      "tempC": 23.8,
+      "treeCover": 0.3
+    }
+  }
+}

@@ -106,7 +106,9 @@ function biography(out, el, ctx, lang) {
         if (!SCRIPTS?.stages?.length) return '';
         const n = nodeAt(y);
         let sc = null;
-        try { sc = scriptOf(SCRIPTS, n.id, y, (x) => model.byId.get(x)?.parentId); } catch { sc = null; }
+        // the script as that age's language had fitted it to its sounds (adapt.js)
+        let nst = null; try { nst = project.stateOf(n.id); } catch { nst = null; }
+        try { sc = scriptOf(SCRIPTS, n.id, y, (x) => model.byId.get(x)?.parentId, nst); } catch { sc = null; }
         if (!sc) return '<div class="hint">not yet written</div>';
         try {
             const w = writeWord(sc.stage, parseWord(formAt(y)), entry.gloss, st.phonotactics, { domain: entry.domain });

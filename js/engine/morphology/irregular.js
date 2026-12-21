@@ -29,6 +29,7 @@ import { SUPPLETION_CANDIDATES, classOf } from '../lexicon/roots.js';
 import { inflect } from '../text/sentence.js';
 import { isParadigmEntry, parseCellId, cellIdOf, isIrregularClass } from './paradigm.js';
 import { syllabify } from '../phonology/phonotactics.js';
+import { dict } from '../own.js';
 
 /** The verbs with paradigms of their own: the commonest, as on Earth. */
 export const IRREGULAR_VERBS = SUPPLETION_CANDIDATES;
@@ -64,7 +65,7 @@ export function markIrregulars(entries) {
  * Where suppletive forms come from: the attested donors for each meaning
  * (Veselinova 2006), commonest first, among the words the lexicon has.
  */
-export const SUPPLETION_SOURCES = {
+export const SUPPLETION_SOURCES = dict({
     go: { from: ['walk', 'leave', 'travel', 'be'], attested: 'English went, once the past of wend; French vais from Latin vadere "hurry", irai from ire; Spanish fue, the past of ser "be"' },
     be: { from: ['stand', 'stay', 'live', 'sit', 'become'], attested: 'Spanish estar from Latin stare "stand"; English was from wesan "dwell, remain"; Latin fui from *bʰuH- "grow, become"' },
     come: { from: ['arrive', 'go'], attested: 'the verbs of coming and going lend each other forms (Veselinova): Old Irish tic "comes", tānic "came"' },
@@ -76,7 +77,7 @@ export const SUPPLETION_SOURCES = {
     have: { from: ['hold'], attested: 'Spanish tener "have" from Latin tenere "hold", beside haber' },
     person: { from: ['people'], number: true, attested: 'English person/people, Russian čelovek/ljudi, Polish człowiek/ludzie' },
     'man (human)': { from: ['people'], number: true, attested: 'Russian čelovek "man, person" with ljudi "people"' },
-};
+});
 
 /** Per thousand years, scaled by the branch rate. */
 const TENSE_SUPPLETION = 0.14;

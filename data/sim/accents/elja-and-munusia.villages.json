@@ -1,0 +1,134 @@
+{
+ "country": "Elja and Munusia",
+ "language": "easuhuran",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Iyelhnei'ye",
+   "ipa": "ijelhne̞ʔje",
+   "meaning": "lamb wall",
+   "rank": 1,
+   "population": 0.8,
+   "lon": -35.991,
+   "lat": 20.762
+  },
+  {
+   "name": "Th'ahën'yei",
+   "ipa": "tʰʼahənʔje̞",
+   "meaning": "Koura wall",
+   "rank": 2,
+   "population": 0.4,
+   "lon": -38.058,
+   "lat": 19.365
+  },
+  {
+   "name": "Reirahmeipye",
+   "ipa": "re̞rahme̞pje",
+   "meaning": "bright field",
+   "rank": 3,
+   "population": 0.267,
+   "lon": -37.243,
+   "lat": 20.146
+  },
+  {
+   "name": "Khùhryë",
+   "ipa": "kʰu˥hrjə",
+   "meaning": "little nature bridge",
+   "rank": 4,
+   "population": 0.2,
+   "lon": -37.066,
+   "lat": 20.04
+  },
+  {
+   "name": "Waahu",
+   "ipa": "waːhu",
+   "meaning": "market",
+   "rank": 5,
+   "population": 0.16,
+   "lon": -36.006,
+   "lat": 20.981
+  },
+  {
+   "name": "Wihyèih",
+   "ipa": "wihje̞˥h",
+   "meaning": "cliff hill",
+   "rank": 6,
+   "population": 0.133,
+   "lon": -37.478,
+   "lat": 19.872
+  },
+  {
+   "name": "Wairiru",
+   "ipa": "wairiru",
+   "meaning": "dirty village",
+   "rank": 7,
+   "population": 0.114,
+   "lon": -36.391,
+   "lat": 20.415
+  },
+  {
+   "name": "Hoheimyuki",
+   "ipa": "ho̞he̞mjuki",
+   "meaning": "cliff temple",
+   "rank": 8,
+   "population": 0.1,
+   "lon": -36.701,
+   "lat": 20.181
+  },
+  {
+   "name": "Shòhshojara",
+   "ipa": "ʃo˥ʃo̞ʑara",
+   "meaning": "shade wall",
+   "rank": 9,
+   "population": 0.089,
+   "lon": -36.193,
+   "lat": 20.675
+  },
+  {
+   "name": "Hmeipye",
+   "ipa": "hme̞pje",
+   "meaning": "field",
+   "rank": 10,
+   "population": 0.08,
+   "lon": -37.802,
+   "lat": 19.441
+  },
+  {
+   "name": "Heiwashihwòh",
+   "ipa": "he̞waʃihwo˥",
+   "meaning": "jungle field",
+   "rank": 11,
+   "population": 0.073,
+   "lon": -36.512,
+   "lat": 20.611
+  },
+  {
+   "name": "Jòht'u",
+   "ipa": "ʑo˥tʼu",
+   "meaning": "temple",
+   "rank": 12,
+   "population": 0.067,
+   "lon": -37.263,
+   "lat": 19.825
+  },
+  {
+   "name": "Wikyàmmyuki",
+   "ipa": "wikja˥mmjuki",
+   "meaning": "Nolnd temple",
+   "rank": 13,
+   "population": 0.062,
+   "lon": -37.594,
+   "lat": 19.561
+  },
+  {
+   "name": "Hyèik",
+   "ipa": "hje̞˥k",
+   "meaning": "hill",
+   "rank": 14,
+   "population": 0.057,
+   "lon": -36.772,
+   "lat": 20.388
+  }
+ ]
+}

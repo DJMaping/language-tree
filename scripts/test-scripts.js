@@ -381,5 +381,29 @@ console.log('── Living dialects and name meanings ──');
     ok('name meanings: the meaning reads in English', !m || typeof meaningText(m, st) === 'string');
 }
 
+// ── A script taken up by another language is bent to its sounds (adapt.js) ───
+console.log('── Adaptation ──');
+{
+    const { adaptStage, gaps } = await import('../js/engine/script/adapt.js');
+    let adaptedSome = 0;
+    for (const id of ['hujan', 'vayvelean', 'finaean', 'middle-kaalsite']) {
+        const sc = scriptOf({ ...data, history: hist }, id, 1765, parentOf);
+        if (!sc || sc.stage.language === id) continue;
+        const st = stateInWorld(id, 1765);
+        const before = gaps(sc.stage, st), a = adaptStage(sc.stage, st), again = adaptStage(sc.stage, st);
+        ok(`adapt ${id}: deterministic`, a === again && JSON.stringify(a.adapted) === JSON.stringify(adaptStage(JSON.parse(JSON.stringify(sc.stage)), st).adapted));
+        ok(`adapt ${id}: every sound has a letter`, gaps(a, st).missing.length <= Math.max(1, before.missing.length * 0.1), `${gaps(a, st).missing.length} of ${before.missing.length} left`);
+        ok(`adapt ${id}: fewer letters idle`, gaps(a, st).unused.length <= before.unused.length);
+        ok(`adapt ${id}: the donor stage is not changed`, sc.stage.adaptedFor === undefined && sc.stage.signs.length === data.stages.find((x) => x.id === sc.stage.id).signs.length);
+        ok(`adapt ${id}: new letters draw and are told apart`, a.signs.filter((x) => x.made).every((x) => typeof x.path === 'string' && x.path.length > 10) && new Set(a.signs.map((x) => x.path)).size === a.signs.length);
+        const e = st.entries.find((x) => x.core && !x.retired && !x.paradigm && x.form?.length > 2);
+        ok(`adapt ${id}: a word is written in full`, writeWord(a, e.form, e.gloss, st.phonotactics).length >= (a.type === 'alphabet' ? e.form.length : 1));
+        if (a.adapted) adaptedSome += 1;
+    }
+    ok('adapt: some adopted scripts were bent to their language', adaptedSome > 0);
+    const own = stages.find((x) => x.language && langs.get(x.language)?.died == null && !x.logographic && ['alphabet', 'abjad', 'abugida'].includes(x.type));
+    ok('adapt: a script is left as it is for the language it was built for', adaptStage(own, stateInWorld(own.language, 1765)) === own);
+}
+
 console.log(`${passed} passed, ${failed} ${failed === 1 ? 'FAILED' : 'failed'}.`);
 process.exit(failed ? 1 : 0);

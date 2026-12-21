@@ -1,0 +1,125 @@
+{
+ "country": "Uularin",
+ "language": "uularin",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "Shit'wi",
+   "ipa": "ʃitʼwi",
+   "meaning": "field",
+   "rank": 2,
+   "population": 0.77,
+   "lon": 49.181,
+   "lat": 46.219
+  },
+  {
+   "name": "Nenem",
+   "ipa": "nənəm",
+   "meaning": "field",
+   "rank": 3,
+   "population": 0.513,
+   "lon": 50.503,
+   "lat": 46.262
+  },
+  {
+   "name": "Mapnenem",
+   "ipa": "mapnənəm",
+   "meaning": "shark field",
+   "rank": 4,
+   "population": 0.385,
+   "lon": 51.89,
+   "lat": 45.262
+  },
+  {
+   "name": "Shanrkenòfnòsh",
+   "ipa": "ʃaɳkəno̞˥fno̞˥ʃ",
+   "meaning": "tops collectively fence",
+   "rank": 5,
+   "population": 0.308,
+   "lon": 50.258,
+   "lat": 43.924
+  },
+  {
+   "name": "Shan'yi",
+   "ipa": "ʃanʔji",
+   "meaning": "wall",
+   "rank": 6,
+   "population": 0.257,
+   "lon": 53.875,
+   "lat": 46.046
+  },
+  {
+   "name": "Kunnàkshlònrken",
+   "ipa": "kunna˥kʃlo̞˥ɳkən",
+   "meaning": "eagle garden",
+   "rank": 7,
+   "population": 0.22,
+   "lon": 52.85,
+   "lat": 44.928
+  },
+  {
+   "name": "Làpyoshi",
+   "ipa": "la˥pjo̞ʃi",
+   "meaning": "cock temple",
+   "rank": 8,
+   "population": 0.193,
+   "lon": 52.427,
+   "lat": 44.226
+  },
+  {
+   "name": "Nifyànwonshi",
+   "ipa": "nifja˥nwo̞nʃi",
+   "meaning": "inner fence",
+   "rank": 9,
+   "population": 0.171,
+   "lon": 51.226,
+   "lat": 44.28
+  },
+  {
+   "name": "Kònlanepyel",
+   "ipa": "ko̞˥nlanəpjəl",
+   "meaning": "Genie market",
+   "rank": 10,
+   "population": 0.154,
+   "lon": 54.046,
+   "lat": 44.575
+  },
+  {
+   "name": "Nayishan'yi",
+   "ipa": "najiʃanʔji",
+   "meaning": "wind wall",
+   "rank": 11,
+   "population": 0.14,
+   "lon": 48.872,
+   "lat": 44.005
+  },
+  {
+   "name": "Lishit'shu",
+   "ipa": "liʃitʼʃu",
+   "meaning": "Alerae village",
+   "rank": 12,
+   "population": 0.128,
+   "lon": 52.051,
+   "lat": 46.052
+  },
+  {
+   "name": "Ninìfshlònrken",
+   "ipa": "nini˥fʃlo̞˥ɳkən",
+   "meaning": "corner garden",
+   "rank": 13,
+   "population": 0.118,
+   "lon": 50.486,
+   "lat": 45.325
+  },
+  {
+   "name": "T'ipinwonshi",
+   "ipa": "tʼipinwo̞nʃi",
+   "meaning": "deer fence",
+   "rank": 14,
+   "population": 0.11,
+   "lon": 48.227,
+   "lat": 45.584
+  }
+ ]
+}

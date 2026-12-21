@@ -1,0 +1,134 @@
+{
+ "country": "Hiwush",
+ "language": "easuhuran",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Këkàmjòhshu",
+   "ipa": "kəka˥mʑo˥ʃu",
+   "meaning": "correctness temple",
+   "rank": 1,
+   "population": 0.8,
+   "lon": 15.889,
+   "lat": 0.266
+  },
+  {
+   "name": "Qhashihwòh",
+   "ipa": "qʰaʃihwo˥",
+   "meaning": "Midulan field",
+   "rank": 2,
+   "population": 0.4,
+   "lon": 16.095,
+   "lat": 0.081
+  },
+  {
+   "name": "Heieilihayi",
+   "ipa": "he̞ːlihaji",
+   "meaning": "without leaf house",
+   "rank": 3,
+   "population": 0.267,
+   "lon": 16.66,
+   "lat": -0.104
+  },
+  {
+   "name": "Kanìhryë",
+   "ipa": "kani˥hrjə",
+   "meaning": "reef bridge",
+   "rank": 4,
+   "population": 0.2,
+   "lon": 15.713,
+   "lat": 0.433
+  },
+  {
+   "name": "Hëranhwòhju",
+   "ipa": "həranhwo˥ʑu",
+   "meaning": "fossil garden",
+   "rank": 5,
+   "population": 0.16,
+   "lon": 16.008,
+   "lat": 0.358
+  },
+  {
+   "name": "Yiheihnei'ye",
+   "ipa": "jihe̞hne̞ʔje",
+   "meaning": "little ash wall",
+   "rank": 6,
+   "population": 0.133,
+   "lon": 15.543,
+   "lat": 0.404
+  },
+  {
+   "name": "Rokunrji",
+   "ipa": "ro̞kuɳʑi",
+   "meaning": "earthquake market",
+   "rank": 7,
+   "population": 0.114,
+   "lon": 15.436,
+   "lat": 0.477
+  },
+  {
+   "name": "Hayi",
+   "ipa": "haji",
+   "meaning": "house",
+   "rank": 8,
+   "population": 0.1,
+   "lon": 17.269,
+   "lat": -0.34
+  },
+  {
+   "name": "Këkyeihëmpyei",
+   "ipa": "kəkje̞həmpje̞",
+   "meaning": "rather alive field",
+   "rank": 9,
+   "population": 0.089,
+   "lon": 15.73,
+   "lat": 0.29
+  },
+  {
+   "name": "Kheieilokëkìf",
+   "ipa": "kʰe̞ːlo̞kəki˥ɸ",
+   "meaning": "cold village",
+   "rank": 10,
+   "population": 0.08,
+   "lon": 17.114,
+   "lat": -0.343
+  },
+  {
+   "name": "Sheieirasheshihwòh",
+   "ipa": "ʃe̞ːraʃeʃihwo˥",
+   "meaning": "bush field",
+   "rank": 11,
+   "population": 0.073,
+   "lon": 15.913,
+   "lat": 0.147
+  },
+  {
+   "name": "Pheimrày",
+   "ipa": "pʰe̞mra˥j",
+   "meaning": "mushroom well",
+   "rank": 12,
+   "population": 0.067,
+   "lon": 15.662,
+   "lat": 0.128
+  },
+  {
+   "name": "Pòhshriru",
+   "ipa": "po˥ʃriru",
+   "meaning": "rock village",
+   "rank": 13,
+   "population": 0.062,
+   "lon": 16.099,
+   "lat": 0.199
+  },
+  {
+   "name": "Pënràmwahhu",
+   "ipa": "pənra˥mwahhu",
+   "meaning": "strait market",
+   "rank": 14,
+   "population": 0.057,
+   "lon": 15.993,
+   "lat": 0.021
+  }
+ ]
+}

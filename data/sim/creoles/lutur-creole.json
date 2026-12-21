@@ -1,0 +1,4636 @@
+{
+  "_readme": "A PROPOSED creole for DJ to approve; nothing here is on the chart. See ../index.html. Derived from the sim's proposal and the word engine's 1765 states of stand-in parents (the sim's own languages have no words).",
+  "bornProposed": 1050,
+  "centuries": 4,
+  "chartEntry": {
+    "born": 1050,
+    "bornCirca": true,
+    "dateBasis": "placeholder",
+    "died": 1300,
+    "diedCirca": true,
+    "extraParents": [
+      {
+        "id": "jshainian",
+        "role": "substrate",
+        "weight": 0.52
+      }
+    ],
+    "id": "lutur-creole",
+    "kind": "creole",
+    "name": "Lutur Creole",
+    "notes": "PROPOSAL from the sim (andah-sim), not canon. A creole formed on the coast near Lutur (a colony) where Shamapale (Inanian, the Casa-Mahean people) met a Alzuria-Ayuman language (sim-31212) (Jshainian). Words: 86% from the lexifier, 14% from the substrate; sounds simplified, no inflection, SVO with preverbal particles. Dates are placeholders.",
+    "parentId": "inanian",
+    "relation": "branch",
+    "secondaryParentId": "jshainian"
+  },
+  "diedProposed": 1300,
+  "grammar": {
+    "adjective": "follows the noun (substrate order)",
+    "adpositions": "prepositions, from the lexifier's",
+    "copula": "none before adjectives and nouns (stative predicates are bare); a locative copula from 'stay'",
+    "definiteness": "definite marker from 'that/this' (lele), placed before the noun (the substrate puts its demonstrative before)",
+    "inflection": "none: no case, no gender, no agreement, no tense endings; the parents' paradigms are dropped (lexifier was: fusional, 3 tenses, substrate: agglutinative)",
+    "orderSources": {
+      "fromLexifier": [
+        "words",
+        "adpositions",
+        "TMA particles"
+      ],
+      "fromSubstrate": [
+        "noun phrase order (demonstrative, adjective, possessor)",
+        "14% of the words"
+      ]
+    },
+    "plural": "bare noun; a plural may be marked by the lexifier's 'they' (sheara) after the noun, as in Haitian 'yo'",
+    "possessor": "precedes the possessed noun (substrate order)",
+    "pronouns": [
+      {
+        "form": "musa",
+        "gloss": "I"
+      },
+      {
+        "form": "reru",
+        "gloss": "you (sg)"
+      },
+      {
+        "form": "larale",
+        "gloss": "he"
+      },
+      {
+        "form": "sharala",
+        "gloss": "we"
+      },
+      {
+        "form": "sharape",
+        "gloss": "you (pl)"
+      },
+      {
+        "form": "sheara",
+        "gloss": "they"
+      }
+    ],
+    "questions": "yes-no by intonation, no inversion; content words stay in place",
+    "serialVerbs": "a second verb may carry direction or giving (go, give, take), as in many Atlantic and Pacific creoles",
+    "tma": [
+      {
+        "clineNote": "Earth: a 'finish' word turning into this marker is the attested cline",
+        "form": "sulu",
+        "grownFrom": "Inanian 'finish'",
+        "ipa": "sulu",
+        "meaning": "completive: the action is done",
+        "source": "lexifier",
+        "tag": "PFV"
+      },
+      {
+        "clineNote": "Earth: a 'go' word turning into this marker is the attested cline",
+        "form": "u",
+        "grownFrom": "Inanian 'go'",
+        "ipa": "u",
+        "meaning": "future / irrealis",
+        "source": "lexifier",
+        "tag": "FUT"
+      },
+      {
+        "clineNote": "Earth: a 'stay' word turning into this marker is the attested cline",
+        "form": "rapu",
+        "grownFrom": "Inanian 'stay'",
+        "ipa": "rapu",
+        "meaning": "progressive / locative copula",
+        "source": "lexifier",
+        "tag": "PROG"
+      },
+      {
+        "clineNote": "Earth: a 'not' word turning into this marker is the attested cline",
+        "form": "ku",
+        "grownFrom": "Inanian 'not'",
+        "ipa": "ku",
+        "meaning": "negation, before the verb",
+        "source": "lexifier",
+        "tag": "NEG"
+      },
+      {
+        "clineNote": "Earth: a 'want' word turning into this marker is the attested cline",
+        "form": "relu",
+        "grownFrom": "Inanian 'want'",
+        "ipa": "relu",
+        "meaning": "wanting, before the verb",
+        "source": "lexifier",
+        "tag": "DES"
+      }
+    ],
+    "tone": "none (McWhorter: creoles lack tone; neither parent's tone is kept)",
+    "wordOrder": "SVO (every creole here: the creole prototype; APiCS codes about 61% of its 76 languages as exclusively SVO)"
+  },
+  "id": "lutur-creole",
+  "inventory": {
+    "codas": [
+      "l",
+      "m",
+      "r",
+      "s"
+    ],
+    "consonants": [
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "r",
+        "manner": "trill",
+        "place": "alveolar",
+        "spelling": "r",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "s",
+        "manner": "fricative",
+        "place": "alveolar",
+        "spelling": "s",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "l",
+        "manner": "approximant",
+        "place": "alveolar",
+        "spelling": "l",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "k",
+        "manner": "stop",
+        "place": "velar",
+        "spelling": "k",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "m",
+        "manner": "nasal",
+        "place": "bilabial",
+        "spelling": "m",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "h",
+        "manner": "fricative",
+        "place": "glottal",
+        "spelling": "h",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "p",
+        "manner": "stop",
+        "place": "bilabial",
+        "spelling": "p",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "ɕ",
+        "manner": "fricative",
+        "place": "alveolopalatal",
+        "spelling": "sh",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "w",
+        "manner": "approximant",
+        "place": "labiovelar",
+        "spelling": "w",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "j",
+        "manner": "approximant",
+        "place": "palatal",
+        "spelling": "y",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": false,
+        "ipa": "ɾ",
+        "manner": "tap",
+        "place": "alveolar",
+        "spelling": "r",
+        "voiced": true
+      }
+    ],
+    "lexifierSize": {
+      "consonants": 13,
+      "vowels": 8
+    },
+    "shared": {
+      "consonants": 10,
+      "vowels": 6
+    },
+    "substrateSize": {
+      "consonants": 33,
+      "vowels": 13
+    },
+    "syllable": "(C)V(C), codas only nasals, liquids and s; no clusters; no tone, length or nasal vowels",
+    "vowels": [
+      {
+        "back": 1.0,
+        "height": 5.0,
+        "ipa": "a",
+        "round": false,
+        "spelling": "a"
+      },
+      {
+        "back": 1.0,
+        "height": 2.0,
+        "ipa": "e",
+        "round": false,
+        "spelling": "e"
+      },
+      {
+        "back": 1.0,
+        "height": 1.0,
+        "ipa": "i",
+        "round": false,
+        "spelling": "i"
+      },
+      {
+        "back": 3.0,
+        "height": 2.0,
+        "ipa": "o",
+        "round": true,
+        "spelling": "o"
+      },
+      {
+        "back": 3.0,
+        "height": 1.0,
+        "ipa": "u",
+        "round": true,
+        "spelling": "u"
+      },
+      {
+        "back": 1.0,
+        "height": 4.0,
+        "ipa": "ɛ",
+        "round": false,
+        "spelling": "e"
+      }
+    ]
+  },
+  "kind": "colony",
+  "km2": 24226.0,
+  "name": "Lutur Creole",
+  "near": "Lutur",
+  "parents": {
+    "lexifier": {
+      "chartParent": "inanian",
+      "how": "the 1765 language of Syntar (nearest canon town of Casa-Mahean to where the sim put Shamapale)",
+      "people": "Casa-Mahean",
+      "proposalName": "Shamapale",
+      "standIn": "inanian",
+      "standInName": "Inanian",
+      "x": 802.34765625,
+      "y": 320.2407531738281
+    },
+    "substrate": {
+      "chartParent": "jshainian",
+      "how": "the 1765 language of Chavira (Alzuria-Ayuman), the nearest town of that people to the creole",
+      "invented": false,
+      "people": "Alzuria-Ayuman",
+      "proposalName": "a Alzuria-Ayuman language (sim-31212)",
+      "standIn": "jshainian",
+      "standInName": "Jshainian"
+    }
+  },
+  "proposal": 9,
+  "sentences": [
+    {
+      "creole": "lele ulera mukuru lele hale",
+      "english": "The woman bites the dog.",
+      "gloss": "DEF woman bite DEF dog",
+      "note": "plain SVO, no inflection, no agreement",
+      "words": [
+        {
+          "form": "lele",
+          "gloss": "DEF"
+        },
+        {
+          "form": "ulera",
+          "gloss": "woman"
+        },
+        {
+          "form": "mukuru",
+          "gloss": "bite"
+        },
+        {
+          "form": "lele",
+          "gloss": "DEF"
+        },
+        {
+          "form": "hale",
+          "gloss": "dog"
+        }
+      ]
+    },
+    {
+      "creole": "lele merarepa sulu esahu susewake",
+      "english": "The person made a bird.",
+      "gloss": "DEF person PFV make bird",
+      "note": "completive particle before the verb, from the lexifier's word 'finish'",
+      "words": [
+        {
+          "form": "lele",
+          "gloss": "DEF"
+        },
+        {
+          "form": "merarepa",
+          "gloss": "person"
+        },
+        {
+          "form": "sulu",
+          "gloss": "PFV"
+        },
+        {
+          "form": "esahu",
+          "gloss": "make"
+        },
+        {
+          "form": "susewake",
+          "gloss": "bird"
+        }
+      ]
+    },
+    {
+      "creole": "sharala u u ri",
+      "english": "We will go to the house.",
+      "gloss": "we FUT go house",
+      "note": "future particle from 'go'; the verb 'go' carries direction, no preposition needed (a serial verb)",
+      "words": [
+        {
+          "form": "sharala",
+          "gloss": "we"
+        },
+        {
+          "form": "u",
+          "gloss": "FUT"
+        },
+        {
+          "form": "u",
+          "gloss": "go"
+        },
+        {
+          "form": "ri",
+          "gloss": "house"
+        }
+      ]
+    },
+    {
+      "creole": "sheara ku rapu musala",
+      "english": "They are not sleeping.",
+      "gloss": "they NEG PROG sleep",
+      "note": "negation, then the progressive, then the bare verb; no agreement with 'they'",
+      "words": [
+        {
+          "form": "sheara",
+          "gloss": "they"
+        },
+        {
+          "form": "ku",
+          "gloss": "NEG"
+        },
+        {
+          "form": "rapu",
+          "gloss": "PROG"
+        },
+        {
+          "form": "musala",
+          "gloss": "sleep"
+        }
+      ]
+    },
+    {
+      "creole": "lele kesesusa eyarasu ala lele la sekes",
+      "english": "The big fish gives the child water.",
+      "gloss": "DEF fish big give DEF child water",
+      "note": "adjective follows the noun, following the substrate's order; the object follows the verb with no case",
+      "words": [
+        {
+          "form": "lele",
+          "gloss": "DEF"
+        },
+        {
+          "form": "kesesusa",
+          "gloss": "fish"
+        },
+        {
+          "form": "eyarasu",
+          "gloss": "big"
+        },
+        {
+          "form": "ala",
+          "gloss": "give"
+        },
+        {
+          "form": "lele",
+          "gloss": "DEF"
+        },
+        {
+          "form": "la",
+          "gloss": "child"
+        },
+        {
+          "form": "sekes",
+          "gloss": "water"
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "byDomain": {
+      "action": {
+        "lexifier": 28,
+        "substrate": 6
+      },
+      "animal": {
+        "lexifier": 5,
+        "substrate": 2
+      },
+      "body": {
+        "lexifier": 24,
+        "substrate": 2
+      },
+      "cognition": {
+        "lexifier": 4,
+        "substrate": 2
+      },
+      "colour": {
+        "lexifier": 4,
+        "substrate": 0
+      },
+      "dwelling": {
+        "lexifier": 0,
+        "substrate": 1
+      },
+      "food": {
+        "lexifier": 2,
+        "substrate": 1
+      },
+      "grammar": {
+        "lexifier": 14,
+        "substrate": 0
+      },
+      "kinship": {
+        "lexifier": 4,
+        "substrate": 1
+      },
+      "motion": {
+        "lexifier": 12,
+        "substrate": 2
+      },
+      "nature": {
+        "lexifier": 11,
+        "substrate": 5
+      },
+      "perception": {
+        "lexifier": 4,
+        "substrate": 0
+      },
+      "person": {
+        "lexifier": 9,
+        "substrate": 0
+      },
+      "plant": {
+        "lexifier": 6,
+        "substrate": 3
+      },
+      "quality": {
+        "lexifier": 18,
+        "substrate": 5
+      },
+      "quantity": {
+        "lexifier": 10,
+        "substrate": 0
+      },
+      "society": {
+        "lexifier": 1,
+        "substrate": 0
+      },
+      "space": {
+        "lexifier": 8,
+        "substrate": 0
+      },
+      "speech": {
+        "lexifier": 4,
+        "substrate": 0
+      },
+      "time": {
+        "lexifier": 5,
+        "substrate": 0
+      },
+      "tool": {
+        "lexifier": 1,
+        "substrate": 0
+      },
+      "weather": {
+        "lexifier": 6,
+        "substrate": 0
+      }
+    },
+    "fromLexifier": 180,
+    "fromSubstrate": 30,
+    "lexifierShare": 0.8571428571428571,
+    "openSyllableWordShare": 0.9238095238095239,
+    "substrateShare": 0.1428571428571429,
+    "substrateWeightUsed": 0.13,
+    "words": 210
+  },
+  "words": [
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0335",
+        "ipa": "sulu",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 6,
+        "protoForm": "sovlon",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "finish",
+      "ipa": "sulu",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "sulu",
+      "steps": []
+    },
+    {
+      "domain": "time",
+      "from": {
+        "entry": "r0548",
+        "ipa": "ɕa",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 4,
+        "protoForm": "dha",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "already",
+      "ipa": "ɕa",
+      "pos": "adv",
+      "source": "lexifier",
+      "spelling": "sha",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0267",
+        "ipa": "u",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 5,
+        "protoForm": "vuk",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "go",
+      "ipa": "u",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "u",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0109+INTENS@921",
+        "ipa": "musɛːwa",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "come",
+      "ipa": "musɛwa",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "musewa",
+      "steps": [
+        "ɛː > ɛ (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "cognition",
+      "from": {
+        "entry": "r0588",
+        "ipa": "relu",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 2,
+        "protoForm": "rilo",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "want",
+      "ipa": "relu",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "relu",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0711",
+        "ipa": "rapu",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 5,
+        "protoForm": "vrabo",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "stay",
+      "ipa": "rapu",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "rapu",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0166+r0104+INTENS@-2654",
+        "ipa": "esramoːse̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 1,
+        "protoForm": "esearamoːse̞",
+        "protoStage": "inanian"
+      },
+      "gloss": "live",
+      "ipa": "esramose",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "esramose",
+      "steps": [
+        "oː > o (length, nasality, tone lost)",
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0122+INTENS@-1133",
+        "ipa": "mɛːwalu",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 2,
+        "protoForm": "mwalu",
+        "protoStage": "inanian"
+      },
+      "gloss": "sit",
+      "ipa": "mɛwalu",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "mewalu",
+      "steps": [
+        "ɛː > ɛ (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "loan:h-073:loan:h-032:r0136+INTENS",
+        "ipa": "a˥la˥",
+        "language": "jshainian",
+        "name": "Jshainian",
+        "parentSteps": 0,
+        "protoForm": "a˥la˥",
+        "protoStage": "jshainian"
+      },
+      "gloss": "give",
+      "ipa": "ala",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "ala",
+      "steps": []
+    },
+    {
+      "domain": "speech",
+      "from": {
+        "entry": "r0125+INTENS",
+        "ipa": "mukusuriːse",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 7,
+        "protoForm": "mokoksobrimsi",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "say",
+      "ipa": "mukusurise",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "mukusurise",
+      "steps": [
+        "iː > i (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "perception",
+      "from": {
+        "entry": "cmp:r0108+r0114+INTENS",
+        "ipa": "klamla",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 1,
+        "protoForm": "kalamula",
+        "protoStage": "inanian"
+      },
+      "gloss": "see",
+      "ipa": "kalamla",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "kalamla",
+      "steps": [
+        "a epenthesis in the cluster kl"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0092+INTENS@-2684",
+        "ipa": "mɛːwara",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 7,
+        "protoForm": "muvar",
+        "protoStage": "huan"
+      },
+      "gloss": "eat",
+      "ipa": "mɛwara",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "mewara",
+      "steps": [
+        "ɛː > ɛ (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0115+INTENS@-1196",
+        "ipa": "musala",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": "musala",
+        "protoStage": "inanian"
+      },
+      "gloss": "sleep",
+      "ipa": "musala",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "musala",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0096+INTENS@908",
+        "ipa": "mukuru",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "bite",
+      "ipa": "mukuru",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "mukuru",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0606",
+        "ipa": "e̞sahu",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 5,
+        "protoForm": "hesad͡ʒu",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "make",
+      "ipa": "esahu",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "esahu",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0289",
+        "ipa": "sasakuju",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 8,
+        "protoForm": "sannarɡojun",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "take",
+      "ipa": "sasakuju",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "sasakuyu",
+      "steps": []
+    },
+    {
+      "domain": "cognition",
+      "from": {
+        "entry": "r0110+INTENS",
+        "ipa": "murase",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 8,
+        "protoForm": "mofranin",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "know",
+      "ipa": "murase",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "murase",
+      "steps": []
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0021",
+        "ipa": "ku",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": "ku",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "not",
+      "ipa": "ku",
+      "pos": "neg",
+      "source": "lexifier",
+      "spelling": "ku",
+      "steps": []
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0007",
+        "ipa": "lele",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 7,
+        "protoForm": "blilihvi",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "that",
+      "ipa": "lele",
+      "pos": "dem",
+      "source": "lexifier",
+      "spelling": "lele",
+      "steps": []
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0004",
+        "ipa": "kula",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 3,
+        "protoForm": "dul",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "this",
+      "ipa": "kula",
+      "pos": "dem",
+      "source": "lexifier",
+      "spelling": "kula",
+      "steps": []
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0005",
+        "ipa": "musa",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 4,
+        "protoForm": "mosak",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "I",
+      "ipa": "musa",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "musa",
+      "steps": []
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0020",
+        "ipa": "reru",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 2,
+        "protoForm": "briru",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "you (sg)",
+      "ipa": "reru",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "reru",
+      "steps": []
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0019",
+        "ipa": "larale",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 4,
+        "protoForm": "flaɾali",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "he",
+      "ipa": "larale",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "larale",
+      "steps": []
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "cmp:r0013+r0011",
+        "ipa": "ɕrala",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 1,
+        "protoForm": "ɕearala",
+        "protoStage": "inanian"
+      },
+      "gloss": "we",
+      "ipa": "ɕarala",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "sharala",
+      "steps": [
+        "a epenthesis in the cluster ɕr"
+      ]
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "cmp:r0013+r0008",
+        "ipa": "ɕrape",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 5,
+        "protoForm": "t͡ɕearape",
+        "protoStage": "huan"
+      },
+      "gloss": "you (pl)",
+      "ipa": "ɕarape",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "sharape",
+      "steps": [
+        "a epenthesis in the cluster ɕr"
+      ]
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0013",
+        "ipa": "ɕeara",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 5,
+        "protoForm": "dra",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "they",
+      "ipa": "ɕeara",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "sheara",
+      "steps": []
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0037",
+        "ipa": "ulera",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 3,
+        "protoForm": "oplira",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "woman",
+      "ipa": "ulera",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ulera",
+      "steps": []
+    },
+    {
+      "domain": "society",
+      "from": {
+        "entry": "r0692",
+        "ipa": "merarepa",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 3,
+        "protoForm": "miraripa",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "person",
+      "ipa": "merarepa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "merarepa",
+      "steps": []
+    },
+    {
+      "domain": "kinship",
+      "from": {
+        "entry": "r0030",
+        "ipa": "la",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": "la",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "child",
+      "ipa": "la",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "la",
+      "steps": []
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0045+COLL",
+        "ipa": "hale",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 13,
+        "protoForm": "d͡ʒavlenθo",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "dog",
+      "ipa": "hale",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "hale",
+      "steps": []
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0027+AUG",
+        "ipa": "kesesusa",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 5,
+        "protoForm": "ɡisinus",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "fish",
+      "ipa": "kesesusa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "kesesusa",
+      "steps": []
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "cmp:r0261+r0133",
+        "ipa": "skesr",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 1,
+        "protoForm": "sakeser",
+        "protoStage": "inanian"
+      },
+      "gloss": "water",
+      "ipa": "sekes",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "sekes",
+      "steps": [
+        "e epenthesis in the cluster sk",
+        "final r lost"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "cmp:r0133+r0160+DIM@-2449",
+        "ipa": "sekkare̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 2,
+        "protoForm": "serkeare̞",
+        "protoStage": "huan"
+      },
+      "gloss": "fire",
+      "ipa": "sekare",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "sekare",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "kk > k"
+      ]
+    },
+    {
+      "domain": "dwelling",
+      "from": {
+        "entry": "r0254",
+        "ipa": "ri˥",
+        "language": "jshainian",
+        "name": "Jshainian",
+        "parentSteps": 3,
+        "protoForm": "rihi",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "house",
+      "ipa": "ri",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "ri",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0026+ADJDIM@-1927",
+        "ipa": "e̞jarasu",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": "e̞jarasu",
+        "protoStage": "inanian"
+      },
+      "gloss": "big",
+      "ipa": "ejarasu",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "eyarasu",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "perception",
+      "from": {
+        "entry": "r0225~good",
+        "ipa": "a",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 6,
+        "protoForm": "vavo",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "good",
+      "ipa": "a",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "a",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0028+ADJDIM@-2963",
+        "ipa": "maːsu",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 4,
+        "protoForm": "mavzu",
+        "protoStage": "huan"
+      },
+      "gloss": "small",
+      "ipa": "masu",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "masu",
+      "steps": [
+        "aː > a (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0245~bird+DIM@1289",
+        "ipa": "suse̞wake̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "bird",
+      "ipa": "susewake",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "susewake",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "cmp:r0333+r0215",
+        "ipa": "shese̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 5,
+        "protoForm": "saʃese̞",
+        "protoStage": "huan"
+      },
+      "gloss": "and",
+      "ipa": "sehese",
+      "pos": "conj",
+      "source": "lexifier",
+      "spelling": "sehese",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "e epenthesis in the cluster sh"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0203",
+        "ipa": "e̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 1,
+        "protoForm": "e",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "in",
+      "ipa": "e",
+      "pos": "adp",
+      "source": "lexifier",
+      "spelling": "e",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0222",
+        "ipa": "kuse̞wa",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 5,
+        "protoForm": "tuswam",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "at",
+      "ipa": "kusewa",
+      "pos": "adp",
+      "source": "lexifier",
+      "spelling": "kusewa",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0207",
+        "ipa": "rala",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 4,
+        "protoForm": "rel",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "with",
+      "ipa": "rala",
+      "pos": "adp",
+      "source": "lexifier",
+      "spelling": "rala",
+      "steps": []
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0733",
+        "ipa": "e̞seara",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 6,
+        "protoForm": "vesra",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "for",
+      "ipa": "eseara",
+      "pos": "adp",
+      "source": "lexifier",
+      "spelling": "eseara",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0000",
+        "ipa": "kese̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 8,
+        "protoForm": "kisvne",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "who",
+      "ipa": "kese",
+      "pos": "interrog",
+      "source": "lexifier",
+      "spelling": "kese",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0003",
+        "ipa": "helu",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 9,
+        "protoForm": "tilop",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "what",
+      "ipa": "helu",
+      "pos": "interrog",
+      "source": "lexifier",
+      "spelling": "helu",
+      "steps": []
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0018",
+        "ipa": "ra",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 2,
+        "protoForm": "trah",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "where",
+      "ipa": "ra",
+      "pos": "interrog",
+      "source": "lexifier",
+      "spelling": "ra",
+      "steps": []
+    },
+    {
+      "domain": "time",
+      "from": {
+        "entry": "r0014",
+        "ipa": "lu",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 1,
+        "protoForm": "lo",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "when",
+      "ipa": "lu",
+      "pos": "interrog",
+      "source": "lexifier",
+      "spelling": "lu",
+      "steps": []
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0001",
+        "ipa": "ruse",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 7,
+        "protoForm": "runaik",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "there",
+      "ipa": "ruse",
+      "pos": "adv",
+      "source": "lexifier",
+      "spelling": "ruse",
+      "steps": []
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0002",
+        "ipa": "haru",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 4,
+        "protoForm": "tadru",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "two",
+      "ipa": "haru",
+      "pos": "num",
+      "source": "lexifier",
+      "spelling": "haru",
+      "steps": []
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0009",
+        "ipa": "kamura",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 2,
+        "protoForm": "kamor",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "other",
+      "ipa": "kamura",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "kamura",
+      "steps": []
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0010",
+        "ipa": "ka",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 3,
+        "protoForm": "kavin",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "here",
+      "ipa": "ka",
+      "pos": "adv",
+      "source": "lexifier",
+      "spelling": "ka",
+      "steps": []
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0015",
+        "ipa": "se̞papesa",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 6,
+        "protoForm": "zepapis",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "one",
+      "ipa": "sepapesa",
+      "pos": "num",
+      "source": "lexifier",
+      "spelling": "sepapesa",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0022",
+        "ipa": "rʷare",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 7,
+        "protoForm": "ruveri",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "three",
+      "ipa": "rare",
+      "pos": "num",
+      "source": "lexifier",
+      "spelling": "rare",
+      "steps": [
+        "rʷ > r"
+      ]
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0023",
+        "ipa": "ke̞he",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 6,
+        "protoForm": "ɡeti",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "some",
+      "ipa": "kehe",
+      "pos": "quant",
+      "source": "lexifier",
+      "spelling": "kehe",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0024",
+        "ipa": "ku",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 3,
+        "protoForm": "tun",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "how",
+      "ipa": "ku",
+      "pos": "interrog",
+      "source": "lexifier",
+      "spelling": "ku",
+      "steps": []
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0031",
+        "ipa": "epu",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 6,
+        "protoForm": "vipu",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "five",
+      "ipa": "epu",
+      "pos": "num",
+      "source": "lexifier",
+      "spelling": "epu",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0033",
+        "ipa": "rejeru",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 4,
+        "protoForm": "rijiruk",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "heavy",
+      "ipa": "rejeru",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "reyeru",
+      "steps": []
+    },
+    {
+      "domain": "kinship",
+      "from": {
+        "entry": "r0034",
+        "ipa": "hara",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 4,
+        "protoForm": "tar",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "mother",
+      "ipa": "hara",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "hara",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0035",
+        "ipa": "are̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 4,
+        "protoForm": "θare",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "wide",
+      "ipa": "are",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "are",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0036",
+        "ipa": "he̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 8,
+        "protoForm": "tefi",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "man (male)",
+      "ipa": "he",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "he",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0041",
+        "ipa": "esela",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 6,
+        "protoForm": "viksil",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "worm",
+      "ipa": "esela",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "esela",
+      "steps": []
+    },
+    {
+      "domain": "kinship",
+      "from": {
+        "entry": "r0046",
+        "ipa": "rake",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 3,
+        "protoForm": "raki",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "husband",
+      "ipa": "rake",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "rake",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0053",
+        "ipa": "sasa",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 5,
+        "protoForm": "nasak",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "skin",
+      "ipa": "sasa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "sasa",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0059",
+        "ipa": "le̞ɕeasa",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 9,
+        "protoForm": "ledhifas",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "tail",
+      "ipa": "leɕeasa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "lesheasa",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0065",
+        "ipa": "ralarru",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 4,
+        "protoForm": "rararrum",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "nose",
+      "ipa": "ralaru",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ralaru",
+      "steps": [
+        "rr > r"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0066",
+        "ipa": "relu",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 4,
+        "protoForm": "friklu",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "forest",
+      "ipa": "relu",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "relu",
+      "steps": []
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0068",
+        "ipa": "sare",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 6,
+        "protoForm": "nanren",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "grass",
+      "ipa": "sare",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "sare",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0075",
+        "ipa": "kesesa",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 3,
+        "protoForm": "ɡisis",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "mouth",
+      "ipa": "kesesa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "kesesa",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0077",
+        "ipa": "suru",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 3,
+        "protoForm": "noro",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "knee",
+      "ipa": "suru",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "suru",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0095",
+        "ipa": "salu",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 2,
+        "protoForm": "nalu",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "blow",
+      "ipa": "salu",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "salu",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0081+DIM@-2011",
+        "ipa": "ara˥f",
+        "language": "jshainian",
+        "name": "Jshainian",
+        "parentSteps": 2,
+        "protoForm": "ɛra˥f",
+        "protoStage": "jshainian"
+      },
+      "gloss": "back",
+      "ipa": "aras",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "aras",
+      "steps": [
+        "f > s"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0098",
+        "ipa": "hu",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 3,
+        "protoForm": "d͡ʒu",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "hand",
+      "ipa": "hu",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "hu",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0100",
+        "ipa": "laːsearasera",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 8,
+        "protoForm": "larnranir",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "lie (down)",
+      "ipa": "lasearasera",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "lasearasera",
+      "steps": [
+        "aː > a (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "perception",
+      "from": {
+        "entry": "r0108",
+        "ipa": "kala",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 4,
+        "protoForm": "kel",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "hear",
+      "ipa": "kala",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "kala",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0123",
+        "ipa": "ɕa",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 3,
+        "protoForm": "da",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "walk",
+      "ipa": "ɕa",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "sha",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0126",
+        "ipa": "ele",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 4,
+        "protoForm": "vili",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "wipe",
+      "ipa": "ele",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "ele",
+      "steps": []
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0127",
+        "ipa": "wupa",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 7,
+        "protoForm": "wavupak",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "moon",
+      "ipa": "wupa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "wupa",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0132",
+        "ipa": "keɾu",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 7,
+        "protoForm": "kiton",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "float",
+      "ipa": "keɾu",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "keru",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0144",
+        "ipa": "alasa",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 1,
+        "protoForm": "alaksa",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "hold",
+      "ipa": "alasa",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "alasa",
+      "steps": []
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0165",
+        "ipa": "paru",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 5,
+        "protoForm": "bero",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "lake",
+      "ipa": "paru",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "paru",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0166",
+        "ipa": "eseara",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 6,
+        "protoForm": "sran",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "burn",
+      "ipa": "eseara",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "eseara",
+      "steps": []
+    },
+    {
+      "domain": "colour",
+      "from": {
+        "entry": "r0168",
+        "ipa": "kaɕe",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 8,
+        "protoForm": "kadiθu",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "red",
+      "ipa": "kaɕe",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "kashe",
+      "steps": []
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0217",
+        "ipa": "laharuka",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 6,
+        "protoForm": "lataroka",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "because",
+      "ipa": "laharuka",
+      "pos": "conj",
+      "source": "lexifier",
+      "spelling": "laharuka",
+      "steps": []
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0224",
+        "ipa": "le̞ɾusa",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 9,
+        "protoForm": "blaxetus",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "if",
+      "ipa": "leɾusa",
+      "pos": "conj",
+      "source": "lexifier",
+      "spelling": "lerusa",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0233~animal",
+        "ipa": "kʰu",
+        "language": "jshainian",
+        "name": "Jshainian",
+        "parentSteps": 6,
+        "protoForm": "kuŋ",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "animal",
+      "ipa": "ku",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "ku",
+      "steps": [
+        "kʰ > k"
+      ]
+    },
+    {
+      "domain": "time",
+      "from": {
+        "entry": "r0255~year",
+        "ipa": "le",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 1,
+        "protoForm": "li",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "year",
+      "ipa": "le",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "le",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0267~die",
+        "ipa": "u",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 5,
+        "protoForm": "vuk",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "die",
+      "ipa": "u",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "u",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0287~bad",
+        "ipa": "re",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 3,
+        "protoForm": "rivi",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "bad",
+      "ipa": "re",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "re",
+      "steps": []
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "cmp:r0002+r0017",
+        "ipa": "hrʷiːsa",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 2,
+        "protoForm": "harwiːsa",
+        "protoStage": "inanian"
+      },
+      "gloss": "all",
+      "ipa": "hirisa",
+      "pos": "quant",
+      "source": "lexifier",
+      "spelling": "hirisa",
+      "steps": [
+        "rʷ > r",
+        "iː > i (length, nasality, tone lost)",
+        "i epenthesis in the cluster hr"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0098~arm+AUG@1221",
+        "ipa": "kehu",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "arm",
+      "ipa": "kehu",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "kehu",
+      "steps": []
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "cmp:r0165+r0151+DIM@-213",
+        "ipa": "rupake̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": "rupake̞",
+        "protoStage": "inanian"
+      },
+      "gloss": "ash",
+      "ipa": "rupake",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "rupake",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0071+DIM@-4688",
+        "ipa": "kʰef",
+        "language": "jshainian",
+        "name": "Jshainian",
+        "parentSteps": 4,
+        "protoForm": "kiifu",
+        "protoStage": "passonin"
+      },
+      "gloss": "bark",
+      "ipa": "kes",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "kes",
+      "steps": [
+        "kʰ > k",
+        "f > s"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0091+DIM@895",
+        "ipa": "e̞paluke̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "belly",
+      "ipa": "epaluke",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "epaluke",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "colour",
+      "from": {
+        "entry": "cmp:r0168+r0187+ADJDIM@1111",
+        "ipa": "kɕerɕasu",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 1,
+        "protoForm": "kaɕere̞ɕasu",
+        "protoStage": "inanian"
+      },
+      "gloss": "black",
+      "ipa": "keɕerɕasu",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "keshershasu",
+      "steps": [
+        "e epenthesis in the cluster kɕ"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0060+DIM",
+        "ipa": "lehe̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 6,
+        "protoForm": "blid͡ʒe",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "blood",
+      "ipa": "lehe",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "lehe",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0073+DIM@-2787",
+        "ipa": "wusame̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 6,
+        "protoForm": "wunamaʃe",
+        "protoStage": "huan"
+      },
+      "gloss": "bone",
+      "ipa": "wusame",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "wusame",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "kinship",
+      "from": {
+        "entry": "cmp:r0220+r0682",
+        "ipa": "kʰeli˥rɛ",
+        "language": "jshainian",
+        "name": "Jshainian",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "boy",
+      "ipa": "kelirɛ",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "kelire",
+      "steps": [
+        "kʰ > k"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0085+AUG",
+        "ipa": "ke̞re̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 5,
+        "protoForm": "ɡivere",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "breast",
+      "ipa": "kere",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "kere",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0083+INTENS@870",
+        "ipa": "muharala",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "breathe",
+      "ipa": "muharala",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "muharala",
+      "steps": []
+    },
+    {
+      "domain": "weather",
+      "from": {
+        "entry": "r0164+COLL",
+        "ipa": "ɛːsuka",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 13,
+        "protoForm": "θesnukaθo",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "cloud",
+      "ipa": "ɛsuka",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "esuka",
+      "steps": [
+        "ɛː > ɛ (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0188+ADJDIM@-673",
+        "ipa": "supesasu",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": "supesasu",
+        "protoStage": "inanian"
+      },
+      "gloss": "cold",
+      "ipa": "supesasu",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "supesasu",
+      "steps": []
+    },
+    {
+      "domain": "colour",
+      "from": {
+        "entry": "cmp:r0168+r0690",
+        "ipa": "kaɕesa",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "colour",
+      "ipa": "kaɕesa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "kashesa",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0182+ADJDIM@-2316",
+        "ipa": "lurjasiːsu",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 8,
+        "protoForm": "liʃurjaksilzu",
+        "protoStage": "huan"
+      },
+      "gloss": "correct",
+      "ipa": "lurjasisu",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "luryasisu",
+      "steps": [
+        "iː > i (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "cognition",
+      "from": {
+        "entry": "loan:h-073:r0134",
+        "ipa": "pna˥ne",
+        "language": "jshainian",
+        "name": "Jshainian",
+        "parentSteps": 1,
+        "protoForm": "pna˥nɘ",
+        "protoStage": "jshainian"
+      },
+      "gloss": "count",
+      "ipa": "pamame",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "pamame",
+      "steps": [
+        "n > m",
+        "n > m",
+        "a epenthesis in the cluster pm"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0116+INTENS@-3634",
+        "ipa": "ɗulɛselmar",
+        "language": "jshainian",
+        "name": "Jshainian",
+        "parentSteps": 6,
+        "protoForm": "ɗulasilmare̞",
+        "protoStage": "passonin"
+      },
+      "gloss": "cut",
+      "ipa": "rulɛselmar",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "ruleselmar",
+      "steps": [
+        "ɗ > r"
+      ]
+    },
+    {
+      "domain": "time",
+      "from": {
+        "entry": "cmp:r0255+r0199",
+        "ipa": "leku",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 6,
+        "protoForm": "liviɡu",
+        "protoStage": "huan"
+      },
+      "gloss": "day",
+      "ipa": "leku",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "leku",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0118+INTENS@-1175",
+        "ipa": "mukulʷe̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 1,
+        "protoForm": "mukulwe̞",
+        "protoStage": "inanian"
+      },
+      "gloss": "dig",
+      "ipa": "mukule",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "mukule",
+      "steps": [
+        "lʷ > l",
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "loan:h-073:loan:h-032:cmp:r0626+r0183+ADJDIM@-2353",
+        "ipa": "to̞˥lo˥kma˥k",
+        "language": "jshainian",
+        "name": "Jshainian",
+        "parentSteps": 0,
+        "protoForm": "to̞˥lo˥kma˥k",
+        "protoStage": "jshainian"
+      },
+      "gloss": "dirty",
+      "ipa": "kolokama",
+      "pos": "adj",
+      "source": "substrate",
+      "spelling": "kolokama",
+      "steps": [
+        "t > k",
+        "o̞ > o (length, nasality, tone lost)",
+        "a epenthesis in the cluster km",
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0076+INTENS@-1572",
+        "ipa": "musaru",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": "musaru",
+        "protoStage": "inanian"
+      },
+      "gloss": "drink",
+      "ipa": "musaru",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "musaru",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0198+ADJDIM",
+        "ipa": "ulrju",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 9,
+        "protoForm": "vovθolrizu",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "dry",
+      "ipa": "uluruju",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "uluruyu",
+      "steps": [
+        "u epenthesis in the cluster lrj",
+        "u epenthesis in the cluster lrj"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0193+ADJDIM@-2257",
+        "ipa": "hesu",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 4,
+        "protoForm": "t͡ɕizu",
+        "protoStage": "huan"
+      },
+      "gloss": "dull",
+      "ipa": "hesu",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "hesu",
+      "steps": []
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0152",
+        "ipa": "fo̞",
+        "language": "jshainian",
+        "name": "Jshainian",
+        "parentSteps": 11,
+        "protoForm": "vedovaom",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "dust",
+      "ipa": "so",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "so",
+      "steps": [
+        "f > s",
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0054+COLL",
+        "ipa": "ha",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 8,
+        "protoForm": "d͡ʒaθo",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "ear",
+      "ipa": "ha",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ha",
+      "steps": []
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0172+AUG@-2360",
+        "ipa": "kehasukesu",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 6,
+        "protoForm": "ɡit͡ɕanuɡisu",
+        "protoStage": "huan"
+      },
+      "gloss": "earth",
+      "ipa": "kehasukesu",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "kehasukesu",
+      "steps": []
+    },
+    {
+      "domain": "food",
+      "from": {
+        "entry": "r0057+DIM",
+        "ipa": "we̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 1,
+        "protoForm": "we",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "egg",
+      "ipa": "we",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "we",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0067+DIM",
+        "ipa": "ewe̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 4,
+        "protoForm": "fiwe",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "eye",
+      "ipa": "ewe",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ewe",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "loan:h-073:loan:h-032:cmp:r0537+r0129+INTENS@-3321",
+        "ipa": "lepa˥mne",
+        "language": "jshainian",
+        "name": "Jshainian",
+        "parentSteps": 1,
+        "protoForm": "lɘpa˥mnɘ",
+        "protoStage": "jshainian"
+      },
+      "gloss": "fall",
+      "ipa": "lepame",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "lepame",
+      "steps": [
+        "n > m",
+        "mm > m"
+      ]
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0180+ADJDIM",
+        "ipa": "saliːsu",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 6,
+        "protoForm": "savutkliszu",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "far",
+      "ipa": "salisu",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "salisu",
+      "steps": [
+        "iː > i (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "cmp:r0054+r0061+DIM+DIM@1276",
+        "ipa": "haɕe̞ke̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "fat",
+      "ipa": "haɕeke",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "hasheke",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "kinship",
+      "from": {
+        "entry": "r0043+AUG",
+        "ipa": "keɕe",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 7,
+        "protoForm": "ɡidiv",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "father",
+      "ipa": "keɕe",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "keshe",
+      "steps": []
+    },
+    {
+      "domain": "cognition",
+      "from": {
+        "entry": "cmp:r0142+r0112",
+        "ipa": "ke̞ku",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": "ke̞ku",
+        "protoStage": "inanian"
+      },
+      "gloss": "fear",
+      "ipa": "keku",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "keku",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0054+DIM@-4945",
+        "ipa": "kʰarele̞f",
+        "language": "jshainian",
+        "name": "Jshainian",
+        "parentSteps": 8,
+        "protoForm": "karilo̞fu",
+        "protoStage": "passonin"
+      },
+      "gloss": "feather",
+      "ipa": "kareles",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "kareles",
+      "steps": [
+        "kʰ > k",
+        "e̞ > e (length, nasality, tone lost)",
+        "f > s"
+      ]
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "cmp:r0017+r0016",
+        "ipa": "iːsa",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": "iːsa",
+        "protoStage": "inanian"
+      },
+      "gloss": "few",
+      "ipa": "isa",
+      "pos": "quant",
+      "source": "lexifier",
+      "spelling": "isa",
+      "steps": [
+        "iː > i (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0120+INTENS",
+        "ipa": "makajelru",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 9,
+        "protoForm": "makeajilroθ",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "fight",
+      "ipa": "makajelru",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "makayelru",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0090+DIM",
+        "ipa": "lusealure̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 5,
+        "protoForm": "losblore",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "fingernail",
+      "ipa": "lusealure",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "lusealure",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0141+INTENS",
+        "ipa": "fɛŋa˥r",
+        "language": "jshainian",
+        "name": "Jshainian",
+        "parentSteps": 9,
+        "protoForm": "vavoŋare",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "flow",
+      "ipa": "sɛkar",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "sekar",
+      "steps": [
+        "f > s",
+        "ŋ > k"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0062+COLL+DIM@-464",
+        "ipa": "ɕakuke̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 1,
+        "protoForm": "t͡ɕakuke̞",
+        "protoStage": "inanian"
+      },
+      "gloss": "flower",
+      "ipa": "ɕakuke",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "shakuke",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "cmp:r0702+r0121+INTENS",
+        "ipa": "musu",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 2,
+        "protoForm": "tumusu",
+        "protoStage": "huan"
+      },
+      "gloss": "fly",
+      "ipa": "musu",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "musu",
+      "steps": []
+    },
+    {
+      "domain": "weather",
+      "from": {
+        "entry": "r0162+DIM",
+        "ipa": "are̞he̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 5,
+        "protoForm": "hared͡ʒe",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "fog",
+      "ipa": "arehe",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "arehe",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "cmp:r0054+r0086+DIM",
+        "ipa": "hale̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 1,
+        "protoForm": "ʃale̞",
+        "protoStage": "inanian"
+      },
+      "gloss": "foot",
+      "ipa": "hale",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "hale",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "cmp:r0318+r0006",
+        "ipa": "suku",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 1,
+        "protoForm": "sutu",
+        "protoStage": "inanian"
+      },
+      "gloss": "four",
+      "ipa": "suku",
+      "pos": "num",
+      "source": "lexifier",
+      "spelling": "suku",
+      "steps": []
+    },
+    {
+      "domain": "weather",
+      "from": {
+        "entry": "r0129+INTENS@971",
+        "ipa": "muse̞su",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "freeze",
+      "ipa": "musesu",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "musesu",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "cmp:r0069+r0050",
+        "ipa": "lmela",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 4,
+        "protoForm": "le̞mela",
+        "protoStage": "huan"
+      },
+      "gloss": "fruit",
+      "ipa": "lemela",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "lemela",
+      "steps": [
+        "e epenthesis in the cluster lm"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "loan:h-073:r0175+ADJDIM",
+        "ipa": "si˥k",
+        "language": "jshainian",
+        "name": "Jshainian",
+        "parentSteps": 0,
+        "protoForm": "si˥k",
+        "protoStage": "jshainian"
+      },
+      "gloss": "full",
+      "ipa": "si",
+      "pos": "adj",
+      "source": "substrate",
+      "spelling": "si",
+      "steps": [
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "colour",
+      "from": {
+        "entry": "r0150+ADJDIM@1022",
+        "ipa": "re̞ɕasu",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "green",
+      "ipa": "reɕasu",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "reshasu",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0089+DIM",
+        "ipa": "e̞mahe̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 6,
+        "protoForm": "ʃemad͡ʒe",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "guts",
+      "ipa": "emahe",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "emahe",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0072+COLL+DIM@1162",
+        "ipa": "samuleke̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "hair",
+      "ipa": "samuleke",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "samuleke",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0051+DIM@-2904",
+        "ipa": "me̞summe̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 5,
+        "protoForm": "mesud͡ʒeme",
+        "protoStage": "huan"
+      },
+      "gloss": "head",
+      "ipa": "mesume",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "mesume",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "e̞ > e (length, nasality, tone lost)",
+        "mm > m"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0079+COLL+DIM@1175",
+        "ipa": "sarake̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "heart",
+      "ipa": "sarake",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "sarake",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0084+r0102+INTENS@-2669",
+        "ipa": "rkumwa",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 6,
+        "protoForm": "re̞kume̞wa",
+        "protoStage": "huan"
+      },
+      "gloss": "hit",
+      "ipa": "rukumwa",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "rukumwa",
+      "steps": [
+        "u epenthesis in the cluster rk"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "cmp:r0079+COLL+r0074+DIM",
+        "ipa": "srake̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 4,
+        "protoForm": "sarake̞",
+        "protoStage": "huan"
+      },
+      "gloss": "horn",
+      "ipa": "sarake",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "sarake",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "a epenthesis in the cluster sr"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0105+r0107+INTENS@1238",
+        "ipa": "muresa",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "hunt",
+      "ipa": "muresa",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "muresa",
+      "steps": []
+    },
+    {
+      "domain": "weather",
+      "from": {
+        "entry": "r0154+DIM@-2478",
+        "ipa": "hesese̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 4,
+        "protoForm": "t͡ɕisise",
+        "protoStage": "huan"
+      },
+      "gloss": "ice",
+      "ipa": "hesese",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "hesese",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "cognition",
+      "from": {
+        "entry": "loan:h-073:loan:h-032:r0674",
+        "ipa": "mɛkja˥l",
+        "language": "jshainian",
+        "name": "Jshainian",
+        "parentSteps": 0,
+        "protoForm": "mɛkja˥l",
+        "protoStage": "jshainian"
+      },
+      "gloss": "idea",
+      "ipa": "mɛkajal",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "mekayal",
+      "steps": [
+        "a epenthesis in the cluster kj"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0113+INTENS@-1237",
+        "ipa": "musalara",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": "musalara",
+        "protoStage": "inanian"
+      },
+      "gloss": "kill",
+      "ipa": "musalara",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "musalara",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0090+INTENS@-4290",
+        "ipa": "sɛmpar",
+        "language": "jshainian",
+        "name": "Jshainian",
+        "parentSteps": 7,
+        "protoForm": "sampare̞",
+        "protoStage": "passonin"
+      },
+      "gloss": "laugh",
+      "ipa": "sɛmpar",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "sempar",
+      "steps": []
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0066+DIM@-4774",
+        "ipa": "sʲi˥f",
+        "language": "jshainian",
+        "name": "Jshainian",
+        "parentSteps": 4,
+        "protoForm": "siifu",
+        "protoStage": "passonin"
+      },
+      "gloss": "leaf",
+      "ipa": "sis",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "sis",
+      "steps": [
+        "sʲ > s",
+        "f > s"
+      ]
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0185+ADJDIM",
+        "ipa": "mɛːwasuka",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 13,
+        "protoForm": "mufanuʃkazu",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "left (side)",
+      "ipa": "mɛwasuka",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "mewasuka",
+      "steps": [
+        "ɛː > ɛ (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "cmp:r0098+r0099+DIM",
+        "ipa": "huke̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "leg",
+      "ipa": "huke",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "huke",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0081+DIM@-1530",
+        "ipa": "kuke̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 1,
+        "protoForm": "tuke̞",
+        "protoStage": "inanian"
+      },
+      "gloss": "liver",
+      "ipa": "kuke",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "kuke",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0040+ADJDIM@-1843",
+        "ipa": "ɕesu",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 1,
+        "protoForm": "t͡ɕesu",
+        "protoStage": "inanian"
+      },
+      "gloss": "long",
+      "ipa": "ɕesu",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "shesu",
+      "steps": []
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0032+COLL+DIM@-1376",
+        "ipa": "ra˥xera˥f",
+        "language": "jshainian",
+        "name": "Jshainian",
+        "parentSteps": 2,
+        "protoForm": "ra˥xra˥f",
+        "protoStage": "jshainian"
+      },
+      "gloss": "louse",
+      "ipa": "raɕeras",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "rasheras",
+      "steps": [
+        "x > ɕ",
+        "f > s"
+      ]
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0038+DIM",
+        "ipa": "le̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 4,
+        "protoForm": "blie",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "man (human)",
+      "ipa": "le",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "le",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "cmp:r0016+r0012",
+        "ipa": "ake",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 6,
+        "protoForm": "vaki",
+        "protoStage": "huan"
+      },
+      "gloss": "many",
+      "ipa": "ake",
+      "pos": "quant",
+      "source": "lexifier",
+      "spelling": "ake",
+      "steps": []
+    },
+    {
+      "domain": "food",
+      "from": {
+        "entry": "r0071+COLL",
+        "ipa": "aju",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 6,
+        "protoForm": "famθo",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "meat",
+      "ipa": "aju",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ayu",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "cmp:r0121+PLACE+r0702",
+        "ipa": "seku",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "meet",
+      "ipa": "seku",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "seku",
+      "steps": []
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "loan:h-073:loan:h-032:r0159+DIM@-2837",
+        "ipa": "kemjɛhe",
+        "language": "jshainian",
+        "name": "Jshainian",
+        "parentSteps": 1,
+        "protoForm": "kɘmjɛhɘ",
+        "protoStage": "jshainian"
+      },
+      "gloss": "mountain",
+      "ipa": "kemjɛhe",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "kemyehe",
+      "steps": []
+    },
+    {
+      "domain": "speech",
+      "from": {
+        "entry": "r0204+AUG@1124",
+        "ipa": "kekeapale̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "name",
+      "ipa": "kekeapale",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "kekeapale",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0039+ADJDIM@819",
+        "ipa": "ehasu",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "narrow",
+      "ipa": "ehasu",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "ehasu",
+      "steps": []
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0177+ADJDIM@-2346",
+        "ipa": "oːsu",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 7,
+        "protoForm": "vusizu",
+        "protoStage": "huan"
+      },
+      "gloss": "near",
+      "ipa": "osu",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "osu",
+      "steps": [
+        "oː > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0088+DIM@-1488",
+        "ipa": "releke̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": "releke̞",
+        "protoStage": "inanian"
+      },
+      "gloss": "neck",
+      "ipa": "releke",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "releke",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0186",
+        "ipa": "fuɸo̞˥l",
+        "language": "jshainian",
+        "name": "Jshainian",
+        "parentSteps": 10,
+        "protoForm": "fupolod",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "new",
+      "ipa": "supol",
+      "pos": "adj",
+      "source": "substrate",
+      "spelling": "supol",
+      "steps": [
+        "f > s",
+        "ɸ > p",
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "time",
+      "from": {
+        "entry": "r0189+DIM@-2272",
+        "ipa": "paruwe̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 5,
+        "protoForm": "pearukwe",
+        "protoStage": "huan"
+      },
+      "gloss": "night",
+      "ipa": "paruwe",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "paruwe",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0184+ADJDIM@-694",
+        "ipa": "kekesasu",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": "kekesasu",
+        "protoStage": "inanian"
+      },
+      "gloss": "old",
+      "ipa": "kekesasu",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "kekesasu",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0612+r0149+INTENS@-2507+INTENS@1340",
+        "ipa": "musmuke̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "play",
+      "ipa": "musmuke",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "musmuke",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0623+r0138",
+        "ipa": "hserʲɛ",
+        "language": "jshainian",
+        "name": "Jshainian",
+        "parentSteps": 8,
+        "protoForm": "fe̞sire̞",
+        "protoStage": "passonin"
+      },
+      "gloss": "pull",
+      "ipa": "heserɛ",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "hesere",
+      "steps": [
+        "rʲ > r",
+        "e epenthesis in the cluster hs"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0612+r0140+INTENS@-1898",
+        "ipa": "kʰlɛffo̞r",
+        "language": "jshainian",
+        "name": "Jshainian",
+        "parentSteps": 1,
+        "protoForm": "kʰalɛfi˥fo̞r",
+        "protoStage": "jshainian"
+      },
+      "gloss": "push",
+      "ipa": "kɛlɛsor",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "kelesor",
+      "steps": [
+        "kʰ > k",
+        "f > s",
+        "f > s",
+        "o̞ > o (length, nasality, tone lost)",
+        "ss > s",
+        "ɛ epenthesis in the cluster kl"
+      ]
+    },
+    {
+      "domain": "weather",
+      "from": {
+        "entry": "cmp:r0010+r0157",
+        "ipa": "kaha",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "rain",
+      "ipa": "kaha",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "kaha",
+      "steps": []
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0191+ADJDIM@-631",
+        "ipa": "me̞walelasasu",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": "me̞walelasasu",
+        "protoStage": "inanian"
+      },
+      "gloss": "right (side)",
+      "ipa": "mewalelasasu",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "mewalelasasu",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0164+DIM@-2752",
+        "ipa": "rɛxef",
+        "language": "jshainian",
+        "name": "Jshainian",
+        "parentSteps": 9,
+        "protoForm": "raskiifu",
+        "protoStage": "passonin"
+      },
+      "gloss": "river",
+      "ipa": "rɛɕes",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "reshes",
+      "steps": [
+        "x > ɕ",
+        "f > s"
+      ]
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "cmp:r0257+r0174+DIM",
+        "ipa": "llare̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 1,
+        "protoForm": "lelare̞",
+        "protoStage": "inanian"
+      },
+      "gloss": "road",
+      "ipa": "lare",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "lare",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "ll > l"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0058+AUG",
+        "ipa": "narenes",
+        "language": "jshainian",
+        "name": "Jshainian",
+        "parentSteps": 7,
+        "protoForm": "nariknikso",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "root",
+      "ipa": "maremes",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "maremes",
+      "steps": [
+        "n > m",
+        "n > m"
+      ]
+    },
+    {
+      "domain": "tool",
+      "from": {
+        "entry": "r0063+DIM@857",
+        "ipa": "ɕaleɕake̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "rope",
+      "ipa": "ɕaleɕake",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "shaleshake",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0186+ADJDIM",
+        "ipa": "eariːsiːsu",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 12,
+        "protoForm": "hefrirzanʃirzu",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "rotten",
+      "ipa": "earisisu",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "earisisu",
+      "steps": [
+        "iː > i (length, nasality, tone lost)",
+        "iː > i (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:r0032+r0190",
+        "ipa": "rkoːsa",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 6,
+        "protoForm": "ratuːsa",
+        "protoStage": "huan"
+      },
+      "gloss": "round",
+      "ipa": "rokosa",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "rokosa",
+      "steps": [
+        "oː > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster rk"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0130+INTENS@-2581",
+        "ipa": "murulehale",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 4,
+        "protoForm": "murullit͡ɕali",
+        "protoStage": "huan"
+      },
+      "gloss": "rub",
+      "ipa": "murulehale",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "murulehale",
+      "steps": []
+    },
+    {
+      "domain": "food",
+      "from": {
+        "entry": "loan:sim:superstrate:bayudaiar:jshainian:1700:r0162+COLL+DIM@950",
+        "ipa": "sja˥lo̞ra˥sa˥pa˥",
+        "language": "jshainian",
+        "name": "Jshainian",
+        "parentSteps": 0,
+        "protoForm": "sja˥lo̞ra˥sa˥pa˥",
+        "protoStage": "jshainian"
+      },
+      "gloss": "salt",
+      "ipa": "sajalorasapa",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "sayalorasapa",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "a epenthesis in the cluster sj"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "cmp:r0520+r0170+DIM@-2375",
+        "ipa": "loːse̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 3,
+        "protoForm": "kuluːse̞",
+        "protoStage": "huan"
+      },
+      "gloss": "sand",
+      "ipa": "lose",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "lose",
+      "steps": [
+        "oː > o (length, nasality, tone lost)",
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0117+r0105",
+        "ipa": "srake",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 4,
+        "protoForm": "sarake",
+        "protoStage": "huan"
+      },
+      "gloss": "scratch",
+      "ipa": "sarake",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "sarake",
+      "steps": [
+        "a epenthesis in the cluster sr"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0167+DIM@-2695",
+        "ipa": "larɛf",
+        "language": "jshainian",
+        "name": "Jshainian",
+        "parentSteps": 7,
+        "protoForm": "leare̞fu",
+        "protoStage": "passonin"
+      },
+      "gloss": "sea",
+      "ipa": "larɛs",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "lares",
+      "steps": [
+        "f > s"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "cmp:r0069+r0052+DIM@-2890+AUG@1314",
+        "ipa": "keleje̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "seed",
+      "ipa": "keleje",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "keleye",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0141+INTENS@-2537",
+        "ipa": "muwela",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 3,
+        "protoForm": "mufwila",
+        "protoStage": "huan"
+      },
+      "gloss": "sew",
+      "ipa": "muwela",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "muwela",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:cmp:r0025+r0041+r0197",
+        "ipa": "slelsɛ",
+        "language": "jshainian",
+        "name": "Jshainian",
+        "parentSteps": 4,
+        "protoForm": "so̞lɘlɛsɛ",
+        "protoStage": "passonin"
+      },
+      "gloss": "sharp",
+      "ipa": "selelsɛ",
+      "pos": "adj",
+      "source": "substrate",
+      "spelling": "selelse",
+      "steps": [
+        "e epenthesis in the cluster sl"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0048+ADJDIM@-1781",
+        "ipa": "resu",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": "resu",
+        "protoStage": "inanian"
+      },
+      "gloss": "short",
+      "ipa": "resu",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "resu",
+      "steps": []
+    },
+    {
+      "domain": "speech",
+      "from": {
+        "entry": "r0136+INTENS@-1070",
+        "ipa": "mukaka",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": "mukaka",
+        "protoStage": "inanian"
+      },
+      "gloss": "sing",
+      "ipa": "mukaka",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "mukaka",
+      "steps": []
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0167+COLL+DIM@-443",
+        "ipa": "rukake̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": "rukake̞",
+        "protoStage": "inanian"
+      },
+      "gloss": "sky",
+      "ipa": "rukake",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "rukake",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "perception",
+      "from": {
+        "entry": "r0101+INTENS",
+        "ipa": "mɛːwe̞sa",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 12,
+        "protoForm": "moθenan",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "smell",
+      "ipa": "mɛwesa",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "mewesa",
+      "steps": [
+        "ɛː > ɛ (length, nasality, tone lost)",
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0163+DIM@-2419",
+        "ipa": "muɕelʷe̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 8,
+        "protoForm": "muːdihlwe",
+        "protoStage": "huan"
+      },
+      "gloss": "smoke",
+      "ipa": "muɕele",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "mushele",
+      "steps": [
+        "lʷ > l",
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:r0648+cmp:r0040+r0181",
+        "ipa": "ulɕera",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 1,
+        "protoForm": "ulaɕera",
+        "protoStage": "inanian"
+      },
+      "gloss": "smooth",
+      "ipa": "ulɕera",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "ulshera",
+      "steps": []
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0029+COLL",
+        "ipa": "sele",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 8,
+        "protoForm": "siplirθo",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "snake",
+      "ipa": "sele",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "sele",
+      "steps": []
+    },
+    {
+      "domain": "weather",
+      "from": {
+        "entry": "r0158+DIM@-861",
+        "ipa": "masaɕe̞ke̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 1,
+        "protoForm": "masat͡ɕe̞ke̞",
+        "protoStage": "inanian"
+      },
+      "gloss": "snow",
+      "ipa": "masaɕeke",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "masasheke",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0084+INTENS@-1509",
+        "ipa": "mure̞ku",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": "mure̞ku",
+        "protoStage": "inanian"
+      },
+      "gloss": "spit",
+      "ipa": "mureku",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "mureku",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0119+r0114",
+        "ipa": "no˥",
+        "language": "jshainian",
+        "name": "Jshainian",
+        "parentSteps": 8,
+        "protoForm": "he̞nuni",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "split",
+      "ipa": "mo",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "mo",
+      "steps": [
+        "n > m"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0134+INTENS@997",
+        "ipa": "mwe̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "squeeze",
+      "ipa": "mewe",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "mewe",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "e epenthesis in the cluster mw"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0117+INTENS@946",
+        "ipa": "musara",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "stab",
+      "ipa": "musara",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "musara",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0103+INTENS@-1363",
+        "ipa": "muɕe̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 1,
+        "protoForm": "mut͡ɕe̞",
+        "protoStage": "inanian"
+      },
+      "gloss": "stand",
+      "ipa": "muɕe",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "mushe",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "cmp:r0520+r0128+DIM",
+        "ipa": "kwahe̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "star",
+      "ipa": "kawahe",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "kawahe",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "a epenthesis in the cluster kw"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0070+DIM@-2816",
+        "ipa": "ke̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 4,
+        "protoForm": "kaxe",
+        "protoStage": "huan"
+      },
+      "gloss": "stick",
+      "ipa": "ke",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ke",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "cmp:r0673+r0173+DIM",
+        "ipa": "ɕwa˥f",
+        "language": "jshainian",
+        "name": "Jshainian",
+        "parentSteps": 5,
+        "protoForm": "d͡ʑiuha˥f",
+        "protoStage": "passonin"
+      },
+      "gloss": "stone",
+      "ipa": "ɕawas",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "shawas",
+      "steps": [
+        "f > s",
+        "a epenthesis in the cluster ɕw"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:r0324+r0180+ADJDIM@-2410+ADJDIM@1015",
+        "ipa": "kʰelʲəkʰelɛ",
+        "language": "jshainian",
+        "name": "Jshainian",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "straight",
+      "ipa": "kelekelɛ",
+      "pos": "adj",
+      "source": "substrate",
+      "spelling": "kelekele",
+      "steps": [
+        "kʰ > k",
+        "lʲ > l",
+        "ə > e",
+        "kʰ > k"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0094+INTENS@-1425",
+        "ipa": "mɛːwase̞wasa",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 2,
+        "protoForm": "mwase̞wasa",
+        "protoStage": "inanian"
+      },
+      "gloss": "suck",
+      "ipa": "mɛwasewasa",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "mewasewasa",
+      "steps": [
+        "ɛː > ɛ (length, nasality, tone lost)",
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0137+DIM",
+        "ipa": "se̞ke̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 6,
+        "protoForm": "zazelke",
+        "protoStage": "proto-casa-mahean"
+      },
+      "gloss": "sun",
+      "ipa": "seke",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "seke",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0140+INTENS@-1028",
+        "ipa": "mɛːwemeare̞ɕase",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 3,
+        "protoForm": "mwemeare̞t͡ɕase",
+        "protoStage": "inanian"
+      },
+      "gloss": "swell",
+      "ipa": "mɛwemeareɕase",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "mewemeareshase",
+      "steps": [
+        "ɛː > ɛ (length, nasality, tone lost)",
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0119+INTENS@-1154",
+        "ipa": "mulehiːsaku",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": "mulehiːsaku",
+        "protoStage": "inanian"
+      },
+      "gloss": "swim",
+      "ipa": "mulehisaku",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "mulehisaku",
+      "steps": [
+        "iː > i (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "speech",
+      "from": {
+        "entry": "cmp:r0210+r0685",
+        "ipa": "serekara",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "talk",
+      "ipa": "serekara",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "serekara",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0047+ADJDIM@-1801",
+        "ipa": "rahakase̞su",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": "rahakase̞su",
+        "protoStage": "inanian"
+      },
+      "gloss": "thick",
+      "ipa": "rahakasesu",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "rahakasesu",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0032+ADJDIM@-1864",
+        "ipa": "rasu",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": "rasu",
+        "protoStage": "inanian"
+      },
+      "gloss": "thin",
+      "ipa": "rasu",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "rasu",
+      "steps": []
+    },
+    {
+      "domain": "cognition",
+      "from": {
+        "entry": "cmp:r0112+r0116+INTENS@-2640",
+        "ipa": "kmɛːwe",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 3,
+        "protoForm": "kumwe",
+        "protoStage": "inanian"
+      },
+      "gloss": "think",
+      "ipa": "kɛmɛwe",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "kemewe",
+      "steps": [
+        "ɛː > ɛ (length, nasality, tone lost)",
+        "ɛ epenthesis in the cluster km"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0135+INTENS@1010",
+        "ipa": "mupe̞",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "throw",
+      "ipa": "mupe",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "mupe",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0148+INTENS@-924",
+        "ipa": "muluɕara",
+        "language": "inanian",
+        "name": "Inanian",
+        "parentSteps": 1,
+        "protoForm": "mulut͡ɕara",
+        "protoStage": "inanian"
+      },
+      "gloss": "tie",
+      "ipa": "muluɕara",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "mulushara",
+      "steps": []
+    }
+  ],
+  "x": 758.0,
+  "y": 353.0526428222656
+}

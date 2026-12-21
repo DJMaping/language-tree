@@ -201,7 +201,7 @@ export function coinModern(m, state, node, { open, lastnu, rng, year = m.year, i
 
     // A Lastnu loan, for an open language once Lastnu exists; never for the people the word was born with (Lastnu took it from them)
     const fromLastnu = lastnu?.words?.[m.gloss];
-    if (year >= LASTNU_FROM && fromLastnu && !isOrigin && rng.bool(open)) {
+    if (year >= LASTNU_FROM && fromLastnu && !isOrigin && rng.bool(Math.sqrt(open))) {
         const form = adapt(parseWord(fromLastnu.ipa), state);
         return base(form, {
             id: `modern:${m.gloss}:lastnu`,

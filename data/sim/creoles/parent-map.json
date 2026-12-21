@@ -1,0 +1,302 @@
+{
+  "_readme": "Which chart language stands for each parent of each proposed creole. The sim's own languages have no words; the word engine has them only for chart languages, so each is stood for by the 1765 language of the nearest canon town of its people.",
+  "parents": [
+    {
+      "index": 0,
+      "lexifier": {
+        "chart": "suenan",
+        "how": "the 1765 language of Zarvundon (nearest canon town of Irasumi to where the sim put Tushupa)",
+        "name": "Tushupa",
+        "people": "Irasumi",
+        "simId": "sim-27085",
+        "x": 681.8246459960938,
+        "y": 397.4630432128906
+      },
+      "substrate": {
+        "chart": null,
+        "how": "forager-19 has no chart relative; its words are invented here on the sounds of isarian (Damsiri), the nearest chart language",
+        "name": "a forager-19 language (sim-30742)",
+        "people": "forager-19",
+        "phonologyFrom": "isarian",
+        "simId": "sim-30742"
+      }
+    },
+    {
+      "index": 1,
+      "lexifier": {
+        "chart": "lhicurai",
+        "how": "named on the chart",
+        "name": "Lhicurai",
+        "people": "Ankusano-Elaian"
+      },
+      "substrate": {
+        "chart": "sadainite",
+        "how": "the 1765 language of Sivona (Kuhn), the nearest town of that people to the creole",
+        "name": "Bylarrode",
+        "people": "Kuhn",
+        "simId": null
+      }
+    },
+    {
+      "index": 2,
+      "lexifier": {
+        "chart": "suenan",
+        "how": "the 1765 language of Zarvundon (nearest canon town of Irasumi to where the sim put Tushupa)",
+        "name": "Tushupa",
+        "people": "Irasumi",
+        "simId": "sim-27085",
+        "x": 681.8246459960938,
+        "y": 397.4630432128906
+      },
+      "substrate": {
+        "chart": "dahen",
+        "how": "the 1765 language of Qianzo (Dahen-Kino), the nearest town of that people to the creole",
+        "name": "a Dahen-Kino language (sim-27505)",
+        "people": "Dahen-Kino",
+        "simId": "sim-27505"
+      }
+    },
+    {
+      "index": 3,
+      "lexifier": {
+        "chart": "estijan",
+        "how": "the 1765 language of Fazraba (nearest canon town of Alzuria-Ayuman to where the sim put Pre-Estijan)",
+        "name": "Pre-Estijan",
+        "people": "Alzuria-Ayuman",
+        "simId": "sim-33412",
+        "x": 665.4696655273438,
+        "y": 121.22486877441406
+      },
+      "substrate": {
+        "chart": "ayrean",
+        "how": "the 1765 language of Togoro (Irasumi), the nearest town of that people to the creole",
+        "name": "a Irasumi language (sim-33672)",
+        "people": "Irasumi",
+        "simId": "sim-33672"
+      }
+    },
+    {
+      "index": 4,
+      "lexifier": {
+        "chart": "sianan",
+        "how": "the 1765 language of Mangiwa (nearest canon town of Alzuria-Ayuman to where the sim put Pre-Sianan)",
+        "name": "Pre-Sianan",
+        "people": "Alzuria-Ayuman",
+        "simId": "sim-30444",
+        "x": 617.5097045898438,
+        "y": 163.86422729492188
+      },
+      "substrate": {
+        "chart": null,
+        "how": "forager-79 has no chart relative; its words are invented here on the sounds of ersuckl (Naliti), the nearest chart language",
+        "name": "a forager-79 language (sim-30162)",
+        "people": "forager-79",
+        "phonologyFrom": "ersuckl",
+        "simId": "sim-30162"
+      }
+    },
+    {
+      "index": 5,
+      "lexifier": {
+        "chart": "lhicurai",
+        "how": "named on the chart",
+        "name": "Lhicurai",
+        "people": "Ankusano-Elaian"
+      },
+      "substrate": {
+        "chart": null,
+        "how": "forager-246 has no chart relative; its words are invented here on the sounds of anymnan (Enorva), the nearest chart language",
+        "name": "a forager-246 language (sim-30731)",
+        "people": "forager-246",
+        "phonologyFrom": "anymnan",
+        "simId": "sim-30731"
+      }
+    },
+    {
+      "index": 6,
+      "lexifier": {
+        "chart": "sianan",
+        "how": "the 1765 language of Mangiwa (nearest canon town of Alzuria-Ayuman to where the sim put Pre-Sianan)",
+        "name": "Pre-Sianan",
+        "people": "Alzuria-Ayuman",
+        "simId": "sim-30444",
+        "x": 617.5097045898438,
+        "y": 163.86422729492188
+      },
+      "substrate": {
+        "chart": "ayrean",
+        "how": "the 1765 language of Kokema (Irasumi), the nearest town of that people to the creole",
+        "name": "a Irasumi language (sim-32606)",
+        "people": "Irasumi",
+        "simId": "sim-32606"
+      }
+    },
+    {
+      "index": 7,
+      "lexifier": {
+        "chart": "suenan",
+        "how": "the 1765 language of Zarvundon (nearest canon town of Irasumi to where the sim put Hehupwash)",
+        "name": "Hehupwash",
+        "people": "Irasumi",
+        "simId": "sim-29712",
+        "x": 670.0196533203125,
+        "y": 392.26654052734375
+      },
+      "substrate": {
+        "chart": null,
+        "how": "forager-19 has no chart relative; its words are invented here on the sounds of isarian (Damsiri), the nearest chart language",
+        "name": "a forager-19 language (sim-29031)",
+        "people": "forager-19",
+        "phonologyFrom": "isarian",
+        "simId": "sim-29031"
+      }
+    },
+    {
+      "index": 8,
+      "lexifier": {
+        "chart": "suenan",
+        "how": "the 1765 language of Zarvundon (nearest canon town of Irasumi to where the sim put Tushupa)",
+        "name": "Tushupa",
+        "people": "Irasumi",
+        "simId": "sim-27085",
+        "x": 681.8246459960938,
+        "y": 397.4630432128906
+      },
+      "substrate": {
+        "chart": "wan",
+        "how": "the 1765 language of Zitbajo (Dahen-Kino), the nearest town of that people to the creole",
+        "name": "Tsazhin",
+        "people": "Dahen-Kino",
+        "simId": null
+      }
+    },
+    {
+      "index": 9,
+      "lexifier": {
+        "chart": "inanian",
+        "how": "the 1765 language of Syntar (nearest canon town of Casa-Mahean to where the sim put Shamapale)",
+        "name": "Shamapale",
+        "people": "Casa-Mahean",
+        "simId": "sim-25850",
+        "x": 802.34765625,
+        "y": 320.2407531738281
+      },
+      "substrate": {
+        "chart": "jshainian",
+        "how": "the 1765 language of Chavira (Alzuria-Ayuman), the nearest town of that people to the creole",
+        "name": "a Alzuria-Ayuman language (sim-31212)",
+        "people": "Alzuria-Ayuman",
+        "simId": "sim-31212"
+      }
+    },
+    {
+      "index": 10,
+      "lexifier": {
+        "chart": "suenan",
+        "how": "the 1765 language of Zarvundon (nearest canon town of Irasumi to where the sim put Tushupa)",
+        "name": "Tushupa",
+        "people": "Irasumi",
+        "simId": "sim-27085",
+        "x": 681.8246459960938,
+        "y": 397.4630432128906
+      },
+      "substrate": {
+        "chart": "wan",
+        "how": "the 1765 language of Zitbajo (Dahen-Kino), the nearest town of that people to the creole",
+        "name": "Tsawanu",
+        "people": "Dahen-Kino",
+        "simId": null
+      }
+    },
+    {
+      "index": 11,
+      "lexifier": {
+        "chart": "dahen",
+        "how": "named on the chart",
+        "name": "Dahen",
+        "people": "Dahen-Kino"
+      },
+      "substrate": {
+        "chart": "ayrean",
+        "how": "the 1765 language of Walsi (Irasumi), the nearest town of that people to the creole",
+        "name": "Pre-Sanagaran",
+        "people": "Irasumi",
+        "simId": null
+      }
+    },
+    {
+      "index": 12,
+      "lexifier": {
+        "chart": "suenan",
+        "how": "the 1765 language of Zarvundon (nearest canon town of Irasumi to where the sim put Tushupa)",
+        "name": "Tushupa",
+        "people": "Irasumi",
+        "simId": "sim-27085",
+        "x": 681.8246459960938,
+        "y": 397.4630432128906
+      },
+      "substrate": {
+        "chart": null,
+        "how": "forager-19 has no chart relative; its words are invented here on the sounds of isarian (Damsiri), the nearest chart language",
+        "name": "a forager-19 language (sim-28718)",
+        "people": "forager-19",
+        "phonologyFrom": "isarian",
+        "simId": "sim-28718"
+      }
+    },
+    {
+      "index": 13,
+      "lexifier": {
+        "chart": "sianan",
+        "how": "the 1765 language of Mangiwa (nearest canon town of Alzuria-Ayuman to where the sim put Pre-Sianan)",
+        "name": "Pre-Sianan",
+        "people": "Alzuria-Ayuman",
+        "simId": "sim-30444",
+        "x": 617.5097045898438,
+        "y": 163.86422729492188
+      },
+      "substrate": {
+        "chart": "lhicurai",
+        "how": "the 1765 language of Teeneval (Ankusano-Elaian), the nearest town of that people to the creole",
+        "name": "Kupakaka",
+        "people": "Ankusano-Elaian",
+        "simId": null
+      }
+    },
+    {
+      "index": 14,
+      "lexifier": {
+        "chart": "sianan",
+        "how": "the 1765 language of Mangiwa (nearest canon town of Alzuria-Ayuman to where the sim put Pre-Sianan)",
+        "name": "Pre-Sianan",
+        "people": "Alzuria-Ayuman",
+        "simId": "sim-30444",
+        "x": 617.5097045898438,
+        "y": 163.86422729492188
+      },
+      "substrate": {
+        "chart": "mihkose-sursian",
+        "how": "the 1765 language of Sakitho (Ankusano-Elaian), the nearest town of that people to the creole",
+        "name": "Rowili",
+        "people": "Ankusano-Elaian",
+        "simId": null
+      }
+    },
+    {
+      "index": 15,
+      "lexifier": {
+        "chart": "verusan",
+        "how": "named on the chart",
+        "name": "Verusan",
+        "people": "Alzuria-Ayuman"
+      },
+      "substrate": {
+        "chart": "ayrean",
+        "how": "the 1765 language of Kebenta (Irasumi), the nearest town of that people to the creole",
+        "name": "Pre-Sanagaran",
+        "people": "Irasumi",
+        "simId": null
+      }
+    }
+  ]
+}

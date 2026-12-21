@@ -1,0 +1,134 @@
+{
+ "country": "Palina",
+ "language": "ersuckl",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Lwopxi'i",
+   "ipa": "lwo̞pɕiʔi",
+   "meaning": "Bovana village",
+   "rank": 1,
+   "population": 0.8,
+   "lon": 41.744,
+   "lat": 34.962
+  },
+  {
+   "name": "Myuki",
+   "ipa": "mjuki",
+   "meaning": "temple",
+   "rank": 2,
+   "population": 0.4,
+   "lon": 43.162,
+   "lat": 35.861
+  },
+  {
+   "name": "Lì",
+   "ipa": "li˥",
+   "meaning": "house",
+   "rank": 3,
+   "population": 0.267,
+   "lon": 42.628,
+   "lat": 34.571
+  },
+  {
+   "name": "Kòfèi",
+   "ipa": "ko̞˥hje̞˥",
+   "meaning": "hill",
+   "rank": 4,
+   "population": 0.2,
+   "lon": 42.544,
+   "lat": 35.938
+  },
+  {
+   "name": "Xi'e",
+   "ipa": "ɕiʔi",
+   "meaning": "village",
+   "rank": 5,
+   "population": 0.16,
+   "lon": 42.376,
+   "lat": 35.218
+  },
+  {
+   "name": "It'xèilì",
+   "ipa": "itʼɕe̞˥li˥",
+   "meaning": "little donkey house",
+   "rank": 6,
+   "population": 0.133,
+   "lon": 43.077,
+   "lat": 34.918
+  },
+  {
+   "name": "Mapxi'i",
+   "ipa": "mapɕiʔi",
+   "meaning": "shark village",
+   "rank": 7,
+   "population": 0.114,
+   "lon": 41.973,
+   "lat": 35.973
+  },
+  {
+   "name": "Nra'wot'u",
+   "ipa": "ɳaʔwo̞tʼu",
+   "meaning": "locust road",
+   "rank": 8,
+   "population": 0.1,
+   "lon": 42.513,
+   "lat": 33.928
+  },
+  {
+   "name": "Pòwlyèilì",
+   "ipa": "po̞˥wlje̞˥li˥",
+   "meaning": "place of thorn house",
+   "rank": 9,
+   "population": 0.089,
+   "lon": 42.047,
+   "lat": 34.281
+  },
+  {
+   "name": "Nyèi'yèimyuki",
+   "ipa": "nje̞˥ʔje̞˥mjuki",
+   "meaning": "straightness temple",
+   "rank": 10,
+   "population": 0.08,
+   "lon": 41.722,
+   "lat": 35.438
+  },
+  {
+   "name": "T'woowoxihwò",
+   "ipa": "tʼwo̞ːwo̞ɕihwo̞˥",
+   "meaning": "snail field",
+   "rank": 11,
+   "population": 0.073,
+   "lon": 42.997,
+   "lat": 36.536
+  },
+  {
+   "name": "T'ifwò",
+   "ipa": "ɕihwo̞˥",
+   "meaning": "field",
+   "rank": 12,
+   "population": 0.067,
+   "lon": 41.891,
+   "lat": 33.747
+  },
+  {
+   "name": "Pàxihwò",
+   "ipa": "pa˥ɕihwo̞˥",
+   "meaning": "weak field",
+   "rank": 13,
+   "population": 0.062,
+   "lon": 42.222,
+   "lat": 34.825
+  },
+  {
+   "name": "It't'wot'u",
+   "ipa": "itʼtʼwo̞tʼu",
+   "meaning": "little side road",
+   "rank": 14,
+   "population": 0.057,
+   "lon": 42.403,
+   "lat": 36.412
+  }
+ ]
+}

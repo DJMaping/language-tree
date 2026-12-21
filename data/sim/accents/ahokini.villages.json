@@ -1,0 +1,116 @@
+{
+ "country": "Ahokini",
+ "language": "ashani",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 2,
+ "villages": [
+  {
+   "name": "Shénikí̃maraká",
+   "ipa": "ʃe˦nikĩ˦maraka˦",
+   "meaning": "place well",
+   "rank": 3,
+   "population": 1.267,
+   "lon": -152.412,
+   "lat": -17.113
+  },
+  {
+   "name": "Rukūliyi",
+   "ipa": "ruku˨liji",
+   "meaning": "fly (insect) village",
+   "rank": 4,
+   "population": 0.95,
+   "lon": -148.254,
+   "lat": -17.455
+  },
+  {
+   "name": "Shú",
+   "ipa": "ʃu˦",
+   "meaning": "house",
+   "rank": 5,
+   "population": 0.76,
+   "lon": -152.593,
+   "lat": -18.639
+  },
+  {
+   "name": "Lityi",
+   "ipa": "liji",
+   "meaning": "village",
+   "rank": 6,
+   "population": 0.633,
+   "lon": -151.281,
+   "lat": -17.523
+  },
+  {
+   "name": "Mishákáliyi",
+   "ipa": "miʃa˦ka˦liji",
+   "meaning": "hay village",
+   "rank": 7,
+   "population": 0.543,
+   "lon": -153.031,
+   "lat": -17.854
+  },
+  {
+   "name": "Tōmuwi",
+   "ipa": "to̞˨muwi",
+   "meaning": "bright hill",
+   "rank": 8,
+   "population": 0.475,
+   "lon": -148.833,
+   "lat": -16.812
+  },
+  {
+   "name": "Akìwi",
+   "ipa": "aki˩wi",
+   "meaning": "lame hill",
+   "rank": 9,
+   "population": 0.422,
+   "lon": -148.221,
+   "lat": -15.52
+  },
+  {
+   "name": "Rukí̃maraká",
+   "ipa": "rukĩ˦maraka˦",
+   "meaning": "Odva well",
+   "rank": 10,
+   "population": 0.38,
+   "lon": -153.9,
+   "lat": -17.687
+  },
+  {
+   "name": "Wurishú",
+   "ipa": "wuriʃu˦",
+   "meaning": "arid house",
+   "rank": 11,
+   "population": 0.345,
+   "lon": -147.896,
+   "lat": -14.651
+  },
+  {
+   "name": "Sháwimu",
+   "ipa": "ʃa˦wimu",
+   "meaning": "short garden",
+   "rank": 12,
+   "population": 0.317,
+   "lon": -150.599,
+   "lat": -18.076
+  },
+  {
+   "name": "Nurakáwi",
+   "ipa": "nuraka˦wi",
+   "meaning": "straw hill",
+   "rank": 13,
+   "population": 0.292,
+   "lon": -147.491,
+   "lat": -17.222
+  },
+  {
+   "name": "Shúháshúká",
+   "ipa": "ʃu˦ha˦ʃu˦ka˦",
+   "meaning": "cloudy temple",
+   "rank": 14,
+   "population": 0.271,
+   "lon": -159.182,
+   "lat": -16.121
+  }
+ ]
+}

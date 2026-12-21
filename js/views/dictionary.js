@@ -19,12 +19,12 @@ let SCRIPTS = null;   // data/scripts.json, once loaded
 window.addEventListener(SCRIPTS_CHANGED, () => { SCRIPTS = null; });
 
 const PAGE = 120;
-const POS = { n: 'noun', v: 'verb', adj: 'adjective', adv: 'adverb', pron: 'pronoun', num: 'numeral', dem: 'demonstrative', interrog: 'interrogative', quant: 'quantifier', prep: 'adposition', adp: 'adposition', conj: 'conjunction', part: 'particle', clf: 'classifier', art: 'article' };
+export const POS = { n: 'noun', v: 'verb', adj: 'adjective', adv: 'adverb', pron: 'pronoun', num: 'numeral', dem: 'demonstrative', interrog: 'interrogative', quant: 'quantifier', prep: 'adposition', adp: 'adposition', conj: 'conjunction', part: 'particle', clf: 'classifier', art: 'article' };
 
 /** A year as the chart writes it: 850 BFA, 1397 AFA. */
 const yr = (y) => (y < 0 ? `${-y} BFA` : `${y} AFA`);
 
-function originOf(e, state, model) {
+export function originOf(e, state, model) {
     // Words for modern things (js/engine/lexicon/modern.js) say how they were made.
     // "don't", "let" and the articles: the words they were made from
     if ((e.mood || e.article || e.evidential) && e.grammaticalisedFrom) return `from “${e.grammaticalisedFrom.gloss}”${e.grammaticalisedFrom.year != null ? `, c. ${e.grammaticalisedFrom.year}` : ', inherited'}`;
@@ -116,7 +116,7 @@ export function render(el, ctx) {
             if (SCRIPTS) {
                 const l = model.byId.get(state.lang);
                 const year = Math.min(presentYear ?? 1765, model.diedOf?.(l) ?? presentYear ?? 1765);
-                script = scriptOf(SCRIPTS, state.lang, year, (x) => model.byId.get(x)?.parentId);
+                script = scriptOf(SCRIPTS, state.lang, year, (x) => model.byId.get(x)?.parentId, st);
             } else loadScripts().then((d) => { if (d && !SCRIPTS) { SCRIPTS = d; if (el.isConnected) render(el, ctx); } });
             rows = st.entries.filter((e) => !e.retired && (!e.paradigm || e.classifier || e.article || e.mood || e.evidential) && e.form?.length).map((e) => ({
                 entry: e,

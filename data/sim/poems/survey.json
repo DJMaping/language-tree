@@ -1,0 +1,3387 @@
+{
+ "_source": "every old language’s own poem (js/engine/text/poetry.js), read from scripts/engine-parity/export-verse.mjs output",
+ "summary": {
+  "languages": 183,
+  "errors": 0,
+  "device": {
+   "tonal": 91,
+   "parallel": 53,
+   "quantitative": 13,
+   "alliterative": 7,
+   "accentual": 15,
+   "syllabic": 4
+  },
+  "rhymed": 178,
+  "stress": {
+   "penultimate": 88,
+   "initial": 19,
+   "iambic": 35,
+   "antepenultimate": 3,
+   "moraicTrochee": 33,
+   "final": 5
+  },
+  "lines": 732,
+  "kept": 506,
+  "keptShare": 0.691,
+  "keptBy": {
+   "tonal": {
+    "poems": 91,
+    "lines": 364,
+    "kept": 192
+   },
+   "parallel": {
+    "poems": 53,
+    "lines": 212,
+    "kept": 212
+   },
+   "quantitative": {
+    "poems": 13,
+    "lines": 52,
+    "kept": 18
+   },
+   "alliterative": {
+    "poems": 7,
+    "lines": 28,
+    "kept": 28
+   },
+   "accentual": {
+    "poems": 15,
+    "lines": 60,
+    "kept": 43
+   },
+   "syllabic": {
+    "poems": 4,
+    "lines": 16,
+    "kept": 13
+   }
+  },
+  "noLines": []
+ },
+ "poems": [
+  {
+   "id": "proto-alzuria-ayuman",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 1,
+   "tone": 0.5132662397072278,
+   "long": 0.1253430924062214,
+   "stress": "penultimate",
+   "title": "The year turns",
+   "first": "Këlo nëbàl sorëhà"
+  },
+  {
+   "id": "proto-misosn",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "tonal",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0.8702787769784173,
+   "long": 0,
+   "stress": "penultimate",
+   "title": "Couplets",
+   "first": "Khyētharaleafá xrukhù hahlēiféfū"
+  },
+  {
+   "id": "ancient-misosn",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 1,
+   "tone": 0.48791306276336216,
+   "long": 0.17675759591927256,
+   "stress": "penultimate",
+   "title": "The sea",
+   "first": "Ghhãmpue ghhearù hëthyaaryèi"
+  },
+  {
+   "id": "cappn",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 2,
+   "tone": 0.4860532889258951,
+   "long": 0.0031223980016652788,
+   "stress": "penultimate",
+   "title": "The battle",
+   "first": "Chearèi chexu xãmpyeixar"
+  },
+  {
+   "id": "evhalis-alqiran",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 2,
+   "tone": 0.4017777777777778,
+   "long": 0.0071111111111111115,
+   "stress": "penultimate",
+   "title": "The sea",
+   "first": "Sèihà shexaxei savàth"
+  },
+  {
+   "id": "proto-hujan",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "tonal",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0.5156794425087108,
+   "long": 0.0272938443670151,
+   "stress": "penultimate",
+   "title": "Couplets",
+   "first": "Heahlfèfu chethearaleafà xehehrughwu"
+  },
+  {
+   "id": "old-iroan",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.48984468339307047,
+   "long": 0.005120327700972862,
+   "stress": "penultimate",
+   "title": "The year turns",
+   "first": "Syèhà cheghaaghaf xwakha"
+  },
+  {
+   "id": "threch",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 1,
+   "tone": 0.43435126337002017,
+   "long": 0.05115485971167261,
+   "stress": "penultimate",
+   "title": "A lament",
+   "first": "Chãmpue fèhknrèfu chearè"
+  },
+  {
+   "id": "proto-alzurian",
+   "device": "quantitative",
+   "chosen": "quantitative",
+   "eligible": [
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 2,
+   "tone": 0,
+   "long": 0.16168074902945878,
+   "stress": "penultimate",
+   "title": "The sea",
+   "first": "Shliwe buuno sinerarlyena"
+  },
+  {
+   "id": "proto-kaalsite",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 1,
+   "tone": 0.6128369118318867,
+   "long": 0.21676564641388762,
+   "stress": "penultimate",
+   "title": "Praise of the gods",
+   "first": "Lyèish srorwo sèmoreihàn"
+  },
+  {
+   "id": "ancient-kaalsite",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 1,
+   "tone": 0.5603833865814697,
+   "long": 0.30083067092651755,
+   "stress": "penultimate",
+   "title": "A lament",
+   "first": "Sreewo shlohoh lyèish kheryehshèinr"
+  },
+  {
+   "id": "old-kaalsite",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0.5559958289885297,
+   "long": 0.30156412930135557,
+   "stress": "penultimate",
+   "title": "Praise of the gods",
+   "first": "Srë thyeshef fùudyworehàa"
+  },
+  {
+   "id": "middle-kaalsite",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 1,
+   "tone": 0.5723757937990288,
+   "long": 0.24505042958535675,
+   "stress": "penultimate",
+   "title": "Praise of the gods",
+   "first": "Sreiei ryeh u fùudyworehàa"
+  },
+  {
+   "id": "azatin",
+   "device": "quantitative",
+   "chosen": "quantitative",
+   "eligible": [
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 0,
+   "tone": 0,
+   "long": 0.22146118721461186,
+   "stress": "penultimate",
+   "title": "A lament",
+   "first": "Loo faugra hroowo kerishinra"
+  },
+  {
+   "id": "proto-ukhdari",
+   "device": "quantitative",
+   "chosen": "quantitative",
+   "eligible": [
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 2,
+   "tone": 0,
+   "long": 0.2813497492020064,
+   "stress": "penultimate",
+   "title": "The battle",
+   "first": "Roowo rachamrum rikwuwohna"
+  },
+  {
+   "id": "classical-ukhdari",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.651303441084463,
+   "long": 0.2091762252346194,
+   "stress": "penultimate",
+   "title": "Praise of the gods",
+   "first": "Roo ryèshy rirebàreryèn"
+  },
+  {
+   "id": "old-ukhdari",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0.6303101820633851,
+   "long": 0.25269723533378285,
+   "stress": "penultimate",
+   "title": "Praise of the gods",
+   "first": "Roo mìd rara waboràn"
+  },
+  {
+   "id": "middle-ukhdari",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 1,
+   "tone": 0.5688922610015175,
+   "long": 0.23808801213960545,
+   "stress": "penultimate",
+   "title": "The year turns",
+   "first": "Roo rwòhu ixaraaryèn"
+  },
+  {
+   "id": "western-alzurian",
+   "device": "quantitative",
+   "chosen": "quantitative",
+   "eligible": [
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 2,
+   "tone": 0,
+   "long": 0.2733747260774288,
+   "stress": "penultimate",
+   "title": "A lament",
+   "first": "Roowo ri shyampwi shyinra"
+  },
+  {
+   "id": "old-fravala",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0,
+   "long": 0.2727906571378769,
+   "stress": "penultimate",
+   "title": "Couplets",
+   "first": "Roowo nau ixeraaryena"
+  },
+  {
+   "id": "southern-vasconian",
+   "device": "alliterative",
+   "chosen": "alliterative",
+   "eligible": [
+    "alliterative",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0,
+   "long": 0,
+   "stress": "initial",
+   "title": "The sea",
+   "first": "Eisrorwo hmakwo pha jlyabhamlyaswonya | eisrorwo hmakwo buno syimorehanya"
+  },
+  {
+   "id": "old-vascohn",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "tonal",
+    "alliterative",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0.6905929558626839,
+   "long": 0,
+   "stress": "initial",
+   "title": "Couplets",
+   "first": "Eisrorwo hòhf syinryarlyèny"
+  },
+  {
+   "id": "middle-vascohn",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "alliterative",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 1,
+   "tone": 0.6931767833407178,
+   "long": 0,
+   "stress": "initial",
+   "title": "The year turns",
+   "first": "Esrorwo phhyë̀ly syinryarlyë̀ny"
+  },
+  {
+   "id": "nasucisan",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0.5106285714285714,
+   "long": 0.1929142857142857,
+   "stress": "penultimate",
+   "title": "Couplets",
+   "first": "Xahùf khenrar khethearaleafà"
+  },
+  {
+   "id": "ecossian",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 1,
+   "tone": 0.4915514592933948,
+   "long": 0.18399044205495818,
+   "stress": "penultimate",
+   "title": "The year turns",
+   "first": "Nabàl hyeifkabooreihà"
+  },
+  {
+   "id": "classical-easuhuran",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 2,
+   "tone": 0.44492821840433044,
+   "long": 0.1906330901388562,
+   "stress": "penultimate",
+   "title": "The sea",
+   "first": "Khaapue habàth thearàrę̀"
+  },
+  {
+   "id": "old-easuhuran",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 1,
+   "tone": 0.42444427232592363,
+   "long": 0.19231662923088838,
+   "stress": "penultimate",
+   "title": "A lament",
+   "first": "Hę̀k khealamàk khè"
+  },
+  {
+   "id": "saetnde",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 1,
+   "tone": 0.4096892138939671,
+   "long": 0.19981718464351006,
+   "stress": "penultimate",
+   "title": "The battle",
+   "first": "Kirishèh kàp khuu ràro"
+  },
+  {
+   "id": "southern-saetnde",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 2,
+   "tone": 0.4589381999170469,
+   "long": 0.26565740356698464,
+   "stress": "penultimate",
+   "title": "The year turns",
+   "first": "Nëpàr shethrethà rëraa"
+  },
+  {
+   "id": "nitrans",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 1,
+   "tone": 0.46153846153846156,
+   "long": 0.21667012233049968,
+   "stress": "penultimate",
+   "title": "The sea",
+   "first": "Krithràarèh hnri thrakruuri"
+  },
+  {
+   "id": "old-emaran",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 2,
+   "tone": 0.49274160099543757,
+   "long": 0.21173786810452094,
+   "stress": "penultimate",
+   "title": "A lament",
+   "first": "Hraphahoth ykèiro thoki"
+  },
+  {
+   "id": "old-lycroan",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.49388347501555047,
+   "long": 0.21210864607091023,
+   "stress": "penultimate",
+   "title": "The year turns",
+   "first": "Hihahoth ykèiro nipàr"
+  },
+  {
+   "id": "vestorian",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 1,
+   "tone": 0.430019120458891,
+   "long": 0,
+   "stress": "penultimate",
+   "title": "The year turns",
+   "first": "Nëpàr këmëkow orà"
+  },
+  {
+   "id": "northern-saetnde",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 1,
+   "tone": 0.4077581496995083,
+   "long": 0.23893644144964488,
+   "stress": "penultimate",
+   "title": "The sea",
+   "first": "Ëpàth shahahpë krethràhahtrrę̀"
+  },
+  {
+   "id": "seubi",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0.4095376774663269,
+   "long": 0.23698580269384784,
+   "stress": "penultimate",
+   "title": "Couplets",
+   "first": "Ywàth krinryeieixryetrrę̀"
+  },
+  {
+   "id": "vulime",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0.4115992970123023,
+   "long": 0.23145869947275924,
+   "stress": "penultimate",
+   "title": "Couplets",
+   "first": "Nęhlei xeiporà"
+  },
+  {
+   "id": "yaxuto-vulime",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "tonal",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0.4129632882487265,
+   "long": 0,
+   "stress": "penultimate",
+   "title": "Couplets",
+   "first": "Nęhei heiporà"
+  },
+  {
+   "id": "kidobu-vulime",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.4117131334385411,
+   "long": 0.22970366473785728,
+   "stress": "penultimate",
+   "title": "The battle",
+   "first": "Kreimàr hethrethà mkëëxę"
+  },
+  {
+   "id": "surtan",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 1,
+   "tone": 0.4551738158162228,
+   "long": 0,
+   "stress": "penultimate",
+   "title": "The sea",
+   "first": "Magwo shearrù thearràyę̀"
+  },
+  {
+   "id": "yvian",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "tonal",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0.43590243902439024,
+   "long": 0.0003902439024390244,
+   "stress": "penultimate",
+   "title": "Couplets",
+   "first": "Rennyę̀f hwa"
+  },
+  {
+   "id": "northern-yvian",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "tonal",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0.41606246514221973,
+   "long": 0.00018590816136828406,
+   "stress": "penultimate",
+   "title": "Couplets",
+   "first": "Yothyę̀sh ryeye shethearaleathà"
+  },
+  {
+   "id": "old-estijan",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "tonal",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0.4576196101594802,
+   "long": 0.00014766686355581807,
+   "stress": "penultimate",
+   "title": "Couplets",
+   "first": "Yuthyę̀sh ryeye shethearaleafà"
+  },
+  {
+   "id": "middle-estijan",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 1,
+   "tone": 0.458968347010551,
+   "long": 0.01773153575615475,
+   "stress": "penultimate",
+   "title": "A lament",
+   "first": "Yę̀k shealamàk bam"
+  },
+  {
+   "id": "southern-yvian",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 2,
+   "tone": 0.42353384876485006,
+   "long": 0.00018857250612860644,
+   "stress": "penultimate",
+   "title": "A lament",
+   "first": "Rè yę̀k shethearaleafà"
+  },
+  {
+   "id": "qefih",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "tonal",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0.43934619929105945,
+   "long": 0,
+   "stress": "penultimate",
+   "title": "Couplets",
+   "first": "Roma phealaxa"
+  },
+  {
+   "id": "femere",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "tonal",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0.42651611728282646,
+   "long": 0,
+   "stress": "penultimate",
+   "title": "Couplets",
+   "first": "Shehërlefà rănyę̀fi chmòhxi"
+  },
+  {
+   "id": "astarii",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 1,
+   "tone": 0.42762795817281235,
+   "long": 0,
+   "stress": "penultimate",
+   "title": "A lament",
+   "first": "Hyę̀kh healamàkh hè"
+  },
+  {
+   "id": "tinikakon",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 2,
+   "tone": 0.43183453237410074,
+   "long": 0,
+   "stress": "penultimate",
+   "title": "The battle",
+   "first": "Hẽnjaxa hàph htharàlyę̀"
+  },
+  {
+   "id": "varer",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "tonal",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0.43063161737860534,
+   "long": 0,
+   "stress": "penultimate",
+   "title": "Couplets",
+   "first": "Romakh phhealaxa"
+  },
+  {
+   "id": "balaroiun",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 0,
+   "tone": 0.4550995530272247,
+   "long": 0,
+   "stress": "penultimate",
+   "title": "The year turns",
+   "first": "Feamùf hexearayę̀"
+  },
+  {
+   "id": "passonin",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.5208237986270023,
+   "long": 0,
+   "stress": "penultimate",
+   "title": "Praise of the gods",
+   "first": "Sà rei raexrèfulàro"
+  },
+  {
+   "id": "west-yaela",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.37698559290727746,
+   "long": 0.058459549316586625,
+   "stress": "penultimate",
+   "title": "The year turns",
+   "first": "Ralaar chesèfu sèhà"
+  },
+  {
+   "id": "east-yaela",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "tonal",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0.5585339168490153,
+   "long": 0,
+   "stress": "penultimate",
+   "title": "Couplets",
+   "first": "Khmēfo khrehreyēh"
+  },
+  {
+   "id": "iberi",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 2,
+   "tone": 0.5121512151215122,
+   "long": 0,
+   "stress": "penultimate",
+   "title": "The year turns",
+   "first": "Rekhèthu heseararè"
+  },
+  {
+   "id": "chioan",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.49075975359342916,
+   "long": 0.005544147843942505,
+   "stress": "penultimate",
+   "title": "A lament",
+   "first": "Chearè chearolo faughear"
+  },
+  {
+   "id": "kontharian",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 2,
+   "tone": 0.5114709851551957,
+   "long": 0,
+   "stress": "penultimate",
+   "title": "The sea",
+   "first": "Syeihà ràkhu cherolo"
+  },
+  {
+   "id": "surtazian",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.5211298932384342,
+   "long": 0,
+   "stress": "penultimate",
+   "title": "The year turns",
+   "first": "Rëxshèfë khhãngaorahà"
+  },
+  {
+   "id": "unseir",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 1,
+   "tone": 0.506834420627524,
+   "long": 0.20301335818577199,
+   "stress": "penultimate",
+   "title": "The year turns",
+   "first": "Ë chëkhakhëf nëphàl drexasof"
+  },
+  {
+   "id": "kafan-iroan",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "tonal",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0.4919305724725944,
+   "long": 0.008221680876979293,
+   "stress": "penultimate",
+   "title": "Couplets",
+   "first": "Ryesnyèhf sa"
+  },
+  {
+   "id": "classical-ealdorii",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0,
+   "long": 0.2935540069686411,
+   "stress": "penultimate",
+   "title": "Couplets",
+   "first": "Roowo ireffu xepirorana"
+  },
+  {
+   "id": "old-ealdorii",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0,
+   "long": 0.29047506499645476,
+   "stress": "penultimate",
+   "title": "Couplets",
+   "first": "Rewo afe shyoshyerekukwe shyithereyefane"
+  },
+  {
+   "id": "middle-ealdorii",
+   "device": "quantitative",
+   "chosen": "quantitative",
+   "eligible": [
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 2,
+   "tone": 0,
+   "long": 0.3056980322670894,
+   "stress": "penultimate",
+   "title": "The sea",
+   "first": "Raxexfe imorane"
+  },
+  {
+   "id": "saubi",
+   "device": "quantitative",
+   "chosen": "quantitative",
+   "eligible": [
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 2,
+   "tone": 0,
+   "long": 0.28815101205367294,
+   "stress": "penultimate",
+   "title": "A lament",
+   "first": "Roowo ri khripamrauwonna"
+  },
+  {
+   "id": "ezmehn-fravelan",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0,
+   "long": 0.2950191570881226,
+   "stress": "penultimate",
+   "title": "Couplets",
+   "first": "Roowo nau ixeraaryena"
+  },
+  {
+   "id": "anchint-kaldari",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0.6145761937400046,
+   "long": 0.13342472012794152,
+   "stress": "penultimate",
+   "title": "Couplets",
+   "first": "Hxengx srorwo raraar shetheiraleafàn"
+  },
+  {
+   "id": "kaldari",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 1,
+   "tone": 0.6129401005944216,
+   "long": 0.21696387745770462,
+   "stress": "penultimate",
+   "title": "Praise of the gods",
+   "first": "U srorwo sèmoreihàn"
+  },
+  {
+   "id": "proto-vasconian",
+   "device": "alliterative",
+   "chosen": "alliterative",
+   "eligible": [
+    "alliterative",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0,
+   "long": 0,
+   "stress": "initial",
+   "title": "A lament",
+   "first": "Shira khëlamashi shinra | shappwi faugëra bhamlawona"
+  },
+  {
+   "id": "northern-vasconian",
+   "device": "alliterative",
+   "chosen": "alliterative",
+   "eligible": [
+    "alliterative",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0,
+   "long": 0,
+   "stress": "initial",
+   "title": "The sea",
+   "first": "Aatha shiloh shithëralafana | ohnra nanonëri pamëlaauwohna"
+  },
+  {
+   "id": "alzurian-vascohni",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "alliterative",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 1,
+   "tone": 0.7068218115446041,
+   "long": 0,
+   "stress": "initial",
+   "title": "A lament",
+   "first": "Eisrorwo hyèsh relwo shìnr"
+  },
+  {
+   "id": "classical-vascohn",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "alliterative",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 2,
+   "tone": 0.6902161800757745,
+   "long": 0,
+   "stress": "initial",
+   "title": "The battle",
+   "first": "Eisrorwo shàph khhryìrauswòny"
+  },
+  {
+   "id": "middle-easuhuran",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 2,
+   "tone": 0.4203964689484281,
+   "long": 0.3393216664085489,
+   "stress": "penultimate",
+   "title": "A lament",
+   "first": "Hę̀k fę̀knre xeibeheihà"
+  },
+  {
+   "id": "eastern-saetnde",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.40580242379728243,
+   "long": 0.24201248622842453,
+   "stress": "penultimate",
+   "title": "The battle",
+   "first": "Xrapaoth nëprà raakchaakrëë"
+  },
+  {
+   "id": "ezmeh",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0.4314842027920647,
+   "long": 0.20187362233651726,
+   "stress": "penultimate",
+   "title": "Couplets",
+   "first": "Hywàth kreryeeeexrëtrèirèi"
+  },
+  {
+   "id": "proto-mahen",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 1,
+   "tone": 0.5190508783937942,
+   "long": 0,
+   "stress": "penultimate",
+   "title": "The sea",
+   "first": "Chealwë sëbàth sorëhà"
+  },
+  {
+   "id": "kori-mahean",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.5197907188353048,
+   "long": 0.12989080982711557,
+   "stress": "penultimate",
+   "title": "The sea",
+   "first": "Mërę̀kh hnre khhethërlefà"
+  },
+  {
+   "id": "old-veruni",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 2,
+   "tone": 0.5193975353719763,
+   "long": 0.0013692377909630307,
+   "stress": "penultimate",
+   "title": "The battle",
+   "first": "Fogơr bhathryàrnëxëlyę̀"
+  },
+  {
+   "id": "veruni",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "tonal",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0.5189066059225512,
+   "long": 0.001366742596810934,
+   "stress": "penultimate",
+   "title": "Couplets",
+   "first": "Xhùfơ khhëryar khhethlyefà"
+  },
+  {
+   "id": "yethran",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 0,
+   "tone": 0.5607536529095104,
+   "long": 0.31120225583183797,
+   "stress": "penultimate",
+   "title": "The battle",
+   "first": "Osrëwo nelyàa shawof"
+  },
+  {
+   "id": "escaran",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0.41770479426198565,
+   "long": 0.26047565118912797,
+   "stress": "penultimate",
+   "title": "Couplets",
+   "first": "Ehë xëporàrà"
+  },
+  {
+   "id": "proto-dahen-kino",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0.6149817850637522,
+   "long": 0.14731329690346084,
+   "stress": "iambic",
+   "title": "Couplets",
+   "first": "Uhi fëfīshhī"
+  },
+  {
+   "id": "dati",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.7030468394724875,
+   "long": 0,
+   "stress": "iambic",
+   "title": "Praise of the gods",
+   "first": "Chāfā ryia ryashsyè"
+  },
+  {
+   "id": "old-dahen",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.6386363636363637,
+   "long": 0,
+   "stress": "iambic",
+   "title": "Praise of the gods",
+   "first": "Ryëtòdà pwuwu umnye"
+  },
+  {
+   "id": "old-qai-shie",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.7032742155525239,
+   "long": 0,
+   "stress": "iambic",
+   "title": "The year turns",
+   "first": "Anìnchā lyechò usyè"
+  },
+  {
+   "id": "qai",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 2,
+   "tone": 0.576529451899022,
+   "long": 0,
+   "stress": "iambic",
+   "title": "A lament",
+   "first": "Pu chyat usyè, wan na el"
+  },
+  {
+   "id": "houwian",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.5800933125972006,
+   "long": 0,
+   "stress": "antepenultimate",
+   "title": "The year turns",
+   "first": "Utùrrwu usyàn elsyè"
+  },
+  {
+   "id": "shie",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.7028194633924512,
+   "long": 0,
+   "stress": "iambic",
+   "title": "The battle",
+   "first": "Atarru xāsyì tùwa"
+  },
+  {
+   "id": "southern-shie",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0.6979545454545455,
+   "long": 0.1552272727272727,
+   "stress": "iambic",
+   "title": "Couplets",
+   "first": "Wush kūurya tùwa"
+  },
+  {
+   "id": "northern-shie",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 2,
+   "tone": 0.7029793040709574,
+   "long": 0,
+   "stress": "iambic",
+   "title": "A lament",
+   "first": "Ushā tanewe tùwa"
+  },
+  {
+   "id": "old-xia",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "tonal",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0.6406179009541118,
+   "long": 0,
+   "stress": "iambic",
+   "title": "Couplets",
+   "first": "Aye umnye"
+  },
+  {
+   "id": "wuia",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "tonal",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0.6419640827460786,
+   "long": 0.008865651284382815,
+   "stress": "iambic",
+   "title": "Couplets",
+   "first": "Ufòsh hëhèshsyè"
+  },
+  {
+   "id": "old-chu",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0.6414451261077028,
+   "long": 0.006362190411270166,
+   "stress": "iambic",
+   "title": "Praise of the gods",
+   "first": "Ryëtòtà wesh twa"
+  },
+  {
+   "id": "old-xuandai",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "tonal",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0.6427921782628467,
+   "long": 0.006366530241018645,
+   "stress": "iambic",
+   "title": "Couplets",
+   "first": "Īe wesh twa"
+  },
+  {
+   "id": "middle-dahen",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "tonal",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0.6386994088221919,
+   "long": 0,
+   "stress": "iambic",
+   "title": "Couplets",
+   "first": "Auwqū wushtò"
+  },
+  {
+   "id": "hah",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "tonal",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0.6380995680836554,
+   "long": 0,
+   "stress": "iambic",
+   "title": "Couplets",
+   "first": "Wushtò pwuwu twa"
+  },
+  {
+   "id": "upper-dahen",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 2,
+   "tone": 0.6743286299499317,
+   "long": 0.017979062357760582,
+   "stress": "moraicTrochee",
+   "title": "Praise of the gods",
+   "first": "Uhlya puhū lyetyàrye"
+  },
+  {
+   "id": "trali",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.6750056856947919,
+   "long": 0.017966795542415284,
+   "stress": "moraicTrochee",
+   "title": "The battle",
+   "first": "Kwutyì tryamqashlya uwu"
+  },
+  {
+   "id": "dahen",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.6834617664493183,
+   "long": 0,
+   "stress": "moraicTrochee",
+   "title": "The sea",
+   "first": "Wamhe rekhì hètàne"
+  },
+  {
+   "id": "liai-dahen",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.6813677870604236,
+   "long": 0,
+   "stress": "moraicTrochee",
+   "title": "The year turns",
+   "first": "Utùrwu werlya wchehè"
+  },
+  {
+   "id": "proto-kaastini",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.7539646579066607,
+   "long": 0.1837335749886724,
+   "stress": "iambic",
+   "title": "The sea",
+   "first": "'òaryenu 'ālya uwoo"
+  },
+  {
+   "id": "siaa-secssu",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0.5317604355716878,
+   "long": 0.18352994555353902,
+   "stress": "iambic",
+   "title": "Couplets",
+   "first": "Wosh nuasy'isyì"
+  },
+  {
+   "id": "siaa",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0.6879512635379061,
+   "long": 0.18411552346570398,
+   "stress": "iambic",
+   "title": "Couplets",
+   "first": "Woshū kphōolya nufyā'wa"
+  },
+  {
+   "id": "old-secssu",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.5326678765880217,
+   "long": 0.18489110707803993,
+   "stress": "iambic",
+   "title": "The sea",
+   "first": "'aryinu phy'ālya nuwuu"
+  },
+  {
+   "id": "kastini-ururo",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0.7148366606170599,
+   "long": 0.16969147005444646,
+   "stress": "iambic",
+   "title": "Couplets",
+   "first": "Wosy khwhōolya 'ùuwa"
+  },
+  {
+   "id": "proto-kino",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.610480943738657,
+   "long": 0.18557168784029038,
+   "stress": "iambic",
+   "title": "The sea",
+   "first": "'enyenu 'álya aa'e"
+  },
+  {
+   "id": "jathian",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.6032064128256514,
+   "long": 0.1454019149409931,
+   "stress": "iambic",
+   "title": "The year turns",
+   "first": "U'owa xá hëshwahāa"
+  },
+  {
+   "id": "north-jathian",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.6006576543660943,
+   "long": 0.1587504567044209,
+   "stress": "iambic",
+   "title": "The year turns",
+   "first": "Ufōkhāl 'álya 'hwa"
+  },
+  {
+   "id": "hian-liahou",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.6004749725977347,
+   "long": 0.15838509316770186,
+   "stress": "iambic",
+   "title": "The sea",
+   "first": "'woxīe wolya lye'enye"
+  },
+  {
+   "id": "old-feylau",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.6101168736303871,
+   "long": 0.16344046749452154,
+   "stress": "moraicTrochee",
+   "title": "The sea",
+   "first": "Qxúsh oanyaokhwū ah'ehī"
+  },
+  {
+   "id": "south-jathian",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "alliterative",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 1,
+   "tone": 0.6027372911482403,
+   "long": 0.11642374688944188,
+   "stress": "initial",
+   "title": "A lament",
+   "first": "Nyuchfá 'inyiwi ty'ihī"
+  },
+  {
+   "id": "oldese",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "alliterative",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 1,
+   "tone": 0.6075518969219756,
+   "long": 0.11614173228346457,
+   "stress": "initial",
+   "title": "Praise of the gods",
+   "first": "Uhí unyalya 'iiqù"
+  },
+  {
+   "id": "odu",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "alliterative",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.4462403373155306,
+   "long": 0.10137034434293746,
+   "stress": "initial",
+   "title": "The battle",
+   "first": "Tyāqáa x'alya fī'inyi"
+  },
+  {
+   "id": "danulo",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "alliterative",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.44591029023746703,
+   "long": 0.09815303430079156,
+   "stress": "initial",
+   "title": "Praise of the gods",
+   "first": "Lyënyi pwowo fūhī, wuhi wish onynyi"
+  },
+  {
+   "id": "vally",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.4464129100157867,
+   "long": 0.10278898438870374,
+   "stress": "iambic",
+   "title": "The battle",
+   "first": "Ayi xëhī 'inyafīi"
+  },
+  {
+   "id": "ywa-lirali",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.6075891842763008,
+   "long": 0.13451488298114064,
+   "stress": "iambic",
+   "title": "The sea",
+   "first": "'woxíe 'enyewe uwoo"
+  },
+  {
+   "id": "old-ywa",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.6093181818181819,
+   "long": 0.13454545454545455,
+   "stress": "iambic",
+   "title": "The year turns",
+   "first": "'wõwu lyëshō wă'ehī"
+  },
+  {
+   "id": "classical-ywa",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 2,
+   "tone": 0.6077185017026107,
+   "long": 0.13461975028376844,
+   "stress": "moraicTrochee",
+   "title": "The battle",
+   "first": "Nëshū 'alya e'we uo"
+  },
+  {
+   "id": "proto-baleen",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.6087647593097184,
+   "long": 0.1782470481380563,
+   "stress": "penultimate",
+   "title": "The year turns",
+   "first": "U'owa xá heshwahāa"
+  },
+  {
+   "id": "old-baleen",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0.6092579986385296,
+   "long": 0.17812570909916042,
+   "stress": "penultimate",
+   "title": "Couplets",
+   "first": "Uphōsh fefīshhī"
+  },
+  {
+   "id": "old-agai",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.6127206880941602,
+   "long": 0.18062471706654595,
+   "stress": "penultimate",
+   "title": "Praise of the gods",
+   "first": "Ne'ō'ā aa 'hwa"
+  },
+  {
+   "id": "middle-baleen",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 0,
+   "tone": 0.6091485507246377,
+   "long": 0.1793478260869565,
+   "stress": "penultimate",
+   "title": "A lament",
+   "first": "Nyi unya 'ihī"
+  },
+  {
+   "id": "cutrans",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 1,
+   "tone": 0.5619849844350852,
+   "long": 0.12671671854971617,
+   "stress": "iambic",
+   "title": "A lament",
+   "first": "Phho 'òryiwe uwuunu"
+  },
+  {
+   "id": "proto-kassah",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.5903013822796284,
+   "long": 0.16451393609789258,
+   "stress": "iambic",
+   "title": "The sea",
+   "first": "Asy'i phyāfí u'werri"
+  },
+  {
+   "id": "kassah",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.5756340579710145,
+   "long": 0.14923007246376813,
+   "stress": "moraicTrochee",
+   "title": "A lament",
+   "first": "Uwoo echéfá 'ryewi"
+  },
+  {
+   "id": "nolecha",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.6082917988219302,
+   "long": 0.17920253738106026,
+   "stress": "penultimate",
+   "title": "The battle",
+   "first": "Neshū xpéilya 'inyafīi"
+  },
+  {
+   "id": "troyssau-valoroto",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 1,
+   "tone": 0.6089322149172524,
+   "long": 0.17864429834504647,
+   "stress": "penultimate",
+   "title": "The year turns",
+   "first": "Wu 'álya i'wi 'ihī"
+  },
+  {
+   "id": "ankotoan",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 1,
+   "tone": 0.6092188919164396,
+   "long": 0.1784741144414169,
+   "stress": "penultimate",
+   "title": "A lament",
+   "first": "Quchfá unya 'hwa"
+  },
+  {
+   "id": "tal",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": false,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0.6094028520499108,
+   "long": 0.17624777183600712,
+   "stress": "final",
+   "title": "Couplets",
+   "first": "Wo''ō pwowo 'hwa"
+  },
+  {
+   "id": "proto-arten",
+   "device": "accentual",
+   "chosen": "accentual",
+   "eligible": [
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0,
+   "long": 0,
+   "stress": "moraicTrochee",
+   "title": "The battle",
+   "first": "Juma dyǫrrireyǫ, juma nadafaǫ"
+  },
+  {
+   "id": "western-arten",
+   "device": "accentual",
+   "chosen": "accentual",
+   "eligible": [
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0,
+   "long": 0,
+   "stress": "moraicTrochee",
+   "title": "The year turns",
+   "first": "Lu 'itatohb'a vamipiniyoh, lu patwohnyuh vamipiniyoh"
+  },
+  {
+   "id": "ancient-bayudaiar",
+   "device": "accentual",
+   "chosen": "accentual",
+   "eligible": [
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 2,
+   "tone": 0,
+   "long": 0,
+   "stress": "moraicTrochee",
+   "title": "The sea",
+   "first": "Lu chititapi r'uhataha, lu rapa puntipo"
+  },
+  {
+   "id": "old-bayudaiar",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0,
+   "long": 0,
+   "stress": "moraicTrochee",
+   "title": "Couplets",
+   "first": "Ru tuati chotahantotyo"
+  },
+  {
+   "id": "middle-bayudaiar",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": false,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0,
+   "long": 0,
+   "stress": "final",
+   "title": "Couplets",
+   "first": "Ru pyinapya ni'uatyo"
+  },
+  {
+   "id": "helisoan",
+   "device": "accentual",
+   "chosen": "accentual",
+   "eligible": [
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0,
+   "long": 0,
+   "stress": "moraicTrochee",
+   "title": "The sea",
+   "first": "Lu p'owinha faihuqon, lu p'owinha p'uleat'oshafan"
+  },
+  {
+   "id": "daisti",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0,
+   "long": 0,
+   "stress": "antepenultimate",
+   "title": "Couplets",
+   "first": "Pye halurruq byalyimyon"
+  },
+  {
+   "id": "irrans",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 1,
+   "tone": 0.432759422987436,
+   "long": 0,
+   "stress": "moraicTrochee",
+   "title": "Praise of the gods",
+   "first": "Lu rrhèrrpè minexene"
+  },
+  {
+   "id": "koeally",
+   "device": "accentual",
+   "chosen": "accentual",
+   "eligible": [
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0,
+   "long": 0,
+   "stress": "moraicTrochee",
+   "title": "A lament",
+   "first": "Lu wa'amyuhala hahiano, lu d'uaqe nano"
+  },
+  {
+   "id": "proto-casa-mahean",
+   "device": "quantitative",
+   "chosen": "quantitative",
+   "eligible": [
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0,
+   "long": 0.1521489312801655,
+   "stress": "penultimate",
+   "title": "Praise of the gods",
+   "first": "Qesne bli larunearbraa mur"
+  },
+  {
+   "id": "secsuu",
+   "device": "quantitative",
+   "chosen": "quantitative",
+   "eligible": [
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0,
+   "long": 0.23579480101219233,
+   "stress": "penultimate",
+   "title": "A lament",
+   "first": "Dizu khuhuvnaghaaraa zu"
+  },
+  {
+   "id": "casan",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.5645645645645646,
+   "long": 0,
+   "stress": "penultimate",
+   "title": "The battle",
+   "first": "Trahràw nal hub bli"
+  },
+  {
+   "id": "huan",
+   "device": "syllabic",
+   "chosen": "syllabic",
+   "eligible": [
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0,
+   "long": 0,
+   "stress": "penultimate",
+   "title": "A lament",
+   "first": "Paruwei nupifwa mutunafeilati"
+  },
+  {
+   "id": "osnealan",
+   "device": "quantitative",
+   "chosen": "quantitative",
+   "eligible": [
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 1,
+   "tone": 0,
+   "long": 0.14496768236380425,
+   "stress": "penultimate",
+   "title": "The battle",
+   "first": "Fuh lezhei le, shashah nal le"
+  },
+  {
+   "id": "proto-ankusano-elaian",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0.03654024051803885,
+   "long": 0,
+   "stress": "moraicTrochee",
+   "title": "Couplets",
+   "first": "Ugĩ lwasha vãnriganuso"
+  },
+  {
+   "id": "sakernlesi",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0,
+   "long": 0,
+   "stress": "moraicTrochee",
+   "title": "Couplets",
+   "first": "Dewara rolunala vãnariganuso"
+  },
+  {
+   "id": "kiiaavo",
+   "device": "syllabic",
+   "chosen": "syllabic",
+   "eligible": [
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": false,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0,
+   "long": 0,
+   "stress": "final",
+   "title": "A lament",
+   "first": "Myemyaha ekusha anarrikanuho"
+  },
+  {
+   "id": "ashonic",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "quantitative",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0,
+   "long": 0.14563556378791387,
+   "stress": "moraicTrochee",
+   "title": "Couplets",
+   "first": "Tiiyagusa bashegusha bãariganuso"
+  },
+  {
+   "id": "mikrolean",
+   "device": "accentual",
+   "chosen": "accentual",
+   "eligible": [
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0,
+   "long": 0,
+   "stress": "moraicTrochee",
+   "title": "The battle",
+   "first": "Arru klexfe, ba uwe"
+  },
+  {
+   "id": "old-seljan",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "tonal",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0.5386813186813186,
+   "long": 0,
+   "stress": "moraicTrochee",
+   "title": "Couplets",
+   "first": "Hirihīw mihahir hahidyar"
+  },
+  {
+   "id": "proto-tainabide",
+   "device": "accentual",
+   "chosen": "accentual",
+   "eligible": [
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 2,
+   "tone": 0,
+   "long": 0,
+   "stress": "moraicTrochee",
+   "title": "The battle",
+   "first": "Ra bal vihehuhba, ra bal gehutirmerze"
+  },
+  {
+   "id": "mintarchesee",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.7728417678039844,
+   "long": 0.06594916418594,
+   "stress": "moraicTrochee",
+   "title": "The year turns",
+   "first": "Xāmurr márkìrr múp"
+  },
+  {
+   "id": "old-zarsing",
+   "device": "accentual",
+   "chosen": "accentual",
+   "eligible": [
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0,
+   "long": 0,
+   "stress": "moraicTrochee",
+   "title": "The sea",
+   "first": "Arahya nyaremurhwe, hrreremahhe haxa"
+  },
+  {
+   "id": "middle-zarsing",
+   "device": "accentual",
+   "chosen": "accentual",
+   "eligible": [
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0,
+   "long": 0,
+   "stress": "moraicTrochee",
+   "title": "Praise of the gods",
+   "first": "Heharyalrexalmahhe snexa, pindedekyoh texa"
+  },
+  {
+   "id": "eserign",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "tonal",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0.6041288566243194,
+   "long": 0,
+   "stress": "moraicTrochee",
+   "title": "Couplets",
+   "first": "Misafi la phàvìlino"
+  },
+  {
+   "id": "proto-amnant",
+   "device": "alliterative",
+   "chosen": "alliterative",
+   "eligible": [
+    "alliterative",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0,
+   "long": 0,
+   "stress": "initial",
+   "title": "The battle",
+   "first": "Hewëgingib nimuma pilabuwede li | hewëgingib khunu khushudeyigu li"
+  },
+  {
+   "id": "rterrider",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "quantitative",
+    "alliterative",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0.09787234042553192,
+   "long": 0.08557919621749409,
+   "stress": "initial",
+   "title": "Couplets",
+   "first": "Li shıbbewël nebyiwanap bashìi"
+  },
+  {
+   "id": "classical-bewilojega",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0,
+   "long": 0,
+   "stress": "penultimate",
+   "title": "Couplets",
+   "first": "Nyefyiwonif xin li xah"
+  },
+  {
+   "id": "middle-bewilojega",
+   "device": "syllabic",
+   "chosen": "syllabic",
+   "eligible": [
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0,
+   "long": 0,
+   "stress": "penultimate",
+   "title": "Praise of the gods",
+   "first": "Shan o li nyehif, shanfih ahopwaw li kif"
+  },
+  {
+   "id": "nyttani",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "alliterative",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0,
+   "long": 0,
+   "stress": "initial",
+   "title": "Couplets",
+   "first": "Dageb tinëwo li"
+  },
+  {
+   "id": "proto-irasumi",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "quantitative",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0,
+   "long": 0.2522227421619092,
+   "stress": "iambic",
+   "title": "Couplets",
+   "first": "Ke lasheruu shorjasheshenal"
+  },
+  {
+   "id": "silans",
+   "device": "accentual",
+   "chosen": "accentual",
+   "eligible": [
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0,
+   "long": 0,
+   "stress": "iambic",
+   "title": "A lament",
+   "first": "Dhamahali khi rrarrushava, khaghurrihali khi hara"
+  },
+  {
+   "id": "kajitans",
+   "device": "quantitative",
+   "chosen": "quantitative",
+   "eligible": [
+    "quantitative",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 0,
+   "tone": 0,
+   "long": 0.3816898647324054,
+   "stress": "iambic",
+   "title": "The battle",
+   "first": "Fudhiyalu kha slikhi"
+  },
+  {
+   "id": "oyreains",
+   "device": "quantitative",
+   "chosen": "quantitative",
+   "eligible": [
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 0,
+   "tone": 0,
+   "long": 0.3324754328497894,
+   "stress": "final",
+   "title": "The year turns",
+   "first": "Ki hubarhap wuthiyal"
+  },
+  {
+   "id": "shrewa",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0,
+   "long": 0,
+   "stress": "moraicTrochee",
+   "title": "Couplets",
+   "first": "Kafiyi mapu"
+  },
+  {
+   "id": "qutoto",
+   "device": "accentual",
+   "chosen": "accentual",
+   "eligible": [
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 2,
+   "tone": 0,
+   "long": 0,
+   "stress": "iambic",
+   "title": "The sea",
+   "first": "Shihwothwoh wihwolwom, si'uwwoh hiniwom"
+  },
+  {
+   "id": "proto-quaians",
+   "device": "alliterative",
+   "chosen": "alliterative",
+   "eligible": [
+    "alliterative",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0,
+   "long": 0,
+   "stress": "initial",
+   "title": "The battle",
+   "first": "Mutwak ipa mini | mutwak ipa dinginasana"
+  },
+  {
+   "id": "paasseh",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "alliterative",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0,
+   "long": 0,
+   "stress": "initial",
+   "title": "Couplets",
+   "first": "E enahe shasuyamyewah dufya"
+  },
+  {
+   "id": "old-marame",
+   "device": "alliterative",
+   "chosen": "alliterative",
+   "eligible": [
+    "alliterative",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0,
+   "long": 0.019910986179433123,
+   "stress": "initial",
+   "title": "The year turns",
+   "first": "Hakwuwaa i ngabani tyahakwwa | hakwuwaa i ngwadi"
+  },
+  {
+   "id": "middle-marame",
+   "device": "alliterative",
+   "chosen": "alliterative",
+   "eligible": [
+    "alliterative",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0,
+   "long": 0.014949778089231487,
+   "stress": "initial",
+   "title": "The sea",
+   "first": "Muwaa i nimdida tyahakwuwa | nuywaa i ahana"
+  },
+  {
+   "id": "carth",
+   "device": "syllabic",
+   "chosen": "syllabic",
+   "eligible": [
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0,
+   "long": 0,
+   "stress": "antepenultimate",
+   "title": "Praise of the gods",
+   "first": "Neroh tosu pa peitsa, chrewe pa chatsa"
+  },
+  {
+   "id": "hepdan",
+   "device": "accentual",
+   "chosen": "accentual",
+   "eligible": [
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": false,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0,
+   "long": 0,
+   "stress": "iambic",
+   "title": "A lament",
+   "first": "Lu ewahye tyushanwashe, lu ukayefe iy'unwashe"
+  },
+  {
+   "id": "aram",
+   "device": "accentual",
+   "chosen": "accentual",
+   "eligible": [
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0,
+   "long": 0,
+   "stress": "moraicTrochee",
+   "title": "The year turns",
+   "first": "Ngeksa a tanukp'e, e a apngesetahi"
+  },
+  {
+   "id": "proto-tabber-nij",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0.6623498940428538,
+   "long": 0.05321403343536614,
+   "stress": "moraicTrochee",
+   "title": "Couplets",
+   "first": "Qèhërërinëkhsh nisërëxàarë ri"
+  },
+  {
+   "id": "tabber",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.14027680037532253,
+   "long": 0.28407224958949095,
+   "stress": "iambic",
+   "title": "Praise of the gods",
+   "first": "B'ryaa kuryëkhèe ryi ryigryëkh"
+  },
+  {
+   "id": "unwosian",
+   "device": "accentual",
+   "chosen": "accentual",
+   "eligible": [
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0,
+   "long": 0,
+   "stress": "moraicTrochee",
+   "title": "The year turns",
+   "first": "Peiku wǫ iluleinyuyuy, nuh wǫ nenuyuy"
+  },
+  {
+   "id": "tyrnotean",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 1,
+   "tone": 0.289437585733882,
+   "long": 0,
+   "stress": "moraicTrochee",
+   "title": "The year turns",
+   "first": "Tyèt nìshyękwęl ukwuyyeshy"
+  },
+  {
+   "id": "earuhty",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0,
+   "long": 0,
+   "stress": "moraicTrochee",
+   "title": "Couplets",
+   "first": "Gulesheh nge muketyut"
+  },
+  {
+   "id": "proto-zanalaric",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.3467499421697895,
+   "long": 0.45708998380754107,
+   "stress": "moraicTrochee",
+   "title": "The sea",
+   "first": "Hah kiryèieikpàaklu umyhwih"
+  },
+  {
+   "id": "proto-isu-omelic",
+   "device": "quantitative",
+   "chosen": "quantitative",
+   "eligible": [
+    "quantitative",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 0,
+   "tone": 0,
+   "long": 0.20195667365478687,
+   "stress": "moraicTrochee",
+   "title": "The battle",
+   "first": "Namlei lanepnwei humma"
+  },
+  {
+   "id": "almaglean",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": false,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0,
+   "long": 0,
+   "stress": "final",
+   "title": "Couplets",
+   "first": "Agi iligawaba hajapin"
+  },
+  {
+   "id": "fravalans",
+   "device": "parallel",
+   "chosen": "parallel",
+   "eligible": [
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 4,
+   "tone": 0,
+   "long": 0,
+   "stress": "penultimate",
+   "title": "Couplets",
+   "first": "Li'yudu pesulanayewu"
+  },
+  {
+   "id": "proto-pyrru-kanqer",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "quantitative",
+    "syllabic",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 0,
+   "tone": 0.7323845076994867,
+   "long": 0.3586094260382641,
+   "stress": "penultimate",
+   "title": "The sea",
+   "first": "Minachal ka analuu"
+  },
+  {
+   "id": "proto-kuhn",
+   "device": "quantitative",
+   "chosen": "quantitative",
+   "eligible": [
+    "quantitative",
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 0,
+   "tone": 0,
+   "long": 0.14458672875436554,
+   "stress": "moraicTrochee",
+   "title": "The year turns",
+   "first": "Lo ulha jofësyalra"
+  },
+  {
+   "id": "etolic",
+   "device": "accentual",
+   "chosen": "accentual",
+   "eligible": [
+    "accentual",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0,
+   "long": 0,
+   "stress": "iambic",
+   "title": "Praise of the gods",
+   "first": "Thaw a'tye, hwemush intya"
+  },
+  {
+   "id": "anaspan",
+   "device": "tonal",
+   "chosen": "tonal",
+   "eligible": [
+    "tonal",
+    "alliterative",
+    "parallel"
+   ],
+   "rhyme": true,
+   "lines": 4,
+   "kept": 3,
+   "tone": 0.14583333333333334,
+   "long": 0,
+   "stress": "initial",
+   "title": "The year turns",
+   "first": "Jèinj ryàmy, syàn ewumyeiw ryèif"
+  }
+ ]
+}

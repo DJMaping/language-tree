@@ -1,0 +1,13 @@
+[package]
+name = "andah-translate"
+version = "0.1.0"
+edition = "2021"
+description = "English into a language of Andah from the command line: a thin wrapper over andah-engine's translator (text::translate, the port of js/engine/text/translate.js)."
+
+[[bin]]
+name = "andah-translate"
+path = "src/main.rs"
+
+[dependencies]
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+andah-engine = { path = "../engine" }

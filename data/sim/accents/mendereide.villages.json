@@ -1,0 +1,125 @@
+{
+ "country": "Mendereide",
+ "language": "alqiran",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "Faxakhwryafi",
+   "ipa": "faɕaxʷrʲafi",
+   "meaning": "slow fence",
+   "rank": 2,
+   "population": 1.69,
+   "lon": -20.301,
+   "lat": 1.701
+  },
+  {
+   "name": "Swohnyiryaa",
+   "ipa": "swo̞nʲirʲaa",
+   "meaning": "important city",
+   "rank": 3,
+   "population": 1.127,
+   "lon": -16.935,
+   "lat": -1.66
+  },
+  {
+   "name": "Qhingaaryoryih",
+   "ipa": "qʰiŋaarʲorʲih",
+   "meaning": "toad bridge",
+   "rank": 4,
+   "population": 0.845,
+   "lon": -6.969,
+   "lat": -3.858
+  },
+  {
+   "name": "Xirohxi",
+   "ipa": "ɕiro̞ɕi",
+   "meaning": "Arechi market",
+   "rank": 5,
+   "population": 0.676,
+   "lon": -16.299,
+   "lat": -2.895
+  },
+  {
+   "name": "Phukhi",
+   "ipa": "pʰukʰi",
+   "meaning": "Nordelo temple",
+   "rank": 6,
+   "population": 0.563,
+   "lon": -20.29,
+   "lat": -0.727
+  },
+  {
+   "name": "Ukhwaryryia",
+   "ipa": "uxʷarʲrʲia",
+   "meaning": "little pollen bridge",
+   "rank": 7,
+   "population": 0.483,
+   "lon": -13.556,
+   "lat": -4.153
+  },
+  {
+   "name": "Qhafox",
+   "ipa": "qʰafoɕ",
+   "meaning": "Midulan garden",
+   "rank": 8,
+   "population": 0.422,
+   "lon": -18.183,
+   "lat": 0.467
+  },
+  {
+   "name": "Ryuryafi",
+   "ipa": "rʲurʲafi",
+   "meaning": "Odva fence",
+   "rank": 9,
+   "population": 0.376,
+   "lon": -14.474,
+   "lat": -2.769
+  },
+  {
+   "name": "Hifox",
+   "ipa": "hifoɕ",
+   "meaning": "Plagn garden",
+   "rank": 10,
+   "population": 0.338,
+   "lon": -21.471,
+   "lat": 1.81
+  },
+  {
+   "name": "Ralyafryia",
+   "ipa": "ralʲafrʲia",
+   "meaning": "muteness bridge",
+   "rank": 11,
+   "population": 0.307,
+   "lon": -18.765,
+   "lat": -1.224
+  },
+  {
+   "name": "Ryihi",
+   "ipa": "rʲihi",
+   "meaning": "house",
+   "rank": 12,
+   "population": 0.282,
+   "lon": -21.042,
+   "lat": 0.479
+  },
+  {
+   "name": "Hifiryoryih",
+   "ipa": "hifirʲorʲih",
+   "meaning": "bee bridge",
+   "rank": 13,
+   "population": 0.26,
+   "lon": -12.08,
+   "lat": -3.16
+  },
+  {
+   "name": "Ifiryia",
+   "ipa": "ifirʲia",
+   "meaning": "onion bridge",
+   "rank": 14,
+   "population": 0.241,
+   "lon": -19.532,
+   "lat": 0.408
+  }
+ ]
+}

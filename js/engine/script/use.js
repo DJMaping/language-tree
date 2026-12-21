@@ -16,6 +16,8 @@
 
 import { hydrate } from './strokes.js';
 import { writeWord, wordSvg } from './write.js';
+import { adaptStage } from './adapt.js';
+import { turnOnAdoption } from './direction.js';
 
 let cache = null;
 
@@ -68,8 +70,41 @@ export function stageInForce(data, ev, year, langId, parentOf) {
 /**
  * The stage a language wrote in `year`, with whose script it is (`via`) and
  * why. With a history, a language no event reaches is unwritten (null).
+ * Given the language's `state`, the stage is the one it writes: a script taken
+ * up from another people bent to its sounds (adapt.js).
  */
-export function scriptOf(data, langId, year, parentOf) {
+export function scriptOf(data, langId, year, parentOf, state = null) {
+    const r = scriptOfRaw(data, langId, year, parentOf);
+    if (!r || !state) return r;
+    const turn = turnOf(data, langId, r);
+    return { ...r, stage: adaptStage(r.stage, state, undefined, { turn }), ...(turn ? { turn } : {}) };
+}
+
+/** Reasons a people takes up another's script (data/history/script-history.json), as against its own or its forebears'. */
+const ADOPTED = new Set(['rule', 'neighbour', 'colony', 'religion']);
+export const TURN_SEED = 'script-direction/0001';
+/**
+ * Whether the language writes its script turned round (direction.js): the
+ * people that took the line up, this language or the forebear it has it
+ * from, drew once, by the age of the stage it took. A people writing its
+ * faith's script in the faith's homeland (the event's `homeland`,
+ * scripts/build-script-history.js) took it from no one, so never turns it.
+ */
+function turnOf(data, langId, r) {
+    const h = data.history?.languages;
+    if (!h || !r.since) return null;
+    let lang = langId, ev = (h[langId] || []).filter((e) => e.year <= r.since).pop();
+    for (let n = 0; ev && !ev.homeland && ev.reason === 'family' && ev.via && n < 30; n++) {
+        const up = (h[ev.via] || []).filter((e) => e.line === ev.line && e.year <= ev.year).pop();
+        if (!up) break;
+        lang = ev.via; ev = up;
+    }
+    if (!ev || ev.homeland || !ADOPTED.has(ev.reason)) return null;
+    const byId = data._byId || (data._byId = new Map(data.stages.map((s) => [s.id, s])));
+    const taken = stageInForce(data, ev, ev.year, lang, () => null) || byId.get(ev.tip);
+    return turnOnAdoption(taken, `${ev.line}|${lang}`, TURN_SEED);
+}
+function scriptOfRaw(data, langId, year, parentOf) {
     const h = data.history?.languages;
     if (h) {
         const events = (h[langId] || []).filter((e) => e.year <= year);
@@ -96,6 +131,7 @@ export function scriptOf(data, langId, year, parentOf) {
  * it in the language's sounds first (text/places.js readName).
  */
 export function writePassage(stage, state, words) {
+    stage = adaptStage(stage, state);
     const byId = new Map(state.entries.map((e) => [e.id, e]));
     return words.filter((w) => w.form?.length).map((w, i) => writeWord(stage, w.form, byId.get(w.entryId)?.gloss ?? null, state.phonotactics, { capital: i === 0 && !!stage.bicameral, domain: byId.get(w.entryId)?.domain ?? null }))
         .filter((x) => x.length);

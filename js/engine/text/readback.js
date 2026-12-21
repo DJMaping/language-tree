@@ -21,6 +21,7 @@ import { reduce } from '../morphology/grammaticalisation.js';
 import { spellEntry } from '../phonology/romanise.js';
 import { classFor, shortGloss, englishPast, englishPlural, relativeStrategy, complementiserFor } from './translate.js';
 import { monthNames } from '../lexicon/calendar.js';
+import { dict } from '../own.js';
 
 // (one way of writing each accented letter: ë typed as e and a diaeresis is the ë the spelling has)
 const lower = (s) => s.normalize('NFC').toLocaleLowerCase();
@@ -44,7 +45,7 @@ function likelihood(r) {
         + (r.inflected ? 1 : 0) + (!r.inflected ? (r.cell ? -0.1 : 0) : /3SG$/.test(r.cell ?? '') ? 0.2 : /3PL$/.test(r.cell ?? '') ? 0.15 : 0) + Math.min(0.6, (e.zipf ?? 0) * 100) - (e.derivedFrom || /\+/.test(e.id) ? 1 : 0) - (/^loan:/.test(e.id) ? 0.5 : 0) - (e.wider ? 0.2 : 0);
 }
 /** The person and number a reading of a noun or pronoun stands in, as a verb agrees with it ("king.NOM.SG": 3SG). */
-const PERSONS = { I: '1SG', we: '1PL', 'we (inclusive)': '1PL', 'you (sg)': '2SG', 'you (polite)': '2SG', 'you (pl)': '2PL', he: '3SG', she: '3SG', it: '3SG', they: '3PL' };
+const PERSONS = dict({ I: '1SG', we: '1PL', 'we (inclusive)': '1PL', 'you (sg)': '2SG', 'you (polite)': '2SG', 'you (pl)': '2PL', he: '3SG', she: '3SG', it: '3SG', they: '3PL' });
 const personOf = (r) => (r.entry.pos === 'pron' ? PERSONS[r.entry.gloss] ?? null : r.entry.pos === 'n' ? (/(^|\.)PL$/.test(r.cell ?? '') ? '3PL' : '3SG') : null);
 /** A verb in a form that says who and when ("see-PST.3SG"): a clause has one. */
 const finite = (r) => r?.entry.pos === 'v' && /\d(SG|PL)|^IMP|^PROH/.test(r.cell ?? '');
@@ -271,6 +272,20 @@ export function readBack(state, text) {
                 .filter((x) => x.r).sort((a, b) => weigh(b.w, b.r) - weigh(a.w, a.r))[0];
             if (best) best.w.readings = [best.r, ...best.w.readings.filter((r) => r !== best.r)];
         }
+        // a word that is also a conjunction, opening a clause between two verbs with no other joining word, joins them: "and",
+        // not "with" (the comitative grows into "and" in about half of Earth's languages, Stassen 2000, WALS 63A; then one
+        // word is both, and only its place tells them apart: inside a clause, "came with the people who wept", it is "with")
+        words.forEach((w, i) => {
+            const top = w.readings[0];
+            if (!top || w.join || top.entry.pos === 'conj' || top.entry.pos === 'v' || !(i > 0 && words[i - 1].clause !== w.clause)) return;
+            const r = w.readings.find((x) => x.entry.pos === 'conj' && !x.cell);
+            if (!r) return;
+            const vb = words.slice(0, i).findLastIndex((x) => finite(x.readings[0]));
+            const va = words.findIndex((x, j) => j > i && finite(x.readings[0]));
+            if (vb < 0 || va < 0) return;
+            if (words.some((x, j) => j > vb && j < va && j !== i && (x.join || x.readings[0]?.entry.pos === 'conj'))) return;
+            w.readings = [r, ...w.readings.filter((x) => x !== r)];
+        });
         // a verb agrees with its subject: where the verb's reading is in another person or number, the reading that agrees, of the same verb first
         // ("'yẽ" after "the king" is "was", not "had" of many); the subject the first noun or pronoun not in an oblique case, after the verb where it comes first
         const verbFirst = /^V/.test(order);

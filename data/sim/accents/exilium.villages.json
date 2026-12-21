@@ -1,0 +1,125 @@
+{
+ "country": "Exilium",
+ "language": "exilian",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "Torirolil",
+   "ipa": "to̞riro̞lil",
+   "meaning": "alive house",
+   "rank": 2,
+   "population": 1.02,
+   "lon": 99.08,
+   "lat": -50.683
+  },
+  {
+   "name": "Rolil",
+   "ipa": "ro̞lil",
+   "meaning": "house",
+   "rank": 3,
+   "population": 0.68,
+   "lon": 102.605,
+   "lat": -46.161
+  },
+  {
+   "name": "Fye",
+   "ipa": "fje̞",
+   "meaning": "village",
+   "rank": 4,
+   "population": 0.51,
+   "lon": 99.622,
+   "lat": -49.22
+  },
+  {
+   "name": "Rofye",
+   "ipa": "ro̞fje̞",
+   "meaning": "Odva village",
+   "rank": 5,
+   "population": 0.408,
+   "lon": 104.282,
+   "lat": -43.065
+  },
+  {
+   "name": "Ka",
+   "ipa": "ka",
+   "meaning": "bridge",
+   "rank": 6,
+   "population": 0.34,
+   "lon": 106.875,
+   "lat": -47.189
+  },
+  {
+   "name": "Rohlerini",
+   "ipa": "ro̞ɬe̞rini",
+   "meaning": "pine fence",
+   "rank": 7,
+   "population": 0.291,
+   "lon": 99.279,
+   "lat": -46.102
+  },
+  {
+   "name": "Larolil",
+   "ipa": "laro̞lil",
+   "meaning": "bird house",
+   "rank": 8,
+   "population": 0.255,
+   "lon": 104.129,
+   "lat": -44.85
+  },
+  {
+   "name": "Lahyerolil",
+   "ipa": "lahje̞ro̞lil",
+   "meaning": "place of lizard house",
+   "rank": 9,
+   "population": 0.227,
+   "lon": 106.021,
+   "lat": -49.084
+  },
+  {
+   "name": "Sobrarolil",
+   "ipa": "so̞braro̞lil",
+   "meaning": "proud house",
+   "rank": 10,
+   "population": 0.204,
+   "lon": 101.7,
+   "lat": -44.592
+  },
+  {
+   "name": "Fri'lofye",
+   "ipa": "friʔlo̞fje̞",
+   "meaning": "forest village",
+   "rank": 11,
+   "population": 0.185,
+   "lon": 104.041,
+   "lat": -48.243
+  },
+  {
+   "name": "Abrerini",
+   "ipa": "abre̞rini",
+   "meaning": "strange fence",
+   "rank": 12,
+   "population": 0.17,
+   "lon": 106.498,
+   "lat": -44.116
+  },
+  {
+   "name": "Peka",
+   "ipa": "peka",
+   "meaning": "Nordelo bridge",
+   "rank": 13,
+   "population": 0.157,
+   "lon": 108.739,
+   "lat": -48.011
+  },
+  {
+   "name": "Momifye",
+   "ipa": "mo̞mifje̞",
+   "meaning": "pepper village",
+   "rank": 14,
+   "population": 0.146,
+   "lon": 106.999,
+   "lat": -45.675
+  }
+ ]
+}

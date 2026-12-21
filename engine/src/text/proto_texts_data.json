@@ -1,0 +1,66 @@
+{
+ "SHORT_TEXTS": [
+  {
+   "id": "pot",
+   "title": "A maker's mark on a pot",
+   "medium": "pot",
+   "en": "I made this pot."
+  },
+  {
+   "id": "pot2",
+   "title": "An owner's mark on a pot",
+   "medium": "pot",
+   "en": "This pot is the old man's."
+  },
+  {
+   "id": "pot3",
+   "title": "A mark on a jar",
+   "medium": "pot",
+   "en": "This pot holds water."
+  },
+  {
+   "id": "grave",
+   "title": "A grave marker",
+   "medium": "stone",
+   "en": "The old man sleeps here."
+  },
+  {
+   "id": "stone",
+   "title": "A marker stone",
+   "medium": "stone",
+   "en": "This is the stone of the field."
+  }
+ ],
+ "LONG_TEXTS": [
+  {
+   "id": "boundary",
+   "title": "A boundary stone",
+   "medium": "stone",
+   "en": "This is the stone of the field. Do not move it. The gods see you."
+  },
+  {
+   "id": "grave",
+   "title": "A grave stone",
+   "medium": "stone",
+   "en": "Here lies the old man. He had three sons. May he sleep well."
+  },
+  {
+   "id": "king",
+   "title": "A king's building text",
+   "medium": "stone",
+   "en": "The king built this house for the gods. The house is good. The people give bread and water."
+  },
+  {
+   "id": "offering",
+   "title": "An offering",
+   "medium": "pot",
+   "en": "We give bread and water to the gods. The gods are good. Give us rain."
+  },
+  {
+   "id": "plain",
+   "title": "A farmer's mark",
+   "medium": "pot",
+   "en": "I made this pot. It holds water. The water is good."
+  }
+ ]
+}
