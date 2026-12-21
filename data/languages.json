@@ -9473,8 +9473,72 @@
       "toId": "raledrian",
       "year": 1549,
       "kind": "loan",
-      "label": "Lycroan mixed in heavily (DJ: mostly Emaran with lots of Lycroan; more Lycroan in the north)",
-      "strength": 3
+      "label": "Lycroan mixed in heavily (DJ: mostly Emaran with lots of Lycroan; more Lycroan in the north), arriving over time",
+      "strength": 1.0
+    },
+    {
+      "id": "b-lycroan-raledrian-1565",
+      "fromId": "lycroan",
+      "toId": "raledrian",
+      "year": 1565,
+      "kind": "loan",
+      "label": "Lycroan words keep arriving (1565)",
+      "strength": 0.8
+    },
+    {
+      "id": "b-lycroan-raledrian-1585",
+      "fromId": "lycroan",
+      "toId": "raledrian",
+      "year": 1585,
+      "kind": "loan",
+      "label": "Lycroan words keep arriving (1585)",
+      "strength": 0.6
+    },
+    {
+      "id": "b-lycroan-raledrian-1610",
+      "fromId": "lycroan",
+      "toId": "raledrian",
+      "year": 1610,
+      "kind": "loan",
+      "label": "Lycroan words keep arriving (1610)",
+      "strength": 0.45
+    },
+    {
+      "id": "b-lycroan-raledrian-1640",
+      "fromId": "lycroan",
+      "toId": "raledrian",
+      "year": 1640,
+      "kind": "loan",
+      "label": "Lycroan words keep arriving (1640)",
+      "strength": 0.3
+    },
+    {
+      "id": "b-lycroan-raledrian-1670",
+      "fromId": "lycroan",
+      "toId": "raledrian",
+      "year": 1670,
+      "kind": "loan",
+      "label": "Lycroan words keep arriving (1670)",
+      "strength": 0.2
+    },
+    {
+      "id": "b-lycroan-raledrian-1700",
+      "fromId": "lycroan",
+      "toId": "raledrian",
+      "year": 1700,
+      "kind": "loan",
+      "label": "Lycroan words keep arriving (1700)",
+      "strength": 0.15
+    },
+    {
+      "id": "b-alqiran-raledrian",
+      "fromId": "alqiran",
+      "toId": "raledrian",
+      "year": 1545,
+      "until": 1695,
+      "kind": "loan",
+      "label": "New Misos (a Taval colony, Alqiran speech) held Raledria's west, Pikvor 1545-1695 (DJ, 21 Dec 2026)",
+      "strength": 0.2
     }
   ],
   "events": [
