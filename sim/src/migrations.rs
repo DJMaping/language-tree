@@ -34,6 +34,12 @@ const EMPTY: [u8; 3] = [246, 245, 240];
 const MIN_SHARE: f64 = 0.05;
 /// tracks drawn on a year's map reach back this far
 const TRAIL: i32 = 1500;
+/// Longest believable century step on one landmass, km. Earth's fast spreads run well under this
+/// (Bantu ~1-2 km a year, the Turkic steppe and Arabic conquests at most ~1,000 km a century for the
+/// speakers' centre); a longer jump is the centre flipping between two groups, not a move.
+const MAX_STEP_KM: f64 = 1500.0;
+/// Longest believable sea crossing, km: the Polynesian voyages reached ~4,000 km (Marquesas to Hawaii).
+const MAX_CROSSING_KM: f64 = 4000.0;
 
 /// A family's centre of speakers on one landmass in one year (grid coordinates).
 #[derive(Clone, Debug)]
@@ -67,6 +73,12 @@ fn dx(a: f64, b: f64) -> f64 {
     if d > GW as f64 / 2.0 { d - GW as f64 } else if d < -(GW as f64) / 2.0 { d + GW as f64 } else { d }
 }
 
+/// Ground distance between two grid points, km.
+fn km(from: (f64, f64), to: (f64, f64)) -> f64 {
+    let lat = (90.0 - (to.1 + 0.5) * 180.0 / GH as f64).to_radians();
+    (dx(from.0, to.0) * 360.0 / GW as f64 * lat.cos()).hypot((to.1 - from.1) * 180.0 / GH as f64) * KM_PER_DEG
+}
+
 /// One step of a track: from a centre to the same family's centre a century later.
 #[derive(Clone, Debug)]
 pub struct Step { pub family: String, pub from: (f64, f64), pub to: (f64, f64), pub year: i32, pub people: f64, pub crossing: bool }
@@ -90,6 +102,8 @@ pub fn steps(run: &Run, land: &Land) -> Vec<Step> {
                     None => continue,
                 },
             };
+            // a jump past what people walk or sail in a century: a new group whose origin is unclear, no arrow
+            if km(from, (c.x, c.y)) > if crossing { MAX_CROSSING_KM } else { MAX_STEP_KM } { continue; }
             out.push(Step { family: c.family.clone(), from, to: (c.x, c.y), year: s.year, people: c.people, crossing });
         }
         prev = now;
@@ -177,11 +191,7 @@ pub fn all(run: &Run, land: &Land) -> Result<()> {
         let file = format!("{}.png", s.year);
         png(run, land, s, &st, &dir.join(&file), false)?;
         // the century's biggest moves (km on the ground, from the grid's degrees)
-        let mut moves: Vec<_> = st.iter().filter(|x| x.year == s.year).map(|x| {
-            let lat = (90.0 - (x.to.1 + 0.5) * 180.0 / GH as f64).to_radians();
-            let km = (dx(x.from.0, x.to.0) * 360.0 / GW as f64 * lat.cos()).hypot((x.to.1 - x.from.1) * 180.0 / GH as f64) * KM_PER_DEG;
-            (x, km)
-        }).collect();
+        let mut moves: Vec<_> = st.iter().filter(|x| x.year == s.year).map(|x| (x, km(x.from, x.to))).collect();
         moves.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap());
         years.push(json!({
             "year": s.year, "file": file,
@@ -190,8 +200,8 @@ pub fn all(run: &Run, land: &Land) -> Result<()> {
         eprintln!("{}", year_label(s.year));
     }
     std::fs::write(dir.join("index.json"), serde_json::to_string_pretty(&json!({
-        "_readme": "Migration arrows from the steered history run (sim/src/migrations.rs): every family's population-weighted centre of speakers on each landmass (where it holds at least minShare of the family), joined century to century; a family new to a landmass is joined to its nearest earlier centre (crossing). Each map draws the last `trail` years of tracks. tracks: every step, x and y on the 1000x500 grid. Made by `andah-sim migrations steered all`; changes no language.",
-        "minShare": MIN_SHARE, "trail": TRAIL, "years": years,
+        "_readme": "Migration arrows from the steered history run (sim/src/migrations.rs): every family's population-weighted centre of speakers on each landmass (where it holds at least minShare of the family), joined century to century; a family new to a landmass is joined to its nearest earlier centre (crossing). Steps longer than maxStepKm on one landmass, or maxCrossingKm by sea, are dropped as a centre flipping between groups. Each map draws the last `trail` years of tracks. tracks: every step, x and y on the 1000x500 grid. Made by `andah-sim migrations steered all`; changes no language.",
+        "minShare": MIN_SHARE, "trail": TRAIL, "maxStepKm": MAX_STEP_KM, "maxCrossingKm": MAX_CROSSING_KM, "years": years,
         "tracks": st.iter().map(|x| json!({ "family": x.family, "year": x.year, "from": [(x.from.0 * 10.0).round() / 10.0, (x.from.1 * 10.0).round() / 10.0], "to": [(x.to.0 * 10.0).round() / 10.0, (x.to.1 * 10.0).round() / 10.0], "people": x.people.round(), "crossing": x.crossing })).collect::<Vec<_>>(),
         "families": run.families.iter().enumerate().map(|(k, n)| json!({ "name": n, "rgb": run.stocks[k].rgb })).collect::<Vec<_>>(),
     }))?)?;

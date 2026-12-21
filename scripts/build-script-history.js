@@ -44,6 +44,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
+import { DENOMINATION } from '../js/engine/faiths.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
@@ -84,7 +85,7 @@ if (atlasAt) {
 const vetoes = fs.existsSync(path.join(root, 'data/history/script-vetoes.json')) ? read('data/history/script-vetoes.json') : [];
 
 /** The seven religions' denominations (memory: religion-taxonomy), and the script each carries (DJ, 29 Oct 2026). */
-const DENOMINATION = { Therameth: 'Kallimethra', Anakalli: 'Kallimethra', Doxis: 'Kallimethra', Suyuwira: 'Kallimethra', Kayamuya: 'Kallimethra', Oruun: 'Kelhari', 'Kelhari Veth': 'Kelhari', Thimoruun: 'Kelhari', 'Imarel Suun': 'Imarel', Rhov: 'Imarel', Tavessi: 'Imarel', 'Zovael Karesh': 'Imarel', Selvaeth: 'Imarel', Thurvael: 'Imarel', Vimanu: 'Passanu', 'Passanu Dera': 'Passanu', Anuthipa: 'Passanu', Cuetl: 'Tzinalli', Omitztli: 'Tzinalli', Paramaran: 'Srivandha', Bhavandi: 'Srivandha', 'Karmav Liao': 'Srivandha', Thessovai: 'Thessovai' };
+// DENOMINATION: js/engine/faiths.js, shared with the Liturgical languages view
 /**
  * Founding years are DJ's (29 Oct 2026); a script follows the faith `lag`
  * years after it, and never before the script exists. `tips` are the script
