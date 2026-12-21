@@ -52,7 +52,7 @@
       "year": -2900,
       "file": "-2900.png",
       "since": -3400,
-      "refugeKm2": 18041.0,
+      "refugeKm2": 29165.0,
       "enrichment": [
         {
           "ground": "highland",
@@ -60,7 +60,7 @@
         },
         {
           "ground": "island",
-          "ratio": 0.0
+          "ratio": 46.13
         },
         {
           "ground": "forest or jungle",
@@ -72,13 +72,17 @@
         },
         {
           "ground": "open lowland",
-          "ratio": 2.49
+          "ratio": 1.54
         }
       ],
       "byFamily": [
         {
           "family": "Kuhn",
           "km2": 18041.0
+        },
+        {
+          "family": "older peoples",
+          "km2": 11124.0
         }
       ],
       "pockets": [
@@ -89,6 +93,14 @@
           "ground": "open lowland",
           "x": 871.6,
           "y": 364.4
+        },
+        {
+          "people": "forager-285",
+          "family": "older peoples",
+          "km2": 11124.0,
+          "ground": "island",
+          "x": 868.5,
+          "y": 390.8
         }
       ]
     },
@@ -96,7 +108,7 @@
       "year": -2800,
       "file": "-2800.png",
       "since": -3300,
-      "refugeKm2": 47514.0,
+      "refugeKm2": 51559.0,
       "enrichment": [
         {
           "ground": "highland",
@@ -122,29 +134,29 @@
       "byFamily": [
         {
           "family": "Kuhn",
-          "km2": 21677.0
+          "km2": 22862.0
         },
         {
           "family": "older peoples",
-          "km2": 25837.0
+          "km2": 28697.0
         }
       ],
       "pockets": [
         {
           "people": "forager-274",
           "family": "older peoples",
-          "km2": 25837.0,
+          "km2": 28697.0,
           "ground": "open lowland",
-          "x": 610.7,
-          "y": 176.2
+          "x": 610.6,
+          "y": 176.1
         },
         {
           "people": "Kuhn",
           "family": "Kuhn",
-          "km2": 21677.0,
+          "km2": 22862.0,
           "ground": "open lowland",
           "x": 872.7,
-          "y": 364.2
+          "y": 364.3
         }
       ]
     },
@@ -152,7 +164,7 @@
       "year": -2700,
       "file": "-2700.png",
       "since": -3200,
-      "refugeKm2": 18081.0,
+      "refugeKm2": 78918.0,
       "enrichment": [
         {
           "ground": "highland",
@@ -178,17 +190,45 @@
       "byFamily": [
         {
           "family": "Kuhn",
-          "km2": 18081.0
+          "km2": 20451.0
+        },
+        {
+          "family": "older peoples",
+          "km2": 58467.0
         }
       ],
       "pockets": [
         {
+          "people": "forager-354",
+          "family": "older peoples",
+          "km2": 22392.0,
+          "ground": "open lowland",
+          "x": 614.9,
+          "y": 190.3
+        },
+        {
+          "people": "forager-274",
+          "family": "older peoples",
+          "km2": 21524.0,
+          "ground": "open lowland",
+          "x": 610.1,
+          "y": 176.1
+        },
+        {
           "people": "Kuhn",
           "family": "Kuhn",
-          "km2": 18081.0,
+          "km2": 20451.0,
           "ground": "open lowland",
-          "x": 874.0,
-          "y": 364.0
+          "x": 874.1,
+          "y": 364.4
+        },
+        {
+          "people": "forager-354",
+          "family": "older peoples",
+          "km2": 14551.0,
+          "ground": "open lowland",
+          "x": 610.2,
+          "y": 180.7
         }
       ]
     },
@@ -196,11 +236,11 @@
       "year": -2600,
       "file": "-2600.png",
       "since": -3100,
-      "refugeKm2": 32138.0,
+      "refugeKm2": 54681.0,
       "enrichment": [
         {
           "ground": "highland",
-          "ratio": 0.27
+          "ratio": 0.16
         },
         {
           "ground": "island",
@@ -216,23 +256,31 @@
         },
         {
           "ground": "open lowland",
-          "ratio": 2.31
+          "ratio": 2.38
         }
       ],
       "byFamily": [
         {
           "family": "older peoples",
-          "km2": 32138.0
+          "km2": 54681.0
         }
       ],
       "pockets": [
         {
           "people": "forager-249",
           "family": "older peoples",
-          "km2": 32138.0,
+          "km2": 36775.0,
           "ground": "open lowland",
-          "x": 764.1,
-          "y": 372.4
+          "x": 763.9,
+          "y": 372.2
+        },
+        {
+          "people": "forager-354",
+          "family": "older peoples",
+          "km2": 17905.0,
+          "ground": "open lowland",
+          "x": 614.2,
+          "y": 190.1
         }
       ]
     },
@@ -240,7 +288,7 @@
       "year": -2500,
       "file": "-2500.png",
       "since": -3000,
-      "refugeKm2": 13641.0,
+      "refugeKm2": 31948.0,
       "enrichment": [
         {
           "ground": "highland",
@@ -266,17 +314,17 @@
       "byFamily": [
         {
           "family": "older peoples",
-          "km2": 13641.0
+          "km2": 31948.0
         }
       ],
       "pockets": [
         {
           "people": "forager-249",
           "family": "older peoples",
-          "km2": 13641.0,
+          "km2": 31948.0,
           "ground": "open lowland",
-          "x": 766.5,
-          "y": 374.0
+          "x": 765.1,
+          "y": 373.4
         }
       ]
     },
@@ -284,7 +332,7 @@
       "year": -2400,
       "file": "-2400.png",
       "since": -2900,
-      "refugeKm2": 14504.0,
+      "refugeKm2": 31555.0,
       "enrichment": [
         {
           "ground": "highland",
@@ -311,9 +359,21 @@
         {
           "family": "Kuhn",
           "km2": 14504.0
+        },
+        {
+          "family": "older peoples",
+          "km2": 17050.0
         }
       ],
       "pockets": [
+        {
+          "people": "forager-249",
+          "family": "older peoples",
+          "km2": 17050.0,
+          "ground": "open lowland",
+          "x": 764.8,
+          "y": 374.0
+        },
         {
           "people": "Kuhn",
           "family": "Kuhn",
@@ -570,121 +630,185 @@
       "year": -1800,
       "file": "-1800.png",
       "since": -2300,
-      "refugeKm2": -0.0,
+      "refugeKm2": 22661.0,
       "enrichment": [
         {
           "ground": "highland",
-          "ratio": null
+          "ratio": 0.0
         },
         {
           "ground": "island",
-          "ratio": null
+          "ratio": 120.94
         },
         {
           "ground": "forest or jungle",
-          "ratio": null
+          "ratio": 0.0
         },
         {
           "ground": "desert",
-          "ratio": null
+          "ratio": 0.0
         },
         {
           "ground": "open lowland",
-          "ratio": null
+          "ratio": 0.0
         }
       ],
-      "byFamily": [],
-      "pockets": []
+      "byFamily": [
+        {
+          "family": "older peoples",
+          "km2": 22661.0
+        }
+      ],
+      "pockets": [
+        {
+          "people": "forager-217",
+          "family": "older peoples",
+          "km2": 22661.0,
+          "ground": "island",
+          "x": 638.5,
+          "y": 195.4
+        }
+      ]
     },
     {
       "year": -1700,
       "file": "-1700.png",
       "since": -2200,
-      "refugeKm2": -0.0,
+      "refugeKm2": 44936.0,
       "enrichment": [
         {
           "ground": "highland",
-          "ratio": null
+          "ratio": 0.0
         },
         {
           "ground": "island",
-          "ratio": null
+          "ratio": 64.52
         },
         {
           "ground": "forest or jungle",
-          "ratio": null
+          "ratio": 2.39
         },
         {
           "ground": "desert",
-          "ratio": null
+          "ratio": 0.0
         },
         {
           "ground": "open lowland",
-          "ratio": null
+          "ratio": 0.0
         }
       ],
-      "byFamily": [],
-      "pockets": []
+      "byFamily": [
+        {
+          "family": "older peoples",
+          "km2": 44936.0
+        }
+      ],
+      "pockets": [
+        {
+          "people": "forager-217",
+          "family": "older peoples",
+          "km2": 24171.0,
+          "ground": "island",
+          "x": 638.6,
+          "y": 195.4
+        },
+        {
+          "people": "forager-359",
+          "family": "older peoples",
+          "km2": 20766.0,
+          "ground": "forest or jungle",
+          "x": 851.8,
+          "y": 311.3
+        }
+      ]
     },
     {
       "year": -1600,
       "file": "-1600.png",
       "since": -2100,
-      "refugeKm2": -0.0,
+      "refugeKm2": 17831.0,
       "enrichment": [
         {
           "ground": "highland",
-          "ratio": null
+          "ratio": 0.0
         },
         {
           "ground": "island",
-          "ratio": null
+          "ratio": 0.0
         },
         {
           "ground": "forest or jungle",
-          "ratio": null
+          "ratio": 5.18
         },
         {
           "ground": "desert",
-          "ratio": null
+          "ratio": 0.0
         },
         {
           "ground": "open lowland",
-          "ratio": null
+          "ratio": 0.0
         }
       ],
-      "byFamily": [],
-      "pockets": []
+      "byFamily": [
+        {
+          "family": "older peoples",
+          "km2": 17831.0
+        }
+      ],
+      "pockets": [
+        {
+          "people": "forager-359",
+          "family": "older peoples",
+          "km2": 17831.0,
+          "ground": "forest or jungle",
+          "x": 851.4,
+          "y": 310.6
+        }
+      ]
     },
     {
       "year": -1500,
       "file": "-1500.png",
       "since": -2000,
-      "refugeKm2": -0.0,
+      "refugeKm2": 16351.0,
       "enrichment": [
         {
           "ground": "highland",
-          "ratio": null
+          "ratio": 0.0
         },
         {
           "ground": "island",
-          "ratio": null
+          "ratio": 0.0
         },
         {
           "ground": "forest or jungle",
-          "ratio": null
+          "ratio": 5.18
         },
         {
           "ground": "desert",
-          "ratio": null
+          "ratio": 0.0
         },
         {
           "ground": "open lowland",
-          "ratio": null
+          "ratio": 0.0
         }
       ],
-      "byFamily": [],
-      "pockets": []
+      "byFamily": [
+        {
+          "family": "older peoples",
+          "km2": 16351.0
+        }
+      ],
+      "pockets": [
+        {
+          "people": "forager-359",
+          "family": "older peoples",
+          "km2": 16351.0,
+          "ground": "forest or jungle",
+          "x": 851.5,
+          "y": 310.5
+        }
+      ]
     },
     {
       "year": -1400,
@@ -764,11 +888,11 @@
       "year": -1200,
       "file": "-1200.png",
       "since": -1700,
-      "refugeKm2": 56306.0,
+      "refugeKm2": 79511.0,
       "enrichment": [
         {
           "ground": "highland",
-          "ratio": 0.0
+          "ratio": 0.68
         },
         {
           "ground": "island",
@@ -784,13 +908,17 @@
         },
         {
           "ground": "open lowland",
-          "ratio": 2.49
+          "ratio": 2.04
         }
       ],
       "byFamily": [
         {
+          "family": "Alzuria-Ayuman",
+          "km2": 20823.0
+        },
+        {
           "family": "older peoples",
-          "km2": 56306.0
+          "km2": 58688.0
         }
       ],
       "pockets": [
@@ -811,12 +939,20 @@
           "y": 144.1
         },
         {
+          "people": "Alzuria-Ayuman",
+          "family": "Alzuria-Ayuman",
+          "km2": 20823.0,
+          "ground": "highland",
+          "x": 703.2,
+          "y": 254.5
+        },
+        {
           "people": "forager-67",
           "family": "older peoples",
-          "km2": 9317.0,
+          "km2": 11699.0,
           "ground": "open lowland",
           "x": 646.5,
-          "y": 80.0
+          "y": 80.4
         }
       ]
     },
@@ -876,11 +1012,11 @@
       "year": -1000,
       "file": "-1000.png",
       "since": -1500,
-      "refugeKm2": 92625.0,
+      "refugeKm2": 94613.0,
       "enrichment": [
         {
           "ground": "highland",
-          "ratio": 0.87
+          "ratio": 0.85
         },
         {
           "ground": "island",
@@ -888,7 +1024,7 @@
         },
         {
           "ground": "forest or jungle",
-          "ratio": 1.72
+          "ratio": 1.68
         },
         {
           "ground": "desert",
@@ -896,23 +1032,23 @@
         },
         {
           "ground": "open lowland",
-          "ratio": 1.08
+          "ratio": 1.11
         }
       ],
       "byFamily": [
         {
           "family": "older peoples",
-          "km2": 92625.0
+          "km2": 94613.0
         }
       ],
       "pockets": [
         {
           "people": "forager-216",
           "family": "older peoples",
-          "km2": 49362.0,
+          "km2": 51350.0,
           "ground": "open lowland",
           "x": 785.2,
-          "y": 388.6
+          "y": 388.8
         },
         {
           "people": "forager-188",
@@ -928,11 +1064,11 @@
       "year": -900,
       "file": "-900.png",
       "since": -1400,
-      "refugeKm2": 60795.0,
+      "refugeKm2": 73180.0,
       "enrichment": [
         {
           "ground": "highland",
-          "ratio": 0.31
+          "ratio": 0.26
         },
         {
           "ground": "island",
@@ -940,7 +1076,7 @@
         },
         {
           "ground": "forest or jungle",
-          "ratio": 3.35
+          "ratio": 3.23
         },
         {
           "ground": "desert",
@@ -948,31 +1084,31 @@
         },
         {
           "ground": "open lowland",
-          "ratio": 0.67
+          "ratio": 0.76
         }
       ],
       "byFamily": [
         {
           "family": "older peoples",
-          "km2": 60795.0
+          "km2": 73180.0
         }
       ],
       "pockets": [
         {
           "people": "forager-188",
           "family": "older peoples",
-          "km2": 35240.0,
+          "km2": 41644.0,
           "ground": "forest or jungle",
-          "x": 689.2,
-          "y": 244.8
+          "x": 689.4,
+          "y": 244.5
         },
         {
           "people": "forager-216",
           "family": "older peoples",
-          "km2": 25556.0,
+          "km2": 31536.0,
           "ground": "open lowland",
-          "x": 784.4,
-          "y": 389.4
+          "x": 784.0,
+          "y": 390.0
         }
       ]
     },
@@ -980,37 +1116,51 @@
       "year": -800,
       "file": "-800.png",
       "since": -1300,
-      "refugeKm2": -0.0,
+      "refugeKm2": 20819.0,
       "enrichment": [
         {
           "ground": "highland",
-          "ratio": null
+          "ratio": 0.0
         },
         {
           "ground": "island",
-          "ratio": null
+          "ratio": 0.0
         },
         {
           "ground": "forest or jungle",
-          "ratio": null
+          "ratio": 5.18
         },
         {
           "ground": "desert",
-          "ratio": null
+          "ratio": 0.0
         },
         {
           "ground": "open lowland",
-          "ratio": null
+          "ratio": 0.0
         }
       ],
-      "byFamily": [],
-      "pockets": []
+      "byFamily": [
+        {
+          "family": "older peoples",
+          "km2": 20819.0
+        }
+      ],
+      "pockets": [
+        {
+          "people": "forager-188",
+          "family": "older peoples",
+          "km2": 20819.0,
+          "ground": "forest or jungle",
+          "x": 688.6,
+          "y": 243.6
+        }
+      ]
     },
     {
       "year": -700,
       "file": "-700.png",
       "since": -1200,
-      "refugeKm2": 20375.0,
+      "refugeKm2": 22606.0,
       "enrichment": [
         {
           "ground": "highland",
@@ -1036,17 +1186,17 @@
       "byFamily": [
         {
           "family": "older peoples",
-          "km2": 20375.0
+          "km2": 22606.0
         }
       ],
       "pockets": [
         {
           "people": "forager-146",
           "family": "older peoples",
-          "km2": 20375.0,
+          "km2": 22606.0,
           "ground": "open lowland",
-          "x": 778.2,
-          "y": 124.3
+          "x": 778.3,
+          "y": 124.1
         }
       ]
     },
@@ -1054,7 +1204,7 @@
       "year": -600,
       "file": "-600.png",
       "since": -1100,
-      "refugeKm2": 38080.0,
+      "refugeKm2": 41605.0,
       "enrichment": [
         {
           "ground": "highland",
@@ -1080,25 +1230,25 @@
       "byFamily": [
         {
           "family": "older peoples",
-          "km2": 38080.0
+          "km2": 41605.0
         }
       ],
       "pockets": [
         {
           "people": "forager-308",
           "family": "older peoples",
-          "km2": 21395.0,
+          "km2": 23819.0,
           "ground": "open lowland",
           "x": 910.0,
-          "y": 366.5
+          "y": 366.2
         },
         {
           "people": "forager-146",
           "family": "older peoples",
-          "km2": 16685.0,
+          "km2": 17786.0,
           "ground": "open lowland",
-          "x": 778.6,
-          "y": 121.6
+          "x": 778.8,
+          "y": 121.5
         }
       ]
     },
@@ -1106,51 +1256,7 @@
       "year": -500,
       "file": "-500.png",
       "since": -1000,
-      "refugeKm2": 24686.0,
-      "enrichment": [
-        {
-          "ground": "highland",
-          "ratio": 0.0
-        },
-        {
-          "ground": "island",
-          "ratio": 0.0
-        },
-        {
-          "ground": "forest or jungle",
-          "ratio": 0.0
-        },
-        {
-          "ground": "desert",
-          "ratio": 0.0
-        },
-        {
-          "ground": "open lowland",
-          "ratio": 2.49
-        }
-      ],
-      "byFamily": [
-        {
-          "family": "older peoples",
-          "km2": 24686.0
-        }
-      ],
-      "pockets": [
-        {
-          "people": "forager-308",
-          "family": "older peoples",
-          "km2": 24686.0,
-          "ground": "open lowland",
-          "x": 911.6,
-          "y": 368.4
-        }
-      ]
-    },
-    {
-      "year": -400,
-      "file": "-400.png",
-      "since": -900,
-      "refugeKm2": 68839.0,
+      "refugeKm2": 58112.0,
       "enrichment": [
         {
           "ground": "highland",
@@ -1175,54 +1281,50 @@
       ],
       "byFamily": [
         {
-          "family": "Alzuria-Ayuman",
-          "km2": 30156.0
-        },
-        {
           "family": "Arten",
-          "km2": 14142.0
+          "km2": 13119.0
         },
         {
           "family": "older peoples",
-          "km2": 24542.0
+          "km2": 44993.0
         }
       ],
       "pockets": [
         {
-          "people": "Alzuria-Ayuman",
-          "family": "Alzuria-Ayuman",
-          "km2": 30156.0,
-          "ground": "open lowland",
-          "x": 757.5,
-          "y": 194.5
-        },
-        {
           "people": "forager-308",
           "family": "older peoples",
-          "km2": 24542.0,
+          "km2": 30706.0,
           "ground": "open lowland",
-          "x": 913.6,
-          "y": 369.4
+          "x": 911.3,
+          "y": 367.6
+        },
+        {
+          "people": "forager-146",
+          "family": "older peoples",
+          "km2": 14287.0,
+          "ground": "open lowland",
+          "x": 780.5,
+          "y": 119.8
         },
         {
           "people": "Arten",
           "family": "Arten",
-          "km2": 14142.0,
+          "km2": 13119.0,
           "ground": "open lowland",
-          "x": 774.5,
-          "y": 131.0
+          "x": 773.2,
+          "y": 133.1
         }
       ]
     },
     {
-      "year": -300,
-      "file": "-300.png",
-      "since": -800,
-      "refugeKm2": 116161.0,
+      "year": -400,
+      "file": "-400.png",
+      "since": -900,
+      "refugeKm2": 85438.0,
       "enrichment": [
         {
           "ground": "highland",
-          "ratio": 0.15
+          "ratio": 0.31
         },
         {
           "ground": "island",
@@ -1238,7 +1340,75 @@
         },
         {
           "ground": "open lowland",
-          "ratio": 2.39
+          "ratio": 2.28
+        }
+      ],
+      "byFamily": [
+        {
+          "family": "Alzuria-Ayuman",
+          "km2": 30156.0
+        },
+        {
+          "family": "Arten",
+          "km2": 17698.0
+        },
+        {
+          "family": "older peoples",
+          "km2": 37585.0
+        }
+      ],
+      "pockets": [
+        {
+          "people": "forager-308",
+          "family": "older peoples",
+          "km2": 37585.0,
+          "ground": "open lowland",
+          "x": 912.9,
+          "y": 368.6
+        },
+        {
+          "people": "Alzuria-Ayuman",
+          "family": "Alzuria-Ayuman",
+          "km2": 30156.0,
+          "ground": "open lowland",
+          "x": 757.5,
+          "y": 194.5
+        },
+        {
+          "people": "Arten",
+          "family": "Arten",
+          "km2": 17698.0,
+          "ground": "open lowland",
+          "x": 774.8,
+          "y": 131.2
+        }
+      ]
+    },
+    {
+      "year": -300,
+      "file": "-300.png",
+      "since": -800,
+      "refugeKm2": 131392.0,
+      "enrichment": [
+        {
+          "ground": "highland",
+          "ratio": 0.13
+        },
+        {
+          "ground": "island",
+          "ratio": 0.0
+        },
+        {
+          "ground": "forest or jungle",
+          "ratio": 0.0
+        },
+        {
+          "ground": "desert",
+          "ratio": 0.0
+        },
+        {
+          "ground": "open lowland",
+          "ratio": 2.4
         }
       ],
       "byFamily": [
@@ -1252,7 +1422,7 @@
         },
         {
           "family": "older peoples",
-          "km2": 58711.0
+          "km2": 73942.0
         }
       ],
       "pockets": [
@@ -1279,6 +1449,14 @@
           "ground": "open lowland",
           "x": 776.0,
           "y": 129.5
+        },
+        {
+          "people": "forager-308",
+          "family": "older peoples",
+          "km2": 15231.0,
+          "ground": "open lowland",
+          "x": 914.0,
+          "y": 369.0
         }
       ]
     },
@@ -1402,7 +1580,7 @@
       "year": 0,
       "file": "0.png",
       "since": -500,
-      "refugeKm2": 67399.0,
+      "refugeKm2": 88358.0,
       "enrichment": [
         {
           "ground": "highland",
@@ -1414,7 +1592,7 @@
         },
         {
           "ground": "forest or jungle",
-          "ratio": 0.0
+          "ratio": 1.34
         },
         {
           "ground": "desert",
@@ -1422,7 +1600,7 @@
         },
         {
           "ground": "open lowland",
-          "ratio": 2.38
+          "ratio": 1.82
         }
       ],
       "byFamily": [
@@ -1432,7 +1610,7 @@
         },
         {
           "family": "older peoples",
-          "km2": 23186.0
+          "km2": 44144.0
         }
       ],
       "pockets": [
@@ -1451,6 +1629,14 @@
           "ground": "open lowland",
           "x": 762.0,
           "y": 207.0
+        },
+        {
+          "people": "forager-31",
+          "family": "older peoples",
+          "km2": 20958.0,
+          "ground": "forest or jungle",
+          "x": 801.4,
+          "y": 191.4
         }
       ]
     },
@@ -1458,7 +1644,7 @@
       "year": 100,
       "file": "100.png",
       "since": -400,
-      "refugeKm2": 65046.0,
+      "refugeKm2": 84469.0,
       "enrichment": [
         {
           "ground": "highland",
@@ -1470,7 +1656,7 @@
         },
         {
           "ground": "forest or jungle",
-          "ratio": 0.0
+          "ratio": 0.47
         },
         {
           "ground": "desert",
@@ -1478,7 +1664,7 @@
         },
         {
           "ground": "open lowland",
-          "ratio": 2.46
+          "ratio": 2.24
         }
       ],
       "byFamily": [
@@ -1488,7 +1674,7 @@
         },
         {
           "family": "older peoples",
-          "km2": 16139.0
+          "km2": 35562.0
         }
       ],
       "pockets": [
@@ -1499,6 +1685,14 @@
           "ground": "open lowland",
           "x": 748.8,
           "y": 200.9
+        },
+        {
+          "people": "forager-46",
+          "family": "older peoples",
+          "km2": 19423.0,
+          "ground": "open lowland",
+          "x": 71.0,
+          "y": 308.4
         },
         {
           "people": "forager-34",
@@ -1666,37 +1860,7 @@
       "year": 500,
       "file": "500.png",
       "since": 0,
-      "refugeKm2": -0.0,
-      "enrichment": [
-        {
-          "ground": "highland",
-          "ratio": null
-        },
-        {
-          "ground": "island",
-          "ratio": null
-        },
-        {
-          "ground": "forest or jungle",
-          "ratio": null
-        },
-        {
-          "ground": "desert",
-          "ratio": null
-        },
-        {
-          "ground": "open lowland",
-          "ratio": null
-        }
-      ],
-      "byFamily": [],
-      "pockets": []
-    },
-    {
-      "year": 600,
-      "file": "600.png",
-      "since": 100,
-      "refugeKm2": 75892.0,
+      "refugeKm2": 37680.0,
       "enrichment": [
         {
           "ground": "highland",
@@ -1708,7 +1872,7 @@
         },
         {
           "ground": "forest or jungle",
-          "ratio": 2.0
+          "ratio": 5.65
         },
         {
           "ground": "desert",
@@ -1716,35 +1880,103 @@
         },
         {
           "ground": "open lowland",
-          "ratio": 1.53
+          "ratio": 0.0
         }
       ],
       "byFamily": [
         {
           "family": "Alzuria-Ayuman",
-          "km2": 28838.0
+          "km2": 20828.0
+        },
+        {
+          "family": "older peoples",
+          "km2": 16852.0
+        }
+      ],
+      "pockets": [
+        {
+          "people": "Alzuria-Ayuman",
+          "family": "Alzuria-Ayuman",
+          "km2": 20828.0,
+          "ground": "forest or jungle",
+          "x": 674.3,
+          "y": 252.7
+        },
+        {
+          "people": "forager-127",
+          "family": "older peoples",
+          "km2": 16852.0,
+          "ground": "forest or jungle",
+          "x": 80.4,
+          "y": 296.9
+        }
+      ]
+    },
+    {
+      "year": 600,
+      "file": "600.png",
+      "since": 100,
+      "refugeKm2": 106739.0,
+      "enrichment": [
+        {
+          "ground": "highland",
+          "ratio": 0.0
+        },
+        {
+          "ground": "island",
+          "ratio": 0.0
+        },
+        {
+          "ground": "forest or jungle",
+          "ratio": 1.89
+        },
+        {
+          "ground": "desert",
+          "ratio": 0.0
+        },
+        {
+          "ground": "open lowland",
+          "ratio": 1.57
+        }
+      ],
+      "byFamily": [
+        {
+          "family": "Alzuria-Ayuman",
+          "km2": 38452.0
         },
         {
           "family": "Zanalaric",
-          "km2": 47054.0
+          "km2": 51472.0
+        },
+        {
+          "family": "older peoples",
+          "km2": 16816.0
         }
       ],
       "pockets": [
         {
           "people": "Zanalaric",
           "family": "Zanalaric",
-          "km2": 47054.0,
+          "km2": 51472.0,
           "ground": "open lowland",
-          "x": 76.1,
-          "y": 314.6
+          "x": 76.3,
+          "y": 314.5
         },
         {
           "people": "Alzuria-Ayuman",
           "family": "Alzuria-Ayuman",
-          "km2": 28838.0,
+          "km2": 38452.0,
           "ground": "forest or jungle",
-          "x": 675.3,
-          "y": 253.0
+          "x": 675.2,
+          "y": 252.7
+        },
+        {
+          "people": "forager-338",
+          "family": "older peoples",
+          "km2": 16816.0,
+          "ground": "open lowland",
+          "x": 154.4,
+          "y": 298.0
         }
       ]
     },
@@ -1752,11 +1984,11 @@
       "year": 700,
       "file": "700.png",
       "since": 200,
-      "refugeKm2": 41326.0,
+      "refugeKm2": 76415.0,
       "enrichment": [
         {
           "ground": "highland",
-          "ratio": 0.13
+          "ratio": 0.07
         },
         {
           "ground": "island",
@@ -1764,7 +1996,7 @@
         },
         {
           "ground": "forest or jungle",
-          "ratio": 0.0
+          "ratio": 2.4
         },
         {
           "ground": "desert",
@@ -1772,13 +2004,21 @@
         },
         {
           "ground": "open lowland",
-          "ratio": 2.39
+          "ratio": 1.29
         }
       ],
       "byFamily": [
         {
+          "family": "Alzuria-Ayuman",
+          "km2": 17620.0
+        },
+        {
           "family": "Zanalaric",
           "km2": 41326.0
+        },
+        {
+          "family": "older peoples",
+          "km2": 17468.0
         }
       ],
       "pockets": [
@@ -1789,6 +2029,22 @@
           "ground": "open lowland",
           "x": 88.1,
           "y": 313.2
+        },
+        {
+          "people": "Alzuria-Ayuman",
+          "family": "Alzuria-Ayuman",
+          "km2": 17620.0,
+          "ground": "forest or jungle",
+          "x": 674.8,
+          "y": 254.1
+        },
+        {
+          "people": "forager-405",
+          "family": "older peoples",
+          "km2": 17468.0,
+          "ground": "forest or jungle",
+          "x": 875.6,
+          "y": 318.2
         }
       ]
     },
@@ -1796,19 +2052,19 @@
       "year": 800,
       "file": "800.png",
       "since": 300,
-      "refugeKm2": 134615.0,
+      "refugeKm2": 172168.0,
       "enrichment": [
         {
           "ground": "highland",
-          "ratio": 0.25
+          "ratio": 0.2
         },
         {
           "ground": "island",
-          "ratio": 0.0
+          "ratio": 20.76
         },
         {
           "ground": "forest or jungle",
-          "ratio": 4.86
+          "ratio": 3.98
         },
         {
           "ground": "desert",
@@ -1821,22 +2077,26 @@
       ],
       "byFamily": [
         {
+          "family": "Dahen-Kino",
+          "km2": 31657.0
+        },
+        {
           "family": "Zanalaric",
-          "km2": 59069.0
+          "km2": 60589.0
         },
         {
           "family": "older peoples",
-          "km2": 75546.0
+          "km2": 79923.0
         }
       ],
       "pockets": [
         {
           "people": "Zanalaric",
           "family": "Zanalaric",
-          "km2": 59069.0,
+          "km2": 60589.0,
           "ground": "forest or jungle",
-          "x": 85.8,
-          "y": 302.5
+          "x": 85.6,
+          "y": 302.4
         },
         {
           "people": "forager-330",
@@ -1849,10 +2109,26 @@
         {
           "people": "forager-405",
           "family": "older peoples",
-          "km2": 29169.0,
+          "km2": 33547.0,
           "ground": "forest or jungle",
-          "x": 874.0,
+          "x": 874.3,
           "y": 317.5
+        },
+        {
+          "people": "Dahen-Kino",
+          "family": "Dahen-Kino",
+          "km2": 17143.0,
+          "ground": "island",
+          "x": 610.7,
+          "y": 324.3
+        },
+        {
+          "people": "Dahen-Kino",
+          "family": "Dahen-Kino",
+          "km2": 14513.0,
+          "ground": "island",
+          "x": 601.5,
+          "y": 319.2
         }
       ]
     },
@@ -1860,7 +2136,7 @@
       "year": 900,
       "file": "900.png",
       "since": 400,
-      "refugeKm2": 87507.0,
+      "refugeKm2": 90202.0,
       "enrichment": [
         {
           "ground": "highland",
@@ -1872,7 +2148,7 @@
         },
         {
           "ground": "forest or jungle",
-          "ratio": 4.07
+          "ratio": 3.95
         },
         {
           "ground": "desert",
@@ -1880,13 +2156,13 @@
         },
         {
           "ground": "open lowland",
-          "ratio": 0.54
+          "ratio": 0.6
         }
       ],
       "byFamily": [
         {
           "family": "Pyrru-Kanqer",
-          "km2": 18943.0
+          "km2": 21638.0
         },
         {
           "family": "older peoples",
@@ -1905,10 +2181,10 @@
         {
           "people": "Pyrru-Kanqer",
           "family": "Pyrru-Kanqer",
-          "km2": 18943.0,
+          "km2": 21638.0,
           "ground": "open lowland",
-          "x": 264.5,
-          "y": 339.5
+          "x": 264.8,
+          "y": 339.6
         },
         {
           "people": "forager-405",
@@ -1924,7 +2200,7 @@
       "year": 1000,
       "file": "1000.png",
       "since": 500,
-      "refugeKm2": 178967.0,
+      "refugeKm2": 212513.0,
       "enrichment": [
         {
           "ground": "highland",
@@ -1936,7 +2212,7 @@
         },
         {
           "ground": "forest or jungle",
-          "ratio": 1.91
+          "ratio": 1.93
         },
         {
           "ground": "desert",
@@ -1944,62 +2220,74 @@
         },
         {
           "ground": "open lowland",
-          "ratio": 1.55
+          "ratio": 1.54
         }
       ],
       "byFamily": [
         {
           "family": "Ankusano-Elaian",
-          "km2": 98105.0
+          "km2": 102800.0
         },
         {
           "family": "Tainabide",
-          "km2": 14082.0
+          "km2": 15084.0
+        },
+        {
+          "family": "Zanalaric",
+          "km2": 15469.0
         },
         {
           "family": "older peoples",
-          "km2": 66779.0
+          "km2": 79159.0
         }
       ],
       "pockets": [
         {
           "people": "Ankusano-Elaian",
           "family": "Ankusano-Elaian",
-          "km2": 79172.0,
+          "km2": 80715.0,
           "ground": "open lowland",
           "x": 152.7,
-          "y": 289.4
+          "y": 289.5
         },
         {
           "people": "forager-99",
           "family": "older peoples",
-          "km2": 45049.0,
+          "km2": 46600.0,
           "ground": "forest or jungle",
-          "x": 92.4,
+          "x": 92.3,
           "y": 289.0
         },
         {
           "people": "forager-330",
           "family": "older peoples",
-          "km2": 21731.0,
+          "km2": 32559.0,
           "ground": "forest or jungle",
-          "x": 799.5,
-          "y": 209.5
+          "x": 800.6,
+          "y": 208.8
         },
         {
           "people": "Ankusano-Elaian",
           "family": "Ankusano-Elaian",
-          "km2": 18933.0,
+          "km2": 22085.0,
           "ground": "open lowland",
           "x": 155.0,
-          "y": 277.5
+          "y": 277.6
+        },
+        {
+          "people": "Zanalaric",
+          "family": "Zanalaric",
+          "km2": 15469.0,
+          "ground": "open lowland",
+          "x": 74.6,
+          "y": 329.1
         },
         {
           "people": "Tainabide",
           "family": "Tainabide",
-          "km2": 14082.0,
+          "km2": 15084.0,
           "ground": "forest or jungle",
-          "x": 786.5,
+          "x": 786.7,
           "y": 107.5
         }
       ]
@@ -2008,11 +2296,11 @@
       "year": 1100,
       "file": "1100.png",
       "since": 600,
-      "refugeKm2": 316077.0,
+      "refugeKm2": 348457.0,
       "enrichment": [
         {
           "ground": "highland",
-          "ratio": 0.21
+          "ratio": 0.19
         },
         {
           "ground": "island",
@@ -2020,7 +2308,7 @@
         },
         {
           "ground": "forest or jungle",
-          "ratio": 1.51
+          "ratio": 1.68
         },
         {
           "ground": "desert",
@@ -2028,13 +2316,13 @@
         },
         {
           "ground": "open lowland",
-          "ratio": 1.63
+          "ratio": 1.56
         }
       ],
       "byFamily": [
         {
           "family": "Ankusano-Elaian",
-          "km2": 45956.0
+          "km2": 55010.0
         },
         {
           "family": "Kuhn",
@@ -2046,7 +2334,7 @@
         },
         {
           "family": "older peoples",
-          "km2": 167985.0
+          "km2": 191312.0
         }
       ],
       "pockets": [
@@ -2069,9 +2357,9 @@
         {
           "people": "forager-34",
           "family": "older peoples",
-          "km2": 41284.0,
+          "km2": 45152.0,
           "ground": "open lowland",
-          "x": 281.8,
+          "x": 282.0,
           "y": 350.6
         },
         {
@@ -2081,6 +2369,14 @@
           "ground": "open lowland",
           "x": 146.7,
           "y": 292.8
+        },
+        {
+          "people": "Ankusano-Elaian",
+          "family": "Ankusano-Elaian",
+          "km2": 27227.0,
+          "ground": "open lowland",
+          "x": 152.6,
+          "y": 303.1
         },
         {
           "people": "Zanalaric",
@@ -2107,14 +2403,6 @@
           "y": 410.1
         },
         {
-          "people": "Ankusano-Elaian",
-          "family": "Ankusano-Elaian",
-          "km2": 18174.0,
-          "ground": "forest or jungle",
-          "x": 152.0,
-          "y": 302.5
-        },
-        {
           "people": "forager-314",
           "family": "older peoples",
           "km2": 17656.0,
@@ -2125,10 +2413,18 @@
         {
           "people": "forager-251",
           "family": "older peoples",
-          "km2": 11739.0,
+          "km2": 15652.0,
           "ground": "forest or jungle",
           "x": 787.5,
           "y": 104.0
+        },
+        {
+          "people": "forager-330",
+          "family": "older peoples",
+          "km2": 15547.0,
+          "ground": "forest or jungle",
+          "x": 799.5,
+          "y": 210.5
         }
       ]
     },
@@ -2136,11 +2432,11 @@
       "year": 1200,
       "file": "1200.png",
       "since": 700,
-      "refugeKm2": 253917.0,
+      "refugeKm2": 286882.0,
       "enrichment": [
         {
           "ground": "highland",
-          "ratio": 0.98
+          "ratio": 0.87
         },
         {
           "ground": "island",
@@ -2148,7 +2444,7 @@
         },
         {
           "ground": "forest or jungle",
-          "ratio": 2.1
+          "ratio": 2.05
         },
         {
           "ground": "desert",
@@ -2156,7 +2452,7 @@
         },
         {
           "ground": "open lowland",
-          "ratio": 0.83
+          "ratio": 0.92
         }
       ],
       "byFamily": [
@@ -2173,8 +2469,12 @@
           "km2": 74364.0
         },
         {
+          "family": "Zanalaric",
+          "km2": 22196.0
+        },
+        {
           "family": "older peoples",
-          "km2": 132891.0
+          "km2": 143659.0
         }
       ],
       "pockets": [
@@ -2235,6 +2535,14 @@
           "y": 296.6
         },
         {
+          "people": "Zanalaric",
+          "family": "Zanalaric",
+          "km2": 22196.0,
+          "ground": "open lowland",
+          "x": 72.5,
+          "y": 332.9
+        },
+        {
           "people": "forager-344",
           "family": "older peoples",
           "km2": 21430.0,
@@ -2249,6 +2557,14 @@
           "ground": "open lowland",
           "x": 120.0,
           "y": 405.5
+        },
+        {
+          "people": "forager-251",
+          "family": "older peoples",
+          "km2": 10768.0,
+          "ground": "forest or jungle",
+          "x": 788.4,
+          "y": 104.1
         }
       ]
     },
@@ -2256,19 +2572,19 @@
       "year": 1300,
       "file": "1300.png",
       "since": 800,
-      "refugeKm2": 378632.0,
+      "refugeKm2": 420978.0,
       "enrichment": [
         {
           "ground": "highland",
-          "ratio": 1.04
+          "ratio": 0.99
         },
         {
           "ground": "island",
-          "ratio": 0.0
+          "ratio": 2.9
         },
         {
           "ground": "forest or jungle",
-          "ratio": 1.48
+          "ratio": 1.63
         },
         {
           "ground": "desert",
@@ -2276,7 +2592,7 @@
         },
         {
           "ground": "open lowland",
-          "ratio": 1.08
+          "ratio": 0.97
         }
       ],
       "byFamily": [
@@ -2286,15 +2602,15 @@
         },
         {
           "family": "Dahen-Kino",
-          "km2": 69072.0
+          "km2": 83819.0
         },
         {
           "family": "Kuhn",
-          "km2": 72904.0
+          "km2": 77549.0
         },
         {
           "family": "older peoples",
-          "km2": 170473.0
+          "km2": 193427.0
         }
       ],
       "pockets": [
@@ -2307,6 +2623,14 @@
           "y": 281.7
         },
         {
+          "people": "Kuhn",
+          "family": "Kuhn",
+          "km2": 44772.0,
+          "ground": "forest or jungle",
+          "x": 836.8,
+          "y": 292.7
+        },
+        {
           "people": "Ankusano-Elaian",
           "family": "Ankusano-Elaian",
           "km2": 41349.0,
@@ -2315,20 +2639,12 @@
           "y": 297.1
         },
         {
-          "people": "Kuhn",
-          "family": "Kuhn",
-          "km2": 40127.0,
-          "ground": "forest or jungle",
-          "x": 836.7,
-          "y": 292.9
-        },
-        {
           "people": "forager-239",
           "family": "older peoples",
-          "km2": 39749.0,
+          "km2": 41342.0,
           "ground": "forest or jungle",
-          "x": 91.9,
-          "y": 269.4
+          "x": 92.0,
+          "y": 269.3
         },
         {
           "people": "Kuhn",
@@ -2385,6 +2701,30 @@
           "ground": "highland",
           "x": 719.5,
           "y": 199.0
+        },
+        {
+          "people": "Dahen-Kino",
+          "family": "Dahen-Kino",
+          "km2": 14747.0,
+          "ground": "island",
+          "x": 587.0,
+          "y": 313.5
+        },
+        {
+          "people": "forager-251",
+          "family": "older peoples",
+          "km2": 10768.0,
+          "ground": "forest or jungle",
+          "x": 788.4,
+          "y": 104.1
+        },
+        {
+          "people": "forager-251",
+          "family": "older peoples",
+          "km2": 10592.0,
+          "ground": "forest or jungle",
+          "x": 772.4,
+          "y": 102.1
         }
       ]
     },
@@ -2392,11 +2732,11 @@
       "year": 1400,
       "file": "1400.png",
       "since": 900,
-      "refugeKm2": 567376.0,
+      "refugeKm2": 679461.0,
       "enrichment": [
         {
           "ground": "highland",
-          "ratio": 1.1
+          "ratio": 0.94
         },
         {
           "ground": "island",
@@ -2404,15 +2744,15 @@
         },
         {
           "ground": "forest or jungle",
-          "ratio": 0.91
+          "ratio": 1.43
         },
         {
           "ground": "desert",
-          "ratio": 1.01
+          "ratio": 0.84
         },
         {
           "ground": "open lowland",
-          "ratio": 1.0
+          "ratio": 0.91
         }
       ],
       "byFamily": [
@@ -2422,7 +2762,7 @@
         },
         {
           "family": "Ankusano-Elaian",
-          "km2": 120783.0
+          "km2": 122358.0
         },
         {
           "family": "Dahen-Kino",
@@ -2430,11 +2770,11 @@
         },
         {
           "family": "Kuhn",
-          "km2": 36394.0
+          "km2": 71888.0
         },
         {
           "family": "Quaians",
-          "km2": 8638.0
+          "km2": 10319.0
         },
         {
           "family": "Tabber-Nij",
@@ -2446,11 +2786,11 @@
         },
         {
           "family": "Zanalaric",
-          "km2": 80386.0
+          "km2": 102833.0
         },
         {
           "family": "older peoples",
-          "km2": 135585.0
+          "km2": 186474.0
         }
       ],
       "pockets": [
@@ -2503,6 +2843,22 @@
           "y": 340.4
         },
         {
+          "people": "Kuhn",
+          "family": "Kuhn",
+          "km2": 35493.0,
+          "ground": "forest or jungle",
+          "x": 838.4,
+          "y": 292.9
+        },
+        {
+          "people": "Zanalaric",
+          "family": "Zanalaric",
+          "km2": 34527.0,
+          "ground": "open lowland",
+          "x": 97.1,
+          "y": 359.8
+        },
+        {
           "people": "Tainabide",
           "family": "Tainabide",
           "km2": 30888.0,
@@ -2517,14 +2873,6 @@
           "ground": "highland",
           "x": 717.6,
           "y": 201.9
-        },
-        {
-          "people": "Zanalaric",
-          "family": "Zanalaric",
-          "km2": 28415.0,
-          "ground": "open lowland",
-          "x": 97.4,
-          "y": 359.4
         },
         {
           "people": "Alzuria-Ayuman",
@@ -2543,36 +2891,28 @@
           "y": 287.6
         },
         {
+          "people": "forager-203",
+          "family": "older peoples",
+          "km2": 22009.0,
+          "ground": "forest or jungle",
+          "x": 829.1,
+          "y": 280.6
+        },
+        {
           "people": "Ankusano-Elaian",
           "family": "Ankusano-Elaian",
-          "km2": 18933.0,
+          "km2": 20509.0,
           "ground": "open lowland",
-          "x": 155.0,
-          "y": 277.5
+          "x": 154.8,
+          "y": 277.6
         },
         {
-          "people": "forager-344",
+          "people": "forager-239",
           "family": "older peoples",
-          "km2": 15803.0,
-          "ground": "highland",
-          "x": 95.5,
-          "y": 346.0
-        },
-        {
-          "people": "Tabber-Nij",
-          "family": "Tabber-Nij",
-          "km2": 15733.0,
-          "ground": "open lowland",
-          "x": 267.5,
-          "y": 347.0
-        },
-        {
-          "people": "Tainabide",
-          "family": "Tainabide",
-          "km2": 11594.0,
+          "km2": 19097.0,
           "ground": "forest or jungle",
-          "x": 707.4,
-          "y": 79.6
+          "x": 94.9,
+          "y": 268.3
         }
       ]
     },
@@ -2580,11 +2920,11 @@
       "year": 1500,
       "file": "1500.png",
       "since": 1000,
-      "refugeKm2": 794127.0,
+      "refugeKm2": 923547.0,
       "enrichment": [
         {
           "ground": "highland",
-          "ratio": 0.36
+          "ratio": 0.31
         },
         {
           "ground": "island",
@@ -2592,15 +2932,15 @@
         },
         {
           "ground": "forest or jungle",
-          "ratio": 1.52
+          "ratio": 1.41
         },
         {
           "ground": "desert",
-          "ratio": 1.11
+          "ratio": 0.95
         },
         {
           "ground": "open lowland",
-          "ratio": 1.17
+          "ratio": 1.3
         }
       ],
       "byFamily": [
@@ -2610,7 +2950,7 @@
         },
         {
           "family": "Ankusano-Elaian",
-          "km2": 62129.0
+          "km2": 166128.0
         },
         {
           "family": "Kuhn",
@@ -2618,11 +2958,11 @@
         },
         {
           "family": "Quaians",
-          "km2": 15521.0
+          "km2": 16087.0
         },
         {
           "family": "Tabber-Nij",
-          "km2": 24736.0
+          "km2": 44036.0
         },
         {
           "family": "Tainabide",
@@ -2630,11 +2970,11 @@
         },
         {
           "family": "Zanalaric",
-          "km2": 48880.0
+          "km2": 51264.0
         },
         {
           "family": "older peoples",
-          "km2": 512996.0
+          "km2": 516166.0
         }
       ],
       "pockets": [
@@ -2645,6 +2985,14 @@
           "ground": "open lowland",
           "x": 113.1,
           "y": 291.3
+        },
+        {
+          "people": "Ankusano-Elaian",
+          "family": "Ankusano-Elaian",
+          "km2": 76202.0,
+          "ground": "open lowland",
+          "x": 886.4,
+          "y": 328.0
         },
         {
           "people": "forager-102",
@@ -2665,10 +3013,10 @@
         {
           "people": "forager-323",
           "family": "older peoples",
-          "km2": 45837.0,
+          "km2": 49007.0,
           "ground": "forest or jungle",
           "x": 125.0,
-          "y": 275.9
+          "y": 275.7
         },
         {
           "people": "forager-356",
@@ -2677,6 +3025,14 @@
           "ground": "forest or jungle",
           "x": 414.0,
           "y": 208.0
+        },
+        {
+          "people": "Ankusano-Elaian",
+          "family": "Ankusano-Elaian",
+          "km2": 43189.0,
+          "ground": "open lowland",
+          "x": 869.3,
+          "y": 331.7
         },
         {
           "people": "forager-323",
@@ -2713,10 +3069,10 @@
         {
           "people": "Zanalaric",
           "family": "Zanalaric",
-          "km2": 30476.0,
+          "km2": 32860.0,
           "ground": "open lowland",
           "x": 107.4,
-          "y": 361.9
+          "y": 362.2
         },
         {
           "people": "forager-147",
@@ -2741,22 +3097,6 @@
           "ground": "desert",
           "x": 695.5,
           "y": 148.5
-        },
-        {
-          "people": "Ankusano-Elaian",
-          "family": "Ankusano-Elaian",
-          "km2": 26229.0,
-          "ground": "forest or jungle",
-          "x": 124.6,
-          "y": 293.1
-        },
-        {
-          "people": "Tabber-Nij",
-          "family": "Tabber-Nij",
-          "km2": 24736.0,
-          "ground": "open lowland",
-          "x": 272.1,
-          "y": 348.6
         }
       ]
     },
@@ -2764,11 +3104,11 @@
       "year": 1600,
       "file": "1600.png",
       "since": 1100,
-      "refugeKm2": 582342.0,
+      "refugeKm2": 612289.0,
       "enrichment": [
         {
           "ground": "highland",
-          "ratio": 0.73
+          "ratio": 0.69
         },
         {
           "ground": "island",
@@ -2776,15 +3116,15 @@
         },
         {
           "ground": "forest or jungle",
-          "ratio": 1.87
+          "ratio": 2.02
         },
         {
           "ground": "desert",
-          "ratio": 0.53
+          "ratio": 0.5
         },
         {
           "ground": "open lowland",
-          "ratio": 0.94
+          "ratio": 0.9
         }
       ],
       "byFamily": [
@@ -2794,7 +3134,7 @@
         },
         {
           "family": "Ankusano-Elaian",
-          "km2": 49611.0
+          "km2": 51186.0
         },
         {
           "family": "Casa-Mahean",
@@ -2802,7 +3142,7 @@
         },
         {
           "family": "Kuhn",
-          "km2": 29427.0
+          "km2": 32360.0
         },
         {
           "family": "Quaians",
@@ -2814,7 +3154,7 @@
         },
         {
           "family": "older peoples",
-          "km2": 309342.0
+          "km2": 334780.0
         }
       ],
       "pockets": [
@@ -2867,20 +3207,20 @@
           "y": 232.6
         },
         {
+          "people": "Kuhn",
+          "family": "Kuhn",
+          "km2": 32360.0,
+          "ground": "forest or jungle",
+          "x": 852.9,
+          "y": 314.5
+        },
+        {
           "people": "Ankusano-Elaian",
           "family": "Ankusano-Elaian",
           "km2": 30678.0,
           "ground": "open lowland",
           "x": 871.5,
           "y": 331.5
-        },
-        {
-          "people": "Kuhn",
-          "family": "Kuhn",
-          "km2": 29427.0,
-          "ground": "forest or jungle",
-          "x": 852.6,
-          "y": 314.4
         },
         {
           "people": "Alzuria-Ayuman",
@@ -2915,6 +3255,14 @@
           "y": 151.1
         },
         {
+          "people": "forager-133",
+          "family": "older peoples",
+          "km2": 25438.0,
+          "ground": "forest or jungle",
+          "x": 110.3,
+          "y": 269.5
+        },
+        {
           "people": "Tainabide",
           "family": "Tainabide",
           "km2": 24624.0,
@@ -2929,14 +3277,6 @@
           "ground": "forest or jungle",
           "x": 427.6,
           "y": 203.4
-        },
-        {
-          "people": "forager-57",
-          "family": "older peoples",
-          "km2": 22391.0,
-          "ground": "open lowland",
-          "x": 791.5,
-          "y": 259.5
         }
       ]
     },
@@ -2944,11 +3284,11 @@
       "year": 1700,
       "file": "1700.png",
       "since": 1200,
-      "refugeKm2": 1343123.0,
+      "refugeKm2": 1475575.0,
       "enrichment": [
         {
           "ground": "highland",
-          "ratio": 1.31
+          "ratio": 1.29
         },
         {
           "ground": "island",
@@ -2956,25 +3296,25 @@
         },
         {
           "ground": "forest or jungle",
-          "ratio": 1.32
+          "ratio": 1.34
         },
         {
           "ground": "desert",
-          "ratio": 1.51
+          "ratio": 1.45
         },
         {
           "ground": "open lowland",
-          "ratio": 0.5
+          "ratio": 0.53
         }
       ],
       "byFamily": [
         {
           "family": "Alzuria-Ayuman",
-          "km2": 294721.0
+          "km2": 346062.0
         },
         {
           "family": "Ankusano-Elaian",
-          "km2": 97564.0
+          "km2": 154098.0
         },
         {
           "family": "Arten",
@@ -2986,7 +3326,7 @@
         },
         {
           "family": "Kuhn",
-          "km2": 36716.0
+          "km2": 41015.0
         },
         {
           "family": "Tainabide",
@@ -2994,7 +3334,7 @@
         },
         {
           "family": "older peoples",
-          "km2": 547118.0
+          "km2": 567396.0
         }
       ],
       "pockets": [
@@ -3007,12 +3347,28 @@
           "y": 128.7
         },
         {
+          "people": "Ankusano-Elaian",
+          "family": "Ankusano-Elaian",
+          "km2": 133589.0,
+          "ground": "forest or jungle",
+          "x": 86.6,
+          "y": 279.6
+        },
+        {
           "people": "Casa-Mahean",
           "family": "Casa-Mahean",
           "km2": 83944.0,
           "ground": "open lowland",
           "x": 816.7,
           "y": 343.2
+        },
+        {
+          "people": "Alzuria-Ayuman",
+          "family": "Alzuria-Ayuman",
+          "km2": 69815.0,
+          "ground": "desert",
+          "x": 724.4,
+          "y": 310.7
         },
         {
           "people": "forager-34",
@@ -3025,10 +3381,10 @@
         {
           "people": "forager-394",
           "family": "older peoples",
-          "km2": 63405.0,
+          "km2": 64984.0,
           "ground": "forest or jungle",
           "x": 799.6,
-          "y": 226.1
+          "y": 226.0
         },
         {
           "people": "forager-415",
@@ -3047,28 +3403,12 @@
           "y": 371.8
         },
         {
-          "people": "Alzuria-Ayuman",
-          "family": "Alzuria-Ayuman",
-          "km2": 56345.0,
-          "ground": "desert",
-          "x": 723.8,
-          "y": 311.4
-        },
-        {
           "people": "forager-378",
           "family": "older peoples",
           "km2": 54176.0,
           "ground": "highland",
           "x": 222.6,
           "y": 316.1
-        },
-        {
-          "people": "Ankusano-Elaian",
-          "family": "Ankusano-Elaian",
-          "km2": 50760.0,
-          "ground": "highland",
-          "x": 83.8,
-          "y": 272.1
         },
         {
           "people": "forager-290",
@@ -3089,10 +3429,18 @@
         {
           "people": "Kuhn",
           "family": "Kuhn",
-          "km2": 36716.0,
+          "km2": 41015.0,
           "ground": "open lowland",
-          "x": 847.1,
-          "y": 385.9
+          "x": 847.6,
+          "y": 385.6
+        },
+        {
+          "people": "Alzuria-Ayuman",
+          "family": "Alzuria-Ayuman",
+          "km2": 37871.0,
+          "ground": "highland",
+          "x": 738.0,
+          "y": 277.3
         },
         {
           "people": "forager-151",
@@ -3109,14 +3457,6 @@
           "ground": "highland",
           "x": 756.2,
           "y": 290.8
-        },
-        {
-          "people": "Alzuria-Ayuman",
-          "family": "Alzuria-Ayuman",
-          "km2": 33462.0,
-          "ground": "open lowland",
-          "x": 708.4,
-          "y": 232.6
         }
       ]
     },
@@ -3124,11 +3464,11 @@
       "year": 1765,
       "file": "1765.png",
       "since": 1200,
-      "refugeKm2": 1384242.0,
+      "refugeKm2": 1537677.0,
       "enrichment": [
         {
           "ground": "highland",
-          "ratio": 1.51
+          "ratio": 1.45
         },
         {
           "ground": "island",
@@ -3136,25 +3476,25 @@
         },
         {
           "ground": "forest or jungle",
-          "ratio": 1.15
+          "ratio": 1.25
         },
         {
           "ground": "desert",
-          "ratio": 1.47
+          "ratio": 1.39
         },
         {
           "ground": "open lowland",
-          "ratio": 0.46
+          "ratio": 0.48
         }
       ],
       "byFamily": [
         {
           "family": "Alzuria-Ayuman",
-          "km2": 294721.0
+          "km2": 346062.0
         },
         {
           "family": "Ankusano-Elaian",
-          "km2": 97564.0
+          "km2": 154098.0
         },
         {
           "family": "Arten",
@@ -3166,7 +3506,7 @@
         },
         {
           "family": "Kuhn",
-          "km2": 36716.0
+          "km2": 41015.0
         },
         {
           "family": "Tainabide",
@@ -3178,7 +3518,7 @@
         },
         {
           "family": "older peoples",
-          "km2": 570083.0
+          "km2": 611344.0
         }
       ],
       "pockets": [
@@ -3189,6 +3529,14 @@
           "ground": "desert",
           "x": 727.2,
           "y": 128.7
+        },
+        {
+          "people": "Ankusano-Elaian",
+          "family": "Ankusano-Elaian",
+          "km2": 133589.0,
+          "ground": "forest or jungle",
+          "x": 86.6,
+          "y": 279.6
         },
         {
           "people": "Casa-Mahean",
@@ -3217,10 +3565,26 @@
         {
           "people": "Alzuria-Ayuman",
           "family": "Alzuria-Ayuman",
-          "km2": 56345.0,
+          "km2": 69815.0,
           "ground": "desert",
-          "x": 723.8,
-          "y": 311.4
+          "x": 724.4,
+          "y": 310.7
+        },
+        {
+          "people": "forager-394",
+          "family": "older peoples",
+          "km2": 57074.0,
+          "ground": "forest or jungle",
+          "x": 801.5,
+          "y": 226.2
+        },
+        {
+          "people": "forager-324",
+          "family": "older peoples",
+          "km2": 54480.0,
+          "ground": "forest or jungle",
+          "x": 816.7,
+          "y": 247.8
         },
         {
           "people": "forager-378",
@@ -3229,22 +3593,6 @@
           "ground": "highland",
           "x": 222.6,
           "y": 316.1
-        },
-        {
-          "people": "Ankusano-Elaian",
-          "family": "Ankusano-Elaian",
-          "km2": 50760.0,
-          "ground": "highland",
-          "x": 83.8,
-          "y": 272.1
-        },
-        {
-          "people": "forager-324",
-          "family": "older peoples",
-          "km2": 49674.0,
-          "ground": "forest or jungle",
-          "x": 816.6,
-          "y": 248.1
         },
         {
           "people": "forager-13",
@@ -3273,18 +3621,18 @@
         {
           "people": "Kuhn",
           "family": "Kuhn",
-          "km2": 36716.0,
+          "km2": 41015.0,
           "ground": "open lowland",
-          "x": 847.1,
-          "y": 385.9
+          "x": 847.6,
+          "y": 385.6
         },
         {
-          "people": "forager-394",
-          "family": "older peoples",
-          "km2": 36472.0,
-          "ground": "forest or jungle",
-          "x": 800.6,
-          "y": 226.4
+          "people": "Alzuria-Ayuman",
+          "family": "Alzuria-Ayuman",
+          "km2": 37871.0,
+          "ground": "highland",
+          "x": 738.0,
+          "y": 277.3
         },
         {
           "people": "forager-151",
@@ -3293,14 +3641,6 @@
           "ground": "highland",
           "x": 207.4,
           "y": 317.9
-        },
-        {
-          "people": "Alzuria-Ayuman",
-          "family": "Alzuria-Ayuman",
-          "km2": 34076.0,
-          "ground": "highland",
-          "x": 756.2,
-          "y": 290.8
         }
       ]
     }
