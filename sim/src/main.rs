@@ -22,6 +22,8 @@ mod colonies;
 mod bilingual;
 mod rulers;
 mod gradients;
+mod refuges;
+mod migrations;
 
 use anyhow::Result;
 
@@ -454,6 +456,32 @@ fn main() -> Result<()> {
                 let yr: i32 = args[3].parse()?;
                 let k = run.snapshots.iter().position(|x| x.year == yr).ok_or_else(|| anyhow::anyhow!("no snapshot in {yr}"))?;
                 gradients::png(&run, &land, &run.snapshots[k], &lp, std::path::Path::new(&args[4]), true)?;
+            }
+        }
+        "refuges" => {
+            // andah-sim refuges <run> <year> <out.png> | andah-sim refuges <run> all
+            let name = &args[2];
+            let land: grid::Land = prep::load("land.bin")?;
+            let run: sim::Run = prep::load(&format!("run-{name}.bin"))?;
+            if args.get(3).map(|s| s.as_str()) == Some("all") { refuges::all(&run, &land)?; } else {
+                let yr: i32 = args[3].parse()?;
+                let k = run.snapshots.iter().position(|x| x.year == yr).ok_or_else(|| anyhow::anyhow!("no snapshot in {yr}"))?;
+                match refuges::png(&run, &land, &run.snapshots[k], std::path::Path::new(&args[4]), true)? {
+                    Some((ps, _)) => for p in ps.iter().take(15) { eprintln!("{:>24} {:<18} {:>9.0} km2", p.people, p.family, p.km2); },
+                    None => anyhow::bail!("no snapshot {} years before {yr}", refuges::WINDOW),
+                }
+            }
+        }
+        "migrations" => {
+            // andah-sim migrations <run> <year> <out.png> | andah-sim migrations <run> all
+            let name = &args[2];
+            let land: grid::Land = prep::load("land.bin")?;
+            let run: sim::Run = prep::load(&format!("run-{name}.bin"))?;
+            if args.get(3).map(|s| s.as_str()) == Some("all") { migrations::all(&run, &land)?; } else {
+                let yr: i32 = args[3].parse()?;
+                let k = run.snapshots.iter().position(|x| x.year == yr).ok_or_else(|| anyhow::anyhow!("no snapshot in {yr}"))?;
+                let st = migrations::steps(&run, &land);
+                migrations::png(&run, &land, &run.snapshots[k], &st, std::path::Path::new(&args[4]), true)?;
             }
         }
         "render" => {
