@@ -19,8 +19,8 @@ import { wordToIpa } from '../features.js';
 import { spellEntry } from '../phonology/romanise.js';
 
 /** English sounds near an IPA one, for a first guess; the rest get a note of their kind. */
-const LIKE = { p: 'spin', b: 'bin', t: 'stop', d: 'dog', k: 'skin', 'ɡ': 'go', m: 'man', n: 'no', 'ŋ': 'sing', f: 'fan', v: 'van', s: 'sun', z: 'zoo', 'ʃ': 'ship', 'ʒ': 'measure', 'θ': 'thin', 'ð': 'this', h: 'hat', l: 'leg', 'ɹ': 'red', j: 'yes', w: 'wet', 't͡ʃ': 'chip', 'd͡ʒ': 'jam', i: 'machine', u: 'rule', e: 'café', 'e̞': 'bed', 'ɛ': 'bed', a: 'father', 'ɑ': 'father', o: 'go, cut short', 'o̞': 'got', 'ɔ': 'thought', 'ə': 'about', 'ɪ': 'bit', 'ʊ': 'book', 'ʌ': 'cup', 'æ': 'cat' };
-const HOW = { x: 'ch in Scottish loch', 'ɣ': 'a voiced ch, as in Greek gamma', 'ʔ': 'the catch in uh-oh', 'ɾ': 'the quick t of American water', r: 'a rolled r', 'ɲ': 'ny in canyon', 'ʎ': 'lli in million', c: 'k said further forward, almost ky', q: 'k said at the back of the throat', 'ɸ': 'f with both lips', 'β': 'v with both lips', y: 'ee with rounded lips', 'ø': 'e with rounded lips', 'ɯ': 'oo with spread lips', 'ɨ': 'between ee and oo', 'χ': 'a rough ch at the back of the throat', 'ʁ': 'a French r', 'ħ': 'a breathy h from the throat', 't͡s': 'ts in cats', 'd͡z': 'ds in beds', 'ɬ': 'Welsh ll' };
+export const LIKE = { p: 'spin', b: 'bin', t: 'stop', d: 'dog', k: 'skin', 'ɡ': 'go', m: 'man', n: 'no', 'ŋ': 'sing', f: 'fan', v: 'van', s: 'sun', z: 'zoo', 'ʃ': 'ship', 'ʒ': 'measure', 'θ': 'thin', 'ð': 'this', h: 'hat', l: 'leg', 'ɹ': 'red', j: 'yes', w: 'wet', 't͡ʃ': 'chip', 'd͡ʒ': 'jam', i: 'machine', u: 'rule', e: 'café', 'e̞': 'bed', 'ɛ': 'bed', a: 'father', 'ɑ': 'father', o: 'go, cut short', 'o̞': 'got', 'ɔ': 'thought', 'ə': 'about', 'ɪ': 'bit', 'ʊ': 'book', 'ʌ': 'cup', 'æ': 'cat' };
+export const HOW = { x: 'ch in Scottish loch', 'ɣ': 'a voiced ch, as in Greek gamma', 'ʔ': 'the catch in uh-oh', 'ɾ': 'the quick t of American water', r: 'a rolled r', 'ɲ': 'ny in canyon', 'ʎ': 'lli in million', c: 'k said further forward, almost ky', q: 'k said at the back of the throat', 'ɸ': 'f with both lips', 'β': 'v with both lips', y: 'ee with rounded lips', 'ø': 'e with rounded lips', 'ɯ': 'oo with spread lips', 'ɨ': 'between ee and oo', 'χ': 'a rough ch at the back of the throat', 'ʁ': 'a French r', 'ħ': 'a breathy h from the throat', 't͡s': 'ts in cats', 'd͡z': 'ds in beds', 'ɬ': 'Welsh ll' };
 const soundNote = (ph) => {
     if (LIKE[ph]) return `as in ${LIKE[ph]}`;
     if (HOW[ph]) return HOW[ph];
@@ -33,10 +33,10 @@ const soundNote = (ph) => {
     return null;
 };
 
-const ORDER = { SVO: 'doer, action, thing, as in English', SOV: 'doer, thing, action: the verb comes last, as in Japanese and Turkish', VSO: 'action, doer, thing: the verb comes first, as in Irish and Welsh', VOS: 'action, thing, doer, as in Malagasy', OVS: 'thing, action, doer, a rare order', OSV: 'thing, doer, action, the rarest order' };
+export const ORDER = { SVO: 'doer, action, thing, as in English', SOV: 'doer, thing, action: the verb comes last, as in Japanese and Turkish', VSO: 'action, doer, thing: the verb comes first, as in Irish and Welsh', VOS: 'action, thing, doer, as in Malagasy', OVS: 'thing, action, doer, a rare order', OSV: 'thing, doer, action, the rarest order' };
 
-const POLAR = { 'particle-final': 'has a small word at its end', 'particle-initial': 'has a small word at its start', 'particle-second': 'has a small word after its first word', 'verb-suffix': 'puts an ending on the verb', inversion: 'puts the verb first, as in English \u201cis he?\u201d' };
-const NOT = { before: 'a word before the verb', after: 'a word after the verb', prefix: 'a piece on the front of the verb', suffix: 'an ending on the verb', double: 'two words, one on each side of the verb, as in French', aux: 'a verb of its own, which takes the endings' };
+export const POLAR = { 'particle-final': 'has a small word at its end', 'particle-initial': 'has a small word at its start', 'particle-second': 'has a small word after its first word', 'verb-suffix': 'puts an ending on the verb', inversion: 'puts the verb first, as in English \u201cis he?\u201d' };
+export const NOT = { before: 'a word before the verb', after: 'a word after the verb', prefix: 'a piece on the front of the verb', suffix: 'an ending on the verb', double: 'two words, one on each side of the verb, as in French', aux: 'a verb of its own, which takes the endings' };
 
 /** One lesson: { id, title, rules: [text], words: [gloss], say: [English] }, before it is said. */
 function plan(st) {
@@ -98,7 +98,7 @@ export function lessons(st, say, seed) {
                 return { english: en, spelling: r.sentences.map((x) => x.spelling).join(' '), ipa: r.sentences.map((x) => x.ipa).join(' \u2016 '), words: r.sentences.flatMap((x) => x.words), sentences: r.sentences };
             } catch { return null; }
         }).filter(Boolean);
-        return { ...l, rules: l.rules.filter(Boolean), words: l.words.map(word).filter(Boolean), said };
+        return { id: l.id, title: l.title, rules: l.rules.filter(Boolean), words: l.words.map(word).filter(Boolean), said };
     });
     // the first lesson: the sounds English lacks, then the vowels, each with a common word that has it
     const common = [...by.values()].filter((e) => e.core).sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999));

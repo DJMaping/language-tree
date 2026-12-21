@@ -31,7 +31,7 @@ Order: maps whose data the history simulation already holds come first.
 | 20 | Speech speed and syllable length | **done** (Typology maps > Speech speed) | Typology maps > Syllables per basic word; add syllable weight and a "speed" reading |
 | 9 | Number systems (base 10, 5, 20) | **done** (Typology maps > Number base) | the engine's numerals (Calendar & numbers); add as a typology map |
 | 10 | Colour terms | **done** (Typology maps > Basic colour words) | Typology maps has green/blue and red/yellow; add a count of basic colour words |
-| 17 | Politeness levels | extend | Typology maps > Polite "you"; add how many registers |
+| 17 | Politeness levels | **done** (Typology maps > Polite "you"; Court and street maps how each court speaks) | WALS 45A and `lexicon/court.js` |
 | 5 | Writing direction | **done** (Through time > Writing) | the scripts lock and script history (another thread is changing these now) |
 | 15 | Script family tree on the map | **done** (Through time > by script, with arrows) | the same |
 | 6 | Literacy rates by century | **done** (Through time > Writing > readers, an estimate) | states, scripts and printing (with language idea 12) |
@@ -42,20 +42,20 @@ Order: maps whose data the history simulation already holds come first.
 |---|---|---|
 | 8 | Loanword maps (tea, salt, horse) | exists: Words & names > Spread of words |
 | 14 | Pidgins on trade routes | exists: Contact > Trade pidgins |
-| 18 | Calendar words (months from gods, harvests, rulers) | **done** (Calendar & numbers, old month names; JS only) |
-| 1 | City slang and youth speech around 1765 | extend: Slang & oaths |
-| 15 | Insults and honour culture by region | extend: Slang & oaths, plus a map |
-| 21 | A language-learning page | **done** (Texts & writing > Lessons; JS only) |
+| 18 | Calendar words (months from gods, harvests, rulers) | **done** (Calendar & numbers, old month names) |
+| 1 | City slang and youth speech around 1765 | **done** (Slang & oaths; fast speech in Court and street) |
+| 15 | Insults and honour culture by region | **done** (Slang & oaths, with a map of where insults aim) |
+| 21 | A language-learning page | **done** (Texts & writing > Lessons) |
 | 9 | Place-name layers: one city's name through every language that held it | **done** (Place-name layers' side panel) |
 | 22 | Diaspora quarters in foreign ports | **done** (Contact > Foreign quarters) |
 | 19 | Dictionary of loans from dead languages | **done** (Loans from dead languages) |
-| 4 | Royal and court registers | **done** (One language > Court and street; JS only) |
+| 4 | Royal and court registers | **done** (One language > Court and street) |
 | 17 | Kinship terms by culture | **done** (Words & names > Kinship, and a map) |
-| 16 | Idioms tied to local life | **done** (in Proverbs; JS only) |
+| 16 | Idioms tied to local life | **done** (in Proverbs) |
 | 20 | Sound maps against climate and terrain | **done** (Maps > Sounds and climate) |
 | 13 | Language academies against loanwords | **done** (Words & names) |
 | 11 | Writing materials shaping scripts | **done** (Through time > Writing > material) |
-| 12 | Calligraphy and print | new, after the script-map work |
+| 12 | Calligraphy and print | **done** (Through time > Writing > material: brush, pen, print, modern type) |
 | 7 | Famous mistranslations | **done** (Texts & writing) |
 
 ## Everything else DJ settled (audit, 21 Dec 2026, evening)
@@ -149,7 +149,7 @@ Two Earth models. Spelling: Webster's American spelling (1828) and the Norwegian
 Name: **Nemila**, Iainoan *nəmiːla* "writing" (the engine's own word). Start: **c.1150 AFA**, a logo-syllabary cut into wood and stone for temple and tribute records, as the Maya script and Rongorongo were. It gives way to the Passonin script after Kallimethra and Tavalan rule (Iainoan writes Passonin from 1440 in the script history, the switch held by rule from 1460), and is out of use by c.1590, the 130-year rule and the Mayan precedent under Spain. Alternative: a script invented after contact by stimulus diffusion (Cherokee 1821, Vai 1830s), c.1600 AFA.
 
 ### Language academies (built: Views > Words & names)
-`js/views/academies.js`, `js/engine/lexicon/academy.js`, `data/history/academies.json`. JS only so far, no Rust port.
+`js/views/academies.js`, `js/engine/lexicon/academy.js`, `data/history/academies.json`. Rust port: `engine/src/lexicon/academy.rs`.
 
 | Academy | Founded (proposed) | What it does | Earth model |
 |---|---|---|---|

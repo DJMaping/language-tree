@@ -8,7 +8,8 @@
 
 import { esc } from '../views.js';
 import { projectFor, configFor, stateAtYear } from '../lang-project.js';
-import { courtSpeech, COURTS } from '../engine/lexicon/court.js';
+import { courtOf, courtSpeech, COURTS } from '../engine/lexicon/court.js';
+import { bindCultureMap, cultureMap } from './culture-map.js';
 import { colloquialForms } from '../engine/lexicon/register.js';
 import { derive } from '../engine/rng.js';
 import { sayButton } from '../speech.js';
@@ -21,7 +22,8 @@ export async function render(el, ctx) {
     el.innerHTML = `<div class="views-controls">
         <label>Language <input id="ct-lang" list="ct-langs" value="${esc(lang?.name ?? '')}"></label>
         <datalist id="ct-langs">${langs.map((l) => `<option value="${esc(l.name)}">`).join('')}</datalist>
-      </div><div id="ct-out"><div class="hint">Working it out…</div></div>`;
+      </div><div id="ct-out"><div class="hint">Working it out…</div></div>${cultureMap(ctx, 'How each court speaks', COURTS, (seed, id) => courtOf(seed, id).court)}`;
+    bindCultureMap(el, ctx, langs, (id) => { state.lang = id; render(el, ctx); });
     el.querySelector('#ct-lang').addEventListener('change', (e) => { const l = langs.find((x) => x.name.toLowerCase() === e.target.value.trim().toLowerCase()); if (l) { state.lang = l.id; render(el, ctx); } });
     if (!lang) return;
     await new Promise((r) => setTimeout(r, 20));

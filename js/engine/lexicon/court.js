@@ -49,16 +49,16 @@ export const COURTS = [
 ];
 
 /** What a court will not say plainly: the plain meaning, and the finer meanings a loan for it may have (English eat, dine). */
-const DOINGS = [
+export const DOINGS = [
     ['eat', ['feast', 'taste (v)', 'swallow']], ['drink', ['taste (v)', 'swallow']], ['sleep', ['rest', 'dream', 'lie (down)']],
     ['say', ['tell', 'announce', 'command', 'speak']], ['see', ['look', 'watch']], ['hear', ['listen', 'obey']],
     ['give', ['offer', 'reward', 'gift']], ['walk', ['march', 'travel', 'wander']], ['want', ['need']],
     ['know', ['understand', 'learn', 'wisdom']], ['angry', ['anger']], ['house', ['palace', 'castle']], ['food', ['feast', 'meal']],
     ['child', ['heir', 'prince', 'offspring']], ['wife', ['queen', 'bride']], ['word', ['command', 'speech', 'law']],
 ];
-const BODY = ['eye', 'hand', 'foot', 'face', 'head', 'mouth'];
+export const BODY = ['eye', 'hand', 'foot', 'face', 'head', 'mouth'];
 /** Pictures: what is meant, the pictures attested, and where. In a pair the second word is the thing, the first says whose or which. */
-const PICTURES = dict({
+export const PICTURES = dict({
     ruler: [[['big', 'house'], 'great house', 'Egyptian pr-\u02bf\u0101, Pharaoh'], [['high', 'gate'], 'high gate', 'the Ottoman Sublime Porte; Japanese mikado, "honourable gate"'], [['sky', 'son'], 'son of the sky', 'Chinese tianzi, the Son of Heaven']],
     you: [[['foot', 'dust'], 'the dust of the feet', 'Thai, "the dust beneath the royal feet"'], [['step', 'foot'], 'the foot of the steps', 'Chinese bixia, "beneath the steps"'], [['big', 'shadow'], 'the great shadow', 'the Persian and Mughal "shadow of God"']],
     I: [[['slave'], 'slave', 'Persian bande, Malay sahaya'], [['servant'], 'servant', 'Thai and Vietnamese forms for "I" meaning servant'], [['foot', 'dust'], 'the dust of the feet', 'courtly Urdu khaksar, "dust-like"']],
