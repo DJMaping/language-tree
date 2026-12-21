@@ -1306,6 +1306,10 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
     /** The year this language reformed its spelling, or null. */
     function reformOf(node, cs) {
         if (!cs || !frozenFor(node)) return null;
+        // DJ's own year a language's spelling settles (Raledrian, 21 Dec 2026: no sharp reform, in flux until the
+        // late 1600s): it writes as its mother did until then, then as it speaks, as American spelling settled
+        // after independence and Norwegian over the century after 1814
+        if (Number.isInteger(node.spellingSettled)) return node.spellingSettled;
         const from = Math.max(node.born, standardisedAt ?? node.born);
         const years = cs.to - from;
         if (years <= 0) return null;
