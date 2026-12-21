@@ -851,10 +851,13 @@ writing Old Passonin); a colony on the maps (`colonies::build`'s owners) writes 
 colonisers' script at once where its speech had none or only a family or neighbour
 script, and keeps it after independence; a colony's script with no home left gives way
 to the ruler's; a civ standing 300 years whose language writes nothing takes the script
-most written on its borders (Carraam); proto-writing held through family gives way to
-the commonest full script in its state; one language writes one script in a civ (its
+most written on its borders (Carraam); one language writes one script in a civ (its
 majority there); in 1765 each of DJ's countries writes its official language's script
-except where a people writes its own (Yihnurda); then proto-writing again. The
+except where a people writes its own (Yihnurda). A rule that proto-writing gives way
+to a full script in its state was tried and dropped the same day: the "proto-writing"
+lines are the roots of Areoix Lie's and Dahe's own scripts, which it replaced (DJ:
+"Areoix Lie and Ztesh keep their scripts"; "where did Dahen go?"). A native people of
+another family, there before the colony, keeps its script under colonists. The
 Ayuman "Sursians" (515-690) were matched to Quia's Sursian by name; civs.json now
 gives them Femere. `ANDAH_PROBE="year:lon:lat[:tag],..."` prints how places got their
 script and the land round them, and writes nothing.

@@ -315,6 +315,9 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, chart: &Chart, t: 
         for i in 0..land.n {
             if !live(i) || !weak(&cell[i]) { continue; }
             let Some(o) = colony_of[i].iter().filter(|o| o.0 <= yr).last() else { continue };
+            // a native people already writing when the colonists came keeps its script (DJ, 21 Dec 2026: "Ztesh keeps its
+            // script"): a language of another family, there before the colony; the colonists' kin write the colonists'
+            if cell[i].is_some() { if let Some(a) = who[i] { if chart.langs[a].root != chart.langs[o.1].root && chart.langs[a].born < o.0 { continue; } } }
             if let Some((li, _)) = sh.script(chart, chart_at(o.1 as u32, yr.min(o.2)), yr.min(o.2)) {
                 if sh.lines[li].year <= yr { cell[i] = Some((li, "colony".to_string())); }
             }
@@ -351,20 +354,6 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, chart: &Chart, t: 
                 if let Some(&li) = civ_of[i].and_then(|cv| pick.get(&cv)) { cell[i] = Some((li, "neighbour".to_string())); }
             }
         }
-        // proto-writing gives way to a full script written in the same state: a people that only ever marked things
-        // with signs takes the state's letters (DJ, on Sattle in 1700: after colonisation most of these languages
-        // "would use the Saetnde script, or the scripts of their colonisers"), as Earth's last proto-writing did
-        {
-            let proto = |li: usize| sh.lines[li].name.contains("proto-writing");
-            let mut full: HashMap<i32, HashMap<usize, f64>> = HashMap::new();
-            for i in 0..land.n { if let (Some(cv), Some((li, _))) = (civ_of[i], &cell[i]) { if !proto(*li) { *full.entry(cv).or_default().entry(*li).or_default() += land.km2[i] as f64; } } }
-            let top: HashMap<i32, usize> = full.into_iter().filter_map(|(cv, m)| m.into_iter().max_by(|a, b| a.1.partial_cmp(&b.1).unwrap().then(b.0.cmp(&a.0))).map(|(li, _)| (cv, li))).collect();
-            for i in 0..land.n {
-                let Some((li, _)) = &cell[i] else { continue };
-                if !proto(*li) || !weak(&cell[i]) { continue; }
-                if let Some(&t) = civ_of[i].and_then(|cv| top.get(&cv)) { cell[i] = Some((t, "state".to_string())); }
-            }
-        }
         // one language, one script in a state (DJ, on Pelugrotoa in 1765: "it's not common to see the same language
         // written in different scripts in the same countries"): each language takes, across a civ, the script most of
         // its written land in that civ uses
@@ -387,13 +376,6 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, chart: &Chart, t: 
             for (ci, langs) in &officials {
                 let mut m: HashMap<usize, f64> = HashMap::new();
                 for &i in &country_cells[*ci] { let i = i as usize; if let (Some(w), Some((li, _))) = (who[i], &cell[i]) { if langs.contains(&w) { *m.entry(*li).or_default() += land.km2[i] as f64; } } }
-                // a full script before proto-writing: the official language's own if it has one, else the country's commonest
-                let proto = |li: usize| sh.lines[li].name.contains("proto-writing");
-                if m.keys().all(|&li| proto(li)) {
-                    let mut f: HashMap<usize, f64> = HashMap::new();
-                    for &i in &country_cells[*ci] { if let Some((li, _)) = &cell[i as usize] { if !proto(*li) { *f.entry(*li).or_default() += land.km2[i as usize] as f64; } } }
-                    if !f.is_empty() { m = f; }
-                }
                 let li = m.into_iter().max_by(|a, b| a.1.partial_cmp(&b.1).unwrap().then(b.0.cmp(&a.0))).map(|e| e.0)
                     .or_else(|| langs.iter().find_map(|&c| sh.script(chart, c, yr).map(|e| e.0)));
                 let Some(li) = li else { continue };
@@ -405,18 +387,6 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, chart: &Chart, t: 
                     let own = matches!(&cell[i], Some((_, w)) if w == "own");
                     if ours || !own { if cell[i].as_ref().map(|c| c.0) != Some(li) { cell[i] = Some((li, "state".to_string())); } }
                 }
-            }
-        }
-        // and again, for what the country's letters brought into a state
-        {
-            let proto = |li: usize| sh.lines[li].name.contains("proto-writing");
-            let mut full: HashMap<i32, HashMap<usize, f64>> = HashMap::new();
-            for i in 0..land.n { if let (Some(cv), Some((li, _))) = (civ_of[i], &cell[i]) { if !proto(*li) { *full.entry(cv).or_default().entry(*li).or_default() += land.km2[i] as f64; } } }
-            let top: HashMap<i32, usize> = full.into_iter().filter_map(|(cv, m)| m.into_iter().max_by(|a, b| a.1.partial_cmp(&b.1).unwrap().then(b.0.cmp(&a.0))).map(|(li, _)| (cv, li))).collect();
-            for i in 0..land.n {
-                let Some((li, _)) = &cell[i] else { continue };
-                if !proto(*li) || !weak(&cell[i]) { continue; }
-                if let Some(&t) = civ_of[i].and_then(|cv| top.get(&cv)) { cell[i] = Some((t, "state".to_string())); }
             }
         }
         // the map's areas, now final
