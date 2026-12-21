@@ -1,5 +1,5 @@
 {
- "_readme": "Countries whose towns are named by who is known to have held them, where the simulated run has no such language and its nearest-relative guess is wrong (sim/src/cityrules.rs). Each rule: from its year `from`, a town of `state` is named in the language of `before`; from the year `own` was born on the chart, in `own`. `before` is a chart language, or { layers, donor, atLeast, else }: the donor's language where the town's share in data/history/regional-layers.json is at least `atLeast`, otherwise `else`. `founded`: towns founded later than `from` (no name before). Centuries before `from` stay the run's. City names only: changes no language and no history.",
+ "_readme": "Countries whose towns are named by who is known to have held them, where the simulated run has no such language and its nearest-relative guess is wrong (sim/src/cityrules.rs). Each rule: from its year `from`, a town of `state` is named in the language of `before`; from the year `own` was born on the chart, in `own`. `before` is a chart language, or { layers, donor, atLeast, else }: the donor's language where the town's share in data/history/regional-layers.json is at least `atLeast`, otherwise `else`. `founded`: towns founded later than `from` (no name before). A rule with `language` and `towns` instead names each town in that one language from the year given (`skip`: canon indexes of other towns of the same name). Centuries before `from` stay the run's. City names only: changes no language and no history.",
  "rules": [
   {
    "state": "Raledria", "from": 1500, "own": "raledrian",
@@ -12,6 +12,25 @@
   { "state": "Maalle", "from": 1350, "before": "alqiran", "own": "maalle-alqiran-1585", "source": "DJ's yearly maps: (Ta) tag 1350-1580; chart: Maalle Alqiran" },
   { "state": "United Delet", "from": 1480, "before": "alqiran", "own": "united-delet-alqiran-1535", "source": "DJ's yearly maps: (Ta) tag 1480-1530; chart: United Delet Alqiran" },
   { "state": "Ohtina", "from": 1480, "before": "alqiran", "own": "united-delet-alqiran-1535", "source": "DJ's yearly maps: (Ta) tag 1480-1530; a piece of United Delet Alqiran on the chart" },
-  { "state": "Astye", "from": 1350, "before": "alqiran", "own": "united-delet-alqiran-1535", "source": "DJ's yearly maps: (Ta) tag 1350-1530; a piece of United Delet Alqiran on the chart" }
+  { "state": "Astye", "from": 1350, "before": "alqiran", "own": "united-delet-alqiran-1535", "source": "DJ's yearly maps: (Ta) tag 1350-1530; a piece of United Delet Alqiran on the chart" },
+  { "state": "Arbiya", "language": "lycroan", "towns": {"Kraevu": 1555}, "source": "DJ, 21 Dec 2026: Arbiya is Lycroan-speaking, once Lycroan land; 1555 is the first yearly map on which the town's own place is held at all" },
+  { "state": "Laselteh", "language": "estijan", "towns": {"Dariya": 1435}, "source": "official language of the chart; first held on DJ's yearly maps by Estijan's colour" },
+  { "state": "Grazail", "language": "estijan", "towns": {"Mushira": 1435}, "source": "official language of the chart; first held on DJ's yearly maps by Estijan's colour" },
+  { "state": "Genaire", "language": "emaran", "towns": {"Braniv": 1435, "Lishka": 1435}, "source": "official language of the chart; first held on DJ's yearly maps by Emara's colour" },
+  { "state": "Fincen", "language": "emaran", "towns": {"Tiyomi": 1415}, "source": "official language of the chart; first held on DJ's yearly maps by Emara's colour" },
+  { "state": "Curata", "language": "emaran", "towns": {"Hulong": 1415}, "source": "official language of the chart; first held on DJ's yearly maps by Emara's colour" },
+  { "state": "Pelan", "language": "lycroan", "towns": {"Taoqu": 1335}, "source": "official language of the chart; first held on DJ's yearly maps by Lycroa's colour" },
+  { "state": "Tomscilus", "language": "alqiran", "towns": {"Ternyu": 1375}, "source": "official language of the chart; first held on DJ's yearly maps by Taval's colour" },
+  { "state": "Crila Republic", "language": "alqiran", "towns": {"Risavo": 1345}, "source": "official language of the chart; first held on DJ's yearly maps by Taval's colour" },
+  { "state": "Nia", "language": "alqiran", "towns": {"Kovasi": 1330}, "source": "official language of the chart; first held on DJ's yearly maps by Taval's colour" },
+  { "state": "Umarcia", "language": "alqiran", "towns": {"Hirvani": 1330}, "source": "official language of the chart; first held on DJ's yearly maps by Taval's colour" },
+  { "state": "Mendereide", "language": "alqiran", "towns": {"Tovani": 1325}, "source": "official language of the chart; first held on DJ's yearly maps by Taval's colour" },
+  { "state": "Isari", "language": "alqiran", "towns": {"Damsiri": 1320}, "source": "official language of the chart; first held on DJ's yearly maps by Taval's colour (Isarian, its other official language, has no people on the maps)" },
+  { "state": "Disal Nila", "language": "easuhuran", "towns": {"Naliti": 1435, "Mbeke": 1435}, "source": "official language of the chart; first held on DJ's yearly maps by Easuhura's colour" },
+  { "state": "Ilicuhe", "language": "easuhuran", "towns": {"Sakhen": 1560}, "source": "official language of the chart; first held on DJ's yearly maps by Easuhura's colour (single maps of 1395 and 1475 left out)" },
+  { "state": "Etirha", "language": "ersuckl", "towns": {"Shinori": 1390, "Dazkar": 1330, "Mulkhan": 1330, "Nalvoku": 1390, "Zhetren": 1360, "Turkhian": 1390, "Lunru": 1330, "Yeklan": 1305, "Korvona": 1390, "Kavlira": 1295, "Shernuka": 1320, "Albiran": 1295, "Mushka": 1295}, "skip": [198], "source": "official language of the chart; first held on DJ's yearly maps by the Vestorian colour, Merela Sta's" },
+  { "state": "Iainoa", "language": "iainoan", "towns": {"Evue": 1270}, "source": "official language of the chart; first held on DJ's yearly maps by the Isu" },
+  { "state": "Jau", "language": "arten", "towns": {"Muntai": 1580}, "source": "official language of the chart; first held on DJ's yearly maps by the Arten (Terressin, its other official language, holds it only from 1715)" },
+  { "state": "Volver", "language": "tauber", "towns": {"Drolmukhazin": 740}, "source": "official language of the chart; first held on DJ's yearly maps by the Tauber" }
  ]
 }

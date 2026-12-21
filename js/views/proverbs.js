@@ -12,6 +12,7 @@ import { esc } from '../views.js';
 import { projectFor, configFor, stateAtYear } from '../lang-project.js';
 import { translate } from '../engine/text/translate.js';
 import { proverbs, TYPES, SOURCES } from '../engine/text/proverbs.js';
+import { landSayings, SOURCES as LAND_SOURCES } from '../engine/text/land-sayings.js';
 import { loadScripts, scriptOf, writePassage, SCRIPTS_CHANGED } from '../engine/script/use.js';
 import { wordSvg } from '../engine/script/write.js';
 import { faithOf } from './slang.js';
@@ -78,6 +79,8 @@ export async function render(el, ctx) {
         ].filter(Boolean);
         // interlinear: each word over its gloss
         const interlinear = (sentences) => sentences.map((s) => `<div class="pv-gloss">${s.words.filter((w) => w.spelling || w.ipa).map((w) => `<span class="pv-w"><b>${esc(w.spelling || w.ipa)}</b><i>${esc(w.gloss ?? '')}</i></span>`).join('')}</div>`).join('');
+        const phrases = landSayings((en) => translate(st, en), `${seed}|${lang.id}`, landsOf(model, L, lang.id));
+        const landRows = phrases.map((p) => `<tr><td><b>${esc(p.spelling)}</b> ${sayButton(p.ipa, 'Hear it', st)}<div class="ipa hint">/${esc(p.ipa)}/</div></td><td>${esc(p.meaning)}</td><td><i>${esc(p.english)}</i></td><td class="hint">${p.land ? `${esc(LANDS[p.land])}. ` : ''}${esc(p.earth)}</td></tr>`).join('');
         const cards = res.proverbs.map((p) => `<div class="card pv-card">
             <div class="pv-say"><b class="pv-text">${esc(p.spelling)}</b> ${sayButton(p.ipa, 'Hear it', st)}</div>
             ${sc ? `<div class="pb-script">${script(p.sentences)}</div>` : ''}
@@ -89,11 +92,13 @@ export async function render(el, ctx) {
           </div>`).join('');
         out.innerHTML = `<div class="hint">${esc(lang.name)}${world.length ? `, whose people ${esc(world.join(', '))}` : ''}${sc ? `, written in the ${esc(sc.stage.name)}` : ', not written'}. ${res.proverbs.length} sayings, each built on a frame proverbs share across Earth's languages and filled with the people's own things; the words, endings and order are the language's own.</div>
           ${cards || '<div class="views-empty">The language lacks the words for these sayings.</div>'}
+          ${phrases.length ? `<div class="card"><h4 class="ty-head">Set phrases of the land</h4><div class="hint">Everyday phrases that say one thing by another, with the scenery the people live in. Unrelated languages share the thought and change the view.</div>
+            <table class="views-table compact"><tr><th>Said</th><th>Meaning</th><th>Word for word</th><th>The land, and its Earth kin</th></tr>${landRows}</table></div>` : ''}
           <details class="card"><summary><b>How proverbs are built on Earth, and how these are made</b></summary>
             <p class="hint">A proverb has a topic and a comment, said as one thing being another or set against another (Dundes). The same few frames recur in unrelated languages, each culture filling them with its own animals, crops and weather (Kuusi's type system): the English bird in the hand is a Spanish bird and a hundred flying, an Italian egg today and a hen tomorrow.</p>
             <table class="views-table compact"><tr><th>Frame</th><th>What it is</th></tr>${Object.values(TYPES).map((t) => `<tr><td>${esc(t.name)}</td><td class="hint">${esc(t.note)}</td></tr>`).join('')}</table>
             <p class="hint">A slot is filled only with a meaning the language has a word for, and the people's world weighs in: a herding people's saying is of its goats, a coastal people's of the sea, a farming people's of its harvest; a frame tied to a land (the calm sea, the dry well, the winter) is offered only to a people that lives in one.</p>
-            <ul class="hint">${SOURCES.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></details>`;
+            <ul class="hint">${[...SOURCES, ...LAND_SOURCES].map((s) => `<li>${esc(s)}</li>`).join('')}</ul></details>`;
     } catch (err) {
         out.innerHTML = `<div class="views-empty">${esc(err.message)}</div>`;
         console.error(err);

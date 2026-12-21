@@ -32,3 +32,6 @@ pub mod contact;
 pub mod project;
 // --- sign (js/engine/sign/*) ---
 pub mod sign;
+// --- one pass over every living language, for the maps that compare them (no JS original) ---
+#[cfg(not(target_arch = "wasm32"))]
+pub mod measures;
