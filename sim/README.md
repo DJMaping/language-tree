@@ -19,6 +19,7 @@ cargo build --release
 ../target/release/andah-sim run             # the blind run: scores printed, nothing written
 ../target/release/andah-sim run --steer --export   # the steered run, written to data/sim/steered
 ../target/release/andah-sim run --export --seed 7 --name blind-7   # another independent run
+../target/release/andah-sim timeline steered       # the steered run as Views > Maps > Through time, into data/sim/timeline (after every new steered run)
 ../target/release/andah-sim who 1765 392,229       # who rules a grid cell in a year
 ../target/release/andah-sim ayuma-cmp steered      # the run's Ayuma languages beside DJ's, as a picture
 ../target/release/andah-sim colonies               # the colonies read off the yearly maps' bracket tags
@@ -219,7 +220,8 @@ node --max-old-space-size=32000 scripts/build-city-names.mjs steered   # npm run
   the 591 canon cities and each century from when its cell first held 200
   people (1 where it never did), the run language there and the chart language
   stage it stands for (matched / ancestor / nearest family relative, `via`;
-  `rule` for Raledria and six colonies whose own language the run has not got:
+  `rule` for Raledria, six colonies and 19 more countries whose language the run
+  has not got or guessed wrong:
   `data/history/city-language-rules.json`, `cityrules.rs`),
   and `cont`, whether the people are the same as the century before.
 - `scripts/build-city-names.mjs` coins a name at the first century in that

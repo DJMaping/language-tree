@@ -12,7 +12,7 @@
 //!              (as the invented names are made, export.rs Namer); the
 //!              nearest few are given, the first is the best
 //!   none       an older people with no chart relative: no chart language
-//!   rule       a country that split off with a language the run has not got
+//!   rule       a country whose language the run has not got or guessed wrong
 //!              (data/history/city-language-rules.json, cityrules.rs)
 //!
 //! `chart` is the chart language STAGE alive that century (the matched
@@ -137,7 +137,7 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, chart: &Chart, t: 
         // a place that never held a town's worth of people is named from the first century anyone was there
         let reaches = run.snapshots.iter().any(|s| s.pop[li] >= SETTLED);
         let floor = if reaches { SETTLED } else { 1.0 };
-        let rule = rules.town(chart, nation, cname)?;
+        let rule = rules.town(chart, nation, cname, ci)?;
         for (k, s) in run.snapshots.iter().enumerate() {
             let yr = s.year;
             if yr % 100 != 0 { continue; }

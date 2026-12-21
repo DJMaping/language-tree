@@ -23,7 +23,7 @@
     "scorecard": "node scripts/lang-scorecard.js",
     "pin": "node scripts/lang-pin.js",
     "character": "node scripts/lang-character.js",
-    "views": "node scripts/build-views.js",
+    "views": "node --max-old-space-size=16000 scripts/build-views.js",
     "signs": "node scripts/build-signs.js",
     "test:signs": "node scripts/test-signs.js",
     "city-names": "node --max-old-space-size=32000 scripts/build-city-names.mjs steered",

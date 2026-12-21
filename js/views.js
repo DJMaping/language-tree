@@ -59,6 +59,7 @@ import { render as renderNameMeanings } from './views/name-meanings.js';
 import { render as renderSigns } from './views/signs.js';
 import { render as renderDrift } from './views/drift.js';
 import { render as renderSpread } from './views/spread.js';
+import { render as renderLingua } from './views/lingua.js';
 import { render as renderBilingual } from './views/bilingual.js';
 import { render as renderRulers } from './views/rulers.js';
 import { render as renderGradients } from './views/gradients.js';
@@ -67,6 +68,12 @@ import { render as renderMigrations } from './views/migrations.js';
 import { render as renderLiturgical } from './views/liturgical.js';
 import { render as renderPlaceLayers } from './views/placelayers.js';
 import { render as renderAcademies } from './views/academies.js';
+import { render as renderCourt } from './views/court.js';
+import { render as renderQuarters } from './views/quarters.js';
+import { render as renderClimate } from './views/climate.js';
+import { render as renderLessons } from './views/lessons.js';
+import { render as renderKinship } from './views/kinship.js';
+import { render as renderDeadLoans } from './views/deadloans.js';
 import { render as renderMisreadings } from './views/misreadings.js';
 
 /**
@@ -88,11 +95,13 @@ const GROUP_ABOUT = {
 };
 
 export const TABS = [
-    { id: 'history', label: 'Through time', group: 'Maps', render: renderHistory, needs: ['views'], about: 'Every language on the map year by year, from DJ\u2019s yearly civilisation maps.' },
+    { id: 'history', label: 'Through time', group: 'Maps', render: renderHistory, needs: ['views'], about: 'What people spoke, century by century from the history simulation, and who ruled, from DJ\u2019s yearly civilisation maps.' },
     { id: 'map', label: 'Language map', group: 'Maps', render: renderMap, needs: ['shapes', 'atlas'], about: 'Who speaks what in each country in 1765, and its chief cities in its own language.' },
-    { id: 'typology', label: 'Typology maps', group: 'Maps', render: renderTypology, needs: ['shapes', 'atlas', 'views', 'earthShapes', 'earth'], about: 'Word order, cases, tone and more across Andah, with Earth beneath on the same scale.' },
+    { id: 'typology', label: 'Typology maps', group: 'Maps', render: renderTypology, needs: ['shapes', 'atlas', 'views', 'earthShapes', 'earth', 'measures', 'earthMeasures'], about: 'Word order, cases, tone, number bases, colour words, speech speed, kinship and more across Andah, with Earth beneath on the same scale.' },
+    { id: 'climate', label: 'Sounds and climate', group: 'Maps', render: renderClimate, needs: ['shapes', 'atlas', 'views', 'measures'], about: 'Whether hot, dry and cold lands sound different, as some claim of Earth.' },
     { id: 'drift', label: 'How different are they', group: 'Maps', render: renderDrift, needs: ['shapes', 'atlas', 'views'], about: 'Each living language coloured by how far its basic words and sounds have drifted from its mother or its proto-language, ranked, beside Earth\u2019s rates.' },
 { id: 'bilingual', label: 'Bilingual zones', group: 'Maps', render: renderBilingual, needs: [], about: 'Where people spoke two languages, century by century from 3000 BFA, from the history simulation.' },
+    { id: 'lingua', label: 'Lingua francas', group: 'Maps', render: renderLingua, needs: [], about: 'The language strangers spoke to each other in, century by century from 3000 BFA to Lastnu.' },
 { id: 'rulers', label: 'Rulers and ruled', group: 'Maps', render: renderRulers, needs: [], about: 'What the people spoke against what their rulers spoke, and where the borders of rule and of speech disagree, century by century.' },
     { id: 'gradients', label: 'Dialect gradients', group: 'Maps', render: renderGradients, needs: [], about: 'Each people\u2019s speech as a colour from place to place, century by century: dialect chains blend, standards are flat, language edges are lines.' },
     { id: 'refuges', label: 'Refuges', group: 'Maps', render: renderRefuges, needs: [], about: 'Places that kept their language for five hundred years while the land around them changed, and the ground they hold.' },
@@ -109,6 +118,7 @@ export const TABS = [
     { id: 'contact', label: 'Contact web', group: 'Contact', render: renderContact, needs: [], about: 'Every borrowing, substrate, superstrate and creole parent, drawn on a circle.' },
     { id: 'matrix', label: 'Contact matrix', group: 'Contact', render: renderMatrix, needs: ['views'], about: 'Every borrower against every donor, by how much basic vocabulary passed between them.' },
     { id: 'intelligibility', label: 'Understanding', group: 'Contact', render: renderIntelligibility, needs: [], about: 'How well a speaker of one living language could follow another, in each direction.' },
+    { id: 'quarters', label: 'Foreign quarters', group: 'Contact', render: renderQuarters, needs: ['shapes'], about: 'Which peoples kept a street of their own in whose harbours, century by century, and how they speak there.' },
     { id: 'pidgins', label: 'Trade pidgins', group: 'Contact', render: renderPidgins, needs: [], about: 'Proposed simple mixed languages at busy ports before Lastnu: who spoke them, their words and sentences.' },
     { id: 'creoles', label: 'Creoles', group: 'Contact', render: renderCreoles, needs: [], about: 'Proposed creoles on colonial coasts and their two parents: the colonisers\u2019 language that gave most words, and the local one that gave the rest.' },
     { id: 'origins', label: 'Word origins', group: 'Contact', render: renderOrigins, needs: ['views'], about: 'One language\u2019s vocabulary through time: its inherited words and each layer of loans.' },
@@ -126,10 +136,14 @@ export const TABS = [
     { id: 'places', label: 'Place names', group: 'Words & names', render: renderPlaces, needs: [], about: 'Every canon city read in its country\u2019s languages and written in their scripts.' },
     { id: 'name-meanings', label: 'Name meanings', group: 'Words & names', render: renderNameMeanings, needs: [], about: 'A country\u2019s canon town names split into a language\u2019s words of place, with wiki lines.' },
     { id: 'calendar', label: 'Calendar & numbers', group: 'Words & names', render: renderCalendar, needs: [], about: 'Months, days, dates and any number, said and written in the language.' },
-    { id: 'slang', label: 'Slang & oaths', group: 'Words & names', render: renderSlang, needs: [], about: 'What a language swears and talks slang with, in its own words: oaths, insults, minced oaths and street words, placed by Earth\u2019s swearing cultures.' },
+    { id: 'slang', label: 'Slang & oaths', group: 'Words & names', render: renderSlang, needs: ['shapes', 'atlas'], about: 'What a language swears and talks slang with, in its own words: oaths, insults, minced oaths and street words, placed by Earth\u2019s swearing cultures.' },
+    { id: 'court', label: 'Court and street', group: 'One language', render: renderCourt, needs: ['shapes', 'atlas'], about: 'How a language\u2019s ruler is spoken to and of, and the same language said in a hurry.' },
+    { id: 'kinship', label: 'Kinship', group: 'Words & names', render: renderKinship, needs: ['measures'], about: 'What a people calls its uncles, aunts and cousins, and which of Earth\u2019s six kinship systems that makes.' },
+    { id: 'deadloans', label: 'Words from dead languages', group: 'Words & names', render: renderDeadLoans, needs: ['deadloans'], about: 'For each language no one speaks any more, the words living languages still have from it.' },
     { id: 'academies', label: 'Language academies', group: 'Words & names', render: renderAcademies, needs: [], about: 'Who guards each standard language and since when, the foreign words they would replace, and with what.' },
     { id: 'translator', label: 'Translator', group: 'Texts & writing', render: renderTranslator, needs: [], about: 'English into any language, in its own words, order and script, and read back again.' },
     { id: 'texts', label: 'Longer texts', group: 'Texts & writing', render: renderTexts, needs: [], about: 'A news report, a letter, a folk tale or your own English, printed as a page in the script.' },
+    { id: 'lessons', label: 'Lessons', group: 'Texts & writing', render: renderLessons, needs: [], about: 'Learn any language in eight short lessons, with questions.' },
     { id: 'phrasebook', label: 'Phrasebook', group: 'Texts & writing', render: renderPhrasebook, needs: [], about: 'A traveller\u2019s phrasebook of any language, with the numbers, ready to print.' },
     { id: 'songs', label: 'Songs', group: 'Texts & writing', render: renderSongs, needs: [], about: 'Your English lyrics translated and sung by the AI voice, to a tune made for the words, over a band.' },
     { id: 'scripts', label: 'Scripts', group: 'Texts & writing', render: renderScripts, needs: [], about: 'The writing systems as a tree over time: each stage\u2019s signs and where they came from.' },
@@ -148,7 +162,7 @@ export const TABS = [
  * on Arten too, where it is spoken today (each view's own first pick stands
  * until a language is chosen).
  */
-const SHARES_LANG = new Set(['profile', 'dictionary', 'biography', 'dialects', 'reroll', 'names', 'namegen', 'wordbook', 'people', 'name-meanings', 'calendar', 'translator', 'texts', 'phrasebook', 'inscriptions', 'slang', 'origins', 'proverbs']);
+const SHARES_LANG = new Set(['profile', 'dictionary', 'biography', 'dialects', 'reroll', 'names', 'namegen', 'wordbook', 'people', 'name-meanings', 'calendar', 'translator', 'texts', 'phrasebook', 'inscriptions', 'slang', 'origins', 'proverbs', 'kinship', 'court', 'lessons']);
 let sharedLang = null;
 
 let app = null;
@@ -199,10 +213,10 @@ async function load(key) {
     const url = {
         shapes: 'data/canon/country-shapes.json', atlas: 'data/canon/people-atlas-languages.json', views: 'data/views.json',
         earthShapes: 'data/canon/earth-shapes.json', earth: 'data/canon/earth-typology.json',
-        wordspread: 'data/sim/word-spread.json',
+        wordspread: 'data/sim/word-spread.json', measures: 'data/sim/measures/languages.json', deadloans: 'data/sim/measures/dead-loans.json', earthMeasures: 'data/canon/earth-measures.json',
     }[key];
     const res = await fetch(url, { cache: 'no-store' });
-    if (!res.ok) throw new Error(key === 'views' ? 'data/views.json is missing: run npm run views.' : key === 'wordspread' ? 'data/sim/word-spread.json is missing: run node scripts/build-word-spread.js.' : `${url} could not be loaded.`);
+    if (!res.ok) throw new Error(key === 'views' ? 'data/views.json is missing: run npm run views.' : key === 'wordspread' ? 'data/sim/word-spread.json is missing: run node scripts/build-word-spread.js.' : key === 'measures' || key === 'deadloans' ? `${url} is missing: run andah-engine measures.` : `${url} could not be loaded.`);
     data[key] = await res.json();
     return data[key];
 }
@@ -332,7 +346,7 @@ async function draw() {
     try {
         await tab.render(body, {
             model, doc, presentYear: doc.config.presentYear, state,
-            shapes: data.shapes, atlas: data.atlas, views: data.views, earthShapes: data.earthShapes, earth: data.earth, wordspread: data.wordspread,
+            shapes: data.shapes, atlas: data.atlas, views: data.views, earthShapes: data.earthShapes, earth: data.earth, wordspread: data.wordspread, measures: data.measures, deadloans: data.deadloans, earthMeasures: data.earthMeasures,
             palette: familyPalette(doc), familyOf: familyIndex(doc, model), saveDoc: (d) => app.saveDoc?.(d),
             rerender: () => draw(),
         });

@@ -5,8 +5,11 @@
 //!   andah-sim timeline <run>    every snapshot, into data/sim/timeline/
 //!
 //! Same shape as data/cache/years/ (scripts/build-years.py), people's layer
-//! only: `common/<year>.png` holds a language's code per pixel (its RGB), and
-//! frames.json says what the codes are and where each language lies.
+//! only: `common/<year>.png` holds a language's code per pixel (its RGB), one
+//! pixel a cell, and frames.json says what the codes are and where each language
+//! lies. The page cuts the coast out of it from meta.coast, a yearly map four
+//! times finer, so a cell of sea by the shore carries its neighbour's language.
+//! DJ's own two maps are kept at their full size.
 //! The rulers' layer stays DJ's own yearly maps.
 //!
 //! What a place speaks: the chart language its run language is matched to, or
@@ -24,7 +27,7 @@ use image::{Rgb, RgbImage};
 use serde_json::{json, Map, Value};
 use std::collections::{BTreeMap, HashMap};
 
-/// Pixels per cell in the pictures (4000 x 2000, as the yearly maps are), and in frames.json (2000 x 1000).
+/// Pixels per cell on screen and in DJ's own maps (4000 x 2000, as the yearly maps are), and in frames.json (2000 x 1000).
 const PX: usize = 4;
 const UNITS: usize = 2;
 const SEA: u32 = 0;
@@ -135,12 +138,21 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, chart: &Chart, t: 
     let exported = read_json(&out_dir().join(name).join("languages.json"))?;
     let names: HashMap<u32, String> = exported["languages"].as_array().into_iter().flatten()
         .filter_map(|l| Some((l["id"].as_str()?.strip_prefix("sim-")?.parse().ok()?, l["name"].as_str()?.to_string()))).collect();
+    // each run language's nearest relative on the chart, for what the run cannot say (its words, script, grammar):
+    // the nearest matched language of its family, as cities.rs has it
+    let (matched, line) = crate::cities::lines(land, h, run, t);
+    let nearest = |l: u32| -> Option<u32> {
+        let lg = &h.langs[l as usize];
+        let fam = run.stocks[lg.stock as usize].family?;
+        matched.iter().filter(|(&r, _)| run.stocks[h.langs[r as usize].stock as usize].family == Some(fam))
+            .map(|(&r, &c)| { let o = &h.langs[r as usize]; ((o.x - lg.x).powi(2) + (o.y - lg.y).powi(2), c) })
+            .min_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1))).map(|x| x.1)
+    };
     // the chart's codes on the yearly maps
     let old_code: HashMap<&str, u32> = old["langs"].as_object().into_iter().flatten()
         .filter_map(|(c, l)| Some((l["id"].as_str()?, c.parse().ok()?))).collect();
     let chart_code = |c: u32| -> u32 { old_code.get(chart.langs[c as usize].id.as_str()).copied().unwrap_or(NEW_CHART + c) };
     let family_colour = |f: &str| old["meta"]["familyColour"][f].as_str().map(parse_hex);
-    let (_, line) = crate::cities::lines(land, h, run, t);
     // the language of a line alive that year; before its proto was born, the run's own
     let chart_at = |c: u32, year: i32| chart.ancestors(c as usize).into_iter().find(|&a| chart.langs[a].born <= year).map(|a| a as u32);
 
@@ -179,14 +191,19 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, chart: &Chart, t: 
                     let base = fam.as_deref().and_then(family_colour).unwrap_or(st.rgb);
                     let nm = names.get(&l).cloned().unwrap_or_else(|| fam.clone().map(|f| format!("a {f} language")).unwrap_or("an older language".into()));
                     let col = hex(shade(base, l));
-                    json!({ "id": format!("sim-{l}"), "name": nm, "family": fam.unwrap_or("Older peoples".into()), "color": col, "key": col })
+                    json!({ "id": format!("sim-{l}"), "name": nm, "family": fam.unwrap_or("Older peoples".into()), "color": col, "key": col,
+                        "near": line.get(&l).map(|x| x.0).or_else(|| nearest(l)).map(|c| chart.langs[c as usize].id.clone()) })
                 });
                 c
             });
         }
         let drawn = if year == AYUMA.1 { Some(&t.ayuma1565) } else if year == 1765 { Some(&t.commoners1765) } else { None };
         if let Some(d) = drawn {
-            for i in 0..land.n { if d[i] != u32::MAX { code[i] = chart_lang(&mut langs, d[i]); } }
+            for i in 0..land.n {
+                if d[i] != u32::MAX { code[i] = chart_lang(&mut langs, d[i]); }
+                // his 1765 map covers the world: what he left out is not there
+                else if year == 1765 { code[i] = EMPTY; }
+            }
         }
         // DJ's own map, where there is one, at its full sharpness: colour -> language
         let own = match year {
@@ -201,20 +218,25 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, chart: &Chart, t: 
             anyhow::ensure!((img.width() as usize, img.height() as usize) == (iw, ih), "{p} is not {iw} x {ih}");
             Some(img)
         } None => None };
-        let (mut own_px, mut land_px) = (0usize, 0usize);
-        let mut img = RgbImage::new(iw as u32, ih as u32);
-        for (x, y, p) in img.enumerate_pixels_mut() {
-            // the coast is the yearly maps', four times finer than the grid
-            let old_c = code_of(coast.get_pixel(x, y));
-            let painted = own.as_ref().map(|m| m.get_pixel(x, y).0).filter(|q| q[3] > 127).and_then(|q| keys.get(&[q[0], q[1], q[2]]));
-            if let Some(&c) = painted { own_px += 1; land_px += 1; *p = rgb_of(chart_lang(&mut langs, c as u32)); continue; }
-            if old_c == SEA { continue; }
-            land_px += 1;
-            let i = near[(y as usize / PX) * GW + x as usize / PX];
-            *p = rgb_of(if i == u32::MAX { EMPTY } else { code[i as usize] });
-        }
+        let at = |x: usize, y: usize| { let i = near[y * GW + x]; if i == u32::MAX { EMPTY } else { code[i as usize] } };
+        let img = match &own {
+            None => RgbImage::from_fn(GW as u32, GH as u32, |x, y| rgb_of(at(x as usize, y as usize))),
+            Some(m) => {
+                let (mut own_px, mut land_px) = (0usize, 0usize);
+                let mut img = RgbImage::new(iw as u32, ih as u32);
+                for (x, y, p) in img.enumerate_pixels_mut() {
+                    let q = m.get_pixel(x, y).0;
+                    let painted = if q[3] > 127 { keys.get(&[q[0], q[1], q[2]]) } else { None };
+                    if painted.is_none() && code_of(coast.get_pixel(x, y)) == SEA { continue; }
+                    land_px += 1;
+                    if painted.is_some() { own_px += 1; }
+                    *p = rgb_of(match painted { Some(&c) => chart_lang(&mut langs, c as u32), None => at(x as usize / PX, y as usize / PX) });
+                }
+                eprintln!("  {year}: {own_px} of {land_px} land pixels straight from DJ's map");
+                img
+            }
+        };
         img.save(dir.join("common").join(format!("{year}.png")))?;
-        if own.is_some() { eprintln!("  {year}: {own_px} of {land_px} land pixels straight from DJ's map"); }
         frames.insert(year.to_string(), json!({ "keyframe": own.as_ref().map(|_| year), "common": areas(land, &code), "areas": {} }));
         years.push(year);
         eprintln!("{}: {} languages", crate::render::year_label(year), of_lang.len());
@@ -223,8 +245,8 @@ pub fn write(name: &str, run: &Run, h: &History, land: &Land, chart: &Chart, t: 
     fam_col["Older peoples"] = json!("#a0968a");
     let doc = json!({
         "meta": {
-            "_readme": "The people's languages through time from the simulation (sim/src/timeline.rs), in the shape of data/cache/years/frames.json, for Views > Maps > Through time. Codes under 300000 are the yearly maps' own; 300000+ chart languages the yearly maps never had; 400000+ the run's own languages (id sim-<n>, as in data/sim/<run>/languages.json). Areas: [pixels, name x, name y, room, km2] on 2000 x 1000. 1765 is DJ's own map, and Ayuma in 1565 DJ's own drawing. Made by `andah-sim timeline steered`; changes no language.",
-            "run": name, "years": years, "size": [GW * UNITS, GH * UNITS], "image": [iw, ih],
+            "_readme": "The people's languages through time from the simulation (sim/src/timeline.rs), in the shape of data/cache/years/frames.json, for Views > Maps > Through time. Codes under 300000 are the yearly maps' own; 300000+ chart languages the yearly maps never had; 400000+ the run's own languages (id sim-<n>, as in data/sim/<run>/languages.json; near = the nearest relative on the chart). Pictures: a pixel a cell, the coast to be cut from meta.coast (code 0 is sea); 1565 and 1765 at full size. Areas: [pixels, name x, name y, room, km2] on 2000 x 1000. 1765 is DJ's own map, and Ayuma in 1565 DJ's own drawing. Made by `andah-sim timeline steered`; changes no language.",
+            "run": name, "years": years, "size": [GW * UNITS, GH * UNITS], "image": [iw, ih], "cells": GW, "coast": "data/cache/years/common/1765.png",
             "lang0": old["meta"]["lang0"], "civ0": old["meta"]["civ0"], "special": old["meta"]["special"],
             "keyframes": {
                 "commoners:1565": { "layer": "commoners", "year": 1565, "kind": "dj" },

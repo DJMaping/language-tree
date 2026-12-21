@@ -6,6 +6,7 @@
 // Zero-dependency, same spirit as scripts/validate.js — just imports the shared
 // browser modules (they are DOM-free) and asserts against them.
 
+import { changeValue } from '../js/views/change-map.js';
 import { rulings, oneWordFor } from '../js/engine/lexicon/academy.js';
 import { parseWord } from '../js/engine/features.js';
 import { validateDoc } from '../js/validate.js';
@@ -222,6 +223,19 @@ ok(modelOf([{ id: 'x', name: 'X', born: 1000, died: 1500, diverged: true, popula
     eq(by.get('tea').ruling, 'kept', 'with no word of its own the foreign one stays');
     eq(oneWordFor(st, ['king', 'abolish']).ipa, 'pata', 'two meanings on one sound are found');
     eq(oneWordFor(st, ['king', 'move']), null, 'and two sounds are not');
+}
+
+// --- One sound change on the map ------------------------------------------
+
+{
+    const data = { changes: [], languages: { mother: [[0, 100], [1, 900]], child: [[2, 1200]] } };
+    const parentOf = (id) => ({ child: 'mother' })[id], bornOf = (id) => ({ mother: 0, child: 500 })[id];
+    const at = (id, k, y) => changeValue(data, parentOf, bornOf, id, k, y);
+    eq(at('child', 0, 600), '300 to 1,000 years before', 'a daughter has what her mother did before she left');
+    eq(at('child', 1, 1500), 'not', 'and not what her mother did after');
+    eq(at('child', 2, 1100), 'not', 'a change yet to come has not happened');
+    eq(at('child', 2, 1300), 'in the last 300 years', 'and is recent once it has');
+    eq(at('nobody', 0, 1300), 'no record', 'an unmeasured language says so');
 }
 
 // --- report ---------------------------------------------------------------

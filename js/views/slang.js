@@ -14,6 +14,7 @@ import { projectFor, configFor, stateAtYear } from '../lang-project.js';
 import { translate } from '../engine/text/translate.js';
 import { swearingCulture, taboosAvoided, swearing, slang, ARCHETYPES, DOMAINS, USES, SOURCES } from '../engine/lexicon/slang.js';
 import { sayButton } from '../speech.js';
+import { bindCultureMap, cultureMap } from './culture-map.js';
 
 let FAITHS;
 async function faiths() {
@@ -39,10 +40,15 @@ export async function render(el, ctx) {
     const langs = model.languages.filter((l) => configFor(model.familyRootOf.get(l.id), model) && !l.generated && model.familyRootOf.get(l.id) !== 'lastnu').sort((a, b) => a.name.localeCompare(b.name));
     state.lang ??= model.byId.get('ukhdari') ? 'ukhdari' : langs[0]?.id;
     const lang = model.byId.get(state.lang);
+    // where insults aim (DJ, 21 Dec 2026, language idea 15): at a man's family and line where honour is the family's, as
+    // round the Mediterranean, elsewhere at his body, his gods, his health or his wits. The words a language avoids, which
+    // can turn one of its draws, are not known without working it out, so a language's own page may differ from the map.
+    const map = cultureMap(ctx, 'Where insults aim', ARCHETYPES, (seed, id) => swearingCulture(seed, id, { faith: faithOf(model, F, id, presentYear) }).archetype);
     el.innerHTML = `<div class="views-controls">
         <label>Language <input id="sl-lang" list="sl-langs" value="${esc(lang?.name ?? '')}"></label>
         <datalist id="sl-langs">${langs.map((l) => `<option value="${esc(l.name)}">`).join('')}</datalist>
-      </div><div id="sl-out"><div class="hint">Working it out…</div></div>`;
+      </div><div id="sl-out"><div class="hint">Working it out…</div></div>${map}`;
+    bindCultureMap(el, ctx, langs, (id) => { state.lang = id; render(el, ctx); });
     el.querySelector('#sl-lang').addEventListener('change', (e) => { const l = langs.find((x) => x.name.toLowerCase() === e.target.value.trim().toLowerCase()); if (l) { state.lang = l.id; render(el, ctx); } });
     if (!lang) return;
     await new Promise((r) => setTimeout(r, 20));

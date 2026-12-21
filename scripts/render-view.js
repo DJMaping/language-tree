@@ -71,6 +71,7 @@ await tab.render(el, {
     model, doc, presentYear: doc.config.presentYear, state,
     shapes: json('data/canon/country-shapes.json'), atlas: json('data/canon/people-atlas-languages.json'),
     views: json('data/views.json'), earthShapes: json('data/canon/earth-shapes.json'), earth: json('data/canon/earth-typology.json'),
+    ...Object.fromEntries([['measures', 'data/sim/measures/languages.json'], ['deadloans', 'data/sim/measures/dead-loans.json'], ['earthMeasures', 'data/canon/earth-measures.json']].filter(([, f]) => fs.existsSync(path.join(root, f))).map(([k, f]) => [k, json(f)])),
     wordspread: fs.existsSync(path.join(root, 'data/sim/word-spread.json')) ? json('data/sim/word-spread.json') : undefined,
     palette: familyPalette(doc), familyOf: familyIndex(doc, model), rerender() {},
 });
