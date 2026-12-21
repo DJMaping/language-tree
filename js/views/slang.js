@@ -14,6 +14,8 @@ import { projectFor, configFor, stateAtYear } from '../lang-project.js';
 import { translate } from '../engine/text/translate.js';
 import { swearingCulture, taboosAvoided, swearing, slang, ARCHETYPES, DOMAINS, USES, SOURCES } from '../engine/lexicon/slang.js';
 import { sayButton } from '../speech.js';
+import { countryMap, legend } from './geo.js';
+import { mainLanguages } from './main-lang.js';
 
 let FAITHS;
 async function faiths() {
@@ -33,6 +35,31 @@ export function faithOf(model, F, langId, year) {
     return null;
 }
 
+const CULTURE_HUES = [265, 28, 345, 95, 190, 50, 220, 0];
+
+/**
+ * Where insults aim, country by country (DJ, 21 Dec 2026, language idea 15:
+ * insults and honour): at a man's family and line where honour is the
+ * family's, as round the Mediterranean, elsewhere at his body, his gods, his
+ * health or his wits. Drawn from each main language's swearing culture without
+ * deriving the language, so the words a language avoids, which can turn its
+ * second domain, are left out.
+ */
+function insultMap(ctx, F) {
+    const { model, shapes, presentYear } = ctx;
+    const mainOf = mainLanguages(ctx, (id) => !!configFor(model.familyRootOf.get(id), model));
+    const of = new Map();
+    for (const [c, m] of mainOf) {
+        const root = model.familyRootOf.get(m.id);
+        of.set(c, swearingCulture(configFor(root, model)?.seed ?? root, m.id, { faith: faithOf(model, F, m.id, presentYear) }).archetype);
+    }
+    const colour = (a) => `hsl(${CULTURE_HUES[ARCHETYPES.indexOf(a) % CULTURE_HUES.length]} 50% 52%)`;
+    const seen = ARCHETYPES.filter((a) => [...of.values()].includes(a));
+    return `<div class="card"><h4 class="ty-head">Where insults aim <span class="hint">each country by its main language in ${presentYear}; click one to read it</span></h4>
+      ${countryMap(shapes, { fill: (c) => (of.get(c) ? colour(of.get(c)) : 'var(--bg-sunken)'), title: (c) => `${c}: ${of.get(c)?.name ?? 'no data'}${mainOf.get(c) ? ` (${model.byId.get(mainOf.get(c).id)?.name})` : ''}`, cls: 'sl-map' })}
+      ${legend(seen.map((a) => ({ label: a.name, color: colour(a), count: [...of.values()].filter((x) => x === a).length })))}</div>`;
+}
+
 export async function render(el, ctx) {
     const { model, presentYear, state } = ctx;
     const F = await faiths();
@@ -42,7 +69,8 @@ export async function render(el, ctx) {
     el.innerHTML = `<div class="views-controls">
         <label>Language <input id="sl-lang" list="sl-langs" value="${esc(lang?.name ?? '')}"></label>
         <datalist id="sl-langs">${langs.map((l) => `<option value="${esc(l.name)}">`).join('')}</datalist>
-      </div><div id="sl-out"><div class="hint">Working it out…</div></div>`;
+      </div><div id="sl-out"><div class="hint">Working it out…</div></div>${insultMap(ctx, F)}`;
+    el.querySelectorAll('.sl-map [data-country]').forEach((p) => p.addEventListener('click', () => { const m = mainLanguages(ctx, (id) => langs.some((l) => l.id === id)).get(p.dataset.country); if (m) { state.lang = m.id; render(el, ctx); } }));
     el.querySelector('#sl-lang').addEventListener('change', (e) => { const l = langs.find((x) => x.name.toLowerCase() === e.target.value.trim().toLowerCase()); if (l) { state.lang = l.id; render(el, ctx); } });
     if (!lang) return;
     await new Promise((r) => setTimeout(r, 20));

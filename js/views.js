@@ -70,6 +70,7 @@ import { render as renderPlaceLayers } from './views/placelayers.js';
 import { render as renderAcademies } from './views/academies.js';
 import { render as renderCourt } from './views/court.js';
 import { render as renderQuarters } from './views/quarters.js';
+import { render as renderClimate } from './views/climate.js';
 import { render as renderLessons } from './views/lessons.js';
 import { render as renderKinship } from './views/kinship.js';
 import { render as renderDeadLoans } from './views/deadloans.js';
@@ -97,6 +98,7 @@ export const TABS = [
     { id: 'history', label: 'Through time', group: 'Maps', render: renderHistory, needs: ['views'], about: 'Every language on the map year by year, from DJ\u2019s yearly civilisation maps.' },
     { id: 'map', label: 'Language map', group: 'Maps', render: renderMap, needs: ['shapes', 'atlas'], about: 'Who speaks what in each country in 1765, and its chief cities in its own language.' },
     { id: 'typology', label: 'Typology maps', group: 'Maps', render: renderTypology, needs: ['shapes', 'atlas', 'views', 'earthShapes', 'earth', 'measures', 'earthMeasures'], about: 'Word order, cases, tone, number bases, colour words, speech speed, kinship and more across Andah, with Earth beneath on the same scale.' },
+    { id: 'climate', label: 'Sounds and climate', group: 'Maps', render: renderClimate, needs: ['shapes', 'atlas', 'views', 'measures'], about: 'Whether hot, dry and cold lands sound different, as some claim of Earth.' },
     { id: 'drift', label: 'How different are they', group: 'Maps', render: renderDrift, needs: ['shapes', 'atlas', 'views'], about: 'Each living language coloured by how far its basic words and sounds have drifted from its mother or its proto-language, ranked, beside Earth\u2019s rates.' },
 { id: 'bilingual', label: 'Bilingual zones', group: 'Maps', render: renderBilingual, needs: [], about: 'Where people spoke two languages, century by century from 3000 BFA, from the history simulation.' },
     { id: 'lingua', label: 'Lingua francas', group: 'Maps', render: renderLingua, needs: [], about: 'The language strangers spoke to each other in, century by century from 3000 BFA to Lastnu.' },
@@ -134,7 +136,7 @@ export const TABS = [
     { id: 'places', label: 'Place names', group: 'Words & names', render: renderPlaces, needs: [], about: 'Every canon city read in its country\u2019s languages and written in their scripts.' },
     { id: 'name-meanings', label: 'Name meanings', group: 'Words & names', render: renderNameMeanings, needs: [], about: 'A country\u2019s canon town names split into a language\u2019s words of place, with wiki lines.' },
     { id: 'calendar', label: 'Calendar & numbers', group: 'Words & names', render: renderCalendar, needs: [], about: 'Months, days, dates and any number, said and written in the language.' },
-    { id: 'slang', label: 'Slang & oaths', group: 'Words & names', render: renderSlang, needs: [], about: 'What a language swears and talks slang with, in its own words: oaths, insults, minced oaths and street words, placed by Earth\u2019s swearing cultures.' },
+    { id: 'slang', label: 'Slang & oaths', group: 'Words & names', render: renderSlang, needs: ['shapes', 'atlas'], about: 'What a language swears and talks slang with, in its own words: oaths, insults, minced oaths and street words, placed by Earth\u2019s swearing cultures.' },
     { id: 'court', label: 'Court and street', group: 'One language', render: renderCourt, needs: [], about: 'How a language\u2019s ruler is spoken to and of, and the same language said in a hurry.' },
     { id: 'kinship', label: 'Kinship', group: 'Words & names', render: renderKinship, needs: ['measures'], about: 'What a people calls its uncles, aunts and cousins, and which of Earth\u2019s six kinship systems that makes.' },
     { id: 'deadloans', label: 'Words from dead languages', group: 'Words & names', render: renderDeadLoans, needs: ['deadloans'], about: 'For each language no one speaks any more, the words living languages still have from it.' },
