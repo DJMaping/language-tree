@@ -2,7 +2,7 @@
 use super::obj::{js_string, Sign};
 use super::strokes::{Glyph, Stroke, P};
 use crate::jsmath;
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use serde_json::{json, Map, Value};
 
 const FRONT: &[char] = &['i', 'e', 'ɛ', 'æ', 'y', 'ø', 'œ', 'ɪ'];
@@ -53,7 +53,7 @@ pub fn vowel_marks(signs: &[Sign], inherent: Option<&str>, headline: bool, vowel
     let letters: Vec<&Sign> = signs.iter().filter(|s| s.value_of("kind").and_then(|k| k.as_str()) == Some("V") && !s.strokes().is_empty()).collect();
     if letters.is_empty() { return None; }
     let sound = |s: &Sign| js_string(s.value_of("sound"));
-    let mut marks: IndexMap<String, Mark> = IndexMap::new();
+    let mut marks: IndexMap<String, Mark> = IndexMap::default();
     for v in vowels {
         if base(v) == base(inherent.filter(|s| !s.is_empty()).unwrap_or("a")) { continue; }
         let own = letters.iter().find(|s| base(&sound(s)) == base(v)).copied();

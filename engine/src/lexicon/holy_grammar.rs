@@ -10,7 +10,7 @@ use crate::phonology::romanise::Romanisation;
 use crate::rng::Rng;
 use crate::text::sentence::{inflect, SState};
 use crate::types::{truthy, Entry, Paradigm, Rest};
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use serde_json::{json, Map, Value};
 
 /// `CONNECTIVES`, `LEARNED_PLURAL`, `CALQUE`, `ABSOLUTE`.
@@ -61,7 +61,7 @@ pub fn holy_grammar(faith: &str, sacred: Option<&Sacred>, rec: &CState, rec_para
     let mut loans = vec![];
     let mut constructions = vec![];
     let live: Vec<&Entry> = rec.entries.iter().copied().filter(|e| !e.retired() && !rt(e, "paradigm")).collect();
-    let mut forms: indexmap::IndexSet<String> = live.iter().map(|e| e.ipa.clone()).collect();
+    let mut forms: crate::fx::IndexSet<String> = live.iter().map(|e| e.ipa.clone()).collect();
     let sacred_id = sacred.lang_id.clone().filter(|v| !v.is_null()).unwrap_or(Value::Null);
     // 1. connectives
     for &(gloss, p) in CONNECTIVES {
@@ -107,7 +107,7 @@ pub fn holy_grammar(faith: &str, sacred: Option<&Sacred>, rec: &CState, rec_para
     let dc = sacred.paradigm.map(|p| &p.categories);
     let rc = rec_paradigm.map(|p| &p.categories);
     let plurals = dc.is_some_and(|c| c.numbers.iter().any(|n| n == "PL")) && rc.is_some_and(|c| c.numbers.iter().any(|n| n == "PL"));
-    let mut affixes: IndexMap<String, Vec<String>> = IndexMap::new();
+    let mut affixes: IndexMap<String, Vec<String>> = IndexMap::default();
     let words: Vec<Entry> = faith_words.into_iter().map(|l| {
         let Some(w) = sacred.entries.iter().find(|e| e.gloss == l.gloss && e.pos == l.pos && !e.retired() && !rt(e, "paradigm")) else { return l };
         let mut loan: Option<Map<String, Value>> = None;

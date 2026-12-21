@@ -12,7 +12,7 @@ use crate::phonology::romanise::Romanisation;
 use crate::rng::Rng;
 use crate::soundchange::apply::{evolve_word, WordCtx};
 use crate::types::{truthy, Entry, Inventory, Ph, PhType, Rule};
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use serde_json::{json, Value};
 use std::rc::Rc;
 
@@ -268,7 +268,7 @@ pub fn generate_name(state: &NameState, rng: &mut Rng, kind: Option<&str>, order
 
 /// `generateNames(state, rng, {count, kind, order})`: n distinct names.
 pub fn generate_names(state: &NameState, rng: &mut Rng, count: f64, kind: Option<&str>, order: Option<&str>) -> Vec<Name> {
-    let mut seen = std::collections::HashSet::new();
+    let mut seen = crate::fx::HashSet::default();
     let mut out = Vec::new();
     let mut i = 0.0;
     while i < count * 12.0 && (out.len() as f64) < count {

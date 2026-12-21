@@ -24,7 +24,7 @@ use crate::rng::derive;
 use crate::syntax::parameters::order_of;
 use crate::text::sentence::inflect;
 use crate::types::{truthy, DerivedFrom, Entry, Ph};
-use indexmap::{IndexMap, IndexSet};
+use crate::fx::{IndexMap, IndexSet};
 use serde_json::Value;
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -42,7 +42,7 @@ pub struct WD { pub form: Option<Vec<Ph>>, pub m: IndexMap<String, V> }
 
 impl W {
     fn new(form: Option<Vec<Ph>>, kv: Vec<(&str, V)>) -> W {
-        let mut m = IndexMap::new();
+        let mut m = IndexMap::default();
         for (k, v) in kv { m.insert(k.to_string(), v); }
         W(Rc::new(RefCell::new(WD { form, m })))
     }
@@ -201,7 +201,7 @@ fn lookup_v(st: &TState, g: &V, pos: Option<&str>) -> Option<Rc<Entry>> { g.as_s
 fn affix_shape(st: &TState, key: &str) -> Option<(String, Vec<Ph>)> {
     if let Some(s) = st.shapes.borrow().get(key) { return s.clone(); }
     let ipa = |xs: &[Ph]| xs.iter().map(|p| p.ipa.as_str()).collect::<Vec<_>>().join("|");
-    let mut tally: IndexMap<String, ((String, Vec<Ph>), usize)> = IndexMap::new();
+    let mut tally: IndexMap<String, ((String, Vec<Ph>), usize)> = IndexMap::default();
     for d in &st.entries {
         let Some(df) = &d.derived_from else { continue };
         if df.affix != key || d.retired() || paradigm_flag(d) || d.form.is_empty() { continue; }

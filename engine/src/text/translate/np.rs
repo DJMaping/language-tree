@@ -6,7 +6,7 @@ use super::types::*;
 use super::v::*;
 use super::words::*;
 use crate::jo;
-use indexmap::IndexSet;
+use crate::fx::IndexSet;
 use std::cell::RefCell;
 
 /// The words a sentence uses that the lexicon has no meaning for (a JS Set: insertion order).

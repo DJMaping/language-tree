@@ -4,7 +4,7 @@ pub use super::swadesh_data::{EVERYDAY, EXTENDED, POS, SWADESH_207};
 use super::semantics::path_glosses;
 use super::wider::WIDER;
 use serde::Serialize;
-use std::collections::HashSet;
+use crate::fx::HashSet;
 
 /// One concept: `{gloss, pos, domain, core, rankAs?, wider?, index}` in that key order.
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -30,7 +30,7 @@ pub fn extended_count() -> usize { EXTENDED.len() }
 /// every gloss on a semantic-shift path), the rest, the everyday tier, and the wider vocabulary; cut to
 /// `max(207, size)`.
 pub fn concept_list(size: f64) -> Vec<Concept> {
-    let mut seen: HashSet<String> = HashSet::new();
+    let mut seen: HashSet<String> = HashSet::default();
     let mut tiers: [Vec<Concept>; 4] = Default::default();
     let pg = path_glosses();
     let mut push = |tiers: &mut [Vec<Concept>; 4], gloss: &'static str, pos: &'static str, domain: &'static str, core: bool| {

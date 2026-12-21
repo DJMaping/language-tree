@@ -8,10 +8,10 @@ use crate::jsmath;
 use crate::js::{len16, num_to_string};
 use crate::rng::{zipf_weight, Rng};
 use crate::types::{truthy, Entry};
-use indexmap::{IndexMap, IndexSet};
+use crate::fx::{IndexMap, IndexSet};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
-use std::collections::{HashMap, HashSet};
+use crate::fx::{HashMap, HashSet};
 use std::sync::OnceLock;
 
 /// One of SHIFT_TYPES' entries.
@@ -55,10 +55,10 @@ fn idx() -> &'static Indices {
     static I: OnceLock<Indices> = OnceLock::new();
     I.get_or_init(|| {
         let all = build_paths();
-        let mut glosses = IndexSet::new();
+        let mut glosses = IndexSet::default();
         for p in &all { glosses.insert(p.from); glosses.insert(p.to); }
         for (from, _, to, _, _) in CATEGORY_CHANGING_PATHS { glosses.insert(*from); glosses.insert(*to); }
-        let (mut from, mut to): (HashMap<_, Vec<Path>>, HashMap<_, Vec<Path>>) = (HashMap::new(), HashMap::new());
+        let (mut from, mut to): (HashMap<_, Vec<Path>>, HashMap<_, Vec<Path>>) = (HashMap::default(), HashMap::default());
         for p in &all { from.entry(p.from).or_default().push(*p); to.entry(p.to).or_default().push(*p); }
         Indices { all, glosses, from, to }
     })
@@ -77,11 +77,11 @@ pub fn shift_between(from_gloss: &str, to_gloss: &str) -> Option<Path> { shifts_
 
 /// `validatePaths(concepts)`: `concepts` as (gloss, pos).
 pub fn validate_paths(concepts: &[(String, String)]) -> (Vec<String>, Vec<String>) {
-    let mut pos_of: HashMap<&str, &str> = HashMap::new();
+    let mut pos_of: HashMap<&str, &str> = HashMap::default();
     for (g, p) in concepts { pos_of.insert(g, p); }
     let mut problems = Vec::new();
     let mut unreachable = Vec::new();
-    let mut seen = HashSet::new();
+    let mut seen = HashSet::default();
     for p in all_paths() {
         let key = format!("{}→{}", p.from, p.to);
         if seen.contains(&key) { problems.push(format!("duplicate path {}", key)); }
@@ -130,7 +130,7 @@ impl Default for ShiftOpts { fn default() -> Self { ShiftOpts { from: f64::NAN, 
 
 fn live(entries: &[Entry]) -> Vec<&Entry> { entries.iter().filter(|e| !e.retired() && !truthy(e.get("paradigm"))).collect() }
 fn by_gloss<'a>(live: &[&'a Entry]) -> HashMap<&'a str, &'a Entry> {
-    let mut m = HashMap::new();
+    let mut m = HashMap::default();
     for e in live { m.entry(e.gloss.as_str()).or_insert(*e); }
     m
 }
@@ -145,7 +145,7 @@ pub fn plan_shifts(entries: &[Entry], rng: &mut Rng, o: ShiftOpts) -> Vec<ShiftE
     if !(n > 0.0) { return Vec::new(); }
     let by_gloss = by_gloss(&live);
     let mut events: Vec<ShiftEvent> = Vec::new();
-    let mut used: HashSet<&str> = HashSet::new();
+    let mut used: HashSet<&str> = HashSet::default();
     let span = jsmath::max(1.0, to - o.from);
     let mut i = 0.0;
     while i < n * 8.0 && (events.len() as f64) < n {
@@ -181,7 +181,7 @@ pub fn plan_wider_shifts(entries: &[Entry], mut rng_for: impl FnMut(&str) -> Rng
     let by_gloss = by_gloss(&live);
     let years = jsmath::max(0.0, o.to.unwrap_or(o.from) - o.from);
     let mut events: Vec<ShiftEvent> = Vec::new();
-    let mut used: HashSet<&str> = HashSet::new();
+    let mut used: HashSet<&str> = HashSet::default();
     for &(a, b, kind, attested) in paths {
         let (Some(ea), Some(eb)) = (by_gloss.get(a).copied(), by_gloss.get(b).copied()) else { continue };
         if ea.core || !truthy(eb.get("wider")) || used.contains(ea.id.as_str()) || used.contains(eb.id.as_str()) || ea.derived_from.is_some() { continue; }
@@ -204,7 +204,7 @@ pub fn plan_wider_shifts(entries: &[Entry], mut rng_for: impl FnMut(&str) -> Rng
 pub fn apply_shifts(entries: &[Entry], events: &[ShiftEvent]) -> Vec<Entry> {
     let mut out: Vec<Entry> = entries.to_vec();
     if events.is_empty() { return out; }
-    let mut index: IndexMap<String, usize> = IndexMap::new();
+    let mut index: IndexMap<String, usize> = IndexMap::default();
     for (i, e) in entries.iter().enumerate() { index.insert(e.id.clone(), i); }
     for ev in events {
         let Some(&i) = index.get(&ev.id) else { continue };
@@ -251,7 +251,7 @@ pub fn apply_shifts(entries: &[Entry], events: &[ShiftEvent]) -> Vec<Entry> {
 /// Cognate pairs whose meanings have diverged (by WORD: a second sense, `sameWordAs`, is the same word).
 pub fn false_friends(a: &[Entry], b: &[Entry], limit: f64) -> Vec<Value> {
     let word_of = |e: &Entry| -> String { match e.get("sameWordAs") { Some(Value::String(s)) => s.clone(), Some(v) if !v.is_null() => crate::js::JsStr::js_str(v), _ => e.id.clone() } };
-    let mut bm: HashMap<String, Vec<&Entry>> = HashMap::new();
+    let mut bm: HashMap<String, Vec<&Entry>> = HashMap::default();
     for e in b {
         if e.retired() || truthy(e.get("paradigm")) { continue; }
         bm.entry(word_of(e)).or_default().push(e);

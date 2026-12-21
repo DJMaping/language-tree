@@ -12,7 +12,7 @@ use crate::phonology::phonotactics::{repair_hiatus, syllabify, PtView};
 use crate::rng::Rng;
 use crate::soundchange::apply::{evolve_lexicon, LexOpts};
 use crate::types::{truthy, Entry, Paradigm, Ph, Rest, Rule, Word};
-use indexmap::{IndexMap, IndexSet};
+use crate::fx::{IndexMap, IndexSet};
 use serde_json::{json, Map, Value};
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -192,7 +192,7 @@ const FIRST_INFLECTION: f64 = 0.08;
 
 /// The first live, non-paradigm entry of each gloss.
 fn by_gloss<'a>(entries: &'a [Entry]) -> IndexMap<&'a str, &'a Entry> {
-    let mut m: IndexMap<&str, &Entry> = IndexMap::new();
+    let mut m: IndexMap<&str, &Entry> = IndexMap::default();
     for e in entries.iter().filter(|e| !e.retired() && !has_para(e)) { m.entry(e.gloss.as_str()).or_insert(e); }
     m
 }
@@ -205,7 +205,7 @@ pub fn plan_grammaticalisation(st: &GState, rng: &mut Rng, from: f64, to: Option
     if !rng.bool(jsmath::min(0.6, renewal_pressure(years, rate) * type_renewal(type_of(st)).unwrap_or(1.0))) { return vec![]; }
 
     let bg = by_gloss(st.entries);
-    let mut existing: IndexSet<&str> = IndexSet::new();
+    let mut existing: IndexSet<&str> = IndexSet::default();
     for c in paradigm.classes.values() { for cell in c.cells.keys() { existing.insert(cell.split('.').next().unwrap()); } }
 
     let agglutinating = matches!(type_of(st), Some("agglutinative" | "polysynthetic"));
@@ -281,7 +281,7 @@ pub fn plan_category_loss(st: &GState, rules: &[Rule], rng: &mut Rng, from: f64,
     let stage = format!("{}:project-loss", st.lang_id);
     let projected = evolve_lexicon(&cell_entries, rules, &LexOpts { phonotactics: st.phonotactics, stage_id: Some(&stage), histories: None })?.entries;
 
-    let mut classes: IndexMap<String, IndexMap<String, &Entry>> = IndexMap::new();
+    let mut classes: IndexMap<String, IndexMap<String, &Entry>> = IndexMap::default();
     for e in &projected {
         let (cls, cell) = parse_cell_id(&e.id);
         let (cls, cell) = (cls.unwrap_or("undefined"), cell.unwrap_or("undefined"));
@@ -293,18 +293,18 @@ pub fn plan_category_loss(st: &GState, rules: &[Rule], rng: &mut Rng, from: f64,
     let years = jsmath::max(0.0, to.unwrap_or(from) - from);
     let base = loss_pressure(years, rate) * type_loss(type_of(st)).unwrap_or(1.0);
     if base <= 0.0 { return Ok(vec![]); }
-    let mut nominal: IndexSet<&str> = IndexSet::new();
+    let mut nominal: IndexSet<&str> = IndexSet::default();
     for (cls, m) in &classes {
         let pos = st.paradigm.and_then(|p| p.classes.get(cls)).map(|c| c.pos.as_str());
         if matches!(pos, Some("n" | "adj")) { for c in m.keys() { nominal.insert(c); } }
     }
     let p_of = |cell: &str| jsmath::min(0.85, base * if nominal.contains(cell) { 1.0 + 1.5 * wear } else { 1.0 });
 
-    let mut cell_names: IndexSet<&str> = IndexSet::new();
+    let mut cell_names: IndexSet<&str> = IndexSet::default();
     for m in classes.values() { for k in m.keys() { cell_names.insert(k); } }
     let cell_names: Vec<&str> = cell_names.into_iter().collect();
     let mut events = vec![];
-    let mut dropped: IndexSet<&str> = IndexSet::new();
+    let mut dropped: IndexSet<&str> = IndexSet::default();
     for i in 0..cell_names.len() {
         for j in i + 1..cell_names.len() {
             let (survivor, candidate) = (cell_names[i], cell_names[j]);
@@ -380,7 +380,7 @@ pub fn exemplar_of<'a>(members: &[&'a Entry]) -> &'a Entry {
 
 /// The working table: class -> cell -> index into `out`, over the paradigm entries, in first-seen order.
 fn table_of(out: &[Entry]) -> IndexMap<String, IndexMap<String, usize>> {
-    let mut m: IndexMap<String, IndexMap<String, usize>> = IndexMap::new();
+    let mut m: IndexMap<String, IndexMap<String, usize>> = IndexMap::default();
     for (i, e) in out.iter().enumerate() {
         if !is_paradigm_entry(e) { continue; }
         let (cls, cell) = parse_cell_id(&e.id);
@@ -418,7 +418,7 @@ pub fn apply_grammaticalisation(entries: &[Entry], events: &[Value], pt: &PtView
         let suffix = position == "suffix";
 
         if truthy(ev.get("first")) {
-            let mut by_cls: IndexMap<String, Vec<&Entry>> = IndexMap::new();
+            let mut by_cls: IndexMap<String, Vec<&Entry>> = IndexMap::default();
             for e in &out {
                 let cls = match &e.class { Some(Some(c)) if !c.is_empty() => c, _ => continue };
                 if e.pos != "v" || e.retired() || has_para(e) || e.derived_from.is_some() || e.form.is_empty() || truthy(e.get("wider")) { continue; }
@@ -475,7 +475,7 @@ pub fn apply_grammaticalisation(entries: &[Entry], events: &[Value], pt: &PtView
             }
             if made.is_empty() { continue; }
             let n = made.len();
-            let mut cells: IndexSet<String> = IndexSet::new();
+            let mut cells: IndexSet<String> = IndexSet::default();
             for e in &made { cells.insert(parse_cell_id(&e.id).1.unwrap_or("undefined").to_string()); }
             out.extend(made);
             added_cells.extend(cells);
@@ -536,7 +536,7 @@ pub fn apply_grammaticalisation(entries: &[Entry], events: &[Value], pt: &PtView
                 cats.insert("genders".into(), Value::Array(now.clone()));
                 let dead: Vec<Value> = before.into_iter().filter(|g| !now.contains(g)).collect();
                 if !dead.is_empty() {
-                    let mut into: IndexMap<String, String> = IndexMap::new();
+                    let mut into: IndexMap<String, String> = IndexMap::default();
                     for a in &applied {
                         if get_str(Some(a), "kind") != Some("category-loss") { continue; }
                         let g = jstr(a.get("cell")).split('.').next().unwrap().to_string();

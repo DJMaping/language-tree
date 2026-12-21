@@ -6,7 +6,7 @@ use crate::js::{cmp16, len16};
 use crate::rng::derive;
 use serde_json::{json, Map, Value};
 use std::cmp::Ordering;
-use std::collections::{HashMap, HashSet};
+use crate::fx::{HashMap, HashSet};
 
 /// `CONCEPTS`: the meanings a pidgin may have, in the order they are needed.
 pub const CONCEPTS: &[&str] = &[
@@ -149,7 +149,7 @@ pub fn make_pidgin(spec: &Value) -> Value {
     let lexicon_type = if mixed { "mixed" } else if share[0] >= 0.75 { "simplified lexifier" } else { "one lexifier" };
     let base: Vec<f64> = share.iter().map(|&s| if mixed { s } else { s * s }).collect();
     let words_of: Vec<HashMap<String, &Value>> = langs.iter().map(|l| {
-        let mut m = HashMap::new();
+        let mut m = HashMap::default();
         for w in l["words"].as_array().unwrap() { m.entry(st(w, "gloss").to_string()).or_insert(w); }
         m
     }).collect();
@@ -159,7 +159,7 @@ pub fn make_pidgin(spec: &Value) -> Value {
     let size = size_of(stage);
     struct Picked { gloss: String, group: Option<&'static Group>, tries: Vec<usize> }
     let mut picked: Vec<Picked> = vec![];
-    let mut seen: HashSet<String> = HashSet::new();
+    let mut seen: HashSet<String> = HashSet::default();
     for &gloss in CONCEPTS {
         if picked.len() >= size { break; }
         let g = group_of(gloss);
@@ -191,7 +191,7 @@ pub fn make_pidgin(spec: &Value) -> Value {
 
     // --- sounds: the common core ---
     let freq: Vec<HashMap<String, i64>> = langs.iter().map(|l| {
-        let mut m = HashMap::new();
+        let mut m = HashMap::default();
         for w in l["words"].as_array().unwrap() { for s in w["segs"].as_array().unwrap() { *m.entry(s.as_str().unwrap().to_string()).or_insert(0) += 1; } }
         m
     }).collect();
@@ -331,7 +331,7 @@ pub fn make_pidgin(spec: &Value) -> Value {
     };
 
     // --- the words ---
-    let mut used: HashMap<String, String> = HashMap::new();
+    let mut used: HashMap<String, String> = HashMap::default();
     let mut words: Vec<Word> = vec![];
     let mut counts = vec![0i64; n];
     for p in &picked {

@@ -153,7 +153,7 @@ fn is_formal(e: &Entry) -> bool { e.rest.get("register").and_then(|r| r.as_str()
 
 /// `formalRegister(state)`.
 pub fn formal_register(state: &NameState) -> Vec<FormalPair> {
-    let mut by_gloss: indexmap::IndexMap<&str, &Entry> = indexmap::IndexMap::new();
+    let mut by_gloss: crate::fx::IndexMap<&str, &Entry> = crate::fx::IndexMap::default();
     for e in &state.entries {
         if flag(e, "paradigm") || flag(e, "retired") || is_formal(e) { continue; }
         by_gloss.entry(&e.gloss).or_insert(e);

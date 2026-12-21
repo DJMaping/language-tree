@@ -149,7 +149,7 @@ pub fn coin_archaic_layer(project: &dyn Project, target_id: &str, rng: &mut Rng,
     if chain.len() < 2 { return Ok(Vec::new()); }
     let kinds: Vec<String> = kinds.map(|k| k.to_vec()).unwrap_or_else(|| DEFAULT_KINDS.iter().map(|s| s.to_string()).collect());
     let mut out: Vec<TopoName> = Vec::new();
-    let mut seen = std::collections::HashSet::new();
+    let mut seen = crate::fx::HashSet::default();
     let last = (chain.len() - 1) as f64;
     let mut i = 0.0;
     while i < count * 6.0 && (out.len() as f64) < count {

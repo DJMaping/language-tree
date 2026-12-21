@@ -13,7 +13,7 @@ use crate::rng::derive;
 use crate::types::{truthy, Features, Phoneme};
 use serde_json::{json, Map, Value};
 use std::cell::RefCell;
-use std::collections::{HashMap, HashSet};
+use crate::fx::{HashMap, HashSet};
 
 pub const ADAPT_SEED: &str = "script-adapt/0001";
 
@@ -45,7 +45,7 @@ fn weights(t: &str) -> [f64; 4] {
 }
 const DROP: f64 = 0.6;
 
-thread_local! { static SEG: RefCell<HashMap<String, Option<Phoneme>>> = RefCell::new(HashMap::new()); }
+thread_local! { static SEG: RefCell<HashMap<String, Option<Phoneme>>> = RefCell::new(HashMap::default()); }
 fn seg_of(s: &str) -> Option<Phoneme> {
     SEG.with(|c| {
         if let Some(v) = c.borrow().get(s) { return v.clone(); }
@@ -87,7 +87,7 @@ pub fn gaps(stage: &Value, state: &SState) -> (Vec<(String, &'static str)>, Vec<
 
 /// The sounds the language has in a row inside its words, to keep a digraph from reading as two sounds.
 fn sequences(state: &SState) -> HashSet<String> {
-    let mut seen = HashSet::new();
+    let mut seen = HashSet::default();
     for e in &state.entries {
         if !e.core || e.retired || e.paradigm || e.form.is_empty() { continue; }
         for i in 1..e.form.len() { seen.insert(format!("{}|{}", plain_of(&e.form[i - 1].ipa), plain_of(&e.form[i].ipa))); }
@@ -132,7 +132,7 @@ fn build(stage: &Value, state: &SState, seed: &str) -> Result<Option<Value>, Str
     let (mut made_l, mut repurposed_l, mut digraphs_l, mut dropped_l, mut loan_l): (Vec<String>, Vec<String>, Vec<String>, Vec<Value>, Vec<Value>) = Default::default();
     let mut digraphs: Map<String, Value> = stage.get("digraphs").and_then(|d| d.as_object()).cloned().unwrap_or_default();
     let mut marks: Option<Map<String, Value>> = if truthy(stage.get("marks")) { Some(stage["marks"].as_object().cloned().unwrap_or_default()) } else { None };
-    let mut taken: HashSet<String> = HashSet::new();
+    let mut taken: HashSet<String> = HashSet::default();
     let stage_id = js_string(stage.get("id"));
     let ductus = js_string(stage.get("ductus"));
 

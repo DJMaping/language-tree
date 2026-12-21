@@ -4,7 +4,7 @@ use crate::js;
 use crate::jsmath;
 use crate::phonology::phonotactics::{shape_of, syllabify, PtView};
 use crate::types::{Ph, PhType, Rest};
-use indexmap::{IndexMap, IndexSet};
+use crate::fx::{IndexMap, IndexSet};
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;
 
@@ -138,7 +138,7 @@ pub fn detect_reading(stems: &[String]) -> Detection {
     let b = text.as_bytes();
     let chars: Vec<char> = text.chars().collect();
     let mut score = 0.0;
-    let mut hits: IndexMap<String, f64> = IndexMap::new();
+    let mut hits: IndexMap<String, f64> = IndexMap::default();
     let mut bump = |label: &str, n: f64, weight: f64| { if n != 0.0 { hits.insert(label.into(), n); score += n * weight; } };
     // two-byte literals: non-overlapping, left to right
     let lit = |alts: &[&[u8]]| -> f64 {
@@ -224,23 +224,23 @@ pub fn mine_profile(names: &[String], opts: &ProfileOpts) -> Profile {
 fn bump(m: &mut IndexMap<String, f64>, k: &str) { *m.entry(k.to_string()).or_insert(0.0) += 1.0; }
 
 fn mine_pass(names: &[String], opts: &ProfileOpts, diphthongs: &[String]) -> Profile {
-    let mut seen: IndexSet<String> = IndexSet::new();
+    let mut seen: IndexSet<String> = IndexSet::default();
     for n in names { for s in stems_of(n) { seen.insert(s); } }
     let stems: Vec<String> = seen.into_iter().collect();
-    let detection = match &opts.reading { Some(r) => Detection { reading: r.clone(), score: None, hits: IndexMap::new() }, None => detect_reading(&stems) };
+    let detection = match &opts.reading { Some(r) => Detection { reading: r.clone(), score: None, hits: IndexMap::default() }, None => detect_reading(&stems) };
     let reading = detection.reading.clone();
     let pt = PtView {
         has_onset: true, onset_max: Some(3.0), sonority_min_distance: Some(1.0), onset_licensed: Some(vec![]), forbidden: Some(vec![]),
         diphthongs: Some(diphthongs.to_vec()), has_coda: true, coda_max: Some(3.0), coda_allowed: None, coda_licensed: Some(vec![]),
         ..PtView::default()
     };
-    let mut cons: IndexMap<String, (f64, f64, f64)> = IndexMap::new();
-    let mut vows: IndexMap<String, f64> = IndexMap::new();
-    let mut vseq: IndexMap<String, f64> = IndexMap::new();
-    let mut clusters: IndexMap<String, f64> = IndexMap::new();
-    let mut codas: IndexMap<String, f64> = IndexMap::new();
-    let mut shapes: IndexMap<String, f64> = IndexMap::new();
-    let mut unknown_g: IndexMap<String, f64> = IndexMap::new();
+    let mut cons: IndexMap<String, (f64, f64, f64)> = IndexMap::default();
+    let mut vows: IndexMap<String, f64> = IndexMap::default();
+    let mut vseq: IndexMap<String, f64> = IndexMap::default();
+    let mut clusters: IndexMap<String, f64> = IndexMap::default();
+    let mut codas: IndexMap<String, f64> = IndexMap::default();
+    let mut shapes: IndexMap<String, f64> = IndexMap::default();
+    let mut unknown_g: IndexMap<String, f64> = IndexMap::default();
     let (mut syl_total, mut geminate_hits, mut word_final_coda, mut word_count) = (0.0, 0.0, 0.0, 0.0);
     let tally = |m: &mut IndexMap<String, (f64, f64, f64)>, ph: &Ph, coda: bool| {
         let e = m.entry(ph.ipa.clone()).or_insert((0.0, 0.0, 0.0));

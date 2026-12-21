@@ -7,7 +7,7 @@ use crate::js::{self, JsStr};
 use crate::phonology::phonotactics::{repair_clusters, repair_hiatus, syllabify, PtView};
 use crate::rng::{derive_js, Rng};
 use crate::types::{truthy, Entry, Ph};
-use indexmap::IndexSet;
+use crate::fx::IndexSet;
 use serde_json::{json, Value};
 
 pub const SURNAMES_FROM: f64 = 1150.0;
@@ -252,7 +252,7 @@ pub fn make_people(st: &StateView, customs: &NamingCustoms, opts: &PeopleOpts) -
         live, mod_first: st.mod_first(),
     };
     let mut out: Vec<Person> = vec![];
-    let mut seen: IndexSet<String> = IndexSet::new();
+    let mut seen: IndexSet<String> = IndexSet::default();
     let mut i = 0.0;
     while (out.len() as f64) < count && i < count * 8.0 {
         let mut rng = derive_js(&[&seed, &"person", &i]);

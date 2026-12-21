@@ -250,12 +250,12 @@ pub const READER_ALPHABET: &str = "pbtdkgfv\u{03B8}\u{00F0}sz\u{0283}\u{0292}hmn
 /// null or absent).
 pub fn describe_language(inv: &Inventory, pt: &PtView, entries: &[Entry], survival: Option<f64>) -> String {
     let mut bits: Vec<String> = vec![];
-    let qualities: indexmap::IndexSet<String> = inv.vowels.iter()
+    let qualities: crate::fx::IndexSet<String> = inv.vowels.iter()
         .map(|v| v.ipa.chars().filter(|c| !matches!(c, '\u{02D0}' | '\u{02E9}' | '\u{02E8}' | '\u{02E7}' | '\u{02E6}' | '\u{02E5}' | '\u{0303}')).collect()).collect();
     bits.push(format!("{} consonants and {} vowel qualities", inv.consonants.len(), qualities.len()));
     let tone = |v: &Ph| v.vow().and_then(|f| f.tone).filter(|t| *t != 0.0 && !t.is_nan());
     if inv.vowels.iter().any(|v| tone(v).is_some()) {
-        let levels: indexmap::IndexSet<u64> = inv.vowels.iter().filter_map(|v| tone(v)).map(|t| t.to_bits()).collect();
+        let levels: crate::fx::IndexSet<u64> = inv.vowels.iter().filter_map(|v| tone(v)).map(|t| t.to_bits()).collect();
         bits.push(if levels.len() == 1 { "a marginal pitch contrast".to_string() } else { format!("{} tones", levels.len()) });
     }
     let (mut open, mut total, mut clustered, mut syl, mut words) = (0.0, 0.0, 0.0, 0.0, 0.0);

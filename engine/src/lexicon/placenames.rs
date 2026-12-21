@@ -15,9 +15,9 @@ use crate::phonology::phonotactics::{repair_clusters, repair_hiatus, syllabify, 
 use crate::rng::Rng;
 use crate::types::{Entry, Ph, Phoneme};
 use crate::unicode::{is_letter, nfkd};
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use serde_json::Value;
-use std::collections::HashMap;
+use crate::fx::HashMap;
 use std::rc::Rc;
 use std::sync::Arc;
 
@@ -157,7 +157,7 @@ fn syn_str<'a>(st: &'a NameState, k: &str) -> Option<&'a str> { st.syntax.get(k)
 
 /// `blend(get)`: each tradition's distribution normalised, mixed by share.
 fn blend<'a>(mix: &[(&'a Value, f64)], get: impl Fn(&'a Value) -> Option<&'a Value>) -> IndexMap<String, f64> {
-    let mut out: IndexMap<String, f64> = IndexMap::new();
+    let mut out: IndexMap<String, f64> = IndexMap::default();
     for (t, share) in mix {
         let Some(d) = get(t).and_then(|d| d.as_object()) else { continue };
         let s: f64 = d.values().fold(0.0, |s, v| s + num(Some(v)));
@@ -212,17 +212,17 @@ pub fn naming_habit(real: &Value, state: &NameState, rng: &mut Rng, primary: Opt
     let ws: f64 = world.values().fold(0.0, |s, v| s + num(Some(v)));
     let w_tot = if ws == 0.0 || ws.is_nan() { 1.0 } else { ws };
     let or0 = |x: Option<f64>| x.filter(|v| *v != 0.0 && !v.is_nan()).unwrap_or(0.0);
-    let mut pairs: IndexMap<String, f64> = IndexMap::new();
+    let mut pairs: IndexMap<String, f64> = IndexMap::default();
     for k in own.keys().chain(world.keys()) {
         if pairs.contains_key(k) { continue; }
         pairs.insert(k.clone(), 0.6 * or0(own.get(k).copied()) + 0.4 * or0(world.get(k).and_then(|v| v.as_f64())) / w_tot);
     }
-    let mut heads: IndexMap<String, f64> = IndexMap::new();
+    let mut heads: IndexMap<String, f64> = IndexMap::default();
     for (k, v) in &pairs {
         let kind = head_kind(k.split('+').nth(1));
         if let Some(kind) = kind.filter(|k| lookup(HEAD_WORDS, k).is_some()) { let e = heads.entry(kind).or_insert(0.0); *e = or0(Some(*e)) + v; }
     }
-    let mut mods_of: IndexMap<String, IndexMap<String, f64>> = IndexMap::new();
+    let mut mods_of: IndexMap<String, IndexMap<String, f64>> = IndexMap::default();
     for (k, v) in &pairs {
         let mut sp = k.split('+');
         let m = sp.next().unwrap_or("").to_string();
@@ -337,7 +337,7 @@ fn affix_of(st: &NameState, key: &str) -> Option<Affix> {
 
 /// `wordsOf(state)`: a stage's words by meaning (index into its entries), the commoner where a meaning has two.
 pub fn words_of(st: &NameState) -> HashMap<String, usize> {
-    let mut by: HashMap<String, usize> = HashMap::new();
+    let mut by: HashMap<String, usize> = HashMap::default();
     for (i, e) in st.entries.iter().enumerate() {
         if crate::lexicon::names::flag(e, "retired") || crate::lexicon::names::flag(e, "paradigm") || crate::lexicon::names::flag(e, "restricted") || e.form.is_empty() { continue; }
         if !["n", "adj", "num", "v"].contains(&e.pos.as_str()) { continue; }
@@ -370,7 +370,7 @@ impl Namer {
 /// `namerAt(state, habit, rng, prevNoise, founders)`
 pub fn namer_at(state: Rc<NameState>, habit: &Habit, rng: &mut Rng, prev_noise: Option<&IndexMap<String, f64>>, founders: Vec<Founder>) -> Namer {
     let words = words_of(&state);
-    let mut noise: IndexMap<String, f64> = IndexMap::new();
+    let mut noise: IndexMap<String, f64> = IndexMap::default();
     let mut ranked: Vec<(String, f64, Option<usize>)> = Vec::new();
     for (kind, w) in &habit.heads {
         let prev = match prev_noise.and_then(|p| p.get(kind)) { Some(v) => *v, None => rng.gaussian(0.0, 1.0) };
@@ -380,7 +380,7 @@ pub fn namer_at(state: Rc<NameState>, habit: &Habit, rng: &mut Rng, prev_noise: 
     }
     let mut ranked: Vec<(String, f64, usize)> = ranked.into_iter().filter_map(|(k, key, w)| w.map(|w| (k, key, w))).collect();
     ranked.sort_by(|a, b| crate::js::ord(b.1 - a.1));
-    let mut head_weights = IndexMap::new();
+    let mut head_weights = IndexMap::default();
     for (i, h) in ranked.iter().enumerate() {
         head_weights.insert(h.0.clone(), habit.curve.get(i).or(habit.curve.last()).copied().unwrap_or(0.01));
     }
@@ -496,7 +496,7 @@ pub fn make_place_names(project: &dyn Project, lang_id: &str, rng: &mut Rng, o: 
     let owner_first = syn_str(&target, "genitive") != Some("NGen");
     let name_of = |n: &Node| n.name.clone().unwrap_or_else(|| n.id.clone());
 
-    let mut namers: IndexMap<usize, Namer> = IndexMap::new();
+    let mut namers: IndexMap<usize, Namer> = IndexMap::default();
     let mut prev_noise: Option<IndexMap<String, f64>> = None;
     for idx in 0..=last {
         let st = if idx == last { Some(target.clone()) } else { coining_state(project, &chain[idx].id, lang_id) };
@@ -552,7 +552,7 @@ pub fn make_place_names(project: &dyn Project, lang_id: &str, rng: &mut Rng, o: 
             meaning, coined_in: name_of(&chain[idx]) });
     }
     // a river's name as it was said at a stage
-    let mut river_forms: HashMap<String, (Vec<Ph>, FormId)> = HashMap::new();
+    let mut river_forms: HashMap<String, (Vec<Ph>, FormId)> = HashMap::default();
     let mut river_at = |r: &River, idx: usize| -> Result<(Vec<Ph>, FormId), String> {
         if idx <= r.idx { return Ok((r.coined.clone(), r.coined_id)); }
         let k = format!("{}@{}", r.name, idx);
@@ -565,7 +565,7 @@ pub fn make_place_names(project: &dyn Project, lang_id: &str, rng: &mut Rng, o: 
 
     // --- the towns ---
     let mut out: Vec<Place> = Vec::new();
-    let mut by_name: HashMap<String, f64> = HashMap::new();
+    let mut by_name: HashMap<String, f64> = HashMap::default();
     let (mut repeats, mut abroad) = (0.0, 0.0);
     let band = |rank: f64| { let f = rank / count; if f <= 0.02 { "largest" } else if f <= 0.10 { "large" } else if f <= 0.40 { "middle" } else { "small" } };
     let word_for = |rng: &mut Rng, nm: &Namer, kind: &str| -> Option<usize> {

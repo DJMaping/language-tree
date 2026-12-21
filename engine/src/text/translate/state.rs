@@ -8,10 +8,10 @@ use crate::phonology::phonotactics::PtView;
 use crate::phonology::romanise::{spell_entry, Romanisation};
 use crate::text::sentence::SState;
 use crate::types::{Entry, Paradigm, Ph, Syntax};
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use serde_json::Value;
 use std::cell::{OnceCell, RefCell};
-use std::collections::HashMap;
+use crate::fx::HashMap;
 use std::rc::Rc;
 
 use super::v::Obj;
@@ -67,8 +67,8 @@ impl TState {
             }
         }
         let entries: Vec<Entry> = raw.iter().map(|e| serde_json::from_value(e.clone()).unwrap_or_else(|err| panic!("entry {}: {}", e["id"], err))).collect();
-        let mut by_gloss: HashMap<String, Vec<usize>> = HashMap::new();
-        let mut id_index = HashMap::new();
+        let mut by_gloss: HashMap<String, Vec<usize>> = HashMap::default();
+        let mut id_index = HashMap::default();
         for (i, e) in entries.iter().enumerate() {
             by_gloss.entry(e.gloss.clone()).or_default().push(i);
             id_index.entry(e.id.clone()).or_insert(i);

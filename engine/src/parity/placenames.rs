@@ -4,14 +4,14 @@
 use super::projmock::{self, after, rng_of, Mock};
 use crate::lexicon::names::{Edge, NameState, Node, Project};
 use crate::lexicon::placenames::*;
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use serde_json::{json, Map, Value};
 use std::cell::RefCell;
 use std::rc::Rc;
 
 thread_local! {
     static REAL: RefCell<Value> = RefCell::new(Value::Null);
-    static TAKEN: RefCell<IndexMap<String, String>> = RefCell::new(IndexMap::new());
+    static TAKEN: RefCell<IndexMap<String, String>> = RefCell::new(IndexMap::default());
 }
 
 struct NoProject;

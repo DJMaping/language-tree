@@ -2,7 +2,7 @@
 use super::lexutil::*;
 use crate::lexicon::etymology::*;
 use crate::types::History;
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use serde_json::{json, Value};
 
 fn hist(v: &Value) -> History { serde_json::from_value(v.clone()).expect("history") }

@@ -4,7 +4,7 @@ use super::data::eng;
 use super::lex::*;
 use super::types::*;
 use super::re::*;
-use std::collections::HashSet;
+use crate::fx::HashSet;
 
 fn quality_w(w: &str) -> bool { adj_of(w).is_some() || adv_of(w).is_some() || ly_adverb(w).is_some() || is_quant(w) }
 const ADV_KNOWN: &str = "commonly|also|locally|widely|popularly|often|sometimes|historically|formerly|officially|usually|generally";
@@ -299,7 +299,7 @@ pub fn tokenise(sentence_in: &str) -> Vec<Tok> {
     let raw: Vec<String> = re(r"[A-Za-z\u{c0}-\u{24f}'\u{2019}-]+|[.,!?;:]").captures_all(&sentence).iter().map(|c| rl1(c.whole(), r"['\u{2019}]s?$", "")).collect();
     let adverb_first = |t: &str, i: usize| i == 0 && raw.get(1).map(|x| x == ",").unwrap_or(false) && test(r"^\p{Lu}[a-z]{3,}(?:ically|ally|ously|ively|fully|lessly|ently|antly|arly|ably|ibly)$", t);
     let plain_english = |w: &str| { set_no_derive(true); let r = english_word(w); set_no_derive(false); r };
-    let mut caps: HashSet<String> = HashSet::new();
+    let mut caps: HashSet<String> = HashSet::default();
     for (i, t) in raw.iter().enumerate() {
         if test(r"^\p{Lu}", t) && (i > 0 || !(plain_english(&t.to_lowercase()) || adverb_first(t, i))) { caps.insert(t.to_lowercase()); }
     }

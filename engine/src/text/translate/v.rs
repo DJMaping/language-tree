@@ -2,10 +2,10 @@
 //! keys come in the order the code set them, which are shared (a clause's `whNP` is its object; one subject stands
 //! in two clauses) and changed through any reference, spread into copies, and given properties JSON never writes
 //! (`Object.defineProperty(c, 'verbForm', { enumerable: false })`). So they are kept as JS keeps them: `V`.
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use serde_json::{json, Value};
 use std::cell::RefCell;
-use std::collections::HashMap;
+use crate::fx::HashMap;
 use std::rc::Rc;
 
 #[derive(Clone, Debug, Default)]

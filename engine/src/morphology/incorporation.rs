@@ -6,7 +6,7 @@ use crate::lexicon::roots::class_of;
 use crate::phonology::phonotactics::{repair_hiatus, syllabify, PtView};
 use crate::rng::Rng;
 use crate::types::{Entry, Rest};
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use serde_json::{json, Value};
 
 /// verb gloss, noun gloss, the activity's name. Commonest first (Mithun 1984).
@@ -34,7 +34,7 @@ pub fn incorporations_value() -> Value { json!(INCORPORATIONS) }
 /// `incorporate(entries, phonology, rng, {share})` (share defaults to 0.75).
 pub fn incorporate(entries: &[Entry], pt: &PtView, rng: &mut Rng, share: Option<f64>) -> Vec<Entry> {
     let share = share.unwrap_or(0.75);
-    let mut by: IndexMap<&str, &Entry> = IndexMap::new();
+    let mut by: IndexMap<&str, &Entry> = IndexMap::default();
     for e in entries { if e.derived_from.is_none() && !by.contains_key(e.gloss.as_str()) { by.insert(e.gloss.as_str(), e); } }
     let mut out = vec![];
     for [v, n, gloss] in INCORPORATIONS {

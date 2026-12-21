@@ -12,7 +12,7 @@ use crate::soundchange::generate::GenState;
 use crate::soundchange::rule::{apply_rule, RuleCtx};
 use crate::types::{truthy, Entry, History, Ph, Rule, Word};
 use serde_json::{json, Value};
-use std::collections::{HashMap, HashSet};
+use crate::fx::{HashMap, HashSet};
 
 /// `COLONIAL_LAG`: the chance a change or a replacement of the mother's does NOT reach the colony.
 pub const LAG_COLONY: f64 = 0.35;
@@ -83,7 +83,7 @@ pub fn colonial_form(entry: &Entry, history: Option<&History>, variety: &Variety
     let pt = state.pt;
     let ctx = RuleCtx { root_id: Some(&entry.id), rank: entry.rank, domain: Some(&entry.domain), pos: Some(&entry.pos), diffusion_key: None };
     let missed: HashSet<&str> = variety.lag.iter().filter(|l| l.missed).map(|l| l.id.as_str()).collect();
-    let mut rules: HashMap<&str, &Rule> = HashMap::new();
+    let mut rules: HashMap<&str, &Rule> = HashMap::default();
     for r in state.prev_rules { rules.insert(r.id.as_str(), r); }   // a later rule of the same id wins, as in a Map
     let parse = |s: &str| -> Option<Word> { parse_word(s).ok().map(|w| w.into_iter().map(ph).collect::<Vec<Ph>>()) };
     let mut f: Option<Word> = None;
@@ -132,7 +132,7 @@ pub fn colonial_variety(state: &GenState, histories: &HashMap<String, History>, 
     let form_of = |e: &Entry| colonial_form(e, histories.get(&e.id), &variety, state);
     let pt = state.pt;
 
-    let by_id: HashMap<&str, &Entry> = { let mut m = HashMap::new(); for e in state.entries { m.insert(e.id.as_str(), e); } m };
+    let by_id: HashMap<&str, &Entry> = { let mut m = HashMap::default(); for e in state.entries { m.insert(e.id.as_str(), e); } m };
     let core: Vec<&Entry> = state.entries.iter().filter(|e| e.core && live(e)).collect();
     let (mut n_core, mut changed) = (0.0, 0.0);
     for e in &core {
@@ -160,7 +160,7 @@ pub fn colonial_variety(state: &GenState, histories: &HashMap<String, History>, 
         words.push(json!({ "kind": "kept", "gloss": e.gloss, "id": old.id, "motherId": e.id, "year": year, "form": to(&f), "ipa": ipa, "motherIpa": word_to_ipa(&e.form) }));
     }
     // the words by meaning: a core word first, else the first of its own the language has
-    let mut by_gloss: HashMap<&str, &Entry> = HashMap::new();
+    let mut by_gloss: HashMap<&str, &Entry> = HashMap::default();
     for e in &core { by_gloss.entry(e.gloss.as_str()).or_insert(e); }
     for e in state.entries { if live(e) && simple(e) { by_gloss.entry(e.gloss.as_str()).or_insert(e); } }
     // a home word for a new land's animal or tree

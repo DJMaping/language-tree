@@ -9,10 +9,10 @@ use crate::rng::{derive, Rng};
 use crate::soundchange::generate as GE;
 use crate::soundchange::rule::RuleCtx;
 use crate::types::{Entry, Inventory, Paradigm, Ph, Phonotactics, Rule};
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use serde_json::{json, Value};
 use std::cell::RefCell;
-use std::collections::HashMap;
+use crate::fx::HashMap;
 use std::rc::Rc;
 
 struct St {

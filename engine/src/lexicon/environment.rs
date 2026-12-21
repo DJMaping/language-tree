@@ -41,7 +41,7 @@ pub fn concept_value(c: &Concept) -> Value {
 /// `coinEnvironment(flags, state, rngFor, year)`: `entries` the state's, `phonology` its inventory, phonotactics,
 /// profile and segment map (an empty map where the inventory has none). `year` is written as `enteredAt`.
 pub fn coin_environment(flags: Option<&Value>, entries: &[Entry], phonology: &Phonology, rng_for: &dyn Fn(&str) -> Rng, year: &Value) -> Vec<Entry> {
-    let have: indexmap::IndexSet<String> = entries.iter().filter(|e| !e.retired() && !truthy(e.get("paradigm"))).map(|e| format!("{}|{}", e.gloss, e.pos)).collect();
+    let have: crate::fx::IndexSet<String> = entries.iter().filter(|e| !e.retired() && !truthy(e.get("paradigm"))).map(|e| format!("{}|{}", e.gloss, e.pos)).collect();
     let want: Vec<Concept> = environment_concepts(flags).into_iter().filter(|c| !have.contains(&format!("{}|{}", c.gloss, c.pos))).collect();
     if want.is_empty() { return vec![]; }
     let stream = |g: &str| rng_for(g);

@@ -6,7 +6,7 @@ use crate::project::state::{hash16, PState};
 use crate::project::world::World;
 use crate::project::{Project, EDGE_LOG, RECORD_EDGES};
 use serde_json::{json, Value};
-use std::collections::HashMap;
+use crate::fx::HashMap;
 use std::path::Path;
 use std::rc::Rc;
 
@@ -29,15 +29,15 @@ pub fn run_file(file: &str, all: bool, full: bool) -> bool {
     let dump_dir = Path::new(file).parent().unwrap_or(Path::new(".")).join("project-dump");
     let world = World::load(&root);
     RECORD_EDGES.with(|r| r.set(true));
-    let mut donor_projects: HashMap<String, Rc<Project>> = HashMap::new();
+    let mut donor_projects: HashMap<String, Rc<Project>> = HashMap::default();
     let project_for = |fam: &str, donor_projects: &mut HashMap<String, Rc<Project>>| -> Rc<Project> {
         let rid = world.root_of_key(fam).expect("family");
         if mode == "donor" {
             donor_projects.entry(fam.to_string()).or_insert_with(|| Rc::new(world.make_project(fam, &rid, None))).clone()
         } else { world.project_in_world(&rid).expect("project") }
     };
-    let mut stats: indexmap::IndexMap<String, (usize, usize)> = Default::default();
-    let mut fam_stats: indexmap::IndexMap<String, (usize, usize)> = Default::default();
+    let mut stats: crate::fx::IndexMap<String, (usize, usize)> = Default::default();
+    let mut fam_stats: crate::fx::IndexMap<String, (usize, usize)> = Default::default();
     let (mut bad, mut shown) = (0usize, 0usize);
     let mut pending_edges: Vec<(usize, Value)> = vec![];
     let t0 = std::time::Instant::now();

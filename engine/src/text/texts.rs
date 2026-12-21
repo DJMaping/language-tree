@@ -1,6 +1,6 @@
 //! js/engine/text/texts.js: the longer texts (a news report, a letter home, the north wind and the sun...) and
 //! `fillText`, which fills their canon names. TEXTS is generated from the JS (scripts/engine-parity/gen-text-data.mjs).
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 
 /// A text: `{id, name, title, paragraphs}`.
 #[derive(Clone, Copy, Debug)]

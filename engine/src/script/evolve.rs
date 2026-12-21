@@ -331,7 +331,7 @@ pub fn lattice(g: &Glyph, _rng: &mut Rng, max_strokes: f64, rows: f64) -> Glyph 
         v.sort_by(|a, b| crate::js::cmp16(a, b));
         v.join("|")
     };
-    let mut seen = std::collections::HashSet::new();
+    let mut seen = crate::fx::HashSet::default();
     let mut kept: Vec<Piece> = pieces.into_iter().filter(|x| seen.insert(key(x))).collect();
     while (kept.len() + rings.len()) as f64 > max_strokes && !kept.is_empty() {
         let mut m = 0;

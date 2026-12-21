@@ -17,14 +17,14 @@ use crate::phonology::phonotactics::PtView;
 use crate::phonology::romanise::Romanisation;
 use crate::rng::{derive, Rng};
 use crate::types::{Entry, Inventory, Ph, Phoneme};
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use serde_json::{json, Value};
 use std::cell::RefCell;
 use std::sync::Arc;
 
 thread_local! {
-    static TABLE: RefCell<(Vec<Ph>, IndexMap<String, usize>)> = RefCell::new((vec![], IndexMap::new()));
-    static STATES: RefCell<IndexMap<String, Value>> = RefCell::new(IndexMap::new());
+    static TABLE: RefCell<(Vec<Ph>, IndexMap<String, usize>)> = RefCell::new((vec![], IndexMap::default()));
+    static STATES: RefCell<IndexMap<String, Value>> = RefCell::new(IndexMap::default());
 }
 
 fn set_table(list: &Value) {

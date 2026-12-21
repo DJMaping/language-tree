@@ -5,9 +5,9 @@ use crate::js::or_cmp;
 use crate::jsmath;
 use crate::rng::Rng;
 use crate::types::{truthy, Entry};
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use serde_json::{json, Map, Value};
-use std::collections::HashSet;
+use crate::fx::HashSet;
 
 /// Word classes whose members cannot be disambiguated by context.
 pub const CLOSED_POS: [&str; 5] = ["pron", "num", "dem", "interrog", "quant"];
@@ -57,7 +57,7 @@ pub fn plan_therapy(entries: &[Entry], rng: &mut Rng, o: TherapyOpts) -> Vec<Val
     let live: Vec<&Entry> = entries.iter().filter(|e| !e.retired() && !e.form.is_empty()).collect();
     if live.len() < 2 { return Vec::new(); }
     let lexemes: Vec<&Entry> = live.iter().copied().filter(|e| !paradigm(e)).collect();
-    let mut groups: IndexMap<String, Vec<&Entry>> = IndexMap::new();
+    let mut groups: IndexMap<String, Vec<&Entry>> = IndexMap::default();
     let counted: Vec<&Entry> = if o.pileup { live.iter().copied().chain(o.wider.iter().filter(|e| !e.retired() && !e.form.is_empty())).collect() } else { live.clone() };
     for e in counted {
         let key: String = e.form.iter().map(|p| p.ipa.as_str()).collect();
@@ -94,7 +94,7 @@ pub fn plan_therapy(entries: &[Entry], rng: &mut Rng, o: TherapyOpts) -> Vec<Val
     if candidates.is_empty() { return Vec::new(); }
     candidates.sort_by(|x, y| crate::js::ord(or_cmp(y.2 - x.2, || x.0.rank - y.0.rank)));
     let mut events: Vec<Value> = Vec::new();
-    let mut spent: HashSet<&str> = HashSet::new();
+    let mut spent: HashSet<&str> = HashSet::default();
     for (loser, keeper, _) in candidates {
         if events.len() as f64 >= cap { break; }
         if spent.contains(loser.id.as_str()) { continue; }
@@ -123,7 +123,7 @@ pub fn plan_wider_therapy(entries: &[Entry], rng: &mut Rng, year: Option<f64>, b
     let wider = |e: &Entry| truthy(e.get("wider"));
     let n_wider = live.iter().filter(|e| wider(e)).count();
     if n_wider == 0 { return Vec::new(); }
-    let mut groups: IndexMap<String, Vec<&Entry>> = IndexMap::new();
+    let mut groups: IndexMap<String, Vec<&Entry>> = IndexMap::default();
     for e in &live { groups.entry(e.form.iter().map(|p| p.ipa.as_str()).collect::<String>()).or_default().push(e); }
     let older: Vec<&Entry> = live.iter().copied().filter(|e| !wider(e)).collect();
     let word = |e: &Entry| -> String { e.get("sameWordAs").filter(|v| !v.is_null()).map_or_else(|| e.id.clone(), |v| crate::js::JsStr::js_str(v)) };
@@ -143,7 +143,7 @@ pub fn plan_wider_therapy(entries: &[Entry], rng: &mut Rng, year: Option<f64>, b
     candidates.sort_by(|x, y| crate::js::ord(or_cmp((y.2 as i32 - x.2 as i32) as f64, || x.0.rank - y.0.rank)));
     let cap = jsmath::max(1.0, jsmath::round(n_wider as f64 * budget));
     let mut events: Vec<Value> = Vec::new();
-    let mut spent: HashSet<&str> = HashSet::new();
+    let mut spent: HashSet<&str> = HashSet::default();
     for (loser, keeper, _) in candidates {
         if events.len() as f64 >= cap { break; }
         if spent.contains(loser.id.as_str()) { continue; }

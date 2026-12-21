@@ -250,7 +250,7 @@ pub fn run_file(module: &str, file: &str, all: bool) -> bool {
     // --- a phoneme table (export-morphology.mjs): args decoded, the Rust output encoded as the JS's was ---
     let table = PhTable::of(&doc);
     let (mut bad, mut shown) = (0usize, 0usize);
-    let mut by_fn: indexmap::IndexMap<String, (usize, usize)> = Default::default();
+    let mut by_fn: crate::fx::IndexMap<String, (usize, usize)> = Default::default();
     for (i, c) in cases.iter().enumerate() {
         let f = c["fn"].as_str().expect("fn");
         let args = c["args"].as_array().cloned().unwrap_or_default();
@@ -282,7 +282,7 @@ pub fn run_file(module: &str, file: &str, all: bool) -> bool {
 // --- a phoneme table (export-morphology.mjs) --------------------------------------------------------------------
 
 /// A module file's `phonemes`: each phoneme once, `{"$ph": i}` in its place in the cases.
-struct PhTable { list: Vec<Value>, index: std::collections::HashMap<String, usize> }
+struct PhTable { list: Vec<Value>, index: crate::fx::HashMap<String, usize> }
 impl PhTable {
     fn of(doc: &Value) -> Option<PhTable> {
         let list = doc.get("phonemes")?.as_array()?.clone();

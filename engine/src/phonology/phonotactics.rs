@@ -9,7 +9,7 @@ use crate::js;
 use crate::jsmath;
 use crate::rng::{derive, Rng};
 use crate::types::{Coda, ConsF, Nucleus, Onset, Ph, PhType, Phoneme, Phonotactics, Rest, VowF};
-use indexmap::{IndexMap, IndexSet};
+use crate::fx::{IndexMap, IndexSet};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::sync::{Arc, OnceLock};
@@ -528,7 +528,7 @@ pub struct PtOpts {
 /// `buildPhonotactics(profile, rng, opts)`. Only `rng.seedLabel` is read (the repair habit comes from its own stream).
 pub fn build_phonotactics(profile: &crate::phonology::profile::Profile, rng: &Rng, opts: &PtOpts) -> Phonotactics {
     let mut notes: Vec<String> = vec![];
-    let empty = IndexMap::new();
+    let empty = IndexMap::default();
     let map = opts.segment_map.as_ref().unwrap_or(&empty);
     let tr = |ipa: &str| -> String { map.get(ipa).filter(|s| !s.is_empty()).cloned().unwrap_or_else(|| ipa.to_string()) };
     let tr_seq = |key: &str| -> String {
@@ -547,7 +547,7 @@ pub fn build_phonotactics(profile: &crate::phonology::profile::Profile, rng: &Rn
         let Some(kept) = &kept else { return true };
         match parse_word(key) { Ok(w) => w.iter().all(|ph| ph.kind != PhType::C || kept.contains(ph.ipa.as_str())), Err(_) => true }
     };
-    let mut seen: IndexSet<String> = IndexSet::new();
+    let mut seen: IndexSet<String> = IndexSet::default();
     for c in profile.codas.iter().filter(|c| c.count >= coda_cutoff) { seen.insert(tr(&c.key)); }
     let coda_allowed: Vec<String> = seen.into_iter().filter(|k| in_inventory(k)).collect();
     let coda_dropped: Vec<&str> = profile.codas.iter().filter(|c| c.count < coda_cutoff).map(|c| c.key.as_str()).collect();

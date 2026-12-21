@@ -11,9 +11,9 @@ use super::strokes::{bbox, bbox_of, dist, fit, glyph, rotate, sampled, similarit
 use crate::jsmath;
 use crate::rng::{derive, Rng};
 use crate::types::truthy;
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use serde_json::{json, Map, Value};
-use std::collections::{HashMap, HashSet};
+use crate::fx::{HashMap, HashSet};
 use std::f64::consts::PI;
 
 /// The marks a scribe does not hear: tone letters, length, aspiration, ejection, lowering, nasality, palatal and
@@ -292,7 +292,7 @@ pub struct LState { pub lang_id: String, pub entries: Vec<LEntry>, pub consonant
 
 impl LState {
     pub fn new(lang_id: String, entries: Vec<LEntry>, consonants: Vec<String>) -> LState {
-        let (mut core_of, mut any_of) = (HashMap::new(), HashMap::new());
+        let (mut core_of, mut any_of) = (HashMap::default(), HashMap::default());
         for (i, e) in entries.iter().enumerate() {
             if e.core && !e.retired && !e.paradigm && !e.same_word_as { core_of.entry(e.gloss.clone()).or_insert(i); }
             if !e.retired && !e.paradigm { any_of.entry(e.gloss.clone()).or_insert(i); }
@@ -463,7 +463,7 @@ pub fn logo_stage(o: &LogoOpts, parent: Option<&Stage>, state: &LState, rng: &mu
     let id = &o.id;
     let mut signs: Vec<Sign> = vec![];
     let mut order: Vec<usize> = vec![];
-    let mut by_gloss: HashMap<String, usize> = HashMap::new();
+    let mut by_gloss: HashMap<String, usize> = HashMap::default();
     let form_of = |s: &Sign| state.word_of(sget(s, "concept")).map(|w| w.form.as_slice());
     // 1. the signs carried over
     for s in parent.map_or(&[][..], |p| &p.signs[..]) {
@@ -532,16 +532,16 @@ pub fn logo_stage(o: &LogoOpts, parent: Option<&Stage>, state: &LState, rng: &mu
         }
     }
     // 3. the words the language uses most that have no sign yet: borrowed or compounded
-    let mut loaned: HashSet<String> = HashSet::new();
+    let mut loaned: HashSet<String> = HashSet::default();
     for &i in &order { for l in signs[i].get("loans").and_then(|l| l.as_array()).into_iter().flatten() { loaned.insert(js_string(Some(l))); } }
     let candidates: Vec<&LEntry> = if o.pictures_only { vec![] } else {
         let mut c: Vec<&LEntry> = state.entries.iter().filter(|e| !e.retired && !e.paradigm && !e.same_word_as && e.derived_from.is_none() && !e.form.is_empty() && !by_gloss.contains_key(&e.gloss) && !loaned.contains(&e.gloss)).collect();
         c.sort_by(|a, b| { let d = (a.wider as i32 - b.wider as i32) as f64; crate::js::ord(if d != 0.0 { d } else { a.rank - b.rank }) });
-        let mut seen = HashSet::new();
+        let mut seen = HashSet::default();
         c.into_iter().filter(|e| seen.insert(e.gloss.clone())).collect()
     };
     let mut made = 0.0;
-    let mut series: HashMap<String, f64> = HashMap::new();
+    let mut series: HashMap<String, f64> = HashMap::default();
     for &i in &order { let x = &signs[i]; if sget(x, "kind") == "compound" && !x.truthy("wider") { *series.entry(js_string(x.get("phonetic"))).or_insert(0.0) += 1.0; } }
     for e in candidates {
         if made >= o.grow { break; }
@@ -602,7 +602,7 @@ pub fn logo_stage(o: &LogoOpts, parent: Option<&Stage>, state: &LState, rng: &mu
     { let (older, wider): (Vec<usize>, Vec<usize>) = order.iter().partition(|&&i| !signs[i].truthy("wider")); order = older; order.extend(wider); }
     // 4. the simplification
     if o.simplified {
-        let mut used: HashMap<String, usize> = HashMap::new();
+        let mut used: HashMap<String, usize> = HashMap::default();
         for oi in 0..order.len() {
             let si = order[oi];
             if sget(&signs[si], "kind") == "compound" {
@@ -656,7 +656,7 @@ pub fn logo_stage(o: &LogoOpts, parent: Option<&Stage>, state: &LState, rng: &mu
         Ok(g)
     }
     {
-        let mut c = Ctx { by_gloss: &by_gloss, rad_form: HashMap::new(), built: HashMap::new(), simplified: o.simplified, radical_forms: o.radical_forms };
+        let mut c = Ctx { by_gloss: &by_gloss, rad_form: HashMap::default(), built: HashMap::default(), simplified: o.simplified, radical_forms: o.radical_forms };
         for oi in 0..order.len() {
             let i = order[oi];
             if sget(&signs[i], "kind") == "compound" { let g = glyph_of(&mut c, &signs, rng, i, 1.0)?; signs[i].set_glyph(g); }
@@ -668,9 +668,9 @@ pub fn logo_stage(o: &LogoOpts, parent: Option<&Stage>, state: &LState, rng: &mu
         let host = glosses.iter().map(|g| by_gloss.get(*g).cloned().or_else(|| order.iter().cloned().find(|&x| signs[x].get("loans").and_then(|l| l.as_array()).map_or(false, |l| l.iter().any(|y| y == g))))).find(|h| h.is_some()).flatten();
         if let Some(h) = host { affixes.insert(affix.into(), signs[h].get("concept").cloned().unwrap_or(Value::Null)); }
     }
-    let mut by_id: HashMap<&str, usize> = HashMap::new();
+    let mut by_id: HashMap<&str, usize> = HashMap::default();
     for (i, e) in state.entries.iter().enumerate() { by_id.insert(&e.id, i); }
-    let mut derived: IndexMap<String, Value> = IndexMap::new();
+    let mut derived: IndexMap<String, Value> = IndexMap::default();
     for e in &state.entries {
         if e.retired || e.paradigm || by_gloss.contains_key(&e.gloss) { continue; }
         let Some((b, a)) = &e.derived_from else { continue };

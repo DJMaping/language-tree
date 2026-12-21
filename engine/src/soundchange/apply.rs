@@ -6,10 +6,10 @@ use crate::js::{len16, num_to_string};
 use crate::lexicon::etymology::{fork_history, new_history, push_step, push_step_ipa, StepRule};
 use crate::phonology::phonotactics::{mark_stress, PtView};
 use crate::rng::hash_string;
-use crate::js::FxMap;
+use crate::fx::HashMap as FxMap;
 use crate::soundchange::rule::{apply_compiled, apply_rule, apply_sited, rule_line, Applied, CompiledRule, PhIds, RuleCtx, SiteFinder};
 use crate::types::{truthy, History, Inventory, Ph, PhType, Rest, Rule};
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use serde_json::{Map, Value};
 use std::sync::Arc;
 
@@ -314,7 +314,7 @@ pub fn evolve_lexicon<E: LexEntry>(entries: &[E], rules: &[Rule], opts: &LexOpts
     lap.at("lex: rules");
     let mut stats = LexStats::default();
     let mut out = Vec::with_capacity(words.len());
-    let mut histories: IndexMap<String, History> = IndexMap::with_capacity(words.len());
+    let mut histories: IndexMap<String, History> = IndexMap::with_capacity_and_hasher(words.len(), Default::default());
     for w in words {
         let ipa = w.ipa.to_string();
         if w.ipa != ipa_of(w.entry.form(), &mut buf) { stats.changed += 1.0; } else { stats.unchanged += 1.0; }
@@ -340,7 +340,7 @@ pub fn evolve_lexicon<E: LexEntry>(entries: &[E], rules: &[Rule], opts: &LexOpts
 
 /// `inventoryFromLexicon(entries)`: the phonemes the words use, commonest first; `counts` in first-seen order.
 pub fn inventory_from_lexicon<'a, I: IntoIterator<Item = &'a [Ph]>>(forms: I) -> Inventory {
-    let mut seen: IndexMap<String, (Ph, f64)> = IndexMap::new();
+    let mut seen: IndexMap<String, (Ph, f64)> = IndexMap::default();
     for form in forms {
         for ph in form {
             seen.entry(ph.ipa.clone()).or_insert_with(|| (ph.clone(), 0.0)).1 += 1.0;
@@ -361,7 +361,7 @@ pub fn inventory_from_lexicon<'a, I: IntoIterator<Item = &'a [Ph]>>(forms: I) ->
 pub struct InventoryDiff { pub lost: Vec<String>, pub gained: Vec<String>, pub kept: Vec<String> }
 
 pub fn diff_inventories(before: &Inventory, after: &Inventory) -> InventoryDiff {
-    let set = |inv: &Inventory| -> indexmap::IndexSet<String> { inv.consonants.iter().chain(inv.vowels.iter()).map(|p| p.ipa.clone()).collect() };
+    let set = |inv: &Inventory| -> crate::fx::IndexSet<String> { inv.consonants.iter().chain(inv.vowels.iter()).map(|p| p.ipa.clone()).collect() };
     let (b, a) = (set(before), set(after));
     InventoryDiff {
         lost: b.iter().filter(|x| !a.contains(*x)).cloned().collect(),

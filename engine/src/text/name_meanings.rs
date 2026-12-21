@@ -4,7 +4,7 @@
 use crate::js::to_fixed;
 use crate::jsmath;
 use crate::types::{truthy, Entry, LangState, Ph, Syntax};
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 
 include!("name_meanings_data.rs");
 
@@ -69,8 +69,8 @@ fn derived_gloss(g: &str) -> bool {
 
 /// `indexOf(state)` (the JS caches it per state; this builds it).
 pub fn index_of(entries: &[Entry]) -> Index<'_> {
-    let mut by: Index = IndexMap::new();
-    let mut seen = std::collections::HashSet::new();
+    let mut by: Index = IndexMap::default();
+    let mut seen = crate::fx::HashSet::default();
     for e in entries {
         let born = e.get("born");
         if e.retired() || truthy(e.get("paradigm")) || e.derived_from.is_some() || e.form.len() < 2 || !(e.pos == "n" || e.pos == "adj")

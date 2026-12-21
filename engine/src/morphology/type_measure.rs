@@ -5,7 +5,7 @@ use crate::features::word_to_ipa_stressed;
 use crate::js;
 use crate::morphology::paradigm::{is_irregular_class, is_mood_cell, slot_of, stem_tail};
 use crate::types::{truthy, Cell, Entry, InflectionClass, Paradigm, Ph, Syntax};
-use indexmap::{IndexMap, IndexSet};
+use crate::fx::{IndexMap, IndexSet};
 use serde::Serialize;
 use serde_json::Value;
 
@@ -59,7 +59,7 @@ fn tense_pairs<'a>(cells: &'a IndexMap<String, Cell>, slot: &str, base: &str) ->
 
 /// The non-mood slots of a verb's cells other than the present, in first-seen order.
 fn slots_of(cells: &IndexMap<String, Cell>, no_object: bool) -> Vec<String> {
-    let mut s: IndexSet<String> = IndexSet::new();
+    let mut s: IndexSet<String> = IndexSet::default();
     for k in cells.keys() { if !is_mood_cell(k) && !(no_object && k.contains('>')) { s.insert(slot_of(k).to_string()); } }
     s.into_iter().filter(|x| x != "PRS").collect()
 }
@@ -101,7 +101,7 @@ fn part(p: &[&str], i: usize) -> String { p.get(i).map_or("undefined".to_string(
 /// check: is the a-category's marker one ending across the b-cells (Some(false)), or fused (Some(true))?
 fn check(m: &Main, a: usize, b: usize) -> Option<bool> {
     let cells = &m.c.cells;
-    let mut tails: IndexMap<&str, Vec<u16>> = IndexMap::new();
+    let mut tails: IndexMap<&str, Vec<u16>> = IndexMap::default();
     for (k, x) in cells {
         if is_mood_cell(k) || k.contains('>') { continue; }
         let t: String = stem_tail(m.stem, &x.form).iter().map(|p| p.ipa.as_str()).collect();
@@ -114,7 +114,7 @@ fn check(m: &Main, a: usize, b: usize) -> Option<bool> {
     let (mut separable, mut total) = (0.0f64, 0.0f64);
     let base = &a_vals[0];
     for av in &a_vals[1..] {
-        let mut diffs: IndexMap<String, f64> = IndexMap::new();
+        let mut diffs: IndexMap<String, f64> = IndexMap::default();
         for bv in &b_vals {
             let cell_of = |x: &str| if a == 0 { format!("{}.{}", x, bv) } else { format!("{}.{}", bv, x) };
             let (Some(t0), Some(t1)) = (tails.get(cell_of(base).as_str()), tails.get(cell_of(av).as_str())) else { continue };
@@ -175,7 +175,7 @@ pub fn morphology_chapters(st: &MState) -> Chapters {
     let cats = st.paradigm.map(|p| &p.categories);
     let v = main_class(st, "v");
     let n = main_class(st, "n");
-    let empty = IndexMap::new();
+    let empty = IndexMap::default();
     let cells = v.as_ref().map_or(&empty, |v| &v.c.cells);
     let slots = slots_of(cells, true);
     let distinct = |s: &str| tense_pairs(cells, s, "PRS").iter().any(|(a, b)| key(Some(a)) != key(Some(b)));
@@ -184,7 +184,7 @@ pub fn morphology_chapters(st: &MState) -> Chapters {
         dominant(&sides)
     };
     let sides_found: Vec<&'static str> = slots.iter().filter(|s| distinct(s)).filter_map(|s| side_of_slot(s)).collect();
-    let mut tense_sides: IndexSet<&'static str> = IndexSet::new();
+    let mut tense_sides: IndexSet<&'static str> = IndexSet::default();
     for s in &sides_found { if *s == "mixed" { tense_sides.insert("prefix"); tense_sides.insert("suffix"); } else { tense_sides.insert(s); } }
     let pasts: Vec<&str> = ["PST", "REM"].into_iter().filter(|s| slots.iter().any(|x| x == s) && distinct(s)).collect();
     let tense_position = if tense_sides.is_empty() { "none" } else if tense_sides.len() > 1 { "mixed" } else if tense_sides.contains("prefix") { "prefixes" } else { "suffixes" };
@@ -246,7 +246,7 @@ fn affixation_of(st: &MState, v: Option<&Main>, n: Option<&Main>, tense_sides: &
         let prs: Vec<&String> = vc.keys().filter(|k| slot_of(k) == "PRS" && !k.contains('>')).collect();
         add(2.0, side_among(prs.iter().skip(1).map(|k| (form_of(vc, prs[0]), form_of(vc, k))).collect()));
         if !tense_sides.is_empty() { add(2.0, Some(if tense_sides.len() > 1 { "mixed" } else { tense_sides[0] })); }
-        let mut by_subject: IndexMap<String, Vec<&String>> = IndexMap::new();
+        let mut by_subject: IndexMap<String, Vec<&String>> = IndexMap::default();
         for k in vc.keys().filter(|k| slot_of(k) == "PRS" && k.contains('>')) {
             let s = k.split('.').nth(1).expect("Cannot read properties of undefined (reading 'split')").split('>').next().unwrap().to_string();
             by_subject.entry(s).or_default().push(k);

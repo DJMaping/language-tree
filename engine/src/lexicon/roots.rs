@@ -7,7 +7,7 @@ use crate::phonology::phonotactics::{assign_stress, shape_of, syllabify, PtView}
 use crate::phonology::romanise::Romanisation;
 use crate::rng::{zipf_weight, Rng};
 use crate::types::{Entry, Inventory, Ph, Rest};
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use serde_json::{json, Value};
 use std::sync::Arc;
 
@@ -36,9 +36,9 @@ impl Pools {
 /// `buildPools(inventory, profile, segmentMap)`. `profile` is the mined profile (phonology/profile.js) as JSON.
 pub fn build_pools(inventory: &Inventory, profile: &Value, segment_map: &IndexMap<String, String>) -> Pools {
     let to_proto = |ipa: &str| -> String { match segment_map.get(ipa) { Some(s) if !s.is_empty() => s.clone(), _ => ipa.to_string() } };
-    let mut onset_w: IndexMap<String, f64> = IndexMap::new();
-    let mut coda_w: IndexMap<String, f64> = IndexMap::new();
-    let mut vowel_w: IndexMap<String, f64> = IndexMap::new();
+    let mut onset_w: IndexMap<String, f64> = IndexMap::default();
+    let mut coda_w: IndexMap<String, f64> = IndexMap::default();
+    let mut vowel_w: IndexMap<String, f64> = IndexMap::default();
     let arr = |k: &str| profile.get(k).and_then(|v| v.as_array()).cloned().unwrap_or_default();
     for c in arr("consonants") {
         let key = to_proto(c.get("ipa").and_then(|v| v.as_str()).unwrap_or(""));
@@ -271,10 +271,10 @@ pub fn generate_lexicon(concepts: &[Concept], phonology: &Phonology, rng: &mut R
     let w = jitter_ranks(&wider, rng, block);
     ranked.extend(w.into_iter().map(|i| wider[i]));
 
-    let mut seen: IndexMap<String, String> = IndexMap::new();
+    let mut seen: IndexMap<String, String> = IndexMap::default();
     let mut roots: Vec<Entry> = vec![];
     let mut homophones = 0.0;
-    let mut rank_of: IndexMap<&str, f64> = IndexMap::new();
+    let mut rank_of: IndexMap<&str, f64> = IndexMap::default();
     for (i, c) in ranked.iter().enumerate() { rank_of.insert(c.gloss.as_str(), (i + 1) as f64); }
     let stress_rule = pt.stress_rule.clone().unwrap_or_default();
     for (i, concept) in ranked.iter().enumerate() {
@@ -322,8 +322,8 @@ pub fn generate_lexicon(concepts: &[Concept], phonology: &Phonology, rng: &mut R
 }
 
 fn summarise(roots: &[Entry], homophones: f64) -> LexStats {
-    let mut by_syll: IndexMap<String, f64> = IndexMap::new();
-    let mut by_class: IndexMap<String, f64> = IndexMap::new();
+    let mut by_syll: IndexMap<String, f64> = IndexMap::default();
+    let mut by_class: IndexMap<String, f64> = IndexMap::default();
     for r in roots {
         *by_syll.entry(js::num_to_string(r.syllables.unwrap_or(0.0))).or_insert(0.0) += 1.0;
         let k = match &r.class { Some(Some(c)) => c.clone(), Some(None) => "null".into(), None => "undefined".into() };

@@ -12,7 +12,7 @@
 //!   are not carried.
 //! - A number JSON.stringify wrote as null because it was NaN uses `js::nan_null`.
 use crate::js::{absent_null, map_entries, nan_null, present, KeyOrder};
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::sync::Arc;
@@ -24,6 +24,12 @@ pub struct Rest(Arc<IndexMap<String, Value>>);
 
 impl Rest {
     pub fn new() -> Rest { Rest::default() }
+    /// A handful of keys at most: read in order, no hash.
+    #[inline]
+    pub fn get(&self, key: &str) -> Option<&Value> {
+        if self.0.len() > 24 { return self.0.get(key); }
+        self.0.iter().find(|(k, _)| k.as_str() == key).map(|(_, v)| v)
+    }
 }
 impl std::ops::Deref for Rest {
     type Target = IndexMap<String, Value>;

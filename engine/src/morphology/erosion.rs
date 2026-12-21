@@ -4,7 +4,7 @@
 use crate::js::{self, JsStr};
 use crate::morphology::paradigm::{class_is, is_mood_cell, is_paradigm_entry};
 use crate::types::{truthy, Entry, History, HistoryStep, Paradigm};
-use indexmap::{IndexMap, IndexSet};
+use crate::fx::{IndexMap, IndexSet};
 use serde_json::{json, Map, Value};
 
 /// A merger: `{cls, ipa, cells}`, and in a report the cause's fields and `isNew` after them (an ordered object).
@@ -15,7 +15,7 @@ pub fn find_syncretism(paradigm: Option<&Paradigm>) -> Vec<Merger> {
     let Some(p) = paradigm else { return vec![] };
     let mut out = vec![];
     for (cls, c) in &p.classes {
-        let mut by_form: IndexMap<&str, Vec<String>> = IndexMap::new();
+        let mut by_form: IndexMap<&str, Vec<String>> = IndexMap::default();
         for (cell, v) in &c.cells {
             let k = v.key.as_deref().unwrap_or(&v.ipa);
             by_form.entry(k).or_default().push(cell.clone());
@@ -138,7 +138,7 @@ pub fn erosion_report(paradigm: Option<&Paradigm>, histories: &IndexMap<String, 
         }
         m
     }).collect();
-    let before: IndexSet<String> = match parent { Some(pp) => find_syncretism(Some(pp)).iter().map(merger_key).collect(), None => IndexSet::new() };
+    let before: IndexSet<String> = match parent { Some(pp) => find_syncretism(Some(pp)).iter().map(merger_key).collect(), None => IndexSet::default() };
     for m in mergers.iter_mut() {
         let is_new = !before.contains(&merger_key(m)) && parent.is_some_and(|pp| pp.classes.contains_key(&m["cls"].js_str()));
         m.insert("isNew".into(), json!(is_new));

@@ -3,7 +3,8 @@
 //! Rules apply SIMULTANEOUSLY within themselves (every site is found on the word as it was before the rule ran) and
 //! SEQUENTIALLY to each other. Word edges are real positions: the word is padded with boundary sentinels.
 use crate::features::{apply_delta, consonant, feature, parse_word, vowel, FVal, Matcher};
-use crate::js::{is_js_space, num_to_string, FxMap, JsStr};
+use crate::js::{is_js_space, num_to_string, JsStr};
+use crate::fx::HashMap as FxMap;
 use crate::jsmath;
 use crate::rng::hash_string;
 use crate::types::{truthy, ConsF, Ph, PhType, Phoneme, Rest, Rule, VowF};
@@ -350,7 +351,7 @@ pub struct CompiledRule<'r> {
 #[derive(Clone, Debug, Default)]
 struct Memo {
     set: std::cell::OnceCell<Result<Vec<Ph>, String>>,
-    delta: std::cell::RefCell<std::collections::HashMap<PhKey, Ph, crate::js::FxBuild>>,
+    delta: std::cell::RefCell<crate::fx::HashMap<PhKey, Ph>>,
 }
 
 /// The features `applyDelta` reads of a phoneme (its kind and named features), as a key.

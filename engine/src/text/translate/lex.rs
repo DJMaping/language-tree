@@ -4,7 +4,7 @@
 use super::data::eng;
 use super::re::*;
 use std::cell::{Cell, RefCell};
-use std::collections::HashMap;
+use crate::fx::HashMap;
 use std::sync::OnceLock;
 
 #[derive(Clone, Debug, PartialEq)]
@@ -15,7 +15,7 @@ fn cand(g: &str, p: &str) -> Cand { Cand { gloss: g.to_string(), pos: p.to_strin
 pub struct Derived { pub base: String, pub affix: String, pub pos: String }
 
 thread_local! {
-    pub static DERIVED: RefCell<HashMap<String, Derived>> = RefCell::new(HashMap::new());
+    pub static DERIVED: RefCell<HashMap<String, Derived>> = RefCell::new(HashMap::default());
     static NO_DERIVE: Cell<bool> = Cell::new(false);
 }
 pub fn no_derive() -> bool { NO_DERIVE.with(|c| c.get()) }
@@ -27,7 +27,7 @@ static LEX: OnceLock<HashMap<String, Vec<Cand>>> = OnceLock::new();
 pub fn lexicon() -> &'static HashMap<String, Vec<Cand>> {
     LEX.get_or_init(|| {
         let e = eng();
-        let mut lex: HashMap<String, Vec<Cand>> = HashMap::new();
+        let mut lex: HashMap<String, Vec<Cand>> = HashMap::default();
         fn add(lex: &mut HashMap<String, Vec<Cand>>, word: &str, gloss: &str, pos: &str) {
             let v = lex.entry(word.to_string()).or_default();
             if !v.iter().any(|c| c.gloss == gloss && c.pos == pos) { v.push(cand(gloss, pos)); }
@@ -65,7 +65,7 @@ pub fn synonym_of(w: &str) -> Option<String> {
 static BY_GLOSS: OnceLock<HashMap<String, Cand>> = OnceLock::new();
 fn of_gloss(g: &str) -> Option<Vec<Cand>> {
     let m = BY_GLOSS.get_or_init(|| {
-        let mut m = HashMap::new();
+        let mut m = HashMap::default();
         for (g, p) in &eng().concepts { m.entry(g.clone()).or_insert_with(|| cand(g, p)); }
         m
     });
@@ -99,7 +99,7 @@ fn british_of(w: &str) -> Option<String> {
     tries.into_iter().find(|t| lex_has(t) || synonym_of(t).map(|s| !s.is_empty()).unwrap_or(false))
 }
 
-thread_local! { static CAND_CACHE: RefCell<HashMap<String, Vec<Cand>>> = RefCell::new(HashMap::new()); }
+thread_local! { static CAND_CACHE: RefCell<HashMap<String, Vec<Cand>>> = RefCell::new(HashMap::default()); }
 pub fn candidates(w: &str) -> Vec<Cand> {
     if !no_derive() {
         if let Some(c) = CAND_CACHE.with(|c| c.borrow().get(w).cloned()) { return c; }
@@ -123,7 +123,7 @@ fn again_verb(w: &str) -> Option<Vec<Cand>> {
     if vs.is_empty() { None } else { Some(vs) }
 }
 
-thread_local! { static OFPOS_CACHE: RefCell<HashMap<(String, String), Option<Cand>>> = RefCell::new(HashMap::new()); }
+thread_local! { static OFPOS_CACHE: RefCell<HashMap<(String, String), Option<Cand>>> = RefCell::new(HashMap::default()); }
 pub fn of_pos(w: &str, pos: &str) -> Option<Cand> {
     if !no_derive() {
         let k = (w.to_string(), pos.to_string());

@@ -29,11 +29,11 @@ use crate::js::KeyOrder;
 use crate::types::{truthy, Entry, Inventory, Ph, Rest};
 use crate::lexicon::{holy_grammar, relics};
 use evolve::{apply_locks, apply_overrides, build_proto, evolve, nn, numv, rules_of, sget, tn, truncate_change_set, Convention, EvOpts, Phon};
-use indexmap::{IndexMap, IndexSet};
+use crate::fx::{IndexMap, IndexSet};
 use serde_json::{json, Map, Value};
 use state::{num, PState, F};
 use std::cell::RefCell;
-use std::collections::{HashMap, HashSet};
+use crate::fx::{HashMap, HashSet};
 use std::rc::Rc;
 
 macro_rules! rng { ($($p:expr),+ $(,)?) => { derive_js(&[$(&$p as &dyn JsStr),+]) }; }
@@ -245,14 +245,14 @@ impl Project {
         borrowings.extend(learned::expand_classical_source(&Value::Object(cfg.clone()), &tree, present));
 
         let by_id: HashMap<String, usize> = tree.iter().enumerate().map(|(i, l)| (l.get("id").map(|v| v.js_str()).unwrap_or_default(), i)).collect();
-        let mut isolating_line = HashSet::new();
+        let mut isolating_line = HashSet::default();
         let mut cur = s(sget(cfg.get("morphology"), "isolatingLine")).filter(|x| !x.is_empty());
         while let Some(id) = cur.clone() {
             let Some(&i) = by_id.get(&id) else { break };
             isolating_line.insert(id);
             cur = s(tree[i].get("parentId")).filter(|x| !x.is_empty());
         }
-        let mut children: HashMap<String, Vec<usize>> = HashMap::new();
+        let mut children: HashMap<String, Vec<usize>> = HashMap::default();
         for (i, l) in tree.iter().enumerate() {
             let Some(p) = tn(l.get("parentId")) else { continue };
             children.entry(p.js_str()).or_default().push(i);
@@ -280,7 +280,7 @@ impl Project {
                 Some(jsmath::round(r.float(lo, hi) / 5.0) * 5.0)
             }
         };
-        let mut lost_shifts: HashMap<String, Vec<Value>> = HashMap::new();
+        let mut lost_shifts: HashMap<String, Vec<Value>> = HashMap::default();
         if let Some(c) = &contact {
             for m in c.get("lost").and_then(|v| v.as_array()).into_iter().flatten() {
                 if truthy(m.get("vetoed")) || veto.iter().any(|v| Some(v) == m.get("id")) { continue; }
@@ -298,12 +298,12 @@ impl Project {
                 lost_shifts.entry(tree[i].get("id").map(|v| v.js_str()).unwrap_or_default()).or_default().push(Value::Object(o));
             }
         }
-        let mut relics_to: HashMap<String, Vec<relics::RelicEvent>> = HashMap::new();
+        let mut relics_to: HashMap<String, Vec<relics::RelicEvent>> = HashMap::default();
         for ev in relics::relic_events(&tree, inputs.dialects.as_deref(), contact.as_deref(), numv(cfg.get("presentYear"))) {
             relics_to.entry(ev.to_id.clone()).or_default().push(ev);
         }
         let mut births: Vec<String> = {
-            let mut set: IndexSet<String> = IndexSet::new();
+            let mut set: IndexSet<String> = IndexSet::default();
             if let Some(w) = inputs.lastnu.as_ref().and_then(|l| l.get("words")).and_then(|w| w.as_object()) {
                 for k in js::object_key_order(w.keys().map(|k| k.as_str())) {
                     let v = &w[k];
@@ -423,12 +423,12 @@ impl Project {
         let _sp = evolve::span("self drift_of");
         let id = self.id(node).to_string();
         if let Some(d) = self.drift_cache.borrow().get(&id) { return d.clone(); }
-        let mut out: IndexMap<String, f64> = IndexMap::new();
+        let mut out: IndexMap<String, f64> = IndexMap::default();
         let seed = self.seed();
         let cfg_drift = self.cfg.get("drift");
         match self.parent(node) {
             None => {
-                let mut by_category: HashMap<&str, f64> = HashMap::new();
+                let mut by_category: HashMap<&str, f64> = HashMap::default();
                 for t in CATALOGUE {
                     if !by_category.contains_key(t.category) { by_category.insert(t.category, rng!(seed, "drift-category", t.category).lognormal(0.6)); }
                     let eroding = t.category == "deletion" || t.id == "reduction-to-schwa";
@@ -583,9 +583,9 @@ impl Project {
         let typ = self.inputs.contact_typology.as_ref()?;
         let lo = match self.parent(node) { Some(p) => self.born(p), None => self.born(node) };
         let (mut tone, mut clf, mut wear) = (0.0, 0.0, 0.0);
-        let mut sounds: IndexMap<String, f64> = IndexMap::new();
-        let mut lacks: IndexMap<String, f64> = IndexMap::new();
-        let mut summed: IndexMap<String, (String, String, f64)> = IndexMap::new();
+        let mut sounds: IndexMap<String, f64> = IndexMap::default();
+        let mut lacks: IndexMap<String, f64> = IndexMap::default();
+        let mut summed: IndexMap<String, (String, String, f64)> = IndexMap::default();
         let nid = self.id(node);
         let lost = self.lost_shifts.get(nid).cloned().unwrap_or_default();
         for b in self.borrowings.iter().chain(lost.iter()) {
@@ -731,8 +731,8 @@ impl Project {
         let base = founding.inventory();
         let mut inv: Rc<Inventory> = base.clone();
         for r in &moves {
-            let mut vowels: IndexMap<String, Ph> = IndexMap::new();
-            let mut consonants: IndexMap<String, Ph> = IndexMap::new();
+            let mut vowels: IndexMap<String, Ph> = IndexMap::default();
+            let mut consonants: IndexMap<String, Ph> = IndexMap::default();
             for ph in inv.vowels.iter().chain(inv.consonants.iter()) {
                 let out: Vec<Ph> = match apply_rule(std::slice::from_ref(ph), r, &RuleCtx::default()) { Ok(x) => x.segments, Err(_) => vec![ph.clone()] };
                 for x in out { if x.is_vowel() { vowels.insert(x.ipa.clone(), x); } else { consonants.insert(x.ipa.clone(), x); } }
@@ -748,8 +748,8 @@ impl Project {
         let k = Rc::as_ptr(st);
         if let Some(s) = self.shape_cache.borrow().get(&k) { return s.1; }
         let pt = st.pt();
-        let mut on: IndexMap<usize, f64> = IndexMap::new();
-        let mut co: IndexMap<usize, f64> = IndexMap::new();
+        let mut on: IndexMap<usize, f64> = IndexMap::default();
+        let mut co: IndexMap<usize, f64> = IndexMap::default();
         let mut n = 0.0;
         for e in st.entries().iter() {
             if truthy(e.get("loan")) || truthy(e.get("paradigm")) || e.retired() || truthy(e.get("wider")) || e.form.is_empty() { continue; }
@@ -913,7 +913,7 @@ impl Project {
             match c {
                 Some(l) => l,
                 None => {
-                    let mut line = HashSet::new();
+                    let mut line = HashSet::default();
                     let mut n = self.node(lang_id);
                     while let Some(x) = n {
                         let xid = self.id(x).to_string();
@@ -1259,7 +1259,7 @@ impl Project {
         let mut out = vec![];
         let nid = self.id(node);
         let Some(evs) = self.relics_to.get(nid).filter(|v| !v.is_empty()) else { return Ok(out) };
-        let mut already: IndexSet<String> = IndexSet::new();
+        let mut already: IndexSet<String> = IndexSet::default();
         for e in self.founding_of(node)?.entries().iter() {
             if truthy(sget(e.get("loan"), "relic")) && !e.retired() { already.insert(format!("{}|{}", e.gloss, e.pos)); }
         }

@@ -4,7 +4,7 @@ use crate::features::apply_delta;
 use crate::js::{is_js_space, num_to_string, JsStr};
 use crate::soundchange::rule::{segment_matches, Seg};
 use crate::types::{truthy, Inventory, Ph, Rule};
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use serde_json::Value;
 use std::sync::Arc;
 
@@ -161,7 +161,7 @@ pub fn change_set_to_lexurgy(change_set: &Value, rules: &[Rule], inv: &Inventory
     if !consonants.is_empty() { l.push(format!("Class consonant {{{}}}", consonants.join(", "))); }
     l.push(String::new());
     let (mut translated, mut skipped) = (0, 0);
-    let mut used: IndexMap<String, usize> = IndexMap::new();
+    let mut used: IndexMap<String, usize> = IndexMap::default();
     for rule in rules {
         let body = rule_to_lexurgy(rule, inv);
         let base = slug(rule.template.as_deref().filter(|s| !s.is_empty()).unwrap_or(&rule.id));

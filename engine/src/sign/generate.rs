@@ -11,7 +11,7 @@ use crate::js::{len16, JsStr};
 use crate::jsmath;
 use serde_json::{json, Map, Value};
 use std::cell::RefCell;
-use std::collections::HashMap;
+use crate::fx::HashMap;
 
 /// `SIGN_SOURCES`
 pub fn sign_sources() -> &'static Value { &super::data()["SIGN_SOURCES"] }
@@ -214,7 +214,7 @@ pub fn build_sign_languages(input: &Value) -> Value {
     let concepts_k = concept_keys();
     let mut b = Build {
         spec, by_id: nations.iter().map(|n| (key_of(&n["id"]), n)).collect(), seed, year, spoken,
-        fingerspelling: Map::new(), raw: RefCell::new(HashMap::new()), fin: RefCell::new(HashMap::new()), grammars: RefCell::new(HashMap::new()),
+        fingerspelling: Map::new(), raw: RefCell::new(HashMap::default()), fin: RefCell::new(HashMap::default()), grammars: RefCell::new(HashMap::default()),
     };
     for n in nations {
         let id = key_of(&n["id"]);

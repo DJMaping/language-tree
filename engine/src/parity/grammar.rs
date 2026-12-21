@@ -14,10 +14,10 @@ use crate::morphology::paradigm::{Morphs, Pools};
 use crate::morphology::pronouns as PR;
 use crate::phonology::phonotactics::PtView;
 use crate::types::{Entry, History, Paradigm, Rule};
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use serde_json::{json, Map, Value};
 use std::cell::RefCell;
-use std::collections::HashMap;
+use crate::fx::HashMap;
 use std::rc::Rc;
 
 struct Lex { entries: Vec<Entry>, raw: Vec<String>, by_id: HashMap<String, usize> }
@@ -33,7 +33,7 @@ fn rules(v: &Value) -> Rc<Vec<Rule>> { R.with(|r| r.borrow().rules[idx(v)].clone
 
 fn make_lex(v: &Value) -> Lex {
     let arr = v.as_array().expect("entries");
-    let mut by_id = HashMap::new();
+    let mut by_id = HashMap::default();
     for (i, e) in arr.iter().enumerate() { by_id.entry(e["id"].as_str().unwrap_or("").to_string()).or_insert(i); }
     Lex { entries: arr.iter().map(from).collect(), raw: arr.iter().map(stringify).collect(), by_id }
 }

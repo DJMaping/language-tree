@@ -17,10 +17,10 @@ use crate::rng::{derive, Rng};
 use crate::soundchange::catalogue::{applicable, by_id, consonant_effect, pair_chance, paired, CatCtx, PairChance};
 use crate::soundchange::rule::{apply_compiled, make_rule, Applied, CompiledRule, RuleCtx, SegMatcher};
 use crate::types::{truthy, Entry, Inventory, Paradigm, Ph, PhType, Phonotactics, Rest, Rule, Word};
-use indexmap::{IndexMap, IndexSet};
+use crate::fx::{IndexMap, IndexSet};
 use serde::Serialize;
 use serde_json::{json, Value};
-use std::collections::{HashMap, HashSet};
+use crate::fx::{HashMap, HashSet};
 use std::sync::Arc;
 
 /// How many candidate rules to generate per edge, regardless of duration.
@@ -138,7 +138,7 @@ fn has_effect_of(probe: &[Entry], results: &[Option<Vec<Ph>>]) -> bool {
 
 struct Counts { v: f64, fr: bool }
 fn system_counts(consonants: &[Ph], vowels: &[Ph]) -> Counts {
-    let mut q: IndexSet<String> = IndexSet::new();
+    let mut q: IndexSet<String> = IndexSet::default();
     for v in vowels {
         let f = v.vow().expect("a vowel");
         q.insert(format!("{}|{}|{}", num_to_string(f.height), num_to_string(f.back), f.round));
@@ -152,13 +152,13 @@ fn system_counts(consonants: &[Ph], vowels: &[Ph]) -> Counts {
 fn with_probe_delta(inv: &Inv, before: &[&[Ph]], after: &[&[Ph]], rule: &Rule) -> Inv {
     // (a Map by ipa: the last phoneme seen of each sound, in first-seen order)
     fn seg<'p>(list: &[&'p [Ph]]) -> IndexMap<&'p str, &'p Ph> {
-        let mut m: IndexMap<&str, &Ph> = IndexMap::new();
+        let mut m: IndexMap<&str, &Ph> = IndexMap::default();
         for f in list { for ph in f.iter() { match m.get_mut(ph.ipa.as_str()) { Some(v) => *v = ph, None => { m.insert(ph.ipa.as_str(), ph); } } } }
         m
     }
     let (b, a) = (seg(before), seg(after));
     let unconditioned = unconditioned(rule);
-    let drop: HashSet<&str> = if unconditioned { b.keys().filter(|k| !a.contains_key(*k)).copied().collect() } else { HashSet::new() };
+    let drop: HashSet<&str> = if unconditioned { b.keys().filter(|k| !a.contains_key(*k)).copied().collect() } else { HashSet::default() };
     let keep = |list: &[Ph]| -> Vec<Ph> { list.iter().filter(|p| !drop.contains(p.ipa.as_str())).cloned().collect() };
     let have: HashSet<&str> = inv.consonants.iter().chain(inv.vowels.iter()).map(|p| p.ipa.as_str()).collect();
     let add: Vec<&Ph> = a.values().copied().filter(|p| !b.contains_key(p.ipa.as_str()) && !have.contains(p.ipa.as_str())).collect();
@@ -215,7 +215,7 @@ fn universals_in<'w>(forms: impl Iterator<Item = &'w [Ph]>, memo: &mut HashMap<S
     have
 }
 fn top_share<'w>(forms: impl Iterator<Item = &'w [Ph]>) -> f64 {
-    let mut n: HashMap<&str, f64> = HashMap::new();
+    let mut n: HashMap<&str, f64> = HashMap::default();
     let mut all = 0.0;
     for f in forms { for ph in f { if ph.kind == PhType::C { *n.entry(ph.ipa.as_str()).or_insert(0.0) += 1.0; all += 1.0; } } }
     let mut top = 0.0;
@@ -240,7 +240,7 @@ fn closed_share<'w>(forms: impl Iterator<Item = &'w [Ph]>) -> f64 {
     if words != 0.0 { closed / words } else { 0.0 }
 }
 fn surf<'w>(forms: impl Iterator<Item = &'w [Ph]>) -> f64 {
-    let mut s: HashSet<&str> = HashSet::new();
+    let mut s: HashSet<&str> = HashSet::default();
     for f in forms { for ph in f { if ph.kind == PhType::C { s.insert(ph.ipa.as_str()); } } }
     s.len() as f64
 }
@@ -300,7 +300,7 @@ fn project_inventory(inv: &Inv, rule: &Rule) -> Inv {
                 if let Some(s) = s.as_str() { if let Ok(list) = parse_word(s) { for p in list { out.push(Arc::new(p)); } } }
             }
         }
-        let mut seen: IndexMap<String, Ph> = IndexMap::new();
+        let mut seen: IndexMap<String, Ph> = IndexMap::default();
         for ph in out { if !seen.contains_key(&ph.ipa) { seen.insert(ph.ipa.clone(), ph); } }
         seen.into_values().collect()
     };
@@ -358,7 +358,7 @@ pub fn candidate_sequence(parent: &GenState, rng: &mut Rng, opts: &SeqOpts) -> R
     let pt = parent.phonotactics;
     let morphology = parent.morphology();
     let mut out: Vec<Rule> = Vec::new();
-    let mut used_counts: HashMap<&'static str, usize> = HashMap::new();
+    let mut used_counts: HashMap<&'static str, usize> = HashMap::default();
     let mut guard = 0usize;
 
     let mut probe: Vec<Entry> = probe_set(parent.entries, opts.edge_from).into_iter().map(|e| {
@@ -383,7 +383,7 @@ pub fn candidate_sequence(parent: &GenState, rng: &mut Rng, opts: &SeqOpts) -> R
     let offset = phonemic - surf(probe.iter().map(|e| &e.form[..]));
     let mut c_now = surf(probe.iter().map(|e| &e.form[..])) + offset;
     let mut top_now = top_share(probe.iter().map(|e| &e.form[..]));
-    let mut memo: HashMap<String, u32> = HashMap::new();
+    let mut memo: HashMap<String, u32> = HashMap::default();
     let mut uni_now = universals_in(probe.iter().map(|e| &e.form[..]), &mut memo);
     let prefix = opts.id_prefix.clone().filter(|p| !p.is_empty()).unwrap_or_else(|| "r".into());
     let drift_of = |id: &str| -> f64 { opts.drift.as_ref().and_then(|d| d.get(id)).filter(|v| !v.is_null()).map_or(1.0, |v| v.as_f64().unwrap_or(f64::NAN)) };
@@ -583,7 +583,7 @@ fn ev_num(v: &Value, k: &str) -> f64 { v.get(k).and_then(|x| x.as_f64()).unwrap_
 fn sort_by_year(list: &mut [Value]) { list.sort_by(|x, y| ord(ev_num(x, "year") - ev_num(y, "year"))); }
 /// `list.flatMap((r) => [r.from, r.to]).filter(Boolean)` as a set.
 fn ends_of(list: &[Value], a: &str, b: &str) -> IndexSet<String> {
-    let mut s = IndexSet::new();
+    let mut s = IndexSet::default();
     for r in list { for k in [a, b] { if let Some(v) = r.get(k).filter(|v| truthy(Some(v))) { s.insert(v.js_str()); } } }
     s
 }

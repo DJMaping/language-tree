@@ -4,9 +4,9 @@ use super::doublets::source_root_of;
 use crate::js::{num_to_string, ord, JsStr};
 use crate::jsmath;
 use crate::types::{truthy, Entry};
-use indexmap::IndexSet;
+use crate::fx::IndexSet;
 use serde_json::{json, Map, Value};
-use std::collections::{HashMap, HashSet};
+use crate::fx::{HashMap, HashSet};
 
 /// `x ?? y` over JSON (null and absent both give way).
 fn nn<'a>(v: Option<&'a Value>) -> Option<&'a Value> { v.filter(|v| !v.is_null()) }
@@ -23,7 +23,7 @@ pub fn expand_classical_source(cfg: &Value, tree: &[Value], present_year: f64) -
     let to = nn(spec.get("to")).map_or(present_year, |v| num(Some(v)));
     let every = jsmath::max(100.0, nn(spec.get("everyYears")).map_or(500.0, |v| num(Some(v))));
     let strength = nn(spec.get("strength")).cloned().unwrap_or(json!(1));
-    let mut descendants: IndexSet<String> = IndexSet::new();
+    let mut descendants: IndexSet<String> = IndexSet::default();
     let mut stack: Vec<Value> = vec![source_id.clone()];
     while let Some(id) = stack.pop() {
         for l in tree {
@@ -77,8 +77,8 @@ pub fn mark_learned(loans: &[Entry], borrowing: &Value) -> Vec<Entry> {
 /// A learned wave does not bring back a word the language already took learnedly, nor one it still has unchanged.
 pub fn drop_already_borrowed(loans: &[Entry], existing: &[Entry], borrowing: &Value) -> Vec<Entry> {
     if !truthy(borrowing.get("learned")) || loans.is_empty() { return loans.to_vec(); }
-    let mut held: HashSet<String> = HashSet::new();
-    let mut native: HashMap<&str, &str> = HashMap::new();
+    let mut held: HashSet<String> = HashSet::default();
+    let mut native: HashMap<&str, &str> = HashMap::default();
     for e in existing {
         let loan = e.loan().filter(|l| truthy(Some(l)));
         if loan.is_none() { native.insert(&e.id, &e.ipa); }

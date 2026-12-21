@@ -13,15 +13,15 @@ use crate::script::write::{self as WR, StageCtx, W};
 use crate::types::{truthy, Ph, Phoneme};
 use serde_json::{json, Value};
 use std::cell::RefCell;
-use std::collections::HashMap;
+use crate::fx::HashMap;
 use std::sync::Arc;
 
 thread_local! {
-    static STATES: RefCell<HashMap<String, Arc<SState>>> = RefCell::new(HashMap::new());
-    static OBJS: RefCell<HashMap<String, Arc<Value>>> = RefCell::new(HashMap::new());
+    static STATES: RefCell<HashMap<String, Arc<SState>>> = RefCell::new(HashMap::default());
+    static OBJS: RefCell<HashMap<String, Arc<Value>>> = RefCell::new(HashMap::default());
     static DATA: RefCell<Option<Arc<(Scripts, Scripts)>>> = RefCell::new(None);
-    static PARENTS: RefCell<HashMap<String, String>> = RefCell::new(HashMap::new());
-    static ADAPTED: RefCell<HashMap<(usize, String, String), Arc<Option<Value>>>> = RefCell::new(HashMap::new());
+    static PARENTS: RefCell<HashMap<String, String>> = RefCell::new(HashMap::default());
+    static ADAPTED: RefCell<HashMap<(usize, String, String), Arc<Option<Value>>>> = RefCell::new(HashMap::default());
 }
 
 fn state(k: &Value) -> Arc<SState> { STATES.with(|m| m.borrow().get(k.as_str().unwrap()).cloned().expect("state.set first")) }

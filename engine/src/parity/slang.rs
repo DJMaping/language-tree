@@ -10,17 +10,17 @@ use crate::phonology::phonotactics::PtView;
 use crate::phonology::romanise::Romanisation;
 use crate::text::proto_texts::{self as pt, Leaf, PtState};
 use crate::types::{Entry, Ph};
-use indexmap::IndexSet;
+use crate::fx::IndexSet;
 use serde_json::{json, Value};
 use std::cell::RefCell;
-use std::collections::HashMap;
+use crate::fx::HashMap;
 use std::rc::Rc;
 
 struct Held { entries: Vec<Entry>, pt: PtView, rom: Romanisation, syntax: Value, vowels: Option<Vec<Ph>> }
 
 thread_local! {
-    static STATES: RefCell<HashMap<String, Rc<Held>>> = RefCell::new(HashMap::new());
-    static SAYS: RefCell<HashMap<String, Value>> = RefCell::new(HashMap::new());
+    static STATES: RefCell<HashMap<String, Rc<Held>>> = RefCell::new(HashMap::default());
+    static SAYS: RefCell<HashMap<String, Value>> = RefCell::new(HashMap::default());
 }
 
 fn held(id: &str) -> Rc<Held> { STATES.with(|s| s.borrow().get(id).cloned()).unwrap_or_else(|| panic!("no $state {}", id)) }

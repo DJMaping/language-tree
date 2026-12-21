@@ -1,7 +1,7 @@
 //! Parity for js/engine/text/texts.js (scripts/engine-parity/export-texts.mjs).
 use crate::js::JsStr;
 use crate::text::texts::*;
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use serde_json::{json, Value};
 
 pub fn eval(f: &str, a: &[Value]) -> Result<Value, String> {

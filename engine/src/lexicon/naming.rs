@@ -6,7 +6,7 @@ use crate::rng::{derive_js, Rng};
 use crate::types::truthy;
 use serde_json::{json, Map, Value};
 use std::cell::RefCell;
-use std::collections::HashMap;
+use crate::fx::HashMap;
 
 pub const DESCENT: &[(&str, f64)] = &[("patrilineal", 0.46), ("matrilineal", 0.13), ("bilateral", 0.36), ("double", 0.05)];
 pub const SECOND: &[(&str, f64)] = &[("none", 0.35), ("parent", 0.35), ("clan", 0.30)];
@@ -64,7 +64,7 @@ pub struct NamingModel { pub by_id: HashMap<String, Node>, pub borrowings: Vec<V
 
 impl NamingModel {
     pub fn new(nodes: Vec<Node>, borrowings: Vec<Value>) -> NamingModel {
-        NamingModel { by_id: nodes.into_iter().map(|n| (n.id.clone(), n)).collect(), borrowings, memo: RefCell::new(HashMap::new()) }
+        NamingModel { by_id: nodes.into_iter().map(|n| (n.id.clone(), n)).collect(), borrowings, memo: RefCell::new(HashMap::default()) }
     }
     /// From `{id, uid?, name?, born?, died?, parentId?}` objects (a doc's languages).
     pub fn from_values(langs: &[Value], borrowings: Vec<Value>) -> NamingModel {

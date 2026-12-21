@@ -8,7 +8,7 @@ use crate::js::{char_at16, slice16, JsStr};
 use crate::phonology::phonotactics::{repair_clusters, repair_hiatus, syllabify};
 use crate::rng::Rng;
 use crate::types::{truthy, Entry, Ph, PhType};
-use indexmap::{IndexMap, IndexSet};
+use crate::fx::{IndexMap, IndexSet};
 use serde_json::{json, Map, Value};
 use std::sync::OnceLock;
 
@@ -81,7 +81,7 @@ fn live(entries: &[Entry]) -> Vec<&Entry> { entries.iter().filter(|e| !e.retired
 /// `taboosAvoided(state)`: the domains (and meanings) the language names some other way.
 pub fn taboos_avoided(entries: &[Entry]) -> IndexSet<String> {
     let live = live(entries);
-    let mut out = IndexSet::new();
+    let mut out = IndexSet::default();
     for (dom, glosses) in data()["TABOO_DOMAIN"].as_object().unwrap() {
         for g in glosses.as_array().unwrap() {
             let g = g.as_str().unwrap();

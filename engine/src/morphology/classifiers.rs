@@ -9,7 +9,7 @@ use crate::morphology::gender::ANIMATE_GLOSSES;
 use crate::phonology::phonotactics::{syllabify, PtView};
 use crate::rng::Rng;
 use crate::types::{truthy, Entry, Ph, Rest, Word};
-use indexmap::{IndexMap, IndexSet};
+use crate::fx::{IndexMap, IndexSet};
 use serde_json::{json, Map, Value};
 use std::borrow::Cow;
 
@@ -92,7 +92,7 @@ pub fn tables() -> Value {
 
 /// An entry by id, as a JS Map of the lexicon gives it (the last of a repeated id).
 pub type ById<'a> = IndexMap<&'a str, &'a Entry>;
-pub fn by_id(entries: &[Entry]) -> ById<'_> { let mut m = IndexMap::new(); for e in entries { m.insert(e.id.as_str(), e); } m }
+pub fn by_id(entries: &[Entry]) -> ById<'_> { let mut m = IndexMap::default(); for e in entries { m.insert(e.id.as_str(), e); } m }
 
 /// `classifierCandidates(entry, byId, depth)`: the classes a noun could take, best first ('SELF' for a unit).
 pub fn classifier_candidates(entry: Option<&Entry>, by_id: Option<&ById>, depth: usize) -> Vec<&'static str> {
@@ -240,7 +240,7 @@ pub fn draw_classifier_spec(rng: &mut Rng, kind: &str, gender: Option<&str>, dec
 
 /// sourcesOf: the live lexemes a classifier can grow from, by gloss (the first of each).
 fn sources_of(entries: &[Entry]) -> IndexMap<&str, &Entry> {
-    let mut m = IndexMap::new();
+    let mut m = IndexMap::default();
     for e in entries {
         if e.retired() || truthy(e.get("paradigm")) || !(e.pos == "n" || e.pos == "v") { continue; }
         m.entry(e.gloss.as_str()).or_insert(e);
@@ -266,7 +266,7 @@ fn pick_source<'a>(cls: &str, by_gloss: &IndexMap<&str, &'a Entry>, used: &mut I
 pub fn build_classifier_system(entries: &[Entry], spec: Option<&Value>, pt: &PtView, rng: &mut Rng, seed: Option<&Value>, year: Value) -> (Option<Value>, Vec<Entry>) {
     let Some(spec) = spec.filter(|s| truthy(Some(s))) else { return (None, vec![]) };
     let by_gloss = sources_of(entries);
-    let mut used: IndexSet<String> = IndexSet::new();
+    let mut used: IndexSet<String> = IndexSet::default();
     let Some(gen) = pick_source("GEN", &by_gloss, &mut used, rng) else { return (None, vec![]) };
     let bound = truthy(spec.get("bound"));
     let mut made = vec![make_classifier("GEN", gen, pt, bound, year.clone())];
@@ -322,14 +322,14 @@ pub fn plan_classifiers(categories: Option<&Value>, entries: &[Entry], rng: &mut
     if years <= 0.0 { return vec![]; }
     let kind: String = cats.get("type").filter(|t| truthy(Some(t))).map(|t| t.js_str()).unwrap_or_else(|| "agglutinative".into());
     let by_gloss = sources_of(entries);
-    let mut used: IndexSet<String> = IndexSet::new();
+    let mut used: IndexSet<String> = IndexSet::default();
     // (a lexeme that is not a string never matches an id)
     for e in entries { if truthy(e.get("classifier")) && !e.retired() { if let Some(l) = e.get("grammaticalisedFrom").and_then(|g| g.get("lexeme")).and_then(|l| l.as_str()) { used.insert(l.to_string()); } } }
     let mut sys: Option<Sys> = cats.get("classifiers").filter(|c| truthy(Some(c))).map(|c| Sys { obj: c.as_object().cloned().unwrap_or_default(), classes: classes_of(c) });
     let genders = cats.get("genders").and_then(|g| g.as_array()).is_some_and(|g| !g.is_empty());
     let plural = kind != "isolating" && cats.get("numbers").and_then(|n| n.as_array()).is_some_and(|n| n.iter().any(|x| x.as_str() != Some("SG")));
     let mut events: Vec<Value> = vec![];
-    let mut erosion: IndexMap<String, f64> = IndexMap::new();
+    let mut erosion: IndexMap<String, f64> = IndexMap::default();
     let flush = |year: f64, sys: &Option<Sys>, erosion: &mut IndexMap<String, f64>, events: &mut Vec<Value>| {
         let mut amounts = Map::new();
         for (c, a) in erosion.iter() {

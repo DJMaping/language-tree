@@ -4,7 +4,7 @@ use crate::js::stringify;
 use crate::phonology::phonotactics::PtView;
 use crate::phonology::romanise::Romanisation;
 use crate::types::{Entry, History, Inventory, Paradigm, Phonotactics};
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use serde_json::{Map, Value};
 use std::rc::Rc;
 

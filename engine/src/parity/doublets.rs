@@ -3,7 +3,7 @@ use super::lexutil::*;
 use crate::lexicon::doublets::*;
 use crate::lexicon::learned::*;
 use crate::types::{Entry, History};
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use serde_json::{json, Value};
 
 fn entry(v: &Value) -> Entry { serde_json::from_value(v.clone()).expect("entry") }

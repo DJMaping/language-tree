@@ -2,7 +2,7 @@
 use crate::features::word_to_ipa;
 use crate::js::num_to_string;
 use crate::types::{History, HistoryStep, Ph, Rest};
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
 
@@ -142,7 +142,7 @@ fn key_of(v: Option<&Value>) -> String { v.map_or("undefined".to_string(), crate
 
 /// `falseFriends(rowsA, rowsB)`: rows `{rootId, form, gloss}` with the same root and different glosses.
 pub fn false_friends(rows_a: &[Value], rows_b: &[Value]) -> Vec<Value> {
-    let mut by_root: IndexMap<String, &Value> = IndexMap::new();
+    let mut by_root: IndexMap<String, &Value> = IndexMap::default();
     for r in rows_b { by_root.insert(key_of(r.get("rootId")), r); }
     let mut out = Vec::new();
     let t = |v: Option<&Value>| crate::types::truthy(v);

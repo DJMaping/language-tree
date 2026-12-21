@@ -4,7 +4,7 @@ use super::{is, js_eq, key_of, nv};
 use crate::js::JsStr;
 use crate::jsmath;
 use crate::rng::Rng;
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use serde_json::{json, Map, Value};
 
 fn hand_order(rng: &mut Rng) -> Vec<String> {
@@ -40,7 +40,7 @@ pub fn build_fingerspelling(lang: &str, seed: &dyn JsStr, script: &Value, handed
     };
     letters.sort_by(|a, b| crate::js::ord(fq(b) - fq(a)));
     let order = hand_order(&mut rng);
-    let mut forms: IndexMap<String, Value> = IndexMap::new();
+    let mut forms: IndexMap<String, Value> = IndexMap::default();
     let fkey = |l: &Value| l.get("key").map_or("\u{0}undefined".to_string(), crate::js::stringify);
     if handed.as_str() == Some("two") && !ty_is("logographic") {
         let (mut vi, mut ci) = (0usize, 0usize);

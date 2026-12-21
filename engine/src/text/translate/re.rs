@@ -2,7 +2,7 @@
 //! JS-flavoured regular expressions (ASCII \b \w \d, lookbehind where the
 //! engine has it), replace-with-callback, and JS-like string tests.
 use std::cell::RefCell;
-use std::collections::HashMap;
+use crate::fx::HashMap;
 use std::rc::Rc;
 
 pub enum Re {
@@ -89,7 +89,7 @@ fn translate(p: &str, fancy: bool) -> String {
 }
 
 thread_local! {
-    static CACHE: RefCell<HashMap<String, Rc<Re>>> = RefCell::new(HashMap::new());
+    static CACHE: RefCell<HashMap<String, Rc<Re>>> = RefCell::new(HashMap::default());
 }
 
 /// A cached regular expression from a JS pattern.

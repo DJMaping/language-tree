@@ -19,7 +19,7 @@ pub fn head_np(head: impl Into<V>, plural: bool) -> Obj {
 }
 fn sv(c: &Obj, k: &str) -> String { c.get(k).st().to_string() }
 fn copular(c: &Obj) -> bool { eng().s.copular.contains(c.get("verb").st()) && c.get("verb").as_str().is_some() }
-fn set_has(set: &std::collections::HashSet<String>, v: &V) -> bool { v.as_str().map(|s| set.contains(s)).unwrap_or(false) }
+fn set_has(set: &crate::fx::HashSet<String>, v: &V) -> bool { v.as_str().map(|s| set.contains(s)).unwrap_or(false) }
 /// `c.modal ? c.complement : c.verb`
 fn main_verb(c: &Obj) -> V { if c.t("modal") { c.get("complement") } else { c.get("verb") } }
 fn verb_form(c: &Obj) -> String { c.get("verbForm").st().to_string() }

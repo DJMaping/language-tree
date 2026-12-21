@@ -10,7 +10,7 @@ use crate::phonology::romanise::build_romanisation;
 use crate::types::{Entry, Inventory, Ph};
 use serde_json::{json, Map, Value};
 use std::cell::RefCell;
-use std::collections::{HashMap, HashSet};
+use crate::fx::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::rc::{Rc, Weak};
 use std::sync::Arc;
@@ -307,7 +307,7 @@ impl World {
         let inventory = Inventory { consonants: list("consonants"), vowels: list("vowels"), counts: None, rest: Default::default() };
         let romanisation = Rc::new(build_romanisation(&inventory.consonants, &inventory.vowels, None));
         let entries: Vec<Value> = l.get("entries").and_then(|v| v.as_array()).cloned().unwrap_or_default();
-        let mut by_id: HashMap<String, (String, String)> = HashMap::new();
+        let mut by_id: HashMap<String, (String, String)> = HashMap::default();
         let mut out: Vec<Entry> = vec![];
         for e in &entries {
             let mut m = e.as_object().cloned().unwrap_or_default();

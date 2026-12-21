@@ -12,10 +12,10 @@ use crate::js::{num_to_string, to16, to_fixed};
 use crate::jsmath;
 use crate::phonology::phonotactics::{syllabify, PtView};
 use crate::types::{truthy, Features, Ph, PhType, Phoneme};
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use serde_json::{json, Map, Value};
 use std::cell::{OnceCell, RefCell};
-use std::collections::HashMap;
+use crate::fx::HashMap;
 use std::sync::Arc;
 
 /// One written sign: `{sign, reading, bare?, mark?, capital?}` (keys in that order).
@@ -54,8 +54,8 @@ const NO_SIGNS: &[Value] = &[];
 impl<'a> StageCtx<'a> {
     pub fn new(stage: &'a Value) -> StageCtx<'a> {
         let signs: &[Value] = stage.get("signs").and_then(|x| x.as_array()).map(|a| a.as_slice()).unwrap_or(NO_SIGNS);
-        let index = |k: &str| { let mut m = IndexMap::new(); for (i, s) in signs.iter().enumerate() { if let Some(v) = s.get("value").and_then(|v| v.get(k)).filter(|v| truthy(Some(v))) { m.insert(key_of(v), i); } } m };
-        let mut by_id = IndexMap::new();
+        let index = |k: &str| { let mut m = IndexMap::default(); for (i, s) in signs.iter().enumerate() { if let Some(v) = s.get("value").and_then(|v| v.get(k)).filter(|v| truthy(Some(v))) { m.insert(key_of(v), i); } } m };
+        let mut by_id = IndexMap::default();
         for (i, s) in signs.iter().enumerate() { by_id.insert(js_string(s.get("id")), i); }
         StageCtx { stage, signs, by_sound: index("sound"), by_syllable: index("syllable"), by_word: index("word"), by_id, sound_signs: OnceCell::new() }
     }
@@ -63,7 +63,7 @@ impl<'a> StageCtx<'a> {
     fn sign_value(&self, i: usize, k: &str) -> Option<&Value> { self.signs[i].get("value").and_then(|v| v.get(k)) }
     fn sound_signs(&self) -> &IndexMap<String, usize> {
         self.sound_signs.get_or_init(|| {
-            let mut m = IndexMap::new();
+            let mut m = IndexMap::default();
             for (i, s) in self.signs.iter().enumerate() {
                 let v = s.get("value");
                 let Some(reading) = v.and_then(|v| v.get("reading")).filter(|r| truthy(Some(r))) else { continue };
@@ -95,7 +95,7 @@ pub fn write_word(cx: &StageCtx, form: &[Ph], concept: Option<&str>, pt: Option<
                 if let Some(m) = mark { v.push(W::new(Some(m), "stroke")); }
                 return v;
             }
-            let mut cons: IndexMap<String, usize> = IndexMap::new();
+            let mut cons: IndexMap<String, usize> = IndexMap::default();
             if let Some(cs) = stage.get("consonantSigns").and_then(|c| c.as_object()) {
                 for (c, id) in cs { if let Some(&i) = by_id.get(&js_string(Some(id))) { cons.insert(c.clone(), i); } }
             }
@@ -224,7 +224,7 @@ pub fn nearest_by(key: &str, map: &IndexMap<String, usize>) -> Option<usize> {
     if score > 0.0 { best } else { nearest_by_sound(key, map) }
 }
 
-thread_local! { static SEGS: RefCell<HashMap<String, Option<Vec<Phoneme>>>> = RefCell::new(HashMap::new()); }
+thread_local! { static SEGS: RefCell<HashMap<String, Option<Vec<Phoneme>>>> = RefCell::new(HashMap::default()); }
 fn segs_of(s: &str) -> Option<Vec<Phoneme>> {
     SEGS.with(|c| {
         if let Some(v) = c.borrow().get(s) { return v.clone(); }
@@ -369,7 +369,7 @@ pub fn layout_written(stage: &Value, words: &[Vec<W>], size: f64, gap: f64) -> L
         flush(&mut x0, x1, &mut headlines);
     }
     if joining && vertical {
-        let mut spans: IndexMap<usize, (f64, f64)> = IndexMap::new();
+        let mut spans: IndexMap<usize, (f64, f64)> = IndexMap::default();
         for it in items.iter().filter(|it| !it.dot) {
             let sp = spans.get(&it.word).copied().unwrap_or((it.at, it.at + size));
             spans.insert(it.word, (jsmath::min(sp.0, it.at), jsmath::max(sp.1, it.at + size * 0.9)));
@@ -377,7 +377,7 @@ pub fn layout_written(stage: &Value, words: &[Vec<W>], size: f64, gap: f64) -> L
         for (_, (a, b)) in spans { headlines.push(format!("<rect x=\"{}\" y=\"{}\" width=\"{}\" height=\"{}\"/>", to_fixed(size * 0.48, 1), to_fixed(a, 1), to_fixed(size * 0.045, 1), to_fixed(b - a, 1))); }
     }
     if joining && !vertical && !joined {
-        let mut spans: IndexMap<usize, (f64, f64)> = IndexMap::new();
+        let mut spans: IndexMap<usize, (f64, f64)> = IndexMap::default();
         for it in items.iter().filter(|it| !it.dot) {
             let bx = truthy_box(item_sign(it).get("box")).unwrap_or(BoxV::DEFAULT_X);
             let (a, b) = (it.at + bx.x0 * size, it.at + bx.x1 * size);
