@@ -278,6 +278,11 @@ pub fn call(name: &str, a: &Value) -> Result<Value, String> {
             Value::Object(m)
         }
         // what this world worked out for Rust's own store, each family's file as it should now be
+        // the sound changes, contact and species worked out afresh, per family, for the JS engine's store
+        "world.storeUpdates" => {
+            let w = world()?;
+            Value::Object(w.store_updates().into_iter().collect())
+        }
         "world.ownUpdates" => {
             let w = world()?;
             Value::Object(w.own_updates().into_iter().collect())

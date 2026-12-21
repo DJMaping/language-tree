@@ -23,6 +23,8 @@ let ENGINE = null;
 let opened = null;          // the chart the world was opened on (its JSON text)
 let chartText = '';         // the chart host.read gives as data/languages.json
 const sent = new Map();     // family -> a hash of the store last sent, so an unchanged one is not sent again (not the text: tens of MB)
+const sentCs = new Map();   // family -> the sound-change and contact keys already sent to data/cache/changesets
+let stampsNow = null;       // the stamps the open world was opened with (null: none, so nothing is kept)
 let saveTimer = null;
 /** Above this the instance is replaced (wasm memory never shrinks; 4 GB is the ceiling). */
 const MEMORY_LIMIT = 2.0e9;
@@ -110,6 +112,9 @@ function stampsFor(model) {
     return out;
 }
 
+/** The finished-state store's stamp for this chart, or null when nothing is kept for it (js/rust-warm.js). */
+export const storeStampFor = (model) => stampsFor(model).store;
+
 /**
  * The browser's own maths, as a hash: the engine takes exp, log, sin and the rest from the host (engine-wasm.js), and
  * another browser or version may round one of them differently, which could change a word. A state kept under one
@@ -163,6 +168,8 @@ function ensureWorld(model, presentYear, family) {
     // revision), else none (a reroll preview, a chart not yet saved): everything worked out afresh
     const { stamps } = stampsFor(model);
     counts.stamped = !!stamps;
+    stampsNow = stamps;
+    sentCs.clear();
     ENGINE.call('world.open', stamps ? { stamps } : {});
     opened = text;
     counts.opens++;
@@ -252,6 +259,23 @@ function saveStores() {
         if (sent.get(family) === sig) continue;
         sent.set(family, sig);
         fetch('/api/rust/store', { method: 'PUT', headers: { 'content-type': 'application/json' }, body }).catch(() => sent.delete(family));
+    }
+    // the sound changes, contact and species worked out afresh, into the store both engines read
+    // (data/cache/changesets, server.js changesetsApi; the JS engine used to be the only one to write it), each key once
+    const stamps = stampsNow;
+    if (stamps) {
+        let fresh = {};
+        try { fresh = ENGINE.call('world.storeUpdates', null) || {}; } catch { fresh = {}; }
+        for (const [family, { edges = {}, events = {} }] of Object.entries(fresh)) {
+            const had = sentCs.get(family) || sentCs.set(family, new Set()).get(family);
+            const pick = (o, kind) => Object.fromEntries(Object.entries(o).filter(([k]) => !had.has(`${kind}|${k}`)));
+            const e = pick(edges, 'e'), v = pick(events, 'v');
+            if (!Object.keys(e).length && !Object.keys(v).length) continue;
+            for (const k of Object.keys(e)) had.add(`e|${k}`);
+            for (const k of Object.keys(v)) had.add(`v|${k}`);
+            const body = JSON.stringify({ engine: stamps.engine, fingerprint: stamps.families?.[family] ?? null, family, edges: e, events: v });
+            fetch('/api/cache/changesets', { method: 'PUT', headers: { 'content-type': 'application/json' }, body }).catch(() => {});
+        }
     }
     counts.saveMs += performance.now() - t0;
 }
