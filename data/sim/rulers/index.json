@@ -230,6 +230,12 @@
           "people": "Irasumi",
           "people_count": 143943.0,
           "km2": 7325.0
+        },
+        {
+          "rulers": "Alzuria-Ayuman",
+          "people": "Casa-Mahean",
+          "people_count": 22802.0,
+          "km2": 1575.0
         }
       ]
     },
@@ -304,7 +310,7 @@
     {
       "year": -900,
       "file": "-900.png",
-      "ruledShare": 0.103,
+      "ruledShare": 0.104,
       "foreignShare": 0.0,
       "pairs": [
         {
@@ -356,8 +362,8 @@
         {
           "rulers": "Arten",
           "people": "Alzuria-Ayuman",
-          "people_count": 532647.0,
-          "km2": 126525.0
+          "people_count": 590308.0,
+          "km2": 136381.0
         },
         {
           "rulers": "Ankusano-Elaian",
@@ -370,6 +376,12 @@
           "people": "Alzuria-Ayuman",
           "people_count": 567.0,
           "km2": 1137.0
+        },
+        {
+          "rulers": "Alzuria-Ayuman",
+          "people": "older peoples",
+          "people_count": 186.0,
+          "km2": 1601.0
         }
       ]
     },
@@ -388,8 +400,8 @@
         {
           "rulers": "Arten",
           "people": "Alzuria-Ayuman",
-          "people_count": 549456.0,
-          "km2": 110985.0
+          "people_count": 664648.0,
+          "km2": 127922.0
         },
         {
           "rulers": "Ankusano-Elaian",
@@ -403,13 +415,13 @@
       "year": -500,
       "file": "-500.png",
       "ruledShare": 0.147,
-      "foreignShare": 0.001,
+      "foreignShare": 0.002,
       "pairs": [
         {
           "rulers": "Arten",
           "people": "Alzuria-Ayuman",
-          "people_count": 428401.0,
-          "km2": 88374.0
+          "people_count": 714195.0,
+          "km2": 126519.0
         },
         {
           "rulers": "Dahen-Kino",
@@ -434,8 +446,8 @@
         {
           "rulers": "Alzuria-Ayuman",
           "people": "Arten",
-          "people_count": 20712478.0,
-          "km2": 899922.0
+          "people_count": 20350186.0,
+          "km2": 848980.0
         },
         {
           "rulers": "Dahen-Kino",
@@ -446,7 +458,7 @@
         {
           "rulers": "Alzuria-Ayuman",
           "people": "older peoples",
-          "people_count": 74698.0,
+          "people_count": 74435.0,
           "km2": 397866.0
         },
         {
@@ -473,13 +485,13 @@
       "year": -300,
       "file": "-300.png",
       "ruledShare": 0.184,
-      "foreignShare": 0.003,
+      "foreignShare": 0.004,
       "pairs": [
         {
           "rulers": "Arten",
           "people": "Alzuria-Ayuman",
-          "people_count": 1796428.0,
-          "km2": 174270.0
+          "people_count": 2265742.0,
+          "km2": 242433.0
         },
         {
           "rulers": "Ankusano-Elaian",
@@ -499,19 +511,19 @@
       "year": -200,
       "file": "-200.png",
       "ruledShare": 0.209,
-      "foreignShare": 0.029,
+      "foreignShare": 0.03,
       "pairs": [
         {
           "rulers": "Arten",
           "people": "Alzuria-Ayuman",
-          "people_count": 18191847.0,
-          "km2": 1021437.0
+          "people_count": 18621395.0,
+          "km2": 1102720.0
         },
         {
           "rulers": "Alzuria-Ayuman",
           "people": "Casa-Mahean",
-          "people_count": 1276192.0,
-          "km2": 92645.0
+          "people_count": 1347574.0,
+          "km2": 97327.0
         },
         {
           "rulers": "Ankusano-Elaian",
@@ -540,16 +552,16 @@
       "foreignShare": 0.001,
       "pairs": [
         {
+          "rulers": "Arten",
+          "people": "Alzuria-Ayuman",
+          "people_count": 441369.0,
+          "km2": 26816.0
+        },
+        {
           "rulers": "Dahen-Kino",
           "people": "Irasumi",
           "people_count": 413294.0,
           "km2": 17856.0
-        },
-        {
-          "rulers": "Arten",
-          "people": "Alzuria-Ayuman",
-          "people_count": 410682.0,
-          "km2": 18186.0
         },
         {
           "rulers": "Ankusano-Elaian",
@@ -604,14 +616,14 @@
         {
           "rulers": "Arten",
           "people": "Alzuria-Ayuman",
-          "people_count": 5254.0,
-          "km2": 1435.0
+          "people_count": 11310.0,
+          "km2": 2869.0
         },
         {
           "rulers": "Casa-Mahean",
           "people": "older peoples",
-          "people_count": 359.0,
-          "km2": 3887.0
+          "people_count": 657.0,
+          "km2": 5415.0
         },
         {
           "rulers": "Dahen-Kino",
@@ -625,7 +637,7 @@
       "year": 100,
       "file": "100.png",
       "ruledShare": 0.397,
-      "foreignShare": 0.001,
+      "foreignShare": 0.002,
       "pairs": [
         {
           "rulers": "Dahen-Kino",
@@ -636,8 +648,8 @@
         {
           "rulers": "Casa-Mahean",
           "people": "Dahen-Kino",
-          "people_count": 128312.0,
-          "km2": 5809.0
+          "people_count": 385506.0,
+          "km2": 17456.0
         },
         {
           "rulers": "Ankusano-Elaian",
@@ -648,8 +660,14 @@
         {
           "rulers": "Zanalaric",
           "people": "older peoples",
-          "people_count": 24208.0,
+          "people_count": 24205.0,
           "km2": 452070.0
+        },
+        {
+          "rulers": "Arten",
+          "people": "Alzuria-Ayuman",
+          "people_count": 5345.0,
+          "km2": 1435.0
         },
         {
           "rulers": "Casa-Mahean",
@@ -672,28 +690,34 @@
           "km2": 21323.0
         },
         {
+          "rulers": "Casa-Mahean",
+          "people": "Dahen-Kino",
+          "people_count": 303833.0,
+          "km2": 11630.0
+        },
+        {
           "rulers": "Ankusano-Elaian",
           "people": "older peoples",
           "people_count": 72807.0,
           "km2": 3474125.0
         },
         {
-          "rulers": "Casa-Mahean",
-          "people": "Dahen-Kino",
-          "people_count": 72786.0,
-          "km2": 2900.0
-        },
-        {
           "rulers": "Zanalaric",
           "people": "older peoples",
-          "people_count": 25990.0,
-          "km2": 371174.0
+          "people_count": 24634.0,
+          "km2": 374139.0
+        },
+        {
+          "rulers": "Arten",
+          "people": "Alzuria-Ayuman",
+          "people_count": 5434.0,
+          "km2": 1435.0
         },
         {
           "rulers": "Casa-Mahean",
           "people": "older peoples",
-          "people_count": 781.0,
-          "km2": 9022.0
+          "people_count": 1217.0,
+          "km2": 10563.0
         },
         {
           "rulers": "Arten",
@@ -722,22 +746,22 @@
           "km2": 242382.0
         },
         {
+          "rulers": "Casa-Mahean",
+          "people": "Dahen-Kino",
+          "people_count": 240844.0,
+          "km2": 8717.0
+        },
+        {
           "rulers": "Ankusano-Elaian",
           "people": "older peoples",
-          "people_count": 72810.0,
+          "people_count": 72807.0,
           "km2": 3474125.0
         },
         {
           "rulers": "Zanalaric",
           "people": "older peoples",
-          "people_count": 22720.0,
-          "km2": 263976.0
-        },
-        {
-          "rulers": "Alzuria-Ayuman",
-          "people": "Amnant",
-          "people_count": 20089.0,
-          "km2": 6691.0
+          "people_count": 25514.0,
+          "km2": 302668.0
         },
         {
           "rulers": "Casa-Mahean",
@@ -748,7 +772,7 @@
         {
           "rulers": "Isu-Omelic",
           "people": "older peoples",
-          "people_count": 189.0,
+          "people_count": 203.0,
           "km2": 100304.0
         },
         {
@@ -768,8 +792,8 @@
         {
           "rulers": "Casa-Mahean",
           "people": "Kuhn",
-          "people_count": 14908990.0,
-          "km2": 694371.0
+          "people_count": 15025390.0,
+          "km2": 700286.0
         },
         {
           "rulers": "Irasumi",
@@ -786,20 +810,14 @@
         {
           "rulers": "Ankusano-Elaian",
           "people": "older peoples",
-          "people_count": 112937.0,
-          "km2": 3347181.0
-        },
-        {
-          "rulers": "Alzuria-Ayuman",
-          "people": "Amnant",
-          "people_count": 22647.0,
-          "km2": 6691.0
+          "people_count": 113192.0,
+          "km2": 3351722.0
         },
         {
           "rulers": "Ankusano-Elaian",
           "people": "Zanalaric",
-          "people_count": 22531.0,
-          "km2": 42569.0
+          "people_count": 20133.0,
+          "km2": 38028.0
         },
         {
           "rulers": "Dahen-Kino",
@@ -816,13 +834,13 @@
         {
           "rulers": "Zanalaric",
           "people": "older peoples",
-          "people_count": 624.0,
-          "km2": 44330.0
+          "people_count": 2514.0,
+          "km2": 65926.0
         },
         {
           "rulers": "Isu-Omelic",
           "people": "older peoples",
-          "people_count": 314.0,
+          "people_count": 323.0,
           "km2": 100304.0
         },
         {
@@ -836,13 +854,19 @@
           "people": "older peoples",
           "people_count": 216.0,
           "km2": 1402.0
+        },
+        {
+          "rulers": "Irasumi",
+          "people": "older peoples",
+          "people_count": 119.0,
+          "km2": 4141.0
         }
       ]
     },
     {
       "year": 500,
       "file": "500.png",
-      "ruledShare": 0.465,
+      "ruledShare": 0.466,
       "foreignShare": 0.019,
       "pairs": [
         {
@@ -854,14 +878,14 @@
         {
           "rulers": "Alzuria-Ayuman",
           "people": "Dahen-Kino",
-          "people_count": 5763223.0,
-          "km2": 787531.0
+          "people_count": 5758656.0,
+          "km2": 786452.0
         },
         {
           "rulers": "Casa-Mahean",
           "people": "Kuhn",
-          "people_count": 532335.0,
-          "km2": 20609.0
+          "people_count": 715182.0,
+          "km2": 27993.0
         },
         {
           "rulers": "Dahen-Kino",
@@ -878,14 +902,8 @@
         {
           "rulers": "Ankusano-Elaian",
           "people": "older peoples",
-          "people_count": 108765.0,
-          "km2": 2960882.0
-        },
-        {
-          "rulers": "Alzuria-Ayuman",
-          "people": "Amnant",
-          "people_count": 16739.0,
-          "km2": 4461.0
+          "people_count": 106828.0,
+          "km2": 2963897.0
         },
         {
           "rulers": "Dahen-Kino",
@@ -896,34 +914,40 @@
         {
           "rulers": "Ankusano-Elaian",
           "people": "Zanalaric",
-          "people_count": 10612.0,
-          "km2": 9060.0
-        },
-        {
-          "rulers": "Zanalaric",
-          "people": "older peoples",
-          "people_count": 449.0,
-          "km2": 35810.0
-        },
-        {
-          "rulers": "Isu-Omelic",
-          "people": "older peoples",
-          "people_count": 442.0,
-          "km2": 100304.0
+          "people_count": 6830.0,
+          "km2": 7548.0
         },
         {
           "rulers": "Alzuria-Ayuman",
           "people": "older peoples",
-          "people_count": 397.0,
-          "km2": 78181.0
+          "people_count": 733.0,
+          "km2": 79260.0
+        },
+        {
+          "rulers": "Zanalaric",
+          "people": "older peoples",
+          "people_count": 602.0,
+          "km2": 41479.0
+        },
+        {
+          "rulers": "Isu-Omelic",
+          "people": "older peoples",
+          "people_count": 447.0,
+          "km2": 100304.0
+        },
+        {
+          "rulers": "Pyrru-Kanqer",
+          "people": "older peoples",
+          "people_count": 174.0,
+          "km2": 1465.0
         }
       ]
     },
     {
       "year": 600,
       "file": "600.png",
-      "ruledShare": 0.494,
-      "foreignShare": 0.028,
+      "ruledShare": 0.495,
+      "foreignShare": 0.029,
       "pairs": [
         {
           "rulers": "Ankusano-Elaian",
@@ -934,8 +958,8 @@
         {
           "rulers": "Alzuria-Ayuman",
           "people": "Casa-Mahean",
-          "people_count": 7136025.0,
-          "km2": 380104.0
+          "people_count": 7324246.0,
+          "km2": 421154.0
         },
         {
           "rulers": "Irasumi",
@@ -946,8 +970,8 @@
         {
           "rulers": "Casa-Mahean",
           "people": "Kuhn",
-          "people_count": 1653762.0,
-          "km2": 232874.0
+          "people_count": 1856316.0,
+          "km2": 240273.0
         },
         {
           "rulers": "Dahen-Kino",
@@ -958,20 +982,20 @@
         {
           "rulers": "Alzuria-Ayuman",
           "people": "Dahen-Kino",
-          "people_count": 785449.0,
+          "people_count": 779973.0,
           "km2": 168854.0
         },
         {
           "rulers": "Dahen-Kino",
           "people": "Casa-Mahean",
-          "people_count": 413346.0,
-          "km2": 18818.0
+          "people_count": 195379.0,
+          "km2": 8713.0
         },
         {
           "rulers": "Ankusano-Elaian",
           "people": "older peoples",
-          "people_count": 79863.0,
-          "km2": 1869693.0
+          "people_count": 79876.0,
+          "km2": 1878788.0
         },
         {
           "rulers": "Alzuria-Ayuman",
@@ -982,8 +1006,8 @@
         {
           "rulers": "Zanalaric",
           "people": "older peoples",
-          "people_count": 41060.0,
-          "km2": 1343082.0
+          "people_count": 37733.0,
+          "km2": 1359258.0
         },
         {
           "rulers": "Dahen-Kino",
@@ -992,10 +1016,10 @@
           "km2": 260025.0
         },
         {
-          "rulers": "Alzuria-Ayuman",
-          "people": "Amnant",
-          "people_count": 24699.0,
-          "km2": 6691.0
+          "rulers": "Casa-Mahean",
+          "people": "older peoples",
+          "people_count": 11325.0,
+          "km2": 116034.0
         }
       ]
     },
@@ -1008,50 +1032,50 @@
         {
           "rulers": "Casa-Mahean",
           "people": "Kuhn",
-          "people_count": 66567225.0,
-          "km2": 2782504.0
+          "people_count": 66765877.0,
+          "km2": 2789887.0
         },
         {
           "rulers": "Irasumi",
           "people": "Dahen-Kino",
-          "people_count": 6971840.0,
-          "km2": 347507.0
+          "people_count": 7016520.0,
+          "km2": 348919.0
         },
         {
           "rulers": "Alzuria-Ayuman",
           "people": "Dahen-Kino",
-          "people_count": 5279060.0,
+          "people_count": 5273644.0,
           "km2": 638416.0
         },
         {
           "rulers": "Alzuria-Ayuman",
           "people": "Casa-Mahean",
-          "people_count": 3536546.0,
-          "km2": 153718.0
+          "people_count": 3767783.0,
+          "km2": 194703.0
         },
         {
           "rulers": "Casa-Mahean",
           "people": "Alzuria-Ayuman",
-          "people_count": 1681765.0,
+          "people_count": 1681745.0,
           "km2": 89702.0
         },
         {
           "rulers": "Zanalaric",
           "people": "Ankusano-Elaian",
-          "people_count": 623153.0,
-          "km2": 553013.0
+          "people_count": 603738.0,
+          "km2": 523896.0
         },
         {
           "rulers": "Dahen-Kino",
           "people": "Casa-Mahean",
-          "people_count": 570605.0,
-          "km2": 21691.0
+          "people_count": 322580.0,
+          "km2": 11604.0
         },
         {
           "rulers": "Zanalaric",
           "people": "older peoples",
-          "people_count": 205459.0,
-          "km2": 3792342.0
+          "people_count": 207549.0,
+          "km2": 3850981.0
         },
         {
           "rulers": "Dahen-Kino",
@@ -1062,7 +1086,7 @@
         {
           "rulers": "Pyrru-Kanqer",
           "people": "Tabber-Nij",
-          "people_count": 126148.0,
+          "people_count": 126128.0,
           "km2": 12238.0
         },
         {
@@ -1073,9 +1097,9 @@
         },
         {
           "rulers": "Alzuria-Ayuman",
-          "people": "Quaians",
-          "people_count": 40503.0,
-          "km2": 3107.0
+          "people": "older peoples",
+          "people_count": 41994.0,
+          "km2": 335876.0
         }
       ]
     },
@@ -1083,7 +1107,7 @@
       "year": 800,
       "file": "800.png",
       "ruledShare": 0.624,
-      "foreignShare": 0.04,
+      "foreignShare": 0.041,
       "pairs": [
         {
           "rulers": "Ankusano-Elaian",
@@ -1094,55 +1118,55 @@
         {
           "rulers": "Irasumi",
           "people": "Dahen-Kino",
-          "people_count": 4940565.0,
-          "km2": 253843.0
-        },
-        {
-          "rulers": "Kuhn",
-          "people": "Casa-Mahean",
-          "people_count": 4703346.0,
-          "km2": 151266.0
+          "people_count": 5147979.0,
+          "km2": 262331.0
         },
         {
           "rulers": "Arten",
           "people": "Alzuria-Ayuman",
-          "people_count": 4536161.0,
-          "km2": 289022.0
+          "people_count": 4639754.0,
+          "km2": 299946.0
+        },
+        {
+          "rulers": "Kuhn",
+          "people": "Casa-Mahean",
+          "people_count": 4616125.0,
+          "km2": 148349.0
+        },
+        {
+          "rulers": "Alzuria-Ayuman",
+          "people": "Casa-Mahean",
+          "people_count": 3070461.0,
+          "km2": 154476.0
         },
         {
           "rulers": "Alzuria-Ayuman",
           "people": "Dahen-Kino",
-          "people_count": 3052757.0,
+          "people_count": 3051961.0,
           "km2": 379022.0
         },
         {
           "rulers": "Casa-Mahean",
           "people": "Kuhn",
-          "people_count": 2903028.0,
-          "km2": 116383.0
-        },
-        {
-          "rulers": "Alzuria-Ayuman",
-          "people": "Casa-Mahean",
-          "people_count": 2842716.0,
-          "km2": 119615.0
+          "people_count": 2910139.0,
+          "km2": 117353.0
         },
         {
           "rulers": "Casa-Mahean",
           "people": "Alzuria-Ayuman",
-          "people_count": 1910541.0,
+          "people_count": 1910533.0,
           "km2": 89702.0
         },
         {
           "rulers": "Dahen-Kino",
           "people": "Casa-Mahean",
-          "people_count": 1651825.0,
-          "km2": 88514.0
+          "people_count": 1455791.0,
+          "km2": 79859.0
         },
         {
           "rulers": "Tabber-Nij",
           "people": "Pyrru-Kanqer",
-          "people_count": 483249.0,
+          "people_count": 483246.0,
           "km2": 79208.0
         },
         {
@@ -1154,22 +1178,22 @@
         {
           "rulers": "Ankusano-Elaian",
           "people": "older peoples",
-          "people_count": 126051.0,
-          "km2": 3049120.0
+          "people_count": 131281.0,
+          "km2": 3145091.0
         }
       ]
     },
     {
       "year": 900,
       "file": "900.png",
-      "ruledShare": 0.714,
+      "ruledShare": 0.715,
       "foreignShare": 0.073,
       "pairs": [
         {
           "rulers": "Casa-Mahean",
           "people": "Kuhn",
-          "people_count": 29664944.0,
-          "km2": 1199257.0
+          "people_count": 29816797.0,
+          "km2": 1207646.0
         },
         {
           "rulers": "Ankusano-Elaian",
@@ -1180,26 +1204,26 @@
         {
           "rulers": "Casa-Mahean",
           "people": "Alzuria-Ayuman",
-          "people_count": 4768159.0,
-          "km2": 287367.0
+          "people_count": 4534093.0,
+          "km2": 247902.0
         },
         {
           "rulers": "Arten",
           "people": "Alzuria-Ayuman",
-          "people_count": 2890918.0,
-          "km2": 154351.0
+          "people_count": 3179235.0,
+          "km2": 177862.0
         },
         {
           "rulers": "Irasumi",
           "people": "Dahen-Kino",
-          "people_count": 2551155.0,
-          "km2": 108545.0
+          "people_count": 2578999.0,
+          "km2": 109984.0
         },
         {
           "rulers": "Pyrru-Kanqer",
           "people": "Ankusano-Elaian",
-          "people_count": 2319461.0,
-          "km2": 561943.0
+          "people_count": 2281654.0,
+          "km2": 558863.0
         },
         {
           "rulers": "Alzuria-Ayuman",
@@ -1210,25 +1234,25 @@
         {
           "rulers": "Dahen-Kino",
           "people": "Irasumi",
-          "people_count": 716798.0,
-          "km2": 33572.0
+          "people_count": 716450.0,
+          "km2": 33538.0
         },
         {
           "rulers": "Dahen-Kino",
           "people": "Casa-Mahean",
-          "people_count": 683839.0,
-          "km2": 23118.0
+          "people_count": 494652.0,
+          "km2": 15926.0
         },
         {
           "rulers": "Tabber-Nij",
           "people": "Pyrru-Kanqer",
-          "people_count": 481963.0,
+          "people_count": 481962.0,
           "km2": 64348.0
         },
         {
           "rulers": "Pyrru-Kanqer",
           "people": "Tabber-Nij",
-          "people_count": 247082.0,
+          "people_count": 247079.0,
           "km2": 13716.0
         },
         {
@@ -1248,8 +1272,8 @@
         {
           "rulers": "Casa-Mahean",
           "people": "Kuhn",
-          "people_count": 39082411.0,
-          "km2": 1525082.0
+          "people_count": 39255792.0,
+          "km2": 1534913.0
         },
         {
           "rulers": "Ankusano-Elaian",
@@ -1266,31 +1290,31 @@
         {
           "rulers": "Alzuria-Ayuman",
           "people": "Dahen-Kino",
-          "people_count": 2789098.0,
+          "people_count": 2788082.0,
           "km2": 595701.0
         },
         {
           "rulers": "Ankusano-Elaian",
           "people": "Zanalaric",
-          "people_count": 2634590.0,
-          "km2": 362119.0
+          "people_count": 2362804.0,
+          "km2": 337915.0
         },
         {
           "rulers": "Casa-Mahean",
           "people": "Alzuria-Ayuman",
-          "people_count": 2530006.0,
-          "km2": 177151.0
+          "people_count": 2345212.0,
+          "km2": 149895.0
         },
         {
           "rulers": "Irasumi",
           "people": "Dahen-Kino",
-          "people_count": 1458279.0,
-          "km2": 67734.0
+          "people_count": 1546812.0,
+          "km2": 72078.0
         },
         {
           "rulers": "Tabber-Nij",
           "people": "Pyrru-Kanqer",
-          "people_count": 1323358.0,
+          "people_count": 1323357.0,
           "km2": 79579.0
         },
         {
@@ -1300,60 +1324,60 @@
           "km2": 67685.0
         },
         {
+          "rulers": "Arten",
+          "people": "Alzuria-Ayuman",
+          "people_count": 518329.0,
+          "km2": 40959.0
+        },
+        {
           "rulers": "Dahen-Kino",
           "people": "Casa-Mahean",
-          "people_count": 613732.0,
-          "km2": 20244.0
+          "people_count": 498977.0,
+          "km2": 15922.0
         },
         {
           "rulers": "Ankusano-Elaian",
           "people": "Dahen-Kino",
           "people_count": 267093.0,
           "km2": 76585.0
-        },
-        {
-          "rulers": "Kuhn",
-          "people": "Ankusano-Elaian",
-          "people_count": 257499.0,
-          "km2": 10688.0
         }
       ]
     },
     {
       "year": 1100,
       "file": "1100.png",
-      "ruledShare": 0.756,
-      "foreignShare": 0.247,
+      "ruledShare": 0.757,
+      "foreignShare": 0.246,
       "pairs": [
         {
           "rulers": "Dahen-Kino",
           "people": "Casa-Mahean",
-          "people_count": 153477866.0,
-          "km2": 6168878.0
+          "people_count": 152966123.0,
+          "km2": 6157741.0
         },
         {
           "rulers": "Dahen-Kino",
           "people": "Alzuria-Ayuman",
-          "people_count": 48977328.0,
-          "km2": 2560273.0
+          "people_count": 48817997.0,
+          "km2": 2537565.0
         },
         {
           "rulers": "Dahen-Kino",
           "people": "Kuhn",
-          "people_count": 22785057.0,
-          "km2": 708071.0
+          "people_count": 23004200.0,
+          "km2": 716958.0
         },
         {
           "rulers": "Casa-Mahean",
           "people": "Kuhn",
-          "people_count": 18047121.0,
-          "km2": 778651.0
+          "people_count": 18076836.0,
+          "km2": 783590.0
         },
         {
           "rulers": "Dahen-Kino",
           "people": "Irasumi",
-          "people_count": 7828060.0,
-          "km2": 497764.0
+          "people_count": 7851000.0,
+          "km2": 522911.0
         },
         {
           "rulers": "Ankusano-Elaian",
@@ -1364,8 +1388,8 @@
         {
           "rulers": "Ankusano-Elaian",
           "people": "Zanalaric",
-          "people_count": 3959905.0,
-          "km2": 380177.0
+          "people_count": 3620920.0,
+          "km2": 363594.0
         },
         {
           "rulers": "Alzuria-Ayuman",
@@ -1374,28 +1398,28 @@
           "km2": 129318.0
         },
         {
-          "rulers": "Pyrru-Kanqer",
-          "people": "Ankusano-Elaian",
-          "people_count": 1701927.0,
-          "km2": 481322.0
-        },
-        {
           "rulers": "Alzuria-Ayuman",
           "people": "Tainabide",
           "people_count": 1490359.0,
           "km2": 102099.0
         },
         {
-          "rulers": "Ankusano-Elaian",
-          "people": "Dahen-Kino",
-          "people_count": 1348052.0,
-          "km2": 263180.0
+          "rulers": "Pyrru-Kanqer",
+          "people": "Ankusano-Elaian",
+          "people_count": 1474806.0,
+          "km2": 399490.0
         },
         {
           "rulers": "Irasumi",
           "people": "Dahen-Kino",
-          "people_count": 1256636.0,
-          "km2": 57569.0
+          "people_count": 1387083.0,
+          "km2": 63386.0
+        },
+        {
+          "rulers": "Ankusano-Elaian",
+          "people": "Dahen-Kino",
+          "people_count": 1348051.0,
+          "km2": 263180.0
         }
       ]
     },
@@ -1408,32 +1432,32 @@
         {
           "rulers": "Casa-Mahean",
           "people": "Kuhn",
-          "people_count": 40593895.0,
-          "km2": 1430452.0
+          "people_count": 40808580.0,
+          "km2": 1439803.0
         },
         {
           "rulers": "Pyrru-Kanqer",
           "people": "Ankusano-Elaian",
-          "people_count": 13376946.0,
-          "km2": 1277634.0
+          "people_count": 12749416.0,
+          "km2": 1135180.0
         },
         {
           "rulers": "Dahen-Kino",
           "people": "Casa-Mahean",
-          "people_count": 9885620.0,
-          "km2": 1413303.0
+          "people_count": 9838954.0,
+          "km2": 1406208.0
         },
         {
           "rulers": "Tainabide",
           "people": "Alzuria-Ayuman",
-          "people_count": 8782815.0,
+          "people_count": 8781427.0,
           "km2": 844151.0
         },
         {
           "rulers": "Alzuria-Ayuman",
           "people": "Casa-Mahean",
-          "people_count": 6980139.0,
-          "km2": 345389.0
+          "people_count": 7113565.0,
+          "km2": 363536.0
         },
         {
           "rulers": "Ankusano-Elaian",
@@ -1444,20 +1468,20 @@
         {
           "rulers": "Dahen-Kino",
           "people": "Irasumi",
-          "people_count": 5221556.0,
-          "km2": 252791.0
+          "people_count": 5222836.0,
+          "km2": 264363.0
         },
         {
           "rulers": "Pyrru-Kanqer",
           "people": "Dahen-Kino",
-          "people_count": 2961863.0,
+          "people_count": 2961862.0,
           "km2": 322981.0
         },
         {
           "rulers": "Pyrru-Kanqer",
           "people": "Zanalaric",
-          "people_count": 2472484.0,
-          "km2": 247502.0
+          "people_count": 2108204.0,
+          "km2": 229423.0
         },
         {
           "rulers": "Alzuria-Ayuman",
@@ -1468,14 +1492,14 @@
         {
           "rulers": "Tabber-Nij",
           "people": "Pyrru-Kanqer",
-          "people_count": 1364271.0,
+          "people_count": 1364270.0,
           "km2": 109390.0
         },
         {
           "rulers": "Irasumi",
           "people": "Dahen-Kino",
-          "people_count": 866331.0,
-          "km2": 43658.0
+          "people_count": 1066965.0,
+          "km2": 52462.0
         }
       ]
     },
@@ -1488,26 +1512,26 @@
         {
           "rulers": "Casa-Mahean",
           "people": "Kuhn",
-          "people_count": 44976726.0,
-          "km2": 1539566.0
+          "people_count": 45099831.0,
+          "km2": 1545434.0
         },
         {
           "rulers": "Pyrru-Kanqer",
           "people": "Ankusano-Elaian",
-          "people_count": 14578929.0,
-          "km2": 1014521.0
+          "people_count": 13974005.0,
+          "km2": 972540.0
         },
         {
           "rulers": "Dahen-Kino",
           "people": "Casa-Mahean",
-          "people_count": 4901216.0,
-          "km2": 256441.0
+          "people_count": 4844819.0,
+          "km2": 252169.0
         },
         {
           "rulers": "Zanalaric",
           "people": "Dahen-Kino",
-          "people_count": 3656946.0,
-          "km2": 311620.0
+          "people_count": 3671451.0,
+          "km2": 313194.0
         },
         {
           "rulers": "Alzuria-Ayuman",
@@ -1524,14 +1548,14 @@
         {
           "rulers": "Zanalaric",
           "people": "Ankusano-Elaian",
-          "people_count": 2405345.0,
-          "km2": 189274.0
+          "people_count": 2416596.0,
+          "km2": 218249.0
         },
         {
           "rulers": "Casa-Mahean",
           "people": "Alzuria-Ayuman",
-          "people_count": 2355329.0,
-          "km2": 129149.0
+          "people_count": 2236915.0,
+          "km2": 115550.0
         },
         {
           "rulers": "Alzuria-Ayuman",
@@ -1542,8 +1566,8 @@
         {
           "rulers": "Ankusano-Elaian",
           "people": "Dahen-Kino",
-          "people_count": 1243248.0,
-          "km2": 186725.0
+          "people_count": 1248177.0,
+          "km2": 191464.0
         },
         {
           "rulers": "Kuhn",
@@ -1563,43 +1587,43 @@
       "year": 1400,
       "file": "1400.png",
       "ruledShare": 0.807,
-      "foreignShare": 0.089,
+      "foreignShare": 0.088,
       "pairs": [
         {
           "rulers": "Casa-Mahean",
           "people": "Kuhn",
-          "people_count": 51765986.0,
-          "km2": 1734694.0
+          "people_count": 52001647.0,
+          "km2": 1749487.0
         },
         {
           "rulers": "Arten",
           "people": "Alzuria-Ayuman",
-          "people_count": 14362562.0,
-          "km2": 576869.0
+          "people_count": 14487934.0,
+          "km2": 583237.0
         },
         {
           "rulers": "Pyrru-Kanqer",
           "people": "Ankusano-Elaian",
-          "people_count": 13517285.0,
-          "km2": 851139.0
-        },
-        {
-          "rulers": "Casa-Mahean",
-          "people": "Alzuria-Ayuman",
-          "people_count": 7411471.0,
-          "km2": 593848.0
+          "people_count": 12690457.0,
+          "km2": 807869.0
         },
         {
           "rulers": "Alzuria-Ayuman",
           "people": "Tainabide",
-          "people_count": 7247488.0,
-          "km2": 1207329.0
+          "people_count": 7216188.0,
+          "km2": 1189413.0
+        },
+        {
+          "rulers": "Casa-Mahean",
+          "people": "Alzuria-Ayuman",
+          "people_count": 6738392.0,
+          "km2": 433740.0
         },
         {
           "rulers": "Zanalaric",
           "people": "Ankusano-Elaian",
-          "people_count": 3236760.0,
-          "km2": 217877.0
+          "people_count": 3217757.0,
+          "km2": 214721.0
         },
         {
           "rulers": "Alzuria-Ayuman",
@@ -1610,8 +1634,8 @@
         {
           "rulers": "Ankusano-Elaian",
           "people": "Dahen-Kino",
-          "people_count": 1794520.0,
-          "km2": 210546.0
+          "people_count": 1822515.0,
+          "km2": 229541.0
         },
         {
           "rulers": "Kuhn",
@@ -1628,7 +1652,7 @@
         {
           "rulers": "Casa-Mahean",
           "people": "Irasumi",
-          "people_count": 1012981.0,
+          "people_count": 1012979.0,
           "km2": 197535.0
         },
         {
@@ -1642,20 +1666,20 @@
     {
       "year": 1500,
       "file": "1500.png",
-      "ruledShare": 0.868,
+      "ruledShare": 0.869,
       "foreignShare": 0.103,
       "pairs": [
         {
           "rulers": "Casa-Mahean",
           "people": "Kuhn",
-          "people_count": 48683747.0,
-          "km2": 1572916.0
+          "people_count": 48958598.0,
+          "km2": 1589705.0
         },
         {
           "rulers": "Pyrru-Kanqer",
           "people": "Ankusano-Elaian",
-          "people_count": 14588033.0,
-          "km2": 720460.0
+          "people_count": 14115544.0,
+          "km2": 698971.0
         },
         {
           "rulers": "Alzuria-Ayuman",
@@ -1666,7 +1690,7 @@
         {
           "rulers": "Alzuria-Ayuman",
           "people": "Tainabide",
-          "people_count": 10066963.0,
+          "people_count": 10057547.0,
           "km2": 1404537.0
         },
         {
@@ -1678,63 +1702,63 @@
         {
           "rulers": "Ankusano-Elaian",
           "people": "Dahen-Kino",
-          "people_count": 8051621.0,
-          "km2": 550506.0
-        },
-        {
-          "rulers": "Casa-Mahean",
-          "people": "Alzuria-Ayuman",
-          "people_count": 5536118.0,
-          "km2": 481702.0
+          "people_count": 8310029.0,
+          "km2": 599566.0
         },
         {
           "rulers": "Zanalaric",
           "people": "Ankusano-Elaian",
-          "people_count": 5528885.0,
-          "km2": 502786.0
+          "people_count": 5175360.0,
+          "km2": 434387.0
+        },
+        {
+          "rulers": "Casa-Mahean",
+          "people": "Alzuria-Ayuman",
+          "people_count": 4373427.0,
+          "km2": 300205.0
         },
         {
           "rulers": "Casa-Mahean",
           "people": "Dahen-Kino",
-          "people_count": 4320893.0,
-          "km2": 1160574.0
+          "people_count": 4278279.0,
+          "km2": 1145738.0
         },
         {
           "rulers": "Alzuria-Ayuman",
           "people": "Irasumi",
-          "people_count": 4045781.0,
-          "km2": 313958.0
+          "people_count": 4036158.0,
+          "km2": 323987.0
         },
         {
           "rulers": "Arten",
           "people": "Alzuria-Ayuman",
-          "people_count": 3488992.0,
-          "km2": 137401.0
+          "people_count": 3566088.0,
+          "km2": 142187.0
         },
         {
           "rulers": "Zanalaric",
           "people": "Tabber-Nij",
-          "people_count": 1719991.0,
-          "km2": 402227.0
+          "people_count": 1665233.0,
+          "km2": 385441.0
         }
       ]
     },
     {
       "year": 1600,
       "file": "1600.png",
-      "ruledShare": 0.885,
-      "foreignShare": 0.099,
+      "ruledShare": 0.886,
+      "foreignShare": 0.1,
       "pairs": [
         {
           "rulers": "Casa-Mahean",
           "people": "Kuhn",
-          "people_count": 43691216.0,
-          "km2": 1415496.0
+          "people_count": 43903563.0,
+          "km2": 1430769.0
         },
         {
           "rulers": "Alzuria-Ayuman",
           "people": "Tainabide",
-          "people_count": 15193617.0,
+          "people_count": 15180795.0,
           "km2": 2849488.0
         },
         {
@@ -1746,38 +1770,38 @@
         {
           "rulers": "Ankusano-Elaian",
           "people": "Pyrru-Kanqer",
-          "people_count": 9468383.0,
-          "km2": 774594.0
+          "people_count": 9492482.0,
+          "km2": 793295.0
         },
         {
           "rulers": "Alzuria-Ayuman",
           "people": "Casa-Mahean",
-          "people_count": 7674486.0,
-          "km2": 1214689.0
+          "people_count": 8138126.0,
+          "km2": 1260496.0
         },
         {
           "rulers": "Arten",
           "people": "Alzuria-Ayuman",
-          "people_count": 6865260.0,
-          "km2": 596117.0
+          "people_count": 7723409.0,
+          "km2": 802299.0
         },
         {
           "rulers": "Dahen-Kino",
           "people": "Zanalaric",
-          "people_count": 6055127.0,
+          "people_count": 5885640.0,
           "km2": 429735.0
         },
         {
           "rulers": "Ankusano-Elaian",
           "people": "Dahen-Kino",
-          "people_count": 4827423.0,
-          "km2": 333273.0
+          "people_count": 5274548.0,
+          "km2": 391912.0
         },
         {
           "rulers": "Alzuria-Ayuman",
           "people": "Irasumi",
-          "people_count": 4250892.0,
-          "km2": 150328.0
+          "people_count": 4257128.0,
+          "km2": 154452.0
         },
         {
           "rulers": "Ankusano-Elaian",
@@ -1788,14 +1812,14 @@
         {
           "rulers": "Zanalaric",
           "people": "Tabber-Nij",
-          "people_count": 3286255.0,
-          "km2": 739165.0
+          "people_count": 3232443.0,
+          "km2": 729092.0
         },
         {
           "rulers": "Alzuria-Ayuman",
           "people": "Dahen-Kino",
-          "people_count": 2833864.0,
-          "km2": 220595.0
+          "people_count": 2788685.0,
+          "km2": 205608.0
         }
       ]
     },
@@ -1808,32 +1832,32 @@
         {
           "rulers": "Alzuria-Ayuman",
           "people": "Casa-Mahean",
-          "people_count": 95091076.0,
-          "km2": 3723097.0
+          "people_count": 95085555.0,
+          "km2": 3719901.0
         },
         {
           "rulers": "Alzuria-Ayuman",
           "people": "Arten",
-          "people_count": 93713843.0,
-          "km2": 7272990.0
+          "people_count": 93415920.0,
+          "km2": 7264253.0
         },
         {
           "rulers": "Casa-Mahean",
           "people": "Ankusano-Elaian",
-          "people_count": 77388947.0,
+          "people_count": 77389314.0,
           "km2": 2433266.0
         },
         {
           "rulers": "Alzuria-Ayuman",
           "people": "Dahen-Kino",
-          "people_count": 49613641.0,
-          "km2": 3732532.0
+          "people_count": 49608448.0,
+          "km2": 3724787.0
         },
         {
           "rulers": "Alzuria-Ayuman",
           "people": "Tabber-Nij",
-          "people_count": 34143055.0,
-          "km2": 4330324.0
+          "people_count": 34118105.0,
+          "km2": 4095952.0
         },
         {
           "rulers": "Alzuria-Ayuman",
@@ -1850,13 +1874,13 @@
         {
           "rulers": "Alzuria-Ayuman",
           "people": "Tainabide",
-          "people_count": 13239014.0,
-          "km2": 4441037.0
+          "people_count": 13044611.0,
+          "km2": 4092435.0
         },
         {
           "rulers": "Dahen-Kino",
           "people": "Ankusano-Elaian",
-          "people_count": 10594450.0,
+          "people_count": 10451968.0,
           "km2": 589122.0
         },
         {
@@ -1868,14 +1892,14 @@
         {
           "rulers": "Alzuria-Ayuman",
           "people": "Pyrru-Kanqer",
-          "people_count": 9503109.0,
-          "km2": 1676819.0
+          "people_count": 9468501.0,
+          "km2": 1243350.0
         },
         {
           "rulers": "Casa-Mahean",
           "people": "Dahen-Kino",
-          "people_count": 8347845.0,
-          "km2": 2905260.0
+          "people_count": 8306294.0,
+          "km2": 2886935.0
         }
       ]
     },
@@ -1883,18 +1907,18 @@
       "year": 1765,
       "file": "1765.png",
       "ruledShare": 1.0,
-      "foreignShare": 0.131,
+      "foreignShare": 0.132,
       "pairs": [
         {
           "rulers": "Casa-Mahean",
           "people": "Ankusano-Elaian",
-          "people_count": 78492327.0,
+          "people_count": 78492501.0,
           "km2": 2433032.0
         },
         {
           "rulers": "Casa-Mahean",
           "people": "Kuhn",
-          "people_count": 30325547.0,
+          "people_count": 30325548.0,
           "km2": 1491663.0
         },
         {
@@ -1906,7 +1930,7 @@
         {
           "rulers": "Dahen-Kino",
           "people": "Ankusano-Elaian",
-          "people_count": 12069203.0,
+          "people_count": 11943337.0,
           "km2": 589122.0
         },
         {
@@ -1918,43 +1942,43 @@
         {
           "rulers": "Casa-Mahean",
           "people": "Dahen-Kino",
-          "people_count": 9002108.0,
-          "km2": 2921100.0
+          "people_count": 8994758.0,
+          "km2": 2915688.0
         },
         {
           "rulers": "Alzuria-Ayuman",
           "people": "Tainabide",
-          "people_count": 5741319.0,
-          "km2": 1440867.0
+          "people_count": 5700594.0,
+          "km2": 1412133.0
         },
         {
           "rulers": "Ankusano-Elaian",
           "people": "Pyrru-Kanqer",
-          "people_count": 5273484.0,
-          "km2": 451450.0
+          "people_count": 5268548.0,
+          "km2": 450043.0
         },
         {
           "rulers": "Alzuria-Ayuman",
           "people": "Dahen-Kino",
-          "people_count": 5071251.0,
-          "km2": 1059815.0
+          "people_count": 5065458.0,
+          "km2": 1052069.0
         },
         {
           "rulers": "Zanalaric",
           "people": "Tabber-Nij",
-          "people_count": 4382561.0,
-          "km2": 752816.0
+          "people_count": 4342994.0,
+          "km2": 749281.0
         },
         {
           "rulers": "Alzuria-Ayuman",
           "people": "Arten",
-          "people_count": 4104114.0,
+          "people_count": 4101737.0,
           "km2": 418645.0
         },
         {
           "rulers": "Arten",
           "people": "Alzuria-Ayuman",
-          "people_count": 2855967.0,
+          "people_count": 2855954.0,
           "km2": 240943.0
         }
       ]

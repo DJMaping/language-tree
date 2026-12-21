@@ -211,7 +211,7 @@ about canon names for the cities." Three steps, in this order:
 
 ```
 ../target/release/andah-sim run --steer --export     # also writes steered/city-languages.json
-node --max-old-space-size=16000 scripts/build-city-names.mjs steered   # npm run city-names; about 5-8 min
+node --max-old-space-size=32000 scripts/build-city-names.mjs steered   # npm run city-names; about 11 min
 ../target/release/andah-sim run --steer --export     # again: the century maps now name the bigger cities
 ```
 
@@ -378,7 +378,8 @@ inside his families' land, the way Basque survives in Spain. He answered:
 In the steered run, when the world steering starts in 1550, a place becomes a
 refuge if an older people outside DJ's families still holds at least 80% of
 it, and either:
-- the ground is rough (topography band 6 or higher); or
+- the ground is rough (topography band 4 or higher; 6 until 21 Dec 2026, see
+  below); or
 - states came late (development under 0.2).
 
 Ayuma is never a refuge, because DJ drew it exactly. A refuge is never
@@ -396,6 +397,25 @@ steered afterwards. The thresholds are `refuge_share`, `refuge_band` and
 Earth has about 420 families, counting isolates. Reaching that in Andah would
 take a fifth of DJ's land away from his families. The chosen middle setting
 gives up about 6% of his family map for 53 surviving older families.
+
+**Band 4 (21 Dec 2026).** The refuge maps showed highland changing speech more
+than lowland. Most of that is the late pull toward DJ's 1765 maps: in 1200, 67%
+of highland did not yet speak its 1765 family, against 40% of lowland. But the
+run also protected older peoples only from band 6, about 16% of the highland the
+refuge map counts (band 4 up). DJ chose more old mountain languages, even if the
+1765 match drops a little, so `refuge_band` is now 4:
+
+| | band 6 | band 4 |
+|---|---|---|
+| family match 1765 | 92.2% | 90.3% |
+| older peoples alive in 1765 | 38 | 53 |
+| highland's kept ratio, 1200-1700 | 0.83 | 0.88 |
+| Pyrru-Kanqer's 1765 land right | 72.7% | 59.9% |
+| Ayuma 1565, DJ's land in its matched language | 97.9% | 97.5% |
+
+(The tables above are from before the early family pull, 20 Dec.) The city-names
+script needs more memory than it did: the chart has grown, and 16 GB ran out, so
+`npm run city-names` now allows 32 GB (it takes about 11 minutes).
 
 ### Early family pull (20 Dec 2026)
 
