@@ -95,6 +95,22 @@ export const WIDER_COMPOUNDS = dict({
     "palm (of hand)": ["hand", "belly"],
     "calf (leg)": ["leg", "belly"],
     "spine": ["back", "bone"],
+    // a verb of a noun and a light one, as Persian kār kardan and Japanese shigoto suru "work-do", Turkish kar yağmak "snow-fall"
+    "work (v)": ["work", "do"],
+    "sin (v)": ["sin", "do"],
+    "sacrifice (v)": ["sacrifice", "give"],
+    "rain (v)": ["rain", "fall"],
+    "snow (v)": ["snow", "fall"],
+    "hail (v)": ["hail", "fall"],
+    "sweat (v)": ["sweat", "flow"],
+    "smoke (v)": ["smoke", "go"],
+    "hymn": ["god", "song"],
+    "sermon": ["god", "word"],
+    "angel": ["sky", "messenger"],
+    "holy day": ["holy", "day"],
+    "incense": ["god", "smoke"],
+    "wood": ["tree", "flesh"],
+    "light blue": ["sky", "blue"],
 });
 
 const SHARE = dict({ isolating: 0.75, polysynthetic: 0.6, agglutinative: 0.55, fusional: 0.35 });

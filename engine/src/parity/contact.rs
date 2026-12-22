@@ -75,7 +75,7 @@ fn state(v: &Value) -> Option<(Arc<StData>, Option<Shape>)> {
     Some((st, Shape::from_value(v.get("shape"))))
 }
 fn cstate<'a>(d: &'a StData, shape: Option<Shape>) -> CState<'a> {
-    CState { entries: d.entries.iter().map(|e| &**e).collect(), inventory: &d.inventory, pt: d.pt.clone(), shape }
+    CState { entries: d.entries.iter().map(|e| &**e).collect(), inventory: &d.inventory, pt: d.pt.clone(), shape, later: vec![] }
 }
 
 fn ph(v: &Value) -> Ph { Arc::new(serde_json::from_value::<Phoneme>(v.clone()).expect("phoneme")) }

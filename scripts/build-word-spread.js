@@ -40,8 +40,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { createProject } from '../js/engine/project.js';
-import { familyInputs } from './world.js';
+import { openRustWorld } from './rust-world.js';
 import { MODERN } from '../js/engine/lexicon/modern.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -70,11 +69,8 @@ for (const fam of PRUNE ? [] : Object.keys(configs).filter((k) => !k.startsWith(
     const cfg = configs[fam];
     const tree = doc.languages.filter((l) => rootOf(l) === fam);
     if (!tree.length) continue;
-    const project = createProject({
-        tree, names: tree.map((l) => l.name),
-        config: { ...cfg, rootId: fam, presentYear: present },
-        borrowings: doc.borrowings || [], ...familyInputs(fam),
-    });
+    // the Rust engine (the same words as the JS one, in less time), opened afresh for each family to keep its memory down
+    const project = (await openRustWorld()).project(fam);
     for (const l of tree) {
         let st;
         try { st = project.stateOf(l.id); } catch { continue; }

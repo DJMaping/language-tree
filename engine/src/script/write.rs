@@ -264,11 +264,11 @@ fn nearest_by_sound(key: &str, map: &IndexMap<String, usize>) -> Option<usize> {
 // Layout and SVG
 // ---------------------------------------------------------------------------------------------------------------
 
-/// A box `{x0, x1, y0, y1}` (a missing side is NaN, as undefined is in JS arithmetic).
+/// A box `{x0, x1, y0, y1}` (a missing side is NaN and a null one 0, as undefined and null are in JS arithmetic).
 #[derive(Clone, Copy, Debug)]
 pub struct BoxV { pub x0: f64, pub x1: f64, pub y0: f64, pub y1: f64 }
 impl BoxV {
-    fn of(v: &Value) -> BoxV { let g = |k: &str| v.get(k).and_then(|x| x.as_f64()).unwrap_or(f64::NAN); BoxV { x0: g("x0"), x1: g("x1"), y0: g("y0"), y1: g("y1") } }
+    fn of(v: &Value) -> BoxV { let g = |k: &str| match v.get(k) { Some(Value::Null) => 0.0, x => x.and_then(|x| x.as_f64()).unwrap_or(f64::NAN) }; BoxV { x0: g("x0"), x1: g("x1"), y0: g("y0"), y1: g("y1") } }
     const DEFAULT: BoxV = BoxV { x0: 0.12, x1: 0.88, y0: 0.12, y1: 0.88 };
     const DEFAULT_X: BoxV = BoxV { x0: 0.12, x1: 0.88, y0: f64::NAN, y1: f64::NAN };
 }

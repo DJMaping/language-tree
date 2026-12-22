@@ -10,7 +10,7 @@ pub mod evolve;
 pub mod state;
 pub mod world;
 
-use crate::contact::{adapt, areal_features, make_loans, CState, Shape};
+use crate::contact::{adapt, areal_features, make_loans, time, CState, Shape};
 use crate::features::word_to_ipa;
 use crate::js::{self, num_to_string, JsStr};
 use crate::jsmath;
@@ -191,6 +191,7 @@ pub struct Project {
     sidecar: Value,
     proto_names: Vec<String>,
     borrowings: Vec<Value>,
+    lending_list: std::cell::OnceCell<Vec<Value>>,
     isolating_line: HashSet<String>,
     erosion_from_names: f64,
     standardised_at: Option<f64>,
@@ -388,7 +389,7 @@ impl Project {
         births.sort_by(|a, b| js::cmp16(a, b));
 
         Project {
-            tree, by_id, children, cfg, sidecar, proto_names, borrowings, isolating_line, erosion_from_names, standardised_at, lost_shifts, births, inputs, resolve,
+            tree, by_id, children, cfg, sidecar, proto_names, borrowings, lending_list: Default::default(), isolating_line, erosion_from_names, standardised_at, lost_shifts, births, inputs, resolve,
             cache: Default::default(), change_sets: Default::default(), founding_cache: Default::default(), life_cs_cache: Default::default(),
             life_loans_cache: Default::default(), at_cache: Default::default(), own_trade: Default::default(), rate_cache: Default::default(), target_cache: Default::default(),
             drift_cache: Default::default(), reformism_cache: Default::default(), convention_cache: Default::default(), event_cache: Default::default(),
@@ -413,6 +414,25 @@ impl Project {
             return if !kids.is_empty() { jsmath::max_of(&kids.iter().map(|k| self.born(k)).collect::<Vec<_>>()) } else { self.present_year().unwrap_or(self.born(l)) };
         }
         self.present_year().unwrap_or(self.born(l))
+    }
+
+    /// `[cfg.seed, rollOf(node)]` as the stream's labels (lexicon/settle.js).
+    fn settle_key(&self, node: &Value) -> Option<[String; 2]> { Some([self.seed().js_str(), self.roll_of(node).js_str()]) }
+    /// `lending()`: the contacts as each language lives through them; one that outlasts the language goes on lending
+    /// to its next stage (contact-time.js acrossStages).
+    fn lending(&self) -> &[Value] {
+        self.lending_list.get_or_init(|| self.borrowings.iter().flat_map(|b| {
+            let to = b.get("toId").and_then(|v| v.as_str()).unwrap_or("");
+            if !self.by_id.contains_key(to) || truthy(b.get("grammarOnly")) || nn(b.get("year")).is_none() { return vec![b.clone()]; }
+            let mut line = vec![];
+            let mut n = self.node(to);
+            while let Some(x) = n {
+                let id = self.id(x).to_string();
+                n = self.children.get(&id).and_then(|k| k.iter().map(|&i| &self.tree[i]).find(|k| k.get("relation").and_then(|r| r.as_str()) == Some("stage")));
+                line.push(time::Stage { id, born: self.born(x), end: self.life_end(x) });
+            }
+            time::across_stages(b, &line)
+        }).collect())
     }
 
     fn rate_of_node(&self, node: &Value) -> f64 {
@@ -546,7 +566,7 @@ impl Project {
             Some(cs) if year > self.born(node) => {
                 let l = self.life_loans_of(node, year)?;
                 let loans: Vec<Entry> = l.loans.iter().filter(|e| entered(e).unwrap_or(f64::NEG_INFINITY) <= year).cloned().collect();
-                Rc::new(evolve(&founding, &truncate_change_set(cs, year), EvOpts { ignore_frozen: true, loans, ..Default::default() })?)
+                Rc::new(evolve(&founding, &truncate_change_set(cs, year), EvOpts { ignore_frozen: true, loans, settle_key: self.settle_key(node), ..Default::default() })?)
             }
             _ => founding.clone(),
         };
@@ -904,7 +924,7 @@ impl Project {
             let f_entries = founding.entries();
             let f_inv = founding.inventory();
             let kind = tn(b.get("kind")).map(|k| k.js_str()).unwrap_or_else(|| "loan".into());
-            if kind == "areal" {
+            if kind == "areal" && !truthy(b.get("wordsOnly")) {
                 let fstate = CState::new(&f_entries, &f_inv, founding.pt(), None);
                 out.areal = areal_features(&dstate, &fstate).into_iter().map(|f| {
                     let mut m = f.as_object().cloned().unwrap_or_default();
@@ -914,7 +934,7 @@ impl Project {
                     Value::Object(m)
                 }).collect();
             }
-            if let Some(sx) = d.syntax() {
+            if let Some(sx) = d.syntax().filter(|_| !truthy(b.get("wordsOnly"))) {
                 let dc = d.categories();
                 let grammar = dc.as_ref().map(|dc| {
                     let arts = dc.get("articles");
@@ -934,8 +954,20 @@ impl Project {
             }
             if !truthy(b.get("grammarOnly")) {
                 let (inv, shape) = self.sounds_at(node, founding, year)?;
-                let rec = CState::new(&f_entries, &inv, founding.pt(), shape);
-                out.loans = learned::mark_learned(&make_loans(&dstate, &rec, &dated, &mut rng), b);
+                let mut rec = CState::new(&f_entries, &inv, founding.pt(), shape);
+                // the words arrive over generations (contact-time.js), each fitted to the sounds the borrower had by
+                // then, and those that sound as its own word does are never noticed
+                let to = b.get("curve").and_then(|c| numv(c.get("to"))).unwrap_or(year);
+                let rules = match &self.life_cs_of(node)? { Some(c) => rules_of(c)?, None => vec![] };
+                // (read again at every sound change: a word fitted to the sounds of a few years before brought back one just lost)
+                let mut years: Vec<f64> = rules.iter().map(|r| r.year).filter(|&y| y > year && y <= to).collect();
+                years.sort_by(|a, b| a.total_cmp(b));
+                years.dedup();
+                let mut later = vec![];
+                for y in years { later.push((y, self.sounds_at(node, founding, y)?.0)); }
+                rec.later = later.iter().map(|(y, i)| (*y, &**i)).collect();
+                let loans = make_loans(&dstate, &rec, &dated, &mut rng);
+                out.loans = learned::mark_learned(&time::drop_twins(loans, &f_entries, Some(&founding.pt()), &rules, &[])?, b);
             }
         }
         let had_donor = donor.is_some();
@@ -961,7 +993,7 @@ impl Project {
             let midpoint = jsmath::round((cfrom + cto) / 2.0);
             let born = self.born(node);
             let year_of = |b: &Value| jsmath::max(born, numv(b.get("year")).unwrap_or(midpoint));
-            let events: Vec<&Value> = self.borrowings.iter().filter(|b| b.get("toId").and_then(|v| v.as_str()) == Some(id.as_str())
+            let events: Vec<&Value> = self.lending().iter().filter(|b| b.get("toId").and_then(|v| v.as_str()) == Some(id.as_str())
                 && numv(b.get("year")).map_or(true, |y| y >= lo && y <= cto) && year_of(b) <= up_to).collect();
             for b in events {
                 let Some(ev) = self.contact_event(node, b, &founding, year_of(b))? else { continue };
@@ -969,6 +1001,8 @@ impl Project {
                 if let Some(a) = &ev.areal_syntax { res.areal_syntax.push(a.clone()); }
                 let existing: Vec<Entry> = founding.entries().iter().cloned().chain(res.loans.iter().cloned()).collect();
                 let kept = learned::drop_already_borrowed(&ev.loans, &existing, b);
+                // (and none the language took already from another contact in nearly the same shape)
+                let kept = time::drop_twins(kept, &[], None, &[], &res.loans)?;
                 res.loans.extend(kept);
             }
             let mut lap = evolve::Lap::new();
@@ -1137,7 +1171,7 @@ impl Project {
         let lastnu = self.inputs.lastnu.as_deref();
         for m in MODERN.iter() {
             let mut rng = rng!(self.seed(), self.roll_of(node), "modern", m.gloss);
-            let now = CState { entries: f_entries.iter().chain(out.iter()).collect(), inventory: &f_inv, pt: pt.clone(), shape: None };
+            let now = CState { entries: f_entries.iter().chain(out.iter()).collect(), inventory: &f_inv, pt: pt.clone(), shape: None, later: vec![] };
             let origin = lastnu.and_then(|l| l.get("words")).and_then(|w| w.get(m.gloss)).and_then(|w| tn(w.get("from"))).map(|f| f.js_str());
             let is_origin = origin.as_deref().is_some_and(|o| self.on_line_of(o, self.id(node)));
             let mut push: Option<Entry> = None;
@@ -1408,6 +1442,7 @@ impl Project {
         let sp = self.spelling_opts(node, &cs, year)?;
         if std::env::var("ANDAH_TRACE").is_ok() { eprintln!("evolve lineage_at {} @{}", self.id(node), year); }
         let mut st = evolve(&founding, &truncate_change_set(&cs, year), EvOpts {
+            settle_key: self.settle_key(node),
             orthography_frozen: sp.frozen, spellings_from: sp.from, spelling_reform: sp.reform,
             standardised_at: self.standardised_at,
             loans: l.loans.iter().filter(|e| entered(e).unwrap_or(f64::NEG_INFINITY) <= year).cloned().collect(),
@@ -1441,6 +1476,7 @@ impl Project {
                 let present = matches!(self.present_year(), Some(p) if numv(cs.get("to")).unwrap_or(f64::NAN) >= p);
                 if std::env::var("ANDAH_TRACE").is_ok() { eprintln!("evolve state_of {}", lang_id); }
                 let life = evolve(&founding, cs, EvOpts {
+                    settle_key: self.settle_key(node),
                     present, orthography_frozen: sp.frozen, spellings_from: sp.from, spelling_reform: sp.reform, standardised_at: self.standardised_at,
                     loans: l.loans.clone(), areal_features: Some(l.areal.clone()),
                     syntax_rng: Some(rng!(self.seed(), self.roll_of(node), "syntax-lifetime")), areal_syntax: l.areal_syntax.clone(),

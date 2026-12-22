@@ -131,7 +131,9 @@ const formOf = (pos, r) => (pos === 'n' ? withEnding(r, ENDINGS.n) : pos === 'ad
 const CONTENT = new Set(['n', 'v', 'adj', 'adv']);
 
 // ── the dictionary ───────────────────────────────────────────────────────────
-const liveOf = (st) => st.entries.filter((e) => !e.retired && !e.paradigm && e.form?.length && !String(e.id).startsWith('modern:') && e.domain !== 'modern');
+const liveOf = (st) => st.entries.filter((e) => !e.retired && !e.paradigm && e.form?.length && !String(e.id).startsWith('modern:') && e.domain !== 'modern'
+    // (a loan narrowed to one kind of the thing, "house (grand)", is no meaning of its own: lexicon/settle.js)
+    && e.settled?.fate !== 'narrowed');
 const byGlossOf = new Map(sources.map((s) => { const m = new Map(); for (const e of liveOf(s.state)) if (!m.has(e.gloss) || (e.core && !m.get(e.gloss).core)) m.set(e.gloss, e); return [s.id, m]; }));
 const glosses = [...byGlossOf.get(base.id).keys()];
 for (const s of others) for (const gl of byGlossOf.get(s.id).keys()) if (!byGlossOf.get(base.id).has(gl) && !glosses.includes(gl)) glosses.push(gl);

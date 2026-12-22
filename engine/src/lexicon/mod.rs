@@ -44,6 +44,7 @@ pub mod faith;
 pub mod species;
 // --- lexicon/{relics, holy-grammar} (with project.rs) ---
 pub mod relics;
+pub mod settle;
 pub mod holy_grammar;
 // --- lexicon/slang (export-slang.mjs) ---
 pub mod slang;
