@@ -226,7 +226,7 @@ async function staleness() {
     if (!data.views?.docHash || !crypto?.subtle) return null;
     try {
         const text = await (await fetch('data/languages.json', { cache: 'no-store' })).text();
-        const buf = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(text));
+        const buf = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(text.replace(/\r/g, '')));
         const hex = [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 12);
         return hex !== data.views.docHash;
     } catch { return null; }
