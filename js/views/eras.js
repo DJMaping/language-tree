@@ -4,7 +4,7 @@
  * language as it stood that year (derived live), so a story set in 900 AFA
  * uses the languages of 900 AFA.
  *
- * Every date is a placeholder until Phase 5 anchors the tree to history.
+ * Every date is the chart's own.
  */
 
 import { esc } from '../views.js';
@@ -42,7 +42,7 @@ export function render(el, ctx) {
         <input type="number" id="er-year" value="${y}" style="width:80px"> <b>${yearLabel(y)}</b>
         ${PRESETS.filter((p) => p >= minYear).map((p) => `<button class="linklike" data-year="${p}">${yearLabel(p)}</button>`).join(' ')}
       </div>
-      <div class="hint">${alive.length} languages in ${byFamily.size} families. Dates are placeholders until Phase 5 anchors them to history.</div>
+      <div class="hint">${alive.length} languages in ${byFamily.size} families. Dates are the chart\u2019s; those it marks c. are approximate.</div>
       ${events.length ? `<div class="kv"><b>Around then:</b> ${events.map((e) => `${esc(e.label)} (${e.year}${e.endYear ? `–${e.endYear}` : ''})`).join('; ')}</div>` : ''}
       <div class="era-fams">${[...byFamily].sort((a, b) => b[1].length - a[1].length).map(([f, list]) => {
         const sample = state.samples[`${f}@${y}`];

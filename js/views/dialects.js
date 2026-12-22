@@ -10,6 +10,8 @@
 import { esc } from '../views.js';
 import { projectFor, configFor } from '../lang-project.js';
 import { dialectChanges, isoglosses, localForm } from '../engine/lexicon/dialects.js';
+import { standardShare, townWord } from '../engine/lexicon/regional.js';
+import { parseWord } from '../engine/features.js';
 import { readerJson, readerFrom, readName } from '../engine/text/places.js';
 import { loadGazetteer } from './places.js';
 import { sayButton } from '../speech.js';
@@ -53,12 +55,52 @@ function quarterName(cx, cy, x, y, radius) {
     const k = Math.round(((((Math.atan2(dy, dx) * 180) / Math.PI) + 360) % 360) / 45) % 8;
     return `the ${['east', 'north-east', 'north', 'north-west', 'west', 'south-west', 'south', 'south-east'][k]}`;
 }
+let REGIONAL = null;
+
+/**
+ * A language's regional word layers in its towns (data/history/regional-layers.json, lexicon/regional.js):
+ * for each layer its donor's line, the standard's share, the donor's own basic words (data/views.json), and
+ * a function giving a town's word for a meaning, or null where the town says the standard's usual word.
+ */
+function regionalFor(ctx, lang, st, seed) {
+    const R = REGIONAL?.[lang.id];
+    if (!R?.towns) return null;
+    const { model, views } = ctx;
+    const lineOf = (id) => { const s = new Set(); for (let n = model.byId.get(id); n && !s.has(n.id); n = model.byId.get(n.parentId)) s.add(n.id); return s; };
+    const glossIx = new Map((views?.glosses || []).map((g, i) => [g, i]));
+    const layers = Object.keys(R.layers || {}).map((id) => {
+        const line = lineOf(id);
+        const isDonor = (from) => line.has(from);
+        const words = views?.languages?.[id]?.words;
+        return { id, name: R.layers[id], isDonor, standard: standardShare(st, isDonor), donorForm: (g) => (words && glossIx.has(g) && words[glossIx.get(g)] ? parseWord(words[glossIx.get(g)]) : null) };
+    });
+    // the standard's live words by meaning: the native one and the loan from each layer's donor
+    const byGloss = new Map();
+    for (const e of st.entries) {
+        if (e.retired || e.paradigm || !e.form?.length) continue;
+        const b = byGloss.get(e.gloss) || { native: null, loans: {} };
+        const L = e.loan ? layers.find((l) => l.isDonor(e.loan.from)) : null;
+        if (L) { if (!b.loans[L.id] || (e.core && !b.loans[L.id].core)) b.loans[L.id] = e; }
+        else if (!b.native || (e.core && !b.native.core)) b.native = e;
+        byGloss.set(e.gloss, b);
+    }
+    const word = (town, entry) => {
+        const shares = R.towns[town];
+        if (!shares) return null;
+        const ls = layers.filter((l) => shares[l.id] != null).map((l) => ({ ...l, share: shares[l.id] }));
+        const b = byGloss.get(entry.gloss) || { native: null, loans: {} };
+        return townWord(entry.gloss, (id) => ({ native: b.native, donor: b.loans[id] || null }), ls, seed, entry.core);
+    };
+    return { R, layers, word };
+}
+
 const WORDS = ['water', 'fire', 'man (human)', 'woman', 'child', 'mother', 'father', 'house', 'sun', 'moon', 'one', 'two', 'three', 'eat', 'drink', 'see', 'go', 'good', 'big', 'old'];
 const PALETTE = ['#4e79a7', '#f28e2b', '#e15759', '#76b7b2', '#59a14f', '#edc948', '#b07aa1', '#ff9da7', '#9c755f', '#bab0ac', '#86bcb6', '#d37295'];
 
 export async function render(el, ctx) {
     const { model, presentYear, state } = ctx;
     if (!CITIES) { el.innerHTML = '<div class="hint">Loading the towns…</div>'; CITIES = await fetch('data/canon/cities.json').then((r) => r.json()).then((j) => j.cities).catch(() => []); }
+    REGIONAL ??= await fetch('data/history/regional-layers.json', { cache: 'no-store' }).then((r) => r.json()).catch(() => ({}));
     const gaz = await loadGazetteer();
     const states = gaz?.states || {};
     const langs = model.languages.filter((l) => configFor(model.familyRootOf.get(l.id), model) && !l.generated && model.familyRootOf.get(l.id) !== 'lastnu').sort((a, b) => a.name.localeCompare(b.name));
@@ -135,6 +177,7 @@ export async function render(el, ctx) {
         const clip = outline ? `<path d="${outline}" clip-rule="evenodd"/>` : `<rect width="${W}" height="${H}"/>`;
         const map = `<svg class="dl-map" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><defs><clipPath id="dl-clip">${clip}</clipPath></defs><rect width="${W}" height="${H}" fill="none" stroke="currentColor" stroke-opacity="0.2"/>
           <g clip-path="url(#dl-clip)">${landSvg}${lineSvg}</g>${outline ? `<path d="${outline}" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-opacity="0.6"/>` : ''}${townSvg}</svg>`;
+        const reg = byLand ? null : regionalFor(ctx, lang, st, seed);
         // everyday words, town by town (the biggest towns, at most eight columns); over the land, part by part, each named by where it lies
         let cols = [...townPlaces].sort((a, b) => (b.capital - a.capital) || ((b.pop ?? 0) - (a.pop ?? 0))).slice(0, 8);
         if (byLand) {
@@ -150,15 +193,37 @@ export async function render(el, ctx) {
                 return { name: used.get(base) > 1 ? `${base} (${used.get(base)})` : base, changes: pts[0].changes, share: pts.length / land.length };
             });
         }
+        // with word layers, towns across the range of shares rather than only the biggest, so the layers show
+        if (reg) {
+            const k0 = reg.layers[0].id;
+            const ranked = townPlaces.filter((t) => reg.R.towns[t.name]).sort((a, b) => reg.R.towns[b.name][k0] - reg.R.towns[a.name][k0]);
+            if (ranked.length > 8) cols = Array.from({ length: 8 }, (_, i) => ranked[Math.round(i * (ranked.length - 1) / 7)]);
+            else if (ranked.length) cols = ranked;
+        }
         const by = new Map();
         for (const e of st.entries) if (!e.retired && !e.paradigm && e.form?.length && (!by.has(e.gloss) || (e.core && !by.get(e.gloss).core))) by.set(e.gloss, e);
         const spell = (f) => st.romanisation.spell(f);
         const rows = WORDS.map((g) => by.get(g)).filter(Boolean).map((e) => {
             // the standard through the same steps with no change, so only a real difference shows
             const std = spell(localForm(e.form, lines, [], st).form);
-            const cells = cols.map((p) => { const lf = localForm(e.form, lines, p.changes, st, { rootId: e.id, rank: e.rank, domain: e.domain, pos: e.pos }); const s = spell(lf.form); return `<td${s !== std ? ' class="dl-diff"' : ''}>${esc(s)} ${sayButton(lf.ipa)}</td>`; }).join('');
+            const cells = cols.map((p) => { const rw = reg?.word(p.name, e); const lf = localForm(rw ? rw.form : e.form, lines, p.changes, st, { rootId: e.id, rank: e.rank, domain: e.domain, pos: e.pos }); const s = spell(lf.form); const lay = rw?.layer ? reg.layers.find((l) => l.id === rw.layer) : null; return `<td${s !== std ? ' class="dl-diff"' : ''}${lay ? ` title="${esc(lay.name)} word"` : ''}>${lay ? '<sup class="hint">' + esc(lay.name.slice(0, 1)) + '</sup>' : ''}${esc(s)} ${sayButton(lf.ipa)}</td>`; }).join('');
             return `<tr><td class="hint">${esc(e.gloss.replace(/\s*\(.*\)$/, ''))}</td><td><b>${esc(std)}</b></td>${cells}</tr>`;
         }).join('');
+        // with word layers: the commonest meanings whose word differs from town to town
+        let layerRows = '';
+        if (reg) {
+            const pick = [...by.values()].filter((e) => !WORDS.includes(e.gloss)).sort((a, b) => (a.rank ?? 1e9) - (b.rank ?? 1e9));
+            const out = [];
+            for (const e of pick) {
+                if (out.length >= 15) break;
+                const ws = cols.map((p) => reg.word(p.name, e));
+                const forms = ws.map((w) => spell((w ? w.form : e.form)));
+                if (new Set(forms).size < 2) continue;
+                out.push(`<tr><td class="hint">${esc(e.gloss.replace(/\s*\(.*\)$/, ''))}</td>${cols.map((p, i) => { const lay = ws[i]?.layer ? reg.layers.find((l) => l.id === ws[i].layer) : null; return `<td${lay ? ` title="${esc(lay.name)} word"` : ''}>${lay ? '<sup class="hint">' + esc(lay.name.slice(0, 1)) + '</sup>' : ''}${esc(forms[i])}</td>`; }).join('')}</tr>`);
+            }
+            layerRows = out.length ? `<h4 class="ty-head">Words that part the towns</h4><p class="hint">The commonest meanings each town says with a different people's word (superscript: the layer it comes from; none: the Emaran word).</p>
+              <table class="views-table compact"><tr><th></th>${cols.map((p) => `<th>${esc(p.name)} <span class="hint">${Math.round((reg.R.towns[p.name]?.[reg.layers[0].id] ?? 0) * 100)}%</span></th>`).join('')}</tr>${out.join('')}</table>` : '';
+        }
         // each town's own name, as the standard reads it and as the town says it
         const names = townPlaces.map((p) => {
             const r = readName(p.name, reader);
@@ -170,14 +235,25 @@ export async function render(el, ctx) {
         const over = byLand ? `over the land of ${esc(state.country)} (only ${towns.length} of its towns ${towns.length === 1 ? 'is' : 'are'} on the canon map, so its parts are named by where they lie)` : `among ${townPlaces.length} towns`;
         out.innerHTML = `<div class="hint">${esc(lang.name)} across ${esc(state.country)}: ${changes.length} changes it is already making, each heard on one side of its line (numbered on the map); ${groups.size} dialects ${over}, each colour one. ★ the capital.</div>
           <div class="dl-top"><div>${map}</div><div><h4 class="ty-head">The changes</h4><ol class="dl-changes">${lines.map((l) => `<li>${esc(l.label)} <span class="hint">(${Math.round(l.share * 100)}% of the basic words)</span></li>`).join('')}</ol></div></div>
+          ${reg ? regionalTable(reg, townPlaces) : ''}
           <h4 class="ty-head">Everyday words, town by town</h4>
           <table class="views-table compact"><tr><th></th><th>Standard</th>${cols.map((p) => `<th><span class="dl-dot" style="background:${colour(p)}"></span> ${esc(p.name)}${p.share ? ` <span class="hint">${Math.round(p.share * 100)}%</span>` : ''}</th>`).join('')}</tr>${rows}</table>
+          ${layerRows}
           ${townPlaces.length ? `<h4 class="ty-head">Each town's name, the local way</h4>
           <table class="views-table compact"><tr><th>Canon</th><th>Read in the standard</th><th>Said there</th></tr>${names}</table>` : ''}`;
     } catch (err) {
         out.innerHTML = `<div class="views-empty">${esc(err.message)}</div>`;
         console.error(err);
     }
+}
+
+/** Each town's share of words from each layer, against the standard's (a superscript in the word table marks a layer's word). */
+function regionalTable(reg, towns) {
+    const rows = towns.filter((t) => reg.R.towns[t.name]).sort((a, b) => (reg.R.towns[b.name][reg.layers[0].id] ?? 0) - (reg.R.towns[a.name][reg.layers[0].id] ?? 0))
+        .map((t) => `<tr><td>${esc(t.name)}</td>${reg.layers.map((l) => { const x = reg.R.towns[t.name][l.id] ?? 0; return `<td><span class="dl-bar" style="display:inline-block;height:8px;width:${Math.round(x * 80)}px;background:var(--fam-${reg.layers.indexOf(l) === 0 ? 5 : 3});vertical-align:middle"></span> ${Math.round(x * 100)}%</td>`; }).join('')}</tr>`).join('');
+    return `<h4 class="ty-head">Whose words each town uses</h4>
+      <p class="hint">${esc(reg.R._source || '')} The standard: ${reg.layers.map((l) => `${esc(l.name)} ${Math.round(l.standard * 100)}% of its words`).join(', ')}.</p>
+      <table class="views-table compact"><tr><th>Town</th>${reg.layers.map((l) => `<th>${esc(l.name)}</th>`).join('')}</tr>${rows}</table>`;
 }
 
 /**

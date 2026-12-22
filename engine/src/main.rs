@@ -15,6 +15,17 @@ fn main() {
             let ok = std::thread::Builder::new().stack_size(1 << 30).spawn(move || andah_engine::project::cli::derive(&a[2..])).unwrap().join().unwrap();
             std::process::exit(if ok { 0 } else { 1 });
         }
+        Some("measures") => {
+            let root = args.iter().position(|a| a == "--root").and_then(|i| args.get(i + 1)).map(std::path::PathBuf::from).unwrap_or_else(|| std::env::current_dir().unwrap());
+            let after = |flag: &str| args.iter().position(|a| a == flag).and_then(|i| args.get(i + 1)).cloned();
+            let done = match (after("--job"), after("--out")) {
+                (Some(ids), Some(out)) => std::thread::Builder::new().stack_size(1 << 30).spawn(move || {
+                    andah_engine::measures::run_job(&root, &ids.split(',').map(String::from).collect::<Vec<_>>(), std::path::Path::new(&out))
+                }).unwrap().join().unwrap(),
+                _ => andah_engine::measures::run(&root),
+            };
+            if let Err(e) = done { eprintln!("{e}"); std::process::exit(1); }
+        }
         Some("parity") if args.len() >= 4 => {
             let ok = andah_engine::parity::run_file(&args[2], &args[3], args.iter().any(|a| a == "--all"));
             std::process::exit(if ok { 0 } else { 1 });

@@ -46,3 +46,6 @@ data/placenames/local/
 /target/
 # Rust engine's own store (relics, modern words, donor contact), remade when anything changes
 data/cache/rust/
+
+# What a stopped `andah-engine measures` goes on from; removed when it finishes
+data/cache/measures/

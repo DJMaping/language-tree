@@ -1341,6 +1341,15 @@ section('Colour terms, number bases, naming customs, script direction (19 Dec 20
     const q = composeDigits(nums, pt, qkey);
     eq('a quinary family says six as "five one"', q.find((e) => e.gloss === 'six').compoundOf?.numeral, 'five one');
     eq('and reads back as decimal, as WALS 131A counts it', numberBaseOf(q), 'decimal');
+    // a hand-set base wins over the seed's draw (lang-config numberBase; DJ: Alzuria-Ayuman counts in fives)
+    const { numberBaseKey } = await import('../js/engine/lexicon/numbase.js');
+    const { composeTens } = await import('../js/engine/lexicon/compounds.js');
+    eq('Alzuria-Ayuman\'s seed alone draws twenties', familyBase('alzuria-ayuman/0001'), 'hybrid');
+    const aKey = numberBaseKey({ seed: 'alzuria-ayuman/0001', numberBase: 'quinary' });
+    eq('a hand-set quinary base wins', familyBase(aKey), 'quinary');
+    eq('and its tens are by ten, not twenty', composeTens(nums, pt, aKey).vigesimal, false);
+    eq('no numberBase leaves the seed as the key', numberBaseKey({ seed: 's' }), 's');
+    ok('an unknown numberBase is refused', (() => { try { numberBaseKey({ seed: 's', numberBase: 'base5' }); return false; } catch { return true; } })());
     eq('forty of "two twenty" reads as vigesimal', numberBaseOf([{ gloss: 'forty', compoundOf: { numeral: 'two twenty' } }]), 'hybrid vigesimal-decimal');
     // naming customs: a daughter inherits its parent's as they stood when it split off
     const model = { byId: new Map([['p', { id: 'p', born: -2000 }], ['a', { id: 'a', parentId: 'p', born: -1000, died: -999 }]]), borrowings: [] };

@@ -64,8 +64,10 @@ async function worker() {
         for (const id of m.ids) {
             if (id === m.fam) character = project().foundingOf(id)?.character ?? null;
             let st;
-            // a language that will not derive is left out, as the builds leave it; a trap ends the process
-            try { st = project().stateOf(id); } catch (e) { if (e instanceof WebAssembly.RuntimeError) throw e; continue; }
+            // a language that will not derive is left out, as the builds leave it; a trap (its memory run out) leaves a
+            // fresh engine with no world in it, and ends the process
+            const inst = world.engine.instance();
+            try { st = project().stateOf(id); } catch (e) { if (world.engine.instance() !== inst) throw e; continue; }
             if (!st) continue;
             const { view, sounds } = viewsOfLanguage(m.fam, st);
             const l = byId.get(id);

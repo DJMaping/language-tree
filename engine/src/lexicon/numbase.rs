@@ -15,8 +15,24 @@ const PURE: f64 = 20.0 / 42.0;
 const OTHER: f64 = 5.0 / 130.0;
 pub const SHIFT: f64 = 0.15;
 
+/// A hand-set base rides on the key as `<seed>|base:<base>` (numbase.js `numberBaseKey`).
+const SET: &str = "|base:";
+const BASES: [&str; 4] = ["decimal", "hybrid", "pure", "quinary"];
+/// `numberBaseKey(cfg)`: the seed, and lang-config's `numberBase` where one is set (DJ, 21 Dec 2026: Alzuria-Ayuman counts in fives).
+pub fn number_base_key(seed: &str, number_base: Option<&str>) -> Result<String, String> {
+    match number_base {
+        None => Ok(seed.to_string()),
+        Some(b) if BASES.contains(&b) => Ok(format!("{}{}{}", seed, SET, b)),
+        Some(b) => Err(format!("numberBase must be one of {}: got {}", BASES.join(", "), b)),
+    }
+}
+
 /// `familyBase(baseKey)` (`base_key` as `String(baseKey)`): 'decimal', 'hybrid', 'pure' or 'quinary'.
 pub fn family_base(base_key: &str) -> &'static str {
+    if let Some(at) = base_key.find(SET) {
+        let b = &base_key[at + SET.len()..];
+        if let Some(&known) = BASES.iter().find(|&&x| x == b) { return known; }
+    }
     if (hash_string(&format!("{}:number-base", base_key)) % 1000) < 210 {
         return if ((hash_string(&format!("{}:number-base-pure", base_key)) % 1000) as f64) < PURE * 1000.0 { "pure" } else { "hybrid" };
     }

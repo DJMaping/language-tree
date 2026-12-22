@@ -155,10 +155,13 @@ function keep(store, id, at, part, text) {
  * every language).
  */
 let lastFamily = null;
+let openedIn = null;   // the engine instance `opened` is open in
 function ensureWorld(model, presentYear, family) {
     const text = chartOf(model, presentYear);
     const high = ENGINE.memoryBytes() >= MEMORY_LIMIT && family !== lastFamily;
     lastFamily = family;
+    // a trap (memory run out, most often) leaves a fresh instance with no world in it
+    if (openedIn !== ENGINE.instance()) opened = null;
     if (opened === text && !high) return;
     if (opened != null) saveStores();
     if (high) { ENGINE.reset(); counts.resets++; }
@@ -172,8 +175,27 @@ function ensureWorld(model, presentYear, family) {
     sentCs.clear();
     ENGINE.call('world.open', stamps ? { stamps } : {});
     opened = text;
+    openedIn = ENGINE.instance();
     counts.opens++;
     counts.openMs += performance.now() - t0;
+}
+
+/**
+ * A state from the world, as the JSON text the engine wrote. Where the engine traps part-way (a large family can fill its memory), it is asked once more
+ * in a fresh instance: the states already made are kept on this side, so only this one is worked out again.
+ */
+function askState(model, presentYear, family, ask) {
+    ensureWorld(model, presentYear, family);
+    const inst = ENGINE.instance();
+    try {
+        return ENGINE.callText('world.state', ask);
+    } catch (err) {
+        if (ENGINE.instance() === inst) throw err;   // refused, not a trap: asking again gives the same answer
+        console.warn(`Rust engine: ${ask.id} asked again in a fresh instance after:`, err);
+        ensureWorld(model, presentYear, family);
+        counts.resets++;
+        return ENGINE.callText('world.state', ask);
+    }
 }
 
 const toMap = (a) => (Array.isArray(a) ? new Map(a) : a);
@@ -310,9 +332,8 @@ export function rustProjectFor(model, rootId, presentYear, config, tree) {
         let raw = keepable ? readKept(store, id, atKey, 'base') : null;
         let worked = false;
         if (raw == null) {
-            ensureWorld(model, presentYear, rootId);
             const ask = { id, omit: LAZY, compact: true, ...at };
-            raw = ENGINE.callText('world.state', ask);
+            raw = askState(model, presentYear, rootId, ask);
             worked = true;
             if (keepable) keep(store, id, atKey, 'base', raw);
         }
@@ -328,8 +349,7 @@ export function rustProjectFor(model, rootId, presentYear, config, tree) {
                     if (!had) {
                         let text = keepable ? readKept(store, id, atKey, k) : null;
                         if (text == null) {
-                            ensureWorld(model, presentYear, rootId);
-                            text = ENGINE.callText('world.state', { id, keys: [k], compact: true, ...at });
+                            text = askState(model, presentYear, rootId, { id, keys: [k], compact: true, ...at });
                             if (keepable) keep(store, id, atKey, k, text);
                             scheduleSave();
                         }

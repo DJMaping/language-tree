@@ -14,11 +14,18 @@ mod score;
 mod langs;
 mod export;
 mod cities;
+mod cityrules;
 mod standards;
 mod scripts;
 mod lost;
 mod jsonord;
 mod colonies;
+mod bilingual;
+mod rulers;
+mod gradients;
+mod refuges;
+mod migrations;
+mod placelayers;
 
 use anyhow::Result;
 
@@ -417,6 +424,68 @@ fn main() -> Result<()> {
                 eprintln!("languages peaking at {:.0}-{:.0} km2: {} ended; lifespan median {} years, quarter {}-{}", lo, hi, life.len(), life[life.len() / 2], life[life.len() / 4], life[3 * life.len() / 4]);
             }
         }
+        "bilingual" => {
+            // andah-sim bilingual <run> <year> <out.png> | andah-sim bilingual <run> all
+            let name = &args[2];
+            let land: grid::Land = prep::load("land.bin")?;
+            let run: sim::Run = prep::load(&format!("run-{name}.bin"))?;
+            if args.get(3).map(|s| s.as_str()) == Some("all") { bilingual::all(&run, &land)?; } else {
+                let yr: i32 = args[3].parse()?;
+                let k = run.snapshots.iter().position(|x| x.year == yr).ok_or_else(|| anyhow::anyhow!("no snapshot in {yr}"))?;
+                for (a, b, p, km) in bilingual::pairs(&run, &land, &run.snapshots[k]).iter().take(15) { eprintln!("{a:>22} + {b:<22} {:>10.0} speakers {:>10.0} km2", p, km); }
+                bilingual::png(&run, &land, &run.snapshots[k], std::path::Path::new(&args[4]), true)?;
+            }
+        }        "rulers" => {
+            // andah-sim rulers <run> <year> <out.png> | andah-sim rulers <run> all
+            let name = &args[2];
+            let land: grid::Land = prep::load("land.bin")?;
+            let run: sim::Run = prep::load(&format!("run-{name}.bin"))?;
+            if args.get(3).map(|s| s.as_str()) == Some("all") { rulers::all(&run, &land)?; } else {
+                let yr: i32 = args[3].parse()?;
+                let k = run.snapshots.iter().position(|x| x.year == yr).ok_or_else(|| anyhow::anyhow!("no snapshot in {yr}"))?;
+                for (a, b, p, km) in rulers::pairs(&run, &land, &run.snapshots[k]).iter().take(15) { eprintln!("{a:>22} over {b:<22} {:>10.0} people {:>10.0} km2", p, km); }
+                rulers::png(&run, &land, &run.snapshots[k], std::path::Path::new(&args[4]), true)?;
+            }
+        }
+        "gradients" => {
+            // andah-sim gradients <run> <year> <out.png> | andah-sim gradients <run> all
+            let name = &args[2];
+            let land: grid::Land = prep::load("land.bin")?;
+            let run: sim::Run = prep::load(&format!("run-{name}.bin"))?;
+            // the same languages the run was measured with (the run command's LangParams)
+            let lp = langs::LangParams { radius: run.params.radius, edge: run.params.radius * 0.8, ..Default::default() };
+            if args.get(3).map(|s| s.as_str()) == Some("all") { gradients::all(&run, &land, &lp)?; } else {
+                let yr: i32 = args[3].parse()?;
+                let k = run.snapshots.iter().position(|x| x.year == yr).ok_or_else(|| anyhow::anyhow!("no snapshot in {yr}"))?;
+                gradients::png(&run, &land, &run.snapshots[k], &lp, std::path::Path::new(&args[4]), true)?;
+            }
+        }
+        "refuges" => {
+            // andah-sim refuges <run> <year> <out.png> | andah-sim refuges <run> all
+            let name = &args[2];
+            let land: grid::Land = prep::load("land.bin")?;
+            let run: sim::Run = prep::load(&format!("run-{name}.bin"))?;
+            if args.get(3).map(|s| s.as_str()) == Some("all") { refuges::all(&run, &land)?; } else {
+                let yr: i32 = args[3].parse()?;
+                let k = run.snapshots.iter().position(|x| x.year == yr).ok_or_else(|| anyhow::anyhow!("no snapshot in {yr}"))?;
+                match refuges::png(&run, &land, &run.snapshots[k], std::path::Path::new(&args[4]), true)? {
+                    Some((ps, _, _)) => for p in ps.iter().take(15) { eprintln!("{:>24} {:<18} {:>9.0} km2", p.people, p.family, p.km2); },
+                    None => anyhow::bail!("no snapshot {} years before {yr}", refuges::WINDOW),
+                }
+            }
+        }
+        "migrations" => {
+            // andah-sim migrations <run> <year> <out.png> | andah-sim migrations <run> all
+            let name = &args[2];
+            let land: grid::Land = prep::load("land.bin")?;
+            let run: sim::Run = prep::load(&format!("run-{name}.bin"))?;
+            if args.get(3).map(|s| s.as_str()) == Some("all") { migrations::all(&run, &land)?; } else {
+                let yr: i32 = args[3].parse()?;
+                let k = run.snapshots.iter().position(|x| x.year == yr).ok_or_else(|| anyhow::anyhow!("no snapshot in {yr}"))?;
+                let st = migrations::steps(&run, &land);
+                migrations::png(&run, &land, &run.snapshots[k], &st, std::path::Path::new(&args[4]), true)?;
+            }
+        }
         "render" => {
             // andah-sim render <run name> <year> <out.png> [--plain]: one labelled map
             let name = &args[2];
@@ -453,6 +522,10 @@ fn main() -> Result<()> {
                 let (l, half, nt) = score::lang_score(&land, &ha.labels[ka], &hb.labels[kb]);
                 eprintln!("{:>6}: same family or people on {:.0}% of land; {:.0}% of land in matching languages; {half} of {nt} languages of {b} matched over half", yr, same_stock / tot * 100.0, l * 100.0);
             }
+        }
+        "placelayers" => {
+            // andah-sim placelayers: each canon city's name layers and ghost names (reads JSON only)
+            placelayers::all()?;
         }
         "lost" => {
             // andah-sim lost [run]: wordlists, causes of death and place names for the lost languages

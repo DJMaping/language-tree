@@ -51,6 +51,8 @@
   "proto-alzuria-ayuman": {
     "name": "Alzuria-Ayuman",
     "seed": "alzuria-ayuman/0001",
+    "numberBase": "quinary",
+    "numberBaseNote": "DJ, 21 Dec 2026: Alzuria-Ayuman counts in fives. Quinary-decimal, as Khmer and Wolof: six to nine are 'five one' to 'five four', the tens and hundreds by ten (lexicon/numbase.js). Its seed alone drew twenties.",
     "provisional": true,
     "lexiconSize": 2400,
     "classical": {

@@ -26,7 +26,7 @@
     "views": "node scripts/build-views.js",
     "signs": "node scripts/build-signs.js",
     "test:signs": "node scripts/test-signs.js",
-    "city-names": "node --max-old-space-size=16000 scripts/build-city-names.mjs steered",
+    "city-names": "node --max-old-space-size=32000 scripts/build-city-names.mjs steered",
     "gazetteer": "node --max-old-space-size=8000 scripts/build-gazetteer.js",
     "refresh": "node scripts/refresh.js",
     "warm": "node scripts/warm-cache.js",

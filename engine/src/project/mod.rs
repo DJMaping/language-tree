@@ -575,6 +575,8 @@ impl Project {
     fn reform_of(&self, node: &Value, cs: Option<&Value>) -> Option<f64> {
         let cs = cs?;
         if !self.frozen_for(node) { return None; }
+        // DJ's own settling year (project.js reformOf: Raledrian, 21 Dec 2026)
+        if let Some(y) = node.get("spellingSettled").and_then(|v| v.as_i64()) { return Some(y as f64); }
         let born = self.born(node);
         let from = jsmath::max(born, self.standardised_at.unwrap_or(born));
         let to = numv(cs.get("to")).unwrap_or(f64::NAN);

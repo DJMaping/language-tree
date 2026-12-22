@@ -8,20 +8,20 @@
       "changedOwners": true,
       "civilisation": "Inasara",
       "colony": "Gaeiya",
-      "daughter": "sim-36491",
+      "daughter": "sim-36643",
       "from": 1450,
       "group": "Gaeiya",
       "independence": 1545,
       "km2": 7755138.0,
       "languages": [
-        "sim-33165",
-        "sim-33169",
-        "sim-36244",
-        "sim-36308",
-        "sim-36438",
-        "sim-36450",
-        "sim-36491",
-        "sim-36501"
+        "sim-33034",
+        "sim-33038",
+        "sim-36474",
+        "sim-36594",
+        "sim-36605",
+        "sim-36643",
+        "sim-36652",
+        "sim-36957"
       ],
       "lastTagged": 1540,
       "mapsTagged": 58,
@@ -29,11 +29,11 @@
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
       "motherLanguage1765": "Emaran",
-      "motherRunLanguage": "sim-36770",
+      "motherRunLanguage": "sim-36928",
       "ownerVarieties": [
         null,
         {
-          "runLanguage": "sim-36770",
+          "runLanguage": "sim-36928",
           "variety": "Colonial Emaran"
         }
       ],
@@ -255,22 +255,42 @@
       "changedOwners": false,
       "civilisation": "Valossians",
       "colony": "Nia",
-      "daughter": "sim-36453",
+      "daughter": "sim-36608",
       "from": 1480,
       "group": "Nia",
       "independence": 1575,
       "km2": 1698193.0,
       "languages": [
-        "sim-33360",
-        "sim-33389",
-        "sim-33392",
-        "sim-33404",
-        "sim-36278",
-        "sim-36453",
-        "sim-36544",
-        "sim-36545",
-        "sim-36560",
-        "sim-36795"
+        "sim-33228",
+        "sim-33230",
+        "sim-33241",
+        "sim-33249",
+        "sim-33262",
+        "sim-35717",
+        "sim-35718",
+        "sim-35724",
+        "sim-35725",
+        "sim-35737",
+        "sim-35747",
+        "sim-35757",
+        "sim-35758",
+        "sim-35768",
+        "sim-36396",
+        "sim-36435",
+        "sim-36608",
+        "sim-36663",
+        "sim-36704",
+        "sim-36709",
+        "sim-36713",
+        "sim-36715",
+        "sim-36716",
+        "sim-36718",
+        "sim-36836",
+        "sim-36972",
+        "sim-36973",
+        "sim-36974",
+        "sim-36975",
+        "sim-36989"
       ],
       "lastTagged": 1570,
       "mapsTagged": 28,
@@ -278,7 +298,7 @@
       "motherCivilisation": "Passonians",
       "motherLanguage": "passonin",
       "motherLanguage1765": "Alqiran",
-      "motherRunLanguage": "sim-34671",
+      "motherRunLanguage": "sim-34610",
       "owners": [
         {
           "from": 1480,
@@ -347,7 +367,7 @@
       "independence": 1645,
       "km2": 1653711.0,
       "languages": [
-        "sim-36794"
+        "sim-36971"
       ],
       "lastTagged": 1640,
       "mapsTagged": 35,
@@ -355,7 +375,7 @@
       "motherCivilisation": "Yvian",
       "motherLanguage": "yvian",
       "motherLanguage1765": "Estijan",
-      "motherRunLanguage": "sim-36793",
+      "motherRunLanguage": "sim-33563",
       "owners": [
         {
           "from": 1600,
@@ -392,7 +412,7 @@
       "motherLanguage": "middle-emaran",
       "ownerVarieties": [
         {
-          "runLanguage": "sim-32175",
+          "runLanguage": "sim-32360",
           "variety": "Colonial Ashani"
         },
         null
@@ -441,9 +461,9 @@
       "independence": 1645,
       "km2": 1583077.0,
       "languages": [
-        "sim-33170",
-        "sim-33173",
-        "sim-36249"
+        "sim-33039",
+        "sim-33043",
+        "sim-36392"
       ],
       "lastTagged": 1640,
       "mapsTagged": 36,
@@ -451,7 +471,7 @@
       "motherCivilisation": "Vestorian",
       "motherLanguage": "vestorian",
       "motherLanguage1765": "Ersuckl",
-      "motherRunLanguage": "sim-34660",
+      "motherRunLanguage": "sim-34615",
       "owners": [
         {
           "from": 1480,
@@ -587,15 +607,16 @@
       "changedOwners": false,
       "civilisation": "Valossians",
       "colony": "New Misos",
-      "daughter": "sim-36451",
+      "daughter": "sim-36606",
       "from": 1450,
       "group": "New Misos",
       "independence": 1585,
       "km2": 1194741.0,
       "languages": [
-        "sim-33168",
-        "sim-36451",
-        "sim-36540"
+        "sim-33037",
+        "sim-36606",
+        "sim-36687",
+        "sim-36896"
       ],
       "lastTagged": 1580,
       "mapsTagged": 29,
@@ -603,7 +624,7 @@
       "motherCivilisation": "Passonians",
       "motherLanguage": "passonin",
       "motherLanguage1765": "Alqiran",
-      "motherRunLanguage": "sim-34671",
+      "motherRunLanguage": "sim-34610",
       "owners": [
         {
           "from": 1450,
@@ -1629,7 +1650,7 @@
       "independence": 1680,
       "km2": 81914.0,
       "languages": [
-        "sim-36782"
+        "sim-36959"
       ],
       "lastTagged": 1675,
       "mapsTagged": 6,
@@ -1637,14 +1658,14 @@
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
       "motherLanguage1765": "Lycroan",
-      "motherRunLanguage": "sim-34147",
+      "motherRunLanguage": "sim-34031",
       "ownerVarieties": [
         {
-          "runLanguage": "sim-34147",
+          "runLanguage": "sim-34031",
           "variety": "Colonial Lycroan"
         },
         {
-          "runLanguage": "sim-34147",
+          "runLanguage": "sim-34031",
           "variety": "Colonial Lycroan"
         }
       ],
@@ -1833,7 +1854,7 @@
       "motherLanguage": "middle-emaran",
       "ownerVarieties": [
         {
-          "runLanguage": "sim-34661",
+          "runLanguage": "sim-34587",
           "variety": "Colonial Sianan"
         },
         null
@@ -3123,7 +3144,7 @@
       "motherCivilisation": "Emaran",
       "motherLanguage": "middle-emaran",
       "motherLanguage1765": "Emaran",
-      "motherRunLanguage": "sim-36770",
+      "motherRunLanguage": "sim-36928",
       "owners": [
         {
           "from": 1595,
@@ -3345,7 +3366,7 @@
       "motherCivilisation": "Yvian",
       "motherLanguage": "yvian",
       "motherLanguage1765": "Estijan",
-      "motherRunLanguage": "sim-36793",
+      "motherRunLanguage": "sim-33563",
       "owners": [
         {
           "from": 1515,

@@ -127,6 +127,12 @@
       "tempC": 4.0,
       "treeCover": 0.5
     },
+    "dabdan": {
+      "highGround": 0.0,
+      "km2": 14804.0,
+      "tempC": 16.0,
+      "treeCover": 0.35
+    },
     "dahen": {
       "highGround": 0.0,
       "km2": 2116882.0,
@@ -433,12 +439,6 @@
       "tempC": 12.4,
       "treeCover": 0.25
     },
-    "iapima": {
-      "highGround": 0.0,
-      "km2": 12127.0,
-      "tempC": 4.0,
-      "treeCover": 0.5
-    },
     "iarevan": {
       "highGround": 0.0,
       "km2": 3038193.0,
@@ -559,12 +559,6 @@
       "tempC": 16.1,
       "treeCover": 0.1
     },
-    "kinsamfer": {
-      "highGround": 0.0,
-      "km2": 107795.0,
-      "tempC": 10.0,
-      "treeCover": 0.6
-    },
     "kizuran-estijan": {
       "highGround": 0.2,
       "km2": 360859.0,
@@ -597,7 +591,7 @@
     },
     "kutone": {
       "highGround": 0.0,
-      "km2": 547912.0,
+      "km2": 537838.0,
       "tempC": 4.0,
       "treeCover": 0.5
     },
@@ -949,6 +943,12 @@
       "tempC": 26.0,
       "treeCover": 0.9
     },
+    "sintfghan": {
+      "highGround": 0.0,
+      "km2": 34460.0,
+      "tempC": 4.0,
+      "treeCover": 0.5
+    },
     "sivosan": {
       "highGround": 0.0,
       "km2": 813804.0,
@@ -1021,11 +1021,17 @@
       "tempC": 22.3,
       "treeCover": 0.36
     },
+    "therna": {
+      "highGround": 0.0,
+      "km2": 31814.0,
+      "tempC": 15.0,
+      "treeCover": 0.39
+    },
     "tinikakon": {
       "highGround": 0.0,
-      "km2": 13065.0,
-      "tempC": 4.0,
-      "treeCover": 0.5
+      "km2": 34856.0,
+      "tempC": 10.0,
+      "treeCover": 0.44
     },
     "tivela": {
       "highGround": 0.0,
@@ -1125,9 +1131,9 @@
     },
     "warumesiy": {
       "highGround": 0.0,
-      "km2": 24170.0,
-      "tempC": 5.3,
-      "treeCover": 0.48
+      "km2": 35268.0,
+      "tempC": 7.8,
+      "treeCover": 0.45
     },
     "xia": {
       "highGround": 0.0,

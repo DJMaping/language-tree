@@ -24,7 +24,7 @@ function lineLaws(project, st) {
         const rules = cur.changeSet.rules.filter((r) => r.year == null || r.year <= until);
         out.unshift(...rules.map((r) => ({ id: r.id, label: r.label ?? r.template ?? r.id, year: r.year ?? null, stage: cur.node?.name ?? cur.langId })));
         until = cur.node?.born ?? until;
-        cur = project.stateOf(cur.parentId);
+        cur = cur.parentId ? project.stateOf(cur.parentId) : null;   // the proto has no mother: the Rust world refuses to be asked for one
     }
     return out;
 }
@@ -60,6 +60,7 @@ export async function render(el, ctx) {
     const rootNode = model.byId.get(state.root);
     if (!rootNode) return;
     await new Promise((r) => setTimeout(r, 20));
+    if (model.byId.get(state.root) !== rootNode) return;   // another family chosen meanwhile: its own render draws it
     const out = el.querySelector('#ed-out');
     try {
         const project = projectFor(model, state.root, presentYear);

@@ -40,7 +40,9 @@ export async function loadEngine({ bytes = null, math = 'host', read = null } = 
     let ex = null;
     let stages = new WeakMap();
     let nextStage = 0;
+    let instance = 0;
     const start = () => {
+        instance += 1;
         ex = new WebAssembly.Instance(module, { math: MATH, host: { read: hostRead } }).exports;
         ex.andah_host_math(math === 'node' ? 0 : 1);
         stages = new WeakMap();
@@ -77,7 +79,9 @@ export async function loadEngine({ bytes = null, math = 'host', read = null } = 
         try {
             status = ex.andah_call(np, nl, ip, il);
         } catch (err) {
-            const msg = out();
+            // a panic leaves its message there; any other trap (memory, the stack) leaves the last call's answer, which is no message
+            const left = out();
+            const msg = /^[[{"]/.test(left) ? '' : left;
             start();
             throw new Error(`engine ${name}: ${msg || err.message}`);
         }
@@ -99,6 +103,8 @@ export async function loadEngine({ bytes = null, math = 'host', read = null } = 
 
     return {
         call,
+        /** Which instance this is: it goes up when a trap or `reset` starts a fresh one, with nothing open in it. */
+        instance: () => instance,
         callText,
         /** The instance's memory now (it only grows). */
         memoryBytes: () => ex.memory.buffer.byteLength,

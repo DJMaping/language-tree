@@ -28,6 +28,8 @@ pub mod placenames;
 pub mod naming;
 pub mod numbase;
 pub mod colour;
+// lexicon/regional (21 Dec 2026)
+pub mod regional;
 // lexicon/{replacement, colexify}
 pub mod replacement;
 pub mod colexify;
@@ -45,3 +47,4 @@ pub mod relics;
 pub mod holy_grammar;
 // --- lexicon/slang (export-slang.mjs) ---
 pub mod slang;
+pub mod kinship;
