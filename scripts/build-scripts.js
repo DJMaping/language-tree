@@ -3,6 +3,10 @@
  * step 3: the Alzurian line end to end, for DJ to judge).
  *
  *   node scripts/build-scripts.js          -> data/scripts.json
+ *   node scripts/build-scripts.js --only nemila[,...]
+ *                                          put these stages into data/scripts.json and leave every other as it is
+ *                                          (the scripts are kept while the words change, data/scripts-keep.json);
+ *                                          a stage's parents must be in the list too
  *
  * Each stage is the stage before it under a few dated changes to its shapes
  * (js/engine/script/evolve.js) or a new people taking it up by the first
@@ -386,6 +390,24 @@ const DAHEN = [
         changes: [['print', 'the full forms kept in the modern face: Sanagara did not cut its signs down as Dahe did', 'Taiwan and Hong Kong kept the traditional characters; Japan cut only a few']] },
 ];
 
+/**
+ * The sixth invention: Nemila (DJ, 22 Dec 2026, "Yes, Nemila from about
+ * 1150"), the script Iainoan had before Passonin, named with the language's
+ * own word for writing. A people with no scripted neighbour draws its own,
+ * word-signs that also stand for syllables, cut in wood and stone for the
+ * temples and the tribute, as the Maya script and Rongorongo were. Tavalan
+ * rule ends it: Kallimethra brings Passonin from 1440, the two are written
+ * side by side, and the last Nemila is cut about 1590 (`until`), as the last
+ * Maya books were written some generations after the conquest.
+ */
+const NEMILA = [
+    { id: 'nemila', name: 'Nemila script', year: 1150, until: 1590, lang: 'iainoan', op: 'invent', type: 'logosyllabic', ductus: 'incised', direction: 'ttb', vary: 0.05, byUse: true, separator: 'none',
+        note: 'the Iainoan word for writing; cut in wood and stone for the temples and the tribute (DJ, 22 Dec 2026). Written beside Passonin from 1440, given up about 1590',
+        after: [['simplify', { maxStrokes: 7 }]],
+        afterChanges: [['rebus', 'each sign read for its first syllable as well as its word, so that names and endings could be written', 'the Maya syllable signs, most of them cut down from word-signs'],
+            ['incised', 'the outlines of the pictures cut with a point in wood and stone, in columns, each curve a few short cuts', 'Rongorongo, cut in wood with a shark\'s tooth or obsidian; the glyphs of the Maya stelae']] },
+];
+
 const USERS = {
     'ema-mod': [{ lang: 'lastnu', from: 1700, note: 'Lastnu writes with the script of southern Ayuma (DJ, 28 Oct 2026)' }],
     'lyc-old': [{ lang: 'hadan', from: 800, note: 'Hadan uses the Lycroan script (DJ, 30 Oct 2026)' }],
@@ -527,7 +549,10 @@ const STEP = {
 
 const stages = new Map();
 const NEUTRAL = { aspect: 1, slant: 0, round: 0, headline: false, tall: 0 };
-for (const spec of [...LINE, ...QUIAN, ...OWN, ...AREOIX, ...ESTIJAN, ...DAHEN, ...COUNTRIES]) {
+const onlyAt = process.argv.indexOf('--only');
+const ONLY = onlyAt > 0 ? new Set(process.argv[onlyAt + 1].split(',')) : null;
+for (const spec of [...LINE, ...QUIAN, ...OWN, ...AREOIX, ...NEMILA, ...ESTIJAN, ...DAHEN, ...COUNTRIES]) {
+    if (ONLY && !ONLY.has(spec.id)) continue;
     const state = stateInWorld(spec.lang, spec.stateYear ?? spec.year);
     if (!state) { console.error(`${spec.id}: no state for ${spec.lang} in ${spec.year}`); continue; }
     const rng = derive(SEED, spec.id);
@@ -562,6 +587,7 @@ for (const spec of [...LINE, ...QUIAN, ...OWN, ...AREOIX, ...ESTIJAN, ...DAHEN, 
     let stage;
     if (spec.op === 'invent') {
         stage = inventScript({ id: spec.id, name: spec.name, year: spec.year, state, rng, ductus: spec.ductus, direction: spec.direction, frame: spec.frame, vary: spec.vary, byUse: spec.byUse });
+        if (spec.type) stage.type = spec.type;   // signs read for their sounds from the start
     } else {
         const parent = stages.get(spec.parent);
         if (!parent) { console.error(`${spec.id}: no parent ${spec.parent}`); continue; }
@@ -687,7 +713,7 @@ for (const spec of [...LINE, ...QUIAN, ...OWN, ...AREOIX, ...ESTIJAN, ...DAHEN, 
      * dots), then the space, which medieval scribes introduced and print
      * fixed.
      */
-    stage.separator = spec.year >= 700 || typed ? 'space' : stage.ductus === 'chisel' || stage.ductus === 'stylus' ? 'dot' : 'none';
+    stage.separator = spec.separator ?? (spec.year >= 700 || typed ? 'space' : stage.ductus === 'chisel' || stage.ductus === 'stylus' ? 'dot' : 'none');
     /**
      * Numerals: tallies for one to four, as every early script had them;
      * five, ten, a hundred and a thousand by the first letter of the word
@@ -729,7 +755,7 @@ for (const spec of [...LINE, ...QUIAN, ...OWN, ...AREOIX, ...ESTIJAN, ...DAHEN, 
     }
     stage.numerals = numerals.map((n) => ({ ...n, glyph: typed ? typeset(n.glyph, { maxStrokes: 6 }) : n.glyph }));
     stage.note = spec.note ?? null;
-    stage.users = [{ lang: spec.lang, from: spec.year }, ...(USERS[spec.id] || [])];
+    stage.users = [{ lang: spec.lang, from: spec.year, ...(spec.until ? { until: spec.until } : {}) }, ...(USERS[spec.id] || [])];
     stages.set(spec.id, stage);
     console.log(`${spec.id.padEnd(14)} ${String(spec.year).padStart(6)}  ${stage.type.padEnd(13)} ${stage.direction.padEnd(4)} ${stage.ductus.padEnd(8)} ${String(stage.signs.length).padStart(3)} signs  ${byId.get(spec.lang)?.name ?? spec.lang}`);
 }
@@ -745,7 +771,7 @@ for (const spec of [...LINE, ...QUIAN, ...OWN, ...AREOIX, ...ESTIJAN, ...DAHEN, 
  * are faces of one Latin script. A change of line is a change of script
  * (build-script-history.js).
  */
-const OP = new Map([...LINE, ...QUIAN, ...OWN, ...AREOIX, ...ESTIJAN, ...DAHEN, ...COUNTRIES].map((sp) => [sp.id, sp.op]));
+const OP = new Map([...LINE, ...QUIAN, ...OWN, ...AREOIX, ...NEMILA, ...ESTIJAN, ...DAHEN, ...COUNTRIES].map((sp) => [sp.id, sp.op]));
 for (const st of stages.values()) {
     let s = st;
     while (s.parent && !['invent', 'adopt', 'logo-adopt'].includes(OP.get(s.id)) && !(OP.get(s.id) === 'logo' && !stages.get(s.parent))) s = stages.get(s.parent);
@@ -884,5 +910,13 @@ const out = {
         numerals: (s.numerals || []).map((n) => ({ value: n.value, origin: n.origin, path: toPath(n.glyph, s.ductus, 100), box: inkBox(n.glyph), strokes: round2(n.glyph.strokes), ...(n.own ? { own: true } : {}) })),
     })),
 };
+if (ONLY) {
+    // the stages asked for go into the file in their places, the rest stay as they are
+    const was = JSON.parse(fs.readFileSync(path.join(root, 'data/scripts.json'), 'utf8'));
+    const made = new Map(out.stages.map((s) => [s.id, s]));
+    out.stages = [...was.stages.map((s) => { const m = made.get(s.id); made.delete(s.id); return m || s; }), ...made.values()];
+    const at = new Map([...OP.keys()].map((id, i) => [id, i]));
+    out.stages.sort((a, b) => at.get(a.id) - at.get(b.id));
+}
 fs.writeFileSync(path.join(root, 'data/scripts.json'), JSON.stringify(out));
 console.log(`Wrote data/scripts.json: ${out.stages.length} stages.`);

@@ -74,7 +74,7 @@ let kept = 0;
 const stages = data.stages;
 const byId = new Map(stages.map((s) => [s.id, s]));
 const want = process.argv.slice(2);
-const tips = stages.filter((s) => !stages.some((x) => x.parent === s.id));
+const tips = stages.filter((s) => !stages.some((x) => x.parent === s.id) && s.users.some((u) => u.until == null));
 const chosen = want.length ? want.map((id) => byId.get(id)).filter(Boolean) : tips;
 
 const strokesOf = (sign, upper = false) => (upper ? sign.upperStrokes : sign.strokes) || (sign.d ? decodeStrokes(sign.d).strokes : null);

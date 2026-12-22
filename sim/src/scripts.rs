@@ -101,7 +101,7 @@ fn load_hist() -> Result<Hist> {
     // roots in order of first appearance, hue per root; lines of a root in year order get lightness/hue steps
     let mut ids: Vec<(String, Value)> = lines_v.into_iter().collect();
     ids.sort_by_key(|(k, l)| (l["year"].as_i64().unwrap_or(0), k.clone()));
-    let hues: HashMap<&str, f32> = [("alz-proto", 215.0), ("qu-proto", 22.0), ("dah-proto", 135.0), ("are-proto", 290.0)].into_iter().collect();
+    let hues: HashMap<&str, f32> = [("alz-proto", 215.0), ("qu-proto", 22.0), ("dah-proto", 135.0), ("are-proto", 290.0), ("nemila", 45.0)].into_iter().collect();
     let mut seen: HashMap<String, usize> = HashMap::new();
     let index: HashMap<String, usize> = ids.iter().enumerate().map(|(i, (k, _))| (k.clone(), i)).collect();
     let mut lines = vec![];
