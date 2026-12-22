@@ -7,6 +7,7 @@
 // browser modules (they are DOM-free) and asserts against them.
 
 import { changeValue } from '../js/views/change-map.js';
+import { runsOf, townName } from '../js/views/sim-map-data.js';
 import { rulings, oneWordFor } from '../js/engine/lexicon/academy.js';
 import { parseWord } from '../js/engine/features.js';
 import { validateDoc } from '../js/validate.js';
@@ -236,6 +237,16 @@ ok(modelOf([{ id: 'x', name: 'X', born: 1000, died: 1500, diverged: true, popula
     eq(at('child', 2, 1100), 'not', 'a change yet to come has not happened');
     eq(at('child', 2, 1300), 'in the last 300 years', 'and is recent once it has');
     eq(at('nobody', 0, 1300), 'no record', 'an unmeasured language says so');
+}
+
+// --- the clickable maps ----------------------------------------------------
+
+{
+    eq(runsOf([{ year: 0, name: 'A' }, { year: 100, name: 'A' }, { year: 200, name: 'B' }, { year: 300, name: 'A' }]).map((r) => `${r.name} ${r.from}-${r.to}`).join(), 'A 0-100,B 200-200,A 300-300', 'centuries of one speech join, a return starts again');
+    const town = { names: [{ century: 100, name: 'Old' }, { century: 500, name: 'New' }] };
+    eq(townName(town, 0), null, 'a town has no name before its first');
+    eq(townName(town, 499)?.name, 'Old', 'a name holds until the next');
+    eq(townName(town, 500)?.name, 'New', 'and changes with it');
 }
 
 // --- report ---------------------------------------------------------------

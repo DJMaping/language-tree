@@ -8,6 +8,7 @@
  */
 
 import { esc } from '../views.js';
+import { mapHtml, mountMap } from './sim-map.js';
 
 let DATA = null;
 let timer = null;
@@ -44,7 +45,7 @@ export async function render(el, ctx) {
         <span class="hint">${Math.round(Y.ruledShare * 100)}% of everyone lives inside a state; ${Math.round(Y.foreignShare * 100)}% is ruled by speakers of another family.</span>
       </div>
       <div class="views-main">
-        <img src="data/sim/rulers/${esc(Y.file)}" alt="Map of rulers and ruled in ${yearLabel(Y.year)}" style="max-width:100%;image-rendering:pixelated;border-radius:4px">
+        ${mapHtml(`data/sim/rulers/${Y.file}`, `Map of rulers and ruled in ${yearLabel(Y.year)}`)}
         <div class="hint">Colour: what the people speak, strong inside a state and pale outside one. Dots: the rulers speak another family's language, and the dots are in theirs (what the elite spoke over what the commoners spoke). Dark lines: where rule changes hands. Where a dark line runs through one colour, or a change of colour has no line, the border of rule and the border of speech disagree. From the history simulation, on your yearly maps' states.</div>
         <div style="margin:8px 0">${DATA.families.map((f) => `<span style="margin-right:10px;white-space:nowrap">${swatch(f.name)} ${esc(f.name)}</span>`).join('')}</div>
         <div class="views-split">
@@ -59,6 +60,7 @@ export async function render(el, ctx) {
           </div>
         </div>
       </div>`;
+    mountMap(el, ctx, { year: Y.year, key: 'ru' });
     const go = (i) => { state.k = i; render(el, ctx); };
     el.querySelector('#ru-year').addEventListener('input', (e) => go(+e.target.value));
     el.querySelector('#ru-spark').addEventListener('click', (e) => { const i = e.target.getAttribute('data-k'); if (i != null) go(+i); });

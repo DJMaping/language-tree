@@ -9,6 +9,7 @@
  */
 
 import { esc } from '../views.js';
+import { mapHtml, mountMap } from './sim-map.js';
 
 let DATA = null;
 let timer = null;
@@ -44,7 +45,7 @@ export async function render(el, ctx) {
         <span class="hint">${Math.round(Y.bilingualShare * 100)}% of everyone lives in a bilingual place (${Math.round(Y.bilingualKm2).toLocaleString()} km²).</span>
       </div>
       <div class="views-main">
-        <img src="data/sim/bilingual/${esc(Y.file)}" alt="Map of bilingual places in ${yearLabel(Y.year)}" style="max-width:100%;image-rendering:pixelated;border-radius:4px">
+        ${mapHtml(`data/sim/bilingual/${Y.file}`, `Map of bilingual places in ${yearLabel(Y.year)}`)}
         <div class="hint">Stripes: a place where two languages are spoken. The thinner stripe is the second language, and the wider it is, the more people speak it. Pale: one language. A place is bilingual when at least ${Math.round(DATA.minShare * 100)}% of its people speak a second language from the history simulation.${Y.year === 1765 ? ' The 1765 map is drawn to match your 1765 map, which has hard borders, so it shows far fewer mixed places than 1700.' : ''}</div>
         <div style="margin:8px 0">${DATA.families.map((f) => `<span style="margin-right:10px;white-space:nowrap">${swatch(f.name)} ${esc(f.name)}</span>`).join('')}</div>
         <div class="views-split">
@@ -59,6 +60,7 @@ export async function render(el, ctx) {
           </div>
         </div>
       </div>`;
+    mountMap(el, ctx, { year: Y.year, key: 'bi' });
     const go = (i) => { state.k = i; render(el, ctx); };
     el.querySelector('#bi-year').addEventListener('input', (e) => go(+e.target.value));
     el.querySelector('#bi-spark').addEventListener('click', (e) => { const i = e.target.getAttribute('data-k'); if (i != null) go(+i); });

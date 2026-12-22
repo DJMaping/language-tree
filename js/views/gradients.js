@@ -10,6 +10,7 @@
  */
 
 import { esc } from '../views.js';
+import { mapHtml, mountMap } from './sim-map.js';
 
 let DATA = null;
 let timer = null;
@@ -55,7 +56,7 @@ export async function render(el, ctx) {
         <label>Family <select id="gr-fam">${names.map((n) => `<option${n === state.fam ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
       </div>
       <div class="views-main">
-        <img src="data/sim/gradients/${esc(Y.file)}" alt="Dialect gradients in ${yearLabel(Y.year)}" style="max-width:100%;image-rendering:pixelated;border-radius:4px">
+        ${mapHtml(`data/sim/gradients/${Y.file}`, `Dialect gradients in ${yearLabel(Y.year)}`)}
         <div class="hint">Within each people the colour turns as its speech changes from place to place: a smooth blend is a dialect chain, where neighbours understand each other but the ends do not (as across the Romance and Slavic lands before schools); a flat colour is a levelled standard. Dark line: neighbouring places whose speech is too far apart to be one language. Grey line: a bundle of isoglosses inside one language. Each people is coloured on its own scale, so colours compare within a people, not between two.</div>
         <div style="margin:8px 0">${DATA.families.map((f) => `<span style="margin-right:10px;white-space:nowrap">${swatch(f.name)} ${esc(f.name)}</span>`).join('')}</div>
         <div class="views-split">
@@ -71,6 +72,7 @@ export async function render(el, ctx) {
           </div>
         </div>
       </div>`;
+    mountMap(el, ctx, { year: Y.year, key: 'gr' });
     const go = (i) => { state.k = i; render(el, ctx); };
     el.querySelector('#gr-year').addEventListener('input', (e) => go(+e.target.value));
     el.querySelector('#gr-fam').addEventListener('change', (e) => { state.fam = e.target.value; render(el, ctx); });
