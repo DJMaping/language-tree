@@ -88,7 +88,11 @@ function seaReach(year, scale) {
 /** What a language wrote in a year, from the script history (null where it wrote nothing, or there is no history). */
 function scriptIn(langId, year) {
     if (!store?.scripts || !langId) return null;
-    try { return scriptOf(store.scripts, langId, year, (id) => modelRef?.byId.get(id)?.parentId); } catch { return null; }
+    try {
+        const sc = scriptOf(store.scripts, langId, year, (id) => modelRef?.byId.get(id)?.parentId);
+        const beside = sc && store.scripts.history?.languages?.[langId]?.find((e) => e.year === sc.since)?.beside;
+        return beside ? { ...sc, beside } : sc;
+    } catch { return null; }
 }
 
 /** The dated sound changes, read only when a map of one is asked for. */
@@ -413,7 +417,9 @@ function coastOf(F, w, h) {
 /** How a language came by its script, for a tooltip or a legend. */
 function scriptHow(sc) {
     const who = modelRef?.byId.get(sc.via)?.name ?? sc.via;
-    return sc.reason === 'family' ? `the script of ${who}` : sc.reason === 'religion' ? `with ${who}` : sc.reason === 'rule' ? `under ${who}` : sc.reason === 'colony' ? `as its colonisers, ${who}` : sc.reason === 'state' ? `beside ${who}` : `from ${who}`;
+    const how = sc.reason === 'family' ? `the script of ${who}` : sc.reason === 'religion' ? `with ${who}` : sc.reason === 'rule' ? `under ${who}` : sc.reason === 'colony' ? `as its colonisers, ${who}` : sc.reason === 'state' ? `beside ${who}` : `from ${who}`;
+    // the script before it was a people's own and lived on beside it for a time (Nemila beside Passonin)
+    return sc.beside ? `${how}; both written from ${label(sc.beside)}` : how;
 }
 
 /** A language the simulation made, which the tree has not got. */
@@ -464,9 +470,9 @@ function soundChoices(views) {
 /**
  * One colour per script, kindred scripts alike: a hue band per invention
  * (the Alzurian scripts warm, the Quian green, the Dahen blue, the Arten
- * violet), the lines of one invention spread across its band by age.
+ * violet, Nemila cream), the lines of one invention spread across its band by age.
  */
-const SCRIPT_BANDS = { 'alz-proto': [320, 75], 'qu-proto': [90, 165], 'dah-proto': [195, 255], 'are-proto': [275, 310] };
+const SCRIPT_BANDS = { 'alz-proto': [320, 75], 'qu-proto': [90, 165], 'dah-proto': [195, 255], 'are-proto': [275, 310], nemila: [48, 48, 0.55, 0.84] };
 let scriptPalette = null;
 function scriptRgb(cat) {
     if (cat == null) return [66, 69, 76];
@@ -478,11 +484,11 @@ function scriptRgb(cat) {
         for (const [id, l] of Object.entries(lines)) (byRoot[l.root] = byRoot[l.root] || []).push([id, l.year]);
         for (const [root, arr] of Object.entries(byRoot)) {
             arr.sort((a, b) => a[1] - b[1]);
-            const [h0, h1] = SCRIPT_BANDS[root] || [30, 50];
+            const [h0, h1, sat = 0.5, light = 0.5] = SCRIPT_BANDS[root] || [30, 50];
             arr.forEach(([id], i) => {
                 const t = arr.length > 1 ? i / (arr.length - 1) : 0.5;
                 const h = (h0 + ((h1 - h0 + 360) % 360) * t) % 360;
-                scriptPalette.set(id, hsl(h, 0.5 + 0.15 * (i % 2), 0.5 + 0.08 * ((i >> 1) % 2)));
+                scriptPalette.set(id, hsl(h, sat + 0.15 * (i % 2), light + 0.08 * ((i >> 1) % 2)));
             });
         }
     }

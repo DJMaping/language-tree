@@ -86,7 +86,7 @@ for (const s of stages.filter((x) => (x.ductus === 'type' || x.ductus === 'roman
 
 // ── Every word written in full ─────────────────────────────────────────────
 console.log('── Writing ──');
-const tips = stages.filter((s) => !stages.some((x) => x.parent === s.id));
+const tips = stages.filter((s) => !stages.some((x) => x.parent === s.id) && s.users.some((u) => u.until == null));
 for (const s of tips) {
     for (const u of s.users) {
         if (u.lang === 'lastnu') continue;
@@ -117,8 +117,16 @@ for (const id of ['emaran', 'lycroan', 'passonin', 'casan', 'standard-dahen', 's
     const words = writePassage(sc.stage, st, t.sentences[0].words);
     ok(`${id}: the passage is written`, words.length >= 3, `${words.length} words`);
 }
-const own = stages.flatMap((s) => s.users.map((u) => u.lang)).filter((id) => langs.get(id)?.died == null);
+const own = stages.flatMap((s) => s.users.filter((u) => u.until == null).map((u) => u.lang)).filter((id) => langs.get(id)?.died == null);
 ok('a language with a script of its own writes it', own.every((id) => scriptOf(data, id, 1765, parentOf)?.via === id));
+
+const nem = byId.get('nemila');
+if (nem) {
+    const withHist = { ...data, history: JSON.parse(fs.readFileSync(path.join(root, 'data/history/script-history.json'), 'utf8')) };
+    const at = (y) => scriptOf(withHist, 'iainoan', y, parentOf)?.stage;
+    ok('Nemila: no script before 1150, Nemila to 1589, Passonin after', !at(1149) && at(1150)?.id === 'nemila' && at(1589)?.id === 'nemila' && at(1590)?.line === 'pas-old' && at(1765)?.line === 'pas-old');
+    ok('Nemila: given up without the history too', scriptOf(data, 'iainoan', 1300, parentOf)?.stage.id === 'nemila' && scriptOf(data, 'iainoan', 1600, parentOf)?.stage.id !== 'nemila');
+}
 
 // ── The script history ─────────────────────────────────────────────────────
 console.log('── The script history ──');

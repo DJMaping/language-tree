@@ -29,7 +29,7 @@ export async function renderSpecimens(body, { stages, model, state, open }) {
     }
     const byId = new Map(stages.map((s) => [s.id, s]));
     const rootOf = (s) => { let r = s; while (r.parent && byId.has(r.parent)) r = byId.get(r.parent); return r; };
-    const tips = stages.filter((s) => !stages.some((x) => x.parent === s.id));
+    const tips = stages.filter((s) => !stages.some((x) => x.parent === s.id) && s.users.some((u) => u.until == null));   // (a script given up, as Nemila, is no face of 1765)
     state.spWords ??= WORDS.join(' ');
     const glosses = state.spWords.split(/[\s,]+/).filter(Boolean);
     const gi = new Map(VIEWS.glosses.map((g, i) => [g, i]));
