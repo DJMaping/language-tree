@@ -200,7 +200,7 @@ for (const id of [...usedLangs].sort()) {
 const families = Object.fromEntries([...agree].sort(([a], [b]) => a.localeCompare(b)).map(([f, [n, of]]) => [f, { names: of, alike: +(n / of).toFixed(3) }]));
 const out = {
     _readme: 'Built by scripts/build-gazetteer.js (npm run gazetteer) for the Views window\'s Place names: every canon city read in its country\'s official languages (how it is said, the letters the language never writes, syllables its rules forbid, bits per letter under its letter trigrams) and the three living languages it looks most like. Rerun after editing the chart or the canon cities. Changes no word.',
-    docHash: crypto.createHash('sha1').update(raw).digest('hex').slice(0, 12),
+    docHash: crypto.createHash('sha1').update(raw.replace(/\r/g, '')).digest('hex').slice(0, 12),
     // how many living languages each name was set against
     candidates: langs.size,
     languages, states, families,
