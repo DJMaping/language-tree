@@ -9,7 +9,7 @@ use crate::phonology::tidy;
 use crate::rng::derive;
 use crate::speech::{stress, synth};
 use crate::types::{truthy, Entry, Ph, Phonotactics, Phoneme};
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use serde_json::{json, Value};
 use std::sync::Arc;
 

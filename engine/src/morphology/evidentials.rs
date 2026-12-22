@@ -12,7 +12,7 @@ use crate::morphology::paradigm::{cell_id_of, is_paradigm_entry, make_ending, pa
 use crate::phonology::phonotactics::{repair_hiatus, PtView};
 use crate::rng::Rng;
 use crate::types::{truthy, Cell, Entry, Paradigm, Rest, Word};
-use indexmap::IndexSet;
+use crate::fx::IndexSet;
 use serde_json::{json, Map, Value};
 
 pub const EVIDENTIAL_VALUES: [&str; 3] = ["none", "indirect only", "direct and indirect"];

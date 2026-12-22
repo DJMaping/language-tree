@@ -8,9 +8,9 @@ use crate::jsmath;
 use crate::phonology::phonotactics::{assign_stress, syllabify, PtView, Syll};
 use crate::rng::Rng;
 use crate::types::{truthy, Entry, Ph, Phoneme};
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use serde_json::{json, Map, Value};
-use std::collections::HashMap;
+use crate::fx::HashMap;
 use std::sync::{Arc, OnceLock};
 
 fn data() -> &'static Value {
@@ -69,7 +69,7 @@ pub fn measure(st: &PoState) -> Measures {
     let rule = rule_of(st);
     let content: Vec<&Entry> = live(st.entries).filter(|e| ["n", "v", "adj"].contains(&e.pos.as_str())).collect();
     let (mut t, mut l) = (0usize, 0usize);
-    let mut rhymes: IndexMap<String, usize> = IndexMap::new();
+    let mut rhymes: IndexMap<String, usize> = IndexMap::default();
     for e in &content {
         if e.form.iter().any(|p| is_v(p) && toned(p)) { t += 1; }
         if e.form.iter().any(|p| is_v(p) && long(p)) { l += 1; }
@@ -416,7 +416,7 @@ pub fn poem(st: &PoState, say: &dyn Fn(&str) -> Result<Value, String>, seed: &dy
     let dev = match device { Some(d) if info.eligible.iter().any(|e| e == d) => d.to_string(), _ => info.device.clone() };
     let form = form_of(&dev, &info);
     let by = crate::lexicon::calendar::words_by(st.entries);
-    let mut pos: HashMap<&str, &str> = HashMap::new();
+    let mut pos: HashMap<&str, &str> = HashMap::default();
     for e in st.entries { pos.insert(e.id.as_str(), e.pos.as_str()); }
     let (theme_id, title, mut lines, size) = if dev == "parallel" {
         (json!("parallel"), json!("Couplets"), compose_couplets(st, &pos, say, seed, &by), None)

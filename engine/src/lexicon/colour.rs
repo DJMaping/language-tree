@@ -8,7 +8,7 @@ use crate::lexicon::roots::class_of;
 use crate::phonology::phonotactics::{repair_hiatus, syllabify, PtView};
 use crate::rng::Rng;
 use crate::types::{truthy, Entry, Ph};
-use indexmap::{IndexMap, IndexSet};
+use crate::fx::{IndexMap, IndexSet};
 use serde_json::{json, Value};
 
 pub const PRIMARY: [&str; 6] = ["white", "black", "red", "green", "yellow", "blue"];
@@ -143,7 +143,7 @@ pub fn plan_colour_growth(entries: &[Entry], rng_for: &dyn Fn(&str) -> Rng, o: &
 
 /// `keepColoursOnStage(events, entries)`.
 pub fn keep_colours_on_stage(events: &[Value], entries: &[Entry]) -> Vec<Value> {
-    let mut by_id: IndexMap<&str, &Entry> = IndexMap::new();
+    let mut by_id: IndexMap<&str, &Entry> = IndexMap::default();
     for e in entries { by_id.insert(e.id.as_str(), e); }
     let get = |v: Option<&Value>| -> Option<&Entry> { v.and_then(|x| x.as_str()).and_then(|k| by_id.get(k).copied()) };
     let para = |e: &Entry| truthy(e.get("paradigm"));

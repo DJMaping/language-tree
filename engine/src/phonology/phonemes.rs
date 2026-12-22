@@ -2,7 +2,7 @@
 use crate::js::cmp16;
 use crate::jsmath;
 use crate::types::{ConsF, Entry, Ph, PhType, Phoneme};
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 
 const PLACES: [&str; 13] = ["bilabial", "labiodental", "dental", "alveolar", "postalveolar", "alveolopalatal", "retroflex", "palatal", "velar", "labiovelar", "uvular", "pharyngeal", "glottal"];
 const OBSTRUENT: [&str; 3] = ["stop", "affricate", "fricative"];
@@ -70,10 +70,10 @@ pub fn phonemic_consonants(entries: &[Entry]) -> (Vec<Ph>, IndexMap<String, Allo
 
 /// The same over (retired, form) pairs: what the JS reads of each entry.
 pub fn phonemic_consonants_of<'a>(entries: impl IntoIterator<Item = (bool, &'a [Ph])>) -> (Vec<Ph>, IndexMap<String, Allophone>) {
-    let mut count: IndexMap<String, f64> = IndexMap::new();
-    let mut places: IndexMap<String, IndexMap<String, f64>> = IndexMap::new();
-    let mut ph_of: IndexMap<String, Ph> = IndexMap::new();
-    let mut all: IndexMap<String, f64> = IndexMap::new();
+    let mut count: IndexMap<String, f64> = IndexMap::default();
+    let mut places: IndexMap<String, IndexMap<String, f64>> = IndexMap::default();
+    let mut ph_of: IndexMap<String, Ph> = IndexMap::default();
+    let mut all: IndexMap<String, f64> = IndexMap::default();
     let mut total = 0.0;
     for (retired, form) in entries {
         if retired { continue; }
@@ -81,7 +81,7 @@ pub fn phonemic_consonants_of<'a>(entries: impl IntoIterator<Item = (bool, &'a [
             let ph = &form[i];
             if ph.kind != PhType::C { continue; }
             let w = place_of(form, i);
-            if !count.contains_key(&ph.ipa) { count.insert(ph.ipa.clone(), 0.0); places.insert(ph.ipa.clone(), IndexMap::new()); ph_of.insert(ph.ipa.clone(), ph.clone()); }
+            if !count.contains_key(&ph.ipa) { count.insert(ph.ipa.clone(), 0.0); places.insert(ph.ipa.clone(), IndexMap::default()); ph_of.insert(ph.ipa.clone(), ph.clone()); }
             *count.get_mut(&ph.ipa).unwrap() += 1.0;
             *places.get_mut(&ph.ipa).unwrap().entry(w.clone()).or_insert(0.0) += 1.0;
             *all.entry(w).or_insert(0.0) += 1.0;
@@ -99,9 +99,9 @@ pub fn phonemic_consonants_of<'a>(entries: impl IntoIterator<Item = (bool, &'a [
         if d != 0.0 { crate::js::ord(d) } else if cmp16(a, b) == std::cmp::Ordering::Less { std::cmp::Ordering::Less } else { std::cmp::Ordering::Greater }
     });
     let mut phonemes: Vec<String> = vec![];
-    let mut group: IndexMap<String, IndexMap<String, f64>> = IndexMap::new();
-    let mut group_count: IndexMap<String, f64> = IndexMap::new();
-    let mut allophones: IndexMap<String, Allophone> = IndexMap::new();
+    let mut group: IndexMap<String, IndexMap<String, f64>> = IndexMap::default();
+    let mut group_count: IndexMap<String, f64> = IndexMap::default();
+    let mut allophones: IndexMap<String, Allophone> = IndexMap::default();
     for b in &order {
         let pb = &places[b];
         let nb = count[b];

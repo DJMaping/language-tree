@@ -185,7 +185,7 @@ fn trace(func: &str, a: &[Value]) -> Result<Value, String> {
 
 // --- logo, hiero ---
 use crate::script::{hiero as HI, logo as LG};
-thread_local! { static LSTATES: std::cell::RefCell<std::collections::HashMap<String, LG::LState>> = std::cell::RefCell::new(Default::default()); }
+thread_local! { static LSTATES: std::cell::RefCell<crate::fx::HashMap<String, LG::LState>> = std::cell::RefCell::new(Default::default()); }
 fn with_state<T>(k: &Value, f: impl FnOnce(&LG::LState) -> T) -> T { LSTATES.with(|m| f(m.borrow().get(k.as_str().unwrap()).expect("logo.setState first"))) }
 fn lforms(v: &Value) -> Option<Vec<LG::LPh>> { v.as_array().map(|a| a.iter().map(|p| LG::LPh { ipa: p["ipa"].as_str().unwrap_or("").to_string(), vowel: p["type"] == "V" }).collect()) }
 fn parts(v: &Value) -> Vec<String> { v.as_array().unwrap().iter().map(|x| x.as_str().unwrap().to_string()).collect() }

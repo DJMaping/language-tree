@@ -5,9 +5,9 @@ use super::adopt::SState;
 use super::obj::js_string;
 use super::write::{write_word, StageCtx, W};
 use crate::types::{truthy, Ph};
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use serde_json::Value;
-use std::collections::{HashMap, HashSet};
+use crate::fx::{HashMap, HashSet};
 
 /// data/scripts.json with the script history beside it: the stages, indexed as `stageInForce` indexes them.
 pub struct Scripts {
@@ -19,8 +19,8 @@ pub struct Scripts {
 }
 impl Scripts {
     pub fn new(stages: Vec<Value>, history: Option<Value>) -> Scripts {
-        let mut by_id = HashMap::new();
-        let mut kids: HashMap<String, Vec<usize>> = HashMap::new();
+        let mut by_id = HashMap::default();
+        let mut kids: HashMap<String, Vec<usize>> = HashMap::default();
         for (i, s) in stages.iter().enumerate() {
             by_id.insert(js_string(s.get("id")), i);
             if let Some(p) = s.get("parent").and_then(|p| p.as_str()) { kids.entry(p.to_string()).or_default().push(i); }
@@ -31,7 +31,7 @@ impl Scripts {
 }
 
 fn ancestors_of(lang_id: &str, parent_of: &dyn Fn(&str) -> Option<String>) -> HashSet<String> {
-    let mut out = HashSet::new();
+    let mut out = HashSet::default();
     let mut id = Some(lang_id.to_string());
     let mut n = 0;
     while let Some(i) = id.filter(|i| !i.is_empty()) {
@@ -49,7 +49,7 @@ pub fn stage_in_force(data: &Scripts, ev: &Value, year: f64, lang_id: &str, pare
     let line = ev.get("line");
     let on_line = |i: usize| { let s = &data.stages[i]; !truthy(line) || s.get("line") == line };
     let mut s = data.get(ev.get("tip")).or_else(|| data.get(line))?;
-    let mut toward_tip = HashSet::new();
+    let mut toward_tip = HashSet::default();
     let mut t = data.get(ev.get("tip"));
     while let Some(i) = t { if !toward_tip.insert(i) { break; } t = data.get(data.stages[i].get("parent")); }
     let year_of = |i: usize| num(data.stages[i].get("year"));
@@ -120,7 +120,7 @@ fn script_of_raw(data: &Scripts, lang_id: &str, year: f64, parent_of: &dyn Fn(&s
         let via = if reason.as_ref().and_then(|r| r.as_str()) == Some("own") { Value::String(lang_id.into()) } else { ev.get("via").filter(|v| !v.is_null()).cloned().unwrap_or(Value::String(lang_id.into())) };
         return Some(ScriptOf { stage, adapted: None, via, reason, since: ev.get("year").cloned(), turn: None });
     }
-    let mut seen = HashSet::new();
+    let mut seen = HashSet::default();
     let mut id = Some(lang_id.to_string());
     while let Some(i) = id.filter(|i| !i.is_empty() && !seen.contains(i)) {
         seen.insert(i.clone());
@@ -146,7 +146,7 @@ pub fn write_passage(stage: &Value, state: &SState, words: &[PassageWord]) -> Re
     let adapted = adapt_stage(stage, state, ADAPT_SEED)?;
     let st = adapted.as_ref().unwrap_or(stage);
     let cx = StageCtx::new(st);
-    let mut by_id: IndexMap<&str, usize> = IndexMap::new();
+    let mut by_id: IndexMap<&str, usize> = IndexMap::default();
     for (i, e) in state.entries.iter().enumerate() { by_id.insert(e.id.as_str(), i); }
     let bicameral = truthy(st.get("bicameral"));
     let out = words.iter().filter(|w| !w.form.is_empty()).enumerate().map(|(i, w)| {

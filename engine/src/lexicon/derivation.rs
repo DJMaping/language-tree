@@ -7,7 +7,7 @@ use crate::jsmath;
 use crate::phonology::phonotactics::{assign_stress, is_legal_coda, is_legal_onset, syllabify, PtView};
 use crate::rng::Rng;
 use crate::types::{DerivedFrom, Entry, Ph, Rest};
-use indexmap::IndexSet;
+use crate::fx::IndexSet;
 use serde_json::{json, Value};
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -159,7 +159,7 @@ pub fn generate_affixes(pt: &PtView, pools: &Pools, rng: &mut Rng, suffix_share:
     let base = suffix_share.unwrap_or(0.7);
     let nudge = match pt.stress_rule.as_deref() { Some("final") => 0.08, Some("initial") => -0.08, _ => 0.0 };
     let p_suffix = jsmath::max(0.1, jsmath::min(0.95, base + nudge));
-    let mut used: IndexSet<String> = IndexSet::new();
+    let mut used: IndexSet<String> = IndexSet::default();
     DERIVATIONS.iter().map(|d| {
         let position = if rng.bool(p_suffix) { "suffix" } else { "prefix" };
         let mut form: Option<Vec<Ph>> = None;
@@ -206,7 +206,7 @@ pub fn derive_lexemes(roots: &[Entry], affixes: &[Affix], pt: &PtView, shared_rn
                 let rank = jsmath::round(base.rank * (1.6 + rng.next()));
                 let mut rest = Rest::new();
                 if wider(base) { rest.insert("wider".into(), Value::Bool(true)); }
-                out.push(Entry {
+                out.push(Entry::new(crate::types::EntryData {
                     id: format!("{}+{}", base.id, affix.d.key),
                     ipa: word_to_ipa(&form),
                     class: Some(class_of(&form, affix.d.to)),
@@ -224,7 +224,7 @@ pub fn derive_lexemes(roots: &[Entry], affixes: &[Affix], pt: &PtView, shared_rn
                     irregular: false,
                     derived_from: Some(DerivedFrom { base: base.id.clone(), affix: affix.d.key.into(), rest: Rest::new() }),
                     rest,
-                });
+                }));
             }
         }
     }

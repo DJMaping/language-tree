@@ -9,7 +9,7 @@ use crate::morphology::paradigm::{is_mood_cell_entry, is_paradigm_entry, parse_c
 use crate::rng::{zipf_weight, Rng};
 use crate::soundchange::apply::{evolve_lexicon, LexOpts};
 use crate::types::{truthy, Entry, History, Ph, Rule, Word};
-use indexmap::{IndexMap, IndexSet};
+use crate::fx::{IndexMap, IndexSet};
 use serde_json::{json, Map, Value};
 
 fn resistance(rank: f64) -> f64 { jsmath::min(0.95, zipf_weight(rank, 1.0, 2.7) * 3.0) }
@@ -29,7 +29,7 @@ pub type CellMap = IndexMap<String, Entry>;
 
 /// `tableOf(entries)`: class -> cell -> entry over the non-mood paradigm entries.
 fn table_of(entries: &[Entry]) -> IndexMap<String, CellMap> {
-    let mut classes: IndexMap<String, CellMap> = IndexMap::new();
+    let mut classes: IndexMap<String, CellMap> = IndexMap::default();
     for e in entries {
         if !is_paradigm_entry(e) || is_mood_cell_entry(e) { continue; }
         let (cls, cell) = parse_cell_id(&e.id);
@@ -113,7 +113,7 @@ pub fn plan_levellings(st: &GState, rules: &[Rule], rng: &mut Rng, from: f64, to
     let prefix_nouns = truthy(st.categories.and_then(|c| c.get("nounClassPrefix")));
     let prefix_adjectives = get_str(st.categories, "gender") == Some("classes");
     let by_slot = |cell_map: &CellMap| -> IndexMap<String, CellMap> {
-        let mut g: IndexMap<String, CellMap> = IndexMap::new();
+        let mut g: IndexMap<String, CellMap> = IndexMap::default();
         for (c, e) in cell_map { g.entry(slot_of(c).to_string()).or_default().insert(c.clone(), e.clone()); }
         g
     };
@@ -152,7 +152,7 @@ pub fn plan_levellings(st: &GState, rules: &[Rule], rng: &mut Rng, from: f64, to
     }
 
     // 2. class absorption
-    let mut by_pos: IndexMap<&str, Vec<(&String, &CellMap)>> = IndexMap::new();
+    let mut by_pos: IndexMap<&str, Vec<(&String, &CellMap)>> = IndexMap::default();
     for (cls, cell_map) in &classes {
         let pos = if cls0(cls) == "v" { "v" } else { "n" };
         if prefix_verbs && pos == "v" { continue; }
@@ -184,7 +184,7 @@ pub fn plan_levellings(st: &GState, rules: &[Rule], rng: &mut Rng, from: f64, to
         for c in &cands[0..] { if class_size.get(c).copied().unwrap_or(0) > class_size.get(best).copied().unwrap_or(0) { best = c; } }
         best.to_string()
     };
-    let mut names: IndexSet<&str> = IndexSet::new();
+    let mut names: IndexSet<&str> = IndexSet::default();
     for m in classes.values() { for k in m.keys() { names.insert(k); } }
     let cell_names: Vec<&str> = names.into_iter().collect();
     for i in 0..cell_names.len() {
@@ -227,12 +227,12 @@ pub struct LevApplied { pub entries: Vec<Entry>, pub applied: Vec<Value> }
 pub fn apply_levellings(entries: &[Entry], events: &[Value], mut histories: Option<&mut IndexMap<String, History>>, stage_id: &str) -> LevApplied {
     if events.is_empty() { return LevApplied { entries: entries.to_vec(), applied: vec![] }; }
     let mut out: Vec<Entry> = entries.to_vec();
-    let mut index_of: IndexMap<String, usize> = IndexMap::new();
+    let mut index_of: IndexMap<String, usize> = IndexMap::default();
     for (i, e) in out.iter().enumerate() { index_of.insert(e.id.clone(), i); }
     let mut applied = vec![];
 
     let class_table = |out: &[Entry], cls: &str| -> CellMap {
-        let mut m = CellMap::new();
+        let mut m = CellMap::default();
         for e in out {
             if !is_paradigm_entry(e) || is_mood_cell_entry(e) { continue; }
             let (c, cell) = parse_cell_id(&e.id);
@@ -257,8 +257,8 @@ pub fn apply_levellings(entries: &[Entry], events: &[Value], mut histories: Opti
             out[i].form = form.clone();
             out[i].rest.insert("levelled".into(), Value::Object(lv));
             if let Some(h) = histories.as_deref_mut().and_then(|hs| hs.get_mut(id)) {
-                let rule = StepRule { id: format!("{}-{}", stage_id, jstr(e_v.get("id"))), stage_id: stage_id.into(), year: num(e_v.get("year")),
-                    label: Some(label), template: None, category: Some("analogy".into()) };
+                let rule = StepRule { id: format!("{}-{}", stage_id, jstr(e_v.get("id"))).into(), stage_id: stage_id.into(), year: num(e_v.get("year")),
+                    label: Some(label.into()), template: None, category: Some("analogy".into()) };
                 push_step(h, &rule, &before, &form, true);
             }
             true

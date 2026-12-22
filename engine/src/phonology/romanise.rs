@@ -2,7 +2,7 @@
 use crate::js;
 use crate::jsmath;
 use crate::types::{Ph, PhType, Phoneme};
-use indexmap::{IndexMap, IndexSet};
+use crate::fx::{IndexMap, IndexSet};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
@@ -229,8 +229,8 @@ fn fallback_spell(ph: &Phoneme, map: &IndexMap<String, String>) -> String {
 
 /// `buildRomanisation(inventory, {name})`.
 pub fn build_romanisation(consonants: &[Ph], vowels: &[Ph], name: Option<&str>) -> Romanisation {
-    let mut map: IndexMap<String, String> = IndexMap::new();
-    let mut claimed: IndexSet<String> = IndexSet::new();
+    let mut map: IndexMap<String, String> = IndexMap::default();
+    let mut claimed: IndexSet<String> = IndexSet::default();
     let all: Vec<&Ph> = consonants.iter().chain(vowels.iter()).collect();
     let own = |ph: &Phoneme| -> f64 {
         if ph.ipa == "\u{27e}" { -1.0 } else if prefs(&base_ipa(ph)).and_then(|p| p.first()) == Some(&ph.ipa.as_str()) { 0.0 } else { 1.0 }
@@ -320,7 +320,7 @@ pub fn spell_entry(spellings: Option<&IndexMap<String, String>>, romanisation: &
 
 /// `freezeSpellings(entries, romanisation)`: id -> spelling.
 pub fn freeze_spellings<'a>(entries: impl IntoIterator<Item = (&'a str, &'a [Ph])>, romanisation: &Romanisation) -> IndexMap<String, String> {
-    let mut out = IndexMap::new();
+    let mut out = IndexMap::default();
     for (id, form) in entries { out.insert(id.to_string(), romanisation.spell(form)); }
     out
 }

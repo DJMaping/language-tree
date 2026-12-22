@@ -7,7 +7,7 @@ use crate::jsmath;
 use crate::phonology::phonotactics::{syllabify, PtView};
 use crate::types::{truthy, Inventory, Ph, PhType};
 use crate::unicode;
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
 
@@ -87,7 +87,7 @@ fn rom_map(rom: &Value) -> IndexMap<String, Value> {
     match rom.get("map") {
         Some(Value::Array(a)) => a.iter().filter_map(|p| Some((p.get(0)?.js_str(), p.get(1).cloned().unwrap_or(Value::Null)))).collect(),
         Some(Value::Object(o)) => o.iter().map(|(k, v)| (k.clone(), v.clone())).collect(),
-        _ => IndexMap::new(),
+        _ => IndexMap::default(),
     }
 }
 
@@ -105,7 +105,7 @@ pub fn reader_json(romanisation: &Value, phonemic: &Value, inventory: &Inventory
     };
     let mut sorted = sounds.clone();
     sorted.sort_by(|a, b| js::ord(plainness(a) - plainness(b)));
-    let mut by_letters: IndexMap<String, String> = IndexMap::new();
+    let mut by_letters: IndexMap<String, String> = IndexMap::default();
     for ph in sorted {
         let Some(letters) = map.get(&ph.ipa).filter(|l| truthy(Some(l))) else { continue };
         let key = unicode::nfc(&letters.js_str()).to_lowercase();
@@ -134,10 +134,10 @@ fn first_ph(ipa: &str) -> Option<Ph> { parse_word(ipa).ok().and_then(|v| v.into_
 
 pub fn reader_from(json: &ReaderJson) -> Reader {
     let sounds: Vec<Ph> = json.sounds.iter().filter_map(|ipa| first_ph(ipa)).collect();
-    let mut letters = IndexMap::new();
+    let mut letters = IndexMap::default();
     for (l, i) in &json.letters { letters.insert(l.clone(), i.clone()); }
     let longest = json.letters.iter().map(|(l, _)| l.chars().count()).fold(1, usize::max);
-    let mut by_ipa = IndexMap::new();
+    let mut by_ipa = IndexMap::default();
     for ph in &sounds { by_ipa.insert(ph.ipa.clone(), ph.clone()); }
     let inventory = Inventory {
         consonants: sounds.iter().filter(|p| p.kind == PhType::C).cloned().collect(),
@@ -410,7 +410,7 @@ fn as_object(m: &IndexMap<String, f64>) -> Value {
 
 /// `pairsJson(model)`: `{b, u, t}`.
 pub fn pairs_json(model: &Model) -> Value {
-    let mut b: IndexMap<String, f64> = IndexMap::new();
+    let mut b: IndexMap<String, f64> = IndexMap::default();
     for (k, v) in &model.bi { b.insert(k.replacen(SEP, "", 1), *v); }
     json!({"b": as_object(&b), "u": as_object(&model.uni), "t": model.total})
 }
@@ -423,7 +423,7 @@ pub fn pair_bits(pairs: &Value, name: &str) -> Option<f64> {
     let words = name_words(name);
     let words = not_english(&words);
     let ctx: Value = if truthy(pairs.get("ctx")) { pairs["ctx"].clone() } else {
-        let mut m: IndexMap<String, f64> = IndexMap::new();
+        let mut m: IndexMap<String, f64> = IndexMap::default();
         if let Some(b) = pairs.get("b").and_then(|b| b.as_object()) {
             for k in js::object_key_order(b.keys().map(|k| k.as_str())) {
                 let a = k.chars().next().map(|c| c.to_string()).unwrap_or_else(|| "undefined".into());
@@ -477,7 +477,7 @@ pub fn model_value(model: &Model) -> Value {
 }
 
 fn map_of(v: Option<&Value>) -> IndexMap<String, f64> {
-    let mut m = IndexMap::new();
+    let mut m = IndexMap::default();
     if let Some(a) = v.and_then(|x| x.as_array()) { for p in a { m.insert(p[0].js_str(), p[1].as_f64().unwrap_or(f64::NAN)); } }
     m
 }
@@ -485,8 +485,8 @@ fn map_of(v: Option<&Value>) -> IndexMap<String, f64> {
 /// `modelFromJson(j)`: the contexts counted again.
 pub fn model_from_json(j: &Value) -> Model {
     let (tri, bi, uni) = (map_of(j.get("tri")), map_of(j.get("bi")), map_of(j.get("uni")));
-    let mut ctx2: IndexMap<String, f64> = IndexMap::new();
-    let mut ctx1: IndexMap<String, f64> = IndexMap::new();
+    let mut ctx2: IndexMap<String, f64> = IndexMap::default();
+    let mut ctx1: IndexMap<String, f64> = IndexMap::default();
     for (k, v) in &tri {
         let c = match k.rfind(SEP) { Some(i) => k[..i].to_string(), None => js::slice16(k, 0, Some(-1)) };
         *ctx2.entry(c).or_insert(0.0) += v;

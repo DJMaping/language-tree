@@ -10,9 +10,9 @@ use crate::morphology::paradigm::is_irregular_class;
 use crate::phonology::phonotactics::syllabify;
 use crate::rng::derive_js;
 use crate::types::{truthy, Entry, Rest};
-use indexmap::IndexSet;
+use crate::fx::IndexSet;
 use serde_json::{json, Map, Value};
-use std::collections::HashMap;
+use crate::fx::HashMap;
 
 /// `RELIC_SHARE`, `RELIC_CAP`, `LOST_SHARE`, `RELIC_WIN`.
 pub const RELIC_SHARE: f64 = 0.004;
@@ -51,7 +51,7 @@ fn numv(v: Option<&Value>) -> Option<f64> { v.filter(|x| !x.is_null()).and_then(
 pub fn relic_events(tree: &[Value], dialects: Option<&Value>, contact: Option<&Value>, present_year: Option<f64>) -> Vec<RelicEvent> {
     let present_year = present_year.unwrap_or(1765.0);
     let by_id: HashMap<String, &Value> = {
-        let mut m = HashMap::new();
+        let mut m = HashMap::default();
         for l in tree { m.insert(l.get("id").map(|v| v.js_str()).unwrap_or_else(|| "undefined".into()), l); }
         m
     };
@@ -109,7 +109,7 @@ fn rt(e: &Entry, k: &str) -> bool { truthy(e.get(k)) }
 /// state (its sounds and shape that year).
 pub fn relic_loans(donor: &[Entry], rec: &CState, ev: &RelicEvent, seed: &str, already: &IndexSet<String>) -> Vec<Entry> {
     if donor.is_empty() || rec.entries.is_empty() { return vec![]; }
-    let mut own: HashMap<String, &Entry> = HashMap::new();
+    let mut own: HashMap<String, &Entry> = HashMap::default();
     for e in &rec.entries {
         if e.retired() || rt(e, "paradigm") { continue; }
         own.entry(format!("{}|{}", e.gloss, e.pos)).or_insert(*e);
@@ -181,7 +181,7 @@ fn entered_at(e: &Entry) -> f64 { match e.get("enteredAt") { None | Some(Value::
 
 /// `relicWins(state, year)` on a state's entries: None where nothing won (the state itself).
 pub fn relic_wins(entries: &[Entry], year: f64) -> Option<Vec<Entry>> {
-    let mut wins: HashMap<String, &Entry> = HashMap::new();
+    let mut wins: HashMap<String, &Entry> = HashMap::default();
     for e in entries {
         let Some(l) = e.loan() else { continue };
         if !truthy(l.get("relic")) || !truthy(l.get("displaces")) || e.retired() || !truthy(l["relic"].get("standardWord")) { continue; }

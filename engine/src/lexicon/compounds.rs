@@ -5,7 +5,7 @@ use crate::features::word_to_ipa;
 use crate::phonology::phonotactics::{repair_hiatus, syllabify, PtView, Syll};
 use crate::rng::Rng;
 use crate::types::{Entry, Ph};
-use indexmap::{IndexMap, IndexSet};
+use crate::fx::{IndexMap, IndexSet};
 use serde_json::{json, Value};
 
 pub const WIDER_COMPOUNDS: &[(&str, [&str; 2])] = &[
@@ -109,7 +109,7 @@ pub(crate) fn clip2(form: &[Ph], pt: &PtView) -> Vec<Ph> {
 
 /// Last-wins `new Map(roots.map((r) => [r.gloss, r]))`, as indices.
 fn by_gloss(roots: &[Entry]) -> IndexMap<&str, usize> {
-    let mut m = IndexMap::new();
+    let mut m = IndexMap::default();
     for (i, r) in roots.iter().enumerate() { m.insert(r.gloss.as_str(), i); }
     m
 }
@@ -128,7 +128,7 @@ fn rebuilt(r: &Entry, form: Vec<Ph>, pt: &PtView, compound_of: Value) -> Entry {
 pub fn compound_wider(roots: &[Entry], kind: &str, pt: &PtView, stream_for: &dyn Fn(&str) -> Rng) -> Vec<Entry> {
     let by = by_gloss(roots);
     let share = share_of(kind);
-    let mut built: IndexSet<String> = IndexSet::new();
+    let mut built: IndexSet<String> = IndexSet::default();
     roots.iter().enumerate().map(|(i, r)| {
         let recipe = if crate::types::truthy(r.get("wider")) { wider_compound(&r.gloss) } else { None };
         let Some(recipe) = recipe else { return r.clone() };

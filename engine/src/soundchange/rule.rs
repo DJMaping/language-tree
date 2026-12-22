@@ -4,8 +4,9 @@
 //! SEQUENTIALLY to each other. Word edges are real positions: the word is padded with boundary sentinels.
 use crate::features::{apply_delta, consonant, feature, parse_word, vowel, FVal, Matcher};
 use crate::js::{is_js_space, num_to_string, JsStr};
+use crate::fx::HashMap as FxMap;
 use crate::jsmath;
-use crate::rng::hash_string;
+use crate::rng::HashString;
 use crate::types::{truthy, ConsF, Ph, PhType, Phoneme, Rest, Rule, VowF};
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
@@ -236,19 +237,7 @@ fn transform(padded: &[PS], i: isize, len: isize, b: &Value, memo: &Memo) -> Res
     if is_empty(Some(b)) { return Ok(Vec::new()); }
     if t(b.get("swap")) { let mut m = matched; m.reverse(); return Ok(m); }
     if let Some(set) = b.get("set") {
-        let spec = match set { Value::Array(a) => a.iter().map(|v| if v.is_null() { String::new() } else { v.js_str() }).collect::<String>(), v => v.js_str() };
-        let segs: Vec<Phoneme> = memo.set.get_or_init(|| parse_word(&spec)).clone()?;
-        // vowels inherit the suprasegmentals (stress, tone) of what they replace; length and nasality do not
-        let donor = matched.iter().filter_map(|s| s.ph()).find(|p| p.kind == PhType::V).cloned();
-        return Ok(segs.into_iter().map(|s| {
-            match (&s.f, &donor) {
-                (crate::types::Features::V(sf), Some(d)) => {
-                    let df = d.vow().unwrap();
-                    Seg::P(Arc::new(vowel(VowF { stress: df.stress, tone: sf.tone.or(df.tone), ..sf.clone() })))
-                }
-                _ => Seg::P(Arc::new(s)),
-            }
-        }).collect());
+        return Ok(memo.set_of(set, matched.iter().filter_map(|s| s.ph()).find(|p| p.kind == PhType::V))?.into_iter().map(Seg::P).collect());
     }
     if t(b.get("assimilate")) {
         let asm = &b["assimilate"];
@@ -342,15 +331,30 @@ pub struct CompiledRule<'r> {
     before: Option<Vec<SegMatcher>>,
     after: Option<Vec<SegMatcher>>,
     conds: Option<Conds>,
+    makes: Makes<'r>,
     memo: Memo,
 }
 
-/// What a rule's `b` makes, kept between words: the parsed `set`, and `applyDelta` of each phoneme (by its features;
-/// a new phoneme object is made from it every time, as the JS makes one).
+/// What a rule's `b` is, read once: the common kinds have a short way through [`match_and_transform`].
+#[derive(Clone, Debug)]
+enum Makes<'r> { Nothing, Set, Delta(&'r Value), Other }
+impl<'r> Makes<'r> {
+    /// In the order [`transform`] asks.
+    fn of(b: &'r Value) -> Makes<'r> {
+        if is_empty(Some(b)) { return Makes::Nothing; }
+        if t(b.get("swap")) { return Makes::Other; }
+        if b.get("set").is_some() { return Makes::Set; }
+        if t(b.get("assimilate")) || b.get("keep").is_some() { return Makes::Other; }
+        if t(b.get("delta")) { Makes::Delta(&b["delta"]) } else { Makes::Other }
+    }
+}
+
+/// What a rule's `b` makes, kept between words: the parsed `set`, and `applyDelta` of each phoneme (by its features),
+/// one phoneme shared by every word it lands in (phonemes are never changed).
 #[derive(Clone, Debug, Default)]
 struct Memo {
-    set: std::cell::OnceCell<Result<Vec<Phoneme>, String>>,
-    delta: std::cell::RefCell<std::collections::HashMap<PhKey, Phoneme>>,
+    set: std::cell::OnceCell<Result<Vec<Ph>, String>>,
+    delta: std::cell::RefCell<crate::fx::HashMap<PhKey, Ph>>,
 }
 
 /// The features `applyDelta` reads of a phoneme (its kind and named features), as a key.
@@ -373,14 +377,29 @@ fn ph_key(p: &Phoneme) -> Option<PhKey> {
 }
 
 impl Memo {
+    /// A `set`'s segments, its vowels taking the suprasegmentals (stress, tone) of the first vowel they replace;
+    /// length and nasality are not taken over.
+    fn set_of(&self, set: &Value, donor: Option<&Ph>) -> Result<Vec<Ph>, String> {
+        let segs = self.set.get_or_init(|| {
+            let spec = match set { Value::Array(a) => a.iter().map(|v| if v.is_null() { String::new() } else { v.js_str() }).collect::<String>(), v => v.js_str() };
+            parse_word(&spec).map(|w| w.into_iter().map(Arc::new).collect::<Vec<Ph>>())
+        });
+        let segs = match segs { Ok(s) => s, Err(e) => return Err(e.clone()) };
+        Ok(segs.iter().map(|s| match (&s.f, donor.and_then(|d| d.vow())) {
+            (crate::types::Features::V(sf), Some(df)) => Arc::new(vowel(VowF { stress: df.stress, tone: sf.tone.or(df.tone), ..sf.clone() })),
+            _ => s.clone(),
+        }).collect())
+    }
     /// `applyDelta(seg, delta)` for the rule's own delta.
     fn delta_seg(&self, seg: &Seg, delta: &Value) -> Seg {
-        let Seg::P(p) = seg else { return apply_delta_seg(seg, delta) };
-        let Some(k) = ph_key(p) else { return apply_delta_seg(seg, delta) };
-        if let Some(done) = self.delta.borrow().get(&k) { return Seg::P(Arc::new(done.clone())); }
-        let made = apply_delta(p, Some(delta));
+        match seg { Seg::P(p) => Seg::P(self.delta_ph(p, delta)), Seg::B => apply_delta_seg(seg, delta) }
+    }
+    fn delta_ph(&self, p: &Ph, delta: &Value) -> Ph {
+        let Some(k) = ph_key(p) else { return Arc::new(apply_delta(p, Some(delta))) };
+        if let Some(done) = self.delta.borrow().get(&k) { return done.clone(); }
+        let made = Arc::new(apply_delta(p, Some(delta)));
         self.delta.borrow_mut().insert(k, made.clone());
-        Seg::P(Arc::new(made))
+        made
     }
 }
 
@@ -397,7 +416,7 @@ impl<'r> CompiledRule<'r> {
                 pos: if t(c.get("pos")) { Some(c["pos"].clone()) } else { None },
             })
         };
-        CompiledRule { rule, insertion: is_empty(Some(&rule.a)), target: Target::of(&rule.a), before: side("before"), after: side("after"), conds, memo: Memo::default() }
+        CompiledRule { rule, insertion: is_empty(Some(&rule.a)), target: Target::of(&rule.a), before: side("before"), after: side("after"), conds, makes: Makes::of(&rule.b), memo: Memo::default() }
     }
 
     /// Frequency and domain gates.
@@ -423,10 +442,13 @@ pub fn apply_rule(segments: &[Ph], rule: &Rule, ctx: &RuleCtx) -> Result<ApplyRe
 }
 
 /// [`apply_rule`] on a compiled rule, the unchanged word not copied.
-pub fn apply_compiled(segments: &[Ph], rule: &CompiledRule, ctx: &RuleCtx) -> Result<Applied, String> {
+pub fn apply_compiled(segments: &[Ph], rule: &CompiledRule, ctx: &RuleCtx) -> Result<Applied, String> { apply_sited(segments, rule, ctx, false) }
+
+/// [`apply_compiled`]; `sited`: the word is known to have a site ([`SiteFinder::any_site`]), not looked for again.
+pub fn apply_sited(segments: &[Ph], rule: &CompiledRule, ctx: &RuleCtx, sited: bool) -> Result<Applied, String> {
     if !rule.passes_conditions(ctx) { return Ok(Applied::No(Some("conditions"))); }
     // the diffusion draw comes after the match: a word can only escape a change it was eligible for
-    let result = match_and_transform(segments, rule)?;
+    let result = match_and_transform(segments, rule, sited)?;
     if let Applied::Yes { .. } = result {
         if !passes_probability(rule.rule, ctx) { return Ok(Applied::No(Some("diffusion"))); }
     }
@@ -450,7 +472,179 @@ fn any_site(padded: &[PS], rule: &CompiledRule) -> Result<bool, String> {
     Ok(false)
 }
 
-fn match_and_transform(segments: &[Ph], rule: &CompiledRule) -> Result<Applied, String> {
+/// A lexicon's phonemes as small numbers, equal phonemes (sounds and features) one number: a rule asks each of its
+/// matchers about each phoneme once ([`SiteFinder`]) instead of once for every place in every word. 0 is the boundary.
+#[derive(Default)]
+pub struct PhIds { by_ptr: FxMap<usize, u16>, by_ipa: FxMap<String, Vec<u16>>, phs: Vec<Ph>, held: Vec<Ph> }
+
+impl PhIds {
+    /// The word's numbers, a boundary at each end; empty (and false) with more phonemes than there are numbers.
+    pub fn word(&mut self, form: &[Ph], out: &mut Vec<u16>) -> bool {
+        out.clear();
+        out.push(0);
+        for ph in form { match self.id(ph) { Some(i) => out.push(i), None => { out.clear(); return false; } } }
+        out.push(0);
+        true
+    }
+    fn id(&mut self, ph: &Ph) -> Option<u16> {
+        let ptr = Arc::as_ptr(ph) as usize;
+        if let Some(i) = self.by_ptr.get(&ptr) { return Some(*i); }
+        let same = self.by_ipa.get(ph.ipa.as_str()).and_then(|l| l.iter().copied().find(|i| *self.phs[*i as usize - 1] == **ph));
+        let i = match same {
+            Some(i) => i,
+            None => {
+                if self.phs.len() + 1 > u16::MAX as usize { return None; }
+                self.phs.push(ph.clone());
+                let i = self.phs.len() as u16;
+                self.by_ipa.entry(ph.ipa.clone()).or_default().push(i);
+                i
+            }
+        };
+        // a phoneme known by its address is held on to, so the address is never another's later
+        if self.by_ptr.len() < 100_000 { self.by_ptr.insert(ptr, i); self.held.push(ph.clone()); }
+        Some(i)
+    }
+    fn ph(&self, i: u16) -> &Ph { &self.phs[i as usize - 1] }
+}
+
+/// `anySite` over numbered words: each matcher's answer for a phoneme is worked out once and kept.
+pub struct SiteFinder<'c, 'r> {
+    rule: &'c CompiledRule<'r>,
+    n: usize,
+    /// per matcher (target, then before, then after), per phoneme: 0 not asked, 1 no, 2 yes
+    seen: Vec<Vec<u8>>,
+    /// what the rule makes of a phoneme (a delta) or of the first vowel it replaces (a set; 0: no vowel), numbered
+    made: FxMap<u16, Vec<(Ph, u16)>>,
+    /// the draw's hash up to the word's key ([`passes_probability`])
+    draw: HashString,
+}
+
+/// What [`SiteFinder::run`] made of a word.
+pub enum Ran { Changed(Vec<Ph>), Diffusion, Nothing }
+
+impl<'c, 'r> SiteFinder<'c, 'r> {
+    pub fn of(rule: &'c CompiledRule<'r>) -> SiteFinder<'c, 'r> {
+        let t = match &rule.target { Target::Empty => 0, Target::Seq(s) => s.len() };
+        let n = t + rule.before.as_ref().map_or(0, |b| b.len()) + rule.after.as_ref().map_or(0, |a| a.len());
+        SiteFinder { rule, n: t, seen: vec![Vec::new(); n], made: FxMap::default(), draw: HashString::new().push(&rule.rule.id).push("|") }
+    }
+    #[inline]
+    fn ask(&mut self, slot: usize, m: &SegMatcher, w: &[u16], i: usize, ids: &PhIds) -> Result<bool, String> {
+        let Some(&id) = w.get(i) else { return m.test(None) };
+        let row = &mut self.seen[slot];
+        if row.len() <= id as usize { row.resize(ids.phs.len() + 1, 0); }
+        match row[id as usize] {
+            1 => Ok(false),
+            2 => Ok(true),
+            _ => {
+                let yes = m.test(Some(if id == 0 { None } else { Some(ids.ph(id)) }))?;
+                row[id as usize] = if yes { 2 } else { 1 };
+                Ok(yes)
+            }
+        }
+    }
+    fn env(&mut self, w: &[u16], i: usize, after_at: usize, ids: &PhIds) -> Result<bool, String> {
+        let rule = self.rule;
+        let b = rule.before.as_deref().unwrap_or(&[]);
+        for (k, m) in b.iter().enumerate() {
+            if i + k < b.len() { return Ok(false); }
+            if !self.ask(self.n + k, m, w, i + k - b.len(), ids)? { return Ok(false); }
+        }
+        for (k, m) in rule.after.as_deref().unwrap_or(&[]).iter().enumerate() {
+            if after_at + k >= w.len() { return Ok(false); }
+            if !self.ask(self.n + b.len() + k, m, w, after_at + k, ids)? { return Ok(false); }
+        }
+        Ok(true)
+    }
+    /// The segments the rule's target takes at `i` (a phoneme), its surroundings fitting; None: no site there.
+    fn site(&mut self, w: &[u16], i: usize, ids: &PhIds) -> Result<Option<usize>, String> {
+        let rule = self.rule;
+        let len = match &rule.target {
+            Target::Empty => 0,
+            Target::Seq(seq) => {
+                for (k, m) in seq.iter().enumerate() { if !self.ask(k, m, w, i + k, ids)? { return Ok(None); } }
+                seq.len()
+            }
+        };
+        Ok(if (rule.insertion || len > 0) && self.env(w, i, i + len, ids)? { Some(len) } else { None })
+    }
+    /// `anySite(padded, rule)` for a word numbered by [`PhIds::word`].
+    pub fn any_site(&mut self, w: &[u16], ids: &PhIds) -> Result<bool, String> {
+        for i in 0..w.len() {
+            if w[i] == 0 { if self.rule.insertion && self.env(w, i, i, ids)? { return Ok(true); } }
+            else if self.site(w, i, ids)?.is_some() { return Ok(true); }
+        }
+        Ok(false)
+    }
+    /// The rule on a word with a site, as [`apply_compiled`] would have it, the new word numbered into `next`.
+    pub fn run(&mut self, form: &[Ph], w: &[u16], ctx: &RuleCtx, ids: &mut PhIds, next: &mut Vec<u16>) -> Result<Ran, String> {
+        let rule = self.rule;
+        if !rule.passes_conditions(ctx) { return Ok(Ran::Nothing); }
+        if rule.insertion || matches!(rule.makes, Makes::Other) {
+            return Ok(match apply_sited(form, rule, ctx, true)? {
+                Applied::Yes { segments, .. } => { ids.word(&segments, next); Ran::Changed(segments) }
+                Applied::No(Some("diffusion")) => Ran::Diffusion,
+                Applied::No(_) => Ran::Nothing,
+            });
+        }
+        // (a set that cannot be read fails before the draw)
+        if let Makes::Set = rule.makes { rule.memo.set_of(&rule.rule.b["set"], None)?; }
+        let p = rule.rule.probability;
+        if !(p >= 1.0 || (p > 0.0 && ((self.draw.push(ctx.diffusion_key.or(ctx.root_id).unwrap_or("")).done() % 100000) as f64) / 100000.0 < p)) { return Ok(Ran::Diffusion); }
+        let mut out: Vec<Ph> = Vec::with_capacity(form.len());
+        next.clear();
+        next.push(0);
+        let mut i = 0;
+        while i < w.len() {
+            if w[i] == 0 { i += 1; continue; }
+            let Some(len) = self.site(w, i, ids)? else {
+                out.push(form[i - 1].clone());
+                next.push(w[i]);
+                i += 1;
+                continue;
+            };
+            let hit = &w[i..(i + len).min(w.len())];
+            match &rule.makes {
+                Makes::Delta(d) => for id in hit.iter().copied().filter(|x| *x != 0) {
+                    if !self.made.contains_key(&id) {
+                        let ph = Arc::new(apply_delta(ids.ph(id), Some(d)));
+                        let Some(n) = ids.id(&ph) else { return self.long_way(form, ctx, next) };
+                        self.made.insert(id, vec![(ph, n)]);
+                    }
+                    for (ph, n) in &self.made[&id] { out.push(ph.clone()); next.push(*n); }
+                },
+                Makes::Set => {
+                    let donor = hit.iter().copied().find(|x| *x != 0 && ids.ph(*x).kind == PhType::V).unwrap_or(0);
+                    if !self.made.contains_key(&donor) {
+                        let segs = rule.memo.set_of(&rule.rule.b["set"], if donor == 0 { None } else { Some(ids.ph(donor)) })?;
+                        let mut list = Vec::with_capacity(segs.len());
+                        for ph in segs { let Some(n) = ids.id(&ph) else { return self.long_way(form, ctx, next) }; list.push((ph, n)); }
+                        self.made.insert(donor, list);
+                    }
+                    for (ph, n) in &self.made[&donor] { out.push(ph.clone()); next.push(*n); }
+                }
+                _ => {}
+            }
+            i += len;
+        }
+        next.push(0);
+        Ok(Ran::Changed(out))
+    }
+    /// More phonemes than there are numbers: the word unnumbered from here on.
+    fn long_way(&self, form: &[Ph], ctx: &RuleCtx, next: &mut Vec<u16>) -> Result<Ran, String> {
+        next.clear();
+        Ok(match apply_sited(form, self.rule, ctx, true)? {
+            Applied::Yes { segments, .. } => Ran::Changed(segments),
+            Applied::No(Some("diffusion")) => Ran::Diffusion,
+            Applied::No(_) => Ran::Nothing,
+        })
+    }
+}
+
+/// A replacement's segments, without the boundaries (positions, never emitted).
+fn emit(out: &mut Vec<Ph>, segs: Vec<Seg>) { out.extend(segs.into_iter().filter_map(|s| if let Seg::P(p) = s { Some(p) } else { None })); }
+
+fn match_and_transform(segments: &[Ph], rule: &CompiledRule, sited: bool) -> Result<Applied, String> {
     // the padded word: on the stack when it fits
     let mut stack: [PS; 32] = [None; 32];
     let mut heap: Vec<PS> = Vec::new();
@@ -464,11 +658,11 @@ fn match_and_transform(segments: &[Ph], rule: &CompiledRule) -> Result<Applied, 
         heap.push(None);
         &heap
     };
-    if !any_site(padded, rule)? { return Ok(Applied::No(None)); }
+    if !sited && !any_site(padded, rule)? { return Ok(Applied::No(None)); }
     let insertion = rule.insertion;
     let b = &rule.rule.b;
     let (before, after) = (rule.before.as_deref(), rule.after.as_deref());
-    let mut out: Vec<Seg> = Vec::new();
+    let mut out: Vec<Ph> = Vec::with_capacity(segments.len() + 1);
     let mut sites = 0.0;
     let n = padded.len() as isize;
     let mut i: isize = 0;
@@ -476,7 +670,7 @@ fn match_and_transform(segments: &[Ph], rule: &CompiledRule) -> Result<Applied, 
         if padded[i as usize].is_none() {
             // boundaries are positions, never emitted; a zero-width insertion may be anchored at one
             if insertion && match_before(&padded, i, before)? && match_after(&padded, i, after)? {
-                out.extend(transform(&padded, i, 0, b, &rule.memo)?);
+                emit(&mut out, transform(padded, i, 0, b, &rule.memo)?);
                 sites += 1.0;
             }
             i += 1;
@@ -485,23 +679,29 @@ fn match_and_transform(segments: &[Ph], rule: &CompiledRule) -> Result<Applied, 
         let len = match_target(&padded, i, &rule.target)?;
         let env_ok = len >= 0 && match_before(&padded, i, before)? && match_after(&padded, i + len.max(0), after)?;
         if env_ok && insertion {
-            out.extend(transform(&padded, i, 0, b, &rule.memo)?);
+            emit(&mut out, transform(padded, i, 0, b, &rule.memo)?);
             sites += 1.0;
-            out.push(Seg::P(padded[i as usize].unwrap().clone()));
+            out.push(padded[i as usize].unwrap().clone());
             i += 1;
             continue;
         }
         if env_ok && len > 0 {
-            out.extend(transform(&padded, i, len, b, &rule.memo)?);
+            let hit = &padded[i as usize..((i + len) as usize).min(padded.len())];
+            match &rule.makes {
+                Makes::Nothing => {}
+                Makes::Set => out.extend(rule.memo.set_of(&b["set"], hit.iter().flatten().copied().find(|p| p.kind == PhType::V))?),
+                // (the boundary stays a boundary, which is never emitted)
+                Makes::Delta(d) => for p in hit.iter().flatten() { out.push(rule.memo.delta_ph(p, d)); },
+                Makes::Other => emit(&mut out, transform(padded, i, len, b, &rule.memo)?),
+            }
             sites += 1.0;
             i += len;
             continue;
         }
-        out.push(Seg::P(padded[i as usize].unwrap().clone()));
+        out.push(padded[i as usize].unwrap().clone());
         i += 1;
     }
-    let result: Vec<Ph> = out.into_iter().filter_map(|s| if let Seg::P(p) = s { Some(p) } else { None }).collect();
-    Ok(if sites > 0.0 { Applied::Yes { segments: result, sites } } else { Applied::No(None) })
+    Ok(if sites > 0.0 { Applied::Yes { segments: out, sites } } else { Applied::No(None) })
 }
 
 /// Lexical diffusion: a per-LEXEME draw from the rule id and the word's key, never from a running stream.
@@ -510,7 +710,7 @@ fn passes_probability(rule: &Rule, ctx: &RuleCtx) -> bool {
     if p >= 1.0 { return true; }
     if p <= 0.0 { return false; }
     let key = ctx.diffusion_key.or(ctx.root_id).unwrap_or("");
-    let h = hash_string(&format!("{}|{}", rule.id, key));
+    let h = HashString::new().push(&rule.id).push("|").push(key).done();
     ((h % 100000) as f64) / 100000.0 < p
 }
 

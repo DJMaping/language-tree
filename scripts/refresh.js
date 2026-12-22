@@ -10,6 +10,8 @@
  *
  * Each family's fingerprint (scripts/fingerprint.js) says whether anything
  * it is derived from has changed. Then:
+ *   the families    every changed family worked out once, by the Rust engine on every core
+ *                   (build-families.js), for the views and the gazetteer to read;
  *   the views       only the changed families (build-views.js --changed);
  *   the gazetteer   only the changed families derived, every name read
  *                   again from the cache (build-gazetteer.js);
@@ -79,14 +81,16 @@ if (process.argv.includes('--stamp')) {
     process.exit(0);
 }
 
-const run = (label, args) => {
+const run = (label, args, { must = true } = {}) => {
     const t = Date.now();
     const r = spawnSync(process.execPath, ['--max-old-space-size=8000', ...args], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8' });
     const tail = `${r.stdout || ''}${r.stderr || ''}`.trim().split('\n').slice(-2).join(' | ');
     console.log(`${label.padEnd(10)} ${r.status === 0 ? 'done' : `FAILED (exit ${r.status})`} in ${((Date.now() - t) / 1000).toFixed(0)} s  ${tail}`);
-    if (r.status !== 0) process.exit(r.status || 1);
+    if (r.status !== 0 && must) process.exit(r.status || 1);
 };
 if (changed.length) {
+    // (what it could not work out, the builds derive themselves, with the JS engine)
+    run('families', ['scripts/build-families.js'], { must: false });
     run('views', ['scripts/build-views.js', '--changed']);
     run('gazetteer', ['scripts/build-gazetteer.js']);
 }

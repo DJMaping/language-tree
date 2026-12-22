@@ -4,10 +4,10 @@ use crate::js::JsStr;
 use crate::phonology::phonotactics::PtView;
 use crate::soundchange::apply::*;
 use crate::types::{Entry, History, Inventory, Ph, Phoneme, Rule};
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use serde_json::{json, Value};
 use std::cell::RefCell;
-use std::collections::HashMap;
+use crate::fx::HashMap;
 use std::sync::Arc;
 
 #[derive(Default)]
@@ -64,8 +64,8 @@ fn evolve_lexicon_case(a: &[Value]) -> Result<Value, String> {
     let o = &a[2];
     let pt = o.get("phonotactics").map(PtView::from_value);
     let stage = o.get("stageId").and_then(|s| s.as_str());
-    let mut histories: IndexMap<String, History> = IndexMap::new();
-    let mut skip: HashMap<String, usize> = HashMap::new();
+    let mut histories: IndexMap<String, History> = IndexMap::default();
+    let mut skip: HashMap<String, usize> = HashMap::default();
     for h in o["histories"].as_array().unwrap() {
         let id = h[0].as_str().unwrap().to_string();
         let hist: History = serde_json::from_value(h[1].clone()).expect("history");

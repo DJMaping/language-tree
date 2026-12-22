@@ -2,7 +2,7 @@
 use super::lexutil::*;
 use crate::lexicon::etymology::*;
 use crate::types::History;
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use serde_json::{json, Value};
 
 fn hist(v: &Value) -> History { serde_json::from_value(v.clone()).expect("history") }
@@ -19,9 +19,9 @@ pub fn eval(f: &str, a: &[Value]) -> Result<Value, String> {
             let r = &a[1];
             let s = |k: &str| r.get(k).and_then(|v| v.as_str()).map(|s| s.to_string());
             let rule = StepRule {
-                id: s("id").unwrap(), stage_id: s("stageId").unwrap(),
+                id: s("id").unwrap().into(), stage_id: s("stageId").unwrap().into(),
                 year: r.get("year").and_then(|v| v.as_f64()).unwrap_or(f64::NAN),
-                label: s("label"), template: s("template"), category: s("category"),
+                label: s("label").map(Into::into), template: s("template").map(Into::into), category: s("category").map(Into::into),
             };
             push_step(&mut h, &rule, &word(&a[2]), &word(&a[3]), a[4].as_bool().unwrap());
             to_value(&h)

@@ -5,6 +5,7 @@ pub mod rng;
 pub mod fdlibm;
 pub mod types;
 pub mod features;
+pub mod fx;
 pub mod phonology;
 pub mod parity;
 // --- script (js/engine/script/*) ---

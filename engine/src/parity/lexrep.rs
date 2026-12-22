@@ -15,15 +15,15 @@ use crate::types::Paradigm;
 use crate::phonology::phonotactics::PtView;
 use crate::rng::{derive, Rng};
 use crate::types::{Entry, Ph, Phoneme};
-use indexmap::{IndexMap, IndexSet};
+use crate::fx::{IndexMap, IndexSet};
 use serde_json::{json, Value};
 use std::cell::RefCell;
-use std::collections::HashMap;
+use crate::fx::HashMap;
 use std::sync::Arc;
 
 thread_local! {
-    static TABLE: RefCell<(Vec<Ph>, IndexMap<String, usize>)> = RefCell::new((vec![], IndexMap::new()));
-    static MODELS: RefCell<HashMap<String, Arc<(Vec<Value>, Vec<Value>)>>> = RefCell::new(HashMap::new());
+    static TABLE: RefCell<(Vec<Ph>, IndexMap<String, usize>)> = RefCell::new((vec![], IndexMap::default()));
+    static MODELS: RefCell<HashMap<String, Arc<(Vec<Value>, Vec<Value>)>>> = RefCell::new(HashMap::default());
 }
 
 pub(crate) fn set_table(list: &Value) {
@@ -66,7 +66,7 @@ pub(crate) fn entries(v: &Value) -> Vec<Entry> {
 pub(crate) fn ev(e: &Entry) -> Value { serde_json::to_value(e).unwrap() }
 /// A lexicon against its input (unpacked JSON): `{"$in": i}` or the entry in full.
 pub(crate) fn against(out: &[Entry], input: &[Entry]) -> Value {
-    let mut idx: HashMap<String, usize> = HashMap::new();
+    let mut idx: HashMap<String, usize> = HashMap::default();
     for (i, e) in input.iter().enumerate() { idx.entry(js::stringify(&ev(e))).or_insert(i); }
     Value::Array(out.iter().map(|e| { let v = ev(e); match idx.get(&js::stringify(&v)) { Some(&i) => json!({"$in": i}), None => v } }).collect())
 }

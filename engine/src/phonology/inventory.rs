@@ -5,7 +5,7 @@ use crate::jsmath;
 use crate::phonology::profile::Profile;
 use crate::rng::Rng;
 use crate::types::{ConsF, Ph, PhType, Phoneme, VowF};
-use indexmap::{IndexMap, IndexSet};
+use crate::fx::{IndexMap, IndexSet};
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;
 
@@ -99,7 +99,7 @@ pub fn reconstruct_voicing_behind_aspiration(phonemes: &[Phoneme]) -> (Vec<Phone
             out.push(ph.clone());
         }
     }
-    let mut seen: IndexMap<String, Phoneme> = IndexMap::new();
+    let mut seen: IndexMap<String, Phoneme> = IndexMap::default();
     for ph in out { if !seen.contains_key(&ph.ipa) { seen.insert(ph.ipa.clone(), ph); } }
     (seen.into_values().collect(), notes)
 }
@@ -110,7 +110,7 @@ pub fn reconstruct_voicing_behind_aspiration(phonemes: &[Phoneme]) -> (Vec<Phone
 
 /// `enforceUniversals(consonants)`: the repaired list and the log of what fired.
 pub fn enforce_universals(consonants: &[Phoneme]) -> (Vec<Phoneme>, Vec<String>) {
-    let mut set: IndexMap<String, Phoneme> = IndexMap::new();
+    let mut set: IndexMap<String, Phoneme> = IndexMap::default();
     for p in consonants { set.insert(p.ipa.clone(), p.clone()); }
     let mut log: Vec<String> = vec![];
     fn add(set: &mut IndexMap<String, Phoneme>, log: &mut Vec<String>, ph: Phoneme, why: &str) {
@@ -238,7 +238,7 @@ pub fn generate_inventory(profile: &Profile, rng: &mut Rng, opts: &InvOpts) -> G
     let mut notes: Vec<String> = vec![];
     let mut withheld: Vec<Withheld> = vec![];
     let mut unreadable: Vec<String> = vec![];
-    let mut segment_map: IndexMap<String, String> = IndexMap::new();
+    let mut segment_map: IndexMap<String, String> = IndexMap::default();
 
     let ct = profile.consonants.iter().fold(0.0, |n, c| n + c.total);
     let consonant_tokens = if truthy(ct) { ct } else { 1.0 };

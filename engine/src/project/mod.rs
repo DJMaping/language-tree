@@ -29,11 +29,11 @@ use crate::js::KeyOrder;
 use crate::types::{truthy, Entry, Inventory, Ph, Rest};
 use crate::lexicon::{holy_grammar, relics};
 use evolve::{apply_locks, apply_overrides, build_proto, evolve, nn, numv, rules_of, sget, tn, truncate_change_set, Convention, EvOpts, Phon};
-use indexmap::{IndexMap, IndexSet};
+use crate::fx::{IndexMap, IndexSet};
 use serde_json::{json, Map, Value};
 use state::{num, PState, F};
 use std::cell::RefCell;
-use std::collections::{HashMap, HashSet};
+use crate::fx::{HashMap, HashSet};
 use std::rc::Rc;
 
 macro_rules! rng { ($($p:expr),+ $(,)?) => { derive_js(&[$(&$p as &dyn JsStr),+]) }; }
@@ -74,7 +74,73 @@ pub struct Inputs {
     pub faiths: Option<Rc<Value>>,
     /// data/history/dialects.json (lexicon/relics.js)
     pub dialects: Option<Rc<Value>>,
+    /// the world's trade words, shared by its projects ([`TradeWords`])
+    pub trade_words: Rc<TradeWords>,
 }
+
+/// A trade language's words for modern things as it stood in the year each arrived, once worked out: every borrower
+/// in the world asks for the same few hundred, and the whole language behind each need not be kept for them.
+/// `language@year` -> meaning -> its word (None: it had none).
+#[derive(Default)]
+pub struct TradeWords { kept: RefCell<HashMap<String, Rc<Lent>>>, fresh: RefCell<Vec<String>> }
+/// Meaning -> the word's sounds and how it is said.
+type Lent = HashMap<&'static str, Option<(crate::types::Word, String)>>;
+
+impl TradeWords {
+    fn get(&self, key: &str) -> Option<Rc<Lent>> { self.kept.borrow().get(key).cloned() }
+    /// Read the words for everything that arrived in `year` off the lender as it then stood.
+    fn put(&self, key: String, year: f64, donor: &PState) -> Rc<Lent> {
+        let entries = donor.entries();
+        let words: Rc<Lent> = Rc::new(MODERN.iter().filter(|m| m.year == year)
+            .map(|m| (m.gloss, entries.iter().find(|e| e.gloss == m.gloss && !e.retired() && !truthy(e.get("paradigm"))).map(|e| (e.form.clone(), e.ipa.clone())))).collect());
+        self.fresh.borrow_mut().push(key.clone());
+        self.kept.borrow_mut().insert(key, Rc::clone(&words));
+        words
+    }
+    /// Those worked out since last asked, for another world of the same chart ([`TradeWords::give`]):
+    /// `{ language@year: { meaning: [sounds, ipa] or null } }`.
+    pub fn take_fresh(&self) -> Value {
+        let kept = self.kept.borrow();
+        Value::Object(self.fresh.borrow_mut().drain(..).map(|k| {
+            let words = kept[&k].iter().map(|(g, w)| (g.to_string(), match w { Some((f, ipa)) => json!([cache::compact(&serde_json::to_value(f).expect("form")), ipa]), None => Value::Null })).collect();
+            (k, Value::Object(words))
+        }).collect())
+    }
+    /// What another world of the same chart worked out.
+    pub fn give(&self, all: &Value) -> Result<(), String> {
+        for (k, words) in all.as_object().ok_or("trade words: an object")? {
+            if self.kept.borrow().contains_key(k) { continue; }
+            let mut lent = Lent::default();
+            for (g, w) in words.as_object().ok_or("trade words: words")? {
+                let m = MODERN.iter().find(|m| m.gloss == g).ok_or_else(|| format!("trade words: {:?}", g))?;
+                lent.insert(m.gloss, if w.is_null() { None } else {
+                    Some((serde_json::from_value(cache::revive(&w[0])).map_err(|e| e.to_string())?, w[1].js_str()))
+                });
+            }
+            self.kept.borrow_mut().insert(k.clone(), Rc::new(lent));
+        }
+        Ok(())
+    }
+}
+
+/// How many part-way states a project keeps ([`Project::lineage_at`]).
+const AT_KEPT: usize = 24;
+/// A kept state, now the last asked for.
+fn lately(kept: &RefCell<IndexMap<String, Rc<PState>>>, key: &str) -> Option<Rc<PState>> {
+    let mut kept = kept.borrow_mut();
+    let i = kept.get_index_of(key)?;
+    let last = kept.len() - 1;
+    kept.move_index(i, last);
+    Some(kept[last].clone())
+}
+fn keep_lately(kept: &RefCell<IndexMap<String, Rc<PState>>>, key: String, st: &Rc<PState>) {
+    let mut kept = kept.borrow_mut();
+    kept.insert(key, st.clone());
+    while kept.len() > AT_KEPT { kept.shift_remove_index(0); }
+}
+
+/// A family's sound changes made by other worlds of the same chart: key -> `{ sig, cs }`, a donor's and a full one's.
+pub type SharedEdges = Rc<RefCell<HashMap<String, Vec<Value>>>>;
 
 /// One contact event's raw result (contactEvent).
 pub struct Event { pub year: f64, pub loans: Vec<Entry>, pub areal: Vec<Value>, pub areal_syntax: Option<Value> }
@@ -133,12 +199,16 @@ pub struct Project {
     inputs: Inputs,
     resolve: Option<Resolver>,
 
-    cache: RefCell<HashMap<String, Rc<PState>>>,
+    /// languages at the end of their lives, the last [`AT_KEPT`] asked for
+    cache: RefCell<IndexMap<String, Rc<PState>>>,
     change_sets: RefCell<HashMap<String, Rc<Value>>>,
     founding_cache: RefCell<HashMap<String, Rc<PState>>>,
     life_cs_cache: RefCell<HashMap<String, Option<Rc<Value>>>>,
     life_loans_cache: RefCell<HashMap<String, Rc<Loans>>>,
-    at_cache: RefCell<HashMap<String, Rc<PState>>>,
+    /// languages part-way through their lives, the last [`AT_KEPT`] asked for (each holds a whole lexicon)
+    at_cache: RefCell<IndexMap<String, Rc<PState>>>,
+    /// this project's own languages' trade words (a full project's differ from the world's: they have foreign contact)
+    own_trade: TradeWords,
     rate_cache: RefCell<HashMap<String, f64>>,
     target_cache: RefCell<HashMap<String, Rc<Map<String, Value>>>>,
     drift_cache: RefCell<HashMap<String, Rc<IndexMap<String, f64>>>>,
@@ -157,9 +227,14 @@ pub struct Project {
     /// What a run before this one worked out (cachedEdges, cachedEvents: project/cache.rs), and what this one worked out afresh.
     stored: RefCell<Option<cache::Stored>>,
     generated_now: RefCell<IndexMap<String, Value>>,
+    /// those made since last asked ([`Project::take_fresh_edges`]), and other worlds' ([`Project::share_edges`])
+    fresh_edges: RefCell<Vec<(String, Value)>>,
+    shared_edges: RefCell<Option<SharedEdges>>,
     events_now: RefCell<IndexMap<String, (String, EventOut)>>,
     /// Rust's own store (data/cache/rust/<family>.json): what this run worked out afresh, key -> value stored short
     own_now: RefCell<IndexMap<String, Value>>,
+    /// the config's part of every signature (cache::signer_of)
+    signer: std::cell::OnceCell<cache::Signer>,
 }
 
 /// A worked-out result kept to be stored: a contact event, or a lifetime's tamed species.
@@ -180,6 +255,7 @@ impl Project {
     fn roll_of(&self, n: &Value) -> String {
         match tn(n.get("reroll")) { Some(r) => format!("{}~r{}", self.key_of(n), r.js_str()), None => self.key_of(n) }
     }
+    fn signer(&self) -> cache::Signer { *self.signer.get_or_init(|| cache::signer_of(&self.cfg)) }
     fn seed(&self) -> String { self.cfg.get("seed").map(|v| v.js_str()).unwrap_or_else(|| "undefined".into()) }
     fn present_year(&self) -> Option<f64> { numv(self.cfg.get("presentYear")) }
     fn kids(&self, id: &str) -> Vec<&Value> { self.children.get(id).map(|v| v.iter().map(|&i| &self.tree[i]).collect()).unwrap_or_default() }
@@ -242,14 +318,14 @@ impl Project {
         borrowings.extend(learned::expand_classical_source(&Value::Object(cfg.clone()), &tree, present));
 
         let by_id: HashMap<String, usize> = tree.iter().enumerate().map(|(i, l)| (l.get("id").map(|v| v.js_str()).unwrap_or_default(), i)).collect();
-        let mut isolating_line = HashSet::new();
+        let mut isolating_line = HashSet::default();
         let mut cur = s(sget(cfg.get("morphology"), "isolatingLine")).filter(|x| !x.is_empty());
         while let Some(id) = cur.clone() {
             let Some(&i) = by_id.get(&id) else { break };
             isolating_line.insert(id);
             cur = s(tree[i].get("parentId")).filter(|x| !x.is_empty());
         }
-        let mut children: HashMap<String, Vec<usize>> = HashMap::new();
+        let mut children: HashMap<String, Vec<usize>> = HashMap::default();
         for (i, l) in tree.iter().enumerate() {
             let Some(p) = tn(l.get("parentId")) else { continue };
             children.entry(p.js_str()).or_default().push(i);
@@ -277,7 +353,7 @@ impl Project {
                 Some(jsmath::round(r.float(lo, hi) / 5.0) * 5.0)
             }
         };
-        let mut lost_shifts: HashMap<String, Vec<Value>> = HashMap::new();
+        let mut lost_shifts: HashMap<String, Vec<Value>> = HashMap::default();
         if let Some(c) = &contact {
             for m in c.get("lost").and_then(|v| v.as_array()).into_iter().flatten() {
                 if truthy(m.get("vetoed")) || veto.iter().any(|v| Some(v) == m.get("id")) { continue; }
@@ -295,12 +371,12 @@ impl Project {
                 lost_shifts.entry(tree[i].get("id").map(|v| v.js_str()).unwrap_or_default()).or_default().push(Value::Object(o));
             }
         }
-        let mut relics_to: HashMap<String, Vec<relics::RelicEvent>> = HashMap::new();
+        let mut relics_to: HashMap<String, Vec<relics::RelicEvent>> = HashMap::default();
         for ev in relics::relic_events(&tree, inputs.dialects.as_deref(), contact.as_deref(), numv(cfg.get("presentYear"))) {
             relics_to.entry(ev.to_id.clone()).or_default().push(ev);
         }
         let mut births: Vec<String> = {
-            let mut set: IndexSet<String> = IndexSet::new();
+            let mut set: IndexSet<String> = IndexSet::default();
             if let Some(w) = inputs.lastnu.as_ref().and_then(|l| l.get("words")).and_then(|w| w.as_object()) {
                 for k in js::object_key_order(w.keys().map(|k| k.as_str())) {
                     let v = &w[k];
@@ -314,11 +390,11 @@ impl Project {
         Project {
             tree, by_id, children, cfg, sidecar, proto_names, borrowings, isolating_line, erosion_from_names, standardised_at, lost_shifts, births, inputs, resolve,
             cache: Default::default(), change_sets: Default::default(), founding_cache: Default::default(), life_cs_cache: Default::default(),
-            life_loans_cache: Default::default(), at_cache: Default::default(), rate_cache: Default::default(), target_cache: Default::default(),
+            life_loans_cache: Default::default(), at_cache: Default::default(), own_trade: Default::default(), rate_cache: Default::default(), target_cache: Default::default(),
             drift_cache: Default::default(), reformism_cache: Default::default(), convention_cache: Default::default(), event_cache: Default::default(),
             shape_cache: Default::default(), places_cache: Default::default(), line_cache: Default::default(), resolving: Default::default(),
             relics_to, holy_cache: Default::default(),
-            stored: Default::default(), generated_now: Default::default(), events_now: Default::default(), own_now: Default::default(),
+            stored: Default::default(), generated_now: Default::default(), fresh_edges: Default::default(), shared_edges: Default::default(), events_now: Default::default(), own_now: Default::default(), signer: Default::default(),
         }
     }
 
@@ -420,12 +496,12 @@ impl Project {
         let _sp = evolve::span("self drift_of");
         let id = self.id(node).to_string();
         if let Some(d) = self.drift_cache.borrow().get(&id) { return d.clone(); }
-        let mut out: IndexMap<String, f64> = IndexMap::new();
+        let mut out: IndexMap<String, f64> = IndexMap::default();
         let seed = self.seed();
         let cfg_drift = self.cfg.get("drift");
         match self.parent(node) {
             None => {
-                let mut by_category: HashMap<&str, f64> = HashMap::new();
+                let mut by_category: HashMap<&str, f64> = HashMap::default();
                 for t in CATALOGUE {
                     if !by_category.contains_key(t.category) { by_category.insert(t.category, rng!(seed, "drift-category", t.category).lognormal(0.6)); }
                     let eroding = t.category == "deletion" || t.id == "reduction-to-schwa";
@@ -582,9 +658,9 @@ impl Project {
         let typ = self.inputs.contact_typology.as_ref()?;
         let lo = match self.parent(node) { Some(p) => self.born(p), None => self.born(node) };
         let (mut tone, mut clf, mut wear) = (0.0, 0.0, 0.0);
-        let mut sounds: IndexMap<String, f64> = IndexMap::new();
-        let mut lacks: IndexMap<String, f64> = IndexMap::new();
-        let mut summed: IndexMap<String, (String, String, f64)> = IndexMap::new();
+        let mut sounds: IndexMap<String, f64> = IndexMap::default();
+        let mut lacks: IndexMap<String, f64> = IndexMap::default();
+        let mut summed: IndexMap<String, (String, String, f64)> = IndexMap::default();
         let nid = self.id(node);
         let lost = self.lost_shifts.get(nid).cloned().unwrap_or_default();
         for b in self.borrowings.iter().chain(lost.iter()) {
@@ -683,10 +759,18 @@ impl Project {
                     let cats = founding.categories();
                     let syn = founding.syntax();
                     // a stored one, made for this very edge (a key may hold a few variants: a donor's and a full one's)
-                    let sig = cache::edge_signature(&edge, &self.cfg, Some(cache::Founding { state: &founding, entries: &entries }));
+                    let sig = cache::edge_signature(&edge, self.signer(), Some(cache::Founding { state: &founding, entries: &entries }));
                     let stored = self.stored.borrow().clone();
                     if let Some(k) = stored.as_ref().and_then(|f| cache::kept(&f(&key, "edge"), &sig).and_then(|x| x.get("cs")).cloned()) {
                         evolve::count("cache hit: edge");
+                        let c = Rc::new(k);
+                        self.change_sets.borrow_mut().insert(key, c.clone());
+                        self.life_cs_cache.borrow_mut().insert(id, Some(c.clone()));
+                        return Ok(Some(c));
+                    }
+                    let shared = self.shared_edges.borrow().as_ref().and_then(|s| s.borrow().get(&key).and_then(|l| l.iter().find(|x| x["sig"] == sig.as_str()).map(|x| x["cs"].clone())));
+                    if let Some(k) = shared {
+                        evolve::count("shared: edge");
                         let c = Rc::new(k);
                         self.change_sets.borrow_mut().insert(key, c.clone());
                         self.life_cs_cache.borrow_mut().insert(id, Some(c.clone()));
@@ -700,7 +784,9 @@ impl Project {
                     let gen = generate_change_set(&Edge::from_value(&edge), &gs, &mut rng!(self.seed(), self.roll_of(node), "lifetime"))?;
                     lap.at("generateChangeSet");
                     let c = Rc::new(serde_json::to_value(&gen).map_err(|e| e.to_string())?);
-                    self.generated_now.borrow_mut().insert(key.clone(), json!({"sig": sig, "cs": cache::serialise_change_set(&c)}));
+                    let made = json!({"sig": sig, "cs": cache::serialise_change_set(&c)});
+                    if self.shared_edges.borrow().is_some() { self.fresh_edges.borrow_mut().push((key.clone(), made.clone())); }
+                    self.generated_now.borrow_mut().insert(key.clone(), made);
                     self.change_sets.borrow_mut().insert(key, c.clone());
                     c
                 }
@@ -730,8 +816,8 @@ impl Project {
         let base = founding.inventory();
         let mut inv: Rc<Inventory> = base.clone();
         for r in &moves {
-            let mut vowels: IndexMap<String, Ph> = IndexMap::new();
-            let mut consonants: IndexMap<String, Ph> = IndexMap::new();
+            let mut vowels: IndexMap<String, Ph> = IndexMap::default();
+            let mut consonants: IndexMap<String, Ph> = IndexMap::default();
             for ph in inv.vowels.iter().chain(inv.consonants.iter()) {
                 let out: Vec<Ph> = match apply_rule(std::slice::from_ref(ph), r, &RuleCtx::default()) { Ok(x) => x.segments, Err(_) => vec![ph.clone()] };
                 for x in out { if x.is_vowel() { vowels.insert(x.ipa.clone(), x); } else { consonants.insert(x.ipa.clone(), x); } }
@@ -747,8 +833,8 @@ impl Project {
         let k = Rc::as_ptr(st);
         if let Some(s) = self.shape_cache.borrow().get(&k) { return s.1; }
         let pt = st.pt();
-        let mut on: IndexMap<usize, f64> = IndexMap::new();
-        let mut co: IndexMap<usize, f64> = IndexMap::new();
+        let mut on: IndexMap<usize, f64> = IndexMap::default();
+        let mut co: IndexMap<usize, f64> = IndexMap::default();
         let mut n = 0.0;
         for e in st.entries().iter() {
             if truthy(e.get("loan")) || truthy(e.get("paradigm")) || e.retired() || truthy(e.get("wider")) || e.form.is_empty() { continue; }
@@ -775,7 +861,7 @@ impl Project {
             edge.insert("contact".into(), b.clone());
             edge.insert("year".into(), num(year));
             edge.insert("roll".into(), json!(self.roll_of(node)));
-            cache::edge_signature(&Value::Object(edge), &self.cfg, Some(cache::Founding { state: founding, entries: &founding.entries() }))
+            cache::edge_signature(&Value::Object(edge), self.signer(), Some(cache::Founding { state: founding, entries: &founding.entries() }))
         };
         let stored = self.stored.borrow().clone();
         if let Some(out) = stored.as_ref().and_then(|f| cache::kept(&f(&store_key, "event"), &sig).and_then(|x| x.get("out")).cloned()) {
@@ -912,7 +998,7 @@ impl Project {
             match c {
                 Some(l) => l,
                 None => {
-                    let mut line = HashSet::new();
+                    let mut line = HashSet::default();
                     let mut n = self.node(lang_id);
                     while let Some(x) = n {
                         let xid = self.id(x).to_string();
@@ -992,15 +1078,25 @@ impl Project {
         ring.sort_by(|a, b| js::ord(js::or_cmp(b.pull - a.pull, || js::or_cmp(b.strength - a.strength, || js::locale_compare(&a.from, &b.from)))));
         let Some(met) = ring.first() else { return Ok(None) };
         if !r.bool(jsmath::sqrt(open) * met.pull) { return Ok(None); }
-        let donor: Option<Rc<PState>> = match self.node(&met.from) {
-            Some(dn) => Some(self.lineage_at(dn, m.year)?),
-            None => match &self.resolve { Some(rs) => rs(&met.from, m.year)?, None => None },
+        let own = self.node(&met.from);
+        // a donor is derived without its own foreign contact, whoever else in the world has asked for the word
+        if own.is_none() && self.resolve.is_none() { return Ok(None); }
+        let kept = if own.is_some() { &self.own_trade } else { &self.inputs.trade_words };
+        let at = format!("{}@{}", met.from, yr(m.year));
+        let words = match kept.get(&at) {
+            Some(w) => w,
+            None => {
+                let donor: Option<Rc<PState>> = match own {
+                    Some(dn) => Some(self.lineage_at(dn, m.year)?),
+                    None => match &self.resolve { Some(rs) => rs(&met.from, m.year)?, None => None },
+                };
+                let Some(donor) = donor else { return Ok(None) };
+                kept.put(at, m.year, &donor)
+            }
         };
-        let Some(donor) = donor else { return Ok(None) };
-        let d_entries = donor.entries();
-        let Some(w) = d_entries.iter().find(|e| e.gloss == m.gloss && !e.retired() && !truthy(e.get("paradigm"))) else { return Ok(None) };
+        let Some(Some(w)) = words.get(m.gloss) else { return Ok(None) };
         if now.entries.iter().any(|e| e.gloss == m.gloss && !e.retired()) { return Ok(None); }
-        let form = adapt(&w.form, now, None);
+        let form = adapt(&w.0, now, None);
         if form.is_empty() { return Ok(None); }
         let rank = 260.0 + jsmath::round(r.float(0.0, 120.0));
         let ipa = word_to_ipa(&form);
@@ -1008,15 +1104,15 @@ impl Project {
         let mut rest = Rest::new();
         rest.insert("wider".into(), json!(true));
         rest.insert("loan".into(), json!({"from": met.from, "borrowingId": "modern-trade", "kind": "loan", "strength": 1, "year": num(m.year), "label": "a trade language",
-            "donorForm": w.ipa, "adapted": ipa != w.ipa}));
+            "donorForm": w.1, "adapted": ipa != w.1}));
         rest.insert("modern".into(), json!({"year": num(m.year), "strategy": "loan", "analogue": m.analogue, "trade": met.from}));
         rest.insert("enteredAt".into(), num(m.year));
         let keys = ["form", "ipa", "gloss", "pos", "domain", "core", "rank", "zipf", "class", "syllables", "irregular", "derivedFrom", "wider", "id", "loan", "modern", "enteredAt"];
-        Ok(Some(Entry {
+        Ok(Some(Entry::new(crate::types::EntryData {
             id: format!("modern:{}:trade", m.gloss), ipa, class: Some(crate::lexicon::roots::class_of(&form, "n")), form, gloss: m.gloss.into(), pos: "n".into(),
             domain: "modern".into(), core: false, rank, zipf: Some(0.0), syllables: Some(syl), shape: None, stress_index: None, irregular: false, derived_from: None,
             rest, key_order: KeyOrder(Some(keys.iter().map(|k| k.to_string()).collect::<Vec<_>>().into())),
-        }))
+        })))
     }
 
     /// The modern words (kept in Rust's own store: the trade languages lending them are derived for each).
@@ -1073,7 +1169,7 @@ impl Project {
             if let Some(t) = cs.get("to") { edge.insert("to".into(), t.clone()); }
             if let Some(b) = node.get("born") { edge.insert("born".into(), b.clone()); }
             edge.insert("already".into(), json!(glosses));
-            cache::edge_signature(&Value::Object(edge), &self.cfg, Some(cache::Founding { state: founding, entries: &founding.entries() }))
+            cache::edge_signature(&Value::Object(edge), self.signer(), Some(cache::Founding { state: founding, entries: &founding.entries() }))
         };
         if self.resolve.is_some() {
             let stored = self.stored.borrow().clone();
@@ -1258,7 +1354,7 @@ impl Project {
         let mut out = vec![];
         let nid = self.id(node);
         let Some(evs) = self.relics_to.get(nid).filter(|v| !v.is_empty()) else { return Ok(out) };
-        let mut already: IndexSet<String> = IndexSet::new();
+        let mut already: IndexSet<String> = IndexSet::default();
         for e in self.founding_of(node)?.entries().iter() {
             if truthy(sget(e.get("loan"), "relic")) && !e.retired() { already.insert(format!("{}|{}", e.gloss, e.pos)); }
         }
@@ -1307,7 +1403,7 @@ impl Project {
         if year <= self.born(node) { return Ok(founding); }
         if year >= numv(cs.get("to")).unwrap_or(f64::NAN) { return self.state_of(self.id(node)).map(|s| s.expect("node")); }
         let key = format!("{}@{}", self.id(node), yr(year));
-        if let Some(s) = self.at_cache.borrow().get(&key) { return Ok(s.clone()); }
+        if let Some(s) = lately(&self.at_cache, &key) { return Ok(s); }
         let l = self.life_loans_of(node, year)?;
         let sp = self.spelling_opts(node, &cs, year)?;
         if std::env::var("ANDAH_TRACE").is_ok() { eprintln!("evolve lineage_at {} @{}", self.id(node), year); }
@@ -1327,13 +1423,13 @@ impl Project {
         st.set("learnedGrammar", F::j(self.learned_grammar_at(node, year)));
         if let Some(won) = relics::relic_wins(&st.entries(), year) { st.set("entries", F::Entries(Rc::new(won))); }
         let st = Rc::new(st);
-        self.at_cache.borrow_mut().insert(key, st.clone());
+        keep_lately(&self.at_cache, key, &st);
         Ok(st)
     }
 
     pub fn state_of(&self, lang_id: &str) -> Result<Option<Rc<PState>>, String> {
         let _sp = evolve::span("self state_of");
-        if let Some(s) = self.cache.borrow().get(lang_id) { return Ok(Some(s.clone())); }
+        if let Some(s) = lately(&self.cache, lang_id) { return Ok(Some(s)); }
         let Some(node) = self.node(lang_id) else { return Ok(None) };
         let founding = self.founding_of(node)?;
         let cs = self.life_cs_of(node)?;
@@ -1376,7 +1472,7 @@ impl Project {
         // the written grammar it took from a holy language, and its mother before it (lexicon/holy-grammar.js)
         state.set("learnedGrammar", F::j(self.learned_grammar_at(node, end)));
         let st = Rc::new(state);
-        self.cache.borrow_mut().insert(lang_id.to_string(), st.clone());
+        keep_lately(&self.cache, lang_id.to_string(), &st);
         Ok(Some(st))
     }
 
@@ -1402,6 +1498,9 @@ impl Project {
     /// What this run put in Rust's own store, `{ key: value }`, sounds stored short.
     pub fn generated_own(&self) -> Map<String, Value> { self.own_now.borrow().iter().map(|(k, v)| (k.clone(), v.clone())).collect() }
     pub fn use_stores(&self, stored: Option<cache::Stored>) { *self.stored.borrow_mut() = stored; }
+    /// Look for a sound change among those other worlds of the same chart made too, and note the ones made here for them.
+    pub fn share_edges(&self, shared: SharedEdges) { *self.shared_edges.borrow_mut() = Some(shared); }
+    pub fn take_fresh_edges(&self) -> Vec<(String, Value)> { std::mem::take(&mut *self.fresh_edges.borrow_mut()) }
     /// `generatedEdges()`: the sound changes made afresh, `{ key: { sig, cs } }`.
     pub fn generated_edges(&self) -> Value { Value::Object(self.generated_now.borrow().iter().map(|(k, v)| (k.clone(), v.clone())).collect()) }
     /// `generatedEvents()`: the contact and species worked out afresh, `{ key: { sig, out } }`, sounds stored short.

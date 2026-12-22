@@ -4,7 +4,7 @@
 //! `pts`, a sign's `glyph`) has a `Slot::Here` marking where it sits.
 use crate::js::num_to_string;
 use crate::types::truthy;
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use serde_json::{Map, Value};
 
 #[derive(Clone, Debug, PartialEq)]
@@ -20,7 +20,7 @@ pub enum Slot {
 pub struct Keys(pub IndexMap<String, Slot>);
 
 impl Keys {
-    pub fn new() -> Keys { Keys(IndexMap::new()) }
+    pub fn new() -> Keys { Keys(IndexMap::default()) }
     /// `o[k]` when it holds a value (not the typed slot, not undefined).
     pub fn get(&self, k: &str) -> Option<&Value> { match self.0.get(k) { Some(Slot::Val(v)) => Some(v), _ => None } }
     pub fn get_mut(&mut self, k: &str) -> Option<&mut Value> { match self.0.get_mut(k) { Some(Slot::Val(v)) => Some(v), _ => None } }

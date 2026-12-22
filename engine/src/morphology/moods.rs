@@ -12,7 +12,7 @@ use crate::morphology::paradigm::{cell_id_of, is_irregular_class, is_paradigm_en
 use crate::phonology::phonotactics::{repair_hiatus, PtView};
 use crate::rng::Rng;
 use crate::types::{truthy, Cell, Entry, Paradigm, Ph, Rest, Word};
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use serde_json::{json, Map, Value};
 
 pub const IMPERATIVE_VALUES: [&str; 5] = ["second singular and plural", "number-neutral", "second singular only", "second plural only", "none"];
@@ -158,7 +158,7 @@ fn live<'a>(entries: &'a [Entry], gloss: &str, pos: Option<&str>) -> Option<&'a 
 
 /// class -> cell -> index into `out`, over the verb paradigm entries.
 fn verb_table(out: &[Entry]) -> IndexMap<String, IndexMap<String, usize>> {
-    let mut t: IndexMap<String, IndexMap<String, usize>> = IndexMap::new();
+    let mut t: IndexMap<String, IndexMap<String, usize>> = IndexMap::default();
     for (i, e) in out.iter().enumerate() {
         if !is_paradigm_entry(e) { continue; }
         let (cls, cell) = parse_cell_id(&e.id);
@@ -243,7 +243,7 @@ pub struct MoodBuilt { pub entries: Vec<Entry>, pub system: Option<Value> }
 pub fn build_mood_system(entries: &[Entry], paradigm: Option<&mut Paradigm>, spec: Option<&Value>, pools: &Pools, pt: &PtView, kind: Option<&str>, morphs: Option<&Morphs>, rng: &mut Rng) -> MoodBuilt {
     let (Some(spec), Some(paradigm)) = (spec.filter(|s| truthy(Some(s))), paradigm) else { return MoodBuilt { entries: entries.to_vec(), system: None } };
     let mut out: Vec<Entry> = entries.to_vec();
-    let mut by_id: IndexMap<&str, &Entry> = IndexMap::new();
+    let mut by_id: IndexMap<&str, &Entry> = IndexMap::default();
     for e in entries { by_id.insert(&e.id, e); }
     let verb_classes: Vec<String> = paradigm.classes.iter().filter(|(_, c)| c.pos == "v").map(|(k, _)| k.clone()).collect();
     let persons: Vec<String> = paradigm.categories.persons.iter().filter(|p| !p.contains('>')).cloned().collect();
@@ -256,7 +256,7 @@ pub fn build_mood_system(entries: &[Entry], paradigm: Option<&mut Paradigm>, spe
     let shared = morphs.is_some();
     let prefix_persons = paradigm.categories.person_position == "prefix";
     let person_morph = |p: &str| morphs.and_then(|m| m.person.get(p));
-    let mut sets: IndexMap<String, MSet> = IndexMap::new();
+    let mut sets: IndexMap<String, MSet> = IndexMap::default();
     let mut imperative: Option<Map<String, Value>> = if isolating { None } else { Some(obj(json!({"sg": "indicative", "pl": "indicative"}))) };
 
     for cls in &verb_classes {
@@ -278,7 +278,7 @@ pub fn build_mood_system(entries: &[Entry], paradigm: Option<&mut Paradigm>, spe
                     _ => (make_ending(pools, rng, false), false),
                 };
                 let irr_cells = if shared { None } else {
-                    let mut m = IndexMap::new();
+                    let mut m = IndexMap::default();
                     for p in &persons { let e = make_ending(pools, rng, false); m.insert(p.clone(), e); }
                     Some(m)
                 };
@@ -287,7 +287,7 @@ pub fn build_mood_system(entries: &[Entry], paradigm: Option<&mut Paradigm>, spe
                 s
             }
         };
-        let mut cell_map: IndexMap<String, Word> = IndexMap::new();
+        let mut cell_map: IndexMap<String, Word> = IndexMap::default();
         for e in entries.iter().filter(|e| is_paradigm_entry(e) && parse_cell_id(&e.id).0 == Some(cls.as_str())) {
             cell_map.insert(parse_cell_id(&e.id).1.unwrap_or("undefined").to_string(), e.form.clone());
         }
@@ -874,7 +874,7 @@ pub fn cell_label(cats: Option<&Value>, cell: &str) -> String {
 /// `imperativeValue(state)`: WALS 70A.
 pub fn imperative_value(st: &GState) -> &'static str {
     let Some(imp) = get(get(st.categories, "moods"), "imperative").filter(|i| truthy(Some(i))) else { return "none" };
-    let mut weights: IndexMap<&str, f64> = IndexMap::new();
+    let mut weights: IndexMap<&str, f64> = IndexMap::default();
     for (cls, c) in st.paradigm.map(|p| p.classes.iter()).into_iter().flatten() {
         if c.pos != "v" || is_irregular_class(cls) { continue; }
         let it = || c.cells.iter().map(|(k, v)| (k.as_str(), v.form.as_slice()));

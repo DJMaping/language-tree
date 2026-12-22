@@ -6,7 +6,7 @@ use crate::phonology::phonotactics::{repair_hiatus, syllabify, PtView};
 use crate::phonology::romanise::Romanisation;
 use crate::rng::derive_js;
 use crate::types::{truthy, Entry, LangState, Ph};
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use serde_json::{json, Value};
 
 pub const MONTH_MEANINGS: [&str; 12] = ["snow", "frost", "wind", "rain", "flower", "grass", "hot", "harvest", "fruit", "leaf", "fog", "dark"];
@@ -57,7 +57,7 @@ pub fn calendar_customs(family_seed: &dyn JsStr) -> CalendarCustoms {
 
 /// The live entries by gloss, a core entry winning over another (wordsOf's `by`).
 pub(crate) fn words_by<'a>(entries: &'a [Entry]) -> IndexMap<&'a str, &'a Entry> {
-    let mut by: IndexMap<&str, &Entry> = IndexMap::new();
+    let mut by: IndexMap<&str, &Entry> = IndexMap::default();
     for e in entries.iter().filter(|e| !e.retired() && !truthy(e.get("paradigm")) && !e.form.is_empty()) {
         let replace = match by.get(e.gloss.as_str()) { None => true, Some(o) => e.core && !o.core };
         if replace { by.insert(e.gloss.as_str(), e); }

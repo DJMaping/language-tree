@@ -7,7 +7,7 @@ use crate::features::{consonant, vowel};
 use crate::jsmath;
 use crate::phonology::phonotactics::absorb_glides_opt;
 use crate::types::{truthy, Entry, Features, Ph, PhType, Phoneme};
-use indexmap::{IndexMap, IndexSet};
+use crate::fx::{IndexMap, IndexSet};
 use std::sync::Arc;
 
 const LOAD_FLOOR: f64 = 0.0006;
@@ -101,8 +101,8 @@ fn collision_cost(entries: &[&Entry], from: &str, to: &Phoneme, form_index: &Ind
 
 /// `planPruning(entries)`: doomed ipa -> its replacement phoneme.
 pub fn plan_pruning(entries: &[&Entry]) -> IndexMap<String, Ph> {
-    let mut counts: IndexMap<String, f64> = IndexMap::new();
-    let mut by_ipa: IndexMap<String, Ph> = IndexMap::new();
+    let mut counts: IndexMap<String, f64> = IndexMap::default();
+    let mut by_ipa: IndexMap<String, Ph> = IndexMap::default();
     let mut total = 0.0;
     for e in entries {
         for ph in &e.form {
@@ -111,8 +111,8 @@ pub fn plan_pruning(entries: &[&Entry]) -> IndexMap<String, Ph> {
             total += 1.0;
         }
     }
-    if total == 0.0 { return IndexMap::new(); }
-    let mut form_index: IndexMap<String, String> = IndexMap::new();
+    if total == 0.0 { return IndexMap::default(); }
+    let mut form_index: IndexMap<String, String> = IndexMap::default();
     for e in entries {
         if e.retired() { continue; }
         let k = key_of(&e.form);
@@ -130,13 +130,13 @@ pub fn plan_pruning(entries: &[&Entry]) -> IndexMap<String, Ph> {
             candidates.push(ipa.clone());
         }
     }
-    if candidates.is_empty() { return IndexMap::new(); }
+    if candidates.is_empty() { return IndexMap::default(); }
     candidates.sort_by(|a, b| crate::js::ord(counts[a] - counts[b]));
-    let mut doomed: IndexSet<String> = IndexSet::new();
-    let mut plan: IndexMap<String, Ph> = IndexMap::new();
+    let mut doomed: IndexSet<String> = IndexSet::default();
+    let mut plan: IndexMap<String, Ph> = IndexMap::default();
     let budget = jsmath::max(1.0, jsmath::round(entries.len() as f64 * COLLISION_BUDGET));
     for ipa in &candidates {
-        let mut survivors: IndexMap<String, Ph> = IndexMap::new();
+        let mut survivors: IndexMap<String, Ph> = IndexMap::default();
         for (k, ph) in &by_ipa { if !doomed.contains(k) && k != ipa { survivors.insert(k.clone(), ph.clone()); } }
         let ph = &by_ipa[ipa];
         if !survivors.values().any(|p| p.kind == ph.kind) { continue; }
@@ -186,10 +186,10 @@ pub fn reduce_frequent(entries: &[Entry], rank_cutoff: f64, max_steps: f64) -> R
     let lengths: Vec<f64> = entries.iter().filter(|e| eligible(e) && !wider(e)).map(|e| e.form.len() as f64).collect();
     if lengths.len() < 20 { return unchanged(); }
     let mean = lengths.iter().fold(0.0, |a, b| a + b) / lengths.len() as f64;
-    let mut taken: IndexSet<String> = IndexSet::new();
+    let mut taken: IndexSet<String> = IndexSet::default();
     for e in entries { if !wider(e) { taken.insert(key_of(&e.form)); } }
     let target_for = |rank: f64| mean * (0.72 + 0.28 * jsmath::min(1.0, rank / rank_cutoff));
-    let mut best_rank: IndexMap<String, f64> = IndexMap::new();
+    let mut best_rank: IndexMap<String, f64> = IndexMap::default();
     for e in entries {
         if !eligible(e) { continue; }
         let k = key_of(&e.form);
@@ -198,7 +198,7 @@ pub fn reduce_frequent(entries: &[Entry], rank_cutoff: f64, max_steps: f64) -> R
     }
     let mut reduced = 0.0;
     // key -> (form decided, the entry whose form it is when unreduced)
-    let mut decided: IndexMap<String, (Vec<Ph>, Option<usize>)> = IndexMap::new();
+    let mut decided: IndexMap<String, (Vec<Ph>, Option<usize>)> = IndexMap::default();
     let mut out = Vec::with_capacity(entries.len());
     let mut changed = Vec::with_capacity(entries.len());
     for (ei, e) in entries.iter().enumerate() {

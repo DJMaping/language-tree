@@ -17,10 +17,10 @@ use crate::phonology::phonotactics::PtView;
 use crate::rng::Rng;
 use crate::text::places as pl;
 use crate::types::{Entry, Inventory, Ph, Phoneme};
-use indexmap::{IndexMap, IndexSet};
+use crate::fx::{IndexMap, IndexSet};
 use serde_json::{json, Value};
 use std::cell::RefCell;
-use std::collections::HashMap;
+use crate::fx::HashMap;
 use std::sync::Arc;
 
 struct StData {
@@ -32,8 +32,8 @@ struct StData {
 }
 
 thread_local! {
-    static ENTRIES: RefCell<HashMap<usize, Arc<Entry>>> = RefCell::new(HashMap::new());
-    static STATES: RefCell<HashMap<usize, Arc<StData>>> = RefCell::new(HashMap::new());
+    static ENTRIES: RefCell<HashMap<usize, Arc<Entry>>> = RefCell::new(HashMap::default());
+    static STATES: RefCell<HashMap<usize, Arc<StData>>> = RefCell::new(HashMap::default());
     static DOMESTICATION: RefCell<Value> = RefCell::new(Value::Null);
     static LASTNU: Value = serde_json::from_str(&std::fs::read_to_string("data/lastnu.json").expect("data/lastnu.json")).expect("lastnu JSON");
 }

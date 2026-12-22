@@ -219,7 +219,7 @@ function soundOf(tok) {
     soundMemo.set(tok, ph);
     return ph;
 }
-function sounds(x) {
+export function sounds(x) {
     if (typeof x === 'string') return x[0] === PH ? x.slice(1).split(SEP).map(soundOf) : x;
     if (Array.isArray(x)) { for (let i = 0; i < x.length; i++) x[i] = sounds(x[i]); return x; }
     if (x && typeof x === 'object') for (const k in x) x[k] = sounds(x[k]);
@@ -230,7 +230,7 @@ function sounds(x) {
  * paradigm (all but a few kilobytes of a state). Many views read only a state's sounds or grammar (the panel's vowel
  * space walks every ancestor for its inventory), and then the words never cross.
  */
-const LAZY = ['histories', 'founding', 'entries', 'loansReceived', 'paradigm'];
+export const LAZY = ['histories', 'founding', 'entries', 'loansReceived', 'paradigm'];
 const GLOSS = new Map(DERIVATIONS.map((d) => [d.key, d.gloss]));
 
 /** A romanisation's `spell` from its `map` and `toneMark`: buildRomanisation's own speller, over these tables. */
@@ -246,7 +246,7 @@ function withSpell(r) {
 }
 
 /** A state as JSON back into the JS engine's shapes. */
-function revive(st, model) {
+export function revive(st, model) {
     if (!st || typeof st !== 'object') return st;
     if (st.inventory?.counts) st.inventory.counts = toMap(st.inventory.counts);
     withSpell(st.romanisation);

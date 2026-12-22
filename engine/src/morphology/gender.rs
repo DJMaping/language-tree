@@ -3,7 +3,7 @@
 //! one word or several.
 use crate::rng::Rng;
 use crate::types::Entry;
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use std::borrow::Cow;
 use serde_json::Value;
 
@@ -95,7 +95,7 @@ fn by_form(entry: &Entry, values: &[String]) -> Option<String> {
 
 /// `new Map(entries.map((e) => [e.id, e]))`: a repeated id keeps its first place and its last entry.
 pub fn by_id(entries: &[Entry]) -> IndexMap<&str, &Entry> {
-    let mut m = IndexMap::new();
+    let mut m = IndexMap::default();
     for e in entries { m.insert(e.id.as_str(), e); }
     m
 }

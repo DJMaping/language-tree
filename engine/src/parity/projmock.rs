@@ -7,7 +7,7 @@ use crate::phonology::romanise::Romanisation;
 use crate::types::{Entry, Ph, Phoneme, Rule};
 use serde_json::{json, Value};
 use std::cell::RefCell;
-use std::collections::HashMap;
+use crate::fx::HashMap;
 use std::rc::Rc;
 use std::sync::Arc;
 

@@ -9,14 +9,14 @@ use crate::text::proverbs;
 use crate::types::Entry;
 use serde_json::{json, Value};
 use std::cell::RefCell;
-use std::collections::HashMap;
+use crate::fx::HashMap;
 use std::rc::Rc;
 
 struct Held { entries: Vec<Entry>, pt: PtView }
 
 thread_local! {
-    static STATES: RefCell<HashMap<String, Rc<Held>>> = RefCell::new(HashMap::new());
-    static SAYS: RefCell<HashMap<String, Value>> = RefCell::new(HashMap::new());
+    static STATES: RefCell<HashMap<String, Rc<Held>>> = RefCell::new(HashMap::default());
+    static SAYS: RefCell<HashMap<String, Value>> = RefCell::new(HashMap::default());
 }
 
 fn held(id: &str) -> Rc<Held> { STATES.with(|s| s.borrow().get(id).cloned()).unwrap_or_else(|| panic!("no $state {}", id)) }

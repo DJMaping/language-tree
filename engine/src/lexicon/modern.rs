@@ -9,7 +9,7 @@ use crate::lexicon::roots::class_of;
 use crate::phonology::phonotactics::{repair_hiatus, syllabify};
 use crate::rng::Rng;
 use crate::types::{truthy, Entry, Ph, Rest};
-use indexmap::{IndexMap, IndexSet};
+use crate::fx::IndexSet;
 use serde_json::{json, Map, Value};
 use std::sync::Arc;
 
@@ -43,7 +43,7 @@ impl Modern {
 
 /// `MODERN_PARTS`: every gloss a modern word is built from, first occurrence first.
 pub fn modern_parts() -> Vec<&'static str> {
-    let mut s: IndexSet<&'static str> = IndexSet::new();
+    let mut s: IndexSet<&'static str> = IndexSet::default();
     for m in MODERN { for g in m.calque { s.insert(g); } }
     s.into_iter().collect()
 }
@@ -75,10 +75,10 @@ fn base(m: &Modern, form: Vec<Ph>, pt: &crate::phonology::phonotactics::PtView, 
     for (k, v) in extra { rest.insert(k, v); }
     let ko: Vec<&str> = extra_keys.iter().map(|s| s.as_str()).collect();
     keys.extend(ko);
-    Entry {
+    Entry::new(crate::types::EntryData {
         id, ipa: word_to_ipa(&form), class: Some(class_of(&form, "n")), form, gloss: m.gloss.into(), pos: "n".into(), domain: "modern".into(), core: false, rank,
         zipf: Some(0.0), syllables: Some(syl), shape: None, stress_index: None, irregular: false, derived_from: None, rest, key_order: order(&keys),
-    }
+    })
 }
 
 fn parse(ipa: &Value) -> Result<Vec<Ph>, String> {
@@ -90,9 +90,15 @@ fn parse(ipa: &Value) -> Result<Vec<Ph>, String> {
 pub fn coin_modern(m: &Modern, state: &CState, node_born: Option<&Value>, rng: &mut Rng, o: &CoinOpts) -> Result<Option<Entry>, String> {
     let year = o.year.unwrap_or(m.year);
     let pt = &state.pt;
-    let mut by_gloss: IndexMap<&str, &Entry> = IndexMap::new();
-    for e in &state.entries { if !e.retired() && !truthy(e.get("paradigm")) && !by_gloss.contains_key(e.gloss.as_str()) { by_gloss.insert(&e.gloss, e); } }
-    if by_gloss.contains_key(m.gloss) { return Ok(None); }
+    // the first live word for a meaning: one pass over the lexicon for the four meanings asked about
+    let ask = [Some(m.gloss), m.extend, Some(m.calque[0]), Some(m.calque[1])];
+    let mut got: [Option<&Entry>; 4] = [None; 4];
+    for e in &state.entries {
+        for (g, slot) in ask.iter().zip(got.iter_mut()) {
+            if slot.is_none() && *g == Some(e.gloss.as_str()) && !e.retired() && !truthy(e.get("paradigm")) { *slot = Some(e); }
+        }
+    }
+    if got[0].is_some() { return Ok(None); }
 
     let from_lastnu = lastnu_word(o.lastnu, m.gloss);
     if year >= LASTNU_FROM && from_lastnu.is_some() && !o.is_origin && rng.bool(jsmath::sqrt(o.open)) {
@@ -121,9 +127,7 @@ pub fn coin_modern(m: &Modern, state: &CState, node_born: Option<&Value>, rng: &
         return Ok(Some(base(m, form, pt, rng, format!("modern:{}:lastnu", m.gloss), extra)));
     }
 
-    let old = m.extend.and_then(|g| by_gloss.get(g).copied());
-    let a = by_gloss.get(m.calque[0]).copied();
-    let b = by_gloss.get(m.calque[1]).copied();
+    let [_, old, a, b] = got;
     if let Some(old) = old {
         if a.is_none() || b.is_none() || rng.bool(0.25) {
             let mut extra = Rest::new();
@@ -194,9 +198,9 @@ pub fn internationalism(m: &Modern, state: &CState, node_born: Option<&Value>, r
     rest.insert("enteredAt".into(), json!(year));
     rest.insert("wider".into(), json!(true));
     let syl = syllabify(&form, &state.pt).len() as f64;
-    Ok(Some(Entry {
+    Ok(Some(Entry::new(crate::types::EntryData {
         id, ipa: word_to_ipa(&form), class: Some(class_of(&form, "n")), form, gloss: m.gloss.into(), pos: "n".into(), domain: "modern".into(), core: false, rank,
         zipf: Some(0.0), syllables: Some(syl), shape: None, stress_index: None, irregular: false, derived_from: None, rest, key_order: Default::default(),
-    }))
+    })))
 }
 

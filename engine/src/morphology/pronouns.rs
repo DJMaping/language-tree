@@ -13,7 +13,7 @@ use crate::morphology::type_measure::{subject_agreement, MState};
 use crate::phonology::phonotactics::{repair_hiatus, syllabify, PtView};
 use crate::rng::Rng;
 use crate::types::{truthy, Entry, Rest, Word};
-use indexmap::{IndexMap, IndexSet};
+use crate::fx::{IndexMap, IndexSet};
 use serde_json::{json, Map, Value};
 
 pub struct PoliteStrategy { pub key: &'static str, pub label: &'static str, pub from: Option<&'static str>, pub person: &'static str, pub weight: f64, pub attested: &'static str }
@@ -230,7 +230,7 @@ pub fn fuse_subject(entries: &[Entry], position: Option<&str>, year: Value, atte
         n
     }).collect();
     let with_cells: IndexSet<String> = out.iter().filter(|e| is_paradigm_entry(e) && parse_cell_id(&e.id).0.unwrap_or("").starts_with('v')).map(|e| parse_cell_id(&e.id).0.unwrap_or("").to_string()).collect();
-    let mut by_cls: IndexMap<String, Vec<&Entry>> = IndexMap::new();
+    let mut by_cls: IndexMap<String, Vec<&Entry>> = IndexMap::default();
     for e in &out {
         let Some(Some(c)) = &e.class else { continue };
         if e.pos != "v" || e.retired() || has_para(e) || c.is_empty() || e.derived_from.is_some() || e.form.is_empty() || with_cells.contains(c) || truthy(e.get("wider")) { continue; }

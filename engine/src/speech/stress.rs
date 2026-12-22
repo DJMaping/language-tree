@@ -4,7 +4,7 @@ use crate::js;
 use crate::phonology::phonotactics::{mark_stress, PtView};
 use crate::types::{Ph, PhType};
 use crate::unicode::{is_mark, nfd};
-use std::collections::HashMap;
+use crate::fx::HashMap;
 use std::sync::{Arc, Mutex};
 
 /// The vowel letters a syllable's mark may end on (after NFD and dropping marks).
@@ -79,7 +79,7 @@ pub fn with_stress(lang_id: Option<&str>, pt: Option<&PtView>, ipa: &str) -> Str
     if let Some(hit) = CACHE.lock().unwrap().as_ref().and_then(|c| c.get(&key)) { return hit.clone(); }
     let out: String = split_keep(ipa).iter().map(|w| stress_word(w, pt)).collect();
     let mut guard = CACHE.lock().unwrap();
-    let c = guard.get_or_insert_with(HashMap::new);
+    let c = guard.get_or_insert_with(HashMap::default);
     if c.len() > 5000 { c.clear(); }
     c.insert(key, out.clone());
     out

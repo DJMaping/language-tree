@@ -11,7 +11,7 @@ use crate::text::translate::state::TState;
 use crate::text::translate::words::{english_past, english_plural};
 use crate::types::{truthy, Entry};
 use crate::unicode::{nfc, nfd};
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use serde_json::{json, Value};
 use std::rc::Rc;
 
@@ -135,7 +135,7 @@ pub fn form_index(st: &TState) -> Rc<FormIndex> {
     let exemplars: Vec<Entry> = classes.map(|cs| cs.values().filter_map(|c| c.exemplar_id.as_deref().and_then(|x| st.entries.iter().find(|e| e.id == x)).cloned()).collect()).unwrap_or_default();
     let lite = crate::text::sentence::SState { paradigm: st.paradigm.as_ref(), entries: &exemplars, phonotactics: Some(&st.pt), romanisation: &st.rom, syntax: st.syntax.as_ref() };
     let clitic = st.cat("pronouns").and_then(|p| p.get("subject")).and_then(|s| s.get("stage")).and_then(|s| s.as_str()) == Some("clitic");
-    let mut forms: IndexMap<String, Vec<Reading>> = IndexMap::new();
+    let mut forms: IndexMap<String, Vec<Reading>> = IndexMap::default();
     let mut add = |spelling: &str, reading: Reading| {
         if spelling.is_empty() { return; }
         let k = lower(spelling);
@@ -275,7 +275,7 @@ struct Join { side: &'static str, after: &'static str, english: &'static str, co
 fn joiners(st: &TState) -> IndexMap<String, Join> {
     let rel = relative_strategy(st);
     let comp = complementiser_for(st);
-    let mut out = IndexMap::new();
+    let mut out = IndexMap::default();
     let marker = rel.get("marker");
     let before = rel.get("before").truthy();
     let gs: Vec<String> = if marker.as_str() == Some("pronoun") { vec!["who".into(), "which".into()] } else if marker.truthy() { vec![crate::text::translate::render::vs(&marker)] } else { vec![] };

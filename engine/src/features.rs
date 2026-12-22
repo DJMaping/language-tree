@@ -4,7 +4,7 @@ use crate::js::{self, str_to_num};
 use crate::jsmath;
 use crate::types::{ConsF, Features, Ph, PhType, Phoneme, VowF};
 use serde_json::{Map, Value};
-use std::collections::HashMap;
+use crate::fx::HashMap;
 use std::sync::{Arc, OnceLock};
 
 pub const PLACES: [&str; 13] = [
@@ -192,7 +192,7 @@ enum Rev { C { place: &'static str, manner: &'static str, voice: bool, lateral: 
 fn reverse() -> &'static HashMap<&'static str, Rev> {
     static R: OnceLock<HashMap<&'static str, Rev>> = OnceLock::new();
     R.get_or_init(|| {
-        let mut m: HashMap<&'static str, Rev> = HashMap::new();
+        let mut m: HashMap<&'static str, Rev> = HashMap::default();
         for (table, lateral) in [(C_TABLE, false), (C_LATERAL, true)] {
             for (place, row) in table.iter() {
                 for (manner, pair) in row.iter() {

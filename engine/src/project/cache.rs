@@ -6,23 +6,48 @@
 use super::state::PState;
 use crate::features::{from_ipa, vowel};
 use crate::js::{stringify, JsStr};
-use crate::types::{Entry, Features};
+use crate::fx::HashMap;
+use crate::types::{Entry, Features, Ph};
 use serde_json::{json, Map, Value};
 
 /// A lookup into the stores: `(key, kind)` with kind "edge" or "event", answering the kept variants (one or an array).
 pub type Stored = std::rc::Rc<dyn Fn(&str, &str) -> Option<Value>>;
 
-/// FNV-1a over UTF-16 code units in two lanes, as edgeSignature: `h1.h2.length`, base 36.
-pub fn sign(text: &str) -> String {
-    let (mut h1, mut h2): (u32, u32) = (0x811c9dc5, 0x01000193);
-    let mut n = 0usize;
-    for c in text.encode_utf16() {
-        h1 = (h1 ^ c as u32).wrapping_mul(16777619);
-        h2 = (h2 ^ c as u32).wrapping_mul(2246822519);
-        n += 1;
+/// FNV-1a over UTF-16 code units in two lanes, as edgeSignature: `h1.h2.length`, base 36. Fed piece by piece.
+#[derive(Clone, Copy)]
+pub struct Signer { h1: u32, h2: u32, n: usize }
+impl Signer {
+    pub fn new() -> Signer { Signer { h1: 0x811c9dc5, h2: 0x01000193, n: 0 } }
+    #[inline]
+    fn unit(&mut self, c: u32) {
+        self.h1 = (self.h1 ^ c).wrapping_mul(16777619);
+        self.h2 = (self.h2 ^ c).wrapping_mul(2246822519);
+        self.n += 1;
     }
-    format!("{}.{}.{}", base36(h1), base36(h2), n)
+    pub fn text(&mut self, t: &str) {
+        for ch in t.chars() {
+            let c = ch as u32;
+            if c < 0x10000 { self.unit(c); } else { let mut b = [0u16; 2]; for u in ch.encode_utf16(&mut b) { self.unit(*u as u32); } }
+        }
+    }
+    pub fn done(self) -> String { format!("{}.{}.{}", base36(self.h1), base36(self.h2), self.n) }
 }
+impl Default for Signer { fn default() -> Self { Signer::new() } }
+
+/// The part of every signature a project shares, its config, already fed (`[rest, species, environment, `).
+pub fn signer_of(cfg: &Map<String, Value>) -> Signer {
+    let mut rest = Map::new();
+    for (k, v) in cfg { if k != "species" && k != "environment" { rest.insert(k.clone(), v.clone()); } }
+    let mut s = Signer::new();
+    s.text("[");
+    s.text(&stringify(&Value::Object(rest)));
+    for k in ["species", "environment"] { s.text(","); s.text(&stringify(cfg.get(k).unwrap_or(&Value::Null))); }
+    s.text(",");
+    s
+}
+
+/// A whole text's signature.
+pub fn sign(text: &str) -> String { let mut s = Signer::new(); s.text(text); s.done() }
 
 fn base36(mut x: u32) -> String {
     if x == 0 { return "0".into(); }
@@ -36,33 +61,37 @@ fn base36(mut x: u32) -> String {
 /// The parts of a founding state a signature reads, the entries as given (steeringOf filters some out).
 pub struct Founding<'a> { pub state: &'a PState, pub entries: &'a [Entry] }
 
-/// `edgeSignature(edge, cfg, founding)`.
-pub fn edge_signature(edge: &Value, cfg: &Map<String, Value>, founding: Option<Founding>) -> String {
+/// `edgeSignature(edge, cfg, founding)`, from the config's [`signer_of`].
+pub fn edge_signature(edge: &Value, cfg: Signer, founding: Option<Founding>) -> String {
     let mut lap = super::evolve::Lap::new();
-    let out = edge_signature_(edge, cfg, founding);
-    lap.at("cache: signature");
-    out
-}
-fn edge_signature_(edge: &Value, cfg: &Map<String, Value>, founding: Option<Founding>) -> String {
-    let mut rest = Map::new();
-    for (k, v) in cfg { if k != "species" && k != "environment" { rest.insert(k.clone(), v.clone()); } }
-    let pick = |k: &str| cfg.get(k).cloned().unwrap_or(Value::Null);
-    let (syntax, cats, pt, cons, vows, words) = match &founding {
-        None => (Value::Null, Value::Null, Value::Null, Value::Null, Value::Null, String::new()),
+    let mut s = cfg;
+    s.text(&stringify(edge));
+    match &founding {
+        None => s.text(",null,null,null,null,null]"),
         Some(f) => {
             let st = f.state;
             let inv = st.inventory();
-            let words: Vec<String> = f.entries.iter().map(|e| format!("{}:{}:{}:{}:{}", e.id, e.ipa, e.gloss, e.pos, if e.retired() { 1 } else { 0 })).collect();
-            (st.json("syntax").unwrap_or(Value::Null),
-             st.json("paradigm").and_then(|p| p.get("categories").cloned()).unwrap_or(Value::Null),
-             st.json("phonotactics").unwrap_or(Value::Null),
-             Value::Array(inv.consonants.iter().map(|p| json!(p.ipa)).collect()),
-             Value::Array(inv.vowels.iter().map(|p| json!(p.ipa)).collect()),
-             words.join(","))
+            s.text(",");
+            s.text(&stringify(&st.json("syntax").unwrap_or(Value::Null)));
+            s.text(",");
+            s.text(&match st.categories() { Some(c) => stringify(&c), None => stringify(&st.json("paradigm").and_then(|p| p.get("categories").cloned()).unwrap_or(Value::Null)) });
+            s.text(",");
+            s.text(&stringify(&st.json("phonotactics").unwrap_or(Value::Null)));
+            for list in [&inv.consonants, &inv.vowels] {
+                s.text(",");
+                s.text(&stringify(&Value::Array(list.iter().map(|p| json!(p.ipa)).collect())));
+            }
+            s.text("]");
+            for (i, e) in f.entries.iter().enumerate() {
+                if i > 0 { s.text(","); }
+                for part in [&e.id, &e.ipa, &e.gloss, &e.pos] { s.text(part); s.text(":"); }
+                s.text(if e.retired() { "1" } else { "0" });
+            }
         }
-    };
-    let text = stringify(&Value::Array(vec![Value::Object(rest), pick("species"), pick("environment"), edge.clone(), syntax, cats, pt, cons, vows])) + &words;
-    sign(&text)
+    }
+    let out = s.done();
+    lap.at("cache: signature");
+    out
 }
 
 /// The kept variant with this signature (`[stored].flat().find((x) => x?.sig === sig)`).
@@ -140,6 +169,51 @@ pub fn compact(x: &Value) -> Value {
         }
         Value::Object(m) => Value::Object(m.iter().map(|(k, v)| (k.clone(), compact(v))).collect()),
         _ => x.clone(),
+    }
+}
+
+/// A word's sounds stored short as it is made JSON: what [`compact`] makes of them, without the JSON between.
+/// `None`: they are not all plain, or there are none.
+fn compact_word(w: &[Ph], known: &mut HashMap<usize, Option<String>>) -> Option<String> {
+    if w.is_empty() { return None; }
+    let mut out = String::from(PH);
+    for (i, ph) in w.iter().enumerate() {
+        if i > 0 { out.push(SEP); }
+        let tok = known.entry(std::sync::Arc::as_ptr(ph) as usize).or_insert_with(|| {
+            match compact(&Value::Array(vec![serde_json::to_value(ph).expect("phoneme")])) { Value::String(s) => Some(s[PH.len_utf8()..].to_string()), _ => None }
+        });
+        out.push_str(tok.as_deref()?);
+    }
+    Some(out)
+}
+
+thread_local! {
+    /// While [`compactly`] runs: each phoneme's short form, by its address (the value being written holds them all).
+    static SHORT: std::cell::RefCell<Option<HashMap<usize, Option<String>>>> = const { std::cell::RefCell::new(None) };
+}
+
+/// A word's `Serialize`: the list of its phonemes, or its short form within [`compactly`].
+pub fn word<S: serde::Serializer>(w: &[Ph], s: S) -> Result<S::Ok, S::Error> {
+    match SHORT.with(|k| k.borrow_mut().as_mut().and_then(|known| compact_word(w, known))) {
+        Some(t) => s.serialize_str(&t),
+        None => serde::Serialize::serialize(w, s),
+    }
+}
+
+/// `compact(&to_value())`, the words made short as they are written.
+pub fn compactly(to_value: impl FnOnce() -> Option<Value>) -> Option<Value> {
+    SHORT.with(|k| *k.borrow_mut() = Some(HashMap::default()));
+    let v = to_value();
+    SHORT.with(|k| *k.borrow_mut() = None);
+    v.map(|mut v| { compact_in(&mut v); v })
+}
+
+/// [`compact`], in place.
+fn compact_in(x: &mut Value) {
+    match x {
+        Value::Array(a) => if a.first().is_some_and(|p| p.as_object().is_some_and(plain_phoneme)) { *x = compact(x); } else { a.iter_mut().for_each(compact_in); },
+        Value::Object(m) => m.values_mut().for_each(compact_in),
+        _ => {}
     }
 }
 

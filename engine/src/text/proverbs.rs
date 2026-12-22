@@ -4,7 +4,7 @@
 use crate::js::JsStr;
 use crate::rng::Rng;
 use crate::types::{truthy, Entry};
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use serde_json::{json, Map, Value};
 use std::sync::OnceLock;
 
@@ -90,7 +90,7 @@ fn fillers_of(cls: &str, by: &IndexMap<&str, &Entry>) -> Vec<Filler> {
 /// A fill: slot name -> gloss, or [gloss, plural].
 type Fill = IndexMap<String, Value>;
 
-fn fill_of(v: &Value) -> Fill { v.as_object().map_or(IndexMap::new(), |o| o.iter().map(|(k, v)| (k.clone(), v.clone())).collect()) }
+fn fill_of(v: &Value) -> Fill { v.as_object().map_or(IndexMap::default(), |o| o.iter().map(|(k, v)| (k.clone(), v.clone())).collect()) }
 
 /// `fillEnglish(en, fill)`: `{x}` and `{x.pl}` (one word character) filled.
 fn fill_english(en: &str, fill: &Fill) -> String {
@@ -144,7 +144,7 @@ fn candidates_of(p: &Value, by: &IndexMap<&str, &Entry>, c: &Culture, rng: &mut 
     }
     let mut out: Vec<Cand> = vec![];
     for _attempt in 0..4 {
-        let mut fill: Fill = IndexMap::new();
+        let mut fill: Fill = IndexMap::default();
         let (mut w, mut tag, mut best, mut ok) = (1.0, Value::Null, -1.0, true);
         for (k, cls) in p["slots"].as_object().unwrap() {
             let used: Vec<String> = fill.values().map(head_gloss).collect();
@@ -200,7 +200,7 @@ pub fn proverbs(entries: &[Entry], say: &dyn Fn(&str) -> Result<Value, String>, 
         left.remove(k);
     }
     let mut out: Vec<Value> = vec![];
-    let mut per_type: IndexMap<String, usize> = IndexMap::new();
+    let mut per_type: IndexMap<String, usize> = IndexMap::default();
     for p in order {
         if out.len() >= count { break; }
         let ty = p["type"].as_str().unwrap();

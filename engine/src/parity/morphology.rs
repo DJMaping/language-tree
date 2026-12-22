@@ -5,7 +5,7 @@ use crate::morphology::paradigm as P;
 use crate::phonology::phonotactics::PtView;
 use crate::rng::Rng;
 use crate::types::{Categories, Cell, Paradigm, Word};
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use serde_json::{json, Value};
 
 pub fn to<T: serde::Serialize>(x: &T) -> Value { serde_json::to_value(x).expect("serialize") }
@@ -265,7 +265,7 @@ use crate::text::sentence as Se;
 use crate::types::Inventory;
 
 pub fn sentence(f: &str, a: &[Value]) -> Result<Value, String> {
-    let rom_of = |v: Option<&Value>| v.and_then(Romanisation::from_value).unwrap_or(Romanisation { map: IndexMap::new(), tone_mark: vec![], scheme: "default".into() });
+    let rom_of = |v: Option<&Value>| v.and_then(Romanisation::from_value).unwrap_or(Romanisation { map: IndexMap::default(), tone_mark: vec![], scheme: "default".into() });
     Ok(match f {
         "SENTENCES" => Se::sentences(),
         "READER_ALPHABET" => json!(Se::READER_ALPHABET.chars().map(|c| c.to_string()).collect::<Vec<_>>()),

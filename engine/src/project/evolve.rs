@@ -19,10 +19,10 @@ use crate::soundchange::apply::{diff_inventories, evolve_lexicon, inventory_from
 use crate::syntax::drift::{apply_syntax_changes, contact_weight, core_case_distinctness, plan_syntax_change};
 use crate::syntax::parameters::generate_syntax;
 use crate::types::{truthy, Categories, Entry, History, Inventory, Ph, Phonotactics, Rest, Rule, Word};
-use indexmap::{IndexMap, IndexSet};
+use crate::fx::{IndexMap, IndexSet};
 use serde_json::{json, Map, Value};
 use std::borrow::Cow;
-use std::collections::{HashMap, HashSet};
+use crate::fx::{HashMap, HashSet};
 use std::rc::Rc;
 use std::sync::Arc;
 
@@ -67,11 +67,11 @@ fn shares_array(entries: &[Entry], i: usize) -> bool {
 fn same_form(a: &[Ph], b: &[Ph]) -> bool { a.len() == b.len() && a.iter().zip(b).all(|(x, y)| Arc::ptr_eq(x, y)) }
 
 fn step(id: String, stage: &str, year: f64, label: &str) -> StepRule {
-    StepRule { id, stage_id: stage.to_string(), year, label: Some(label.to_string()), template: None, category: None }
+    StepRule { id: id.into(), stage_id: stage.into(), year, label: Some(label.into()), template: None, category: None }
 }
 
 fn segment_map_of(inv: &Inventory) -> IndexMap<String, String> {
-    let mut m = IndexMap::new();
+    let mut m = IndexMap::default();
     if let Some(Value::Array(a)) = inv.rest.get("segmentMap") {
         for p in a { if let (Some(k), Some(v)) = (p.get(0).and_then(|x| x.as_str()), p.get(1).and_then(|x| x.as_str())) { m.insert(k.to_string(), v.to_string()); } }
     }
@@ -235,7 +235,7 @@ fn build_proto_(names: &[String], config: &Map<String, Value>) -> Result<PState,
     par.categories.rest.insert("evidentials".into(), ev.system.unwrap_or(Value::Null));
 
     let syntax = generate_syntax(&mut rng!(seed, "proto", "syntax"), par.categories.cases.len() as f64, &cfgv);
-    let er = erosion::erosion_report(Some(&par), &IndexMap::new(), None);
+    let er = erosion::erosion_report(Some(&par), &IndexMap::default(), None);
     let _ = phonology;
 
     let lang_id = tn(config.get("rootId")).map(|x| x.js_str()).unwrap_or_else(|| "proto".into());
@@ -248,7 +248,7 @@ fn build_proto_(names: &[String], config: &Map<String, Value>) -> Result<PState,
     st.set("profile", F::j(profile));
     st.set("affixes", F::j(Value::Array(affixes)));
     st.set("entries", F::Entries(Rc::new(entries)));
-    st.set("histories", F::Hist(Rc::new(Histories::new())));
+    st.set("histories", F::Hist(Rc::new(Histories::default())));
     st.set("changeSet", F::null());
     st.set("stats", F::j(lex.stats.to_value()));
     st.set("character", F::j(character));
@@ -353,8 +353,8 @@ fn contact_grammar(cs: &Value, parent_cats: Option<&Value>, areal: &[Value]) -> 
 
 /// `observePhonotactics(entries, parentPt)`.
 fn observe_phonotactics(entries: &[&Entry], parent: &Phonotactics, ppt: &PtView) -> Phonotactics {
-    let mut coda_counts: IndexMap<String, f64> = IndexMap::new();
-    let mut seq_counts: IndexMap<String, f64> = IndexMap::new();
+    let mut coda_counts: IndexMap<String, f64> = IndexMap::default();
+    let mut seq_counts: IndexMap<String, f64> = IndexMap::default();
     let mut max_onset = 1.0;
     for e in entries {
         for s in syllabify(&e.form, ppt) {
@@ -444,7 +444,7 @@ pub fn evolve(parent: &PState, cs: &Value, opts: EvOpts) -> Result<PState, Strin
     let planned = replacement::apply_replacements(&entries, &replacements, Some(&ppt))?;
     // a loan for a basic meaning that won at once
     let mut takeovers: Vec<Value> = vec![];
-    let mut taken: HashSet<String> = HashSet::new();
+    let mut taken: HashSet<String> = HashSet::default();
     let basic: Vec<&Entry> = planned.iter().filter(|e| e.core && !e.retired() && !etruthy(e, "paradigm") && !etruthy(e, "sameWordAs")).collect();
     let mut loaned_now = basic.iter().filter(|e| etruthy(e, "loan")).count() as f64;
     let shared: HashSet<String> = planned.iter().filter(|e| etruthy(e, "sameWordAs") && !e.retired() && !etruthy(e, "wider")).map(|e| e.get("sameWordAs").unwrap().js_str()).collect();
@@ -634,7 +634,7 @@ pub fn evolve(parent: &PState, cs: &Value, opts: EvOpts) -> Result<PState, Strin
             None => None,
         }.unwrap_or_else(|| match &romanisation {
             F::Rom(r) => F::Spell(Rc::new(freeze_spellings(after_therapy.iter().map(|e| (e.id.as_str(), &e.form[..])), r))),
-            _ => F::Spell(Rc::new(IndexMap::new())),
+            _ => F::Spell(Rc::new(IndexMap::default())),
         })
     };
 
@@ -772,7 +772,7 @@ pub fn num_str(x: f64) -> String { num_to_string(x) }
 // ---------------------------------------------------------------------------------------------------------------
 
 thread_local! {
-    pub static PROFILE: std::cell::RefCell<IndexMap<&'static str, (f64, usize)>> = std::cell::RefCell::new(IndexMap::new());
+    pub static PROFILE: std::cell::RefCell<IndexMap<&'static str, (f64, usize)>> = std::cell::RefCell::new(IndexMap::default());
     static PROFILING: bool = std::env::var("ANDAH_PROFILE").is_ok_and(|v| !v.is_empty());
 }
 pub struct Lap { t: Option<std::time::Instant> }

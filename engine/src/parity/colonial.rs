@@ -8,7 +8,7 @@ use crate::soundchange::generate::GenState;
 use crate::types::{Entry, History, Inventory, Paradigm, Phonotactics, Rule};
 use serde_json::{json, Value};
 use std::cell::RefCell;
-use std::collections::HashMap;
+use crate::fx::HashMap;
 use std::rc::Rc;
 
 struct St {

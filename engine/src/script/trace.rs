@@ -4,9 +4,9 @@ use super::evolve::peucker_idx;
 use super::strokes::{fit, Glyph, Stroke, P};
 use crate::js::num_to_string;
 use crate::jsmath;
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use serde_json::json;
-use std::collections::HashSet;
+use crate::fx::HashSet;
 
 /// Thin the ink (1) to a skeleton one pixel wide (Zhang and Suen), in place.
 pub fn thin(ink: &mut [u8], w: usize, h: usize) {
@@ -46,9 +46,9 @@ pub fn runs(ink: &[u8], w: usize, h: usize) -> Vec<Vec<[usize; 2]>> {
         for (dx, dy) in N8 { if on(x + dx, y + dy) && !(dx != 0 && dy != 0 && (on(x + dx, y) || on(x, y + dy))) { out.push(((y + dy) * w as isize + x + dx) as usize); } }
         out
     };
-    let mut deg: IndexMap<usize, usize> = IndexMap::new();
+    let mut deg: IndexMap<usize, usize> = IndexMap::default();
     for i in 0..ink.len() { if ink[i] != 0 { deg.insert(i, nbrs(i).len()); } }
-    let mut used: HashSet<(usize, usize)> = HashSet::new();
+    let mut used: HashSet<(usize, usize)> = HashSet::default();
     let edge = |a: usize, b: usize| if a < b { (a, b) } else { (b, a) };
     let node = |deg: &IndexMap<usize, usize>, i: usize| deg.get(&i) != Some(&2);
     let mut out: Vec<Vec<usize>> = vec![];
@@ -90,7 +90,7 @@ pub fn join_through(paths: &[Vec<P>], skip: f64) -> Vec<Vec<P>> {
         [v[0] / m, v[1] / m]
     };
     loop {
-        let mut at: IndexMap<String, Vec<(usize, bool)>> = IndexMap::new();
+        let mut at: IndexMap<String, Vec<(usize, bool)>> = IndexMap::default();
         for (i, p) in ps.iter().enumerate() {
             if p.len() < 2 || key(p[0]) == key(p[p.len() - 1]) { continue; }
             for s in [true, false] { let k = key(if s { p[0] } else { p[p.len() - 1] }); at.entry(k).or_default().push((i, s)); }
@@ -132,7 +132,7 @@ pub fn trace_ink(ink: &[u8], w: usize, h: usize, tolerance: f64, spur: f64) -> G
     let pen = if sk_n != 0.0 { ink_n / sk_n } else { 1.0 };
     let len = |p: &[P]| { let mut l = 0.0; for i in 1..p.len() { l += jsmath::hypot2(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); } l };
     let pix: Vec<Vec<P>> = runs(&sk, w, h).into_iter().map(|p| p.into_iter().map(|[x, y]| [x as f64, y as f64]).collect()).collect();
-    let mut ends: IndexMap<String, usize> = IndexMap::new();
+    let mut ends: IndexMap<String, usize> = IndexMap::default();
     for p in &pix { for q in [p[0], p[p.len() - 1]] { *ends.entry(key(q)).or_default() += 1; } }
     let loose = |q: P| ends.get(&key(q)) == Some(&1);
     let kept: Vec<Vec<P>> = pix.into_iter().filter(|p| {

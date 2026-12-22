@@ -8,9 +8,9 @@ use crate::phonology::phonotactics::PtView;
 use crate::phonology::romanise::{orthographic_depth, spell_entry, DepthEntry, Romanisation};
 use crate::text::sentence::{describe_language, render_sentence, sentences, SState};
 use crate::types::{truthy, Entry, Inventory, Paradigm, Syntax};
-use indexmap::{IndexMap, IndexSet};
+use crate::fx::{IndexMap, IndexSet};
 use serde_json::{json, Map, Value};
-use std::collections::HashMap;
+use crate::fx::HashMap;
 
 /// A language state for the exports.
 pub struct FState {
@@ -186,7 +186,7 @@ pub fn crc32(bytes: &[u8]) -> u32 {
 /// `zip(files)`: stored (uncompressed) entries, names and contents as UTF-8, in `Object.entries` order.
 pub fn zip(files: &[(String, String)]) -> Vec<u8> {
     let order = js::object_key_order(files.iter().map(|(k, _)| k.as_str()));
-    let mut seen: IndexMap<&str, &str> = IndexMap::new();
+    let mut seen: IndexMap<&str, &str> = IndexMap::default();
     for (k, v) in files { seen.insert(k.as_str(), v.as_str()); }
     let u16 = |n: usize| [(n & 0xFF) as u8, ((n >> 8) & 0xFF) as u8];
     let u32 = |n: u32| [(n & 0xFF) as u8, ((n >> 8) & 0xFF) as u8, ((n >> 16) & 0xFF) as u8, ((n >> 24) & 0xFF) as u8];
@@ -194,7 +194,7 @@ pub fn zip(files: &[(String, String)]) -> Vec<u8> {
     let mut central: Vec<u8> = vec![];
     let mut offset: u32 = 0;
     let mut count = 0usize;
-    let mut done: IndexSet<&str> = IndexSet::new();
+    let mut done: IndexSet<&str> = IndexSet::default();
     for k in order {
         if !done.insert(k) { continue; }
         count += 1;
@@ -358,7 +358,7 @@ pub fn grammar_sketch(s: &FState, o: &SketchOpts) -> String {
             }
             m.push(String::new());
         }
-        let mut built: IndexMap<String, Value> = IndexMap::new();
+        let mut built: IndexMap<String, Value> = IndexMap::default();
         for e in &s.entries {
             let (Some(g), Some(p)) = (e.get("grammaticalisedFrom").filter(|x| truthy(Some(x))), e.get("paradigm").filter(|x| truthy(Some(x)))) else { continue };
             let slot = t(p.get("cell")).split('.').next().unwrap().to_string();

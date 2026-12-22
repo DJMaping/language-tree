@@ -12,7 +12,7 @@
 //!   are not carried.
 //! - A number JSON.stringify wrote as null because it was NaN uses `js::nan_null`.
 use crate::js::{absent_null, map_entries, nan_null, present, KeyOrder};
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::sync::Arc;
@@ -24,6 +24,12 @@ pub struct Rest(Arc<IndexMap<String, Value>>);
 
 impl Rest {
     pub fn new() -> Rest { Rest::default() }
+    /// A handful of keys at most: read in order, no hash.
+    #[inline]
+    pub fn get(&self, key: &str) -> Option<&Value> {
+        if self.0.len() > 24 { return self.0.get(key); }
+        self.0.iter().find(|(k, _)| k.as_str() == key).map(|(_, v)| v)
+    }
 }
 impl std::ops::Deref for Rest {
     type Target = IndexMap<String, Value>;
@@ -251,8 +257,9 @@ pub struct DerivedFrom {
 /// order: `key_order` keeps it, so they are written back as read (see [`KeyOrder`]).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", remote = "Self")]
-pub struct Entry {
+pub struct EntryData {
     pub id: String,
+    #[serde(serialize_with = "crate::project::cache::word")]
     pub form: Word,
     pub ipa: String,
     pub gloss: String,
@@ -280,8 +287,34 @@ pub struct Entry {
     pub key_order: KeyOrder,
 }
 
-keyed_serde!(Entry, &["id", "form", "ipa", "gloss", "pos", "domain", "core", "rank", "zipf", "class", "syllables", "shape", "stressIndex",
+keyed_serde!(EntryData, &["id", "form", "ipa", "gloss", "pos", "domain", "core", "rank", "zipf", "class", "syllables", "shape", "stressIndex",
     "irregular", "derivedFrom"]);
+
+/// A lexical entry ([`EntryData`]), shared copy-on-write: every pass over the lexicon copies every word, and most
+/// words it leaves alone, so a copy is a pointer and only the first change to one copies its strings.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Entry(Arc<EntryData>);
+
+impl Entry {
+    pub fn new(data: EntryData) -> Entry { Entry(Arc::new(data)) }
+    /// The entry's own data, to take apart (copied only if it is shared).
+    pub fn into_data(self) -> EntryData { Arc::unwrap_or_clone(self.0) }
+}
+impl std::ops::Deref for Entry {
+    type Target = EntryData;
+    fn deref(&self) -> &EntryData { &self.0 }
+}
+impl std::ops::DerefMut for Entry {
+    fn deref_mut(&mut self) -> &mut EntryData { Arc::make_mut(&mut self.0) }
+}
+impl Serialize for Entry {
+    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> { Serialize::serialize(self.0.as_ref(), s) }
+}
+impl<'de> Deserialize<'de> for Entry {
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Entry, D::Error> {
+        Ok(Entry::new(<EntryData as Deserialize>::deserialize(d)?))
+    }
+}
 
 /// JS truthiness of a JSON value.
 pub fn truthy(v: Option<&Value>) -> bool {
@@ -306,29 +339,75 @@ impl Entry {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct HistoryStep {
-    pub rule_id: String,
-    pub stage_id: String,
+    pub rule_id: Arc<str>,
+    pub stage_id: Arc<str>,
     #[serde(with = "nan_null")]
     pub year: f64,
-    pub label: String,
-    pub category: Option<String>,
-    pub from: String,
-    pub to: String,
+    pub label: Arc<str>,
+    pub category: Option<Arc<str>>,
+    pub from: Arc<str>,
+    pub to: Arc<str>,
     pub applied: bool,
     #[serde(flatten, skip_serializing_if = "is_empty", default)]
     pub rest: Rest,
+}
+
+/// A history's steps. A daughter's word carries on its mother's list: a fork is two pointers, and what the daughter
+/// adds goes in a list of its own on top of the shared one (a step is never changed once pushed), so forty edges down
+/// a line no step has been copied.
+#[derive(Clone, Debug, Default)]
+pub struct Steps { base: Option<Arc<Steps>>, own: Arc<Vec<HistoryStep>>, len: usize }
+
+impl Steps {
+    pub fn push(&mut self, s: HistoryStep) {
+        self.len += 1;
+        if let Some(own) = Arc::get_mut(&mut self.own) { own.push(s); return; }
+        let below = Steps { base: self.base.take(), own: std::mem::replace(&mut self.own, Arc::new(vec![s])), len: self.len - 1 };
+        self.base = if below.own.is_empty() { below.base } else { Some(Arc::new(below)) };
+    }
+    pub fn len(&self) -> usize { self.len }
+    pub fn is_empty(&self) -> bool { self.len == 0 }
+    /// Oldest first.
+    pub fn iter(&self) -> std::vec::IntoIter<&HistoryStep> {
+        let mut lists: Vec<&Vec<HistoryStep>> = vec![&self.own];
+        let mut at = &self.base;
+        while let Some(b) = at { lists.push(&b.own); at = &b.base; }
+        let mut out = Vec::with_capacity(self.len);
+        for l in lists.into_iter().rev() { out.extend(l.iter()); }
+        out.into_iter()
+    }
+    /// Every step, in no order that matters.
+    pub fn each(&self, mut f: impl FnMut(&HistoryStep)) {
+        let mut at = Some(self);
+        while let Some(s) = at { for x in s.own.iter() { f(x); } at = s.base.as_deref(); }
+    }
+}
+impl PartialEq for Steps {
+    fn eq(&self, o: &Steps) -> bool { self.len == o.len && self.iter().eq(o.iter()) }
+}
+impl<'a> IntoIterator for &'a Steps {
+    type Item = &'a HistoryStep;
+    type IntoIter = std::vec::IntoIter<&'a HistoryStep>;
+    fn into_iter(self) -> Self::IntoIter { self.iter() }
+}
+impl Serialize for Steps {
+    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> { s.collect_seq(self.iter()) }
+}
+impl<'de> Deserialize<'de> for Steps {
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Steps, D::Error> {
+        let own = Vec::<HistoryStep>::deserialize(d)?;
+        Ok(Steps { base: None, len: own.len(), own: Arc::new(own) })
+    }
 }
 
 /// A word's derivation history (state.histories: entry id -> History).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct History {
-    pub root_id: String,
-    pub proto_form: String,
-    pub proto_stage: String,
-    /// Shared between a history and its forks (a step is never changed once pushed): forking a word's history on
-    /// every edge copies pointers, not strings.
-    pub steps: Vec<Arc<HistoryStep>>,
+    pub root_id: Arc<str>,
+    pub proto_form: Arc<str>,
+    pub proto_stage: Arc<str>,
+    pub steps: Steps,
     #[serde(flatten, skip_serializing_if = "is_empty", default)]
     pub rest: Rest,
 }
@@ -403,6 +482,7 @@ pub struct ChangeSet {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(remote = "Self")]
 pub struct Cell {
+    #[serde(serialize_with = "crate::project::cache::word")]
     pub form: Word,
     pub ipa: String,
     #[serde(skip_serializing_if = "Option::is_none", default)]

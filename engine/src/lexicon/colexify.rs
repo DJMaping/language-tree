@@ -9,7 +9,7 @@ use crate::lexicon::replacement::{affix_shapes, Shape};
 use crate::lexicon::wider::WIDER_COLEX;
 use crate::rng::Rng;
 use crate::types::{truthy, Entry};
-use indexmap::{IndexMap, IndexSet};
+use crate::fx::{IndexMap, IndexSet};
 use serde_json::{json, Value};
 use std::sync::OnceLock;
 

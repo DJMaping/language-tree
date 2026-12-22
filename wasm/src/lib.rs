@@ -18,6 +18,8 @@ use andah_engine::phonology::romanise::Romanisation;
 use andah_engine::script::write::{self as WR, StageCtx, W};
 use andah_engine::types::{truthy, Ph, Phoneme};
 use serde_json::{json, Value};
+#[cfg(target_arch = "wasm32")]
+use std::alloc::GlobalAlloc;
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -27,8 +29,78 @@ use std::sync::Arc;
 /// Memory is grown in big steps (a quarter of what there is, at least 16 MiB): growing it page by page as talc's own
 /// handler does cost 18 of 22 s, the host making each small growth anew.
 #[cfg(target_arch = "wasm32")]
+static BIG: talc::Talck<talc::locking::AssumeUnlockable, BigSteps> = talc::Talc::new(BigSteps { prev_heap: talc::Span::empty() }).lock();
+
+/// Small values (nearly all of them) come off a list of freed ones of their size, or the end of a 64 KiB piece of
+/// talc's memory, and go back on the list: finding each its room in talc was a quarter of a derivation. What a list
+/// holds stays its size's (the lists are not given back), which a world at its fullest does not miss.
+#[cfg(target_arch = "wasm32")]
+struct Sized { free: core::cell::UnsafeCell<[*mut u8; CLASSES + 1]>, bump: core::cell::UnsafeCell<(usize, usize)> }
+/// Sizes up to this many bytes, in steps of 16.
+#[cfg(target_arch = "wasm32")]
+const SMALL: usize = 1024;
+#[cfg(target_arch = "wasm32")]
+const CLASSES: usize = SMALL / 16;
+// one thread: the module has no shared memory
+#[cfg(target_arch = "wasm32")]
+unsafe impl Sync for Sized {}
+#[cfg(target_arch = "wasm32")]
 #[global_allocator]
-static ALLOC: talc::Talck<talc::locking::AssumeUnlockable, BigSteps> = talc::Talc::new(BigSteps { prev_heap: talc::Span::empty() }).lock();
+static ALLOC: Sized = Sized { free: core::cell::UnsafeCell::new([core::ptr::null_mut(); CLASSES + 1]), bump: core::cell::UnsafeCell::new((0, 0)) };
+
+#[cfg(target_arch = "wasm32")]
+impl Sized {
+    #[cold]
+    unsafe fn refill(&self, size: usize) -> *mut u8 {
+        const PIECE: usize = 64 * 1024;
+        let p = GlobalAlloc::alloc(&BIG, std::alloc::Layout::from_size_align_unchecked(PIECE, 16));
+        if p.is_null() { return p; }
+        *self.bump.get() = (p as usize + size, p as usize + PIECE);
+        p
+    }
+}
+
+#[cfg(target_arch = "wasm32")]
+unsafe impl GlobalAlloc for Sized {
+    #[inline]
+    unsafe fn alloc(&self, l: std::alloc::Layout) -> *mut u8 {
+        if l.size() > SMALL || l.align() > 16 { return GlobalAlloc::alloc(&BIG, l); }
+        let class = l.size().div_ceil(16);
+        let head = &mut (*self.free.get())[class];
+        if !head.is_null() {
+            let p = *head;
+            *head = *(p as *mut *mut u8);
+            return p;
+        }
+        let bump = &mut *self.bump.get();
+        let size = class.max(1) * 16;
+        if bump.0 + size <= bump.1 {
+            let p = bump.0 as *mut u8;
+            bump.0 += size;
+            return p;
+        }
+        self.refill(size)
+    }
+    #[inline]
+    unsafe fn dealloc(&self, p: *mut u8, l: std::alloc::Layout) {
+        if l.size() > SMALL || l.align() > 16 { return GlobalAlloc::dealloc(&BIG, p, l); }
+        let head = &mut (*self.free.get())[l.size().div_ceil(16)];
+        *(p as *mut *mut u8) = *head;
+        *head = p;
+    }
+    #[inline]
+    unsafe fn realloc(&self, p: *mut u8, l: std::alloc::Layout, new: usize) -> *mut u8 {
+        let small = |n: usize| n <= SMALL && l.align() <= 16;
+        if small(l.size()) && small(new) && l.size().div_ceil(16) == new.div_ceil(16) { return p; }
+        if !small(l.size()) && !small(new) { return GlobalAlloc::realloc(&BIG, p, l, new); }
+        let to = self.alloc(std::alloc::Layout::from_size_align_unchecked(new, l.align()));
+        if !to.is_null() {
+            core::ptr::copy_nonoverlapping(p, to, l.size().min(new));
+            self.dealloc(p, l);
+        }
+        to
+    }
+}
 
 #[cfg(target_arch = "wasm32")]
 struct BigSteps { prev_heap: talc::Span }
@@ -273,16 +345,25 @@ pub fn call(name: &str, a: &Value) -> Result<Value, String> {
             for (k, f) in &st.keys {
                 if keys.as_ref().is_some_and(|ks| !ks.contains(&k.as_str())) || omit.contains(&k.as_str()) { continue; }
                 // compact: a word's sounds as one short string (cache.rs `compact`), read back by js/rust-project.js
-                if let Some(v) = f.to_value() { m.insert(k.clone(), if compact { andah_engine::project::cache::compact(&v) } else { v }); }
+                if let Some(v) = if compact { andah_engine::project::cache::compactly(|| f.to_value()) } else { f.to_value() } { m.insert(k.clone(), v); }
             }
             Value::Object(m)
         }
-        // what this world worked out for Rust's own store, each family's file as it should now be
+        // the trade languages' words for modern things worked out since last asked, and those another world of the
+        // same chart worked out (scripts/build-families.js, whose processes share them)
+        "world.tradeWords" => world()?.inputs.trade_words.take_fresh(),
+        "world.giveTradeWords" => { world()?.inputs.trade_words.give(a)?; Value::Null }
+        // the same for the sound changes ([[family, key, { sig, cs }]])
+        "world.freshEdges" => world()?.fresh_edges(),
+        "world.giveEdges" => { world()?.give_edges(a)?; Value::Null }
+        // {id}: let go of its family's full project, the build being done with it
+        "world.release" => { world()?.release_family(a.get("id").and_then(|v| v.as_str()).ok_or("world.release: id")?); Value::Null }
         // the sound changes, contact and species worked out afresh, per family, for the JS engine's store
         "world.storeUpdates" => {
             let w = world()?;
             Value::Object(w.store_updates().into_iter().collect())
         }
+        // what this world worked out for Rust's own store, each family's file as it should now be
         "world.ownUpdates" => {
             let w = world()?;
             Value::Object(w.own_updates().into_iter().collect())

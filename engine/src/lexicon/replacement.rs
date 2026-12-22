@@ -11,9 +11,9 @@ use crate::morphology::paradigm::is_irregular_class;
 use crate::phonology::phonotactics::{repair_hiatus, syllabify, PtView};
 use crate::rng::{zipf_weight, Rng};
 use crate::types::{truthy, Entry, Ph};
-use indexmap::{IndexMap, IndexSet};
+use crate::fx::{IndexMap, IndexSet};
 use serde_json::{json, Map, Value};
-use std::collections::HashMap;
+use crate::fx::HashMap;
 use std::sync::Arc;
 
 const CLOSED_CLASS: [&str; 9] = ["num", "pron", "dem", "interrog", "quant", "neg", "conj", "part", "adp"];
@@ -78,9 +78,9 @@ impl Shape {
 
 /// `affixShapes(entries)`: affix key -> its commonest shape now (seen at least twice).
 pub fn affix_shapes(entries: &[&Entry]) -> IndexMap<String, Shape> {
-    let mut by_id: HashMap<&str, &Entry> = HashMap::new();
+    let mut by_id: HashMap<&str, &Entry> = HashMap::default();
     for e in entries { by_id.insert(e.id.as_str(), e); }
-    let mut tally: IndexMap<String, Shape> = IndexMap::new();
+    let mut tally: IndexMap<String, Shape> = IndexMap::default();
     for d in entries {
         let Some(df) = &d.derived_from else { continue };
         let key = df.affix.as_str();
@@ -98,7 +98,7 @@ pub fn affix_shapes(entries: &[&Entry]) -> IndexMap<String, Shape> {
     }
     let mut all: Vec<&Shape> = tally.values().collect();
     all.sort_by(|a, b| js::ord(b.n - a.n));
-    let mut out: IndexMap<String, Shape> = IndexMap::new();
+    let mut out: IndexMap<String, Shape> = IndexMap::default();
     for t in all { if t.n >= 2.0 && !out.contains_key(&t.key) { out.insert(t.key.clone(), t.clone()); } }
     out
 }
@@ -129,12 +129,12 @@ pub fn plan_replacements(entries: &[Entry], rng: &mut Rng, o: &PlanOpts) -> Vec<
     let live: Vec<&Entry> = entries.iter().filter(|e| !e.retired() && !paradigm(e)).collect();
     let core: Vec<&Entry> = live.iter().copied().filter(|e| e.core).collect();
     if core.is_empty() { return vec![]; }
-    let mut by_gloss: HashMap<&str, &Entry> = HashMap::new();
+    let mut by_gloss: HashMap<&str, &Entry> = HashMap::default();
     for e in &live { by_gloss.entry(e.gloss.as_str()).or_insert(e); }
-    let mut form_words: HashMap<&str, IndexSet<String>> = HashMap::new();
+    let mut form_words: HashMap<&str, IndexSet<String>> = HashMap::default();
     for e in &live { form_words.entry(e.ipa.as_str()).or_default().insert(js::stringify(&word_of(e))); }
     let ambiguity_of = |e: &Entry| -> f64 { jsmath::max(0.0, form_words.get(e.ipa.as_str()).map_or(1.0, |s| if s.is_empty() { 1.0 } else { s.len() as f64 }) - 1.0) };
-    let mut derivatives_of: HashMap<&str, Vec<&Entry>> = HashMap::new();
+    let mut derivatives_of: HashMap<&str, Vec<&Entry>> = HashMap::default();
     for e in &live { if let Some(df) = &e.derived_from { derivatives_of.entry(df.base.as_str()).or_default().push(e); } }
     let loans: Vec<&Entry> = live.iter().copied().filter(|e| truthy(e.get("loan")) && !e.core && !truthy(e.get("replaced"))).collect();
     let borrowed_for: IndexSet<String> = loans.iter().map(|e| format!("{}|{}", e.gloss, e.pos)).collect();
@@ -145,7 +145,7 @@ pub fn plan_replacements(entries: &[Entry], rng: &mut Rng, o: &PlanOpts) -> Vec<
     let room = jsmath::max(0.0, 1.0 - (if !core_now.is_empty() { loaned / core_now.len() as f64 } else { 0.0 }) / CORE_LOAN_CEILING);
     let shapes = affix_shapes(&live);
     let mut events: Vec<Value> = vec![];
-    let mut used: IndexSet<String> = IndexSet::new();
+    let mut used: IndexSet<String> = IndexSet::default();
     let span = jsmath::max(1.0, o.to.unwrap_or(o.from) - o.from);
 
     let hazard = |e: &Entry| -> f64 {
@@ -292,7 +292,7 @@ pub fn apply_replacements(entries: &[Entry], events: &[Value], pt: Option<&PtVie
     if events.is_empty() { return Ok(entries.to_vec()); }
     let mut out: Vec<Entry> = entries.to_vec();
     // `byId`: id -> the index of the object it holds in `out` (last wins, as the Map is built)
-    let mut by_id: HashMap<String, usize> = HashMap::new();
+    let mut by_id: HashMap<String, usize> = HashMap::default();
     for (i, e) in entries.iter().enumerate() { by_id.insert(e.id.clone(), i); }
     let key = |v: Option<&Value>| -> Option<String> { v.and_then(|x| x.as_str()).map(|s| s.to_string()) };
     for ev in events {
@@ -319,12 +319,12 @@ pub fn apply_replacements(entries: &[Entry], events: &[Value], pt: Option<&PtVie
             let mut joined: Vec<Ph> = modifier.form.clone();
             joined.extend(head.form.iter().cloned());
             let form = match pt { Some(p) => repair_hiatus(&joined, Some(p)), None => joined };
-            let mut made = Entry {
+            let mut made = Entry::new(crate::types::EntryData {
                 id: format!("cmp:{}+{}", s_of(c.get("modifier")), s_of(c.get("head"))),
                 ipa: word_to_ipa(&form), gloss: meaning.clone(), pos: head.pos.clone(), domain: head.domain.clone(), core: true, rank: head.rank, zipf: Some(0.0),
                 class: regular_class(&head), syllables: Some(match pt { Some(p) => syllabify(&form, p).len() as f64, None => head.syllables.unwrap_or(1.0) }),
                 shape: None, stress_index: None, irregular: false, derived_from: None, rest: Default::default(), key_order: Default::default(), form,
-            };
+            });
             made.rest.insert("compoundOf".into(), Value::Object(with_year(json_map(&[("head", c.get("head").cloned()), ("headGloss", Some(json!(head.gloss))), ("modifier", c.get("modifier").cloned()), ("modifierGloss", Some(json!(modifier.gloss)))]))));
             made.rest.insert("replaced".into(), Value::Object(with_year(json_map(&[("of", ev.get("from").cloned()), ("strategy", Some(json!("compound")))]))));
             let from_wider = wider(&out[fi]);
@@ -351,14 +351,14 @@ pub fn apply_replacements(entries: &[Entry], events: &[Value], pt: Option<&PtVie
             let from_e = out[fi].clone();
             let joined: Vec<Ph> = if position == Some("prefix") { morph.iter().chain(from_e.form.iter()).cloned().collect() } else { from_e.form.iter().chain(morph.iter()).cloned().collect() };
             let form = match pt { Some(p) => repair_hiatus(&joined, Some(p)), None => joined };
-            let mut made = Entry {
+            let mut made = Entry::new(crate::types::EntryData {
                 id: format!("{}+{}@{}", s_of(ev.get("from")), affix, s_of(ev.get("year"))),
                 ipa: word_to_ipa(&form), gloss: meaning.clone(), pos: from_e.pos.clone(), domain: from_e.domain.clone(), core: true, rank: from_e.rank, zipf: Some(0.0),
                 class: regular_class(&from_e), syllables: Some(match pt { Some(p) => syllabify(&form, p).len() as f64, None => from_e.syllables.unwrap_or(1.0) }),
                 shape: None, stress_index: None, irregular: false,
                 derived_from: Some(crate::types::DerivedFrom { base: s_of(ev.get("from")), affix: affix.clone(), rest: { let mut r = crate::types::Rest::new(); if let Some(y) = &year { r.insert("year".into(), y.clone()); } r } }),
                 rest: Default::default(), key_order: Default::default(), form,
-            };
+            });
             made.rest.insert("replaced".into(), Value::Object(with_year(json_map(&[("of", ev.get("from").cloned()), ("strategy", Some(json!("fresh")))]))));
             let from_wider = wider(&from_e);
             retire(&mut out, fi, &made.id);
@@ -444,7 +444,7 @@ fn json_map(kv: &[(&str, Option<Value>)]) -> Map<String, Value> {
 /// `formatReplacements(events, entries)`.
 pub fn format_replacements(events: &[Value], entries: &[Entry]) -> String {
     if events.is_empty() { return String::new(); }
-    let mut by_id: HashMap<&str, &Entry> = HashMap::new();
+    let mut by_id: HashMap<&str, &Entry> = HashMap::default();
     for e in entries { by_id.insert(e.id.as_str(), e); }
     events.iter().map(|ev| {
         let to = ev.get("to").and_then(|t| t.as_str()).and_then(|t| by_id.get(t));

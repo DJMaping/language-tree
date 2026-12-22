@@ -19,7 +19,7 @@ use crate::morphology::paradigm::is_irregular_class;
 use crate::phonology::phonotactics::{is_legal_coda, repair_clusters, repair_hiatus, syllabify, PtView};
 use crate::rng::{derive, Rng};
 use crate::types::{truthy, Entry, Inventory, Ph, Phoneme, Rest};
-use indexmap::{IndexMap, IndexSet};
+use crate::fx::{IndexMap, IndexSet};
 use serde_json::{json, Map, Value};
 
 /// `BORROWABILITY`: the relative ease with which each word class is borrowed.
@@ -240,11 +240,11 @@ fn marked(ph: &Phoneme) -> bool {
 
 /// `foreignSounds(words, recipientState, kind, strength, rng)`: the foreign consonants a heavy contact leaves.
 fn foreign_sounds(words: &[&Entry], rec: &CState, kind: &str, strength: f64, rng: &mut Rng) -> IndexSet<String> {
-    let mut kept = IndexSet::new();
+    let mut kept = IndexSet::default();
     if kind == "substrate" || strength < 1.5 { return kept; }
     let have: IndexSet<&str> = rec.inventory.consonants.iter().map(|c| c.ipa.as_str()).collect();
-    let mut n: IndexMap<String, f64> = IndexMap::new();
-    let mut seg: IndexMap<String, Ph> = IndexMap::new();
+    let mut n: IndexMap<String, f64> = IndexMap::default();
+    let mut seg: IndexMap<String, Ph> = IndexMap::default();
     for w in words {
         // new Set(w.form): each phoneme OBJECT once
         let mut seen: Vec<*const Phoneme> = vec![];
@@ -299,7 +299,7 @@ pub fn select_loans<'a>(donor: &CState<'a>, kind: &str, rng: &mut Rng, count: f6
     if pool.is_empty() { return vec![]; }
 
     let mut chosen: Vec<&'a Entry> = vec![];
-    let mut seen: IndexSet<&str> = IndexSet::new();
+    let mut seen: IndexSet<&str> = IndexSet::default();
     let weight = |x: &Entry| borrowability(&x.pos) * by_field(x);
     let stable = opts.stable.as_ref().filter(|s| !s.is_empty());
     if let Some(stable) = stable {
@@ -361,8 +361,8 @@ fn put(m: &mut Map<String, Value>, k: &str, v: Option<&Value>) { if let Some(v) 
 /// A new entry with the fixed keys contact.js writes in its order (`id, form, ipa, gloss, pos, domain, core, rank,
 /// zipf, class, syllables, irregular, derivedFrom`), the rest after.
 pub(crate) fn new_entry(id: String, form: Vec<Ph>, gloss: String, pos: String, domain: String, rank: f64, class: Option<Option<String>>, syllables: f64, rest: Rest) -> Entry {
-    Entry { id, ipa: word_to_ipa(&form), form, gloss, pos, domain, core: false, rank, zipf: Some(0.0), class, syllables: Some(syllables), shape: None,
-        stress_index: None, irregular: false, derived_from: None, rest, key_order: Default::default() }
+    Entry::new(crate::types::EntryData { id, ipa: word_to_ipa(&form), form, gloss, pos, domain, core: false, rank, zipf: Some(0.0), class, syllables: Some(syllables), shape: None,
+        stress_index: None, irregular: false, derived_from: None, rest, key_order: Default::default() })
 }
 
 fn quiet_relic(e: &Entry) -> bool { truthy(e.loan().and_then(|l| l.get("relic"))) || truthy(e.get("faith").and_then(|f| f.get("grammar"))) }
@@ -491,7 +491,7 @@ fn loans_from(donor: &CState, rec: &CState, borrowing: &Value, rng: &mut Rng, op
         loan.insert("adapted".into(), json!(ipa != w.ipa));
         if displaces { loan.insert("displaces".into(), json!(true)); }
         if !kept.is_empty() && form.iter().any(|ph| kept.contains(&ph.ipa)) {
-            let mut s: IndexSet<String> = IndexSet::new();
+            let mut s: IndexSet<String> = IndexSet::default();
             for ph in &form { if kept.contains(&ph.ipa) { s.insert(ph.ipa.clone()); } }
             loan.insert("sounds".into(), json!(s.into_iter().collect::<Vec<_>>()));
         }
@@ -533,7 +533,7 @@ impl Stratum<'_> {
 
 /// `strata(entries, changeSetsByYear)`: a language's loans grouped by contact event, earliest first.
 pub fn strata<'a>(entries: &'a [Entry], change_sets: &'a [Value]) -> Vec<Stratum<'a>> {
-    let mut by_event: IndexMap<String, Stratum<'a>> = IndexMap::new();
+    let mut by_event: IndexMap<String, Stratum<'a>> = IndexMap::default();
     for e in entries {
         let Some(loan) = e.loan() else { continue };
         if !truthy(Some(loan)) { continue; }

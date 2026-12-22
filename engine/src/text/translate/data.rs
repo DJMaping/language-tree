@@ -4,7 +4,7 @@
 use crate::lexicon::{calendar::ENGLISH_MONTHS, modern::MODERN, swadesh::concept_list};
 use crate::text::english as ED;
 use serde_json::Value;
-use std::collections::{HashMap, HashSet};
+use crate::fx::{HashMap, HashSet};
 use std::sync::OnceLock;
 
 #[derive(Clone, Debug, Default)]

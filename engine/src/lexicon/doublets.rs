@@ -3,9 +3,9 @@
 //! entry ids; two entries reducing to one key are two arrivals of one word.
 use crate::js::{locale_compare, num_to_string, or_cmp, ord, JsStr};
 use crate::types::{truthy, Entry, History};
-use indexmap::{IndexMap, IndexSet};
+use crate::fx::{IndexMap, IndexSet};
 use serde_json::{json, Map, Value};
-use std::collections::HashSet;
+use crate::fx::HashSet;
 
 /// `/^(?:cmp:|para:)|^r\d{4}/`
 fn entry_id(s: &str) -> bool {
@@ -59,7 +59,7 @@ pub type BornOf<'a> = &'a dyn Fn(&Value) -> Option<f64>;
 
 /// Every doublet set in one stage (`state.entries`, `state.histories`).
 pub fn find_doublets(entries: &[Entry], histories: Option<&IndexMap<String, History>>, born_of: Option<BornOf>) -> Vec<Value> {
-    let mut groups: IndexMap<String, Vec<&Entry>> = IndexMap::new();
+    let mut groups: IndexMap<String, Vec<&Entry>> = IndexMap::default();
     for e in entries {
         if truthy(e.get("paradigm")) { continue; }
         let Some(key) = source_root_of(e) else { continue };
@@ -103,11 +103,11 @@ fn escaped_changes(histories: Option<&IndexMap<String, History>>, sorted: &[&Ent
     let donor_born = born_of.and_then(|f| f(l.get("from").unwrap_or(&Value::Null)));
     let (Some(arrived), Some(donor_born)) = (arrived, donor_born) else { return Vec::new() };
     let steps_of = |e: &Entry| histories.get(&e.id).map(|h| h.steps.iter().filter(|s| s.applied).collect::<Vec<_>>()).unwrap_or_default();
-    let late: HashSet<&str> = steps_of(last).iter().map(|s| s.rule_id.as_str()).collect();
-    let mut seen: IndexSet<&str> = IndexSet::new();
+    let late: HashSet<&str> = steps_of(last).iter().map(|s| &*s.rule_id).collect();
+    let mut seen: IndexSet<&str> = IndexSet::default();
     let mut out: Vec<(f64, Value)> = Vec::new();
     for s in steps_of(first) {
-        if late.contains(s.rule_id.as_str()) || seen.contains(s.rule_id.as_str()) { continue; }
+        if late.contains(&*s.rule_id) || seen.contains(&*s.rule_id) { continue; }
         if s.year < donor_born || s.year > arrived { continue; } // (a live undated step is NaN, which `s.year == null` does not catch: it passes both comparisons)
         seen.insert(&s.rule_id);
         out.push((s.year, json!({ "ruleId": s.rule_id, "label": s.label, "year": s.year, "from": s.from, "to": s.to })));

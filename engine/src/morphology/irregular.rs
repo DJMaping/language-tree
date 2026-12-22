@@ -10,9 +10,9 @@ use crate::phonology::romanise::Romanisation;
 use crate::rng::Rng;
 use crate::text::sentence::{inflect, SState};
 use crate::types::{truthy, Cell, Entry, Paradigm, Word};
-use indexmap::{IndexMap, IndexSet};
+use crate::fx::{IndexMap, IndexSet};
 use serde_json::{json, Map, Value};
-use std::collections::HashMap;
+use crate::fx::HashMap;
 
 pub const IRREGULAR_VERBS: &[&str] = SUPPLETION_CANDIDATES;
 pub const IRREGULAR_NOUNS: &[&str] = &["man (human)", "woman", "child", "person", "eye", "tooth", "foot"];
@@ -54,8 +54,8 @@ fn paradigm_key(e: &Entry) -> bool { truthy(e.get("paradigm")) }
 
 /// `markIrregulars(entries)`.
 pub fn mark_irregulars(entries: &[Entry]) -> Vec<Entry> {
-    let mut taken: IndexSet<String> = IndexSet::new();
-    let mut own: IndexMap<String, String> = IndexMap::new();
+    let mut taken: IndexSet<String> = IndexSet::default();
+    let mut own: IndexMap<String, String> = IndexMap::default();
     for (glosses, pos, prefix) in [(IRREGULAR_VERBS, "v", "v"), (IRREGULAR_NOUNS, "n", "n")] {
         let mut n = 0;
         for g in glosses {
@@ -91,7 +91,7 @@ pub fn plan_suppletion(entries: &[Entry], paradigm: Option<&Paradigm>, rng: &mut
     let years = jsmath::max(0.0, o.to.unwrap_or(o.from) - o.from);
     let k = (years / 1000.0) * o.rate;
     let live: Vec<&Entry> = entries.iter().filter(|e| !e.retired() && !paradigm_key(e)).collect();
-    let mut by_gloss: HashMap<String, &Entry> = HashMap::new();
+    let mut by_gloss: HashMap<String, &Entry> = HashMap::default();
     for e in &live { by_gloss.entry(format!("{}|{}", e.gloss, e.pos)).or_insert(e); }
     let mut events = vec![];
     let slot_of = |e: &Entry| -> String {
@@ -143,7 +143,7 @@ fn form_in(entries: &[Entry], paradigm: Option<&Paradigm>, entry: &Entry, cell: 
     let ecls = cls_str(entry)?;
     let p = paradigm?;
     let cls = p.classes.get(ecls)?;
-    let mut cells: IndexMap<String, Cell> = IndexMap::new();
+    let mut cells: IndexMap<String, Cell> = IndexMap::default();
     for e in entries {
         if !is_paradigm_entry(e) { continue; }
         let (c, cl) = parse_cell_id(&e.id);
@@ -159,10 +159,10 @@ fn form_in(entries: &[Entry], paradigm: Option<&Paradigm>, entry: &Entry, cell: 
     let mut cats = p.categories.clone();
     cats.person_position = String::new();
     cats.noun_class_prefix = false;
-    let mut classes = IndexMap::new();
+    let mut classes = IndexMap::default();
     classes.insert(ecls.to_string(), one);
     let para = Paradigm { categories: cats, classes, rest: Default::default() };
-    let rom = Romanisation { map: IndexMap::new(), tone_mark: vec![], scheme: "default".into() };
+    let rom = Romanisation { map: IndexMap::default(), tone_mark: vec![], scheme: "default".into() };
     inflect(Some(entry), Some(cell), &SState { paradigm: Some(&para), entries, phonotactics: pt, romanisation: &rom, syntax: None })
 }
 
@@ -226,10 +226,10 @@ pub struct Renewed { pub entries: Vec<Entry>, pub made: Vec<Value>, pub dropped:
 pub fn renew_irregulars(entries: &[Entry], paradigm: Option<&Paradigm>, pt: Option<&PtView>) -> Result<Renewed, String> {
     let Some(p) = paradigm else { return Ok(Renewed { entries: entries.to_vec(), made: vec![], dropped: vec![] }) };
     let mut out: Vec<Entry> = entries.to_vec();
-    let mut by_id: HashMap<&str, &Entry> = HashMap::new();
+    let mut by_id: HashMap<&str, &Entry> = HashMap::default();
     for e in entries { by_id.insert(e.id.as_str(), e); }
-    let mut owned: IndexSet<String> = IndexSet::new();
-    let mut seen: IndexSet<String> = IndexSet::new();
+    let mut owned: IndexSet<String> = IndexSet::default();
+    let mut seen: IndexSet<String> = IndexSet::default();
     for e in entries {
         if !is_paradigm_entry(e) { continue; }
         let cls = parse_cell_id(&e.id).0.unwrap_or("undefined");
@@ -265,11 +265,11 @@ pub fn renew_irregulars(entries: &[Entry], paradigm: Option<&Paradigm>, pt: Opti
             for cell in &cells {
                 let Some(form) = form_in(&out, paradigm, &carrier, cell, pt).filter(|f| !f.is_empty()) else { continue };
                 let Some(pt) = pt else { return Err("Cannot read properties of undefined".into()) };
-                let mut e = Entry {
+                let mut e = Entry::new(crate::types::EntryData {
                     id: cell_id_of(&cls, cell), ipa: word_to_ipa(&form), gloss: format!("{}.{}", carrier.gloss, cell), pos: pos.into(), domain: "grammar".into(), core: true,
                     rank: jsmath::max(1.0, carrier.rank), zipf: Some(0.0), class: Some(Some(cls.clone())), syllables: Some(syllabify(&form, pt).len() as f64),
                     shape: None, stress_index: None, irregular: true, derived_from: None, rest: Default::default(), key_order: Default::default(), form,
-                };
+                });
                 e.rest.insert("paradigm".into(), json!({"cls": cls, "cell": cell, "stem": carrier.id, "stemGloss": carrier.gloss}));
                 fresh.push(e);
             }

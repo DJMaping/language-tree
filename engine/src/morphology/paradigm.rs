@@ -6,7 +6,7 @@ use crate::morphology::gender::gender_of_class;
 use crate::phonology::phonotactics::{repair_hiatus, syllabify, PtView};
 use crate::rng::Rng;
 use crate::types::{truthy, Categories, Cell, Entry, InflectionClass, Paradigm, Ph, Rest, Word};
-use indexmap::{IndexMap, IndexSet};
+use crate::fx::{IndexMap, IndexSet};
 use serde::Serialize;
 use serde_json::{json, Value};
 
@@ -161,7 +161,7 @@ fn morph<'a>(m: &'a IndexMap<String, Word>, k: &str) -> &'a Word { m.get(k).unwr
 
 /// endingsFor: the ending table of one class.
 fn endings_for(cats: &Categories, pools: &Pools, rng: &mut Rng, pos: &str, stacked: Option<&Morphs>) -> IndexMap<String, Ending> {
-    let mut cells: IndexMap<String, Ending> = IndexMap::new();
+    let mut cells: IndexMap<String, Ending> = IndexMap::default();
     if pos == "adj" {
         for (gi, g) in cats.genders.iter().enumerate() {
             for (ni, n) in cats.numbers.iter().enumerate() {
@@ -415,16 +415,16 @@ fn cell_order() -> KeyOrder { KeyOrder(Some(["ending", "form", "ipa", "key"].ite
 pub fn build_paradigms(entries: &[Entry], pt: &PtView, pools: &Pools, rng: &mut Rng, config: &Value) -> Built {
     let cats = resolve_categories(config);
     if cats.cases.is_empty() && cats.tenses.is_empty() && cats.genders.is_empty() {
-        return Built { paradigm: Paradigm { categories: cats, classes: IndexMap::new(), rest: Rest::new() }, entries: vec![], morphs: None };
+        return Built { paradigm: Paradigm { categories: cats, classes: IndexMap::default(), rest: Rest::new() }, entries: vec![], morphs: None };
     }
-    let mut classes: IndexMap<String, InflectionClass> = IndexMap::new();
+    let mut classes: IndexMap<String, InflectionClass> = IndexMap::default();
     let mut cell_entries: Vec<Entry> = vec![];
-    let mut seen: IndexSet<String> = IndexSet::new();
+    let mut seen: IndexSet<String> = IndexSet::default();
     for e in entries { if let Some(Some(c)) = &e.class { if !c.is_empty() { seen.insert(c.clone()); } } }
 
     let morphs_for = |rng: &mut Rng, values: &[String], first_zero: bool, first_always_zero: bool| -> IndexMap<String, Word> {
-        let mut out: IndexMap<String, Word> = IndexMap::new();
-        let mut used: IndexSet<String> = IndexSet::new();
+        let mut out: IndexMap<String, Word> = IndexMap::default();
+        let mut used: IndexSet<String> = IndexSet::default();
         for (i, v) in values.iter().enumerate() {
             let mut m: Word = vec![];
             if i == 0 && first_always_zero { out.insert(v.clone(), m); used.insert(String::new()); continue; }
@@ -444,7 +444,7 @@ pub fn build_paradigms(entries: &[Entry], pt: &PtView, pools: &Pools, rng: &mut 
         let plain: Vec<String> = cats.persons.iter().filter(|p| !p.contains('>')).cloned().collect();
         let person = morphs_for(rng, &plain, false, false);
         let object = if cats.persons.iter().any(|p| p.contains('>')) {
-            let mut objs: IndexSet<String> = IndexSet::new();
+            let mut objs: IndexSet<String> = IndexSet::default();
             for p in cats.persons.iter().filter(|p| p.contains('>')) { objs.insert(p.split('>').nth(1).unwrap_or("undefined").to_string()); }
             let objs: Vec<String> = objs.into_iter().collect();
             Some(morphs_for(rng, &objs, false, false))
@@ -456,11 +456,11 @@ pub fn build_paradigms(entries: &[Entry], pt: &PtView, pools: &Pools, rng: &mut 
         Some(Morphs { number, case, tense, person, object, gender })
     } else { None };
 
-    let mut class_prefixes: IndexMap<String, IndexMap<String, Word>> = IndexMap::new();
+    let mut class_prefixes: IndexMap<String, IndexMap<String, Word>> = IndexMap::default();
     let mut prefix_of = |rng: &mut Rng, g: &str, n: &str| -> Word {
         if !class_prefixes.contains_key(g) {
-            let mut used: IndexSet<String> = IndexSet::new();
-            let mut ps: IndexMap<String, Word> = IndexMap::new();
+            let mut used: IndexSet<String> = IndexSet::default();
+            let mut ps: IndexMap<String, Word> = IndexMap::default();
             for n in &cats.numbers {
                 let mut m: Word = vec![];
                 for _ in 0..12 {
@@ -485,7 +485,7 @@ pub fn build_paradigms(entries: &[Entry], pt: &PtView, pools: &Pools, rng: &mut 
         if aa != 0 { return aa.cmp(&0); }
         js::cmp16(a, b)
     });
-    let mut endings_of_class: IndexMap<String, IndexMap<String, Ending>> = IndexMap::new();
+    let mut endings_of_class: IndexMap<String, IndexMap<String, Ending>> = IndexMap::default();
     for cls in &sorted {
         let c0 = js::char_code_at(cls, 0);
         let pos = if c0 == Some(b'v' as u16) { "v" } else if c0 == Some(b'a' as u16) { "adj" } else { "n" };
@@ -498,7 +498,7 @@ pub fn build_paradigms(entries: &[Entry], pt: &PtView, pools: &Pools, rng: &mut 
             Some(e) => e,
             None => if let Some(g) = &noun_class {
                 // classEndings(g)
-                let mut out = IndexMap::new();
+                let mut out = IndexMap::default();
                 let cs: Vec<String> = if !cats.cases.is_empty() { cats.cases.clone() } else { vec![plain_case.to_string()] };
                 for c in &cs {
                     for n in &cats.numbers {
@@ -510,7 +510,7 @@ pub fn build_paradigms(entries: &[Entry], pt: &PtView, pools: &Pools, rng: &mut 
                 out
             } else if cats.noun_class_prefix && pos == "adj" {
                 // concordEndings()
-                let mut out = IndexMap::new();
+                let mut out = IndexMap::default();
                 for g in &cats.genders {
                     let g = g.js_str();
                     for n in &cats.numbers {
@@ -524,7 +524,7 @@ pub fn build_paradigms(entries: &[Entry], pt: &PtView, pools: &Pools, rng: &mut 
             },
         };
         endings_of_class.insert(cls.clone(), endings.clone());
-        let mut cells: IndexMap<String, Cell> = IndexMap::new();
+        let mut cells: IndexMap<String, Cell> = IndexMap::default();
         let prefix = pos == "adj" && cats.gender == "classes";
         for (cell, ending) in &endings {
             let empty: Word = vec![];
@@ -542,7 +542,7 @@ pub fn build_paradigms(entries: &[Entry], pt: &PtView, pools: &Pools, rng: &mut 
             cells.insert(cell.clone(), Cell { form: joined.clone(), ipa: word_to_ipa(&joined), key: Some(word_to_ipa_stressed(&joined)), rest, key_order: cell_order() });
             let mut erest = Rest::new();
             erest.insert("paradigm".into(), json!({"cls": cls, "cell": cell, "stem": exemplar.id, "stemGloss": exemplar.gloss}));
-            cell_entries.push(Entry {
+            cell_entries.push(Entry::new(crate::types::EntryData {
                 id: cell_id_of(cls, cell),
                 form: joined.clone(),
                 ipa: word_to_ipa(&joined),
@@ -560,7 +560,7 @@ pub fn build_paradigms(entries: &[Entry], pt: &PtView, pools: &Pools, rng: &mut 
                 derived_from: None,
                 rest: erest,
                 key_order: KeyOrder::default(),
-            });
+            }));
         }
         let members = entries.iter().filter(|e| class_is(e, cls) && !truthy(e.get("wider"))).count() as f64;
         classes.insert(cls.clone(), InflectionClass {
@@ -582,7 +582,7 @@ pub fn build_paradigms(entries: &[Entry], pt: &PtView, pools: &Pools, rng: &mut 
 /// `paradigmFromEntries(entries, previousParadigm, categories)`: the paradigm read back out of an evolved lexicon.
 pub fn paradigm_from_entries(entries: &[Entry], previous: Option<&Paradigm>, categories: Option<&Categories>) -> Option<Paradigm> {
     let prev_p = previous?;
-    let mut classes: IndexMap<String, InflectionClass> = IndexMap::new();
+    let mut classes: IndexMap<String, InflectionClass> = IndexMap::default();
     for e in entries {
         if !is_paradigm_entry(e) { continue; }
         let (cls, cell) = parse_cell_id(&e.id);
@@ -590,7 +590,7 @@ pub fn paradigm_from_entries(entries: &[Entry], previous: Option<&Paradigm>, cat
         let cell = cell.unwrap_or("undefined").to_string();
         if !classes.contains_key(&cls) {
             let c = match prev_p.classes.get(&cls) {
-                Some(prev) => { let mut c = prev.clone(); c.cells = IndexMap::new(); c }
+                Some(prev) => { let mut c = prev.clone(); c.cells = IndexMap::default(); c }
                 None => {
                     let par = e.get("paradigm");
                     let c0 = js::char_code_at(&cls, 0);
@@ -599,7 +599,7 @@ pub fn paradigm_from_entries(entries: &[Entry], previous: Option<&Paradigm>, cat
                         exemplar_id: par.and_then(|p| p.get("stem")).filter(|s| !s.is_null()).map(|s| s.js_str()),
                         exemplar_gloss: par.and_then(|p| p.get("stemGloss")).filter(|s| !s.is_null()).map(|s| s.js_str()).unwrap_or_default(),
                         exemplar_form: String::new(), members: 1.0, base_cells: Some(0.0), irregular: Some(is_irregular_class(&cls)),
-                        cells: IndexMap::new(), rest: Rest::new(), key_order: KeyOrder::default(),
+                        cells: IndexMap::default(), rest: Rest::new(), key_order: KeyOrder::default(),
                     }
                 }
             };
@@ -610,7 +610,7 @@ pub fn paradigm_from_entries(entries: &[Entry], previous: Option<&Paradigm>, cat
     for (cls, prev) in &prev_p.classes {
         if !classes.contains_key(cls) && prev.irregular != Some(true) {
             let mut c = prev.clone();
-            c.cells = IndexMap::new();
+            c.cells = IndexMap::default();
             classes.insert(cls.clone(), c);
         }
     }
@@ -637,7 +637,7 @@ pub fn endings_of(paradigm: Option<&Paradigm>, cls: &str) -> Option<Endings> {
         while i < prefix.len() && i < s.len() && prefix[i] == s[i] { i += 1; }
         prefix.truncate(i);
     }
-    let mut out = IndexMap::new();
+    let mut out = IndexMap::default();
     for (name, v) in &cells {
         let u = js::to16(&v.ipa);
         out.insert((*name).clone(), js::from16(&u[prefix.len().min(u.len())..]));
@@ -647,7 +647,7 @@ pub fn endings_of(paradigm: Option<&Paradigm>, cls: &str) -> Option<Endings> {
 
 /// `conflatedClasses(paradigm)`: groups of two or more classes sharing an ending set.
 pub fn conflated_classes(paradigm: Option<&Paradigm>) -> Vec<Vec<String>> {
-    let mut by_key: IndexMap<String, Vec<String>> = IndexMap::new();
+    let mut by_key: IndexMap<String, Vec<String>> = IndexMap::default();
     let Some(p) = paradigm else { return vec![] };
     for cls in p.classes.keys() {
         if is_irregular_class(cls) { continue; }
@@ -670,7 +670,7 @@ pub fn pad_start(s: &str, n: usize) -> String { let l = js::len16(s); if l >= n 
 pub fn format_paradigm(paradigm: Option<&Paradigm>, cls: &str) -> String {
     let Some(c) = paradigm.and_then(|p| p.classes.get(cls)) else { return format!("(no class {})", cls) };
     let mut l = vec![format!("{} \u{2014} exemplar \"{}\" ({} members)", cls, c.exemplar_gloss, js::num_to_string(c.members))];
-    let mut by_form: IndexMap<&str, Vec<&str>> = IndexMap::new();
+    let mut by_form: IndexMap<&str, Vec<&str>> = IndexMap::default();
     for (name, v) in &c.cells { by_form.entry(v.key.as_deref().unwrap_or(&v.ipa)).or_default().push(name); }
     for (name, v) in &c.cells {
         let shared = &by_form[v.key.as_deref().unwrap_or(&v.ipa)];

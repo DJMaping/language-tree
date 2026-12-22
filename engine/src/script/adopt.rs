@@ -14,7 +14,7 @@ use crate::phonology::phonotactics::{syllabify, PtView};
 use crate::rng::Rng;
 use crate::types::{truthy, Features, Ph, PhType, Phoneme};
 use serde_json::{json, Map, Value};
-use std::collections::{HashMap, HashSet};
+use crate::fx::{HashMap, HashSet};
 use std::sync::Arc;
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -216,7 +216,7 @@ fn sound_eq(sign: &Value, x: &str) -> bool { sv(sign) == Some(x) }
 /// words give them.
 pub fn adopt_script(o: &AdoptOpts, donor: &Value, state: &SState, rng: &mut Rng) -> Result<Value, String> {
     let id = js_string(Some(&o.id));
-    let mut taken_ids: HashMap<String, usize> = HashMap::new();
+    let mut taken_ids: HashMap<String, usize> = HashMap::default();
     let mut uniq = |b: String| { let n = taken_ids.get(&b).copied().unwrap_or(0) + 1; taken_ids.insert(b.clone(), n); if n == 1 { b } else { format!("{}~{}", b, n) } };
     let mut cons: Vec<String> = vec![];
     for c in &state.consonants { let b = base(&c.ipa); if !cons.contains(&b) { cons.push(b); } }
@@ -254,7 +254,7 @@ pub fn adopt_script(o: &AdoptOpts, donor: &Value, state: &SState, rng: &mut Rng)
     }).collect();
 
     let mut signs: Vec<Value> = vec![];
-    let mut used: HashSet<String> = HashSet::new();
+    let mut used: HashSet<String> = HashSet::default();
     let mut take = |c: &Cand, value: Value, origin: String, signs: &mut Vec<Value>, used: &mut HashSet<String>| -> Result<(), String> {
         let d = &dsigns[c.di];
         used.insert(js_string(d.get("id")));
@@ -287,7 +287,7 @@ pub fn adopt_script(o: &AdoptOpts, donor: &Value, state: &SState, rng: &mut Rng)
         take(c, json!({"sound": v, "kind": "V"}), format!("a spare sign ({}, a sound this language lacks) put to a vowel, as Greek did with the Phoenician letters it did not need", what), &mut signs, &mut used)?;
     }
     // the donor's order
-    let mut order: HashMap<String, f64> = HashMap::new();
+    let mut order: HashMap<String, f64> = HashMap::default();
     for (i, x) in dsigns.iter().enumerate() { order.insert(js_string(x.get("id")), i as f64); }
     let ofrom = |x: &Value| order.get(&js_string(x.get("from"))).copied().unwrap_or(f64::NAN);
     signs.sort_by(|a, b| ord(ofrom(a) - ofrom(b)));
@@ -299,9 +299,9 @@ pub fn adopt_script(o: &AdoptOpts, donor: &Value, state: &SState, rng: &mut Rng)
     }).collect();
     // 4. sounds still without a sign
     let mut made: Vec<usize> = vec![];
-    let mut features: HashMap<String, Ph> = HashMap::new();
+    let mut features: HashMap<String, Ph> = HashMap::default();
     for p in state.consonants.iter().chain(state.vowels.iter()) { features.insert(base(&p.ipa), p.clone()); }
-    let mut taken: HashSet<String> = HashSet::new();
+    let mut taken: HashSet<String> = HashSet::default();
     let glide_for = |v: &str, signs: &[Value]| -> Option<(usize, f64)> {
         let p = features.get(v)?;
         let (back3, round, h_le2) = match &p.f { Features::V(f) => (f.back == 3.0, f.round, f.height <= 2.0), Features::C(_) => (false, false, false) };

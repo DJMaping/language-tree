@@ -2,7 +2,7 @@
 use super::{is, js_eq, nv, sv, table, tpl, tv};
 use crate::js::{char_at16, is_js_space, slice16, str_to_num};
 use crate::jsmath;
-use indexmap::IndexMap;
+use crate::fx::IndexMap;
 use serde_json::{json, Map, Value};
 
 pub fn handshapes() -> &'static Map<String, Value> { table("HANDSHAPES") }
@@ -102,7 +102,7 @@ pub fn parse_spec(spec: &str) -> Spec {
     let mut f = blank_form();
     f["hs"] = Value::Null;
     f["loc"] = Value::Null;
-    let mut alt: IndexMap<String, Vec<String>> = IndexMap::new();
+    let mut alt: IndexMap<String, Vec<String>> = IndexMap::default();
     let mut out_then = None;
     let parts: Vec<&str> = spec.split(" then ").collect();
     let head = parts[0];

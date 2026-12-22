@@ -7,7 +7,7 @@ use crate::lexicon::roots::class_of;
 use crate::phonology::phonotactics::{repair_hiatus, syllabify, PtView};
 use crate::rng::{hash_string, Rng};
 use crate::types::{truthy, Entry, Ph};
-use indexmap::{IndexMap, IndexSet};
+use crate::fx::{IndexMap, IndexSet};
 use serde_json::{json, Value};
 
 pub const EARTH_131A: &[(&str, f64)] = &[("decimal", 125.0), ("hybrid vigesimal-decimal", 22.0), ("pure vigesimal", 20.0), ("other base", 5.0), ("extended body-part", 4.0), ("restricted", 20.0)];
@@ -60,7 +60,7 @@ fn build(r: &Entry, parts: &[&Entry], pt: &PtView, label: &str) -> Entry {
 }
 /// Last-wins `new Map(roots.map((r) => [r.gloss, r]))`.
 fn by_gloss(roots: &[Entry]) -> IndexMap<&str, usize> {
-    let mut m = IndexMap::new();
+    let mut m = IndexMap::default();
     for (i, r) in roots.iter().enumerate() { m.insert(r.gloss.as_str(), i); }
     m
 }
