@@ -76,7 +76,16 @@ pub fn mark_learned(loans: &[Entry], borrowing: &Value) -> Vec<Entry> {
 
 /// A learned wave does not bring back a word the language already took learnedly, nor one it still has unchanged.
 pub fn drop_already_borrowed(loans: &[Entry], existing: &[Entry], borrowing: &Value) -> Vec<Entry> {
-    if !truthy(borrowing.get("learned")) || loans.is_empty() { return loans.to_vec(); }
+    // (nor does a contact that goes on into the next stage bring again what its earlier part brought)
+    let mut brought: HashSet<String> = HashSet::default();
+    if truthy(borrowing.get("wordsOnly")) {
+        let from = borrowing.get("fromId").and_then(|v| v.as_str());
+        for e in existing.iter().filter(|e| e.loan().is_some_and(|l| from.is_some() && l.get("from").and_then(|v| v.as_str()) == from)) {
+            if let Some(k) = source_root_of(e) { brought.insert(k); }
+        }
+    }
+    let loans: Vec<Entry> = loans.iter().filter(|e| source_root_of(e).map_or(true, |k| !brought.contains(&k))).cloned().collect();
+    if !truthy(borrowing.get("learned")) || loans.is_empty() { return loans; }
     let mut held: HashSet<String> = HashSet::default();
     let mut native: HashMap<&str, &str> = HashMap::default();
     for e in existing {
