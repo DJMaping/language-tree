@@ -13,7 +13,7 @@
  *
  *   node scripts/build-families.js            the families whose views or gazetteer are out of date
  *   node scripts/build-families.js --all      every family
- *   node scripts/build-families.js --jobs=N   N processes (default: one per core, at most one per 3 GB of memory)
+ *   node scripts/build-families.js --jobs=N   N processes (default: one per core, at most one per 4 GB of memory)
  *
  * The work is handed out a branch at a time: a family's tree is cut into branches of up to BRANCH languages, a
  * process that is free takes another branch of the family it has open (the ancestors they share are worked out
@@ -129,7 +129,7 @@ async function main() {
     }
     if (!families.size) { console.log('Every family is worked out already.'); return; }
     const branches = [...families.values()].reduce((n, f) => n + f.left.length, 0);
-    const jobs = Math.min(branches, jobsArg > 0 ? jobsArg : Math.max(1, Math.min(cores, Math.floor(os.totalmem() / 3e9))));
+    const jobs = Math.min(branches, jobsArg > 0 ? jobsArg : Math.max(1, Math.min(cores, Math.floor(os.totalmem() / 4e9))));
     console.log(`${families.size} famil${families.size === 1 ? 'y' : 'ies'} to work out, on ${jobs} core${jobs === 1 ? '' : 's'}.`);
 
     const trade = {};

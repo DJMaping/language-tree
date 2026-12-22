@@ -299,7 +299,8 @@ node --max-old-space-size=8000 scripts/test-wasm.mjs [--browser] [--quick] [--la
 
 `[profile.wasm]` (root `Cargo.toml`): opt-level 3, fat LTO, one codegen unit, stripped, panic = abort. No wasm-opt.
 Opt-level 3 rather than z since the module derives whole languages (Emaran in 1765: 3.1 s against 5.3 s);
-`--profile wasm-fast` is the same with the function names kept, for `node --cpu-prof`. The allocator is talc, its
+`--profile wasm-fast` is the same with the function names kept, for `node --cpu-prof`. Values up to 1 KiB come off a
+free list of their size (`Sized`, wasm/src/lib.rs: 10-15% off a derivation); behind it the allocator is talc, its
 memory grown a quarter at a time (at least 16 MiB, never to the 65,536th page): Rust's default allocator, growing
 page by page, took 23.6 of Emaran's 27 s. The loader reads every pointer unsigned (`>>> 0`): past 2 GB they are
 negative as i32.
@@ -315,6 +316,16 @@ misses). `rust-project.js` turns a state back into the JS shapes: Maps (historie
 romanisation's tables, stats by rule, the same inside `founding`), a romanisation's `spell`, an affix's `gloss`
 (`DERIVATIONS` by key) and the chart's own node. Above 2 GB the instance is replaced and the world reopened.
 
+
+**Worlds in the builds** (`scripts/rust-world.js`, `scripts/build-families.js`): the same module in Node processes, one
+per core, for `npm run refresh`. `world.tradeWords` gives the trade languages' words for modern things worked out since
+last asked and `world.giveTradeWords` takes another process's; `world.release {id}` lets go of a family's project.
+
+**How the engine is kept fast** (21 Dec 2026; each step checked byte for byte): an `Entry` is shared until changed and a
+word's history is a list grown on its parent's (`types.rs` `Entry`, `Steps`); a sound change runs over words numbered by
+phoneme, each question about a phoneme asked once (`rule.rs` `PhIds`, `SiteFinder`); maps hash with `fx.rs` (use
+`X::default()`, and never let a `HashMap`'s order reach the output); a project keeps its last 24 part-way states
+(`AT_KEPT`), so a whole world fits in memory.
 
 **Maths in wasm.** wasm has no C library, so there is no UCRT `pow` (Rust's wasm `powf` is musl's: 45,528 of the
 1M pow cases differ from V8). The module imports `exp, log, log2, sin, cos, atan2, acos, pow` (`math.js_*`) and the
