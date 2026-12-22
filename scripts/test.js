@@ -6,7 +6,9 @@
 // Zero-dependency, same spirit as scripts/validate.js — just imports the shared
 // browser modules (they are DOM-free) and asserts against them.
 
+import fs from 'node:fs';
 import { changeValue } from '../js/views/change-map.js';
+import { aliveInLine, marksOf } from '../js/wiki-history.js';
 import { runsOf, townName } from '../js/views/sim-map-data.js';
 import { rulings, oneWordFor } from '../js/engine/lexicon/academy.js';
 import { parseWord } from '../js/engine/features.js';
@@ -247,6 +249,22 @@ ok(modelOf([{ id: 'x', name: 'X', born: 1000, died: 1500, diverged: true, popula
     eq(townName(town, 0), null, 'a town has no name before its first');
     eq(townName(town, 499)?.name, 'Old', 'a name holds until the next');
     eq(townName(town, 500)?.name, 'New', 'and changes with it');
+}
+
+// --- the wiki's history on the tree ----------------------------------------
+
+{
+    const raw = (f) => JSON.parse(fs.readFileSync(new URL(`../data/${f}`, import.meta.url), 'utf8'));
+    const model = buildModel(raw('languages.json')), wiki = raw('history/wiki-events.json');
+    const ids = [...wiki.events, ...wiki.colonies].flatMap((e) => [...e.from, ...e.to]);
+    eq(ids.filter((id) => !model.byId.has(id)).join(), '', 'every language the wiki history names is on the chart');
+    eq([...wiki.events, ...wiki.colonies].filter((e) => e.endYear != null && e.endYear < e.year).length, 0, 'nothing ends before it begins');
+    const marks = marksOf(model, wiki);
+    eq([...marks].filter(([id, l]) => l.some((m) => model.byId.get(id).born > m.year)).length, 0, 'no language is marked before it was born');
+    eq(marks.get('old-ealdorii')?.some((m) => m.label === 'Yethran conquest of Alzuria'), true, 'the Yethran conquest stands on Old Ealdorii');
+    const line = buildModel({ config: {}, languages: [{ id: 'a', name: 'A', born: 0 }, { id: 'b', name: 'B', born: 500, parentId: 'a', relation: 'branch' }] });
+    eq(aliveInLine(line, 'b', 300), 'a', 'before a language was born its mother was spoken');
+    eq(aliveInLine(line, 'b', -10), null, 'and before her, nobody known');
 }
 
 // --- report ---------------------------------------------------------------

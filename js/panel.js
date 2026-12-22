@@ -6,6 +6,7 @@ import { VITALITY_LEVELS } from './model.js';
 import { langSectionsHtml, langViewState } from './lang-panel.js';
 import { SCRIPTS_CHANGED } from './engine/script/use.js';
 import { rustWanted } from './rust-project.js';
+import { historyHtml } from './wiki-history.js';
 
 const esc = s => String(s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -291,6 +292,7 @@ function detailHtml(model, l, config) {
         ${continues}
         ${daughterSection}
         ${vitalitySection}
+        ${historyHtml(model, l.id)}
         ${borSection}
         ${notes}
         ${polyglot}
