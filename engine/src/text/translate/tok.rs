@@ -100,6 +100,7 @@ pub fn tokenise(sentence_in: &str) -> Vec<Tok> {
         let (before, v) = (c.get(1), c.get(2));
         if is_verb(v) && !aux(v) && !in_list(before, &["is", "are", "was", "were", "be", "been", "am"]) { format!("{before} did {v}") } else { c.whole().to_string() }
     });
+    for (pat, to) in crate::text::english::REWRITES { s = rl(&s, pat, to); }
     s = rf(&s, r"\b(too|so) ([a-z]+)", |c| if quality_w(c.get(2)) { format!("very {}", c.get(2)) } else { c.whole().to_string() });
     s = rl(&s, r"\bsuch (an?) ", "$1 very ");
     s = rl(&s, r"\bas soon as\b", "when");

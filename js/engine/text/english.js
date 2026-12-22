@@ -67,8 +67,88 @@ export const SENSES = dict({
     // the World Cup pages' own: a shoot-out is kicking from the spot; a ball "branded" is called; "the table below" this one
     'penalty shoot-out': 'penalty kicking', 'penalty shoot-outs': 'penalty kicking', 'shoot-out': 'penalty kicking', 'shoot-outs': 'penalty kicking', 'penalty kicks': 'penalty kicking',
     'was branded': 'was called', 'were branded': 'were called', 'is branded': 'is called', 'the table below': 'this table', 'the tables below': 'these tables', 'tends to be': 'is usually', 'tend to be': 'are usually', 'tended to be': 'was usually', 'as with': 'like',
+    // words of worship and of standing the languages say with others (22 Dec 2026)
+    'hymn': 'holy song', 'hymns': 'holy songs', 'sermon': 'holy speech', 'sermons': 'holy speeches', 'incense': 'holy smoke', 'forgiveness': 'mercy', 'temptation': 'desire', 'dignity': 'honour',
+    'human beings': 'people', 'human being': 'person', 'liar': 'false person', 'liars': 'false people', 'ox': 'bull',
     'head-to-head record': 'results between the teams', 'head-to-head records': 'results between the teams', 'health care': 'healthcare', 'military bases': 'military camps', 'military base': 'military camp',
 });
+
+/**
+ * Two-word verbs ("gave up", "looked after"; DJ, 22 Dec 2026: "work out what problems there are"). Read word by word
+ * they say something else ("they gave after two days"), so each is said with the one verb it means, in the same form
+ * (whole form, "-s", past, participle, "-ing"). Only those that hardly ever mean their words literally: "put on the
+ * table", "went on the road" and "turned off the road" stay as they stand.
+ */
+const FORMS = dict({
+    give: 'gives gave given giving', get: 'gets got gotten getting', wake: 'wakes woke woken waking', stand: 'stands stood stood standing', break: 'breaks broke broken breaking',
+    find: 'finds found found finding', run: 'runs ran run running', grow: 'grows grew grown growing', take: 'takes took taken taking', set: 'sets set set setting', go: 'goes went gone going',
+    come: 'comes came come coming', fall: 'falls fell fallen falling', tear: 'tears tore torn tearing', cut: 'cuts cut cut cutting', burn: 'burns burned burnt burning', blow: 'blows blew blown blowing',
+    rise: 'rises rose risen rising', begin: 'begins began begun beginning', flee: 'flees fled fled fleeing', seek: 'seeks sought sought seeking', leave: 'leaves left left leaving', sleep: 'sleeps slept slept sleeping',
+    become: 'becomes became become becoming', eat: 'eats ate eaten eating', drink: 'drinks drank drunk drinking', do: 'does did done doing', stop: 'stops stopped stopped stopping', die: 'dies died died dying',
+    put: 'puts put put putting', let: 'lets let let letting', carry: 'carries carried carried carrying', hurry: 'hurries hurried hurried hurrying',
+});
+/** A verb's five forms, base first. */
+const formsOf = (v) => [v, ...(FORMS[v]?.split(' ') ?? [`${v}${/(s|x|z|ch|sh)$/.test(v) ? 'es' : 's'}`, ...Array(2).fill(`${v}${/e$/.test(v) ? 'd' : 'ed'}`), `${v.replace(/e$/, '')}ing`])];
+const TWO_WORD = [
+    ['give', 'up', 'surrender'], ['give', 'back', 'return'], ['get', 'up', 'rise'], ['wake', 'up', 'wake'], ['stand', 'up', 'stand'], ['break', 'out in', 'begin', 'in'], ['break', 'down', 'break'],
+    ['burn', 'down', 'burn'], ['find', 'out', 'discover'], ['run', 'away from', 'flee', 'from'], ['run', 'away', 'flee'], ['look', 'after', 'guard'], ['look', 'for', 'seek'],
+    ['look', 'forward to', 'await'], ['grow', 'up', 'grow'], ['take', 'care of', 'guard'], ['take', 'part in', 'join'], ['take', 'over', 'conquer'], ['set', 'fire to', 'burn'], ['set', 'out', 'leave'],
+    ['go', 'back', 'return'], ['come', 'back', 'return'], ['fall', 'asleep', 'sleep'], ['tear', 'down', 'destroy'], ['cut', 'down', 'cut'], ['blow', 'up', 'explode'],
+    ['turn', 'into', 'become'], ['pass', 'away', 'die'], ['carry', 'on', 'continue'], ['carry', 'out', 'do'], ['point', 'out', 'show'], ['call', 'off', 'stop'], ['hurry', 'up', 'hurry'], ['let', 'down', 'betray'],
+    ['eat', 'up', 'eat'], ['drink', 'up', 'drink'], ['leave', 'behind', 'leave'], ['put', 'out the fire', 'extinguish', 'the fire'],
+];
+for (const [verb, particle, said, after] of TWO_WORD) {
+    const from = formsOf(verb), to = formsOf(said);
+    from.forEach((f, i) => {
+        // (a past that is its participle too, "cut", keeps the first; "come back" the bare verb before the participle)
+        SENSES[`${f} ${particle}`] ??= `${to[i]}${after ? ` ${after}` : ''}`;
+    });
+}
+
+/**
+ * Whole turns of English said more plainly before anything is read, each a regular expression over the lower-cased
+ * sentence and what it becomes ($1 its groups), in this order. Kept as strings so that both engines read one table
+ * (scripts/engine-parity/gen-text-data.mjs). No lookbehind of changing length, and no function: Rust has neither.
+ */
+export const REWRITES = [
+    // an obligation denied is no need, not a ban: "you do not have to pay"
+    ['\\b(do|does|did) not have to\\b', '$1 not need to'],
+    // "not all birds can fly", "not all birds fly": some do not
+    ['^ ?not (?:all|every) ([a-z]+) (can|will|must|could|are|were|is|was|have|has)\\b', 'some $1 $2 not'],
+    ['^ ?not all ([a-z]+s|people|men|women|children) ([a-z]+[^s\\W])(?<!ed)(?<!me)(?<!nt)(?= |[.!?]|$)', 'some $1 do not $2'],
+    // "too old to fight": very old, and cannot
+    ['\\b(am|is|are) too ([a-z]+) to (?=[a-z])', '$1 very $2 and can not '],
+    ['\\b(was|were) too ([a-z]+) to (?=[a-z])', '$1 very $2 and could not '],
+    ['\\b(am|is|are|was|were) too ([a-z]+)(?= ?[.!?]| ?$)', '$1 very $2'],
+    // an unreal comparison: "as if she were a ghost" is like a ghost
+    ['\\bas (?:if|though) (?:i|he|she|it|we|you|they) (?:were|was) (?=(?:a|an|the|my|his|her|our|your|their) )', 'like '],
+    // "I wish I had a horse"
+    ['\\b(i|we|you|they) wish (?:that )?\\1 had (?=[a-z])', '$1 want to have '],
+    ['\\b(he|she) wishes (?:that )?\\1 had (?=[a-z])', '$1 wants to have '],
+    // "if I were king": the one king there is
+    ['\\bif (i|he|she|it) were (king|queen|emperor|president|chief)\\b', 'if $1 was the $2'],
+    ['\\bif (i|he|she|it) were\\b', 'if $1 was'],
+    // "what I want is peace"
+    ['^ ?what (i|you|he|she|we|they) ([a-z]+) (is|was) ', 'the thing that $1 $2 $3 '],
+    // wishes for someone: "let there be light", "long live the king", "peace be with you"
+    ['\\blet there be ([a-z]+)', 'may $1 exist'],
+    ['^ ?long live (.+?)(?= ?[.!?]| ?$)', 'may $1 live long'],
+    ['^ ?peace be with ', 'may peace be with '],
+    // the quality first: "holy is your name", "blessed are the poor"
+    ['(^ ?|, )(holy|blessed|great|good|happy|sweet|bitter|strong|deep|dark|long|short|beautiful|terrible|sacred|small|cold|hard) (is|are|was|were) ((?:the|my|your|his|her|our|their) [a-z]+(?: [a-z]+)?)(?= ?[.!?]| ?$)', '$1$4 $3 $2'],
+    // "the child was named after the king": given his name
+    ['\\b(was|were|is|are) named (?:after|for) (.+?)(?=[,.!?]|$)', '$1 given the name of $2'],
+    // "in the year 1661" is "in 1661"
+    ['\\bin the year (?=\\d)', 'in '],
+    // "we ran out of water": finished it (not "ran out of the house")
+    ['\\b(?:ran|run) out of (?!(?:the|a|an|my|your|his|her|its|our|their|this|that|these|those)\\b)', 'finished '],
+    // clothes: "put on his hat"
+    ['\\bput on (?=(?:my|your|his|her|our|their) )', 'wore '],
+    // a light turned on or off
+    ['\\bturned off (?=the (?:light|lamp|lights|lamps)\\b)', 'extinguished '], ['\\bturn off (?=the (?:light|lamp|lights|lamps)\\b)', 'extinguish '],
+    ['\\bturned on (?=the (?:light|lamp|lights|lamps)\\b)', 'kindled '], ['\\bturn on (?=the (?:light|lamp|lights|lamps)\\b)', 'kindle '],
+    ['\\b([a-z]+) o\'clock\\b', '$1 hours'],
+];
 
 /** English words for a meaning the lexicon has under another word. */
 export const MORE_SYNONYMS = dict({
@@ -326,5 +406,7 @@ export const VERB_SENSES = dict({
     award: 'give', present: 'give', allocate: 'give', grant: 'give', emerge: 'appear', commission: 'order', border: 'touch', base: 'build', involve: 'join',
     feature: 'show', mark: 'show', title: 'call', field: 'send', top: 'lead', head: 'lead', house: 'hold', land: 'arrive', ship: 'send', permit: 'allow',
     mine: 'dig', sack: 'drive', decline: 'fall', bomb: 'attack', massacre: 'kill', dispute: 'argue',
+    // (everyday verbs the lexicon has no root for, by the nearest it has, 22 Dec 2026)
+    free: 'release', clean: 'wash', rust: 'rot', melt: 'thaw', leak: 'drip', preach: 'teach', repent: 'regret', invent: 'discover', rebel: 'protest', bark: 'shout', postpone: 'move',
     merge: 'join', inherit: 'receive', cluster: 'gather', disintegrate: 'break', seed: 'order',
 });

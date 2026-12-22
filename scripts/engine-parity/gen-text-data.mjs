@@ -18,6 +18,7 @@ const pairs = (name, o, doc) => `/// ${doc}\npub const ${name}: &[(&str, &str)] 
 
 let en = head('js/engine/text/english.js');
 en += pairs('SENSES', EN.SENSES, 'SENSES, in its key order.');
+en += `/// REWRITES: a regular expression and what it becomes, in order.\npub const REWRITES: &[(&str, &str)] = &[\n${EN.REWRITES.map(([k, v]) => `    (${lit(k)}, ${lit(v)}),`).join('\n')}\n];\n`;
 en += pairs('MORE_SYNONYMS', EN.MORE_SYNONYMS, 'MORE_SYNONYMS, in its key order.');
 en += pairs('ADJ_SENSES', EN.ADJ_SENSES, 'ADJ_SENSES, in its key order.');
 en += pairs('NOUN_SENSES', EN.NOUN_SENSES, 'NOUN_SENSES, in its key order.');

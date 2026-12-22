@@ -167,9 +167,9 @@ fn derived_candidates(w: &str) -> Option<Vec<Cand>> {
 pub struct Conv { pub gloss: String, pub tense: String }
 /// A noun used as a verb ("work", "rain").
 pub fn converted_verb(w: &str) -> Option<Conv> {
-    let tries: [(String, &str); 6] = [
+    let tries: [(String, &str); 8] = [
         (w.to_string(), "PRS"), (rl1(w, r"s$", ""), "PRS"), (rl1(w, r"ed$", ""), "PST"), (rl1(w, r"d$", ""), "PST"),
-        (rl1(w, r"ing$", ""), "PROG"), (rl1(w, r"ing$", "e"), "PROG")];
+        (rl1(w, r"(.)\1ed$", "$1"), "PST"), (rl1(w, r"ing$", ""), "PROG"), (rl1(w, r"ing$", "e"), "PROG"), (rl1(w, r"(.)\1ing$", "$1"), "PROG")];
     for (t, tense) in tries.iter() {
         if t.chars().count() < 3 { continue; }
         let Some(n) = of_pos(t, "n") else { continue };
@@ -179,6 +179,8 @@ pub fn converted_verb(w: &str) -> Option<Conv> {
     }
     None
 }
+/// The -ing of a noun English uses as a verb ("is raining"), and no thing or quality itself ("it was evening").
+pub fn converted_ing(w: &str) -> bool { test(r".{3}ing$", w) && !is_noun(w) && adj_of(w).is_none() && verb_of(w).is_none() && converted_verb(w).is_some() }
 /// A verb used as a noun: the language's abstract noun of it.
 pub fn converted_noun(w: &str) -> Option<String> {
     let v = verb_of(w)?;

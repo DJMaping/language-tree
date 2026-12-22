@@ -513,5 +513,28 @@ console.log('── A translation reads back to its words ──');
     check('"He said that the king died." reads back with "that"', /\bthat\b/.test(back('He said that the king died.')) && among('He said that the king died.', 'said', 'king', 'died'));
 }
 
+// ── Whole turns of English: two-word verbs, "not have to", "too ... to", wishes, the quality first (22 Dec 2026) ──
+console.log('── Turns of English that say more than their words ──');
+{
+    const { analyseEnglish } = await import('../js/engine/text/translate.js');
+    const TURNS = ['They gave up after two days.', 'He got up early.', 'She looked after the children.', 'The war broke out in the north.', 'She found out the truth.', 'We ran out of water.',
+        'He ran out of the house.', 'He put on his hat.', 'He put the book on the table.', 'She turned off the light.', 'The child was named after the king.', 'He sinned, but the priest forgave him.', 'It is raining.',
+        'He has been working here for ten years.', 'It was evening.', 'You do not have to pay.', 'Not all birds fly.', 'He is too old to fight.', 'He looked at her as if she were a ghost.', 'I wish I had a horse.',
+        'If I were king, I would free the slaves.', 'What I want is peace.', 'Let there be light.', 'Peace be with you.', 'Holy is your name.', 'Blessed are the poor.', 'She lit a candle at the altar and asked for forgiveness.',
+        'The pilgrims sang hymns.', 'The ice melted and the sword rusted.', 'In the year 1661 the Great War began.'];
+    const st = stateInWorld('standard-dahen', 1765);
+    const lost = TURNS.flatMap((s) => (translate(st, s).missing || []).map((m) => `${m} in "${s}"`));
+    if (lost.length) { failed++; console.log(`  FAIL standard-dahen: ${lost.join('; ')}`); } else passed++;
+    const said = (s) => analyseEnglish(s).sentences[0].clauses;
+    const check = (name, cond) => { if (cond) passed++; else { failed++; console.log(`  FAIL ${name}`); } };
+    for (const [s, verb] of [['They gave up after two days.', 'surrender'], ['He got up early.', 'rise'], ['She looked after the children.', 'guard'], ['The war broke out in the north.', 'begin'],
+        ['She found out the truth.', 'discover'], ['We ran out of water.', 'finish'], ['He ran out of the house.', 'run'], ['He put on his hat.', 'wear'], ['He put the book on the table.', 'put'], ['He sinned, but the priest forgave him.', 'sin (v)'],
+        ['It is raining.', 'rain (v)'], ['He has been working here for ten years.', 'work (v)']]) check(`"${s}" is said with "${verb}" (${said(s)[0].verb})`, said(s)[0].verb === verb);
+    check('"It was evening." makes no verb of the evening', !/evening/.test(said('It was evening.')[0].verb || ''));
+    check('"You do not have to pay." denies a need', said('You do not have to pay.')[0].neg === true && JSON.stringify(said('You do not have to pay.')).includes('need'));
+    check('"He is too old to fight." says he cannot', said('He is too old to fight.').length === 2 && said('He is too old to fight.')[1].neg === true);
+    check('"If I were king, I would free the slaves." is two clauses', said('If I were king, I would free the slaves.').length === 2);
+}
+
 console.log(`${passed} passed, ${failed} ${failed === 1 ? 'FAILED' : 'failed'}.`);
 process.exit(failed ? 1 : 0);
