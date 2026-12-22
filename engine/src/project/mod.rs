@@ -82,18 +82,44 @@ pub struct Inputs {
 /// in the world asks for the same few hundred, and the whole language behind each need not be kept for them.
 /// `language@year` -> meaning -> its word (None: it had none).
 #[derive(Default)]
-pub struct TradeWords(RefCell<HashMap<String, Rc<HashMap<&'static str, Option<Entry>>>>>);
+pub struct TradeWords { kept: RefCell<HashMap<String, Rc<Lent>>>, fresh: RefCell<Vec<String>> }
+/// Meaning -> the word's sounds and how it is said.
+type Lent = HashMap<&'static str, Option<(crate::types::Word, String)>>;
 
 impl TradeWords {
-    fn get(&self, key: &str) -> Option<Rc<HashMap<&'static str, Option<Entry>>>> { self.0.borrow().get(key).cloned() }
+    fn get(&self, key: &str) -> Option<Rc<Lent>> { self.kept.borrow().get(key).cloned() }
     /// Read the words for everything that arrived in `year` off the lender as it then stood.
-    fn put(&self, key: String, year: f64, donor: &PState) -> Rc<HashMap<&'static str, Option<Entry>>> {
+    fn put(&self, key: String, year: f64, donor: &PState) -> Rc<Lent> {
         let entries = donor.entries();
-        let words = MODERN.iter().filter(|m| m.year == year)
-            .map(|m| (m.gloss, entries.iter().find(|e| e.gloss == m.gloss && !e.retired() && !truthy(e.get("paradigm"))).cloned())).collect();
-        let words = Rc::new(words);
-        self.0.borrow_mut().insert(key, Rc::clone(&words));
+        let words: Rc<Lent> = Rc::new(MODERN.iter().filter(|m| m.year == year)
+            .map(|m| (m.gloss, entries.iter().find(|e| e.gloss == m.gloss && !e.retired() && !truthy(e.get("paradigm"))).map(|e| (e.form.clone(), e.ipa.clone())))).collect());
+        self.fresh.borrow_mut().push(key.clone());
+        self.kept.borrow_mut().insert(key, Rc::clone(&words));
         words
+    }
+    /// Those worked out since last asked, for another world of the same chart ([`TradeWords::give`]):
+    /// `{ language@year: { meaning: [sounds, ipa] or null } }`.
+    pub fn take_fresh(&self) -> Value {
+        let kept = self.kept.borrow();
+        Value::Object(self.fresh.borrow_mut().drain(..).map(|k| {
+            let words = kept[&k].iter().map(|(g, w)| (g.to_string(), match w { Some((f, ipa)) => json!([cache::compact(&serde_json::to_value(f).expect("form")), ipa]), None => Value::Null })).collect();
+            (k, Value::Object(words))
+        }).collect())
+    }
+    /// What another world of the same chart worked out.
+    pub fn give(&self, all: &Value) -> Result<(), String> {
+        for (k, words) in all.as_object().ok_or("trade words: an object")? {
+            if self.kept.borrow().contains_key(k) { continue; }
+            let mut lent = Lent::default();
+            for (g, w) in words.as_object().ok_or("trade words: words")? {
+                let m = MODERN.iter().find(|m| m.gloss == g).ok_or_else(|| format!("trade words: {:?}", g))?;
+                lent.insert(m.gloss, if w.is_null() { None } else {
+                    Some((serde_json::from_value(cache::revive(&w[0])).map_err(|e| e.to_string())?, w[1].js_str()))
+                });
+            }
+            self.kept.borrow_mut().insert(k.clone(), Rc::new(lent));
+        }
+        Ok(())
     }
 }
 
@@ -1035,6 +1061,8 @@ impl Project {
         let Some(met) = ring.first() else { return Ok(None) };
         if !r.bool(jsmath::sqrt(open) * met.pull) { return Ok(None); }
         let own = self.node(&met.from);
+        // a donor is derived without its own foreign contact, whoever else in the world has asked for the word
+        if own.is_none() && self.resolve.is_none() { return Ok(None); }
         let kept = if own.is_some() { &self.own_trade } else { &self.inputs.trade_words };
         let at = format!("{}@{}", met.from, yr(m.year));
         let words = match kept.get(&at) {
@@ -1050,7 +1078,7 @@ impl Project {
         };
         let Some(Some(w)) = words.get(m.gloss) else { return Ok(None) };
         if now.entries.iter().any(|e| e.gloss == m.gloss && !e.retired()) { return Ok(None); }
-        let form = adapt(&w.form, now, None);
+        let form = adapt(&w.0, now, None);
         if form.is_empty() { return Ok(None); }
         let rank = 260.0 + jsmath::round(r.float(0.0, 120.0));
         let ipa = word_to_ipa(&form);
@@ -1058,7 +1086,7 @@ impl Project {
         let mut rest = Rest::new();
         rest.insert("wider".into(), json!(true));
         rest.insert("loan".into(), json!({"from": met.from, "borrowingId": "modern-trade", "kind": "loan", "strength": 1, "year": num(m.year), "label": "a trade language",
-            "donorForm": w.ipa, "adapted": ipa != w.ipa}));
+            "donorForm": w.1, "adapted": ipa != w.1}));
         rest.insert("modern".into(), json!({"year": num(m.year), "strategy": "loan", "analogue": m.analogue, "trade": met.from}));
         rest.insert("enteredAt".into(), num(m.year));
         let keys = ["form", "ipa", "gloss", "pos", "domain", "core", "rank", "zipf", "class", "syllables", "irregular", "derivedFrom", "wider", "id", "loan", "modern", "enteredAt"];

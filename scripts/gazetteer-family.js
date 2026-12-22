@@ -15,25 +15,28 @@ export function livingFor(doc) {
     return (l) => l.died == null && !l.diverged && !isStageParent.has(l.id) && !l.generated;
 }
 
+/** One living language's gazetteer entry, from its state. */
+export function gazetteerOfLanguage({ fam, l, st, familyName }) {
+    const live = st.entries.filter((e) => !e.retired && !e.paradigm);
+    // only plain copies are kept: an entry holds its derivation, and keeping one keeps the whole family's
+    const words = {};
+    for (const g of NAME_GLOSSES) {
+        const e = live.find((x) => x.gloss === g && x.core) || live.find((x) => x.gloss === g);
+        if (e) words[g] = e.form.map((ph) => ph.ipa).join('');
+    }
+    const json = JSON.parse(JSON.stringify(readerJson(st)));
+    return { id: l.id, name: l.name, family: familyName ?? fam, json, words,
+        model: modelToJson(trigramModel(live.map((e) => spellEntry(st, e)))), sounds: modelToJson(soundModel(live.map((e) => e.form || []))) };
+}
+
 /** A family's gazetteer entries (the cache file's `languages`), from its project. */
 export function gazetteerOfFamily({ fam, tree, project, doc }) {
-    const familyName = new Map((doc.families || []).map((f) => [f.rootId, f.name]));
-    const living = livingFor(doc);
+    const familyName = (doc.families || []).findLast((f) => f.rootId === fam)?.name;
     const forCache = [];
-    for (const l of tree.filter(living)) {
+    for (const l of tree.filter(livingFor(doc))) {
         let st;
         try { st = project.stateOf(l.id); } catch { continue; }
-        if (!st) continue;
-        const live = st.entries.filter((e) => !e.retired && !e.paradigm);
-        // only plain copies are kept: an entry holds its derivation, and keeping one keeps the whole family's
-        const words = {};
-        for (const g of NAME_GLOSSES) {
-            const e = live.find((x) => x.gloss === g && x.core) || live.find((x) => x.gloss === g);
-            if (e) words[g] = e.form.map((ph) => ph.ipa).join('');
-        }
-        const json = JSON.parse(JSON.stringify(readerJson(st)));
-        forCache.push({ id: l.id, name: l.name, family: familyName.get(fam) ?? fam, json, words,
-            model: modelToJson(trigramModel(live.map((e) => spellEntry(st, e)))), sounds: modelToJson(soundModel(live.map((e) => e.form || []))) });
+        if (st) forCache.push(gazetteerOfLanguage({ fam, l, st, familyName }));
     }
     return forCache;
 }

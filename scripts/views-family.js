@@ -67,82 +67,92 @@ function soundFlags(inv) {
     return out;
 }
 
+/** One language's views, from its state: `{ view, sounds }`. */
+export function viewsOfLanguage(fam, st) {
+    const live = st.entries.filter((e) => !e.retired && !e.paradigm);
+    const byGloss = new Map();
+    // a meaning's core word before a loan for it that sits beside it (contact.js)
+    for (const e of live) if (!byGloss.has(e.gloss) || (e.core && !byGloss.get(e.gloss).core)) byGloss.set(e.gloss, e);
+    const words = GLOSSES.map((g) => byGloss.get(g)?.ipa ?? null);
+    const ids = GLOSSES.map((g) => {
+        const e = byGloss.get(g);
+        if (!e) return null;
+        return e.loan ? `loan:${e.loan.from}` : e.compoundOf ? 'compound' : e.id;
+    });
+    const core = live.filter((e) => e.core);
+    const inv = inventoryCounts(st.inventory, st.entries);
+    const series = seriesOf(st.inventory);
+    const sounds = soundFlags(st.inventory);
+    const view = {
+        family: fam,
+        features: {
+            consonants: inv.consonants,
+            vowels: inv.qualities,
+            toneLevels: inv.toneLevels,
+            aspirates: series.aspirates,
+            frontRounded: series.frontRounded,
+            order: st.syntax?.order ?? null,
+            freedom: st.syntax?.freedom ?? null,
+            dominant: st.syntax?.dominant !== false,
+            cases: st.paradigm?.categories?.cases?.length ?? 0,
+            genders: st.paradigm?.categories?.genders?.length ?? 0,
+            classifiers: st.paradigm?.categories?.classifiers?.use ?? 'none',
+            clusivity: !!st.paradigm?.categories?.pronouns?.clusivity,
+            polite: !!st.paradigm?.categories?.pronouns?.polite,
+            suppletion: hasSuppletion(st.entries, 'tense'),
+            definiteArticle: articleValues(st.paradigm?.categories).definite,
+            indefiniteArticle: articleValues(st.paradigm?.categories).indefinite,
+            ...moodValues(st),
+            ...evidentialValues(st),
+            // the type the language now is, read as WALS reads it (morphology/type-measure.js)
+            morphologyMeasured: morphologyValue(st),
+            // WALS 26A, 66A, 67A, 69A, 101A, 102A off the paradigms
+            ...morphologyChapters(st),
+            verbSynthesis: verbSynthesis(st),
+            numeral: st.syntax?.numeral ?? null,
+            demonstrative: st.syntax?.demonstrative ?? null,
+            // one word for two meanings (WALS 129A, 130A, 134A, 135A)
+            ...colexValues(st.entries),
+            // the order chapters (WALS 85A-92A, 112A, 116A)
+            adposition: st.syntax?.adposition ?? null,
+            genitive: st.syntax?.genitive ?? null,
+            adjectiveOrder: st.syntax?.adjective ?? null,
+            relativeClause: st.syntax?.relative ?? null,
+            negation: st.syntax?.negation ?? null,
+            polar: st.syntax?.polar ?? null,
+            syllables: +(core.reduce((n, e) => n + vowelCount(e), 0) / Math.max(1, core.length)).toFixed(2),
+            // WALS's other sound chapters (4A-19A), measured as WALS defines them (measures.js)
+            ...soundTypology(st.inventory, st.entries, st.phonotactics),
+            lexicon: live.length,
+        },
+        // the sounds themselves, for sound maps (consonants, then vowels)
+        phonemes: [...st.inventory.consonants, ...st.inventory.vowels].map((ph) => ph.ipa),
+        words,
+        ids,
+    };
+    return { view, sounds };
+}
+
 /**
  * A family's views: `{ languages, family, soundsOf }`, from its project (`project.stateOf` for each box of `tree`).
  */
 export function viewsOfFamily({ fam, cfg, tree, project }) {
     const languages = {};
     const soundsOf = {};
-
     const character = project.foundingOf(fam)?.character;
-
     for (const l of tree) {
         let st;
         try { st = project.stateOf(l.id); } catch { continue; }
         if (!st) continue;
-        const live = st.entries.filter((e) => !e.retired && !e.paradigm);
-        const byGloss = new Map();
-        // a meaning's core word before a loan for it that sits beside it (contact.js)
-        for (const e of live) if (!byGloss.has(e.gloss) || (e.core && !byGloss.get(e.gloss).core)) byGloss.set(e.gloss, e);
-        const words = GLOSSES.map((g) => byGloss.get(g)?.ipa ?? null);
-        const ids = GLOSSES.map((g) => {
-            const e = byGloss.get(g);
-            if (!e) return null;
-            return e.loan ? `loan:${e.loan.from}` : e.compoundOf ? 'compound' : e.id;
-        });
-        const core = live.filter((e) => e.core);
-        const inv = inventoryCounts(st.inventory, st.entries);
-        const series = seriesOf(st.inventory);
-        soundsOf[l.id] = soundFlags(st.inventory);
-        languages[l.id] = {
-            family: fam,
-            features: {
-                consonants: inv.consonants,
-                vowels: inv.qualities,
-                toneLevels: inv.toneLevels,
-                aspirates: series.aspirates,
-                frontRounded: series.frontRounded,
-                order: st.syntax?.order ?? null,
-                freedom: st.syntax?.freedom ?? null,
-                dominant: st.syntax?.dominant !== false,
-                cases: st.paradigm?.categories?.cases?.length ?? 0,
-                genders: st.paradigm?.categories?.genders?.length ?? 0,
-                classifiers: st.paradigm?.categories?.classifiers?.use ?? 'none',
-                clusivity: !!st.paradigm?.categories?.pronouns?.clusivity,
-                polite: !!st.paradigm?.categories?.pronouns?.polite,
-                suppletion: hasSuppletion(st.entries, 'tense'),
-                definiteArticle: articleValues(st.paradigm?.categories).definite,
-                indefiniteArticle: articleValues(st.paradigm?.categories).indefinite,
-                ...moodValues(st),
-                ...evidentialValues(st),
-                // the type the language now is, read as WALS reads it (morphology/type-measure.js)
-                morphologyMeasured: morphologyValue(st),
-                // WALS 26A, 66A, 67A, 69A, 101A, 102A off the paradigms
-                ...morphologyChapters(st),
-                verbSynthesis: verbSynthesis(st),
-                numeral: st.syntax?.numeral ?? null,
-                demonstrative: st.syntax?.demonstrative ?? null,
-                // one word for two meanings (WALS 129A, 130A, 134A, 135A)
-                ...colexValues(st.entries),
-                // the order chapters (WALS 85A-92A, 112A, 116A)
-                adposition: st.syntax?.adposition ?? null,
-                genitive: st.syntax?.genitive ?? null,
-                adjectiveOrder: st.syntax?.adjective ?? null,
-                relativeClause: st.syntax?.relative ?? null,
-                negation: st.syntax?.negation ?? null,
-                polar: st.syntax?.polar ?? null,
-                syllables: +(core.reduce((n, e) => n + vowelCount(e), 0) / Math.max(1, core.length)).toFixed(2),
-                // WALS's other sound chapters (4A-19A), measured as WALS defines them (measures.js)
-                ...soundTypology(st.inventory, st.entries, st.phonotactics),
-                lexicon: live.length,
-            },
-            // the sounds themselves, for sound maps (consonants, then vowels)
-            phonemes: [...st.inventory.consonants, ...st.inventory.vowels].map((ph) => ph.ipa),
-            words,
-            ids,
-        };
+        const { view, sounds } = viewsOfLanguage(fam, st);
+        soundsOf[l.id] = sounds;
+        languages[l.id] = view;
     }
+    return { languages, family: familyOf({ cfg, tree, languages, character }), soundsOf };
+}
 
+/** What the views show of the family as a whole, from its languages' views and its proto's character. */
+export function familyOf({ cfg, tree, languages, character }) {
     // Measured relatedness among the living leaves.
     const leaves = tree.filter((l) => l.died == null && !l.diverged && !tree.some((x) => x.parentId === l.id) && languages[l.id]);
     let distances = null, computed = null;
@@ -167,7 +177,7 @@ export function viewsOfFamily({ fam, cfg, tree, project }) {
         distances = { ids: leaves.map((l) => l.id), lexical, sound, combined: dist };
         computed = upgma(leaves.map((l) => l.id), dist);
     }
-    const family = {
+    return {
         name: cfg.name,
         character: character ? {
             morphology: character.morphology, order: character.syntax?.order, vowelCount: character.vowelCount,
@@ -176,5 +186,4 @@ export function viewsOfFamily({ fam, cfg, tree, project }) {
         distances,
         computedTree: computed,
     };
-    return { languages, family, soundsOf };
 }
