@@ -8,6 +8,7 @@
 
 import { BOX_W, BOX_H, GUTTER_W } from './layout.js';
 import { renderAxisParts } from './axis.js';
+import { marksSvg } from './wiki-history.js';
 
 const esc = s => String(s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -478,6 +479,20 @@ export function render(svg, ctx) {
         if (!b) continue;
         if (b.y > h + 120 || b.y + bh < -120 || b.x - bw / 2 > w + 60 || b.x + bw / 2 < GUTTER_W - 60) continue;
         boxes += langBoxSvg(l, b, boxCtx);
+    }
+
+    // The wiki's conquests, settlements and independences beside the languages
+    // they touched (js/wiki-history.js), drawn over the boxes.
+    if (ctx.wikiMarks && !drag && !reorder && !reparent) {
+        let marks = '';
+        for (const [id, list] of ctx.wikiMarks) {
+            const l = model.byId.get(id), b = box.get(id);
+            if (!l || !b || b.x - bw / 2 > w + 60 || b.x + bw / 2 < GUTTER_W - 60) continue;
+            const cls = (hlSet && !hlSet.has(id)) || langGhosted(l) || langFiltered(l) ? ' class="wk-dim"' : '';
+            const svgMarks = marksSvg(list, { x: b.x, boxRight: b.x + bw / 2, top: b.y + bh, bottom: screenY(diedOf(l) ?? presentYear ?? l.born), screenY, height: h, scale: bs, selected: id === selLang, langId: id });
+            if (svgMarks) marks += `<g${cls}>${svgMarks}</g>`;
+        }
+        boxes += marks;
     }
 
     // --- interaction overlays -------------------------------------------------

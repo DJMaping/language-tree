@@ -1703,3 +1703,14 @@ kbd { font: 600 10.5px/1 var(--sans); color: var(--muted); background: #2a2d33; 
 .sm-past { margin-top: 8px; }
 .sm-past .now { font-weight: 600; }
 .sm-close { float: right; border: 0; background: none; color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer; }
+
+/* The wiki's history beside the languages (js/wiki-history.js) */
+.wk { cursor: pointer; }
+.wk path { fill: var(--wk, var(--accent)); stroke: var(--bg); stroke-width: 1.5; }
+.wk-span { stroke: var(--wk, var(--accent)); stroke-width: 5; stroke-opacity: 0.45; }
+.wk-settlement { --wk: var(--fam-2); }
+.wk-independence { --wk: var(--text); }
+.wk-other { --wk: var(--muted); }
+.wk-label { font: 600 11px var(--sans); fill: var(--text); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
+.wk:hover path { stroke: var(--text); }
+.wk-dim { opacity: 0.2; }
