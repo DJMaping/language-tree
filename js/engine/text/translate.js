@@ -50,7 +50,7 @@ import { reduce } from '../morphology/grammaticalisation.js';
 import { subjectAgreement } from '../morphology/type-measure.js';
 import { readGloss } from '../lexicon/relabel.js';
 import { DERIVATIONS } from '../lexicon/derivation.js';
-import { SENSES, MORE_SYNONYMS, SUFFIXES, VERB_SENSES, NOUN_SENSES, ADJ_SENSES } from './english.js';
+import { SENSES, REWRITES, MORE_SYNONYMS, SUFFIXES, VERB_SENSES, NOUN_SENSES, ADJ_SENSES } from './english.js';
 import { ENGLISH_MONTHS, monthNames } from '../lexicon/calendar.js';
 import { derive } from '../rng.js';
 import { dict } from '../own.js';
@@ -116,6 +116,7 @@ const IRREGULAR_VERBS = dict({
     born: ['be born', 'PST'],
     // "how long did the war last?": go on
     last: ['continue', 'PRS'], lasts: ['continue', 'PRS'], lasted: ['continue', 'PST'],
+    awoke: ['wake', 'PST'], swept: ['sweep', 'PST'], swung: ['swing', 'PST'],
     sped: ['hurry', 'PST'], dove: ['dive', 'PST'], weaved: ['weave', 'PST'], wove: ['weave', 'PST'], woven: ['weave', 'PRF'], sewn: ['sew', 'PRF'],
 });
 const IRREGULAR_PLURALS = dict({
@@ -364,7 +365,7 @@ function derivedCandidates(w) {
  * coinDerived. Only where a verb must stand, never to read a sentence.
  */
 function convertedVerb(w) {
-    for (const [t, tense] of [[w, 'PRS'], [w.replace(/s$/, ''), 'PRS'], [w.replace(/ed$/, ''), 'PST'], [w.replace(/d$/, ''), 'PST'], [w.replace(/ing$/, ''), 'PROG'], [w.replace(/ing$/, 'e'), 'PROG']]) {
+    for (const [t, tense] of [[w, 'PRS'], [w.replace(/s$/, ''), 'PRS'], [w.replace(/ed$/, ''), 'PST'], [w.replace(/d$/, ''), 'PST'], [w.replace(/(.)\1ed$/, '$1'), 'PST'], [w.replace(/ing$/, ''), 'PROG'], [w.replace(/ing$/, 'e'), 'PROG'], [w.replace(/(.)\1ing$/, '$1'), 'PROG']]) {
         if (t.length < 3) continue;
         const n = ofPos(t, 'n');
         if (!n) continue;
@@ -374,6 +375,8 @@ function convertedVerb(w) {
     }
     return null;
 }
+/** The -ing of a noun English uses as a verb ("is raining", "has been working"), and no thing or quality itself ("it was evening"). */
+const convertedIng = (w) => /.{3}ing$/.test(w) && !nounOf(w) && !adjOf(w) && !verbOf(w) && !!convertedVerb(w);
 /** A verb used as a noun ("a fight", "his love"): the language's abstract noun of it. */
 function convertedNoun(w) {
     const v = verbOf(w);
@@ -451,6 +454,8 @@ const lyAdverb = (w) => (/ly$/.test(w) && w.length > 4 ? [w.slice(0, -2), `${w.s
 /** The senses (english.js), longest first, as one pass over the sentence. */
 let SENSE_RE = null;
 // (a whole word, not part of one joined by a hyphen: "per-venue" is no "for-venue")
+let REWRITE_RES = null;
+const rewrites = () => (REWRITE_RES ??= REWRITES.map(([re, to]) => [new RegExp(re, 'g'), to]));
 const senseRe = () => (SENSE_RE ??= new RegExp(`(?<![\\w-])(${Object.keys(SENSES).sort((a, b) => b.length - a.length).map((k) => k.replace(/\s+/g, '\\s+')).join('|')})(?![\\w-])`, 'g'));
 
 // ---------------------------------------------------------------------------
@@ -620,6 +625,8 @@ function tokenise(sentence) {
         .replace(/[’']d\b/g, ' would');
     // "he used to live": he did live, the past (not "is used to", a passive)
     s = s.replace(/(\S+) used to ([a-z]+)/g, (m, before, v) => (verbOf(v) && !AUX.has(v) && !['is', 'are', 'was', 'were', 'be', 'been', 'am'].includes(before) ? `${before} did ${v}` : m));
+    // whole turns said more plainly ("too old to fight", "holy is your name"; english.js REWRITES)
+    for (const [re, to] of rewrites()) s = s.replace(re, to);
     // "too cold", "so early", "such a fine day": very (before the senses make "too" "also" and "so" "thus")
     const quality = (w) => !!(adjOf(w) || advOf(w) || lyAdverb(w) || QUANT[w]);
     s = s.replace(/\b(too|so) ([a-z]+)/g, (m, w, next) => (quality(next) ? `very ${next}` : m)).replace(/\bsuch (an?) /g, '$1 very ');
@@ -1989,7 +1996,7 @@ function readClauseBody(toks, missing, sentenceQuestion) {
         }
     }
     // auxiliaries and negation before the main verb ("be", "been" and "being" too, before a verb: "will be built", "has been killed")
-    const beAux = (k) => ['be', 'been', 'being'].includes(toks[k]?.w) && !!verbOf(toks[k + 1]?.w ?? '') && !isAux(toks[k + 1].w) && !['be', 'been', 'being'].includes(toks[k + 1].w);
+    const beAux = (k) => ['be', 'been', 'being'].includes(toks[k]?.w) && (!!verbOf(toks[k + 1]?.w ?? '') || convertedIng(toks[k + 1]?.w ?? '')) && !isAux(toks[k + 1].w) && !['be', 'been', 'being'].includes(toks[k + 1].w);
     // ("very" before a quality is the quality's: "is very cold")
     const veryQuality = (k) => toks[k]?.w === 'very' && !!adjOf(toks[k + 1]?.w ?? '');
     // (and an adverb in -ly between an auxiliary and its verb: "were newly built", "was widely recognised")
@@ -2021,7 +2028,7 @@ function readClauseBody(toks, missing, sentenceQuestion) {
     // where a verb must stand and English has used a noun ("they work", "it rains")
     // (not after "is": "I am well", "it was gold" say what something is)
     const copula = auxes.some((a) => ['am', 'is', 'are', 'was', 'were'].includes(a));
-    if (!v && toks[i] && !c.existential && !copula && (c.subject || commandNoun) && !PREPS[toks[i].w] && !TIME_WORDS.has(toks[i].w) && !['the', 'a', 'an', 'well'].includes(toks[i].w)) v = convertedVerb(toks[i].w);
+    if (!v && toks[i] && !c.existential && (!copula || convertedIng(toks[i].w)) && (c.subject || commandNoun) && !PREPS[toks[i].w] && !TIME_WORDS.has(toks[i].w) && !['the', 'a', 'an', 'well'].includes(toks[i].w)) v = convertedVerb(toks[i].w);
     // after "is", a participle that is an adjective too says what something is ("I was tired"), unless "by" says who did it
     const beForm = (a) => ['am', 'is', 'are', 'was', 'were', 'be', 'been', 'being'].includes(a);
     // (an adjective of its own, not one read off "-ed": "was hosted" is done to)

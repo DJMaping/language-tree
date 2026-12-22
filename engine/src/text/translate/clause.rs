@@ -224,7 +224,7 @@ pub fn read_clause_body(toks: &[Tok], missing: &Miss, sq: bool) -> Obj {
             }
         }
     }
-    let be_aux = |k: isize| in_list(&tkw(k), &["be", "been", "being"]) && verb_of(&tkw(k + 1)).is_some() && !is_aux_w(&tkw(k + 1)) && !in_list(&tkw(k + 1), &["be", "been", "being"]);
+    let be_aux = |k: isize| in_list(&tkw(k), &["be", "been", "being"]) && (verb_of(&tkw(k + 1)).is_some() || converted_ing(&tkw(k + 1))) && !is_aux_w(&tkw(k + 1)) && !in_list(&tkw(k + 1), &["be", "been", "being"]);
     let very_quality = |k: isize| tkw(k) == "very" && adj_of(&tkw(k + 1)).is_some();
     let ly_between = |k: isize, auxes: &Vec<String>| (!auxes.is_empty() || (c.t("subject") && (!is_noun(&tkw(k + 1)) || verb_of(&tkw(k + 1)).map(|v| v.tense == "PST").unwrap_or(false))))
         && ((ly_adverb(&tkw(k)).is_some() && adj_of(&tkw(k)).is_none()) || (test(r"[a-z]{4}ly$", &tkw(k)) && adj_of(&tkw(k)).is_some() && adj_of(&crate::js::slice16(&tkw(k), 0, Some(-2))).is_none() && auxes.is_empty()))
@@ -245,7 +245,7 @@ pub fn read_clause_body(toks: &[Tok], missing: &Miss, sq: bool) -> Obj {
     }
     let mut v = if tk(toks, i).is_some() && !c.t("existential") { verb_of(&tkw(i)) } else { None };
     let copula = auxes.iter().any(|a| in_list(a, &["am", "is", "are", "was", "were"]));
-    if v.is_none() && tk(toks, i).is_some() && !c.t("existential") && !copula && (c.t("subject") || command_noun) && !is_prep(&tkw(i)) && !time_word(&tkw(i)) && !in_list(&tkw(i), &["the", "a", "an", "well"]) {
+    if v.is_none() && tk(toks, i).is_some() && !c.t("existential") && (!copula || converted_ing(&tkw(i))) && (c.t("subject") || command_noun) && !is_prep(&tkw(i)) && !time_word(&tkw(i)) && !in_list(&tkw(i), &["the", "a", "an", "well"]) {
         v = converted_verb(&tkw(i)).map(|cv| VerbInfo { gloss: cv.gloss, tense: cv.tense });
     }
     if let Some(vv) = &v {

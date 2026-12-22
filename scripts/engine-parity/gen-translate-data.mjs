@@ -5,6 +5,7 @@
  * (The engine's own modules give the rest: english.js's senses, the concept list, the modern words, the months.)
  */
 import fs from 'node:fs';
+import { dict } from '../../js/engine/own.js';
 
 const src = fs.readFileSync('js/engine/text/translate.js', 'utf8');
 const names = ['IRREGULAR_VERBS', 'IRREGULAR_PLURALS', 'SAME_PLURAL', 'ORDINALS', 'UNDONE', 'SAME_PAST', 'TWO_OBJECTS', 'PEOPLE_ADJS', 'PRONOUNS', 'PREPS', 'MOTION', 'SPEECH_TO',
@@ -27,7 +28,7 @@ for (const name of names) {
         else if (')]}'.includes(c)) depth--;
         else if (c === ';' && depth === 0) break;
     }
-    const v = new Function('return ' + src.slice(start, i))();
+    const v = new Function('dict', 'return ' + src.slice(start, i))(dict);
     out[name] = v instanceof Set ? { set: [...v] } : Array.isArray(v) ? { list: v } : { map: Object.entries(v) };
 }
 fs.writeFileSync('engine/src/text/translate/tables.json', JSON.stringify(out, null, 0) + '\n');

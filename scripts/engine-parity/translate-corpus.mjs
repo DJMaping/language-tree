@@ -1,6 +1,6 @@
 /**
  * The English corpus of the translate/readback parity export (export-translate.mjs), the same on every run:
- *   - the sentence lists of scripts/test-translate.js (SENTENCES, EVERYDAY, GRAMMAR, WAVE; read out of its source, as
+ *   - the sentence lists of scripts/test-translate.js (SENTENCES, EVERYDAY, GRAMMAR, WAVE, TURNS; read out of its source, as
  *     importing it runs its tests), its longer texts (texts.js TEXTS filled) and the phrasebook's phrases;
  *   - scripts/translator-compare.mjs's OWN list (read out of its source);
  *   - sentences and whole paragraphs of prose from DJ's wiki copy (Documents/miraheze-local/Andah-Wiki/Articles), a
@@ -23,7 +23,7 @@ const WIKI = path.join(os.homedir(), 'Documents/miraheze-local/Andah-Wiki/Articl
 function testSentences() {
     const src = fs.readFileSync(path.join(root, 'scripts/test-translate.js'), 'utf8');
     const out = [];
-    for (const m of src.matchAll(/^\s*const (SENTENCES|EVERYDAY|GRAMMAR|WAVE) = (\[[\s\S]*?\]);/gm)) out.push(...new Function('return ' + m[2])());
+    for (const m of src.matchAll(/^\s*const (SENTENCES|EVERYDAY|GRAMMAR|WAVE|TURNS) = (\[[\s\S]*?\]);/gm)) out.push(...new Function('return ' + m[2])());
     return out;
 }
 function ownList() {
