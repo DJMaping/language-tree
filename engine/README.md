@@ -319,7 +319,8 @@ romanisation's tables, stats by rule, the same inside `founding`), a romanisatio
 
 **Worlds in the builds** (`scripts/rust-world.js`, `scripts/build-families.js`): the same module in Node processes, one
 per core, for `npm run refresh`. `world.tradeWords` gives the trade languages' words for modern things worked out since
-last asked and `world.giveTradeWords` takes another process's; `world.release {id}` lets go of a family's project.
+last asked and `world.giveTradeWords` takes another process's; `world.freshEdges` and
+`world.giveEdges` do the same for sound changes (each used only for the very edge its signature names); `world.release {id}` lets go of a family's project.
 
 **How the engine is kept fast** (21 Dec 2026; each step checked byte for byte): an `Entry` is shared until changed and a
 word's history is a list grown on its parent's (`types.rs` `Entry`, `Steps`); a sound change runs over words numbered by
