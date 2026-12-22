@@ -7,7 +7,7 @@
 // browser modules (they are DOM-free) and asserts against them.
 
 import { changeValue } from '../js/views/change-map.js';
-import { runsOf, townName } from '../js/views/sim-map.js';
+import { runsOf, townName } from '../js/views/sim-map-data.js';
 import { rulings, oneWordFor } from '../js/engine/lexicon/academy.js';
 import { parseWord } from '../js/engine/features.js';
 import { validateDoc } from '../js/validate.js';

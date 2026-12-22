@@ -13,6 +13,7 @@
 
 import { esc } from '../views.js';
 import { makeZoomable } from './zoom.js';
+import { runsOf, townName } from './sim-map-data.js';
 
 const SIM = 'data/sim/timeline/', RULERS = 'data/cache/years/';
 const W = 2000, H = 1000;   // names are placed on the timeline's own grid
@@ -99,24 +100,6 @@ async function countriesIn(F, year) {
         out.push({ name, x: (best % w + 0.5) * (W / w), y: (Math.floor(best / w) + 0.5) * (H / h), room: Math.sqrt(cells.length) * (W / w) });
     }
     countryLabels.set(year, out);
-    return out;
-}
-
-/** A town's name in a year (the last one given by then), or null before it had one. */
-export function townName(town, year) {
-    let now = null;
-    for (const n of town.names || []) if (n.century <= year) now = n;
-    return now;
-}
-
-/** Runs of centuries in which the same was spoken: [{ name, from, to }], oldest first. */
-export function runsOf(list) {
-    const out = [];
-    for (const { year, name } of list) {
-        const last = out.at(-1);
-        if (last && last.name === name) last.to = year;
-        else out.push({ name, from: year, to: year });
-    }
     return out;
 }
 
