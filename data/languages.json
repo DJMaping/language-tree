@@ -6466,28 +6466,97 @@
       "reroll": 1
     },
     {
+      "id": "proto-biorundi",
+      "name": "Proto-Biorundi",
+      "born": -3000,
+      "reconstructed": true,
+      "bornCirca": true,
+      "diedCirca": true,
+      "diverged": true,
+      "notes": "The start is a placeholder. DJ, 22 Dec 2026: split into Proto, Old and Modern.",
+      "reroll": 1
+    },
+    {
+      "id": "old-biorundi",
+      "name": "Old Biorundi",
+      "born": -800,
+      "parentId": "proto-biorundi",
+      "relation": "stage",
+      "bornCirca": true,
+      "diedCirca": true,
+      "diverged": true,
+      "notes": "c.800 BFA is a guess that DJ agreed to on 22 Dec 2026; it stands on nothing but the length of the span."
+    },
+    {
       "id": "biorundi",
       "name": "Biorundi",
-      "born": -3000,
+      "born": 800,
+      "parentId": "old-biorundi",
+      "relation": "stage",
       "bornCirca": true,
-      "notes": "Wiki (Finae): one of the indigenous peoples of Finae before the Finaeans came from the Pyrru hills (7th to 9th centuries); still an ethnic group there. DJ, 19 Oct 2026: added as an isolate (family of one). Dates are placeholders.",
+      "notes": "Wiki (Finae): one of the indigenous peoples of Finae before the Finaeans came from the Pyrru hills (7th to 9th centuries); still an ethnic group there. DJ, 19 Oct 2026: added as an isolate (family of one). DJ, 22 Dec 2026: this stage begins c.800 AFA, the middle of the Finaeans' arrival."
+    },
+    {
+      "id": "proto-trenz",
+      "name": "Proto-Trenz",
+      "born": -3000,
+      "reconstructed": true,
+      "bornCirca": true,
+      "diedCirca": true,
+      "diverged": true,
+      "notes": "The start is a placeholder. DJ, 22 Dec 2026: split into Proto, Old and Modern.",
       "reroll": 1
+    },
+    {
+      "id": "old-trenz",
+      "name": "Old Trenz",
+      "born": -800,
+      "parentId": "proto-trenz",
+      "relation": "stage",
+      "bornCirca": true,
+      "diedCirca": true,
+      "diverged": true,
+      "notes": "c.800 BFA is a guess that DJ agreed to on 22 Dec 2026; it stands on nothing but the length of the span."
     },
     {
       "id": "trenz",
       "name": "Trenz",
-      "born": -3000,
+      "born": 800,
+      "parentId": "old-trenz",
+      "relation": "stage",
       "bornCirca": true,
-      "notes": "Wiki (Finae): one of the indigenous peoples of Finae before the Finaeans came (7th to 9th centuries); still an ethnic group there. DJ, 19 Oct 2026: added as an isolate (family of one). Dates are placeholders.",
+      "notes": "Wiki (Finae): one of the indigenous peoples of Finae before the Finaeans came (7th to 9th centuries); still an ethnic group there. DJ, 19 Oct 2026: added as an isolate (family of one). DJ, 22 Dec 2026: this stage begins c.800 AFA, the middle of the Finaeans' arrival."
+    },
+    {
+      "id": "proto-garlls",
+      "name": "Proto-Garlls",
+      "born": -3000,
+      "reconstructed": true,
+      "bornCirca": true,
+      "diedCirca": true,
+      "diverged": true,
+      "notes": "The start is a placeholder. DJ, 22 Dec 2026: split into Proto, Old and Modern.",
       "reroll": 1
+    },
+    {
+      "id": "old-garlls",
+      "name": "Old Garlls",
+      "born": -800,
+      "parentId": "proto-garlls",
+      "relation": "stage",
+      "bornCirca": true,
+      "diedCirca": true,
+      "diverged": true,
+      "notes": "c.800 BFA is a guess that DJ agreed to on 22 Dec 2026; it stands on nothing but the length of the span."
     },
     {
       "id": "garlls",
       "name": "Garlls",
-      "born": -3000,
+      "born": 800,
+      "parentId": "old-garlls",
+      "relation": "stage",
       "bornCirca": true,
-      "notes": "Wiki (Finae): one of the indigenous peoples of Finae before the Finaeans came (7th to 9th centuries); still an ethnic group there. DJ, 19 Oct 2026: added as an isolate (family of one). Dates are placeholders.",
-      "reroll": 1
+      "notes": "Wiki (Finae): one of the indigenous peoples of Finae before the Finaeans came (7th to 9th centuries); still an ethnic group there. DJ, 19 Oct 2026: added as an isolate (family of one). DJ, 22 Dec 2026: this stage begins c.800 AFA, the middle of the Finaeans' arrival."
     },
     {
       "id": "etolic",
@@ -9950,7 +10019,7 @@
       "id": "biorundi",
       "name": "Biorundi",
       "kind": "isolate",
-      "rootId": "biorundi",
+      "rootId": "proto-biorundi",
       "branches": [],
       "population1765": 0,
       "source": "wiki; DJ, 19 Oct 2026: an isolate"
@@ -9959,7 +10028,7 @@
       "id": "trenz",
       "name": "Trenz",
       "kind": "isolate",
-      "rootId": "trenz",
+      "rootId": "proto-trenz",
       "branches": [],
       "population1765": 0,
       "source": "wiki; DJ, 19 Oct 2026: an isolate"
@@ -9968,7 +10037,7 @@
       "id": "garlls",
       "name": "Garlls",
       "kind": "isolate",
-      "rootId": "garlls",
+      "rootId": "proto-garlls",
       "branches": [],
       "population1765": 0,
       "source": "wiki; DJ, 19 Oct 2026: an isolate"

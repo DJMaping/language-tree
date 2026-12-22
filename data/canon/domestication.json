@@ -4778,20 +4778,20 @@
    "proto": [],
    "later": []
   },
-  "biorundi": {
-   "root": "biorundi",
+  "proto-biorundi": {
+   "root": "proto-biorundi",
    "home": [],
    "proto": [],
    "later": []
   },
-  "trenz": {
-   "root": "trenz",
+  "proto-trenz": {
+   "root": "proto-trenz",
    "home": [],
    "proto": [],
    "later": []
   },
-  "garlls": {
-   "root": "garlls",
+  "proto-garlls": {
+   "root": "proto-garlls",
    "home": [],
    "proto": [],
    "later": []
