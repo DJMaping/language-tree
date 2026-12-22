@@ -8,6 +8,7 @@
  */
 
 import { esc } from '../views.js';
+import { mapHtml, mountMap } from './sim-map.js';
 
 let DATA = null;
 let timer = null;
@@ -46,7 +47,7 @@ export async function render(el, ctx) {
         <strong>${yearLabel(Y.year)}</strong>
       </div>
       <div class="views-main">
-        <img src="data/sim/migrations/${esc(Y.file)}" alt="Migration arrows to ${yearLabel(Y.year)}" style="max-width:100%;image-rendering:pixelated;border-radius:4px">
+        ${mapHtml(`data/sim/migrations/${Y.file}`, `Migration arrows to ${yearLabel(Y.year)}`)}
         <div class="hint">Each family's centre of speakers on each landmass, joined century to century over the last ${DATA.trail} years, the arrowhead at this century. Wider: more speakers. Dashed: the family reached a new landmass by sea. The arrows show where a family's speech spread; most of that spread was people taking up the language, not a whole people on the move (Renfrew 1987, Bellwood 2005).</div>
         <div style="margin:8px 0">${DATA.families.map((f) => `<span style="margin-right:10px;white-space:nowrap">${swatch(f.name)} ${esc(f.name)}</span>`).join('')}</div>
         <div class="views-split">
@@ -54,6 +55,7 @@ export async function render(el, ctx) {
           <div><h4>Furthest travelled since ${yearLabel(years[0].year - DATA.trail)}</h4><table class="kv-table">${ranked}</table><div class="hint">Track length summed over every landmass, rough (grid cells as 40 km).</div></div>
         </div>
       </div>`;
+    mountMap(el, ctx, { year: Y.year, key: 'mg' });
     const go = (i) => { state.k = i; render(el, ctx); };
     el.querySelector('#mg-year').addEventListener('input', (e) => go(+e.target.value));
     el.querySelector('#mg-play').addEventListener('click', () => {
