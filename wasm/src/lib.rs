@@ -345,7 +345,7 @@ pub fn call(name: &str, a: &Value) -> Result<Value, String> {
             for (k, f) in &st.keys {
                 if keys.as_ref().is_some_and(|ks| !ks.contains(&k.as_str())) || omit.contains(&k.as_str()) { continue; }
                 // compact: a word's sounds as one short string (cache.rs `compact`), read back by js/rust-project.js
-                if let Some(v) = f.to_value() { m.insert(k.clone(), if compact { andah_engine::project::cache::compact(&v) } else { v }); }
+                if let Some(v) = if compact { andah_engine::project::cache::compactly(|| f.to_value()) } else { f.to_value() } { m.insert(k.clone(), v); }
             }
             Value::Object(m)
         }

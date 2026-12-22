@@ -259,6 +259,7 @@ pub struct DerivedFrom {
 #[serde(rename_all = "camelCase", remote = "Self")]
 pub struct EntryData {
     pub id: String,
+    #[serde(serialize_with = "crate::project::cache::word")]
     pub form: Word,
     pub ipa: String,
     pub gloss: String,
@@ -481,6 +482,7 @@ pub struct ChangeSet {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(remote = "Self")]
 pub struct Cell {
+    #[serde(serialize_with = "crate::project::cache::word")]
     pub form: Word,
     pub ipa: String,
     #[serde(skip_serializing_if = "Option::is_none", default)]

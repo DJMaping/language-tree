@@ -336,6 +336,7 @@ pub fn stringify_ser<T: serde::Serialize>(v: &T) -> String { stringify(&serde_js
 
 pub fn quote(out: &mut String, s: &str) {
     out.push('"');
+    if !s.bytes().any(|b| b < 0x20 || b == b'"' || b == b'\\') { out.push_str(s); out.push('"'); return; }
     for c in s.chars() {
         match c {
             '"' => out.push_str("\\\""),
@@ -377,14 +378,20 @@ fn write_json(out: &mut String, v: &Value, indent: Option<usize>, depth: usize) 
         Value::Object(m) => {
             if m.is_empty() { out.push_str("{}"); return; }
             out.push('{');
-            for (i, k) in object_key_order(m.keys().map(|k| k.as_str())).into_iter().enumerate() {
-                if i > 0 { out.push(','); }
+            let mut some = false;
+            let mut one = |k: &str, x: &Value| {
+                if some { out.push(','); }
+                some = true;
                 nl(out, depth + 1);
                 quote(out, k);
                 out.push(':');
                 if indent.is_some() { out.push(' '); }
-                write_json(out, &m[k], indent, depth + 1);
-            }
+                write_json(out, x, indent, depth + 1);
+            };
+            // (only keys that begin with a digit can come out of their order)
+            if m.keys().any(|k| k.as_bytes().first().is_some_and(|b| b.is_ascii_digit())) {
+                for k in object_key_order(m.keys().map(|k| k.as_str())) { one(k, &m[k]); }
+            } else { for (k, x) in m { one(k, x); } }
             nl(out, depth);
             out.push('}');
         }

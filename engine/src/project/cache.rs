@@ -6,7 +6,8 @@
 use super::state::PState;
 use crate::features::{from_ipa, vowel};
 use crate::js::{stringify, JsStr};
-use crate::types::{Entry, Features};
+use crate::fx::HashMap;
+use crate::types::{Entry, Features, Ph};
 use serde_json::{json, Map, Value};
 
 /// A lookup into the stores: `(key, kind)` with kind "edge" or "event", answering the kept variants (one or an array).
@@ -168,6 +169,51 @@ pub fn compact(x: &Value) -> Value {
         }
         Value::Object(m) => Value::Object(m.iter().map(|(k, v)| (k.clone(), compact(v))).collect()),
         _ => x.clone(),
+    }
+}
+
+/// A word's sounds stored short as it is made JSON: what [`compact`] makes of them, without the JSON between.
+/// `None`: they are not all plain, or there are none.
+fn compact_word(w: &[Ph], known: &mut HashMap<usize, Option<String>>) -> Option<String> {
+    if w.is_empty() { return None; }
+    let mut out = String::from(PH);
+    for (i, ph) in w.iter().enumerate() {
+        if i > 0 { out.push(SEP); }
+        let tok = known.entry(std::sync::Arc::as_ptr(ph) as usize).or_insert_with(|| {
+            match compact(&Value::Array(vec![serde_json::to_value(ph).expect("phoneme")])) { Value::String(s) => Some(s[PH.len_utf8()..].to_string()), _ => None }
+        });
+        out.push_str(tok.as_deref()?);
+    }
+    Some(out)
+}
+
+thread_local! {
+    /// While [`compactly`] runs: each phoneme's short form, by its address (the value being written holds them all).
+    static SHORT: std::cell::RefCell<Option<HashMap<usize, Option<String>>>> = const { std::cell::RefCell::new(None) };
+}
+
+/// A word's `Serialize`: the list of its phonemes, or its short form within [`compactly`].
+pub fn word<S: serde::Serializer>(w: &[Ph], s: S) -> Result<S::Ok, S::Error> {
+    match SHORT.with(|k| k.borrow_mut().as_mut().and_then(|known| compact_word(w, known))) {
+        Some(t) => s.serialize_str(&t),
+        None => serde::Serialize::serialize(w, s),
+    }
+}
+
+/// `compact(&to_value())`, the words made short as they are written.
+pub fn compactly(to_value: impl FnOnce() -> Option<Value>) -> Option<Value> {
+    SHORT.with(|k| *k.borrow_mut() = Some(HashMap::default()));
+    let v = to_value();
+    SHORT.with(|k| *k.borrow_mut() = None);
+    v.map(|mut v| { compact_in(&mut v); v })
+}
+
+/// [`compact`], in place.
+fn compact_in(x: &mut Value) {
+    match x {
+        Value::Array(a) => if a.first().is_some_and(|p| p.as_object().is_some_and(plain_phoneme)) { *x = compact(x); } else { a.iter_mut().for_each(compact_in); },
+        Value::Object(m) => m.values_mut().for_each(compact_in),
+        _ => {}
     }
 }
 
