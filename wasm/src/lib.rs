@@ -353,6 +353,9 @@ pub fn call(name: &str, a: &Value) -> Result<Value, String> {
         // same chart worked out (scripts/build-families.js, whose processes share them)
         "world.tradeWords" => world()?.inputs.trade_words.take_fresh(),
         "world.giveTradeWords" => { world()?.inputs.trade_words.give(a)?; Value::Null }
+        // the same for the sound changes ([[family, key, { sig, cs }]])
+        "world.freshEdges" => world()?.fresh_edges(),
+        "world.giveEdges" => { world()?.give_edges(a)?; Value::Null }
         // {id}: let go of its family's full project, the build being done with it
         "world.release" => { world()?.release_family(a.get("id").and_then(|v| v.as_str()).ok_or("world.release: id")?); Value::Null }
         // the sound changes, contact and species worked out afresh, per family, for the JS engine's store

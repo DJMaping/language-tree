@@ -40,8 +40,9 @@ const byId = new Map(doc.languages.map((l) => [l.id, l]));
 if (process.argv[2] === '--worker') await worker(); else await main();
 
 /**
- * A process: `{ open }` first (the stamps the stores are kept under), then `{ fam, ids, trade }` for each branch,
- * answered with `{ done: true, languages: [{ id, view, sounds, gazetteer }], character, trade, bytes }`; `{ close }`
+ * A process: `{ open }` first (the stamps the stores are kept under), then `{ fam, ids, trade, edges }` for each branch (what the
+ * others worked out meanwhile: trade words and sound changes),
+ * answered with `{ done: true, languages: [{ id, view, sounds, gazetteer }], character, trade, edges, bytes }`; `{ close }`
  * when its family is done with here, answered with what it adds to the stores.
  */
 async function worker() {
@@ -59,6 +60,7 @@ async function worker() {
             return { updates };
         }
         world.engine.call('world.giveTradeWords', m.trade);
+        world.engine.call('world.giveEdges', m.edges);
         const languages = [];
         let character;
         for (const id of m.ids) {
@@ -73,7 +75,8 @@ async function worker() {
             const l = byId.get(id);
             languages.push({ id, view, sounds, gazetteer: living(l) ? gazetteerOfLanguage({ fam: m.fam, l, st, familyName: familyNames.get(m.fam) }) : null });
         }
-        return { done: true, languages, character, trade: world.engine.call('world.tradeWords', null), bytes: world.engine.memoryBytes() };
+        return { done: true, languages, character, trade: world.engine.call('world.tradeWords', null),
+            edges: world.engine.call('world.freshEdges', null), bytes: world.engine.memoryBytes() };
     };
     process.on('message', (m) => handle(m).then((r) => process.send(r), (e) => { console.error(e?.message || e); process.exit(1); }));
     process.on('disconnect', () => process.exit(0));
@@ -132,7 +135,9 @@ async function main() {
     const jobs = Math.min(branches, jobsArg > 0 ? jobsArg : Math.max(1, Math.min(cores, Math.floor(os.totalmem() / 4e9))));
     console.log(`${families.size} famil${families.size === 1 ? 'y' : 'ies'} to work out, on ${jobs} core${jobs === 1 ? '' : 's'}.`);
 
+    // what the processes worked out that others need too: the trade languages' words, and every sound change with who made it
     const trade = {};
+    const edges = [];
     const updates = new Map();
     const keepUpdates = (all) => {
         for (const [fam, { edges = {}, events = {} }] of Object.entries(all)) {
@@ -173,7 +178,7 @@ async function main() {
 
     /** One line of work: a process, replaced when it is full or fails, until nothing is left. */
     const line = async () => {
-        let child = null, err = '', at = null, open = null;   // `at`: the family it has been given; `open`: the one its process holds
+        let child = null, err = '', at = null, open = null, told = 0;   // `at`: the family it has been given; `open`: the one its process holds; `told`: how many of `edges`
         const ask = (m) => new Promise((ok, no) => {
             const gone = (code) => no(new Error(err.trim().split('\n').pop() || `the process ended (${code})`));
             child.once('exit', gone);
@@ -188,12 +193,16 @@ async function main() {
                 try {
                     if (!child) {
                         err = '';
+                        told = 0;
                         child = fork(self, ['--worker'], { cwd: root, stdio: ['ignore', 'ignore', 'pipe', 'ipc'], serialization: 'advanced' });
                         child.stderr.on('data', (d) => { err += d; });
                         await ask({ open: stamps });
                     }
                     if (open !== at) { await close(); open = at; }
-                    const r = await ask({ fam: job.f.fam, ids: job.ids, trade });
+                    const who = child, news = edges.slice(told).filter((e) => e.who !== who).map((e) => e.edge);
+                    told = edges.length;
+                    const r = await ask({ fam: job.f.fam, ids: job.ids, trade, edges: news });
+                    for (const edge of r.edges) edges.push({ who, edge });
                     for (const l of r.languages) job.f.got.set(l.id, l);
                     if (r.character !== undefined) job.f.character = r.character;
                     Object.assign(trade, r.trade);

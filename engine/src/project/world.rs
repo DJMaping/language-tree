@@ -42,6 +42,8 @@ pub struct World {
     in_flight: RefCell<HashSet<String>>,
     store_files: RefCell<HashMap<String, Option<Rc<Value>>>>,
     own_files: RefCell<HashMap<String, Option<Rc<Value>>>>,
+    /// per family, once this world shares its sound changes with others ([`World::give_edges`])
+    shared: RefCell<Option<HashMap<String, super::SharedEdges>>>,
     lastnu_cache: RefCell<Option<Rc<PState>>>,
     me: RefCell<Weak<World>>,
 }
@@ -92,7 +94,7 @@ impl World {
         };
         let w = Rc::new(World {
             root: root.to_path_buf(), read, opts, doc, configs, by_id, evidence, pinned, inputs,
-            full: Default::default(), donors: Default::default(), in_flight: Default::default(), store_files: Default::default(), own_files: Default::default(), lastnu_cache: Default::default(), me: Default::default(),
+            full: Default::default(), donors: Default::default(), in_flight: Default::default(), store_files: Default::default(), own_files: Default::default(), shared: Default::default(), lastnu_cache: Default::default(), me: Default::default(),
         });
         *w.me.borrow_mut() = Rc::downgrade(&w);
         w
@@ -157,6 +159,7 @@ impl World {
         let resolve = if full { Some(self.donors_for(root_id)) } else { None };
         let p = Rc::new(self.make_project(key, root_id, resolve));
         p.use_stores(self.stores_of(key, full));
+        if let Some(s) = self.shared.borrow_mut().as_mut() { p.share_edges(s.entry(key.to_string()).or_default().clone()); }
         cache.borrow_mut().insert(key.to_string(), p.clone());
         p
     }
@@ -251,6 +254,27 @@ impl World {
             res.push((key, json!({ "edges": Value::Object(edges), "events": events })));
         }
         res
+    }
+
+    /// Sound changes other worlds of the same chart made (`[[family, key, { sig, cs }]]`, as `fresh_edges` gives them;
+    /// each is used only for the very edge its signature names). To be called, if with none, before anything is
+    /// derived: from then on this world notes its own for the others.
+    pub fn give_edges(&self, all: &Value) -> Result<(), String> {
+        let mut shared = self.shared.borrow_mut();
+        let shared = shared.get_or_insert_with(Default::default);
+        for x in all.as_array().ok_or("edges: a list")? {
+            let (Some(fam), Some(key)) = (x[0].as_str(), x[1].as_str()) else { return Err("edges: [family, key, edge]".into()) };
+            shared.entry(fam.to_string()).or_default().borrow_mut().entry(key.to_string()).or_default().push(x[2].clone());
+        }
+        Ok(())
+    }
+    /// Those this world made since last asked.
+    pub fn fresh_edges(&self) -> Value {
+        let mut out = vec![];
+        for projects in [&self.donors, &self.full] {
+            for (fam, p) in projects.borrow().iter() { out.extend(p.take_fresh_edges().into_iter().map(|(k, v)| json!([fam, k, v]))); }
+        }
+        Value::Array(out)
     }
 
     /// Writes `own_updates` to disk (native).

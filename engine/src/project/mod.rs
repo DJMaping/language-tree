@@ -139,6 +139,9 @@ fn keep_lately(kept: &RefCell<IndexMap<String, Rc<PState>>>, key: String, st: &R
     while kept.len() > AT_KEPT { kept.shift_remove_index(0); }
 }
 
+/// A family's sound changes made by other worlds of the same chart: key -> `{ sig, cs }`, a donor's and a full one's.
+pub type SharedEdges = Rc<RefCell<HashMap<String, Vec<Value>>>>;
+
 /// One contact event's raw result (contactEvent).
 pub struct Event { pub year: f64, pub loans: Vec<Entry>, pub areal: Vec<Value>, pub areal_syntax: Option<Value> }
 
@@ -224,6 +227,9 @@ pub struct Project {
     /// What a run before this one worked out (cachedEdges, cachedEvents: project/cache.rs), and what this one worked out afresh.
     stored: RefCell<Option<cache::Stored>>,
     generated_now: RefCell<IndexMap<String, Value>>,
+    /// those made since last asked ([`Project::take_fresh_edges`]), and other worlds' ([`Project::share_edges`])
+    fresh_edges: RefCell<Vec<(String, Value)>>,
+    shared_edges: RefCell<Option<SharedEdges>>,
     events_now: RefCell<IndexMap<String, (String, EventOut)>>,
     /// Rust's own store (data/cache/rust/<family>.json): what this run worked out afresh, key -> value stored short
     own_now: RefCell<IndexMap<String, Value>>,
@@ -388,7 +394,7 @@ impl Project {
             drift_cache: Default::default(), reformism_cache: Default::default(), convention_cache: Default::default(), event_cache: Default::default(),
             shape_cache: Default::default(), places_cache: Default::default(), line_cache: Default::default(), resolving: Default::default(),
             relics_to, holy_cache: Default::default(),
-            stored: Default::default(), generated_now: Default::default(), events_now: Default::default(), own_now: Default::default(), signer: Default::default(),
+            stored: Default::default(), generated_now: Default::default(), fresh_edges: Default::default(), shared_edges: Default::default(), events_now: Default::default(), own_now: Default::default(), signer: Default::default(),
         }
     }
 
@@ -762,6 +768,14 @@ impl Project {
                         self.life_cs_cache.borrow_mut().insert(id, Some(c.clone()));
                         return Ok(Some(c));
                     }
+                    let shared = self.shared_edges.borrow().as_ref().and_then(|s| s.borrow().get(&key).and_then(|l| l.iter().find(|x| x["sig"] == sig.as_str()).map(|x| x["cs"].clone())));
+                    if let Some(k) = shared {
+                        evolve::count("shared: edge");
+                        let c = Rc::new(k);
+                        self.change_sets.borrow_mut().insert(key, c.clone());
+                        self.life_cs_cache.borrow_mut().insert(id, Some(c.clone()));
+                        return Ok(Some(c));
+                    }
                     evolve::count("cache miss: edge");
                     let prev = match founding.change_set() { Some(c) => rules_of(&c)?, None => vec![] };
                     let gs = GenState { lang_id: &founding.str_of("langId").unwrap_or_default(), inventory: &inv, phonotactics: ptt.as_deref(), pt: &pt, entries: &entries,
@@ -770,7 +784,9 @@ impl Project {
                     let gen = generate_change_set(&Edge::from_value(&edge), &gs, &mut rng!(self.seed(), self.roll_of(node), "lifetime"))?;
                     lap.at("generateChangeSet");
                     let c = Rc::new(serde_json::to_value(&gen).map_err(|e| e.to_string())?);
-                    self.generated_now.borrow_mut().insert(key.clone(), json!({"sig": sig, "cs": cache::serialise_change_set(&c)}));
+                    let made = json!({"sig": sig, "cs": cache::serialise_change_set(&c)});
+                    if self.shared_edges.borrow().is_some() { self.fresh_edges.borrow_mut().push((key.clone(), made.clone())); }
+                    self.generated_now.borrow_mut().insert(key.clone(), made);
                     self.change_sets.borrow_mut().insert(key, c.clone());
                     c
                 }
@@ -1482,6 +1498,9 @@ impl Project {
     /// What this run put in Rust's own store, `{ key: value }`, sounds stored short.
     pub fn generated_own(&self) -> Map<String, Value> { self.own_now.borrow().iter().map(|(k, v)| (k.clone(), v.clone())).collect() }
     pub fn use_stores(&self, stored: Option<cache::Stored>) { *self.stored.borrow_mut() = stored; }
+    /// Look for a sound change among those other worlds of the same chart made too, and note the ones made here for them.
+    pub fn share_edges(&self, shared: SharedEdges) { *self.shared_edges.borrow_mut() = Some(shared); }
+    pub fn take_fresh_edges(&self) -> Vec<(String, Value)> { std::mem::take(&mut *self.fresh_edges.borrow_mut()) }
     /// `generatedEdges()`: the sound changes made afresh, `{ key: { sig, cs } }`.
     pub fn generated_edges(&self) -> Value { Value::Object(self.generated_now.borrow().iter().map(|(k, v)| (k.clone(), v.clone())).collect()) }
     /// `generatedEvents()`: the contact and species worked out afresh, `{ key: { sig, out } }`, sounds stored short.
