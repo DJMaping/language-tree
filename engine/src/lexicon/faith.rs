@@ -40,7 +40,15 @@ pub const FAITH_WORDS: &[(&str, &str, f64)] = &[
     ("shrine", "n", 0.5), ("altar", "n", 0.6), ("pilgrim", "n", 0.55), ("pilgrimage", "n", 0.55), ("saint", "n", 0.6),
     ("monk", "n", 0.6), ("prophet", "n", 0.6), ("ritual", "n", 0.5), ("offering", "n", 0.4), ("scripture", "n", 0.65),
     ("sin", "n", 0.45), ("virtue", "n", 0.45), ("afterlife", "n", 0.4), ("heretic", "n", 0.55), ("convert", "v", 0.35),
-    ("bless", "v", 0.35), ("pray", "v", 0.3),
+    ("bless", "v", 0.35), ("pray", "v", 0.3), ("hymn", "n", 0.5), ("incense", "n", 0.5), ("sermon", "n", 0.5),
+    ("creed", "n", 0.6), ("relic", "n", 0.55), ("paradise", "n", 0.55), ("angel", "n", 0.6), ("forgiveness", "n", 0.35),
+    ("vow", "n", 0.4), ("penance", "n", 0.5), ("miracle", "n", 0.5), ("revelation", "n", 0.5), ("salvation", "n", 0.5),
+    ("priestess", "n", 0.4), ("nun", "n", 0.55), ("abbot", "n", 0.6), ("novice", "n", 0.5), ("disciple", "n", 0.5),
+    ("congregation", "n", 0.5), ("sect", "n", 0.5), ("heresy", "n", 0.6), ("blasphemy", "n", 0.55), ("purification", "n", 0.4),
+    ("meditation", "n", 0.5), ("chant", "n", 0.4), ("procession", "n", 0.45), ("martyr", "n", 0.6), ("sanctuary", "n", 0.5),
+    ("preach", "v", 0.35), ("repent", "v", 0.3), ("anoint", "v", 0.35), ("consecrate", "v", 0.4), ("meditate", "v", 0.4),
+    ("atone", "v", 0.3), ("ordain", "v", 0.4), ("prophesy", "v", 0.35), ("sacred", "adj", 0.3), ("divine", "adj", 0.4),
+    ("pious", "adj", 0.35), ("profane", "adj", 0.4), ("eternal", "adj", 0.35),
 ];
 
 /// `faithLoans(faith, sacredState, state, year, rngFor, share)`: the faith's words in a language that took it up in

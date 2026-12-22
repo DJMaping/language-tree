@@ -9,7 +9,9 @@
 //! objects with the same IPA in one word count twice. Here a form's phonemes are `Arc`s and are told apart by
 //! pointer (`Arc::as_ptr`), so a caller that shares an `Arc` where the JS shares an object gets the same counts.
 pub mod pidgin;
+pub mod time;
 
+use crate::contact::time::arrival_of;
 use crate::features::word_to_ipa;
 use crate::js::{self, JsStr};
 use crate::jsmath;
@@ -34,6 +36,8 @@ const CORE_TAKE: &[(&str, f64)] = &[("superstrate", 1.0), ("loan", 1.2), ("subst
 
 /// `LEXICAL_SCALE`.
 pub const LEXICAL_SCALE: f64 = 3.5;
+/// `MADE`: how readily a word made with one of the donor's endings is taken, against a plain word.
+const MADE: f64 = 0.15;
 
 /// One of `CONTACT_KINDS`.
 pub struct ContactKind {
@@ -114,15 +118,21 @@ pub struct CState<'a> {
     pub inventory: &'a Inventory,
     pub pt: PtView,
     pub shape: Option<Shape>,
+    /// `later`: its sounds along the contact, where they changed (project.js contactEvent).
+    pub later: Vec<(f64, &'a Inventory)>,
 }
 
 impl<'a> CState<'a> {
     pub fn new(entries: &'a [Entry], inventory: &'a Inventory, pt: PtView, shape: Option<Shape>) -> CState<'a> {
-        CState { entries: entries.iter().collect(), inventory, pt, shape }
+        CState { entries: entries.iter().collect(), inventory, pt, shape, later: vec![] }
     }
     /// `{ ...st, entries: st.entries.filter(f) }`.
     pub fn part(&self, f: impl Fn(&Entry) -> bool) -> CState<'a> {
-        CState { entries: self.entries.iter().copied().filter(|e| f(e)).collect(), inventory: self.inventory, pt: self.pt.clone(), shape: self.shape }
+        CState { entries: self.entries.iter().copied().filter(|e| f(e)).collect(), inventory: self.inventory, pt: self.pt.clone(), shape: self.shape, later: self.later.clone() }
+    }
+    /// `soundsThen(st, year)`: the borrower as it sounded when a word arrived.
+    fn then(&self, year: f64) -> &'a Inventory {
+        self.later.iter().filter(|x| x.0 <= year).last().map_or(self.inventory, |x| x.1)
     }
 }
 
@@ -300,7 +310,7 @@ pub fn select_loans<'a>(donor: &CState<'a>, kind: &str, rng: &mut Rng, count: f6
 
     let mut chosen: Vec<&'a Entry> = vec![];
     let mut seen: IndexSet<&str> = IndexSet::default();
-    let weight = |x: &Entry| borrowability(&x.pos) * by_field(x);
+    let weight = |x: &Entry| borrowability(&x.pos) * by_field(x) * (if x.derived_from.is_some() { MADE } else { 1.0 });
     let stable = opts.stable.as_ref().filter(|s| !s.is_empty());
     if let Some(stable) = stable {
         let total = pool.iter().fold(0.0, |s, x| s + weight(x));
@@ -382,7 +392,7 @@ fn as_neighbours_know<'a>(st: &CState<'a>, back: &'a [Entry]) -> CState<'a> {
         entries.push(&back[k]);
         k += 1;
     }
-    CState { entries, inventory: st.inventory, pt: st.pt.clone(), shape: st.shape }
+    CState { entries, inventory: st.inventory, pt: st.pt.clone(), shape: st.shape, later: st.later.clone() }
 }
 
 /// `makeLoans(donorState, recipientState, borrowing, rng)`: the loanwords a contact event delivers. Both languages as
@@ -390,8 +400,8 @@ fn as_neighbours_know<'a>(st: &CState<'a>, back: &'a [Entry]) -> CState<'a> {
 pub fn make_loans(donor: &CState, rec: &CState, borrowing: &Value, rng: &mut Rng) -> Vec<Entry> {
     let (db, rb) = (given_back(donor), given_back(rec));
     if db.is_none() && rb.is_none() { return make_loans_known(donor, rec, borrowing, rng); }
-    let d = match &db { Some(b) => as_neighbours_know(donor, b), None => CState { entries: donor.entries.clone(), inventory: donor.inventory, pt: donor.pt.clone(), shape: donor.shape } };
-    let r = match &rb { Some(b) => as_neighbours_know(rec, b), None => CState { entries: rec.entries.clone(), inventory: rec.inventory, pt: rec.pt.clone(), shape: rec.shape } };
+    let d = match &db { Some(b) => as_neighbours_know(donor, b), None => CState { entries: donor.entries.clone(), inventory: donor.inventory, pt: donor.pt.clone(), shape: donor.shape, later: vec![] } };
+    let r = match &rb { Some(b) => as_neighbours_know(rec, b), None => CState { entries: rec.entries.clone(), inventory: rec.inventory, pt: rec.pt.clone(), shape: rec.shape, later: rec.later.clone() } };
     make_loans_known(&d, &r, borrowing, rng)
 }
 
@@ -414,8 +424,9 @@ fn make_loans_known(donor: &CState, rec: &CState, borrowing: &Value, rng: &mut R
     let mut species = vec![];
     for d in &donor.entries {
         if !rest_truthy(d, "species") || d.retired() || rest_truthy(d, "paradigm") || lacks.contains(&d.gloss) { continue; }
-        if !derive(&[&bid, "species", &d.gloss]).bool(jsmath::min(0.9, 0.5 * strength)) { continue; }
-        let form = adapt(&d.form, rec, None);
+        if !derive(&[&bid, "species", &d.gloss]).bool(jsmath::min(0.9, 0.5 * strength) * share_of(borrowing)) { continue; }
+        let arrives = arrival_of(borrowing, &d.gloss, &d.pos);
+        let form = adapt_in(&d.form, rec.then(arrives.unwrap_or(f64::NAN)), &rec.pt, rec.shape, None);
         if form.is_empty() { continue; }
         lacks.insert(d.gloss.clone());
         let mut loan = Map::new();
@@ -423,7 +434,7 @@ fn make_loans_known(donor: &CState, rec: &CState, borrowing: &Value, rng: &mut R
         put(&mut loan, "borrowingId", borrowing.get("id"));
         loan.insert("kind".into(), json!(kind_of(borrowing)));
         loan.insert("strength".into(), json!(strength));
-        put(&mut loan, "year", borrowing.get("year"));
+        if let Some(y) = arrives { loan.insert("year".into(), year_value(y)); }
         put(&mut loan, "label", borrowing.get("label"));
         loan.insert("donorForm".into(), json!(d.ipa));
         loan.insert("adapted".into(), json!(word_to_ipa(&form) != d.ipa));
@@ -431,7 +442,7 @@ fn make_loans_known(donor: &CState, rec: &CState, borrowing: &Value, rng: &mut R
         sp.insert("how".into(), json!("contact"));
         let mut rest = Rest::new();
         rest.insert("loan".into(), Value::Object(loan));
-        if let Some(y) = borrowing.get("year") { rest.insert("enteredAt".into(), y.clone()); }
+        if let Some(y) = arrives { rest.insert("enteredAt".into(), year_value(y)); }
         rest.insert("species".into(), Value::Object(sp));
         rest.insert("wider".into(), json!(true));
         let syl = syllabify(&form, &rec.pt).len() as f64;
@@ -444,18 +455,23 @@ fn make_loans_known(donor: &CState, rec: &CState, borrowing: &Value, rng: &mut R
     out
 }
 
+/// `borrowing.share ?? 1`.
+fn share_of(b: &Value) -> f64 { b.get("share").filter(|v| !v.is_null()).map_or(1.0, num) }
+fn year_value(y: f64) -> Value { crate::project::state::num(y) }
+
 fn str_or<'a>(e: &'a Entry, k: &str) -> Option<String> { e.rest.get(k).filter(|v| !v.is_null()).map(|v| v.js_str()) }
 
 fn loans_from(donor: &CState, rec: &CState, borrowing: &Value, rng: &mut Rng, opts: &SelOpts) -> Vec<Entry> {
     let kind = kind_of(borrowing);
     let spec = kind_spec(&kind);
     let strength = clamp_strength(borrowing);
-    let count = jsmath::max(1.0, jsmath::round(rec.entries.len() as f64 * spec.rate * LEXICAL_SCALE * strength));
+    let part = share_of(borrowing);
+    let count = jsmath::max(1.0, jsmath::round(rec.entries.len() as f64 * spec.rate * LEXICAL_SCALE * strength * part));
     let core: Vec<&Entry> = rec.entries.iter().copied().filter(|e| e.core && !e.retired() && !rest_truthy(e, "paradigm") && !rest_truthy(e, "sameWordAs")).collect();
     let native: IndexSet<String> = core.iter().map(|e| format!("{}|{}", e.gloss, e.pos)).collect();
     let loaned = if !core.is_empty() { core.iter().filter(|e| rest_truthy(e, "loan")).count() as f64 / core.len() as f64 } else { 0.0 };
     let room = jsmath::max(0.0, 1.0 - loaned / CORE_LOAN_CEILING);
-    let take = CORE_TAKE.iter().find(|(k, _)| *k == kind).map_or(0.0, |x| x.1) * 0.01 * jsmath::pow(strength, 1.5) * core.len() as f64;
+    let take = CORE_TAKE.iter().find(|(k, _)| *k == kind).map_or(0.0, |x| x.1) * 0.01 * jsmath::pow(strength, 1.5) * core.len() as f64 * part;
     let words = select_loans(donor, &kind, rng, count, strength, jsmath::round(take / 0.5), opts);
     let kept = foreign_sounds(&words, rec, &kind, strength, rng);
     let gloss_of = |w: &Entry| str_or(w, "retiredGloss").or_else(|| str_or(w, "restrictedFrom")).unwrap_or_else(|| w.gloss.clone());
@@ -468,8 +484,9 @@ fn loans_from(donor: &CState, rec: &CState, borrowing: &Value, rng: &mut Rng, op
     let bid = borrowing.get("id").map_or("undefined".to_string(), |v| v.js_str());
 
     words.iter().map(|w| {
-        let form = adapt(&w.form, rec, Some(&kept));
         let gloss = gloss_of(w);
+        let arrives = arrival_of(borrowing, &gloss, &w.pos);
+        let form = adapt_in(&w.form, rec.then(arrives.unwrap_or(f64::NAN)), &rec.pt, rec.shape, Some(&kept));
         let displaces = wins.contains(w.id.as_str());
         let class = match &w.class {
             Some(Some(c)) if !c.is_empty() && is_irregular_class(c) => match w.rest.get("baseClass").filter(|v| !v.is_null()) {
@@ -485,7 +502,7 @@ fn loans_from(donor: &CState, rec: &CState, borrowing: &Value, rng: &mut Rng, op
         put(&mut loan, "borrowingId", borrowing.get("id"));
         loan.insert("kind".into(), json!(kind));
         loan.insert("strength".into(), json!(strength));
-        put(&mut loan, "year", borrowing.get("year"));
+        if let Some(y) = arrives { loan.insert("year".into(), year_value(y)); }
         loan.insert("label".into(), label.clone());
         loan.insert("donorForm".into(), json!(w.ipa));
         loan.insert("adapted".into(), json!(ipa != w.ipa));
@@ -497,7 +514,7 @@ fn loans_from(donor: &CState, rec: &CState, borrowing: &Value, rng: &mut Rng, op
         }
         let mut rest = Rest::new();
         rest.insert("loan".into(), Value::Object(loan));
-        if let Some(y) = borrowing.get("year") { rest.insert("enteredAt".into(), y.clone()); }
+        if let Some(y) = arrives { rest.insert("enteredAt".into(), year_value(y)); }
         new_entry(format!("loan:{}:{}", bid, w.id), form, gloss, w.pos.clone(), w.domain.clone(), jsmath::max(150.0, w.rank), class, syl, rest)
     }).collect()
 }
@@ -541,6 +558,10 @@ pub fn strata<'a>(entries: &'a [Entry], change_sets: &'a [Value]) -> Vec<Stratum
         let key = match loan.get("borrowingId") { None => "\u{0}u".to_string(), Some(Value::String(s)) => format!("s{}", s), Some(v) => format!("v{}", js::stringify(v)) };
         let st = by_event.entry(key).or_insert_with(|| Stratum { loan: loan.as_object().cloned().unwrap_or_default(), words: vec![], rules_escaped: vec![] });
         st.words.push(e);
+        // a contact's words come over generations: the layer is dated by its first
+        if let Some(y) = loan.get("year").filter(|v| !v.is_null()) {
+            if st.year().map_or(true, |s| num(y) < num(s)) { st.loan.insert("year".into(), y.clone()); }
+        }
     }
     for s in by_event.values_mut() {
         let sy = s.year().map(num);

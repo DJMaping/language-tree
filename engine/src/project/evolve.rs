@@ -36,7 +36,7 @@ pub fn default_config() -> Map<String, Value> {
     let mut m = Map::new();
     m.insert("seed".into(), json!("default/0000"));
     m.insert("vowelLength".into(), json!(false));
-    m.insert("lexiconSize".into(), json!(2400));
+    m.insert("lexiconSize".into(), json!(2700));
     m.insert("marginalCutoff".into(), json!(2));
     m.insert("withhold".into(), json!([]));
     m.insert("deriveFrom".into(), json!({}));
@@ -281,6 +281,8 @@ pub struct EvOpts {
     pub areal_features: Option<Vec<Value>>,
     pub syntax_rng: Option<Rng>,
     pub areal_syntax: Vec<Value>,
+    /// `settleKey`: the language's seed and roll (lexicon/settle.js)
+    pub settle_key: Option<[String; 2]>,
 }
 
 fn list(cs: &Value, k: &str) -> Vec<Value> { cs.get(k).and_then(|v| v.as_array()).cloned().unwrap_or_default() }
@@ -478,6 +480,11 @@ pub fn evolve(parent: &PState, cs: &Value, opts: EvOpts) -> Result<PState, Strin
     lap.at("evolve: replacements");
     let shifts: Vec<semantics::ShiftEvent> = list(cs, "shifts").iter().map(|v| serde_json::from_value(v.clone()).map_err(|e| format!("shift: {}", e))).collect::<Result<_, _>>()?;
     let shifted = semantics::apply_shifts(&replaced, &shifts);
+    // and two words for one thing: one goes, or they part ways (lexicon/settle.js)
+    let shifted = match &opts.settle_key {
+        Some(key) => crate::lexicon::settle::settle_pairs(shifted, cs_num(cs, "from"), cs_num(cs, "to"), key),
+        None => shifted,
+    };
     for e in &shifted {
         if let Some(s) = tn(e.get("sameWordAs")).map(|v| v.js_str()) {
             if !histories.contains_key(&e.id) { if let Some(h) = histories.get(&s).map(fork_history) { histories.insert(e.id.clone(), h); } }

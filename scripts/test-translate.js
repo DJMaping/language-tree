@@ -139,16 +139,16 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         && !one('Sleep, my child, the night is long.').object && analyseEnglish('Pull, brothers, pull together!').sentences[0].vocative?.head === 'brother'
         && !analyseEnglish('According to Suntasu Tzesonie (a 11th-century Tavalan writer), the range was called Makovonsa.').sentences[0].vocative);
     check('"hand-stitched shirts", "the newly built bridge", "the company owned by the government built", "a 32-panel hand-stitched construction": participles before and after their noun',
-        one('The players wore hand-stitched shirts.').object?.adjs.includes('sew') && one('The newly built bridge crosses the river.').verb === 'cross'
+        one('The players wore hand-stitched shirts.').object?.adjs.includes('stitch') && one('The newly built bridge crosses the river.').verb === 'cross'
         && one('The newly built bridge crosses the river.').subject?.head === 'bridge' && one('The company owned by the government built the stadium.').verb === 'build'
-        && one('A well-known singer came to the city.').subject?.adjs.includes('famous') && one('The Strom featured a 32-panel hand-stitched construction.').object?.adjs.includes('sew'));
+        && one('A well-known singer came to the city.').subject?.adjs.includes('famous') && one('The Strom featured a 32-panel hand-stitched construction.').object?.adjs.includes('stitch'));
     check('"The longer we waited, the colder it became", "I would rather walk than ride": as one grows so does the other, and a preference',
         clauses('The longer we waited, the colder it became.')[0]?.link === 'when' && clauses('The longer we waited, the colder it became.')[1]?.predicate?.adj === 'cold'
         && one('I would rather walk than ride.').verb === 'prefer' && clauses('I would rather walk than ride.')[1]?.neg === true);
     check('"Oh river, carry me home", "Sleep now, my love", "Your eyes are like the sea", "May the sun shine": the English of songs',
         analyseEnglish('Oh river, carry me home.').sentences[0].vocative?.head === 'river' && one('Oh river, carry me home.').obliques.some((o) => o.prep === 'to' && o.np?.head === 'home')
         && !!analyseEnglish('Sleep now, my love.').sentences[0].vocative && !one('Sleep now, my love.').object && one('Your eyes are like the sea.').verb === 'be'
-        && one('May the sun shine on your face.').verb === 'burn' && clauses('We were young and the world was ours.')[1]?.verb === 'belong'
+        && one('May the sun shine on your face.').verb === 'shine' && clauses('We were young and the world was ours.')[1]?.verb === 'belong'
         && clauses('Who will remember us when we are gone?')[1]?.tense === 'PRF' && analyseEnglish('Fly away, little bird, fly away!').sentences[0].vocative?.head === 'bird'
         && analyseEnglish('Goodbye, my friend, goodbye.').sentences[0].vocative?.head === 'friend' && one('Come home, the table is ready.').obliques.some((o) => o.np?.head === 'home'));
     check('"and was won by Estijan": what was won is the clause before\'s subject', clauses('It was held in Siana, and was won by Estijan.')[1]?.object?.pron?.gloss === 'it');
@@ -374,7 +374,7 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         one('Outside stood a young soldier.').subject?.head === 'soldier' && one('In the corner sat an old man.').verb === 'sit'
         && one('"May I come in?" he asked.').modal === 'can' && one('In the morning he thanked her.').subject?.pron?.gloss === 'he'
         && one('Years later, a carriage stopped outside her house.').verb === 'stop' && one('The soldier, now a general, had come.').subject?.appos?.head === 'general (n)'
-        && one('The bridge that the soldiers built last winter has collapsed.').verb === 'fall'
+        && one('The bridge that the soldiers built last winter has collapsed.').verb === 'collapse'
         && clauses('The temple was so beautiful that people came to see it.')[1]?.verb === 'come'
         && clauses('Nobody believed the boy, because he had lied before.')[1]?.object?.head === 'lie (untruth)');
     check('"has lived here since she was a child" the time from which, "Since you are tired, rest" because, "a short-lived republic"',
@@ -391,7 +391,7 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         && one('It was claimed in the mid 14th century.').obliques.some((o) => o.np?.head === 'middle')
         && clauses('The country was decimated and depopulated.')[1]?.verb === 'empty');
     check('A market story: "\"Three for a coin,\" replied the old man" the man answered, "said that everyone already knew", "getting married", "got home", "as far as the bridge"',
-        analyseEnglish('"Three for a coin," replied the old man, "but they are very sweet."').sentences.flatMap((x) => x.clauses).some((c) => c.subject?.head === 'man (human)' && c.verb === 'answer')
+        analyseEnglish('"Three for a coin," replied the old man, "but they are very sweet."').sentences.flatMap((x) => x.clauses).some((c) => c.subject?.head === 'man (human)' && c.verb === 'reply')
         && one('The girl said that everyone already knew.').said?.verb === 'know'
         && one('The prince is getting married next month.').verb === 'marry' && clauses('When she got home, her mother was cooking.')[0]?.verb === 'arrive'
         && one('They walked as far as the bridge.').obliques[0]?.prep === 'to'

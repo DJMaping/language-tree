@@ -68,8 +68,8 @@ export const SENSES = dict({
     'penalty shoot-out': 'penalty kicking', 'penalty shoot-outs': 'penalty kicking', 'shoot-out': 'penalty kicking', 'shoot-outs': 'penalty kicking', 'penalty kicks': 'penalty kicking',
     'was branded': 'was called', 'were branded': 'were called', 'is branded': 'is called', 'the table below': 'this table', 'the tables below': 'these tables', 'tends to be': 'is usually', 'tend to be': 'are usually', 'tended to be': 'was usually', 'as with': 'like',
     // words of worship and of standing the languages say with others (22 Dec 2026)
-    'hymn': 'holy song', 'hymns': 'holy songs', 'sermon': 'holy speech', 'sermons': 'holy speeches', 'incense': 'holy smoke', 'forgiveness': 'mercy', 'temptation': 'desire', 'dignity': 'honour',
-    'human beings': 'people', 'human being': 'person', 'liar': 'false person', 'liars': 'false people', 'ox': 'bull',
+    'temptation': 'desire', 'dignity': 'honour',
+    'human beings': 'people', 'human being': 'person', 'ox': 'bull',
     'head-to-head record': 'results between the teams', 'head-to-head records': 'results between the teams', 'health care': 'healthcare', 'military bases': 'military camps', 'military base': 'military camp',
 });
 

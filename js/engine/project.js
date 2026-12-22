@@ -42,6 +42,8 @@ import { generateChangeSet, retime, rateWarning, EARTH_VOWELS } from './soundcha
 import { CATALOGUE } from './soundchange/catalogue.js';
 import { pushStep, newHistory, forkHistory } from './lexicon/etymology.js';
 import { makeLoans, arealFeatures, adapt as adaptLoan } from './contact.js';
+import { acrossStages, dropTwins } from './contact-time.js';
+import { settlePairs } from './lexicon/settle.js';
 import { buildParadigms, paradigmFromEntries } from './morphology/paradigm.js';
 import { applyReplacements, CORE_LOAN_CEILING } from './lexicon/replacement.js';
 import { planTherapy, planWiderTherapy } from './lexicon/therapy.js';
@@ -86,7 +88,7 @@ export const DEFAULT_CONFIG = {
     vowelLength: false,
     // no default stress: a family that does not declare one draws it from Earth's spread (character.js)
     // reaches the whole concept list (2,380 on 31 Oct 2026, with the translator's everyday words and the wiki's own: lexicon/wider.js)
-    lexiconSize: 2400,
+    lexiconSize: 2700,
     marginalCutoff: 2,
     withhold: [],
     deriveFrom: {},
@@ -478,7 +480,9 @@ export function evolve(parentState, changeSet, opts = {}) {
      * about to fill, and the event log would read as two changes where one
      * happened.
      */
-    const shifted = applyShifts(replaced, changeSet.shifts);
+    const drifted = applyShifts(replaced, changeSet.shifts);
+    // and two words for one thing: one goes, or they part ways (lexicon/settle.js)
+    const shifted = opts.settleKey ? settlePairs(drifted, { from: changeSet.from, to: changeSet.to, key: opts.settleKey }) : drifted;
     // a second entry of the same word (a new sense beside the old) shares its etymology
     for (const e of shifted) {
         if (e.sameWordAs && !histories.has(e.id) && histories.has(e.sameWordAs)) histories.set(e.id, forkHistory(histories.get(e.sameWordAs)));
@@ -1013,6 +1017,17 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
         }
         return cfg.presentYear ?? l.born;
     };
+    /**
+     * The contacts as each language lives through them: one that outlasts the
+     * language goes on lending to its next stage (contact-time.js acrossStages).
+     */
+    let lendingList = null;
+    const lending = () => (lendingList ??= borrowings.flatMap((b) => {
+        if (!byId.has(b.toId) || b.grammarOnly || b.year == null) return [b];
+        const line = [];
+        for (let n = byId.get(b.toId); n; n = (children.get(n.id) || []).find((k) => k.relation === 'stage')) line.push({ id: n.id, born: n.born, end: lifeEnd(n) });
+        return acrossStages(b, line);
+    }));
     const foundingCache = new Map();
     const lifeCsCache = new Map();
     const lifeLoansCache = new Map();
@@ -1264,6 +1279,7 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
         if (cs && year > node.born) {
             const L = lifeLoansOf(node, year);
             st = evolve(founding, truncateChangeSet(cs, year), {
+                settleKey: [cfg.seed, rollOf(node)],
                 ignoreFrozen: true,
                 loans: L.loans.filter((e) => (e.enteredAt ?? -Infinity) <= year),
             });
@@ -1643,7 +1659,7 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
         if (donorState) {
             const rng = derive(cfg.seed, rollOf(node), `contact:${b.id}`);
             const dated = { ...b, year: out.year };
-            if ((b.kind || 'loan') === 'areal') {
+            if ((b.kind || 'loan') === 'areal' && !b.wordsOnly) {
                 out.areal = arealFeatures(donorState, founding).map((f) => ({ ...f, from: b.fromId, year: dated.year }));
             }
             /**
@@ -1652,11 +1668,24 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
              * long border between families lends grammar and no words.
              */
             const dc = donorState.paradigm?.categories;
-            if (donorState.syntax) out.arealSyntax = { from: b.fromId, year: dated.year, donorSyntax: donorState.syntax, strength: b.strength ?? 1, kind: b.kind || 'loan',
+            if (donorState.syntax && !b.wordsOnly) out.arealSyntax = { from: b.fromId, year: dated.year, donorSyntax: donorState.syntax, strength: b.strength ?? 1, kind: b.kind || 'loan',
                 // what contactGrammar() reads: the donor's articles and evidentials
                 donorGrammar: dc ? { definite: dc.articles?.definite ?? (dc.definite ? 'affix' : null), indefinite: dc.articles?.indefinite ?? null,
                     evidential: evidentialState(dc.evidentials), rep: !!dc.evidentials?.terms?.REP } : null };
-            if (!b.grammarOnly) out.loans = markLearned(makeLoans(donorState, soundsAt(node, founding, out.year), dated, rng), b);
+            if (!b.grammarOnly) {
+                /**
+                 * The words arrive over generations (contact-time.js), each
+                 * fitted to the sounds the borrower had by then, and those
+                 * that sound as its own word does are never noticed.
+                 */
+                const borrower = { ...soundsAt(node, founding, out.year), later: [] };
+                // (read again at every sound change: a word fitted to the sounds of a few years before brought back one just lost)
+                const rules = lifeCsOf(node)?.rules || [];
+                const years = [...new Set(rules.map((r) => r.year).filter((y) => y > out.year && y <= (b.curve?.to ?? out.year)))].sort((x, y) => x - y);
+                for (const y of years) borrower.later.push({ year: y, inventory: soundsAt(node, founding, y).inventory });
+                const loans = makeLoans(donorState, borrower, dated, rng);
+                out.loans = markLearned(dropTwins(loans, founding, rules), b);
+            }
         }
         eventCache.set(key, out);
         // only a contact whose donor was found is kept: a missing donor may be one the world could not resolve this time
@@ -1691,7 +1720,7 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
             const lo = parent ? parent.born : node.born;
             const midpoint = Math.round((cs.from + cs.to) / 2);
             const yearOf = (b) => Math.max(node.born, b.year != null ? b.year : midpoint);
-            const events = borrowings.filter((b) => b.toId === node.id
+            const events = lending().filter((b) => b.toId === node.id
                 && (b.year == null || (b.year >= lo && b.year <= cs.to))
                 && yearOf(b) <= upTo);
             for (const b of events) {
@@ -1699,7 +1728,8 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
                 if (!ev) continue;
                 res.areal.push(...ev.areal);
                 if (ev.arealSyntax) res.arealSyntax.push(ev.arealSyntax);
-                res.loans.push(...dropAlreadyBorrowed(ev.loans, [...founding.entries, ...res.loans], b));
+                // (and none the language took already from another contact in nearly the same shape)
+                res.loans.push(...dropTwins(dropAlreadyBorrowed(ev.loans, [...founding.entries, ...res.loans], b), { entries: [] }, [], res.loans));
             }
             res.loans.push(...modernOf(node, cs, founding, upTo));
             res.loans.push(...speciesOf(node, cs, founding, upTo, res.loans));
@@ -1990,6 +2020,7 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
         if (atCache.has(key)) return atCache.get(key);
         const L = lifeLoansOf(node, year);
         const st = evolve(founding, truncateChangeSet(cs, year), {
+            settleKey: [cfg.seed, rollOf(node)],
             ...spellingOpts(node, cs, year),
             standardisedAt,
             loans: L.loans.filter((e) => (e.enteredAt ?? -Infinity) <= year),
@@ -2015,6 +2046,7 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
         if (cs) {
             const L = lifeLoansOf(node);
             const life = evolve(founding, cs, {
+                settleKey: [cfg.seed, rollOf(node)],
                 // (a life that runs to the present: the language as it is spoken now)
                 present: cfg.presentYear != null && cs.to >= cfg.presentYear,
                 ...spellingOpts(node, cs),
