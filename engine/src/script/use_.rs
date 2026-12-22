@@ -126,7 +126,7 @@ fn script_of_raw(data: &Scripts, lang_id: &str, year: f64, parent_of: &dyn Fn(&s
         seen.insert(i.clone());
         let mut own: Vec<usize> = (0..data.stages.len()).filter(|&k| {
             let s = &data.stages[k];
-            num(s.get("year")) <= year && s.get("users").and_then(|u| u.as_array()).map_or(false, |u| u.iter().any(|u| u.get("lang").and_then(|l| l.as_str()) == Some(i.as_str()) && num(u.get("from")) <= year))
+            num(s.get("year")) <= year && s.get("users").and_then(|u| u.as_array()).map_or(false, |u| u.iter().any(|u| u.get("lang").and_then(|l| l.as_str()) == Some(i.as_str()) && num(u.get("from")) <= year && !u.get("until").map_or(false, |t| num(Some(t)) <= year)))
         }).collect();
         if !own.is_empty() {
             own.sort_by(|&a, &b| crate::js::ord(num(data.stages[b].get("year")) - num(data.stages[a].get("year"))));

@@ -314,7 +314,8 @@ function nameCity(city) {
         const name = spell(cur.form);
         const last = names[names.length - 1];
         // nothing new this century: the name holds until the next entry
-        if (last && last.name === name && how !== 'renamed') continue;
+        // (a country's rule changes its language: the entry says so even where the name held)
+        if (last && last.name === name && how !== 'renamed' && !(row.via === 'rule' && last.language !== lang)) continue;
         if (how === 'borrowed') stats.borrowedUnchanged += 0;
         if (!how) how = 'worn';
         names.push({ century: y, language: lang, name, ipa: wordToIpa(cur.form), how, ...extra });

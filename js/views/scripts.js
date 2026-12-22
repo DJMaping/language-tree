@@ -49,8 +49,8 @@ export async function render(el, ctx) {
     state.tab ??= 'signs';
     const stage = byId.get(state.stage) || stages[0];
     const lineage = (stageId, signId) => { const out = []; let s = byId.get(stageId), id = signId; while (s && id) { const sign = s.signs.find((x) => x.id === id); if (!sign) break; out.unshift({ stage: s, sign }); id = sign.from; s = byId.get(s.parent); } return out; };
-    const tips = stages.filter((s) => !stages.some((x) => x.parent === s.id));
-    const users = stage.users.map((u) => `${name(u.lang)} from ${lab(u.from)}`).join(', ');
+    const tips = stages.filter((s) => !stages.some((x) => x.parent === s.id) && s.users.some((u) => u.until == null));   // (a script given up, as Nemila, is no face of 1765)
+    const users = stage.users.map((u) => `${name(u.lang)} ${u.until == null ? 'from ' : ''}${lab(u.from)}${u.until == null ? '' : ` to ${lab(u.until)}`}`).join(', ');
 
     el.innerHTML = `
       <div class="views-controls">

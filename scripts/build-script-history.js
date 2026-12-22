@@ -44,6 +44,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
+import { DENOMINATION } from '../js/engine/faiths.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
@@ -84,7 +85,7 @@ if (atlasAt) {
 const vetoes = fs.existsSync(path.join(root, 'data/history/script-vetoes.json')) ? read('data/history/script-vetoes.json') : [];
 
 /** The seven religions' denominations (memory: religion-taxonomy), and the script each carries (DJ, 29 Oct 2026). */
-const DENOMINATION = { Therameth: 'Kallimethra', Anakalli: 'Kallimethra', Doxis: 'Kallimethra', Suyuwira: 'Kallimethra', Kayamuya: 'Kallimethra', Oruun: 'Kelhari', 'Kelhari Veth': 'Kelhari', Thimoruun: 'Kelhari', 'Imarel Suun': 'Imarel', Rhov: 'Imarel', Tavessi: 'Imarel', 'Zovael Karesh': 'Imarel', Selvaeth: 'Imarel', Thurvael: 'Imarel', Vimanu: 'Passanu', 'Passanu Dera': 'Passanu', Anuthipa: 'Passanu', Cuetl: 'Tzinalli', Omitztli: 'Tzinalli', Paramaran: 'Srivandha', Bhavandi: 'Srivandha', 'Karmav Liao': 'Srivandha', Thessovai: 'Thessovai' };
+// DENOMINATION: js/engine/faiths.js, shared with the Liturgical languages view
 /**
  * Founding years are DJ's (29 Oct 2026); a script follows the faith `lag`
  * years after it, and never before the script exists. `tips` are the script
@@ -173,7 +174,7 @@ const kidsOf = new Map(); for (const s of scripts.stages) { if (!kidsOf.has(s.pa
 const tipOf = (stageId) => { const s = stages.get(stageId); const kids = kidsOf.get(stageId) || []; if (!kids.length) return stageId; const same = kids.find((k) => s.users.some((u) => k.users.some((v) => v.lang === u.lang || by.get(v.lang)?.parentId === u.lang))) || kids[0]; return tipOf(same.id); };
 const lineRoot = (stageId) => stages.get(stageId).line;
 const ownEvents = new Map();   // lang -> [{year, line, tip, stage}]
-for (const s of scripts.stages) for (const u of s.users) { const arr = ownEvents.get(u.lang) || []; arr.push({ year: u.from, line: lineRoot(s.id), tip: tipOf(s.id), stage: s.id }); ownEvents.set(u.lang, arr); }
+for (const s of scripts.stages) for (const u of s.users) { const arr = ownEvents.get(u.lang) || []; arr.push({ year: u.from, line: lineRoot(s.id), tip: tipOf(s.id), stage: s.id, ...(u.until ? { until: u.until } : {}) }); ownEvents.set(u.lang, arr); }
 /** Who writes a line (the users of every stage on it), for borders. */
 const writersOfLine = new Map();
 for (const s of scripts.stages) { const set = writersOfLine.get(s.line) || new Set(); for (const u of s.users) set.add(u.lang); writersOfLine.set(s.line, set); }
@@ -198,7 +199,7 @@ for (const l of order) {
     const born = l.born ?? -9999, died = l.died ?? 1765;
     const events = [];
     const own = ownEvents.get(l.id) || [];
-    for (const e of own) events.push({ year: e.year, line: e.line, tip: e.tip, reason: 'own', strength: STRENGTH.own });
+    for (const e of own) events.push({ year: e.year, line: e.line, tip: e.tip, reason: 'own', strength: STRENGTH.own, ...(e.until ? { until: e.until } : {}) });
     // family: the mother's script at the daughter's birth, and the mother's later switches while the daughter lives
     const parent = by.get(l.parentId);
     if (parent) {
@@ -316,6 +317,12 @@ for (const l of order) {
     }
     // resolve in year order: a stronger source replaces, a weaker one does not; a veto strikes a switch
     for (const e of events) if (e.reason !== 'own') e.year = Math.max(e.year, writingFrom.get(e.line) ?? e.year);
+    // a script of their own given up at a known year (`until`, Nemila): what came meanwhile was written beside it, and takes over then
+    for (const o of events.filter((e) => e.until)) {
+        const meanwhile = events.filter((e) => e !== o && e.reason !== 'own' && e.year >= o.year && e.year < o.until);
+        for (const e of meanwhile) e.beside = Math.min(...meanwhile.filter((x) => x.line === e.line).map((x) => x.beside ?? x.year));
+        for (const e of meanwhile) e.year = o.until;
+    }
     const live = events.filter((e) => e.year <= died);
     live.sort((a, b) => a.year - b.year || b.strength - a.strength || (b.share ?? 0) - (a.share ?? 0));
     const timeline = [];
@@ -339,7 +346,7 @@ for (const l of order) {
         // a script grown from the one in force may take over, as Arabic took over from Nabataean among the Arabs
         if (cur && e.reason !== 'own' && lineChain(cur.line).has(e.line)) continue;
         if (cur) {
-            const need = cur.reason === 'own' ? (e.reason === 'own' ? 0 : Infinity)
+            const need = cur.reason === 'own' ? (e.reason === 'own' || e.year >= (cur.until ?? Infinity) ? 0 : Infinity)
                 : e.reason === 'neighbour' ? (cur.strength <= 1.5 ? 0 : Infinity)
                 : e.reason === 'religion' ? cur.strength - 0.5
                 : cur.strength;
@@ -349,7 +356,7 @@ for (const l of order) {
         if (cur && home && home.carries(cur.line) && e.reason !== 'own') continue;
         if (cur && vetoes.some((v) => v.lang === l.id && v.year === e.year)) continue;
         if (cur) switches.push({ lang: l.id, name: l.name, year: e.year, from: cur.line, to: e.line, fromTip: cur.tip, toTip: e.tip, reason: e.reason, via: e.via, carrier: e.carrier });
-        const entry = { year: e.year, line: e.line, tip: e.tip, reason: e.reason, via: e.via, ...(e.carrier ? { carrier: e.carrier } : {}), strength: e.strength };
+        const entry = { year: e.year, line: e.line, tip: e.tip, reason: e.reason, via: e.via, ...(e.carrier ? { carrier: e.carrier } : {}), strength: e.strength, ...(e.until ? { until: e.until } : {}), ...(e.beside ? { beside: e.beside } : {}) };
         timeline.push(entry);
     }
     if (home) for (const t of timeline) if (home.carries(t.line)) t.homeland = home.faith;

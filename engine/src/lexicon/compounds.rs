@@ -3,7 +3,7 @@
 use super::roots::class_of;
 use crate::features::word_to_ipa;
 use crate::phonology::phonotactics::{repair_hiatus, syllabify, PtView, Syll};
-use crate::rng::{hash_string, Rng};
+use crate::rng::Rng;
 use crate::types::{Entry, Ph};
 use indexmap::{IndexMap, IndexSet};
 use serde_json::{json, Value};
@@ -151,7 +151,8 @@ const DIGIT: [&str; 10] = ["", "", "two", "three", "four", "five", "six", "seven
 /// `composeTens(roots, pt, baseKey)`: `(vigesimal, roots)`. `base_key` is the family's key as `String(baseKey)`.
 pub fn compose_tens(roots: &[Entry], pt: &PtView, base_key: &str) -> (bool, Vec<Entry>) {
     let by = by_gloss(roots);
-    let vigesimal = hash_string(&format!("{}:number-base", base_key)) % 1000 < 210;
+    // (family_base draws exactly this, and honours a hand-set base: numbase.rs)
+    let vigesimal = matches!(crate::lexicon::numbase::family_base(base_key), "hybrid" | "pure");
     let join = |parts: &[usize]| -> Vec<Ph> {
         let mut out: Vec<Ph> = vec![];
         for (i, &p) in parts.iter().enumerate() {

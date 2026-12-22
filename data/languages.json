@@ -8571,7 +8571,8 @@
       "reroll": 1,
       "dateBasis": "anchored",
       "dateSource": "wiki: Raledria (republic declared 1549 AFA)",
-      "notes": "DJ, 21 Dec 2026: a new language, a national decision to distance Raledria from the Emaran and Lycroan monarchies; born with the republic (1549). More different from Emaran than a colonial variety, less than Norwegian from Danish (reroll 1 chosen for that). Lycroan, the regional language, lends to it. DJ (21 Dec 2026): mostly Emaran with lots of Lycroan mixed in, more Lycroan in the north and more Emaran in the south."
+      "notes": "DJ, 21 Dec 2026: a new language, a national decision to distance Raledria from the Emaran and Lycroan monarchies; born with the republic (1549). More different from Emaran than a colonial variety, less than Norwegian from Danish (reroll 1 chosen for that). Lycroan, the regional language, lends to it. DJ (21 Dec 2026): mostly Emaran with lots of Lycroan mixed in, more Lycroan in the north and more Emaran in the south.",
+      "spellingSettled": 1690
     }
   ],
   "borrowings": [
@@ -9262,9 +9263,10 @@
       "id": "h-084",
       "fromId": "lycroan",
       "toId": "sattlean",
-      "year": 1525,
+      "year": 1646,
+      "until": 1666,
       "kind": "superstrate",
-      "label": "Lycroa rule of Sattle until 1675 (start a placeholder: 150 years before) (Colonial Assignments)"
+      "label": "Lycroa rule of Sattle (DJ, 21 Dec 2026: a Lycroan colony for a decade or two, independent in the Great Imperial War, 1661-1666; the start is a placeholder twenty years before)"
     },
     {
       "id": "h-085",
@@ -9472,8 +9474,72 @@
       "toId": "raledrian",
       "year": 1549,
       "kind": "loan",
-      "label": "Lycroan mixed in heavily (DJ: mostly Emaran with lots of Lycroan; more Lycroan in the north)",
-      "strength": 3
+      "label": "Lycroan mixed in heavily (DJ: mostly Emaran with lots of Lycroan; more Lycroan in the north), arriving over time",
+      "strength": 1.0
+    },
+    {
+      "id": "b-lycroan-raledrian-1565",
+      "fromId": "lycroan",
+      "toId": "raledrian",
+      "year": 1565,
+      "kind": "loan",
+      "label": "Lycroan words keep arriving (1565)",
+      "strength": 0.8
+    },
+    {
+      "id": "b-lycroan-raledrian-1585",
+      "fromId": "lycroan",
+      "toId": "raledrian",
+      "year": 1585,
+      "kind": "loan",
+      "label": "Lycroan words keep arriving (1585)",
+      "strength": 0.6
+    },
+    {
+      "id": "b-lycroan-raledrian-1610",
+      "fromId": "lycroan",
+      "toId": "raledrian",
+      "year": 1610,
+      "kind": "loan",
+      "label": "Lycroan words keep arriving (1610)",
+      "strength": 0.45
+    },
+    {
+      "id": "b-lycroan-raledrian-1640",
+      "fromId": "lycroan",
+      "toId": "raledrian",
+      "year": 1640,
+      "kind": "loan",
+      "label": "Lycroan words keep arriving (1640)",
+      "strength": 0.3
+    },
+    {
+      "id": "b-lycroan-raledrian-1670",
+      "fromId": "lycroan",
+      "toId": "raledrian",
+      "year": 1670,
+      "kind": "loan",
+      "label": "Lycroan words keep arriving (1670)",
+      "strength": 0.2
+    },
+    {
+      "id": "b-lycroan-raledrian-1700",
+      "fromId": "lycroan",
+      "toId": "raledrian",
+      "year": 1700,
+      "kind": "loan",
+      "label": "Lycroan words keep arriving (1700)",
+      "strength": 0.15
+    },
+    {
+      "id": "b-alqiran-raledrian",
+      "fromId": "alqiran",
+      "toId": "raledrian",
+      "year": 1545,
+      "until": 1695,
+      "kind": "loan",
+      "label": "New Misos (a Taval colony, Alqiran speech) held Raledria's west, Pikvor 1545-1695 (DJ, 21 Dec 2026)",
+      "strength": 0.2
     }
   ],
   "events": [

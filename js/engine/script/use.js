@@ -116,7 +116,7 @@ function scriptOfRaw(data, langId, year, parentOf) {
     const seen = new Set();
     for (let id = langId; id && !seen.has(id); id = parentOf(id)) {
         seen.add(id);
-        const own = data.stages.filter((s) => s.year <= year && s.users.some((u) => u.lang === id && u.from <= year));
+        const own = data.stages.filter((s) => s.year <= year && s.users.some((u) => u.lang === id && u.from <= year && !(u.until <= year)));
         if (own.length) return { stage: own.sort((a, b) => b.year - a.year)[0], via: id, reason: id === langId ? 'own' : 'family' };
     }
     return null;
