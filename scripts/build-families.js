@@ -164,22 +164,26 @@ async function main() {
     const next = (at) => {
         const f = families.get(at)?.left.length ? families.get(at) : [...families.values()].filter((x) => x.left.length)
             .sort((a, b) => b.left.length / (1 + b.on) - a.left.length / (1 + a.on))[0];
-        return f ? { f, ids: f.left.shift() } : null;
+        if (!f) return null;
+        // (counted here, before anything is waited for: the processes start together, and are to start on different families)
+        if (f.fam !== at) { if (at) families.get(at).on--; f.on++; }
+        return { f, ids: f.left.shift() };
     };
     for (const f of families.values()) f.on = 0;
 
     /** One line of work: a process, replaced when it is full or fails, until nothing is left. */
     const line = async () => {
-        let child = null, err = '', at = null;
+        let child = null, err = '', at = null, open = null;   // `at`: the family it has been given; `open`: the one its process holds
         const ask = (m) => new Promise((ok, no) => {
             const gone = (code) => no(new Error(err.trim().split('\n').pop() || `the process ended (${code})`));
             child.once('exit', gone);
             child.once('message', (r) => { child.off('exit', gone); ok(r); });
             child.send(m);
         });
-        const close = async () => { const was = at; at = null; if (was) { families.get(was).on--; keepUpdates((await ask({ close: was })).updates); } };
+        const close = async () => { const was = open; open = null; if (was) keepUpdates((await ask({ close: was })).updates); };
         const end = async () => { if (child) { const c = child; await close(); c.disconnect(); child = null; } };
         for (let job; (job = next(at));) {
+            at = job.f.fam;
             for (let tries = 0; ; tries++) {
                 try {
                     if (!child) {
@@ -188,7 +192,7 @@ async function main() {
                         child.stderr.on('data', (d) => { err += d; });
                         await ask({ open: stamps });
                     }
-                    if (at !== job.f.fam) { await close(); at = job.f.fam; job.f.on++; }
+                    if (open !== at) { await close(); open = at; }
                     const r = await ask({ fam: job.f.fam, ids: job.ids, trade });
                     for (const l of r.languages) job.f.got.set(l.id, l);
                     if (r.character !== undefined) job.f.character = r.character;
@@ -198,7 +202,7 @@ async function main() {
                     break;
                 } catch (e) {
                     child = null;
-                    if (at) { families.get(at).on--; at = null; }
+                    open = null;
                     // once more in a fresh process: a full one can run out of memory on a branch that fits in an empty one
                     if (tries) { job.f.failed = e.message; break; }
                 }
