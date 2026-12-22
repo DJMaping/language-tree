@@ -72,6 +72,7 @@ import { render as renderCourt } from './views/court.js';
 import { render as renderQuarters } from './views/quarters.js';
 import { render as renderClimate } from './views/climate.js';
 import { render as renderLessons } from './views/lessons.js';
+import { render as renderGuess } from './views/guess.js';
 import { render as renderKinship } from './views/kinship.js';
 import { render as renderDeadLoans } from './views/deadloans.js';
 import { render as renderMisreadings } from './views/misreadings.js';
@@ -143,6 +144,7 @@ export const TABS = [
     { id: 'academies', label: 'Language academies', group: 'Words & names', render: renderAcademies, needs: [], about: 'Who guards each standard language and since when, the foreign words they would replace, and with what.' },
     { id: 'translator', label: 'Translator', group: 'Texts & writing', render: renderTranslator, needs: [], about: 'English into any language, in its own words, order and script, and read back again.' },
     { id: 'texts', label: 'Longer texts', group: 'Texts & writing', render: renderTexts, needs: [], about: 'A news report, a letter, a folk tale or your own English, printed as a page in the script.' },
+    { id: 'guess', label: 'Guess the language', group: 'One language', render: renderGuess, needs: ['shapes', 'atlas', 'views'], about: 'A game: hear and read a few words, then name the language or find it on the map.' },
     { id: 'lessons', label: 'Lessons', group: 'Texts & writing', render: renderLessons, needs: [], about: 'Learn any language in eight short lessons, with questions.' },
     { id: 'phrasebook', label: 'Phrasebook', group: 'Texts & writing', render: renderPhrasebook, needs: [], about: 'A traveller\u2019s phrasebook of any language, with the numbers, ready to print.' },
     { id: 'songs', label: 'Songs', group: 'Texts & writing', render: renderSongs, needs: [], about: 'Your English lyrics translated and sung by the AI voice, to a tune made for the words, over a band.' },

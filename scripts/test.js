@@ -8,6 +8,7 @@
 
 import fs from 'node:fs';
 import { changeValue } from '../js/views/change-map.js';
+import { ASKED, question, kmBetween, placePoints } from '../js/views/guess-pick.js';
 import { aliveInLine, marksOf } from '../js/wiki-history.js';
 import { runsOf, townName } from '../js/views/sim-map-data.js';
 import { rulings, oneWordFor } from '../js/engine/lexicon/academy.js';
@@ -265,6 +266,26 @@ ok(modelOf([{ id: 'x', name: 'X', born: 1000, died: 1500, diverged: true, popula
     const line = buildModel({ config: {}, languages: [{ id: 'a', name: 'A', born: 0 }, { id: 'b', name: 'B', born: 500, parentId: 'a', relation: 'branch' }] });
     eq(aliveInLine(line, 'b', 300), 'a', 'before a language was born its mother was spoken');
     eq(aliveInLine(line, 'b', -10), null, 'and before her, nobody known');
+}
+
+// --- guess the language ----------------------------------------------------
+
+{
+    const pool = ['a1', 'a2', 'a3', 'a4', 'b1', 'b2', 'c1', 'd1', 'e1'].map((id) => ({ id, family: id[0] }));
+    let seed = 7;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    let fair = 0, kin = 0, hardA = 0;
+    const N = 300;
+    for (let i = 0; i < N; i++) {
+        const easy = question(pool, { glosses: ASKED, rnd }), hard = question(pool, { glosses: ASKED, hard: true, rnd });
+        if (easy.options.includes(easy.id) && new Set(easy.options.map((o) => o[0])).size === 4 && new Set(easy.glosses).size === 6) fair++;
+        if (hard.id[0] === 'a') { hardA++; if (hard.options.every((o) => o[0] === 'a')) kin++; }
+    }
+    eq(fair, N, 'an easy question has its answer among four families, and six different words');
+    eq(kin, hardA, 'a hard one keeps to the family');
+    eq(pool.some((p) => p.id === question(pool, { glosses: ASKED, recent: pool.slice(1).map((x) => x.id), rnd }).id && p.id !== 'a1'), false, 'a language asked lately waits');
+    eq(Math.round(kmBetween([0, 0], [90, 0])), 10008, 'a quarter of the way round');
+    eq([placePoints(0), placePoints(1733) > 45 && placePoints(1733) < 50, placePoints(15000)].join(), '100,true,0', 'points fall with distance');
 }
 
 // --- report ---------------------------------------------------------------
