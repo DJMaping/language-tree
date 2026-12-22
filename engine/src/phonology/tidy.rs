@@ -16,7 +16,8 @@ const VOWEL_CEILING: usize = 24;
 const COLLISION_BUDGET: f64 = 0.002;
 const CORE_COLLISION_WEIGHT: f64 = 25.0;
 const V_MARKED: [&str; 3] = ["tone", "long", "nasal"];
-const C_MARKED: [&str; 3] = ["long", "aspirated", "glottalised"];
+const C_MARKED: [&str; 5] = ["long", "aspirated", "glottalised", "labialised", "palatalised"];
+const STRAY_FLOOR: f64 = 0.002;
 const PLACE_ORDER: [&str; 13] = ["bilabial", "labiodental", "dental", "alveolar", "postalveolar", "retroflex", "alveolopalatal", "palatal", "velar", "labiovelar", "uvular", "pharyngeal", "glottal"];
 const MANNER_ORDER: [&str; 7] = ["stop", "affricate", "fricative", "nasal", "trill", "tap", "approximant"];
 
@@ -33,7 +34,7 @@ fn unmark(ph: &Phoneme, feat: &str) -> Phoneme {
         }
         Features::C(c) => {
             let mut f = c.clone();
-            match feat { "long" => f.long = false, "aspirated" => f.aspirated = false, "glottalised" => f.glottalised = false, "tone" => { f.extra.insert("tone".into(), serde_json::Value::Null); } other => { f.extra.insert(other.into(), false.into()); } }
+            match feat { "long" => f.long = false, "aspirated" => f.aspirated = false, "glottalised" => f.glottalised = false, "labialised" => f.labialised = false, "palatalised" => f.palatalised = false, "tone" => { f.extra.insert("tone".into(), serde_json::Value::Null); } other => { f.extra.insert(other.into(), false.into()); } }
             consonant(f)
         }
     }
@@ -62,18 +63,18 @@ fn distance(a: &Phoneme, b: &Phoneme) -> f64 {
 }
 
 fn merge_target(ph: &Phoneme, survivors: &IndexMap<String, Ph>) -> Option<Ph> {
-    let marked = if isv(ph) { V_MARKED } else { C_MARKED };
+    let marked: &[&str] = if isv(ph) { &V_MARKED } else { &C_MARKED };
     let has = |p: &Phoneme| survivors.contains_key(&p.ipa);
-    for feat in marked { let t = unmark(ph, feat); if has(&t) { return Some(Arc::new(t)); } }
-    for a in marked {
-        for b in marked {
+    for &feat in marked { let t = unmark(ph, feat); if has(&t) { return Some(Arc::new(t)); } }
+    for &a in marked {
+        for &b in marked {
             if a == b { continue; }
             let t = unmark(&unmark(ph, a), b);
             if has(&t) { return Some(Arc::new(t)); }
         }
     }
     let mut bare = ph.clone();
-    for feat in marked { bare = unmark(&bare, feat); }
+    for &feat in marked { bare = unmark(&bare, feat); }
     if has(&bare) && bare.ipa != ph.ipa { return Some(Arc::new(bare)); }
     let (mut best, mut best_d): (Option<Ph>, f64) = (None, f64::INFINITY);
     for cand in survivors.values() {
@@ -97,6 +98,24 @@ fn collision_cost(entries: &[&Entry], from: &str, to: &Phoneme, form_index: &Ind
         cost += if e.core { CORE_COLLISION_WEIGHT } else { 1.0 };
     }
     cost
+}
+
+/// `planStrays(entries, plan)`: the sounds only a handful of the wider words have, and the older words' nearest to each.
+fn plan_strays(entries: &[Entry], plan: &IndexMap<String, Ph>) -> IndexMap<String, Ph> {
+    let mut survivors: IndexMap<String, Ph> = IndexMap::default();
+    for e in entries.iter().filter(|e| !wider(e)) {
+        for ph in &e.form { if !plan.contains_key(&ph.ipa) && !survivors.contains_key(&ph.ipa) { survivors.insert(ph.ipa.clone(), ph.clone()); } }
+    }
+    let mut strays: IndexMap<String, (Ph, f64)> = IndexMap::default();
+    for e in entries.iter().filter(|e| wider(e)) {
+        for (i, ph) in e.form.iter().enumerate() {
+            if e.form[..i].iter().any(|p| p.ipa == ph.ipa) || survivors.contains_key(&ph.ipa) || plan.contains_key(&ph.ipa) { continue; }
+            strays.entry(ph.ipa.clone()).or_insert_with(|| (ph.clone(), 0.0)).1 += 1.0;
+        }
+    }
+    let floor = jsmath::max(ABSOLUTE_FLOOR, jsmath::round(entries.len() as f64 * STRAY_FLOOR));
+    strays.into_iter().filter(|(_, (_, n))| *n <= floor)
+        .filter_map(|(ipa, (ph, _))| merge_target(&ph, &survivors).map(|to| (ipa, to))).collect()
 }
 
 /// `planPruning(entries)`: doomed ipa -> its replacement phoneme.
@@ -254,7 +273,8 @@ pub struct Tidied { pub entries: Vec<Entry>, pub changed: Vec<bool>, pub merges:
 /// `tidyLexicon(entries)`.
 pub fn tidy_lexicon(entries: &[Entry]) -> Tidied {
     let older: Vec<&Entry> = entries.iter().filter(|e| !wider(e)).collect();
-    let plan = plan_pruning(&older);
+    let mut plan = plan_pruning(&older);
+    for (ipa, to) in plan_strays(entries, &plan) { plan.insert(ipa, to); }
     let merges = plan.iter().map(|(from, to)| format!("{} > {}", from, to.ipa)).collect();
     let mut out = Vec::with_capacity(entries.len());
     let mut changed = Vec::with_capacity(entries.len());

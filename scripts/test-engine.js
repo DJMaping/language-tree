@@ -9,6 +9,7 @@
  * Zero dependencies, run by `npm test` alongside the app's own tests.
  */
 
+import { tidyLexicon } from '../js/engine/phonology/tidy.js';
 import { parseWord, wordToIpa, wordToIpaStressed, fromIpa, consonant, vowel, matches, applyDelta } from '../js/engine/features.js';
 import { derive, hashString } from '../js/engine/rng.js';
 import { markStress, syllabify, assignStress } from '../js/engine/phonology/phonotactics.js';
@@ -1414,6 +1415,20 @@ section('Dead dialects leave words; holy languages lend written grammar (20 Dec 
     const want = CONNECTIVES.reduce((s, [, p]) => s + p, 0);
     ok(`holy connectives at their rates (${(lent / 400).toFixed(2)} a language, expected ${want.toFixed(2)})`, Math.abs(lent / 400 - want) < 0.2);
     ok(`  a word-order calque where the orders differ, about a third of the time (${(calques / 400).toFixed(2)})`, calques / 400 > 0.2 && calques / 400 < 0.4);
+}
+
+// ===========================================================================
+section('Stray sounds of the wider words (22 Dec 2026)');
+{
+    const w = (id, ipa, wider) => ({ id, form: parseWord(ipa), ipa, gloss: id, core: false, ...(wider ? { wider: true } : {}) });
+    const older = Array.from({ length: 60 }, (_, i) => w(`o${i}`, ['pata', 'tika', 'sipu', 'kasa', 'tupi', 'sika'][i % 6]));
+    const many = Array.from({ length: 5 }, (_, i) => w(`m${i}`, 'tiʃa', true));
+    const out = tidyLexicon([...older, ...many, w('x', 'tʷasʲi', true)]).entries;
+    const by = new Map(out.map((e) => [e.id, e]));
+    eq('a sound only a rare word has becomes the plain one', by.get('x').ipa, 'tasi');
+    eq('and its form agrees', wordToIpa(by.get('x').form), 'tasi');
+    eq('a sound in more words than that stays', by.get('m0').ipa, 'tiʃa');
+    ok('no older word moves', older.every((e) => by.get(e.id).ipa === e.ipa));
 }
 
 // ===========================================================================

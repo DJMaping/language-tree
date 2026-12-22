@@ -83,7 +83,7 @@ const CORE_COLLISION_WEIGHT = 25;
 
 /** Marked features, stripped in this order when looking for a merger target. */
 const V_MARKED = ['tone', 'long', 'nasal'];
-const C_MARKED = ['long', 'aspirated', 'glottalised'];
+const C_MARKED = ['long', 'aspirated', 'glottalised', 'labialised', 'palatalised'];
 
 const PLACE_ORDER = [
     'bilabial', 'labiodental', 'dental', 'alveolar', 'postalveolar',
@@ -276,6 +276,48 @@ export function planPruning(entries) {
 }
 
 /**
+ * A sound found in no older word and in this share of the words or fewer is a
+ * stray, not a phoneme (about ten words of five thousand).
+ */
+const STRAY_FLOOR = 0.002;
+
+/**
+ * The strays: sounds that only the wider vocabulary has (lexicon/wider.js),
+ * and only in a handful of its words. The census above does not see them, so
+ * they piled up, one or two rare words each: Hujan stood at 55 consonants, 13
+ * of them in ten words of five thousand or fewer, and 34% of Andah's living
+ * languages had 34 consonants or more against WALS 1A's 10% (28 of 218 by
+ * their older words alone; 22 Dec 2026). Speakers say a rare word with the
+ * sounds they have, as English does with the ç of German and the ɲ of French,
+ * so each becomes the nearest sound of the older words. A sound in more words
+ * than that stays, as English kept the ʒ of its French words. No older word moves.
+ */
+function planStrays(entries, plan) {
+    const survivors = new Map();
+    for (const e of entries) {
+        if (e.wider) continue;
+        for (const ph of e.form) if (!plan.has(ph.ipa) && !survivors.has(ph.ipa)) survivors.set(ph.ipa, ph);
+    }
+    const strays = new Map();
+    for (const e of entries) {
+        if (!e.wider) continue;
+        for (const ipa of new Set(e.form.map((p) => p.ipa))) {
+            if (survivors.has(ipa) || plan.has(ipa)) continue;
+            if (!strays.has(ipa)) strays.set(ipa, { ph: e.form.find((p) => p.ipa === ipa), n: 0 });
+            strays.get(ipa).n += 1;
+        }
+    }
+    const floor = Math.max(ABSOLUTE_FLOOR, Math.round(entries.length * STRAY_FLOOR));
+    const out = new Map();
+    for (const [ipa, { ph, n }] of strays) {
+        if (n > floor) continue;
+        const to = mergeTarget(ph, survivors);
+        if (to) out.set(ipa, to);
+    }
+    return out;
+}
+
+/**
  * Collapse a run of three or more identical adjacent segments to two.
  *
  * Two is a geminate and a real contrast in plenty of languages. Three is not
@@ -441,6 +483,7 @@ export function reduceFrequent(entries, { rankCutoff = 300, maxSteps = 2 } = {})
 export function tidyLexicon(entries) {
     // the census counts the older words only (the wider vocabulary, lexicon/wider.js, must move no older word); the merges reach all
     const plan = planPruning(entries.filter((e) => !e.wider));
+    for (const [ipa, to] of planStrays(entries, plan)) plan.set(ipa, to);
     const merges = [...plan.entries()].map(([from, to]) => `${from} > ${to.ipa}`);
 
     const out = entries.map((e) => {
