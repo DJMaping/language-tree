@@ -95,7 +95,7 @@ const GROUP_ABOUT = {
 };
 
 export const TABS = [
-    { id: 'history', label: 'Through time', group: 'Maps', render: renderHistory, needs: ['views'], about: 'Every language on the map year by year, from DJ\u2019s yearly civilisation maps.' },
+    { id: 'history', label: 'Through time', group: 'Maps', render: renderHistory, needs: ['views'], about: 'What people spoke, century by century from the history simulation, and who ruled, from DJ\u2019s yearly civilisation maps.' },
     { id: 'map', label: 'Language map', group: 'Maps', render: renderMap, needs: ['shapes', 'atlas'], about: 'Who speaks what in each country in 1765, and its chief cities in its own language.' },
     { id: 'typology', label: 'Typology maps', group: 'Maps', render: renderTypology, needs: ['shapes', 'atlas', 'views', 'earthShapes', 'earth', 'measures', 'earthMeasures'], about: 'Word order, cases, tone, number bases, colour words, speech speed, kinship and more across Andah, with Earth beneath on the same scale.' },
     { id: 'climate', label: 'Sounds and climate', group: 'Maps', render: renderClimate, needs: ['shapes', 'atlas', 'views', 'measures'], about: 'Whether hot, dry and cold lands sound different, as some claim of Earth.' },
@@ -226,7 +226,7 @@ async function staleness() {
     if (!data.views?.docHash || !crypto?.subtle) return null;
     try {
         const text = await (await fetch('data/languages.json', { cache: 'no-store' })).text();
-        const buf = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(text));
+        const buf = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(text.replace(/\r/g, '')));
         const hex = [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 12);
         return hex !== data.views.docHash;
     } catch { return null; }

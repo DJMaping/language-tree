@@ -22,6 +22,7 @@ mod jsonord;
 mod colonies;
 mod bilingual;
 mod rulers;
+mod timeline;
 mod gradients;
 mod refuges;
 mod migrations;
@@ -125,6 +126,16 @@ fn main() -> Result<()> {
             let run: sim::Run = prep::load(&format!("run-{name}.bin"))?;
             let hist: langs::History = prep::load(&format!("langs-{name}.bin"))?;
             cities::write(&name, &run, &hist, &land, &ch, &targets)?;
+        }
+        "timeline" => {
+            // the run as Through time's frames: andah-sim timeline [run]
+            let name = args.get(2).cloned().unwrap_or("steered".into());
+            let land: grid::Land = prep::load("land.bin")?;
+            let targets: chart::Targets = prep::load("targets.bin")?;
+            let ch = chart::Chart::load()?;
+            let run: sim::Run = prep::load(&format!("run-{name}.bin"))?;
+            let hist: langs::History = prep::load(&format!("langs-{name}.bin"))?;
+            timeline::write(&name, &run, &hist, &land, &ch, &targets)?;
         }
         "scripts" => {
             // century maps of the script each place wrote in: andah-sim scripts [run]
