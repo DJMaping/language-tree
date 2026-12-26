@@ -70,21 +70,24 @@ function close() {
     rows = [];
 }
 
+/** A hyphen reads as a space, so "proto arten" finds Proto-Arten. */
+const plain = (s) => s.toLowerCase().replace(/-/g, ' ');
+
 /** How well a name matches: lower is better, null for not at all. */
 function score(name, q) {
-    const n = name.toLowerCase();
+    const n = plain(name);
     if (n === q) return 0;
     if (n.startsWith(q)) return 1;
     const i = n.indexOf(q);
     if (i < 0) return null;
-    return n[i - 1] === ' ' || n[i - 1] === '-' ? 2 : 3; // a later word, then anywhere
+    return n[i - 1] === ' ' ? 2 : 3; // a later word, then anywhere
 }
 
 const ORDER = ['Language', 'Country', 'View', 'Town'];
 
 function refresh() {
     const model = app.getModel();
-    const q = input.value.trim().toLowerCase();
+    const q = plain(input.value.trim());
     const found = [];
     const add = (row, s) => { if (s != null) found.push({ ...row, s }); };
     for (const l of model.languages) {

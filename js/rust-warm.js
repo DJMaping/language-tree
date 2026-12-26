@@ -11,17 +11,11 @@
  * Living languages first (the ones opened most), then their ancestors, then the rest; within that, a family at a
  * time per worker, so each worker's world stays on one family. `?warm=0` in the address turns it off (kept in
  * localStorage until `?warm=1`); `warmInfo()` in the console says how far it has got.
- *
- * A worker is replaced after a few languages. It keeps every state it worked out (the engine's memory never shrinks),
- * and left alone one grew past 10 GB in five minutes and crashed the window. What it worked out is in the store, so
- * the next one reads it back and loses nothing.
  */
 
 import { rustWanted, storeStampFor } from './rust-project.js';
 
 const DELAY_MS = 15000;
-const PER_WORKER = 10;      // languages before a worker is replaced
-const LINGER_MS = 8000;     // an old worker lives this long after its last language: it saves its stores 5 s later
 let timer = null;
 let run = null;          // { serial, workers, queue, done, failed, started, total }
 let serial = 0;
@@ -35,13 +29,18 @@ export function warmWanted() {
     } catch { return true; }
 }
 
-/** How many workers: half the cores less one, at most 4, and one where memory is short (each holds up to ~2 GB). */
+/**
+ * How many workers: half the cores less one, at most 2, and one where memory is short. A worker is replaced after
+ * RECYCLE languages, so each stays near 2 GB; kept for the whole run it grew past 10 GB in five minutes and took
+ * the tab with it.
+ */
 function workerCount() {
     const cores = navigator.hardwareConcurrency || 2;
     const mem = navigator.deviceMemory || 8;
     if (mem <= 4) return 1;
-    return Math.max(1, Math.min(4, Math.floor(cores / 2) - 1));
+    return Math.max(1, Math.min(2, Math.floor(cores / 2) - 1));
 }
+const RECYCLE = 10;
 
 export const warmInfo = () => (run ? { total: run.total, done: run.done, failed: run.failed, left: run.queue.length, workers: run.workers.length, seconds: Math.round((performance.now() - run.started) / 1000) } : null);
 globalThis.warmInfo = warmInfo;
@@ -97,34 +96,28 @@ async function start(model, doc) {
     const plain = { languages: model.languages, borrowings: model.borrowings, events: model.events, groups: model.groups };
     run = { serial: my, workers: [], queue, done: 0, failed: 0, started: performance.now(), total: queue.length };
     const r = run;
-    const n = Math.min(workerCount(), queue.length);
     const spawn = (family) => {
         let w;
-        try { w = new Worker(new URL('./rust-warm-worker.js', import.meta.url), { type: 'module' }); } catch { return false; }
+        try { w = new Worker(new URL('./rust-warm-worker.js', import.meta.url), { type: 'module' }); } catch { return; }
         r.workers.push(w);
-        let given = 0;
-        const drop = () => { w.terminate(); r.workers = r.workers.filter((x) => x !== w); };
+        let opened = 0;
+        const retire = () => { w.terminate(); r.workers = r.workers.filter((x) => x !== w); };
         const next = () => {
             if (run !== r) return;
+            // a worker's memory only grows: hand its place, and its family, to a fresh one
+            if (opened >= RECYCLE && r.queue.length) { retire(); spawn(family); return; }
             // stay on this worker's family while it has languages left, else take the next
             let k = family == null ? -1 : r.queue.findIndex((q) => q.family === family);
             if (k < 0) k = 0;
             const item = r.queue.splice(k, 1)[0];
-            if (!item) { drop(); return; }
-            // full: put it back and hand over to a fresh worker, once this one has saved what it has
-            if (given >= PER_WORKER) {
-                r.queue.splice(k, 0, item);
-                w.onmessage = null;
-                setTimeout(() => { if (run === r) { drop(); spawn(family); } }, LINGER_MS);
-                return;
-            }
-            given++;
+            if (!item) { retire(); return; }
             family = item.family;
+            opened++;
             w.postMessage({ id: item.id });
         };
         w.onmessage = (e) => {
             const m = e.data;
-            if ('ready' in m) { if (m.ready) next(); else w.terminate(); return; }
+            if ('ready' in m) { if (m.ready) next(); else retire(); return; }
             if (m.error) { r.failed++; console.warn(`Background deriving ${m.id}: ${m.error}`); }
             else {
                 r.done++;
@@ -133,9 +126,9 @@ async function start(model, doc) {
             }
             next();
         };
-        w.onerror = () => { r.failed++; drop(); };
+        w.onerror = () => { r.failed++; retire(); };
         w.postMessage({ doc: plain, rev: model.rev, presentYear });
-        return true;
     };
-    for (let i = 0; i < n && spawn(null); i++);
+    const n = Math.min(workerCount(), queue.length);
+    for (let i = 0; i < n; i++) spawn(null);
 }
