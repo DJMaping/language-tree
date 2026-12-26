@@ -67,6 +67,7 @@ import { relicEvents, relicLoans, relicWins, unwinRelics } from './lexicon/relic
 import { environmentConcepts, coinEnvironment } from './lexicon/environment.js';
 import { compoundWider, composeTens } from './lexicon/compounds.js';
 import { generateSyntax } from './syntax/parameters.js';
+import { generatePredication, planPredicationChange } from './syntax/predication.js';
 import { planSyntaxChange, applySyntaxChanges, coreCaseDistinctness, contactWeight } from './syntax/drift.js';
 import { expandClassicalSource, markLearned, dropAlreadyBorrowed } from './lexicon/learned.js';
 
@@ -252,6 +253,8 @@ export function buildProto(names, config = {}) {
         morphologyCases: paradigm?.categories?.cases?.length ?? 0,
         config: cfg,
     });
+    // "be", "have" and the weather (syntax/predication.js), from their own stream
+    Object.assign(syntax, generatePredication(derive(cfg.seed, 'proto', 'predication'), cfg.syntax || {}));
 
     return {
         langId: config.rootId || 'proto',
@@ -773,6 +776,11 @@ export function evolve(parentState, changeSet, opts = {}) {
             opts.syntaxRng,
             { from: changeSet.from, to: changeSet.to, rate: changeSet.rate ?? 1, areal: opts.arealSyntax || [] },
         );
+        if (opts.predicationRng) {
+            syntaxChanges = syntaxChanges.concat(planPredicationChange(parentState.syntax, opts.predicationRng,
+                { from: changeSet.from, to: changeSet.to, rate: changeSet.rate ?? 1, areal: opts.arealSyntax || [], weight: contactWeight }))
+                .sort((a, b) => a.year - b.year);
+        }
         syntax = applySyntaxChanges(parentState.syntax, syntaxChanges);
     }
 
@@ -2026,6 +2034,7 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
             loans: L.loans.filter((e) => (e.enteredAt ?? -Infinity) <= year),
             arealFeatures: L.areal.filter((x) => x.year == null || x.year <= year),
             syntaxRng: derive(cfg.seed, rollOf(node), 'syntax-lifetime'),
+            predicationRng: derive(cfg.seed, rollOf(node), 'predication-lifetime'),
             arealSyntax: L.arealSyntax.filter((x) => x.year == null || x.year <= year),
         });
         st.langId = node.id; st.parentId = node.parentId; st.node = node; st.rate = cs.rate;
@@ -2054,6 +2063,7 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
                 loans: L.loans,
                 arealFeatures: L.areal,
                 syntaxRng: derive(cfg.seed, rollOf(node), 'syntax-lifetime'),
+                predicationRng: derive(cfg.seed, rollOf(node), 'predication-lifetime'),
                 arealSyntax: L.arealSyntax,
             });
             state = {

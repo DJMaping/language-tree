@@ -53,6 +53,7 @@ import { DERIVATIONS } from '../lexicon/derivation.js';
 import { SENSES, REWRITES, MORE_SYNONYMS, SUFFIXES, VERB_SENSES, NOUN_SENSES, ADJ_SENSES } from './english.js';
 import { ENGLISH_MONTHS, monthNames } from '../lexicon/calendar.js';
 import { derive } from '../rng.js';
+import { describePredication } from '../syntax/predication.js';
 import { dict } from '../own.js';
 
 /**
@@ -2938,6 +2939,8 @@ function renderVerb(state, c, opts) {
     let gloss = c.verb;
     if (!gloss) return { words, verbAt: -1 };
     let e = lookup(state, gloss, 'v');
+    // an adjective as the verb takes the productive verb's endings
+    if (e && c.adjVerb) e = { ...e, pos: 'v', class: undefined };
     // a polysynthetic language says "eat meat" in one verb where it has one
     let incorporated = false;
     if (e && c.object?.head && !c.objectGap && !c.object.adjs.length && !c.object.possessor && !c.object.num) {
@@ -3113,6 +3116,91 @@ const SLOTS = dict({
     VOS: ['V', 'O', 'X', 'S'], OVS: ['O', 'X', 'V', 'S'], OSV: ['O', 'X', 'S', 'V'],
 });
 
+/** Weather verbs and the noun each is made from; and the adjectives the weather is said in. */
+const WEATHER = dict({ 'rain (v)': 'rain', 'snow (v)': 'snow', 'thunder (v)': 'thunder', 'hail (v)': 'hail', rain: 'rain', snow: 'snow' });
+const WEATHER_ADJS = new Set(['cold', 'hot', 'warm', 'cool', 'windy', 'dark', 'cloudy', 'sunny', 'wet', 'dry']);
+const bareNP = (head) => ({ det: 'def', num: null, quant: null, adjs: [], head, pron: null, possessor: null, plural: false, and: null, proper: null });
+const hasThing = (np) => !!np && !!(np.head || np.pron || np.proper || np.unknown);
+
+/**
+ * A clause of being, having or weather recast as this language says it
+ * (syntax/predication.js): a different verb or subject, a possessor or a
+ * topic put first, an adjective made the verb, or no verb at all. A language
+ * with none of these set (Lastnu, built by its own rules) is left as it is.
+ */
+function recast(state, c) {
+    const syntax = state.syntax || {};
+    const itSubject = c.subject?.pron?.gloss === 'it' && !c.subject.and && !c.object;
+    const present = c.tense === 'PRS';
+    const indicative = (!c.mood || c.mood === 'IND') && !c.imperative && !c.infinitive;
+    const third = !c.subject?.pron || /^3/.test(c.subject.pron.person || '3');
+    // no verb "is": in the present, and for some only of a third person
+    const copulaFor = () => (!present || !indicative ? null
+        : syntax.copula === 'zero' || (syntax.copula === 'zero-third' && third) ? 'zero'
+            : syntax.copula === 'pronoun' ? 'pronoun' : null);
+    const withCopula = (k) => { const copula = copulaFor(); return copula ? { ...k, copula } : k; };
+
+    // "it rains"
+    const noun = WEATHER[c.verb];
+    if (noun && itSubject && indicative && syntax.weather && syntax.weather !== 'dummy') {
+        if (syntax.weather === 'bare') return { ...c, subject: null };
+        if (!lookup(state, noun)) return c;
+        if (syntax.weather === 'sky') return lookup(state, 'sky') ? { ...c, subject: bareNP('sky') } : c;
+        if (syntax.weather === 'cognate') return { ...c, subject: bareNP(noun) };
+        // thunder does not fall
+        const verb = syntax.weather === 'falls' && noun !== 'thunder' ? 'fall' : 'come';
+        return lookup(state, verb) ? { ...c, subject: bareNP(noun), verb } : c;
+    }
+
+    // "there is a house"
+    if (c.existential) {
+        if (syntax.existential === 'have') return { ...c, verb: 'have', subject: null, object: c.subject, existential: false };
+        return syntax.locative && syntax.locative !== 'be' && c.obliques.length && lookup(state, syntax.locative) ? { ...c, verb: syntax.locative } : c;
+    }
+
+    // "I have a dog"
+    if (c.verb === 'have' && indicative && syntax.possession && syntax.possession !== 'have' && hasThing(c.subject) && hasThing(c.object)
+        && !c.objectGap && !c.complement && !c.wh && !c.predicate && !c.said) {
+        const owned = c.object, owner = c.subject;
+        if (syntax.possession === 'comitative') return { ...c, verb: 'be', object: null, obliques: [{ prep: 'with', np: owned }, ...c.obliques] };
+        if (syntax.possession === 'genitive') {
+            if (owned.possessor || !owned.head) return c;
+            return withCopula({ ...c, verb: 'be', object: null, subject: { ...owned, det: null, possessor: owner } });
+        }
+        const front = syntax.possession === 'topic' ? { np: owner, role: 'subject', cases: ['NOM', 'ABS'], adp: null }
+            : { np: owner, role: 'oblique', cases: ['LOC', 'DAT'], adp: 'at' };
+        return withCopula({ ...c, verb: 'be', object: null, subject: owned, front });
+    }
+
+    if (c.verb !== 'be') return c;
+    const adj = c.predicate?.adj;
+    // "it is cold"
+    if (adj && itSubject && WEATHER_ADJS.has(adj) && indicative && syntax.weather && syntax.weather !== 'dummy') {
+        const sky = syntax.weather === 'sky' && lookup(state, 'sky');
+        c = { ...c, subject: sky ? bareNP('sky') : null };
+    }
+    if (adj || c.predicate?.np) {
+        if (adj && syntax.adjectivePredicate === 'verbal' && indicative && !c.wh && lookup(state, adj)) return { ...c, verb: adj, adjVerb: true };
+        return withCopula(c);
+    }
+    // being somewhere
+    if (c.obliques.length || c.wh === 'where' || c.adverbs.includes('here') || c.adverbs.includes('there')) {
+        if (syntax.locative && syntax.locative !== 'be') return lookup(state, syntax.locative) ? { ...c, verb: syntax.locative } : c;
+        return withCopula(c);
+    }
+    return c;
+}
+
+/** A clause said with no verb "be": nothing, or a pronoun for it, with "not" and a question ending as words. */
+function renderCopula(state, c, opts) {
+    const words = [];
+    const say = (gloss, shown, extra) => { const e = lookup(state, gloss); if (e) words.push(makeWord(state, e, null, shown, extra)); else opts.missing.add(gloss); };
+    if (c.neg) say('not', 'not');
+    if (c.copula === 'pronoun') say('that', 'COP', { verb: true });
+    if (c.question && state.syntax.polar === 'verb-suffix') say('question particle', 'Q');
+    return { words, verbAt: -1, incorporated: false, dropSubject: false, evidParticle: null, evidUnsaid: null };
+}
+
 /** One clause in one language: -> words in order. */
 /** Who a clause is about, for the pronouns of the next one: a pronoun's person, else a full noun phrase. */
 function subjectKey(c) {
@@ -3124,8 +3212,9 @@ function renderClause(state, c, opts) {
     // "let's": every "we" in the clause takes in the listener ("let's go to our house")
     if (c.hortative && (!opts.we || opts.we === 'auto')) opts = { ...opts, we: 'inclusive' };
     const syntax = state.syntax || {};
+    c = recast(state, c);
     const transitive = !!c.object;
-    const v = renderVerb(state, c, opts);
+    const v = c.copula ? renderCopula(state, c, opts) : renderVerb(state, c, opts);
     // a subject shared with the clause before is not said again
     let S = c.imperative || c.subjectShared || v.dropSubject ? [] : renderNP(state, c.subject, 'subject', { ...opts, transitive });
     /**
@@ -3145,7 +3234,8 @@ function renderClause(state, c, opts) {
     let P = [];
     if (c.predicate?.adj) {
         const say = (g) => { const e = lookup(state, g); return e ? makeWord(state, e, null, g) : (opts.missing.add(g), foreign(g)); };
-        P = [...(c.veryPredicate ? [say('very')] : []), say(c.predicate.adj)];
+        // an adjective that is the verb is said there, its "very" still beside it
+        P = [...(c.veryPredicate ? [say('very')] : []), ...(c.adjVerb ? [] : [say(c.predicate.adj)])];
         for (const m of c.predicate.more || []) P.push(say(m.link), say(m.adj));
     } else if (c.predicate?.np) P = renderNP(state, c.predicate.np, 'predicate', opts);
     const X = [];
@@ -3194,7 +3284,9 @@ function renderClause(state, c, opts) {
         if (syntax.question === 'final') words = [...words, wh];
         else { whFront = [wh, ...withAdj]; words = words.filter((w) => !withAdj.includes(w)); }
     }
-    words = [...whFront, ...adverbs, ...words];
+    // "at me", "as for me": the possessor first
+    const front = c.front ? renderNP(state, c.front.np, c.front.role, { ...opts, cases: c.front.cases, adp: c.front.adp }) : [];
+    words = [...whFront, ...adverbs, ...front, ...words];
     // an evidential particle: at the end, after the first word, or first (Tibetan, Quechua)
     if (v.evidParticle) {
         const { word, position } = v.evidParticle;
@@ -3328,6 +3420,7 @@ export function grammarNotes(state) {
     if (s.numeral === 'NNum') notes.push('numerals after the noun');
     if (s.demonstrative === 'NDem') notes.push('"this" and "that" after the noun');
     notes.push(describeArticles(cats));
+    notes.push(...describePredication(s));
     const md = describeMoods(cats);
     if (md) notes.push(md);
     const ev = describeEvidentials(cats);

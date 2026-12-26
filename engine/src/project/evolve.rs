@@ -18,6 +18,7 @@ use crate::rng::{derive_js, Rng};
 use crate::soundchange::apply::{diff_inventories, evolve_lexicon, inventory_from_lexicon, LexOpts as ApplyOpts};
 use crate::syntax::drift::{apply_syntax_changes, contact_weight, core_case_distinctness, plan_syntax_change};
 use crate::syntax::parameters::generate_syntax;
+use crate::syntax::predication::{generate_predication, plan_predication_change};
 use crate::types::{truthy, Categories, Entry, History, Inventory, Ph, Phonotactics, Rest, Rule, Word};
 use crate::fx::{IndexMap, IndexSet};
 use serde_json::{json, Map, Value};
@@ -253,7 +254,10 @@ fn build_proto_(names: &[String], config: &Map<String, Value>) -> Result<PState,
     st.set("stats", F::j(lex.stats.to_value()));
     st.set("character", F::j(character));
     st.set("paradigm", F::Par(Rc::new(par)));
-    st.set("syntax", F::j(serde_json::to_value(&syntax).unwrap()));
+    let mut syntax = serde_json::to_value(&syntax).unwrap();
+    // "be", "have" and the weather (syntax/predication.js), from their own stream
+    if let Some(m) = syntax.as_object_mut() { generate_predication(m, &mut rng!(seed, "proto", "predication"), cfgv.get("syntax")); }
+    st.set("syntax", F::j(syntax));
     st.set("erosion", F::j(er));
     Ok(st)
 }
@@ -280,6 +284,7 @@ pub struct EvOpts {
     pub standardised_at: Option<f64>,
     pub areal_features: Option<Vec<Value>>,
     pub syntax_rng: Option<Rng>,
+    pub predication_rng: Option<Rng>,
     pub areal_syntax: Vec<Value>,
     /// `settleKey`: the language's seed and roll (lexicon/settle.js)
     pub settle_key: Option<[String; 2]>,
@@ -658,6 +663,11 @@ pub fn evolve(parent: &PState, cs: &Value, opts: EvOpts) -> Result<PState, Strin
         let cc = core_case_distinctness(par.as_ref());
         syntax_changes = plan_syntax_change(sx.as_object(), ppar.as_deref(), cc.as_ref(), &mut srng, cs_num(cs, "from"), Some(to),
             numv(cs.get("rate")).unwrap_or(1.0), &opts.areal_syntax);
+        if let Some(mut prng) = opts.predication_rng {
+            syntax_changes.extend(plan_predication_change(sx.as_object(), &mut prng, cs_num(cs, "from"), Some(to), numv(cs.get("rate")).unwrap_or(1.0), &opts.areal_syntax));
+            let y = |v: &Value| v.get("year").and_then(|y| y.as_f64()).unwrap_or(f64::NAN);
+            syntax_changes.sort_by(|a, b| y(a).partial_cmp(&y(b)).unwrap_or(std::cmp::Ordering::Equal));
+        }
         syntax = apply_syntax_changes(sx.as_object(), &syntax_changes).map(Value::Object);
     }
 

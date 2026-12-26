@@ -747,6 +747,8 @@ fn render_verb(st: &TState, c: &V, opts: &Opts) -> VerbOut {
     if !gv.truthy() { return VerbOut { words, incorporated: false, drop_subject: false, evid_particle: None }; }
     let mut gloss = vs(&gv);
     let mut e = lookup(st, &gloss, Some("v"));
+    // an adjective as the verb takes the productive verb's endings
+    if c.get("adjVerb").truthy() { if let Some(a) = &e { let mut a = (**a).clone(); a.pos = "v".into(); a.class = None; e = Some(Rc::new(a)); } }
     let mut incorporated = false;
     let object = c.get("object");
     if e.is_some() && object.get("head").truthy() && !c.get("objectGap").truthy() && object.get("adjs").arr().map_or(0, |a| a.len()) == 0
@@ -965,15 +967,126 @@ fn subject_key(c: &V) -> Option<String> {
 }
 
 /// One clause in one language: its words in order.
-fn render_clause(st: &TState, c: &Obj, opts_in: &Opts) -> Vec<W> {
+const WEATHER_ADJS: [&str; 10] = ["cold", "hot", "warm", "cool", "windy", "dark", "cloudy", "sunny", "wet", "dry"];
+fn weather_noun(verb: &str) -> Option<&'static str> {
+    match verb { "rain (v)" | "rain" => Some("rain"), "snow (v)" | "snow" => Some("snow"), "thunder (v)" => Some("thunder"), "hail (v)" => Some("hail"), _ => None }
+}
+fn bare_np(head: &str) -> Obj {
+    jo!("det": "def", "num": V::Null, "quant": V::Null, "adjs": Arr::default(), "head": head, "pron": V::Null, "possessor": V::Null, "plural": false, "and": V::Null, "proper": V::Null)
+}
+fn has_thing(np: &V) -> bool { np.truthy() && ["head", "pron", "proper", "unknown"].iter().any(|k| np.get(k).truthy()) }
+/// `{ ...c, k: v, ... }`
+fn with(c: &Obj, set: &[(&str, V)]) -> Obj { let o = c.spread(); for (k, v) in set { o.set(k, v.clone()); } o }
+
+/// A clause of being, having or weather recast as this language says it (translate.js `recast`).
+fn recast(st: &TState, c: &Obj) -> Obj {
+    let syn = |k: &str| st.syn(k).filter(|v| !v.is_empty());
     let cv = V::O(c.clone());
+    let subject = cv.get("subject");
+    let verb = cv.get("verb");
+    let verb_s = verb.as_str().unwrap_or("").to_string();
+    let it_subject = subject.get("pron").get("gloss").as_str() == Some("it") && !subject.get("and").truthy() && !cv.get("object").truthy();
+    let present = cv.get("tense").as_str() == Some("PRS");
+    let mood = cv.get("mood");
+    let indicative = (!mood.truthy() || mood.as_str() == Some("IND")) && !cv.get("imperative").truthy() && !cv.get("infinitive").truthy();
+    let person = subject.get("pron").get("person");
+    let third = !subject.get("pron").truthy() || !person.truthy() || vs(&person).starts_with('3');
+    let copula_for = || -> Option<&'static str> {
+        if !present || !indicative { return None; }
+        match syn("copula") { Some("zero") => Some("zero"), Some("zero-third") if third => Some("zero"), Some("pronoun") => Some("pronoun"), _ => None }
+    };
+    let with_copula = |k: Obj| -> Obj { match copula_for() { Some(cp) => with(&k, &[("copula", V::s(cp))]), None => k } };
+    let has = |g: &str| lookup(st, g, None).is_some();
+
+    // "it rains"
+    if let Some(noun) = weather_noun(&verb_s) {
+        if it_subject && indicative {
+            if let Some(w) = syn("weather").filter(|w| *w != "dummy") {
+                if w == "bare" { return with(c, &[("subject", V::Null)]); }
+                if !has(noun) { return c.clone(); }
+                if w == "sky" { return if has("sky") { with(c, &[("subject", V::O(bare_np("sky")))]) } else { c.clone() }; }
+                if w == "cognate" { return with(c, &[("subject", V::O(bare_np(noun)))]); }
+                let v = if w == "falls" && noun != "thunder" { "fall" } else { "come" };
+                return if has(v) { with(c, &[("subject", V::O(bare_np(noun))), ("verb", V::s(v))]) } else { c.clone() };
+            }
+        }
+    }
+
+    // "there is a house"
+    let obliques = cv.get("obliques").arr().map(|a| a.items()).unwrap_or_default();
+    let locative = syn("locative").filter(|l| *l != "be");
+    if cv.get("existential").truthy() {
+        if syn("existential") == Some("have") { return with(c, &[("verb", V::s("have")), ("subject", V::Null), ("object", subject.clone()), ("existential", V::B(false))]); }
+        return match locative { Some(l) if !obliques.is_empty() && has(l) => with(c, &[("verb", V::s(l))]), _ => c.clone() };
+    }
+
+    // "I have a dog"
+    let object = cv.get("object");
+    if verb_s == "have" && indicative && has_thing(&subject) && has_thing(&object) && !cv.get("objectGap").truthy() && !cv.get("complement").truthy()
+        && !cv.get("wh").truthy() && !cv.get("predicate").truthy() && !cv.get("said").truthy() {
+        if let Some(p) = syn("possession").filter(|p| *p != "have") {
+            if p == "comitative" {
+                let mut ob = vec![V::O(jo!("prep": "with", "np": object.clone()))];
+                ob.extend(obliques.iter().cloned());
+                return with(c, &[("verb", V::s("be")), ("object", V::Null), ("obliques", V::A(Arr(Rc::new(RefCell::new(ob)))))]);
+            }
+            if p == "genitive" {
+                if object.get("possessor").truthy() || !object.get("head").truthy() { return c.clone(); }
+                let owned = with(object.obj().expect("an object"), &[("det", V::Null), ("possessor", subject.clone())]);
+                return with_copula(with(c, &[("verb", V::s("be")), ("object", V::Null), ("subject", V::O(owned))]));
+            }
+            let front = if p == "topic" { jo!("np": subject.clone(), "role": "subject", "cases": "NOM,ABS", "adp": V::Null) }
+                else { jo!("np": subject.clone(), "role": "oblique", "cases": "LOC,DAT", "adp": "at") };
+            return with_copula(with(c, &[("verb", V::s("be")), ("object", V::Null), ("subject", object.clone()), ("front", V::O(front))]));
+        }
+    }
+
+    if verb_s != "be" { return c.clone(); }
+    let adj = cv.get("predicate").get("adj");
+    let mut c = c.clone();
+    // "it is cold"
+    if adj.truthy() && it_subject && adj.as_str().is_some_and(|a| WEATHER_ADJS.contains(&a)) && indicative {
+        if let Some(w) = syn("weather").filter(|w| *w != "dummy") {
+            let subject = if w == "sky" && has("sky") { V::O(bare_np("sky")) } else { V::Null };
+            c = with(&c, &[("subject", subject)]);
+        }
+    }
+    if adj.truthy() || cv.get("predicate").get("np").truthy() {
+        if adj.truthy() && syn("adjectivePredicate") == Some("verbal") && indicative && !cv.get("wh").truthy() && adj.as_str().is_some_and(&has) {
+            return with(&c, &[("verb", adj.clone()), ("adjVerb", V::B(true))]);
+        }
+        return with_copula(c);
+    }
+    // being somewhere
+    let adverbs = cv.get("adverbs").arr().map(|a| a.items()).unwrap_or_default();
+    if !obliques.is_empty() || cv.get("wh").as_str() == Some("where") || adverbs.iter().any(|a| a.as_str() == Some("here") || a.as_str() == Some("there")) {
+        if let Some(l) = locative { return if has(l) { with(&c, &[("verb", V::s(l))]) } else { c }; }
+        return with_copula(c);
+    }
+    c
+}
+
+/// A clause said with no verb "be": nothing, or a pronoun for it, with "not" and a question ending as words.
+fn render_copula(st: &TState, c: &V, opts: &Opts) -> VerbOut {
+    let mut words: Vec<W> = vec![];
+    let mut say = |gloss: &str, shown: &str, verb: bool| match lookup(st, gloss, None) { Some(e) => words.push(make_word(st, &e, None, shown, verb)), None => opts.miss(gloss) };
+    if c.get("neg").truthy() { say("not", "not", false); }
+    if c.get("copula").as_str() == Some("pronoun") { say("that", "COP", true); }
+    if c.get("question").truthy() && st.syn("polar") == Some("verb-suffix") { say("question particle", "Q", false); }
+    VerbOut { words, incorporated: false, drop_subject: false, evid_particle: None }
+}
+
+fn render_clause(st: &TState, c: &Obj, opts_in: &Opts) -> Vec<W> {
+    let c = &recast(st, c);
+    let cv = V::O(c.clone());
+
     let c = &cv;
     let mut opts = opts_in.clone();
     if c.get("hortative").truthy() && (opts.we.is_empty() || opts.we == "auto") { opts.we = "inclusive".into(); }
     let opts = &opts;
     let syn = |k: &str| st.syn(k);
     let transitive = c.get("object").truthy();
-    let v = render_verb(st, c, opts);
+    let v = if c.get("copula").truthy() { render_copula(st, c, opts) } else { render_verb(st, c, opts) };
     let mut s_words: Vec<W> = if c.get("imperative").truthy() || c.get("subjectShared").truthy() || v.drop_subject { vec![] } else {
         let mut o = opts.clone();
         o.transitive = transitive;
@@ -1000,7 +1113,8 @@ fn render_clause(st: &TState, c: &Obj, opts_in: &Opts) -> Vec<W> {
     if predicate.get("adj").truthy() {
         let say = |g: &V| -> W { let g = vs(g); match lookup(st, &g, None) { Some(e) => make_word(st, &e, None, &g, false), None => { opts.miss(&g); foreign(&g) } } };
         if c.get("veryPredicate").truthy() { p_words.push(say(&V::s("very"))); }
-        p_words.push(say(&predicate.get("adj")));
+        // an adjective that is the verb is said there, its "very" still beside it
+        if !c.get("adjVerb").truthy() { p_words.push(say(&predicate.get("adj"))); }
         for m in predicate.get("more").arr().map(|a| a.items()).unwrap_or_default() {
             let a = say(&m.get("link"));
             let b = say(&m.get("adj"));
@@ -1064,6 +1178,12 @@ fn render_clause(st: &TState, c: &Obj, opts_in: &Opts) -> Vec<W> {
     }
     let mut all = wh_front;
     all.extend(adverbs);
+    // "at me", "as for me": the possessor first
+    let front = c.get("front");
+    if front.truthy() {
+        let cases: Vec<String> = vs(&front.get("cases")).split(',').map(String::from).collect();
+        all.extend(render_np(st, &front.get("np"), &vs(&front.get("role")), &opts.with_cases(Some(cases), front.get("adp"))));
+    }
     all.extend(words);
     let mut words = all;
     if let Some((word, position)) = &v.evid_particle {
@@ -1222,6 +1342,7 @@ pub fn grammar_notes(st: &TState) -> Vec<String> {
     if ss("numeral") == Some("NNum") { notes.push("numerals after the noun".into()); }
     if ss("demonstrative") == Some("NDem") { notes.push("\"this\" and \"that\" after the noun".into()); }
     notes.push(describe_articles(cats));
+    notes.extend(crate::syntax::predication::describe_predication(st.syntax_json.as_object()));
     let md = describe_moods(cats);
     if !md.is_empty() { notes.push(md); }
     let ev = describe_evidentials(cats);
