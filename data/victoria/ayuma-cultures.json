@@ -1,0 +1,139 @@
+{
+  "note": "Which chart language each Ayuma culture of DJ's Victoria 3 mod speaks at its 1586 start. Entries with claudesPick are Claude's guess: change the language here and rerun npm run victoria.",
+  "year": 1586,
+  "cultures": {
+    "acranan": {
+      "language": "acranan"
+    },
+    "aiisaran": {
+      "language": "aiisaran"
+    },
+    "astarii": {
+      "language": "varer",
+      "claudesPick": "the chart's Astarii had broken up by 1586; Varer is one of its two daughters"
+    },
+    "cicaecu": {
+      "language": "cicaecu"
+    },
+    "delare": {
+      "language": "delare"
+    },
+    "ealdorii": {
+      "language": "ealdorii"
+    },
+    "easuhuran": {
+      "language": "easuhuran"
+    },
+    "elenin": {
+      "language": "elenin"
+    },
+    "emaran": {
+      "language": "emaran"
+    },
+    "esereign": {
+      "language": "urbiqu",
+      "claudesPick": "the chart's Eserign had broken up by 1586; Urbiqu is one of its two daughters"
+    },
+    "estijan": {
+      "language": "estijan"
+    },
+    "fermorian": {
+      "language": "fermorian"
+    },
+    "hadan": {
+      "language": "hadan"
+    },
+    "hanteri": {
+      "language": "hanteri"
+    },
+    "healderem": {
+      "language": "healderem"
+    },
+    "hiliyite": {
+      "language": "hiliyite"
+    },
+    "iapiam": {
+      "language": "iapima"
+    },
+    "ilicuhan": {
+      "language": "easuhuran",
+      "claudesPick": "no language of that name on the chart; official language of Ilicuhe"
+    },
+    "kaalsite": {
+      "language": "kaalsite"
+    },
+    "kinsam": {
+      "language": "kinsamfer"
+    },
+    "kutone": {
+      "language": "kutone"
+    },
+    "loghmi": {
+      "language": "loghmi"
+    },
+    "lycroan": {
+      "language": "lycroan"
+    },
+    "lydroan": {
+      "language": "lydroan"
+    },
+    "marame": {
+      "language": "marame"
+    },
+    "merelan": {
+      "language": "ersuckl",
+      "claudesPick": "official language of Merela Sta, where most of them live"
+    },
+    "paditor": {
+      "language": "paditoran"
+    },
+    "praesyuan": {
+      "language": "fravala",
+      "claudesPick": "official language of Praesyu, where most of them live"
+    },
+    "rakoka": {
+      "language": "rakoka"
+    },
+    "rnerwy": {
+      "language": "rnerwy"
+    },
+    "rozoan": {
+      "language": "rozoans"
+    },
+    "rterrider": {
+      "language": "bewilojega",
+      "claudesPick": "the chart's Rterrider had broken up by 1586; Bewilojega is one of its daughters"
+    },
+    "seljan": {
+      "language": "seljan"
+    },
+    "sianan": {
+      "language": "sianan"
+    },
+    "syrceall": {
+      "language": "syrceall"
+    },
+    "tybard": {
+      "language": "tybardan"
+    },
+    "ukhdari": {
+      "language": "ukhdari"
+    },
+    "uularini": {
+      "language": "uularin"
+    },
+    "vascohn": {
+      "language": "vascohn"
+    },
+    "verusan": {
+      "language": "verusan"
+    },
+    "yaxutan": {
+      "language": "ioithin",
+      "claudesPick": "official language of Yaxuto"
+    },
+    "zenashan": {
+      "language": "zenashan"
+    }
+  }
+}
