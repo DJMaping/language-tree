@@ -17,7 +17,9 @@
 //! So every matcher is expanded against the stage's actual inventory into an
 //! explicit segment set. `[C,stop,-voice] > [+voice] / V _ V` becomes
 //!
+//! ```text
 //!     {p, t, k} => {b, d, ɡ} / {a, e, i, o, u} _ {a, e, i, o, u}
+//! ```
 //!
 //! which is always valid Lexurgy, is unambiguous, and says exactly what the rule
 //! did in this language. It is more verbose and it cannot be wrong.
