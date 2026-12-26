@@ -45,18 +45,36 @@
     "standardisedAt": -207,
     "standardisedAtBy": "wiki: Dahe (the Dehlan standardisation of the Dahen script, 207 BFA)",
     "areas": {
+      "gyua-dahen": {"since":1500,"genitive":"GenN"},
+      "faigan": {"since":1500,"genitive":"GenN"},
+      "wan": {"since":1500,"numeral":"NNum"},
+      "hian": {"since":1500,"demonstrative":"DemN","copula":"verb"},
+      "oulaonese": {"since":1500,"demonstrative":"DemN","negation":"double"},
+      "xin-kuriang": {"since":1500,"demonstrative":"DemN"},
+      "ashi-ywa": {"since":1500,"demonstrative":"DemN"},
       "lirali": {"since":1500,"demonstrative":"DemN"},
+      "kwan": {"since":1500,"demonstrative":"DemN"},
+      "liahou": {"since":1500,"demonstrative":"DemN","copula":"verb"},
       "tivela": {"since":1500,"demonstrative":"DemN"},
+      "shianwu": {"since":1500,"demonstrative":"DemN"},
       "baleen": {"since":1500,"demonstrative":"DemN"},
       "troyssau": {"since":1500,"demonstrative":"DemN"},
       "liuro": {"since":1500,"demonstrative":"DemN"},
       "ginupun": {"since":1500,"demonstrative":"DemN"},
+      "zaahr": {"since":1500,"demonstrative":"DemN"},
       "beluue": {"since":1500,"demonstrative":"DemN"},
+      "tanglea": {"since":1500,"demonstrative":"DemN"},
+      "kammai": {"since":1500,"demonstrative":"DemN"},
+      "jeha": {"since":1500,"demonstrative":"DemN"},
       "agai": {"since":1500,"negation":"double"},
+      "oucuo": {"since":1500,"negation":"double"},
+      "rickeic": {"since":1500,"negation":"double"},
       "northeastern-dahen": {"since":1500,"copula":"verb"},
-      "hian": {"since":1500,"copula":"verb"},
-      "liahou": {"since":1500,"copula":"verb"},
-      "secssu": {"since":1500,"demonstrative":"DemN"}
+      "huouo": {"since":1500,"adjectivePredicate":"verbal"},
+      "khela": {"since":1500,"adjectivePredicate":"verbal"},
+      "hwewei-kaastini": {"since":1500,"adposition":"postposition"},
+      "ururo": {"since":1500,"numeral":"NumN","negation":"double"},
+      "secssu": {"since":1500,"negation":"double"}
     }
   },
 
@@ -95,24 +113,37 @@
     "consonantTarget": 26,
     "consonantTargetNote": "Claude's pick, 15 Oct 2026 (DJ: \"you pick\"): the big canon families stay near what their names use, the small ones go Polynesian-sized, so the families together come near Earth's spread (WALS 1A). Change freely.",
     "areas": {
-      "iroan": {"since":1500,"order":"SOV","demonstrative":"DemN","headFinal":true},
-      "hujan": {"since":1500,"demonstrative":"DemN"},
+      "kizuran-estijan": {"since":1500,"genitive":"GenN"},
+      "danocian": {"since":1500,"numeral":"NumN"},
+      "hujan": {"since":1500,"demonstrative":"DemN","negation":"double"},
+      "iroan": {"since":1500,"demonstrative":"DemN"},
       "canldivese": {"since":1500,"copula":"verb","adjectivePredicate":"verbal"},
-      "eosl": {"since":1500,"order":"SOV","headFinal":true},
-      "hkuqoan": {"since":1500,"order":"SOV","headFinal":true},
-      "acranan": {"since":1500,"numeral":"NNum","demonstrative":"DemN"},
-      "rozoans": {"since":1500,"numeral":"NNum"},
-      "ersuckl": {"since":1500,"numeral":"NNum"},
-      "ioithin": {"since":1500,"numeral":"NNum"},
+      "eosl": {"since":1500,"adposition":"preposition","copula":"verb"},
+      "jshainian": {"since":1500,"adposition":"preposition"},
+      "heoan": {"since":1500,"adjectivePredicate":"copula"},
+      "verusan": {"since":1500,"adposition":"postposition"},
+      "lydroan": {"since":1500,"genitive":"GenN"},
+      "high-verusan": {"since":1500,"genitive":"GenN"},
+      "ioithin": {"since":1500,"genitive":"GenN"},
+      "ersuckl": {"since":1500,"numeral":"NumN"},
+      "acranan": {"since":1500,"demonstrative":"DemN"},
       "easuhuran": {"since":1500,"demonstrative":"DemN"},
+      "elenin": {"since":1500,"demonstrative":"DemN"},
+      "rnerwy": {"since":1500,"demonstrative":"DemN","adjectivePredicate":"verbal"},
       "ukhdari": {"since":1500,"copula":"zero","adjectivePredicate":"verbal"},
-      "paditoran": {"since":1500,"copula":"zero"},
+      "paditoran": {"since":1500,"copula":"zero","adjectivePredicate":"verbal"},
+      "tybardan": {"since":1500,"copula":"zero","adjectivePredicate":"verbal"},
+      "uularin": {"since":1500,"copula":"zero"},
+      "eldjan": {"since":1500,"copula":"zero"},
       "aiisaran": {"since":1500,"adjectivePredicate":"verbal"},
       "ealdorii": {"since":1500,"adjectivePredicate":"verbal"},
-      "tybardan": {"since":1500,"adjectivePredicate":"verbal"},
       "fravala": {"since":1500,"adjectivePredicate":"verbal"},
       "sianan": {"since":1500,"existential":"be"},
-      "aplasian-creole": {"since":1500,"copula":"zero"}
+      "taoisian": {"since":1500,"copula":"verb"},
+      "aplasian-creole": {"since":1500,"copula":"zero"},
+      "raledrian": {"since":1500,"adjectivePredicate":"verbal"},
+      "hiwushi": {"since":1500,"adposition":"preposition"},
+      "isarian": {"since":1500,"genitive":"NGen","adjectivePredicate":"verbal"}
     }
   },
 
@@ -128,13 +159,20 @@
     "consonantTarget": 22,
     "consonantTargetNote": "Claude's pick, 15 Oct 2026 (DJ: \"you pick\"): the big canon families stay near what their names use, the small ones go Polynesian-sized, so the families together come near Earth's spread (WALS 1A). Change freely.",
     "areas": {
-      "terressin": {"since":1500,"numeral":"NumN","copula":"verb","adjectivePredicate":"copula"},
+      "heisan": {"since":1500,"numeral":"NumN"},
+      "asturian": {"since":1500,"adposition":"preposition"},
+      "terressin": {"since":1500,"adposition":"preposition","numeral":"NumN","copula":"verb","adjectivePredicate":"copula"},
+      "mwunwu": {"since":1500,"genitive":"GenN"},
+      "khweham": {"since":1500,"genitive":"GenN","demonstrative":"DemN"},
       "feian": {"since":1500,"numeral":"NumN","copula":"verb"},
-      "bayudaiar": {"since":1500,"negation":"after"},
+      "bayudaiar": {"since":1500,"negation":"after","copula":"verb","adjectivePredicate":"copula"},
+      "jathuan": {"since":1500,"negation":"after"},
       "yetyialo-asturian": {"since":1500,"negation":"after"},
+      "arten": {"since":1500,"copula":"verb","adjectivePredicate":"copula"},
       "othyan": {"since":1500,"copula":"verb","adjectivePredicate":"copula"},
-      "arten": {"since":1500,"adjectivePredicate":"copula"},
-      "hunakwe-taldi": {"since":1500,"existential":"be"}
+      "mahana-arten": {"since":1500,"adjectivePredicate":"copula"},
+      "hunakwe-taldi": {"since":1500,"existential":"be"},
+      "taldi": {"since":1500,"demonstrative":"NDem","negation":"after"}
     }
   },
 
@@ -186,9 +224,10 @@
     "consonantTarget": 15,
     "consonantTargetNote": "Claude's pick, 15 Oct 2026 (DJ: \"you pick\"): the big canon families stay near what their names use, the small ones go Polynesian-sized, so the families together come near Earth's spread (WALS 1A). Change freely.",
     "areas": {
-      "loghmi": {"since":1500,"copula":"zero"},
-      "urbiqu": {"since":1500,"adjectivePredicate":"verbal"},
-      "ikzen": {"since":1500,"existential":"be"}
+      "ikzen": {"since":1500,"numeral":"NumN","demonstrative":"DemN","existential":"be"},
+      "lyeiryal-ikzen": {"since":1500,"numeral":"NumN"},
+      "loghmi": {"since":1500,"demonstrative":"DemN","copula":"zero"},
+      "urbiqu": {"since":1500,"adjectivePredicate":"verbal"}
     }
   },
 
@@ -229,15 +268,12 @@
     "consonantTarget": 26,
     "consonantTargetNote": "Claude's pick, 15 Oct 2026 (DJ: \"you pick\"): the big canon families stay near what their names use, the small ones go Polynesian-sized, so the families together come near Earth's spread (WALS 1A). Change freely.",
     "areas": {
-      "taingesez": {"since":1500,"numeral":"NumN","existential":"be"},
       "otiirican": {"since":1500,"copula":"verb"},
-      "kusiernian": {"since":1500,"order":"VSO","numeral":"NNum","headFinal":false},
-      "sivosan": {"since":1500,"numeral":"NumN"},
-      "trian": {"since":1500,"numeral":"NumN"},
-      "jiloth-inanian": {"since":1500,"numeral":"NumN"},
-      "vesozatan": {"since":1500,"demonstrative":"DemN"},
+      "taingesez": {"since":1500,"existential":"be"},
+      "vesozatan": {"since":1500,"adposition":"preposition","numeral":"NNum"},
+      "lierin": {"since":1500,"genitive":"GenN"},
+      "inanian": {"since":1500,"copula":"verb","adjectivePredicate":"verbal","existential":"be"},
       "ozinian": {"since":1500,"copula":"verb"},
-      "inanian": {"since":1500,"adjectivePredicate":"verbal","existential":"be"},
       "seytinemasi": {"since":1500,"existential":"be"}
     }
   },
@@ -258,9 +294,9 @@
     "consonantTarget": 21,
     "consonantTargetNote": "Claude's pick, 15 Oct 2026 (DJ: \"you pick\"): the big canon families stay near what their names use, the small ones go Polynesian-sized, so the families together come near Earth's spread (WALS 1A). Change freely.",
     "areas": {
-      "suenan": {"since":1500,"numeral":"NNum"},
-      "sanagaran": {"since":1500,"adjectivePredicate":"verbal","existential":"be"},
-      "ayrean": {"since":1500,"genitive":"GenN","existential":"be"}
+      "sanagaran": {"since":1500,"adposition":"postposition","numeral":"NumN","adjectivePredicate":"verbal","existential":"be"},
+      "suenan": {"since":1500,"demonstrative":"NDem","adjectivePredicate":"verbal"},
+      "ayrean": {"since":1500,"existential":"be"}
     }
   },
 
@@ -283,10 +319,13 @@
     "consonantTarget": 16,
     "consonantTargetNote": "Claude's pick, 15 Oct 2026 (DJ: \"you pick\"): the big canon families stay near what their names use, the small ones go Polynesian-sized, so the families together come near Earth's spread (WALS 1A). Change freely.",
     "areas": {
-      "sunsokuan": {"since":1500,"negation":"after","locative":"stand"},
-      "sursian": {"since":1500,"numeral":"NumN","copula":"pronoun"},
-      "lhicurai": {"since":1500,"copula":"pronoun","existential":"be"},
-      "mihkose-sursian": {"since":1500,"existential":"be"}
+      "sunsokuan": {"since":1500,"genitive":"NGen","demonstrative":"NDem","negation":"after","locative":"stand"},
+      "lhicurai": {"since":1500,"genitive":"GenN","copula":"pronoun","existential":"be"},
+      "aksalshai": {"since":1500,"numeral":"NumN"},
+      "quidican": {"since":1500,"numeral":"NumN"},
+      "sursian": {"since":1500,"copula":"pronoun"},
+      "mihkose-sursian": {"since":1500,"existential":"be"},
+      "ashani": {"since":1500,"adposition":"preposition","numeral":"NNum","demonstrative":"NDem","copula":"verb"}
     }
   },
 
@@ -310,8 +349,8 @@
     "consonantTarget": 11,
     "consonantTargetNote": "Claude's pick, 15 Oct 2026 (DJ: \"you pick\"): the big canon families stay near what their names use, the small ones go Polynesian-sized, so the families together come near Earth's spread (WALS 1A). Change freely.",
     "areas": {
-      "iainoan": {"since":1500,"demonstrative":"NDem"},
-      "eina-iainoan": {"since":1500,"copula":"zero","adjectivePredicate":"verbal"}
+      "iainoan": {"since":1500,"adposition":"postposition","demonstrative":"NDem","adjectivePredicate":"verbal"},
+      "eina-iainoan": {"since":1500,"adposition":"postposition","numeral":"NNum","copula":"zero","adjectivePredicate":"verbal"}
     }
   },
 
@@ -334,9 +373,8 @@
     "consonantTarget": 12,
     "consonantTargetNote": "Claude's pick, 15 Oct 2026 (DJ: \"you pick\"): the big canon families stay near what their names use, the small ones go Polynesian-sized, so the families together come near Earth's spread (WALS 1A). Change freely.",
     "areas": {
-      "mihilian": {"since":1500,"demonstrative":"DemN"},
-      "ilarara-desakian": {"since":1500,"numeral":"NumN"},
-      "verstian": {"since":1500,"demonstrative":"NDem"},
+      "mihilian": {"since":1500,"numeral":"NumN","copula":"pronoun"},
+      "desakian": {"since":1500,"genitive":"GenN","numeral":"NNum"},
       "yerural-iarevan": {"since":1500,"existential":"be"},
       "hyian": {"since":1500,"locative":"live"}
     }
@@ -358,7 +396,10 @@
     "consonantTarget": 20,
     "consonantTargetNote": "Claude's pick, 15 Oct 2026 (DJ: \"you pick\"): the big canon families stay near what their names use, the small ones go Polynesian-sized, so the families together come near Earth's spread (WALS 1A). Change freely.",
     "areas": {
-      "dorimian": {"since":1500,"numeral":"NumN","adjectivePredicate":"copula"}
+      "dorimian": {"since":1500,"adposition":"postposition","numeral":"NumN","adjectivePredicate":"copula"},
+      "anymnan": {"since":1500,"demonstrative":"DemN"},
+      "finaean": {"since":1500,"genitive":"GenN","demonstrative":"DemN"},
+      "onphellan": {"since":1500,"demonstrative":"DemN"}
     }
   },
 
@@ -388,11 +429,13 @@
     "consonantTarget": 22,
     "consonantTargetNote": "Claude's pick, 15 Oct 2026 (DJ: \"you pick\"): the big canon families stay near what their names use, the small ones go Polynesian-sized, so the families together come near Earth's spread (WALS 1A). Change freely.",
     "areas": {
-      "hyelenian": {"since":1500,"order":"SOV","genitive":"NGen","adjectivePredicate":"copula","headFinal":true},
-      "toroait": {"since":1500,"demonstrative":"NDem","negation":"before","existential":"be"},
-      "mylanese": {"since":1500,"adjectivePredicate":"copula","locative":"live"},
+      "hyelenian": {"since":1500,"adposition":"postposition","numeral":"NNum","adjectivePredicate":"copula"},
+      "mylanese": {"since":1500,"demonstrative":"DemN","adjectivePredicate":"copula","locative":"live"},
+      "toroait": {"since":1500,"demonstrative":"DemN","negation":"before","existential":"be"},
+      "hehu-tauber": {"since":1500,"demonstrative":"DemN","negation":"before","adjectivePredicate":"copula","existential":"be"},
       "tauber": {"since":1500,"adjectivePredicate":"copula"},
-      "hehu-tauber": {"since":1500,"adjectivePredicate":"copula","existential":"be"}
+      "dalaleru-mylanese": {"since":1500,"adjectivePredicate":"copula"},
+      "gngikzara-mylanese": {"since":1500,"adjectivePredicate":"copula"}
     }
   },
 
@@ -417,11 +460,11 @@
     "consonantTarget": 21,
     "consonantTargetNote": "Claude's pick, 15 Oct 2026 (DJ: \"you pick\"): the big canon families stay near what their names use, the small ones go Polynesian-sized, so the families together come near Earth's spread (WALS 1A). Change freely.",
     "areas": {
-      "sadainite": {"since":1500,"order":"SVO","numeral":"NumN","existential":"be","locative":"stand","headFinal":false},
-      "ocunese": {"since":1500,"numeral":"NumN","adjectivePredicate":"verbal"},
-      "vekura-ocunese": {"since":1500,"numeral":"NumN"},
-      "selajan": {"since":1500,"negation":"after"},
-      "vayvelean": {"since":1500,"adjectivePredicate":"verbal","locative":"stand"}
+      "selajan": {"since":1500,"negation":"after","adjectivePredicate":"verbal"},
+      "vekura-ocunese": {"since":1500,"copula":"verb"},
+      "vayvelean": {"since":1500,"adjectivePredicate":"verbal","locative":"stand"},
+      "ocunese": {"since":1500,"adjectivePredicate":"verbal"},
+      "sadainite": {"since":1500,"existential":"be","locative":"stand"}
     }
   },
 

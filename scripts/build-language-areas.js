@@ -45,7 +45,8 @@ if (process.argv[2] === '--syntax') {
         out[id] = syntax;
     }
     world.save();
-    process.stdout.write(`@@${JSON.stringify(out)}`);
+    // (exit only once the pipe has taken it all: a big family's answer was cut short)
+    await new Promise((done) => process.stdout.write(`@@${JSON.stringify(out)}`, done));
     process.exit(0);
 }
 
@@ -75,11 +76,13 @@ async function syntaxNow() {
  * 120A, the same two distance bands: unrelated neighbours agree 14 points more
  * often than unrelated strangers; Andah had 10, unevenly). A choice Andah's
  * neighbours already shared as much as Earth's (adpositions, adjectives,
- * relative clauses, questions, possession, weather) is left alone.
+ * relative clauses, questions, possession, weather) is left alone. Word order
+ * itself is left to each family's own history (syntax/drift.js): a language
+ * born two centuries ago does not turn its sentences round to match its area.
  */
 const CHOICES = {
-    order: 0.3, adposition: 0, adjective: 0, genitive: 0.08, relative: 0, numeral: 0.4, demonstrative: 0.2,
-    polar: 0, negation: 0.3, copula: 0.25, possession: 0, weather: 0, adjectivePredicate: 0.3, existential: 0.3, locative: 0.2,
+    order: 0, adposition: 0.2, adjective: 0, genitive: 0.2, relative: 0, numeral: 0.6, demonstrative: 0.45,
+    polar: 0, negation: 0.5, copula: 0.5, possession: 0, weather: 0, adjectivePredicate: 0.55, existential: 0.3, locative: 0.2,
 };
 const AREAS = 14;
 /** When the areas are taken to have formed: the chart's long contacts, before the present. */

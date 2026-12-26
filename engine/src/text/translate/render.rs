@@ -1138,7 +1138,14 @@ fn render_clause(st: &TState, c: &Obj, opts_in: &Opts) -> Vec<W> {
         let adp = prep_adp(&prep, &p);
         x_words.extend(render_np(st, &np, "oblique", &opts.with_cases(cases, adp)));
     }
-    if let Some(said) = c.get("said").obj() { x_words.extend(render_clause(st, said, opts)); }
+    // but where the word that opens it comes first in a verb-last language, it is put after the verb that says (Persian ke, Hindi ki)
+    let mut after: Vec<W> = vec![];
+    if let Some(said) = c.get("said").obj() {
+        let how = complementiser_for(st);
+        let order = st.syntax_json.get("order").and_then(|o| o.as_str()).unwrap_or("").to_string();
+        let out = how.get("word").truthy() && !how.get("final").truthy() && !said.get("wh").truthy() && matches!(order.as_str(), "SOV" | "OSV" | "OVS");
+        if out { after = render_clause(st, said, opts); } else { x_words.extend(render_clause(st, said, opts)); }
+    }
     for sc in c.get("scores").arr().map(|a| a.items()).unwrap_or_default() { x_words.push(proper(&vs(&sc))); }
     if let Some(purpose) = c.get("purpose").obj() {
         let pw = render_clause(st, purpose, opts);
@@ -1222,6 +1229,7 @@ fn render_clause(st: &TState, c: &Obj, opts_in: &Opts) -> Vec<W> {
     if let Some(d) = &opts.discourse { if !c.get("imperative").truthy() { *d.borrow_mut() = subject_key(c); } }
     pre.extend(words);
     pre.extend(post);
+    pre.extend(after);
     pre
 }
 

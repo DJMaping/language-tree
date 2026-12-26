@@ -127,7 +127,16 @@ export function areaChanges(syntax, area, { from, to } = {}, done = []) {
     if (!syntax || !area || (to ?? from) < area.since) return [];
     // an area's way comes after anything the family had already done with that choice
     const year = (key) => Math.max(area.since, from, ...done.filter((c) => c.parameter === key).map((c) => c.year));
-    return Object.entries(area)
+    const wanted = { ...area };
+    // verb before object all but rules out "that" closing its clause or "than" after the standard (Dryer; Greenberg 22)
+    if (area.order?.startsWith('V') || area.order === 'SVO') {
+        if (syntax.complementiser === 'final') wanted.complementiser = 'initial';
+        if (syntax.comparative === 'standard-marker-adjective') wanted.comparative = 'adjective-marker-standard';
+    }
+    // nor does contact easily give a verb-object language postpositions, or the reverse (WALS 85A by 83A: 8% and 3%)
+    const vo = /^V|^SVO$/.test(wanted.order ?? syntax.order ?? '');
+    if (wanted.adposition === (vo ? 'postposition' : 'preposition')) delete wanted.adposition;
+    return Object.entries(wanted)
         .filter(([key, value]) => key !== 'since' && key !== 'headFinal' && syntax[key] !== value)
         .map(([key, value]) => ({
             year: year(key), parameter: key, from: syntax[key], to: value, cause: 'areal',

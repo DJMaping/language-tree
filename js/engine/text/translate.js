@@ -3248,7 +3248,13 @@ function renderClause(state, c, opts) {
         X.push(...renderNP(state, np, 'oblique', { ...opts, cases, adp: p.adp }));
     }
     // what is said or thought, after the rest of what the verb governs (and so, in a verb-final language, before the verb: Japanese ... to itta)
-    if (c.said) X.push(...renderClause(state, c.said, opts));
+    // but where the word that opens it comes first in a verb-last language, it is put after the verb that says (Persian ke, Hindi ki)
+    let after = null;
+    if (c.said) {
+        const how = complementiserFor(state);
+        if (how.word && !how.final && !c.said.wh && /^(SOV|OSV|OVS)$/.test(state.syntax?.order || '')) after = renderClause(state, c.said, opts);
+        else X.push(...renderClause(state, c.said, opts));
+    }
     for (const sc of c.scores || []) X.push(proper(sc));
     // "to buy bread": the second verb bare, with what it governs; a purpose with the language's "for" on its adpositions' side (Latin ad, Japanese tame ni)
     if (c.purpose) {
@@ -3326,7 +3332,7 @@ function renderClause(state, c, opts) {
     if (secondPosition) words = words.length ? [words[0], secondPosition, ...words.slice(1)] : [secondPosition];
     // the next clause's pronoun is left unsaid if it is about the same one
     if (opts.discourse && !c.imperative) opts.discourse.last = subjectKey(c);
-    return [...pre, ...words, ...post];
+    return [...pre, ...words, ...post, ...(after || [])];
 }
 
 /**

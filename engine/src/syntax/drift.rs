@@ -65,7 +65,7 @@ const CONTACT_PARAMS: [(&str, f64); 10] = [
 fn contact_label(k: &str) -> &'static str {
     match k {
         "demonstrative" => "\"this\" and \"that\" now stand", "numeral" => "numerals now stand", "polar" => "yes-no questions now marked",
-        "adjective" => "adjectives now stand", "question" => "the question particle now stands", "genitive" => "the possessor now stands",
+        "adjective" => "adjectives now stand", "question" => "question words now stand", "genitive" => "the possessor now stands",
         "negation" => "\"not\" now stands", "comparative" => "comparison now built", "adposition" => "adpositions now stand", _ => "relative clauses now stand",
     }
 }
@@ -121,7 +121,7 @@ fn q_step(k: &str) -> Option<&'static [(&'static str, f64)]> {
 fn q_pace(k: &str) -> Option<f64> { match k { "intonation" => Some(1.3), "verb-suffix" => Some(2.0), _ => None } }
 
 /// One realignment candidate.
-struct Move { key: &'static str, has: String, to: String, toward: String, realign: bool, p: f64 }
+struct Move { key: &'static str, has: String, to: String, toward: String, realign: bool, clash: bool, p: f64 }
 
 fn ev(pairs: Vec<(&str, Value)>) -> Value { Value::Object(pairs.into_iter().map(|(k, v)| (k.to_string(), v)).collect()) }
 
@@ -211,6 +211,18 @@ pub fn plan_syntax_change(syntax: Option<&Map<String, Value>>, paradigm: Option<
         current.insert("headFinal".into(), json!(false));
     }
 
+    // 1f. object after the verb, SOV to SVO, from its own stream
+    let few_cases = child_cases.map_or(0.0, |c| c.share) < 0.5;
+    if s_of(&current, "order") == Some("SOV") && !has_order_event(&events)
+        && derive(&[&rng.label, "object-after-verb"]).bool(jsmath::min(0.6, (if few_cases { 0.12 } else { 0.04 }) * (span / 1000.0) * rate)) {
+        events.push(ev(vec![("year", json!(at(0.6))), ("parameter", json!("order")), ("from", json!("SOV")), ("to", json!("SVO")),
+            ("cause", json!("object-postposing")),
+            ("note", json!("heavy and newly mentioned objects were put after the verb until that became their usual place")),
+            ("analogue", json!("Latin was verb-last and its descendants put the object after the verb; Old English moved the same way"))]));
+        current.insert("order".into(), json!("SVO"));
+        current.insert("headFinal".into(), json!(false));
+    }
+
     // 1c. Jespersen's cycle, and the question
     let isolating = cats.is_some_and(|c| c.kind == "isolating");
     let open = |steps: Option<&'static [(&'static str, f64)]>| -> Vec<(&'static str, f64)> {
@@ -294,11 +306,14 @@ pub fn plan_syntax_change(syntax: Option<&Map<String, Value>>, paradigm: Option<
         let usual = if has == expected { harmonic_p(spec, hf) } else { 1.0 - harmonic_p(spec, hf) };
         let toward = if has == expected { other } else { expected };
         moves.push(Move { key, to: if spec.mixed.is_some_and(|m| m != 0.0) { "mixed".into() } else { toward.to_string() }, toward: toward.to_string(),
-            realign: has != expected, has, p: (1.0 - usual) * 0.30 * (span / 1000.0) * rate });
+            realign: has != expected, clash: has != expected && usual < 0.25, has, p: (1.0 - usual) * 0.30 * (if usual < 0.25 { 4.0 } else { 1.0 }) * (span / 1000.0) * rate });
     }
     moves.sort_by(|a, b| crate::js::ord(b.p - a.p));
+    let mut realigned = 0;
     for m in &moves {
-        if !rng.bool(jsmath::min(0.5, m.p)) { continue; }
+        // a second move only for an order that all but never goes with this word order, as after a change of it
+        if realigned > 0 && !m.clash { continue; }
+        if !rng.bool(jsmath::min(if m.clash { 0.85 } else { 0.5 }, m.p)) { continue; }
         let spec = correlate(m.key).unwrap();
         let year = at(0.3 + rng.next() * 0.6);
         let note = if m.to == "mixed" {
@@ -311,7 +326,8 @@ pub fn plan_syntax_change(syntax: Option<&Map<String, Value>>, paradigm: Option<
             ("analogue", json!(if m.to == "mixed" { "Latin adjectives and possessors stood on either side of the noun; Romance settled them after it" } else { spec.note }))]));
         current.insert(m.key.into(), json!(m.to));
         if m.to == "mixed" { current.insert(format!("{}Was", m.key), json!(m.has)); }
-        break;
+        realigned += 1;
+        if realigned >= 2 { break; }
     }
 
     // an order in variation settles
@@ -319,9 +335,14 @@ pub fn plan_syntax_change(syntax: Option<&Map<String, Value>>, paradigm: Option<
         let Some(mixed) = spec.mixed.filter(|m| *m != 0.0) else { continue };
         if s_of(&current, key) != Some("mixed") { continue; }
         let pp = harmonic_p(spec, hf);
-        let r = 0.5 * 2.0 * 0.30 * pp * (1.0 - pp) * ((1.0 - mixed) / mixed) * rate;
+        // but where the old order was the odd one out for this word order, it is on its way out: it
+        // settles sooner and mostly for the harmonic one (or half a world's adpositions stayed in two minds)
+        let expected = if hf { spec.ov } else { spec.vo };
+        let leaving = s_of(&current, &format!("{}Was", key)).is_some_and(|w| w != expected);
+        let r = 0.5 * 2.0 * 0.30 * pp * (1.0 - pp) * ((1.0 - mixed) / mixed) * (if leaving { 3.0 } else { 1.0 }) * rate;
         if !rng.bool(1.0 - jsmath::exp(-r * (span / 1000.0))) { continue; }
-        let to2 = if rng.bool(0.5) { spec.ov } else { spec.vo };
+        let to2 = if leaving { if rng.bool(0.9) { expected } else if hf { spec.vo } else { spec.ov } }
+            else if rng.bool(0.5) { spec.ov } else { spec.vo };
         let was = order_of_map(&current, key);
         let was_s = tpl(was.as_ref());
         let year = at(0.5 + rng.next() * 0.45);

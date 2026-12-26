@@ -44,7 +44,7 @@ pub const CORRELATES: &[(&str, Correlate)] = &[
         note: "The strongest correlate there is. Japanese and Turkish are postpositional, English and Thai prepositional. Persian is the well-known exception.",
     }),
     ("genitive", Correlate {
-        ov: "GenN", vo: "NGen", strength: 0.80, p: Some((0.9, 0.68)), mixed: Some(0.08),
+        ov: "GenN", vo: "NGen", strength: 0.80, p: Some((0.94, 0.77)), mixed: Some(0.08),
         label: "possessor and noun",
         note: "Turkish \"adam-ın ev-i\" (man-GEN house-his) against French \"la maison de l'homme\".",
     }),
@@ -54,24 +54,24 @@ pub const CORRELATES: &[(&str, Correlate)] = &[
         note: "Japanese puts the clause first; English puts it second. Mandarin is SVO and puts it first, which is the standard counterexample.",
     }),
     ("complementiser", Correlate {
-        ov: "final", vo: "initial", strength: 0.88, p: None, mixed: None,
+        ov: "final", vo: "initial", strength: 0.88, p: Some((0.68, 0.99)), mixed: None,
         label: "complementiser",
         note: "Japanese \"to\" and Korean \"-ko\" close the clause; English \"that\" and Arabic \"anna\" open it.",
     }),
     ("auxiliary", Correlate {
-        ov: "VAux", vo: "AuxV", strength: 0.85, p: None, mixed: None,
+        ov: "VAux", vo: "AuxV", strength: 0.85, p: Some((0.9, 0.9)), mixed: None,
         label: "auxiliary and verb",
         note: "Auxiliaries pattern with the verb they govern, which is why they end up as suffixes in head-final languages and as particles in head-initial ones.",
     }),
     ("comparative", Correlate {
-        ov: "standard-marker-adjective", vo: "adjective-marker-standard", strength: 0.76, p: None, mixed: None,
+        ov: "standard-marker-adjective", vo: "adjective-marker-standard", strength: 0.76, p: Some((0.95, 0.97)), mixed: None,
         label: "comparative",
         note: "Japanese \"Tokyo yori ookii\" (Tokyo than big) against English \"bigger than Tokyo\".",
     }),
     ("question", Correlate {
-        ov: "final", vo: "initial", strength: 0.70, p: None, mixed: None,
-        label: "question particle",
-        note: "Japanese \"ka\" and Mandarin \"ma\" close the sentence; polar question markers in head-initial languages tend to open it.",
+        ov: "final", vo: "initial", strength: 0.70, p: Some((0.81, 0.38)), mixed: None,
+        label: "question words",
+        note: "WALS 93A: verb-final languages nearly all leave \"what\" where the answer would stand (Japanese); about two in five verb-object languages move it to the front (English).",
     }),
     ("manner", Correlate {
         ov: "AdvV", vo: "VAdv", strength: 0.66, p: None, mixed: None,
