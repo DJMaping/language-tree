@@ -18,7 +18,7 @@ use crate::rng::{derive_js, Rng};
 use crate::soundchange::apply::{diff_inventories, evolve_lexicon, inventory_from_lexicon, LexOpts as ApplyOpts};
 use crate::syntax::drift::{apply_syntax_changes, contact_weight, core_case_distinctness, plan_syntax_change};
 use crate::syntax::parameters::generate_syntax;
-use crate::syntax::predication::{generate_predication, plan_predication_change};
+use crate::syntax::predication::{area_changes, generate_predication, plan_predication_change};
 use crate::types::{truthy, Categories, Entry, History, Inventory, Ph, Phonotactics, Rest, Rule, Word};
 use crate::fx::{IndexMap, IndexSet};
 use serde_json::{json, Map, Value};
@@ -285,6 +285,8 @@ pub struct EvOpts {
     pub areal_features: Option<Vec<Value>>,
     pub syntax_rng: Option<Rng>,
     pub predication_rng: Option<Rng>,
+    /// what the language takes from its area (the family config's `areas`)
+    pub area: Option<Value>,
     pub areal_syntax: Vec<Value>,
     /// `settleKey`: the language's seed and roll (lexicon/settle.js)
     pub settle_key: Option<[String; 2]>,
@@ -669,6 +671,13 @@ pub fn evolve(parent: &PState, cs: &Value, opts: EvOpts) -> Result<PState, Strin
             syntax_changes.sort_by(|a, b| y(a).partial_cmp(&y(b)).unwrap_or(std::cmp::Ordering::Equal));
         }
         syntax = apply_syntax_changes(sx.as_object(), &syntax_changes).map(Value::Object);
+        let taken = area_changes(syntax.as_ref().and_then(|s| s.as_object()), opts.area.as_ref(), cs_num(cs, "from"), to, &syntax_changes);
+        if !taken.is_empty() {
+            syntax = apply_syntax_changes(syntax.as_ref().and_then(|s| s.as_object()), &taken).map(Value::Object);
+            syntax_changes.extend(taken);
+            let y = |v: &Value| v.get("year").and_then(|y| y.as_f64()).unwrap_or(f64::NAN);
+            syntax_changes.sort_by(|a, b| y(a).partial_cmp(&y(b)).unwrap_or(std::cmp::Ordering::Equal));
+        }
     }
 
     lap.at("evolve: syntax");
