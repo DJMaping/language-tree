@@ -48,7 +48,6 @@ mod lexrep;
 mod morphology;
 // --- soundchange/apply, export/lexurgy, lexicon/{names,register,toponyms,placenames}
 mod apply;
-mod lexurgy;
 mod projmock;
 mod names;
 mod register;
@@ -101,15 +100,12 @@ pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types", "script",
     "script-write",
     // --- soundchange/apply, export/lexurgy, lexicon/{names,register,toponyms,placenames}
     "apply",
-    "lexurgy",
     "names",
     "register",
     "toponyms",
     "placenames",
     // lexicon/{naming, numbase, colour, replacement, colexify}, morphology/irregular (export-replacement.mjs)
     "naming", "numbase", "colour", "replacement", "colexify", "irregular",
-    // export/formats (export-formats.mjs)
-    "formats",
     // --- morphology/{grammaticalisation, analogy, moods, evidentials, pronouns}, character
     "grammaticalisation", "analogy", "moods", "evidentials", "pronouns", "character",
     // --- soundchange/generate, lexicon/dialects (export-generate.mjs)
@@ -167,8 +163,6 @@ fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, St
         "script-write" => script_write::eval(f, args),
         // lexicon/{naming, numbase, colour, replacement, colexify}, morphology/irregular
         "naming" | "numbase" | "colour" | "replacement" | "colexify" | "irregular" => lexrep::eval(module, f, args),
-        // export/formats
-        "formats" => lexrep::formats(f, args),
         // --- morphology/{paradigm, articles, classifiers, erosion, type-measure}, syntax/drift, text/sentence
         "paradigm" => morphology::paradigm(f, args),
         "articles" => morphology::articles(f, args),
@@ -179,7 +173,6 @@ fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, St
         "sentence" => morphology::sentence(f, args),
         // --- soundchange/apply, export/lexurgy, lexicon/{names,register,toponyms,placenames}
         "apply" => apply::eval(f, args),
-        "lexurgy" => lexurgy::eval(f, args),
         "names" => names::eval(f, args),
         "register" => register::eval(f, args),
         "toponyms" => toponyms::eval(f, args),

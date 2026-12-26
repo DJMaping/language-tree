@@ -38,6 +38,24 @@ export function wav(samples) {
     return new Uint8Array(b);
 }
 
+/** A state as the JSON the Rust engine reads: a Map as its [key, value] pairs, a Set as an array, no functions. */
+export function plain(x) {
+    if (x instanceof Map) return [...x].map(([k, v]) => [plain(k), plain(v)]);
+    if (x instanceof Set) return [...x].map(plain);
+    if (Array.isArray(x)) return x.map((v) => (typeof v === 'function' ? null : plain(v)));
+    if (x && typeof x === 'object') {
+        const o = {};
+        for (const [k, v] of Object.entries(x)) if (typeof v !== 'function' && v !== undefined) o[k] = plain(v);
+        return o;
+    }
+    return x;
+}
+
+/** A language's export files (engine/src/export): `want` of md, csv, pgd (bytes), json. */
+export const exportFiles = (state, want, opts = {}) => engine.call('export.files', { state: plain(state), want, opts });
+/** A language's sound changes from its parent stage, as a Lexurgy file. */
+export const toLexurgy = (changeSet, parent, name) => engine.call('export.lexurgy', { changeSet: plain(changeSet), inventory: plain(parent.inventory), name });
+
 /** The meanings a trade pidgin may have. */
 export const PIDGIN_CONCEPTS = engine.call('pidgin.concepts', {});
 

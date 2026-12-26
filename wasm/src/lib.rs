@@ -276,6 +276,29 @@ pub fn call(name: &str, a: &Value) -> Result<Value, String> {
     Ok(match name {
         "version" => json!({ "engine": "andah-engine", "version": env!("CARGO_PKG_VERSION"), "hostMath": host_math() }),
         // speech/stress.js withStress and speech/synth.js speak (samples as numbers: each reads back as the same f32)
+        "export.files" => {
+            use andah_engine::export::formats as fm;
+            let st = fm::FState::from_value(a["state"].clone());
+            let o = &a["opts"];
+            let name = o.get("name");
+            let lineage = o.get("lineage").and_then(|l| l.as_array()).map(|l| l.iter().map(|x| x.as_str().unwrap_or("").to_string()).collect());
+            let mut out = serde_json::Map::new();
+            for kind in a["want"].as_array().into_iter().flatten().filter_map(|k| k.as_str()) {
+                out.insert(kind.into(), match kind {
+                    "md" => json!(fm::grammar_sketch(&st, &fm::SketchOpts { name: name.cloned(), lineage: Option::clone(&lineage), lexicon_limit: None })),
+                    "csv" => json!(fm::lexicon_csv(&st, true)),
+                    "pgd" => json!(fm::polyglot_pgd(&st, name)),
+                    "json" => json!(fm::stage_json(&st)),
+                    _ => return Err(format!("export.files: no format {kind}")),
+                });
+            }
+            Value::Object(out)
+        }
+        "export.lexurgy" => {
+            let rules: Vec<andah_engine::types::Rule> = serde_json::from_value(a["changeSet"]["rules"].clone()).map_err(|e| e.to_string())?;
+            let inventory: andah_engine::types::Inventory = serde_json::from_value(a["inventory"].clone()).map_err(|e| e.to_string())?;
+            json!(andah_engine::export::lexurgy::change_set_to_lexurgy(&a["changeSet"], &rules, &inventory, a["name"].as_str()))
+        }
         "pidgin.concepts" => json!(andah_engine::contact::pidgin::CONCEPTS),
         "sign.tables" => {
             let d = sign::data();
