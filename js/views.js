@@ -267,6 +267,9 @@ export function initViews(appApi) {
     host.addEventListener('click', (e) => {
         const tab = e.target.closest('[data-view-tab]');
         if (tab) { current = tab.getAttribute('data-view-tab'); remember(); draw(); return; }
+        const to = e.target.closest('[data-lang-view]')?.getAttribute('data-lang-view');
+        if (to) { const id = langOf(current); openViews(to, id ? (to === 'sounds' ? { a: id } : { lang: id }) : null); return; }
+        if (e.target.closest('[data-lang-chart]')) { const id = langOf(current); closeViews(); if (id) app.focusLanguage(id); return; }
         if (e.target.closest('[data-view-back]')) { window.history.back(); return; }
         if (e.target.closest('[data-view-close]')) { closeViews(); return; }
         const go = e.target.closest('[data-focus-lang]');
@@ -308,7 +311,8 @@ const depth = () => window.history.state?.views ?? 0;
 function remember() {
     const lang = SHARES_LANG.has(current) ? sharedLang ?? tabState[current]?.lang : null;
     const country = current === 'country' ? tabState.country?.country : null;
-    const query = lang ? `?lang=${encodeURIComponent(lang)}` : country != null ? `?country=${encodeURIComponent(country)}` : '';
+    const sounded = current === 'sounds' ? tabState.sounds?.a : null;
+    const query = sounded ? `?a=${encodeURIComponent(sounded)}` : lang ? `?lang=${encodeURIComponent(lang)}` : country != null ? `?country=${encodeURIComponent(country)}` : '';
     const url = `#views/${current}${query}`;
     if (location.hash !== url) window.history.pushState({ views: depth() + 1 }, '', url);
 }
@@ -337,6 +341,13 @@ function recentViews() {
 function noteRecent(id) {
     try { localStorage.setItem(RECENT_KEY, JSON.stringify([id, ...recentViews().map((t) => t.id).filter((x) => x !== id)].slice(0, RECENT_MAX))); } catch { /* private window: no memory of it */ }
 }
+
+/** The views of one language offered at the foot of each other one, so it can be followed across groups. */
+const LANG_LINKS = [['profile', 'Profile'], ['dictionary', 'Dictionary'], ['sounds', 'Sounds'], ['biography', 'Word history'], ['translator', 'Translator'], ['phrasebook', 'Phrasebook'], ['lessons', 'Lessons'], ['people', 'People\u2019s names'], ['proverbs', 'Proverbs'], ['dialects', 'Dialects']];
+const langOf = (tab) => (tab === 'sounds' ? tabState.sounds?.a : tabState[tab]?.lang);
+const langStrip = (tab) => (SHARES_LANG.has(tab) || tab === 'sounds'
+    ? `<div class="views-langbar"><span class="hint">Same language:</span>${LANG_LINKS.filter(([id]) => id !== tab).map(([id, label]) => `<button class="views-tab" data-lang-view="${id}">${esc(label)}</button>`).join('')}<button class="views-tab" data-lang-chart>Show on chart</button></div>`
+    : '');
 
 /** The All views page: every group with what it is for, and each view with what it shows. */
 function renderHome(body) {
@@ -394,6 +405,7 @@ async function draw() {
       </div>
       <div class="views-subbar">${TABS.filter((t) => t.group === tab.group).map((t) => `<button class="views-tab${t.id === tab.id ? ' on' : ''}" data-view-tab="${t.id}">${esc(t.label)}</button>`).join('')}</div>
       <div class="views-body" id="views-body"><div class="hint">Loading…</div></div>
+      ${langStrip(tab.id)}
     </div>`;
     host.querySelector('#views-voice')?.addEventListener('change', (e) => setVoice(e.target.value));
     host.querySelector('#views-speed')?.addEventListener('change', (e) => setSpeed(e.target.value));

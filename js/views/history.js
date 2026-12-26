@@ -205,6 +205,20 @@ function renderMap(body, ctx, S) {
         </div>
         <div class="views-side" id="h-side"></div>
       </div>`;
+    // a phone: the lesser controls fold away, or the map starts below the fold
+    if (window.matchMedia('(max-width: 700px)').matches) {
+        const bar = body.querySelector('.hist-time');
+        const more = document.createElement('details');
+        more.className = 'hist-more';
+        more.open = !!state.more;
+        more.innerHTML = '<summary>Speed, find a language, names and arrows</summary>';
+        for (const id of ['h-speed', 'h-iso', 'h-find', 'h-names', 'h-flows', 'h-sugg']) {
+            const c = body.querySelector(`#${id}`);
+            more.appendChild(c.closest('label') ?? c);
+        }
+        more.addEventListener('toggle', () => { state.more = more.open; });
+        bar.appendChild(more);
+    }
     const slider = body.querySelector('#h-slider');
     const canvas = body.querySelector('#h-canvas');
     const labelSvg = body.querySelector('#h-labels');

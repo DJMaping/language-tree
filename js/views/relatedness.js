@@ -34,17 +34,23 @@ export function render(el, ctx) {
     const collect = (n) => (n.children ? n.children.forEach(collect) : order.push(n.id));
     collect(fam.computedTree);
 
+    const odd = disagreements(ids, combined, drawn, name);
     el.innerHTML = `
       <div class="views-controls">
         <label>Family <select id="rel-fam">${fams.map(([k, f]) => `<option value="${k}"${k === state.fam ? ' selected' : ''}>${esc(f.name)} (${f.distances.ids.length})</option>`).join('')}</select></label>
-        <span class="hint">Distance = half the meanings not expressed by cognates, half the sound divergence of shared cognates, over the 207 basic words.</span>
+        <span class="hint">Do the words agree with the tree as drawn? Each living language is compared with the others on 207 basic words.</span>
       </div>
-      <div class="views-cols">
-        <div><h3>The chart's tree</h3>${dendrogram(drawn, name, false)}</div>
-        <div><h3>The tree the words imply</h3>${dendrogram(fam.computedTree, name, true)}</div>
-      </div>
-      <h3>Disagreements</h3>${disagreements(ids, combined, drawn, name)}
-      <h3>Distances</h3>${heatmap(order, ids, combined, lexical, sound, name)}`;
+      <h3>${odd.length ? `${ids.length - odd.length} of ${ids.length} agree with the chart. ${odd.length} ${odd.length === 1 ? 'does' : 'do'} not:` : `All ${ids.length} languages agree with the chart.`}</h3>
+      ${odd.length ? `<ul class="plain">${odd.join('')}</ul>` : '<div class="hint">Every language is nearest by its words to one of its closest relatives in the chart.</div>'}
+      <details class="rel-more"${state.trees ? ' open' : ''}><summary>The two trees side by side</summary>
+        <div class="views-cols">
+          <div><h3>The chart's tree</h3>${dendrogram(drawn, name, false)}</div>
+          <div><h3>The tree the words imply</h3>${dendrogram(fam.computedTree, name, true)}</div>
+        </div></details>
+      <details class="rel-more"${state.grid ? ' open' : ''}><summary>Every pair's distance</summary>
+        ${heatmap(order, ids, combined, lexical, sound, name)}
+        <div class="hint">Distance: half the share of meanings no longer said with a shared word, half how far the shared words have drifted apart in sound.</div></details>`;
+    el.querySelectorAll('.rel-more').forEach((d, i) => d.addEventListener('toggle', () => { state[i ? 'grid' : 'trees'] = d.open; }));
     el.querySelector('#rel-fam').addEventListener('change', (e) => { state.fam = e.target.value; render(el, ctx); });
 }
 
@@ -86,10 +92,11 @@ function disagreements(ids, dist, drawn, name) {
         const closest = Math.max(...ids.filter((b) => b !== a).map((b) => shared(a, b)));
         const relatives = ids.filter((b) => b !== a && shared(a, b) === closest);
         if (best >= 0 && !relatives.includes(ids[best])) {
-            rows.push(`<li><b>${esc(name(a))}</b> is nearest by its words to <b>${esc(name(ids[best]))}</b> (${dist[i][best].toFixed(2)}), but its closest relatives in the chart are ${relatives.slice(0, 3).map((r) => esc(name(r))).join(', ')}${relatives.length > 3 ? '…' : ''}.</li>`);
+            const link = (id) => `<button class="linklike" data-focus-lang="${esc(id)}">${esc(name(id))}</button>`;
+            rows.push(`<li>${link(a)} is closest in its words to ${link(ids[best])}, but on the chart its closest relatives are ${relatives.slice(0, 3).map(link).join(', ')}${relatives.length > 3 ? ' and others' : ''}.</li>`);
         }
     });
-    return rows.length ? `<ul class="plain">${rows.join('')}</ul>` : '<div class="hint">None: every language is nearest by its words to one of its closest relatives in the chart.</div>';
+    return rows;
 }
 
 function heatmap(order, ids, dist, lexical, sound, name) {

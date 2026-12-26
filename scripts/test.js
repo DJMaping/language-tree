@@ -16,7 +16,7 @@ import { parseWord } from '../js/engine/features.js';
 import { validateDoc } from '../js/validate.js';
 import { buildModel } from '../js/model.js';
 import { compare, lev } from '../js/views/drift-measure.js';
-import { wordGroups, groupKey, endingNote } from '../js/views/word-groups.js';
+import { wordGroups, groupKey, endingNote, loanDonor } from '../js/views/word-groups.js';
 
 let pass = 0, fail = 0;
 const ok = (cond, msg) => { if (cond) pass++; else { fail++; console.error(`  FAIL: ${msg}`); } };
@@ -300,7 +300,9 @@ ok(modelOf([{ id: 'x', name: 'X', born: 1000, died: 1500, diverged: true, popula
         { id: 'b', name: 'B', born: 10, living: true, set: 'r0001+AUG@30' },
         { id: 'c', name: 'C', born: 10, living: true, set: 'r0001' },
     ];
-    const g = wordGroups(rows, 'p', () => null);
+    const g = wordGroups(rows, 'p', { byId: new Map() });
+    const m = { byId: new Map([['ost', {}], ['ak', {}]]), borrowings: [{ id: 'h-1', fromId: 'ost' }] };
+    eq(['loan:ak', 'loan:h-1:r0001+DIM@5', 'loan:sim:areal:ak:ost:-5:r0001', 'loan:learned:ost:5:r0001', 'loan:zz:r1'].map((s) => loanDonor(s, m) ?? '-').join(' '), 'ak ost ak ost -', 'a word built on a loan still says who lent it');
     eq(g.map((x) => `${x.letter} ${x.living} ${x.text}`).join(' | '), 'A 2 the old word of Proto | B 1 a new compound, first in A, with word A inside it', 'the most spoken word is A, and a compound says what it holds');
 }
 
