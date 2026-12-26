@@ -7,11 +7,13 @@
  * Out: { ready: true } once loaded, then { id, ms, error? } for each language opened.
  */
 
-import { loadLangConfigs } from './lang-project.js';
-import { setRustWanted, rustReady } from './rust-project.js';
-import { langSectionsHtml, langViewState, preloadScripts } from './lang-panel.js';
-import { buildModel } from './model.js';
-import { loadColonies } from './colonies.js';
+// The imports load the Rust engine, which takes a moment, and a message that arrives meanwhile would be lost: they
+// are held until the handler below is set.
+const held = [];
+self.onmessage = (e) => held.push(e);
+const [{ loadLangConfigs }, { setRustWanted, rustReady }, { langSectionsHtml, langViewState, preloadScripts }, { buildModel }, { loadColonies }] = await Promise.all([
+    import('./lang-project.js'), import('./rust-project.js'), import('./lang-panel.js'), import('./model.js'), import('./colonies.js'),
+]);
 
 // every section a panel can show, open, so whatever a panel reads is kept
 const SECTIONS = ['phonology', 'lexicon', 'changes', 'character', 'colonial', 'compare', 'contact', 'doublets', 'grammar', 'names', 'register', 'sayings', 'syntax', 'vowelspace'];
@@ -48,3 +50,5 @@ self.onmessage = async (e) => {
         self.postMessage({ id: msg.id, ms: Math.round(performance.now() - t0), error });
     }
 };
+
+held.splice(0).forEach((e) => self.onmessage(e));

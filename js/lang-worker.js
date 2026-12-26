@@ -7,11 +7,13 @@
  * chart only when it changed) and gets back { key, langId, html }.
  */
 
-import { loadLangConfigs } from './lang-project.js';
-import { setRustWanted } from './rust-project.js';
-import { langSectionsHtml, langViewState, preloadScripts, forgetPanelScripts } from './lang-panel.js';
-import { buildModel } from './model.js';
-import { loadColonies } from './colonies.js';
+// The imports load the Rust engine, which takes a moment, and a message that arrives meanwhile would be lost: they
+// are held until the handler below is set.
+const held = [];
+self.onmessage = (e) => held.push(e);
+const [{ loadLangConfigs }, { setRustWanted }, { langSectionsHtml, langViewState, preloadScripts, forgetPanelScripts }, { buildModel }, { loadColonies }] = await Promise.all([
+    import('./lang-project.js'), import('./rust-project.js'), import('./lang-panel.js'), import('./model.js'), import('./colonies.js'),
+]);
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 let configs = null;
@@ -55,3 +57,5 @@ async function pump() {
         busy = false;
     }
 }
+
+held.splice(0).forEach((e) => self.onmessage(e));
