@@ -20,8 +20,7 @@ import { nameMeaning, meaningText } from '../engine/text/name-meanings.js';
 import { spellEntry } from '../engine/phonology/romanise.js';
 import { loadGazetteer } from './places.js';
 import { sayButton } from '../speech.js';
-import { generateName } from '../engine/lexicon/names.js';
-import { derive } from '../engine/rng.js';
+import { nameIn } from '../rust.js';
 
 export async function render(el, ctx) {
     const { model, presentYear, state } = ctx;
@@ -75,11 +74,7 @@ export async function render(el, ctx) {
         };
         const shown = rows.filter((r) => state.all || state.own || r.score >= 0.5);
         // a name of its own for a town: the same one each time for that town, language and roll
-        const ownName = (town) => {
-            const rng = derive(`${model.byId.get(lang.id)?.uid ?? lang.id}|${lang.reroll ?? 0}|${town}`, 'own-name');
-            for (let k = 0; k < 6; k++) { const n = generateName(st, rng, { kind: 'settlement' }); if (n) return n; }
-            return null;
-        };
+        const ownName = (town) => nameIn(st, { seed: [`${model.byId.get(lang.id)?.uid ?? lang.id}|${lang.reroll ?? 0}|${town}`, 'own-name'], kind: 'settlement' });
         const ownCell = (town) => {
             const n = ownName(town);
             return n ? `<td><b>${esc(n.spelling)}</b> ${sayButton(n.ipa)} <span class="hint">“${esc(n.gloss.replace(/\s*\([^)]*\)/g, ''))}”</span></td>` : '<td></td>';

@@ -20,10 +20,7 @@ import { esc } from '../views.js';
 import { projectFor, configFor, stateAtYear } from '../lang-project.js';
 import { loadScripts, scriptOf, SCRIPTS_CHANGED } from '../engine/script/use.js';
 import { writeWord, wordSvg } from '../engine/script/write.js';
-import { namingCustoms, makePeople } from '../engine/lexicon/people.js';
-import { customsOf, describeCustoms } from '../engine/lexicon/naming.js';
-import { makePlaceNames } from '../engine/lexicon/placenames.js';
-import { derive } from '../engine/rng.js';
+import { namingFor, peopleIn, placesOf } from '../rust.js';
 import { parseWord } from '../engine/features.js';
 import { sayButton } from '../speech.js';
 
@@ -82,11 +79,9 @@ export async function render(el, ctx) {
         const node = [...line].reverse().find((n) => (n.born ?? -Infinity) <= state.year) ?? line[0];
         const project = projectFor(model, node.id, presentYear);
         const st = stateAtYear(project, node.id, state.year) || project.stateOf(node.id);
-        const rootId = model.familyRootOf.get(node.id);
-        const familySeed = configFor(rootId, model)?.seed ?? rootId;
         const seedOf = (id) => { const r = model.familyRootOf.get(id); return configFor(r, model)?.seed ?? r; };
-        const own = customsOf(model, node.id, state.year, { seedOf, possessorFirst: (id) => { try { return project.stateOf(id)?.syntax?.genitive === 'GenN'; } catch { return false; } } });
-        const customs = { ...namingCustoms(familySeed, model.byId.get(node.id)?.uid ?? node.id, st), ...own };
+        const genitiveOf = (id) => { try { return project.stateOf(id)?.syntax?.genitive; } catch { return undefined; } };
+        const { customs, text } = namingFor(model, node.id, state.year, { seedOf, genitiveOf });
         const sc = scriptOf(SCRIPTS, node.id, state.year, (x) => model.byId.get(x)?.parentId, st);
         const writtenWords = (parts, name) => {
             if (!sc) return '';
@@ -98,15 +93,15 @@ export async function render(el, ctx) {
         const rows = [];   // { name, ipa, meaning, sex?, note?, written }
         let head = '';
         if (state.kind === 'people') {
-            const people = makePeople(st, customs, { count: state.count, sex: state.sex, year: state.year, seed: `${node.id}|${state.year}|${state.batch}|${state.sex}` });
+            const people = peopleIn(st, customs, { count: state.count, sex: state.sex, year: state.year, seed: `${node.id}|${state.year}|${state.batch}|${state.sex}` });
             for (const p of people) rows.push({ name: p.full, ipa: p.ipa, sex: p.sex, meaning: `“${p.given.meaning}”${p.family ? `, ${p.family.meaning}` : ''}`, written: writtenWords(p.parts.map((x) => x.form)) });
-            head = `${esc(node.name)} in ${yr(state.year)}: ${esc(describeCustoms(customs))}.`;
+            head = `${esc(node.name)} in ${yr(state.year)}: ${esc(text)}.`;
         } else {
             if (!REAL) throw new Error('data/real-toponymy.json could not be loaded');
-            const foundersAt = (s) => makePeople(s, customs, { count: 120, seed: `founders:${node.id}:${s.langId}` })
-                .map((p) => ({ form: p.given?.form, spelling: p.given?.spelling, family: p.family ? { spelling: p.family.spelling, ipa: p.family.ipa } : null }))
-                .filter((p) => p.form?.length);
-            const made = makePlaceNames(project, node.id, derive('namegen', node.id, String(state.batch)), { count: Math.max(60, state.count * 3), real: REAL, taken: new Map(), country: node.id, foundersAt });
+            const made = placesOf(project, model, node.id, {
+                seed: ['namegen', node.id, String(state.batch)], count: Math.max(60, state.count * 3), real: REAL, country: node.id,
+                founders: { customs, count: 120, year: 1765, seed: `founders:${node.id}:` },
+            });
             const list = state.kind === 'rivers' ? made.rivers : made.names;
             for (const n of list.slice(0, state.count)) {
                 rows.push({ name: n.name, ipa: n.ipa, meaning: `“${n.meaning}”`, note: n.coinedIn ? `coined in ${n.coinedIn}${n.worn ? ', worn since' : ''}` : '', written: n.ipa ? writtenWords(n.ipa.split(' ').map((w) => parseWord(w)), true) : '' });

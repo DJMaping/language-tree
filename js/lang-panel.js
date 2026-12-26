@@ -25,7 +25,7 @@ import { CORRELATES, FREEDOM, BASIC_ORDERS, coherence } from './engine/syntax/pa
 
 import { findDoublets } from './engine/lexicon/doublets.js';
 import { colloquialForms, formalRegister, dialectVariants } from './engine/lexicon/register.js';
-import { coinArchaicLayer } from './engine/lexicon/toponyms.js';
+import { nameLayer } from './rust.js';
 import { derive } from './engine/rng.js';
 import { loadScripts, scriptOf, writePassage, wordSvg, forgetScripts, SCRIPTS_CHANGED } from './engine/script/use.js';
 import { shownGloss } from './gloss.js';
@@ -156,7 +156,7 @@ export function langSectionsHtml(model, lang, presentYear) {
     ${colonialHtml(state, model, lang)}
     ${section('lexicon', 'Lexicon', lexiconHtml(state, model), scriptToggle)}
     ${section('sayings', 'Sayings', sayingsHtml(state, rootId, lang.id))}
-    ${namesHtml(project, state, config)}
+    ${namesHtml(project, state, model, config)}
     ${section('compare', 'Compare with sisters', lazy('compare', () => compareHtml(project, model, lang.id)))}
   </div>`;
 }
@@ -404,9 +404,9 @@ function sayingsHtml(state, rootId, langId) {
     });
 }
 
-function namesHtml(project, state, config) {
+function namesHtml(project, state, model, config) {
     const body = lazy('names', () => {
-        const names = coinArchaicLayer(project, state.langId, derive(config.seed || 'x', state.langId, 'toponyms'), { count: 12 });
+        const names = nameLayer(project, model, state.langId, { seed: [config.seed || 'x', state.langId, 'toponyms'], count: 12 });
         if (!names.length) return '<div class="hint">Not enough lineage above this stage to coin an archaic layer.</div>';
         return `
       <div class="hint">Coined across the whole lineage, oldest first. Rivers and mountains

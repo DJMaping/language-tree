@@ -460,6 +460,12 @@ impl Place {
     }
 }
 
+impl River {
+    pub fn to_value(&self) -> Value {
+        json!({ "name": self.name, "english": self.english, "ipa": self.ipa, "meaning": self.meaning, "coinedIn": self.coined_in, "coinedSpelling": self.coined_spelling })
+    }
+}
+
 /// `makePlaceNames`' result.
 pub struct PlaceNames { pub habit: Option<(Vec<(String, f64)>, f64)>, pub rivers: Vec<River>, pub names: Vec<Place> }
 
