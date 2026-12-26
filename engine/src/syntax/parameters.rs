@@ -221,10 +221,12 @@ pub fn generate_syntax(rng: &mut Rng, morphology_cases: f64, config: &Value) -> 
     // an isolating language has no affixes to mark either with (Mandarin 不, 吗)
     let isolating = config.get("morphology").and_then(|m| m.get("type")).and_then(|t| t.as_str()) == Some("isolating");
     let hf = if head_final { 1 } else { 0 };
-    let negation = decl("negation").unwrap_or_else(|| {
+    // drawn even when declared, so declaring it moves no later draw
+    let drawn_negation = {
         let keys: Vec<&(&str, Strategy)> = NEGATION.iter().filter(|(k, _)| !isolating || !AFFIXAL.contains(k)).collect();
         keys[rng.pick_weighted_index(keys.len(), |i| keys[i].1.weight[hf]).unwrap()].0.to_string()
-    });
+    };
+    let negation = decl("negation").unwrap_or(drawn_negation);
     let polar = decl("polar").unwrap_or_else(|| {
         let keys: Vec<&(&str, Strategy)> = QUESTION.iter().filter(|(k, _)| !isolating || !AFFIXAL.contains(k)).collect();
         keys[rng.pick_weighted_index(keys.len(), |i| keys[i].1.weight[hf]).unwrap()].0.to_string()

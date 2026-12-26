@@ -29,7 +29,8 @@
       "isolatingLine": "standard-dahen"
     },
     "syntax": {
-      "order": "SVO"
+      "order": "SVO",
+      "negation": "before"
     },
     "notes": [
       "Character (DJ, 13 Oct 2026): Sinitic. SVO and isolating are declared here; everything else the engine infers. Evidence is its language names only: its phonology passed DJ's review from them, and its Massir city names (Gorlatki, Czarnulek, Pavroshka) look Slavic and would pull it away from the Sinitic goal. category:deletion 2 wears its words towards Sinitic monosyllables, which is what makes tone and disyllabic compounds arise.",

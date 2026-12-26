@@ -217,7 +217,9 @@ export function generateSyntax(rng, { morphologyCases = 0, config = {} } = {}) {
 
     // an isolating language has no affixes to mark either with (Mandarin 不, 吗)
     const isolating = config.morphology?.type === 'isolating';
-    const negation = declared.negation || rng.pickWeighted(Object.keys(NEGATION).filter((k) => !isolating || !AFFIXAL.has(k)), (k) => NEGATION[k].weight[headFinal ? 1 : 0]);
+    // drawn even when declared, so declaring it moves no later draw
+    const drawnNegation = rng.pickWeighted(Object.keys(NEGATION).filter((k) => !isolating || !AFFIXAL.has(k)), (k) => NEGATION[k].weight[headFinal ? 1 : 0]);
+    const negation = declared.negation || drawnNegation;
     const polar = declared.polar || rng.pickWeighted(Object.keys(QUESTION).filter((k) => !isolating || !AFFIXAL.has(k)), (k) => QUESTION[k].weight[headFinal ? 1 : 0]);
 
     /**
