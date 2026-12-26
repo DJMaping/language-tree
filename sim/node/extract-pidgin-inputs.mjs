@@ -1,10 +1,10 @@
 // Read-only: derives each language spoken at a proposed trade-pidgin port (data/sim/pidgins/ports.json) with the
 // word engine as the app does, at the port's middle year, and writes the small input the pidgin maker reads
-// (js/engine/contact/pidgin.js) to data/sim/pidgins/inputs/<id>@<year>.json. Changes nothing else.
+// (engine/src/contact/pidgin.rs) to data/sim/pidgins/inputs/<id>@<year>.json. Changes nothing else.
 //   node --max-old-space-size=12000 sim/node/extract-pidgin-inputs.mjs [--only id@year,...]
 import fs from 'node:fs';
 import { stateInWorld } from '../../scripts/world.js';
-import { CONCEPTS } from '../../js/engine/contact/pidgin.js';
+import { PIDGIN_CONCEPTS as CONCEPTS } from '../../js/rust.js';
 
 const OUT = 'data/sim/pidgins/inputs';
 const ports = JSON.parse(fs.readFileSync('data/sim/pidgins/ports.json', 'utf8')).ports;

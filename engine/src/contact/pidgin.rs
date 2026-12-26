@@ -1,6 +1,77 @@
-//! js/engine/contact/pidgin.js: trade pidgins made from their input languages (ported, 0 diffs through
-//! scripts/engine-parity/export-pidgin.mjs). The method and its Earth sources are in the JS module's note.
-//! Inputs and output are JSON (`Value`) as the JS reads and writes them; key order is the JS's.
+//! Inputs and output are JSON (`Value`); key order matters.
+//!
+//! Trade pidgins: the simple mixed languages that grow where traders of
+//! several languages meet at a busy port and none of them rules the others
+//! (DJ, 20 Dec 2026: "yes" to "simple mixed languages at busy ports before
+//! Lastnu existed"). A pure function over small plain inputs (each language's
+//! sounds, a few hundred words and its word order, as
+//! sim/node/extract-pidgin-inputs.mjs writes them).
+//!
+//! What Earth shows, and what is taken from it here:
+//!
+//!  - WHERE: sustained trade between peoples with no shared language and no
+//!    one group in charge. Whinnom (1971, "Linguistic hybridization and the
+//!    special case of pidgins and creoles") held that a stable pidgin needs
+//!    three or more languages ("tertiary hybridization"); Russenorsk (Norwegian
+//!    and Russian fishermen and merchants, c.1750-1920; Broch & Jahr 1984) is
+//!    the famous two-language exception. Where one people rules, a creole or a
+//!    colonial variety forms instead (sim/src/bin/creoles.rs).
+//!  - WHO GIVES THE WORDS (the lexifier): usually the most mobile or most
+//!    numerous trading party, and out of proportion to its share: Tok Pisin is
+//!    some 80% English; the Mediterranean Lingua Franca was Italian and
+//!    Spanish (Schuchardt 1909; Dakhlia 2008). When the parties are close in
+//!    weight the lexicon is mixed: Chinook Jargon was about 41% Chinookan, 19%
+//!    French, 14% English, 5% Nootkan (Grant's tabulation, in Zenk & Johnson
+//!    2004); Russenorsk about 35-50% Norwegian and 30-43% Russian, by source.
+//!    The people at whose shore the trade happens give the local things
+//!    (plants, animals, foods).
+//!  - HOW MANY WORDS: few. Russenorsk's records hold about 400 words, half of
+//!    them seen once (a core of 150-200); Chinook Jargon 500-700 (Thomason
+//!    1983; Gibbs 1863 lists 490). A jargon has a few hundred; a stable pidgin
+//!    more; an expanded one (Tok Pisin) a full everyday lexicon (Mühlhäusler
+//!    1986, the pidgin life cycle). Here the size is capped by CONCEPTS.
+//!  - MULTIFUNCTIONAL WORDS: one word does many jobs. Russenorsk had almost
+//!    only one preposition, po (Norwegian på, Russian po); Tok Pisin's long
+//!    covers in, at, to, from and with; Chinook Jargon's wawa is talk, say,
+//!    word and language; mamook is do, make and work (GROUPS).
+//!  - SOUNDS: the common core of the inputs. A sound every party has stays;
+//!    marked sounds (ejectives, aspirates, secondary articulations, long
+//!    consonants), vowel length, nasal vowels and tone go; consonant clusters
+//!    are broken by a vowel and the open syllable is preferred (Smith 2008,
+//!    in Kouwenberg & Singler eds., Handbook of Pidgin and Creole Studies; Hiri Motu is
+//!    strictly CV).
+//!  - SHORT WORDS: pidgin words are short, one to three syllables. Most of
+//!    Tok Pisin's words have one or two (Mihalic 1971, The Jacaranda
+//!    Dictionary and Grammar of Melanesian Pidgin); Russenorsk's are mostly
+//!    one or two (Broch & Jahr 1984); Chinook Jargon's mostly two or three
+//!    (klatawa, mamook, kloshe, skookum; Gibbs 1863). A long source word is
+//!    cut down in a jargon, its unstressed ends and affixes lost, as learners
+//!    of a language they hear only in the market keep its salient part
+//!    (Mühlhäusler 1997, Pidgin and Creole Linguistics, on jargon reduction).
+//!    The inputs carry no stress or morpheme boundaries, so a word of more
+//!    than three syllables keeps its first two (three where two would sound
+//!    like a word the pidgin has, the whole word where three would too), and
+//!    a coda the pidgin allows after them; each cut is a "clipped" step.
+//!  - GRAMMAR: no inflection (no case, agreement or tense endings), a free
+//!    word for negation before the verb, time told by adverbs in a jargon and
+//!    by a few particles grown from words like "finish" in a stable pidgin
+//!    (Tok Pisin pinis, Bakker 2008), no copula, yes-no questions by intonation
+//!    alone. Word order: SVO is the commonest (APiCS, Michaelis et al. 2013),
+//!    but not universal: Hiri Motu and Mobilian Jargon stay verb-final, like
+//!    their inputs. So an order held by three fifths of the trade (by weight)
+//!    is kept, else SVO.
+//!  - REDUPLICATION: almost absent from true pidgins (Bakker 2003, "The
+//!    absence of reduplication in pidgins"); it comes with expansion and
+//!    creolisation (Tok Pisin toktok, liklik). Only an expanded pidgin has it.
+//!  - WHAT IS LEFT: when the trade ends, or a bigger common language comes
+//!    (here Lastnu, c.1700), the pidgin dies and leaves loans in the languages
+//!    of the people who used it (Chinook Jargon's skookum, potlatch and
+//!    muckamuck in Pacific Northwest English; "savvy" from Portuguese sabe
+//!    "knows", by way of the Portuguese pidgins, as the Lingua Franca's
+//!    verb sabir gave that language its other name, Sabir).
+//!
+//! Every word keeps its derivation (which language, which word, each step).
+//! Every draw has a stream of its own: derive(seed, id, purpose, ...).
 
 use crate::js::{cmp16, len16};
 use crate::rng::derive;

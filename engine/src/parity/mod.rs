@@ -68,8 +68,6 @@ pub mod project;
 mod slang;
 // --- text/proverbs, text/poetry (export-verse.mjs) ---
 mod verse;
-// --- contact/pidgin (export-pidgin.mjs) ---
-mod pidgin;
 // --- lexicon/{academy, court, calendar oldMonths}, text/{land-sayings, lessons} (export-living.mjs) ---
 mod living;
 
@@ -126,8 +124,6 @@ pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types", "script",
     "slang", "proto-texts",
     // --- text/proverbs, text/poetry (export-verse.mjs)
     "proverbs", "poetry",
-    // --- contact/pidgin (export-pidgin.mjs)
-    "pidgin",
     // --- lexicon/{academy, court}, text/{land-sayings, lessons} (export-living.mjs)
     "living",
 ];
@@ -205,8 +201,6 @@ fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, St
         "proverbs" | "poetry" => verse::eval(module, f, args),
         // --- lexicon/{academy, court}, text/{land-sayings, lessons}
         "living" => living::eval(f, args),
-        // --- contact/pidgin
-        "pidgin" => pidgin::eval(f, args),
         _ => panic!("unknown parity module {:?} (have {:?})", module, MODULES),
     }
 }

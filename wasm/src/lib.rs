@@ -276,6 +276,7 @@ pub fn call(name: &str, a: &Value) -> Result<Value, String> {
     Ok(match name {
         "version" => json!({ "engine": "andah-engine", "version": env!("CARGO_PKG_VERSION"), "hostMath": host_math() }),
         // speech/stress.js withStress and speech/synth.js speak (samples as numbers: each reads back as the same f32)
+        "pidgin.concepts" => json!(andah_engine::contact::pidgin::CONCEPTS),
         "sign.tables" => {
             let d = sign::data();
             json!({ "HANDSHAPES": d["HANDSHAPES"], "NATIONS": d["NATIONS"], "SPEC": d["SPEC"], "CONCEPTS": d["CONCEPTS"] })

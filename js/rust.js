@@ -38,6 +38,9 @@ export function wav(samples) {
     return new Uint8Array(b);
 }
 
+/** The meanings a trade pidgin may have. */
+export const PIDGIN_CONCEPTS = engine.call('pidgin.concepts', {});
+
 /** The sign languages' tables, and their diagrams (engine/src/sign). */
 export const SIGN = engine.call('sign.tables', {});
 export const buildSignLanguages = (input) => engine.call('sign.build', input);
