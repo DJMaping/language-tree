@@ -42,11 +42,27 @@ export async function loadEngine({ bytes = null, math = 'host', read = null } = 
     let stages = new WeakMap();
     let nextStage = 0;
     let instance = 0;
+    const imports = { math: MATH, host: { read: (ptr, len) => hostRead(ptr, len) } };
+    // Chromium will not make an instance of a module over 8 MB on the main thread synchronously, and a reset happens in
+    // the middle of a synchronous derivation: two instances are made ahead, and again after each one is used
+    const spares = [];
+    let making = 0;
+    const refill = () => {
+        while (spares.length + making < 2) {
+            making += 1;
+            WebAssembly.instantiate(module, imports).then(
+                (made) => { making -= 1; spares.push(made); },
+                (err) => { making -= 1; console.error('engine.wasm: no spare instance', err); },
+            );
+        }
+    };
     const start = () => {
         instance += 1;
-        ex = new WebAssembly.Instance(module, { math: MATH, host: { read: hostRead } }).exports;
+        // none ready (two resets with no pause between): made here, which workers, Node and small modules allow
+        ex = (spares.shift() ?? new WebAssembly.Instance(module, imports)).exports;
         ex.andah_host_math(math === 'node' ? 0 : 1);
         stages = new WeakMap();
+        refill();
     };
     // host.read: the file's bytes put into the module's memory and handed over (andah_give) before returning
     function hostRead(ptr, len) {
@@ -60,6 +76,7 @@ export async function loadEngine({ bytes = null, math = 'host', read = null } = 
         ex.andah_free(q, b.length);
         return 1;
     }
+    spares.push(await WebAssembly.instantiate(module, imports));
     start();
     const out = () => dec.decode(new Uint8Array(ex.memory.buffer, ex.andah_out_ptr() >>> 0, ex.andah_out_len() >>> 0));
     const put = (s) => {
