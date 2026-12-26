@@ -5,14 +5,14 @@
  * with the gloss that shows how each word was built, and side by side with
  * its sisters to watch one sentence come apart across a family.
  *
- * The work is js/engine/text/translate.js; this is the window onto it. A
+ * The work is engine/src/text/translate (Rust, through js/rust.js); this is the window onto it. A
  * word in ⟨angle brackets⟩ is one the language has no word for.
  */
 
 import { esc } from '../views.js';
 import { projectFor, configFor, stateAtYear } from '../lang-project.js';
-import { translate, analyseEnglish, grammarNotes } from '../engine/text/translate.js';
-import { readBack } from '../engine/text/readback.js';
+import { translate, analyseEnglish, grammarNotes } from '../rust.js';
+import { readBack } from '../rust.js';
 import { wordsWithNames } from '../engine/text/places.js';
 import { NEGATION, QUESTION } from '../engine/syntax/parameters.js';
 import { loadScripts, scriptOf, writePassage, wordSvg, SCRIPTS_CHANGED } from '../engine/script/use.js';
@@ -35,7 +35,7 @@ export function render(el, ctx) {
     state.we ??= 'auto';
     state.addressee ??= 'auto';
     state.evidence ??= 'auto';
-    // the other way round (text/readback.js): text in the language, read word by word
+    // the other way round (readback.rs): text in the language, read word by word
     state.dir ??= 'to';
     state.back ??= '';
     const back = state.dir === 'from';

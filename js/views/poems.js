@@ -12,7 +12,7 @@
 
 import { esc } from '../views.js';
 import { projectFor, configFor } from '../lang-project.js';
-import { translate } from '../engine/text/translate.js';
+import { translate } from '../rust.js';
 import { poem, DEVICES, SOURCES } from '../engine/text/poetry.js';
 import { loadScripts, scriptOf, writePassage, SCRIPTS_CHANGED } from '../engine/script/use.js';
 import { wordSvg } from '../engine/script/write.js';

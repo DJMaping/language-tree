@@ -49,8 +49,6 @@
     "check:loans": "node --max-old-space-size=20000 scripts/check-loans.js",
     "scripts:lock": "node scripts/lock-scripts.js",
     "test:translate": "node scripts/test-translate.js",
-    "translator-export": "node --max-old-space-size=8192 scripts/translator-export.mjs",
-    "translator-compare": "node --max-old-space-size=8192 scripts/translator-compare.mjs",
     "test:placenames": "node scripts/test-placenames.js",
     "victoria": "node --max-old-space-size=8000 scripts/export-victoria.js",
     "placenames": "node scripts/build-placenames.js --all --count 1000 && python scripts/placenames-xlsx.py"

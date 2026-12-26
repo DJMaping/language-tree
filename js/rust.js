@@ -64,3 +64,48 @@ export const SIGN = engine.call('sign.tables', {});
 export const buildSignLanguages = (input) => engine.call('sign.build', input);
 export const signSvg = (form, { width } = {}) => engine.call('sign.svg', { form, width });
 export const handSvg = (hs, { pr, fg } = {}) => engine.call('sign.hand', { hs, pr, fg });
+
+/** A state's words with each sound they use written once and their forms as indices into that list. */
+function packed(entries) {
+    const at = new Map(), phonemes = [];
+    // shared by what it is, not only by being the same object (a JS engine state holds a copy of a sound per word)
+    const same = new Map();
+    const index = (p) => {
+        let i = at.get(p);
+        if (i === undefined) {
+            const what = JSON.stringify(p);
+            i = same.get(what) ?? phonemes.push(p) - 1;
+            same.set(what, i);
+            at.set(p, i);
+        }
+        return i;
+    };
+    return { entries: entries.map((e) => plain(e.form ? { ...e, form: e.form.map(index) } : e)), phonemes };
+}
+
+/** A language the translator reads, sent to the engine once; the few used last are kept there (each is some tens of megabytes). */
+const KEPT = 8;
+const keys = new WeakMap();
+let held = [], nextKey = 1, instance = engine.instance();
+function keyOf(state) {
+    if (instance !== engine.instance()) { held = []; instance = engine.instance(); }   // a fresh instance holds nothing
+    let key = keys.get(state);
+    if (key != null && held.includes(key)) {
+        held.splice(held.indexOf(key), 1);
+    } else {
+        keys.set(state, key ??= nextKey++);
+        const { langId, entries, paradigm, syntax, phonotactics, romanisation, spellings } = state;
+        engine.call('state.load', { key, state: { ...plain({ langId, paradigm, syntax, phonotactics, romanisation, spellings }), ...packed(entries) } });
+        while (held.length >= KEPT) engine.call('state.drop', { key: held.shift() });
+    }
+    held.push(key);
+    return key;
+}
+
+/** The translator (engine/src/text/translate): English, or its analysis, in the language's words. */
+export const translate = (state, english, options = {}) => engine.call('translate', { key: keyOf(state), english, options });
+/** The engine instance's memory (it only grows). */
+export const memory = () => engine.memoryBytes();
+export const analyseEnglish = (english) => engine.call('analyseEnglish', { english });
+export const grammarNotes = (state) => engine.call('grammarNotes', { key: keyOf(state) });
+export const readBack = (state, text) => engine.call('readBack', { key: keyOf(state), text });

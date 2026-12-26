@@ -1,8 +1,16 @@
-//! Reading back (js/engine/text/readback.js): the translator's other way round. Text in a language, as its spelling
+//! Reading back (31 Oct 2026): the translator's other way round. Text in a language, as its spelling
 //! writes it, read word by word into what each word is (king.NOM.SG, see-PST.3SG), with the other readings where a
 //! spelling is shared, and the sentence said back in plain English word by word, in the language's own order.
 //!
 //!   read_back(state, text) -> { sentences: [{ text, words: [{ word, readings, name, clause }], english }] }
+//!
+//! Every form the language has is known by spelling: each word's own, and
+//! each cell of its paradigm made as the translator makes it (sentence.js
+//! inflect, the class the translator would give it), so a translation reads
+//! back to the words it was made of. An affix the translator fuses on (a "not"
+//! before the verb, a question ending, an article on the noun) is taken off
+//! where the rest is a word. A word it does not know stays as written; one with
+//! a capital is taken for a name.
 use crate::js::{len16, trim, JsStr};
 use crate::morphology::grammaticalisation::reduce;
 use crate::text::translate::re::{re, rl1, test};
@@ -142,7 +150,7 @@ pub fn form_index(st: &TState) -> Rc<FormIndex> {
         let list = forms.entry(k).or_default();
         if !list.iter().any(|r| r.entry.id == reading.entry.id && r.cell == reading.cell) { list.push(reading); }
     };
-    let rents: Vec<Rc<REntry>> = st.raw.iter().map(|j| Rc::new(REntry::of(j.clone()))).collect();
+    let rents: Vec<Rc<REntry>> = (0..st.raw.len()).map(|i| Rc::new(REntry::of(st.json(i)))).collect();
     for (i, e) in st.entries.iter().enumerate() {
         if e.retired() || (truthy(e.get("paradigm")) && !marker_entry(e)) || e.form.is_empty() { continue; }
         let base = st.spell_entry(e);
@@ -166,7 +174,7 @@ pub fn form_index(st: &TState) -> Rc<FormIndex> {
         let form = m.form.clone().unwrap();
         let spelling = m.said.as_ref().map(|s| s.spelling.clone()).unwrap_or_default();
         let english = m.english.clone().unwrap_or_else(|| "undefined".into());
-        let mut j = st.raw[mi].clone();
+        let mut j = st.json(mi);
         if let Value::Object(o) = &mut j {
             o.insert("id".into(), json!(format!("month:{}", i + 1)));
             o.insert("gloss".into(), json!(format!("{} ({})", english, m.meaning)));

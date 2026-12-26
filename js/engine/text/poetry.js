@@ -58,7 +58,7 @@
  *    own stream deciding.
  *
  *  The poem is then composed: lines on one theme, each an English line the
- *  translator (translate.js) says in the language's words, chosen so that
+ *  translator (text/translate, Rust) says in the language's words, chosen so that
  *  each line keeps the device (its count, its weights, its staves, its tones,
  *  its rhyme); a line that cannot be kept is the nearest the language offers,
  *  and is marked so. Each draw comes from its own derive() stream.

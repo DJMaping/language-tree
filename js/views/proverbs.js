@@ -10,7 +10,7 @@
 
 import { esc } from '../views.js';
 import { projectFor, configFor, stateAtYear } from '../lang-project.js';
-import { translate } from '../engine/text/translate.js';
+import { translate } from '../rust.js';
 import { proverbs, TYPES, SOURCES } from '../engine/text/proverbs.js';
 import { landSayings, SOURCES as LAND_SOURCES } from '../engine/text/land-sayings.js';
 import { loadScripts, scriptOf, writePassage, SCRIPTS_CHANGED } from '../engine/script/use.js';

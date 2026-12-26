@@ -22,7 +22,11 @@ use andah_engine::types::{truthy, Ph, Phoneme};
 use serde_json::{json, Value};
 #[cfg(target_arch = "wasm32")]
 use std::alloc::GlobalAlloc;
+use andah_engine::text::translate as T;
+use andah_engine::text::translate::state::TState;
+use andah_engine::text::translate::v::{Obj, V as TV};
 use std::cell::RefCell;
+use std::rc::Rc;
 use std::collections::HashMap;
 use std::sync::Arc;
 
@@ -248,6 +252,13 @@ fn phonemes(v: &Value) -> Result<Vec<Ph>, String> {
     v.as_array().ok_or("a form is an array of phonemes")?.iter()
         .map(|p| serde_json::from_value::<Phoneme>(p.clone()).map(Arc::new).map_err(|e| format!("phoneme: {}", e))).collect()
 }
+thread_local! { static LOADED: RefCell<HashMap<u64, Rc<TState>>> = RefCell::new(HashMap::new()); }
+/// The language `state.load` kept under `a.key`.
+fn loaded(a: &Value) -> Result<Rc<TState>, String> {
+    let key = a["key"].as_u64().ok_or("state: key")?;
+    LOADED.with(|m| m.borrow().get(&key).cloned()).ok_or_else(|| "state: not loaded".into())
+}
+
 fn pt_of(v: Option<&Value>) -> Option<PtView> { v.filter(|p| truthy(Some(p))).map(PtView::from_value) }
 fn stage_of(v: &Value) -> Result<Arc<Value>, String> {
     match v {
@@ -276,6 +287,26 @@ pub fn call(name: &str, a: &Value) -> Result<Value, String> {
     Ok(match name {
         "version" => json!({ "engine": "andah-engine", "version": env!("CARGO_PKG_VERSION"), "hostMath": host_math() }),
         // speech/stress.js withStress and speech/synth.js speak (samples as numbers: each reads back as the same f32)
+        // a language the app holds, kept here under the app's number for it, so its words cross once
+        "state.load" => {
+            let st = Rc::new(TState::from_plain(&a["state"]));
+            let key = a["key"].as_u64().ok_or("state.load: key")?;
+            LOADED.with(|m| m.borrow_mut().insert(key, st));
+            Value::Null
+        }
+        "state.drop" => { LOADED.with(|m| m.borrow_mut().remove(&a["key"].as_u64().unwrap_or(0))); Value::Null }
+        "translate" => {
+            let options = TV::from_json(&a["options"]).obj().cloned().unwrap_or_else(Obj::new);
+            let st = loaded(a)?;
+            match a["english"].as_str() {
+                Some(text) => T::translate_text(&st, text, &options).to_json(),
+                // already analysed
+                None => T::translate(&st, &TV::from_json(&a["english"]).obj().cloned().ok_or("translate: english")?, &options).to_json(),
+            }
+        }
+        "analyseEnglish" => T::analyse_english(a["english"].as_str().unwrap_or("")).to_json(),
+        "grammarNotes" => json!(T::grammar_notes(&*loaded(a)?)),
+        "readBack" => andah_engine::text::readback::read_back(&*loaded(a)?, a["text"].as_str().unwrap_or("")),
         "export.files" => {
             use andah_engine::export::formats as fm;
             let st = fm::FState::from_value(a["state"].clone());

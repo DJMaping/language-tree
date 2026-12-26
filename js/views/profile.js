@@ -18,7 +18,7 @@ import { loadScripts, scriptOf, writePassage, wordSvg, SCRIPTS_CHANGED } from '.
 import { writeWord } from '../engine/script/write.js';
 import { languagePlaces } from './places.js';
 import { sayButton } from '../speech.js';
-import { translate, grammarNotes } from '../engine/text/translate.js';
+import { translate, grammarNotes } from '../rust.js';
 import { wordsWithNames } from '../engine/text/places.js';
 import { setLines } from './texts.js';
 

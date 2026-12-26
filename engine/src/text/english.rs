@@ -1,6 +1,28 @@
-//! js/engine/text/english.js: more of English for the translator. SENSES (words and phrases said with others),
-//! MORE_SYNONYMS, ADJ_SENSES, NOUN_SENSES and VERB_SENSES are generated from the JS (in its key order:
-//! scripts/engine-parity/gen-text-data.mjs); SUFFIXES, English derivation read back to its base, is ported by hand.
+//! More of English for the translator: SENSES (words and phrases said with others), MORE_SYNONYMS, ADJ_SENSES,
+//! NOUN_SENSES and VERB_SENSES (english_data.rs, in the order they are tried), and SUFFIXES, English derivation read
+//! back to its base.
+//!
+//! More of English for the translator (DJ, 31 Oct 2026: "I want to basically
+//! be able to type a sentence and have it in that language and in that text,
+//! like a proper translator"). Measured against the 12,000 commonest English
+//! words (wordfreq), the translator knew 58% of the first thousand and a third
+//! of the first five thousand. Three things here close most of the gap
+//! without a single new word in any language:
+//!
+//!   SENSES    English words with no meaning of their own in the lexicon,
+//!             said with the ones it has, as a translator would: "maybe" is
+//!             "perhaps", "everyone" is "all people", "together" is "with
+//!             each other", "during" is "in";
+//!   SYNONYMS  English words for a meaning the lexicon already has under
+//!             another word ("permit" is "allow", "leader" is "chief");
+//!   SUFFIXES  English derivation read back to its base: "leader" is the
+//!             language's "one who leads", "golden" its "of or like gold",
+//!             "darkness" its "darkness" (lexicon/derivation.js), coined
+//!             afresh with the language's own affix where it has not made
+//!             that word (translate.js coinDerived).
+//!
+//! The rest (words the world needs and the lexicon has no root for) are new
+//! concepts (lexicon/wider.js).
 use crate::js::{from16, to16};
 
 include!("english_data.rs");

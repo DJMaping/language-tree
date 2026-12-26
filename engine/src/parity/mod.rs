@@ -10,8 +10,6 @@ use serde_json::{json, Value};
 mod features;
 mod phonemes;
 mod rng;
-// --- text/translate, text/readback (export-translate.mjs)
-mod translate;
 mod types;
 // --- script (js/engine/script/*): one module for all ten ---
 mod script;
@@ -19,10 +17,9 @@ mod script;
 // phonology + speech (phonotactics, profile, inventory, romanise, tidy, stress, synth, unicode)
 mod phonology;
 
-// morphology/gender, syntax/parameters, text/{english, name-meanings, phrasebook, texts}
+// morphology/gender, syntax/parameters, text/{name-meanings, phrasebook, texts}
 mod gender;
 mod parameters;
-mod english;
 mod name_meanings;
 mod phrasebook;
 mod texts;
@@ -73,10 +70,9 @@ mod living;
 pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types", "script",
     // phonology + speech
     "phonotactics", "profile", "inventory", "romanise", "tidy", "unicode",
-    // morphology/gender, syntax/parameters, text/{english, name-meanings, phrasebook, texts}
+    // morphology/gender, syntax/parameters, text/{name-meanings, phrasebook, texts}
     "gender",
     "parameters",
-    "english",
     "name-meanings",
     "phrasebook",
     "texts",
@@ -114,8 +110,6 @@ pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types", "script",
     "colonial",
     // --- contact, lexicon/{modern, faith, species}, text/places (export-contact.mjs)
     "contact", "modern", "faith", "species", "places",
-    // --- text/translate, text/readback over every living language (export-translate.mjs)
-    "translate",
     // --- lexicon/slang, text/proto-texts (export-slang.mjs)
     "slang", "proto-texts",
     // --- text/proverbs, text/poetry (export-verse.mjs)
@@ -138,10 +132,9 @@ fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, St
         "romanise" => phonology::romanise(f, args),
         "tidy" => phonology::tidy(f, args),
         "unicode" => phonology::unicode(f, args),
-        // morphology/gender, syntax/parameters, text/{english, name-meanings, phrasebook, texts}
+        // morphology/gender, syntax/parameters, text/{name-meanings, phrasebook, texts}
         "gender" => gender::eval(f, args),
         "parameters" => parameters::eval(f, args),
-        "english" => english::eval(f, args),
         "name-meanings" => name_meanings::eval(f, args),
         "phrasebook" => phrasebook::eval(f, args),
         "texts" => texts::eval(f, args),
@@ -185,8 +178,6 @@ fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, St
         "colonial" => colonial::eval(f, args),
         // --- contact, lexicon/{modern, faith, species}, text/places
         "contact" | "modern" | "faith" | "species" | "places" => contact::eval(module, f, args),
-        // --- text/translate, text/readback (export-translate.mjs)
-        "translate" => translate::eval(f, args, want),
         // --- lexicon/slang, text/proto-texts
         "slang" => slang::slang(f, args),
         "proto-texts" => slang::proto_texts(f, args),

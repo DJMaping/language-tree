@@ -1,6 +1,6 @@
 /**
  * The translator from the command line (the app has it as Views > Languages >
- * Translator; the work is js/engine/text/translate.js).
+ * Translator; the work is engine/src/text/translate).
  *
  *   node scripts/lang-translate.js "The woman gives water to the child."
  *   node scripts/lang-translate.js "Do you know my name?" emaran,lycroan,standard-dahen
@@ -14,7 +14,7 @@
 import fs from 'node:fs';
 import { createProject } from '../js/engine/project.js';
 import { familyInputs } from './world.js';
-import { translate, grammarNotes } from '../js/engine/text/translate.js';
+import { translate, grammarNotes } from '../js/rust.js';
 const doc = JSON.parse(fs.readFileSync('data/languages.json', 'utf8'));
 const configs = JSON.parse(fs.readFileSync('data/lang-config.json', 'utf8'));
 const by = new Map(doc.languages.map((l) => [l.id, l]));

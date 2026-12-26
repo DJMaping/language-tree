@@ -15,7 +15,7 @@ import { projectFor, configFor, stateAtYear } from '../lang-project.js';
 import { loadScripts, scriptOf, writePassage, SCRIPTS_CHANGED } from '../engine/script/use.js';
 import { wordsWithNames } from '../engine/text/places.js';
 import { wordSvg } from '../engine/script/write.js';
-import { translate } from '../engine/text/translate.js';
+import { translate } from '../rust.js';
 import { sayButton } from '../speech.js';
 
 let SCRIPTS = null;

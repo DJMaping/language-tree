@@ -23,7 +23,7 @@ import crypto from 'crypto';
 import { spawnSync } from 'child_process';
 import { fileURLToPath } from 'url';
 import { stateInWorld } from './world.js';
-import { translate } from '../js/engine/text/translate.js';
+import { translate } from '../js/rust.js';
 import { wav, RATE, withStress } from '../js/rust.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
