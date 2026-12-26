@@ -1665,6 +1665,8 @@ kbd { font: 600 10.5px/1 var(--sans); color: var(--muted); background: #2a2d33; 
 .views-home-group h3 .hint { font-weight: 400; margin-left: 8px; }
 .views-recent { display: flex; flex-wrap: wrap; gap: 8px; }
 .views-recent .btn { min-height: 36px; }
+.views-langbar { display: flex; flex: none; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; white-space: nowrap; padding: 4px 10px; border-top: 1px solid var(--border-soft); }
+.views-langbar > * { flex: none; }
 .views-home-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
 .views-card { display: flex; flex-direction: column; gap: 3px; text-align: left; padding: 9px 11px; font: inherit; color: var(--muted); background: var(--bg-soft); border: 1px solid var(--border-soft); border-radius: 6px; cursor: pointer; }
 .views-card b { color: var(--text); font-size: 13px; font-weight: 600; }
