@@ -329,23 +329,36 @@ export function closeViews() {
     if (parseHash(location.hash)) window.history.pushState(null, '', location.pathname + location.search);
 }
 
+/** The views opened last, newest first (kept in this browser). */
+const RECENT_KEY = 'andah-recent-views', RECENT_MAX = 4;
+function recentViews() {
+    try { return JSON.parse(localStorage.getItem(RECENT_KEY) || '[]').map((id) => TABS.find((t) => t.id === id)).filter(Boolean); } catch { return []; }
+}
+function noteRecent(id) {
+    try { localStorage.setItem(RECENT_KEY, JSON.stringify([id, ...recentViews().map((t) => t.id).filter((x) => x !== id)].slice(0, RECENT_MAX))); } catch { /* private window: no memory of it */ }
+}
+
 /** The All views page: every group with what it is for, and each view with what it shows. */
 function renderHome(body) {
     const st = (tabState.home ??= {});
     const q = (st.q || '').trim().toLowerCase();
     const hit = (t) => !q || `${t.label} ${t.about} ${t.group}`.toLowerCase().includes(q);
     const groups = GROUPS.map((g) => [g, TABS.filter((t) => t.group === g && hit(t))]).filter(([, ts]) => ts.length);
+    const card = (t) => `<button class="views-card" data-view-tab="${t.id}"><b>${esc(t.label)}</b><span>${esc(t.about || '')}</span></button>`;
+    const recent = q ? [] : recentViews();
     body.innerHTML = `<div class="views-home">
       <div class="views-home-find"><input id="vh-find" type="search" placeholder="Find a view: map, names, dictionary, script…" value="${esc(st.q || '')}" aria-label="Find a view"></div>
+      ${recent.length ? `<section class="views-home-group"><h3>Recently used</h3><div class="views-recent">${recent.map((t) => `<button class="btn" data-view-tab="${t.id}">${esc(t.label)}</button>`).join('')}</div></section>` : ''}
       ${groups.length ? groups.map(([g, ts]) => `<section class="views-home-group">
         <h3>${esc(g)} <span class="hint">${esc(GROUP_ABOUT[g] || '')}</span></h3>
-        <div class="views-home-cards">${ts.map((t) => `<button class="views-card" data-view-tab="${t.id}"><b>${esc(t.label)}</b><span>${esc(t.about || '')}</span></button>`).join('')}</div>
+        <div class="views-home-cards">${ts.map(card).join('')}</div>
       </section>`).join('') : '<div class="views-empty">No view matches that.</div>'}
     </div>`;
     const find = body.querySelector('#vh-find');
     find.addEventListener('input', () => { st.q = find.value; const at = find.selectionStart; renderHome(body); const f = body.querySelector('#vh-find'); f.focus(); f.setSelectionRange(at, at); });
     find.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const first = body.querySelector('.views-card'); if (first) first.click(); } });
-    if (!q) setTimeout(() => find.focus(), 0);
+    // not on a touch screen, where focusing raises the keyboard over the page
+    if (!q && !window.matchMedia('(pointer: coarse)').matches) setTimeout(() => find.focus(), 0);
 }
 
 const backButton = () => (depth() > 1 ? '<button class="btn btn-icon" data-view-back title="Back to the view before" aria-label="Back">←</button>' : '');
@@ -367,6 +380,7 @@ async function draw() {
     }
     const tab = TABS.find((t) => t.id === current) || TABS[0];
     lastInGroup[tab.group] = tab.id;
+    noteRecent(tab.id);
     host.innerHTML = `<div class="views-window">
       <div class="views-bar">
         ${backButton()}<b class="views-title">Views</b>
