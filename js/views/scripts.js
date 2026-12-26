@@ -41,6 +41,8 @@ export async function render(el, ctx) {
                 if (cur?.origin) sg.origin = cur.origin;
             }
         }
+        // the built notes say "undefined" for a sound sign, which has no picture to name (engine/script/adopt.js)
+        for (const st of data.stages) for (const sg of st.signs) if (sg.origin) sg.origin = sg.origin.replace('(undefined, ', '(');
     }
     const stages = data.stages;
     const byId = new Map(stages.map((s) => [s.id, s]));

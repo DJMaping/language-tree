@@ -4,6 +4,19 @@
  * person can read. No DOM, so scripts/test.js can check it.
  */
 
+/**
+ * The language a `loan:` set came from, or null. Usually `loan:<language>`; a word built on a borrowed one
+ * keeps the loan's own id instead (`loan:<borrowing>:<word>`, `loan:sim:areal:<from>:<to>:…`,
+ * `loan:learned:<from>:…`), and only the borrowing says whose it was.
+ */
+export function loanDonor(set, model) {
+    const rest = set.slice(5);
+    if (model.byId.has(rest)) return rest;
+    const p = rest.split(':');
+    const from = p[0] === 'sim' ? p[2] : p[0] === 'learned' ? p[1] : model.borrowings?.find((b) => b.id === p[0])?.fromId;
+    return from && model.byId.has(from) ? from : null;
+}
+
 /** The group an id belongs to: an ending added to a word leaves it the same word; a new compound is a new one. */
 export function groupKey(set) {
     if (!set) return '';
@@ -26,7 +39,7 @@ export function endingNote(set) {
  * The groups of a family's forms for one meaning, the most spoken first. `rows`: every language of the
  * family with its `id`, `name`, `born`, `living`, `form` and `set`, the proto first.
  */
-export function wordGroups(rows, rootId, nameOfLang) {
+export function wordGroups(rows, rootId, model) {
     const by = new Map();
     for (const r of rows) {
         const key = groupKey(r.set);
@@ -41,7 +54,10 @@ export function wordGroups(rows, rootId, nameOfLang) {
     for (const g of groups) {
         const { key, first } = g;
         const where = first.id === rootId ? `already in ${first.name}` : `first in ${first.name}`;
-        if (key.startsWith('loan:')) g.text = `borrowed from ${nameOfLang(key.slice(5)) ?? key.slice(5)}`;
+        if (key.startsWith('loan:')) {
+            const donor = model?.byId.get(loanDonor(key, model));
+            g.text = donor ? `borrowed from ${donor.name}` : 'a borrowed word';
+        }
         // views.json gives every compound of two roots the one id, so these cannot be told apart
         else if (key === 'compound') g.text = first.id === rootId ? `the two-part word of ${first.name}, or a newer compound` : 'a compound of two words (not all the same two)';
         else if (key.startsWith('cmp:')) {
