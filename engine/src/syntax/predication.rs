@@ -173,3 +173,24 @@ pub fn plan_predication_change(syntax: Option<&Map<String, Value>>, rng: &mut Rn
     }
     events
 }
+
+/// `areaChanges(syntax, area, changeSet)`: what a language has taken from its area, as dated changes.
+pub fn area_changes(syntax: Option<&Map<String, Value>>, area: Option<&Value>, from: f64, to: f64, done: &[Value]) -> Vec<Value> {
+    let (Some(syntax), Some(area)) = (syntax, area.and_then(|a| a.as_object())) else { return vec![] };
+    let since = area.get("since").and_then(|s| s.as_f64()).unwrap_or(f64::NAN);
+    if to < since { return vec![]; }
+    // an area's way comes after anything the family had already done with that choice
+    let year = |key: &str| done.iter().filter(|c| c.get("parameter").and_then(|p| p.as_str()) == Some(key))
+        .filter_map(|c| c.get("year").and_then(|y| y.as_f64())).fold(jsmath::max(since, from), jsmath::max);
+    area.iter().filter(|(k, v)| k.as_str() != "since" && k.as_str() != "headFinal" && syntax.get(k.as_str()) != Some(v)).map(|(k, v)| {
+        let mut e = Map::new();
+        e.insert("year".into(), json!(year(k)));
+        e.insert("parameter".into(), json!(k));
+        if let Some(has) = syntax.get(k.as_str()) { e.insert("from".into(), has.clone()); }
+        e.insert("to".into(), v.clone());
+        e.insert("cause".into(), json!("areal"));
+        e.insert("note".into(), json!("taken from the languages around it, whatever their family"));
+        e.insert("analogue".into(), json!("the Balkans, South Asia and mainland South-East Asia share grammar across families"));
+        Value::Object(e)
+    }).collect()
+}

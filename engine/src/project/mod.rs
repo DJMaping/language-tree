@@ -1447,7 +1447,7 @@ impl Project {
             standardised_at: self.standardised_at,
             loans: l.loans.iter().filter(|e| entered(e).unwrap_or(f64::NEG_INFINITY) <= year).cloned().collect(),
             areal_features: Some(l.areal.iter().filter(|x| numv(x.get("year")).map_or(true, |y| y <= year)).cloned().collect()),
-            syntax_rng: Some(rng!(self.seed(), self.roll_of(node), "syntax-lifetime")), predication_rng: Some(rng!(self.seed(), self.roll_of(node), "predication-lifetime")),
+            syntax_rng: Some(rng!(self.seed(), self.roll_of(node), "syntax-lifetime")), predication_rng: Some(rng!(self.seed(), self.roll_of(node), "predication-lifetime")), area: self.cfg.get("areas").and_then(|a| a.get(self.id(node))).cloned(),
             areal_syntax: l.areal_syntax.iter().filter(|x| numv(x.get("year")).map_or(true, |y| y <= year)).cloned().collect(),
             ..Default::default()
         })?;
@@ -1479,7 +1479,7 @@ impl Project {
                     settle_key: self.settle_key(node),
                     present, orthography_frozen: sp.frozen, spellings_from: sp.from, spelling_reform: sp.reform, standardised_at: self.standardised_at,
                     loans: l.loans.clone(), areal_features: Some(l.areal.clone()),
-                    syntax_rng: Some(rng!(self.seed(), self.roll_of(node), "syntax-lifetime")), predication_rng: Some(rng!(self.seed(), self.roll_of(node), "predication-lifetime")), areal_syntax: l.areal_syntax.clone(),
+                    syntax_rng: Some(rng!(self.seed(), self.roll_of(node), "syntax-lifetime")), predication_rng: Some(rng!(self.seed(), self.roll_of(node), "predication-lifetime")), area: self.cfg.get("areas").and_then(|a| a.get(self.id(node))).cloned(), areal_syntax: l.areal_syntax.clone(),
                     ..Default::default()
                 })?;
                 state = life;
