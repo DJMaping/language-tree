@@ -325,7 +325,7 @@ function detailHtml(model, l, config) {
 
 /** The views of one language the panel opens on it (views.js SHARES_LANG): [view, button, where it is]. */
 const VIEW_LINKS = [
-    ['profile', 'Profile sheet', 'One language › Profile sheet'], ['dictionary', 'Dictionary', 'One language › Dictionary'],
+    ['profile', 'Profile sheet', 'One language › Profile sheet'], ['compare', 'Compare', 'Families › Compare two'], ['dictionary', 'Dictionary', 'One language › Dictionary'],
     ['dialects', 'Dialects', 'One language › Living dialects'], ['translator', 'Translator', 'Texts & writing › Translator'],
     ['phrasebook', 'Phrasebook', 'Texts & writing › Phrasebook'], ['names', 'Name forge', 'Words & names › Name forge'],
 ];
