@@ -308,20 +308,3 @@ pub fn speak(text: &str, pitch: f64, rate: f64, scale: f64) -> Vec<f32> {
     }
     out
 }
-
-/// `wav(samples)`: a 16-bit mono WAV file.
-pub fn wav(samples: &[f32]) -> Vec<u8> {
-    let n = samples.len() as u32;
-    let mut v: Vec<u8> = Vec::with_capacity(44 + samples.len() * 2);
-    v.extend_from_slice(b"RIFF"); v.extend_from_slice(&(36 + n * 2).to_le_bytes()); v.extend_from_slice(b"WAVE"); v.extend_from_slice(b"fmt ");
-    v.extend_from_slice(&16u32.to_le_bytes()); v.extend_from_slice(&1u16.to_le_bytes()); v.extend_from_slice(&1u16.to_le_bytes());
-    v.extend_from_slice(&(RATE as u32).to_le_bytes()); v.extend_from_slice(&((RATE * 2.0) as u32).to_le_bytes());
-    v.extend_from_slice(&2u16.to_le_bytes()); v.extend_from_slice(&16u16.to_le_bytes()); v.extend_from_slice(b"data"); v.extend_from_slice(&(n * 2).to_le_bytes());
-    for s in samples {
-        let x = jsmath::max(-1.0, jsmath::min(1.0, *s as f64)) * 32767.0;
-        // ToInt16: truncate toward zero (NaN is 0), then wrap
-        let i = if x.is_nan() { 0i64 } else { x.trunc() as i64 } as i16;
-        v.extend_from_slice(&i.to_le_bytes());
-    }
-    v
-}

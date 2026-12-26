@@ -7,7 +7,7 @@
 
 import { esc } from '../views.js';
 import { projectFor, configFor, stateAtYear } from '../lang-project.js';
-import { translate } from '../engine/text/translate.js';
+import { translate } from '../rust.js';
 import { lessons } from '../engine/text/lessons.js';
 import { sayButton } from '../speech.js';
 

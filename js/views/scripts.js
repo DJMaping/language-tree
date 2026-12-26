@@ -8,7 +8,7 @@
 import { esc } from '../views.js';
 import { projectFor, stateAtYear } from '../lang-project.js';
 import { writeWord, wordSvg } from '../engine/script/write.js';
-import { translate, analyseEnglish } from '../engine/text/translate.js';
+import { translate, analyseEnglish } from '../rust.js';
 import { writePassage, SCRIPTS_CHANGED } from '../engine/script/use.js';
 import { wordsWithNames } from '../engine/text/places.js';
 import { hydrate } from '../engine/script/strokes.js';

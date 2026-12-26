@@ -1,4 +1,34 @@
-//! js/engine/sign/change.js: how signs wear (Frishberg's tendencies), are replaced, borrowed and initialised.
+//! How signs wear (Frishberg's tendencies), are replaced, borrowed and initialised.
+//!
+//! How signs change (DJ, 19 Dec 2026).
+//!
+//! Sign languages change as spoken ones do, at a similar rate, by different
+//! means. The tendencies below are those reported for ASL by Frishberg (1975,
+//! "Arbitrariness and iconicity: historical change in American Sign Language",
+//! Language 51), by comparing signs recorded in the 19th century with their
+//! modern descendants, and for sign languages in general by Battison (1978)
+//! and Klima and Bellugi (1979):
+//!
+//!   - unmarking: an odd handshape becomes one of the common few (A S B 5 1 C O);
+//!   - centralising: signs made on the arm and trunk drift toward the face and
+//!     the neutral signing space in front of the body;
+//!   - reduction: large movements shrink and move from the shoulder and
+//!     elbow to the wrist and fingers;
+//!   - symmetry and dominance: two-handed signs lose the second hand or come
+//!     to obey Battison's two conditions (params.rs);
+//!   - reduplication wears down, and contact loosens (a tap becomes a touch);
+//!   - compounds fuse: two signs in a row become one, the first sign's
+//!     movement lost and its handshape assimilated.
+//!
+//! Every such step loses part of the image the sign was coined with, so the
+//! measured iconicity (lexicon.rs iconicity) falls with age. Frequent signs go
+//! first, as frequent words do. Separately a sign may be replaced: its image
+//! is dropped for another. At 3% a generation of 25 years, two daughters of one
+//! language keep about 60% cognate signs after 170 years, which is the figure
+//! Woodward (1978) reports for ASL and French Sign Language.
+//!
+//! All draws come from streams derived from (seed, language, year, concept,
+//! purpose), so one language's changes never move another's.
 use super::lexicon::{coin_sign, inherit};
 use super::params::{centralise, handshapes, movements, nearest_unmarked, repair_battison};
 use super::{delete, is, js_eq, num, nv, sv, tpl, tv};

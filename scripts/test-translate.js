@@ -8,7 +8,7 @@
  *   node scripts/test-translate.js
  */
 import { stateInWorld } from './world.js';
-import { translate } from '../js/engine/text/translate.js';
+import { translate } from '../js/rust.js';
 
 const SENTENCES = ['The old man saw a white bird on the stone.', 'My mother gives bread to the children.', 'We will go to the city tomorrow.', 'The king does not trust the merchant.',
     'Two horses drink water from the river.', 'The priest prays in the temple at night.', 'She bought salt and oil at the market.', 'The soldiers burned the village in the war.',
@@ -32,7 +32,7 @@ for (const id of LANGS) {
 console.log('── Longer texts, and everyday English, arrive whole ──');
 {
     const { TEXTS, fillText } = await import('../js/engine/text/texts.js');
-    const { analyseEnglish } = await import('../js/engine/text/translate.js');
+    const { analyseEnglish } = await import('../js/rust.js');
     const EVERYDAY = ['Long ago a poor man lived near the forest.', 'One day he went into the forest.', 'There is a house in the forest.', 'Three days ago the king died.',
         'The man let the bird go.', 'Work together, and the land will be rich.', 'My dear mother, I am well.', 'They work in the fields every day.',
         'She sings well, and he walked quickly.', 'The leaders gathered in the golden hall.', 'Everyone was afraid, but nobody left.', 'Maybe the government will help the community.',
@@ -488,7 +488,7 @@ console.log('── A story\'s first, second and stronger ──');
 // ── Reading back (31 Oct 2026): a translation read back word by word ──
 console.log('── A translation reads back to its words ──');
 {
-    const { readBack } = await import('../js/engine/text/readback.js');
+    const { readBack } = await import('../js/rust.js');
     const { TEXTS, fillText } = await import('../js/engine/text/texts.js');
     const lines = TEXTS.flatMap((t) => { const f = fillText(t, { country: 'Ukhdari', city: 'Borshavi' }); return [f.title, ...f.paragraphs]; });
     for (const id of ['ukhdari', 'arten', 'kutone']) {
@@ -517,7 +517,7 @@ console.log('── A translation reads back to its words ──');
 // ── Whole turns of English: two-word verbs, "not have to", "too ... to", wishes, the quality first (22 Dec 2026) ──
 console.log('── Turns of English that say more than their words ──');
 {
-    const { analyseEnglish } = await import('../js/engine/text/translate.js');
+    const { analyseEnglish } = await import('../js/rust.js');
     const TURNS = ['They gave up after two days.', 'He got up early.', 'She looked after the children.', 'The war broke out in the north.', 'She found out the truth.', 'We ran out of water.',
         'He ran out of the house.', 'He put on his hat.', 'He put the book on the table.', 'She turned off the light.', 'The child was named after the king.', 'He sinned, but the priest forgave him.', 'It is raining.',
         'He has been working here for ten years.', 'It was evening.', 'You do not have to pay.', 'Not all birds fly.', 'He is too old to fight.', 'He looked at her as if she were a ghost.', 'I wish I had a horse.',

@@ -1,5 +1,28 @@
-//! js/engine/export/lexurgy.js: a ruleset as a Lexurgy .lsc file, every feature matcher expanded against the
+//! A ruleset as a Lexurgy .lsc file, every feature matcher expanded against the
 //! stage's own inventory into an explicit segment set.
+//!
+//! Lexurgy .lsc export.
+//!
+//! Lexurgy is the sound-change applier DJ already uses, so a ruleset that leaves
+//! this engine should arrive there runnable rather than as something to retype.
+//!
+//! ## Features are expanded to explicit segments, deliberately
+//!
+//! This engine's rules match on FEATURE BUNDLES: "any voiceless stop", "any
+//! front vowel". Lexurgy has its own feature system, and translating one into
+//! the other is a lossy guess — its features are declared per-project and mine
+//! are built into the phoneme model, so a bundle that means one thing here can
+//! mean something subtly different there.
+//!
+//! So every matcher is expanded against the stage's actual inventory into an
+//! explicit segment set. `[C,stop,-voice] > [+voice] / V _ V` becomes
+//!
+//! ```text
+//!     {p, t, k} => {b, d, ɡ} / {a, e, i, o, u} _ {a, e, i, o, u}
+//! ```
+//!
+//! which is always valid Lexurgy, is unambiguous, and says exactly what the rule
+//! did in this language. It is more verbose and it cannot be wrong.
 use crate::features::apply_delta;
 use crate::js::{is_js_space, num_to_string, JsStr};
 use crate::soundchange::rule::{segment_matches, Seg};

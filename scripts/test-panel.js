@@ -292,7 +292,7 @@ section('The app and the builds derive the same words');
 section('Lastnu opens and translates');
 {
     const lastnu = byId.get('lastnu');
-    const { translate } = await import('../js/engine/text/translate.js');
+    const { translate } = await import('../js/rust.js');
     const project = lastnu ? projectFor(model, 'lastnu', doc.config.presentYear) : null;
     const st = project?.stateOf('lastnu');
     ok('Lastnu opens as a language', !!st && st.entries.length > 3000, `${st?.entries.length ?? 0} words`);

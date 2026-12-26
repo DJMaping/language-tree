@@ -962,5 +962,5 @@ first) on the same coast: one born after the pidgin began with the same lexifier
 `earlierStage`, and the pidgin a `laterCreole` (none qualify in this run: the nearby creoles are older or have
 another lexifier; each pidgin's `creolesNearby` says why).
 The pidgin itself (lexifier, the common core of the sounds, multifunctional words, grammar, sentences, the loans it
-leaves) is `js/engine/contact/pidgin.js`, ported to `engine/src/contact/pidgin.rs` (0 diffs); the method and its
+leaves) is `engine/src/contact/pidgin.rs`; the method and its
 Earth sources are in the JS module's note. Shown in the app at Views > Contact > Trade pidgins.

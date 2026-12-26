@@ -3,7 +3,7 @@ A neural voice for the languages (2 Nov 2026, DJ: "make the speaking better ...
 use a very very new one made with AI").
 
 Kokoro (hexgrad/Kokoro-82M, Apache 2.0, 2025) says the engine's IPA, mapped to
-its phonemes by ipa_map.py; the formant synthesizer (js/engine/speech/synth.js)
+its phonemes by ipa_map.py; the formant synthesizer (engine/src/speech/synth.rs)
 stays as the fallback wherever this is not installed. Kokoro reads phonemes, so
 it can say words no language on Earth has, which the newer voices that read
 spelling cannot.

@@ -7,7 +7,6 @@ use crate::phonology::profile::{self as pr, Profile, ProfileOpts};
 use crate::phonology::romanise::{self as rom, DepthEntry, Romanisation};
 use crate::phonology::tidy;
 use crate::rng::derive;
-use crate::speech::{stress, synth};
 use crate::types::{truthy, Entry, Ph, Phonotactics, Phoneme};
 use crate::fx::IndexMap;
 use serde_json::{json, Value};
@@ -249,60 +248,6 @@ pub fn tidy(f: &str, a: &[Value]) -> Result<Value, String> {
         }
         "capGeminates" => to(&tidy::cap_geminates(&word(&a[0]))),
         _ => panic!("tidy has no {}", f),
-    })
-}
-
-// ---------------------------------------------------------------------------------------------------------------
-
-pub fn stress(f: &str, a: &[Value]) -> Result<Value, String> {
-    Ok(match f {
-        "withStress" => {
-            let st = &a[0];
-            let text = a[1].as_str().unwrap();
-            if st.is_null() { return Ok(json!(text)); }
-            let p = pt_of(st.get("phonotactics"));
-            json!(stress::with_stress(st.get("langId").and_then(|x| x.as_str()), p.as_ref(), text))
-        }
-        _ => panic!("stress has no {}", f),
-    })
-}
-
-// ---------------------------------------------------------------------------------------------------------------
-
-fn b64(bytes: &[u8]) -> String {
-    const T: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-    let mut s = String::with_capacity((bytes.len() + 2) / 3 * 4);
-    for c in bytes.chunks(3) {
-        let n = (c[0] as u32) << 16 | (*c.get(1).unwrap_or(&0) as u32) << 8 | *c.get(2).unwrap_or(&0) as u32;
-        s.push(T[(n >> 18) as usize & 63] as char);
-        s.push(T[(n >> 12) as usize & 63] as char);
-        s.push(if c.len() > 1 { T[(n >> 6) as usize & 63] as char } else { '=' });
-        s.push(if c.len() > 2 { T[n as usize & 63] as char } else { '=' });
-    }
-    s
-}
-
-fn speak_args(a: &[Value]) -> Vec<f32> {
-    let o = a.get(1).cloned().unwrap_or(json!({}));
-    synth::speak(a[0].as_str().unwrap(), num(o.get("pitch")).unwrap_or(120.0), num(o.get("rate")).unwrap_or(1.0), num(o.get("scale")).unwrap_or(1.0))
-}
-
-pub fn synth(f: &str, a: &[Value]) -> Result<Value, String> {
-    Ok(match f {
-        "PLACE" => Value::Object(synth::PLACE.iter().map(|(k, l, n)| (k.to_string(), json!({"locus": l, "noise": n}))).collect()),
-        "RATE" => json!(synth::RATE),
-        "vowelFormants" => {
-            let o = &a[0];
-            to(&synth::vowel_formants(num(o.get("height")), num(o.get("back")), truthy(o.get("round"))))
-        }
-        "speak" => {
-            let s = speak_args(a);
-            let bytes: Vec<u8> = s.iter().flat_map(|x| x.to_le_bytes()).collect();
-            json!({"n": s.len(), "b64": b64(&bytes)})
-        }
-        "speakSamples" => json!(speak_args(a).iter().map(|x| *x as f64).collect::<Vec<_>>()),
-        "wav" => json!(b64(&synth::wav(&speak_args(a)))),
-        _ => panic!("synth has no {}", f),
     })
 }
 

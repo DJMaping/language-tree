@@ -1,8 +1,10 @@
 /**
- * Sign-language tests (DJ, 19 Dec 2026): the parameter inventories, Battison's
- * constraints, Frishberg's erosion, the lineage (unrelated languages share no
+ * Sign-language tests (DJ, 19 Dec 2026), on what the build writes: the lineage (unrelated languages share no
  * coinage, daughters about three signs in five), fingerspelling from each
  * script type, the village language, determinism, and the view's registration.
+ *
+ * The inventories, Battison's constraints and Frishberg's erosion are tested in
+ * engine/tests/sign.rs (cargo test).
  *
  *   node scripts/test-signs.js
  */
@@ -12,14 +14,9 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { HANDSHAPES, LOCATIONS, MOVEMENTS, UNMARKED, battisonFaults, repairBattison, nearestUnmarked, parseSpec, ham, stokoe, describe } from '../js/engine/sign/params.js';
-import { CONCEPTS } from '../js/engine/sign/concepts.js';
-import { coinSign, iconicity } from '../js/engine/sign/lexicon.js';
-import { erodeSign, DEFAULT_DIALS } from '../js/engine/sign/change.js';
-import { derive } from '../js/engine/rng.js';
-import { signSvg } from '../js/engine/sign/draw.js';
-import { SPEC, NATIONS } from '../js/engine/sign/languages.js';
+import { signSvg, SIGN } from '../js/rust.js';
 
+const { NATIONS, SPEC } = SIGN;
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dir = path.join(root, 'data/sim/signs');
 let passed = 0, failed = 0;
@@ -30,39 +27,6 @@ function ok(name, cond, detail = '') {
 }
 const J = (f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
 const hashDir = () => crypto.createHash('sha1').update(fs.readdirSync(dir).sort().map((f) => fs.readFileSync(path.join(dir, f), 'utf8')).join('\u0000')).digest('hex');
-
-// ── inventories ─────────────────────────────────────────────────────────────
-ok('Battison unmarked set is A S B 5 1 C O', ['A', 'S', 'B', '5', '1', 'C', 'O'].every((h) => UNMARKED.includes(h)) && UNMARKED.length === 7, UNMARKED.join());
-ok('every handshape has five finger states', Object.values(HANDSHAPES).every((h) => h.fingers.length === 4 && 'oasc'.includes(h.thumb)));
-ok('every concept has three or more images, each parsing', CONCEPTS.length === 40 && CONCEPTS.every((c) => c.images.length >= 3));
-let badRef = 0;
-for (const c of CONCEPTS) for (const [, , spec] of c.images) {
-    const p = parseSpec(spec);
-    for (const f of [p.form, p.then].filter(Boolean)) {
-        const opts = (k) => p.alt[k] || [f[k]];
-        for (const h of opts('hs')) if (!HANDSHAPES[h]) badRef++;
-        for (const l of opts('loc')) if (!LOCATIONS[l]) badRef++;
-        for (const m of opts('mov')) if (!MOVEMENTS[m]) badRef++;
-    }
-}
-ok('every image names real handshapes, places and movements', badRef === 0, `${badRef} bad`);
-ok('marked handshapes simplify to the unmarked', Object.keys(HANDSHAPES).every((h) => UNMARKED.includes(nearestUnmarked(h))));
-const bad = { hs: 'B', two: 'base', ndhs: 'Y', mov: 'hold' };
-ok('Battison dominance fault found and repaired', battisonFaults({ ...bad }).length > 0 && battisonFaults(repairBattison({ ...bad })).length === 0);
-ok('notation round trips a form', ham(parseSpec('hs=C pr=i fg=u loc=Mo mov=bend').form).includes('hs:C') && stokoe(parseSpec('hs=C loc=Mo mov=bend').form) === 'MoCn' && describe(parseSpec('hs=C loc=Mo mov=bend').form).startsWith('C hand'));
-
-// ── erosion (Frishberg 1975) ───────────────────────────────────────────────
-const worn = coinSign('see', derive('t', 'a'), { year: 1500, lang: 'x', image: 0 });
-const before = iconicity(worn);
-worn.form.hs = 'Vb'; worn.form.loc = 'UA'; worn.form.size = 'l'; worn.form.two = 'sym'; worn.form.mov = 'out'; worn.form.rep = 3; worn.form.con = 'tap';
-const hot = { ...DEFAULT_DIALS, erosion: 1 };
-for (let g = 0; g < 12; g++) erodeSign(worn, 1500 + g * 25, derive('t', 'g', g), hot, 1);
-ok('erosion unmarks the handshape', UNMARKED.includes(worn.form.hs), worn.form.hs);
-ok('erosion moves an arm location toward the face or neutral space', ['N', 'Sh', 'Nk', 'Ch'].includes(worn.form.loc), worn.form.loc);
-ok('erosion shrinks the movement and the repetition', worn.form.size !== 'l' && worn.form.rep < 3);
-ok('erosion loses iconicity', iconicity(worn) < before, `${iconicity(worn)} < ${before}`);
-const comp = coinSign('mother', derive('t', 'm'), { year: 1500, lang: 'x', image: 2 });
-ok('a compound sign exists and fuses with age', comp.form.then && (() => { for (let g = 0; g < 20 && comp.form.then; g++) erodeSign(comp, 1500 + g * 25, derive('t', 'c', g), hot, 1); return !comp.form.then; })());
 
 // ── the built languages ────────────────────────────────────────────────────
 ok('data/sim/signs exists (npm run signs)', fs.existsSync(path.join(dir, 'index.json')));
@@ -124,11 +88,11 @@ ok('dates follow Earth minus 250 (Hartford 1567, school at Rivostan 1510)', SPEC
 ok('every national language names its capital and a script', NATIONS.filter((n) => n.kind === 'national').every((n) => L[n.id].capital && L[n.id].fingerspelling));
 
 // repo rules
-const srcDir = path.join(root, 'js/engine/sign');
-const src = fs.readdirSync(srcDir).map((f) => fs.readFileSync(path.join(srcDir, f), 'utf8')).join('\n');
-ok('no Math.random in the sign engine', !/Math\.random/.test(src));
+const srcDir = path.join(root, 'engine/src/sign');
+const src = fs.readdirSync(srcDir).filter((f) => f.endsWith('.rs')).map((f) => fs.readFileSync(path.join(srcDir, f), 'utf8')).join('\n');
+ok('no unseeded draws in the sign engine', !/thread_rng|rand::random/.test(src));
 ok('the view is registered with an about line', /id: 'signs'.*about: '/.test(fs.readFileSync(path.join(root, 'js/views.js'), 'utf8')));
-ok('no colours hard-coded in the diagrams', !/#[0-9a-f]{6}\b/i.test(fs.readFileSync(path.join(srcDir, 'draw.js'), 'utf8').replace(/var\(--[a-z-]+, #[0-9a-f]{6}\)/gi, '')));
+ok('no colours hard-coded in the diagrams', !/#[0-9a-f]{6}\b/i.test(fs.readFileSync(path.join(srcDir, 'draw.rs'), 'utf8').replace(/var\(--[a-z-]+, #[0-9a-f]{6}\)/gi, '')));
 
 console.log(`${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

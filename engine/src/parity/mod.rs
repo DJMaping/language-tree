@@ -10,8 +10,6 @@ use serde_json::{json, Value};
 mod features;
 mod phonemes;
 mod rng;
-// --- text/translate, text/readback (export-translate.mjs)
-mod translate;
 mod types;
 // --- script (js/engine/script/*): one module for all ten ---
 mod script;
@@ -19,10 +17,9 @@ mod script;
 // phonology + speech (phonotactics, profile, inventory, romanise, tidy, stress, synth, unicode)
 mod phonology;
 
-// morphology/gender, syntax/parameters, text/{english, name-meanings, phrasebook, texts}
+// morphology/gender, syntax/parameters, text/{name-meanings, phrasebook, texts}
 mod gender;
 mod parameters;
-mod english;
 mod name_meanings;
 mod phrasebook;
 mod texts;
@@ -48,7 +45,6 @@ mod lexrep;
 mod morphology;
 // --- soundchange/apply, export/lexurgy, lexicon/{names,register,toponyms,placenames}
 mod apply;
-mod lexurgy;
 mod projmock;
 mod names;
 mod register;
@@ -64,24 +60,19 @@ mod colonial;
 mod contact;
 // --- project (export-project.mjs: its own runner, project::run_file) ---
 pub mod project;
-// --- sign (js/engine/sign/*; export-signs.mjs) ---
-mod sign;
 // --- lexicon/slang, text/proto-texts (export-slang.mjs) ---
 mod slang;
 // --- text/proverbs, text/poetry (export-verse.mjs) ---
 mod verse;
-// --- contact/pidgin (export-pidgin.mjs) ---
-mod pidgin;
 // --- lexicon/{academy, court, calendar oldMonths}, text/{land-sayings, lessons} (export-living.mjs) ---
 mod living;
 
 pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types", "script",
     // phonology + speech
-    "phonotactics", "profile", "inventory", "romanise", "tidy", "stress", "synth", "unicode",
-    // morphology/gender, syntax/parameters, text/{english, name-meanings, phrasebook, texts}
+    "phonotactics", "profile", "inventory", "romanise", "tidy", "unicode",
+    // morphology/gender, syntax/parameters, text/{name-meanings, phrasebook, texts}
     "gender",
     "parameters",
-    "english",
     "name-meanings",
     "phrasebook",
     "texts",
@@ -105,15 +96,12 @@ pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types", "script",
     "script-write",
     // --- soundchange/apply, export/lexurgy, lexicon/{names,register,toponyms,placenames}
     "apply",
-    "lexurgy",
     "names",
     "register",
     "toponyms",
     "placenames",
     // lexicon/{naming, numbase, colour, replacement, colexify}, morphology/irregular (export-replacement.mjs)
     "naming", "numbase", "colour", "replacement", "colexify", "irregular",
-    // export/formats (export-formats.mjs)
-    "formats",
     // --- morphology/{grammaticalisation, analogy, moods, evidentials, pronouns}, character
     "grammaticalisation", "analogy", "moods", "evidentials", "pronouns", "character",
     // --- soundchange/generate, lexicon/dialects (export-generate.mjs)
@@ -122,16 +110,10 @@ pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types", "script",
     "colonial",
     // --- contact, lexicon/{modern, faith, species}, text/places (export-contact.mjs)
     "contact", "modern", "faith", "species", "places",
-    // --- text/translate, text/readback over every living language (export-translate.mjs)
-    "translate",
-    // --- sign (js/engine/sign/*; export-signs.mjs)
-    "sign",
     // --- lexicon/slang, text/proto-texts (export-slang.mjs)
     "slang", "proto-texts",
     // --- text/proverbs, text/poetry (export-verse.mjs)
     "proverbs", "poetry",
-    // --- contact/pidgin (export-pidgin.mjs)
-    "pidgin",
     // --- lexicon/{academy, court}, text/{land-sayings, lessons} (export-living.mjs)
     "living",
 ];
@@ -149,13 +131,10 @@ fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, St
         "inventory" => phonology::inventory(f, args),
         "romanise" => phonology::romanise(f, args),
         "tidy" => phonology::tidy(f, args),
-        "stress" => phonology::stress(f, args),
-        "synth" => phonology::synth(f, args),
         "unicode" => phonology::unicode(f, args),
-        // morphology/gender, syntax/parameters, text/{english, name-meanings, phrasebook, texts}
+        // morphology/gender, syntax/parameters, text/{name-meanings, phrasebook, texts}
         "gender" => gender::eval(f, args),
         "parameters" => parameters::eval(f, args),
-        "english" => english::eval(f, args),
         "name-meanings" => name_meanings::eval(f, args),
         "phrasebook" => phrasebook::eval(f, args),
         "texts" => texts::eval(f, args),
@@ -177,8 +156,6 @@ fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, St
         "script-write" => script_write::eval(f, args),
         // lexicon/{naming, numbase, colour, replacement, colexify}, morphology/irregular
         "naming" | "numbase" | "colour" | "replacement" | "colexify" | "irregular" => lexrep::eval(module, f, args),
-        // export/formats
-        "formats" => lexrep::formats(f, args),
         // --- morphology/{paradigm, articles, classifiers, erosion, type-measure}, syntax/drift, text/sentence
         "paradigm" => morphology::paradigm(f, args),
         "articles" => morphology::articles(f, args),
@@ -189,7 +166,6 @@ fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, St
         "sentence" => morphology::sentence(f, args),
         // --- soundchange/apply, export/lexurgy, lexicon/{names,register,toponyms,placenames}
         "apply" => apply::eval(f, args),
-        "lexurgy" => lexurgy::eval(f, args),
         "names" => names::eval(f, args),
         "register" => register::eval(f, args),
         "toponyms" => toponyms::eval(f, args),
@@ -202,10 +178,6 @@ fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, St
         "colonial" => colonial::eval(f, args),
         // --- contact, lexicon/{modern, faith, species}, text/places
         "contact" | "modern" | "faith" | "species" | "places" => contact::eval(module, f, args),
-        // --- text/translate, text/readback (export-translate.mjs)
-        "translate" => translate::eval(f, args, want),
-        // --- sign (js/engine/sign/*)
-        "sign" => sign::eval(f, args),
         // --- lexicon/slang, text/proto-texts
         "slang" => slang::slang(f, args),
         "proto-texts" => slang::proto_texts(f, args),
@@ -213,8 +185,6 @@ fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, St
         "proverbs" | "poetry" => verse::eval(module, f, args),
         // --- lexicon/{academy, court}, text/{land-sayings, lessons}
         "living" => living::eval(f, args),
-        // --- contact/pidgin
-        "pidgin" => pidgin::eval(f, args),
         _ => panic!("unknown parity module {:?} (have {:?})", module, MODULES),
     }
 }

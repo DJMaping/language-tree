@@ -9,6 +9,7 @@ use crate::phonology::romanise::{spell_entry, Romanisation};
 use crate::text::sentence::SState;
 use crate::types::{Entry, Paradigm, Ph, Syntax};
 use crate::fx::IndexMap;
+use serde::Deserialize;
 use serde_json::Value;
 use std::cell::{OnceCell, RefCell};
 use crate::fx::HashMap;
@@ -52,21 +53,21 @@ fn nn(v: Option<&Value>) -> Option<&Value> { v.filter(|x| !x.is_null()) }
 
 impl TState {
     /// From a plain state (`{langId, entries, paradigm, syntax, phonotactics, romanisation, spellings}`: a Map as
-    /// plain.mjs writes it, an array of [key, value] pairs). Its entries may be packed (pack.mjs: each form a list of
-    /// indices into `phonemes`, which the state then carries).
-    pub fn from_plain(v: &Value) -> TState { TState::from_packed(v, v.get("phonemes").and_then(|p| p.as_array()).map(|a| a.as_slice())) }
-
-    /// From a plain state whose entries' forms are indices into `phonemes` (pack.mjs), where that is given.
-    pub fn from_packed(v: &Value, phonemes: Option<&[Value]>) -> TState {
+    /// plain.mjs writes it, an array of [key, value] pairs).
+    pub fn from_plain(v: &Value) -> TState {
+        let table: Vec<Ph> = v.get("phonemes").map(|p| Vec::<Ph>::deserialize(p).unwrap_or_else(|e| panic!("phonemes: {e}"))).unwrap_or_default();
+        // where the state carries its phonemes, a form is a list of indices into them: the words then share them, and a
+        // language loads in a fraction of the time (its words' feature sets are most of its size)
         let mut raw: Vec<Value> = v["entries"].as_array().cloned().unwrap_or_default();
-        if let Some(table) = phonemes {
-            for e in raw.iter_mut() {
-                if let Some(f) = e.get_mut("form").and_then(|f| f.as_array_mut()) {
-                    for p in f.iter_mut() { if let Some(i) = p.as_u64() { *p = table[i as usize].clone(); } }
-                }
-            }
-        }
-        let entries: Vec<Entry> = raw.iter().map(|e| serde_json::from_value(e.clone()).unwrap_or_else(|err| panic!("entry {}: {}", e["id"], err))).collect();
+        let entries: Vec<Entry> = raw.iter_mut().map(|e| {
+            let packed: Option<Vec<usize>> = e.get_mut("form").and_then(|f| f.as_array_mut()).filter(|f| f.first().is_some_and(|i| i.is_u64()))
+                .map(|f| f.drain(..).map(|i| i.as_u64().unwrap() as usize).collect());
+            let entry = Entry::deserialize(&*e).unwrap_or_else(|err| panic!("entry {}: {}", e["id"], err));
+            let Some(form) = packed else { return entry };
+            let mut data = entry.into_data();
+            data.form = form.into_iter().map(|i| table[i].clone()).collect();
+            Entry::new(data)
+        }).collect();
         let mut by_gloss: HashMap<String, Vec<usize>> = HashMap::default();
         let mut id_index = HashMap::default();
         for (i, e) in entries.iter().enumerate() {
@@ -88,6 +89,12 @@ impl TState {
             shapes: Default::default(), coined: Default::default(), rel_strategy: Default::default(), comp_strategy: Default::default(),
             months: OnceCell::new(), rich: OnceCell::new(), index: Default::default(),
         }
+    }
+    /// Entry `i` as its JSON. A packed state keeps its words' sounds only in `entries`.
+    pub fn json(&self, i: usize) -> Value {
+        let mut j = self.raw[i].clone();
+        if j["form"].as_array().is_some_and(|f| f.is_empty()) { j["form"] = serde_json::to_value(&self.entries[i].form).expect("form"); }
+        j
     }
     /// `state.paradigm?.categories` (None where null or absent)
     pub fn cats(&self) -> Option<&Value> { nn(self.paradigm_json.get("categories")) }

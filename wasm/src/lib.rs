@@ -12,6 +12,8 @@
 //! - `andah_host_math(on)`: the host's `Math` (1, the default) or the engine's transcriptions (0); see jsmath.rs.
 //!
 //! The module imports `math.js_exp`, `js_log`, `js_log2`, `js_sin`, `js_cos`, `js_atan2`, `js_acos`, `js_pow`.
+use andah_engine::sign;
+use andah_engine::speech::{stress, synth};
 use andah_engine::jsmath;
 use andah_engine::phonology::phonotactics::{syllabify, PtView};
 use andah_engine::phonology::romanise::Romanisation;
@@ -20,7 +22,11 @@ use andah_engine::types::{truthy, Ph, Phoneme};
 use serde_json::{json, Value};
 #[cfg(target_arch = "wasm32")]
 use std::alloc::GlobalAlloc;
+use andah_engine::text::translate as T;
+use andah_engine::text::translate::state::TState;
+use andah_engine::text::translate::v::{Obj, V as TV};
 use std::cell::RefCell;
+use std::rc::Rc;
 use std::collections::HashMap;
 use std::sync::Arc;
 
@@ -246,6 +252,13 @@ fn phonemes(v: &Value) -> Result<Vec<Ph>, String> {
     v.as_array().ok_or("a form is an array of phonemes")?.iter()
         .map(|p| serde_json::from_value::<Phoneme>(p.clone()).map(Arc::new).map_err(|e| format!("phoneme: {}", e))).collect()
 }
+thread_local! { static LOADED: RefCell<HashMap<u64, Rc<TState>>> = RefCell::new(HashMap::new()); }
+/// The language `state.load` kept under `a.key`.
+fn loaded(a: &Value) -> Result<Rc<TState>, String> {
+    let key = a["key"].as_u64().ok_or("state: key")?;
+    LOADED.with(|m| m.borrow().get(&key).cloned()).ok_or_else(|| "state: not loaded".into())
+}
+
 fn pt_of(v: Option<&Value>) -> Option<PtView> { v.filter(|p| truthy(Some(p))).map(PtView::from_value) }
 fn stage_of(v: &Value) -> Result<Arc<Value>, String> {
     match v {
@@ -273,6 +286,63 @@ fn words_of(v: &Value) -> Vec<Vec<W>> {
 pub fn call(name: &str, a: &Value) -> Result<Value, String> {
     Ok(match name {
         "version" => json!({ "engine": "andah-engine", "version": env!("CARGO_PKG_VERSION"), "hostMath": host_math() }),
+        // speech/stress.js withStress and speech/synth.js speak (samples as numbers: each reads back as the same f32)
+        // a language the app holds, kept here under the app's number for it, so its words cross once
+        "state.load" => {
+            let st = Rc::new(TState::from_plain(&a["state"]));
+            let key = a["key"].as_u64().ok_or("state.load: key")?;
+            LOADED.with(|m| m.borrow_mut().insert(key, st));
+            Value::Null
+        }
+        "state.drop" => { LOADED.with(|m| m.borrow_mut().remove(&a["key"].as_u64().unwrap_or(0))); Value::Null }
+        "translate" => {
+            let options = TV::from_json(&a["options"]).obj().cloned().unwrap_or_else(Obj::new);
+            let st = loaded(a)?;
+            match a["english"].as_str() {
+                Some(text) => T::translate_text(&st, text, &options).to_json(),
+                // already analysed
+                None => T::translate(&st, &TV::from_json(&a["english"]).obj().cloned().ok_or("translate: english")?, &options).to_json(),
+            }
+        }
+        "analyseEnglish" => T::analyse_english(a["english"].as_str().unwrap_or("")).to_json(),
+        "grammarNotes" => json!(T::grammar_notes(&*loaded(a)?)),
+        "readBack" => andah_engine::text::readback::read_back(&*loaded(a)?, a["text"].as_str().unwrap_or("")),
+        "export.files" => {
+            use andah_engine::export::formats as fm;
+            let st = fm::FState::from_value(a["state"].clone());
+            let o = &a["opts"];
+            let name = o.get("name");
+            let lineage = o.get("lineage").and_then(|l| l.as_array()).map(|l| l.iter().map(|x| x.as_str().unwrap_or("").to_string()).collect());
+            let mut out = serde_json::Map::new();
+            for kind in a["want"].as_array().into_iter().flatten().filter_map(|k| k.as_str()) {
+                out.insert(kind.into(), match kind {
+                    "md" => json!(fm::grammar_sketch(&st, &fm::SketchOpts { name: name.cloned(), lineage: Option::clone(&lineage), lexicon_limit: None })),
+                    "csv" => json!(fm::lexicon_csv(&st, true)),
+                    "pgd" => json!(fm::polyglot_pgd(&st, name)),
+                    "json" => json!(fm::stage_json(&st)),
+                    _ => return Err(format!("export.files: no format {kind}")),
+                });
+            }
+            Value::Object(out)
+        }
+        "export.lexurgy" => {
+            let rules: Vec<andah_engine::types::Rule> = serde_json::from_value(a["changeSet"]["rules"].clone()).map_err(|e| e.to_string())?;
+            let inventory: andah_engine::types::Inventory = serde_json::from_value(a["inventory"].clone()).map_err(|e| e.to_string())?;
+            json!(andah_engine::export::lexurgy::change_set_to_lexurgy(&a["changeSet"], &rules, &inventory, a["name"].as_str()))
+        }
+        "pidgin.concepts" => json!(andah_engine::contact::pidgin::CONCEPTS),
+        "sign.tables" => {
+            let d = sign::data();
+            json!({ "HANDSHAPES": d["HANDSHAPES"], "NATIONS": d["NATIONS"], "SPEC": d["SPEC"], "CONCEPTS": d["CONCEPTS"] })
+        }
+        "sign.build" => sign::generate::build_sign_languages(&a),
+        "sign.svg" => json!(sign::draw::sign_svg(&a["form"], a.get("width"))),
+        "sign.hand" => json!(sign::draw::hand_svg(a.get("hs"), a.get("pr"), a.get("fg"))),
+        "speech.withStress" => json!(stress::with_stress(a["langId"].as_str(), pt_of(a.get("pt")).as_ref(), a["ipa"].as_str().unwrap_or(""))),
+        "speech.speak" => {
+            let n = |k: &str, d: f64| a.get(k).and_then(|x| x.as_f64()).unwrap_or(d);
+            json!(synth::speak(a["text"].as_str().unwrap_or(""), n("pitch", 120.0), n("rate", 1.0), n("scale", 1.0)))
+        }
         // {key, stage}: keep a stage for later calls, so a big one crosses once
         "write.setStage" => {
             let k = a.get("key").and_then(|k| k.as_str()).ok_or("write.setStage: key")?.to_string();

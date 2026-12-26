@@ -1,10 +1,9 @@
 /**
- * Parity export for js/engine/phonology/{phonotactics,profile,inventory,romanise,tidy}.js and
- * js/engine/speech/{stress,synth}.js, and the Unicode they need (engine/README.md):
+ * Parity export for js/engine/phonology/{phonotactics,profile,inventory,romanise,tidy}.js, and the Unicode they need (engine/README.md):
  *
- *   node scripts/engine-parity/export-phonology.mjs [module ...]     (default: all eight)
+ *   node scripts/engine-parity/export-phonology.mjs [module ...]     (default: all six)
  *
- * writes target/engine-parity/<module>.json for phonotactics, profile, inventory, romanise, tidy, stress, synth,
+ * writes target/engine-parity/<module>.json for phonotactics, profile, inventory, romanise, tidy,
  * unicode. Real calls are recorded while five languages build (capture.mjs: casan, old-dahen, qai, iarevan,
  * lastnu), and synthetic cases on fixed seeds cover the rest. The private tables of each module are read out of
  * its source text and compared with the Rust copies.
@@ -26,7 +25,7 @@ const table = (rel, name) => {
     return eval('(' + m[1] + ')');
 };
 
-const ALL = ['phonotactics', 'profile', 'inventory', 'romanise', 'tidy', 'stress', 'synth', 'unicode'];
+const ALL = ['phonotactics', 'profile', 'inventory', 'romanise', 'tidy', 'unicode'];
 const want = new Set(process.argv.slice(2).filter((a) => !a.startsWith('--')));
 const doing = (m) => !want.size || want.has(m);
 const LANGS = ['casan', 'old-dahen', 'qai', 'iarevan', 'lastnu'];
@@ -42,8 +41,6 @@ const PR = await import('../../js/engine/phonology/profile.js');
 const INV = await import('../../js/engine/phonology/inventory.js');
 const ROM = await import('../../js/engine/phonology/romanise.js');
 const TIDY = await import('../../js/engine/phonology/tidy.js');
-const ST = await import('../../js/engine/speech/stress.js');
-const SY = await import('../../js/engine/speech/synth.js');
 
 const recorded = (fn) => (calls.get(fn) || []);
 const g = derive('parity', 'phonology', 'inputs');
@@ -340,78 +337,6 @@ if (doing('tidy')) {
         const f = t === 0 && w.length ? [w[0], w[0], ...w] : t === 1 && w.length > 1 ? [...w.slice(0, 1), w[1], w[1], w[1], ...w.slice(1)] : w;
         push(M, run('capGeminates', [f], TIDY.capGeminates));
     }
-}
-
-// ---------------------------------------------------------------------------------------------------------------
-// stress
-// ---------------------------------------------------------------------------------------------------------------
-if (doing('stress')) {
-    const M = 'stress';
-    const seps = [' ', '  ', ', ', '. ', ' | ', ' ‖ ', '? ', '!', ' ,', '\t'];
-    let n = 0;
-    for (const st of statesList) {
-        for (const variant of [0, 1, 2]) {
-            const state = { langId: `${st.langId}#${variant}`, phonotactics: variant === 0 ? st.phonotactics : g.pick(ptVariants) };
-            const ents = live(st);
-            for (let k = 0; k < 600; k++) {
-                const words = Array.from({ length: g.int(1, 6) }, () => {
-                    const e = g.pick(ents);
-                    const r = g.next();
-                    return r < 0.15 ? F.wordToIpaStressed(e.form) : r < 0.2 ? e.ipa + 'ʔ̰' : r < 0.25 ? 'ˈ' + e.ipa : e.ipa;
-                });
-                let text = words.map((w, i) => (i ? g.pick(seps) : '') + w).join('');
-                if (g.bool(0.1)) text = g.pick(seps) + text + g.pick(seps);
-                push(M, { fn: 'withStress', args: plain([state, text]), out: ST.withStress(state, text) });
-                if (g.bool(0.05)) push(M, { fn: 'withStress', args: plain([state, text]), out: ST.withStress(state, text) });
-                n += 1;
-            }
-            // two marks in one syllable: a diphthong, a long vowel written twice, an NFD-decomposable vowel
-            for (const t of ['baˈi.ta', 'kaiˈla', 'saato', 'tóka', 'mãõ ruːa', 'ëa aë', 'pʰai', 'ʃœø', 'aeiou', 'ˌa', '']) {
-                push(M, { fn: 'withStress', args: plain([state, t]), out: ST.withStress(state, t) });
-            }
-        }
-    }
-    push(M, { fn: 'withStress', args: plain([null, 'kana']), out: ST.withStress(null, 'kana') });
-    push(M, { fn: 'withStress', args: plain([{ langId: 'x' }, 'kana']), out: ST.withStress({ langId: 'x' }, 'kana') });
-    // the cache: the same langId with another phonotactics answers from it
-    const a = { langId: 'cache-test', phonotactics: { ...PT.DEFAULT_PT, stress: { rule: 'initial' } } };
-    const b = { langId: 'cache-test', phonotactics: { ...PT.DEFAULT_PT, stress: { rule: 'final' } } };
-    for (const s of [a, b, a]) push(M, { fn: 'withStress', args: plain([s, 'tamarako sunima']), out: ST.withStress(s, 'tamarako sunima') });
-}
-
-// ---------------------------------------------------------------------------------------------------------------
-// synth
-// ---------------------------------------------------------------------------------------------------------------
-if (doing('synth')) {
-    const M = 'synth';
-    const b64 = (a) => Buffer.from(a.buffer, a.byteOffset, a.byteLength).toString('base64');
-    push(M, { fn: 'PLACE', args: [], out: table('js/engine/speech/synth.js', 'PLACE') });
-    push(M, { fn: 'RATE', args: [], out: SY.RATE });
-    for (let k = 0; k < 400; k++) {
-        const f = {};
-        if (g.bool(0.9)) f.height = g.bool(0.8) ? g.int(1, 5) : g.float(-1, 7);
-        if (g.bool(0.9)) f.back = g.bool(0.8) ? g.int(1, 3) : g.float(0, 4);
-        if (g.bool(0.5)) f.round = g.bool(0.5);
-        push(M, run('vowelFormants', [f], SY.vowelFormants));
-    }
-    const texts = ['', '   ', '‖', 'a', 'ˈkantur ʔa', 'ˈkantur ʔa?', 'ta. ka! pa? ‖ ma | na', 'ra rra ɾa', 't͡sa d͡ʒa pʰa kʼa', 'a˥ a˩ a˧˥', 'ŋ̊a xxx 123 ?a', 'h ʔ ʕ ħ ɦ', 'mã nõ ɲĩ', 'ɬa ɮa ʎa ɫa', 'wa ja ɥa ʋa ɹa ɻa'];
-    for (const st of statesList) {
-        const ents = live(st);
-        for (let k = 0; k < 25; k++) {
-            const words = Array.from({ length: g.int(1, 5) }, () => (g.bool(0.5) ? F.wordToIpaStressed(g.pick(ents).form) : g.pick(ents).ipa));
-            texts.push(words.map((w, i) => (i ? g.pick([' ', ' ', '. ', '? ', ' ‖ ', ', ']) : '') + w).join('') + g.pick(['', '.', '?', '!']));
-        }
-    }
-    const optsList = [undefined, {}, { pitch: 210, scale: 1.17 }, { pitch: 90 }, { rate: 1.5 }, { rate: 0.6 }, { pitch: 150, rate: 1.2, scale: 0.9 }, { rate: 30 }];
-    texts.forEach((t, i) => {
-        const opts = i < 15 ? optsList[i % optsList.length] : g.pick(optsList);
-        const args = opts === undefined ? [t] : [t, opts];
-        const s = SY.speak(...args);
-        // a few short ones sample by sample, so a diff names the sample
-        if (s.length < 9000 && i % 5 === 0) push(M, { fn: 'speakSamples', args, out: Array.from(s) });
-        push(M, { fn: 'speak', args, out: { n: s.length, b64: b64(s) } });
-        if (i % 4 === 0) push(M, { fn: 'wav', args, out: b64(SY.wav(s)) });
-    });
 }
 
 // ---------------------------------------------------------------------------------------------------------------

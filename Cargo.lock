@@ -84,14 +84,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "andah-translate"
-version = "0.1.0"
-dependencies = [
- "andah-engine",
- "serde_json",
-]
-
-[[package]]
 name = "andah-wasm"
 version = "0.1.0"
 dependencies = [

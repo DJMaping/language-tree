@@ -123,7 +123,7 @@ function scriptOfRaw(data, langId, year, parentOf) {
 }
 
 /**
- * Translated words (translate.js: each with its form and the entry it
+ * Translated words (the translator's: each with its form and the entry it
  * came from) written in a stage: one written word per word, the entry's
  * gloss naming the word-sign where the script has them. A word with no
  * sounds (a name as the translator gives it, or a word the language lacks,

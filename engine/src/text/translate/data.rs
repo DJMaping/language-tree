@@ -1,5 +1,4 @@
-//! The translator's language-independent tables: translate.js's module-private tables (tables.json, written by
-//! scripts/engine-parity/gen-translate-data.mjs from its source) and the engine's own (english.js, the concept list,
+//! The translator's language-independent tables: translate.js's module-private tables (tables.json, now edited by hand) and the engine's own (english.js, the concept list,
 //! the modern words, the months).
 use crate::lexicon::{calendar::ENGLISH_MONTHS, modern::MODERN, swadesh::concept_list};
 use crate::text::english as ED;

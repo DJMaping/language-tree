@@ -11,7 +11,7 @@
 
 import { esc } from '../views.js';
 import { projectFor, configFor, stateAtYear } from '../lang-project.js';
-import { translate } from '../engine/text/translate.js';
+import { translate } from '../rust.js';
 import { swearingCulture, taboosAvoided, swearing, slang, ARCHETYPES, DOMAINS, USES, SOURCES } from '../engine/lexicon/slang.js';
 import { sayButton } from '../speech.js';
 import { bindCultureMap, cultureMap } from './culture-map.js';

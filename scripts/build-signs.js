@@ -5,7 +5,7 @@
  * comparison.json (the same forty meanings across all of them, with the
  * cognate and similarity matrices and iconicity by age) and lineage.json (the
  * school lineages, every date a proposal). The generator is
- * js/engine/sign/generate.js; this script only gathers its inputs from what
+ * engine/src/sign (Rust); this script only gathers its inputs from what
  * the app already holds, and reads no spoken-language derivation:
  *
  *   spoken words (for mouthings and initialised signs)  data/views.json, data/lastnu.json
@@ -19,11 +19,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildSignLanguages } from '../js/engine/sign/generate.js';
-import { NATIONS, SPEC } from '../js/engine/sign/languages.js';
-import { CONCEPTS } from '../js/engine/sign/concepts.js';
+import { buildSignLanguages, SIGN } from '../js/rust.js';
 import { scriptOf } from '../js/engine/script/use.js';
 
+const { NATIONS, SPEC, CONCEPTS } = SIGN;
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8'));
 const OUT = path.join(root, 'data/sim/signs');
@@ -121,7 +120,7 @@ const result = buildSignLanguages({ spec: SPEC, nations: NATIONS, seed: SEED, ye
 
 // ── lineage ────────────────────────────────────────────────────────────────
 const nameOf = (id) => NATIONS.find((n) => n.id === id)?.name ?? (id === 'old-shabiran-sign' ? 'Old Shabiran Sign (before the school)' : id);
-const lineage = { proposed: true, note: 'Every date and link is a proposal for DJ to change. Dates follow Earth\u2019s Deaf-school history minus 250 years (docs in js/engine/sign/languages.js).', nodes: [], edges: [] };
+const lineage = { proposed: true, note: 'Every date and link is a proposal for DJ to change. Dates follow Earth\u2019s Deaf-school history minus 250 years (docs in engine/src/sign).', nodes: [], edges: [] };
 for (const id of Object.keys(SPEC)) {
     const sp = SPEC[id];
     lineage.nodes.push({ id, name: nameOf(id), year: sp.origin.year, kind: id === 'old-shabiran-sign' ? 'ancestor' : (NATIONS.find((n) => n.id === id)?.kind ?? 'national'), note: sp.origin.note, proposed: true });

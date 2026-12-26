@@ -1,7 +1,7 @@
 /**
  * Trade pidgins: the simple mixed languages proposed for busy ports before
  * Lastnu (data/sim/pidgins/, made by `target/release/pidgins` with the word
- * engine's pidgin maker, js/engine/contact/pidgin.js). Each one's port and
+ * engine's pidgin maker, engine/src/contact/pidgin.rs). Each one's port and
  * years, the languages spoken there and how many words each gave, its
  * sounds and grammar, sample sentences with a gloss line, the word list,
  * and the loans it would leave. Proposals only: nothing is on the chart.

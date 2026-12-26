@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["engine", "translator", "sim", "wasm"]
+members = ["engine", "sim", "wasm"]
 
 [profile.release]
 opt-level = 3

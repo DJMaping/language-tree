@@ -14,7 +14,7 @@ import { esc } from '../views.js';
 import { projectFor, configFor, stateAtYear } from '../lang-project.js';
 import { loadScripts, scriptOf, writePassage, SCRIPTS_CHANGED } from '../engine/script/use.js';
 import { wordSvg } from '../engine/script/write.js';
-import { translate } from '../engine/text/translate.js';
+import { translate } from '../rust.js';
 import { TEXTS, fillText } from '../engine/text/texts.js';
 import { readerJson, readerFrom, readName } from '../engine/text/places.js';
 import { loadGazetteer } from './places.js';

@@ -1,7 +1,7 @@
 /**
  * Longer texts (DJ, 31 Oct 2026): a news report, a letter home, the north wind and the sun, a folk tale,
  * a proclamation, a treaty, a match report and a law of the market, in plain English the translator reads (one clause or
- * two to a sentence, as text/translate.js takes them), to be set in any
+ * two to a sentence, as the translator takes them), to be set in any
  * language and script as a printed page.
  *
  * The only names in them are canon ones filled in when a text is set: the

@@ -1044,7 +1044,7 @@ section('Tense in every person, aspect for a past, a negative verb, a row of loc
 
     // a negative verb, through the engine and the translator
     const { createProject } = await import('../js/engine/project.js');
-    const { translate } = await import('../js/engine/text/translate.js');
+    const { translate } = await import('../js/rust.js');
     const tree = [{ id: 'p', name: 'Proto-Negu', born: -1200, diverged: true }];
     const cfg = { name: 'Test', seed: 'negaux/1', lexiconSize: 300, derivation: false, rootId: 'p', presentYear: 1765,
         morphology: { type: 'agglutinative', personPosition: 'suffix', objectAgreement: false, tenses: ['PRS', 'PST'], prohibitive: 'NN', imperative: 'both' },

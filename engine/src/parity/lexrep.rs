@@ -250,29 +250,3 @@ fn irregular(f: &str, a: &[Value]) -> Result<Value, String> {
     })
 }
 
-// export/formats (export-formats.mjs): a state once (`$state`, then by index), each export of it as text
-thread_local! { static FSTATES: RefCell<Vec<Arc<crate::export::formats::FState>>> = RefCell::new(vec![]); }
-pub fn formats(f: &str, a: &[Value]) -> Result<Value, String> {
-    use crate::export::formats as fm;
-    if f == "$state" { FSTATES.with(|s| s.borrow_mut().push(Arc::new(fm::FState::from_value(a[1].clone())))); return Ok(Value::Null); }
-    if f == "zip" {
-        let files: Vec<(String, String)> = a[0].as_object().unwrap().iter().map(|(k, v)| (k.clone(), v.as_str().unwrap().to_string())).collect();
-        return Ok(json!(hex(&fm::zip(&files))));
-    }
-    let st = FSTATES.with(|s| s.borrow()[a[0].as_u64().unwrap() as usize].clone());
-    let o = a.get(1).cloned().unwrap_or(json!({}));
-    Ok(match f {
-        "lexiconCsv" => json!(fm::lexicon_csv(&st, crate::types::truthy(o.get("includeArchaic")))),
-        "polyglotXml" => json!(fm::polyglot_xml(&st, o.get("name"))),
-        "polyglotPgd" => json!(hex(&fm::polyglot_pgd(&st, o.get("name")))),
-        // (as its lines, so a difference shows where it is)
-        "grammarSketch" => json!(fm::grammar_sketch(&st, &fm::SketchOpts {
-            name: o.get("name").cloned(),
-            lineage: o.get("lineage").and_then(|l| l.as_array()).map(|l| l.iter().map(|x| x.js_str()).collect()),
-            lexicon_limit: o.get("lexiconLimit").filter(|x| !x.is_null()).map(|x| x.as_f64().unwrap_or(f64::NAN)),
-        }).split('\n').collect::<Vec<_>>()),
-        "stageJson" => json!(fm::stage_json(&st)),
-        _ => return Err(format!("unknown fn {}", f)),
-    })
-}
-fn hex(b: &[u8]) -> String { b.iter().map(|x| format!("{:02x}", x)).collect() }
