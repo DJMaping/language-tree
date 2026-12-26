@@ -85,7 +85,9 @@ pub fn edge_signature(edge: &Value, cfg: Signer, founding: Option<Founding>) -> 
             for (i, e) in f.entries.iter().enumerate() {
                 if i > 0 { s.text(","); }
                 for part in [&e.id, &e.ipa, &e.gloss, &e.pos] { s.text(part); s.text(":"); }
-                s.text(if e.retired() { "1" } else { "0" });
+                for flag in [e.retired(), e.core, e.loan().is_some(), crate::types::truthy(e.rest.get("sameWordAs"))] {
+                    s.text(if flag { "1" } else { "0" });
+                }
             }
         }
     }

@@ -2295,7 +2295,9 @@ function applyOverrides(state, overlay) {
  * words, sounds and grammar as the child was founded from them).
  */
 function edgeSignature(edge, cfg, founding) {
-    const words = (founding?.entries || []).map((e) => `${e.id}:${e.ipa}:${e.gloss}:${e.pos}:${e.retired ? 1 : 0}`).join(',');
+    // (with the flags a contact reads to decide which loans win at once: without them a donor project's
+    // result, whose founding lacks foreign loans, passed for the full one's)
+    const words = (founding?.entries || []).map((e) => `${e.id}:${e.ipa}:${e.gloss}:${e.pos}:${e.retired ? 1 : 0}${e.core ? 1 : 0}${e.loan ? 1 : 0}${e.sameWordAs ? 1 : 0}`).join(',');
     const { species, environment, ...rest } = cfg;
     const text = JSON.stringify([rest, species, environment, edge, founding?.syntax, founding?.paradigm?.categories, founding?.phonotactics,
         (founding?.inventory?.consonants || []).map((p) => p.ipa), (founding?.inventory?.vowels || []).map((p) => p.ipa)]) + words;
