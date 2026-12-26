@@ -16,6 +16,7 @@ import { parseWord } from '../js/engine/features.js';
 import { validateDoc } from '../js/validate.js';
 import { buildModel } from '../js/model.js';
 import { compare, lev } from '../js/views/drift-measure.js';
+import { wordGroups, groupKey, endingNote } from '../js/views/word-groups.js';
 
 let pass = 0, fail = 0;
 const ok = (cond, msg) => { if (cond) pass++; else { fail++; console.error(`  FAIL: ${msg}`); } };
@@ -286,6 +287,21 @@ ok(modelOf([{ id: 'x', name: 'X', born: 1000, died: 1500, diverged: true, popula
     eq(pool.some((p) => p.id === question(pool, { glosses: ASKED, recent: pool.slice(1).map((x) => x.id), rnd }).id && p.id !== 'a1'), false, 'a language asked lately waits');
     eq(Math.round(kmBetween([0, 0], [90, 0])), 10008, 'a quarter of the way round');
     eq([placePoints(0), placePoints(1733) > 45 && placePoints(1733) < 50, placePoints(15000)].join(), '100,true,0', 'points fall with distance');
+}
+
+// --- word across the tree --------------------------------------------------
+
+{
+    eq([groupKey('r0145+DIM@1093'), groupKey('cmp:r0163+r0145+DIM@-363'), groupKey('r0153~all'), groupKey('loan:dahen')].join(' '), 'r0145 cmp:r0163+r0145 r0153~all loan:dahen', 'an added ending leaves it the same word; a compound is its own');
+    eq(endingNote('r0145+DIM@1093'), 'with a “little” ending', 'the ending is said in words');
+    const rows = [
+        { id: 'p', name: 'Proto', born: 0, living: false, set: 'r0001' },
+        { id: 'a', name: 'A', born: 10, living: true, set: 'cmp:r0002+r0001+DIM@20' },
+        { id: 'b', name: 'B', born: 10, living: true, set: 'r0001+AUG@30' },
+        { id: 'c', name: 'C', born: 10, living: true, set: 'r0001' },
+    ];
+    const g = wordGroups(rows, 'p', () => null);
+    eq(g.map((x) => `${x.letter} ${x.living} ${x.text}`).join(' | '), 'A 2 the old word of Proto | B 1 a new compound, first in A, with word A inside it', 'the most spoken word is A, and a compound says what it holds');
 }
 
 // --- report ---------------------------------------------------------------
