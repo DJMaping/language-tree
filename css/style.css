@@ -1726,3 +1726,58 @@ kbd { font: 600 10.5px/1 var(--sans); color: var(--muted); background: #2a2d33; 
 .gu-choices .btn { justify-content: center; padding: 10px; font-size: 15px; }
 .gu-choices .btn.gu-right { border-color: var(--correct-border); box-shadow: inset 0 0 0 1px var(--correct-border); opacity: 1; }
 .gu-choices .btn.gu-wrong { border-color: var(--wrong-border); box-shadow: inset 0 0 0 1px var(--wrong-border); opacity: 1; }
+
+/* ── Phone ───────────────────────────────────────────────────────────────── */
+/* Two fingers on a map pinch the map (js/views/zoom.js), one still scrolls the page. */
+.zoom-box { touch-action: pan-x pan-y; }
+.zoom-box.zoomed { touch-action: none; }
+
+@media (max-width: 700px) {
+    /* one row that scrolls sideways, Search and Views first */
+    .topbar { gap: 8px; padding: 4px 6px 4px 8px; }
+    .brand-text { display: none; }
+    .toolbar { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
+    .toolbar > * { flex: none; }
+    .toolbar .btn { height: 38px; min-width: 38px; justify-content: center; }
+    #btn-search, #btn-views { order: -1; }
+    /* pinch does these */
+    #btn-zoom-in, #btn-zoom-out, #btn-zoom-reset { display: none; }
+    #status-chip { min-width: 0; }
+
+    /* the panel is a sheet over the foot of the chart */
+    .app { position: relative; flex-direction: column; }
+    #viewport { min-height: 0; }
+    #panel { position: absolute; left: 0; right: 0; bottom: 0; width: auto; height: 56%; z-index: 40;
+        border-left: none; border-top: 1px solid var(--border); border-radius: 14px 14px 0 0;
+        box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45); transition: none; }
+    #panel-toggle { position: absolute; right: 10px; bottom: calc(56% + 6px); z-index: 41; width: auto; height: 34px;
+        margin: 0; padding: 0 12px; font-size: 13px; border: 1px solid var(--border); border-radius: 17px; }
+    #panel-toggle, .app.panel-collapsed #panel-toggle { transform: none; font-size: 0; border: 1px solid var(--border); border-radius: 17px; background: var(--bg-soft); }
+    #panel-toggle::after { content: 'Close ▾'; font-size: 13px; }
+    .app.panel-collapsed #panel { display: none; }
+    .app.panel-collapsed #panel-toggle { bottom: 12px; }
+    .app.panel-collapsed #panel-toggle::after { content: 'Overview ▴'; }
+    #minimap { width: 90px; height: 120px; bottom: 60px; }
+
+    /* Views fill the screen; their menus scroll sideways instead of stacking */
+    .views-window { margin: 0; border: none; border-radius: 0; }
+    .views-bar, .views-subbar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .views-bar > *, .views-subbar > * { flex: none; white-space: nowrap; }
+    .views-bar { min-height: 44px; }
+    .views-title, .views-stamp { display: none; }
+    .views-group { min-height: 44px; }
+    .views-tab { min-height: 36px; }
+    .views-bar [data-view-close] { order: -1; width: 36px; height: 36px; font-size: 20px; }
+    .views-body { padding: 10px; font-size: 14px; }
+    .views-split { flex-direction: column; align-items: stretch; }
+    .views-side { min-width: 0; max-height: none; overflow: visible; border-left: none; padding-left: 0; border-top: 1px solid var(--border-soft); padding-top: 10px; }
+    .views-cols, .pf-cols, .wb-cols, .ca-cols { grid-template-columns: minmax(0, 1fr); }
+    .views-home-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .views-card { padding: 10px; }
+    .views-table { display: block; overflow-x: auto; }
+    .hist-time input[type=range], #sp-year { min-width: 140px; }
+    /* under 16px, a phone zooms the whole page on a tap */
+    input[type="text"], input[type="search"], input[type="number"], input:not([type]), select, textarea { font-size: 16px !important; max-width: 100%; }
+    dialog { max-width: calc(100vw - 16px); }
+    .form-grid, .help-cols { grid-template-columns: minmax(0, 1fr); }
+}
