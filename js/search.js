@@ -1,16 +1,20 @@
-// Ctrl+K language finder. A small overlay that filters languages by name or id
-// as you type; Enter / click jumps to and selects the chosen language. Stateless
-// beyond its own open flag + active-row index — main.js supplies focusLanguage.
+// Ctrl+K: find anything. Languages, countries, towns and views by name, in one
+// box. A language is shown on the chart; a country or town opens its country
+// page; a view opens. Stateless beyond its open flag and active row.
+
+import { TABS, openViews, closeViews } from './views.js';
 
 const esc = s => String(s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
-const MAX_ROWS = 20;
+const MAX_ROWS = 40;
+// countries and towns, fetched the first time the box opens
+let places = [];
 
 let host, input, results;
 let app = null;         // { getModel, focusLanguage }
-let rows = [];          // [{ id }]
+let rows = [];          // [{ kind, name, hint, color?, run }]
 let active = 0;
 
 export function initSearch(appApi) {
@@ -22,8 +26,8 @@ export function initSearch(appApi) {
     input.addEventListener('input', refresh);
     input.addEventListener('keydown', onKey);
     results.addEventListener('click', (e) => {
-        const row = e.target.closest('[data-id]');
-        if (row) pick(row.getAttribute('data-id'));
+        const row = e.target.closest('[data-row]');
+        if (row) pick(rows[+row.getAttribute('data-row')]);
     });
     // Click outside the box closes.
     host.addEventListener('pointerdown', (e) => { if (e.target === host) close(); });
@@ -37,6 +41,25 @@ export function openSearch() {
     input.value = '';
     refresh();
     input.focus();
+    loadPlaces();
+}
+
+async function loadPlaces() {
+    if (places.length) return;
+    try {
+        const get = async (url) => { const r = await fetch(url); if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); };
+        const [atlas, towns] = await Promise.all([get('data/canon/people-atlas-languages.json'), get('data/canon/cities.json')]);
+        const countries = Object.keys(atlas.states);
+        const spelt = new Map(countries.map((c) => [c.toLowerCase(), c]));
+        const open = (country) => () => openViews('country', { country });
+        places = [
+            ...countries.map((c) => ({ kind: 'Country', name: c, hint: atlas.states[c].c, run: open(c) })),
+            ...towns.cities.map((t) => ({ kind: 'Town', name: t.name, hint: t.nation, run: open(spelt.get(t.nation.toLowerCase()) ?? t.nation) })),
+        ];
+        if (!host.hidden) refresh();
+    } catch (err) {
+        console.warn('search: countries and towns are not listed', err);
+    }
 }
 
 export function closeSearch() { close(); }
@@ -47,60 +70,68 @@ function close() {
     rows = [];
 }
 
-function score(l, q) {
-    const name = l.name.toLowerCase(), id = l.id.toLowerCase();
-    const iName = name.indexOf(q), iId = id.indexOf(q);
-    if (iName === -1 && iId === -1) return null;
-    const pos = iName === -1 ? iId : iName;
-    return pos + (iName === 0 || iId === 0 ? 0 : 0.5); // prefix matches sort first
+/** How well a name matches: lower is better, null for not at all. */
+function score(name, q) {
+    const n = name.toLowerCase();
+    if (n === q) return 0;
+    if (n.startsWith(q)) return 1;
+    const i = n.indexOf(q);
+    if (i < 0) return null;
+    return n[i - 1] === ' ' || n[i - 1] === '-' ? 2 : 3; // a later word, then anywhere
 }
+
+const ORDER = ['Language', 'Country', 'View', 'Town'];
 
 function refresh() {
     const model = app.getModel();
     const q = input.value.trim().toLowerCase();
-    const scored = [];
+    const found = [];
+    const add = (row, s) => { if (s != null) found.push({ ...row, s }); };
     for (const l of model.languages) {
-        if (!q) { scored.push({ l, s: 0 }); continue; }
-        const s = score(l, q);
-        if (s != null) scored.push({ l, s });
+        add({
+            kind: 'Language', name: l.name, color: model.colorOf.get(l.id),
+            hint: l.died != null ? `${l.born} – ${l.died}` : `${l.born} – now`,
+            run: () => { closeViews(); app.focusLanguage(l.id); },
+        }, q ? score(l.name, q) ?? score(l.id, q) : 0);
     }
-    scored.sort((a, b) => a.s - b.s || a.l.name.localeCompare(b.l.name));
-    rows = scored.slice(0, MAX_ROWS).map(x => ({ id: x.l.id }));
+    // with nothing typed it is the language list it always was
+    if (q) {
+        for (const p of places) add(p, score(p.name, q));
+        for (const t of TABS) add({ kind: 'View', name: t.label, hint: t.group, run: () => openViews(t.id) }, score(t.label, q));
+    }
+    found.sort((a, b) => a.s - b.s || ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind) || a.name.localeCompare(b.name));
+    rows = found.slice(0, MAX_ROWS);
     active = 0;
-    render(model);
+    render();
 }
 
-function render(model) {
+function render() {
     if (!rows.length) {
-        results.innerHTML = `<div class="search-empty">No matching language.</div>`;
+        results.innerHTML = `<div class="search-empty">Nothing by that name.</div>`;
         return;
     }
-    results.innerHTML = rows.map((r, i) => {
-        const l = model.byId.get(r.id);
-        const color = model.colorOf.get(r.id);
-        const yrs = l.died != null ? `${l.born} – ${l.died}` : `${l.born} – now`;
-        return `<div class="search-row${i === active ? ' active' : ''}" data-id="${esc(r.id)}">` +
-            `<span class="color-dot" style="background:${color}"></span>` +
-            `<span class="search-name">${esc(l.name)}</span>` +
-            `<span class="hint">${esc(yrs)}</span></div>`;
-    }).join('');
+    results.innerHTML = rows.map((r, i) => `<div class="search-row${i === active ? ' active' : ''}" data-row="${i}">` +
+        `<span class="color-dot" style="background:${r.color ?? 'transparent'}"></span>` +
+        `<span class="search-name">${esc(r.name)}</span>` +
+        `<span class="hint">${esc(r.hint ?? '')}</span>` +
+        `<span class="search-kind">${r.kind === 'Language' ? '' : r.kind}</span></div>`).join('');
 }
 
 function move(delta) {
     if (!rows.length) return;
     active = (active + delta + rows.length) % rows.length;
-    render(app.getModel());
+    render();
     results.querySelector('.search-row.active')?.scrollIntoView({ block: 'nearest' });
 }
 
 function onKey(e) {
     if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
-    else if (e.key === 'Enter') { e.preventDefault(); if (rows[active]) pick(rows[active].id); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (rows[active]) pick(rows[active]); }
     else if (e.key === 'Escape') { e.preventDefault(); close(); }
 }
 
-function pick(id) {
+function pick(row) {
     close();
-    app.focusLanguage(id);
+    row.run();
 }
