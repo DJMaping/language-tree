@@ -5,7 +5,7 @@
  * changed or not), kept but shifted in meaning, or replaced (by a loan, by a
  * compound, by another word that took over its sense).
  *
- * Every line is the translator (translate.js) run on the proto's own words,
+ * Every line is the translator (text/translate, Rust) run on the proto's own words,
  * so it is the language as the engine derived it, and the fates are read off
  * the lexicon's entry ids, which the engine keeps stable down a line:
  *   rNNNN            the inherited word (same id in the daughter)

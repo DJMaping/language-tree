@@ -5,7 +5,7 @@
  * with the gloss that shows how each word was built, and side by side with
  * its sisters to watch one sentence come apart across a family.
  *
- * The work is js/engine/text/translate.js; this is the window onto it. A
+ * The work is engine/src/text/translate (Rust, through js/rust.js); this is the window onto it. A
  * word in ⟨angle brackets⟩ is one the language has no word for.
  */
 
@@ -35,7 +35,7 @@ export function render(el, ctx) {
     state.we ??= 'auto';
     state.addressee ??= 'auto';
     state.evidence ??= 'auto';
-    // the other way round (text/readback.js): text in the language, read word by word
+    // the other way round (readback.rs): text in the language, read word by word
     state.dir ??= 'to';
     state.back ??= '';
     const back = state.dir === 'from';

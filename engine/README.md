@@ -6,10 +6,10 @@ parity harness below. There is no "close enough": a 1-ulp difference in one `Mat
 three stages later, and a whole family comes out different.
 
 The workspace (repo root `Cargo.toml`) has four members: `engine` (this crate, `andah-engine`, lib + bin),
-`translator` (`andah-translate`, the translator port; it takes its rng from here), `sim` (`andah-sim`) and `wasm`
+`sim` (`andah-sim`) and `wasm`
 (`andah-wasm`, this engine as WebAssembly for the app: see "WebAssembly" below).
 The workspace (repo root `Cargo.toml`) has three members: `engine` (this crate, `andah-engine`, lib + bin),
-`translator` (`andah-translate`, a command-line wrapper over this crate's `text::translate`) and `sim` (`andah-sim`).
+`sim` (`andah-sim`).
 Everything builds into the root `target/`:
 
 ```
@@ -39,7 +39,7 @@ cargo test  --release -p andah-engine    # the math fuzz (needs its data: see be
 | `src/lexicon/{roots,compounds,derivation,environment,calendar,people}.rs`, `src/morphology/incorporation.rs` | `js/engine/lexicon/*.js` and `morphology/incorporation.js` of the same names (ported, 0 diffs). A `streamFor`/`rngFor` is `&dyn Fn(&str) -> Rng` (generateLexicon's None is the main stream, as species.js's `() => rng` is); calendar and people read a `StateView` (entries, phonotactics, romanisation, and the syntax's adjective and genitive). |
 | `src/lexicon/{naming,numbase,colour,replacement,colexify}.rs`, `src/morphology/irregular.rs`, `src/script/direction.rs` | Those JS modules (ported, 0 diffs). Replacement events and the other planners' events are JSON objects (`Value`), as the JS writes them and the planners add to each other's; `applyReplacements` keeps a key the JS sets to `undefined` in its place while it runs (a later value lands there) and drops it before it returns. `naming::customs_of` reads a `NamingModel` (languages and borrowings of the chart) and keeps the JS model's memo. formats reads a state as plain JSON (`FState`); a NaN the state holds (an edge's `to` for a language still spoken) is null in that JSON and printed as NaN. |
 | `src/morphology/{paradigm,articles,classifiers,erosion,type_measure}.rs`, `src/syntax/drift.rs`, `src/text/sentence.rs` | Those JS modules (ported, 0 diffs). Categories and the classifier and article systems are JSON objects (`Value`), as the JS spreads them and adds keys; drift reads and builds the syntax as an ordered JSON object (`serde_json::to_value(&Syntax)` gives one). Functions that took the whole state take the pieces they read (`type_measure::MState`, `sentence::SState`). `apply_articles` and `apply_classifiers` return `Cow` entries, and `None` for the input unchanged. |
-| `src/text/translate/`, `src/text/readback.rs` | `js/engine/text/translate.js` and `js/engine/text/readback.js` (ported, 0 diffs but the known ones below). The analysis and the render work on JS values (`translate/v.rs`: `V`, `Obj` and `Arr` share as the JS objects do, keep key order, hide `verbForm` and `finite` as `Object.defineProperty` does, and throw as strict mode does), so every analysis and translation keeps the JS's keys, order, nulls and shared objects; JS regular expressions through `translate/re.rs` (regex, fancy-regex for lookaround). The private tables are `translate/tables.json`, written by `scripts/engine-parity/gen-translate-data.mjs` from the JS source (rerun it after editing them). A language is `translate::TState` (`from_plain`: the state as plain.mjs writes it). `analyse.rs` analyseEnglish, `clause.rs` readClause, `np.rs` readNP, `rel.rs` splitClauses, the relatives and appositions, `tok.rs` tokenise, `lex.rs`/`words.rs` English's words, `render.rs` translate and the rest. |
+| `src/text/translate/`, `src/text/readback.rs` | The translator and reading back, in Rust only (the app and scripts call them through `js/rust.js`). The analysis and the render work on JavaScript-like values (`translate/v.rs`), regular expressions through `translate/re.rs`; `translate/tables.json` and `english_data.rs` are edited by hand. A language is `translate::TState` (`from_plain`). `analyse.rs` analyseEnglish, `clause.rs` readClause, `np.rs` readNP, `rel.rs` splitClauses, the relatives and appositions, `tok.rs` tokenise, `lex.rs`/`words.rs` English's words, `render.rs` translate and the rest. Tests: `scripts/test-translate.js`; command line: `scripts/lang-translate.js`. |
 | `src/parity/` | The harness: one `<module>.rs` per ported module. |
 | `src/soundchange/apply.rs` | `js/engine/soundchange/apply.js` (ported, 0 diffs): `evolve_word`, `evolve_lexicon` (over `types::Entry` or any `LexEntry`), `trace`, inventories, the change log. |
 | `src/export/{lexurgy,formats}.rs` | Sound changes as Lexurgy files; CSV, PolyGlot, grammar sketch and stage JSON exports (`scripts/lang-export.js`). |
@@ -113,7 +113,6 @@ entries as they are (no `syllables`, keys in another order; both kept now): the 
 missing `syllables` and takes it out again, and compares each changed entry in its input's key order.
 | gender (5 real lexicons + 7,500 mutated words; every system and value list; batched) | 109 (32,599 words × 96 `genderOf` settings, 48 `assignGenders`, 120 `pronounGender` seeds) | 0 |
 | parameters (3,000 `generateSyntax` draws; 13 real (Lastnu's too) + 5,000 generated and mutated syntaxes) | 23,136 | 0 |
-| english (all five tables; 8 SUFFIXES rules × 12,892 words) | 14 | 0 |
 | name-meanings (8 real languages: every canon city read in each, and 1,500 made names; batched) | 8 (16,744 names) | 0 |
 | phrasebook | 3 | 0 |
 | texts (`fillText` on every text and 3,000 generated ones) | 3,415 | 0 |
@@ -132,7 +131,6 @@ missing `syllables` and takes it out again, and compares each changed entry in i
 | slang, proto-texts (slang.js, proto-texts.js; `node scripts/engine-parity/export-slang.mjs --of 8 --jobs 4`, about 4 min, eight files of each (whole families per file): every living language (222) as world.js derives it, each `$state` recorded once and the translator's answers replayed (`$say`); the real swearingCulture as the Slang view makes it and 3,000 generated; swearing under the real culture, each archetype's and a kin-and-sacred one; slang on three seeds; mince on the headwords and 40 more words on two seeds; protoTexts for all 19 protos with living leaves and fateOf over about 150 of each proto's content words in every leaf. The world's states carry no `loan` now, so four languages and four leaves are copied with loans put in, for slang's borrowing and fateOf's "replaced by a loan") | 5,019, 488 | 0 |
 | proverbs, poetry (proverbs.js, poetry.js; `node scripts/engine-parity/export-verse.mjs --of 12 --jobs 4`, about 35 min, twelve files of each (whole families per file): every living language (194) and every old one (183, as the Old poems view lists them) as world.js derives it, each `$state` recorded once and the translator's answers replayed (`$say`); cultureOf without and with the language's faith and land; proverbs as the Proverbs view says them, on a second seed, and on a third with a set faith and land and twelve sayings; for the old languages measure, deviceFor on three seeds, rhymeKey over about 200 words, and the poem in its own form, in each other form it could take and on a second seed) | 2,611, 2,239 | 0 |
 | slang, proto-texts (slang.js, proto-texts.js; `node scripts/engine-parity/export-slang.mjs --of 8 --jobs 4`, about 4 min, eight files of each (whole families per file): every living language (222) as world.js derives it, each `$state` recorded once and the translator's answers replayed (`$say`); the real swearingCulture as the Slang view makes it and 3,000 generated; swearing under the real culture, each archetype's and a kin-and-sacred one; slang on three seeds; mince on the headwords and 40 more words on two seeds; protoTexts for all 19 protos with living leaves and fateOf over about 150 of each proto's content words in every leaf. `stateInWorld` with no year carries no `loan`, so four languages and four leaves are copied with loans put in, for slang's borrowing and fateOf's "replaced by a loan"; the `--year=1765` run, below, uses the real ones) | 5,019, 488 | 0 |
-| translate (translate.js, readback.js; `node scripts/engine-parity/export-translate.mjs --of 12 --jobs 5 --per-lang 500`, about 6 min, twelve files: 222 languages (every living one, and Lastnu) as world.js derives them, each state recorded; 1,616 sentences (`translate-corpus.mjs`: scripts/test-translate.js's lists and texts, the phrasebook, translator-compare's own list, sentences and paragraphs from the wiki copy, and generated ones) analysed, and translated into every language (500 each, the whole corpus into arten, standard-dahen, ocunese and Lastnu) under the seven option sets, each translation read back and a sample of its readings glossed; 7,166 words through englishPast/englishPlural/englishWord/shortGloss; formIndex, classFor, grammarNotes, relativeStrategy and complementiserFor of every language. A large output is compared by its cyrb53 hash and length) | 285,992 (analyseEnglish 1,616, translate 115,464, readBack 121,238, readingGloss 8,810, classFor 9,090, word functions 28,664, formIndex and the three notes 222 each) | 80 |
 
 **Languages with their loans (`--year=1765`, 20 Dec 2026).** `scripts/world.js` `stateInWorld(id)` with no year gives a state with no
 loans at all (`lineageAt` with an undefined year filters every loan out: 0 entries with `loan`), while `stateInWorld(id, 1765)`, which is the
@@ -154,7 +152,6 @@ the 1765 states of all of them), `generate` reruns only the living-state cases (
 | lexicon (roots, compounds, derivation, environment, incorporation, calendar, people), grammar (analogy, character, evidentials, grammaticalisation, moods, pronouns), morphology (paradigm, articles, classifiers, erosion, type-measure, drift, sentence), phonology (phonotactics, profile, inventory, romanise, tidy, stress, synth, unicode), script-write | 7,766; 19,269; 146,859; 61,938; 65,830 | 0 (tidy: 1, a harness limit, below) |
 | generate (living states at 1765: candidateSequence, generateChangeSet on made-up edges, retime, rateWarning, dialects) | 4,243 | 0 |
 | slang, proto-texts (`export-slang.mjs --of 8 --jobs 3 --year=1765`, about 40 min: every living language with its real loans, plus the loan-injected copies) | 4,989, 488 | 0 |
-| translate, readback (`export-translate.mjs --of 12 --jobs 3 --per-lang 500 --year=1765`, about 15 min, twelve files) | 286,008 (12 files, 20,000 to 51,000 each; every language at 1765) | 0 |
 
 What the 1765 runs found: (1) `doublets.rs` `escaped_changes` skipped a history step with no year (`year.is_nan()`) where the JS keeps it
 (`s.year == null` does not catch the NaN a live undated step has, and NaN passes both comparisons), so a native word's undated trian-hiatus step
@@ -163,7 +160,7 @@ was missing from the escaped sound changes of a doublet with a made loan: fixed 
 *you (polite)*) share one form array, which a JSON case cannot carry, so a copy made the exporter's cases differ from the JS by one changed flag.
 The engine itself is unaffected (`project/evolve.rs` keeps that identity, `shares_array`); the exporter now copies each form, and tidy is 659 and 0.
 
-The data tables of english, phrasebook, texts and name-meanings' TOPONYMIC are generated from the JS by
+The data tables of phrasebook, texts and name-meanings' TOPONYMIC are generated from the JS by
 `node scripts/engine-parity/gen-text-data.mjs` (rerun it after editing them in the JS). Big lexicons go into an
 export packed (`scripts/engine-parity/pack.mjs`, `parity/pack.rs`): each phoneme once, forms as indices.
 Known and not matched, on inputs the engine never makes: a noun with no `class` key that `assignGenders` (or "she"
@@ -438,9 +435,6 @@ but `rng`/`features`):
 
 ## Notes for the other crates
 
-- `translator/` is a thin wrapper over `text::translate`: it reads the plain state `scripts/translator-export.mjs`
-  writes and translates with the engine. `npm run translator-compare` gives 278/278 on all six languages, the
-  analysis 278/278, the rng bit-exact (it rewrites the tracked `data/sim/translator/corpus.json`: `git checkout` it).
 - The workspace unifies `serde_json`'s features, so `sim` now gets `preserve_order` too. Wherever the sim
   iterated a JSON object (and relied on `BTreeMap`'s sorted order) or wrote one, it goes through
   `sim/src/jsonord.rs`, which sorts keys as before. Checked: `prep`, `targets` and `run` give identical caches

@@ -4,7 +4,7 @@
  * living daughter says it today, with what became of each word: kept (and
  * how its sound changed), kept with a shifted meaning, or replaced (by a
  * loan, a compound, or another word that took over). The lines are the
- * translator (js/engine/text/translate.js) on each language as the engine
+ * translator (engine/src/text/translate) on each language as the engine
  * derived it, and the fates are read off the lexicon's stable entry ids
  * (js/engine/text/proto-texts.js). Worked out live; nothing is stored.
  */

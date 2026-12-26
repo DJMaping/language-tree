@@ -2,7 +2,7 @@
  * The 1764 FLLA World Cup final on the radio (2 Nov 2026, an experiment: the
  * languages put to work outside the app). Emara 1-2 Easuhura at the Tirna
  * National Stadium, 11 July 1764, called in a feed's language: each line of
- * commentary translated (js/engine/text/translate.js), said by the app's
+ * commentary translated (engine/src/text/translate), said by the app's
  * synthesizer (engine/src/speech/synth.rs), over a crowd, whistles and chants
  * made from noise and the same voice, the commentator through a radio's band.
  *

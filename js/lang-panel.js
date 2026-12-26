@@ -226,7 +226,7 @@ function syntaxHtml(state) {
 /**
  * The grammar in sentences (31 Oct 2026): how this language makes the
  * clauses English builds with "who", "that" and "was ...ed", by its type
- * (text/translate.js), each with a sentence in it as it now stands.
+ * (the translator), each with a sentence in it as it now stands.
  */
 const IN_SENTENCES = [
     ['a relative clause', 'The woman who sold the horse came home.', /^relative clauses/],

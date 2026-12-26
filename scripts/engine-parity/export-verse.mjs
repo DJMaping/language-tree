@@ -85,7 +85,7 @@ const K = +arg('--batch');
 const { stateInWorld, projectInWorld } = await import('../world.js');
 const PV = await import('../../js/engine/text/proverbs.js');
 const PO = await import('../../js/engine/text/poetry.js');
-const { translate } = await import('../../js/engine/text/translate.js');
+const { translate } = await import('../../js/rust.js');
 
 const FAITHS = (() => { try { return readJson('data/history/script-history.json').faiths || null; } catch { return null; } })();
 /** js/views/slang.js faithOf, copied. */

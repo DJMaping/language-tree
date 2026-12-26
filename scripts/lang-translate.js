@@ -1,6 +1,6 @@
 /**
  * The translator from the command line (the app has it as Views > Languages >
- * Translator; the work is js/engine/text/translate.js).
+ * Translator; the work is engine/src/text/translate).
  *
  *   node scripts/lang-translate.js "The woman gives water to the child."
  *   node scripts/lang-translate.js "Do you know my name?" emaran,lycroan,standard-dahen

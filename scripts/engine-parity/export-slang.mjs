@@ -82,7 +82,7 @@ const K = +arg('--batch');
 const { stateInWorld, projectInWorld } = await import('../world.js');
 const S = await import('../../js/engine/lexicon/slang.js');
 const P = await import('../../js/engine/text/proto-texts.js');
-const { translate } = await import('../../js/engine/text/translate.js');
+const { translate } = await import('../../js/rust.js');
 const { derive } = await import('../../js/engine/rng.js');
 
 const configs = readJson('data/lang-config.json');

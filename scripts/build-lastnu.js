@@ -241,7 +241,7 @@ for (const [gloss, w] of Object.entries(words)) {
     entries.push({ id: `lastnu:modern:${gloss}`, gloss, pos: 'n', ipa: w.ipa, root: w.ipa, core: false, domain: 'modern', rank: 400, from: w.from, sourceIpa: w.sourceIpa ?? null, class: 'n1', road: w.road });
 }
 
-// ── the grammar as the app's translator reads it (js/engine/text/translate.js) ──
+// ── the grammar as the app's translator reads it (engine/src/text/translate) ──
 const exemplar = (cls) => entries.find((e) => e.class === cls && e.core) || entries.find((e) => e.class === cls);
 const PERSONS = ['1SG', '2SG', '3SG', '1PL', '2PL', '3PL'];
 const nEx = exemplar('n1'), vEx = exemplar('v1');

@@ -1,7 +1,7 @@
 /**
  * Proverbs and sayings (DJ, 20 Dec 2026, pick 6): a few sayings per language,
  * made from its own words and its own world, said by the translator
- * (translate.js) in its words, endings and order.
+ * (text/translate, Rust) in its words, endings and order.
  *
  * HOW PROVERBS ARE BUILT ON EARTH (what the bank below imitates)
  *

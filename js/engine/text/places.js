@@ -336,7 +336,7 @@ export function modelFromJson(j) {
 
 /**
  * A translation's words with each name read in the language's sounds, for
- * the script (translate.js gives a name no sounds of its own): the words to
+ * the script (the translator gives a name no sounds of its own): the words to
  * hand to script/use.js writePassage. Readers are made once per state.
  */
 const READERS = new WeakMap();

@@ -1,8 +1,16 @@
-//! Reading back (js/engine/text/readback.js): the translator's other way round. Text in a language, as its spelling
+//! Reading back (31 Oct 2026): the translator's other way round. Text in a language, as its spelling
 //! writes it, read word by word into what each word is (king.NOM.SG, see-PST.3SG), with the other readings where a
 //! spelling is shared, and the sentence said back in plain English word by word, in the language's own order.
 //!
 //!   read_back(state, text) -> { sentences: [{ text, words: [{ word, readings, name, clause }], english }] }
+//!
+//! Every form the language has is known by spelling: each word's own, and
+//! each cell of its paradigm made as the translator makes it (sentence.js
+//! inflect, the class the translator would give it), so a translation reads
+//! back to the words it was made of. An affix the translator fuses on (a "not"
+//! before the verb, a question ending, an article on the noun) is taken off
+//! where the rest is a word. A word it does not know stays as written; one with
+//! a capital is taken for a name.
 use crate::js::{len16, trim, JsStr};
 use crate::morphology::grammaticalisation::reduce;
 use crate::text::translate::re::{re, rl1, test};

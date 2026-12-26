@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import { plain, write } from './plain.mjs';
 import { pack } from './pack.mjs';
 import { stateInWorld } from '../world.js';
-import { translate } from '../../js/engine/text/translate.js';
+import { translate } from '../../js/rust.js';
 import { rulings, oneWordFor } from '../../js/engine/lexicon/academy.js';
 import { courtSpeech, DOINGS } from '../../js/engine/lexicon/court.js';
 import { oldMonths } from '../../js/engine/lexicon/calendar.js';
