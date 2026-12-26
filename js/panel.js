@@ -303,8 +303,8 @@ function detailHtml(model, l, config) {
         ${polyglot}
         ${langSections}
         ${borSection}
-        <div class="btn-label">The chart</div>
-        <div class="btn-row">
+        <div class="btn-label edit-only">The chart</div>
+        <div class="btn-row edit-only">
             <button class="btn" data-action="rename" title="Rename in place (F2)">Rename</button>
             <button class="btn" data-action="edit">Edit</button>
             <button class="btn" data-action="add-stage" ${stageNext ? 'disabled title="Already has a stage successor"' : 'title="This language renamed/evolved into a new stage"'}>Add stage</button>
@@ -314,8 +314,8 @@ function detailHtml(model, l, config) {
             ${collapseBtn}
             <button class="btn danger" data-action="delete">Delete</button>
         </div>
-        <div class="btn-label">Its sounds</div>
-        <div class="btn-row">
+        <div class="btn-label edit-only">Its sounds</div>
+        <div class="btn-row edit-only">
             <button class="btn" data-action="reroll" data-id="${esc(l.id)}" title="${l.parentId ? 'Roll its own sound changes anew (and so its descendants\'); nothing else moves. Ctrl+Z goes back.' : 'Roll the whole family anew, the proto-language too. Ctrl+Z goes back.'}">${l.parentId ? 'Reroll its sounds' : 'Reroll the family'}</button>
             ${l.reroll ? `<button class="btn" data-action="reroll-back" data-id="${esc(l.id)}" title="Rolled ${l.reroll} time${l.reroll > 1 ? 's' : ''}">Back to the first roll</button>` : ''}
             <button class="btn" data-action="reroll-preview" data-id="${esc(l.id)}" title="Hear the next few rolls side by side before keeping one (Views › One language › Reroll preview)">Preview rolls</button>
