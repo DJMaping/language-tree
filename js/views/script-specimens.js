@@ -12,7 +12,7 @@
 import { esc } from '../views.js';
 import { writeWord, wordSvg } from '../engine/script/write.js';
 import { parseWord } from '../engine/features.js';
-import { shownGloss } from '../engine/lexicon/relabel.js';
+import { shownGloss } from '../gloss.js';
 
 const WORDS = ['water', 'fire', 'sun', 'moon', 'mountain', 'mother', 'name', 'bird'];
 const TYPE = { alphabet: 'alphabet', abjad: 'abjad', abugida: 'abugida', logographic: 'word-signs', logosyllabic: 'word-signs and syllables', hieroglyphic: 'hieroglyphs', syllabary: 'syllabary' };

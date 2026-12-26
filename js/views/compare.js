@@ -7,7 +7,7 @@
 
 import { esc } from '../views.js';
 import { compare } from './drift-measure.js';
-import { shownGloss } from '../engine/lexicon/relabel.js';
+import { shownGloss } from '../gloss.js';
 import { sayButton } from '../speech.js';
 
 /** The grammar rows: [key in views.json features, label]. */

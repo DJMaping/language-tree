@@ -5,7 +5,7 @@
  */
 
 import { esc, keyColor } from '../views.js';
-import { shownGloss } from '../engine/lexicon/relabel.js';
+import { shownGloss } from '../gloss.js';
 import { wordGroups, groupKey, endingNote } from './word-groups.js';
 
 export function render(el, ctx) {

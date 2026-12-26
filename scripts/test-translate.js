@@ -63,7 +63,8 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
     check('"let the bird go" has its second verb', clauses('The man let the bird go.')[0].complement === 'go');
 
     // ── Relative clauses, what is said, the passive, months and numbers (31 Oct 2026) ──
-    const GRAMMAR = ['The king, who was old, died.', 'I saw the man who stole the horse.', 'The book that I read was old.', 'The town where I was born is small.',
+    const GRAMMAR = ['The man is old.', 'The woman is a queen.', 'The king is not in the house.', 'I have a dog.', 'Do you have a house?', 'There is a house in the forest.', 'It is raining.', 'It snowed.', 'It is cold.', 'Is the man old?',
+        'The king, who was old, died.', 'I saw the man who stole the horse.', 'The book that I read was old.', 'The town where I was born is small.',
         'The man whose son died wept.', 'The house in which I live is big.', 'The people who live in the city work hard.', 'He said that the king died.',
         'She told the king that the city fell.', 'I think the war is over.', 'The city was built by the king.', 'The king was killed in March.',
         'Eleven soldiers came on 11 June 1760.', 'Twenty-one ships sailed to the island in 1765.',
@@ -534,6 +535,28 @@ console.log('── Turns of English that say more than their words ──');
     check('"You do not have to pay." denies a need', said('You do not have to pay.')[0].neg === true && JSON.stringify(said('You do not have to pay.')).includes('need'));
     check('"He is too old to fight." says he cannot', said('He is too old to fight.').length === 2 && said('He is too old to fight.')[1].neg === true);
     check('"If I were king, I would free the slaves." is two clauses', said('If I were king, I would free the slaves.').length === 2);
+}
+
+// ── Being, having and the weather, each language's way (26 Dec 2026) ──
+console.log('── "be", "have" and "it rains" are said as each language says them ──');
+{
+    const { PREDICATION } = await import('../js/engine/syntax/predication.js');
+    const check = (name, cond) => { if (cond) passed++; else { failed++; console.log(`  FAIL ${name}`); } };
+    const base = stateInWorld('emaran', 1765);
+    /** Emaran with one way set, and the rest as English has them. */
+    const as = (ways, text) => translate({ ...base, syntax: { ...base.syntax, copula: 'verb', adjectivePredicate: 'copula', locative: 'be', possession: 'have', existential: 'be', weather: 'dummy', ...ways } }, text).sentences[0];
+    const gloss = (ways, text) => as(ways, text).gloss;
+    check('no verb "is": "the woman is a queen" is two nouns', !/be/.test(gloss({ copula: 'zero' }, 'The woman is a queen.')) && /be-/.test(gloss({}, 'The woman is a queen.')));
+    check('no verb "is" only in the present', /be[-.]/.test(gloss({ copula: 'zero' }, 'The woman was a queen.')));
+    check('no verb "is" only of a third person', /be[-.]/.test(gloss({ copula: 'zero-third' }, 'I am a queen.')) && !/be[-.]/.test(gloss({ copula: 'zero-third' }, 'She is a queen.')));
+    check('a pronoun for "is"', /COP/.test(gloss({ copula: 'pronoun' }, 'The woman is a queen.')));
+    check('an adjective takes the verb\'s endings', /old-PRS|old\.PRS/.test(gloss({ adjectivePredicate: 'verbal' }, 'The man is old.')));
+    check('"stand" for being somewhere', /stand/.test(gloss({ locative: 'stand' }, 'The king is in the house.')) && !/stand/.test(gloss({ locative: 'stand' }, 'The king is old.')));
+    check('"at me is a dog": the owner in the place case, no "have"', /LOC|DAT/.test(gloss({ possession: 'locative' }, 'I have a dog.')) && !/have/.test(gloss({ possession: 'locative' }, 'I have a dog.')));
+    check('"I am with a dog", "as for me, a dog is", "my dog is"', ['comitative', 'topic', 'genitive'].every((p) => /be[-.]/.test(gloss({ possession: p }, 'I have a dog.')) && !/have/.test(gloss({ possession: p }, 'I have a dog.'))));
+    check('"there is" with "have"', /have/.test(gloss({ existential: 'have' }, 'There is a house in the forest.')));
+    check('"it rains" with no "it"; "rain falls"; "the sky rains"', !/\bit\b/.test(gloss({ weather: 'bare' }, 'It is raining.')) && /rain\.ABS\.SG.*fall|rain.*fall/.test(gloss({ weather: 'falls' }, 'It is raining.')) && /sky.*rain/.test(gloss({ weather: 'sky' }, 'It is raining.')));
+    check('every way is said with no missing word', Object.entries(PREDICATION).every(([k, t]) => t.every(([v]) => !/⟨/.test(['I have a dog.', 'It is raining.', 'The man is old.', 'There is a house in the forest.'].map((x) => gloss({ [k]: v }, x)).join(' ')))));
 }
 
 console.log(`${passed} passed, ${failed} ${failed === 1 ? 'FAILED' : 'failed'}.`);

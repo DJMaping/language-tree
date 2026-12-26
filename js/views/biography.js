@@ -14,7 +14,7 @@
 
 import { esc } from '../views.js';
 import { projectFor, configFor } from '../lang-project.js';
-import { shownGloss } from '../engine/lexicon/relabel.js';
+import { shownGloss } from '../gloss.js';
 import { parseWord } from '../engine/features.js';
 import { loadScripts, scriptOf, SCRIPTS_CHANGED } from '../engine/script/use.js';
 import { writeWord } from '../engine/script/write.js';
