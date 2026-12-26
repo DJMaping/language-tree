@@ -29,7 +29,7 @@ import { showMenu, closeMenu } from './menu.js';
 import { initSearch, openSearch, isSearchOpen, closeSearch } from './search.js';
 import { initLost } from './lost-overlay.js';
 import { initWikiHistory, treeMarks } from './wiki-history.js';
-import { initViews, openViews, isViewsOpen, closeViews } from './views.js';
+import { initViews, openViews, isViewsOpen, closeViews, parseHash } from './views.js';
 import { exportSvg, exportPng } from './export.js';
 import { handleLangAction } from './lang-panel.js';
 import { SCRIPTS_CHANGED } from './engine/script/use.js';
@@ -2337,16 +2337,14 @@ boot();
  * own state; numbers and booleans are read as such.
  */
 (function openFromHash() {
-    const m = /^#views\/([\w-]+)(?:\?(.*))?$/.exec(location.hash);
-    if (!m) return;
-    const set = {};
-    for (const [k, v] of new URLSearchParams(m[2] || '')) set[k] = /^-?\d+$/.test(v) ? +v : v === 'true' ? true : v === 'false' ? false : v;
+    const at = parseHash(location.hash);
+    if (!at) return;
     // the app boots first (the chart, the yearly maps): keep trying for a minute, and a throw before it has booted is no error
     let tries = 0;
     const tick = () => {
         // not before the chart is in (a view opened sooner says "the chart has not loaded yet" and stays so)
         if (!state.model) { if (++tries < 400) setTimeout(tick, 300); return; }
-        try { openViews(m[1], set); } catch { /* not booted yet */ }
+        try { openViews(at.tab, at.set); } catch { /* not booted yet */ }
         if (!document.querySelector('.views-window') && ++tries < 200) setTimeout(tick, 300);
     };
     setTimeout(tick, 600);

@@ -69,8 +69,9 @@ function overviewHtml(model, config) {
         yearsLine = ` · years ${min} to ${max}`;
     }
 
-    const famRows = model.familyStats(config?.presentYear).map(f =>
-        `<div class="legend-row"><span class="color-dot" style="background:${f.color}"></span>` +
+    // largest first: most of the 31 are a single language
+    const famRows = [...model.familyStats(config?.presentYear)].sort((a, b) => b.count - a.count).map(f =>
+        `<div class="legend-row fam-row"><span class="color-dot" style="background:${f.color}"></span>` +
         `${langLink(model, f.rootId)}<span class="hint">${f.count} lang${f.count === 1 ? '' : 's'} · ${esc(String(f.minBorn))} to ${esc(String(f.maxYear))}</span>` +
         `<button class="linklike" data-action="focus-family" data-root="${esc(f.rootId)}" title="Dim the other families">focus</button></div>`
     ).join('') || '<p class="hint">No families yet.</p>';
@@ -289,14 +290,19 @@ function detailHtml(model, l, config) {
         ${secondary}
         ${groupLine}
         ${regionLine}
+        <div class="btn-label">Open it in</div>
+        <div class="btn-row">
+            <button class="btn" data-action="show-on-map" data-id="${esc(l.id)}" title="Views › Maps › Through time: the year nearest now in which this language is spoken, selected and zoomed in">On the yearly map</button>
+            ${l.died == null ? VIEW_LINKS.map(([view, label, where]) => `<button class="btn" data-action="open-view" data-view="${view}" data-id="${esc(l.id)}" title="Views › ${where}, open on this language">${label}</button>`).join('') : ''}
+        </div>
         ${continues}
         ${daughterSection}
         ${vitalitySection}
         ${historyHtml(model, l.id)}
-        ${borSection}
         ${notes}
         ${polyglot}
         ${langSections}
+        ${borSection}
         <div class="btn-label">The chart</div>
         <div class="btn-row">
             <button class="btn" data-action="rename" title="Rename in place (F2)">Rename</button>
@@ -313,11 +319,6 @@ function detailHtml(model, l, config) {
             <button class="btn" data-action="reroll" data-id="${esc(l.id)}" title="${l.parentId ? 'Roll its own sound changes anew (and so its descendants\'); nothing else moves. Ctrl+Z goes back.' : 'Roll the whole family anew, the proto-language too. Ctrl+Z goes back.'}">${l.parentId ? 'Reroll its sounds' : 'Reroll the family'}</button>
             ${l.reroll ? `<button class="btn" data-action="reroll-back" data-id="${esc(l.id)}" title="Rolled ${l.reroll} time${l.reroll > 1 ? 's' : ''}">Back to the first roll</button>` : ''}
             <button class="btn" data-action="reroll-preview" data-id="${esc(l.id)}" title="Hear the next few rolls side by side before keeping one (Views › One language › Reroll preview)">Preview rolls</button>
-        </div>
-        <div class="btn-label">In the Views</div>
-        <div class="btn-row">
-            <button class="btn" data-action="show-on-map" data-id="${esc(l.id)}" title="Views › Maps › Through time: the year nearest now in which this language is spoken, selected and zoomed in">On the yearly map</button>
-            ${l.died == null ? VIEW_LINKS.map(([view, label, where]) => `<button class="btn" data-action="open-view" data-view="${view}" data-id="${esc(l.id)}" title="Views › ${where}, open on this language">${label}</button>`).join('') : ''}
         </div>
         <p class="hint" style="margin-top:8px"><button class="linklike" data-action="deselect">← Back to overview</button></p>`;
 }
