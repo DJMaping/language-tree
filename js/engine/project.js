@@ -67,7 +67,7 @@ import { relicEvents, relicLoans, relicWins, unwinRelics } from './lexicon/relic
 import { environmentConcepts, coinEnvironment } from './lexicon/environment.js';
 import { compoundWider, composeTens } from './lexicon/compounds.js';
 import { generateSyntax } from './syntax/parameters.js';
-import { generatePredication, planPredicationChange } from './syntax/predication.js';
+import { generatePredication, planPredicationChange, areaChanges } from './syntax/predication.js';
 import { planSyntaxChange, applySyntaxChanges, coreCaseDistinctness, contactWeight } from './syntax/drift.js';
 import { expandClassicalSource, markLearned, dropAlreadyBorrowed } from './lexicon/learned.js';
 
@@ -782,6 +782,11 @@ export function evolve(parentState, changeSet, opts = {}) {
                 .sort((a, b) => a.year - b.year);
         }
         syntax = applySyntaxChanges(parentState.syntax, syntaxChanges);
+        const taken = areaChanges(syntax, opts.area, changeSet, syntaxChanges);
+        if (taken.length) {
+            syntaxChanges = syntaxChanges.concat(taken).sort((a, b) => a.year - b.year);
+            syntax = applySyntaxChanges(syntax, taken);
+        }
     }
 
     return {
@@ -2035,6 +2040,7 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
             arealFeatures: L.areal.filter((x) => x.year == null || x.year <= year),
             syntaxRng: derive(cfg.seed, rollOf(node), 'syntax-lifetime'),
             predicationRng: derive(cfg.seed, rollOf(node), 'predication-lifetime'),
+            area: cfg.areas?.[node.id],
             arealSyntax: L.arealSyntax.filter((x) => x.year == null || x.year <= year),
         });
         st.langId = node.id; st.parentId = node.parentId; st.node = node; st.rate = cs.rate;
@@ -2064,6 +2070,7 @@ export function createProject({ tree, names, config, sidecar = {}, borrowings: c
                 arealFeatures: L.areal,
                 syntaxRng: derive(cfg.seed, rollOf(node), 'syntax-lifetime'),
                 predicationRng: derive(cfg.seed, rollOf(node), 'predication-lifetime'),
+                area: cfg.areas?.[node.id],
                 arealSyntax: L.arealSyntax,
             });
             state = {

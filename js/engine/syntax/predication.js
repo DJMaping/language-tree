@@ -117,3 +117,21 @@ const ANALOGUE = {
     existential: 'French il y a, "it there has"',
     weather: 'Weather is said differently even by close relatives',
 };
+
+/**
+ * What a language has taken from its area (scripts/build-language-areas.js,
+ * data/lang-config.json `areas`): the choices it shares with its neighbours,
+ * whatever their families, as dated changes.
+ */
+export function areaChanges(syntax, area, { from, to } = {}, done = []) {
+    if (!syntax || !area || (to ?? from) < area.since) return [];
+    // an area's way comes after anything the family had already done with that choice
+    const year = (key) => Math.max(area.since, from, ...done.filter((c) => c.parameter === key).map((c) => c.year));
+    return Object.entries(area)
+        .filter(([key, value]) => key !== 'since' && key !== 'headFinal' && syntax[key] !== value)
+        .map(([key, value]) => ({
+            year: year(key), parameter: key, from: syntax[key], to: value, cause: 'areal',
+            note: `taken from the languages around it, whatever their family`,
+            analogue: 'the Balkans, South Asia and mainland South-East Asia share grammar across families',
+        }));
+}
