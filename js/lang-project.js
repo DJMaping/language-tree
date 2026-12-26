@@ -10,7 +10,7 @@
  * about a second and a half, but you only ever pay for the chain you look at.
  */
 
-import { createProject, stateAtYear, cognateSet, diffStages } from './engine/project.js';
+import { createProject, stateAtYear } from './engine/project.js';
 import { rustWanted, prepareRust, rustReady, rustProjectFor } from './rust-project.js';
 import { parseWord } from './engine/features.js';
 import { buildRomanisation } from './engine/phonology/romanise.js';
@@ -353,7 +353,7 @@ function saveGenerated() {
 }
 setInterval(() => { if (unsaved.size) saveGenerated(); }, 20000);
 
-export { stateAtYear, cognateSet, diffStages };
+export { stateAtYear };
 
 /**
  * Living sister languages to compare a stage against.
