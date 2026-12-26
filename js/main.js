@@ -2189,6 +2189,8 @@ function wireEvents() {
             if (isSearchOpen()) closeSearch(); else openSearch();
             return;
         }
+        // the search box closes itself on Esc: that press is spent, the views under it stay
+        if (k === 'Escape' && e.defaultPrevented) return;
         if (k === 'Escape' && isViewsOpen()) { closeViews(); return; }
         const typing = els.dlg.open || isSearchOpen() || isViewsOpen() || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName ?? '');
         if (mod && (k === 'z' || k === 'Z')) {
