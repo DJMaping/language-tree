@@ -32,7 +32,6 @@ let DOMESTICATION = null;
 let ENVIRONMENT = null;
 let FAITHS = null;
 let DIALECTS = null;
-let configsLoaded = false;
 
 /**
  * Projects are keyed by WHAT THEIR FAMILY IS: the family's own languages, the
@@ -158,11 +157,9 @@ export async function loadLangConfigs() {
     }));
     // the Rust engine, when asked for (?rust=1): js/rust-project.js
     if (rustWanted()) await prepareRust();
-    configsLoaded = true;
     return CONFIGS;
 }
 
-export const configsAreLoaded = () => configsLoaded;
 /**
  * A family's config is keyed by its root's ORIGINAL id, which a renamed root
  * keeps as `uid`; so a rename no longer disconnects the family from its config.
@@ -208,7 +205,6 @@ function lastnuProjectFor(model) {
     }
     return lastnuProject;
 }
-export const configuredFamilies = () => Object.keys(CONFIGS);
 
 /** Walk to the family root of a language. (model.familyRootOf is a Map of the same.) */
 export function familyRootOf(model, langId) {

@@ -155,7 +155,6 @@ const NEIGHBOURS = new Map();   // lang -> [{id, weight, from}]
 }
 /** Two scripts of one tradition: the one taken up from a stage of the other (Sanagaran from Dahen); a ruler's kindred script unseats nothing. */
 const lineChain = (line) => { const out = new Set(); for (let st = stages.get(line); st; st = stages.get(st.parent)) out.add(st.line); return out; };
-const kin = (a, b) => a === b || lineChain(a).has(b) || lineChain(b).has(a);
 /** What a daughter inherits: her mother's own script as good as her own (a stage of one language, or a branch), else a step weaker. */
 const inherited = (at, relation) => (at.reason === 'own' || at.strength >= 4.5 ? (relation === 'stage' ? 5 : 4.5) : Math.max(1, at.strength - 1));
 
@@ -178,12 +177,9 @@ for (const s of scripts.stages) for (const u of s.users) { const arr = ownEvents
 /** Who writes a line (the users of every stage on it), for borders. */
 const writersOfLine = new Map();
 for (const s of scripts.stages) { const set = writersOfLine.get(s.line) || new Set(); for (const u of s.users) set.add(u.lang); writersOfLine.set(s.line, set); }
-const ancestors = (id) => { const out = []; for (let x = by.get(id), n = 0; x && n < 40; x = by.get(x.parentId), n++) out.push(x.id); return out; };
 
 const statesOf = (l) => [...new Set([...(l.areas || []).filter((a) => a.role === 'official' || a.role === 'colonial').map((a) => a.state), ...(l.mapAreas || []).filter((a) => a.role === 'majority' && (a.share ?? 1) >= 0.3).map((a) => a.state)])];
 const religionOf = (state) => { const v = religionMap.states[state]; if (!v) return null; const sh = {}; for (const [den, x] of Object.entries(v.people || {})) { const f = DENOMINATION[den]; if (f) sh[f] = (sh[f] || 0) + x; } return Object.entries(sh).sort((a, b) => b[1] - a[1])[0]?.[0] ?? null; };
-const borderWith = (l, langIds) => contact.borders.filter((b) => (b.toId === l.id && langIds.has(b.fromId)) || (b.fromId === l.id && langIds.has(b.toId))).reduce((n, b) => n + (b.borderKm || 0), 0);
-const firstYear = (line) => stages.get(line).year;
 
 let history = {};
 let switches = [];

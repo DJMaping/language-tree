@@ -75,9 +75,6 @@ export function aiVoiceReady() {
 }
 if (typeof document !== 'undefined') setTimeout(aiVoiceReady, 1500);
 
-/** How long an IPA text takes to say in the classic voice, in seconds. */
-export function saidSeconds(ipa) { return speak(ipa, { ...VOICES[voice()], rate: speed() === 'slow' ? 0.7 : 1 }).length / RATE; }
-
 function play(buf) {
     playing?.stop();
     const src = ctx.createBufferSource();
@@ -151,8 +148,6 @@ export async function sayInTurn(lines, onLine = () => {}) {
     }
     onLine(-1);
 }
-/** Stop whatever is being said. */
-export function hush() { turn++; asked++; playing?.stop(); playing = null; }
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /** A small ▶ that says the IPA given; given the language too, each word with its stress where the language puts it. */

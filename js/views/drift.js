@@ -55,7 +55,7 @@ const SCALE = ['#f6e8a6', '#f2c25c', '#e8913a', '#d0572f', '#a02f4e', '#5b2a86']
 
 /** Everything per living leaf, from views.json. */
 export function drifts(ctx) {
-    const { views, model, doc, presentYear } = ctx;
+    const { views, model, presentYear } = ctx;
     const G = views.glosses;
     const kids = new Set(model.languages.map((l) => l.parentId));
     const out = new Map();

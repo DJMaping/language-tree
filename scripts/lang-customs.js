@@ -42,7 +42,7 @@ function tally(label, rows, earth, earthTotal) {
     for (const [k, e] of earth) console.log(`  ${k.padEnd(26)} ${pct(rows.filter((r) => r.v === k).length, rows.length).padStart(7)} ${pct(famShare(k), 1).padStart(9)} ${e == null ? '      -' : pct(e, earthTotal).padStart(7)}`);
 }
 
-const colours = [], grue = [], bases = [], quinary = [], order = [], names = { descent: [], second: [], order: [], marriage: [] };
+const colours = [], grue = [], bases = [], quinary = [], names = { descent: [], second: [], order: [], marriage: [] };
 const genitiveFirst = new Map();
 const seedOf = (id) => configs[famOf(id)]?.seed ?? famOf(id);
 for (const l of process.argv.includes('--no-words') ? [] : only) {

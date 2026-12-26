@@ -69,7 +69,6 @@ function beginnings(scriptIn, langId) {
     }
     return began.get(langId);
 }
-export const forgetBeginnings = () => began.clear();
 
 /** What a language's writing was in a year, for one of the maps above. */
 export function writingValue(which, scriptIn, langId, year) {

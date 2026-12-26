@@ -26,7 +26,7 @@ window.addEventListener(SCRIPTS_CHANGED, () => { SCRIPTS = null; });
 const yr = (y) => (y < 0 ? `${-y} BFA` : `${y} AFA`);
 
 export function render(el, ctx) {
-    const { model, presentYear, state } = ctx;
+    const { model, state } = ctx;
     const living = model.languages
         .filter((l) => l.died == null && !l.diverged && !l.generated && configFor(model.familyRootOf.get(l.id), model) && !model.languages.some((x) => x.parentId === l.id && x.relation === 'stage'))
         .sort((a, b) => a.name.localeCompare(b.name));

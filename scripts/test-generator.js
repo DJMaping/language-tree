@@ -27,12 +27,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CATALOGUE, applicable, PAIRED, byId } from '../js/engine/soundchange/catalogue.js';
+import { CATALOGUE, PAIRED, byId } from '../js/engine/soundchange/catalogue.js';
 import { candidateSequence } from '../js/engine/soundchange/generate.js';
 import { createProject, buildProto } from '../js/engine/project.js';
 import { derive } from '../js/engine/rng.js';
 import { syllabify, isLegalOnset, STRESS_RULES } from '../js/engine/phonology/phonotactics.js';
-import { isVowel, wordToIpa } from '../js/engine/features.js';
+import { isVowel } from '../js/engine/features.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const doc = JSON.parse(fs.readFileSync(path.join(root, 'data/languages.json'), 'utf8'));

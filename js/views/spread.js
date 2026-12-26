@@ -97,7 +97,7 @@ export function render(el, ctx) {
 
     // arrows: every taking up to the year, brighter the more recent
     const [bx0, by0, bx1, by1] = shapes.bounds;
-    const W = 1100, k = W / (bx1 - bx0), H = Math.round((by1 - by0) * k);
+    const W = 1100, k = W / (bx1 - bx0);
     const pt = ([lon, lat]) => [(lon - bx0) * k, (by1 - lat) * k];
     const arrows = [];
     for (const w of G.words) {
