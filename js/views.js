@@ -17,6 +17,7 @@
 
 import { voice, setVoice, speed, setSpeed, engineChoice, setEngine } from './speech.js';
 import { render as renderMap } from './views/map.js';
+import { render as renderCountry } from './views/countries.js';
 import { render as renderTypology } from './views/typology.js';
 import { render as renderFamilies } from './views/families.js';
 import { render as renderRelatedness } from './views/relatedness.js';
@@ -97,6 +98,7 @@ const GROUP_ABOUT = {
 
 export const TABS = [
     { id: 'history', label: 'Through time', group: 'Maps', render: renderHistory, needs: ['views'], about: 'What people spoke, century by century from the history simulation, and who ruled, from DJ\u2019s yearly civilisation maps.' },
+    { id: 'country', label: 'Countries', group: 'Maps', render: renderCountry, needs: ['shapes', 'atlas', 'views'], about: 'A page for each country: who speaks what, words to hear, cities, money, neighbours and history.' },
     { id: 'map', label: 'Language map', group: 'Maps', render: renderMap, needs: ['shapes', 'atlas'], about: 'Who speaks what in each country in 1765, and its chief cities in its own language.' },
     { id: 'typology', label: 'Typology maps', group: 'Maps', render: renderTypology, needs: ['shapes', 'atlas', 'views', 'earthShapes', 'earth', 'measures', 'earthMeasures'], about: 'Word order, cases, tone, number bases, colour words, speech speed, kinship and more across Andah, with Earth beneath on the same scale.' },
     { id: 'climate', label: 'Sounds and climate', group: 'Maps', render: renderClimate, needs: ['shapes', 'atlas', 'views', 'measures'], about: 'Whether hot, dry and cold lands sound different, as some claim of Earth.' },
@@ -303,7 +305,9 @@ const depth = () => window.history.state?.views ?? 0;
 /** Add the view now showing to the browser's history. */
 function remember() {
     const lang = SHARES_LANG.has(current) ? sharedLang ?? tabState[current]?.lang : null;
-    const url = `#views/${current}${lang ? `?lang=${encodeURIComponent(lang)}` : ''}`;
+    const country = current === 'country' ? tabState.country?.country : null;
+    const query = lang ? `?lang=${encodeURIComponent(lang)}` : country != null ? `?country=${encodeURIComponent(country)}` : '';
+    const url = `#views/${current}${query}`;
     if (location.hash !== url) window.history.pushState({ views: depth() + 1 }, '', url);
 }
 
