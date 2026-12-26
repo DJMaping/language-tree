@@ -16,7 +16,7 @@ use crate::rng::Rng;
 use crate::types::{Entry, Ph, Phoneme};
 use crate::unicode::{is_letter, nfkd};
 use crate::fx::IndexMap;
-use serde_json::Value;
+use serde_json::{json, Map, Value};
 use crate::fx::HashMap;
 use std::rc::Rc;
 use std::sync::Arc;
@@ -313,7 +313,7 @@ fn draw_map<'a>(rng: &mut Rng, m: &'a IndexMap<String, f64>) -> Option<&'a str> 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum FormId { Fresh, Rec(usize), At(usize, usize) }
 fn same_array(a: FormId, b: FormId) -> bool { a != FormId::Fresh && a == b }
-fn entry_id(st: &Rc<NameState>, i: usize) -> FormId {
+pub fn entry_id(st: &Rc<NameState>, i: usize) -> FormId {
     match &st.form_ids { Some(ids) => FormId::Rec(ids[i]), None => FormId::At(Rc::as_ptr(st) as usize, i) }
 }
 
@@ -427,6 +427,37 @@ pub struct Place {
     pub same_as: Option<f64>,
     pub of: Option<f64>,
     pub from: Option<Transfer>,
+}
+
+impl Place {
+    /// The JS's object, key by key.
+    pub fn to_value(&self) -> Value {
+        let p = self;
+        let mut o = Map::new();
+        let mut put = |k: &str, v: Value| { o.insert(k.into(), v); };
+        put("rank", json!(p.rank));
+        put("name", json!(p.name));
+        if p.from.is_some() { put("english", json!(p.english)); }
+        put("ipa", json!(p.ipa));
+        put("coinedIn", json!(p.coined_in));
+        put("coinedDepth", json!(p.coined_depth));
+        put("coinedSpelling", json!(p.coined_spelling));
+        put("worn", json!(p.worn));
+        put("readable", json!(p.readable));
+        if let Some(a) = &p.also_in { put("alsoIn", json!(a)); }
+        if p.from.is_none() { put("english", json!(p.english)); }
+        put("meaning", json!(p.meaning));
+        put("shape", json!(p.shape));
+        if let Some(h) = &p.head { put("head", json!(h)); }
+        put("mod", json!(p.mod_));
+        put("like", json!(p.like));
+        if let Some(f) = &p.founder { put("founder", json!(f)); }
+        if let Some(r) = &p.river { put("river", json!(r)); }
+        if let Some(s) = p.same_as { put("sameAs", json!(s)); }
+        if let Some(x) = p.of { put("of", json!(x)); }
+        if let Some(f) = &p.from { put("from", json!({ "nation": f.nation, "name": f.name, "canon": f.canon })); }
+        Value::Object(o)
+    }
 }
 
 /// `makePlaceNames`' result.

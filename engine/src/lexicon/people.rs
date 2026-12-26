@@ -79,7 +79,10 @@ pub fn describe_customs(c: &NamingCustoms) -> String {
 
 /// One name: `{form, ipa, spelling, meaning}`.
 #[derive(Clone, Debug)]
-pub struct Name { pub form: Vec<Ph>, pub ipa: String, pub spelling: String, pub meaning: String }
+pub struct Name { pub form: Vec<Ph>, pub ipa: String, pub spelling: String, pub meaning: String,
+    /// The word this name is, whole (its index in the state's entries). Place names do not put such a founder's name
+    /// beside that same word.
+    pub entry: Option<usize> }
 
 impl Name {
     pub fn to_value(&self) -> Value { json!({"form": serde_json::to_value(&self.form).unwrap(), "ipa": self.ipa, "spelling": self.spelling, "meaning": self.meaning}) }
@@ -139,7 +142,7 @@ impl<'a, 'b> Maker<'a, 'b> {
         repair_clusters(&repair_hiatus(&v, Some(self.pt)), Some(self.pt))
     }
     fn name(&self, form: Vec<Ph>, meaning: String) -> Name {
-        Name { ipa: word_to_ipa(&form), spelling: cap(&self.st.romanisation.spell(&form)), form, meaning }
+        Name { ipa: word_to_ipa(&form), spelling: cap(&self.st.romanisation.spell(&form)), form, meaning, entry: None }
     }
     fn given_name(&self, rng: &mut Rng, female: bool) -> Result<Name, String> {
         if self.customs.given == "two" && !self.firsts.is_empty() && !self.heads.is_empty() {
@@ -157,7 +160,9 @@ impl<'a, 'b> Maker<'a, 'b> {
         }
         let pool: Vec<&Entry> = if !self.firsts.is_empty() { self.firsts.iter().chain(self.heads.iter()).copied().collect() } else { self.live.clone() };
         let e = *rng.pick(&pool).ok_or_else(|| "Cannot read properties of undefined (reading 'form')".to_string())?;
-        Ok(self.name(self.clip(&e.form, 3), e.gloss.clone()))
+        let form = self.clip(&e.form, 3);
+        let entry = if form == e.form { self.st.entries.iter().position(|x| std::ptr::eq(x, e)) } else { None };
+        Ok(Name { entry, ..self.name(form, e.gloss.clone()) })
     }
     fn parent_name(&self, rng: &mut Rng, female: bool) -> Result<Name, String> {
         let parent = self.given_name(rng, false)?;

@@ -19,6 +19,7 @@ use andah_engine::phonology::phonotactics::{syllabify, PtView};
 use andah_engine::phonology::romanise::Romanisation;
 use andah_engine::script::write::{self as WR, StageCtx, W};
 use andah_engine::types::{truthy, Ph, Phoneme};
+use andah_engine::lexicon::world_names;
 use serde_json::{json, Value};
 #[cfg(target_arch = "wasm32")]
 use std::alloc::GlobalAlloc;
@@ -229,6 +230,9 @@ fn world() -> Result<std::rc::Rc<andah_engine::project::world::World>, String> {
     WORLD.with(|w| w.borrow().clone()).ok_or_else(|| "world.open first".to_string())
 }
 
+fn str_of<'a>(a: &'a Value, k: &str) -> Result<&'a str, String> { a[k].as_str().ok_or_else(|| format!("{k} must be a string")) }
+fn num_of(a: &Value, k: &str) -> Result<f64, String> { a[k].as_f64().ok_or_else(|| format!("{k} must be a number")) }
+
 /// The math functions by number, for `andah_math`: as scripts/jsmath-fuzz.mjs names them.
 pub const MATH_FNS: [&str; 13] = ["exp", "log", "log2", "pow", "sin", "cos", "atan2", "hypot", "hypot3", "hypot5", "acos", "sqrt", "round"];
 
@@ -428,6 +432,26 @@ pub fn call(name: &str, a: &Value) -> Result<Value, String> {
         "world.giveEdges" => { world()?.give_edges(a)?; Value::Null }
         // {id}: let go of its family's full project, the build being done with it
         "world.release" => { world()?.release_family(a.get("id").and_then(|v| v.as_str()).ok_or("world.release: id")?); Value::Null }
+        // people's names, naming customs and place names by language id (engine/src/lexicon/world_names.rs)
+        "names.customs" => {
+            let w = world()?;
+            let list = |k: &str| w.doc[k].as_array().cloned().unwrap_or_default();
+            let model = andah_engine::lexicon::naming::NamingModel::from_values(&list("languages"), list("borrowings"));
+            world_names::customs(&w, &model, str_of(a, "id")?, num_of(a, "year")?)?
+        }
+        "names.people" => {
+            let people = world_names::people_of(&*world()?, str_of(a, "id")?, num_of(a, "year")?, &a["customs"], num_of(a, "count")?, a["sex"].as_str(), str_of(a, "seed")?)?;
+            Value::Array(people.iter().map(|p| p.to_value()).collect())
+        }
+        "names.places" => {
+            let seed: Vec<&str> = a["seed"].as_array().ok_or("names.places: seed")?.iter().filter_map(|x| x.as_str()).collect();
+            let f = &a["founders"];
+            let founders = if f.is_null() { None } else {
+                Some(world_names::Founders { customs: &f["customs"], count: num_of(f, "count")?, year: num_of(f, "year")?, seed: str_of(f, "seed")? })
+            };
+            let made = world_names::places(&*world()?, str_of(a, "id")?, &seed, num_of(a, "count")?, &a["real"], a["country"].as_str(), founders)?;
+            Value::Array(made.names.iter().map(|n| n.to_value()).collect())
+        }
         // the sound changes, contact and species worked out afresh, per family, for the JS engine's store
         "world.storeUpdates" => {
             let w = world()?;

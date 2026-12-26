@@ -17,12 +17,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { projectInWorld, stateInWorld, worldOf } from './world.js';
-import { buildModel } from '../js/model.js';
-import { namingCustoms, makePeople } from '../js/engine/lexicon/people.js';
-import { customsOf } from '../js/engine/lexicon/naming.js';
-import { makePlaceNames } from '../js/engine/lexicon/placenames.js';
-import { derive } from '../js/engine/rng.js';
+import { openRustWorld } from './rust-world.js';
+import { engineFingerprint, familyFingerprints } from './fingerprint.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = path.join(root, 'data/victoria/out');
@@ -36,10 +32,11 @@ const only = process.argv.includes('--only') ? new Set(process.argv[process.argv
 const modAt = process.argv.indexOf('--mod');
 const mod = modAt >= 0 ? process.argv[modAt + 1] : null;
 
-const world = worldOf();
-const model = buildModel(world.doc);
+const doc = read('data/languages.json');
+const byId = new Map(doc.languages.map((l) => [l.id, l]));
 const REAL = read('data/real-toponymy.json');
-const seedOf = (id) => { const r = model.familyRootOf.get(id); return (world.configs[r] ?? world.configs[model.byId.get(r)?.uid])?.seed ?? r; };
+const world = await openRustWorld({ stamps: { engine: engineFingerprint(), families: familyFingerprints(doc, read('data/lang-config.json')) } });
+const ask = (name, a) => world.engine.call(name, a);
 
 // Victoria 3 treats each name as a localisation key and splits lists on spaces,
 // so a key is plain ASCII and the proper spelling goes in the .yml. The an_
@@ -57,10 +54,10 @@ const keyFor = (spelling) => {
 };
 
 /** Fills `set` (spelling -> meaning) from batches of people until it holds `want`. */
-function gather(state, customs, sex, want, seed, year, pick) {
+function gather(id, customs, sex, want, seed, year, pick) {
     const set = new Map();
     for (let batch = 1; batch <= 8 && set.size < want; batch++) {
-        for (const p of makePeople(state, customs, { count: want, sex, year, seed: `${seed}|${batch}` })) {
+        for (const p of ask('names.people', { id, customs, count: want, sex, year, seed: `${seed}|${batch}` })) {
             const n = pick(p);
             if (n?.spelling && set.size < want && !set.has(n.spelling)) set.set(n.spelling, n.meaning);
         }
@@ -71,27 +68,20 @@ function gather(state, customs, sex, want, seed, year, pick) {
 const results = [];
 for (const [culture, { language }] of Object.entries(list.cultures)) {
     if (only && !only.has(culture)) continue;
-    const node = model.byId.get(language);
-    const state = node && stateInWorld(language, list.year);
-    if (!state) throw new Error(`${culture}: no language "${language}" to read in ${list.year}`);
-    const familySeed = seedOf(language);
-    const own = customsOf(model, language, list.year, {
-        seedOf, possessorFirst: (id) => stateInWorld(id, list.year)?.syntax?.genitive === 'GenN',
-    });
-    const customs = { ...namingCustoms(familySeed, node.uid ?? language, state), ...own };
-    const men = gather(state, customs, 'men', GIVEN, `vic3|${culture}|men`, list.year, (p) => p.given);
-    const women = gather(state, customs, 'women', GIVEN, `vic3|${culture}|women`, list.year, (p) => p.given);
+    const node = byId.get(language);
+    if (!node) throw new Error(`${culture}: no language "${language}" to read in ${list.year}`);
+    const customs = ask('names.customs', { id: language, year: list.year });
+    const men = gather(language, customs, 'men', GIVEN, `vic3|${culture}|men`, list.year, (p) => p.given);
+    const women = gather(language, customs, 'women', GIVEN, `vic3|${culture}|women`, list.year, (p) => p.given);
     // A people with no second name still needs last names in the game: theirs are bynames and parents' names.
-    const families = gather(state, customs, 'men', FAMILY, `vic3|${culture}|family`, list.year, (p) => p.family);
+    const families = gather(language, customs, 'men', FAMILY, `vic3|${culture}|family`, list.year, (p) => p.family);
     if (families.size < FAMILY / 2) {
-        for (const [s, m] of gather(state, { ...customs, second: 'parent', parent: 'father' }, 'men', FAMILY - families.size, `vic3|${culture}|parent`, list.year, (p) => p.family)) families.set(s, m);
+        for (const [s, m] of gather(language, { ...customs, second: 'parent', parent: 'father' }, 'men', FAMILY - families.size, `vic3|${culture}|parent`, list.year, (p) => p.family)) families.set(s, m);
     }
-    const towns = makePlaceNames(projectInWorld(language), language, derive('victoria', culture, language), {
-        count: TOWNS, real: REAL, country: culture,
-        foundersAt: (st) => makePeople(st, customs, { count: 200, year: list.year, seed: `vic3|${culture}|founders|${st.langId}` })
-            .map((p) => ({ form: p.given?.form, spelling: p.given?.spelling, family: p.family ? { spelling: p.family.spelling, ipa: p.family.ipa } : null }))
-            .filter((p) => p.form?.length),
-    }).names;
+    const towns = ask('names.places', {
+        id: language, seed: ['victoria', culture, language], count: TOWNS, real: REAL, country: culture,
+        founders: { customs, count: 200, year: list.year, seed: `vic3|${culture}|founders` },
+    });
     results.push({ culture, language: node.name, men, women, families, towns });
     console.log(`${culture.padEnd(12)} ${node.name.padEnd(14)} ${men.size} men, ${women.size} women, ${families.size} family, ${towns.length} towns  e.g. ${[...men.keys()][0]} ${[...families.keys()][0] ?? ''}, ${towns[0]?.name ?? ''}`);
 }
@@ -108,6 +98,7 @@ const rowOf = (r) => ({
 const COLS = ['culture', 'source', 'first_names', 'last_names', 'female_first_names'];
 const writeCsv = (file, cols, rows) => fs.writeFileSync(path.join(outDir, file), `${cols.join(',')}\n${rows.map((r) => cols.map((c) => csvCell(r[c])).join(',')).join('\n')}\n`);
 
+world.save();
 if (only) process.exit(0); // a partial run is for looking at: it must not replace the full files
 fs.mkdirSync(outDir, { recursive: true });
 const rows = results.map(rowOf);

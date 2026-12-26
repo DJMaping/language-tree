@@ -5,7 +5,7 @@ use super::projmock::{self, after, rng_of, Mock};
 use crate::lexicon::names::{Edge, NameState, Node, Project};
 use crate::lexicon::placenames::*;
 use crate::fx::IndexMap;
-use serde_json::{json, Map, Value};
+use serde_json::{json, Value};
 use std::cell::RefCell;
 use std::rc::Rc;
 
@@ -33,33 +33,6 @@ fn habit_out(h: &Habit) -> Value {
         "modsOf": Value::Object(h.mods_of.iter().map(|(k, m)| (k.clone(), fmap(m))).collect()),
         "quals": fmap(&h.quals), "repeats": h.repeats,
     })
-}
-
-fn place_out(p: &Place) -> Value {
-    let mut o = Map::new();
-    let mut put = |k: &str, v: Value| { o.insert(k.into(), v); };
-    put("rank", json!(p.rank));
-    put("name", json!(p.name));
-    if p.from.is_some() { put("english", json!(p.english)); }
-    put("ipa", json!(p.ipa));
-    put("coinedIn", json!(p.coined_in));
-    put("coinedDepth", json!(p.coined_depth));
-    put("coinedSpelling", json!(p.coined_spelling));
-    put("worn", json!(p.worn));
-    put("readable", json!(p.readable));
-    if let Some(a) = &p.also_in { put("alsoIn", json!(a)); }
-    if p.from.is_none() { put("english", json!(p.english)); }
-    put("meaning", json!(p.meaning));
-    put("shape", json!(p.shape));
-    if let Some(h) = &p.head { put("head", json!(h)); }
-    put("mod", json!(p.mod_));
-    put("like", json!(p.like));
-    if let Some(f) = &p.founder { put("founder", json!(f)); }
-    if let Some(r) = &p.river { put("river", json!(r)); }
-    if let Some(s) = p.same_as { put("sameAs", json!(s)); }
-    if let Some(x) = p.of { put("of", json!(x)); }
-    if let Some(f) = &p.from { put("from", json!({ "nation": f.nation, "name": f.name, "canon": f.canon })); }
-    Value::Object(o)
 }
 
 pub fn eval(f: &str, a: &[Value]) -> Result<Value, String> {
@@ -109,7 +82,7 @@ pub fn eval(f: &str, a: &[Value]) -> Result<Value, String> {
                 Ok(r) => json!({
                     "habit": r.habit.as_ref().map_or(Value::Null, |(t, rep)| json!({ "traditions": t.iter().map(|(n, s)| json!({ "name": n, "share": s })).collect::<Vec<_>>(), "repeats": rep })),
                     "rivers": r.rivers.iter().map(|x| json!({ "name": x.name, "english": x.english, "ipa": x.ipa, "meaning": x.meaning, "coinedIn": x.coined_in, "coinedSpelling": x.coined_spelling })).collect::<Vec<_>>(),
-                    "names": r.names.iter().map(place_out).collect::<Vec<_>>(),
+                    "names": r.names.iter().map(Place::to_value).collect::<Vec<_>>(),
                     "added": added, "after": after(&mut rng),
                 }),
             }
