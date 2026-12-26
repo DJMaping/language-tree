@@ -5,7 +5,7 @@
  * Lastnu Sign Language, the standard, and the national sign languages of
  * Emara, Estijan, Dahe, Areoix Lie and Pelugrotoa, and the village sign
  * language of Tvecoca, from data/sim/signs (npm run signs; the generator is
- * js/engine/sign). Each language: its signs as hand diagrams with the
+ * engine/src/sign). Each language: its signs as hand diagrams with the
  * parameters in notation and plain words, how iconic each still is and how
  * old, its manual alphabet from its national script, its grammar in outline
  * and its history. Beside them the same forty meanings across all languages,
@@ -17,8 +17,7 @@
  */
 
 import { esc, keyColor } from '../views.js';
-import { signSvg, handSvg } from '../engine/sign/draw.js';
-import { HANDSHAPES } from '../engine/sign/params.js';
+import { signSvg, handSvg, SIGN } from '../rust.js';
 
 const BASE = 'data/sim/signs/';
 const cache = {};
@@ -210,7 +209,7 @@ async function lineagePage(el, index) {
 // ── how they work ─────────────────────────────────────────────────────────
 
 function howPage(el, index) {
-    const hs = Object.entries(HANDSHAPES).map(([id, h]) => `<div title="${esc(h.name)}"><svg viewBox="-4 4 68 78" style="width:100%;height:64px;color:var(--text)">${handSvg(id)}</svg><div>${esc(id)}${h.core ? ' \u2605' : ''}</div></div>`).join('');
+    const hs = Object.entries(SIGN.HANDSHAPES).map(([id, h]) => `<div title="${esc(h.name)}"><svg viewBox="-4 4 68 78" style="width:100%;height:64px;color:var(--text)">${handSvg(id)}</svg><div>${esc(id)}${h.core ? ' \u2605' : ''}</div></div>`).join('');
     el.innerHTML = `<div class="sg-note">
       <h3 class="sg-sec">What a sign is made of</h3>
       <p>A sign is not a gesture and not a spoken word spelled in the air. Stokoe (1960) showed that ASL signs are built from a small set of meaningless parts: a <b>place</b> (location), a <b>handshape</b> and a <b>movement</b>. Battison (1978) added <b>orientation</b> of the palm and fingers; Brentari (1998) and Liddell and Johnson (1989) showed that handshape and movement play the roles consonants and vowels play in speech, and that signs have syllables, though the parts are made at once and not in a row. The <b>non-manual markers</b> (eyebrows, head, mouth and body) belong to the grammar, as intonation does to speech.</p>

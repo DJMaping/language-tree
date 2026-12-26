@@ -37,3 +37,9 @@ export function wav(samples) {
     for (let i = 0; i < samples.length; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, samples[i])) * 32767, true);
     return new Uint8Array(b);
 }
+
+/** The sign languages' tables, and their diagrams (engine/src/sign). */
+export const SIGN = engine.call('sign.tables', {});
+export const buildSignLanguages = (input) => engine.call('sign.build', input);
+export const signSvg = (form, { width } = {}) => engine.call('sign.svg', { form, width });
+export const handSvg = (hs, { pr, fg } = {}) => engine.call('sign.hand', { hs, pr, fg });

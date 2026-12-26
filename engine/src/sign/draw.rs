@@ -1,5 +1,12 @@
-//! js/engine/sign/draw.js: schematic SVG diagrams of signs (a hand in its shape and orientation, a figure with the
+//! Schematic SVG diagrams of signs (a hand in its shape and orientation, a figure with the
 //! place and movement).
+//!
+//! Simple SVG diagrams of signs (DJ, 19 Dec 2026): a schematic hand in its
+//! handshape and orientation, and a figure with the place and path of the
+//! movement marked. Not a portrait of a hand; the diagrams show what the
+//! notation says, so a reader can check one against the other.
+//!
+//! Colours are CSS custom properties and currentColor only (css/style.css).
 use super::params::{dirs, handshapes, locations, lookup, movements};
 use super::{fixed, is, nv, sv, tpl, tv};
 use crate::js::num_to_string as n;

@@ -1,4 +1,26 @@
-//! js/engine/sign/lexicon.js: coining a sign from an image, its measured iconicity, inheriting it.
+//! Coining a sign from an image, its measured iconicity, inheriting it.
+//!
+//! Coining signs (DJ, 19 Dec 2026).
+//!
+//! A sign is coined from an image (concepts.rs): a community seizes on how the
+//! thing is handled, what it looks like, or where it is on the body, and the
+//! hands make that. A coinage is a bundle of parameters (params.rs), its
+//! motivation and an `ideal`, the form it was coined with. Iconicity is not
+//! stored as a number to be lowered; it is measured, as the motivation's
+//! strength times how much of the ideal form the sign still has. A sign eroded
+//! (change.rs) in three parameters of five keeps two fifths of its image,
+//! which is what Frishberg (1975) found when she set ASL signs beside their
+//! 19th-century forms: the same signs, less like the things they meant.
+//!
+//! The iconic image is not the spoken word: a sign is not derived from the
+//! language spoken around it. BSL and ASL are mutually unintelligible although
+//! both communities speak English; ASL descends from French Sign Language,
+//! brought to Hartford in 1817 by Laurent Clerc and Thomas Gallaudet, and from
+//! the local sign of Martha's Vineyard (Groce 1985). Nothing here reads a
+//! spoken word to coin a sign. Only two things borrow from speech, and only
+//! after the fact: initialised signs (change.rs) take their handshape from the
+//! first letter of the local word, and mouthings (generate.rs) are the shape of
+//! the spoken word on the lips.
 use super::concepts::{concept, motivation};
 use super::params::{form_similarity, nearest_in, parse_spec, repair_battison};
 use super::{fixed, num, nv, tv};

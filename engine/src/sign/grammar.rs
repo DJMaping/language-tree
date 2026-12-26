@@ -1,4 +1,35 @@
-//! js/engine/sign/grammar.js: a sign language's grammar in outline, drawn fresh or inherited with drift.
+//! A sign language's grammar in outline, drawn fresh or inherited with drift.
+//!
+//! A sign language's grammar in outline (DJ, 19 Dec 2026).
+//!
+//! What is common to the world's sign languages, and why it is not the grammar
+//! of the spoken language nearby:
+//!
+//!   - Space carries grammar. Referents are set at places in the signing space
+//!     and a verb of transfer or perception moves between them: GIVE goes from
+//!     the giver's place to the receiver's (directional or "agreeing" verbs;
+//!     Padden 1988). Plain verbs do not move, and take a pointing sign instead.
+//!   - Topic and comment: the thing talked about is set first, with raised
+//!     brows and a pause, and what is said of it follows (Liddell 1980 on ASL).
+//!   - Non-manual markers do what intonation and particles do in speech: raised
+//!     brows for a yes/no question, furrowed brows for a content question,
+//!     a headshake for negation, mouth gestures for adverbs (Baker-Shenk 1983;
+//!     Liddell 1980).
+//!   - Classifier constructions: a handshape that stands for a class of thing
+//!     (a person, a vehicle, a flat surface) moves to show where it goes and how
+//!     (Supalla 1986; Emmorey 2003).
+//!   - Numbers, plurals and aspect are made by changes of the same movement:
+//!     repetition for plural, a slow circling for "continually".
+//!
+//! Village sign languages are different at first. Al-Sayyid Bedouin Sign
+//! Language arose within a community with a high rate of hereditary deafness
+//! in the last century; within a generation or two it had a consistent SOV
+//! order, and the early studies found no agreement in space (Sandler, Meir,
+//! Padden and Aronoff 2005, PNAS 102). Kata Kolok, the village sign language of Bengkala in
+//! Bali, is used by deaf and hearing villagers alike (Marsaja 2008).
+//!
+//! A daughter inherits its mother's grammar and each feature may change by
+//! chance, rarely: grammar is the most conservative level of a sign language.
 use super::params::handshapes;
 use super::{js_eq, sv, tpl};
 use crate::js::JsStr;

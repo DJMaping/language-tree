@@ -12,6 +12,7 @@
 //! - `andah_host_math(on)`: the host's `Math` (1, the default) or the engine's transcriptions (0); see jsmath.rs.
 //!
 //! The module imports `math.js_exp`, `js_log`, `js_log2`, `js_sin`, `js_cos`, `js_atan2`, `js_acos`, `js_pow`.
+use andah_engine::sign;
 use andah_engine::speech::{stress, synth};
 use andah_engine::jsmath;
 use andah_engine::phonology::phonotactics::{syllabify, PtView};
@@ -275,6 +276,13 @@ pub fn call(name: &str, a: &Value) -> Result<Value, String> {
     Ok(match name {
         "version" => json!({ "engine": "andah-engine", "version": env!("CARGO_PKG_VERSION"), "hostMath": host_math() }),
         // speech/stress.js withStress and speech/synth.js speak (samples as numbers: each reads back as the same f32)
+        "sign.tables" => {
+            let d = sign::data();
+            json!({ "HANDSHAPES": d["HANDSHAPES"], "NATIONS": d["NATIONS"], "SPEC": d["SPEC"], "CONCEPTS": d["CONCEPTS"] })
+        }
+        "sign.build" => sign::generate::build_sign_languages(&a),
+        "sign.svg" => json!(sign::draw::sign_svg(&a["form"], a.get("width"))),
+        "sign.hand" => json!(sign::draw::hand_svg(a.get("hs"), a.get("pr"), a.get("fg"))),
         "speech.withStress" => json!(stress::with_stress(a["langId"].as_str(), pt_of(a.get("pt")).as_ref(), a["ipa"].as_str().unwrap_or(""))),
         "speech.speak" => {
             let n = |k: &str, d: f64| a.get(k).and_then(|x| x.as_f64()).unwrap_or(d);

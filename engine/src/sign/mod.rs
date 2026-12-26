@@ -1,6 +1,6 @@
-//! js/engine/sign/*: Andah's sign languages (params, concepts, lexicon, change, fingerspell, grammar, generate,
-//! languages, draw). Forms, signs, lexicons and grammars are JSON objects (`Value`), as the JS builds, spreads and
-//! deletes their keys; `data.json` is the JS's own tables (scripts/engine-parity/gen-sign-data.mjs).
+//! Andah's sign languages (params, concepts, lexicon, change, fingerspell, grammar, generate,
+//! languages, draw). Forms, signs, lexicons and grammars are JSON objects (`Value`), as the engine builds, spreads and
+//! deletes their keys; `data.json` holds the tables (inventories, concepts, languages): edit them there.
 use crate::js::num_to_string;
 use serde_json::{Map, Value};
 use std::sync::OnceLock;
