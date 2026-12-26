@@ -17,6 +17,16 @@ import { sayButton } from '../speech.js';
 let SCRIPTS = null;
 window.addEventListener(SCRIPTS_CHANGED, () => { SCRIPTS = null; });
 const yr = (y) => (y < 0 ? `${-y} BFA` : `${y} AFA`);
+
+/** One change of naming custom (lexicon/naming.js), as a sentence. */
+function customSaid(custom, to) {
+    if (custom === 'familyFirst') return to ? 'the family name moved in front of the given name' : 'the given name moved in front of the family name';
+    if (custom === 'byname') return to ? 'bynames came into use' : 'bynames fell out of use';
+    if (custom === 'descent') return `descent came to be reckoned ${{ patrilineal: 'through the father', matrilineal: 'through the mother', bilateral: 'through both parents', double: 'in two separate lines' }[to] ?? to}`;
+    if (custom === 'second') return { none: 'second names were dropped', parent: 'people came to be named after a parent', clan: 'clan names came in', inherited: 'family names came in' }[to] ?? `second names: ${to}`;
+    if (custom === 'marriage') return { keep: 'wives came to keep their own names', husband: 'wives came to take their husband’s name', both: 'wives came to join their husband’s name to their own', wife: 'husbands came to take their wife’s name' }[to] ?? `marriage names: ${to}`;
+    return `${custom}: ${to}`;
+}
 const SQUAD = [...Array(3).fill('goalkeeper'), ...Array(8).fill('defender'), ...Array(8).fill('midfielder'), ...Array(4).fill('forward')];
 
 export async function render(el, ctx) {
@@ -67,7 +77,7 @@ export async function render(el, ctx) {
             if (!sc) return '';
             try { const w = p.parts.map((x) => writeWord(sc.stage, x.form, null, st.phonotactics, { capital: !!sc.stage.bicameral })).filter((x) => x.length); return w.length ? `<span class="pp-w">${wordSvg(sc.stage, w, 20)}</span>` : ''; } catch { return ''; }
         };
-        const changed = own.history.filter((h) => h.custom !== 'all').map((h) => `${yr(h.year)}: ${h.custom === 'second' && h.to === 'inherited' ? 'family names came in' : `${h.custom} became ${h.to}`}${h.why === 'drift' || h.why === 'family names came in' ? '' : ` (${h.why})`}`);
+        const changed = own.history.filter((h) => h.custom !== 'all').map((h) => `${yr(h.year)}: ${customSaid(h.custom, h.to)}${h.why === 'drift' || h.why === 'family names came in' ? '' : ` (${h.why})`}`);
         out.innerHTML = `<div class="hint">${esc(node.name)} in ${yr(year)}: ${esc(describeCustoms(customs))}.${sc ? ` Written in the ${esc(sc.stage.name)}.` : ''}</div>
           ${changed.length ? `<div class="hint">How the customs came to be, down the line: ${esc(changed.join('; '))}.</div>` : ''}
           <table class="views-table">${squad ? '<tr><th>No.</th><th>Position</th><th>Name</th>' : '<tr><th>Name</th>'}<th>Written</th><th>Said</th><th>What it means</th></tr>

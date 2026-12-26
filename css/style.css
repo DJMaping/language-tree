@@ -1789,6 +1789,18 @@ kbd { font: 600 10.5px/1 var(--sans); color: var(--muted); background: #2a2d33; 
     .views-card { padding: 10px; }
     .views-table, table.ipa-c, table.ty-compare { display: block; overflow-x: auto; }
     .word-row { flex-wrap: wrap; }
+    /* the dictionary: a card a word, its meaning beside it, rather than six columns off the screen */
+    .dict-table { overflow-x: visible; }
+    .dict-table thead { display: none; }
+    .dict-table tbody { display: block; }
+    .dict-table tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3px 10px; padding: 9px 0; border-bottom: 1px solid var(--border-soft); }
+    .dict-table td { border: 0; padding: 0; min-width: 0; }
+    .dict-table .dc-w { grid-column: 1; grid-row: 1; }
+    .dict-table .dc-m { grid-column: 2; grid-row: 1; text-align: right; }
+    .dict-table .dc-sc { grid-column: 1 / -1; }
+    .dict-table .dc-sc svg { max-width: 100%; height: auto; }
+    .dict-table .dc-pos { grid-column: 2; text-align: right; color: var(--muted); font-size: 12px; }
+    .dict-table .dc-or { grid-column: 1 / -1; }
     .hist-time input[type=range], #sp-year { min-width: 140px; }
     /* under 16px, a phone zooms the whole page on a tap */
     input[type="text"], input[type="search"], input[type="number"], input:not([type]), select, textarea { font-size: 16px !important; max-width: 100%; }

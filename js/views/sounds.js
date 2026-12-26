@@ -26,8 +26,11 @@ export async function render(el, ctx) {
     const { model, state } = ctx;
     state.a ??= model.languages.find((l) => l.name === 'Ukhdari')?.id ?? model.languages[0].id;
     state.tab ??= 'charts';
-    const names = model.languages.map((l) => `${l.name} (${l.id})`);
-    const val = (id) => (id ? `${model.byId.get(id)?.name} (${id})` : '');
+    // a name alone, its id added only where two languages share the name
+    const shared = new Set(model.languages.map((l) => l.name).filter((n, i, a) => a.indexOf(n) !== i));
+    const shown = (l) => (shared.has(l.name) ? `${l.name} (${l.id})` : l.name);
+    const names = model.languages.map(shown);
+    const val = (id) => (id && model.byId.get(id) ? shown(model.byId.get(id)) : '');
     el.innerHTML = `
       <div class="views-controls">
         <label>Language <input list="sn-langs" id="sn-a" value="${esc(val(state.a))}" style="width:230px"></label>
@@ -38,7 +41,7 @@ export async function render(el, ctx) {
         <button class="views-tab${state.tab === 'vowels' ? ' on' : ''}" data-tab="vowels">Vowels through time</button>
       </div>
       <div id="sn-body"><div class="hint">Working out the sounds…</div></div>`;
-    const pickId = (v) => { const m = /\(([^()]+)\)$/.exec(v); return m && model.byId.has(m[1]) ? m[1] : null; };
+    const pickId = (v) => model.languages.find((l) => shown(l) === v.trim())?.id ?? null;
     el.querySelector('#sn-a').addEventListener('change', (e) => { const id = pickId(e.target.value); if (id) { state.a = id; render(el, ctx); } });
     el.querySelector('#sn-b').addEventListener('change', (e) => { state.b = pickId(e.target.value); render(el, ctx); });
     el.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => { state.tab = b.dataset.tab; render(el, ctx); }));

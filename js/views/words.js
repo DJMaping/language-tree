@@ -31,7 +31,7 @@ export function render(el, ctx) {
     };
     walk(state.fam, 0);
 
-    const groups = wordGroups(all, state.fam, (id) => model.byId.get(id)?.name);
+    const groups = wordGroups(all, state.fam, model);
     const byKey = new Map(groups.map((g) => [g.key, g]));
     if (state.pick && !byKey.has(state.pick)) state.pick = null;
     const colorOf = (g) => (!g || (g.key === 'compound' && g.first.id !== state.fam) ? 'var(--muted)' : keyColor(g.key, 65, 58));
