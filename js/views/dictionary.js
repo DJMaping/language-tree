@@ -12,7 +12,7 @@ import { classifierOf, classifierWord, CLASSIFIER_CLASSES } from '../engine/morp
 import { loadScripts, scriptOf, wordSvg, SCRIPTS_CHANGED } from '../engine/script/use.js';
 import { writeWord } from '../engine/script/write.js';
 import { shownGloss } from '../gloss.js';
-import { withStress } from '../engine/speech/stress.js';
+import { withStress } from '../rust.js';
 import { sayButton } from '../speech.js';
 import { DERIVATIONS } from '../engine/lexicon/derivation.js';
 

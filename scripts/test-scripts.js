@@ -315,10 +315,10 @@ console.log('── Place names ──');
     }
 }
 
-// ── Hearing the languages (js/engine/speech/synth.js) ─────────────────────
+// ── Hearing the languages (engine/src/speech/synth.rs) ─────────────────────
 console.log('── Hearing the languages ──');
 {
-    const { speak, wav, RATE } = await import('../js/engine/speech/synth.js');
+    const { speak, wav, RATE } = await import('../js/rust.js');
     const band = (x, lo, hi) => {
         const N = 1024, s0 = (x.length >> 1) - N / 2;
         let e = 0;

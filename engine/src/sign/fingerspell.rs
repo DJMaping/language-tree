@@ -1,4 +1,34 @@
-//! js/engine/sign/fingerspell.js: a manual alphabet from the national script.
+//! A manual alphabet from the national script.
+//!
+//! Fingerspelling: a manual alphabet taken from the national script (DJ,
+//! 19 Dec 2026).
+//!
+//! Fingerspelling is the one place a sign language leans on the written form of
+//! the language around it. ASL and French Sign Language spell with one hand,
+//! one shape for each letter of the Latin alphabet; BSL, Auslan and New Zealand
+//! Sign Language spell with two, the signing hand touching the other; Japanese
+//! Sign Language has a manual kana syllabary, and signers of both Japanese and
+//! Chinese also trace characters in the air or on the palm, since a logography
+//! has no letters to spell with. The manual alphabet copies the writing system:
+//! an alphabet gets a shape per letter, an abjad (Hebrew, Arabic) per consonant,
+//! an abugida a shape per consonant with the vowel shown by a change of the
+//! hand, and so on.
+//!
+//! Andah's national scripts (data/scripts.json, as the script history puts
+//! them in 1765) include every one of these kinds, so each language here is
+//! spelled from its own script:
+//!
+//!   alphabet      a manual letter for every sign of the script
+//!   abjad         a manual letter for every consonant; the script writes no vowels
+//!   abugida       a manual letter per consonant sign, vowels by the palm's turn
+//!   hieroglyphic  the uniliteral consonant signs (as in Egyptian) are spelled
+//!   logographic   no letters: the character is traced in the air; names are
+//!                 spelled on a small manual set of the spoken language's sounds
+//!
+//! Whether the alphabet uses one hand or two is a matter of descent, passed
+//! down the school lineage with the first teachers (ASL and LSF share it, as do
+//! BSL and Auslan), so the builder gives it as `handed`. Letters are shared out
+//! by frequency: the commonest letters get the commonest, easiest handshapes.
 use super::params::{blank_form, handshapes, repair_battison};
 use super::{is, js_eq, key_of, nv};
 use crate::js::JsStr;

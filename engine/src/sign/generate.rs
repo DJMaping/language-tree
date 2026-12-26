@@ -1,5 +1,18 @@
-//! js/engine/sign/generate.js: every sign language of a lineage as it stood in a year (`buildSignLanguages`),
+//! Every sign language of a lineage as it stood in a year (`buildSignLanguages`),
 //! with `statsOf` and `compare`.
+//!
+//! A sign language from its lineage (DJ, 19 Dec 2026): lexicon, fingerspelling,
+//! grammar and a measure of how far it has worn.
+//!
+//! `buildSignLanguages(input)` takes the lineage spec (languages.js), the
+//! spoken-language words for mouthings (only mouthings and initialised signs
+//! ever read speech), each national script in outline, and returns every
+//! language's signs as they stood in `year`, each with its notation, plain
+//! description, motivation, measured iconicity, age, cognate id and history.
+//!
+//! Everything is a pure function of the input and one seed; a language's
+//! streams are derived from its own id (rng.js derive), so editing one
+//! language's dials never moves another's signs.
 use super::change::{borrow_signs, default_dials, evolve_lexicon, initialise_signs, Ctx};
 use super::concepts::{concept_keys, concepts};
 use super::fingerspell::{build_fingerspelling, letter_hand};

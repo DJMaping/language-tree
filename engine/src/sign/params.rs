@@ -1,4 +1,34 @@
-//! js/engine/sign/params.js: the parameters of a sign, Battison's constraints, the spec reader and the notations.
+//! The parameters of a sign, Battison's constraints, the spec reader and the notations.
+//!
+//! The parameters of a sign (DJ, 19 Dec 2026: "one standard sign language in
+//! Lastnu, but some minor ones in like Estijan and a few more nations").
+//!
+//! A sign language is not a spoken language made visible. Its words are built
+//! from the same kind of parts a spoken word is, but the parts are those of the
+//! hands and body, and they are made at once, not in a row:
+//!
+//!   handshape, location, movement, (palm and finger) orientation, and the
+//!   non-manual markers of face, head and body.
+//!
+//! Stokoe (1960; Stokoe, Casterline and Croneberg 1965) first analysed ASL signs
+//! into three of these, the tabula (place), designator (handshape) and signation
+//! (movement). Battison (1978) added orientation and the two constraints on
+//! two-handed signs; Brentari (1998) put the parameters in a prosodic model and
+//! showed that handshape and movement behave as the consonants and vowels of
+//! a sign; Liddell and Johnson's (1989) movement-hold model treats the sign as
+//! a sequence of holds and movements. This file holds only the inventories and
+//! the notation; coining and changing signs live beside it.
+//!
+//! Nothing here draws from a random stream.
+//!
+//! Handshapes. `fingers` is index, middle, ring, pinky: e extended, c curved,
+//! h hooked (bent at both knuckles), f folded into the palm. `thumb`: o out,
+//! a across the palm, s along the side of the fist, c curved to meet the
+//! fingers. `w` is how common the shape is across the world's sign languages,
+//! after Battison's (1978) unmarked set (A S B 5 1 C O: the shapes children
+//! make first and every language uses most); `core` marks that set.
+//! Names beside the ids are the common (ASL) fingerspelling letters, which
+//! people use to talk about handshapes; the shapes themselves are not letters.
 use super::{is, js_eq, nv, sv, table, tpl, tv};
 use crate::js::{char_at16, is_js_space, slice16, str_to_num};
 use crate::jsmath;
