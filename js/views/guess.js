@@ -14,7 +14,7 @@ import { ASKED, question, kmBetween, placePoints } from './guess-pick.js';
 import { loadScripts, scriptOf, SCRIPTS_CHANGED } from '../engine/script/use.js';
 import { writeWord, wordSvg } from '../engine/script/write.js';
 import { parseWord } from '../engine/features.js';
-import { shownGloss } from '../engine/lexicon/relabel.js';
+import { shownGloss } from '../gloss.js';
 import { sayButton } from '../speech.js';
 
 const BEST = 'language-tree-guess-best';

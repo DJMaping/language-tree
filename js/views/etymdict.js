@@ -10,6 +10,7 @@
  * is, so a reroll rewrites it.
  */
 
+import { shownGloss } from '../gloss.js';
 import { esc } from '../views.js';
 import { projectFor, configFor } from '../lang-project.js';
 import { spellEntry } from '../engine/phonology/romanise.js';
@@ -97,11 +98,11 @@ export async function render(el, ctx) {
             const laws = state.laws ? [...new Set((d.st.histories.get(e.id)?.steps || []).filter((s) => s.applied && d.number.has(s.ruleId)).map((s) => d.number.get(s.ruleId)))].sort((a, b) => a - b) : [];
             // a word kept beside the one that replaced it is "archaic", not a new meaning
             const archaic = x.gloss === `${e.gloss} (archaic)`;
-            return { text: `${lost ? '†' : ''}${spellEntry(d.st, x)}`, ipa: x.ipa, shifted: x.gloss !== e.gloss && !archaic ? x.gloss : null, archaic, laws, lost };
+            return { text: `${lost ? '†' : ''}${spellEntry(d.st, x)}`, ipa: x.ipa, shifted: x.gloss !== e.gloss && !archaic ? shownGloss(x.gloss) : null, archaic, laws, lost };
         };
         const entryHtml = (e) => {
             const from = e.derivedFrom ? proto.entries.find((b) => b.id === e.derivedFrom.base) : null;
-            return `<div class="ed-entry"><div class="ed-head"><b>*${esc(spellEntry(proto, e))}</b> <span class="ipa">/${esc(e.ipa)}/</span> ‘${esc(e.gloss)}’ <span class="hint">${esc(e.pos ?? '')}${e.domain ? `, ${esc(e.domain)}` : ''}${from ? `; from *${esc(spellEntry(proto, from))} ‘${esc(from.gloss)}’` : ''}</span></div>
+            return `<div class="ed-entry"><div class="ed-head"><b>*${esc(spellEntry(proto, e))}</b> <span class="ipa">/${esc(e.ipa)}/</span> ‘${esc(shownGloss(e.gloss))}’ <span class="hint">${esc(e.pos ?? '')}${e.domain ? `, ${esc(e.domain)}` : ''}${from ? `; from *${esc(spellEntry(proto, from))} ‘${esc(from.gloss)}’` : ''}</span></div>
               <div class="ed-reflexes">${daughters.map((d) => { const r = reflex(d, e); return `<span class="ed-r"><span class="hint">${esc(d.node.name)}</span> ${r.lost ? '<span class="hint">' : '<b>'}${esc(r.text)}${r.lost ? '</span>' : '</b>'}${r.shifted ? ` ‘${esc(r.shifted)}’` : ''}${r.archaic ? ' <i class="hint">archaic</i>' : ''}${r.laws.length ? ` <span class="hint">(${r.laws.join(', ')})</span>` : ''}</span>`; }).join('')}</div></div>`;
         };
         const lawsHtml = () => `<details class="ed-laws"${state.laws ? '' : ''}><summary>The laws between ${esc(rootNode.name)} and each daughter, numbered</summary>

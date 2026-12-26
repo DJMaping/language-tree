@@ -25,7 +25,7 @@ import { projectFor, configFor } from '../lang-project.js';
 import { spellEntry } from '../engine/phonology/romanise.js';
 import { inflect } from '../engine/text/sentence.js';
 import { isIrregularClass } from '../engine/morphology/paradigm.js';
-import { shownGloss } from '../engine/lexicon/relabel.js';
+import { shownGloss } from '../gloss.js';
 import { withStress } from '../engine/speech/stress.js';
 import { loadScripts, scriptOf, wordSvg, SCRIPTS_CHANGED } from '../engine/script/use.js';
 import { writeWord } from '../engine/script/write.js';

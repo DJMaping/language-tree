@@ -16,7 +16,7 @@ import { readBack } from '../engine/text/readback.js';
 import { wordsWithNames } from '../engine/text/places.js';
 import { NEGATION, QUESTION } from '../engine/syntax/parameters.js';
 import { loadScripts, scriptOf, writePassage, wordSvg, SCRIPTS_CHANGED } from '../engine/script/use.js';
-import { shownGloss } from '../engine/lexicon/relabel.js';
+import { shownGloss } from '../gloss.js';
 import { sayButton } from '../speech.js';
 
 let scripts = null;   // data/scripts.json, once loaded

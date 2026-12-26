@@ -28,7 +28,7 @@ import { colloquialForms, formalRegister, dialectVariants } from './engine/lexic
 import { coinArchaicLayer } from './engine/lexicon/toponyms.js';
 import { derive } from './engine/rng.js';
 import { loadScripts, scriptOf, writePassage, wordSvg, forgetScripts, SCRIPTS_CHANGED } from './engine/script/use.js';
-import { shownGloss } from './engine/lexicon/relabel.js';
+import { shownGloss } from './gloss.js';
 import { translate, grammarNotes } from './engine/text/translate.js';
 import { sayButton } from './speech.js';
 import { sayingsOf } from './engine/lexicon/idioms.js';

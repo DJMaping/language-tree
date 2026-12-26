@@ -5,7 +5,7 @@
  */
 
 import { esc, keyColor } from '../views.js';
-import { shownGloss } from '../engine/lexicon/relabel.js';
+import { shownGloss } from '../gloss.js';
 
 export function render(el, ctx) {
     const { views, model, state } = ctx;

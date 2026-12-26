@@ -13,7 +13,7 @@ import { esc } from '../views.js';
 import { projectFor, configFor } from '../lang-project.js';
 import { spellEntry } from '../engine/phonology/romanise.js';
 import { SENTENCES, renderSentence, describeLanguage } from '../engine/text/sentence.js';
-import { shownGloss } from '../engine/lexicon/relabel.js';
+import { shownGloss } from '../gloss.js';
 import { loadScripts, scriptOf, writePassage, wordSvg, SCRIPTS_CHANGED } from '../engine/script/use.js';
 import { writeWord } from '../engine/script/write.js';
 import { languagePlaces } from './places.js';
