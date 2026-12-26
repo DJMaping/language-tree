@@ -18,6 +18,7 @@
 import { voice, setVoice, speed, setSpeed, engineChoice, setEngine } from './speech.js';
 import { render as renderMap } from './views/map.js';
 import { render as renderCountry } from './views/countries.js';
+import { render as renderCompare } from './views/compare.js';
 import { render as renderTypology } from './views/typology.js';
 import { render as renderFamilies } from './views/families.js';
 import { render as renderRelatedness } from './views/relatedness.js';
@@ -113,6 +114,7 @@ export const TABS = [
     { id: 'placelayers', label: 'Place-name layers', group: 'Words & names', render: renderPlaceLayers, needs: ['shapes'], about: 'Every town\u2019s 1765 name and where it came from: its own language, an older people it was taken over from, or a ghost from a language now lost.' },
     { id: 'eras', label: 'Era snapshots', group: 'Maps', render: renderEras, needs: [], about: 'The languages and families of any year, and a few of their words as they then stood.' },
     { id: 'families', label: 'Families', group: 'Families', render: renderFamilies, needs: ['views'], about: 'Every family side by side: speakers, languages living and dead, and its character.' },
+    { id: 'compare', label: 'Compare two', group: 'Families', render: renderCompare, needs: ['views'], about: 'Any two languages side by side: when they parted, what they still share, grammar, sounds and words.' },
     { id: 'relatedness', label: 'Measured relatedness', group: 'Families', render: renderRelatedness, needs: ['views'], about: 'What the words say about who is related to whom, beside the tree as drawn.' },
     { id: 'distances', label: 'Distance plots', group: 'Families', render: renderDistances, needs: ['views'], about: 'The languages placed by how alike their words are, and the network of their splits.' },
     { id: 'shapes', label: 'Tree shapes', group: 'Families', render: renderShapes, needs: [], about: 'A family drawn as a radial tree, a sunburst and a treemap of its speakers.' },
