@@ -10,6 +10,8 @@
  * fill leaves the sentence out.
  */
 
+import { own } from '../own.js';
+
 export const TEXTS = [
     {
         id: 'news', name: 'A news report', title: 'Great rain in {city}',
@@ -102,7 +104,7 @@ export const TEXTS = [
 
 /** A text with its names filled: { title, paragraphs } or null where a name it needs is missing. */
 export function fillText(text, names) {
-    const fill = (s) => s.replace(/\{(\w+)\}/g, (m, k) => names[k] ?? m);
+    const fill = (s) => s.replace(/\{(\w+)\}/g, (m, k) => own(names, k) ?? m);
     const title = fill(text.title);
     const paragraphs = text.paragraphs.map(fill).filter((p) => !/\{\w+\}/.test(p));
     if (/\{\w+\}/.test(title)) return { title: text.name, paragraphs };

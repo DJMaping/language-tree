@@ -1,0 +1,134 @@
+{
+ "country": "Candenat",
+ "language": "emaran",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Hëhaamnày",
+   "ipa": "həhaːmna˥j",
+   "meaning": "place of thawing well",
+   "rank": 1,
+   "population": 0.8,
+   "lon": 94.642,
+   "lat": 2.582
+  },
+  {
+   "name": "Naalë'yei",
+   "ipa": "naaləʔje̞",
+   "meaning": "great shadow wall",
+   "rank": 2,
+   "population": 0.4,
+   "lon": 92.095,
+   "lat": -0.059
+  },
+  {
+   "name": "Ipënìna",
+   "ipa": "ipəni˥na",
+   "meaning": "little dust city",
+   "rank": 3,
+   "population": 0.267,
+   "lon": 101.485,
+   "lat": -1.566
+  },
+  {
+   "name": "Ki",
+   "ipa": "ki",
+   "meaning": "temple",
+   "rank": 4,
+   "population": 0.2,
+   "lon": 101.373,
+   "lat": 0.04
+  },
+  {
+   "name": "Wakki",
+   "ipa": "wakki",
+   "meaning": "hay temple",
+   "rank": 5,
+   "population": 0.16,
+   "lon": 99.088,
+   "lat": 1.398
+  },
+  {
+   "name": "Nweikiit'hi",
+   "ipa": "nwe̞kiːtʼhi",
+   "meaning": "cows collectively temple",
+   "rank": 6,
+   "population": 0.133,
+   "lon": 93.838,
+   "lat": -0.325
+  },
+  {
+   "name": "Knria",
+   "ipa": "kɳia",
+   "meaning": "village",
+   "rank": 7,
+   "population": 0.114,
+   "lon": 95.265,
+   "lat": -0.817
+  },
+  {
+   "name": "Ihiknria",
+   "ipa": "ihikɳia",
+   "meaning": "little root village",
+   "rank": 8,
+   "population": 0.1,
+   "lon": 96.249,
+   "lat": 1.258
+  },
+  {
+   "name": "Knap",
+   "ipa": "knap",
+   "meaning": "of or like world road",
+   "rank": 9,
+   "population": 0.089,
+   "lon": 103.334,
+   "lat": 1.196
+  },
+  {
+   "name": "Iunia",
+   "ipa": "iunia",
+   "meaning": "land bridge",
+   "rank": 10,
+   "population": 0.08,
+   "lon": 97.507,
+   "lat": 0.286
+  },
+  {
+   "name": "Kmompinìnyë",
+   "ipa": "kmo̞mpini˥njə",
+   "meaning": "place of stick bridge",
+   "rank": 11,
+   "population": 0.073,
+   "lon": 92.592,
+   "lat": -1.371
+  },
+  {
+   "name": "Nia",
+   "ipa": "nia",
+   "meaning": "bridge",
+   "rank": 12,
+   "population": 0.067,
+   "lon": 99.001,
+   "lat": -0.453
+  },
+  {
+   "name": "Lyihyèiknìna",
+   "ipa": "ljihje̞˥kni˥na",
+   "meaning": "correct city",
+   "rank": 13,
+   "population": 0.062,
+   "lon": 93.021,
+   "lat": 2.213
+  },
+  {
+   "name": "Iit'hi",
+   "ipa": "iːtʼhi",
+   "meaning": "temple",
+   "rank": 14,
+   "population": 0.057,
+   "lon": 102.817,
+   "lat": -0.28
+  }
+ ]
+}

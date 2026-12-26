@@ -1,0 +1,116 @@
+{
+ "country": "Shinam",
+ "language": "shinamese",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 2,
+ "villages": [
+  {
+   "name": "'lyewe",
+   "ipa": "ʔlʲewe",
+   "meaning": "dune well",
+   "rank": 3,
+   "population": 1.283,
+   "lon": 70.094,
+   "lat": -12.506
+  },
+  {
+   "name": "'nyaonyish",
+   "ipa": "ʔnʲaonʲeʃ",
+   "meaning": "bridge",
+   "rank": 4,
+   "population": 0.963,
+   "lon": 68.572,
+   "lat": -8.283
+  },
+  {
+   "name": "Qfūfrrú",
+   "ipa": "t͡ɕfu˨fru˦",
+   "meaning": "thin (body) city",
+   "rank": 5,
+   "population": 0.77,
+   "lon": 70.007,
+   "lat": -10.557
+  },
+  {
+   "name": "'úshkwe",
+   "ipa": "ʔu˦ʃkʷe",
+   "meaning": "same temple",
+   "rank": 6,
+   "population": 0.642,
+   "lon": 72.292,
+   "lat": -5.99
+  },
+  {
+   "name": "Uwai",
+   "ipa": "uwe",
+   "meaning": "well",
+   "rank": 7,
+   "population": 0.55,
+   "lon": 73.027,
+   "lat": -7.618
+  },
+  {
+   "name": "Qo",
+   "ipa": "t͡ɕo",
+   "meaning": "temple",
+   "rank": 8,
+   "population": 0.481,
+   "lon": 71.376,
+   "lat": -9.265
+  },
+  {
+   "name": "Lyerrou",
+   "ipa": "lʲarou",
+   "meaning": "village",
+   "rank": 9,
+   "population": 0.428,
+   "lon": 71.595,
+   "lat": -3.649
+  },
+  {
+   "name": "Pphōqo",
+   "ipa": "pɸo˨t͡ɕo",
+   "meaning": "corner temple",
+   "rank": 10,
+   "population": 0.385,
+   "lon": 68.108,
+   "lat": -11.966
+  },
+  {
+   "name": "Hmeqí",
+   "ipa": "hmet͡ɕi˦",
+   "meaning": "stable (steady) market",
+   "rank": 11,
+   "population": 0.35,
+   "lon": 67.196,
+   "lat": -7.481
+  },
+  {
+   "name": "Qmiifrrú",
+   "ipa": "t͡ɕmiːfru˦",
+   "meaning": "toad city",
+   "rank": 12,
+   "population": 0.321,
+   "lon": 72.133,
+   "lat": -11.272
+  },
+  {
+   "name": "Tyahhkwekwīp",
+   "ipa": "tʲahhkʷekʷi˨p",
+   "meaning": "habitat village",
+   "rank": 13,
+   "population": 0.296,
+   "lon": 69.995,
+   "lat": -7.345
+  },
+  {
+   "name": "'khā",
+   "ipa": "ʔxa˨",
+   "meaning": "field",
+   "rank": 14,
+   "population": 0.275,
+   "lon": 74.854,
+   "lat": -8.52
+  }
+ ]
+}

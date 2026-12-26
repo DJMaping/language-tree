@@ -63,7 +63,8 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
     check('"let the bird go" has its second verb', clauses('The man let the bird go.')[0].complement === 'go');
 
     // ── Relative clauses, what is said, the passive, months and numbers (31 Oct 2026) ──
-    const GRAMMAR = ['The king, who was old, died.', 'I saw the man who stole the horse.', 'The book that I read was old.', 'The town where I was born is small.',
+    const GRAMMAR = ['The man is old.', 'The woman is a queen.', 'The king is not in the house.', 'I have a dog.', 'Do you have a house?', 'There is a house in the forest.', 'It is raining.', 'It snowed.', 'It is cold.', 'Is the man old?',
+        'The king, who was old, died.', 'I saw the man who stole the horse.', 'The book that I read was old.', 'The town where I was born is small.',
         'The man whose son died wept.', 'The house in which I live is big.', 'The people who live in the city work hard.', 'He said that the king died.',
         'She told the king that the city fell.', 'I think the war is over.', 'The city was built by the king.', 'The king was killed in March.',
         'Eleven soldiers came on 11 June 1760.', 'Twenty-one ships sailed to the island in 1765.',
@@ -139,16 +140,16 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         && !one('Sleep, my child, the night is long.').object && analyseEnglish('Pull, brothers, pull together!').sentences[0].vocative?.head === 'brother'
         && !analyseEnglish('According to Suntasu Tzesonie (a 11th-century Tavalan writer), the range was called Makovonsa.').sentences[0].vocative);
     check('"hand-stitched shirts", "the newly built bridge", "the company owned by the government built", "a 32-panel hand-stitched construction": participles before and after their noun',
-        one('The players wore hand-stitched shirts.').object?.adjs.includes('sew') && one('The newly built bridge crosses the river.').verb === 'cross'
+        one('The players wore hand-stitched shirts.').object?.adjs.includes('stitch') && one('The newly built bridge crosses the river.').verb === 'cross'
         && one('The newly built bridge crosses the river.').subject?.head === 'bridge' && one('The company owned by the government built the stadium.').verb === 'build'
-        && one('A well-known singer came to the city.').subject?.adjs.includes('famous') && one('The Strom featured a 32-panel hand-stitched construction.').object?.adjs.includes('sew'));
+        && one('A well-known singer came to the city.').subject?.adjs.includes('famous') && one('The Strom featured a 32-panel hand-stitched construction.').object?.adjs.includes('stitch'));
     check('"The longer we waited, the colder it became", "I would rather walk than ride": as one grows so does the other, and a preference',
         clauses('The longer we waited, the colder it became.')[0]?.link === 'when' && clauses('The longer we waited, the colder it became.')[1]?.predicate?.adj === 'cold'
         && one('I would rather walk than ride.').verb === 'prefer' && clauses('I would rather walk than ride.')[1]?.neg === true);
     check('"Oh river, carry me home", "Sleep now, my love", "Your eyes are like the sea", "May the sun shine": the English of songs',
         analyseEnglish('Oh river, carry me home.').sentences[0].vocative?.head === 'river' && one('Oh river, carry me home.').obliques.some((o) => o.prep === 'to' && o.np?.head === 'home')
         && !!analyseEnglish('Sleep now, my love.').sentences[0].vocative && !one('Sleep now, my love.').object && one('Your eyes are like the sea.').verb === 'be'
-        && one('May the sun shine on your face.').verb === 'burn' && clauses('We were young and the world was ours.')[1]?.verb === 'belong'
+        && one('May the sun shine on your face.').verb === 'shine' && clauses('We were young and the world was ours.')[1]?.verb === 'belong'
         && clauses('Who will remember us when we are gone?')[1]?.tense === 'PRF' && analyseEnglish('Fly away, little bird, fly away!').sentences[0].vocative?.head === 'bird'
         && analyseEnglish('Goodbye, my friend, goodbye.').sentences[0].vocative?.head === 'friend' && one('Come home, the table is ready.').obliques.some((o) => o.np?.head === 'home'));
     check('"and was won by Estijan": what was won is the clause before\'s subject', clauses('It was held in Siana, and was won by Estijan.')[1]?.object?.pron?.gloss === 'it');
@@ -374,7 +375,7 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         one('Outside stood a young soldier.').subject?.head === 'soldier' && one('In the corner sat an old man.').verb === 'sit'
         && one('"May I come in?" he asked.').modal === 'can' && one('In the morning he thanked her.').subject?.pron?.gloss === 'he'
         && one('Years later, a carriage stopped outside her house.').verb === 'stop' && one('The soldier, now a general, had come.').subject?.appos?.head === 'general (n)'
-        && one('The bridge that the soldiers built last winter has collapsed.').verb === 'fall'
+        && one('The bridge that the soldiers built last winter has collapsed.').verb === 'collapse'
         && clauses('The temple was so beautiful that people came to see it.')[1]?.verb === 'come'
         && clauses('Nobody believed the boy, because he had lied before.')[1]?.object?.head === 'lie (untruth)');
     check('"has lived here since she was a child" the time from which, "Since you are tired, rest" because, "a short-lived republic"',
@@ -391,7 +392,7 @@ console.log('── Longer texts, and everyday English, arrive whole ──');
         && one('It was claimed in the mid 14th century.').obliques.some((o) => o.np?.head === 'middle')
         && clauses('The country was decimated and depopulated.')[1]?.verb === 'empty');
     check('A market story: "\"Three for a coin,\" replied the old man" the man answered, "said that everyone already knew", "getting married", "got home", "as far as the bridge"',
-        analyseEnglish('"Three for a coin," replied the old man, "but they are very sweet."').sentences.flatMap((x) => x.clauses).some((c) => c.subject?.head === 'man (human)' && c.verb === 'answer')
+        analyseEnglish('"Three for a coin," replied the old man, "but they are very sweet."').sentences.flatMap((x) => x.clauses).some((c) => c.subject?.head === 'man (human)' && c.verb === 'reply')
         && one('The girl said that everyone already knew.').said?.verb === 'know'
         && one('The prince is getting married next month.').verb === 'marry' && clauses('When she got home, her mother was cooking.')[0]?.verb === 'arrive'
         && one('They walked as far as the bridge.').obliques[0]?.prep === 'to'
@@ -511,6 +512,51 @@ console.log('── A translation reads back to its words ──');
     check('"The war began in March." reads back with its month', /\bMarch\b/.test(back('The war began in March.')) && among('The war began in March.', 'war'));
     check('"The king came and the people wept." reads back with both verbs and its "and"', /\bcame and\b/.test(back('The king came and the people wept.')) && /\bwept\b/.test(back('The king came and the people wept.')));
     check('"He said that the king died." reads back with "that"', /\bthat\b/.test(back('He said that the king died.')) && among('He said that the king died.', 'said', 'king', 'died'));
+}
+
+// ── Whole turns of English: two-word verbs, "not have to", "too ... to", wishes, the quality first (22 Dec 2026) ──
+console.log('── Turns of English that say more than their words ──');
+{
+    const { analyseEnglish } = await import('../js/engine/text/translate.js');
+    const TURNS = ['They gave up after two days.', 'He got up early.', 'She looked after the children.', 'The war broke out in the north.', 'She found out the truth.', 'We ran out of water.',
+        'He ran out of the house.', 'He put on his hat.', 'He put the book on the table.', 'She turned off the light.', 'The child was named after the king.', 'He sinned, but the priest forgave him.', 'It is raining.',
+        'He has been working here for ten years.', 'It was evening.', 'You do not have to pay.', 'Not all birds fly.', 'He is too old to fight.', 'He looked at her as if she were a ghost.', 'I wish I had a horse.',
+        'If I were king, I would free the slaves.', 'What I want is peace.', 'Let there be light.', 'Peace be with you.', 'Holy is your name.', 'Blessed are the poor.', 'She lit a candle at the altar and asked for forgiveness.',
+        'The pilgrims sang hymns.', 'The ice melted and the sword rusted.', 'In the year 1661 the Great War began.'];
+    const st = stateInWorld('standard-dahen', 1765);
+    const lost = TURNS.flatMap((s) => (translate(st, s).missing || []).map((m) => `${m} in "${s}"`));
+    if (lost.length) { failed++; console.log(`  FAIL standard-dahen: ${lost.join('; ')}`); } else passed++;
+    const said = (s) => analyseEnglish(s).sentences[0].clauses;
+    const check = (name, cond) => { if (cond) passed++; else { failed++; console.log(`  FAIL ${name}`); } };
+    for (const [s, verb] of [['They gave up after two days.', 'surrender'], ['He got up early.', 'rise'], ['She looked after the children.', 'guard'], ['The war broke out in the north.', 'begin'],
+        ['She found out the truth.', 'discover'], ['We ran out of water.', 'finish'], ['He ran out of the house.', 'run'], ['He put on his hat.', 'wear'], ['He put the book on the table.', 'put'], ['He sinned, but the priest forgave him.', 'sin (v)'],
+        ['It is raining.', 'rain (v)'], ['He has been working here for ten years.', 'work (v)']]) check(`"${s}" is said with "${verb}" (${said(s)[0].verb})`, said(s)[0].verb === verb);
+    check('"It was evening." makes no verb of the evening', !/evening/.test(said('It was evening.')[0].verb || ''));
+    check('"You do not have to pay." denies a need', said('You do not have to pay.')[0].neg === true && JSON.stringify(said('You do not have to pay.')).includes('need'));
+    check('"He is too old to fight." says he cannot', said('He is too old to fight.').length === 2 && said('He is too old to fight.')[1].neg === true);
+    check('"If I were king, I would free the slaves." is two clauses', said('If I were king, I would free the slaves.').length === 2);
+}
+
+// ── Being, having and the weather, each language's way (26 Dec 2026) ──
+console.log('── "be", "have" and "it rains" are said as each language says them ──');
+{
+    const { PREDICATION } = await import('../js/engine/syntax/predication.js');
+    const check = (name, cond) => { if (cond) passed++; else { failed++; console.log(`  FAIL ${name}`); } };
+    const base = stateInWorld('emaran', 1765);
+    /** Emaran with one way set, and the rest as English has them. */
+    const as = (ways, text) => translate({ ...base, syntax: { ...base.syntax, copula: 'verb', adjectivePredicate: 'copula', locative: 'be', possession: 'have', existential: 'be', weather: 'dummy', ...ways } }, text).sentences[0];
+    const gloss = (ways, text) => as(ways, text).gloss;
+    check('no verb "is": "the woman is a queen" is two nouns', !/be/.test(gloss({ copula: 'zero' }, 'The woman is a queen.')) && /be-/.test(gloss({}, 'The woman is a queen.')));
+    check('no verb "is" only in the present', /be[-.]/.test(gloss({ copula: 'zero' }, 'The woman was a queen.')));
+    check('no verb "is" only of a third person', /be[-.]/.test(gloss({ copula: 'zero-third' }, 'I am a queen.')) && !/be[-.]/.test(gloss({ copula: 'zero-third' }, 'She is a queen.')));
+    check('a pronoun for "is"', /COP/.test(gloss({ copula: 'pronoun' }, 'The woman is a queen.')));
+    check('an adjective takes the verb\'s endings', /old-PRS|old\.PRS/.test(gloss({ adjectivePredicate: 'verbal' }, 'The man is old.')));
+    check('"stand" for being somewhere', /stand/.test(gloss({ locative: 'stand' }, 'The king is in the house.')) && !/stand/.test(gloss({ locative: 'stand' }, 'The king is old.')));
+    check('"at me is a dog": the owner in the place case, no "have"', /LOC|DAT/.test(gloss({ possession: 'locative' }, 'I have a dog.')) && !/have/.test(gloss({ possession: 'locative' }, 'I have a dog.')));
+    check('"I am with a dog", "as for me, a dog is", "my dog is"', ['comitative', 'topic', 'genitive'].every((p) => /be[-.]/.test(gloss({ possession: p }, 'I have a dog.')) && !/have/.test(gloss({ possession: p }, 'I have a dog.'))));
+    check('"there is" with "have"', /have/.test(gloss({ existential: 'have' }, 'There is a house in the forest.')));
+    check('"it rains" with no "it"; "rain falls"; "the sky rains"', !/\bit\b/.test(gloss({ weather: 'bare' }, 'It is raining.')) && /rain\.ABS\.SG.*fall|rain.*fall/.test(gloss({ weather: 'falls' }, 'It is raining.')) && /sky.*rain/.test(gloss({ weather: 'sky' }, 'It is raining.')));
+    check('every way is said with no missing word', Object.entries(PREDICATION).every(([k, t]) => t.every(([v]) => !/⟨/.test(['I have a dog.', 'It is raining.', 'The man is old.', 'There is a house in the forest.'].map((x) => gloss({ [k]: v }, x)).join(' ')))));
 }
 
 console.log(`${passed} passed, ${failed} ${failed === 1 ? 'FAILED' : 'failed'}.`);

@@ -16,7 +16,7 @@ import { sampled, DUCTUS } from '../engine/script/strokes.js';
 
 /** The word as strokes to be drawn, ghost and finished letters beside them. */
 export function writingSvg(stage, written, size = 64) {
-    const { items, headlines, place, k, w, h } = layoutWritten(stage, written, size);
+    const { items, place, k, w, h } = layoutWritten(stage, written, size);
     const pen = (DUCTUS[stage.ductus]?.width ?? 0.05) * 100;
     const strokes = [], finals = [];
     for (const it of items) {

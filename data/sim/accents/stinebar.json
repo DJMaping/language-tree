@@ -1,0 +1,172 @@
+{
+ "country": "Stinebar",
+ "language": "easuhuran",
+ "languageName": "Easuhuran",
+ "otherOfficial": [],
+ "year": 1765,
+ "seed": "easuhuran|0|Stinebar|accents",
+ "model": "gravity diffusion from a big town (Trudgill 1974); coast shortens distance; isogloss = edge between neighbouring land cells that differ",
+ "changes": [
+  {
+   "n": 1,
+   "label": "loss of contrastive vowel length",
+   "shareOfBasicWords": 0.068,
+   "placesWithIt": 0.5,
+   "example": {
+    "gloss": "there",
+    "standard": "sheieirà",
+    "local": "sheirà"
+   }
+  },
+  {
+   "n": 2,
+   "label": "i merges into e",
+   "shareOfBasicWords": 0.289,
+   "placesWithIt": 0.5,
+   "example": {
+    "gloss": "all",
+    "standard": "halai",
+    "local": "halae"
+   }
+  },
+  {
+   "n": 3,
+   "label": "aspirated stops lose their aspiration",
+   "shareOfBasicWords": 0.189,
+   "placesWithIt": 0.5,
+   "example": {
+    "gloss": "here",
+    "standard": "khosh",
+    "local": "kosh"
+   }
+  },
+  {
+   "n": 4,
+   "label": "o̞ raises",
+   "shareOfBasicWords": 0.138,
+   "placesWithIt": 0.5,
+   "example": null
+  },
+  {
+   "n": 5,
+   "label": "unstressed vowels reduce to schwa",
+   "shareOfBasicWords": 0.327,
+   "placesWithIt": 0.5,
+   "example": {
+    "gloss": "all",
+    "standard": "halai",
+    "local": "halëë"
+   }
+  },
+  {
+   "n": 6,
+   "label": "intervocalic voicing",
+   "shareOfBasicWords": 0.155,
+   "placesWithIt": 0.5,
+   "example": {
+    "gloss": "four",
+    "standard": "d'okang",
+    "local": "d'ogang"
+   }
+  }
+ ],
+ "groups": [
+  {
+   "id": 0,
+   "name": "North-east accent",
+   "colour": "#0072B2",
+   "changes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "cellShare": 0.3333333333333333,
+   "towns": [
+    "Waahu"
+   ]
+  },
+  {
+   "id": 1,
+   "name": "South-west accent",
+   "colour": "#E69F00",
+   "changes": [],
+   "cellShare": 0.6666666666666666,
+   "towns": []
+  }
+ ],
+ "towns": [
+  {
+   "name": "Waahu",
+   "invented": true,
+   "population": 0.8,
+   "capital": false,
+   "lon": 31.107,
+   "lat": -39.582,
+   "group": 0,
+   "changes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  }
+ ],
+ "isoglosses": [
+  {
+   "change": 1,
+   "label": "loss of contrastive vowel length",
+   "edges": 0
+  },
+  {
+   "change": 2,
+   "label": "i merges into e",
+   "edges": 0
+  },
+  {
+   "change": 3,
+   "label": "aspirated stops lose their aspiration",
+   "edges": 0
+  },
+  {
+   "change": 4,
+   "label": "o̞ raises",
+   "edges": 0
+  },
+  {
+   "change": 5,
+   "label": "unstressed vowels reduce to schwa",
+   "edges": 0
+  },
+  {
+   "change": 6,
+   "label": "intervocalic voicing",
+   "edges": 0
+  }
+ ],
+ "bundles": {
+  "edges": 0,
+  "changesInvolved": []
+ },
+ "cells": [
+  {
+   "lon": 3.416,
+   "lat": -54.364,
+   "group": 1
+  },
+  {
+   "lon": 28.417,
+   "lat": -38.518,
+   "group": 1
+  },
+  {
+   "lon": 31.234,
+   "lat": -39.575,
+   "group": 0
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "country": "Metndria",
+ "language": "metndrian-alqiran",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Rokhwiryoryih",
+   "ipa": "roxʷirʲorʲih",
+   "meaning": "line bridge",
+   "rank": 1,
+   "population": 0.8,
+   "lon": -96.633,
+   "lat": 41.741
+  },
+  {
+   "name": "Lyalyaryoryih",
+   "ipa": "lʲalʲarʲorʲih",
+   "meaning": "cloudy bridge",
+   "rank": 2,
+   "population": 0.4,
+   "lon": -95.683,
+   "lat": 41.67
+  },
+  {
+   "name": "Ryaryikhwxi",
+   "ipa": "rʲarʲixʷɕi",
+   "meaning": "Tas collectively market",
+   "rank": 3,
+   "population": 0.267,
+   "lon": -96.798,
+   "lat": 41.365
+  },
+  {
+   "name": "Farofox",
+   "ipa": "farofoɕ",
+   "meaning": "parrot garden",
+   "rank": 4,
+   "population": 0.2,
+   "lon": -97.555,
+   "lat": 40.996
+  },
+  {
+   "name": "'naphphiryaa",
+   "ipa": "ʔnapʰpʰirʲaa",
+   "meaning": "quietness city",
+   "rank": 5,
+   "population": 0.16,
+   "lon": -97.305,
+   "lat": 41.331
+  },
+  {
+   "name": "Nyawęryia",
+   "ipa": "nʲawɛrʲia",
+   "meaning": "cow bridge",
+   "rank": 6,
+   "population": 0.133,
+   "lon": -95.165,
+   "lat": 42.078
+  },
+  {
+   "name": "Thyękhwfofox",
+   "ipa": "θʲɛxʷfofoɕ",
+   "meaning": "heaven garden",
+   "rank": 7,
+   "population": 0.114,
+   "lon": -94.83,
+   "lat": 42.083
+  },
+  {
+   "name": "Fingkwohryafi",
+   "ipa": "fiŋkʷo̞rʲafi",
+   "meaning": "widespread fence",
+   "rank": 8,
+   "population": 0.1,
+   "lon": -95.957,
+   "lat": 41.786
+  },
+  {
+   "name": "Hyęryia",
+   "ipa": "hjɛrʲia",
+   "meaning": "frost bridge",
+   "rank": 9,
+   "population": 0.089,
+   "lon": -95.95,
+   "lat": 42.096
+  },
+  {
+   "name": "Ryafi",
+   "ipa": "rʲafi",
+   "meaning": "fence",
+   "rank": 10,
+   "population": 0.08,
+   "lon": -97.823,
+   "lat": 40.991
+  },
+  {
+   "name": "Ryësuryihi",
+   "ipa": "rʲəsurʲihi",
+   "meaning": "berry house",
+   "rank": 11,
+   "population": 0.073,
+   "lon": -96.372,
+   "lat": 41.578
+  }
+ ]
+}

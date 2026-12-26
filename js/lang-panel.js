@@ -23,15 +23,18 @@ import { spellEntry, orthographicDepth } from './engine/phonology/romanise.js';
 import { falseFriends } from './engine/lexicon/semantics.js';
 import { CORRELATES, FREEDOM, BASIC_ORDERS, coherence } from './engine/syntax/parameters.js';
 
-import { findDoublets, describeDoublet } from './engine/lexicon/doublets.js';
+import { findDoublets } from './engine/lexicon/doublets.js';
 import { colloquialForms, formalRegister, dialectVariants } from './engine/lexicon/register.js';
 import { coinArchaicLayer } from './engine/lexicon/toponyms.js';
 import { derive } from './engine/rng.js';
 import { loadScripts, scriptOf, writePassage, wordSvg, forgetScripts, SCRIPTS_CHANGED } from './engine/script/use.js';
-import { shownGloss } from './engine/lexicon/relabel.js';
+import { shownGloss } from './gloss.js';
 import { translate, grammarNotes } from './engine/text/translate.js';
 import { sayButton } from './speech.js';
 import { sayingsOf } from './engine/lexicon/idioms.js';
+import { markStress } from './engine/phonology/phonotactics.js';
+import { wordToIpa } from './engine/features.js';
+import { loadColonies, coloniesNow, varietiesOf, varietyFor, yearsOf } from './colonies.js';
 
 /**
  * Distinct vowel QUALITIES — the count a grammar sketch means by "a five-vowel
@@ -143,17 +146,18 @@ export function langSectionsHtml(model, lang, presentYear) {
     ${snapshotHtml(state, model, lang, presentYear)}
     ${characterHtml(project, rootId)}
     ${section('phonology', 'Phonology', phonologyHtml(state), scriptToggle)}
-    ${section('vowelspace', 'Vowel space', vowelSpaceHtml(project, model, lang.id))}
+    ${section('vowelspace', 'Vowel space', lazy('vowelspace', () => vowelSpaceHtml(project, model, lang.id)))}
     ${state.changeSet ? section('changes', `Sound changes (${state.changeSet.rules.length})`, changesHtml(state)) : ''}
     ${grammarHtml(state)}
     ${syntaxHtml(state)}
     ${contactHtml(state, model)}
     ${doubletsHtml(project, state)}
     ${registerHtml(project, state, config)}
+    ${colonialHtml(state, model, lang)}
     ${section('lexicon', 'Lexicon', lexiconHtml(state, model), scriptToggle)}
     ${section('sayings', 'Sayings', sayingsHtml(state, rootId, lang.id))}
     ${namesHtml(project, state, config)}
-    ${section('compare', 'Compare with sisters', compareHtml(project, model, lang.id))}
+    ${section('compare', 'Compare with sisters', lazy('compare', () => compareHtml(project, model, lang.id)))}
   </div>`;
 }
 
@@ -330,6 +334,50 @@ function registerHtml(project, state, config) {
 }
 
 // ---------------------------------------------------------------------------
+// Colonial varieties (DJ, 20 Dec 2026): the language as each of its colonies
+// on the maps speaks it (js/colonies.js, js/engine/lexicon/colonial.js)
+// ---------------------------------------------------------------------------
+
+const COLONY_WORDS = ['water', 'fire', 'mother', 'house', 'sun', 'night', 'two', 'good', 'eat', 'go'];
+
+function colonialHtml(state, model, lang) {
+    if (!coloniesNow()) { loadColonies(); return ''; }
+    const colonies = varietiesOf(model, lang.id);
+    if (!colonies.length) return '';
+    const body = lazy('colonial', () => {
+        const spell = (f) => state.romanisation.spell(f);
+        const shown = (f, ipa) => `<b>${esc(spell(f))}</b> <span class="hint">/${esc(ipa)}/</span> ${sayButton(ipa)}`;
+        const by = new Map();
+        for (const e of state.entries) if (e.core && !e.retired && !e.paradigm && e.form?.length && !by.has(e.gloss)) by.set(e.gloss, e);
+        const blocks = colonies.slice(0, 6).map((c) => {
+            let v;
+            try { v = varietyFor(model, lang.id, c, state); } catch (err) { return `<h4>${esc(c.name)}</h4><div class="hint">Could not work it out: ${esc(err.message)}</div>`; }
+            const missed = v.lag.filter((l) => l.missed);
+            const words = COLONY_WORDS.map((g) => by.get(g)).filter(Boolean).map((e) => {
+                const std = markStress(e.form, state.phonotactics), col = v.formOf(e);
+                const same = wordToIpa(std) === col.ipa;
+                return `<tr><td class="hint">${esc(e.gloss)}</td><td>${esc(spell(std))} ${sayButton(wordToIpa(std))}</td><td${same ? '' : ' class="dl-diff"'}>${esc(spell(col.form))} ${sayButton(col.ipa)}</td></tr>`;
+            }).join('');
+            const own = v.words.map((w) => {
+                if (w.kind === 'kept') return `<li>${shown(w.form, w.ipa)} <b>${esc(w.gloss)}</b> <span class="hint">kept: the homeland replaced it c.${w.year} (/${esc(w.motherIpa)}/), as America kept "fall"</span></li>`;
+                if (w.kind === 'transferred') return `<li>${shown(w.form, w.ipa)} <b>${esc(w.gloss)}</b> <span class="hint">also a native animal or tree of the colony, named for the home one (${esc(w.earth)})</span></li>`;
+                return `<li>${shown(w.form, w.ipa)} <b>${esc(w.gloss)}</b> <span class="hint">a new word for a new land (${esc(w.earth)})</span></li>`;
+            }).join('');
+            return `<h4>${esc(c.name)} <span class="hint">${esc(c.mother)}'s ${esc(c.tag)}, ${esc(yearsOf(c))}${c.pieces.length > 1 ? `, ${c.pieces.length} pieces` : ''}</span></h4>
+      <div class="hint">${v.changed} of ${v.core} core words said otherwise.
+        ${missed.length ? `Never took the homeland's ${missed.map((l) => `${esc(l.label)} (${l.year})`).join(', ')}.` : 'Took every later change of the homeland.'}
+        ${v.innovations.length ? `Its own: ${v.innovations.map((x) => esc(x.label)).join(', ')}.` : ''}</div>
+      <table class="views-table compact"><tr><th></th><th>Homeland</th><th>${esc(c.name)}</th></tr>${words}</table>
+      ${own ? `<ul class="lang-list">${own}</ul>` : ''}`;
+        }).join('');
+        return `<div class="hint">How its colonies on the maps speak it: a colony keeps some of what the homeland later lost
+        (colonial lag: America kept the r and "fall"), and goes on with changes of its own (Trudgill's new-dialect formation).
+        <button class="linklike" data-action="open-view" data-view="dialects" data-id="${esc(lang.id)}" title="Views › One language › Living dialects">Hear them in Living dialects</button></div>${blocks}`;
+    });
+    return section('colonial', `Colonial varieties (${colonies.length})`, body);
+}
+
+// ---------------------------------------------------------------------------
 // Names
 // ---------------------------------------------------------------------------
 
@@ -417,7 +465,7 @@ function scriptPreview(state, model, lang, presentYear, rendered) {
     if (!rendered?.words?.length || !lang) return '';
     const draw = (data) => {
         const year = Math.min(presentYear ?? 1765, model.diedOf?.(lang) ?? presentYear ?? 1765);
-        const sc = scriptOf(data, lang.id, year, (x) => model.byId.get(x)?.parentId);
+        const sc = scriptOf(data, lang.id, year, (x) => model.byId.get(x)?.parentId, state);
         if (!sc) return `<div class="hint">Not written in ${year < 0 ? `${-year} BFA` : `${year} AFA`}: no script had reached it.</div>`;
         let words = [];
         try { words = writePassage(sc.stage, state, rendered.words); } catch { words = []; }

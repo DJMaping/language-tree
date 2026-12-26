@@ -1,0 +1,4563 @@
+{
+  "_readme": "A PROPOSED creole for DJ to approve; nothing here is on the chart. See ../index.html. Derived from the sim's proposal and the word engine's 1765 states of stand-in parents (the sim's own languages have no words).",
+  "bornProposed": 1050,
+  "centuries": 4,
+  "chartEntry": {
+    "born": 1050,
+    "bornCirca": true,
+    "dateBasis": "placeholder",
+    "died": 1300,
+    "diedCirca": true,
+    "id": "damsiri-creole",
+    "kind": "creole",
+    "name": "Damsiri Creole",
+    "notes": "PROPOSAL from the sim (andah-sim), not canon. A creole formed on the coast near Damsiri (a colony) where Tushupa (Suenan, the Irasumi people) met a forager-19 language (sim-30742) (Isarian). Words: 88% from the lexifier, 12% from the substrate; sounds simplified, no inflection, SVO with preverbal particles. Dates are placeholders.",
+    "parentId": "suenan",
+    "relation": "branch"
+  },
+  "diedProposed": 1300,
+  "grammar": {
+    "adjective": "precedes the noun (substrate order)",
+    "adpositions": "prepositions, from the lexifier's",
+    "copula": "none before adjectives and nouns (stative predicates are bare); a locative copula from 'stay'",
+    "definiteness": "definite marker from 'that/this' (ki), placed before the noun (the substrate puts its demonstrative before)",
+    "inflection": "none: no case, no gender, no agreement, no tense endings; the parents' paradigms are dropped (lexifier was: polysynthetic, 4 tenses, substrate: agglutinative)",
+    "orderSources": {
+      "fromLexifier": [
+        "words",
+        "adpositions",
+        "TMA particles"
+      ],
+      "fromSubstrate": [
+        "noun phrase order (demonstrative, adjective, possessor)",
+        "12% of the words"
+      ]
+    },
+    "plural": "bare noun; a plural may be marked by the lexifier's 'they' (kabila) after the noun, as in Haitian 'yo'",
+    "possessor": "precedes the possessed noun (substrate order)",
+    "pronouns": [
+      {
+        "form": "wa",
+        "gloss": "I"
+      },
+      {
+        "form": "katibila",
+        "gloss": "you (sg)"
+      },
+      {
+        "form": "gufi",
+        "gloss": "he"
+      },
+      {
+        "form": "wada",
+        "gloss": "we"
+      },
+      {
+        "form": "naka",
+        "gloss": "you (pl)"
+      },
+      {
+        "form": "kabila",
+        "gloss": "they"
+      }
+    ],
+    "questions": "yes-no by intonation, no inversion; content words stay in place",
+    "serialVerbs": "a second verb may carry direction or giving (go, give, take), as in many Atlantic and Pacific creoles",
+    "tma": [
+      {
+        "clineNote": "Earth: a 'finish' word turning into this marker is the attested cline",
+        "form": "ru",
+        "grownFrom": "Suenan 'finish'",
+        "ipa": "ru",
+        "meaning": "completive: the action is done",
+        "source": "lexifier",
+        "tag": "PFV"
+      },
+      {
+        "clineNote": "Earth: a 'go' word turning into this marker is the attested cline",
+        "form": "kuharu",
+        "grownFrom": "Suenan 'go'",
+        "ipa": "kuharu",
+        "meaning": "future / irrealis",
+        "source": "lexifier",
+        "tag": "FUT"
+      },
+      {
+        "clineNote": "Earth: a 'stay' word turning into this marker is the attested cline",
+        "form": "kasewimi",
+        "grownFrom": "Suenan 'stay'",
+        "ipa": "kasewimi",
+        "meaning": "progressive / locative copula",
+        "source": "lexifier",
+        "tag": "PROG"
+      },
+      {
+        "clineNote": "Earth: a 'not' word turning into this marker is the attested cline",
+        "form": "wishili",
+        "grownFrom": "Suenan 'not'",
+        "ipa": "wiɕili",
+        "meaning": "negation, before the verb",
+        "source": "lexifier",
+        "tag": "NEG"
+      },
+      {
+        "clineNote": "Earth: a 'want' word turning into this marker is the attested cline",
+        "form": "shumizha",
+        "grownFrom": "Suenan 'want'",
+        "ipa": "ʃumiʒa",
+        "meaning": "wanting, before the verb",
+        "source": "lexifier",
+        "tag": "DES"
+      }
+    ],
+    "tone": "none (McWhorter: creoles lack tone; neither parent's tone is kept)",
+    "wordOrder": "SVO (every creole here: the creole prototype; APiCS codes about 61% of its 76 languages as exclusively SVO)"
+  },
+  "id": "damsiri-creole",
+  "inventory": {
+    "codas": [
+      "j",
+      "l",
+      "m",
+      "n",
+      "r",
+      "ɲ"
+    ],
+    "consonants": [
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "r",
+        "manner": "trill",
+        "place": "alveolar",
+        "spelling": "r",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "m",
+        "manner": "nasal",
+        "place": "bilabial",
+        "spelling": "m",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "n",
+        "manner": "nasal",
+        "place": "alveolar",
+        "spelling": "n",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "w",
+        "manner": "approximant",
+        "place": "labiovelar",
+        "spelling": "w",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "h",
+        "manner": "fricative",
+        "place": "glottal",
+        "spelling": "h",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "l",
+        "manner": "approximant",
+        "place": "alveolar",
+        "spelling": "l",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "ɸ",
+        "manner": "fricative",
+        "place": "bilabial",
+        "spelling": "f",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "f",
+        "manner": "fricative",
+        "place": "labiodental",
+        "spelling": "f",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "j",
+        "manner": "approximant",
+        "place": "palatal",
+        "spelling": "y",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "t",
+        "manner": "stop",
+        "place": "alveolar",
+        "spelling": "t",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "p",
+        "manner": "stop",
+        "place": "bilabial",
+        "spelling": "p",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "s",
+        "manner": "fricative",
+        "place": "alveolar",
+        "spelling": "s",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": false,
+        "ipa": "ʃ",
+        "manner": "fricative",
+        "place": "postalveolar",
+        "spelling": "sh",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": false,
+        "ipa": "ʒ",
+        "manner": "fricative",
+        "place": "postalveolar",
+        "spelling": "zh",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": false,
+        "ipa": "ɕ",
+        "manner": "fricative",
+        "place": "alveolopalatal",
+        "spelling": "sh",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": false,
+        "ipa": "b",
+        "manner": "stop",
+        "place": "bilabial",
+        "spelling": "b",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": false,
+        "ipa": "d",
+        "manner": "stop",
+        "place": "alveolar",
+        "spelling": "d",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": false,
+        "ipa": "k",
+        "manner": "stop",
+        "place": "velar",
+        "spelling": "k",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": false,
+        "ipa": "ɖ",
+        "manner": "stop",
+        "place": "retroflex",
+        "spelling": "d",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": false,
+        "ipa": "ɲ",
+        "manner": "nasal",
+        "place": "palatal",
+        "spelling": "ny",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": false,
+        "ipa": "ʂ",
+        "manner": "fricative",
+        "place": "retroflex",
+        "spelling": "sh",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": false,
+        "ipa": "ɡ",
+        "manner": "stop",
+        "place": "velar",
+        "spelling": "g",
+        "voiced": true
+      }
+    ],
+    "lexifierSize": {
+      "consonants": 35,
+      "vowels": 7
+    },
+    "shared": {
+      "consonants": 12,
+      "vowels": 3
+    },
+    "substrateSize": {
+      "consonants": 28,
+      "vowels": 14
+    },
+    "syllable": "(C)V(C), codas only nasals, liquids and s; no clusters; no tone, length or nasal vowels",
+    "vowels": [
+      {
+        "back": 1.0,
+        "height": 5.0,
+        "ipa": "a",
+        "round": false,
+        "spelling": "a"
+      },
+      {
+        "back": 1.0,
+        "height": 3.0,
+        "ipa": "e",
+        "round": false,
+        "spelling": "e"
+      },
+      {
+        "back": 1.0,
+        "height": 1.0,
+        "ipa": "i",
+        "round": false,
+        "spelling": "i"
+      },
+      {
+        "back": 3.0,
+        "height": 1.0,
+        "ipa": "u",
+        "round": true,
+        "spelling": "u"
+      }
+    ]
+  },
+  "kind": "colony",
+  "km2": 147218.0,
+  "name": "Damsiri Creole",
+  "near": "Damsiri",
+  "parents": {
+    "lexifier": {
+      "chartParent": "suenan",
+      "how": "the 1765 language of Zarvundon (nearest canon town of Irasumi to where the sim put Tushupa)",
+      "people": "Irasumi",
+      "proposalName": "Tushupa",
+      "standIn": "suenan",
+      "standInName": "Suenan",
+      "x": 681.8246459960938,
+      "y": 397.4630432128906
+    },
+    "substrate": {
+      "chartParent": null,
+      "how": "forager-19 has no chart relative; its words are invented here on the sounds of isarian (Damsiri), the nearest chart language",
+      "invented": true,
+      "people": "forager-19",
+      "proposalName": "a forager-19 language (sim-30742)",
+      "standIn": "isarian",
+      "standInName": "Isarian"
+    }
+  },
+  "proposal": 0,
+  "sentences": [
+    {
+      "creole": "ki gushi ba ki tashushishalufa",
+      "english": "The woman sees the dog.",
+      "gloss": "DEF woman see DEF dog",
+      "note": "plain SVO, no inflection, no agreement",
+      "words": [
+        {
+          "form": "ki",
+          "gloss": "DEF"
+        },
+        {
+          "form": "gushi",
+          "gloss": "woman"
+        },
+        {
+          "form": "ba",
+          "gloss": "see"
+        },
+        {
+          "form": "ki",
+          "gloss": "DEF"
+        },
+        {
+          "form": "tashushishalufa",
+          "gloss": "dog"
+        }
+      ]
+    },
+    {
+      "creole": "ki refidi ru fusharanyi ufiri",
+      "english": "The person ate a bird.",
+      "gloss": "DEF person PFV eat bird",
+      "note": "completive particle before the verb, from the lexifier's word 'finish'",
+      "words": [
+        {
+          "form": "ki",
+          "gloss": "DEF"
+        },
+        {
+          "form": "refidi",
+          "gloss": "person"
+        },
+        {
+          "form": "ru",
+          "gloss": "PFV"
+        },
+        {
+          "form": "fusharanyi",
+          "gloss": "eat"
+        },
+        {
+          "form": "ufiri",
+          "gloss": "bird"
+        }
+      ]
+    },
+    {
+      "creole": "wada kuharu kuharu malaka",
+      "english": "We will go to the house.",
+      "gloss": "we FUT go house",
+      "note": "future particle from 'go'; the verb 'go' carries direction, no preposition needed (a serial verb)",
+      "words": [
+        {
+          "form": "wada",
+          "gloss": "we"
+        },
+        {
+          "form": "kuharu",
+          "gloss": "FUT"
+        },
+        {
+          "form": "kuharu",
+          "gloss": "go"
+        },
+        {
+          "form": "malaka",
+          "gloss": "house"
+        }
+      ]
+    },
+    {
+      "creole": "kabila wishili kasewimi dama",
+      "english": "They are not sleeping.",
+      "gloss": "they NEG PROG sleep",
+      "note": "negation, then the progressive, then the bare verb; no agreement with 'they'",
+      "words": [
+        {
+          "form": "kabila",
+          "gloss": "they"
+        },
+        {
+          "form": "wishili",
+          "gloss": "NEG"
+        },
+        {
+          "form": "kasewimi",
+          "gloss": "PROG"
+        },
+        {
+          "form": "dama",
+          "gloss": "sleep"
+        }
+      ]
+    },
+    {
+      "creole": "ki lumi ahiyishi fula ki nafafa nyahidu",
+      "english": "The big fish gives the child water.",
+      "gloss": "DEF big fish give DEF child water",
+      "note": "adjective precedes the noun, following the substrate's order; the object follows the verb with no case",
+      "words": [
+        {
+          "form": "ki",
+          "gloss": "DEF"
+        },
+        {
+          "form": "lumi",
+          "gloss": "big"
+        },
+        {
+          "form": "ahiyishi",
+          "gloss": "fish"
+        },
+        {
+          "form": "fula",
+          "gloss": "give"
+        },
+        {
+          "form": "ki",
+          "gloss": "DEF"
+        },
+        {
+          "form": "nafafa",
+          "gloss": "child"
+        },
+        {
+          "form": "nyahidu",
+          "gloss": "water"
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "byDomain": {
+      "action": {
+        "lexifier": 28,
+        "substrate": 5
+      },
+      "animal": {
+        "lexifier": 5,
+        "substrate": 1
+      },
+      "body": {
+        "lexifier": 23,
+        "substrate": 4
+      },
+      "cognition": {
+        "lexifier": 5,
+        "substrate": 0
+      },
+      "colour": {
+        "lexifier": 4,
+        "substrate": 1
+      },
+      "dwelling": {
+        "lexifier": 2,
+        "substrate": 0
+      },
+      "food": {
+        "lexifier": 3,
+        "substrate": 0
+      },
+      "grammar": {
+        "lexifier": 15,
+        "substrate": 0
+      },
+      "kinship": {
+        "lexifier": 4,
+        "substrate": 0
+      },
+      "motion": {
+        "lexifier": 13,
+        "substrate": 1
+      },
+      "nature": {
+        "lexifier": 10,
+        "substrate": 6
+      },
+      "perception": {
+        "lexifier": 4,
+        "substrate": 0
+      },
+      "person": {
+        "lexifier": 9,
+        "substrate": 0
+      },
+      "plant": {
+        "lexifier": 10,
+        "substrate": 0
+      },
+      "quality": {
+        "lexifier": 20,
+        "substrate": 3
+      },
+      "quantity": {
+        "lexifier": 9,
+        "substrate": 1
+      },
+      "society": {
+        "lexifier": 0,
+        "substrate": 1
+      },
+      "space": {
+        "lexifier": 7,
+        "substrate": 0
+      },
+      "speech": {
+        "lexifier": 1,
+        "substrate": 2
+      },
+      "time": {
+        "lexifier": 5,
+        "substrate": 0
+      },
+      "tool": {
+        "lexifier": 1,
+        "substrate": 0
+      },
+      "war": {
+        "lexifier": 1,
+        "substrate": 0
+      },
+      "weather": {
+        "lexifier": 5,
+        "substrate": 1
+      }
+    },
+    "fromLexifier": 184,
+    "fromSubstrate": 26,
+    "lexifierShare": 0.8761904761904762,
+    "openSyllableWordShare": 1.0,
+    "substrateShare": 0.12380952380952381,
+    "substrateWeightUsed": 0.13,
+    "words": 210
+  },
+  "words": [
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0341",
+        "ipa": "rʷu",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 6,
+        "protoForm": "rodhu",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "finish",
+      "ipa": "ru",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "ru",
+      "steps": [
+        "rʷ > r"
+      ]
+    },
+    {
+      "domain": "time",
+      "from": {
+        "entry": "r0527",
+        "ipa": "maɕɕiɕaɕi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 8,
+        "protoForm": "maldetadel",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "already",
+      "ipa": "maɕiɕaɕi",
+      "pos": "adv",
+      "source": "lexifier",
+      "spelling": "mashishashi",
+      "steps": [
+        "ɕɕ > ɕ"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0253",
+        "ipa": "kʷuharʲu",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 16,
+        "protoForm": "kavokoredho",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "go",
+      "ipa": "kuharu",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "kuharu",
+      "steps": [
+        "kʷ > k",
+        "rʲ > r"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0116+INTENS@939",
+        "ipa": "fuwija",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "come",
+      "ipa": "fuwija",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "fuwiya",
+      "steps": []
+    },
+    {
+      "domain": "cognition",
+      "from": {
+        "entry": "r0585",
+        "ipa": "ʃumiʒa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 6,
+        "protoForm": "someɡar",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "want",
+      "ipa": "ʃumiʒa",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "shumizha",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0707",
+        "ipa": "kasʲe̞ːwimi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 11,
+        "protoForm": "katjudhimi",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "stay",
+      "ipa": "kasewimi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "kasewimi",
+      "steps": [
+        "sʲ > s",
+        "e̞ː > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": null,
+        "ipa": "jawu",
+        "language": "a forager-19 language (sim-30742)",
+        "name": "a forager-19 language (sim-30742)",
+        "note": "invented on the sounds of Isarian (the substrate has no words in the project)"
+      },
+      "gloss": "live",
+      "ipa": "jawu",
+      "pos": "v",
+      "source": "substrate-invented",
+      "spelling": "yawu",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0119+INTENS@-1170",
+        "ipa": "fufinu",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "fufinu",
+        "protoStage": "suenan"
+      },
+      "gloss": "sit",
+      "ipa": "fufinu",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "fufinu",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0126+INTENS",
+        "ipa": "fulʷa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 8,
+        "protoForm": "vudhuluwa",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "give",
+      "ipa": "fula",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "fula",
+      "steps": [
+        "lʷ > l"
+      ]
+    },
+    {
+      "domain": "speech",
+      "from": {
+        "entry": "r0136",
+        "ipa": "waɕini",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 6,
+        "protoForm": "wateni",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "say",
+      "ipa": "waɕini",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "washini",
+      "steps": []
+    },
+    {
+      "domain": "perception",
+      "from": {
+        "entry": "r0120",
+        "ipa": "ba",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "ba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "see",
+      "ipa": "ba",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "ba",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0082+INTENS@-2718",
+        "ipa": "fuʃaraɲi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 3,
+        "protoForm": "vuʃaraːɲe",
+        "protoStage": "silans"
+      },
+      "gloss": "eat",
+      "ipa": "fuʃaraɲi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "fusharanyi",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0108",
+        "ipa": "damaː",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 5,
+        "protoForm": "dhamaraha",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "sleep",
+      "ipa": "dama",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "dama",
+      "steps": [
+        "aː > a (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0098+INTENS@890",
+        "ipa": "furiʃa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "bite",
+      "ipa": "furiʃa",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "furisha",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "loan:sim:areal:faigan:suenan:1700:r0621",
+        "ipa": "tru",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "tru",
+        "protoStage": "suenan"
+      },
+      "gloss": "make",
+      "ipa": "turu",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "turu",
+      "steps": [
+        "u epenthesis in the cluster tr"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0294",
+        "ipa": "naʃiwiju",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 8,
+        "protoForm": "nasewejizon",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "take",
+      "ipa": "naʃiwiju",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "nashiwiyu",
+      "steps": []
+    },
+    {
+      "domain": "cognition",
+      "from": {
+        "entry": "r0105+INTENS",
+        "ipa": "fumi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 3,
+        "protoForm": "vumi",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "know",
+      "ipa": "fumi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "fumi",
+      "steps": []
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0012",
+        "ipa": "wiɕili",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 5,
+        "protoForm": "wedile",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "not",
+      "ipa": "wiɕili",
+      "pos": "neg",
+      "source": "lexifier",
+      "spelling": "wishili",
+      "steps": []
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0005",
+        "ipa": "ki",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 1,
+        "protoForm": "ke",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "that",
+      "ipa": "ki",
+      "pos": "dem",
+      "source": "lexifier",
+      "spelling": "ki",
+      "steps": []
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0019",
+        "ipa": "rʲi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 8,
+        "protoForm": "ridhe",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "this",
+      "ipa": "ri",
+      "pos": "dem",
+      "source": "lexifier",
+      "spelling": "ri",
+      "steps": [
+        "rʲ > r"
+      ]
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0008",
+        "ipa": "wa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "wa",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "I",
+      "ipa": "wa",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "wa",
+      "steps": []
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0013",
+        "ipa": "katbila",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 3,
+        "protoForm": "reli",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "you (sg)",
+      "ipa": "katibila",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "katibila",
+      "steps": [
+        "i epenthesis in the cluster tb"
+      ]
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0020",
+        "ipa": "ɡʷuɸi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 13,
+        "protoForm": "ɡupudhidhi",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "he",
+      "ipa": "ɡuɸi",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "gufi",
+      "steps": [
+        "ɡʷ > ɡ"
+      ]
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "cmp:r0008+r0002",
+        "ipa": "wada",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "we",
+      "ipa": "wada",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "wada",
+      "steps": []
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0016",
+        "ipa": "naka",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 2,
+        "protoForm": "nalka",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "you (pl)",
+      "ipa": "naka",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "naka",
+      "steps": []
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0000",
+        "ipa": "kabila",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 4,
+        "protoForm": "katbila",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "they",
+      "ipa": "kabila",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "kabila",
+      "steps": []
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0049",
+        "ipa": "ɡʷuɕi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 7,
+        "protoForm": "ɡodi",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "woman",
+      "ipa": "ɡuɕi",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "gushi",
+      "steps": [
+        "ɡʷ > ɡ"
+      ]
+    },
+    {
+      "domain": "society",
+      "from": {
+        "entry": null,
+        "ipa": "rɘfiɗi",
+        "language": "a forager-19 language (sim-30742)",
+        "name": "a forager-19 language (sim-30742)",
+        "note": "invented on the sounds of Isarian (the substrate has no words in the project)"
+      },
+      "gloss": "person",
+      "ipa": "refidi",
+      "pos": "n",
+      "source": "substrate-invented",
+      "spelling": "refidi",
+      "steps": [
+        "ɘ > e",
+        "ɗ > d"
+      ]
+    },
+    {
+      "domain": "kinship",
+      "from": {
+        "entry": "r0027+DIM@-1950",
+        "ipa": "naɸaɸa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 2,
+        "protoForm": "nwaɸaɸa",
+        "protoStage": "silans"
+      },
+      "gloss": "child",
+      "ipa": "naɸaɸa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "nafafa",
+      "steps": []
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0026+DIM@-1970",
+        "ipa": "taxʷuɕiɕaluɸa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "taxʷuɕiɕaluɸa",
+        "protoStage": "silans"
+      },
+      "gloss": "dog",
+      "ipa": "taɕuɕiɕaluɸa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "tashushishalufa",
+      "steps": [
+        "xʷ > ɕ"
+      ]
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0047",
+        "ipa": "ahjiʃʃi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 13,
+        "protoForm": "hakidhirsit",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "fish",
+      "ipa": "ahijiʃi",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ahiyishi",
+      "steps": [
+        "ʃʃ > ʃ",
+        "i epenthesis in the cluster hj"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": null,
+        "ipa": "ɳɛhid͡ʑo",
+        "language": "a forager-19 language (sim-30742)",
+        "name": "a forager-19 language (sim-30742)",
+        "note": "invented on the sounds of Isarian (the substrate has no words in the project)"
+      },
+      "gloss": "water",
+      "ipa": "ɲahiɖu",
+      "pos": "n",
+      "source": "substrate-invented",
+      "spelling": "nyahidu",
+      "steps": [
+        "ɳ > ɲ",
+        "ɛ > a",
+        "d͡ʑ > ɖ",
+        "o > u"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": null,
+        "ipa": "ŋɛmani",
+        "language": "a forager-19 language (sim-30742)",
+        "name": "a forager-19 language (sim-30742)",
+        "note": "invented on the sounds of Isarian (the substrate has no words in the project)"
+      },
+      "gloss": "fire",
+      "ipa": "ɲamani",
+      "pos": "n",
+      "source": "substrate-invented",
+      "spelling": "nyamani",
+      "steps": [
+        "ŋ > ɲ",
+        "ɛ > a"
+      ]
+    },
+    {
+      "domain": "dwelling",
+      "from": {
+        "entry": "r0261~house",
+        "ipa": "malakka",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 7,
+        "protoForm": "malabokadu",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "house",
+      "ipa": "malaka",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "malaka",
+      "steps": [
+        "kk > k"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0042+ADJDIM@-2944",
+        "ipa": "luːmi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 6,
+        "protoForm": "luːname",
+        "protoStage": "silans"
+      },
+      "gloss": "big",
+      "ipa": "lumi",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "lumi",
+      "steps": [
+        "uː > u (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0176",
+        "ipa": "da",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 3,
+        "protoForm": "dhan",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "good",
+      "ipa": "da",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "da",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0034+ADJDIM@-1910",
+        "ipa": "fami",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "fami",
+        "protoStage": "suenan"
+      },
+      "gloss": "small",
+      "ipa": "fami",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "fami",
+      "steps": []
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0249~bird",
+        "ipa": "uɸiri",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 4,
+        "protoForm": "upere",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "bird",
+      "ipa": "uɸiri",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ufiri",
+      "steps": []
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0221",
+        "ipa": "miɸaraxʷuɕi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 11,
+        "protoForm": "miparaɡotir",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "and",
+      "ipa": "miɸaraɕuɕi",
+      "pos": "conj",
+      "source": "lexifier",
+      "spelling": "mifarashushi",
+      "steps": [
+        "xʷ > ɕ"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "cmp:r0218+r0208",
+        "ipa": "madi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 2,
+        "protoForm": "limadi",
+        "protoStage": "silans"
+      },
+      "gloss": "in",
+      "ipa": "madi",
+      "pos": "adp",
+      "source": "lexifier",
+      "spelling": "madi",
+      "steps": []
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0212",
+        "ipa": "ʃihi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 7,
+        "protoForm": "seki",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "at",
+      "ipa": "ʃihi",
+      "pos": "adp",
+      "source": "lexifier",
+      "spelling": "shihi",
+      "steps": []
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0218",
+        "ipa": "lima",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 2,
+        "protoForm": "lima",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "with",
+      "ipa": "lima",
+      "pos": "adp",
+      "source": "lexifier",
+      "spelling": "lima",
+      "steps": []
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "cmp:r0218+r0742",
+        "ipa": "limahu",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "for",
+      "ipa": "limahu",
+      "pos": "adp",
+      "source": "lexifier",
+      "spelling": "limahu",
+      "steps": []
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0011",
+        "ipa": "radaɸa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 6,
+        "protoForm": "rahdhapa",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "who",
+      "ipa": "radaɸa",
+      "pos": "interrog",
+      "source": "lexifier",
+      "spelling": "radafa",
+      "steps": []
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0018",
+        "ipa": "ɖiʃa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 5,
+        "protoForm": "desa",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "what",
+      "ipa": "ɖiʃa",
+      "pos": "interrog",
+      "source": "lexifier",
+      "spelling": "disha",
+      "steps": []
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0015",
+        "ipa": "tu",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 1,
+        "protoForm": "to",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "where",
+      "ipa": "tu",
+      "pos": "interrog",
+      "source": "lexifier",
+      "spelling": "tu",
+      "steps": []
+    },
+    {
+      "domain": "time",
+      "from": {
+        "entry": "r0006",
+        "ipa": "wu",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 1,
+        "protoForm": "wo",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "when",
+      "ipa": "wu",
+      "pos": "interrog",
+      "source": "lexifier",
+      "spelling": "wu",
+      "steps": []
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0003",
+        "ipa": "ri",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 4,
+        "protoForm": "lir",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "here",
+      "ipa": "ri",
+      "pos": "adv",
+      "source": "lexifier",
+      "spelling": "ri",
+      "steps": []
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0004",
+        "ipa": "riri",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 2,
+        "protoForm": "riri",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "many",
+      "ipa": "riri",
+      "pos": "quant",
+      "source": "lexifier",
+      "spelling": "riri",
+      "steps": []
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0007",
+        "ipa": "niwi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 2,
+        "protoForm": "newi",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "all",
+      "ipa": "niwi",
+      "pos": "quant",
+      "source": "lexifier",
+      "spelling": "niwi",
+      "steps": []
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0009",
+        "ipa": "ʃa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "ʃa",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "few",
+      "ipa": "ʃa",
+      "pos": "quant",
+      "source": "lexifier",
+      "spelling": "sha",
+      "steps": []
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0010",
+        "ipa": "miha",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 6,
+        "protoForm": "mika",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "four",
+      "ipa": "miha",
+      "pos": "num",
+      "source": "lexifier",
+      "spelling": "miha",
+      "steps": []
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0014",
+        "ipa": "ʃuɕari",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 7,
+        "protoForm": "sutari",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "how",
+      "ipa": "ʃuɕari",
+      "pos": "interrog",
+      "source": "lexifier",
+      "spelling": "shushari",
+      "steps": []
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0017",
+        "ipa": "luriha",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 7,
+        "protoForm": "lurikal",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "three",
+      "ipa": "luriha",
+      "pos": "num",
+      "source": "lexifier",
+      "spelling": "luriha",
+      "steps": []
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": null,
+        "ipa": "mila",
+        "language": "a forager-19 language (sim-30742)",
+        "name": "a forager-19 language (sim-30742)",
+        "note": "invented on the sounds of Isarian (the substrate has no words in the project)"
+      },
+      "gloss": "two",
+      "ipa": "mila",
+      "pos": "num",
+      "source": "substrate-invented",
+      "spelling": "mila",
+      "steps": []
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0022",
+        "ipa": "ili",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 5,
+        "protoForm": "zili",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "there",
+      "ipa": "ili",
+      "pos": "adv",
+      "source": "lexifier",
+      "spelling": "ili",
+      "steps": []
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0023",
+        "ipa": "ʃana",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 1,
+        "protoForm": "sana",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "some",
+      "ipa": "ʃana",
+      "pos": "quant",
+      "source": "lexifier",
+      "spelling": "shana",
+      "steps": []
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0024",
+        "ipa": "ɡʷuhaɸu",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 6,
+        "protoForm": "ɡuŋapu",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "one",
+      "ipa": "ɡuhaɸu",
+      "pos": "num",
+      "source": "lexifier",
+      "spelling": "guhafu",
+      "steps": [
+        "ɡʷ > ɡ"
+      ]
+    },
+    {
+      "domain": "kinship",
+      "from": {
+        "entry": "r0029",
+        "ipa": "ja",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "ja",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "father",
+      "ipa": "ja",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ya",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0031",
+        "ipa": "rinaɸuɕiha",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 9,
+        "protoForm": "renaputekal",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "long",
+      "ipa": "rinaɸuɕiha",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "rinafushiha",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0032",
+        "ipa": "ʃiʒa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 5,
+        "protoForm": "sed͡ʒazo",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "narrow",
+      "ipa": "ʃiʒa",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "shizha",
+      "steps": []
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0033",
+        "ipa": "uɸa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 5,
+        "protoForm": "upan",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "man (human)",
+      "ipa": "uɸa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ufa",
+      "steps": []
+    },
+    {
+      "domain": "kinship",
+      "from": {
+        "entry": "r0035",
+        "ipa": "tuhima",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 7,
+        "protoForm": "tokima",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "husband",
+      "ipa": "tuhima",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "tuhima",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0037",
+        "ipa": "tama",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "tama",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "thin",
+      "ipa": "tama",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "tama",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": null,
+        "ipa": "kʰɛliɸa",
+        "language": "a forager-19 language (sim-30742)",
+        "name": "a forager-19 language (sim-30742)",
+        "note": "invented on the sounds of Isarian (the substrate has no words in the project)"
+      },
+      "gloss": "thick",
+      "ipa": "kaliɸa",
+      "pos": "adj",
+      "source": "substrate-invented",
+      "spelling": "kalifa",
+      "steps": [
+        "kʰ > k",
+        "ɛ > a"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0040",
+        "ipa": "ʃurumi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 4,
+        "protoForm": "surumen",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "heavy",
+      "ipa": "ʃurumi",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "shurumi",
+      "steps": []
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0041",
+        "ipa": "winiː",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 4,
+        "protoForm": "wineh",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "man (male)",
+      "ipa": "wini",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "wini",
+      "steps": [
+        "iː > i (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0058",
+        "ipa": "ʒiwi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 5,
+        "protoForm": "ɡewen",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "fruit",
+      "ipa": "ʒiwi",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "zhiwi",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0061",
+        "ipa": "dira",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 3,
+        "protoForm": "dhira",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "feather",
+      "ipa": "dira",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "dira",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": null,
+        "ipa": "jaju",
+        "language": "a forager-19 language (sim-30742)",
+        "name": "a forager-19 language (sim-30742)",
+        "note": "invented on the sounds of Isarian (the substrate has no words in the project)"
+      },
+      "gloss": "skin",
+      "ipa": "jaju",
+      "pos": "n",
+      "source": "substrate-invented",
+      "spelling": "yayu",
+      "steps": []
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0072",
+        "ipa": "riɕaʒʒu",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 9,
+        "protoForm": "retatd͡ʒom",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "bark",
+      "ipa": "riɕaʒu",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "rishazhu",
+      "steps": [
+        "ʒʒ > ʒ"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0087",
+        "ipa": "ʃawiʒa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 7,
+        "protoForm": "suiɡa",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "hand",
+      "ipa": "ʃawiʒa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "shawizha",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0095",
+        "ipa": "luʃiɸa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 5,
+        "protoForm": "lusiba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "mouth",
+      "ipa": "luʃiɸa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "lushifa",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0103",
+        "ipa": "raɕaʂa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 7,
+        "protoForm": "radarota",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "lie (down)",
+      "ipa": "raɕaʂa",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "rashasha",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": null,
+        "ipa": "foxʲi",
+        "language": "a forager-19 language (sim-30742)",
+        "name": "a forager-19 language (sim-30742)",
+        "note": "invented on the sounds of Isarian (the substrate has no words in the project)"
+      },
+      "gloss": "hit",
+      "ipa": "fuɕi",
+      "pos": "v",
+      "source": "substrate-invented",
+      "spelling": "fushi",
+      "steps": [
+        "o > u",
+        "xʲ > ɕ"
+      ]
+    },
+    {
+      "domain": "cognition",
+      "from": {
+        "entry": "r0115",
+        "ipa": "miritaru",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 6,
+        "protoForm": "miredataro",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "think",
+      "ipa": "miritaru",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "miritaru",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0124",
+        "ipa": "fahi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 6,
+        "protoForm": "vaki",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "scratch",
+      "ipa": "fahi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "fahi",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0127",
+        "ipa": "kʷuri",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 3,
+        "protoForm": "kuri",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "squeeze",
+      "ipa": "kuri",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "kuri",
+      "steps": [
+        "kʷ > k"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": null,
+        "ipa": "wuzu",
+        "language": "a forager-19 language (sim-30742)",
+        "name": "a forager-19 language (sim-30742)",
+        "note": "invented on the sounds of Isarian (the substrate has no words in the project)"
+      },
+      "gloss": "fall",
+      "ipa": "wusu",
+      "pos": "v",
+      "source": "substrate-invented",
+      "spelling": "wusu",
+      "steps": [
+        "z > s"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0130",
+        "ipa": "ʃilu",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 4,
+        "protoForm": "silo",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "push",
+      "ipa": "ʃilu",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "shilu",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0139",
+        "ipa": "dujimaruɸa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 6,
+        "protoForm": "dojermaroba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "rub",
+      "ipa": "dujimaruɸa",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "duyimarufa",
+      "steps": []
+    },
+    {
+      "domain": "weather",
+      "from": {
+        "entry": "r0142",
+        "ipa": "ʒʲu",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 10,
+        "protoForm": "ɡetu",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "freeze",
+      "ipa": "ʒu",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "zhu",
+      "steps": [
+        "ʒʲ > ʒ"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0148",
+        "ipa": "nʲi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 11,
+        "protoForm": "nazidhir",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "pull",
+      "ipa": "ni",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "ni",
+      "steps": [
+        "nʲ > n"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0156",
+        "ipa": "uːwju",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 8,
+        "protoForm": "udhidho",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "mountain",
+      "ipa": "uwuju",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "uwuyu",
+      "steps": [
+        "uː > u (length, nasality, tone lost)",
+        "u epenthesis in the cluster wj"
+      ]
+    },
+    {
+      "domain": "colour",
+      "from": {
+        "entry": "r0165",
+        "ipa": "wi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 5,
+        "protoForm": "waves",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "white",
+      "ipa": "wi",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "wi",
+      "steps": []
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0166",
+        "ipa": "ɖʲuʃimuː",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 15,
+        "protoForm": "detosimuh",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "sea",
+      "ipa": "ɖuʃimu",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "dushimu",
+      "steps": [
+        "ɖʲ > ɖ",
+        "uː > u (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "weather",
+      "from": {
+        "entry": "r0168",
+        "ipa": "ɖaɸa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 5,
+        "protoForm": "daba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "ice",
+      "ipa": "ɖaɸa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "dafa",
+      "steps": []
+    },
+    {
+      "domain": "colour",
+      "from": {
+        "entry": "r0184",
+        "ipa": "laʒu",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 1,
+        "protoForm": "lad͡ʒu",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "black",
+      "ipa": "laʒu",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "lazhu",
+      "steps": []
+    },
+    {
+      "domain": "colour",
+      "from": {
+        "entry": "r0184~blue",
+        "ipa": "laʒu",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 1,
+        "protoForm": "lad͡ʒu",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "blue",
+      "ipa": "laʒu",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "lazhu",
+      "steps": []
+    },
+    {
+      "domain": "colour",
+      "from": {
+        "entry": null,
+        "ipa": "ɗuɗo",
+        "language": "a forager-19 language (sim-30742)",
+        "name": "a forager-19 language (sim-30742)",
+        "note": "invented on the sounds of Isarian (the substrate has no words in the project)"
+      },
+      "gloss": "green",
+      "ipa": "dudu",
+      "pos": "adj",
+      "source": "substrate-invented",
+      "spelling": "dudu",
+      "steps": [
+        "ɗ > d",
+        "ɗ > d",
+        "o > u"
+      ]
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0197",
+        "ipa": "rʲu",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 9,
+        "protoForm": "ridhun",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "near",
+      "ipa": "ru",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "ru",
+      "steps": [
+        "rʲ > r"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0204",
+        "ipa": "buʒa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 12,
+        "protoForm": "bitod͡ʒa",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "if",
+      "ipa": "buʒa",
+      "pos": "conj",
+      "source": "lexifier",
+      "spelling": "buzha",
+      "steps": []
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0220",
+        "ipa": "me̞ːnu",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 7,
+        "protoForm": "milno",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "because",
+      "ipa": "menu",
+      "pos": "conj",
+      "source": "lexifier",
+      "spelling": "menu",
+      "steps": [
+        "e̞ː > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0236~animal",
+        "ipa": "kiʒa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 3,
+        "protoForm": "keɡa",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "animal",
+      "ipa": "kiʒa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "kizha",
+      "steps": []
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0237~tree",
+        "ipa": "daɕiɸa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 8,
+        "protoForm": "dhadiba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "tree",
+      "ipa": "daɕiɸa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "dashifa",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0253~die",
+        "ipa": "kʷuharʲu",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 15,
+        "protoForm": "kavokoredho",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "die",
+      "ipa": "kuharu",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "kuharu",
+      "steps": [
+        "kʷ > k",
+        "rʲ > r"
+      ]
+    },
+    {
+      "domain": "time",
+      "from": {
+        "entry": "r0254~year",
+        "ipa": "durijwaɕi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 11,
+        "protoForm": "dhorejonwati",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "year",
+      "ipa": "durijwaɕi",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "duriywashi",
+      "steps": []
+    },
+    {
+      "domain": "war",
+      "from": {
+        "entry": "cmp:r0034+ADJDIM@-1910+r0653",
+        "ipa": "famjaja",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "famjaja",
+        "protoStage": "suenan"
+      },
+      "gloss": "army",
+      "ipa": "famjaja",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "famyaya",
+      "steps": []
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0150+COLL",
+        "ipa": "ʒiʒaːja",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 5,
+        "protoForm": "ɡed͡ʒahija",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "ash",
+      "ipa": "ʒiʒaja",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "zhizhaya",
+      "steps": [
+        "aː > a (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0090+DIM@-1450",
+        "ipa": "rimaɸa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "rimaɸa",
+        "protoStage": "silans"
+      },
+      "gloss": "back",
+      "ipa": "rimaɸa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "rimafa",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0075+COLL+DIM@1103",
+        "ipa": "kʷurʲaɸa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "kʷurʲaɸa",
+        "protoStage": "suenan"
+      },
+      "gloss": "belly",
+      "ipa": "kuraɸa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "kurafa",
+      "steps": [
+        "kʷ > k",
+        "rʲ > r"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": null,
+        "ipa": "rʲixuwu",
+        "language": "a forager-19 language (sim-30742)",
+        "name": "a forager-19 language (sim-30742)",
+        "note": "invented on the sounds of Isarian (the substrate has no words in the project)"
+      },
+      "gloss": "blood",
+      "ipa": "riɕuwu",
+      "pos": "n",
+      "source": "substrate-invented",
+      "spelling": "rishuwu",
+      "steps": [
+        "rʲ > r",
+        "x > ɕ"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0077+INTENS",
+        "ipa": "fuʒa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 3,
+        "protoForm": "vuɡa",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "blow",
+      "ipa": "fuʒa",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "fuzha",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0067+AUG@-1650",
+        "ipa": "ɖirana",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "ɖirana",
+        "protoStage": "silans"
+      },
+      "gloss": "bone",
+      "ipa": "ɖirana",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "dirana",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0079+DIM",
+        "ipa": "taraɸa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 5,
+        "protoForm": "tarasoba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "breast",
+      "ipa": "taraɸa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "tarafa",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0085+INTENS@-1510",
+        "ipa": "fuʒiɕamara",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "fuʒiɕamara",
+        "protoStage": "suenan"
+      },
+      "gloss": "breathe",
+      "ipa": "fuʒiɕamara",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "fuzhishamara",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0170+INTENS@-730",
+        "ipa": "fubaɸa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "fubaɸa",
+        "protoStage": "suenan"
+      },
+      "gloss": "burn",
+      "ipa": "fubaɸa",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "fubafa",
+      "steps": []
+    },
+    {
+      "domain": "weather",
+      "from": {
+        "entry": "r0152+AUG",
+        "ipa": "ɖaɸuʃaːna",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 15,
+        "protoForm": "devapusadhonal",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "cloud",
+      "ipa": "ɖaɸuʃana",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "dafushana",
+      "steps": [
+        "aː > a (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0181+ADJDIM@-650",
+        "ipa": "ʒʲilami",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 1,
+        "protoForm": "ʒjilami",
+        "protoStage": "suenan"
+      },
+      "gloss": "cold",
+      "ipa": "ʒilami",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "zhilami",
+      "steps": [
+        "ʒʲ > ʒ"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": null,
+        "ipa": "nitu",
+        "language": "a forager-19 language (sim-30742)",
+        "name": "a forager-19 language (sim-30742)",
+        "note": "invented on the sounds of Isarian (the substrate has no words in the project)"
+      },
+      "gloss": "correct",
+      "ipa": "nitu",
+      "pos": "adj",
+      "source": "substrate-invented",
+      "spelling": "nitu",
+      "steps": []
+    },
+    {
+      "domain": "cognition",
+      "from": {
+        "entry": "r0145+INTENS@-950",
+        "ipa": "fuɡiɸumuʃu",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 1,
+        "protoForm": "fukiɸumuʃu",
+        "protoStage": "suenan"
+      },
+      "gloss": "count",
+      "ipa": "fuɡiɸumuʃu",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "fugifumushu",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0118+INTENS@-1190",
+        "ipa": "fuɡʷula",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 1,
+        "protoForm": "fukʷula",
+        "protoStage": "suenan"
+      },
+      "gloss": "cut",
+      "ipa": "fuɡula",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "fugula",
+      "steps": [
+        "ɡʷ > ɡ"
+      ]
+    },
+    {
+      "domain": "time",
+      "from": {
+        "entry": "r0179+AUG",
+        "ipa": "ɖihaɕa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 9,
+        "protoForm": "dekata",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "day",
+      "ipa": "ɖihaɕa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "dihasha",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": null,
+        "ipa": "ɳirɛ",
+        "language": "a forager-19 language (sim-30742)",
+        "name": "a forager-19 language (sim-30742)",
+        "note": "invented on the sounds of Isarian (the substrate has no words in the project)"
+      },
+      "gloss": "dig",
+      "ipa": "ɲira",
+      "pos": "v",
+      "source": "substrate-invented",
+      "spelling": "nyira",
+      "steps": [
+        "ɳ > ɲ",
+        "ɛ > a"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": null,
+        "ipa": "ŋɘro",
+        "language": "a forager-19 language (sim-30742)",
+        "name": "a forager-19 language (sim-30742)",
+        "note": "invented on the sounds of Isarian (the substrate has no words in the project)"
+      },
+      "gloss": "dirty",
+      "ipa": "ɲeru",
+      "pos": "adj",
+      "source": "substrate-invented",
+      "spelling": "nyeru",
+      "steps": [
+        "ŋ > ɲ",
+        "ɘ > e",
+        "o > u"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0081+INTENS@-1550",
+        "ipa": "fubiɕaːni",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "fubiɕaːni",
+        "protoStage": "suenan"
+      },
+      "gloss": "drink",
+      "ipa": "fubiɕani",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "fubishani",
+      "steps": [
+        "aː > a (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0198+ADJDIM@-510",
+        "ipa": "raɕami",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "raɕami",
+        "protoStage": "suenan"
+      },
+      "gloss": "dry",
+      "ipa": "raɕami",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "rashami",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0177+ADJDIM@-2395",
+        "ipa": "rarʷimi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 7,
+        "protoForm": "raruːdheme",
+        "protoStage": "silans"
+      },
+      "gloss": "dull",
+      "ipa": "rarimi",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "rarimi",
+      "steps": [
+        "rʷ > r"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0151+DIM@1004",
+        "ipa": "ʃaʃuʒaɸa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "ʃaʃuʒaɸa",
+        "protoStage": "suenan"
+      },
+      "gloss": "dust",
+      "ipa": "ʃaʃuʒaɸa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "shashuzhafa",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0055+DIM@-1770",
+        "ipa": "ʒalubuɸa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "ʒalubuɸa",
+        "protoStage": "silans"
+      },
+      "gloss": "ear",
+      "ipa": "ʒalubuɸa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "zhalubufa",
+      "steps": []
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0154+DIM",
+        "ipa": "mujjuba",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 9,
+        "protoForm": "mujedorba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "earth",
+      "ipa": "mujuba",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "muyuba",
+      "steps": [
+        "jj > j"
+      ]
+    },
+    {
+      "domain": "food",
+      "from": {
+        "entry": "r0074+DIM@-2766",
+        "ipa": "wuba",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 3,
+        "protoForm": "wolba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "egg",
+      "ipa": "wuba",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "wuba",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0064+DIM@-1670",
+        "ipa": "imuwixʷuɸa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "imuwixʷuɸa",
+        "protoStage": "silans"
+      },
+      "gloss": "eye",
+      "ipa": "imuwiɕuɸa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "imuwishufa",
+      "steps": [
+        "xʷ > ɕ"
+      ]
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0189+ADJDIM@-550",
+        "ipa": "pahiʂumi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "pahiʂumi",
+        "protoStage": "suenan"
+      },
+      "gloss": "far",
+      "ipa": "pahiʂumi",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "pahishumi",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0069+DIM",
+        "ipa": "kʷunuba",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 4,
+        "protoForm": "kunudiba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "fat",
+      "ipa": "kunuba",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "kunuba",
+      "steps": [
+        "kʷ > k"
+      ]
+    },
+    {
+      "domain": "cognition",
+      "from": {
+        "entry": "r0102+INTENS@906",
+        "ipa": "fululumina",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "fear",
+      "ipa": "fululumina",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "fululumina",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0117+INTENS@955+r0110+INTENS@923",
+        "ipa": "ffufdi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 1,
+        "protoForm": "fufufudi",
+        "protoStage": "suenan"
+      },
+      "gloss": "fight",
+      "ipa": "fufidi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "fufidi",
+      "steps": [
+        "ff > f",
+        "i epenthesis in the cluster fd"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0076+DIM@-1590",
+        "ipa": "hiɲiʃʃaɸa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "hiɲiʃʃaɸa",
+        "protoStage": "silans"
+      },
+      "gloss": "fingernail",
+      "ipa": "hiɲiʃaɸa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "hinyishafa",
+      "steps": [
+        "ʃʃ > ʃ"
+      ]
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "cmp:r0305+r0045",
+        "ipa": "liʒi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "five",
+      "ipa": "liʒi",
+      "pos": "num",
+      "source": "lexifier",
+      "spelling": "lizhi",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0134+INTENS@-1050",
+        "ipa": "fumu",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "fumu",
+        "protoStage": "suenan"
+      },
+      "gloss": "float",
+      "ipa": "fumu",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "fumu",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "cmp:r0119+r0137+INTENS@1152",
+        "ipa": "fufnuda",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "flow",
+      "ipa": "fufunuda",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "fufunuda",
+      "steps": [
+        "u epenthesis in the cluster fn"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0056+DIM@-1750",
+        "ipa": "kahaɸa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "kahaɸa",
+        "protoStage": "silans"
+      },
+      "gloss": "flower",
+      "ipa": "kahaɸa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "kahafa",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "cmp:r0137+r0122",
+        "ipa": "diha",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 2,
+        "protoForm": "dadiha",
+        "protoStage": "silans"
+      },
+      "gloss": "fly",
+      "ipa": "diha",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "diha",
+      "steps": []
+    },
+    {
+      "domain": "weather",
+      "from": {
+        "entry": null,
+        "ipa": "jujɛ",
+        "language": "a forager-19 language (sim-30742)",
+        "name": "a forager-19 language (sim-30742)",
+        "note": "invented on the sounds of Isarian (the substrate has no words in the project)"
+      },
+      "gloss": "fog",
+      "ipa": "juja",
+      "pos": "n",
+      "source": "substrate-invented",
+      "spelling": "yuya",
+      "steps": [
+        "ɛ > a"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0084+DIM@-2702",
+        "ipa": "rasawiɸa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 7,
+        "protoForm": "ratweba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "foot",
+      "ipa": "rasawiɸa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "rasawifa",
+      "steps": []
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "cmp:r0062+r0051+AUG@-2911",
+        "ipa": "ʃida",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "ʃida",
+        "protoStage": "silans"
+      },
+      "gloss": "forest",
+      "ipa": "ʃida",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "shida",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0190+ADJDIM@-2347",
+        "ipa": "kaɸami",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 3,
+        "protoForm": "kabame",
+        "protoStage": "silans"
+      },
+      "gloss": "full",
+      "ipa": "kaɸami",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "kafami",
+      "steps": []
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0070+DIM@-2815",
+        "ipa": "ʃuɸaːɸa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 7,
+        "protoForm": "ʃobarhaba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "grass",
+      "ipa": "ʃuɸaɸa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "shufafa",
+      "steps": [
+        "aː > a (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": null,
+        "ipa": "moxiɗi",
+        "language": "a forager-19 language (sim-30742)",
+        "name": "a forager-19 language (sim-30742)",
+        "note": "invented on the sounds of Isarian (the substrate has no words in the project)"
+      },
+      "gloss": "guts",
+      "ipa": "muɕidi",
+      "pos": "n",
+      "source": "substrate-invented",
+      "spelling": "mushidi",
+      "steps": [
+        "o > u",
+        "x > ɕ",
+        "ɗ > d"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0059+DIM",
+        "ipa": "kʷuɸa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 3,
+        "protoForm": "kuba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "hair",
+      "ipa": "kuɸa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "kufa",
+      "steps": [
+        "kʷ > k"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0050+DIM@-2927",
+        "ipa": "ʒamiba",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 5,
+        "protoForm": "d͡ʒameroba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "head",
+      "ipa": "ʒamiba",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "zhamiba",
+      "steps": []
+    },
+    {
+      "domain": "perception",
+      "from": {
+        "entry": "cmp:r0120+r0111",
+        "ipa": "bari",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "bari",
+        "protoStage": "suenan"
+      },
+      "gloss": "hear",
+      "ipa": "bari",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "bari",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": null,
+        "ipa": "mujɛfɛ",
+        "language": "a forager-19 language (sim-30742)",
+        "name": "a forager-19 language (sim-30742)",
+        "note": "invented on the sounds of Isarian (the substrate has no words in the project)"
+      },
+      "gloss": "heart",
+      "ipa": "mujafa",
+      "pos": "n",
+      "source": "substrate-invented",
+      "spelling": "muyafa",
+      "steps": [
+        "ɛ > a",
+        "ɛ > a"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": null,
+        "ipa": "nipɛfo",
+        "language": "a forager-19 language (sim-30742)",
+        "name": "a forager-19 language (sim-30742)",
+        "note": "invented on the sounds of Isarian (the substrate has no words in the project)"
+      },
+      "gloss": "hold",
+      "ipa": "nipafu",
+      "pos": "v",
+      "source": "substrate-invented",
+      "spelling": "nipafu",
+      "steps": [
+        "ɛ > a",
+        "o > u"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0054+AUG",
+        "ipa": "ɖinahi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 8,
+        "protoForm": "denake",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "horn",
+      "ipa": "ɖinahi",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "dinahi",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0096+r0100",
+        "ipa": "miʃa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 9,
+        "protoForm": "dhelmeʃul",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "hunt",
+      "ipa": "miʃa",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "misha",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0089+r0112",
+        "ipa": "kaʒi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 2,
+        "protoForm": "ɖakaʒi",
+        "protoStage": "silans"
+      },
+      "gloss": "kill",
+      "ipa": "kaʒi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "kazhi",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0091+DIM@874",
+        "ipa": "rarahiɸa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "rarahiɸa",
+        "protoStage": "suenan"
+      },
+      "gloss": "knee",
+      "ipa": "rarahiɸa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "rarahifa",
+      "steps": []
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0159+DIM@-830",
+        "ipa": "dumaʒiɸa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "dumaʒiɸa",
+        "protoStage": "silans"
+      },
+      "gloss": "lake",
+      "ipa": "dumaʒiɸa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "dumazhifa",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0089+INTENS@-1470",
+        "ipa": "fuɖa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "fuɖa",
+        "protoStage": "suenan"
+      },
+      "gloss": "laugh",
+      "ipa": "fuɖa",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "fuda",
+      "steps": []
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0062+AUG",
+        "ipa": "ɖiʃi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 7,
+        "protoForm": "desen",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "leaf",
+      "ipa": "ɖiʃi",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "dishi",
+      "steps": []
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0194+ADJDIM@-2315",
+        "ipa": "tinimi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 3,
+        "protoForm": "tenemame",
+        "protoStage": "silans"
+      },
+      "gloss": "left (side)",
+      "ipa": "tinimi",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "tinimi",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0080+COLL",
+        "ipa": "ɖʲaja",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 10,
+        "protoForm": "didhaja",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "leg",
+      "ipa": "ɖaja",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "daya",
+      "steps": [
+        "ɖʲ > ɖ"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0078+DIM@-2750",
+        "ipa": "tuniɸa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 4,
+        "protoForm": "toneba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "liver",
+      "ipa": "tuniɸa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "tunifa",
+      "steps": []
+    },
+    {
+      "domain": "perception",
+      "from": {
+        "entry": "cmp:loan:sim:superstrate:faigan:suenan:1700:r0271~bad+r0120~look",
+        "ipa": "tuba",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "look",
+      "ipa": "tuba",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "tuba",
+      "steps": []
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": null,
+        "ipa": "somiɳu",
+        "language": "a forager-19 language (sim-30742)",
+        "name": "a forager-19 language (sim-30742)",
+        "note": "invented on the sounds of Isarian (the substrate has no words in the project)"
+      },
+      "gloss": "louse",
+      "ipa": "sumiɲu",
+      "pos": "n",
+      "source": "substrate-invented",
+      "spelling": "suminyu",
+      "steps": [
+        "o > u",
+        "ɳ > ɲ"
+      ]
+    },
+    {
+      "domain": "food",
+      "from": {
+        "entry": "r0052+DIM",
+        "ipa": "buba",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 8,
+        "protoForm": "butulba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "meat",
+      "ipa": "buba",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "buba",
+      "steps": []
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": null,
+        "ipa": "lʲofɛd͡ʑi",
+        "language": "a forager-19 language (sim-30742)",
+        "name": "a forager-19 language (sim-30742)",
+        "note": "invented on the sounds of Isarian (the substrate has no words in the project)"
+      },
+      "gloss": "moon",
+      "ipa": "lufaɖi",
+      "pos": "n",
+      "source": "substrate-invented",
+      "spelling": "lufadi",
+      "steps": [
+        "lʲ > l",
+        "o > u",
+        "ɛ > a",
+        "d͡ʑ > ɖ"
+      ]
+    },
+    {
+      "domain": "kinship",
+      "from": {
+        "entry": "r0036+AUG",
+        "ipa": "ɖiru",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 4,
+        "protoForm": "deru",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "mother",
+      "ipa": "ɖiru",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "diru",
+      "steps": []
+    },
+    {
+      "domain": "speech",
+      "from": {
+        "entry": null,
+        "ipa": "sɛmi",
+        "language": "a forager-19 language (sim-30742)",
+        "name": "a forager-19 language (sim-30742)",
+        "note": "invented on the sounds of Isarian (the substrate has no words in the project)"
+      },
+      "gloss": "name",
+      "ipa": "sami",
+      "pos": "n",
+      "source": "substrate-invented",
+      "spelling": "sami",
+      "steps": [
+        "ɛ > a"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0088+DIM",
+        "ipa": "ʒiɸaɸa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 5,
+        "protoForm": "ɡebaba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "neck",
+      "ipa": "ʒiɸaɸa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "zhifafa",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0195+ADJDIM@-2298",
+        "ipa": "nixʷumi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 4,
+        "protoForm": "neŋume",
+        "protoStage": "silans"
+      },
+      "gloss": "new",
+      "ipa": "niɕumi",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "nishumi",
+      "steps": [
+        "xʷ > ɕ"
+      ]
+    },
+    {
+      "domain": "time",
+      "from": {
+        "entry": "r0199+DIM@-2266",
+        "ipa": "ruʃaɸa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 3,
+        "protoForm": "roʃaba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "night",
+      "ipa": "ruʃaɸa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "rushafa",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0068+DIM",
+        "ipa": "araba",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 4,
+        "protoForm": "aranaba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "nose",
+      "ipa": "araba",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "araba",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0193+ADJDIM@-2331",
+        "ipa": "dupami",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 10,
+        "protoForm": "dhedhurpaːme",
+        "protoStage": "silans"
+      },
+      "gloss": "old",
+      "ipa": "dupami",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "dupami",
+      "steps": []
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0001+ADJDIM@-1990",
+        "ipa": "tiɸami",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "tiɸami",
+        "protoStage": "suenan"
+      },
+      "gloss": "other",
+      "ipa": "tiɸami",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "tifami",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0147+INTENS",
+        "ipa": "fuɕali",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 5,
+        "protoForm": "vudale",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "play",
+      "ipa": "fuɕali",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "fushali",
+      "steps": []
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "cmp:r0018+r0740",
+        "ipa": "ɖiʃami",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "question particle",
+      "ipa": "ɖiʃami",
+      "pos": "part",
+      "source": "lexifier",
+      "spelling": "dishami",
+      "steps": []
+    },
+    {
+      "domain": "weather",
+      "from": {
+        "entry": "r0157+DIM@-870",
+        "ipa": "duwjajaɸa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "duwjajaɸa",
+        "protoStage": "silans"
+      },
+      "gloss": "rain",
+      "ipa": "duwajajaɸa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "duwayayafa",
+      "steps": [
+        "a epenthesis in the cluster wj"
+      ]
+    },
+    {
+      "domain": "colour",
+      "from": {
+        "entry": "r0162+ADJDIM@-770",
+        "ipa": "aːjami",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "aːjami",
+        "protoStage": "suenan"
+      },
+      "gloss": "red",
+      "ipa": "ajami",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "ayami",
+      "steps": [
+        "aː > a (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0188+ADJDIM@-570",
+        "ipa": "ʃanaɸumi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "ʃanaɸumi",
+        "protoStage": "suenan"
+      },
+      "gloss": "right (side)",
+      "ipa": "ʃanaɸumi",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "shanafumi",
+      "steps": []
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": null,
+        "ipa": "lɘhuwo",
+        "language": "a forager-19 language (sim-30742)",
+        "name": "a forager-19 language (sim-30742)",
+        "note": "invented on the sounds of Isarian (the substrate has no words in the project)"
+      },
+      "gloss": "river",
+      "ipa": "lehuwu",
+      "pos": "n",
+      "source": "substrate-invented",
+      "spelling": "lehuwu",
+      "steps": [
+        "ɘ > e",
+        "o > u"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0057+DIM@-2879",
+        "ipa": "ʒanuɸa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 3,
+        "protoForm": "d͡ʒanuba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "root",
+      "ipa": "ʒanuɸa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "zhanufa",
+      "steps": []
+    },
+    {
+      "domain": "tool",
+      "from": {
+        "entry": "r0063+DIM",
+        "ipa": "pihiʃaba",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 9,
+        "protoForm": "pekesanba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "rope",
+      "ipa": "pihiʃaba",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "pihishaba",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0185+ADJDIM",
+        "ipa": "ixʷumi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 4,
+        "protoForm": "eɡume",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "rotten",
+      "ipa": "iɕumi",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "ishumi",
+      "steps": [
+        "xʷ > ɕ"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0191+ADJDIM",
+        "ipa": "maxʷuxʷuʃami",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 11,
+        "protoForm": "manɡoɡosame",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "round",
+      "ipa": "maɕuɕuʃami",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "mashushushami",
+      "steps": [
+        "xʷ > ɕ",
+        "xʷ > ɕ"
+      ]
+    },
+    {
+      "domain": "food",
+      "from": {
+        "entry": "cmp:r0074+r0173",
+        "ipa": "raha",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 8,
+        "protoForm": "wolraɡa",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "salt",
+      "ipa": "raha",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "raha",
+      "steps": []
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0174+DIM",
+        "ipa": "fiba",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 7,
+        "protoForm": "vizimba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "sand",
+      "ipa": "fiba",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "fiba",
+      "steps": []
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0073+DIM",
+        "ipa": "kiɸa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 8,
+        "protoForm": "kadhiba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "seed",
+      "ipa": "kiɸa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "kifa",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0128+INTENS",
+        "ipa": "fumiʃi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 7,
+        "protoForm": "vumisusi",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "sew",
+      "ipa": "fumiʃi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "fumishi",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0186+ADJDIM@-590",
+        "ipa": "winawrimi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "winawrimi",
+        "protoStage": "suenan"
+      },
+      "gloss": "sharp",
+      "ipa": "winawirimi",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "winawirimi",
+      "steps": [
+        "i epenthesis in the cluster wr"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0044+ADJDIM@-1870",
+        "ipa": "kami",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 2,
+        "protoForm": "kjami",
+        "protoStage": "suenan"
+      },
+      "gloss": "short",
+      "ipa": "kami",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "kami",
+      "steps": []
+    },
+    {
+      "domain": "speech",
+      "from": {
+        "entry": null,
+        "ipa": "pɘwɛ",
+        "language": "a forager-19 language (sim-30742)",
+        "name": "a forager-19 language (sim-30742)",
+        "note": "invented on the sounds of Isarian (the substrate has no words in the project)"
+      },
+      "gloss": "sing",
+      "ipa": "pewa",
+      "pos": "v",
+      "source": "substrate-invented",
+      "spelling": "pewa",
+      "steps": [
+        "ɘ > e",
+        "ɛ > a"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0158+DIM@-850",
+        "ipa": "laʃiruɸa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "laʃiruɸa",
+        "protoStage": "silans"
+      },
+      "gloss": "sky",
+      "ipa": "laʃiruɸa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "lashirufa",
+      "steps": []
+    },
+    {
+      "domain": "perception",
+      "from": {
+        "entry": "cmp:r0120+r0101+INTENS+INTENS@1168",
+        "ipa": "fufuli",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "smell",
+      "ipa": "fufuli",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "fufuli",
+      "steps": []
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": null,
+        "ipa": "xoɳod͡ʑɛ",
+        "language": "a forager-19 language (sim-30742)",
+        "name": "a forager-19 language (sim-30742)",
+        "note": "invented on the sounds of Isarian (the substrate has no words in the project)"
+      },
+      "gloss": "smoke",
+      "ipa": "ɕuɲuɖa",
+      "pos": "n",
+      "source": "substrate-invented",
+      "spelling": "shunyuda",
+      "steps": [
+        "x > ɕ",
+        "o > u",
+        "ɳ > ɲ",
+        "o > u",
+        "d͡ʑ > ɖ",
+        "ɛ > a"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0180+ADJDIM@-670",
+        "ipa": "larawimi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "larawimi",
+        "protoStage": "suenan"
+      },
+      "gloss": "smooth",
+      "ipa": "larawimi",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "larawimi",
+      "steps": []
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0048+COLL",
+        "ipa": "banʲaja",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 7,
+        "protoForm": "banidhaja",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "snake",
+      "ipa": "banaja",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "banaya",
+      "steps": [
+        "nʲ > n"
+      ]
+    },
+    {
+      "domain": "weather",
+      "from": {
+        "entry": "r0164+DIM@-750",
+        "ipa": "ruʒiraɸa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "ruʒiraɸa",
+        "protoStage": "silans"
+      },
+      "gloss": "snow",
+      "ipa": "ruʒiraɸa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ruzhirafa",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0094+INTENS@-1390",
+        "ipa": "fuʃiʃiʃi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "fuʃiʃiʃi",
+        "protoStage": "suenan"
+      },
+      "gloss": "spit",
+      "ipa": "fuʃiʃiʃi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "fushishishi",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0109+INTENS@-1250",
+        "ipa": "fuʒaɕi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "fuʒaɕi",
+        "protoStage": "suenan"
+      },
+      "gloss": "split",
+      "ipa": "fuʒaɕi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "fuzhashi",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0117+INTENS@955",
+        "ipa": "fufu",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "stab",
+      "ipa": "fufu",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "fufu",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0104+INTENS@-1330",
+        "ipa": "fuɕi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "fuɕi",
+        "protoStage": "suenan"
+      },
+      "gloss": "stand",
+      "ipa": "fuɕi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "fushi",
+      "steps": []
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": null,
+        "ipa": "mʲɘta",
+        "language": "a forager-19 language (sim-30742)",
+        "name": "a forager-19 language (sim-30742)",
+        "note": "invented on the sounds of Isarian (the substrate has no words in the project)"
+      },
+      "gloss": "star",
+      "ipa": "meta",
+      "pos": "n",
+      "source": "substrate-invented",
+      "spelling": "meta",
+      "steps": [
+        "mʲ > m",
+        "ɘ > e"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0071+DIM",
+        "ipa": "ruɸa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 5,
+        "protoForm": "ravoba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "stick",
+      "ipa": "ruɸa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "rufa",
+      "steps": []
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0153+DIM@-2492",
+        "ipa": "maʃʷaliɸa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 8,
+        "protoForm": "maʃudhaleba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "stone",
+      "ipa": "maʃaliɸa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "mashalifa",
+      "steps": [
+        "ʃʷ > ʃ"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:r0037+r0187",
+        "ipa": "mama",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 2,
+        "protoForm": "tamama",
+        "protoStage": "silans"
+      },
+      "gloss": "straight",
+      "ipa": "mama",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "mama",
+      "steps": []
+    },
+    {
+      "domain": "dwelling",
+      "from": {
+        "entry": "cmp:r0250+loan:sim:areal:faigan:suenan:1600:loan:h-025:loan:h-018:r0662",
+        "ipa": "tiru",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "tiru",
+        "protoStage": "suenan"
+      },
+      "gloss": "street",
+      "ipa": "tiru",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "tiru",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0086+INTENS@-1490",
+        "ipa": "fuɖi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "fuɖi",
+        "protoStage": "suenan"
+      },
+      "gloss": "suck",
+      "ipa": "fuɖi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "fudi",
+      "steps": []
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0149+DIM@-910",
+        "ipa": "uʒamuɸa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "uʒamuɸa",
+        "protoStage": "silans"
+      },
+      "gloss": "sun",
+      "ipa": "uʒamuɸa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "uzhamufa",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0131+INTENS@-1090",
+        "ipa": "funaɲiʃi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "funaɲiʃi",
+        "protoStage": "suenan"
+      },
+      "gloss": "swell",
+      "ipa": "funaɲiʃi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "funanyishi",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0123+INTENS@-2605",
+        "ipa": "fawaʃari",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 3,
+        "protoForm": "vwaʃare",
+        "protoStage": "silans"
+      },
+      "gloss": "swim",
+      "ipa": "fawaʃari",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "fawashari",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0060+DIM",
+        "ipa": "mixʷuɸa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 5,
+        "protoForm": "meɡoba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "tail",
+      "ipa": "miɕuɸa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "mishufa",
+      "steps": [
+        "xʷ > ɕ"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0146+INTENS",
+        "ipa": "fafuʒi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 4,
+        "protoForm": "vafod͡ʒe",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "throw",
+      "ipa": "fafuʒi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "fafuzhi",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0099+DIM@-2669",
+        "ipa": "furamaɸa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 3,
+        "protoForm": "furamaːba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "tongue",
+      "ipa": "furamaɸa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "furamafa",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0092+DIM",
+        "ipa": "iɸa",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 3,
+        "protoForm": "eba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "tooth",
+      "ipa": "iɸa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ifa",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0132+INTENS@-1070",
+        "ipa": "filu",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 1,
+        "protoForm": "fwilu",
+        "protoStage": "suenan"
+      },
+      "gloss": "turn",
+      "ipa": "filu",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "filu",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": null,
+        "ipa": "ɸoxʲiho",
+        "language": "a forager-19 language (sim-30742)",
+        "name": "a forager-19 language (sim-30742)",
+        "note": "invented on the sounds of Isarian (the substrate has no words in the project)"
+      },
+      "gloss": "vomit",
+      "ipa": "ɸuɕihu",
+      "pos": "v",
+      "source": "substrate-invented",
+      "spelling": "fushihu",
+      "steps": [
+        "o > u",
+        "xʲ > ɕ",
+        "o > u"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0106+INTENS@-1290",
+        "ipa": "funaɕiwi",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "funaɕiwi",
+        "protoStage": "suenan"
+      },
+      "gloss": "walk",
+      "ipa": "funaɕiwi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "funashiwi",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0175+ADJDIM@-710",
+        "ipa": "iʒuxʷunaɕami",
+        "language": "suenan",
+        "name": "Suenan",
+        "parentSteps": 0,
+        "protoForm": "iʒuxʷunaɕami",
+        "protoStage": "suenan"
+      },
+      "gloss": "warm",
+      "ipa": "iʒuɕunaɕami",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "izhushunashami",
+      "steps": [
+        "xʷ > ɕ"
+      ]
+    }
+  ],
+  "x": 501.5652160644531,
+  "y": 257.521728515625
+}

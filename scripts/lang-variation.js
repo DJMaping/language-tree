@@ -178,7 +178,7 @@ function measure() {
      * the honest presentation is the family list itself, plus a separate
      * large-sample check of the draw underneath it.
      */
-    let leaves = 0, orderChanges = 0, lineagesChanged = 0, totalSpan = 0;
+    let leaves = 0, orderChanges = 0, lineagesChanged = 0;
     console.log('  Drawn per family (six draws is not a distribution — it is six draws):');
     for (const fam of FAMILIES) {
         const project = projectFor(fam);
@@ -194,8 +194,6 @@ function measure() {
             const oc = (st.syntax.changes || []).filter((c) => c.parameter === 'order').length;
             orderChanges += oc;
             if (oc) lineagesChanged += 1;
-            const rootNode = doc.languages.find((x) => x.id === fam);
-            totalSpan += (l.died ?? doc.config.presentYear) - (rootNode?.born ?? 0);
         }
         const earth = (BASIC_ORDERS[proto?.syntax?.order]?.weight ?? 0) * 100;
         const flag = earth < 2 ? '   ← a genuinely rare order for a family this size; set config.syntax.order to override' : '';

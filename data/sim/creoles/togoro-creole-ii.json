@@ -1,0 +1,4865 @@
+{
+  "_readme": "A PROPOSED creole for DJ to approve; nothing here is on the chart. See ../index.html. Derived from the sim's proposal and the word engine's 1765 states of stand-in parents (the sim's own languages have no words).",
+  "bornProposed": 1650,
+  "centuries": 2,
+  "chartEntry": {
+    "born": 1650,
+    "bornCirca": true,
+    "dateBasis": "placeholder",
+    "died": 1700,
+    "diedCirca": true,
+    "extraParents": [
+      {
+        "id": "ayrean",
+        "role": "substrate",
+        "weight": 0.36
+      }
+    ],
+    "id": "togoro-creole-ii",
+    "kind": "creole",
+    "name": "Togoro Creole II",
+    "notes": "PROPOSAL from the sim (andah-sim), not canon. A creole formed on the coast near Togoro (a colony) where Pre-Estijan (Estijan, the Alzuria-Ayuman people) met a Irasumi language (sim-33672) (Ayrean). Words: 91% from the lexifier, 9% from the substrate; sounds simplified, no inflection, SVO with preverbal particles. Dates are placeholders.",
+    "parentId": "estijan",
+    "relation": "branch",
+    "secondaryParentId": "ayrean"
+  },
+  "diedProposed": 1700,
+  "grammar": {
+    "adjective": "precedes the noun (substrate order)",
+    "adpositions": "postpositions, from the lexifier's",
+    "copula": "none before adjectives and nouns (stative predicates are bare); a locative copula from 'stay'",
+    "definiteness": "definite marker from 'that/this' (ro), placed before the noun (the substrate puts its demonstrative before)",
+    "inflection": "none: no case, no gender, no agreement, no tense endings; the parents' paradigms are dropped (lexifier was: agglutinative, 5 tenses, substrate: polysynthetic)",
+    "orderSources": {
+      "fromLexifier": [
+        "words",
+        "adpositions",
+        "TMA particles"
+      ],
+      "fromSubstrate": [
+        "noun phrase order (demonstrative, adjective, possessor)",
+        "9% of the words"
+      ]
+    },
+    "plural": "bare noun; a plural may be marked by the lexifier's 'they' (noro) after the noun, as in Haitian 'yo'",
+    "possessor": "follows the possessed noun (substrate order)",
+    "pronouns": [
+      {
+        "form": "shai",
+        "gloss": "I"
+      },
+      {
+        "form": "nili",
+        "gloss": "you (sg)"
+      },
+      {
+        "form": "ra",
+        "gloss": "he"
+      },
+      {
+        "form": "shi",
+        "gloss": "we"
+      },
+      {
+        "form": "shi",
+        "gloss": "you (pl)"
+      },
+      {
+        "form": "noro",
+        "gloss": "they"
+      }
+    ],
+    "questions": "yes-no by intonation, no inversion; content words stay in place",
+    "serialVerbs": "a second verb may carry direction or giving (go, give, take), as in many Atlantic and Pacific creoles",
+    "tma": [
+      {
+        "clineNote": "Earth: a 'finish' word turning into this marker is the attested cline",
+        "form": "ahifi",
+        "grownFrom": "Estijan 'finish'",
+        "ipa": "ahifi",
+        "meaning": "completive: the action is done",
+        "source": "lexifier",
+        "tag": "PFV"
+      },
+      {
+        "clineNote": "Earth: a 'go' word turning into this marker is the attested cline",
+        "form": "sheari",
+        "grownFrom": "Estijan 'go'",
+        "ipa": "ʃeari",
+        "meaning": "future / irrealis",
+        "source": "lexifier",
+        "tag": "FUT"
+      },
+      {
+        "clineNote": "Earth: a 'stay' word turning into this marker is the attested cline",
+        "form": "lauru",
+        "grownFrom": "Estijan 'stay'",
+        "ipa": "lauru",
+        "meaning": "progressive / locative copula",
+        "source": "lexifier",
+        "tag": "PROG"
+      },
+      {
+        "clineNote": "Earth: a 'not' word turning into this marker is the attested cline",
+        "form": "shero",
+        "grownFrom": "Estijan 'not'",
+        "ipa": "ʃero",
+        "meaning": "negation, before the verb",
+        "source": "lexifier",
+        "tag": "NEG"
+      },
+      {
+        "clineNote": "Earth: a 'want' word turning into this marker is the attested cline",
+        "form": "nara",
+        "grownFrom": "Estijan 'want'",
+        "ipa": "nara",
+        "meaning": "wanting, before the verb",
+        "source": "lexifier",
+        "tag": "DES"
+      }
+    ],
+    "tone": "none (McWhorter: creoles lack tone; neither parent's tone is kept)",
+    "wordOrder": "SVO (every creole here: the creole prototype; APiCS codes about 61% of its 76 languages as exclusively SVO)"
+  },
+  "id": "togoro-creole-ii",
+  "inventory": {
+    "codas": [
+      "j",
+      "l",
+      "m",
+      "n",
+      "r",
+      "ɳ"
+    ],
+    "consonants": [
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "n",
+        "manner": "nasal",
+        "place": "alveolar",
+        "spelling": "n",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "ʃ",
+        "manner": "fricative",
+        "place": "postalveolar",
+        "spelling": "sh",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "l",
+        "manner": "approximant",
+        "place": "alveolar",
+        "spelling": "l",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "f",
+        "manner": "fricative",
+        "place": "labiodental",
+        "spelling": "f",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "j",
+        "manner": "approximant",
+        "place": "palatal",
+        "spelling": "y",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "h",
+        "manner": "fricative",
+        "place": "glottal",
+        "spelling": "h",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "p",
+        "manner": "stop",
+        "place": "bilabial",
+        "spelling": "p",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "k",
+        "manner": "stop",
+        "place": "velar",
+        "spelling": "k",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "m",
+        "manner": "nasal",
+        "place": "bilabial",
+        "spelling": "m",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "w",
+        "manner": "approximant",
+        "place": "labiovelar",
+        "spelling": "w",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "ɕ",
+        "manner": "fricative",
+        "place": "alveolopalatal",
+        "spelling": "sh",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "ɳ",
+        "manner": "nasal",
+        "place": "retroflex",
+        "spelling": "n",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": false,
+        "ipa": "r",
+        "manner": "trill",
+        "place": "alveolar",
+        "spelling": "r",
+        "voiced": true
+      }
+    ],
+    "lexifierSize": {
+      "consonants": 21,
+      "vowels": 23
+    },
+    "shared": {
+      "consonants": 12,
+      "vowels": 6
+    },
+    "substrateSize": {
+      "consonants": 20,
+      "vowels": 13
+    },
+    "syllable": "(C)V(C), codas only nasals, liquids and s; no clusters; no tone, length or nasal vowels",
+    "vowels": [
+      {
+        "back": 1.0,
+        "height": 5.0,
+        "ipa": "a",
+        "round": false,
+        "spelling": "a"
+      },
+      {
+        "back": 1.0,
+        "height": 2.0,
+        "ipa": "e",
+        "round": false,
+        "spelling": "e"
+      },
+      {
+        "back": 1.0,
+        "height": 1.0,
+        "ipa": "i",
+        "round": false,
+        "spelling": "i"
+      },
+      {
+        "back": 3.0,
+        "height": 3.0,
+        "ipa": "o",
+        "round": true,
+        "spelling": "o"
+      },
+      {
+        "back": 3.0,
+        "height": 1.0,
+        "ipa": "u",
+        "round": true,
+        "spelling": "u"
+      },
+      {
+        "back": 2.0,
+        "height": 3.0,
+        "ipa": "ə",
+        "round": false,
+        "spelling": "a"
+      }
+    ]
+  },
+  "kind": "colony",
+  "km2": 97527.0,
+  "name": "Togoro Creole II",
+  "near": "Togoro",
+  "parents": {
+    "lexifier": {
+      "chartParent": "estijan",
+      "how": "the 1765 language of Fazraba (nearest canon town of Alzuria-Ayuman to where the sim put Pre-Estijan)",
+      "people": "Alzuria-Ayuman",
+      "proposalName": "Pre-Estijan",
+      "standIn": "estijan",
+      "standInName": "Estijan",
+      "x": 665.4696655273438,
+      "y": 121.22486877441406
+    },
+    "substrate": {
+      "chartParent": "ayrean",
+      "how": "the 1765 language of Togoro (Irasumi), the nearest town of that people to the creole",
+      "invented": false,
+      "people": "Irasumi",
+      "proposalName": "a Irasumi language (sim-33672)",
+      "standIn": "ayrean",
+      "standInName": "Ayrean"
+    }
+  },
+  "proposal": 3,
+  "sentences": [
+    {
+      "creole": "ro ila kolonshayai ro kashelo",
+      "english": "The woman makes the dog.",
+      "gloss": "DEF woman make DEF dog",
+      "note": "plain SVO, no inflection, no agreement",
+      "words": [
+        {
+          "form": "ro",
+          "gloss": "DEF"
+        },
+        {
+          "form": "ila",
+          "gloss": "woman"
+        },
+        {
+          "form": "kolonshayai",
+          "gloss": "make"
+        },
+        {
+          "form": "ro",
+          "gloss": "DEF"
+        },
+        {
+          "form": "kashelo",
+          "gloss": "dog"
+        }
+      ]
+    },
+    {
+      "creole": "ro shakasharpal ahifi sheararineshearo she",
+      "english": "The person took a bird.",
+      "gloss": "DEF person PFV take bird",
+      "note": "completive particle before the verb, from the lexifier's word 'finish'",
+      "words": [
+        {
+          "form": "ro",
+          "gloss": "DEF"
+        },
+        {
+          "form": "shakasharpal",
+          "gloss": "person"
+        },
+        {
+          "form": "ahifi",
+          "gloss": "PFV"
+        },
+        {
+          "form": "sheararineshearo",
+          "gloss": "take"
+        },
+        {
+          "form": "she",
+          "gloss": "bird"
+        }
+      ]
+    },
+    {
+      "creole": "shi sheari sheari ri",
+      "english": "We will go to the house.",
+      "gloss": "we FUT go house",
+      "note": "future particle from 'go'; the verb 'go' carries direction, no preposition needed (a serial verb)",
+      "words": [
+        {
+          "form": "shi",
+          "gloss": "we"
+        },
+        {
+          "form": "sheari",
+          "gloss": "FUT"
+        },
+        {
+          "form": "sheari",
+          "gloss": "go"
+        },
+        {
+          "form": "ri",
+          "gloss": "house"
+        }
+      ]
+    },
+    {
+      "creole": "noro shero lauru kalashafan",
+      "english": "They are not sleeping.",
+      "gloss": "they NEG PROG sleep",
+      "note": "negation, then the progressive, then the bare verb; no agreement with 'they'",
+      "words": [
+        {
+          "form": "noro",
+          "gloss": "they"
+        },
+        {
+          "form": "shero",
+          "gloss": "NEG"
+        },
+        {
+          "form": "lauru",
+          "gloss": "PROG"
+        },
+        {
+          "form": "kalashafan",
+          "gloss": "sleep"
+        }
+      ]
+    },
+    {
+      "creole": "ro shino asheshapa shala ro nasho sholeyo",
+      "english": "The big fish gives the child water.",
+      "gloss": "DEF big fish give DEF child water",
+      "note": "adjective precedes the noun, following the substrate's order; the object follows the verb with no case",
+      "words": [
+        {
+          "form": "ro",
+          "gloss": "DEF"
+        },
+        {
+          "form": "shino",
+          "gloss": "big"
+        },
+        {
+          "form": "asheshapa",
+          "gloss": "fish"
+        },
+        {
+          "form": "shala",
+          "gloss": "give"
+        },
+        {
+          "form": "ro",
+          "gloss": "DEF"
+        },
+        {
+          "form": "nasho",
+          "gloss": "child"
+        },
+        {
+          "form": "sholeyo",
+          "gloss": "water"
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "byDomain": {
+      "action": {
+        "lexifier": 30,
+        "substrate": 4
+      },
+      "agriculture": {
+        "lexifier": 0,
+        "substrate": 1
+      },
+      "animal": {
+        "lexifier": 4,
+        "substrate": 7
+      },
+      "body": {
+        "lexifier": 28,
+        "substrate": 0
+      },
+      "cognition": {
+        "lexifier": 5,
+        "substrate": 0
+      },
+      "colour": {
+        "lexifier": 5,
+        "substrate": 0
+      },
+      "dwelling": {
+        "lexifier": 1,
+        "substrate": 0
+      },
+      "food": {
+        "lexifier": 1,
+        "substrate": 1
+      },
+      "grammar": {
+        "lexifier": 14,
+        "substrate": 0
+      },
+      "kinship": {
+        "lexifier": 5,
+        "substrate": 1
+      },
+      "motion": {
+        "lexifier": 13,
+        "substrate": 1
+      },
+      "nature": {
+        "lexifier": 12,
+        "substrate": 0
+      },
+      "perception": {
+        "lexifier": 4,
+        "substrate": 0
+      },
+      "person": {
+        "lexifier": 9,
+        "substrate": 0
+      },
+      "plant": {
+        "lexifier": 9,
+        "substrate": 1
+      },
+      "quality": {
+        "lexifier": 22,
+        "substrate": 1
+      },
+      "quantity": {
+        "lexifier": 10,
+        "substrate": 0
+      },
+      "society": {
+        "lexifier": 1,
+        "substrate": 0
+      },
+      "space": {
+        "lexifier": 7,
+        "substrate": 0
+      },
+      "speech": {
+        "lexifier": 2,
+        "substrate": 1
+      },
+      "time": {
+        "lexifier": 3,
+        "substrate": 0
+      },
+      "tool": {
+        "lexifier": 1,
+        "substrate": 0
+      },
+      "weather": {
+        "lexifier": 6,
+        "substrate": 0
+      }
+    },
+    "fromLexifier": 192,
+    "fromSubstrate": 18,
+    "lexifierShare": 0.9142857142857143,
+    "openSyllableWordShare": 0.9285714285714286,
+    "substrateShare": 0.08571428571428574,
+    "substrateWeightUsed": 0.09,
+    "words": 210
+  },
+  "words": [
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0328",
+        "ipa": "ahfip",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 6,
+        "protoForm": "ahvibmo",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "finish",
+      "ipa": "ahifi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "ahifi",
+      "steps": [
+        "i epenthesis in the cluster hf",
+        "final p lost"
+      ]
+    },
+    {
+      "domain": "time",
+      "from": {
+        "entry": "r0544",
+        "ipa": "ʃearo̞fo̞ra˥",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 11,
+        "protoForm": "korvorani",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "already",
+      "ipa": "ʃearofora",
+      "pos": "adv",
+      "source": "lexifier",
+      "spelling": "shearofora",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0258",
+        "ipa": "ʃeari",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 6,
+        "protoForm": "tir",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "go",
+      "ipa": "ʃeari",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "sheari",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "loan:h-043:loan:h-010:r0118+INTENS@-3578",
+        "ipa": "ənanə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 0,
+        "protoForm": "ənanə",
+        "protoStage": "ayrean"
+      },
+      "gloss": "come",
+      "ipa": "ənanə",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "anana",
+      "steps": []
+    },
+    {
+      "domain": "cognition",
+      "from": {
+        "entry": "r0595",
+        "ipa": "naraː˥",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 3,
+        "protoForm": "narara",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "want",
+      "ipa": "nara",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "nara",
+      "steps": [
+        "aː > a (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0702",
+        "ipa": "lauru˥k",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 5,
+        "protoForm": "laʃuruka",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "stay",
+      "ipa": "lauru",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "lauru",
+      "steps": [
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0100+INTENS",
+        "ipa": "rerephaː˥",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 10,
+        "protoForm": "rerbhare",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "live",
+      "ipa": "rerepaha",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "rerepaha",
+      "steps": [
+        "aː > a (length, nasality, tone lost)",
+        "a epenthesis in the cluster ph"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0122+INTENS@-3492",
+        "ipa": "hemro̞",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 6,
+        "protoForm": "he̞mro̞re",
+        "protoStage": "surtan"
+      },
+      "gloss": "sit",
+      "ipa": "hemro",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "hemro",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0136+INTENS",
+        "ipa": "salaː˥",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 12,
+        "protoForm": "ʒasalere",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "give",
+      "ipa": "ʃala",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "shala",
+      "steps": [
+        "s > ʃ",
+        "aː > a (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "speech",
+      "from": {
+        "entry": "r0136",
+        "ipa": "enə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 13,
+        "protoForm": "wateni",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "say",
+      "ipa": "enə",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "ena",
+      "steps": []
+    },
+    {
+      "domain": "perception",
+      "from": {
+        "entry": "r0120+INTENS",
+        "ipa": "kwareɗyʃjiː˥",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 26,
+        "protoForm": "kuʒrenzukibire",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "see",
+      "ipa": "kawareniʃiji",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "kawarenishiyi",
+      "steps": [
+        "ɗ > n",
+        "y > i",
+        "iː > i (length, nasality, tone lost)",
+        "a epenthesis in the cluster kw",
+        "i epenthesis in the cluster ʃj"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0076+INTENS@-4574",
+        "ipa": "mjo˥ʃɤ̞ː",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 8,
+        "protoForm": "mjo˥kre",
+        "protoStage": "surtan"
+      },
+      "gloss": "eat",
+      "ipa": "mojoʃo",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "moyosho",
+      "steps": [
+        "ɤ > o",
+        "o epenthesis in the cluster mj"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0612+cmp:r0128+r0106",
+        "ipa": "klasfank",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 2,
+        "protoForm": "kelaʃəfank",
+        "protoStage": "surtan"
+      },
+      "gloss": "sleep",
+      "ipa": "kalaʃafan",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "kalashafan",
+      "steps": [
+        "s > ʃ",
+        "a epenthesis in the cluster kl",
+        "a epenthesis in the cluster ʃf",
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0084+INTENS@-4403",
+        "ipa": "sawo̞fɤ̞ː",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 6,
+        "protoForm": "sawo̞fre",
+        "protoStage": "surtan"
+      },
+      "gloss": "bite",
+      "ipa": "ʃawofo",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "shawofo",
+      "steps": [
+        "s > ʃ",
+        "o̞ > o (length, nasality, tone lost)",
+        "ɤ > o"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0609",
+        "ipa": "kʷo̞lo̞nʃajai",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 11,
+        "protoForm": "kolonkajavi",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "make",
+      "ipa": "kolonʃajai",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "kolonshayai",
+      "steps": [
+        "kʷ > k",
+        "o̞ > o (length, nasality, tone lost)",
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0296",
+        "ipa": "seararineʃearo̞",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 13,
+        "protoForm": "zrarinetrove",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "take",
+      "ipa": "ʃeararineʃearo",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "sheararineshearo",
+      "steps": [
+        "s > ʃ",
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "cognition",
+      "from": {
+        "entry": "r0107",
+        "ipa": "ʃapo˥",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 12,
+        "protoForm": "koaponwi",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "know",
+      "ipa": "ʃapo",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "shapo",
+      "steps": []
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0023",
+        "ipa": "ʃero˥",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 12,
+        "protoForm": "kore",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "not",
+      "ipa": "ʃero",
+      "pos": "neg",
+      "source": "lexifier",
+      "spelling": "shero",
+      "steps": []
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0009",
+        "ipa": "ro̞",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 1,
+        "protoForm": "ro",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "that",
+      "ipa": "ro",
+      "pos": "dem",
+      "source": "lexifier",
+      "spelling": "ro",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0017",
+        "ipa": "rje",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 7,
+        "protoForm": "rit͡ʃe",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "this",
+      "ipa": "reje",
+      "pos": "dem",
+      "source": "lexifier",
+      "spelling": "reye",
+      "steps": [
+        "e epenthesis in the cluster rj"
+      ]
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0006",
+        "ipa": "ʃai",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 7,
+        "protoForm": "kaʃoi",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "I",
+      "ipa": "ʃai",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "shai",
+      "steps": []
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0015",
+        "ipa": "nli˥",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 7,
+        "protoForm": "nilen",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "you (sg)",
+      "ipa": "nili",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "nili",
+      "steps": [
+        "i epenthesis in the cluster nl"
+      ]
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0016",
+        "ipa": "ra",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 11,
+        "protoForm": "ranbon",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "he",
+      "ipa": "ra",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "ra",
+      "steps": []
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0012",
+        "ipa": "si",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 6,
+        "protoForm": "jin",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "we",
+      "ipa": "ʃi",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "shi",
+      "steps": [
+        "s > ʃ"
+      ]
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0003",
+        "ipa": "ʃi˥θ",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 4,
+        "protoForm": "kiθi",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "you (pl)",
+      "ipa": "ʃi",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "shi",
+      "steps": [
+        "θ > f",
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0022",
+        "ipa": "nro̞",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 7,
+        "protoForm": "nravavaom",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "they",
+      "ipa": "noro",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "noro",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster nr"
+      ]
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0036+DIM@-5258",
+        "ipa": "i˥la˥f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 0,
+        "protoForm": "i˥la˥f",
+        "protoStage": "surtan"
+      },
+      "gloss": "woman",
+      "ipa": "ila",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ila",
+      "steps": [
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "society",
+      "from": {
+        "entry": "loan:h-023:r0678",
+        "ipa": "ʃəksərpəl",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 0,
+        "protoForm": "ʃəksərpəl",
+        "protoStage": "old-estijan"
+      },
+      "gloss": "person",
+      "ipa": "ʃəkəʃərpəl",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "shakasharpal",
+      "steps": [
+        "s > ʃ",
+        "ə epenthesis in the cluster kʃ"
+      ]
+    },
+    {
+      "domain": "kinship",
+      "from": {
+        "entry": "r0028+AUG@-5400",
+        "ipa": "naɕoː˥",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 1,
+        "protoForm": "naɕo˥r",
+        "protoStage": "surtan"
+      },
+      "gloss": "child",
+      "ipa": "naɕo",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "nasho",
+      "steps": [
+        "oː > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0026",
+        "ipa": "kʰaxelo̞ː",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 17,
+        "protoForm": "taɡodidalus",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "dog",
+      "ipa": "kaɕelo",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "kashelo",
+      "steps": [
+        "kʰ > k",
+        "x > ɕ",
+        "o̞ː > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0047+DIM",
+        "ipa": "aʃeʃʃppə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 16,
+        "protoForm": "hakidhirsitba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "fish",
+      "ipa": "aʃeʃəpə",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "asheshapa",
+      "steps": [
+        "ʃʃ > ʃ",
+        "pp > p",
+        "ə epenthesis in the cluster ʃp"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0145+DIM",
+        "ipa": "ɕo̞lejo˥f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 17,
+        "protoForm": "denlivofu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "water",
+      "ipa": "ɕolejo",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "sholeyo",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "cmp:r0257+r0162",
+        "ipa": "haʃalnri",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 2,
+        "protoForm": "hakalnri",
+        "protoStage": "yvian"
+      },
+      "gloss": "fire",
+      "ipa": "haʃaliniri",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "hashaliniri",
+      "steps": [
+        "i epenthesis in the cluster lnr",
+        "i epenthesis in the cluster lnr"
+      ]
+    },
+    {
+      "domain": "dwelling",
+      "from": {
+        "entry": "r0254",
+        "ipa": "ri˥h",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 2,
+        "protoForm": "rihi",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "house",
+      "ipa": "ri",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ri",
+      "steps": [
+        "final h lost"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0033+ADJDIM@-5343",
+        "ipa": "ʃino̞",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 2,
+        "protoForm": "kino̞",
+        "protoStage": "surtan"
+      },
+      "gloss": "big",
+      "ipa": "ʃino",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "shino",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "perception",
+      "from": {
+        "entry": "r0231~good",
+        "ipa": "paealk",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 8,
+        "protoForm": "padelkvi",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "good",
+      "ipa": "paeal",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "paeal",
+      "steps": [
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:r0033+r0046",
+        "ipa": "ni",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 0,
+        "protoForm": "ni",
+        "protoStage": "surtan"
+      },
+      "gloss": "small",
+      "ipa": "ni",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "ni",
+      "steps": []
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0228~bird",
+        "ipa": "ʃe",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 10,
+        "protoForm": "siɡi",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "bird",
+      "ipa": "ʃe",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "she",
+      "steps": []
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0208",
+        "ipa": "suhi˥k",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 5,
+        "protoForm": "suhita",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "and",
+      "ipa": "ʃuhi",
+      "pos": "conj",
+      "source": "lexifier",
+      "spelling": "shuhi",
+      "steps": [
+        "s > ʃ",
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "cmp:r0216+r0206",
+        "ipa": "frafo̞",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 2,
+        "protoForm": "fearaafo̞",
+        "protoStage": "surtan"
+      },
+      "gloss": "in",
+      "ipa": "farafo",
+      "pos": "adp",
+      "source": "lexifier",
+      "spelling": "farafo",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "a epenthesis in the cluster fr"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0210",
+        "ipa": "kfo̞mʲaksije",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 15,
+        "protoForm": "kvomaaksinezaz",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "at",
+      "ipa": "kofomakiʃije",
+      "pos": "adp",
+      "source": "lexifier",
+      "spelling": "kofomakishiye",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "mʲ > m",
+        "s > ʃ",
+        "o epenthesis in the cluster kf",
+        "i epenthesis in the cluster kʃ"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0216",
+        "ipa": "fearaa",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 9,
+        "protoForm": "varbea",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "with",
+      "ipa": "fearaa",
+      "pos": "adp",
+      "source": "lexifier",
+      "spelling": "fearaa",
+      "steps": []
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0734",
+        "ipa": "lakkʷoː˥",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 7,
+        "protoForm": "laktori",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "for",
+      "ipa": "lako",
+      "pos": "adp",
+      "source": "lexifier",
+      "spelling": "lako",
+      "steps": [
+        "kʷ > k",
+        "oː > o (length, nasality, tone lost)",
+        "kk > k"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0005",
+        "ipa": "kʷo̞",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 6,
+        "protoForm": "kod",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "who",
+      "ipa": "ko",
+      "pos": "interrog",
+      "source": "lexifier",
+      "spelling": "ko",
+      "steps": [
+        "kʷ > k",
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0019",
+        "ipa": "ʃarearawiː˥",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 12,
+        "protoForm": "tanrerawira",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "what",
+      "ipa": "ʃarearawi",
+      "pos": "interrog",
+      "source": "lexifier",
+      "spelling": "sharearawi",
+      "steps": [
+        "iː > i (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0021",
+        "ipa": "rəra˥",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 8,
+        "protoForm": "raren",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "where",
+      "ipa": "rəra",
+      "pos": "interrog",
+      "source": "lexifier",
+      "spelling": "rara",
+      "steps": []
+    },
+    {
+      "domain": "time",
+      "from": {
+        "entry": "r0002",
+        "ipa": "ɗsilip",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 14,
+        "protoForm": "dd͡ʒiribri",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "when",
+      "ipa": "niʃili",
+      "pos": "interrog",
+      "source": "lexifier",
+      "spelling": "nishili",
+      "steps": [
+        "ɗ > n",
+        "s > ʃ",
+        "i epenthesis in the cluster nʃ",
+        "final p lost"
+      ]
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0000",
+        "ipa": "kʷo̞s",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 6,
+        "protoForm": "toʃ",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "here",
+      "ipa": "ko",
+      "pos": "adv",
+      "source": "lexifier",
+      "spelling": "ko",
+      "steps": [
+        "kʷ > k",
+        "o̞ > o (length, nasality, tone lost)",
+        "s > ʃ",
+        "final ʃ lost"
+      ]
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0001",
+        "ipa": "falai",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 1,
+        "protoForm": "valai",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "all",
+      "ipa": "falai",
+      "pos": "quant",
+      "source": "lexifier",
+      "spelling": "falai",
+      "steps": []
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0007",
+        "ipa": "na",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 0,
+        "protoForm": "na",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "two",
+      "ipa": "na",
+      "pos": "num",
+      "source": "lexifier",
+      "spelling": "na",
+      "steps": []
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0008",
+        "ipa": "sera˥",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 14,
+        "protoForm": "zero",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "there",
+      "ipa": "ʃera",
+      "pos": "adv",
+      "source": "lexifier",
+      "spelling": "shera",
+      "steps": [
+        "s > ʃ"
+      ]
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0010",
+        "ipa": "ɗo̞ʃa",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 12,
+        "protoForm": "dotaŋra",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "four",
+      "ipa": "noʃa",
+      "pos": "num",
+      "source": "lexifier",
+      "spelling": "nosha",
+      "steps": [
+        "ɗ > n",
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0014",
+        "ipa": "so̞",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 8,
+        "protoForm": "ʒot",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "one",
+      "ipa": "ʃo",
+      "pos": "num",
+      "source": "lexifier",
+      "spelling": "sho",
+      "steps": [
+        "s > ʃ",
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0018",
+        "ipa": "li",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 0,
+        "protoForm": "li",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "many",
+      "ipa": "li",
+      "pos": "quant",
+      "source": "lexifier",
+      "spelling": "li",
+      "steps": []
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0020",
+        "ipa": "hah",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 2,
+        "protoForm": "hahna",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "some",
+      "ipa": "ha",
+      "pos": "quant",
+      "source": "lexifier",
+      "spelling": "ha",
+      "steps": [
+        "final h lost"
+      ]
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0024",
+        "ipa": "i",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 2,
+        "protoForm": "ir",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "few",
+      "ipa": "i",
+      "pos": "quant",
+      "source": "lexifier",
+      "spelling": "i",
+      "steps": []
+    },
+    {
+      "domain": "kinship",
+      "from": {
+        "entry": "r0029+DIM@-1988",
+        "ipa": "ɕaɸə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 0,
+        "protoForm": "ɕaɸə",
+        "protoStage": "oyreains"
+      },
+      "gloss": "father",
+      "ipa": "ɕafə",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "shafa",
+      "steps": [
+        "ɸ > f"
+      ]
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0029",
+        "ipa": "laʔ",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 15,
+        "protoForm": "levanzan",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "man (male)",
+      "ipa": "la",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "la",
+      "steps": [
+        "ʔ > h",
+        "final h lost"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0030",
+        "ipa": "hi",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 7,
+        "protoForm": "xino",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "heavy",
+      "ipa": "hi",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "hi",
+      "steps": []
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0031",
+        "ipa": "paupaa",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 9,
+        "protoForm": "poavupavazas",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "five",
+      "ipa": "paupaa",
+      "pos": "num",
+      "source": "lexifier",
+      "spelling": "paupaa",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0043",
+        "ipa": "lwe",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 4,
+        "protoForm": "luzee",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "wide",
+      "ipa": "lewe",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "lewe",
+      "steps": [
+        "e epenthesis in the cluster lw"
+      ]
+    },
+    {
+      "domain": "kinship",
+      "from": {
+        "entry": "r0047",
+        "ipa": "riʃi˥",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 7,
+        "protoForm": "rikima",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "wife",
+      "ipa": "riʃi",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "rishi",
+      "steps": []
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0057",
+        "ipa": "lealal",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 2,
+        "protoForm": "lelal",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "grass",
+      "ipa": "lealal",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "lealal",
+      "steps": []
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0059",
+        "ipa": "aja˥k",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 5,
+        "protoForm": "arjatir",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "fruit",
+      "ipa": "aja",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "aya",
+      "steps": [
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0062",
+        "ipa": "so̞kʷo̞f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 5,
+        "protoForm": "zokof",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "fat",
+      "ipa": "ʃoko",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "shoko",
+      "steps": [
+        "s > ʃ",
+        "o̞ > o (length, nasality, tone lost)",
+        "kʷ > k",
+        "o̞ > o (length, nasality, tone lost)",
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "food",
+      "from": {
+        "entry": "r0052+DIM",
+        "ipa": "pʰuppə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 12,
+        "protoForm": "butulba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "meat",
+      "ipa": "pupə",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "pupa",
+      "steps": [
+        "pʰ > p",
+        "pp > p"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0067",
+        "ipa": "la˥k",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 2,
+        "protoForm": "laka",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "head",
+      "ipa": "la",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "la",
+      "steps": [
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0078",
+        "ipa": "fero̞je˥h",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 12,
+        "protoForm": "voreha",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "spit",
+      "ipa": "feroje",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "feroye",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "final h lost"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0081",
+        "ipa": "a",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 0,
+        "protoForm": "a",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "back",
+      "ipa": "a",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "a",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0086",
+        "ipa": "rai",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 3,
+        "protoForm": "rezavi",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "heart",
+      "ipa": "rai",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "rai",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0087",
+        "ipa": "ɕaliɗ",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 7,
+        "protoForm": "dalidsa",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "breathe",
+      "ipa": "ɕalin",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "shalin",
+      "steps": [
+        "ɗ > n"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0094",
+        "ipa": "nina",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 7,
+        "protoForm": "nisnabo",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "vomit",
+      "ipa": "nina",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "nina",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0105",
+        "ipa": "pywi",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 6,
+        "protoForm": "puwini",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "hit",
+      "ipa": "piwi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "piwi",
+      "steps": [
+        "y > i"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0121",
+        "ipa": "faʃiʃa",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 9,
+        "protoForm": "vatikazam",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "fight",
+      "ipa": "faʃiʃa",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "fashisha",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0123",
+        "ipa": "felo̞",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 10,
+        "protoForm": "fonla",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "hunt",
+      "ipa": "felo",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "felo",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0130",
+        "ipa": "ruθaː˥",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 3,
+        "protoForm": "ruθara",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "hold",
+      "ipa": "rufa",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "rufa",
+      "steps": [
+        "θ > f",
+        "aː > a (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0139",
+        "ipa": "t͡ɕĩmmnuɸə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 15,
+        "protoForm": "dojermaroba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "rub",
+      "ipa": "ɕimnufə",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "shimnufa",
+      "steps": [
+        "t͡ɕ > ɕ",
+        "ĩ > i (length, nasality, tone lost)",
+        "ɸ > f",
+        "mm > m"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0140",
+        "ipa": "fisf",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 5,
+        "protoForm": "viʃfu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "push",
+      "ipa": "fi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "fi",
+      "steps": [
+        "s > ʃ",
+        "final ʃf lost"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0143",
+        "ipa": "panlara",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 16,
+        "protoForm": "baŋlarados",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "swell",
+      "ipa": "panlara",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "panlara",
+      "steps": []
+    },
+    {
+      "domain": "weather",
+      "from": {
+        "entry": "r0156",
+        "ipa": "ʃealo̞",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 7,
+        "protoForm": "tol",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "ice",
+      "ipa": "ʃealo",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "shealo",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "colour",
+      "from": {
+        "entry": "r0170",
+        "ipa": "ipearikʷu˥p",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 9,
+        "protoForm": "ipriɡupu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "yellow",
+      "ipa": "ipeariku",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "ipeariku",
+      "steps": [
+        "kʷ > k",
+        "final p lost"
+      ]
+    },
+    {
+      "domain": "time",
+      "from": {
+        "entry": "r0181",
+        "ipa": "hu",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 0,
+        "protoForm": "hu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "day",
+      "ipa": "hu",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "hu",
+      "steps": []
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0204",
+        "ipa": "sa˥f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 9,
+        "protoForm": "ʒafan",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "because",
+      "ipa": "ʃa",
+      "pos": "conj",
+      "source": "lexifier",
+      "spelling": "sha",
+      "steps": [
+        "s > ʃ",
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0209",
+        "ipa": "niai",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 4,
+        "protoForm": "niʒabi",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "if",
+      "ipa": "niai",
+      "pos": "conj",
+      "source": "lexifier",
+      "spelling": "niai",
+      "steps": []
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0234~animal",
+        "ipa": "ɗypii",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 5,
+        "protoForm": "dupii",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "animal",
+      "ipa": "nipii",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "nipii",
+      "steps": [
+        "ɗ > n",
+        "y > i"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0239~tree",
+        "ipa": "ʃjo̞",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 7,
+        "protoForm": "tisao",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "tree",
+      "ipa": "ʃojo",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "shoyo",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster ʃj"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0258~die",
+        "ipa": "t͡ʃeari",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 5,
+        "protoForm": "tir",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "die",
+      "ipa": "ʃeari",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "sheari",
+      "steps": [
+        "t͡ʃ > ʃ"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "cmp:r0162+r0169+DIM@-2638+DIM@1129",
+        "ipa": "nrikɳa˥fa˥f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 0,
+        "protoForm": "nrikɳa˥fa˥f",
+        "protoStage": "estijan"
+      },
+      "gloss": "ash",
+      "ipa": "nirikaɳafa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "nirikanafa",
+      "steps": [
+        "i epenthesis in the cluster nr",
+        "a epenthesis in the cluster kɳ",
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0071+DIM@-4688",
+        "ipa": "ʃija˥f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 2,
+        "protoForm": "kija˥f",
+        "protoStage": "surtan"
+      },
+      "gloss": "bark",
+      "ipa": "ʃija",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "shiya",
+      "steps": [
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0088+COLL+DIM@-806",
+        "ipa": "fiʔiʃjenʃa˥f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 2,
+        "protoForm": "fiʔikjenka˥f",
+        "protoStage": "yvian"
+      },
+      "gloss": "belly",
+      "ipa": "fihiʃejenʃa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "fihisheyensha",
+      "steps": [
+        "ʔ > h",
+        "e epenthesis in the cluster ʃj",
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "colour",
+      "from": {
+        "entry": "r0195+ADJDIM@-2040",
+        "ipa": "ʃiraʃealaθje",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 3,
+        "protoForm": "kirakealaθje̞",
+        "protoStage": "surtan"
+      },
+      "gloss": "black",
+      "ipa": "ʃiraʃealafeje",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "shirashealafeye",
+      "steps": [
+        "θ > f",
+        "e epenthesis in the cluster fj"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0061+COLL+AUG@-828",
+        "ipa": "nafaʃje˥k",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 3,
+        "protoForm": "nafakje̞˥k",
+        "protoStage": "yvian"
+      },
+      "gloss": "blood",
+      "ipa": "nafaʃeje",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "nafasheye",
+      "steps": [
+        "e epenthesis in the cluster ʃj",
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0085+INTENS@-4375",
+        "ipa": "ɕe̞ː",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 8,
+        "protoForm": "d͡ʒe̞re",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "blow",
+      "ipa": "ɕe",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "she",
+      "steps": [
+        "e̞ː > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "colour",
+      "from": {
+        "entry": "r0195+ADJDIM@-2040~blue",
+        "ipa": "ʃiraʃealaθje",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 3,
+        "protoForm": "kirakealaθje̞",
+        "protoStage": "surtan"
+      },
+      "gloss": "blue",
+      "ipa": "ʃiraʃealafeje",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "shirashealafeye",
+      "steps": [
+        "θ > f",
+        "e epenthesis in the cluster fj"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0053+DIM@860",
+        "ipa": "ljeʔa˥f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 0,
+        "protoForm": "ljeʔa˥f",
+        "protoStage": "estijan"
+      },
+      "gloss": "bone",
+      "ipa": "lejeha",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "leyeha",
+      "steps": [
+        "ʔ > h",
+        "e epenthesis in the cluster lj",
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "kinship",
+      "from": {
+        "entry": "cmp:r0221+r0682",
+        "ipa": "kmʲinra",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "boy",
+      "ipa": "kiminra",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "kiminra",
+      "steps": [
+        "mʲ > m",
+        "i epenthesis in the cluster km"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "cmp:r0081+r0089+DIM@-4318",
+        "ipa": "asa˥f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 0,
+        "protoForm": "asa˥f",
+        "protoStage": "yvian"
+      },
+      "gloss": "breast",
+      "ipa": "aʃa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "asha",
+      "steps": [
+        "s > ʃ",
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "loan:h-023:cmp:r0128+r0153",
+        "ipa": "jaro˥l",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 0,
+        "protoForm": "jaro˥l",
+        "protoStage": "old-estijan"
+      },
+      "gloss": "burn",
+      "ipa": "jarol",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "yarol",
+      "steps": []
+    },
+    {
+      "domain": "weather",
+      "from": {
+        "entry": "loan:h-023:r0165+DIM@-1717",
+        "ipa": "mwo̞ffi",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 0,
+        "protoForm": "mwo̞ffi",
+        "protoStage": "old-estijan"
+      },
+      "gloss": "cloud",
+      "ipa": "mowofi",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "mowofi",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "ff > f",
+        "o epenthesis in the cluster mw"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:loan:h-023:r0176+r0194+ADJDIM@-2068",
+        "ipa": "no˥ʃʃilo̞",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 0,
+        "protoForm": "no˥ʃʃilo̞",
+        "protoStage": "estijan"
+      },
+      "gloss": "cold",
+      "ipa": "noʃilo",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "noshilo",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "ʃʃ > ʃ"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0116+INTENS@-3634",
+        "ipa": "ɗulailm",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 2,
+        "protoForm": "ɗulailmre",
+        "protoStage": "surtan"
+      },
+      "gloss": "cut",
+      "ipa": "nulail",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "nulail",
+      "steps": [
+        "ɗ > n",
+        "final m lost"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:loan:h-023:r0176+r0747",
+        "ipa": "no˥ʃmʲa",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "dangerous",
+      "ipa": "noʃama",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "noshama",
+      "steps": [
+        "mʲ > m",
+        "a epenthesis in the cluster ʃm"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0612+r0115+INTENS",
+        "ipa": "klafru˥",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 1,
+        "protoForm": "kelaferu˥",
+        "protoStage": "surtan"
+      },
+      "gloss": "dig",
+      "ipa": "kalafuru",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "kalafuru",
+      "steps": [
+        "a epenthesis in the cluster kl",
+        "u epenthesis in the cluster fr"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:cmp:r0033+r0046+r0183+ADJDIM@-2353",
+        "ipa": "nʃimʲk",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 13,
+        "protoForm": "nikimʲak",
+        "protoStage": "surtan"
+      },
+      "gloss": "dirty",
+      "ipa": "niʃim",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "nishim",
+      "steps": [
+        "mʲ > m",
+        "i epenthesis in the cluster nʃ",
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0081",
+        "ipa": "pʰanə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 15,
+        "protoForm": "bidardhoni",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "drink",
+      "ipa": "panə",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "pana",
+      "steps": [
+        "pʰ > p"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:cmp:r0033+r0046+r0177+ADJDIM+ADJDIM@642",
+        "ipa": "ʃiniʃii",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 0,
+        "protoForm": "ʃiniʃii",
+        "protoStage": "middle-estijan"
+      },
+      "gloss": "dry",
+      "ipa": "ʃiniʃii",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "shinishii",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0192+ADJDIM",
+        "ipa": "ʃiha",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 5,
+        "protoForm": "tihaza",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "dull",
+      "ipa": "ʃiha",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "shiha",
+      "steps": []
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "cmp:loan:h-023:r0488+r0152+DIM@902",
+        "ipa": "wfɤ̞lfa˥f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 1,
+        "protoForm": "wo̞fɤ̞lfa˥f",
+        "protoStage": "estijan"
+      },
+      "gloss": "dust",
+      "ipa": "wofolfa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "wofolfa",
+      "steps": [
+        "ɤ > o",
+        "o epenthesis in the cluster wf",
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0065+DIM",
+        "ipa": "ra˥f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 7,
+        "protoForm": "roʃafu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "ear",
+      "ipa": "ra",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ra",
+      "steps": [
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0171+DIM@-2609",
+        "ipa": "ra˥pa˥f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 3,
+        "protoForm": "ra˥pa˥f",
+        "protoStage": "surtan"
+      },
+      "gloss": "earth",
+      "ipa": "rapa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "rapa",
+      "steps": [
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "food",
+      "from": {
+        "entry": "r0069+DIM@-4745",
+        "ipa": "ɕafo̞ha˥ʃa˥f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 2,
+        "protoForm": "ɕafo̞ha˥ka˥f",
+        "protoStage": "surtan"
+      },
+      "gloss": "egg",
+      "ipa": "ɕafohaʃa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "shafohasha",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0060+DIM@881",
+        "ipa": "niina˥f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 0,
+        "protoForm": "niina˥f",
+        "protoStage": "estijan"
+      },
+      "gloss": "eye",
+      "ipa": "niina",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "niina",
+      "steps": [
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0129+INTENS@-3321",
+        "ipa": "pham",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 5,
+        "protoForm": "ɓhamre",
+        "protoStage": "surtan"
+      },
+      "gloss": "fall",
+      "ipa": "paham",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "paham",
+      "steps": [
+        "a epenthesis in the cluster ph"
+      ]
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0187+ADJDIM@-913",
+        "ipa": "ʃiru",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 2,
+        "protoForm": "kiru",
+        "protoStage": "yvian"
+      },
+      "gloss": "far",
+      "ipa": "ʃiru",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "shiru",
+      "steps": []
+    },
+    {
+      "domain": "cognition",
+      "from": {
+        "entry": "cmp:loan:h-023:r0604+cmp:r0285+r0124+INTENS@-3464",
+        "ipa": "ɕnipaː",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 1,
+        "protoForm": "ɕa˥nipaː",
+        "protoStage": "estijan"
+      },
+      "gloss": "fear",
+      "ipa": "ɕinipa",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "shinipa",
+      "steps": [
+        "aː > a (length, nasality, tone lost)",
+        "i epenthesis in the cluster ɕn"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0054+DIM@-4945",
+        "ipa": "ʃari˥la˥f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 2,
+        "protoForm": "kari˥la˥f",
+        "protoStage": "surtan"
+      },
+      "gloss": "feather",
+      "ipa": "ʃarila",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "sharila",
+      "steps": [
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0098+DIM@-4090",
+        "ipa": "li˥ra˥f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 0,
+        "protoForm": "li˥ra˥f",
+        "protoStage": "surtan"
+      },
+      "gloss": "fingernail",
+      "ipa": "lira",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "lira",
+      "steps": [
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0149+INTENS@-2979",
+        "ipa": "phaː",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 3,
+        "protoForm": "ɓhare",
+        "protoStage": "surtan"
+      },
+      "gloss": "float",
+      "ipa": "paha",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "paha",
+      "steps": [
+        "aː > a (length, nasality, tone lost)",
+        "a epenthesis in the cluster ph"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0141+INTENS",
+        "ipa": "fanaː˥",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 9,
+        "protoForm": "vavoŋare",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "flow",
+      "ipa": "fana",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "fana",
+      "steps": [
+        "aː > a (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "cmp:r0051+ADJZ+r0056",
+        "ipa": "əʃekʰʃa",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 0,
+        "protoForm": "əʃekʰʃa",
+        "protoStage": "ayrean"
+      },
+      "gloss": "flower",
+      "ipa": "əʃekaʃa",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "ashekasha",
+      "steps": [
+        "kʰ > k",
+        "a epenthesis in the cluster kʃ"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0108+INTENS",
+        "ipa": "θearaː˥",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 6,
+        "protoForm": "θrare",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "fly",
+      "ipa": "feara",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "feara",
+      "steps": [
+        "θ > f",
+        "aː > a (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0082+DIM@-4460",
+        "ipa": "ʃearo˥ha˥f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 2,
+        "protoForm": "kearo˥ha˥f",
+        "protoStage": "surtan"
+      },
+      "gloss": "foot",
+      "ipa": "ʃearoha",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "shearoha",
+      "steps": [
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0050+DIM@-1104",
+        "ipa": "saja˥f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 0,
+        "protoForm": "saja˥f",
+        "protoStage": "yvian"
+      },
+      "gloss": "forest",
+      "ipa": "ʃaja",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "shaya",
+      "steps": [
+        "s > ʃ",
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "weather",
+      "from": {
+        "entry": "r0132+INTENS@-3264",
+        "ipa": "njehe̞ː",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 7,
+        "protoForm": "ne̞hre",
+        "protoStage": "surtan"
+      },
+      "gloss": "freeze",
+      "ipa": "nejehe",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "neyehe",
+      "steps": [
+        "e̞ː > e (length, nasality, tone lost)",
+        "e epenthesis in the cluster nj"
+      ]
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "cmp:loan:h-043:loan:h-019:r0237+r0241",
+        "ipa": "nawʃa",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 0,
+        "protoForm": "nawʃa",
+        "protoStage": "ayrean"
+      },
+      "gloss": "goat",
+      "ipa": "nawaʃa",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "nawasha",
+      "steps": [
+        "a epenthesis in the cluster wʃ"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0099+DIM@-4062",
+        "ipa": "ʃi˥ha˥f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 2,
+        "protoForm": "ki˥ha˥f",
+        "protoStage": "surtan"
+      },
+      "gloss": "guts",
+      "ipa": "ʃiha",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "shiha",
+      "steps": [
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0070+AUG",
+        "ipa": "nu˥",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 12,
+        "protoForm": "navurmin",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "hair",
+      "ipa": "nu",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "nu",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0096+DIM",
+        "ipa": "reje˥fy",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 10,
+        "protoForm": "resnefu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "hand",
+      "ipa": "rejefi",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "reyefi",
+      "steps": [
+        "y > i"
+      ]
+    },
+    {
+      "domain": "perception",
+      "from": {
+        "entry": "r0117+INTENS@-3606",
+        "ipa": "ɕimpe̞ː",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 6,
+        "protoForm": "ɕimpre",
+        "protoStage": "surtan"
+      },
+      "gloss": "hear",
+      "ipa": "ɕimpe",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "shimpe",
+      "steps": [
+        "e̞ː > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0052+DIM",
+        "ipa": "ɕat͡ʃa˥f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 7,
+        "protoForm": "datafu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "horn",
+      "ipa": "ɕaʃa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "shasha",
+      "steps": [
+        "t͡ʃ > ʃ",
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:loan:h-023:r0288+r0727",
+        "ipa": "jəmla",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "hot",
+      "ipa": "jəmla",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "yamla",
+      "steps": []
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "cmp:r0005+r0004",
+        "ipa": "kʷo̞sa",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 1,
+        "protoForm": "ko̞sa",
+        "protoStage": "yvian"
+      },
+      "gloss": "how",
+      "ipa": "koʃa",
+      "pos": "interrog",
+      "source": "lexifier",
+      "spelling": "kosha",
+      "steps": [
+        "kʷ > k",
+        "o̞ > o (length, nasality, tone lost)",
+        "s > ʃ"
+      ]
+    },
+    {
+      "domain": "kinship",
+      "from": {
+        "entry": "cmp:r0368+r0044+DIM@-5144",
+        "ipa": "ʃjek",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 4,
+        "protoForm": "kjeka˥f",
+        "protoStage": "surtan"
+      },
+      "gloss": "husband",
+      "ipa": "ʃeje",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "sheye",
+      "steps": [
+        "e epenthesis in the cluster ʃj",
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0612+r0119+INTENS@-3549",
+        "ipa": "ʃlahje̞ː",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 1,
+        "protoForm": "ʃelahje̞ː",
+        "protoStage": "middle-estijan"
+      },
+      "gloss": "kill",
+      "ipa": "ʃalaheje",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "shalaheye",
+      "steps": [
+        "e̞ː > e (length, nasality, tone lost)",
+        "a epenthesis in the cluster ʃl",
+        "e epenthesis in the cluster hj"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0083+DIM@-4432",
+        "ipa": "paːjeʃsa˥f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 10,
+        "protoForm": "ɓearje̞ke̞sa˥f",
+        "protoStage": "surtan"
+      },
+      "gloss": "knee",
+      "ipa": "pajeʃa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "payesha",
+      "steps": [
+        "aː > a (length, nasality, tone lost)",
+        "s > ʃ",
+        "ʃʃ > ʃ",
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0090+INTENS@-4290",
+        "ipa": "sampe̞ː",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 6,
+        "protoForm": "sampre",
+        "protoStage": "surtan"
+      },
+      "gloss": "laugh",
+      "ipa": "ʃampe",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "shampe",
+      "steps": [
+        "s > ʃ",
+        "e̞ː > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0066+DIM@-4774",
+        "ipa": "sija˥f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 0,
+        "protoForm": "sija˥f",
+        "protoStage": "surtan"
+      },
+      "gloss": "leaf",
+      "ipa": "ʃija",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "shiya",
+      "steps": [
+        "s > ʃ",
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0185+ADJDIM@-2296",
+        "ipa": "ʃifearif",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 2,
+        "protoForm": "kifearif",
+        "protoStage": "surtan"
+      },
+      "gloss": "left (side)",
+      "ipa": "ʃifeari",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "shifeari",
+      "steps": [
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0075+COLL",
+        "ipa": "ʃelo̞k",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 14,
+        "protoForm": "tadoltu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "leg",
+      "ipa": "ʃelo",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "shelo",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "cmp:r0108+r0103",
+        "ipa": "θrano̞",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 6,
+        "protoForm": "θearano̞",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "lie (down)",
+      "ipa": "farano",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "farano",
+      "steps": [
+        "θ > f",
+        "o̞ > o (length, nasality, tone lost)",
+        "a epenthesis in the cluster fr"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0093+DIM",
+        "ipa": "sja˥f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 9,
+        "protoForm": "zidafu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "liver",
+      "ipa": "ʃaja",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "shaya",
+      "steps": [
+        "s > ʃ",
+        "a epenthesis in the cluster ʃj",
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0048+ADJDIM@-5059",
+        "ipa": "ʃinra",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 4,
+        "protoForm": "kinra",
+        "protoStage": "surtan"
+      },
+      "gloss": "long",
+      "ipa": "ʃinra",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "shinra",
+      "steps": []
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0032+COLL+DIM@28",
+        "ipa": "raʃa˥f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 2,
+        "protoForm": "raka˥f",
+        "protoStage": "northern-yvian"
+      },
+      "gloss": "louse",
+      "ipa": "raʃa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "rasha",
+      "steps": [
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "cognition",
+      "from": {
+        "entry": "cmp:loan:h-023:loan:h-012:r0297+r0594",
+        "ipa": "ahikʷu",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "love",
+      "ipa": "ahiku",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "ahiku",
+      "steps": [
+        "kʷ > k"
+      ]
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0042+DIM@-1126",
+        "ipa": "ʃiksa˥f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 2,
+        "protoForm": "kiksa˥f",
+        "protoStage": "yvian"
+      },
+      "gloss": "man (human)",
+      "ipa": "ʃikaʃa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "shikasha",
+      "steps": [
+        "s > ʃ",
+        "a epenthesis in the cluster kʃ",
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "kinship",
+      "from": {
+        "entry": "r0034+DIM@-5315",
+        "ipa": "hilha˥f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 2,
+        "protoForm": "hile̞ha˥f",
+        "protoStage": "surtan"
+      },
+      "gloss": "mother",
+      "ipa": "hilha",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "hilha",
+      "steps": [
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0091+COLL",
+        "ipa": "fu˥k",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 4,
+        "protoForm": "vutu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "mouth",
+      "ipa": "fu",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "fu",
+      "steps": [
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "speech",
+      "from": {
+        "entry": "r0218+DIM@-1897",
+        "ipa": "pa˥ra˥f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 4,
+        "protoForm": "ɓa˥ra˥f",
+        "protoStage": "surtan"
+      },
+      "gloss": "name",
+      "ipa": "para",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "para",
+      "steps": [
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0032",
+        "ipa": "ʃa",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 9,
+        "protoForm": "sed͡ʒazo",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "narrow",
+      "ipa": "ʃa",
+      "pos": "adj",
+      "source": "substrate",
+      "spelling": "sha",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0095+DIM@-4176",
+        "ipa": "siʃiwa˥f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 2,
+        "protoForm": "sikiwa˥f",
+        "protoStage": "surtan"
+      },
+      "gloss": "neck",
+      "ipa": "ʃiʃiwa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "shishiwa",
+      "steps": [
+        "s > ʃ",
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "loan:h-023:loan:h-005:r0186+ADJDIM@-2852",
+        "ipa": "kfo˥pwo̞lwo̞",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 0,
+        "protoForm": "kfo˥pwo̞lwo̞",
+        "protoStage": "old-estijan"
+      },
+      "gloss": "new",
+      "ipa": "kofopowolwo",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "kofopowolwo",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "o̞ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster kf",
+        "o epenthesis in the cluster pw"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0055+DIM",
+        "ipa": "hje˥f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 5,
+        "protoForm": "hefu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "nose",
+      "ipa": "heje",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "heye",
+      "steps": [
+        "e epenthesis in the cluster hj",
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0182+ADJDIM@-2381",
+        "ipa": "ʃiru˥k",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 2,
+        "protoForm": "kiru˥k",
+        "protoStage": "surtan"
+      },
+      "gloss": "old",
+      "ipa": "ʃiru",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "shiru",
+      "steps": [
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0011+ADJDIM",
+        "ipa": "ʃju˥k",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 11,
+        "protoForm": "tisuter",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "other",
+      "ipa": "ʃuju",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "shuyu",
+      "steps": [
+        "u epenthesis in the cluster ʃj",
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0147+INTENS",
+        "ipa": "alə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 11,
+        "protoForm": "vudale",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "play",
+      "ipa": "alə",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "ala",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0612+cmp:r0623+r0138",
+        "ipa": "klafje̞ːje",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 1,
+        "protoForm": "kelafje̞ːje",
+        "protoStage": "surtan"
+      },
+      "gloss": "pull",
+      "ipa": "kalafejeje",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "kalafeyeye",
+      "steps": [
+        "e̞ː > e (length, nasality, tone lost)",
+        "a epenthesis in the cluster kl",
+        "e epenthesis in the cluster fj"
+      ]
+    },
+    {
+      "domain": "weather",
+      "from": {
+        "entry": "loan:sim:areal:classical-bewilojega:surtan:-300:r0159",
+        "ipa": "pihuskʷu",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 3,
+        "protoForm": "pihusaku",
+        "protoStage": "surtan"
+      },
+      "gloss": "rain",
+      "ipa": "pihuʃuku",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "pihushuku",
+      "steps": [
+        "s > ʃ",
+        "kʷ > k",
+        "u epenthesis in the cluster ʃk"
+      ]
+    },
+    {
+      "domain": "colour",
+      "from": {
+        "entry": "r0154+ADJDIM@-2894",
+        "ipa": "ʃisu",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 2,
+        "protoForm": "kisu",
+        "protoStage": "surtan"
+      },
+      "gloss": "red",
+      "ipa": "ʃiʃu",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "shishu",
+      "steps": [
+        "s > ʃ"
+      ]
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0196+ADJDIM",
+        "ipa": "ʃiʃa˥k",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 5,
+        "protoForm": "titata",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "right (side)",
+      "ipa": "ʃiʃa",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "shisha",
+      "steps": [
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0164+DIM@-2752",
+        "ipa": "rasʃija˥f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 2,
+        "protoForm": "raskija˥f",
+        "protoStage": "surtan"
+      },
+      "gloss": "river",
+      "ipa": "raʃija",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "rashiya",
+      "steps": [
+        "s > ʃ",
+        "ʃʃ > ʃ",
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "cmp:r0277+r0155+DIM@-2866",
+        "ipa": "ɕapja˥f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 1,
+        "protoForm": "ɕaɓja˥f",
+        "protoStage": "yvian"
+      },
+      "gloss": "road",
+      "ipa": "ɕapaja",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "shapaya",
+      "steps": [
+        "a epenthesis in the cluster pj",
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0058+AUG",
+        "ipa": "nariknik",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 5,
+        "protoForm": "nariknikso",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "root",
+      "ipa": "narikini",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "narikini",
+      "steps": [
+        "i epenthesis in the cluster kn",
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "tool",
+      "from": {
+        "entry": "r0063+AUG",
+        "ipa": "nra˥",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 5,
+        "protoForm": "narar",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "rope",
+      "ipa": "nara",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "nara",
+      "steps": [
+        "a epenthesis in the cluster nr"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:cmp:r0033+r0046+r0191+ADJDIM@-2153+ADJDIM@1499",
+        "ipa": "ʃinəʃiuw",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "rotten",
+      "ipa": "ʃinəʃiu",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "shinashiu",
+      "steps": [
+        "final w lost"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0193+ADJDIM@-2097",
+        "ipa": "ʃinahali˥p",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 3,
+        "protoForm": "kiŋahali˥p",
+        "protoStage": "surtan"
+      },
+      "gloss": "round",
+      "ipa": "ʃinahali",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "shinahali",
+      "steps": [
+        "final p lost"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0161+DIM@943",
+        "ipa": "sela˥f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 0,
+        "protoForm": "sela˥f",
+        "protoStage": "estijan"
+      },
+      "gloss": "sand",
+      "ipa": "ʃela",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "shela",
+      "steps": [
+        "s > ʃ",
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0612+r0109+INTENS@-3834",
+        "ipa": "klalraː˥",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 1,
+        "protoForm": "kelaləraː˥",
+        "protoStage": "yvian"
+      },
+      "gloss": "scratch",
+      "ipa": "kalalra",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "kalalra",
+      "steps": [
+        "aː > a (length, nasality, tone lost)",
+        "a epenthesis in the cluster kl"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "cmp:r0162+r0167+DIM@-2695",
+        "ipa": "nrilra˥f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 1,
+        "protoForm": "nrila˥ra˥f",
+        "protoStage": "surtan"
+      },
+      "gloss": "sea",
+      "ipa": "nirilra",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "nirilra",
+      "steps": [
+        "i epenthesis in the cluster nr",
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0051+DIM",
+        "ipa": "ɕu˥f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 7,
+        "protoForm": "diufu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "seed",
+      "ipa": "ɕu",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "shu",
+      "steps": [
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0197+ADJDIM@-1983",
+        "ipa": "ʃisa",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 2,
+        "protoForm": "kisa",
+        "protoStage": "surtan"
+      },
+      "gloss": "sharp",
+      "ipa": "ʃiʃa",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "shisha",
+      "steps": [
+        "s > ʃ"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:r0288+r0025+ADJDIM@964",
+        "ipa": "ʃisjesa",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 0,
+        "protoForm": "ʃisjesa",
+        "protoStage": "estijan"
+      },
+      "gloss": "short",
+      "ipa": "ʃiʃejeʃa",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "shisheyesha",
+      "steps": [
+        "s > ʃ",
+        "s > ʃ",
+        "e epenthesis in the cluster ʃj"
+      ]
+    },
+    {
+      "domain": "speech",
+      "from": {
+        "entry": "loan:h-023:r0144+INTENS@-2077",
+        "ipa": "so˥r",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 0,
+        "protoForm": "so˥r",
+        "protoStage": "old-estijan"
+      },
+      "gloss": "sing",
+      "ipa": "ʃor",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "shor",
+      "steps": [
+        "s > ʃ"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0074+DIM@-4631",
+        "ipa": "faje˥mʲa˥f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 2,
+        "protoForm": "faje̞˥ma˥f",
+        "protoStage": "surtan"
+      },
+      "gloss": "skin",
+      "ipa": "fajema",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "fayema",
+      "steps": [
+        "mʲ > m",
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "cmp:r0673+r0174+DIM@-2524",
+        "ipa": "suθje˥k",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 4,
+        "protoForm": "ʃiuθje̞˥ka˥f",
+        "protoStage": "surtan"
+      },
+      "gloss": "sky",
+      "ipa": "ʃufeje",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "shufeye",
+      "steps": [
+        "s > ʃ",
+        "θ > f",
+        "e epenthesis in the cluster fj",
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "perception",
+      "from": {
+        "entry": "r0104+INTENS@-3919",
+        "ipa": "sjekfa",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 4,
+        "protoForm": "sje̞kfaire",
+        "protoStage": "surtan"
+      },
+      "gloss": "smell",
+      "ipa": "ʃejekafa",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "sheyekafa",
+      "steps": [
+        "s > ʃ",
+        "e epenthesis in the cluster ʃj",
+        "a epenthesis in the cluster kf"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "cmp:r0673+r0151+AUG@-2951",
+        "ipa": "snafy",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 3,
+        "protoForm": "siunafiu",
+        "protoStage": "yvian"
+      },
+      "gloss": "smoke",
+      "ipa": "ʃanafi",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "shanafi",
+      "steps": [
+        "s > ʃ",
+        "y > i",
+        "a epenthesis in the cluster ʃn"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:cmp:r0033+r0046+cmp:r0025+r0188",
+        "ipa": "nsark",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 11,
+        "protoForm": "nisara˥k",
+        "protoStage": "surtan"
+      },
+      "gloss": "smooth",
+      "ipa": "naʃar",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "nashar",
+      "steps": [
+        "s > ʃ",
+        "a epenthesis in the cluster nʃ",
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0048",
+        "ipa": "pʰne",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 12,
+        "protoForm": "banidha",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "snake",
+      "ipa": "pene",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "pene",
+      "steps": [
+        "pʰ > p",
+        "e epenthesis in the cluster pn"
+      ]
+    },
+    {
+      "domain": "weather",
+      "from": {
+        "entry": "r0168+AUG",
+        "ipa": "nla˥",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 9,
+        "protoForm": "nabeli",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "snow",
+      "ipa": "nala",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "nala",
+      "steps": [
+        "a epenthesis in the cluster nl"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0612+cmp:r0119+r0114",
+        "ipa": "klahjenu",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 1,
+        "protoForm": "kelahjenu",
+        "protoStage": "surtan"
+      },
+      "gloss": "split",
+      "ipa": "kalahejenu",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "kalaheyenu",
+      "steps": [
+        "a epenthesis in the cluster kl",
+        "e epenthesis in the cluster hj"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0110+INTENS",
+        "ipa": "lafearuilr",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 4,
+        "protoForm": "lafruilre",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "stab",
+      "ipa": "lafearuil",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "lafearuil",
+      "steps": [
+        "final r lost"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "cmp:r0258~die+r0113+INTENS@-3720",
+        "ipa": "t͡ʃearinrjen",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 1,
+        "protoForm": "kearinrjen",
+        "protoStage": "middle-estijan"
+      },
+      "gloss": "stand",
+      "ipa": "ʃearinerejen",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "shearinereyen",
+      "steps": [
+        "t͡ʃ > ʃ",
+        "e epenthesis in the cluster nrj",
+        "e epenthesis in the cluster nrj"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0127+DIM@-3378",
+        "ipa": "raisa˥f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 0,
+        "protoForm": "raisa˥f",
+        "protoStage": "surtan"
+      },
+      "gloss": "star",
+      "ipa": "raiʃa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "raisha",
+      "steps": [
+        "s > ʃ",
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0056+DIM",
+        "ipa": "ʃamo̞mpu",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 9,
+        "protoForm": "kamonfu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "stick",
+      "ipa": "ʃamompu",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "shamompu",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:cmp:r0033+r0046+r0180+ADJDIM@-2410",
+        "ipa": "nʃila",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 13,
+        "protoForm": "nikila",
+        "protoStage": "surtan"
+      },
+      "gloss": "straight",
+      "ipa": "niʃila",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "nishila",
+      "steps": [
+        "i epenthesis in the cluster nʃ"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0077+INTENS",
+        "ipa": "lelaː˥",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 9,
+        "protoForm": "ralre",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "suck",
+      "ipa": "lela",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "lela",
+      "steps": [
+        "aː > a (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "cmp:r0152+PRIV+r0146+DIM@316",
+        "ipa": "fo̞sja˥f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "sun",
+      "ipa": "foʃaja",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "foshaya",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "s > ʃ",
+        "a epenthesis in the cluster ʃj",
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "cmp:r0149+r0101",
+        "ipa": "phans",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 4,
+        "protoForm": "ɓhanuis",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "swim",
+      "ipa": "pahan",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "pahan",
+      "steps": [
+        "s > ʃ",
+        "a epenthesis in the cluster ph",
+        "final ʃ lost"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0068+COLL",
+        "ipa": "ʃaearo̞naha˥k",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 15,
+        "protoForm": "tasrosnaxaʃatu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "tail",
+      "ipa": "ʃaearonaha",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "shaearonaha",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0026+ADJDIM@-5429",
+        "ipa": "ʃifa",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 2,
+        "protoForm": "kifa",
+        "protoStage": "surtan"
+      },
+      "gloss": "thick",
+      "ipa": "ʃifa",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "shifa",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:r0025+r0041+ADJDIM@47",
+        "ipa": "ʃislela",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 2,
+        "protoForm": "kislela",
+        "protoStage": "northern-yvian"
+      },
+      "gloss": "thin",
+      "ipa": "ʃiʃelela",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "shishelela",
+      "steps": [
+        "s > ʃ",
+        "e epenthesis in the cluster ʃl"
+      ]
+    },
+    {
+      "domain": "cognition",
+      "from": {
+        "entry": "r0102+INTENS@-3976",
+        "ipa": "feari",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 3,
+        "protoForm": "fearire",
+        "protoStage": "surtan"
+      },
+      "gloss": "think",
+      "ipa": "feari",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "feari",
+      "steps": []
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "cmp:r0007+r0013",
+        "ipa": "naʃa",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 2,
+        "protoForm": "naka",
+        "protoStage": "yvian"
+      },
+      "gloss": "three",
+      "ipa": "naʃa",
+      "pos": "num",
+      "source": "lexifier",
+      "spelling": "nasha",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0146+INTENS",
+        "ipa": "fuʃə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 9,
+        "protoForm": "vafod͡ʒe",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "throw",
+      "ipa": "fuʃə",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "fusha",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "loan:sim:areal:rterrider:surtan:-800:r0141",
+        "ipa": "ʃi",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 6,
+        "protoForm": "kimi",
+        "protoStage": "surtan"
+      },
+      "gloss": "tie",
+      "ipa": "ʃi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "shi",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0079+DIM@-4517",
+        "ipa": "sje˥ʃa˥f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 3,
+        "protoForm": "sje̞˥ka˥f",
+        "protoStage": "surtan"
+      },
+      "gloss": "tongue",
+      "ipa": "ʃejeʃa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "sheyesha",
+      "steps": [
+        "s > ʃ",
+        "e epenthesis in the cluster ʃj",
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0080+DIM",
+        "ipa": "suʃaʃephenʃilf",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 17,
+        "protoForm": "zukatebhentilfu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "tooth",
+      "ipa": "ʃuʃaʃepehenʃil",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "shushashepehenshil",
+      "steps": [
+        "s > ʃ",
+        "e epenthesis in the cluster ph",
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0137+INTENS",
+        "ipa": "akʷuː˥",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 9,
+        "protoForm": "aʃakure",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "turn",
+      "ipa": "aku",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "aku",
+      "steps": [
+        "kʷ > k",
+        "uː > u (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0111+INTENS@-3777",
+        "ipa": "lealu˥hɤ̞ː",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 6,
+        "protoForm": "lealu˥hre",
+        "protoStage": "surtan"
+      },
+      "gloss": "walk",
+      "ipa": "lealuho",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "lealuho",
+      "steps": [
+        "ɤ > o"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0199+ADJDIM@-1926",
+        "ipa": "ʃiphweksia",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 4,
+        "protoForm": "kiɓhwe̞ksia",
+        "protoStage": "surtan"
+      },
+      "gloss": "warm",
+      "ipa": "ʃipehewekiʃia",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "shipehewekishia",
+      "steps": [
+        "s > ʃ",
+        "e epenthesis in the cluster phw",
+        "e epenthesis in the cluster phw",
+        "i epenthesis in the cluster kʃ"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0612+r0135+INTENS@-3207",
+        "ipa": "klafje̞ː",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 1,
+        "protoForm": "kelafje̞ː",
+        "protoStage": "surtan"
+      },
+      "gloss": "wash",
+      "ipa": "kalafeje",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "kalafeye",
+      "steps": [
+        "e̞ː > e (length, nasality, tone lost)",
+        "a epenthesis in the cluster kl",
+        "e epenthesis in the cluster fj"
+      ]
+    },
+    {
+      "domain": "colour",
+      "from": {
+        "entry": "r0157+ADJDIM@922",
+        "ipa": "ʃimʲak",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 0,
+        "protoForm": "ʃimʲak",
+        "protoStage": "estijan"
+      },
+      "gloss": "white",
+      "ipa": "ʃima",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "shima",
+      "steps": [
+        "mʲ > m",
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "weather",
+      "from": {
+        "entry": "r0166+AUG",
+        "ipa": "najeh",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 5,
+        "protoForm": "naek",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "wind",
+      "ipa": "naje",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "naye",
+      "steps": [
+        "final h lost"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0097+DIM",
+        "ipa": "ri˥f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 2,
+        "protoForm": "rifu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "wing",
+      "ipa": "ri",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ri",
+      "steps": [
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "loan:sim:areal:classical-bewilojega:surtan:-300:r0143",
+        "ipa": "liʃihuhuji",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 2,
+        "protoForm": "likihuhuji",
+        "protoStage": "surtan"
+      },
+      "gloss": "wipe",
+      "ipa": "liʃihuhuji",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "lishihuhuyi",
+      "steps": []
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0039+COLL+DIM@347",
+        "ipa": "nlu˥t͡ʃa˥f",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 1,
+        "protoForm": "nlu˥ka˥f",
+        "protoStage": "old-estijan"
+      },
+      "gloss": "worm",
+      "ipa": "nuluʃa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "nulusha",
+      "steps": [
+        "t͡ʃ > ʃ",
+        "u epenthesis in the cluster nl",
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "agriculture",
+      "from": {
+        "entry": "r0230",
+        "ipa": "ɸaː",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 11,
+        "protoForm": "sed͡ʒiban",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "rice",
+      "ipa": "fa",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "fa",
+      "steps": [
+        "ɸ > f",
+        "aː > a (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0235",
+        "ipa": "ʃaw",
+        "language": "estijan",
+        "name": "Estijan",
+        "parentSteps": 7,
+        "protoForm": "kaavuze",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "chicken",
+      "ipa": "ʃa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "sha",
+      "steps": [
+        "final w lost"
+      ]
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "loan:h-043:loan:h-019:r0237",
+        "ipa": "naw",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 0,
+        "protoForm": "naw",
+        "protoStage": "ayrean"
+      },
+      "gloss": "cow",
+      "ipa": "na",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "na",
+      "steps": [
+        "final w lost"
+      ]
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "cmp:r0228~bird+r0236",
+        "ipa": "ʃkʰəʃa",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 1,
+        "protoForm": "ʃekʰəʃa",
+        "protoStage": "ayrean"
+      },
+      "gloss": "pig",
+      "ipa": "ʃəkəʃa",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "shakasha",
+      "steps": [
+        "kʰ > k",
+        "ə epenthesis in the cluster ʃk"
+      ]
+    }
+  ],
+  "x": 603.0735473632812,
+  "y": 323.0
+}

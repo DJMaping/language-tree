@@ -25,7 +25,6 @@ import { englishName } from '../js/engine/lexicon/placenames.js';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const gaz = JSON.parse(fs.readFileSync(path.join(root, 'data/gazetteer.json'), 'utf8'));
 const DATA = path.join(root, 'tools/renamer/data');
-const slug = (c) => c.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // what each Latin letter can sound like as names are read (any one will do)
 const SOUNDS = { th: ['θ', 'ð', 'tʰ', 't'], ph: ['f', 'pʰ', 'ɸ'], ch: ['tʃ', 'x', 'ʃ', 'k', 'tɕ'], kh: ['x', 'kʰ', 'χ'], gh: ['ɣ', 'ɡ', 'ʁ'],
   dj: ['dʒ', 'ɟ', 'dʑ'], zh: ['ʒ', 'ʐ', 'ʑ'], sh: ['ʃ', 'ɕ', 'ʂ'], qu: ['kw', 'k'], ng: ['ŋ'], c: ['k', 's', 'tʃ'], y: ['j', 'i', 'y'], j: ['dʒ', 'j', 'ʒ', 'ɟ'], q: ['k', 'q'], x: ['ks', 'x', 'ɕ', 'ʃ'], g: ['ɡ'],

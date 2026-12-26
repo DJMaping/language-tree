@@ -41,3 +41,12 @@ tools/renamer/source/
 tools/renamer/autonames/
 tools/renamer/current/
 data/placenames/local/
+
+# Rust workspace build output (engine, translator, sim)
+/target/
+# Rust engine's own store (relics, modern words, donor contact), remade when anything changes
+data/cache/rust/
+
+# What a stopped `andah-engine measures` goes on from; removed when it finishes
+data/cache/measures/
+data/victoria/out/culture_names.merged.csv

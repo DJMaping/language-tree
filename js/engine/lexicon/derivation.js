@@ -26,6 +26,7 @@
 import { wordToIpa, isVowel } from '../features.js';
 import { syllabify, assignStress, isLegalOnset, isLegalCoda } from '../phonology/phonotactics.js';
 import { classOf } from './roots.js';
+import { dict } from '../own.js';
 
 /**
  * The derivational categories, with the source and target word class and a
@@ -41,7 +42,7 @@ import { classOf } from './roots.js';
  * like engine bugs even though the derivation behind them is sound. This is
  * spelling, not linguistics: it exists so the gloss reads as English.
  */
-const IRREGULAR_3SG = { have: 'has', be: 'is', do: 'does', go: 'goes', say: 'says' };
+const IRREGULAR_3SG = dict({ have: 'has', be: 'is', do: 'does', go: 'goes', say: 'says' });
 
 function verb3sg(g) {
     if (IRREGULAR_3SG[g]) return IRREGULAR_3SG[g];

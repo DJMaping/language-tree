@@ -13,8 +13,6 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createProject } from '../js/engine/project.js';
 import { familyInputs } from './world.js';
-import { syllabify } from '../js/engine/phonology/phonotactics.js';
-import { isVowel } from '../js/engine/features.js';
 import { SWADESH_207 } from '../js/engine/lexicon/swadesh.js';
 import { falseFriends } from '../js/engine/lexicon/semantics.js';
 import { orthographicDepth } from '../js/engine/phonology/romanise.js';
@@ -28,22 +26,6 @@ const rootOf = (l) => { let c = l; while (c.parentId) c = byId.get(c.parentId); 
 const PRESENT = doc.config.presentYear;
 
 const H = (t) => console.log(`\n${'═'.repeat(74)}\n${t}\n${'═'.repeat(74)}`);
-
-// --- similarity ------------------------------------------------------------
-function lev(a, b) {
-    const m = a.length, n = b.length;
-    if (!m) return n; if (!n) return m;
-    let prev = Array.from({ length: n + 1 }, (_, j) => j);
-    for (let i = 1; i <= m; i++) {
-        const cur = [i];
-        for (let j = 1; j <= n; j++) {
-            cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-        }
-        prev = cur;
-    }
-    return prev[n];
-}
-const similarity = (a, b) => (a === b ? 1 : 1 - lev(a, b) / Math.max(a.length, b.length));
 
 // --- build every family ----------------------------------------------------
 const families = [];

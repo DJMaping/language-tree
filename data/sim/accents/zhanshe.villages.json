@@ -1,0 +1,125 @@
+{
+ "country": "Zhanshe",
+ "language": "mylanese",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "Anyīra",
+   "ipa": "anʲi˥ra",
+   "meaning": "without otter city",
+   "rank": 2,
+   "population": 0.565,
+   "lon": -124.907,
+   "lat": -30.724
+  },
+  {
+   "name": "Rīkyekī",
+   "ipa": "ri˥kjeki˥",
+   "meaning": "fin temple",
+   "rank": 3,
+   "population": 0.377,
+   "lon": -123.442,
+   "lat": -25.042
+  },
+  {
+   "name": "Nyīsra",
+   "ipa": "nʲi˥sra",
+   "meaning": "city",
+   "rank": 4,
+   "population": 0.282,
+   "lon": -92.384,
+   "lat": -30.668
+  },
+  {
+   "name": "Lakrookī",
+   "ipa": "lakroːki˥",
+   "meaning": "wave temple",
+   "rank": 5,
+   "population": 0.226,
+   "lon": -106.275,
+   "lat": -31.388
+  },
+  {
+   "name": "Emrāy",
+   "ipa": "emra˥j",
+   "meaning": "well",
+   "rank": 6,
+   "population": 0.188,
+   "lon": -100.577,
+   "lat": -34.359
+  },
+  {
+   "name": "Rī",
+   "ipa": "ri˥",
+   "meaning": "house",
+   "rank": 7,
+   "population": 0.161,
+   "lon": -102.23,
+   "lat": -27.503
+  },
+  {
+   "name": "Regāltràsh",
+   "ipa": "reɡa˥lʈa˨ʃ",
+   "meaning": "without spider temple",
+   "rank": 8,
+   "population": 0.141,
+   "lon": -120.504,
+   "lat": -36.328
+  },
+  {
+   "name": "Kyeyechàkh",
+   "ipa": "kjejet͡ʃa˨x",
+   "meaning": "rather landlocked fence",
+   "rank": 9,
+   "population": 0.126,
+   "lon": -109.859,
+   "lat": -28.117
+  },
+  {
+   "name": "Ẽmrāy",
+   "ipa": "ẽmra˥j",
+   "meaning": "well",
+   "rank": 10,
+   "population": 0.113,
+   "lon": -117.644,
+   "lat": -24.052
+  },
+  {
+   "name": "Mī̃nykīkra",
+   "ipa": "mĩ˥nʲki˥kra",
+   "meaning": "berry city",
+   "rank": 11,
+   "population": 0.103,
+   "lon": -114.712,
+   "lat": -31.976
+  },
+  {
+   "name": "Rusyââ",
+   "ipa": "rusʲɑː",
+   "meaning": "market",
+   "rank": 12,
+   "population": 0.094,
+   "lon": -128.527,
+   "lat": -22.909
+  },
+  {
+   "name": "Tarusyââ",
+   "ipa": "tarusʲɑː",
+   "meaning": "Koura market",
+   "rank": 13,
+   "population": 0.087,
+   "lon": -91.341,
+   "lat": -26.281
+  },
+  {
+   "name": "Kworyâ",
+   "ipa": "kʷorʲɑ",
+   "meaning": "bridge",
+   "rank": 14,
+   "population": 0.081,
+   "lon": -105.621,
+   "lat": -22.955
+  }
+ ]
+}

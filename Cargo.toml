@@ -1,0 +1,28 @@
+[workspace]
+resolver = "2"
+members = ["engine", "translator", "sim", "wasm"]
+
+[profile.release]
+opt-level = 3
+debug = false
+lto = "thin"
+
+# js/engine.wasm's build kept with its function names, for profiling it (node --cpu-prof)
+[profile.wasm-fast]
+inherits = "release"
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+debug = false
+strip = false
+
+# The committed WebAssembly (js/engine.wasm). Fast over small since it derives whole languages for the app (Emaran:
+# 3.1 s at opt-level 3, 5.3 s at "z"). See engine/README.md, "WebAssembly".
+[profile.wasm]
+inherits = "release"
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

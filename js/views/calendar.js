@@ -9,12 +9,20 @@ import { esc } from '../views.js';
 import { projectFor, configFor, stateAtYear } from '../lang-project.js';
 import { loadScripts, scriptOf, SCRIPTS_CHANGED } from '../engine/script/use.js';
 import { writeWord, wordSvg } from '../engine/script/write.js';
-import { calendarCustoms, numberWords, monthNames, weekdayNames, dateWords, ENGLISH_MONTHS } from '../engine/lexicon/calendar.js';
+import { calendarCustoms, numberWords, monthNames, weekdayNames, dateWords, oldMonths, ENGLISH_MONTHS } from '../engine/lexicon/calendar.js';
 import { parseWord } from '../engine/features.js';
+import { landsOf } from './proverbs.js';
 import { sayButton } from '../speech.js';
 
 let SCRIPTS = null;
 window.addEventListener(SCRIPTS_CHANGED, () => { SCRIPTS = null; });
+let HOMES;
+async function lands() {
+    if (HOMES === undefined) {
+        try { HOMES = (await (await fetch('data/canon/environment.json', { cache: 'no-store' })).json()).languages || {}; } catch { HOMES = {}; }
+    }
+    return HOMES;
+}
 const yr = (y) => (y < 0 ? `${-y} BFA` : `${y} AFA`);
 const ORDER = { dmy: 'day, month, year', ymd: 'year, month, day (as China, Japan and Hungary)', mdy: 'month, day, year (as the United States)' };
 
@@ -22,6 +30,7 @@ export async function render(el, ctx) {
     const { model, presentYear, state } = ctx;
     if (!SCRIPTS) { el.innerHTML = '<div class="hint">Loading the scripts…</div>'; SCRIPTS = await loadScripts(); }
     const langs = model.languages.filter((l) => configFor(model.familyRootOf.get(l.id), model) && !l.generated && model.familyRootOf.get(l.id) !== 'lastnu').sort((a, b) => a.name.localeCompare(b.name));
+    const L = await lands();
     state.lang ??= model.byId.get('ukhdari') ? 'ukhdari' : langs[0]?.id;
     state.year ??= presentYear;
     state.number ??= 1765;
@@ -53,7 +62,7 @@ export async function render(el, ctx) {
         const st = stateAtYear(project, node.id, year) || project.stateOf(node.id);
         const rootId = model.familyRootOf.get(node.id);
         const customs = calendarCustoms(configFor(rootId, model)?.seed ?? rootId);
-        const sc = scriptOf(SCRIPTS, node.id, year, (x) => model.byId.get(x)?.parentId);
+        const sc = scriptOf(SCRIPTS, node.id, year, (x) => model.byId.get(x)?.parentId, st);
         // in the script: a word-sign script writes each part by its meaning (snow + moon, as Chinese 雪月), the others by sound
         const inScript = (w) => {
             if (!sc || !w?.ipa) return '';
@@ -80,6 +89,8 @@ export async function render(el, ctx) {
         const row = (label, w, extra = '') => `<tr><td>${label}</td><td>${w ? `<b>${esc(w.spelling)}</b>` : '<span class="hint">no word</span>'}</td><td class="ipa">${w ? `/${esc(w.ipa)}/ ${sayButton(w.ipa)}` : ''}</td><td>${w ? inScript(w) : ''}</td>${extra}</tr>`;
         const nums = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 20, 50, 100, 1000, state.number];
         const months = monthNames(st), days = weekdayNames(st, customs);
+        const land = landsOf(model, L, node.id);
+        const old = oldMonths(st, configFor(rootId, model)?.seed ?? rootId, { tropical: !!land?.tropical });
         const date = dateWords(st, customs, state.date);
         out.innerHTML = `<div class="hint">${esc(node.name)} as it stood in ${yr(year)}${sc ? `, written in the ${esc(sc.stage.name)}` : ''}. Its family names the days ${customs.weekdays === 'elements' ? 'for the sun, the moon and the five elements, as China and Japan do' : 'by number, as Hebrew and Portuguese do'}, and writes a date ${ORDER[customs.dateOrder]}.</div>
           <h4 class="ty-head">A date</h4>
@@ -89,7 +100,9 @@ export async function render(el, ctx) {
           <div><h4 class="ty-head">Months</h4><table class="views-table compact"><tr><th></th><th>Name</th><th></th><th>Written</th><th>Meaning</th></tr>
             ${months.map((m) => row(m.english, m.missing ? null : m, `<td class="hint">${esc(m.meaning)}</td>`)).join('')}</table>
           <h4 class="ty-head">Days of the week</h4><table class="views-table compact"><tr><th></th><th>Name</th><th></th><th>Written</th><th>Meaning</th></tr>
-            ${days.map((d, i) => row(String(i + 1), d.missing ? null : d, `<td class="hint">${esc(d.meaning)}</td>`)).join('')}</table></div></div>`;
+            ${days.map((d, i) => row(String(i + 1), d.missing ? null : d, `<td class="hint">${esc(d.meaning)}</td>`)).join('')}</table></div>
+          <div><h4 class="ty-head">The older months: ${esc(old.kind.name)}</h4><div class="hint">Most peoples had a second set of month names beside the weather's. On Earth: ${esc(old.kind.earth)}.</div><table class="views-table compact"><tr><th></th><th>Name</th><th></th><th>Written</th><th>Meaning</th></tr>
+            ${old.months.map((m) => row(m.english, m.missing ? null : m, `<td class="hint">${esc(m.meaning)}</td>`)).join('')}</table></div></div>`;
     } catch (err) {
         out.innerHTML = `<div class="views-empty">${esc(err.message)}</div>`;
         console.error(err);

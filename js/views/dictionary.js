@@ -11,25 +11,29 @@ import { GENDER_LABELS } from '../engine/morphology/gender.js';
 import { classifierOf, classifierWord, CLASSIFIER_CLASSES } from '../engine/morphology/classifiers.js';
 import { loadScripts, scriptOf, wordSvg, SCRIPTS_CHANGED } from '../engine/script/use.js';
 import { writeWord } from '../engine/script/write.js';
-import { shownGloss } from '../engine/lexicon/relabel.js';
+import { shownGloss } from '../gloss.js';
 import { withStress } from '../engine/speech/stress.js';
 import { sayButton } from '../speech.js';
+import { DERIVATIONS } from '../engine/lexicon/derivation.js';
 
 let SCRIPTS = null;   // data/scripts.json, once loaded
 window.addEventListener(SCRIPTS_CHANGED, () => { SCRIPTS = null; });
 
 const PAGE = 120;
-const POS = { n: 'noun', v: 'verb', adj: 'adjective', adv: 'adverb', pron: 'pronoun', num: 'numeral', dem: 'demonstrative', interrog: 'interrogative', quant: 'quantifier', prep: 'adposition', adp: 'adposition', conj: 'conjunction', part: 'particle', clf: 'classifier', art: 'article' };
+export const POS = { n: 'noun', v: 'verb', adj: 'adjective', adv: 'adverb', pron: 'pronoun', num: 'numeral', dem: 'demonstrative', interrog: 'interrogative', quant: 'quantifier', prep: 'adposition', adp: 'adposition', conj: 'conjunction', part: 'particle', clf: 'classifier', art: 'article' };
 
 /** A year as the chart writes it: 850 BFA, 1397 AFA. */
 const yr = (y) => (y < 0 ? `${-y} BFA` : `${y} AFA`);
 
-function originOf(e, state, model) {
+/** What kind of word each ending makes (lexicon/derivation.js). */
+const AFFIX = Object.fromEntries(DERIVATIONS.map((d) => [d.key, d.label]));
+
+export function originOf(e, state, model) {
     // Words for modern things (js/engine/lexicon/modern.js) say how they were made.
     // "don't", "let" and the articles: the words they were made from
-    if ((e.mood || e.article || e.evidential) && e.grammaticalisedFrom) return `from “${e.grammaticalisedFrom.gloss}”${e.grammaticalisedFrom.year != null ? `, c. ${e.grammaticalisedFrom.year}` : ', inherited'}`;
+    if ((e.mood || e.article || e.evidential) && e.grammaticalisedFrom) return `from “${e.grammaticalisedFrom.gloss}”${e.grammaticalisedFrom.year != null ? `, c. ${yr(e.grammaticalisedFrom.year)}` : ', inherited'}`;
     // a numeral classifier: the noun it grew from (morphology/classifiers.js)
-    if (e.classifier && e.grammaticalisedFrom) return `the word “${e.grammaticalisedFrom.gloss}”, a counting word for ${CLASSIFIER_CLASSES[e.classifier]?.label ?? e.classifier}${e.grammaticalisedFrom.year != null ? ` since c. ${e.grammaticalisedFrom.year}` : ''}`;
+    if (e.classifier && e.grammaticalisedFrom) return `the word “${e.grammaticalisedFrom.gloss}”, a counting word for ${CLASSIFIER_CLASSES[e.classifier]?.label ?? e.classifier}${e.grammaticalisedFrom.year != null ? ` since c. ${yr(e.grammaticalisedFrom.year)}` : ''}`;
     // Lastnu's own words (scripts/build-lastnu.js): the source each root came from, or the road a modern word took
     if (e.originText) return e.originText;
     const m = e.modern;
@@ -47,7 +51,11 @@ function originOf(e, state, model) {
     if (e.compoundOf?.incorporated) return `“${e.compoundOf.modifierGloss}” built into “${e.compoundOf.headGloss}” (noun incorporation)`;
     if (e.compoundOf?.numeral) return `built of its numbers: “${e.compoundOf.numeral}”${/twenty/.test(e.compoundOf.numeral) ? ', counting by twenties' : ''}`;
     if (e.compoundOf) return `compound of “${shownGloss(e.compoundOf.modifierGloss)}” + “${shownGloss(e.compoundOf.headGloss)}”`;
-    if (e.derivedFrom) return `derived (${String(e.derivedFrom.affix).toLowerCase()}) from ${e.derivedFrom.base}`;
+    if (e.derivedFrom) {
+        // the base is an entry id (r0192, cmp:r0055+r0081): say the meaning it had, or that it is gone
+        const base = state.entries?.find((x) => x.id === e.derivedFrom.base);
+        return `made from ${base ? `“${shownGloss(base.gloss)}”` : 'an older word'} (${AFFIX[e.derivedFrom.affix] ?? 'with an ending added'})`;
+    }
     const h = state.histories?.get(e.id);
     return h?.protoForm ? `inherited, from *${h.protoForm}` : 'inherited';
 }
@@ -92,8 +100,8 @@ export function render(el, ctx) {
         state.page = Math.min(state.page, pages - 1);
         const slice = hits.slice(state.page * PAGE, state.page * PAGE + PAGE);
         out.innerHTML = `<div class="hint">${hits.length} of ${rows.length} words${pages > 1 ? ` · page ${state.page + 1} of ${pages} <button class="linklike" id="d-prev">‹</button> <button class="linklike" id="d-next">›</button>` : ''}</div>
-          <table class="views-table"><thead><tr><th>Word</th>${script ? `<th>${esc(script.stage.name.replace(/ script( in print)?$/, ''))}</th>` : ''}<th>IPA</th><th>Meaning</th><th>Part of speech</th><th>Origin</th></tr></thead><tbody>
-          ${slice.map((r) => `<tr><td><b>${esc(r.spelling)}</b></td>${script ? `<td style="color:var(--text)">${written(r)}</td>` : ''}<td class="ipa">/${esc(r.ipa)}/ ${sayButton(r.said ?? r.ipa)}</td><td>${esc(r.gloss)}${r.register ? ` <span class="hint">(${esc(r.register)})</span>` : ''}</td><td>${esc(r.pos)}</td><td class="hint">${esc(r.origin)}</td></tr>`).join('')}
+          <table class="views-table dict-table"><thead><tr><th>Word</th>${script ? `<th>${esc(script.stage.name.replace(/ script( in print)?$/, ''))}</th>` : ''}<th>IPA</th><th>Meaning</th><th>Part of speech</th><th>Origin</th></tr></thead><tbody>
+          ${slice.map((r) => `<tr><td class="dc-w"><b>${esc(r.spelling)}</b></td>${script ? `<td class="dc-sc" style="color:var(--text)">${written(r)}</td>` : ''}<td class="ipa dc-ipa">/${esc(r.ipa)}/ ${sayButton(r.said ?? r.ipa)}</td><td class="dc-m">${esc(r.gloss)}${r.register ? ` <span class="hint">(${esc(r.register)})</span>` : ''}</td><td class="dc-pos">${esc(r.pos)}</td><td class="hint dc-or">${esc(r.origin)}</td></tr>`).join('')}
           </tbody></table>`;
         out.querySelector('#d-prev')?.addEventListener('click', () => { state.page = Math.max(0, state.page - 1); fill(); });
         out.querySelector('#d-next')?.addEventListener('click', () => { state.page += 1; fill(); });
@@ -116,7 +124,7 @@ export function render(el, ctx) {
             if (SCRIPTS) {
                 const l = model.byId.get(state.lang);
                 const year = Math.min(presentYear ?? 1765, model.diedOf?.(l) ?? presentYear ?? 1765);
-                script = scriptOf(SCRIPTS, state.lang, year, (x) => model.byId.get(x)?.parentId);
+                script = scriptOf(SCRIPTS, state.lang, year, (x) => model.byId.get(x)?.parentId, st);
             } else loadScripts().then((d) => { if (d && !SCRIPTS) { SCRIPTS = d; if (el.isConnected) render(el, ctx); } });
             rows = st.entries.filter((e) => !e.retired && (!e.paradigm || e.classifier || e.article || e.mood || e.evidential) && e.form?.length).map((e) => ({
                 entry: e,

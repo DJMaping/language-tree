@@ -1,0 +1,134 @@
+{
+ "country": "Niretui and Anulan",
+ "language": "estijan",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Yëxshanënëm",
+   "ipa": "jəɕʃanənəm",
+   "meaning": "tropical field",
+   "rank": 1,
+   "population": 0.8,
+   "lon": -10.256,
+   "lat": 15.855
+  },
+  {
+   "name": "Shyìislòhnrkën",
+   "ipa": "ʃjiː˥slo˥ɳkən",
+   "meaning": "world garden",
+   "rank": 2,
+   "population": 0.4,
+   "lon": -10.461,
+   "lat": 16.049
+  },
+  {
+   "name": "Rëràslòhnrkën",
+   "ipa": "rəra˥slo˥ɳkən",
+   "meaning": "middle garden",
+   "rank": 3,
+   "population": 0.267,
+   "lon": -10.429,
+   "lat": 16.104
+  },
+  {
+   "name": "Këksàxkshèf",
+   "ipa": "kəksa˥ɕkʃe˥f",
+   "meaning": "slopes collectively city",
+   "rank": 4,
+   "population": 0.2,
+   "lon": -10.207,
+   "lat": 15.994
+  },
+  {
+   "name": "Slòhnrkën",
+   "ipa": "slo˥ɳkən",
+   "meaning": "garden",
+   "rank": 5,
+   "population": 0.16,
+   "lon": -10.395,
+   "lat": 16.043
+  },
+  {
+   "name": "Ra",
+   "ipa": "ra",
+   "meaning": "city",
+   "rank": 6,
+   "population": 0.133,
+   "lon": -10.619,
+   "lat": 16.053
+  },
+  {
+   "name": "Lyeilyi",
+   "ipa": "ljeilji",
+   "meaning": "brave house",
+   "rank": 7,
+   "population": 0.114,
+   "lon": -10.298,
+   "lat": 15.998
+  },
+  {
+   "name": "Myenòhfròhx",
+   "ipa": "mjeno˥fro˥ɕ",
+   "meaning": "Zinata fence",
+   "rank": 8,
+   "population": 0.1,
+   "lon": -10.413,
+   "lat": 15.936
+  },
+  {
+   "name": "Yayi",
+   "ipa": "jaji",
+   "meaning": "house",
+   "rank": 9,
+   "population": 0.089,
+   "lon": -10.528,
+   "lat": 15.968
+  },
+  {
+   "name": "Nënëxslòhnrkën",
+   "ipa": "nənəɕslo˥ɳkən",
+   "meaning": "herb garden",
+   "rank": 10,
+   "population": 0.08,
+   "lon": -10.313,
+   "lat": 15.787
+  },
+  {
+   "name": "Nlàkki",
+   "ipa": "nla˥kki",
+   "meaning": "Long Ruto temple",
+   "rank": 11,
+   "population": 0.073,
+   "lon": -10.425,
+   "lat": 15.833
+  },
+  {
+   "name": "Xab'yàf",
+   "ipa": "ɕapja˥f",
+   "meaning": "road",
+   "rank": 12,
+   "population": 0.067,
+   "lon": -10.363,
+   "lat": 15.856
+  },
+  {
+   "name": "Wofơlslòhnrkën",
+   "ipa": "wo̞fɤ̞lslo˥ɳkən",
+   "meaning": "coast garden",
+   "rank": 13,
+   "population": 0.062,
+   "lon": -10.363,
+   "lat": 16.095
+  },
+  {
+   "name": "Pelria",
+   "ipa": "pelria",
+   "meaning": "without road bridge",
+   "rank": 14,
+   "population": 0.057,
+   "lon": -10.254,
+   "lat": 15.921
+  }
+ ]
+}

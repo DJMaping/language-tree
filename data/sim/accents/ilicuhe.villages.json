@@ -1,0 +1,125 @@
+{
+ "country": "Ilicuhe",
+ "language": "easuhuran",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "Th'eieilonihën'yei",
+   "ipa": "tʰʼe̞ːlo̞nihənʔje̞",
+   "meaning": "small wall",
+   "rank": 2,
+   "population": 0.81,
+   "lon": 52.147,
+   "lat": 24.234
+  },
+  {
+   "name": "Th'eieileihyèihhyèik",
+   "ipa": "tʰʼe̞ːle̞hje̞˥hhje̞˥k",
+   "meaning": "little fishing net hill",
+   "rank": 3,
+   "population": 0.54,
+   "lon": 52.456,
+   "lat": 24.845
+  },
+  {
+   "name": "Nòh'eimrày",
+   "ipa": "no˥ʔe̞mra˥j",
+   "meaning": "weed well",
+   "rank": 4,
+   "population": 0.405,
+   "lon": 52.848,
+   "lat": 24.507
+  },
+  {
+   "name": "Hnei'ye",
+   "ipa": "hne̞ʔje",
+   "meaning": "wall",
+   "rank": 5,
+   "population": 0.324,
+   "lon": 51.722,
+   "lat": 24.413
+  },
+  {
+   "name": "Kyìwahhu",
+   "ipa": "kji˥wahhu",
+   "meaning": "world market",
+   "rank": 6,
+   "population": 0.27,
+   "lon": 52.754,
+   "lat": 23.901
+  },
+  {
+   "name": "Heieirëyojara",
+   "ipa": "he̞ːrəjo̞ʑara",
+   "meaning": "clear (sky) wall",
+   "rank": 7,
+   "population": 0.231,
+   "lon": 53.737,
+   "lat": 23.786
+  },
+  {
+   "name": "Rwëlìmhayi",
+   "ipa": "rwəli˥mhaji",
+   "meaning": "fair house",
+   "rank": 8,
+   "population": 0.203,
+   "lon": 52.938,
+   "lat": 24.167
+  },
+  {
+   "name": "Pàryë",
+   "ipa": "pa˥rjə",
+   "meaning": "soft bridge",
+   "rank": 9,
+   "population": 0.18,
+   "lon": 53.468,
+   "lat": 24.428
+  },
+  {
+   "name": "Th'eieileihyèihkëkìf",
+   "ipa": "tʰʼe̞ːle̞hje̞˥hkəki˥ɸ",
+   "meaning": "little fishing net village",
+   "rank": 10,
+   "population": 0.162,
+   "lon": 51.559,
+   "lat": 24.77
+  },
+  {
+   "name": "Hayi",
+   "ipa": "haji",
+   "meaning": "house",
+   "rank": 11,
+   "population": 0.147,
+   "lon": 52.488,
+   "lat": 24.252
+  },
+  {
+   "name": "T'ihayi",
+   "ipa": "tʼihaji",
+   "meaning": "mountain house",
+   "rank": 12,
+   "population": 0.135,
+   "lon": 51.986,
+   "lat": 24.829
+  },
+  {
+   "name": "Lyëkàmhyèik",
+   "ipa": "ljəka˥mhje̞˥k",
+   "meaning": "legitimateness hill",
+   "rank": 13,
+   "population": 0.125,
+   "lon": 53.265,
+   "lat": 24.084
+  },
+  {
+   "name": "Hmakheikìf",
+   "ipa": "hmakʰe̞ki˥ɸ",
+   "meaning": "grassland village",
+   "rank": 14,
+   "population": 0.116,
+   "lon": 52.92,
+   "lat": 24.838
+  }
+ ]
+}

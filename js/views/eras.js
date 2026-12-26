@@ -4,10 +4,10 @@
  * language as it stood that year (derived live), so a story set in 900 AFA
  * uses the languages of 900 AFA.
  *
- * Every date is a placeholder until Phase 5 anchors the tree to history.
+ * Every date is the chart's own.
  */
 
-import { esc } from '../views.js';
+import { esc, openViews } from '../views.js';
 import { projectFor, stateAtYear } from '../lang-project.js';
 
 const PRESETS = [-3000, -1500, -500, 0, 500, 1000, 1400, 1600, 1700, 1765];
@@ -41,8 +41,9 @@ export function render(el, ctx) {
         <label>Year <input type="range" id="er-range" min="${minYear}" max="${presentYear}" value="${y}" style="width:320px"></label>
         <input type="number" id="er-year" value="${y}" style="width:80px"> <b>${yearLabel(y)}</b>
         ${PRESETS.filter((p) => p >= minYear).map((p) => `<button class="linklike" data-year="${p}">${yearLabel(p)}</button>`).join(' ')}
+        <button class="btn" id="er-map">See ${yearLabel(y)} on the map</button>
       </div>
-      <div class="hint">${alive.length} languages in ${byFamily.size} families. Dates are placeholders until Phase 5 anchors them to history.</div>
+      <div class="hint">${alive.length} languages in ${byFamily.size} families. Dates are the chart\u2019s; those it marks c. are approximate.</div>
       ${events.length ? `<div class="kv"><b>Around then:</b> ${events.map((e) => `${esc(e.label)} (${e.year}${e.endYear ? `–${e.endYear}` : ''})`).join('; ')}</div>` : ''}
       <div class="era-fams">${[...byFamily].sort((a, b) => b[1].length - a[1].length).map(([f, list]) => {
         const sample = state.samples[`${f}@${y}`];
@@ -55,6 +56,7 @@ export function render(el, ctx) {
     }).join('')}</div>`;
 
     const go = (v) => { state.year = Math.max(minYear, Math.min(presentYear, Math.round(Number(v)))); render(el, ctx); };
+    el.querySelector('#er-map').addEventListener('click', () => openViews('history', { year: y }));
     el.querySelector('#er-range').addEventListener('change', (e) => go(e.target.value));
     el.querySelector('#er-year').addEventListener('change', (e) => go(e.target.value));
     el.querySelectorAll('[data-year]').forEach((b) => b.addEventListener('click', () => go(b.getAttribute('data-year'))));

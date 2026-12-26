@@ -23,6 +23,7 @@
 
 import { wordToIpa } from '../features.js';
 import { syllabify } from '../phonology/phonotactics.js';
+import { dict } from '../own.js';
 
 const live = (entries, gloss, pos) => entries.find((e) => e.gloss === gloss && (!pos || e.pos === pos) && !e.retired && !e.paradigm) || null;
 
@@ -84,7 +85,7 @@ export function buildArticleSystem(entries, spec, pt) {
 }
 
 /** Per thousand years, scaled by the branch rate: the definiteness cycle, and the indefinite one. */
-const RATE = {
+const RATE = dict({
     // "the" a little rarer, "a" a little commoner (18 Oct 2026): at 0.09 and 0.09, 63% of Andah had a
     // definite article against Earth's 55% and only 25% had no article against 37% (WALS 37A/38A)
     // and lower again (22 Oct 2026), now that contact passes "the" on as well (project.js contactGrammar):
@@ -99,7 +100,7 @@ const RATE = {
      */
     // ("a" from "one" commoner, 30 Oct 2026: at 0.08, 47% of Andah had "the" and no "a" against Earth's 18%)
     indefinite: { none: [['one', 0.1]], one: [['word', 0.07], [null, 0.05]], word: [[null, 0.05], ['affix', 0.05]], affix: [[null, 0.04]] },
-};
+});
 const STEP = 250;
 
 /**
@@ -144,14 +145,14 @@ export function planArticles(state, rng, { from, to, rate = 1 } = {}) {
     return events;
 }
 
-const NOTES = {
+const NOTES = dict({
     definite: { demonstrative: '"that" came to be used to mean "the"', word: 'the definite article wore down into a word of its own, apart from "that"', lost: 'the definite article fell out of use' },
     indefinite: { one: '"one" came to be used to mean "a"', word: 'the indefinite article wore down into a word of its own, apart from "one"', affix: 'the indefinite article bonded to its noun as an ending', lost: 'the indefinite article fell out of use' },
-};
-const ATTESTED = {
+});
+const ATTESTED = dict({
     definite: { demonstrative: 'Late Latin ille "that" used for "the"; Homeric Greek ho "that", the article of Classical Greek', word: 'French le beside celui, English the beside that', lost: 'Greenberg (1978): an article that spreads to every noun stops meaning "the", becomes a mere noun marker and wears away; loss is rarer than gain' },
     indefinite: { one: 'German ein and Turkish bir are "one" and "a" at once', word: 'English a beside one, both from Old English ān', affix: 'Persian ketâb-i "a book", the -i from a reduced "one"; Arabic kitâb-un', lost: 'an indefinite article can fall out of use; loss is much rarer than gain (Heine 1997)' },
-};
+});
 
 /** Apply a lifetime's article events: make or remove the article words, move the settings. */
 export function applyArticles(entries, events, { phonotactics, categories } = {}) {

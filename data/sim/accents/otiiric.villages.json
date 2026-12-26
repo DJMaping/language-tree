@@ -1,0 +1,125 @@
+{
+ "country": "Otiiric",
+ "language": "otiirican",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "Lakwimray",
+   "ipa": "lakwiːmraj",
+   "meaning": "crow well",
+   "rank": 2,
+   "population": 2.085,
+   "lon": 94.816,
+   "lat": -42.57
+  },
+  {
+   "name": "Rari",
+   "ipa": "rariː",
+   "meaning": "house",
+   "rank": 3,
+   "population": 1.39,
+   "lon": 99.026,
+   "lat": -41.83
+  },
+  {
+   "name": "Purimray",
+   "ipa": "puriːmraj",
+   "meaning": "way (route) well",
+   "rank": 4,
+   "population": 1.042,
+   "lon": 97.391,
+   "lat": -43.376
+  },
+  {
+   "name": "Sakara",
+   "ipa": "sakara",
+   "meaning": "sticky city",
+   "rank": 5,
+   "population": 0.834,
+   "lon": 95.168,
+   "lat": -44.057
+  },
+  {
+   "name": "Ka",
+   "ipa": "ka",
+   "meaning": "bridge",
+   "rank": 6,
+   "population": 0.695,
+   "lon": 96.172,
+   "lat": -45.1
+  },
+  {
+   "name": "Supiyeik",
+   "ipa": "supiːje̞k",
+   "meaning": "dove hill",
+   "rank": 7,
+   "population": 0.596,
+   "lon": 96.269,
+   "lat": -42.162
+  },
+  {
+   "name": "Urimray",
+   "ipa": "uriːmraj",
+   "meaning": "rough well",
+   "rank": 8,
+   "population": 0.521,
+   "lon": 96.046,
+   "lat": -39.663
+  },
+  {
+   "name": "Reiyei",
+   "ipa": "re̞je̞",
+   "meaning": "village",
+   "rank": 9,
+   "population": 0.463,
+   "lon": 94.995,
+   "lat": -40.526
+  },
+  {
+   "name": "Suleraka",
+   "ipa": "suleraka",
+   "meaning": "centre bridge",
+   "rank": 10,
+   "population": 0.417,
+   "lon": 93.528,
+   "lat": -43.245
+  },
+  {
+   "name": "Ra",
+   "ipa": "ra",
+   "meaning": "city",
+   "rank": 11,
+   "population": 0.379,
+   "lon": 98.677,
+   "lat": -44.352
+  },
+  {
+   "name": "Leyeika",
+   "ipa": "leje̞ka",
+   "meaning": "seed bridge",
+   "rank": 12,
+   "population": 0.347,
+   "lon": 98.774,
+   "lat": -43.312
+  },
+  {
+   "name": "Keiriyeik",
+   "ipa": "ke̞riːje̞k",
+   "meaning": "grape hill",
+   "rank": 13,
+   "population": 0.321,
+   "lon": 94.687,
+   "lat": -41.576
+  },
+  {
+   "name": "Kyeikra",
+   "ipa": "kje̞kra",
+   "meaning": "slope city",
+   "rank": 14,
+   "population": 0.298,
+   "lon": 96.977,
+   "lat": -44.306
+  }
+ ]
+}

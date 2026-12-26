@@ -1,0 +1,116 @@
+{
+ "country": "Trian",
+ "language": "trian",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 2,
+ "villages": [
+  {
+   "name": "Muriri",
+   "ipa": "muriri",
+   "meaning": "moon fence",
+   "rank": 3,
+   "population": 0.923,
+   "lon": 85.44,
+   "lat": -26.346
+  },
+  {
+   "name": "Liraixu",
+   "ipa": "liraiɕu",
+   "meaning": "light temple",
+   "rank": 4,
+   "population": 0.693,
+   "lon": 83.763,
+   "lat": -26.867
+  },
+  {
+   "name": "Trahlumixi",
+   "ipa": "trahlumiɕi",
+   "meaning": "hole hill",
+   "rank": 5,
+   "population": 0.554,
+   "lon": 90.67,
+   "lat": -28.734
+  },
+  {
+   "name": "Xu",
+   "ipa": "ɕu",
+   "meaning": "temple",
+   "rank": 6,
+   "population": 0.462,
+   "lon": 87.928,
+   "lat": -29.597
+  },
+  {
+   "name": "Liru",
+   "ipa": "liru",
+   "meaning": "village",
+   "rank": 7,
+   "population": 0.396,
+   "lon": 88.703,
+   "lat": -27.534
+  },
+  {
+   "name": "Tryeing'yei",
+   "ipa": "trje̞ŋʔje̞",
+   "meaning": "Arechi wall",
+   "rank": 8,
+   "population": 0.346,
+   "lon": 86.933,
+   "lat": -27.905
+  },
+  {
+   "name": "Laixrifyei",
+   "ipa": "laiɕrifje̞",
+   "meaning": "Siva village",
+   "rank": 9,
+   "population": 0.308,
+   "lon": 91.602,
+   "lat": -30.949
+  },
+  {
+   "name": "Irwyeing'yei",
+   "ipa": "irwje̞ŋʔje̞",
+   "meaning": "goose wall",
+   "rank": 10,
+   "population": 0.277,
+   "lon": 92.19,
+   "lat": -29.742
+  },
+  {
+   "name": "Ufaffyei",
+   "ipa": "ufaffje̞",
+   "meaning": "little corner city",
+   "rank": 11,
+   "population": 0.252,
+   "lon": 89.012,
+   "lat": -31.087
+  },
+  {
+   "name": "Uruxxu",
+   "ipa": "uruɕɕu",
+   "meaning": "sand temple",
+   "rank": 12,
+   "population": 0.231,
+   "lon": 82.462,
+   "lat": -27.413
+  },
+  {
+   "name": "Lakahimray",
+   "ipa": "lakahimraj",
+   "meaning": "western well",
+   "rank": 13,
+   "population": 0.213,
+   "lon": 89.251,
+   "lat": -26.298
+  },
+  {
+   "name": "Rariri",
+   "ipa": "rariri",
+   "meaning": "Inerina fence",
+   "rank": 14,
+   "population": 0.198,
+   "lon": 85.49,
+   "lat": -28.266
+  }
+ ]
+}

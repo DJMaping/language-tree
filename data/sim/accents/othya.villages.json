@@ -1,0 +1,125 @@
+{
+ "country": "Othya",
+ "language": "othyan",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "Rira",
+   "ipa": "rira",
+   "meaning": "city",
+   "rank": 2,
+   "population": 0.98,
+   "lon": 99.274,
+   "lat": -2.733
+  },
+  {
+   "name": "Ilohriye",
+   "ipa": "iloːrije",
+   "meaning": "deaf bridge",
+   "rank": 3,
+   "population": 0.653,
+   "lon": 108.159,
+   "lat": -3.491
+  },
+  {
+   "name": "Lyoqihirealayuru",
+   "ipa": "lʲo̞t͡ɕihirealajuru",
+   "meaning": "tall wall",
+   "rank": 4,
+   "population": 0.49,
+   "lon": 106.778,
+   "lat": -1.051
+  },
+  {
+   "name": "Liharira",
+   "ipa": "liharira",
+   "meaning": "bird city",
+   "rank": 5,
+   "population": 0.392,
+   "lon": 102.669,
+   "lat": -2.602
+  },
+  {
+   "name": "Qazailyuani",
+   "ipa": "t͡ɕazailʲuani",
+   "meaning": "difficult house",
+   "rank": 6,
+   "population": 0.327,
+   "lon": 104.949,
+   "lat": -2.945
+  },
+  {
+   "name": "Maregogipi",
+   "ipa": "mareɡo̞ɡipi",
+   "meaning": "island village",
+   "rank": 7,
+   "population": 0.28,
+   "lon": 103.939,
+   "lat": -0.478
+  },
+  {
+   "name": "Niavizo",
+   "ipa": "niaβizo̞",
+   "meaning": "sprout bridge",
+   "rank": 8,
+   "population": 0.245,
+   "lon": 105.24,
+   "lat": -4.535
+  },
+  {
+   "name": "Tumanoh",
+   "ipa": "tumanoː",
+   "meaning": "village",
+   "rank": 9,
+   "population": 0.218,
+   "lon": 106.545,
+   "lat": 0.739
+  },
+  {
+   "name": "Igogipi",
+   "ipa": "iɡo̞ɡipi",
+   "meaning": "Egezya village",
+   "rank": 10,
+   "population": 0.196,
+   "lon": 106.75,
+   "lat": -4.765
+  },
+  {
+   "name": "Da'avizo",
+   "ipa": "daʔaβizo̞",
+   "meaning": "fat (adj) bridge",
+   "rank": 11,
+   "population": 0.178,
+   "lon": 104.934,
+   "lat": -1.339
+  },
+  {
+   "name": "Lizimatumanoh",
+   "ipa": "lizimatumanoː",
+   "meaning": "upper city",
+   "rank": 12,
+   "population": 0.163,
+   "lon": 105.671,
+   "lat": -0.327
+  },
+  {
+   "name": "'avararii",
+   "ipa": "ʔaβarariː",
+   "meaning": "spotted market",
+   "rank": 13,
+   "population": 0.151,
+   "lon": 106.51,
+   "lat": -3.104
+  },
+  {
+   "name": "Wilitumanoh",
+   "ipa": "wilitumanoː",
+   "meaning": "Reisia city",
+   "rank": 14,
+   "population": 0.14,
+   "lon": 101.106,
+   "lat": -3.011
+  }
+ ]
+}

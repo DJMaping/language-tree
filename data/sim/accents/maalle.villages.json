@@ -1,0 +1,125 @@
+{
+ "country": "Maalle",
+ "language": "alqiran",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "Ryoryih",
+   "ipa": "rʲorʲih",
+   "meaning": "bridge",
+   "rank": 2,
+   "population": 0.745,
+   "lon": -34.302,
+   "lat": 18.554
+  },
+  {
+   "name": "Khyęfikhi",
+   "ipa": "kʰjɛfikʰi",
+   "meaning": "canopy temple",
+   "rank": 3,
+   "population": 0.497,
+   "lon": -32.343,
+   "lat": 16.041
+  },
+  {
+   "name": "Xi",
+   "ipa": "ɕi",
+   "meaning": "market",
+   "rank": 4,
+   "population": 0.372,
+   "lon": -31.142,
+   "lat": 18.239
+  },
+  {
+   "name": "Noxi",
+   "ipa": "noɕi",
+   "meaning": "Slyunt market",
+   "rank": 5,
+   "population": 0.298,
+   "lon": -38.52,
+   "lat": 18.457
+  },
+  {
+   "name": "Phfafox",
+   "ipa": "pʰfafoɕ",
+   "meaning": "endemic garden",
+   "rank": 6,
+   "population": 0.248,
+   "lon": -37.298,
+   "lat": 15.83
+  },
+  {
+   "name": "Holwakhi",
+   "ipa": "holwakʰi",
+   "meaning": "blizzard temple",
+   "rank": 7,
+   "population": 0.213,
+   "lon": -36.65,
+   "lat": 12.545
+  },
+  {
+   "name": "Khshamaryaa",
+   "ipa": "kʰʃamarʲaa",
+   "meaning": "Bary city",
+   "rank": 8,
+   "population": 0.186,
+   "lon": -32.73,
+   "lat": 11.768
+  },
+  {
+   "name": "Noryafi",
+   "ipa": "norʲafi",
+   "meaning": "Slyunt fence",
+   "rank": 9,
+   "population": 0.166,
+   "lon": -27.805,
+   "lat": 19.914
+  },
+  {
+   "name": "Ryafi",
+   "ipa": "rʲafi",
+   "meaning": "fence",
+   "rank": 10,
+   "population": 0.149,
+   "lon": -36.313,
+   "lat": 19.963
+  },
+  {
+   "name": "Uryialxi",
+   "ipa": "urʲialɕi",
+   "meaning": "little pollution market",
+   "rank": 11,
+   "population": 0.135,
+   "lon": -39.419,
+   "lat": 11.483
+  },
+  {
+   "name": "Qhakhi",
+   "ipa": "qʰakʰi",
+   "meaning": "Midulan temple",
+   "rank": 12,
+   "population": 0.124,
+   "lon": -27.971,
+   "lat": 15.945
+  },
+  {
+   "name": "Sahafox",
+   "ipa": "sahafoɕ",
+   "meaning": "fire garden",
+   "rank": 13,
+   "population": 0.115,
+   "lon": -25.16,
+   "lat": 18.813
+  },
+  {
+   "name": "Ralyafkhi",
+   "ipa": "ralʲafkʰi",
+   "meaning": "muteness temple",
+   "rank": 14,
+   "population": 0.106,
+   "lon": -31.096,
+   "lat": 21.795
+  }
+ ]
+}

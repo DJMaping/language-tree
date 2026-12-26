@@ -114,14 +114,12 @@ export async function render(el, ctx) {
         const langId = officialOf.get(state.country);
         const lang = model.byId.get(langId);
         const st = projectFor(model, langId, presentYear).stateOf(langId);
-        const sc = scriptOf(SCRIPTS, langId, Math.min(presentYear, lang.died ?? presentYear), (x) => model.byId.get(x)?.parentId);
+        const sc = scriptOf(SCRIPTS, langId, Math.min(presentYear, lang.died ?? presentYear), (x) => model.byId.get(x)?.parentId, st);
         const stage = sc?.stage;
         const reader = readerFrom(JSON.parse(JSON.stringify(readerJson(st))));
         const live = st.entries.filter((e) => !e.retired && !e.paradigm && e.form?.length);
         const wordOf = (...glosses) => { for (const g of glosses) { const e = live.find((x) => x.gloss === g && x.core) || live.find((x) => x.gloss === g); if (e) return e; } return null; };
         const wordFor = (g) => wordOf(g)?.form ?? null;
-        // a piece of text: its sounds, its spelling and its writing in the script
-        const piece = (form, gloss = null) => ({ ipa: form.map((p) => p.ipa).join(''), spelling: st.romanisation.spell(form), form, gloss });
         // a name of several words keeps them apart, in the script and in the Latin line
         const named = (name) => { const r = readName(name, reader, wordFor); return { ipa: r.parts.map((p) => p.form.map((x) => x.ipa).join('')).join(' '), spelling: r.parts.map((p) => st.romanisation.spell(p.form)).join(' '), form: r.parts.flatMap((p) => p.form), parts: r.parts }; };
         const entryPiece = (e) => (e ? { ipa: e.ipa, spelling: spellEntry(st, e), form: e.form, gloss: e.gloss } : null);

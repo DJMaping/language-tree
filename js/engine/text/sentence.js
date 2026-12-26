@@ -21,6 +21,7 @@ import { wordToIpa } from '../features.js';
 import { repairHiatus, syllabify } from '../phonology/phonotactics.js';
 import { splitForm } from '../morphology/paradigm.js';
 import { orderOf } from '../syntax/parameters.js';
+import { dict } from '../own.js';
 
 /**
  * The templates.
@@ -145,14 +146,14 @@ export const SENTENCES = [
  * it in a head-final language (where they carry postpositions), after it in a
  * head-initial one.
  */
-const ORDERS = {
+const ORDERS = dict({
     SVO: ['subject', 'verb', 'object', 'oblique', 'oblique2', 'subject2', 'verb2', 'verb3'],
     SOV: ['subject', 'object', 'oblique', 'oblique2', 'verb', 'subject2', 'verb2', 'verb3'],
     VSO: ['verb', 'subject', 'object', 'oblique', 'oblique2', 'subject2', 'verb2', 'verb3'],
     VOS: ['verb', 'object', 'oblique', 'oblique2', 'subject', 'subject2', 'verb2', 'verb3'],
     OVS: ['object', 'oblique', 'oblique2', 'verb', 'subject', 'subject2', 'verb2', 'verb3'],
     OSV: ['object', 'oblique', 'oblique2', 'subject', 'verb', 'subject2', 'verb2', 'verb3'],
-};
+});
 
 /**
  * Inflect one lexeme for one paradigm cell.

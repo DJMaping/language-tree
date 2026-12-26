@@ -124,7 +124,7 @@ function pickModifier(victim, partner, pool, rng) {
  * ordinary lexical replacement uses — a therapeutically coined word is an
  * ordinary word from the moment it exists, and erodes like one.
  */
-export function planTherapy(entries, rng, { year, budget = REPAIR_BUDGET, thorough = false } = {}) {
+export function planTherapy(entries, rng, { year, budget = REPAIR_BUDGET, thorough = false, wider = [], pileup = false } = {}) {
     const live = entries.filter((e) => !e.retired && e.form?.length);
     if (live.length < 2) return [];
     /**
@@ -136,7 +136,17 @@ export function planTherapy(entries, rng, { year, budget = REPAIR_BUDGET, thorou
     const lexemes = live.filter((e) => !e.paradigm);
 
     const groups = new Map();
-    for (const e of live) {
+    /**
+     * PILE-UPS (19 Dec 2026; DJ: "change as much as you want"), for the
+     * language as spoken now: the wider vocabulary (lexicon/wider.js) is
+     * weighed too, and a form carrying more than PILEUP words gives way
+     * beyond its commonest PILEUP, whatever their classes. Before, Ocunese
+     * said 26 words as /e/ and Oulaonese 39 as /ra/. Earth's languages with
+     * crowded syllables (Mandarin) answered with compounds, as this does.
+     */
+    const PILEUP = 3;
+    const counted = pileup ? [...live, ...wider.filter((e) => !e.retired && e.form?.length)] : live;
+    for (const e of counted) {
         const key = e.form.map((p) => p.ipa).join('');
         if (!groups.has(key)) groups.set(key, []);
         groups.get(key).push(e);
@@ -196,6 +206,10 @@ export function planTherapy(entries, rng, { year, budget = REPAIR_BUDGET, thorou
                 const pressed = s > 0 && thorough ? s + Math.max(0, crowd) : s;
                 if (pressed > score) { score = pressed; worst = keeper; }
             }
+            if (pileup && k >= PILEUP && (!worst || score < REPAIR_THRESHOLD)) {
+                const keeper = ordered.find((x) => !x.paradigm && (x.sameWordAs ?? x.id) !== (loser.sameWordAs ?? loser.id));
+                if (keeper) { candidates.push({ loser, keeper, score: REPAIR_THRESHOLD }); continue; }
+            }
             if (worst && score >= REPAIR_THRESHOLD) candidates.push({ loser, keeper: worst, score });
         }
     }
@@ -214,6 +228,87 @@ export function planTherapy(entries, rng, { year, budget = REPAIR_BUDGET, thorou
         const modifier = pickModifier(loser, keeper, lexemes, rng);
         if (!modifier) continue;
 
+        spent.add(loser.id);
+        events.push({
+            from: loser.id,
+            meaning: loser.retiredGloss || loser.gloss,
+            strategy: 'compound',
+            year,
+            compound: { head: loser.id, modifier: modifier.id },
+            therapeutic: { clashedWith: keeper.gloss, form: loser.ipa },
+        });
+    }
+    return events;
+}
+
+/**
+ * THE WIDER VOCABULARY'S CLASHES (19 Dec 2026).
+ *
+ * The wider words (lexicon/wider.js) yield to the older ones and never move
+ * them, so `planTherapy` leaves them out, except for pile-ups in the present.
+ * That kept them out of the repair, and they made most of the homophony left:
+ * in three families' living languages, 62% of the words sharing a form were
+ * wider words, mostly sharing it with another wider word, and two in five of
+ * the basic words that shared a form shared it only with a wider word. The
+ * living languages averaged 19-22% of all words and about 16% of basic words
+ * sharing a form (scripts/lang-earth-report.js, two runs); Earth's common
+ * words about 7% (Rodd, Gaskell & Marslen-Wilson 2002).
+ *
+ * Earth repairs such a clash on the rarer word, as Gascon rebuilt "cock"
+ * rather than "cat" (Gilliéron & Roques 1912), and a rare word is the one a
+ * clash costs: a hearer takes the form for the commoner word. So a wider word
+ * gives way to any basic word it shares a form with, whatever its class (the
+ * basic word is said so much more often that the rare one is heard as it),
+ * and to an older or commoner word of its own part of speech (they compete
+ * for one slot, as in `intolerability`). Two words of different parts of
+ * speech, neither basic, are told apart by their place, as English bear and
+ * bare are. Measured on three families (Kuhn, Arten, Dahen-Kino), words
+ * sharing a form went from 19.5% to 11.5%, basic words from 16.0% to
+ * 11.0%; the older words alone stayed where they were (16.6%, 16.3%).
+ *
+ * Only wider words are rebuilt, and as wider words, with a stream of their
+ * own, so no older word changes on the edge. On later edges older words do:
+ * replacement counts every word sharing a form (planReplacements
+ * `ambiguityOf`) and takes compound partners from all of them.
+ */
+const WIDER_BUDGET = 0.12;
+export function planWiderTherapy(entries, rng, { year, budget = WIDER_BUDGET } = {}) {
+    const live = entries.filter((e) => !e.retired && e.form?.length && !e.paradigm);
+    const wider = live.filter((e) => e.wider);
+    if (!wider.length) return [];
+    const groups = new Map();
+    for (const e of live) {
+        const key = e.form.map((p) => p.ipa).join('');
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(e);
+    }
+    const older = live.filter((e) => !e.wider);
+    const candidates = [];
+    for (const [, members] of groups) {
+        if (members.length < 2 || !members.some((e) => e.wider)) continue;
+        // the older words keep the form, then the commoner wider words
+        const ordered = [...members].sort((x, y) => (x.wider ? 1 : 0) - (y.wider ? 1 : 0) || (x.rank ?? 999) - (y.rank ?? 999));
+        for (let k = 1; k < ordered.length; k++) {
+            const loser = ordered[k];
+            // (a borrowed word is left as it came: rebuilt here it became a native compound, and the
+            // living languages lost 0.4-0.9 points of their borrowed words, already below WOLD's)
+            if (!loser.wider || loser.loan) continue;
+            const keeper = ordered.slice(0, k).find((x) => (x.sameWordAs ?? x.id) !== (loser.sameWordAs ?? loser.id)
+                && (x.pos === loser.pos || (x.core && !x.wider)));
+            if (keeper) candidates.push({ loser, keeper, core: !!(keeper.core && !keeper.wider) });
+        }
+    }
+    if (!candidates.length) return [];
+    // a clash with a basic word first, then the commoner losers
+    candidates.sort((x, y) => (y.core ? 1 : 0) - (x.core ? 1 : 0) || (x.loser.rank ?? 999) - (y.loser.rank ?? 999));
+    const cap = Math.max(1, Math.round(wider.length * budget));
+    const events = [];
+    const spent = new Set();
+    for (const { loser, keeper } of candidates) {
+        if (events.length >= cap) break;
+        if (spent.has(loser.id)) continue;
+        const modifier = pickModifier(loser, keeper, older, rng);
+        if (!modifier) continue;
         spent.add(loser.id);
         events.push({
             from: loser.id,

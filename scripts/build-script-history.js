@@ -44,6 +44,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
+import { DENOMINATION } from '../js/engine/faiths.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
@@ -84,7 +85,7 @@ if (atlasAt) {
 const vetoes = fs.existsSync(path.join(root, 'data/history/script-vetoes.json')) ? read('data/history/script-vetoes.json') : [];
 
 /** The seven religions' denominations (memory: religion-taxonomy), and the script each carries (DJ, 29 Oct 2026). */
-const DENOMINATION = { Therameth: 'Kallimethra', Anakalli: 'Kallimethra', Doxis: 'Kallimethra', Suyuwira: 'Kallimethra', Kayamuya: 'Kallimethra', Oruun: 'Kelhari', 'Kelhari Veth': 'Kelhari', Thimoruun: 'Kelhari', 'Imarel Suun': 'Imarel', Rhov: 'Imarel', Tavessi: 'Imarel', 'Zovael Karesh': 'Imarel', Selvaeth: 'Imarel', Thurvael: 'Imarel', Vimanu: 'Passanu', 'Passanu Dera': 'Passanu', Anuthipa: 'Passanu', Cuetl: 'Tzinalli', Omitztli: 'Tzinalli', Paramaran: 'Srivandha', Bhavandi: 'Srivandha', 'Karmav Liao': 'Srivandha', Thessovai: 'Thessovai' };
+// DENOMINATION: js/engine/faiths.js, shared with the Liturgical languages view
 /**
  * Founding years are DJ's (29 Oct 2026); a script follows the faith `lag`
  * years after it, and never before the script exists. `tips` are the script
@@ -99,10 +100,15 @@ const RELIGIONS = {
     Imarel: { founded: -400, lag: 150, tips: ['mik-mod', 'ash-mod', 'sak-mod', 'kii-mod'], note: 'the Quian letters, each land in the nearest sister' },
     Thessovai: { founded: -300, lag: 150, tips: ['osn-mod', 'cas-mod'], note: 'Osnealan and Casan' },
     Kelhari: { founded: -200, lag: 150, tips: ['ukh-mod', 'eald-mod', 'est-mod', 'acr-mod', 'zen-mod'], note: 'the Alzurian abjad and the scripts grown from it' },
-    Srivandha: { founded: 500, lag: 150, tips: ['sak-mod'], note: "the Sakernlesi script, its old rulers'" },
+    // homeland: the states where the faith arose. DJ, 20 Dec 2026: "Verstian should have its religions language, it's where the religion
+    // originated" (the wiki's Verste article: the faith "emerged in what is now Verste"; Verste is 96.4% Srivandha)
+    Srivandha: { founded: 500, lag: 150, tips: ['sak-mod'], homeland: ['Verste'], note: "the Sakernlesi script, its old rulers'" },
     Passanu: { founded: 500, lag: 150, tips: ['pas-mod'], note: 'the Passonin script' },
 };
-const STRENGTH = { own: 5, rule: 4, colony: 4, religion: 3, state: 2, family: 1.5, neighbour: 1 };
+/** Years from the start of a rule, or a faith's arrival, to its script being the people's (the faith's words come first; the Copts
+ * kept Coptic letters for centuries after Islam, the Persians Pahlavi for two; the Slavs took Cyrillic within a few generations). */
+const SCRIPT_LAG = { rule: 130, religion: 80 };
+const STRENGTH = { own: 5, rule: 4, colony: 4, root: 3.75, religion: 3, state: 2, family: 1.5, neighbour: 1 };
 /** Each language's land by year (km², the commoners' layer of the yearly maps). */
 const codeOf = Object.fromEntries(Object.entries(frames.langs).map(([code, l]) => [l.id, code]));
 const landOf = (id, from, to) => { const c = codeOf[id]; if (!c) return 0; let best = 0; for (const y of frames.meta.years) { if (y < from || y > to) continue; best = Math.max(best, frames.frames[y]?.common?.[c]?.[4] ?? 0); } return best; };
@@ -149,7 +155,6 @@ const NEIGHBOURS = new Map();   // lang -> [{id, weight, from}]
 }
 /** Two scripts of one tradition: the one taken up from a stage of the other (Sanagaran from Dahen); a ruler's kindred script unseats nothing. */
 const lineChain = (line) => { const out = new Set(); for (let st = stages.get(line); st; st = stages.get(st.parent)) out.add(st.line); return out; };
-const kin = (a, b) => a === b || lineChain(a).has(b) || lineChain(b).has(a);
 /** What a daughter inherits: her mother's own script as good as her own (a stage of one language, or a branch), else a step weaker. */
 const inherited = (at, relation) => (at.reason === 'own' || at.strength >= 4.5 ? (relation === 'stage' ? 5 : 4.5) : Math.max(1, at.strength - 1));
 
@@ -168,16 +173,13 @@ const kidsOf = new Map(); for (const s of scripts.stages) { if (!kidsOf.has(s.pa
 const tipOf = (stageId) => { const s = stages.get(stageId); const kids = kidsOf.get(stageId) || []; if (!kids.length) return stageId; const same = kids.find((k) => s.users.some((u) => k.users.some((v) => v.lang === u.lang || by.get(v.lang)?.parentId === u.lang))) || kids[0]; return tipOf(same.id); };
 const lineRoot = (stageId) => stages.get(stageId).line;
 const ownEvents = new Map();   // lang -> [{year, line, tip, stage}]
-for (const s of scripts.stages) for (const u of s.users) { const arr = ownEvents.get(u.lang) || []; arr.push({ year: u.from, line: lineRoot(s.id), tip: tipOf(s.id), stage: s.id }); ownEvents.set(u.lang, arr); }
+for (const s of scripts.stages) for (const u of s.users) { const arr = ownEvents.get(u.lang) || []; arr.push({ year: u.from, line: lineRoot(s.id), tip: tipOf(s.id), stage: s.id, ...(u.until ? { until: u.until } : {}) }); ownEvents.set(u.lang, arr); }
 /** Who writes a line (the users of every stage on it), for borders. */
 const writersOfLine = new Map();
 for (const s of scripts.stages) { const set = writersOfLine.get(s.line) || new Set(); for (const u of s.users) set.add(u.lang); writersOfLine.set(s.line, set); }
-const ancestors = (id) => { const out = []; for (let x = by.get(id), n = 0; x && n < 40; x = by.get(x.parentId), n++) out.push(x.id); return out; };
 
 const statesOf = (l) => [...new Set([...(l.areas || []).filter((a) => a.role === 'official' || a.role === 'colonial').map((a) => a.state), ...(l.mapAreas || []).filter((a) => a.role === 'majority' && (a.share ?? 1) >= 0.3).map((a) => a.state)])];
 const religionOf = (state) => { const v = religionMap.states[state]; if (!v) return null; const sh = {}; for (const [den, x] of Object.entries(v.people || {})) { const f = DENOMINATION[den]; if (f) sh[f] = (sh[f] || 0) + x; } return Object.entries(sh).sort((a, b) => b[1] - a[1])[0]?.[0] ?? null; };
-const borderWith = (l, langIds) => contact.borders.filter((b) => (b.toId === l.id && langIds.has(b.fromId)) || (b.fromId === l.id && langIds.has(b.toId))).reduce((n, b) => n + (b.borderKm || 0), 0);
-const firstYear = (line) => stages.get(line).year;
 
 let history = {};
 let switches = [];
@@ -193,7 +195,7 @@ for (const l of order) {
     const born = l.born ?? -9999, died = l.died ?? 1765;
     const events = [];
     const own = ownEvents.get(l.id) || [];
-    for (const e of own) events.push({ year: e.year, line: e.line, tip: e.tip, reason: 'own', strength: STRENGTH.own });
+    for (const e of own) events.push({ year: e.year, line: e.line, tip: e.tip, reason: 'own', strength: STRENGTH.own, ...(e.until ? { until: e.until } : {}) });
     // family: the mother's script at the daughter's birth, and the mother's later switches while the daughter lives
     const parent = by.get(l.parentId);
     if (parent) {
@@ -203,7 +205,9 @@ for (const l of order) {
     }
     // rule: a long rule by a scripted people (the yearly maps), whose script they chose for a reason of their own
     for (const r of RULES.get(l.id) || []) {
-        const year = Math.max(born, r.from + 60);
+        // a script changes hands over generations, not at the conquest: Iberia's own scripts gave way to Latin over one to two
+        // centuries after 218 BC; the Persians wrote Pahlavi for some two centuries under the caliphs (DJ, 20 Dec 2026: "too quick")
+        const year = Math.max(born, Math.min(r.from + SCRIPT_LAG.rule, r.to, Math.max(r.from + 60, 1765 - 1)));
         if (year > r.to || year > died) continue;
         const rulers = scriptAt(r.ruler, year);
         if (rulers && rulers.strength >= STRENGTH.religion) events.push({ year, line: rulers.line, tip: rulers.tip, reason: 'rule', via: r.ruler, strength: STRENGTH.rule, share: r.share });
@@ -220,6 +224,14 @@ for (const l of order) {
     }
     // religion: the faith of its lands, a lag after the faith arose, in the script someone brought with it
     const faiths = {};
+    /**
+     * The faith's homeland (RELIGIONS[f].homeland): a people of the states where its faith arose is no borrower of the faith's
+     * script. The faith was theirs before anyone carried it, so they keep its script against any but a script of their own
+     * making (no ruler's script unseats it, as Arabic held in Arabia under the Ottomans), and it is never turned round: each
+     * of their events on a line of the faith is marked `homeland`, which use.js (turnOf) reads as no adoption. Only the
+     * people itself: a daughter elsewhere inherits the script as any daughter does.
+     */
+    let home = null;
     for (const st of states) { const f = religionOf(st); if (f) faiths[f] = (faiths[f] || 0) + 1; }
     const faith = Object.entries(faiths).sort((a, b) => b[1] - a[1])[0]?.[0];
     if (faith && RELIGIONS[faith]) {
@@ -249,10 +261,21 @@ for (const l of order) {
         const chosen = able[0] || null;
         // a people about to write a script of its own needs no faith to bring it one
         const ownSoon = own.some((e) => e.year >= year0 && e.year - year0 < 300);
-        if (chosen && !ownSoon) events.push({ year: chosen.when, line: chosen.line, tip: chosen.tip, reason: 'religion', via: faith, carrier: chosen.carrier, strength: STRENGTH.religion });
-        // the faith itself, for its words (js/engine/lexicon/faith.js): when someone who held it reached the people, else a lag after it arose
-        const took = chosen ? chosen.when : year0;
-        if (took <= died) faithsOf[l.id] = { faith, year: took, ...(chosen ? { carrier: chosen.carrier } : {}) };
+        // the faith's homeland: the faith arose among this people, so it is theirs from its founding (or their first year), in the
+        // script of the faith they already write by then (no carrier brought it), else the one the earliest carrier brings
+        if ((R.homeland || []).some((st) => states.includes(st))) {
+            home = { faith, carries };
+            const from = Math.max(born, R.founded);
+            const theirs = events.filter((e) => e.year <= from && carries(e.line)).sort((a, b) => a.year - b.year || a.strength - b.strength).pop();
+            const ev = theirs ? { year: from, line: theirs.line, tip: theirs.tip } : chosen && !ownSoon ? { year: chosen.when, line: chosen.line, tip: chosen.tip, carrier: chosen.carrier } : null;
+            if (ev && ev.year <= died) events.push({ ...ev, reason: 'religion', via: faith, strength: STRENGTH.religion });
+            if (from <= died) faithsOf[l.id] = { faith, year: from, homeland: true };
+        } else {
+            if (chosen && !ownSoon) events.push({ year: Math.min(chosen.when + SCRIPT_LAG.religion, Math.max(chosen.when, died)), line: chosen.line, tip: chosen.tip, reason: 'religion', via: faith, carrier: chosen.carrier, strength: STRENGTH.religion });
+            // the faith itself, for its words (js/engine/lexicon/faith.js): when someone who held it reached the people, else a lag after it arose
+            const took = chosen ? chosen.when : year0;
+            if (took <= died) faithsOf[l.id] = { faith, year: took, ...(chosen ? { carrier: chosen.carrier } : {}) };
+        }
     }
     // state: a language official somewhere, beside a fellow official language there that writes for a reason of its own, by 1650
     if ((l.areas || []).some((a) => a.role === 'official')) {
@@ -274,8 +297,28 @@ for (const l of order) {
         if (at && at.strength >= STRENGTH.state && n.weight > bestKm) { bestKm = n.weight; bestEv = { year, line: at.line, tip: at.tip, reason: 'neighbour', via: n.id, strength: STRENGTH.neighbour }; }
     }
     if (bestEv) events.push(bestEv);
+    // a people that grows a script of its own out of another wrote that other first: whatever strangers first brought it, it was the
+    // script its own grew from (the Nabataeans wrote Aramaic before Nabataean grew out of it; the Sogdians, Aramaic before Sogdian).
+    // DJ, 20 Dec 2026, on Passonin writing Dahen until its own Alzurian-grown script: "make it blue from the beginning"
+    {
+        const firstOther = events.filter((e) => e.reason !== 'own').reduce((m, e) => Math.min(m, e.year), Infinity);
+        for (const o of own) {
+            const st = stages.get(o.stage), par = st && stages.get(st.parent);
+            if (!par || par.line === o.line || !(firstOther < o.year)) continue;
+            // a script its forebears handed down stands: only one taken from strangers (a faith's, a neighbour's) gives way
+            if (events.some((e) => e.reason === 'family' && e.year < o.year)) continue;
+            const year = Math.max(firstOther, born, writingFrom.get(par.line) ?? par.year);
+            if (year < o.year) events.push({ year, line: par.line, tip: tipOf(par.id), reason: 'root', via: o.stage, strength: STRENGTH.root });
+        }
+    }
     // resolve in year order: a stronger source replaces, a weaker one does not; a veto strikes a switch
     for (const e of events) if (e.reason !== 'own') e.year = Math.max(e.year, writingFrom.get(e.line) ?? e.year);
+    // a script of their own given up at a known year (`until`, Nemila): what came meanwhile was written beside it, and takes over then
+    for (const o of events.filter((e) => e.until)) {
+        const meanwhile = events.filter((e) => e !== o && e.reason !== 'own' && e.year >= o.year && e.year < o.until);
+        for (const e of meanwhile) e.beside = Math.min(...meanwhile.filter((x) => x.line === e.line).map((x) => x.beside ?? x.year));
+        for (const e of meanwhile) e.year = o.until;
+    }
     const live = events.filter((e) => e.year <= died);
     live.sort((a, b) => a.year - b.year || b.strength - a.strength || (b.share ?? 0) - (a.share ?? 0));
     const timeline = [];
@@ -299,17 +342,20 @@ for (const l of order) {
         // a script grown from the one in force may take over, as Arabic took over from Nabataean among the Arabs
         if (cur && e.reason !== 'own' && lineChain(cur.line).has(e.line)) continue;
         if (cur) {
-            const need = cur.reason === 'own' ? (e.reason === 'own' ? 0 : Infinity)
+            const need = cur.reason === 'own' ? (e.reason === 'own' || e.year >= (cur.until ?? Infinity) ? 0 : Infinity)
                 : e.reason === 'neighbour' ? (cur.strength <= 1.5 ? 0 : Infinity)
                 : e.reason === 'religion' ? cur.strength - 0.5
                 : cur.strength;
             if (e.strength < need) continue;
         }
+        // the faith's homeland keeps the faith's script against all but a script of its own
+        if (cur && home && home.carries(cur.line) && e.reason !== 'own') continue;
         if (cur && vetoes.some((v) => v.lang === l.id && v.year === e.year)) continue;
         if (cur) switches.push({ lang: l.id, name: l.name, year: e.year, from: cur.line, to: e.line, fromTip: cur.tip, toTip: e.tip, reason: e.reason, via: e.via, carrier: e.carrier });
-        const entry = { year: e.year, line: e.line, tip: e.tip, reason: e.reason, via: e.via, ...(e.carrier ? { carrier: e.carrier } : {}), strength: e.strength };
+        const entry = { year: e.year, line: e.line, tip: e.tip, reason: e.reason, via: e.via, ...(e.carrier ? { carrier: e.carrier } : {}), strength: e.strength, ...(e.until ? { until: e.until } : {}), ...(e.beside ? { beside: e.beside } : {}) };
         timeline.push(entry);
     }
+    if (home) for (const t of timeline) if (home.carries(t.line)) t.homeland = home.faith;
     if (timeline.length) history[l.id] = timeline;
 }
 }
@@ -333,7 +379,7 @@ for (const s of scripts.stages) {
     lines[s.line] = { name: stages.get(s.line).name, label: allScripts ? `${names.join(' / ')} script` : names.join(' / '), root: rootOf(s.line), year: stages.get(s.line).year, tips: tips.map((t) => t.id) };
 }
 const out = {
-    _readme: 'Which script each language wrote and when (scripts/build-script-history.js): per language, dated events, each a script line (the stage where it was taken up) with the modern stage down its branch (tip), the reason (own, rule, religion, state, family, neighbour), whose script it was (via) and how strong the reason; the stage in force in a year is found along the line (use.js stageInForce). Switches are the replacements proposed for DJ\u2019s veto (data/history/script-vetoes.json). Religion dates are DJ\u2019s (29 Oct 2026).',
+    _readme: 'Which script each language wrote and when (scripts/build-script-history.js): per language, dated events, each a script line (the stage where it was taken up) with the modern stage down its branch (tip), the reason (own, rule, religion, state, family, neighbour), `homeland` (the faith whose homeland it is, where the line is that faith\u2019s: never a borrowed script, so never turned), whose script it was (via) and how strong the reason; the stage in force in a year is found along the line (use.js stageInForce). Switches are the replacements proposed for DJ\u2019s veto (data/history/script-vetoes.json). Religion dates are DJ\u2019s (29 Oct 2026).',
     generatedAt: new Date().toISOString(),
     religions: RELIGIONS,
     // each language's faith and the year it took it up (the faith of its lands; lexicon/faith.js takes its words from it)

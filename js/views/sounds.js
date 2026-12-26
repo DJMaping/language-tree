@@ -26,8 +26,11 @@ export async function render(el, ctx) {
     const { model, state } = ctx;
     state.a ??= model.languages.find((l) => l.name === 'Ukhdari')?.id ?? model.languages[0].id;
     state.tab ??= 'charts';
-    const names = model.languages.map((l) => `${l.name} (${l.id})`);
-    const val = (id) => (id ? `${model.byId.get(id)?.name} (${id})` : '');
+    // a name alone, its id added only where two languages share the name
+    const shared = new Set(model.languages.map((l) => l.name).filter((n, i, a) => a.indexOf(n) !== i));
+    const shown = (l) => (shared.has(l.name) ? `${l.name} (${l.id})` : l.name);
+    const names = model.languages.map(shown);
+    const val = (id) => (id && model.byId.get(id) ? shown(model.byId.get(id)) : '');
     el.innerHTML = `
       <div class="views-controls">
         <label>Language <input list="sn-langs" id="sn-a" value="${esc(val(state.a))}" style="width:230px"></label>
@@ -38,7 +41,7 @@ export async function render(el, ctx) {
         <button class="views-tab${state.tab === 'vowels' ? ' on' : ''}" data-tab="vowels">Vowels through time</button>
       </div>
       <div id="sn-body"><div class="hint">Working out the sounds…</div></div>`;
-    const pickId = (v) => { const m = /\(([^()]+)\)$/.exec(v); return m && model.byId.has(m[1]) ? m[1] : null; };
+    const pickId = (v) => model.languages.find((l) => shown(l) === v.trim())?.id ?? null;
     el.querySelector('#sn-a').addEventListener('change', (e) => { const id = pickId(e.target.value); if (id) { state.a = id; render(el, ctx); } });
     el.querySelector('#sn-b').addEventListener('change', (e) => { state.b = pickId(e.target.value); render(el, ctx); });
     el.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => { state.tab = b.dataset.tab; render(el, ctx); }));
@@ -52,6 +55,28 @@ export async function render(el, ctx) {
         body.innerHTML = `<div class="views-empty">${esc(e.message)}</div>`;
         console.error(e);
     }
+}
+
+/**
+ * The marginal consonants: in fewer than 1 word in 200 and at most two of the
+ * basic ones, mostly from loans and learned words. A grammar brackets these
+ * and leaves them out of its count, as English grammars treat the x of "loch".
+ */
+function marginalSounds(st) {
+    const words = st.entries.filter((e) => !e.retired && !e.paradigm && e.form?.length);
+    const seen = new Map();
+    for (const e of words) {
+        for (const ipa of new Set(e.form.map((p) => p.ipa))) {
+            const n = seen.get(ipa) ?? { all: 0, core: 0 };
+            n.all += 1;
+            if (e.core) n.core += 1;
+            seen.set(ipa, n);
+        }
+    }
+    return new Set(st.inventory.consonants.map((c) => c.ipa).filter((ipa) => {
+        const n = seen.get(ipa) ?? { all: 0, core: 0 };
+        return n.all < words.length * 0.005 && n.core <= 2;
+    }));
 }
 
 // --- the IPA charts ------------------------------------------------------------------
@@ -71,9 +96,11 @@ function charts(body, ctx) {
     const mannerOf = (f) => (f.lateral && f.manner === 'fricative' ? 'lfricative' : f.lateral && f.manner === 'approximant' ? 'lapproximant' : f.manner);
     const usedPlaces = PLACES.filter((p) => cons.some(({ s }) => s.f.place === p));
     const usedManners = MANNERS.filter(([m]) => cons.some(({ s }) => mannerOf(s.f) === m));
+    const rare = { a: marginalSounds(A), b: B ? marginalSounds(B) : new Set() };
+    const shown = (s, owner) => (rare[owner].has(s.ipa) ? `(${esc(s.ipa)})` : esc(s.ipa));
     const cell = (place, manner, voiced) => cons
         .filter(({ s }) => s.f.place === place && mannerOf(s.f) === manner && !!s.f.voice === voiced)
-        .map(({ s, owner }) => `<span class="ph ${cls(s.ipa, owner)}" title="${esc(describe(s))}">${esc(s.ipa)}</span>`).join(' ');
+        .map(({ s, owner }) => `<span class="ph ${cls(s.ipa, owner)}" title="${esc(describe(s))}${rare[owner].has(s.ipa) ? ', marginal: in very few words' : ''}">${shown(s, owner)}</span>`).join(' ');
     const consTable = `<table class="ipa-c"><tr><th></th>${usedPlaces.map((p) => `<th colspan="2">${esc(PLACE_LABEL[p] ?? p)}</th>`).join('')}</tr>
       ${usedManners.map(([m, label]) => `<tr><th>${label}</th>${usedPlaces.map((p) => `<td class="vl">${cell(p, m, false)}</td><td class="vd">${cell(p, m, true)}</td>`).join('')}</tr>`).join('')}</table>`;
 
@@ -107,11 +134,12 @@ function charts(body, ctx) {
       ${glyphs}</svg>`;
 
     const tones = (st) => [...new Set(st.inventory.vowels.map((v) => v.f.tone).filter((t) => t != null && t !== 0))].length;
-    const stats = (st, name) => `<div class="kv"><b>${esc(name)}:</b> ${st.inventory.consonants.length} consonants, ${new Set(st.inventory.vowels.map((v) => `${v.f.height}|${v.f.back}|${v.f.round}`)).size} vowel qualities (${st.inventory.vowels.length} vowels with length, nasality and tone), ${tones(st) ? `${tones(st) + 1} tones` : 'no tone'}; word order ${esc(st.syntax?.order ?? '?')}</div>`;
+    const counted = (st, marginal) => `${st.inventory.consonants.length - marginal.size} consonants${marginal.size ? ` (and ${marginal.size} marginal)` : ''}`;
+    const stats = (st, name) => `<div class="kv"><b>${esc(name)}:</b> ${counted(st, st === A ? rare.a : rare.b)}, ${new Set(st.inventory.vowels.map((v) => `${v.f.height}|${v.f.back}|${v.f.round}`)).size} vowel qualities (${st.inventory.vowels.length} vowels with length, nasality and tone), ${tones(st) ? `${tones(st) + 1} tones` : 'no tone'}; word order ${esc(st.syntax?.order ?? '?')}</div>`;
     body.innerHTML = `
       ${stats(A, nameA)}${B ? stats(B, nameB) : ''}
       ${B ? `<div class="hint"><span class="ph onlya">blue</span> only in ${esc(nameA)}, <span class="ph onlyb">orange</span> only in ${esc(nameB)}, plain in both.</div>` : ''}
-      <h4 class="ty-head">Consonants <span class="hint">voiceless left, voiced right in each column; hover for a description</span></h4>
+      <h4 class="ty-head">Consonants <span class="hint">voiceless left, voiced right in each column; (bracketed) sounds are in very few words; hover for a description</span></h4>
       ${consTable}
       <h4 class="ty-head">Vowels <span class="hint">unrounded left of each point, rounded right</span></h4>
       ${vowelSvg}`;

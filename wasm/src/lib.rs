@@ -1,0 +1,380 @@
+//! andah-engine as WebAssembly, for the app (js/engine-wasm.js loads `js/engine.wasm`, built from this crate).
+//!
+//! The ABI is hand-written and small, so nothing is generated and the repo needs no tool at runtime:
+//!
+//! - `andah_alloc(len) -> ptr`, `andah_free(ptr, len)`: memory the JS writes its input into.
+//! - `andah_call(name_ptr, name_len, in_ptr, in_len) -> status`: runs the function `name` on the UTF-8 JSON input,
+//!   and leaves its answer in the output buffer (`andah_out_ptr()`, `andah_out_len()`, valid until the next call):
+//!   JSON when status is 0, an error message when it is 1. A panic traps (`panic = "abort"`); its message is in the
+//!   output buffer, and the instance must not be used again.
+//! - `andah_math(fn, arity, ptr, n)`: `n` records of `arity + 1` f64 at `ptr`, the result written into each record's
+//!   last slot. For the maths fuzz (scripts/test-wasm.mjs).
+//! - `andah_host_math(on)`: the host's `Math` (1, the default) or the engine's transcriptions (0); see jsmath.rs.
+//!
+//! The module imports `math.js_exp`, `js_log`, `js_log2`, `js_sin`, `js_cos`, `js_atan2`, `js_acos`, `js_pow`.
+use andah_engine::jsmath;
+use andah_engine::phonology::phonotactics::{syllabify, PtView};
+use andah_engine::phonology::romanise::Romanisation;
+use andah_engine::script::write::{self as WR, StageCtx, W};
+use andah_engine::types::{truthy, Ph, Phoneme};
+use serde_json::{json, Value};
+#[cfg(target_arch = "wasm32")]
+use std::alloc::GlobalAlloc;
+use std::cell::RefCell;
+use std::collections::HashMap;
+use std::sync::Arc;
+
+/// The project engine makes and drops millions of small values; the default allocator (dlmalloc) spent most of a
+/// derivation finding them room (23 of 27 s for Emaran). Talc is fast at it.
+/// Memory is grown in big steps (a quarter of what there is, at least 16 MiB): growing it page by page as talc's own
+/// handler does cost 18 of 22 s, the host making each small growth anew.
+#[cfg(target_arch = "wasm32")]
+static BIG: talc::Talck<talc::locking::AssumeUnlockable, BigSteps> = talc::Talc::new(BigSteps { prev_heap: talc::Span::empty() }).lock();
+
+/// Small values (nearly all of them) come off a list of freed ones of their size, or the end of a 64 KiB piece of
+/// talc's memory, and go back on the list: finding each its room in talc was a quarter of a derivation. What a list
+/// holds stays its size's (the lists are not given back), which a world at its fullest does not miss.
+#[cfg(target_arch = "wasm32")]
+struct Sized { free: core::cell::UnsafeCell<[*mut u8; CLASSES + 1]>, bump: core::cell::UnsafeCell<(usize, usize)> }
+/// Sizes up to this many bytes, in steps of 16.
+#[cfg(target_arch = "wasm32")]
+const SMALL: usize = 1024;
+#[cfg(target_arch = "wasm32")]
+const CLASSES: usize = SMALL / 16;
+// one thread: the module has no shared memory
+#[cfg(target_arch = "wasm32")]
+unsafe impl Sync for Sized {}
+#[cfg(target_arch = "wasm32")]
+#[global_allocator]
+static ALLOC: Sized = Sized { free: core::cell::UnsafeCell::new([core::ptr::null_mut(); CLASSES + 1]), bump: core::cell::UnsafeCell::new((0, 0)) };
+
+#[cfg(target_arch = "wasm32")]
+impl Sized {
+    #[cold]
+    unsafe fn refill(&self, size: usize) -> *mut u8 {
+        const PIECE: usize = 64 * 1024;
+        let p = GlobalAlloc::alloc(&BIG, std::alloc::Layout::from_size_align_unchecked(PIECE, 16));
+        if p.is_null() { return p; }
+        *self.bump.get() = (p as usize + size, p as usize + PIECE);
+        p
+    }
+}
+
+#[cfg(target_arch = "wasm32")]
+unsafe impl GlobalAlloc for Sized {
+    #[inline]
+    unsafe fn alloc(&self, l: std::alloc::Layout) -> *mut u8 {
+        if l.size() > SMALL || l.align() > 16 { return GlobalAlloc::alloc(&BIG, l); }
+        let class = l.size().div_ceil(16);
+        let head = &mut (*self.free.get())[class];
+        if !head.is_null() {
+            let p = *head;
+            *head = *(p as *mut *mut u8);
+            return p;
+        }
+        let bump = &mut *self.bump.get();
+        let size = class.max(1) * 16;
+        if bump.0 + size <= bump.1 {
+            let p = bump.0 as *mut u8;
+            bump.0 += size;
+            return p;
+        }
+        self.refill(size)
+    }
+    #[inline]
+    unsafe fn dealloc(&self, p: *mut u8, l: std::alloc::Layout) {
+        if l.size() > SMALL || l.align() > 16 { return GlobalAlloc::dealloc(&BIG, p, l); }
+        let head = &mut (*self.free.get())[l.size().div_ceil(16)];
+        *(p as *mut *mut u8) = *head;
+        *head = p;
+    }
+    #[inline]
+    unsafe fn realloc(&self, p: *mut u8, l: std::alloc::Layout, new: usize) -> *mut u8 {
+        let small = |n: usize| n <= SMALL && l.align() <= 16;
+        if small(l.size()) && small(new) && l.size().div_ceil(16) == new.div_ceil(16) { return p; }
+        if !small(l.size()) && !small(new) { return GlobalAlloc::realloc(&BIG, p, l, new); }
+        let to = self.alloc(std::alloc::Layout::from_size_align_unchecked(new, l.align()));
+        if !to.is_null() {
+            core::ptr::copy_nonoverlapping(p, to, l.size().min(new));
+            self.dealloc(p, l);
+        }
+        to
+    }
+}
+
+#[cfg(target_arch = "wasm32")]
+struct BigSteps { prev_heap: talc::Span }
+
+#[cfg(target_arch = "wasm32")]
+impl talc::OomHandler for BigSteps {
+    fn handle_oom(talc: &mut talc::Talc<Self>, layout: std::alloc::Layout) -> Result<(), ()> {
+        const PAGE: usize = 64 * 1024;
+        let required = (layout.size() + 8).max(layout.align() * 2);
+        let have = core::arch::wasm32::memory_size::<0>();
+        // never to the 65536th page: its end, 2^32, wraps to 0 in a 32-bit address
+        const MAX_PAGES: usize = 65535;
+        if have >= MAX_PAGES { return Err(()); }
+        let mut delta = ((required + PAGE - 1) / PAGE).max(have / 4).max(256).min(MAX_PAGES - have);
+        let prev = loop {
+            if delta == 0 { return Err(()); }
+            let r = core::arch::wasm32::memory_grow::<0>(delta);
+            if r != usize::MAX { break r; }
+            // near the 4 GiB ceiling: no more than needed
+            let need = (required + PAGE - 1) / PAGE;
+            delta = if delta > need { need.max(delta / 2) } else { delta / 2 };
+        };
+        let old_acme = (prev * PAGE) as *mut u8;
+        let new_acme = old_acme.wrapping_add(delta * PAGE);
+        if let Some((base, acme)) = talc.oom_handler.prev_heap.get_base_acme() {
+            if acme == old_acme {
+                talc.oom_handler.prev_heap = unsafe { talc.extend(talc.oom_handler.prev_heap, talc::Span::new(base, new_acme)) };
+                return Ok(());
+            }
+        }
+        talc.oom_handler.prev_heap = unsafe { talc.claim(talc::Span::new(old_acme, new_acme)).unwrap() };
+        Ok(())
+    }
+}
+
+thread_local! {
+    /// The world (`world.open`): every family's project, kept between calls, as the app's lang-project keeps its own.
+    static WORLD: RefCell<Option<std::rc::Rc<andah_engine::project::world::World>>> = const { RefCell::new(None) };
+    /// A file the host handed over (`andah_give`) while answering `host.read`.
+    static GIVEN: RefCell<Option<Vec<u8>>> = const { RefCell::new(None) };
+    static OUT: RefCell<Vec<u8>> = RefCell::new(Vec::new());
+    /// Stages sent once (`write.setStage`) and named by the caller's key.
+    static STAGES: RefCell<HashMap<String, Arc<Value>>> = RefCell::new(HashMap::new());
+}
+
+fn set_out(bytes: Vec<u8>) { OUT.with(|o| *o.borrow_mut() = bytes); }
+
+fn layout(len: usize) -> std::alloc::Layout { std::alloc::Layout::from_size_align(len.max(1), 8).unwrap() }
+
+/// `len` bytes, 8-aligned (so f64 records can live there).
+#[no_mangle]
+pub extern "C" fn andah_alloc(len: usize) -> *mut u8 { unsafe { std::alloc::alloc(layout(len)) } }
+
+/// # Safety
+/// `ptr` and `len` must come from one `andah_alloc`.
+#[no_mangle]
+pub unsafe extern "C" fn andah_free(ptr: *mut u8, len: usize) { std::alloc::dealloc(ptr, layout(len)) }
+
+#[no_mangle]
+pub extern "C" fn andah_out_ptr() -> *const u8 { OUT.with(|o| o.borrow().as_ptr()) }
+#[no_mangle]
+pub extern "C" fn andah_out_len() -> usize { OUT.with(|o| o.borrow().len()) }
+
+#[no_mangle]
+pub extern "C" fn andah_host_math(on: u32) {
+    #[cfg(target_arch = "wasm32")]
+    jsmath::set_host_math(on != 0);
+    let _ = on;
+}
+
+fn install_panic_hook() {
+    use std::sync::Once;
+    static ONCE: Once = Once::new();
+    ONCE.call_once(|| std::panic::set_hook(Box::new(|info| set_out(format!("panic: {}", info).into_bytes()))));
+}
+
+/// # Safety
+/// The pointers must address `*_len` readable bytes of this module's memory.
+#[no_mangle]
+pub unsafe extern "C" fn andah_call(name_ptr: *const u8, name_len: usize, in_ptr: *const u8, in_len: usize) -> u32 {
+    install_panic_hook();
+    let name = std::str::from_utf8(std::slice::from_raw_parts(name_ptr, name_len)).unwrap_or("");
+    let input = std::slice::from_raw_parts(in_ptr, in_len);
+    let res = serde_json::from_slice::<Value>(input).map_err(|e| format!("bad JSON input: {}", e)).and_then(|v| call(name, &v));
+    match res {
+        Ok(v) => { set_out(serde_json::to_vec(&v).unwrap()); 0 }
+        Err(e) => { set_out(e.into_bytes()); 1 }
+    }
+}
+
+#[cfg(target_arch = "wasm32")]
+#[link(wasm_import_module = "host")]
+extern "C" {
+    /// The host reads the data file at this repository path and, if it has it, hands its bytes over with `andah_give`
+    /// before returning (1: given, 0: no such file).
+    fn read(path_ptr: *const u8, path_len: usize) -> u32;
+}
+
+/// # Safety
+/// `ptr` and `len` must come from one `andah_alloc`; the bytes are copied, and the host frees them.
+#[no_mangle]
+pub unsafe extern "C" fn andah_give(ptr: *const u8, len: usize) {
+    let b = std::slice::from_raw_parts(ptr, len).to_vec();
+    GIVEN.with(|g| *g.borrow_mut() = Some(b));
+}
+
+/// A data file from the host.
+fn host_read(path: &str) -> Option<String> {
+    #[cfg(target_arch = "wasm32")]
+    {
+        GIVEN.with(|g| *g.borrow_mut() = None);
+        if unsafe { read(path.as_ptr(), path.len()) } == 0 { return None; }
+        return GIVEN.with(|g| g.borrow_mut().take()).and_then(|b| String::from_utf8(b).ok());
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    { std::fs::read_to_string(path).ok() }
+}
+
+fn world() -> Result<std::rc::Rc<andah_engine::project::world::World>, String> {
+    WORLD.with(|w| w.borrow().clone()).ok_or_else(|| "world.open first".to_string())
+}
+
+/// The math functions by number, for `andah_math`: as scripts/jsmath-fuzz.mjs names them.
+pub const MATH_FNS: [&str; 13] = ["exp", "log", "log2", "pow", "sin", "cos", "atan2", "hypot", "hypot3", "hypot5", "acos", "sqrt", "round"];
+
+/// # Safety
+/// `ptr` must address `n * (arity + 1)` f64s of this module's memory, 8-aligned.
+#[no_mangle]
+pub unsafe extern "C" fn andah_math(f: u32, arity: usize, ptr: *mut f64, n: usize) {
+    let recs = std::slice::from_raw_parts_mut(ptr, n * (arity + 1));
+    for r in recs.chunks_exact_mut(arity + 1) {
+        let a = &r[..arity];
+        r[arity] = match f {
+            0 => jsmath::exp(a[0]), 1 => jsmath::log(a[0]), 2 => jsmath::log2(a[0]), 3 => jsmath::pow(a[0], a[1]),
+            4 => jsmath::sin(a[0]), 5 => jsmath::cos(a[0]), 6 => jsmath::atan2(a[0], a[1]), 7 => jsmath::hypot2(a[0], a[1]),
+            8 | 9 => jsmath::hypot(a), 10 => jsmath::acos(a[0]), 11 => jsmath::sqrt(a[0]), 12 => jsmath::round(a[0]),
+            _ => f64::NAN,
+        };
+    }
+}
+
+fn phonemes(v: &Value) -> Result<Vec<Ph>, String> {
+    v.as_array().ok_or("a form is an array of phonemes")?.iter()
+        .map(|p| serde_json::from_value::<Phoneme>(p.clone()).map(Arc::new).map_err(|e| format!("phoneme: {}", e))).collect()
+}
+fn pt_of(v: Option<&Value>) -> Option<PtView> { v.filter(|p| truthy(Some(p))).map(PtView::from_value) }
+fn stage_of(v: &Value) -> Result<Arc<Value>, String> {
+    match v {
+        Value::String(k) => STAGES.with(|m| m.borrow().get(k).cloned()).ok_or_else(|| format!("no stage {:?}: write.setStage first", k)),
+        Value::Object(_) => Ok(Arc::new(v.clone())),
+        _ => Err("stage: a key or a stage object".into()),
+    }
+}
+fn w_of(v: &Value) -> W {
+    W {
+        sign: v.get("sign").and_then(|s| s.as_u64()).map(|i| i as usize),
+        reading: v.get("reading").and_then(|r| r.as_str()).unwrap_or("").to_string(),
+        bare: truthy(v.get("bare")),
+        mark: v.get("mark").and_then(|m| m.as_str()).map(|s| s.to_string()),
+        capital: truthy(v.get("capital")),
+    }
+}
+fn words_of(v: &Value) -> Vec<Vec<W>> {
+    let a = v.as_array().map(|a| a.as_slice()).unwrap_or(&[]);
+    // as layoutWritten: one word's signs, or an array of words
+    if a.first().map_or(false, |x| x.is_array()) { a.iter().map(|w| w.as_array().map_or(vec![], |s| s.iter().map(w_of).collect())).collect() } else { vec![a.iter().map(w_of).collect()] }
+}
+
+/// The functions the ABI offers, by name. Each takes and returns JSON.
+pub fn call(name: &str, a: &Value) -> Result<Value, String> {
+    Ok(match name {
+        "version" => json!({ "engine": "andah-engine", "version": env!("CARGO_PKG_VERSION"), "hostMath": host_math() }),
+        // {key, stage}: keep a stage for later calls, so a big one crosses once
+        "write.setStage" => {
+            let k = a.get("key").and_then(|k| k.as_str()).ok_or("write.setStage: key")?.to_string();
+            let st = a.get("stage").cloned().ok_or("write.setStage: stage")?;
+            STAGES.with(|m| m.borrow_mut().insert(k, Arc::new(st)));
+            Value::Null
+        }
+        "write.dropStage" => { if let Some(k) = a.get("key").and_then(|k| k.as_str()) { STAGES.with(|m| m.borrow_mut().remove(k)); } Value::Null }
+        // {stage, pt?, words: [{form, concept?, capital?, domain?}]} -> [[{sign (index), reading, bare?, mark?, capital?}]]
+        // write.js writeWord on each word
+        "write.words" => {
+            let stage = stage_of(a.get("stage").unwrap_or(&Value::Null))?;
+            let cx = StageCtx::new(&stage);
+            let pt = pt_of(a.get("pt"));
+            let mut out = vec![];
+            for w in a.get("words").and_then(|w| w.as_array()).ok_or("write.words: words")? {
+                let form = phonemes(w.get("form").unwrap_or(&Value::Null))?;
+                let ws = WR::write_word(&cx, &form, w.get("concept").and_then(|c| c.as_str()), pt.as_ref(), truthy(w.get("capital")), w.get("domain").and_then(|d| d.as_str()));
+                out.push(Value::Array(ws.iter().map(|x| x.to_value()).collect()));
+            }
+            Value::Array(out)
+        }
+        // {stage, written, size?, gap?}: write.js wordSvg (written as write.words gives it: one word or words)
+        "write.svg" => {
+            let stage = stage_of(a.get("stage").unwrap_or(&Value::Null))?;
+            let words = words_of(a.get("written").unwrap_or(&Value::Null));
+            let size = a.get("size").and_then(|s| s.as_f64()).unwrap_or(48.0);
+            let gap = a.get("gap").and_then(|s| s.as_f64()).unwrap_or(0.08);
+            Value::String(WR::word_svg(&stage, &words, size, gap))
+        }
+        // {pt?, forms: [[phoneme]]} -> each form's syllables (phonotactics.js syllabify)
+        "phonotactics.syllabify" => {
+            let pt = pt_of(a.get("pt")).unwrap_or_else(PtView::default_pt);
+            let mut out = vec![];
+            for f in a.get("forms").and_then(|f| f.as_array()).ok_or("syllabify: forms")? {
+                out.push(serde_json::to_value(syllabify(&phonemes(f)?, &pt)).map_err(|e| e.to_string())?);
+            }
+            Value::Array(out)
+        }
+        // {romanisation: {map: [[ipa, letters]], toneMark: [[tone, mark]], scheme}, forms: [[phoneme]]} -> spellings
+        "romanise.spell" => {
+            let rom = Romanisation::from_value(a.get("romanisation").unwrap_or(&Value::Null)).ok_or("romanise.spell: romanisation")?;
+            let mut out = vec![];
+            for f in a.get("forms").and_then(|f| f.as_array()).ok_or("romanise.spell: forms")? { out.push(Value::String(rom.spell(&phonemes(f)?))); }
+            Value::Array(out)
+        }
+        // {stamps?, noCache?}: open the world, reading its data files through `host.read` (as `World::load` reads the
+        // disk); `stamps` is ANDAH_CACHE_STAMPS's file, which lets the stores be read
+        "world.open" => {
+            use andah_engine::project::world::{World, WorldOpts};
+            let opts = WorldOpts { no_cache: truthy(a.get("noCache")), stamps: a.get("stamps").filter(|s| s.is_object()).cloned().map(std::rc::Rc::new) };
+            let w = World::load_with(std::path::Path::new(""), std::rc::Rc::new(host_read), opts);
+            let n = w.family_keys().len();
+            WORLD.with(|x| *x.borrow_mut() = Some(w));
+            json!({ "families": n })
+        }
+        "world.close" => { WORLD.with(|x| *x.borrow_mut() = None); Value::Null }
+        // {id, year?, keys?, omit?, compact?}: a language's state (`stateInWorld(id, year)`, or at the end of its life), only
+        // the keys asked for, or all but `omit`
+        "world.state" => {
+            let w = world()?;
+            let id = a.get("id").and_then(|v| v.as_str()).ok_or("world.state: id")?;
+            let st = match a.get("year").and_then(|y| y.as_f64()) { Some(y) => w.state_in_world(id, y)?, None => w.end_state(id)? };
+            let Some(st) = st else { return Ok(Value::Null) };
+            let keys: Option<Vec<&str>> = a.get("keys").and_then(|k| k.as_array()).map(|k| k.iter().filter_map(|x| x.as_str()).collect());
+            let omit: Vec<&str> = a.get("omit").and_then(|k| k.as_array()).map(|k| k.iter().filter_map(|x| x.as_str()).collect()).unwrap_or_default();
+            let compact = truthy(a.get("compact"));
+            // only the keys wanted are made JSON (a whole state is tens of megabytes, most of it the histories)
+            let mut m = serde_json::Map::new();
+            for (k, f) in &st.keys {
+                if keys.as_ref().is_some_and(|ks| !ks.contains(&k.as_str())) || omit.contains(&k.as_str()) { continue; }
+                // compact: a word's sounds as one short string (cache.rs `compact`), read back by js/rust-project.js
+                if let Some(v) = if compact { andah_engine::project::cache::compactly(|| f.to_value()) } else { f.to_value() } { m.insert(k.clone(), v); }
+            }
+            Value::Object(m)
+        }
+        // the trade languages' words for modern things worked out since last asked, and those another world of the
+        // same chart worked out (scripts/build-families.js, whose processes share them)
+        "world.tradeWords" => world()?.inputs.trade_words.take_fresh(),
+        "world.giveTradeWords" => { world()?.inputs.trade_words.give(a)?; Value::Null }
+        // the same for the sound changes ([[family, key, { sig, cs }]])
+        "world.freshEdges" => world()?.fresh_edges(),
+        "world.giveEdges" => { world()?.give_edges(a)?; Value::Null }
+        // {id}: let go of its family's full project, the build being done with it
+        "world.release" => { world()?.release_family(a.get("id").and_then(|v| v.as_str()).ok_or("world.release: id")?); Value::Null }
+        // the sound changes, contact and species worked out afresh, per family, for the JS engine's store
+        "world.storeUpdates" => {
+            let w = world()?;
+            Value::Object(w.store_updates().into_iter().collect())
+        }
+        // what this world worked out for Rust's own store, each family's file as it should now be
+        "world.ownUpdates" => {
+            let w = world()?;
+            Value::Object(w.own_updates().into_iter().collect())
+        }
+        _ => return Err(format!("no function {:?}", name)),
+    })
+}
+
+fn host_math() -> bool {
+    #[cfg(target_arch = "wasm32")]
+    { jsmath::host_math() }
+    #[cfg(not(target_arch = "wasm32"))]
+    { false }
+}

@@ -1,0 +1,1262 @@
+{
+ "country": "Elja and Munusia",
+ "language": "easuhuran",
+ "languageName": "Easuhuran",
+ "otherOfficial": [],
+ "year": 1765,
+ "seed": "easuhuran|0|Elja and Munusia|accents",
+ "model": "gravity diffusion from a big town (Trudgill 1974); coast shortens distance; isogloss = edge between neighbouring land cells that differ",
+ "changes": [
+  {
+   "n": 1,
+   "label": "ə > e",
+   "shareOfBasicWords": 0.049,
+   "placesWithIt": 0.5524861878453039,
+   "example": {
+    "gloss": "where",
+    "standard": "rërà",
+    "local": "rerà"
+   }
+  },
+  {
+   "n": 2,
+   "label": "i lowers",
+   "shareOfBasicWords": 0.289,
+   "placesWithIt": 0.5082872928176796,
+   "example": {
+    "gloss": "all",
+    "standard": "halai",
+    "local": "halae"
+   }
+  },
+  {
+   "n": 3,
+   "label": "loss of coda h with compensatory lengthening",
+   "shareOfBasicWords": 0.357,
+   "placesWithIt": 0.4419889502762431,
+   "example": {
+    "gloss": "you",
+    "standard": "khìh",
+    "local": "khì"
+   }
+  },
+  {
+   "n": 4,
+   "label": "ɸ > h",
+   "shareOfBasicWords": 0.037,
+   "placesWithIt": 0.6077348066298343,
+   "example": {
+    "gloss": "when",
+    "standard": "d'shilif",
+    "local": "d'shilih"
+   }
+  },
+  {
+   "n": 5,
+   "label": "syncope (loss of a medial unstressed vowel)",
+   "shareOfBasicWords": 0.066,
+   "placesWithIt": 0.46408839779005523,
+   "example": {
+    "gloss": "mother",
+    "standard": "hileihàh",
+    "local": "hilhàh"
+   }
+  },
+  {
+   "n": 6,
+   "label": "aspirated stops lose their aspiration",
+   "shareOfBasicWords": 0.189,
+   "placesWithIt": 0.34806629834254144,
+   "example": {
+    "gloss": "here",
+    "standard": "khosh",
+    "local": "kosh"
+   }
+  }
+ ],
+ "groups": [
+  {
+   "id": 0,
+   "name": "Centre accent",
+   "colour": "#0072B2",
+   "changes": [
+    2,
+    4
+   ],
+   "cellShare": 0.2694610778443114,
+   "towns": [
+    "Wihyèih",
+    "Jòht'u"
+   ]
+  },
+  {
+   "id": 1,
+   "name": "North-east accent",
+   "colour": "#E69F00",
+   "changes": [
+    1,
+    3,
+    5,
+    6
+   ],
+   "cellShare": 0.38323353293413176,
+   "towns": []
+  },
+  {
+   "id": 2,
+   "name": "South-west accent",
+   "colour": "#009E73",
+   "changes": [
+    4
+   ],
+   "cellShare": 0.19161676646706588,
+   "towns": [
+    "Th'ahën'yei",
+    "Hmeipye",
+    "Wikyàmmyuki"
+   ]
+  },
+  {
+   "id": 3,
+   "name": "North-east (2) accent",
+   "colour": "#CC79A7",
+   "changes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "cellShare": 0.04790419161676647,
+   "towns": [
+    "Iyelhnei'ye",
+    "Waahu",
+    "Wairiru",
+    "Hoheimyuki",
+    "Shòhshojara",
+    "Heiwashihwòh",
+    "Hyèik"
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Centre (2) accent",
+   "colour": "#D55E00",
+   "changes": [
+    1,
+    2,
+    4
+   ],
+   "cellShare": 0.08982035928143713,
+   "towns": []
+  },
+  {
+   "id": 5,
+   "name": "Centre (3) accent",
+   "colour": "#56B4E9",
+   "changes": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "cellShare": 0.017964071856287425,
+   "towns": [
+    "Reirahmeipye",
+    "Khùhryë"
+   ]
+  }
+ ],
+ "towns": [
+  {
+   "name": "Iyelhnei'ye",
+   "invented": true,
+   "population": 0.8,
+   "capital": false,
+   "lon": -35.991,
+   "lat": 20.762,
+   "group": 3,
+   "changes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "name": "Th'ahën'yei",
+   "invented": true,
+   "population": 0.4,
+   "capital": false,
+   "lon": -38.058,
+   "lat": 19.365,
+   "group": 2,
+   "changes": [
+    4
+   ]
+  },
+  {
+   "name": "Reirahmeipye",
+   "invented": true,
+   "population": 0.267,
+   "capital": false,
+   "lon": -37.243,
+   "lat": 20.146,
+   "group": 5,
+   "changes": [
+    1,
+    2,
+    4,
+    5
+   ]
+  },
+  {
+   "name": "Khùhryë",
+   "invented": true,
+   "population": 0.2,
+   "capital": false,
+   "lon": -37.066,
+   "lat": 20.04,
+   "group": 5,
+   "changes": [
+    1,
+    2,
+    4,
+    5
+   ]
+  },
+  {
+   "name": "Waahu",
+   "invented": true,
+   "population": 0.16,
+   "capital": false,
+   "lon": -36.006,
+   "lat": 20.981,
+   "group": 3,
+   "changes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "name": "Wihyèih",
+   "invented": true,
+   "population": 0.133,
+   "capital": false,
+   "lon": -37.478,
+   "lat": 19.872,
+   "group": 0,
+   "changes": [
+    2,
+    4
+   ]
+  },
+  {
+   "name": "Wairiru",
+   "invented": true,
+   "population": 0.114,
+   "capital": false,
+   "lon": -36.391,
+   "lat": 20.415,
+   "group": 3,
+   "changes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "name": "Hoheimyuki",
+   "invented": true,
+   "population": 0.1,
+   "capital": false,
+   "lon": -36.701,
+   "lat": 20.181,
+   "group": 3,
+   "changes": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "name": "Shòhshojara",
+   "invented": true,
+   "population": 0.089,
+   "capital": false,
+   "lon": -36.193,
+   "lat": 20.675,
+   "group": 3,
+   "changes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "name": "Hmeipye",
+   "invented": true,
+   "population": 0.08,
+   "capital": false,
+   "lon": -37.802,
+   "lat": 19.441,
+   "group": 2,
+   "changes": [
+    4
+   ]
+  },
+  {
+   "name": "Heiwashihwòh",
+   "invented": true,
+   "population": 0.073,
+   "capital": false,
+   "lon": -36.512,
+   "lat": 20.611,
+   "group": 3,
+   "changes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "name": "Jòht'u",
+   "invented": true,
+   "population": 0.067,
+   "capital": false,
+   "lon": -37.263,
+   "lat": 19.825,
+   "group": 0,
+   "changes": [
+    2,
+    4
+   ]
+  },
+  {
+   "name": "Wikyàmmyuki",
+   "invented": true,
+   "population": 0.062,
+   "capital": false,
+   "lon": -37.594,
+   "lat": 19.561,
+   "group": 2,
+   "changes": [
+    4
+   ]
+  },
+  {
+   "name": "Hyèik",
+   "invented": true,
+   "population": 0.057,
+   "capital": false,
+   "lon": -36.772,
+   "lat": 20.388,
+   "group": 3,
+   "changes": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ ],
+ "isoglosses": [
+  {
+   "change": 1,
+   "label": "ə > e",
+   "edges": 18
+  },
+  {
+   "change": 2,
+   "label": "i lowers",
+   "edges": 38
+  },
+  {
+   "change": 3,
+   "label": "loss of coda h with compensatory lengthening",
+   "edges": 16
+  },
+  {
+   "change": 4,
+   "label": "ɸ > h",
+   "edges": 40
+  },
+  {
+   "change": 5,
+   "label": "syncope (loss of a medial unstressed vowel)",
+   "edges": 25
+  },
+  {
+   "change": 6,
+   "label": "aspirated stops lose their aspiration",
+   "edges": 11
+  }
+ ],
+ "bundles": {
+  "edges": 7,
+  "changesInvolved": [
+   3,
+   4,
+   5,
+   1,
+   2,
+   6
+  ]
+ },
+ "cells": [
+  {
+   "lon": -38.122,
+   "lat": 19.298,
+   "group": 2
+  },
+  {
+   "lon": -38.122,
+   "lat": 19.373,
+   "group": 2
+  },
+  {
+   "lon": -38.047,
+   "lat": 19.373,
+   "group": 2
+  },
+  {
+   "lon": -37.972,
+   "lat": 19.448,
+   "group": 2
+  },
+  {
+   "lon": -37.972,
+   "lat": 19.523,
+   "group": 2
+  },
+  {
+   "lon": -37.972,
+   "lat": 19.598,
+   "group": 2
+  },
+  {
+   "lon": -37.897,
+   "lat": 19.448,
+   "group": 2
+  },
+  {
+   "lon": -37.897,
+   "lat": 19.523,
+   "group": 2
+  },
+  {
+   "lon": -37.897,
+   "lat": 19.598,
+   "group": 2
+  },
+  {
+   "lon": -37.822,
+   "lat": 19.448,
+   "group": 2
+  },
+  {
+   "lon": -37.822,
+   "lat": 19.523,
+   "group": 2
+  },
+  {
+   "lon": -37.822,
+   "lat": 19.598,
+   "group": 2
+  },
+  {
+   "lon": -37.747,
+   "lat": 19.448,
+   "group": 2
+  },
+  {
+   "lon": -37.747,
+   "lat": 19.523,
+   "group": 2
+  },
+  {
+   "lon": -37.747,
+   "lat": 19.598,
+   "group": 2
+  },
+  {
+   "lon": -37.747,
+   "lat": 19.673,
+   "group": 2
+  },
+  {
+   "lon": -37.672,
+   "lat": 19.598,
+   "group": 2
+  },
+  {
+   "lon": -37.672,
+   "lat": 19.673,
+   "group": 2
+  },
+  {
+   "lon": -37.672,
+   "lat": 19.748,
+   "group": 2
+  },
+  {
+   "lon": -37.597,
+   "lat": 19.598,
+   "group": 2
+  },
+  {
+   "lon": -37.597,
+   "lat": 19.673,
+   "group": 2
+  },
+  {
+   "lon": -37.597,
+   "lat": 19.748,
+   "group": 2
+  },
+  {
+   "lon": -37.597,
+   "lat": 19.823,
+   "group": 2
+  },
+  {
+   "lon": -37.522,
+   "lat": 19.598,
+   "group": 2
+  },
+  {
+   "lon": -37.522,
+   "lat": 19.673,
+   "group": 2
+  },
+  {
+   "lon": -37.522,
+   "lat": 19.748,
+   "group": 2
+  },
+  {
+   "lon": -37.522,
+   "lat": 19.823,
+   "group": 2
+  },
+  {
+   "lon": -37.447,
+   "lat": 19.748,
+   "group": 2
+  },
+  {
+   "lon": -37.447,
+   "lat": 19.823,
+   "group": 0
+  },
+  {
+   "lon": -37.372,
+   "lat": 19.748,
+   "group": 2
+  },
+  {
+   "lon": -37.372,
+   "lat": 19.823,
+   "group": 2
+  },
+  {
+   "lon": -37.372,
+   "lat": 19.898,
+   "group": 2
+  },
+  {
+   "lon": -37.372,
+   "lat": 19.973,
+   "group": 0
+  },
+  {
+   "lon": -37.297,
+   "lat": 19.748,
+   "group": 0
+  },
+  {
+   "lon": -37.297,
+   "lat": 19.823,
+   "group": 0
+  },
+  {
+   "lon": -37.297,
+   "lat": 19.898,
+   "group": 0
+  },
+  {
+   "lon": -37.297,
+   "lat": 19.973,
+   "group": 0
+  },
+  {
+   "lon": -37.297,
+   "lat": 20.048,
+   "group": 0
+  },
+  {
+   "lon": -37.222,
+   "lat": 19.823,
+   "group": 0
+  },
+  {
+   "lon": -37.222,
+   "lat": 19.898,
+   "group": 0
+  },
+  {
+   "lon": -37.222,
+   "lat": 19.973,
+   "group": 0
+  },
+  {
+   "lon": -37.222,
+   "lat": 20.048,
+   "group": 0
+  },
+  {
+   "lon": -37.222,
+   "lat": 20.123,
+   "group": 5
+  },
+  {
+   "lon": -37.147,
+   "lat": 19.823,
+   "group": 0
+  },
+  {
+   "lon": -37.147,
+   "lat": 19.898,
+   "group": 0
+  },
+  {
+   "lon": -37.147,
+   "lat": 19.973,
+   "group": 0
+  },
+  {
+   "lon": -37.147,
+   "lat": 20.048,
+   "group": 0
+  },
+  {
+   "lon": -37.147,
+   "lat": 20.123,
+   "group": 0
+  },
+  {
+   "lon": -37.147,
+   "lat": 20.198,
+   "group": 0
+  },
+  {
+   "lon": -37.072,
+   "lat": 19.823,
+   "group": 0
+  },
+  {
+   "lon": -37.072,
+   "lat": 19.898,
+   "group": 0
+  },
+  {
+   "lon": -37.072,
+   "lat": 19.973,
+   "group": 0
+  },
+  {
+   "lon": -37.072,
+   "lat": 20.048,
+   "group": 5
+  },
+  {
+   "lon": -37.072,
+   "lat": 20.123,
+   "group": 0
+  },
+  {
+   "lon": -37.072,
+   "lat": 20.198,
+   "group": 0
+  },
+  {
+   "lon": -37.072,
+   "lat": 20.273,
+   "group": 0
+  },
+  {
+   "lon": -37.072,
+   "lat": 20.348,
+   "group": 0
+  },
+  {
+   "lon": -37.072,
+   "lat": 20.423,
+   "group": 0
+  },
+  {
+   "lon": -36.997,
+   "lat": 19.973,
+   "group": 0
+  },
+  {
+   "lon": -36.997,
+   "lat": 20.048,
+   "group": 0
+  },
+  {
+   "lon": -36.997,
+   "lat": 20.123,
+   "group": 0
+  },
+  {
+   "lon": -36.997,
+   "lat": 20.198,
+   "group": 0
+  },
+  {
+   "lon": -36.997,
+   "lat": 20.273,
+   "group": 0
+  },
+  {
+   "lon": -36.997,
+   "lat": 20.348,
+   "group": 0
+  },
+  {
+   "lon": -36.997,
+   "lat": 20.423,
+   "group": 0
+  },
+  {
+   "lon": -36.922,
+   "lat": 20.048,
+   "group": 0
+  },
+  {
+   "lon": -36.922,
+   "lat": 20.123,
+   "group": 0
+  },
+  {
+   "lon": -36.922,
+   "lat": 20.198,
+   "group": 0
+  },
+  {
+   "lon": -36.922,
+   "lat": 20.273,
+   "group": 0
+  },
+  {
+   "lon": -36.922,
+   "lat": 20.348,
+   "group": 0
+  },
+  {
+   "lon": -36.922,
+   "lat": 20.423,
+   "group": 0
+  },
+  {
+   "lon": -36.922,
+   "lat": 20.498,
+   "group": 0
+  },
+  {
+   "lon": -36.847,
+   "lat": 20.048,
+   "group": 0
+  },
+  {
+   "lon": -36.847,
+   "lat": 20.123,
+   "group": 0
+  },
+  {
+   "lon": -36.847,
+   "lat": 20.198,
+   "group": 0
+  },
+  {
+   "lon": -36.847,
+   "lat": 20.273,
+   "group": 4
+  },
+  {
+   "lon": -36.847,
+   "lat": 20.348,
+   "group": 0
+  },
+  {
+   "lon": -36.847,
+   "lat": 20.423,
+   "group": 4
+  },
+  {
+   "lon": -36.847,
+   "lat": 20.498,
+   "group": 4
+  },
+  {
+   "lon": -36.772,
+   "lat": 20.123,
+   "group": 4
+  },
+  {
+   "lon": -36.772,
+   "lat": 20.198,
+   "group": 4
+  },
+  {
+   "lon": -36.772,
+   "lat": 20.273,
+   "group": 4
+  },
+  {
+   "lon": -36.772,
+   "lat": 20.348,
+   "group": 4
+  },
+  {
+   "lon": -36.772,
+   "lat": 20.423,
+   "group": 3
+  },
+  {
+   "lon": -36.772,
+   "lat": 20.498,
+   "group": 4
+  },
+  {
+   "lon": -36.697,
+   "lat": 20.123,
+   "group": 0
+  },
+  {
+   "lon": -36.697,
+   "lat": 20.198,
+   "group": 3
+  },
+  {
+   "lon": -36.697,
+   "lat": 20.273,
+   "group": 4
+  },
+  {
+   "lon": -36.697,
+   "lat": 20.348,
+   "group": 4
+  },
+  {
+   "lon": -36.697,
+   "lat": 20.423,
+   "group": 4
+  },
+  {
+   "lon": -36.697,
+   "lat": 20.498,
+   "group": 5
+  },
+  {
+   "lon": -36.622,
+   "lat": 20.123,
+   "group": 0
+  },
+  {
+   "lon": -36.622,
+   "lat": 20.198,
+   "group": 4
+  },
+  {
+   "lon": -36.622,
+   "lat": 20.273,
+   "group": 2
+  },
+  {
+   "lon": -36.622,
+   "lat": 20.348,
+   "group": 4
+  },
+  {
+   "lon": -36.622,
+   "lat": 20.423,
+   "group": 1
+  },
+  {
+   "lon": -36.622,
+   "lat": 20.498,
+   "group": 1
+  },
+  {
+   "lon": -36.622,
+   "lat": 20.573,
+   "group": 1
+  },
+  {
+   "lon": -36.622,
+   "lat": 20.648,
+   "group": 1
+  },
+  {
+   "lon": -36.547,
+   "lat": 20.273,
+   "group": 4
+  },
+  {
+   "lon": -36.547,
+   "lat": 20.348,
+   "group": 1
+  },
+  {
+   "lon": -36.547,
+   "lat": 20.423,
+   "group": 1
+  },
+  {
+   "lon": -36.547,
+   "lat": 20.498,
+   "group": 1
+  },
+  {
+   "lon": -36.547,
+   "lat": 20.573,
+   "group": 1
+  },
+  {
+   "lon": -36.547,
+   "lat": 20.648,
+   "group": 3
+  },
+  {
+   "lon": -36.472,
+   "lat": 20.273,
+   "group": 3
+  },
+  {
+   "lon": -36.472,
+   "lat": 20.348,
+   "group": 4
+  },
+  {
+   "lon": -36.472,
+   "lat": 20.423,
+   "group": 1
+  },
+  {
+   "lon": -36.472,
+   "lat": 20.498,
+   "group": 1
+  },
+  {
+   "lon": -36.472,
+   "lat": 20.573,
+   "group": 1
+  },
+  {
+   "lon": -36.472,
+   "lat": 20.648,
+   "group": 1
+  },
+  {
+   "lon": -36.472,
+   "lat": 20.723,
+   "group": 1
+  },
+  {
+   "lon": -36.397,
+   "lat": 20.273,
+   "group": 1
+  },
+  {
+   "lon": -36.397,
+   "lat": 20.348,
+   "group": 1
+  },
+  {
+   "lon": -36.397,
+   "lat": 20.423,
+   "group": 3
+  },
+  {
+   "lon": -36.397,
+   "lat": 20.498,
+   "group": 1
+  },
+  {
+   "lon": -36.397,
+   "lat": 20.573,
+   "group": 1
+  },
+  {
+   "lon": -36.397,
+   "lat": 20.648,
+   "group": 1
+  },
+  {
+   "lon": -36.397,
+   "lat": 20.723,
+   "group": 1
+  },
+  {
+   "lon": -36.397,
+   "lat": 20.798,
+   "group": 1
+  },
+  {
+   "lon": -36.397,
+   "lat": 20.873,
+   "group": 1
+  },
+  {
+   "lon": -36.322,
+   "lat": 20.348,
+   "group": 1
+  },
+  {
+   "lon": -36.322,
+   "lat": 20.423,
+   "group": 1
+  },
+  {
+   "lon": -36.322,
+   "lat": 20.498,
+   "group": 1
+  },
+  {
+   "lon": -36.322,
+   "lat": 20.573,
+   "group": 1
+  },
+  {
+   "lon": -36.322,
+   "lat": 20.648,
+   "group": 1
+  },
+  {
+   "lon": -36.322,
+   "lat": 20.723,
+   "group": 1
+  },
+  {
+   "lon": -36.322,
+   "lat": 20.798,
+   "group": 1
+  },
+  {
+   "lon": -36.322,
+   "lat": 20.873,
+   "group": 1
+  },
+  {
+   "lon": -36.322,
+   "lat": 20.948,
+   "group": 1
+  },
+  {
+   "lon": -36.247,
+   "lat": 20.348,
+   "group": 1
+  },
+  {
+   "lon": -36.247,
+   "lat": 20.423,
+   "group": 1
+  },
+  {
+   "lon": -36.247,
+   "lat": 20.498,
+   "group": 1
+  },
+  {
+   "lon": -36.247,
+   "lat": 20.573,
+   "group": 1
+  },
+  {
+   "lon": -36.247,
+   "lat": 20.648,
+   "group": 1
+  },
+  {
+   "lon": -36.247,
+   "lat": 20.723,
+   "group": 1
+  },
+  {
+   "lon": -36.247,
+   "lat": 20.798,
+   "group": 1
+  },
+  {
+   "lon": -36.247,
+   "lat": 20.873,
+   "group": 1
+  },
+  {
+   "lon": -36.247,
+   "lat": 20.948,
+   "group": 1
+  },
+  {
+   "lon": -36.172,
+   "lat": 20.423,
+   "group": 1
+  },
+  {
+   "lon": -36.172,
+   "lat": 20.498,
+   "group": 1
+  },
+  {
+   "lon": -36.172,
+   "lat": 20.573,
+   "group": 1
+  },
+  {
+   "lon": -36.172,
+   "lat": 20.648,
+   "group": 3
+  },
+  {
+   "lon": -36.172,
+   "lat": 20.723,
+   "group": 1
+  },
+  {
+   "lon": -36.172,
+   "lat": 20.798,
+   "group": 1
+  },
+  {
+   "lon": -36.172,
+   "lat": 20.873,
+   "group": 1
+  },
+  {
+   "lon": -36.172,
+   "lat": 20.948,
+   "group": 1
+  },
+  {
+   "lon": -36.172,
+   "lat": 21.023,
+   "group": 1
+  },
+  {
+   "lon": -36.097,
+   "lat": 20.573,
+   "group": 1
+  },
+  {
+   "lon": -36.097,
+   "lat": 20.648,
+   "group": 1
+  },
+  {
+   "lon": -36.097,
+   "lat": 20.723,
+   "group": 1
+  },
+  {
+   "lon": -36.097,
+   "lat": 20.798,
+   "group": 1
+  },
+  {
+   "lon": -36.097,
+   "lat": 20.873,
+   "group": 1
+  },
+  {
+   "lon": -36.097,
+   "lat": 20.948,
+   "group": 1
+  },
+  {
+   "lon": -36.097,
+   "lat": 21.023,
+   "group": 1
+  },
+  {
+   "lon": -36.022,
+   "lat": 20.573,
+   "group": 1
+  },
+  {
+   "lon": -36.022,
+   "lat": 20.648,
+   "group": 1
+  },
+  {
+   "lon": -36.022,
+   "lat": 20.723,
+   "group": 1
+  },
+  {
+   "lon": -36.022,
+   "lat": 20.798,
+   "group": 3
+  },
+  {
+   "lon": -36.022,
+   "lat": 20.873,
+   "group": 1
+  },
+  {
+   "lon": -36.022,
+   "lat": 20.948,
+   "group": 3
+  },
+  {
+   "lon": -36.022,
+   "lat": 21.023,
+   "group": 1
+  },
+  {
+   "lon": -35.947,
+   "lat": 20.573,
+   "group": 1
+  },
+  {
+   "lon": -35.947,
+   "lat": 20.648,
+   "group": 1
+  },
+  {
+   "lon": -35.947,
+   "lat": 20.723,
+   "group": 1
+  },
+  {
+   "lon": -35.947,
+   "lat": 20.798,
+   "group": 1
+  },
+  {
+   "lon": -35.947,
+   "lat": 20.873,
+   "group": 1
+  }
+ ]
+}

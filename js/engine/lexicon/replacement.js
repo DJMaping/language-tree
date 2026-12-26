@@ -65,6 +65,7 @@ import { wordToIpa, parseWord } from '../features.js';
 import { repairHiatus, syllabify } from '../phonology/phonotactics.js';
 import { isIrregularClass } from '../morphology/paradigm.js';
 import { classOf } from './roots.js';
+import { dict } from '../own.js';
 
 /** A word's class for a new word built on it: never another word's own paradigm. */
 const regularClass = (e) => (e.class && isIrregularClass(e.class) ? (e.baseClass ?? classOf(e.form, e.pos)) : e.class);
@@ -129,15 +130,94 @@ export function replacementCount(coreCount, years, rate = 1) {
  * (the weighting below), which is why the rate asked for is above the
  * Swadesh-100 rate it produces.
  */
-const REPLACEMENT_RATE = 0.24;
+const REPLACEMENT_RATE = 0.38;
+// 0.38 since 19 Dec 2026 (DJ asked for the rates against Earth's). Measured
+// over 139 living languages against their ancestors 700-1500 years back, the
+// 207 basic meanings kept a median of 88.7% per thousand years at 0.24 and
+// 86.4% at 0.38 (tenth to ninetieth centile 79.5-92.2%). Earth: 86% on
+// Swadesh's 100 list, about 81% on his 200 (Lees 1953), with a wide spread
+// between languages (Icelandic about 97%). Frequency resists, so the rate
+// asked for buys less than its size.
 /**
- * How much slower the closed classes go: half the rate before frequency, so
- * with their high frequency a pronoun or numeral keeps about 96% a
- * millennium (Pagel 2007: half-lives of ten to twenty thousand years). They
- * have fewer ways to be replaced (no semantic neighbour may take them), so
- * the rate asked for is above the rate they show.
+ * How fast each closed class goes against an open-class word of the same
+ * frequency (19 Dec 2026; one factor, CLOSED_RATE = 0.5, before).
+ *
+ * Pagel, Atkinson & Meade 2007 (Nature 449: 717-720) ranked the parts of
+ * speech of the Indo-European Swadesh-200 list by rate of replacement, from
+ * slowest: numerals, pronouns, the "special adverbs" (what, where, when, how,
+ * here, there, not), nouns, verbs, adjectives, and fastest of all the
+ * prepositions and conjunctions. Numerals, pronouns and the special adverbs
+ * have half-lives of ten thousand years and more (93% kept a millennium and
+ * above); a preposition or conjunction is replaced faster than a noun said as
+ * often. One factor of a half for every closed class had it the wrong way
+ * round for adpositions and conjunctions, and with almost no road open to
+ * replace them (below) the closed basic words kept 98% a millennium over
+ * whole families, Earth about 93%.
  */
-const CLOSED_RATE = 0.5;
+const CLASS_RATE = dict({ num: 0.5, pron: 0.5, dem: 0.5, interrog: 0.5, neg: 0.5, quant: 0.8, part: 1, adp: 1.2, conj: 1.2 });
+
+/**
+ * The roads a closed-class word is renewed by, besides a loan.
+ *
+ * GRAMMATICALISATION: a content word takes on the job and keeps its own
+ * meaning beside it (a second sense of the same word). Heine & Kuteva 2002
+ * (World Lexicon of Grammaticalization) list each source below across
+ * unrelated families; `attested` names the cases. The first source the
+ * language has is taken, no draw.
+ */
+const RENEWAL_SOURCES = dict({
+    in: [{ from: 'belly', attested: 'BELLY > in (Heine & Kuteva 2002): Chalcatongo Mixtec "belly" is "in, under"; Hungarian -ban "in" < bél "gut"' }],
+    with: [{ from: 'take', attested: 'TAKE > instrumental "with" (Heine & Kuteva 2002): Yoruba fi, Akan de "take" also mean "with"; Mandarin 拿 ná "take" is "with (a tool)"' }],
+    and: [{ from: 'with', attested: 'COMITATIVE > "and" (Heine & Kuteva 2002): Swahili na and Mandarin 跟 gēn, 和 hé are both "with" and "and"' }],
+    behind: [{ from: 'back', attested: 'BACK > behind (Heine & Kuteva 2002): Hausa bāya "back" is also "behind"; English "back of"' }],
+    before: [{ from: 'face', attested: 'FACE > in front of (Heine & Kuteva 2002): Hebrew lifnei "before" < panim "face"; Mixtec "face" is "in front of"' }],
+    above: [{ from: 'head', attested: 'HEAD > on, above (Heine & Kuteva 2002): Mixtec "head" is "on top of"; Ewe ta "head" is "on"' }, { from: 'top', attested: 'TOP > above: English atop' }],
+    between: [{ from: 'middle', attested: 'MIDDLE > between: English amid < Old English on middan "in the middle"; German inmitten' }],
+    from: [{ from: 'leave', attested: 'LEAVE > from (Heine & Kuteva 2002): Mandarin 離 lí "leave" is "(away) from"' }],
+    I: [{ from: 'servant', attested: 'SERVANT > "I" (Heine & Kuteva 2002): Malay saya < sahaya "servant", Vietnamese tôi "servant, subject", Japanese boku "manservant"' }, { from: 'slave', attested: 'SLAVE > "I": Classical Chinese 僕 pú "servant", Thai kha "slave" in khâaphacâw' }],
+    he: [{ from: 'that', attested: 'DEMONSTRATIVE > third person (Heine & Kuteva 2002): Latin ille "that" gave French il, Italian egli' }],
+    they: [{ from: 'that', attested: 'DEMONSTRATIVE > third person: Latin illi "those" gave French ils, Italian loro < illorum' }],
+    someone: [{ from: 'man (human)', attested: 'PERSON > "someone, one" (Heine & Kuteva 2002): French on < homo "man", German man' }, { from: 'people', attested: 'PEOPLE > "someone": Swahili watu "people" for "they, one"' }],
+    self: [{ from: 'head', attested: 'HEAD > reflexive (Heine & Kuteva 2002): Basque bere burua "his head" is "himself"; Fula hoore' }],
+    all: [{ from: 'whole', attested: 'WHOLE > all: Latin totus "whole" displaced omnis "all" (French tout, Italian tutto, Spanish todo)' }],
+});
+
+/**
+ * REINFORCEMENT: a closed-class word is strengthened with a word beside it
+ * until the pair is one word, which then wears down. Latin ecce ille "behold
+ * that" gave Old French cil; Swedish den här "this here", den där "that
+ * there"; Spanish nosotros, vosotros "we others, you others" took over from
+ * nos and vos; Spanish dónde < de unde "from where". This needs no homophone
+ * to set it off (Hopper & Traugott 2003, renewal), unlike the reinforcement of
+ * an ambiguous word below.
+ */
+const REINFORCERS = dict({ this: 'here', that: 'there', we: 'other', 'you (pl)': 'other', where: 'from' });
+/** How much faster a taboo-prone meaning goes (the hazard below). */
+const TABOO_RATE = 2;
+/**
+ * Kinship nouns (domain 'kinship': mother, father, brother, daughter, uncle...)
+ * go at the closed classes' rate. Measured on the engine before this (180 living
+ * leaves against their ancestor 700-1500 years back, scripts/lang-retention.js):
+ * the five kin words of the Swadesh list kept 85.7% a millennium, the rest of the
+ * kin terms 74.5%, the open-class core 83.5%. So the wider kin terms went FASTER
+ * than ordinary words, the wrong way round: they sit low in the frequency ranking
+ * and nothing else protected them.
+ *
+ * Earth's evidence, honestly stated: Pagel, Atkinson & Meade 2007 (Nature 449:
+ * 717-720) put the Indo-European Swadesh-200 half-lives between 750 years (fastest,
+ * "dirty", "to turn") and over 10,000 (slowest: "two", "who", "tongue", "night",
+ * "one", "to die"); numbers are the slowest part of speech for a given frequency,
+ * then pronouns, then nouns. That paper gives no figure for kin terms. Racz,
+ * Passmore, Sheard & Jordan 2019 (R. Soc. Open Sci. 6:191385; ten kin categories in
+ * 47 Indo-European languages) find kin terms replaced more slowly the more often
+ * they are used, that relationship stronger than in the core vocabulary, the spread
+ * of rates comparable to the core's, and the nearest kin (father, daughter) the most
+ * resistant; they treat kinship as a closed lexical class of content words. So the
+ * multiplier is the pronouns' one (CLASS_RATE.pron): an assumption of that strength,
+ * not a fitted Earth figure. Frequency (rank) still orders the kin words among
+ * themselves.
+ */
+const KINSHIP_RATE = 0.5;
 /** How much likelier a meaning is replaced while a loan for it sits beside the native word. */
 const LOAN_PULL = 3;
 /** The share of those replacements the loan wins. */
@@ -244,7 +324,16 @@ export function planReplacements(parentState, rng, { from, to, rate = 1, count }
     const hazard = (e) => {
         let h = REPLACEMENT_RATE * Math.max(0.15, 1 - zipfWeight(e.rank) * 2.2);
         // Closed-class items are the last vocabulary to be replaced.
-        if (CLOSED_CLASS.has(e.pos)) h *= CLOSED_RATE;
+        if (CLOSED_CLASS.has(e.pos)) h *= CLASS_RATE[e.pos] ?? 0.5;
+        // Words people avoid saying are replaced faster (DJ, 19 Dec 2026:
+        // "taboo words"): the Indo-European bear survives in Greek arktos
+        // and Sanskrit rksa but was replaced by "the brown one" in Germanic
+        // and "honey-eater" in Slavic; words for death, the dead, sickness and
+        // the dangerous animal are renewed by euphemism across unrelated
+        // families (Emeneau 1948; Burridge 2006). Twice the hazard, a guess
+        // within what those cases show.
+        if (TABOO_PRONE.has(e.gloss)) h *= TABOO_RATE;
+        if (e.domain === 'kinship' && e.pos === 'n') h *= KINSHIP_RATE;
         // An ambiguous word is under pressure that an unambiguous one is
         // not. Capped, because past a handful of homophones the pressure
         // stops rising — speakers have already found other ways to cope.
@@ -421,6 +510,15 @@ export function planReplacements(parentState, rng, { from, to, rate = 1, count }
             && (e.domain === target.domain || shiftsInto(target.gloss).some((p) => p.from === e.gloss))
         ));
 
+        // a closed-class word's own roads (RENEWAL_SOURCES, REINFORCERS): the first the language has, no draw
+        const renewal = !CLOSED_CLASS.has(target.pos) ? null : (RENEWAL_SOURCES[target.gloss] || [])
+            .map((s) => ({ ...s, entry: byGloss.get(s.from) }))
+            .find(({ entry }) => entry && entry.id !== target.id && !used.has(entry.id) && !entry.sameWordAs && !entry.paradigm
+                && entry.ipa !== target.ipa && target.sameWordAs !== entry.id);
+        const reinforcer = CLOSED_CLASS.has(target.pos) && REINFORCERS[target.gloss] ? byGloss.get(REINFORCERS[target.gloss]) : null;
+        const reinforceWith = reinforcer && reinforcer.id !== target.id && !used.has(reinforcer.id) && disjoint(reinforcer)
+            && ((reinforcer.syllables ?? 1) + (target.syllables ?? 1)) <= maxCompoundSyllables + 1 ? reinforcer : null;
+
         let strategy = null, source = null, path = null, partner = null;
         const roll = rng.next();
         /**
@@ -454,6 +552,10 @@ export function planReplacements(parentState, rng, { from, to, rate = 1, count }
         else if (derivs.length && roll < pDerivative) { strategy = 'derivative'; source = rng.pick(derivs); }
         else if (fresh && roll < pDerivative * 0.5) { strategy = 'fresh'; }
         else if (availableLoans.length && roll < pDerivative + 0.21) { strategy = 'loan'; source = rng.pick(availableLoans); }
+        else if (renewal) {
+            strategy = 'neighbour'; source = renewal.entry;
+            path = { type: 'grammaticalisation', from: renewal.from, attested: renewal.attested };
+        } else if (reinforceWith) { strategy = 'compound'; partner = reinforceWith; }
         else if (TABOO_PRONE.has(target.gloss) && derivs.length) { strategy = 'taboo'; source = rng.pick(derivs); }
         else if (neighbours.length) {
             const choice = rng.pick(neighbours);
@@ -489,8 +591,10 @@ export function planReplacements(parentState, rng, { from, to, rate = 1, count }
             // A neighbour shift carries the relation it travelled and the real
             // example that licenses it, so the panel can print both.
             shift: path ? { type: path.type, from: path.from, attested: path.attested } : null,
+            // a content word that took on a closed-class job keeps its own meaning beside it, as a word of the new class
+            grammatical: path?.type === 'grammaticalisation' ? { pos: target.pos, domain: target.domain } : undefined,
             ambiguity: ambiguityOf(target) || undefined,
-            note: NOTES[strategy],
+            note: path?.type === 'grammaticalisation' ? NOTES.grammaticalised : partner && partner === reinforceWith ? NOTES.reinforced : NOTES[strategy],
         });
     }
     return events;
@@ -539,14 +643,16 @@ export function affixShapes(entries) {
 /** Affixes whose derivative can carry its base's meaning (see derivs). */
 const SAME_MEANING_AFFIXES = new Set(['DIM', 'AUG', 'COLL', 'INTENS', 'ADJDIM']);
 
-const NOTES = {
+const NOTES = dict({
     fresh: 'a diminutive coined from the word displaced it — Latin auris "ear" by auricula "little ear", sol "sun" by soliculum (French oreille, soleil)',
     compound: 'a transparent compound displaced the simplex — Mandarin 目 mù "eye" gave way to 眼睛 yǎnjīng; German builds Handschuh rather than borrowing a word for glove',
     derivative: 'a derived form displaced its own base — Latin auris "ear" gave way to auricula "little ear" (French oreille)',
     loan: 'a borrowed word displaced the native one — Old English niman "take" gave way to Norse taka',
     neighbour: 'a semantic neighbour broadened into the slot — Latin caput "head" gave way to testa "pot" (French tête)',
+    grammaticalised: 'a content word took on the job beside its own meaning — Latin ille "that" became French il "he"; Malay sahaya "servant" became saya "I"',
+    reinforced: 'the word was strengthened with another until the pair was one word — Latin ecce ille "behold that" gave Old French cil; Spanish nos otros "we others" became nosotros "we"',
     taboo: 'the word was avoided and a circumlocution took over — PIE "bear" became "the brown one" in Germanic, "honey-eater" in Slavic',
-};
+});
 
 /**
  * Apply the replacements to a lexicon.
@@ -614,6 +720,9 @@ export function applyReplacements(entries, events, phonotactics) {
             byId.set(ev.from, out[i]);
             // a word coined for a wider meaning (lexicon/wider.js) is wider too
             if (fromEntry.wider) made.wider = true;
+            // and a word rebuilt for a clash (therapy.js planTherapy, planWiderTherapy) is no more basic than it
+            // was: a loan, a derivative or a rare word repaired by planTherapy became a basic word before (20 Dec 2026)
+            if (ev.therapeutic) made.core = !!fromEntry.core;
             out.push(made);
             byId.set(made.id, made);
             continue;
@@ -680,7 +789,9 @@ export function applyReplacements(entries, events, phonotactics) {
         let to = ev.to;
         // a wider meaning (lexicon/wider.js) only ever takes a second sense of the older word, never the older word itself
         const widerSense = fromEntry.wider && !toEntry.wider;
-        if (ev.strategy === 'neighbour' && (widerSense || !out.some((x) => x !== toEntry && !x.retired && !x.paradigm && x.gloss === toEntry.gloss))) {
+        // (a loan still beside the native word may yet go, so it does not carry the old sense: semantics.js)
+        // (a dead dialect's form is no other carrier: it takes a word's place only on the finished language, lexicon/relics.js relicWins)
+        if (ev.strategy === 'neighbour' && (widerSense || ev.grammatical || !out.some((x) => x !== toEntry && !x.retired && !x.paradigm && x.gloss === toEntry.gloss && !(x.loan && !x.loan.displaces) && !x.loan?.relic))) {
             to = `${toEntry.id}~${ev.meaning}`;
             if (byId.has(to)) continue;
             out.push({ ...toEntry, id: to, sameWordAs: toEntry.id });
@@ -722,6 +833,8 @@ export function applyReplacements(entries, events, phonotactics) {
             ...(widerSense ? { wider: true, core: fromEntry.core, rank: fromEntry.rank } : {}),
             // a wider word taking a wider meaning stays as core as the word it replaced (lexicon/wider.js)
             ...(!widerSense && fromEntry.wider ? { core: fromEntry.core } : {}),
+            // the new sense is a word of the class it joined ("back" as "behind" is an adposition)
+            ...(ev.grammatical ? { pos: ev.grammatical.pos, domain: ev.grammatical.domain, class: classOf(toEntry.form, ev.grammatical.pos), irregular: false } : {}),
         };
         byId.set(ev.from, out[i]);
         byId.set(to, out[j]);

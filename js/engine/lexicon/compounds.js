@@ -13,9 +13,10 @@
 import { wordToIpa } from '../features.js';
 import { repairHiatus, syllabify } from '../phonology/phonotactics.js';
 import { classOf } from './roots.js';
-import { hashString } from '../rng.js';
+import { familyBase } from './numbase.js';
+import { dict } from '../own.js';
 
-export const WIDER_COMPOUNDS = {
+export const WIDER_COMPOUNDS = dict({
     "kitchen": ["fire", "house"],
     "granary": ["grain", "house"],
     "storehouse": ["thing", "house"],
@@ -94,9 +95,25 @@ export const WIDER_COMPOUNDS = {
     "palm (of hand)": ["hand", "belly"],
     "calf (leg)": ["leg", "belly"],
     "spine": ["back", "bone"],
-};
+    // a verb of a noun and a light one, as Persian kār kardan and Japanese shigoto suru "work-do", Turkish kar yağmak "snow-fall"
+    "work (v)": ["work", "do"],
+    "sin (v)": ["sin", "do"],
+    "sacrifice (v)": ["sacrifice", "give"],
+    "rain (v)": ["rain", "fall"],
+    "snow (v)": ["snow", "fall"],
+    "hail (v)": ["hail", "fall"],
+    "sweat (v)": ["sweat", "flow"],
+    "smoke (v)": ["smoke", "go"],
+    "hymn": ["god", "song"],
+    "sermon": ["god", "word"],
+    "angel": ["sky", "messenger"],
+    "holy day": ["holy", "day"],
+    "incense": ["god", "smoke"],
+    "wood": ["tree", "flesh"],
+    "light blue": ["sky", "blue"],
+});
 
-const SHARE = { isolating: 0.75, polysynthetic: 0.6, agglutinative: 0.55, fusional: 0.35 };
+const SHARE = dict({ isolating: 0.75, polysynthetic: 0.6, agglutinative: 0.55, fusional: 0.35 });
 
 /** The proto's wider roots, some rebuilt as compounds of its words. */
 export function compoundWider(roots, type, pt, streamFor) {
@@ -130,12 +147,13 @@ export function compoundWider(roots, type, pt, streamFor) {
  * (`baseKey`, hashed); each ten is built where the language has the parts, the
  * multiplier first, as most of Earth's numerals put it.
  */
-const TENS = { twenty: 2, thirty: 3, forty: 4, fifty: 5, sixty: 6, seventy: 7, eighty: 8, ninety: 9 };
-const DIGIT = { 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine' };
+const TENS = dict({ twenty: 2, thirty: 3, forty: 4, fifty: 5, sixty: 6, seventy: 7, eighty: 8, ninety: 9 });
+const DIGIT = dict({ 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine' });
 export function composeTens(roots, pt, baseKey) {
     const byGloss = new Map(roots.map((r) => [r.gloss, r]));
     // (a hash of the family's key: the first draw of a fresh stream chose twenties for 13 of 30 families)
-    const vigesimal = hashString(`${baseKey}:number-base`) % 1000 < 210;
+    // (familyBase draws exactly this, and honours a hand-set base: lexicon/numbase.js)
+    const vigesimal = ['hybrid', 'pure'].includes(familyBase(baseKey));
     const join = (...parts) => repairHiatus(parts.flatMap((p, i) => {
         if (i === parts.length - 1) return p.form;
         const syl = syllabify(p.form, pt);

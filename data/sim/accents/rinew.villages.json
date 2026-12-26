@@ -1,0 +1,53 @@
+{
+ "country": "Rinew",
+ "language": "emaran",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Hòlaknunìna",
+   "ipa": "ho̞˥laknuni˥na",
+   "meaning": "wave city",
+   "rank": 1,
+   "population": 0.8,
+   "lon": 148.796,
+   "lat": 45.214
+  },
+  {
+   "name": "Hamanyë",
+   "ipa": "hamanjə",
+   "meaning": "of or like wolf bridge",
+   "rank": 2,
+   "population": 0.4,
+   "lon": 148.039,
+   "lat": 45.27
+  },
+  {
+   "name": "Ki",
+   "ipa": "ki",
+   "meaning": "temple",
+   "rank": 3,
+   "population": 0.267,
+   "lon": 179.026,
+   "lat": 35.616
+  },
+  {
+   "name": "Nanì",
+   "ipa": "nani˥",
+   "meaning": "house",
+   "rank": 4,
+   "population": 0.2,
+   "lon": 150.393,
+   "lat": 46.176
+  },
+  {
+   "name": "Hapëmpyei",
+   "ipa": "hapəmpje̞",
+   "meaning": "ground field",
+   "rank": 5,
+   "population": 0.16,
+   "lon": 173.51,
+   "lat": 52.297
+  }
+ ]
+}

@@ -1,0 +1,4739 @@
+{
+  "_readme": "A PROPOSED creole for DJ to approve; nothing here is on the chart. See ../index.html. Derived from the sim's proposal and the word engine's 1765 states of stand-in parents (the sim's own languages have no words).",
+  "bornProposed": 1450,
+  "centuries": 2,
+  "chartEntry": {
+    "born": 1450,
+    "bornCirca": true,
+    "dateBasis": "placeholder",
+    "died": 1500,
+    "diedCirca": true,
+    "extraParents": [
+      {
+        "id": "ayrean",
+        "role": "substrate",
+        "weight": 0.72
+      }
+    ],
+    "id": "walsi-trade-pidgin",
+    "kind": "pidgin",
+    "name": "Walsi Trade Pidgin",
+    "notes": "PROPOSAL from the sim (andah-sim), not canon. A trade pidgin formed on the coast near Walsi (a trading coast) where Dahen (Dahen, the Dahen-Kino people) met Pre-Sanagaran (Ayrean). Words: 80% from the lexifier, 20% from the substrate; sounds simplified, no inflection, SVO with preverbal particles. Dates are placeholders.",
+    "parentId": "dahen",
+    "relation": "branch",
+    "secondaryParentId": "ayrean"
+  },
+  "diedProposed": 1500,
+  "grammar": {
+    "adjective": "precedes the noun (substrate order)",
+    "adpositions": "prepositions, from the lexifier's",
+    "copula": "none before adjectives and nouns (stative predicates are bare); a locative copula from 'stay'",
+    "definiteness": "definite marker from 'that/this' (wi), placed before the noun (the substrate puts its demonstrative before)",
+    "inflection": "none: no case, no gender, no agreement, no tense endings; the parents' paradigms are dropped (lexifier was: isolating, 0 tenses, substrate: polysynthetic)",
+    "orderSources": {
+      "fromLexifier": [
+        "words",
+        "adpositions",
+        "TMA particles"
+      ],
+      "fromSubstrate": [
+        "noun phrase order (demonstrative, adjective, possessor)",
+        "20% of the words"
+      ]
+    },
+    "plural": "bare noun; a plural may be marked by the lexifier's 'they' (ta) after the noun, as in Haitian 'yo'",
+    "possessor": "follows the possessed noun (substrate order)",
+    "pronouns": [
+      {
+        "form": "pu",
+        "gloss": "I"
+      },
+      {
+        "form": "i",
+        "gloss": "you (sg)"
+      },
+      {
+        "form": "nu",
+        "gloss": "he"
+      },
+      {
+        "form": "nua",
+        "gloss": "we"
+      },
+      {
+        "form": "cha",
+        "gloss": "you (pl)"
+      },
+      {
+        "form": "ta",
+        "gloss": "they"
+      }
+    ],
+    "questions": "yes-no by intonation, no inversion; content words stay in place",
+    "serialVerbs": "a second verb may carry direction or giving (go, give, take), as in many Atlantic and Pacific creoles",
+    "tma": [
+      {
+        "clineNote": "Earth: a 'finish' word turning into this marker is the attested cline",
+        "form": "chataru",
+        "grownFrom": "Dahen 'finish'",
+        "ipa": "t͡ʃataru",
+        "meaning": "completive: the action is done",
+        "source": "lexifier",
+        "tag": "PFV"
+      },
+      {
+        "clineNote": "Earth: a 'go' word turning into this marker is the attested cline",
+        "form": "uwo",
+        "grownFrom": "Dahen 'go'",
+        "ipa": "uwo",
+        "meaning": "future / irrealis",
+        "source": "lexifier",
+        "tag": "FUT"
+      },
+      {
+        "clineNote": "Earth: a 'stay' word turning into this marker is the attested cline",
+        "form": "kachuhimi",
+        "grownFrom": "Dahen 'stay'",
+        "ipa": "kat͡ʃuhimi",
+        "meaning": "progressive / locative copula",
+        "source": "lexifier",
+        "tag": "PROG"
+      },
+      {
+        "clineNote": "Earth: a 'not' word turning into this marker is the attested cline",
+        "form": "ru",
+        "grownFrom": "Dahen 'not'",
+        "ipa": "ru",
+        "meaning": "negation, before the verb",
+        "source": "lexifier",
+        "tag": "NEG"
+      },
+      {
+        "clineNote": "Earth: a 'want' word turning into this marker is the attested cline",
+        "form": "hifi",
+        "grownFrom": "Dahen 'want'",
+        "ipa": "hiɸi",
+        "meaning": "wanting, before the verb",
+        "source": "lexifier",
+        "tag": "DES"
+      }
+    ],
+    "tone": "none (McWhorter: creoles lack tone; neither parent's tone is kept)",
+    "wordOrder": "SVO (every creole here: the creole prototype; APiCS codes about 61% of its 76 languages as exclusively SVO)"
+  },
+  "id": "walsi-trade-pidgin",
+  "inventory": {
+    "codas": [
+      "j",
+      "m",
+      "n",
+      "r"
+    ],
+    "consonants": [
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "h",
+        "manner": "fricative",
+        "place": "glottal",
+        "spelling": "h",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "t͡ɕ",
+        "manner": "affricate",
+        "place": "alveolopalatal",
+        "spelling": "ch",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "w",
+        "manner": "approximant",
+        "place": "labiovelar",
+        "spelling": "w",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "ɸ",
+        "manner": "fricative",
+        "place": "bilabial",
+        "spelling": "f",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "m",
+        "manner": "nasal",
+        "place": "bilabial",
+        "spelling": "m",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "x",
+        "manner": "fricative",
+        "place": "velar",
+        "spelling": "kh",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "n",
+        "manner": "nasal",
+        "place": "alveolar",
+        "spelling": "n",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "p",
+        "manner": "stop",
+        "place": "bilabial",
+        "spelling": "p",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "k",
+        "manner": "stop",
+        "place": "velar",
+        "spelling": "k",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "j",
+        "manner": "approximant",
+        "place": "palatal",
+        "spelling": "y",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": false,
+        "ipa": "t",
+        "manner": "stop",
+        "place": "alveolar",
+        "spelling": "t",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": false,
+        "ipa": "r",
+        "manner": "trill",
+        "place": "alveolar",
+        "spelling": "r",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": false,
+        "ipa": "t͡ʃ",
+        "manner": "affricate",
+        "place": "postalveolar",
+        "spelling": "ch",
+        "voiced": false
+      }
+    ],
+    "lexifierSize": {
+      "consonants": 19,
+      "vowels": 22
+    },
+    "shared": {
+      "consonants": 10,
+      "vowels": 6
+    },
+    "substrateSize": {
+      "consonants": 20,
+      "vowels": 13
+    },
+    "syllable": "(C)V(C), codas only nasals, liquids and s; no clusters; no tone, length or nasal vowels",
+    "vowels": [
+      {
+        "back": 1.0,
+        "height": 5.0,
+        "ipa": "a",
+        "round": false,
+        "spelling": "a"
+      },
+      {
+        "back": 1.0,
+        "height": 2.0,
+        "ipa": "e",
+        "round": false,
+        "spelling": "e"
+      },
+      {
+        "back": 1.0,
+        "height": 1.0,
+        "ipa": "i",
+        "round": false,
+        "spelling": "i"
+      },
+      {
+        "back": 3.0,
+        "height": 2.0,
+        "ipa": "o",
+        "round": true,
+        "spelling": "o"
+      },
+      {
+        "back": 3.0,
+        "height": 1.0,
+        "ipa": "u",
+        "round": true,
+        "spelling": "u"
+      },
+      {
+        "back": 2.0,
+        "height": 3.0,
+        "ipa": "ə",
+        "round": false,
+        "spelling": "a"
+      }
+    ]
+  },
+  "kind": "trade",
+  "km2": 14699.0,
+  "name": "Walsi Trade Pidgin",
+  "near": "Walsi",
+  "parents": {
+    "lexifier": {
+      "chartParent": "dahen",
+      "how": "named on the chart",
+      "people": "Dahen-Kino",
+      "proposalName": "Dahen",
+      "standIn": "dahen",
+      "standInName": "Dahen",
+      "x": null,
+      "y": null
+    },
+    "substrate": {
+      "chartParent": "ayrean",
+      "how": "the 1765 language of Walsi (Irasumi), the nearest town of that people to the creole",
+      "invented": false,
+      "people": "Irasumi",
+      "proposalName": "Pre-Sanagaran",
+      "standIn": "ayrean",
+      "standInName": "Ayrean"
+    }
+  },
+  "proposal": 11,
+  "sentences": [
+    {
+      "creole": "wi pi kohi wi che",
+      "english": "The child takes the bird.",
+      "gloss": "DEF child take DEF bird",
+      "note": "plain SVO, no inflection, no agreement",
+      "words": [
+        {
+          "form": "wi",
+          "gloss": "DEF"
+        },
+        {
+          "form": "pi",
+          "gloss": "child"
+        },
+        {
+          "form": "kohi",
+          "gloss": "take"
+        },
+        {
+          "form": "wi",
+          "gloss": "DEF"
+        },
+        {
+          "form": "che",
+          "gloss": "bird"
+        }
+      ]
+    },
+    {
+      "creole": "wi rawa chataru chuchuhu uchi",
+      "english": "The woman gave a fish.",
+      "gloss": "DEF woman PFV give fish",
+      "note": "completive particle before the verb, from the lexifier's word 'finish'",
+      "words": [
+        {
+          "form": "wi",
+          "gloss": "DEF"
+        },
+        {
+          "form": "rawa",
+          "gloss": "woman"
+        },
+        {
+          "form": "chataru",
+          "gloss": "PFV"
+        },
+        {
+          "form": "chuchuhu",
+          "gloss": "give"
+        },
+        {
+          "form": "uchi",
+          "gloss": "fish"
+        }
+      ]
+    },
+    {
+      "creole": "nua uwo uwo tachafa",
+      "english": "We will go to the fire.",
+      "gloss": "we FUT go fire",
+      "note": "future particle from 'go'; the verb 'go' carries direction, no preposition needed (a serial verb)",
+      "words": [
+        {
+          "form": "nua",
+          "gloss": "we"
+        },
+        {
+          "form": "uwo",
+          "gloss": "FUT"
+        },
+        {
+          "form": "uwo",
+          "gloss": "go"
+        },
+        {
+          "form": "tachafa",
+          "gloss": "fire"
+        }
+      ]
+    },
+    {
+      "creole": "ta ru kachuhimi tama",
+      "english": "They are not sleeping.",
+      "gloss": "they NEG PROG sleep",
+      "note": "negation, then the progressive, then the bare verb; no agreement with 'they'",
+      "words": [
+        {
+          "form": "ta",
+          "gloss": "they"
+        },
+        {
+          "form": "ru",
+          "gloss": "NEG"
+        },
+        {
+          "form": "kachuhimi",
+          "gloss": "PROG"
+        },
+        {
+          "form": "tama",
+          "gloss": "sleep"
+        }
+      ]
+    },
+    {
+      "creole": "wi to uwi chuchuhu wi chanacha uwuna",
+      "english": "The big dog gives the person water.",
+      "gloss": "DEF big dog give DEF person water",
+      "note": "adjective precedes the noun, following the substrate's order; the object follows the verb with no case",
+      "words": [
+        {
+          "form": "wi",
+          "gloss": "DEF"
+        },
+        {
+          "form": "to",
+          "gloss": "big"
+        },
+        {
+          "form": "uwi",
+          "gloss": "dog"
+        },
+        {
+          "form": "chuchuhu",
+          "gloss": "give"
+        },
+        {
+          "form": "wi",
+          "gloss": "DEF"
+        },
+        {
+          "form": "chanacha",
+          "gloss": "person"
+        },
+        {
+          "form": "uwuna",
+          "gloss": "water"
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "byDomain": {
+      "action": {
+        "lexifier": 27,
+        "substrate": 8
+      },
+      "animal": {
+        "lexifier": 6,
+        "substrate": 3
+      },
+      "body": {
+        "lexifier": 27,
+        "substrate": 2
+      },
+      "cognition": {
+        "lexifier": 2,
+        "substrate": 2
+      },
+      "colour": {
+        "lexifier": 3,
+        "substrate": 0
+      },
+      "dwelling": {
+        "lexifier": 1,
+        "substrate": 0
+      },
+      "food": {
+        "lexifier": 2,
+        "substrate": 0
+      },
+      "grammar": {
+        "lexifier": 12,
+        "substrate": 2
+      },
+      "kinship": {
+        "lexifier": 5,
+        "substrate": 0
+      },
+      "motion": {
+        "lexifier": 10,
+        "substrate": 3
+      },
+      "nature": {
+        "lexifier": 3,
+        "substrate": 10
+      },
+      "perception": {
+        "lexifier": 4,
+        "substrate": 0
+      },
+      "person": {
+        "lexifier": 9,
+        "substrate": 0
+      },
+      "plant": {
+        "lexifier": 9,
+        "substrate": 1
+      },
+      "quality": {
+        "lexifier": 18,
+        "substrate": 7
+      },
+      "quantity": {
+        "lexifier": 10,
+        "substrate": 0
+      },
+      "society": {
+        "lexifier": 1,
+        "substrate": 1
+      },
+      "space": {
+        "lexifier": 7,
+        "substrate": 1
+      },
+      "speech": {
+        "lexifier": 2,
+        "substrate": 1
+      },
+      "time": {
+        "lexifier": 5,
+        "substrate": 0
+      },
+      "tool": {
+        "lexifier": 1,
+        "substrate": 0
+      },
+      "weather": {
+        "lexifier": 5,
+        "substrate": 0
+      }
+    },
+    "fromLexifier": 169,
+    "fromSubstrate": 41,
+    "lexifierShare": 0.8047619047619048,
+    "openSyllableWordShare": 0.9809523809523809,
+    "substrateShare": 0.1952380952380952,
+    "substrateWeightUsed": 0.18,
+    "words": 210
+  },
+  "words": [
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0341",
+        "ipa": "sʲa˦taru",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 4,
+        "protoForm": "satru",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "finish",
+      "ipa": "t͡ʃataru",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "chataru",
+      "steps": [
+        "sʲ > t͡ʃ"
+      ]
+    },
+    {
+      "domain": "time",
+      "from": {
+        "entry": "r0541",
+        "ipa": "tarʲaxo˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 7,
+        "protoForm": "trako",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "already",
+      "ipa": "taraxo",
+      "pos": "adv",
+      "source": "lexifier",
+      "spelling": "tarakho",
+      "steps": [
+        "rʲ > r"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0268",
+        "ipa": "uwõ",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 3,
+        "protoForm": "uon",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "go",
+      "ipa": "uwo",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "uwo",
+      "steps": [
+        "õ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0111+INTENS@-2717",
+        "ipa": "kisʲe˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "kisʲe˨",
+        "protoStage": "old-dahen"
+      },
+      "gloss": "come",
+      "ipa": "kit͡ʃe",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "kiche",
+      "steps": [
+        "sʲ > t͡ʃ"
+      ]
+    },
+    {
+      "domain": "cognition",
+      "from": {
+        "entry": "r0582",
+        "ipa": "hi˨ɸi˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 7,
+        "protoForm": "vipi",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "want",
+      "ipa": "hiɸi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "hifi",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "loan:sim:superstrate:kajitans:dahen:700:r0707",
+        "ipa": "kasʲuhimi",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "kasʲuhimi",
+        "protoStage": "dahen"
+      },
+      "gloss": "stay",
+      "ipa": "kat͡ʃuhimi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "kachuhimi",
+      "steps": [
+        "sʲ > t͡ʃ"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0121+r0110+INTENS@658",
+        "ipa": "ihrʲasʲsʲe˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "live",
+      "ipa": "iharat͡ʃe",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "iharache",
+      "steps": [
+        "rʲ > r",
+        "sʲ > t͡ʃ",
+        "sʲ > t͡ʃ",
+        "t͡ʃt͡ʃ > t͡ʃ",
+        "a epenthesis in the cluster hr"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0119",
+        "ipa": "fnu",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 4,
+        "protoForm": "venu",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "sit",
+      "ipa": "ɸunu",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "funu",
+      "steps": [
+        "f > ɸ",
+        "u epenthesis in the cluster ɸn"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0112+r0143",
+        "ipa": "t͡ʃt͡ɕu˨ʔu˦",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 7,
+        "protoForm": "t͡ʃit͡ɕu˨ʔu˦",
+        "protoStage": "old-dahen"
+      },
+      "gloss": "give",
+      "ipa": "t͡ʃut͡ɕuhu",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "chuchuhu",
+      "steps": [
+        "ʔ > h",
+        "u epenthesis in the cluster t͡ʃt͡ɕ"
+      ]
+    },
+    {
+      "domain": "speech",
+      "from": {
+        "entry": "r0136",
+        "ipa": "enə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 13,
+        "protoForm": "wateni",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "say",
+      "ipa": "enə",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "ena",
+      "steps": []
+    },
+    {
+      "domain": "perception",
+      "from": {
+        "entry": "r0102+INTENS@-3338",
+        "ipa": "nʲasʲe˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "nʲasʲe˨",
+        "protoStage": "dati"
+      },
+      "gloss": "see",
+      "ipa": "nat͡ʃe",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "nache",
+      "steps": [
+        "nʲ > n",
+        "sʲ > t͡ʃ"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0127+r0095",
+        "ipa": "kũnwu",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 3,
+        "protoForm": "ku˨nwuh",
+        "protoStage": "dati"
+      },
+      "gloss": "eat",
+      "ipa": "kunwu",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "kunwu",
+      "steps": [
+        "ũ > u (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0108",
+        "ipa": "tʰma",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 11,
+        "protoForm": "dhamaraha",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "sleep",
+      "ipa": "tama",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "tama",
+      "steps": [
+        "tʰ > t",
+        "a epenthesis in the cluster tm"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0098+INTENS@-1447",
+        "ipa": "fəʃal",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 0,
+        "protoForm": "fəʃal",
+        "protoStage": "ayrean"
+      },
+      "gloss": "bite",
+      "ipa": "ɸət͡ʃar",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "fachar",
+      "steps": [
+        "f > ɸ",
+        "ʃ > t͡ʃ",
+        "l > r"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0621",
+        "ipa": "tʲi˦ro",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 2,
+        "protoForm": "tiro",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "make",
+      "ipa": "tiro",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "tiro",
+      "steps": [
+        "tʲ > t"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0286",
+        "ipa": "kohi˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 4,
+        "protoForm": "ɡaovi",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "take",
+      "ipa": "kohi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "kohi",
+      "steps": []
+    },
+    {
+      "domain": "cognition",
+      "from": {
+        "entry": "loan:h-025:r0116",
+        "ipa": "ma",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "ma",
+        "protoStage": "dahen"
+      },
+      "gloss": "know",
+      "ipa": "ma",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "ma",
+      "steps": []
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0015",
+        "ipa": "ru",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "ru",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "not",
+      "ipa": "ru",
+      "pos": "neg",
+      "source": "lexifier",
+      "spelling": "ru",
+      "steps": []
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0014",
+        "ipa": "wi",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 1,
+        "protoForm": "we",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "that",
+      "ipa": "wi",
+      "pos": "dem",
+      "source": "lexifier",
+      "spelling": "wi",
+      "steps": []
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0017",
+        "ipa": "sʲari˦",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 5,
+        "protoForm": "sir",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "this",
+      "ipa": "t͡ʃari",
+      "pos": "dem",
+      "source": "lexifier",
+      "spelling": "chari",
+      "steps": [
+        "sʲ > t͡ʃ"
+      ]
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0011",
+        "ipa": "pu˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 2,
+        "protoForm": "bu",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "I",
+      "ipa": "pu",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "pu",
+      "steps": []
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0016",
+        "ipa": "i",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 3,
+        "protoForm": "hai",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "you (sg)",
+      "ipa": "i",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "i",
+      "steps": []
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0008",
+        "ipa": "nu",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "nu",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "he",
+      "ipa": "nu",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "nu",
+      "steps": []
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "cmp:r0008+r0009",
+        "ipa": "nua",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "nua",
+        "protoStage": "upper-dahen"
+      },
+      "gloss": "we",
+      "ipa": "nua",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "nua",
+      "steps": []
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0024",
+        "ipa": "t͡ʃa˦",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 2,
+        "protoForm": "ka",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "you (pl)",
+      "ipa": "t͡ʃa",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "cha",
+      "steps": []
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0018",
+        "ipa": "tʲa˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 3,
+        "protoForm": "da",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "they",
+      "ipa": "ta",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "ta",
+      "steps": [
+        "tʲ > t"
+      ]
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "cmp:r0033+r0035",
+        "ipa": "rwa",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 1,
+        "protoForm": "rõwa",
+        "protoStage": "old-dahen"
+      },
+      "gloss": "woman",
+      "ipa": "rawa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "rawa",
+      "steps": [
+        "a epenthesis in the cluster rw"
+      ]
+    },
+    {
+      "domain": "society",
+      "from": {
+        "entry": "r0689",
+        "ipa": "ɕnaʃʃə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 13,
+        "protoForm": "jarabaɡa",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "person",
+      "ipa": "t͡ɕanat͡ʃə",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "chanacha",
+      "steps": [
+        "ɕ > t͡ɕ",
+        "ʃ > t͡ʃ",
+        "ʃ > t͡ʃ",
+        "t͡ʃt͡ʃ > t͡ʃ",
+        "a epenthesis in the cluster t͡ɕn"
+      ]
+    },
+    {
+      "domain": "kinship",
+      "from": {
+        "entry": "cmp:r0363+r0042",
+        "ipa": "pi˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 6,
+        "protoForm": "kopi˨",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "child",
+      "ipa": "pi",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "pi",
+      "steps": []
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0027+DIM",
+        "ipa": "uwĩ",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 2,
+        "protoForm": "uwin",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "dog",
+      "ipa": "uwi",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "uwi",
+      "steps": [
+        "ĩ > i (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0034+DIM@-2917",
+        "ipa": "usʲi",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "usʲi",
+        "protoStage": "old-dahen"
+      },
+      "gloss": "fish",
+      "ipa": "ut͡ʃi",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "uchi",
+      "steps": [
+        "sʲ > t͡ʃ"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "cmp:r0140+r0145+DIM@-326",
+        "ipa": "uwu˦nʲa",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "uwu˦nʲa",
+        "protoStage": "upper-dahen"
+      },
+      "gloss": "water",
+      "ipa": "uwuna",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "uwuna",
+      "steps": [
+        "nʲ > n"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0169+DIM@-2460",
+        "ipa": "tʰʃaɸə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 8,
+        "protoForm": "daʃaba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "fire",
+      "ipa": "tat͡ʃaɸə",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "tachafa",
+      "steps": [
+        "tʰ > t",
+        "ʃ > t͡ʃ",
+        "a epenthesis in the cluster tt͡ʃ"
+      ]
+    },
+    {
+      "domain": "dwelling",
+      "from": {
+        "entry": "r0261",
+        "ipa": "tarʲitarʲa",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 3,
+        "protoForm": "tritra",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "house",
+      "ipa": "taritara",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "taritara",
+      "steps": [
+        "rʲ > r",
+        "rʲ > r"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:r0032+r0026",
+        "ipa": "to˦",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 6,
+        "protoForm": "ko˦to˦",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "big",
+      "ipa": "to",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "to",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "loan:h-025:loan:h-018:r0191+ADJDIM@-76",
+        "ipa": "e˨rrʲa",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "e˨rrʲa",
+        "protoStage": "dahen"
+      },
+      "gloss": "good",
+      "ipa": "era",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "era",
+      "steps": [
+        "rʲ > r",
+        "rr > r"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0040+ADJDIM@-4308",
+        "ipa": "hi˨rʲa",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 2,
+        "protoForm": "fi˨lʲa",
+        "protoStage": "dati"
+      },
+      "gloss": "small",
+      "ipa": "hira",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "hira",
+      "steps": [
+        "rʲ > r"
+      ]
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0228~bird",
+        "ipa": "ʃe",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 10,
+        "protoForm": "siɡi",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "bird",
+      "ipa": "t͡ʃe",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "che",
+      "steps": [
+        "ʃ > t͡ʃ"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0221",
+        "ipa": "nũnt͡ɕo",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 3,
+        "protoForm": "nunt͡ɕao",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "and",
+      "ipa": "nunt͡ɕo",
+      "pos": "conj",
+      "source": "lexifier",
+      "spelling": "nuncho",
+      "steps": [
+        "ũ > u (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0220",
+        "ipa": "ou",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "ou",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "in",
+      "ipa": "ou",
+      "pos": "adp",
+      "source": "lexifier",
+      "spelling": "ou",
+      "steps": []
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "cmp:r0208+r0212",
+        "ipa": "keʃe",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 3,
+        "protoForm": "thiʃi",
+        "protoStage": "ayrean"
+      },
+      "gloss": "at",
+      "ipa": "ket͡ʃe",
+      "pos": "adp",
+      "source": "substrate",
+      "spelling": "keche",
+      "steps": [
+        "ʃ > t͡ʃ"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0214",
+        "ipa": "ta˨ɸwõ",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 10,
+        "protoForm": "d͡zapuon",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "with",
+      "ipa": "taɸowo",
+      "pos": "adp",
+      "source": "lexifier",
+      "spelling": "tafowo",
+      "steps": [
+        "õ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster ɸw"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0733",
+        "ipa": "tʲosʲa˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 8,
+        "protoForm": "daota",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "for",
+      "ipa": "tot͡ʃa",
+      "pos": "adp",
+      "source": "lexifier",
+      "spelling": "tocha",
+      "steps": [
+        "tʲ > t",
+        "sʲ > t͡ʃ"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "cmp:r0220+r0023",
+        "ipa": "owi",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 1,
+        "protoForm": "ouwi",
+        "protoStage": "dahen"
+      },
+      "gloss": "who",
+      "ipa": "owi",
+      "pos": "interrog",
+      "source": "lexifier",
+      "spelling": "owi",
+      "steps": []
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0018",
+        "ipa": "tʰʃa",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 6,
+        "protoForm": "desa",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "what",
+      "ipa": "tat͡ʃa",
+      "pos": "interrog",
+      "source": "substrate",
+      "spelling": "tacha",
+      "steps": [
+        "tʰ > t",
+        "ʃ > t͡ʃ",
+        "a epenthesis in the cluster tt͡ʃ"
+      ]
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0022",
+        "ipa": "taro",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 2,
+        "protoForm": "tro",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "where",
+      "ipa": "taro",
+      "pos": "interrog",
+      "source": "lexifier",
+      "spelling": "taro",
+      "steps": []
+    },
+    {
+      "domain": "time",
+      "from": {
+        "entry": "cmp:r0176+r0005",
+        "ipa": "nʲrʲa",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 1,
+        "protoForm": "nʲaorʲa",
+        "protoStage": "dati"
+      },
+      "gloss": "when",
+      "ipa": "nara",
+      "pos": "interrog",
+      "source": "lexifier",
+      "spelling": "nara",
+      "steps": [
+        "nʲ > n",
+        "rʲ > r",
+        "a epenthesis in the cluster nr"
+      ]
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0000",
+        "ipa": "rʲi",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 1,
+        "protoForm": "ri",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "one",
+      "ipa": "ri",
+      "pos": "num",
+      "source": "lexifier",
+      "spelling": "ri",
+      "steps": [
+        "rʲ > r"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0001",
+        "ipa": "po˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 2,
+        "protoForm": "bo",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "how",
+      "ipa": "po",
+      "pos": "interrog",
+      "source": "lexifier",
+      "spelling": "po",
+      "steps": []
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0002",
+        "ipa": "t͡ɕe˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 2,
+        "protoForm": "d͡ʑe",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "other",
+      "ipa": "t͡ɕe",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "che",
+      "steps": []
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0006",
+        "ipa": "asʲ",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 2,
+        "protoForm": "as",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "all",
+      "ipa": "a",
+      "pos": "quant",
+      "source": "lexifier",
+      "spelling": "a",
+      "steps": [
+        "sʲ > t͡ʃ",
+        "final t͡ʃ lost"
+      ]
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0010",
+        "ipa": "i˦r",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 2,
+        "protoForm": "hir",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "many",
+      "ipa": "ir",
+      "pos": "quant",
+      "source": "lexifier",
+      "spelling": "ir",
+      "steps": []
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0013",
+        "ipa": "rʲisʲa˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 7,
+        "protoForm": "leta",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "two",
+      "ipa": "rit͡ʃa",
+      "pos": "num",
+      "source": "lexifier",
+      "spelling": "richa",
+      "steps": [
+        "rʲ > r",
+        "sʲ > t͡ʃ"
+      ]
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0019",
+        "ipa": "wo",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 3,
+        "protoForm": "tuo",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "four",
+      "ipa": "wo",
+      "pos": "num",
+      "source": "lexifier",
+      "spelling": "wo",
+      "steps": []
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0021",
+        "ipa": "oa",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "oa",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "three",
+      "ipa": "oa",
+      "pos": "num",
+      "source": "lexifier",
+      "spelling": "oa",
+      "steps": []
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0036",
+        "ipa": "tʲi",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 3,
+        "protoForm": "tai",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "man (male)",
+      "ipa": "ti",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ti",
+      "steps": [
+        "tʲ > t"
+      ]
+    },
+    {
+      "domain": "kinship",
+      "from": {
+        "entry": "r0037",
+        "ipa": "po˦",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 1,
+        "protoForm": "po",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "husband",
+      "ipa": "po",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "po",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0041",
+        "ipa": "t͡ɕa˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 2,
+        "protoForm": "d͡ʑa",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "heavy",
+      "ipa": "t͡ɕa",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "cha",
+      "steps": []
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0046",
+        "ipa": "i˦",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 3,
+        "protoForm": "he",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "five",
+      "ipa": "i",
+      "pos": "num",
+      "source": "lexifier",
+      "spelling": "i",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0066+COLL",
+        "ipa": "tʰlja",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 5,
+        "protoForm": "dhulja",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "skin",
+      "ipa": "taraja",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "taraya",
+      "steps": [
+        "tʰ > t",
+        "l > r",
+        "a epenthesis in the cluster trj",
+        "a epenthesis in the cluster trj"
+      ]
+    },
+    {
+      "domain": "food",
+      "from": {
+        "entry": "r0054",
+        "ipa": "tu˦",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 2,
+        "protoForm": "t͡su",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "egg",
+      "ipa": "tu",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "tu",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0057",
+        "ipa": "ha˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 3,
+        "protoForm": "va",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "horn",
+      "ipa": "ha",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ha",
+      "steps": []
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0065",
+        "ipa": "t͡ʃi˦",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 4,
+        "protoForm": "kihi",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "tree",
+      "ipa": "t͡ʃi",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "chi",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0091",
+        "ipa": "wosʲto˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 4,
+        "protoForm": "wosdo",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "hand",
+      "ipa": "wot͡ʃoto",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "wochoto",
+      "steps": [
+        "sʲ > t͡ʃ",
+        "o epenthesis in the cluster t͡ʃt"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0097",
+        "ipa": "t͡ʃi˦",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 2,
+        "protoForm": "t͡ʃe",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "breathe",
+      "ipa": "t͡ʃi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "chi",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0104",
+        "ipa": "rua",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 1,
+        "protoForm": "lua",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "walk",
+      "ipa": "rua",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "rua",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0119",
+        "ipa": "pi˨xõ",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 9,
+        "protoForm": "bikon",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "dig",
+      "ipa": "pixo",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "pikho",
+      "steps": [
+        "õ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0124",
+        "ipa": "nʲixi˨rouɸa˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 5,
+        "protoForm": "niɡilouba",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "hunt",
+      "ipa": "nixirouɸa",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "nikhiroufa",
+      "steps": [
+        "nʲ > n"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0141",
+        "ipa": "kʰe",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 15,
+        "protoForm": "tate",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "tie",
+      "ipa": "ke",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "ke",
+      "steps": [
+        "kʰ > k"
+      ]
+    },
+    {
+      "domain": "speech",
+      "from": {
+        "entry": "r0133",
+        "ipa": "hu˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 3,
+        "protoForm": "vu",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "sing",
+      "ipa": "hu",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "hu",
+      "steps": []
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0135+DIM@-2573",
+        "ipa": "uppə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 12,
+        "protoForm": "jahojeba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "moon",
+      "ipa": "upə",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "upa",
+      "steps": [
+        "pp > p"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0149+DIM@-956",
+        "ipa": "əʃamɸə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 1,
+        "protoForm": "əʃaməɸə",
+        "protoStage": "oyreains"
+      },
+      "gloss": "sun",
+      "ipa": "ət͡ʃamɸə",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "achamfa",
+      "steps": [
+        "ʃ > t͡ʃ"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0141",
+        "ipa": "ao",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "ao",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "sew",
+      "ipa": "ao",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "ao",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0144",
+        "ipa": "rʲĩ",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 4,
+        "protoForm": "lin",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "pull",
+      "ipa": "ri",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "ri",
+      "steps": [
+        "rʲ > r",
+        "ĩ > i (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0147",
+        "ipa": "ir",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 2,
+        "protoForm": "el",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "fall",
+      "ipa": "ir",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "ir",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0148",
+        "ipa": "tu˦sʲo",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 7,
+        "protoForm": "tutao",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "rub",
+      "ipa": "tut͡ʃo",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "tucho",
+      "steps": [
+        "sʲ > t͡ʃ"
+      ]
+    },
+    {
+      "domain": "weather",
+      "from": {
+        "entry": "r0151",
+        "ipa": "pi˦",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 1,
+        "protoForm": "pi",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "fog",
+      "ipa": "pi",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "pi",
+      "steps": []
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0153",
+        "ipa": "wou",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "wou",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "river",
+      "ipa": "wou",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "wou",
+      "steps": []
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0154+DIM",
+        "ipa": "mujuppə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 12,
+        "protoForm": "mujedorba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "earth",
+      "ipa": "mujupə",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "muyupa",
+      "steps": [
+        "pp > p"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "loan:h-043:loan:h-019:cmp:r0162+r0174+DIM@-2524",
+        "ipa": "niːjəkhə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 0,
+        "protoForm": "niːjəkhə",
+        "protoStage": "ayrean"
+      },
+      "gloss": "sky",
+      "ipa": "nijəkəhə",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "niyakaha",
+      "steps": [
+        "iː > i (length, nasality, tone lost)",
+        "ə epenthesis in the cluster kh"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0150+COLL",
+        "ipa": "ʃajə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 11,
+        "protoForm": "ɡed͡ʒahija",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "ash",
+      "ipa": "t͡ʃajə",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "chaya",
+      "steps": [
+        "ʃ > t͡ʃ"
+      ]
+    },
+    {
+      "domain": "colour",
+      "from": {
+        "entry": "r0166",
+        "ipa": "ta˦",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 2,
+        "protoForm": "t͡sa",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "green",
+      "ipa": "ta",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "ta",
+      "steps": []
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0169",
+        "ipa": "tʲi",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 4,
+        "protoForm": "dai",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "mountain",
+      "ipa": "ti",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ti",
+      "steps": [
+        "tʲ > t"
+      ]
+    },
+    {
+      "domain": "weather",
+      "from": {
+        "entry": "r0170",
+        "ipa": "hĩ˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 5,
+        "protoForm": "vin",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "rain",
+      "ipa": "hi",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "hi",
+      "steps": [
+        "ĩ > i (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "colour",
+      "from": {
+        "entry": "r0173",
+        "ipa": "t͡ʃra˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 5,
+        "protoForm": "ɡal",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "yellow",
+      "ipa": "t͡ʃara",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "chara",
+      "steps": [
+        "a epenthesis in the cluster t͡ʃr"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0174",
+        "ipa": "t͡ɕu˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 3,
+        "protoForm": "d͡ʑuh",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "burn",
+      "ipa": "t͡ɕu",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "chu",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0177",
+        "ipa": "wari",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 3,
+        "protoForm": "wir",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "cold",
+      "ipa": "wari",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "wari",
+      "steps": []
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0178",
+        "ipa": "to˦ru",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 2,
+        "protoForm": "tolu",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "near",
+      "ipa": "toru",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "toru",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0182",
+        "ipa": "waʃaː",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 15,
+        "protoForm": "wataɡansa",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "wet",
+      "ipa": "wat͡ʃa",
+      "pos": "adj",
+      "source": "substrate",
+      "spelling": "wacha",
+      "steps": [
+        "ʃ > t͡ʃ",
+        "aː > a (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0196+ADJDIM@-2282",
+        "ipa": "ĩŋʃãːmmə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 12,
+        "protoForm": "d͡ʒedheŋad͡ʒaːdame",
+        "protoStage": "oyreains"
+      },
+      "gloss": "dirty",
+      "ipa": "ikat͡ʃamə",
+      "pos": "adj",
+      "source": "substrate",
+      "spelling": "ikachama",
+      "steps": [
+        "ĩ > i (length, nasality, tone lost)",
+        "ŋ > k",
+        "ʃ > t͡ʃ",
+        "ãː > a (length, nasality, tone lost)",
+        "mm > m",
+        "a epenthesis in the cluster kt͡ʃ"
+      ]
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0183",
+        "ipa": "t͡ʃita˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 5,
+        "protoForm": "ɡaid͡za",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "far",
+      "ipa": "t͡ʃita",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "chita",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0184",
+        "ipa": "mõ",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 2,
+        "protoForm": "mon",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "full",
+      "ipa": "mo",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "mo",
+      "steps": [
+        "õ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0186",
+        "ipa": "ho˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 3,
+        "protoForm": "vo",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "rotten",
+      "ipa": "ho",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "ho",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0188",
+        "ipa": "tʲa˦nũmpa˦rʲi",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 4,
+        "protoForm": "tanumfari",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "new",
+      "ipa": "tanumpari",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "tanumpari",
+      "steps": [
+        "tʲ > t",
+        "ũ > u (length, nasality, tone lost)",
+        "rʲ > r"
+      ]
+    },
+    {
+      "domain": "colour",
+      "from": {
+        "entry": "r0189",
+        "ipa": "ta",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 1,
+        "protoForm": "t͡sa",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "black",
+      "ipa": "ta",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "ta",
+      "steps": []
+    },
+    {
+      "domain": "time",
+      "from": {
+        "entry": "r0196",
+        "ipa": "noɸĩ",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 6,
+        "protoForm": "nobain",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "night",
+      "ipa": "noɸi",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "nofi",
+      "steps": [
+        "ĩ > i (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0198",
+        "ipa": "rʲia",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 1,
+        "protoForm": "ria",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "old",
+      "ipa": "ria",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "ria",
+      "steps": [
+        "rʲ > r"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0213",
+        "ipa": "rʲiatarʲẽ",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 6,
+        "protoForm": "liatren",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "because",
+      "ipa": "riatare",
+      "pos": "conj",
+      "source": "lexifier",
+      "spelling": "riatare",
+      "steps": [
+        "rʲ > r",
+        "rʲ > r",
+        "ẽ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0215",
+        "ipa": "wit͡ɕi˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 2,
+        "protoForm": "wid͡ʑi",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "if",
+      "ipa": "wit͡ɕi",
+      "pos": "conj",
+      "source": "lexifier",
+      "spelling": "wichi",
+      "steps": []
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0245~animal",
+        "ipa": "rʲaixo˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 6,
+        "protoForm": "laiko",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "animal",
+      "ipa": "raixo",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "raikho",
+      "steps": [
+        "rʲ > r"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0268~die",
+        "ipa": "uwõ",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 3,
+        "protoForm": "uon",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "die",
+      "ipa": "uwo",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "uwo",
+      "steps": [
+        "õ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "perception",
+      "from": {
+        "entry": "r0271~bad",
+        "ipa": "tu˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 2,
+        "protoForm": "du",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "bad",
+      "ipa": "tu",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "tu",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "cmp:r0050+r0098",
+        "ipa": "rʲt͡ʃa˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 9,
+        "protoForm": "trʲika˨",
+        "protoStage": "dati"
+      },
+      "gloss": "back",
+      "ipa": "rat͡ʃa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "racha",
+      "steps": [
+        "rʲ > r",
+        "a epenthesis in the cluster rt͡ʃ"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "cmp:r0074+r0062+DIM@-2283",
+        "ipa": "uwarʲo",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 1,
+        "protoForm": "uwərʲo",
+        "protoStage": "old-dahen"
+      },
+      "gloss": "bark",
+      "ipa": "uwaro",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "uwaro",
+      "steps": [
+        "rʲ > r"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0080+DIM@-3722",
+        "ipa": "ura",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 1,
+        "protoForm": "uɾʲa",
+        "protoStage": "dati"
+      },
+      "gloss": "belly",
+      "ipa": "ura",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ura",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0066+COLL+DIM@574",
+        "ipa": "utarʲĩnt͡ʃa˦",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "blood",
+      "ipa": "utarint͡ʃa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "utarincha",
+      "steps": [
+        "rʲ > r",
+        "ĩ > i (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0078+INTENS@-3744",
+        "ipa": "tʲusʲe˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "tʲusʲe˨",
+        "protoStage": "dati"
+      },
+      "gloss": "blow",
+      "ipa": "tut͡ʃe",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "tuche",
+      "steps": [
+        "tʲ > t",
+        "sʲ > t͡ʃ"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "cmp:r0057+r0072+AUG@-3835",
+        "ipa": "ha˨t͡ɕwo",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "bone",
+      "ipa": "hat͡ɕowo",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "hachowo",
+      "steps": [
+        "o epenthesis in the cluster t͡ɕw"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0099+DIM",
+        "ipa": "ut͡ɕi˦",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 2,
+        "protoForm": "uɕi",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "breast",
+      "ipa": "ut͡ɕi",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "uchi",
+      "steps": []
+    },
+    {
+      "domain": "weather",
+      "from": {
+        "entry": "r0164+DIM",
+        "ipa": "uror",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 1,
+        "protoForm": "ulor",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "cloud",
+      "ipa": "uror",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "uror",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0182+ADJDIM@-506",
+        "ipa": "tisʲrʲa",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 1,
+        "protoForm": "tiʃrʲa",
+        "protoStage": "upper-dahen"
+      },
+      "gloss": "correct",
+      "ipa": "tit͡ʃara",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "tichara",
+      "steps": [
+        "sʲ > t͡ʃ",
+        "rʲ > r",
+        "a epenthesis in the cluster t͡ʃr"
+      ]
+    },
+    {
+      "domain": "cognition",
+      "from": {
+        "entry": "loan:h-043:r0134",
+        "ipa": "panana",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 0,
+        "protoForm": "panana",
+        "protoStage": "ayrean"
+      },
+      "gloss": "count",
+      "ipa": "panana",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "panana",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0103+INTENS@-3316",
+        "ipa": "tu˦sʲsʲe˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 1,
+        "protoForm": "tu˦ʃsʲe˨",
+        "protoStage": "dati"
+      },
+      "gloss": "cut",
+      "ipa": "tut͡ʃe",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "tuche",
+      "steps": [
+        "sʲ > t͡ʃ",
+        "sʲ > t͡ʃ",
+        "t͡ʃt͡ʃ > t͡ʃ"
+      ]
+    },
+    {
+      "domain": "time",
+      "from": {
+        "entry": "cmp:r0522+r0185+AUG",
+        "ipa": "kwosʲu˦",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 2,
+        "protoForm": "kuwoʃu˦",
+        "protoStage": "middle-dahen"
+      },
+      "gloss": "day",
+      "ipa": "kowot͡ʃu",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "kowochu",
+      "steps": [
+        "sʲ > t͡ʃ",
+        "o epenthesis in the cluster kw"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0112+r0075",
+        "ipa": "t͡ʃtõ",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 3,
+        "protoForm": "t͡ʃitõ",
+        "protoStage": "upper-dahen"
+      },
+      "gloss": "drink",
+      "ipa": "t͡ʃoto",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "choto",
+      "steps": [
+        "õ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster t͡ʃt"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0195+ADJDIM@-461",
+        "ipa": "t͡ɕi˨rʲa",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "t͡ɕi˨rʲa",
+        "protoStage": "upper-dahen"
+      },
+      "gloss": "dry",
+      "ipa": "t͡ɕira",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "chira",
+      "steps": [
+        "rʲ > r"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "loan:h-025:r0199",
+        "ipa": "tʲi˦",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "tʲi˦",
+        "protoStage": "dahen"
+      },
+      "gloss": "dull",
+      "ipa": "ti",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "ti",
+      "steps": [
+        "tʲ > t"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0059+COLL+DIM@-394",
+        "ipa": "ut͡ɕi˦ruaxa˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "ut͡ɕi˦ruaxa˨",
+        "protoStage": "upper-dahen"
+      },
+      "gloss": "ear",
+      "ipa": "ut͡ɕiruaxa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "uchiruakha",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0069+AUG",
+        "ipa": "i˦tu",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 6,
+        "protoForm": "hid͡zou",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "eye",
+      "ipa": "itu",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "itu",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "cmp:r0096+r0055+DIM@97",
+        "ipa": "ut͡ɕo˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "ut͡ɕo˨",
+        "protoStage": "dahen"
+      },
+      "gloss": "fat",
+      "ipa": "ut͡ɕo",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ucho",
+      "steps": []
+    },
+    {
+      "domain": "kinship",
+      "from": {
+        "entry": "r0029+DIM@-4353",
+        "ipa": "usʲa˦",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "usʲa˦",
+        "protoStage": "dati"
+      },
+      "gloss": "father",
+      "ipa": "ut͡ʃa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ucha",
+      "steps": [
+        "sʲ > t͡ʃ"
+      ]
+    },
+    {
+      "domain": "cognition",
+      "from": {
+        "entry": "loan:h-043:cmp:loan:h-010:r0692+r0124+INTENS@-3464",
+        "ipa": "kmupne",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 0,
+        "protoForm": "kmupne",
+        "protoStage": "ayrean"
+      },
+      "gloss": "fear",
+      "ipa": "kumupene",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "kumupene",
+      "steps": [
+        "u epenthesis in the cluster km",
+        "e epenthesis in the cluster pn"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0067+DIM@-3947",
+        "ipa": "utu˦rua",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 1,
+        "protoForm": "utu˦lua",
+        "protoStage": "dati"
+      },
+      "gloss": "feather",
+      "ipa": "uturua",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "uturua",
+      "steps": []
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "cmp:r0020+r0004",
+        "ipa": "rʲa",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 2,
+        "protoForm": "hu˦rʲa",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "few",
+      "ipa": "ra",
+      "pos": "quant",
+      "source": "lexifier",
+      "spelling": "ra",
+      "steps": [
+        "rʲ > r"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0075+r0105+INTENS",
+        "ipa": "ttʲa˦sʲe˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 5,
+        "protoForm": "tõtʲa˦sʲe˨",
+        "protoStage": "middle-dahen"
+      },
+      "gloss": "fight",
+      "ipa": "tat͡ʃe",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "tache",
+      "steps": [
+        "tʲ > t",
+        "sʲ > t͡ʃ",
+        "tt > t"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "cmp:r0073+r0088+AUG",
+        "ipa": "t͡ʃjaru",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "t͡ʃjaru",
+        "protoStage": "middle-dahen"
+      },
+      "gloss": "fingernail",
+      "ipa": "t͡ʃajaru",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "chayaru",
+      "steps": [
+        "a epenthesis in the cluster t͡ʃj"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "cmp:r0147+r0129",
+        "ipa": "irt͡ɕo",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 1,
+        "protoForm": "ert͡ɕo",
+        "protoStage": "middle-dahen"
+      },
+      "gloss": "float",
+      "ipa": "irt͡ɕo",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "ircho",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "cmp:r0104+r0137+INTENS@-1030",
+        "ipa": "t͡ɕfət͡ɕaː",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 1,
+        "protoForm": "t͡ɕefət͡ɕaː",
+        "protoStage": "ayrean"
+      },
+      "gloss": "flow",
+      "ipa": "t͡ɕəɸət͡ɕa",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "chafacha",
+      "steps": [
+        "f > ɸ",
+        "aː > a (length, nasality, tone lost)",
+        "ə epenthesis in the cluster t͡ɕɸ"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0074+AUG",
+        "ipa": "wu",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "wu",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "flower",
+      "ipa": "wu",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "wu",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0107+INTENS@-2750",
+        "ipa": "t͡ʃa˦rusʲe˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "t͡ʃa˦rusʲe˨",
+        "protoStage": "old-dahen"
+      },
+      "gloss": "fly",
+      "ipa": "t͡ʃarut͡ʃe",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "charuche",
+      "steps": [
+        "sʲ > t͡ʃ"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0084+DIM@-2702",
+        "ipa": "kweɸə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 10,
+        "protoForm": "ratweba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "foot",
+      "ipa": "keweɸə",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "kewefa",
+      "steps": [
+        "e epenthesis in the cluster kw"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0058+DIM@-4083",
+        "ipa": "umai",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "umai",
+        "protoStage": "dati"
+      },
+      "gloss": "forest",
+      "ipa": "umai",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "umai",
+      "steps": []
+    },
+    {
+      "domain": "weather",
+      "from": {
+        "entry": "r0126+INTENS@-3000",
+        "ipa": "mĩntʲe˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 2,
+        "protoForm": "minsʲe˨",
+        "protoStage": "dati"
+      },
+      "gloss": "freeze",
+      "ipa": "minte",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "minte",
+      "steps": [
+        "ĩ > i (length, nasality, tone lost)",
+        "tʲ > t"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0056+DIM@-4105",
+        "ipa": "utarʲiro",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 3,
+        "protoForm": "utrʲero",
+        "protoStage": "dati"
+      },
+      "gloss": "fruit",
+      "ipa": "utariro",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "utariro",
+      "steps": [
+        "rʲ > r"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0070+COLL",
+        "ipa": "taro˨t͡ʃa˦",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 7,
+        "protoForm": "dorka",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "grass",
+      "ipa": "tarot͡ʃa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "tarocha",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0082+DIM@-3677",
+        "ipa": "urʲihi˦",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 2,
+        "protoForm": "ulʲifi˦",
+        "protoStage": "dati"
+      },
+      "gloss": "guts",
+      "ipa": "urihi",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "urihi",
+      "steps": [
+        "rʲ > r"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0050+AUG",
+        "ipa": "taru",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 2,
+        "protoForm": "tru",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "hair",
+      "ipa": "taru",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "taru",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0073+AUG",
+        "ipa": "t͡ʃjo",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 4,
+        "protoForm": "kiau",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "head",
+      "ipa": "t͡ʃojo",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "choyo",
+      "steps": [
+        "o epenthesis in the cluster t͡ʃj"
+      ]
+    },
+    {
+      "domain": "perception",
+      "from": {
+        "entry": "r0122+INTENS",
+        "ipa": "t͡ɕu˦sʲe˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 6,
+        "protoForm": "t͡ɕute",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "hear",
+      "ipa": "t͡ɕut͡ʃe",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "chuche",
+      "steps": [
+        "sʲ > t͡ʃ"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0096+AUG@-731",
+        "ipa": "pu",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "pu",
+        "protoStage": "upper-dahen"
+      },
+      "gloss": "heart",
+      "ipa": "pu",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "pu",
+      "steps": []
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "cmp:r0007+r0012",
+        "ipa": "sʲi",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 3,
+        "protoForm": "ka˦ʃi",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "here",
+      "ipa": "t͡ʃi",
+      "pos": "adv",
+      "source": "lexifier",
+      "spelling": "chi",
+      "steps": [
+        "sʲ > t͡ʃ"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0121+INTENS@-3068",
+        "ipa": "iho˨sʲe˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 1,
+        "protoForm": "ifo˨sʲe˨",
+        "protoStage": "dati"
+      },
+      "gloss": "hit",
+      "ipa": "ihot͡ʃe",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "ihoche",
+      "steps": [
+        "sʲ > t͡ʃ"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0149+r0100+INTENS@-3383+INTENS@234",
+        "ipa": "tĩ˨ntʲe˨sʲe˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "tĩ˨ntʲe˨sʲe˨",
+        "protoStage": "dahen"
+      },
+      "gloss": "kill",
+      "ipa": "tintet͡ʃe",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "tinteche",
+      "steps": [
+        "ĩ > i (length, nasality, tone lost)",
+        "tʲ > t",
+        "sʲ > t͡ʃ"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0089+DIM",
+        "ipa": "ut͡ɕo˦sʲ",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 4,
+        "protoForm": "uɕos",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "knee",
+      "ipa": "ut͡ɕo",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ucho",
+      "steps": [
+        "sʲ > t͡ʃ",
+        "final t͡ʃ lost"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0159",
+        "ipa": "tʰmaʃə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 12,
+        "protoForm": "domad͡ʒadhe",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "lake",
+      "ipa": "tamat͡ʃə",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "tamacha",
+      "steps": [
+        "tʰ > t",
+        "ʃ > t͡ʃ",
+        "a epenthesis in the cluster tm"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0087+INTENS@-3564",
+        "ipa": "õntʲe˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 2,
+        "protoForm": "onsʲe˨",
+        "protoStage": "dati"
+      },
+      "gloss": "laugh",
+      "ipa": "onte",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "onte",
+      "steps": [
+        "õ > o (length, nasality, tone lost)",
+        "tʲ > t"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0063+DIM@-283",
+        "ipa": "utowia",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "utowia",
+        "protoStage": "dahen"
+      },
+      "gloss": "leaf",
+      "ipa": "utowia",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "utowia",
+      "steps": []
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0193+ADJDIM@-41",
+        "ipa": "t͡ʃã˦rʲa",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "t͡ʃã˦rʲa",
+        "protoStage": "dahen"
+      },
+      "gloss": "left (side)",
+      "ipa": "t͡ʃara",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "chara",
+      "steps": [
+        "ã > a (length, nasality, tone lost)",
+        "rʲ > r"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0092+DIM@-1917",
+        "ipa": "uto",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "uto",
+        "protoStage": "middle-dahen"
+      },
+      "gloss": "leg",
+      "ipa": "uto",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "uto",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0108+INTENS@-3248",
+        "ipa": "t͡ɕĩntʲe˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 4,
+        "protoForm": "ɕi˦nsʲe˨",
+        "protoStage": "dati"
+      },
+      "gloss": "lie (down)",
+      "ipa": "t͡ɕinte",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "chinte",
+      "steps": [
+        "ĩ > i (length, nasality, tone lost)",
+        "tʲ > t"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0084+DIM",
+        "ipa": "urʲã",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 4,
+        "protoForm": "ulan",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "liver",
+      "ipa": "ura",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ura",
+      "steps": [
+        "rʲ > r",
+        "ã > a (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0048+ADJDIM@-821",
+        "ipa": "kõrʲa",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "kõrʲa",
+        "protoStage": "upper-dahen"
+      },
+      "gloss": "long",
+      "ipa": "kora",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "kora",
+      "steps": [
+        "õ > o (length, nasality, tone lost)",
+        "rʲ > r"
+      ]
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0038+AUG",
+        "ipa": "u",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 3,
+        "protoForm": "hau",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "louse",
+      "ipa": "u",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "u",
+      "steps": []
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0033+COLL",
+        "ipa": "rõnt͡ʃa˦",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 4,
+        "protoForm": "lonka",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "man (human)",
+      "ipa": "ront͡ʃa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "roncha",
+      "steps": [
+        "õ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "food",
+      "from": {
+        "entry": "cmp:r0428+r0071+AUG@-2250",
+        "ipa": "tu˨sʲpu",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 1,
+        "protoForm": "tu˨ʃpu",
+        "protoStage": "old-dahen"
+      },
+      "gloss": "meat",
+      "ipa": "tut͡ʃupu",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "tuchupu",
+      "steps": [
+        "sʲ > t͡ʃ",
+        "u epenthesis in the cluster t͡ʃp"
+      ]
+    },
+    {
+      "domain": "kinship",
+      "from": {
+        "entry": "r0045+DIM",
+        "ipa": "uwo",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "uwo",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "mother",
+      "ipa": "uwo",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "uwo",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0085+DIM@-3609",
+        "ipa": "utu˦",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "utu˦",
+        "protoStage": "dati"
+      },
+      "gloss": "mouth",
+      "ipa": "utu",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "utu",
+      "steps": []
+    },
+    {
+      "domain": "speech",
+      "from": {
+        "entry": "r0212+COLL",
+        "ipa": "tʲẽnt͡ʃa˦",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 5,
+        "protoForm": "tenka",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "name",
+      "ipa": "tent͡ʃa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "tencha",
+      "steps": [
+        "tʲ > t",
+        "ẽ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0039+ADJDIM",
+        "ipa": "orʲa",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 2,
+        "protoForm": "ola",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "narrow",
+      "ipa": "ora",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "ora",
+      "steps": [
+        "rʲ > r"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0090+AUG",
+        "ipa": "kusʲu˦",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 6,
+        "protoForm": "ɡousu",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "neck",
+      "ipa": "kut͡ʃu",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "kuchu",
+      "steps": [
+        "sʲ > t͡ʃ"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0053+COLL",
+        "ipa": "nouxa˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 4,
+        "protoForm": "nouka",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "nose",
+      "ipa": "nouxa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "noukha",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0138+INTENS@-179",
+        "ipa": "wosʲe˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "wosʲe˨",
+        "protoStage": "dahen"
+      },
+      "gloss": "play",
+      "ipa": "wot͡ʃe",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "woche",
+      "steps": [
+        "sʲ > t͡ʃ"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0130+INTENS",
+        "ipa": "ʃelə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 11,
+        "protoForm": "vusilo",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "push",
+      "ipa": "t͡ʃerə",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "chera",
+      "steps": [
+        "ʃ > t͡ʃ",
+        "l > r"
+      ]
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0188+ADJDIM@-686",
+        "ipa": "ʃnaɸmə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 1,
+        "protoForm": "ʃnaɸəmə",
+        "protoStage": "ayrean"
+      },
+      "gloss": "right (side)",
+      "ipa": "t͡ʃanaɸəmə",
+      "pos": "adj",
+      "source": "substrate",
+      "spelling": "chanafama",
+      "steps": [
+        "ʃ > t͡ʃ",
+        "a epenthesis in the cluster t͡ʃn",
+        "ə epenthesis in the cluster ɸm"
+      ]
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0159+DIM",
+        "ipa": "ut͡ɕa˦wa",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 1,
+        "protoForm": "ut͡ɕawa",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "road",
+      "ipa": "ut͡ɕawa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "uchawa",
+      "steps": []
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "cmp:r0074+r0061+DIM@-1350",
+        "ipa": "uwaku˦",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 1,
+        "protoForm": "uwəku˦",
+        "protoStage": "middle-dahen"
+      },
+      "gloss": "root",
+      "ipa": "uwaku",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "uwaku",
+      "steps": []
+    },
+    {
+      "domain": "tool",
+      "from": {
+        "entry": "r0052+AUG",
+        "ipa": "t͡ʃa˦ta˨nu",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 5,
+        "protoForm": "kad͡zanu",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "rope",
+      "ipa": "t͡ʃatanu",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "chatanu",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "loan:h-043:loan:h-019:r0193+ADJDIM@-2097",
+        "ipa": "knaliːɸ",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 0,
+        "protoForm": "knaliːɸ",
+        "protoStage": "ayrean"
+      },
+      "gloss": "round",
+      "ipa": "kanari",
+      "pos": "adj",
+      "source": "substrate",
+      "spelling": "kanari",
+      "steps": [
+        "l > r",
+        "iː > i (length, nasality, tone lost)",
+        "a epenthesis in the cluster kn",
+        "final ɸ lost"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0117+INTENS",
+        "ipa": "rũnʲt͡ʃi˨sʲe˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 11,
+        "protoForm": "lounakite",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "scratch",
+      "ipa": "runt͡ʃit͡ʃe",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "runchiche",
+      "steps": [
+        "ũ > u (length, nasality, tone lost)",
+        "nʲ > n",
+        "sʲ > t͡ʃ"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0166",
+        "ipa": "tʰuʃmu",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 13,
+        "protoForm": "detosimuh",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "sea",
+      "ipa": "tut͡ʃumu",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "tuchumu",
+      "steps": [
+        "tʰ > t",
+        "ʃ > t͡ʃ",
+        "u epenthesis in the cluster t͡ʃm"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0073+DIM",
+        "ipa": "kʰeɸə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 14,
+        "protoForm": "kadhiba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "seed",
+      "ipa": "keɸə",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "kefa",
+      "steps": [
+        "kʰ > k"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0186",
+        "ipa": "nawnə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 9,
+        "protoForm": "winaweri",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "sharp",
+      "ipa": "nawənə",
+      "pos": "adj",
+      "source": "substrate",
+      "spelling": "nawana",
+      "steps": [
+        "ə epenthesis in the cluster wn"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0044+ADJDIM@-1865",
+        "ipa": "kʰalmə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 0,
+        "protoForm": "kʰalmə",
+        "protoStage": "ayrean"
+      },
+      "gloss": "short",
+      "ipa": "karmə",
+      "pos": "adj",
+      "source": "substrate",
+      "spelling": "karma",
+      "steps": [
+        "kʰ > k",
+        "l > r"
+      ]
+    },
+    {
+      "domain": "perception",
+      "from": {
+        "entry": "r0113+INTENS",
+        "ipa": "pa˦t͡ɕa˦sʲe˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 6,
+        "protoForm": "pat͡ɕate",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "smell",
+      "ipa": "pat͡ɕat͡ʃe",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "pachache",
+      "steps": [
+        "sʲ > t͡ʃ"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0167",
+        "ipa": "əʃa",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 6,
+        "protoForm": "isa",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "smoke",
+      "ipa": "ət͡ʃa",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "acha",
+      "steps": [
+        "ʃ > t͡ʃ"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0187+ADJDIM@-2450",
+        "ipa": "wamurʲa",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 1,
+        "protoForm": "twamurʲa",
+        "protoStage": "old-dahen"
+      },
+      "gloss": "smooth",
+      "ipa": "wamura",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "wamura",
+      "steps": [
+        "rʲ > r"
+      ]
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0031+COLL",
+        "ipa": "wãmt͡ʃa˦",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 3,
+        "protoForm": "wamka",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "snake",
+      "ipa": "wamt͡ʃa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "wamcha",
+      "steps": [
+        "ã > a (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "weather",
+      "from": {
+        "entry": "loan:h-025:r0162+COLL",
+        "ipa": "t͡ɕi˦wax",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "t͡ɕi˦wax",
+        "protoStage": "dahen"
+      },
+      "gloss": "snow",
+      "ipa": "t͡ɕiwa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "chiwa",
+      "steps": [
+        "final x lost"
+      ]
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "cmp:r0306+r0020",
+        "ipa": "mu˦",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "mu˦",
+        "protoStage": "old-dahen"
+      },
+      "gloss": "some",
+      "ipa": "mu",
+      "pos": "quant",
+      "source": "lexifier",
+      "spelling": "mu",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0094",
+        "ipa": "ʃeʃʃeː",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 9,
+        "protoForm": "savisisin",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "spit",
+      "ipa": "t͡ʃet͡ʃe",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "cheche",
+      "steps": [
+        "ʃ > t͡ʃ",
+        "ʃ > t͡ʃ",
+        "ʃ > t͡ʃ",
+        "eː > e (length, nasality, tone lost)",
+        "t͡ʃt͡ʃ > t͡ʃ"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0148+INTENS@-981+cmp:r0086+r0109",
+        "ipa": "fent͡ɕeː",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "split",
+      "ipa": "ɸent͡ɕe",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "fenche",
+      "steps": [
+        "f > ɸ",
+        "eː > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0127+r0139",
+        "ipa": "kwo",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 1,
+        "protoForm": "kũwuo",
+        "protoStage": "upper-dahen"
+      },
+      "gloss": "squeeze",
+      "ipa": "kowo",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "kowo",
+      "steps": [
+        "o epenthesis in the cluster kw"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0117+INTENS@-1226",
+        "ipa": "fu",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 3,
+        "protoForm": "fəsu",
+        "protoStage": "ayrean"
+      },
+      "gloss": "stab",
+      "ipa": "ɸu",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "fu",
+      "steps": [
+        "f > ɸ"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0104",
+        "ipa": "t͡ɕe",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 6,
+        "protoForm": "di",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "stand",
+      "ipa": "t͡ɕe",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "che",
+      "steps": []
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0143+DIM",
+        "ipa": "ʃappə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 9,
+        "protoForm": "wesamba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "star",
+      "ipa": "t͡ʃapə",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "chapa",
+      "steps": [
+        "ʃ > t͡ʃ",
+        "pp > p"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "cmp:r0074+PLACE+r0068+AUG+DIM@-2217",
+        "ipa": "wiwutaru",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 3,
+        "protoForm": "wewutru",
+        "protoStage": "old-dahen"
+      },
+      "gloss": "stick",
+      "ipa": "wiwutaru",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "wiwutaru",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0192+ADJDIM@-484",
+        "ipa": "irʲa",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 1,
+        "protoForm": "erʲa",
+        "protoStage": "upper-dahen"
+      },
+      "gloss": "straight",
+      "ipa": "ira",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "ira",
+      "steps": [
+        "rʲ > r"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0093+ABSTRACT+r0093+INTENS",
+        "ipa": "sʲɸi˨sʲsʲe˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 1,
+        "protoForm": "sʲi˦ɸi˨sʲi˦sʲe˨",
+        "protoStage": "dahen"
+      },
+      "gloss": "suck",
+      "ipa": "t͡ʃiɸit͡ʃe",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "chifiche",
+      "steps": [
+        "sʲ > t͡ʃ",
+        "sʲ > t͡ʃ",
+        "sʲ > t͡ʃ",
+        "t͡ʃt͡ʃ > t͡ʃ",
+        "i epenthesis in the cluster t͡ʃɸ"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0137+INTENS@-641",
+        "ipa": "t͡ʃẽsʲe˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "t͡ʃẽsʲe˨",
+        "protoStage": "upper-dahen"
+      },
+      "gloss": "swell",
+      "ipa": "t͡ʃet͡ʃe",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "cheche",
+      "steps": [
+        "ẽ > e (length, nasality, tone lost)",
+        "sʲ > t͡ʃ"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0060+DIM@-4038",
+        "ipa": "uto˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "uto˨",
+        "protoStage": "dati"
+      },
+      "gloss": "tail",
+      "ipa": "uto",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "uto",
+      "steps": []
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "cmp:r0012+r0007",
+        "ipa": "ik",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 2,
+        "protoForm": "ika˦ʃ",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "there",
+      "ipa": "i",
+      "pos": "adv",
+      "source": "lexifier",
+      "spelling": "i",
+      "steps": [
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0032+ADJDIM@-844",
+        "ipa": "ko˦rʲa",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "ko˦rʲa",
+        "protoStage": "upper-dahen"
+      },
+      "gloss": "thick",
+      "ipa": "kora",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "kora",
+      "steps": [
+        "rʲ > r"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0037+ADJDIM@-1939",
+        "ipa": "kʰmamə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 0,
+        "protoForm": "kʰmamə",
+        "protoStage": "ayrean"
+      },
+      "gloss": "thin",
+      "ipa": "kamamə",
+      "pos": "adj",
+      "source": "substrate",
+      "spelling": "kamama",
+      "steps": [
+        "kʰ > k",
+        "a epenthesis in the cluster km"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0146+INTENS",
+        "ipa": "fuʃə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 9,
+        "protoForm": "vafod͡ʒe",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "throw",
+      "ipa": "ɸut͡ʃə",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "fucha",
+      "steps": [
+        "f > ɸ",
+        "ʃ > t͡ʃ"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0094+DIM@-2783",
+        "ipa": "ut͡ɕa˨sʲ",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 1,
+        "protoForm": "ut͡ɕa˨ʃ",
+        "protoStage": "old-dahen"
+      },
+      "gloss": "tongue",
+      "ipa": "ut͡ɕa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ucha",
+      "steps": [
+        "sʲ > t͡ʃ",
+        "final t͡ʃ lost"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "cmp:r0080+r0076",
+        "ipa": "rsʲa",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 12,
+        "protoForm": "ɾʲasʲa",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "tooth",
+      "ipa": "rat͡ʃa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "racha",
+      "steps": [
+        "sʲ > t͡ʃ",
+        "a epenthesis in the cluster rt͡ʃ"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0135+INTENS@-1850",
+        "ipa": "o˦sʲe˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "o˦sʲe˨",
+        "protoStage": "middle-dahen"
+      },
+      "gloss": "turn",
+      "ipa": "ot͡ʃe",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "oche",
+      "steps": [
+        "sʲ > t͡ʃ"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0081+INTENS@-3699",
+        "ipa": "rʲisʲe˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 2,
+        "protoForm": "lʲesʲe˨",
+        "protoStage": "dati"
+      },
+      "gloss": "vomit",
+      "ipa": "rit͡ʃe",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "riche",
+      "steps": [
+        "rʲ > r",
+        "sʲ > t͡ʃ"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0194+ADJDIM@-2383",
+        "ipa": "usʲã˨nrʲa",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 1,
+        "protoForm": "usʲa˨nrʲa",
+        "protoStage": "old-dahen"
+      },
+      "gloss": "warm",
+      "ipa": "ut͡ʃanra",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "uchanra",
+      "steps": [
+        "sʲ > t͡ʃ",
+        "ã > a (length, nasality, tone lost)",
+        "rʲ > r"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0149+INTENS@-1750",
+        "ipa": "to˦sʲe˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": "to˦sʲe˨",
+        "protoStage": "middle-dahen"
+      },
+      "gloss": "wash",
+      "ipa": "tot͡ʃe",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "toche",
+      "steps": [
+        "sʲ > t͡ʃ"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0030+ADJDIM@-1963",
+        "ipa": "eʃʃəmə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 2,
+        "protoForm": "hiʃʃəmə",
+        "protoStage": "ayrean"
+      },
+      "gloss": "wide",
+      "ipa": "et͡ʃəmə",
+      "pos": "adj",
+      "source": "substrate",
+      "spelling": "echama",
+      "steps": [
+        "ʃ > t͡ʃ",
+        "ʃ > t͡ʃ",
+        "t͡ʃt͡ʃ > t͡ʃ"
+      ]
+    },
+    {
+      "domain": "kinship",
+      "from": {
+        "entry": "cmp:r0042+r0028",
+        "ipa": "trõ",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 7,
+        "protoForm": "pi˨tron",
+        "protoStage": "dati"
+      },
+      "gloss": "wife",
+      "ipa": "toro",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "toro",
+      "steps": [
+        "õ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster tr"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "cmp:cmp:r0096+r0055+r0079+DIM",
+        "ipa": "t͡ɕto˨",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 5,
+        "protoForm": "t͡ɕo˨to˨",
+        "protoStage": "middle-dahen"
+      },
+      "gloss": "wing",
+      "ipa": "t͡ɕoto",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "choto",
+      "steps": [
+        "o epenthesis in the cluster t͡ɕt"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0138+cmp:r0100+r0125",
+        "ipa": "wtĩ˨nwa",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 5,
+        "protoForm": "wotĩ˨nwa",
+        "protoStage": "middle-dahen"
+      },
+      "gloss": "wipe",
+      "ipa": "witinwa",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "witinwa",
+      "steps": [
+        "ĩ > i (length, nasality, tone lost)",
+        "i epenthesis in the cluster wt"
+      ]
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0039+COLL",
+        "ipa": "ajə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 10,
+        "protoForm": "ɡadhaja",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "worm",
+      "ipa": "ajə",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "aya",
+      "steps": []
+    },
+    {
+      "domain": "time",
+      "from": {
+        "entry": "r0176+DIM@489",
+        "ipa": "unʲao",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "year",
+      "ipa": "unao",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "unao",
+      "steps": [
+        "nʲ > n"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0726",
+        "ipa": "ẽ",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 5,
+        "protoForm": "hen",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "arm",
+      "ipa": "e",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "e",
+      "steps": [
+        "ẽ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "society",
+      "from": {
+        "entry": "r0211",
+        "ipa": "po",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 2,
+        "protoForm": "pao",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "friend",
+      "ipa": "po",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "po",
+      "steps": []
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0246",
+        "ipa": "ʃme",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 13,
+        "protoForm": "ɡamidhu",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "chicken",
+      "ipa": "t͡ʃeme",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "cheme",
+      "steps": [
+        "ʃ > t͡ʃ",
+        "e epenthesis in the cluster t͡ʃm"
+      ]
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0231",
+        "ipa": "hõ",
+        "language": "dahen",
+        "name": "Dahen",
+        "parentSteps": 5,
+        "protoForm": "fon",
+        "protoStage": "proto-dahen-kino"
+      },
+      "gloss": "pig",
+      "ipa": "ho",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ho",
+      "steps": [
+        "õ > o (length, nasality, tone lost)"
+      ]
+    }
+  ],
+  "x": 589.0999755859375,
+  "y": 314.70001220703125
+}

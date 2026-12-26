@@ -50,9 +50,11 @@ import { reduce } from '../morphology/grammaticalisation.js';
 import { subjectAgreement } from '../morphology/type-measure.js';
 import { readGloss } from '../lexicon/relabel.js';
 import { DERIVATIONS } from '../lexicon/derivation.js';
-import { SENSES, MORE_SYNONYMS, SUFFIXES, VERB_SENSES, NOUN_SENSES, ADJ_SENSES } from './english.js';
+import { SENSES, REWRITES, MORE_SYNONYMS, SUFFIXES, VERB_SENSES, NOUN_SENSES, ADJ_SENSES } from './english.js';
 import { ENGLISH_MONTHS, monthNames } from '../lexicon/calendar.js';
 import { derive } from '../rng.js';
+import { describePredication } from '../syntax/predication.js';
+import { dict } from '../own.js';
 
 /**
  * How the speaker knows (morphology/evidentials.js), read off the English:
@@ -64,18 +66,18 @@ const EVIDENCE_FRAMES = [
     [/^it is said,? (that )?/i, 'reported'], [/^rumou?r has it,? (that )?/i, 'reported'],
     [/^it (seems|seemed|looks|looked),? (like |as if |that )?/i, 'inferred'],
 ];
-const EVIDENCE_WORDS = { reportedly: 'reported', allegedly: 'reported', supposedly: 'reported', apparently: 'inferred', evidently: 'inferred', seemingly: 'inferred' };
+const EVIDENCE_WORDS = dict({ reportedly: 'reported', allegedly: 'reported', supposedly: 'reported', apparently: 'inferred', evidently: 'inferred', seemingly: 'inferred' });
 
 // ---------------------------------------------------------------------------
 // English: the lexicon
 // ---------------------------------------------------------------------------
 
 /** Glosses with a parenthesis: which reading plain English means by default. */
-const DEFAULT_SENSE = {
+const DEFAULT_SENSE = dict({
     man: 'man (human)', you: 'you (sg)', lie: 'lie (down)', right: 'right (side)', left: 'left (side)',
     spring: 'spring (season)', rope: 'rope', heavy: 'heavy', light: 'light',
-};
-const IRREGULAR_VERBS = {
+});
+const IRREGULAR_VERBS = dict({
     was: ['be', 'PST'], were: ['be', 'PST'], been: ['be', 'PRF'], am: ['be', 'PRS'], is: ['be', 'PRS'], are: ['be', 'PRS'], being: ['be', 'PROG'],
     // (the -ie verbs, whose -ing is -ying: "lying on the coast", "dying")
     lying: ['lie', 'PROG'], dying: ['die', 'PROG'],
@@ -115,13 +117,14 @@ const IRREGULAR_VERBS = {
     born: ['be born', 'PST'],
     // "how long did the war last?": go on
     last: ['continue', 'PRS'], lasts: ['continue', 'PRS'], lasted: ['continue', 'PST'],
+    awoke: ['wake', 'PST'], swept: ['sweep', 'PST'], swung: ['swing', 'PST'],
     sped: ['hurry', 'PST'], dove: ['dive', 'PST'], weaved: ['weave', 'PST'], wove: ['weave', 'PST'], woven: ['weave', 'PRF'], sewn: ['sew', 'PRF'],
-};
-const IRREGULAR_PLURALS = {
+});
+const IRREGULAR_PLURALS = dict({
     men: 'man', women: 'woman', children: 'child', feet: 'foot', teeth: 'tooth', mice: 'mouse', geese: 'goose',
     lice: 'louse', wives: 'wife', knives: 'knife', leaves: 'leaf', wolves: 'wolf', lives: 'life', halves: 'half',
     oxen: 'cow', thieves: 'thief', shelves: 'shelf', hooves: 'hoof',
-};
+});
 const SAME_PLURAL = new Set(['sheep', 'deer', 'fish', 'people']);
 /** English said back (text/readback.js): a verb's past ("went", "walked") and a noun's plural ("men", "birds"). */
 export function englishPast(v) {
@@ -138,7 +141,7 @@ export function englishPlural(n) {
     return /(s|x|z|ch|sh)$/.test(n) ? `${n}es` : /[^aeiou]y$/.test(n) ? `${n.slice(0, -1)}ies` : `${n}s`;
 }
 /** The ordinals: the lexicon's first three, and from the fourth the number itself, as many languages say them (Chinese di-si, Swahili wa nne "of four"). */
-const ORDINALS = { first: 'first', second: 'second (ordinal)', third: 'third', fourth: 'four', fifth: 'five', sixth: 'six', seventh: 'seven', eighth: 'eight', ninth: 'nine', tenth: 'ten' };
+const ORDINALS = dict({ first: 'first', second: 'second (ordinal)', third: 'third', fourth: 'four', fifth: 'five', sixth: 'six', seventh: 'seven', eighth: 'eight', ninth: 'nine', tenth: 'ten' });
 /** The English verbs whose second thing is what the first became or is called ("made them champions", "was judged a success"). */
 /** Verbs nothing is done to ("remained", "died", "travelled"): a bare past of one after a clause done to its subject is still the subject's own. */
 const UNDONE = new Set(['remain', 'exist', 'survive', 'appear', 'happen', 'live', 'die', 'stay', 'rise', 'fall', 'compete', 'qualify', 'retire', 'travel', 'arrive', 'return', 'succeed', 'fail', 'agree', 'belong', 'continue', 'finish', 'end', 'grow', 'last (v)']);
@@ -152,7 +155,7 @@ const TWO_OBJECTS = new Set(['give', 'send', 'show', 'tell', 'offer', 'bring', '
     'crown', 'save', 'keep', 'hand', 'grant', 'deny', 'refuse', 'forgive', 'allow', 'elect', 'say', 'think', 'want', 'see', 'hear', 'let', 'help']);
 /** "The poor", "the rich", "the dead": people of that kind. */
 const PEOPLE_ADJS = new Set(['poor', 'rich', 'old', 'young', 'sick', 'dead', 'living', 'wise', 'brave', 'strong', 'weak', 'blind', 'deaf', 'hungry', 'innocent', 'guilty', 'free', 'faithful', 'wicked']);
-const PRONOUNS = {
+const PRONOUNS = dict({
     i: ['I', '1SG', 'subj'], me: ['I', '1SG', 'obj'], my: ['I', '1SG', 'poss'], mine: ['I', '1SG', 'poss'],
     you: ['you (sg)', '2SG', 'any'], your: ['you (sg)', '2SG', 'poss'], yours: ['you (sg)', '2SG', 'poss'],
     he: ['he', '3SG', 'subj'], him: ['he', '3SG', 'obj'], his: ['he', '3SG', 'poss'],
@@ -163,9 +166,9 @@ const PRONOUNS = {
     yall: ['you (pl)', '2PL', 'any'],
     // "himself", "together" (english.js SENSES): the reflexive and the reciprocal
     self: ['self', '3SG', 'any'], 'each other': ['each other', '3PL', 'any'],
-};
+});
 /** English prepositions: the case that does the job, else the language's adposition for it. */
-const PREPS = {
+const PREPS = dict({
     to: { cases: ['DAT', 'ALL', 'LOC'], adp: 'towards', motionCases: ['ALL', 'DAT', 'LOC'] },
     towards: { cases: ['ALL', 'DAT'], adp: 'towards' },
     into: { cases: ['ILL', 'ALL', 'LOC'], adp: 'in' },
@@ -195,7 +198,7 @@ const PREPS = {
     than: { cases: ['ABL', 'ELA'], adp: 'than' },
     except: { cases: [], adp: 'except' }, despite: { cases: [], adp: 'despite' }, 'instead of': { cases: [], adp: 'instead of' },
     until: { cases: ['TERM'], adp: 'until' },
-};
+});
 const MOTION = new Set(['go', 'come', 'walk', 'run', 'fly', 'swim', 'travel', 'return', 'send', 'bring', 'carry', 'flee', 'climb', 'arrive', 'enter', 'move', 'throw', 'fall', 'lead', 'follow']);
 const SPEECH_TO = new Set(['give', 'say', 'tell', 'speak', 'talk', 'show', 'send', 'pay', 'sell', 'teach', 'call', 'answer', 'bring', 'write', 'sing']);
 const TIME_WORDS = new Set(['last year', 'next year', 'thus', 'later', 'recently', 'sometimes', 'seldom', 'forever', 'ahead', 'upstream', 'downstream', 'today', 'tomorrow', 'yesterday', 'now', 'always', 'never', 'often', 'soon', 'again', 'already', 'still', 'here', 'there', 'then', 'also', 'only', 'very', 'perhaps']);
@@ -210,15 +213,15 @@ const CONJ = new Set(['and', 'but', 'or', 'because', 'if', 'when', 'then', 'alth
 // (the links that make a clause part of another, not one said beside it)
 const SUBORDINATE = new Set(['because', 'if', 'when', 'although', 'unless', 'before', 'after', 'until', 'while']);
 /** A linking word said with another meaning where the language has no word of its own for it: "after" is "behind" (Latin post), "while" is "when". */
-const LINK_WORDS = { after: 'behind', while: 'when' };
+const LINK_WORDS = dict({ after: 'behind', while: 'when' });
 /** Verbs that say what something is or becomes, with a quality or a noun after them, not an object. */
 const COPULAR = new Set(['be', 'become', 'seem', 'remain', 'stay']);
-const WH = { who: 'who', whom: 'who', what: 'what', where: 'where', when: 'when', how: 'how', why: 'why', which: 'which' };
-const NUMBERS = { one: 'one', two: 'two', three: 'three', four: 'four', five: 'five', six: 'six', seven: 'seven', eight: 'eight', nine: 'nine', ten: 'ten',
-    twenty: 'twenty', thirty: 'thirty', forty: 'forty', fifty: 'fifty', sixty: 'sixty', seventy: 'seventy', eighty: 'eighty', ninety: 'ninety', hundred: 'hundred', thousand: 'thousand', million: 'million', billion: 'billion', trillion: 'trillion' };
+const WH = dict({ who: 'who', whom: 'who', what: 'what', where: 'where', when: 'when', how: 'how', why: 'why', which: 'which' });
+const NUMBERS = dict({ one: 'one', two: 'two', three: 'three', four: 'four', five: 'five', six: 'six', seven: 'seven', eight: 'eight', nine: 'nine', ten: 'ten',
+    twenty: 'twenty', thirty: 'thirty', forty: 'forty', fifty: 'fifty', sixty: 'sixty', seventy: 'seventy', eighty: 'eighty', ninety: 'ninety', hundred: 'hundred', thousand: 'thousand', million: 'million', billion: 'billion', trillion: 'trillion' });
 const UNIT_WORDS = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
 const TEN_WORDS = ['', 'ten', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
-const TEENS = { eleven: 1, twelve: 2, thirteen: 3, fourteen: 4, fifteen: 5, sixteen: 6, seventeen: 7, eighteen: 8, nineteen: 9 };
+const TEENS = dict({ eleven: 1, twelve: 2, thirteen: 3, fourteen: 4, fifteen: 5, sixteen: 6, seventeen: 7, eighteen: 8, nineteen: 9 });
 /**
  * A number English writes, as a word, a compound or a figure ("eleven",
  * "twenty-one", "1765") -> the meanings the language says it with, the
@@ -237,10 +240,10 @@ function numberGlosses(w) {
     const n = +w, tn = Math.floor(n / 1e12), bn = Math.floor((n % 1e12) / 1e9), mn = Math.floor((n % 1e9) / 1e6), th = Math.floor((n % 1e6) / 1000);
     return [...(tn ? [...below(tn), 'trillion'] : []), ...(bn ? [...below(bn), 'billion'] : []), ...(mn ? [...below(mn), 'million'] : []), ...(th ? [...(th > 1 || n >= 1e6 ? below(th) : []), 'thousand'] : []), ...below(n % 1000)];
 }
-const QUANT = { any: 'some', all: 'all', every: 'every', each: 'every', some: 'some', many: 'many', few: 'few', much: 'much', more: 'more', most: 'most', less: 'less', both: 'both', no: 'none', none: 'none', enough: 'enough', half: 'half', several: 'some', various: 'many', numerous: 'many', additional: 'more', multiple: 'many', extra: 'more' };
+const QUANT = dict({ any: 'some', all: 'all', every: 'every', each: 'every', some: 'some', many: 'many', few: 'few', much: 'much', more: 'more', most: 'most', less: 'less', both: 'both', no: 'none', none: 'none', enough: 'enough', half: 'half', several: 'some', various: 'many', numerous: 'many', additional: 'more', multiple: 'many', extra: 'more' });
 /** Words people are called by, so a noun phrase of one between commas after a command is the one spoken to. */
 const ADDRESSED = new Set(['child', 'son', 'daughter', 'mother', 'father', 'brother', 'sister', 'friend', 'people', 'man', 'woman', 'boy', 'girl', 'wife', 'husband', 'king', 'queen', 'lord', 'love', 'stranger', 'soldier', 'sailor', 'old man']);
-const INTERJ = { hello: 'hello', hi: 'hello', thanks: 'thanks', thank: 'thanks', 'thank you': 'thanks', please: 'please', goodbye: 'goodbye', bye: 'goodbye', yes: 'yes', no: 'no' };
+const INTERJ = dict({ hello: 'hello', hi: 'hello', thanks: 'thanks', thank: 'thanks', 'thank you': 'thanks', please: 'please', goodbye: 'goodbye', bye: 'goodbye', yes: 'yes', no: 'no' });
 
 let LEX = null;
 /** English word -> the concepts it can name, by part of speech. */
@@ -273,7 +276,7 @@ const PHRASES = () => [...MODERN.map((m) => m.gloss.replace(/\s*\(.*\)$/, '')).f
  * English words with no concept of their own, read as the nearest one: the
  * lexicon is built from meanings, and English has several words for many.
  */
-const SYNONYMS = {
+const SYNONYMS = dict({
     little: 'small', tiny: 'small', large: 'big', huge: 'big', great: 'big', kid: 'child', kids: 'child', mum: 'mother', mom: 'mother',
     mommy: 'mother', dad: 'father', daddy: 'father', lady: 'woman', ladies: 'woman', guy: 'man', ocean: 'sea', woods: 'forest',
     rock: 'stone', rocks: 'stone', wealthy: 'rich', quick: 'fast', rapid: 'fast', glad: 'happy', joyful: 'happy', unhappy: 'sad',
@@ -288,7 +291,7 @@ const SYNONYMS = {
     prince: 'son', fighter: 'warrior', battle: 'war',
     // a goal is made or put in most languages (Spanish meter un gol, French marquer "mark", Chinese 进球 "enter ball")
     score: 'make',
-};
+});
 /** The synonyms above first, then the longer list (english.js). */
 const synonymOf = (w) => SYNONYMS[w] ?? MORE_SYNONYMS[w] ?? null;
 /** A synonym may name a sense ("class": "kind (type)"), not only a plain word. */
@@ -363,7 +366,7 @@ function derivedCandidates(w) {
  * coinDerived. Only where a verb must stand, never to read a sentence.
  */
 function convertedVerb(w) {
-    for (const [t, tense] of [[w, 'PRS'], [w.replace(/s$/, ''), 'PRS'], [w.replace(/ed$/, ''), 'PST'], [w.replace(/d$/, ''), 'PST'], [w.replace(/ing$/, ''), 'PROG'], [w.replace(/ing$/, 'e'), 'PROG']]) {
+    for (const [t, tense] of [[w, 'PRS'], [w.replace(/s$/, ''), 'PRS'], [w.replace(/ed$/, ''), 'PST'], [w.replace(/d$/, ''), 'PST'], [w.replace(/(.)\1ed$/, '$1'), 'PST'], [w.replace(/ing$/, ''), 'PROG'], [w.replace(/ing$/, 'e'), 'PROG'], [w.replace(/(.)\1ing$/, '$1'), 'PROG']]) {
         if (t.length < 3) continue;
         const n = ofPos(t, 'n');
         if (!n) continue;
@@ -373,6 +376,8 @@ function convertedVerb(w) {
     }
     return null;
 }
+/** The -ing of a noun English uses as a verb ("is raining", "has been working"), and no thing or quality itself ("it was evening"). */
+const convertedIng = (w) => /.{3}ing$/.test(w) && !nounOf(w) && !adjOf(w) && !verbOf(w) && !!convertedVerb(w);
 /** A verb used as a noun ("a fight", "his love"): the language's abstract noun of it. */
 function convertedNoun(w) {
     const v = verbOf(w);
@@ -426,7 +431,7 @@ const adjOf = (w) => ofPos(w, 'adj')?.gloss ?? degreeOf(w)?.gloss ?? null;
  * grand, Spanish el más grande).
  */
 /** English's irregular comparatives and superlatives. */
-const IRREGULAR_DEGREE = { better: ['good', 'more'], best: ['good', 'most'], worse: ['bad', 'more'], worst: ['bad', 'most'], further: ['far', 'more'], farther: ['far', 'more'], furthest: ['far', 'most'], farthest: ['far', 'most'], closer: ['near', 'more'], closest: ['near', 'most'], elder: ['old', 'more'], eldest: ['old', 'most'] };
+const IRREGULAR_DEGREE = dict({ better: ['good', 'more'], best: ['good', 'most'], worse: ['bad', 'more'], worst: ['bad', 'most'], further: ['far', 'more'], farther: ['far', 'more'], furthest: ['far', 'most'], farthest: ['far', 'most'], closer: ['near', 'more'], closest: ['near', 'most'], elder: ['old', 'more'], eldest: ['old', 'most'] });
 /** The degree a word says ("bigger": more; "best": most), where it is a comparative or superlative and not a word of its own. */
 const degreeIn = (w) => (IRREGULAR_DEGREE[w] ? { gloss: ofPos(IRREGULAR_DEGREE[w][0], 'adj')?.gloss ?? IRREGULAR_DEGREE[w][0], degree: IRREGULAR_DEGREE[w][1] } : !ofPos(w, 'adj') && degreeOf(w));
 function degreeOf(w) {
@@ -450,6 +455,8 @@ const lyAdverb = (w) => (/ly$/.test(w) && w.length > 4 ? [w.slice(0, -2), `${w.s
 /** The senses (english.js), longest first, as one pass over the sentence. */
 let SENSE_RE = null;
 // (a whole word, not part of one joined by a hyphen: "per-venue" is no "for-venue")
+let REWRITE_RES = null;
+const rewrites = () => (REWRITE_RES ??= REWRITES.map(([re, to]) => [new RegExp(re, 'g'), to]));
 const senseRe = () => (SENSE_RE ??= new RegExp(`(?<![\\w-])(${Object.keys(SENSES).sort((a, b) => b.length - a.length).map((k) => k.replace(/\s+/g, '\\s+')).join('|')})(?![\\w-])`, 'g'));
 
 // ---------------------------------------------------------------------------
@@ -528,10 +535,10 @@ function bordersEach(sentence) {
  * past "tenth" written as its figure's ("12th"), so it is read as one
  * (ORDINALS has the first ten as words).
  */
-const ORD_UNITS = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9 };
-const ORD_TEENS = { eleventh: 11, twelfth: 12, thirteenth: 13, fourteenth: 14, fifteenth: 15, sixteenth: 16, seventeenth: 17, eighteenth: 18, nineteenth: 19 };
-const TENS = { twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
-const ORD_TENS = { twentieth: 20, thirtieth: 30, fortieth: 40, fiftieth: 50, sixtieth: 60, seventieth: 70, eightieth: 80, ninetieth: 90 };
+const ORD_UNITS = dict({ first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9 });
+const ORD_TEENS = dict({ eleventh: 11, twelfth: 12, thirteenth: 13, fourteenth: 14, fifteenth: 15, sixteenth: 16, seventeenth: 17, eighteenth: 18, nineteenth: 19 });
+const TENS = dict({ twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 });
+const ORD_TENS = dict({ twentieth: 20, thirtieth: 30, fortieth: 40, fiftieth: 50, sixtieth: 60, seventieth: 70, eightieth: 80, ninetieth: 90 });
 function ordinalWords(sentence) {
     return sentence.replace(/\b(?:(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)-(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth)|(eleventh|twelfth|thirteenth|fourteenth|fifteenth|sixteenth|seventeenth|eighteenth|nineteenth)|(twentieth|thirtieth|fortieth|fiftieth|sixtieth|seventieth|eightieth|ninetieth))\b/gi,
         (m, tens, unit, teen, tenth) => `${tens ? TENS[tens.toLowerCase()] + ORD_UNITS[unit.toLowerCase()] : teen ? ORD_TEENS[teen.toLowerCase()] : ORD_TENS[tenth.toLowerCase()]}th`);
@@ -619,6 +626,8 @@ function tokenise(sentence) {
         .replace(/[’']d\b/g, ' would');
     // "he used to live": he did live, the past (not "is used to", a passive)
     s = s.replace(/(\S+) used to ([a-z]+)/g, (m, before, v) => (verbOf(v) && !AUX.has(v) && !['is', 'are', 'was', 'were', 'be', 'been', 'am'].includes(before) ? `${before} did ${v}` : m));
+    // whole turns said more plainly ("too old to fight", "holy is your name"; english.js REWRITES)
+    for (const [re, to] of rewrites()) s = s.replace(re, to);
     // "too cold", "so early", "such a fine day": very (before the senses make "too" "also" and "so" "thus")
     const quality = (w) => !!(adjOf(w) || advOf(w) || lyAdverb(w) || QUANT[w]);
     s = s.replace(/\b(too|so) ([a-z]+)/g, (m, w, next) => (quality(next) ? `very ${next}` : m)).replace(/\bsuch (an?) /g, '$1 very ');
@@ -1505,7 +1514,7 @@ function nounAhead(toks, k) {
     return (!!toks[j] && !!nounOf(toks[j].w)) || (j > k && !englishWord(toks[j - 1].w));
 }
 /** Words that say how near a number is ("over 62 million", "about 3,000"), and the word the languages say it with. */
-const APPROX = { over: 'more', under: 'less', about: 'almost', around: 'almost', approximately: 'almost', roughly: 'almost', nearly: 'nearly', almost: 'almost' };
+const APPROX = dict({ over: 'more', under: 'less', about: 'almost', around: 'almost', approximately: 'almost', roughly: 'almost', nearly: 'nearly', almost: 'almost' });
 /** How many words at k say how near the number after them is: one ("over"), two ("more than"), or none. */
 function approxAt(toks, k) {
     const num = (t) => !!t && (!!numberGlosses(t.w) || !!t.decimal);
@@ -1988,7 +1997,7 @@ function readClauseBody(toks, missing, sentenceQuestion) {
         }
     }
     // auxiliaries and negation before the main verb ("be", "been" and "being" too, before a verb: "will be built", "has been killed")
-    const beAux = (k) => ['be', 'been', 'being'].includes(toks[k]?.w) && !!verbOf(toks[k + 1]?.w ?? '') && !isAux(toks[k + 1].w) && !['be', 'been', 'being'].includes(toks[k + 1].w);
+    const beAux = (k) => ['be', 'been', 'being'].includes(toks[k]?.w) && (!!verbOf(toks[k + 1]?.w ?? '') || convertedIng(toks[k + 1]?.w ?? '')) && !isAux(toks[k + 1].w) && !['be', 'been', 'being'].includes(toks[k + 1].w);
     // ("very" before a quality is the quality's: "is very cold")
     const veryQuality = (k) => toks[k]?.w === 'very' && !!adjOf(toks[k + 1]?.w ?? '');
     // (and an adverb in -ly between an auxiliary and its verb: "were newly built", "was widely recognised")
@@ -2020,7 +2029,7 @@ function readClauseBody(toks, missing, sentenceQuestion) {
     // where a verb must stand and English has used a noun ("they work", "it rains")
     // (not after "is": "I am well", "it was gold" say what something is)
     const copula = auxes.some((a) => ['am', 'is', 'are', 'was', 'were'].includes(a));
-    if (!v && toks[i] && !c.existential && !copula && (c.subject || commandNoun) && !PREPS[toks[i].w] && !TIME_WORDS.has(toks[i].w) && !['the', 'a', 'an', 'well'].includes(toks[i].w)) v = convertedVerb(toks[i].w);
+    if (!v && toks[i] && !c.existential && (!copula || convertedIng(toks[i].w)) && (c.subject || commandNoun) && !PREPS[toks[i].w] && !TIME_WORDS.has(toks[i].w) && !['the', 'a', 'an', 'well'].includes(toks[i].w)) v = convertedVerb(toks[i].w);
     // after "is", a participle that is an adjective too says what something is ("I was tired"), unless "by" says who did it
     const beForm = (a) => ['am', 'is', 'are', 'was', 'were', 'be', 'been', 'being'].includes(a);
     // (an adjective of its own, not one read off "-ed": "was hosted" is done to)
@@ -2433,13 +2442,13 @@ export function analyseEnglish(text) {
 // Rendering
 // ---------------------------------------------------------------------------
 
-const PERSON_OF = { I: '1SG', 'you (sg)': '2SG', he: '3SG', she: '3SG', it: '3SG', we: '1PL', 'you (pl)': '2PL', they: '3PL', 'we (inclusive)': '1PL' };
+const PERSON_OF = dict({ I: '1SG', 'you (sg)': '2SG', he: '3SG', she: '3SG', it: '3SG', we: '1PL', 'you (pl)': '2PL', they: '3PL', 'we (inclusive)': '1PL' });
 
 /**
  * A gloss as Leipzig glossing writes it: "you.SG", not "you (sg)"; "man",
  * not "man (human)".
  */
-const SHORT = { 'you (sg)': 'you.SG', 'you (pl)': 'you.PL', 'you (polite)': 'you.POL', 'we (inclusive)': 'we.INCL' };
+const SHORT = dict({ 'you (sg)': 'you.SG', 'you (pl)': 'you.PL', 'you (polite)': 'you.POL', 'we (inclusive)': 'we.INCL' });
 export const shortGloss = (g) => SHORT[g] ?? String(g).replace(/\s*\([^)]*\)$/, '');
 
 /**
@@ -2930,6 +2939,8 @@ function renderVerb(state, c, opts) {
     let gloss = c.verb;
     if (!gloss) return { words, verbAt: -1 };
     let e = lookup(state, gloss, 'v');
+    // an adjective as the verb takes the productive verb's endings
+    if (e && c.adjVerb) e = { ...e, pos: 'v', class: undefined };
     // a polysynthetic language says "eat meat" in one verb where it has one
     let incorporated = false;
     if (e && c.object?.head && !c.objectGap && !c.object.adjs.length && !c.object.possessor && !c.object.num) {
@@ -3100,10 +3111,95 @@ function renderVerb(state, c, opts) {
     return { words, verbAt: words.indexOf(verb), incorporated, objectOnVerb: !!verb.objectOnVerb, dropSubject, evidParticle, evidUnsaid };
 }
 
-const SLOTS = {
+const SLOTS = dict({
     SVO: ['S', 'V', 'O', 'X'], SOV: ['S', 'O', 'X', 'V'], VSO: ['V', 'S', 'O', 'X'],
     VOS: ['V', 'O', 'X', 'S'], OVS: ['O', 'X', 'V', 'S'], OSV: ['O', 'X', 'S', 'V'],
-};
+});
+
+/** Weather verbs and the noun each is made from; and the adjectives the weather is said in. */
+const WEATHER = dict({ 'rain (v)': 'rain', 'snow (v)': 'snow', 'thunder (v)': 'thunder', 'hail (v)': 'hail', rain: 'rain', snow: 'snow' });
+const WEATHER_ADJS = new Set(['cold', 'hot', 'warm', 'cool', 'windy', 'dark', 'cloudy', 'sunny', 'wet', 'dry']);
+const bareNP = (head) => ({ det: 'def', num: null, quant: null, adjs: [], head, pron: null, possessor: null, plural: false, and: null, proper: null });
+const hasThing = (np) => !!np && !!(np.head || np.pron || np.proper || np.unknown);
+
+/**
+ * A clause of being, having or weather recast as this language says it
+ * (syntax/predication.js): a different verb or subject, a possessor or a
+ * topic put first, an adjective made the verb, or no verb at all. A language
+ * with none of these set (Lastnu, built by its own rules) is left as it is.
+ */
+function recast(state, c) {
+    const syntax = state.syntax || {};
+    const itSubject = c.subject?.pron?.gloss === 'it' && !c.subject.and && !c.object;
+    const present = c.tense === 'PRS';
+    const indicative = (!c.mood || c.mood === 'IND') && !c.imperative && !c.infinitive;
+    const third = !c.subject?.pron || /^3/.test(c.subject.pron.person || '3');
+    // no verb "is": in the present, and for some only of a third person
+    const copulaFor = () => (!present || !indicative ? null
+        : syntax.copula === 'zero' || (syntax.copula === 'zero-third' && third) ? 'zero'
+            : syntax.copula === 'pronoun' ? 'pronoun' : null);
+    const withCopula = (k) => { const copula = copulaFor(); return copula ? { ...k, copula } : k; };
+
+    // "it rains"
+    const noun = WEATHER[c.verb];
+    if (noun && itSubject && indicative && syntax.weather && syntax.weather !== 'dummy') {
+        if (syntax.weather === 'bare') return { ...c, subject: null };
+        if (!lookup(state, noun)) return c;
+        if (syntax.weather === 'sky') return lookup(state, 'sky') ? { ...c, subject: bareNP('sky') } : c;
+        if (syntax.weather === 'cognate') return { ...c, subject: bareNP(noun) };
+        // thunder does not fall
+        const verb = syntax.weather === 'falls' && noun !== 'thunder' ? 'fall' : 'come';
+        return lookup(state, verb) ? { ...c, subject: bareNP(noun), verb } : c;
+    }
+
+    // "there is a house"
+    if (c.existential) {
+        if (syntax.existential === 'have') return { ...c, verb: 'have', subject: null, object: c.subject, existential: false };
+        return syntax.locative && syntax.locative !== 'be' && c.obliques.length && lookup(state, syntax.locative) ? { ...c, verb: syntax.locative } : c;
+    }
+
+    // "I have a dog"
+    if (c.verb === 'have' && indicative && syntax.possession && syntax.possession !== 'have' && hasThing(c.subject) && hasThing(c.object)
+        && !c.objectGap && !c.complement && !c.wh && !c.predicate && !c.said) {
+        const owned = c.object, owner = c.subject;
+        if (syntax.possession === 'comitative') return { ...c, verb: 'be', object: null, obliques: [{ prep: 'with', np: owned }, ...c.obliques] };
+        if (syntax.possession === 'genitive') {
+            if (owned.possessor || !owned.head) return c;
+            return withCopula({ ...c, verb: 'be', object: null, subject: { ...owned, det: null, possessor: owner } });
+        }
+        const front = syntax.possession === 'topic' ? { np: owner, role: 'subject', cases: ['NOM', 'ABS'], adp: null }
+            : { np: owner, role: 'oblique', cases: ['LOC', 'DAT'], adp: 'at' };
+        return withCopula({ ...c, verb: 'be', object: null, subject: owned, front });
+    }
+
+    if (c.verb !== 'be') return c;
+    const adj = c.predicate?.adj;
+    // "it is cold"
+    if (adj && itSubject && WEATHER_ADJS.has(adj) && indicative && syntax.weather && syntax.weather !== 'dummy') {
+        const sky = syntax.weather === 'sky' && lookup(state, 'sky');
+        c = { ...c, subject: sky ? bareNP('sky') : null };
+    }
+    if (adj || c.predicate?.np) {
+        if (adj && syntax.adjectivePredicate === 'verbal' && indicative && !c.wh && lookup(state, adj)) return { ...c, verb: adj, adjVerb: true };
+        return withCopula(c);
+    }
+    // being somewhere
+    if (c.obliques.length || c.wh === 'where' || c.adverbs.includes('here') || c.adverbs.includes('there')) {
+        if (syntax.locative && syntax.locative !== 'be') return lookup(state, syntax.locative) ? { ...c, verb: syntax.locative } : c;
+        return withCopula(c);
+    }
+    return c;
+}
+
+/** A clause said with no verb "be": nothing, or a pronoun for it, with "not" and a question ending as words. */
+function renderCopula(state, c, opts) {
+    const words = [];
+    const say = (gloss, shown, extra) => { const e = lookup(state, gloss); if (e) words.push(makeWord(state, e, null, shown, extra)); else opts.missing.add(gloss); };
+    if (c.neg) say('not', 'not');
+    if (c.copula === 'pronoun') say('that', 'COP', { verb: true });
+    if (c.question && state.syntax.polar === 'verb-suffix') say('question particle', 'Q');
+    return { words, verbAt: -1, incorporated: false, dropSubject: false, evidParticle: null, evidUnsaid: null };
+}
 
 /** One clause in one language: -> words in order. */
 /** Who a clause is about, for the pronouns of the next one: a pronoun's person, else a full noun phrase. */
@@ -3116,8 +3212,9 @@ function renderClause(state, c, opts) {
     // "let's": every "we" in the clause takes in the listener ("let's go to our house")
     if (c.hortative && (!opts.we || opts.we === 'auto')) opts = { ...opts, we: 'inclusive' };
     const syntax = state.syntax || {};
+    c = recast(state, c);
     const transitive = !!c.object;
-    const v = renderVerb(state, c, opts);
+    const v = c.copula ? renderCopula(state, c, opts) : renderVerb(state, c, opts);
     // a subject shared with the clause before is not said again
     let S = c.imperative || c.subjectShared || v.dropSubject ? [] : renderNP(state, c.subject, 'subject', { ...opts, transitive });
     /**
@@ -3137,7 +3234,8 @@ function renderClause(state, c, opts) {
     let P = [];
     if (c.predicate?.adj) {
         const say = (g) => { const e = lookup(state, g); return e ? makeWord(state, e, null, g) : (opts.missing.add(g), foreign(g)); };
-        P = [...(c.veryPredicate ? [say('very')] : []), say(c.predicate.adj)];
+        // an adjective that is the verb is said there, its "very" still beside it
+        P = [...(c.veryPredicate ? [say('very')] : []), ...(c.adjVerb ? [] : [say(c.predicate.adj)])];
         for (const m of c.predicate.more || []) P.push(say(m.link), say(m.adj));
     } else if (c.predicate?.np) P = renderNP(state, c.predicate.np, 'predicate', opts);
     const X = [];
@@ -3186,7 +3284,9 @@ function renderClause(state, c, opts) {
         if (syntax.question === 'final') words = [...words, wh];
         else { whFront = [wh, ...withAdj]; words = words.filter((w) => !withAdj.includes(w)); }
     }
-    words = [...whFront, ...adverbs, ...words];
+    // "at me", "as for me": the possessor first
+    const front = c.front ? renderNP(state, c.front.np, c.front.role, { ...opts, cases: c.front.cases, adp: c.front.adp }) : [];
+    words = [...whFront, ...adverbs, ...front, ...words];
     // an evidential particle: at the end, after the first word, or first (Tibetan, Quechua)
     if (v.evidParticle) {
         const { word, position } = v.evidParticle;
@@ -3320,6 +3420,7 @@ export function grammarNotes(state) {
     if (s.numeral === 'NNum') notes.push('numerals after the noun');
     if (s.demonstrative === 'NDem') notes.push('"this" and "that" after the noun');
     notes.push(describeArticles(cats));
+    notes.push(...describePredication(s));
     const md = describeMoods(cats);
     if (md) notes.push(md);
     const ev = describeEvidentials(cats);

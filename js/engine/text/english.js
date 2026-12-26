@@ -1,3 +1,4 @@
+import { dict } from '../own.js';
 /**
  * More of English for the translator (DJ, 31 Oct 2026: "I want to basically
  * be able to type a sentence and have it in that language and in that text,
@@ -26,7 +27,7 @@
  * Words and phrases said with others the analyser reads (applied to the
  * lower-cased sentence, longest first). An empty string drops the word.
  */
-export const SENSES = {
+export const SENSES = dict({
     'long ago': 'in the old days', 'once upon a time': 'in the old days', 'a long time ago': 'in the old days',
     'no one': 'no person', 'nobody': 'no person', 'everyone': 'all people', 'everybody': 'all people', 'everything': 'all things',
     'anyone': 'someone', 'anybody': 'someone', 'somebody': 'someone', 'anything': 'something', 'others': 'other people',
@@ -66,11 +67,149 @@ export const SENSES = {
     // the World Cup pages' own: a shoot-out is kicking from the spot; a ball "branded" is called; "the table below" this one
     'penalty shoot-out': 'penalty kicking', 'penalty shoot-outs': 'penalty kicking', 'shoot-out': 'penalty kicking', 'shoot-outs': 'penalty kicking', 'penalty kicks': 'penalty kicking',
     'was branded': 'was called', 'were branded': 'were called', 'is branded': 'is called', 'the table below': 'this table', 'the tables below': 'these tables', 'tends to be': 'is usually', 'tend to be': 'are usually', 'tended to be': 'was usually', 'as with': 'like',
+    // words of worship and of standing the languages say with others (22 Dec 2026)
+    'temptation': 'desire', 'dignity': 'honour',
+    'human beings': 'people', 'human being': 'person', 'ox': 'bull',
     'head-to-head record': 'results between the teams', 'head-to-head records': 'results between the teams', 'health care': 'healthcare', 'military bases': 'military camps', 'military base': 'military camp',
-};
+});
+
+/**
+ * Two-word verbs ("gave up", "looked after"; DJ, 22 Dec 2026: "work out what problems there are"). Read word by word
+ * they say something else ("they gave after two days"), so each is said with the one verb it means, in the same form
+ * (whole form, "-s", past, participle, "-ing"). Only those that hardly ever mean their words literally: "put on the
+ * table", "went on the road" and "turned off the road" stay as they stand.
+ */
+const FORMS = dict({
+    give: 'gives gave given giving', get: 'gets got gotten getting', wake: 'wakes woke woken waking', stand: 'stands stood stood standing', break: 'breaks broke broken breaking',
+    find: 'finds found found finding', run: 'runs ran run running', grow: 'grows grew grown growing', take: 'takes took taken taking', set: 'sets set set setting', go: 'goes went gone going',
+    come: 'comes came come coming', fall: 'falls fell fallen falling', tear: 'tears tore torn tearing', cut: 'cuts cut cut cutting', burn: 'burns burned burnt burning', blow: 'blows blew blown blowing',
+    rise: 'rises rose risen rising', begin: 'begins began begun beginning', flee: 'flees fled fled fleeing', seek: 'seeks sought sought seeking', leave: 'leaves left left leaving', sleep: 'sleeps slept slept sleeping',
+    become: 'becomes became become becoming', eat: 'eats ate eaten eating', drink: 'drinks drank drunk drinking', do: 'does did done doing', stop: 'stops stopped stopped stopping', die: 'dies died died dying',
+    put: 'puts put put putting', let: 'lets let let letting', carry: 'carries carried carried carrying', hurry: 'hurries hurried hurried hurrying',
+});
+/** A verb's five forms, base first. */
+const formsOf = (v) => [v, ...(FORMS[v]?.split(' ') ?? [`${v}${/(s|x|z|ch|sh)$/.test(v) ? 'es' : 's'}`, ...Array(2).fill(`${v}${/e$/.test(v) ? 'd' : 'ed'}`), `${v.replace(/e$/, '')}ing`])];
+const TWO_WORD = [
+    ['give', 'up', 'surrender'], ['give', 'back', 'return'], ['get', 'up', 'rise'], ['wake', 'up', 'wake'], ['stand', 'up', 'stand'], ['break', 'out in', 'begin', 'in'], ['break', 'down', 'break'],
+    ['burn', 'down', 'burn'], ['find', 'out', 'discover'], ['run', 'away from', 'flee', 'from'], ['run', 'away', 'flee'], ['look', 'after', 'guard'], ['look', 'for', 'seek'],
+    ['look', 'forward to', 'await'], ['grow', 'up', 'grow'], ['take', 'care of', 'guard'], ['take', 'part in', 'join'], ['take', 'over', 'conquer'], ['set', 'fire to', 'burn'], ['set', 'out', 'leave'],
+    ['go', 'back', 'return'], ['come', 'back', 'return'], ['fall', 'asleep', 'sleep'], ['tear', 'down', 'destroy'], ['cut', 'down', 'cut'], ['blow', 'up', 'explode'],
+    ['turn', 'into', 'become'], ['pass', 'away', 'die'], ['carry', 'on', 'continue'], ['carry', 'out', 'do'], ['point', 'out', 'show'], ['call', 'off', 'stop'], ['hurry', 'up', 'hurry'], ['let', 'down', 'betray'],
+    ['eat', 'up', 'eat'], ['drink', 'up', 'drink'], ['leave', 'behind', 'leave'], ['put', 'out the fire', 'extinguish', 'the fire'],
+];
+for (const [verb, particle, said, after] of TWO_WORD) {
+    const from = formsOf(verb), to = formsOf(said);
+    from.forEach((f, i) => {
+        // (a past that is its participle too, "cut", keeps the first; "come back" the bare verb before the participle)
+        SENSES[`${f} ${particle}`] ??= `${to[i]}${after ? ` ${after}` : ''}`;
+    });
+}
+
+/**
+ * Whole turns of English said more plainly before anything is read, each a regular expression over the lower-cased
+ * sentence and what it becomes ($1 its groups), in this order. Kept as strings so that both engines read one table
+ * (scripts/engine-parity/gen-text-data.mjs). No lookbehind of changing length, and no function: Rust has neither.
+ */
+export const REWRITES = [
+    // an obligation denied is no need, not a ban: "you do not have to pay"
+    ['\\b(do|does|did) not have to\\b', '$1 not need to'],
+    // "not all birds can fly", "not all birds fly": some do not
+    ['^ ?not (?:all|every) ([a-z]+) (can|will|must|could|are|were|is|was|have|has)\\b', 'some $1 $2 not'],
+    ['^ ?not all ([a-z]+s|people|men|women|children) ([a-z]+[^s\\W])(?<!ed)(?<!me)(?<!nt)(?= |[.!?]|$)', 'some $1 do not $2'],
+    // "too old to fight": very old, and cannot
+    ['\\b(am|is|are) too ([a-z]+) to (?=[a-z])', '$1 very $2 and can not '],
+    ['\\b(was|were) too ([a-z]+) to (?=[a-z])', '$1 very $2 and could not '],
+    ['\\b(am|is|are|was|were) too ([a-z]+)(?= ?[.!?]| ?$)', '$1 very $2'],
+    // an unreal comparison: "as if she were a ghost" is like a ghost
+    ['\\bas (?:if|though) (?:i|he|she|it|we|you|they) (?:were|was) (?=(?:a|an|the|my|his|her|our|your|their) )', 'like '],
+    // "I wish I had a horse"
+    ['\\b(i|we|you|they) wish (?:that )?\\1 had (?=[a-z])', '$1 want to have '],
+    ['\\b(he|she) wishes (?:that )?\\1 had (?=[a-z])', '$1 wants to have '],
+    // "if I were king": the one king there is
+    ['\\bif (i|he|she|it) were (king|queen|emperor|president|chief)\\b', 'if $1 was the $2'],
+    ['\\bif (i|he|she|it) were\\b', 'if $1 was'],
+    // "what I want is peace"
+    ['^ ?what (i|you|he|she|we|they) ([a-z]+) (is|was) ', 'the thing that $1 $2 $3 '],
+    // wishes for someone: "let there be light", "long live the king", "peace be with you"
+    ['\\blet there be ([a-z]+)', 'may $1 exist'],
+    ['^ ?long live (.+?)(?= ?[.!?]| ?$)', 'may $1 live long'],
+    ['^ ?peace be with ', 'may peace be with '],
+    // the quality first: "holy is your name", "blessed are the poor"
+    ['(^ ?|, )(holy|blessed|great|good|happy|sweet|bitter|strong|deep|dark|long|short|beautiful|terrible|sacred|small|cold|hard) (is|are|was|were) ((?:the|my|your|his|her|our|their) [a-z]+(?: [a-z]+)?)(?= ?[.!?]| ?$)', '$1$4 $3 $2'],
+    // "the child was named after the king": given his name
+    ['\\b(was|were|is|are) named (?:after|for) (.+?)(?=[,.!?]|$)', '$1 given the name of $2'],
+    // "in the year 1661" is "in 1661"
+    ['\\bin the year (?=\\d)', 'in '],
+    // "we ran out of water": finished it (not "ran out of the house")
+    ['\\b(?:ran|run) out of (?!(?:the|a|an|my|your|his|her|its|our|their|this|that|these|those)\\b)', 'finished '],
+    // clothes: "put on his hat"
+    ['\\bput on (?=(?:my|your|his|her|our|their) )', 'wore '],
+    // a light turned on or off
+    ['\\bturned off (?=the (?:light|lamp|lights|lamps)\\b)', 'extinguished '], ['\\bturn off (?=the (?:light|lamp|lights|lamps)\\b)', 'extinguish '],
+    ['\\bturned on (?=the (?:light|lamp|lights|lamps)\\b)', 'kindled '], ['\\bturn on (?=the (?:light|lamp|lights|lamps)\\b)', 'kindle '],
+    ['\\b([a-z]+) o\'clock\\b', '$1 hours'],
+];
 
 /** English words for a meaning the lexicon has under another word. */
-export const MORE_SYNONYMS = {
+export const MORE_SYNONYMS = dict({
+    // a fourth pass (26 Dec 2026): everyday words still unknown in the commonest 12,000, to the nearest meaning the languages have
+    impose: 'law', imposed: 'law', compromise: 'agreement', embarrass: 'shame', medication: 'medicine', binding: 'law', conviction: 'belief', depressed: 'sad', motivate: 'urge',
+    wrestling: 'fight', anxious: 'worried', testament: 'see', consulting: 'opinion', diagnose: 'judge', embarrassed: 'shame', freaking: 'very', isolation: 'alone', delicate: 'good',
+    criticize: 'blame', recruit: 'hire', recruitment: 'hire', inappropriate: 'bad', injection: 'needle', negotiate: 'bargain', perfection: 'good', prohibit: 'forbid', prohibited: 'forbid',
+    speculation: 'think', compelling: 'strong', desperately: 'very', caution: 'care', certification: 'write', condemn: 'blame', configuration: 'make', continuously: 'always',
+    explosive: 'burst', fortunate: 'lucky', frustrating: 'angry', frustration: 'anger', harmful: 'dangerous', incentive: 'gift', inclusive: 'whole', mandate: 'law', memorable: 'famous',
+    portable: 'light', tuition: 'price', deceased: 'dead', detention: 'prison', explicitly: 'clear', fraction: 'part', kidnap: 'take', annoyed: 'angry', correction: 'change',
+    documentation: 'write', relieved: 'happy', terrifying: 'afraid', motive: 'reason', junction: 'meeting', terrified: 'afraid', thrilled: 'happy', unconscious: 'asleep', verify: 'check',
+    verified: 'check', arise: 'appear', conjunction: 'union', costly: 'expensive', implied: 'mean', litigation: 'case', merchandise: 'goods', offend: 'insult', offended: 'angry',
+    readily: 'easy', thankful: 'happy', upgrade: 'improve', absorb: 'swallow', absorbed: 'swallow', delegation: 'envoy', enable: 'allow', enroll: 'join', enrollment: 'door',
+    illustration: 'picture', interpret: 'tell', luckily: 'lucky', notification: 'see', upload: 'send', amaze: 'wonder', amazed: 'wonder', ambition: 'want', ammunition: 'weapon',
+    automated: 'machine', charitable: 'kind', compliment: 'praise', consisted: 'make', continually: 'always', enjoyable: 'good', prescribed: 'law', renewable: 'new', terribly: 'very',
+    violate: 'break', analyze: 'learn', coordination: 'law', discretion: 'care', dumped: 'throw', inevitably: 'true', mislead: 'betray', sue: 'accuse', trafficking: 'trade',
+    counseling: 'opinion', destructive: 'break', embed: 'repair', hack: 'cut', critically: 'very', prompted: 'urge', render: 'give', selective: 'choice', stressful: 'hard',
+    undoubtedly: 'true', abusive: 'cruel', damned: 'curse', endorse: 'agree', haunted: 'ghost', inclined: 'ready', outline: 'pull', transmit: 'send', unacceptable: 'bad',
+    cooperative: 'together', lively: 'happy', tempted: 'want', clarify: 'tell', favorable: 'good', manipulate: 'betray', popped: 'burst', portray: 'show', timely: 'early',
+    undergraduate: 'student', confront: 'face', promptly: 'soon', skating: 'slide', quickly: 'soon', particularly: 'especially', easily: 'easy', typically: 'often', ultimately: 'finally',
+    necessarily: 'must', shortly: 'soon', rarely: 'seldom', sexy: 'beautiful', lately: 'recently', occasionally: 'sometimes', rapidly: 'soon', greatly: 'very', similarly: 'also',
+    virtually: 'almost', briefly: 'soon', happily: 'happy', severely: 'very', thoroughly: 'whole', surprisingly: 'strange', presumably: 'perhaps', temporarily: 'soon', utterly: 'very',
+    hugely: 'very', namely: 'especially', altogether: 'whole', overwhelming: 'very', fancy: 'beautiful', impressed: 'admire', impress: 'admire', lifestyle: 'life', cheers: 'health',
+    worthy: 'good', equipped: 'ready', galaxy: 'sky', gulf: 'bay', earnings: 'wage', pump: 'pull', satisfied: 'happy', auction: 'sale', mechanism: 'machine', moderate: 'middle', pit: 'hole',
+    acquisition: 'take', menu: 'list', conspiracy: 'plan (n)', convince: 'persuade', spectrum: 'range', venture: 'work', criteria: 'law', evaluation: 'judgement', excess: 'surplus',
+    demonstrate: 'show', demonstrated: 'show', fluid: 'liquid', integrity: 'honour', custody: 'guard', evacuate: 'leave', delete: 'take', relate: 'tell', casual: 'loose', certified: 'agree',
+    asset: 'wealth', communicate: 'tell', convicted: 'bad', distinguished: 'good', radar: 'sight', privilege: 'law', commentary: 'explanation', destiny: 'fate', ethics: 'virtue',
+    excitement: 'joy', nightmare: 'dream', overnight: 'night', scenario: 'story', sustained: 'steady', uncomfortable: 'hard', accessible: 'open', advisory: 'opinion', bias: 'help',
+    chill: 'cold', costume: 'clothes', examine: 'learn', grid: 'net', mixture: 'mix', patent: 'law', perception: 'sight', physician: 'healer', proceedings: 'write', pupils: 'student',
+    vintage: 'old', anonymous: 'strange', aviation: 'travel', contrary: 'opposite', diabetes: 'disease', genre: 'kind', illustrated: 'pull', lease: 'rent', lens: 'glass', magnetic: 'iron',
+    piss: 'urine', simultaneously: 'together', surveillance: 'watch', testimony: 'see', underlying: 'hidden', unfair: 'bad', exhibit: 'show', gentleman: 'noble', liability: 'debt',
+    remarks: 'word', satisfaction: 'joy', accomplished: 'skilled', admission: 'door', barrier: 'wall', convenient: 'useful', embarrassing: 'shameful', scholarship: 'learning',
+    strain: 'work', tackle: 'face', abstract: 'idea', addiction: 'habit', curve: 'bend', harsh: 'cruel', immune: 'safe', ingredients: 'part', inspection: 'seek', inventory: 'list',
+    judicial: 'law', justify: 'defend', logical: 'beautiful', norm: 'custom', patrol: 'guard', peer: 'same', revised: 'change', statistical: 'number', trauma: 'hurt', zoo: 'garden',
+    accordance: 'agreement', activist: 'worker', activists: 'worker', alike: 'same', applicable: 'fit', breach: 'break', cabin: 'house', companion: 'friend', consciousness: 'mind',
+    corresponding: 'same', fascinating: 'interesting', flexible: 'soft', gentlemen: 'noble', infected: 'sick', mandatory: 'must', mechanics: 'machine', mere: 'only', phenomenon: 'thing',
+    profession: 'make', prospect: 'hope', protective: 'guard', rookie: 'novice', valve: 'door', athletic: 'strong', authorized: 'allow', curriculum: 'lesson', electoral: 'vote',
+    excessive: 'surplus', pursuit: 'hunt', prof: 'teacher', variable: 'change', adjusted: 'change', artwork: 'art', bankruptcy: 'break', closure: 'finish', cognitive: 'mind',
+    competitors: 'rival', dental: 'tooth', editorial: 'opinion', enabled: 'can', entertaining: 'good', generic: 'common', grip: 'hold', harmony: 'peace', hybrid: 'mix', molecular: 'small',
+    rage: 'anger', selfish: 'greedy', sergeant: 'official', array: 'row', brutal: 'cruel', citizenship: 'law', civilians: 'people', consensus: 'agreement', distinction: 'honour',
+    facial: 'face', implications: 'meaning', innovative: 'new', laughter: 'laugh', monetary: 'money', pose: 'cause', purely: 'only', senator: 'elder', cafe: 'inn', consisting: 'make',
+    cult: 'faith', dairy: 'milk', delighted: 'happy', diary: 'book', euro: 'coin', evolved: 'change', invisible: 'hidden', lawsuit: 'case', roster: 'list', slot: 'hole', suspicious: 'doubt',
+    teenager: 'child', vacuum: 'empty', allegations: 'ask', anticipate: 'hope', anticipated: 'hope', architect: 'builder', beneficial: 'useful', butler: 'slave', celebrities: 'famous',
+    celebrity: 'famous', contractor: 'builder', diameter: 'width', duo: 'pair', enhanced: 'good', fabric: 'cloth', fabulous: 'good', frustrated: 'angry', gambling: 'game', gently: 'soft',
+    grief: 'sorrow', inevitable: 'true', lodge: 'house', objectives: 'aim', particles: 'grain', permanently: 'always', separately: 'apart', subtle: 'good', toll: 'tax', tragic: 'sad',
+    trainer: 'teacher', unbelievable: 'good', adjust: 'change', allied: 'ally', assess: 'judge', assumption: 'belief', assured: 'true', excellence: 'virtue', hint: 'write', hostile: 'enemy',
+    intel: 'word', matrix: 'table', momentum: 'strength', motorcycle: 'cart', nomination: 'choice', obligation: 'work', optical: 'sight', outlook: 'see', prospects: 'hope', scan: 'seek',
+    specialized: 'rare', tremendous: 'good', accommodation: 'house', adorable: 'sweet', assure: 'promise', ballot: 'vote', demo: 'show', detect: 'find', detected: 'find', detection: 'seek',
+    doll: 'toy', elaborate: 'rich', expertise: 'skill', fiber: 'thread', grocery: 'food', halfway: 'middle', intensive: 'hard', intimate: 'close', martial: 'war', pronounced: 'clear',
+    pulse: 'defeat', rational: 'beautiful', specified: 'say', spectacular: 'good', streak: 'line', tolerance: 'patience', accomplish: 'achieve', apology: 'regret', bout: 'fight',
+    comeback: 'return', diesel: 'oil', dimensions: 'size', dip: 'sink', effectiveness: 'strength', exceptional: 'rare', hatred: 'hate', limitations: 'border', majesty: 'fame',
+    orientation: 'direction', pills: 'medicine', siblings: 'brother', slim: 'thin', someday: 'once', sophisticated: 'clever', stance: 'see', subway: 'road', supportive: 'kind',
+    surgical: 'cut', thesis: 'argument', warming: 'warm', airline: 'ship', authentic: 'true', backwards: 'back', bolt: 'nail', bust: 'break', collar: 'neck', cope: 'carry',
+    creepy: 'strange', drawings: 'picture', enhance: 'improve', finale: 'finish', induced: 'cause', inspiring: 'noble', intermediate: 'middle', likewise: 'also', lineup: 'row',
+    nonetheless: 'still', opposing: 'enemy', placement: 'place', recreation: 'rest', renewed: 'new', elevated: 'high', essence: 'nature', headline: 'title', lobby: 'house', orbit: 'road',
+    pork: 'meat', profitable: 'useful', ranch: 'field', reasonably: 'quite', semester: 'word', thereby: 'thus', vampire: 'demon', accommodate: 'hold', accordingly: 'thus',
+    aesthetic: 'beauty', badge: 'write', bizarre: 'strange', bounce: 'jump', convenience: 'ease', disappointing: 'sad', equation: 'number', ferry: 'boat', flexibility: 'softness',
+    fusion: 'mix', gauge: 'measure', gut: 'belly', inclusion: 'door', innings: 'turn', justified: 'law', mansion: 'house', mega: 'good', palmer: 'pilgrim', peers: 'same', premises: 'house',
+    probability: 'chance', slam: 'hit', stakes: 'risk', subscribe: 'join', utter: 'whole', activated: 'begin', barriers: 'wall', buck: 'coin', congrats: 'praise', delicate: 'good',
+    disappointment: 'sorrow', evaluate: 'judge', harassment: 'trouble', massage: 'rub', notably: 'especially', precision: 'care', sheer: 'steep', specially: 'especially', stark: 'clear',
+    sympathy: 'pity', salmon: 'fish', hardly: 'seldom', disgusting: 'bad', garbage: 'earth', junk: 'earth', keen: 'ready', motivated: 'ready', passionate: 'ready', unfortunate: 'sad',
     // a third pass (31 Oct 2026, morning): the commonest words still unknown, to the nearest meaning the languages have
     flask: 'bottle', immediately: 'soon', slate: 'stone', hillside: 'hill', villager: 'person', loaf: 'piece', navigator: 'sailor', regiment: 'army', importance: 'value', significance: 'value', agrarian: 'agricultural',
     'round-robin': 'league (sport)', format: 'form', berth: 'place', massif: 'mountain', consequently: 'thus', classed: 'call', classified: 'call', indices: 'index', 'city-state': 'state', 'city-states': 'state', populous: 'big', denomination: 'faith', organise: 'order', organize: 'order', characterise: 'show', characterize: 'show',
@@ -284,7 +423,7 @@ export const MORE_SYNONYMS = {
     notorious: 'famous', rampant: 'widespread', bureaucratic: 'administrative', riverbed: 'river', comparative: 'comparable', prominence: 'fame', suffrage: 'vote (n)', shrubland: 'bush',
     biome: 'region', mayoralty: 'mayor', catastrophic: 'terrible', resistance: 'defence', archaeological: 'ancient', consolidate: 'join', affiliate: 'join', accede: 'join',
     midfielder: 'player (sport)', striker: 'player (sport)', winger: 'player (sport)', incarcerate: 'imprison', behead: 'kill', demolish: 'destroy', surge: 'rise', excavate: 'dig', decimate: 'destroy', crackdown: 'attack', laud: 'praise', privatise: 'sell', resign: 'leave',
-};
+});
 
 /**
  * English suffixes read back to the base and the language's own derivation
@@ -305,15 +444,15 @@ export const SUFFIXES = [
 ];
 
 /** Qualities English says with a verb's word, where the languages have a quality of their own: "the mean age" (the common one), "live commentary". */
-export const ADJ_SENSES = { individual: 'single', mean: 'common', live: 'alive', overall: 'whole', sole: 'single', direct: 'straight', average: 'common' };
+export const ADJ_SENSES = dict({ individual: 'single', mean: 'common', live: 'alive', overall: 'whole', sole: 'single', direct: 'straight', average: 'common' });
 /** Nouns English makes of its verbs, where the languages have a noun of their own: "a 3–2 win", a victory. */
-export const NOUN_SENSES = { row: 'line', plant: 'herb', reserve: 'supply', score: 'result', preserve: 'park', transport: 'journey', upset: 'surprise', win: 'victory', record: 'result', control: 'power', tie: 'match', average: 'middle', round: 'part', change: 'difference', mean: 'middle', figure: 'number', means: 'way' };
+export const NOUN_SENSES = dict({ row: 'line', plant: 'herb', reserve: 'supply', score: 'result', preserve: 'park', transport: 'journey', upset: 'surprise', win: 'victory', record: 'result', control: 'power', tie: 'match', average: 'middle', round: 'part', change: 'difference', mean: 'middle', figure: 'number', means: 'way' });
 
 /**
  * Verbs English makes of nouns whose synonym above is a noun ("award": a gift;
  * "awarded": given): the verb each is said with, where the word is a verb.
  */
-export const VERB_SENSES = {
+export const VERB_SENSES = dict({
     // (a light that shines or glows burns, the nearest the languages have: "the lights of the harbour burn on the water")
     shine: 'burn', glow: 'burn', gleam: 'burn',
     // ("styled as the Ayuman Continental Tournament": called so; "has experienced stable growth": has seen it)
@@ -325,5 +464,7 @@ export const VERB_SENSES = {
     award: 'give', present: 'give', allocate: 'give', grant: 'give', emerge: 'appear', commission: 'order', border: 'touch', base: 'build', involve: 'join',
     feature: 'show', mark: 'show', title: 'call', field: 'send', top: 'lead', head: 'lead', house: 'hold', land: 'arrive', ship: 'send', permit: 'allow',
     mine: 'dig', sack: 'drive', decline: 'fall', bomb: 'attack', massacre: 'kill', dispute: 'argue',
+    // (everyday verbs the lexicon has no root for, by the nearest it has, 22 Dec 2026)
+    free: 'release', clean: 'wash', rust: 'rot', melt: 'thaw', leak: 'drip', preach: 'teach', repent: 'regret', invent: 'discover', rebel: 'protest', bark: 'shout', postpone: 'move',
     merge: 'join', inherit: 'receive', cluster: 'gather', disintegrate: 'break', seed: 'order',
-};
+});
