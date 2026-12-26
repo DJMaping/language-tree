@@ -457,9 +457,19 @@ pub fn call(name: &str, a: &Value) -> Result<Value, String> {
             let founders = if f.is_null() { None } else {
                 Some(world_names::Founders { customs: &f["customs"], count: num_of(f, "count")?, year: num_of(f, "year")?, seed: str_of(f, "seed")? })
             };
-            let made = world_names::places(&*world()?, str_of(a, "id")?, &seed, num_of(a, "count")?, &a["real"], a["country"].as_str(), founders)?;
-            Value::Array(made.names.iter().map(|n| n.to_value()).collect())
+            let mut taken = a["taken"].as_object().into_iter().flatten().map(|(k, v)| (k.clone(), v.as_str().unwrap_or("").to_string())).collect::<andah_engine::fx::IndexMap<_, _>>();
+            let held = taken.len();
+            let across = world_names::Across { taken: &mut taken, transfers: Some(&a["transfers"]).filter(|t| !t.is_null()), named_like: a["namedLike"].as_str() };
+            let made = world_names::places(&*world()?, str_of(a, "id")?, &seed, num_of(a, "count")?, &a["real"], a["country"].as_str(), founders, across)?;
+            json!({
+                "habit": made.habit.map(|(mix, repeats)| json!({ "traditions": mix.iter().map(|(name, share)| json!({ "name": name, "share": share })).collect::<Vec<_>>(), "repeats": repeats })),
+                "names": made.names.iter().map(|n| n.to_value()).collect::<Vec<_>>(),
+                "rivers": made.rivers.iter().map(|r| r.to_value()).collect::<Vec<_>>(),
+                "taken": taken.iter().skip(held).map(|(k, v)| (k.clone(), json!(v))).collect::<serde_json::Map<_, _>>(),
+            })
         }
+        // the family's default naming custom for one language (`namingCustoms`)
+        "names.familyCustoms" => andah_engine::lexicon::people::naming_customs(&a["seed"] as &dyn andah_engine::js::JsStr, &a["key"] as &dyn andah_engine::js::JsStr, a["genitive"].as_str()).to_value(),
         // the same on states the app holds: "names.load" {key, state, founding?: key} then ops by key
         "names.load" => {
             let founding = a["founding"].as_u64().and_then(held_names);

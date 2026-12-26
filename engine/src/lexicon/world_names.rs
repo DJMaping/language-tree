@@ -258,12 +258,14 @@ pub fn customs_from(model: &NamingModel, chart: &[Value], seeds: &Value, genitiv
     Ok(merged)
 }
 
+/// What a build of many countries adds: names already taken (grown by the call), a colony's homelands, a habit to follow.
+pub struct Across<'a> { pub taken: &'a mut crate::fx::IndexMap<String, String>, pub transfers: Option<&'a Value>, pub named_like: Option<&'a str> }
+
 /// `makePlaceNames` for one language: `count` of its town names, biggest first. `real` is data/real-toponymy.json.
-pub fn places(w: &World, id: &str, seed: &[&str], count: f64, real: &Value, country: Option<&str>, founders: Option<Founders>) -> Result<PlaceNames, String> {
+pub fn places(w: &World, id: &str, seed: &[&str], count: f64, real: &Value, country: Option<&str>, founders: Option<Founders>, across: Across) -> Result<PlaceNames, String> {
     let family = w.project_in_world(id).ok_or_else(|| format!("no language {id:?}"))?;
     let names = Names { family, states: RefCell::default(), failed: RefCell::default() };
     let mut rng = crate::rng::derive(seed);
-    let mut taken = Default::default();
     let failed: RefCell<Option<String>> = RefCell::default();
     let at = |st: &Rc<NameState>| match founders.as_ref().map(|f| founders_at(st, f)) {
         Some(Ok(list)) => list,
@@ -271,8 +273,8 @@ pub fn places(w: &World, id: &str, seed: &[&str], count: f64, real: &Value, coun
         None => vec![],
     };
     let made = make_place_names(&names, id, &mut rng, PlaceOpts {
-        count, real: Some(real).filter(|r| truthy(Some(*r))), taken: &mut taken, country,
-        founders_at: founders.is_some().then_some(&at as &dyn Fn(&Rc<NameState>) -> Vec<Founder>), transfers: None, named_like: None,
+        count, real: Some(real).filter(|r| truthy(Some(*r))), taken: across.taken, country,
+        founders_at: founders.is_some().then_some(&at as &dyn Fn(&Rc<NameState>) -> Vec<Founder>), transfers: across.transfers, named_like: across.named_like,
     })?;
     match names.failed.into_inner().or(failed.into_inner()) { Some(e) => Err(e), None => Ok(made) }
 }
