@@ -1810,3 +1810,11 @@ kbd { font: 600 10.5px/1 var(--sans); color: var(--muted); background: #2a2d33; 
 .cmp-pct { font-size: 22px; }
 .cmp-ph { display: inline-block; margin: 1px 6px 1px 0; font-family: var(--serif); font-size: 14px; }
 .cmp-same td { background: rgba(77, 142, 247, 0.08); }
+
+/* A view-only copy (no server: js/api.js): nothing that edits is offered. */
+.view-only :is(#btn-undo, #btn-redo, #btn-add-root, #btn-borrow, #btn-settings, #btn-download, .edit-only,
+    [data-action="manage-groups"], [data-action="add-event"], [data-action="add-root"], [data-action="add-borrowing"],
+    [data-action="delete-borrowing"], [data-action="edit-borrowing"], [data-action="edit-event"], [data-action="delete-event"],
+    .branch-handle, .link-handle) { display: none; }
+/* Through time's other tabs edit the history; a view-only copy is the map. */
+.view-only :is(.hist-modes, #hist-rebuild) { display: none; }

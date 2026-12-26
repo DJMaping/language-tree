@@ -311,6 +311,7 @@ async function reload(reason) {
             history.redo.length = 0;
             stopPlay(); // playback's captured year bounds no longer match the doc
         }
+        document.body.classList.toggle('view-only', isViewOnly()); // css hides what only edits
         rebuild();
         if (reason === 'external') setStatus(`Reloaded from disk ${timeNow()}`);
         else if (reason === 'initial') setStatus(isViewOnly() ? 'View-only copy: changes are not saved' : `Loaded ${timeNow()}`);
@@ -1581,7 +1582,8 @@ function onPointerDown(e) {
     }
     // A finger scrolls the chart wherever it lands. Dragging a box would move a
     // language in time and save it, which a swipe must never do.
-    const finger = e.pointerType === 'touch';
+    // A view-only copy has nothing to save, so a mouse drag pans there too.
+    const finger = e.pointerType === 'touch' || isViewOnly();
 
     const scrubEl = e.target.closest?.('[data-scrub]');
     const handleEl = e.target.closest?.('.branch-handle');
