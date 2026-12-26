@@ -1,0 +1,134 @@
+{
+ "country": "Niul Spijan",
+ "language": "estijan",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Shi",
+   "ipa": "ʃi",
+   "meaning": "temple",
+   "rank": 1,
+   "population": 0.8,
+   "lon": 97.166,
+   "lat": 59.383
+  },
+  {
+   "name": "Shahnòhfròhx",
+   "ipa": "ʃahno˥fro˥ɕ",
+   "meaning": "paw fence",
+   "rank": 2,
+   "population": 0.4,
+   "lon": 98.05,
+   "lat": 59.184
+  },
+  {
+   "name": "Liirìh",
+   "ipa": "liiri˥h",
+   "meaning": "nut house",
+   "rank": 3,
+   "population": 0.267,
+   "lon": 101.556,
+   "lat": 59.706
+  },
+  {
+   "name": "Myëyayi",
+   "ipa": "mʲəjaji",
+   "meaning": "of or like Zinata house",
+   "rank": 4,
+   "population": 0.2,
+   "lon": 97.803,
+   "lat": 58.825
+  },
+  {
+   "name": "Shanrkëshi",
+   "ipa": "ʃaɳkəʃi",
+   "meaning": "tops collectively temple",
+   "rank": 5,
+   "population": 0.16,
+   "lon": 98.572,
+   "lat": 59.597
+  },
+  {
+   "name": "Nòhshmyayayi",
+   "ipa": "no˥ʃmʲajaji",
+   "meaning": "dangerous house",
+   "rank": 6,
+   "population": 0.133,
+   "lon": 96.693,
+   "lat": 58.64
+  },
+  {
+   "name": "Risha",
+   "ipa": "riʃa",
+   "meaning": "bridge",
+   "rank": 7,
+   "population": 0.114,
+   "lon": 98.362,
+   "lat": 59.998
+  },
+  {
+   "name": "Ilyi",
+   "ipa": "ilji",
+   "meaning": "house",
+   "rank": 8,
+   "population": 0.1,
+   "lon": 102.538,
+   "lat": 60.105
+  },
+  {
+   "name": "Nënëxnënëm",
+   "ipa": "nənəɕnənəm",
+   "meaning": "herb field",
+   "rank": 9,
+   "population": 0.089,
+   "lon": 97.304,
+   "lat": 60.098
+  },
+  {
+   "name": "Rëpyël",
+   "ipa": "rəpjəl",
+   "meaning": "market",
+   "rank": 10,
+   "population": 0.08,
+   "lon": 96.413,
+   "lat": 58.951
+  },
+  {
+   "name": "Shëmpyësh",
+   "ipa": "ʃəmpjəʃ",
+   "meaning": "field",
+   "rank": 11,
+   "population": 0.073,
+   "lon": 99.661,
+   "lat": 59.885
+  },
+  {
+   "name": "Kwòhnilyi",
+   "ipa": "kʷo˥nilji",
+   "meaning": "mouse house",
+   "rank": 12,
+   "population": 0.067,
+   "lon": 97.615,
+   "lat": 59.731
+  },
+  {
+   "name": "Hyisishëmpyësh",
+   "ipa": "hjisiʃəmpjəʃ",
+   "meaning": "little ash field",
+   "rank": 13,
+   "population": 0.062,
+   "lon": 99.233,
+   "lat": 59.41
+  },
+  {
+   "name": "Nòhshlanënëm",
+   "ipa": "no˥ʃlanənəm",
+   "meaning": "hotness field",
+   "rank": 14,
+   "population": 0.057,
+   "lon": 100.572,
+   "lat": 59.683
+  }
+ ]
+}

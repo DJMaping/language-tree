@@ -1,0 +1,125 @@
+{
+ "country": "Ruylku",
+ "language": "silin",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "Hehúqo",
+   "ipa": "hehu˦t͡ɕo",
+   "meaning": "noble (adj) temple",
+   "rank": 2,
+   "population": 0.73,
+   "lon": 62.153,
+   "lat": -11.565
+  },
+  {
+   "name": "Romplwempye",
+   "ipa": "romplwempje",
+   "meaning": "place of reed field",
+   "rank": 3,
+   "population": 0.487,
+   "lon": 66.46,
+   "lat": -9.184
+  },
+  {
+   "name": "Shmyikwi",
+   "ipa": "ʃmʲikʷi",
+   "meaning": "hawk temple",
+   "rank": 4,
+   "population": 0.365,
+   "lon": 66.72,
+   "lat": -10.583
+  },
+  {
+   "name": "'oumyishye",
+   "ipa": "ʔoumʲiʃje",
+   "meaning": "Arna hill",
+   "rank": 5,
+   "population": 0.292,
+   "lon": 68.272,
+   "lat": -11.331
+  },
+  {
+   "name": "Uhiirye",
+   "ipa": "uhiːrje",
+   "meaning": "grey bridge",
+   "rank": 6,
+   "population": 0.243,
+   "lon": 65.622,
+   "lat": -11.004
+  },
+  {
+   "name": "Rye",
+   "ipa": "rje",
+   "meaning": "bridge",
+   "rank": 7,
+   "population": 0.209,
+   "lon": 64.524,
+   "lat": -7.636
+  },
+  {
+   "name": "Aararye",
+   "ipa": "aːrarje",
+   "meaning": "holy bridge",
+   "rank": 8,
+   "population": 0.182,
+   "lon": 64.645,
+   "lat": -12.672
+  },
+  {
+   "name": "Lempye",
+   "ipa": "lempje",
+   "meaning": "sea field",
+   "rank": 9,
+   "population": 0.162,
+   "lon": 65.875,
+   "lat": -8.174
+  },
+  {
+   "name": "Nye'yaqlya",
+   "ipa": "nʲeʔjat͡ɕlʲa",
+   "meaning": "square wall",
+   "rank": 10,
+   "population": 0.146,
+   "lon": 68.083,
+   "lat": -12.584
+  },
+  {
+   "name": "Nleye'khā",
+   "ipa": "nlejeʔxa˨",
+   "meaning": "great nut field",
+   "rank": 11,
+   "population": 0.133,
+   "lon": 62.735,
+   "lat": -6.454
+  },
+  {
+   "name": "Lakwi",
+   "ipa": "lakʷi",
+   "meaning": "thorn temple",
+   "rank": 12,
+   "population": 0.122,
+   "lon": 64.313,
+   "lat": -10.603
+  },
+  {
+   "name": "Nyefaararye",
+   "ipa": "nʲefaːrarje",
+   "meaning": "rat bridge",
+   "rank": 13,
+   "population": 0.112,
+   "lon": 67.927,
+   "lat": -8.886
+  },
+  {
+   "name": "I'omray",
+   "ipa": "iʔomraj",
+   "meaning": "fresh well",
+   "rank": 14,
+   "population": 0.104,
+   "lon": 65.283,
+   "lat": -9.517
+  }
+ ]
+}

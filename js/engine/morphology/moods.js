@@ -47,6 +47,7 @@ import { repairHiatus, syllabify } from '../phonology/phonotactics.js';
 import { isParadigmEntry, parseCellId, cellIdOf, isIrregularClass, isMoodCell, slotOf, makeEnding, stemTail, splitAround, splitForm } from './paradigm.js';
 import { reduce, affixPosition } from './grammaticalisation.js';
 import { weakened } from './articles.js';
+import { dict } from '../own.js';
 
 // --- Earth's values --------------------------------------------------------------------
 
@@ -60,11 +61,11 @@ export const PROHIBITIVE_VALUES = ['normal imperative + normal negative', 'norma
  * only, Z none; NN/NS/SN/SS = (special verb?, special negator?); none, H a
  * hortative word, O an optative, J a subjunctive.
  */
-const PROTO = {
+const PROTO = dict({
     imperative: { OV: { B: 0.628, N: 0.199, S: 0.044, P: 0.004, Z: 0.125 }, VO: { B: 0.575, N: 0.126, S: 0.102, P: 0.012, Z: 0.186 } },
     prohibitive: { OV: { NN: 0.23, NS: 0.41, SN: 0.049, SS: 0.311 }, VO: { NN: 0.306, NS: 0.3, SN: 0.14, SS: 0.253 }, isolating: { NN: 0.234, NS: 0.766 } },
     irrealis: { OV: { none: 0.42, H: 0.09, O: 0.22, J: 0.27 }, VO: { none: 0.48, H: 0.32, O: 0.04, J: 0.16 }, isolating: { none: 0.53, H: 0.47 } },
-};
+});
 
 /**
  * The chains, per thousand years before the branch rate: from -> [[to, rate]].
@@ -73,7 +74,7 @@ const PROTO = {
  * design's total and the regrowth from Z half as fast again (measured over
  * five worlds, 17 Oct 2026).
  */
-const RATES = {
+const RATES = dict({
     imperative: {
         OV: { B: [['N', 0.078], ['S', 0.039], ['Z', 0.023]], N: [['Z', 0.031], ['B', 0.246]], S: [['Z', 0.031], ['B', 0.557]], P: [['Z', 0.031], ['B', 0.612]], Z: [['B', 0.441], ['N', 0.186], ['S', 0.041]] },
         VO: { B: [['N', 0.074], ['S', 0.037], ['Z', 0.022]], N: [['Z', 0.03], ['B', 0.338]], S: [['Z', 0.03], ['B', 0.209]], P: [['Z', 0.03], ['B', 0.177]], Z: [['B', 0.258], ['N', 0.075], ['S', 0.062]] },
@@ -88,7 +89,7 @@ const RATES = {
         AuxV: { none: [['H', 0.113], ['J', 0.013]], H: [['none', 0.129], ['O', 0.023]], O: [['J', 0.064], ['none', 0.132]], J: [['none', 0.066]] },
         isolating: { none: [['H', 0.113]], H: [['none', 0.129]] },
     },
-};
+});
 const STEP = 250;
 /** How often a renewed "not" leaves the old one behind in prohibitions (Greek mi, Hungarian ne). */
 const P_KEEP = 0.5;
@@ -123,10 +124,10 @@ export function imperativeState(imp) {
 export const prohibitiveState = (p) => `${p && p.verb && p.verb !== 'imperative' ? 'S' : 'N'}${p && p.neg && p.neg !== 'normal' ? 'S' : 'N'}`;
 export const irrealisState = (i) => (i?.series === 'OPT' ? 'O' : i?.series === 'SBJV' ? 'J' : i?.hortative ? 'H' : 'none');
 
-const DECLARED = {
+const DECLARED = dict({
     imperative: { both: 'B', 'number-neutral': 'N', '2sg': 'S', '2pl': 'P', none: 'Z' },
     irrealis: { none: 'none', hortative: 'H', optative: 'O', subjunctive: 'J' },
-};
+});
 
 /** The proto's moods: three draws whatever is declared. */
 export function drawMoodSpec(rng, { type, order }, declared = {}) {
@@ -340,7 +341,7 @@ function specialVerb(entries, paradigm, hasIrr, imperative) {
 
 // --- change ------------------------------------------------------------------------------
 
-const NOTE = {
+const NOTE = dict({
     'plural-levelled': ['the plural command form fell out of use; one form serves for one or several', 'Swedish kommen! has given way to kom! for everyone'],
     'plural-from-indicative': ['several people are told what to do with the ordinary present', 'German singt! is the present "you (pl) sing"'],
     'imp-levelled': ['the command form fell together with the present and is gone', 'English "sing!" is the bare verb, as "you sing" is'],
@@ -357,7 +358,7 @@ const NOTE = {
     'opt-lost': ['the optative fell out of use', 'the Ancient Greek optative is gone from Modern Greek'],
     'sbjv-lost': ['the subjunctive fell together with the indicative', 'English "if I were" is nearly the last of it'],
     'sbjv-rise': ['a word for "if" or "that" bonded to the verb: a subjunctive', 'Greek na from hína "so that"; Romanian să'],
-};
+});
 
 /**
  * Plan a lifetime's mood changes from the language as founded. One draw per

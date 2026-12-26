@@ -1,0 +1,134 @@
+{
+ "country": "Western Migoku",
+ "language": "rickeic",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Qí",
+   "ipa": "t͡ɕi˦",
+   "meaning": "market",
+   "rank": 1,
+   "population": 0.8,
+   "lon": 70.755,
+   "lat": -15.931
+  },
+  {
+   "name": "Ahuqlya",
+   "ipa": "ahut͡ɕlʲa",
+   "meaning": "usual wall",
+   "rank": 2,
+   "population": 0.4,
+   "lon": 73.379,
+   "lat": -19.458
+  },
+  {
+   "name": "'inyima'inyaphī",
+   "ipa": "ʔinʲimaʔinʲaɸi˨",
+   "meaning": "crocodile fence",
+   "rank": 3,
+   "population": 0.267,
+   "lon": 68.69,
+   "lat": -15.766
+  },
+  {
+   "name": "Fwox",
+   "ipa": "foɕ",
+   "meaning": "garden",
+   "rank": 4,
+   "population": 0.2,
+   "lon": 68.993,
+   "lat": -17.746
+  },
+  {
+   "name": "Nyeqilyirrou",
+   "ipa": "nʲət͡ɕilʲirou",
+   "meaning": "shadow village",
+   "rank": 5,
+   "population": 0.16,
+   "lon": 71.86,
+   "lat": -18.579
+  },
+  {
+   "name": "Lyaikhwuwai",
+   "ipa": "lʲaixʷuwai",
+   "meaning": "cat well",
+   "rank": 6,
+   "population": 0.133,
+   "lon": 70.473,
+   "lat": -19.869
+  },
+  {
+   "name": "Qo",
+   "ipa": "t͡ɕo",
+   "meaning": "temple",
+   "rank": 7,
+   "population": 0.114,
+   "lon": 72.005,
+   "lat": -15.365
+  },
+  {
+   "name": "Hifákwi",
+   "ipa": "hifa˦kʷi",
+   "meaning": "ram temple",
+   "rank": 8,
+   "population": 0.1,
+   "lon": 69.691,
+   "lat": -16.544
+  },
+  {
+   "name": "Frró",
+   "ipa": "fro˦",
+   "meaning": "city",
+   "rank": 9,
+   "population": 0.089,
+   "lon": 72.222,
+   "lat": -19.701
+  },
+  {
+   "name": "Afarró",
+   "ipa": "afaro˦",
+   "meaning": "thorn city",
+   "rank": 10,
+   "population": 0.08,
+   "lon": 72.223,
+   "lat": -17.646
+  },
+  {
+   "name": "Nyialyirrou",
+   "ipa": "nʲialʲirou",
+   "meaning": "soil village",
+   "rank": 11,
+   "population": 0.073,
+   "lon": 73.065,
+   "lat": -16.902
+  },
+  {
+   "name": "Sha'inyaphī",
+   "ipa": "ʃaʔinʲaɸi˨",
+   "meaning": "Nol fence",
+   "rank": 12,
+   "population": 0.067,
+   "lon": 69.49,
+   "lat": -19.634
+  },
+  {
+   "name": "Foolyirrou",
+   "ipa": "foːlʲirou",
+   "meaning": "pig village",
+   "rank": 13,
+   "population": 0.062,
+   "lon": 71.038,
+   "lat": -17.661
+  },
+  {
+   "name": "Pá'irroshmishyi",
+   "ipa": "pa˦ʔiroʃmiʃji",
+   "meaning": "tiger hill",
+   "rank": 14,
+   "population": 0.057,
+   "lon": 69.743,
+   "lat": -15.497
+  }
+ ]
+}

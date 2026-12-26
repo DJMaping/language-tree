@@ -1,0 +1,134 @@
+{
+ "country": "Feio Lie",
+ "language": "arten",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Marralumuyehi",
+   "ipa": "maralumuje̞hi",
+   "meaning": "pass (mountain) fence",
+   "rank": 1,
+   "population": 0.8,
+   "lon": 99.859,
+   "lat": 12.538
+  },
+  {
+   "name": "E'i'a",
+   "ipa": "e̞ʔiʔa",
+   "meaning": "well",
+   "rank": 2,
+   "population": 0.4,
+   "lon": 97.227,
+   "lat": 13.923
+  },
+  {
+   "name": "Tumu",
+   "ipa": "tumu",
+   "meaning": "village",
+   "rank": 3,
+   "population": 0.267,
+   "lon": 98.564,
+   "lat": 16.841
+  },
+  {
+   "name": "Shapahp'alarrarriha",
+   "ipa": "ʃapahpʼalarariha",
+   "meaning": "ground field",
+   "rank": 4,
+   "population": 0.2,
+   "lon": 96.936,
+   "lat": 16.504
+  },
+  {
+   "name": "Hirralayurru",
+   "ipa": "hiralajuru",
+   "meaning": "wall",
+   "rank": 5,
+   "population": 0.16,
+   "lon": 101.229,
+   "lat": 14.505
+  },
+  {
+   "name": "Shalia'washa",
+   "ipa": "ʃaliaʔwaʃa",
+   "meaning": "total garden",
+   "rank": 6,
+   "population": 0.133,
+   "lon": 99.55,
+   "lat": 14.608
+  },
+  {
+   "name": "Liahap'alarrarriha",
+   "ipa": "liahapʼalarariha",
+   "meaning": "wolf field",
+   "rank": 7,
+   "population": 0.114,
+   "lon": 98.095,
+   "lat": 14.899
+  },
+  {
+   "name": "Rrwairrepa",
+   "ipa": "rwaire̞pa",
+   "meaning": "small city",
+   "rank": 8,
+   "population": 0.1,
+   "lon": 96.368,
+   "lat": 15.328
+  },
+  {
+   "name": "Shurrarratumu",
+   "ipa": "ʃuraratumu",
+   "meaning": "Lando village",
+   "rank": 9,
+   "population": 0.089,
+   "lon": 101.052,
+   "lat": 13.334
+  },
+  {
+   "name": "Tiap'alarrarriha",
+   "ipa": "tiapʼalarariha",
+   "meaning": "butterfly field",
+   "rank": 10,
+   "population": 0.08,
+   "lon": 99.199,
+   "lat": 13.263
+  },
+  {
+   "name": "'wasa",
+   "ipa": "ʔwaʃa",
+   "meaning": "garden",
+   "rank": 11,
+   "population": 0.073,
+   "lon": 102.154,
+   "lat": 13.572
+  },
+  {
+   "name": "Fwulilwe",
+   "ipa": "fwulilwe̞",
+   "meaning": "eel house",
+   "rank": 12,
+   "population": 0.067,
+   "lon": 102.592,
+   "lat": 14.532
+  },
+  {
+   "name": "T'uliailwe",
+   "ipa": "tʼuliailwe̞",
+   "meaning": "pink house",
+   "rank": 13,
+   "population": 0.062,
+   "lon": 100.352,
+   "lat": 13.954
+  },
+  {
+   "name": "Pu'ilumuyehi",
+   "ipa": "puʔilumuje̞hi",
+   "meaning": "thin (body) fence",
+   "rank": 14,
+   "population": 0.057,
+   "lon": 103.088,
+   "lat": 13.649
+  }
+ ]
+}

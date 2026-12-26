@@ -1,0 +1,134 @@
+{
+ "country": "Rijan bu",
+ "language": "emaran",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Ki",
+   "ipa": "ki",
+   "meaning": "temple",
+   "rank": 1,
+   "population": 0.8,
+   "lon": 117.693,
+   "lat": -4.346
+  },
+  {
+   "name": "Kiapyania",
+   "ipa": "kiapjania",
+   "meaning": "rather landlocked bridge",
+   "rank": 2,
+   "population": 0.4,
+   "lon": 117.447,
+   "lat": -4.824
+  },
+  {
+   "name": "Àhnìna",
+   "ipa": "a˥hni˥na",
+   "meaning": "rock city",
+   "rank": 3,
+   "population": 0.267,
+   "lon": 118.902,
+   "lat": -4.054
+  },
+  {
+   "name": "Piit'hi",
+   "ipa": "piːtʼhi",
+   "meaning": "shortness temple",
+   "rank": 4,
+   "population": 0.2,
+   "lon": 118.796,
+   "lat": -3.707
+  },
+  {
+   "name": "Ahu",
+   "ipa": "ahu",
+   "meaning": "well",
+   "rank": 5,
+   "population": 0.16,
+   "lon": 118.06,
+   "lat": -4.795
+  },
+  {
+   "name": "T'ayt'uknria",
+   "ipa": "tʼajtʼukɳia",
+   "meaning": "nut village",
+   "rank": 6,
+   "population": 0.133,
+   "lon": 118.47,
+   "lat": -4.301
+  },
+  {
+   "name": "Nia",
+   "ipa": "nia",
+   "meaning": "bridge",
+   "rank": 7,
+   "population": 0.114,
+   "lon": 116.852,
+   "lat": -4.648
+  },
+  {
+   "name": "Nlëkìinyë",
+   "ipa": "nləkiː˥njə",
+   "meaning": "little Long Ruto bridge",
+   "rank": 8,
+   "population": 0.1,
+   "lon": 119.245,
+   "lat": -3.996
+  },
+  {
+   "name": "Lwùht'òki",
+   "ipa": "lwu˥htʼo˥ki",
+   "meaning": "of or like sap temple",
+   "rank": 9,
+   "population": 0.089,
+   "lon": 118.743,
+   "lat": -4.441
+  },
+  {
+   "name": "Hnëyiit'hi",
+   "ipa": "hnəjiːtʼhi",
+   "meaning": "left (side)ness temple",
+   "rank": 10,
+   "population": 0.08,
+   "lon": 118.119,
+   "lat": -4.154
+  },
+  {
+   "name": "Nwëlaki",
+   "ipa": "nwəlaki",
+   "meaning": "jungle temple",
+   "rank": 11,
+   "population": 0.073,
+   "lon": 117.171,
+   "lat": -4.73
+  },
+  {
+   "name": "Ë'yei",
+   "ipa": "əʔje̞",
+   "meaning": "wall",
+   "rank": 12,
+   "population": 0.067,
+   "lon": 118.342,
+   "lat": -3.962
+  },
+  {
+   "name": "Upwë'yei",
+   "ipa": "upwəʔje̞",
+   "meaning": "smoke wall",
+   "rank": 13,
+   "population": 0.062,
+   "lon": 117.308,
+   "lat": -4.437
+  },
+  {
+   "name": "Nlànìnyë",
+   "ipa": "nla˥ni˥njə",
+   "meaning": "efficient bridge",
+   "rank": 14,
+   "population": 0.057,
+   "lon": 119.07,
+   "lat": -3.633
+  }
+ ]
+}

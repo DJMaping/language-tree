@@ -4,7 +4,7 @@
  * what there, and its chief cities in its own language and script.
  */
 
-import { esc, keyColor } from '../views.js';
+import { esc, keyColor, openViews } from '../views.js';
 import { makeZoomable } from './zoom.js';
 import { countryMap, legend, majorityFamily, majorityBranch } from './geo.js';
 import { countryCities } from './places.js';
@@ -55,6 +55,7 @@ export function render(el, ctx) {
         <div class="views-side" id="map-side">${state.selected ? countryInfo(state.selected, S[state.selected], officialIn.get(state.selected) || [], palette, ctx) : '<div class="hint">No country selected.</div>'}</div>
       </div>`;
     el.querySelector('#map-mode').addEventListener('change', (e) => { state.mode = e.target.value; render(el, ctx); });
+    el.querySelector('[data-country-page]')?.addEventListener('click', (e) => openViews('country', { country: e.target.getAttribute('data-country-page') }));
     // the country's chief cities in its own language and script (views/places.js)
     const cities = el.querySelector('#map-cities');
     if (cities && state.selected) countryCities(cities, state.selected, ctx);
@@ -82,5 +83,6 @@ function countryInfo(name, s, officials, palette, ctx) {
       <h4>Families on the map</h4>${fams.map(([f, v]) => bar(f, v, palette.get(f) || 'var(--muted)')).join('')}
       <h4>Branches</h4>${brs.map(([b, v]) => bar(b, v, keyColor(b, 55, 55))).join('')}
       <h4>Official and colonial languages</h4>${langRows ? `<ul class="plain">${langRows}</ul>` : '<div class="hint">None named on the wiki.</div>'}
-      <div id="map-cities"></div>`;
+      <div id="map-cities"></div>
+      <p><button type="button" class="btn btn-accent" data-country-page="${esc(name)}">Open its country page</button></p>`;
 }

@@ -1,0 +1,125 @@
+{
+ "country": "Iquir",
+ "language": "iquirian",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "'uanu",
+   "ipa": "ʔuanu",
+   "meaning": "garden",
+   "rank": 2,
+   "population": 3.215,
+   "lon": 90.353,
+   "lat": 7.187
+  },
+  {
+   "name": "B'o'enuthona",
+   "ipa": "ɓɔʔenutʰɔna",
+   "meaning": "thin (body) temple",
+   "rank": 3,
+   "population": 2.143,
+   "lon": 92.431,
+   "lat": 7.368
+  },
+  {
+   "name": "Ab'id'o",
+   "ipa": "aβezɔ",
+   "meaning": "bridge",
+   "rank": 4,
+   "population": 1.607,
+   "lon": 92.119,
+   "lat": 3.946
+  },
+  {
+   "name": "B'elab'alarrarrea",
+   "ipa": "ɓelaɓalararea",
+   "meaning": "palm (tree) field",
+   "rank": 5,
+   "population": 1.286,
+   "lon": 90.637,
+   "lat": 4.387
+  },
+  {
+   "name": "Hemb'ei'el'a",
+   "ipa": "hemɓe̞ʔelʔa",
+   "meaning": "shiny well",
+   "rank": 6,
+   "population": 1.072,
+   "lon": 96.697,
+   "lat": 5.37
+  },
+  {
+   "name": "Thanolomu'yeixe",
+   "ipa": "tʰanɔlɔmuʔje̞ɕe",
+   "meaning": "hen fence",
+   "rank": 7,
+   "population": 0.919,
+   "lon": 95.371,
+   "lat": 5.416
+  },
+  {
+   "name": "Tona",
+   "ipa": "tʰɔna",
+   "meaning": "temple",
+   "rank": 8,
+   "population": 0.804,
+   "lon": 92.6,
+   "lat": 2.713
+  },
+  {
+   "name": "Rrarinu",
+   "ipa": "raɾenu",
+   "meaning": "market",
+   "rank": 9,
+   "population": 0.714,
+   "lon": 93.744,
+   "lat": 4.825
+  },
+  {
+   "name": "Irrealayurru",
+   "ipa": "erealajuru",
+   "meaning": "wall",
+   "rank": 10,
+   "population": 0.643,
+   "lon": 93.967,
+   "lat": 7.497
+  },
+  {
+   "name": "B'errealayurru",
+   "ipa": "ɓerealajuru",
+   "meaning": "east wall",
+   "rank": 11,
+   "population": 0.585,
+   "lon": 95.592,
+   "lat": 3.378
+  },
+  {
+   "name": "Xaxathona",
+   "ipa": "ɕaɕatʰɔna",
+   "meaning": "proud temple",
+   "rank": 12,
+   "population": 0.536,
+   "lon": 94.201,
+   "lat": 3.322
+  },
+  {
+   "name": "Phei'uanu",
+   "ipa": "pʰe̞ʔuanu",
+   "meaning": "rock garden",
+   "rank": 13,
+   "population": 0.495,
+   "lon": 87.71,
+   "lat": 5.573
+  },
+  {
+   "name": "Tateathumanonu",
+   "ipa": "tateatʰumanɔnu",
+   "meaning": "bad village",
+   "rank": 14,
+   "population": 0.459,
+   "lon": 94.185,
+   "lat": 6.224
+  }
+ ]
+}

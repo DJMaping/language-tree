@@ -137,20 +137,30 @@ function makeSyllable(pools, pt, stats, rng, { allowCoda = true, needOnset = fal
  * Earth's basic vocabularies (Vietnamese at the short end, Hawaiian and
  * Swahili at the long one).
  */
-function syllableCount(rank, stats, rng) {
+function syllableCount(rank, stats, rng, wider = false) {
     const mean = Math.max(1.4, Math.min(3.4, stats.meanSyllables || 2));
-    const expected = mean * (0.7 + 0.5 * Math.min(1, rank / 400));
+    /**
+     * The wider vocabulary (lexicon/wider.js) is the rare tail, where the law
+     * of abbreviation keeps going: English's rare words run to three
+     * syllables and more. Born at the tail's length, a quarter of them were
+     * single syllables, and a few sound changes later a dozen or more sat on
+     * one bare vowel (Ocunese /e/ was "lunch", "value", "duty" and 19 more,
+     * 19 Dec 2026). Only the wider words take this, so no older word changes.
+     */
+    const expected = mean * (wider ? 1.5 : (0.7 + 0.5 * Math.min(1, rank / 400)));
     // One syllable plus a Poisson number more: a word has at least one.
     const lambda = Math.max(0.05, expected - 1);
     const limit = Math.exp(-lambda);
     let extra = 0;
     for (let p = rng.next(); p > limit && extra < 4; p *= rng.next()) extra += 1;
-    return 1 + extra;
+    // a rare word is never born a single syllable (a language of one-syllable
+    // roots makes its rare words as compounds, which this stands in for)
+    return wider ? Math.max(2, 1 + extra) : 1 + extra;
 }
 
 /** Generate one root form. */
-export function makeRootForm(pools, pt, stats, rng, rank) {
-    const n = syllableCount(rank, stats, rng);
+export function makeRootForm(pools, pt, stats, rng, rank, wider = false) {
+    const n = syllableCount(rank, stats, rng, wider);
     const out = [];
     for (let i = 0; i < n; i++) {
         // Medial codas are rarer than final ones in an open-syllable language —
@@ -262,7 +272,7 @@ export function generateLexicon(concepts, phonology, rng, opts = {}) {
          */
         const wordRng = opts.streamFor ? opts.streamFor(concept.gloss) : rng;
         for (let attempt = 0; attempt <= maxRetries; attempt++) {
-            const candidate = makeRootForm(pools, pt, stats, wordRng, rank);
+            const candidate = makeRootForm(pools, pt, stats, wordRng, rank, !!concept.wider);
             const key = wordToIpa(candidate);
             if (!seen.has(key)) { form = candidate; seen.set(key, `r${pad(roots.length)}`); break; }
             // Give up gracefully. A language with NO homophones would itself be

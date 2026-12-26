@@ -1,0 +1,134 @@
+{
+ "country": "Ozinia",
+ "language": "ozinian",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Rehelera",
+   "ipa": "rehelera",
+   "meaning": "dark market",
+   "rank": 1,
+   "population": 0.8,
+   "lon": 101.806,
+   "lat": -20.186
+  },
+  {
+   "name": "Xelahemealulrupalula",
+   "ipa": "ɕelahemealulrupalula",
+   "meaning": "edge garden",
+   "rank": 2,
+   "population": 0.4,
+   "lon": 99.368,
+   "lat": -16.198
+  },
+  {
+   "name": "Karararwei",
+   "ipa": "karararwe̞",
+   "meaning": "bear wall",
+   "rank": 3,
+   "population": 0.267,
+   "lon": 101.251,
+   "lat": -17.117
+  },
+  {
+   "name": "Erarepamearu",
+   "ipa": "erarepamearu",
+   "meaning": "Byzaruso house",
+   "rank": 4,
+   "population": 0.2,
+   "lon": 102.444,
+   "lat": -21.238
+  },
+  {
+   "name": "Reisarese",
+   "ipa": "re̞sarese",
+   "meaning": "brave fence",
+   "rank": 5,
+   "population": 0.16,
+   "lon": 100.241,
+   "lat": -18.366
+  },
+  {
+   "name": "Larurawara",
+   "ipa": "larurawara",
+   "meaning": "fast hill",
+   "rank": 6,
+   "population": 0.133,
+   "lon": 102.277,
+   "lat": -18.698
+  },
+  {
+   "name": "Sulerararwei",
+   "ipa": "sulerararwe̞",
+   "meaning": "centre wall",
+   "rank": 7,
+   "population": 0.114,
+   "lon": 100.972,
+   "lat": -19.463
+  },
+  {
+   "name": "Wara",
+   "ipa": "wara",
+   "meaning": "hill",
+   "rank": 8,
+   "population": 0.1,
+   "lon": 103.402,
+   "lat": -21.409
+  },
+  {
+   "name": "Sakulei",
+   "ipa": "sakule̞",
+   "meaning": "natural village",
+   "rank": 9,
+   "population": 0.089,
+   "lon": 98.767,
+   "lat": -17.558
+  },
+  {
+   "name": "Keirararwei",
+   "ipa": "ke̞rararwe̞",
+   "meaning": "grape wall",
+   "rank": 10,
+   "population": 0.08,
+   "lon": 101.982,
+   "lat": -17.587
+  },
+  {
+   "name": "Rakawara",
+   "ipa": "rakawara",
+   "meaning": "lamb hill",
+   "rank": 11,
+   "population": 0.073,
+   "lon": 101.354,
+   "lat": -18.651
+  },
+  {
+   "name": "Rumehelera",
+   "ipa": "rumehelera",
+   "meaning": "goose market",
+   "rank": 12,
+   "population": 0.067,
+   "lon": 100.219,
+   "lat": -16.92
+  },
+  {
+   "name": "Rese",
+   "ipa": "rese",
+   "meaning": "fence",
+   "rank": 13,
+   "population": 0.062,
+   "lon": 98.49,
+   "lat": -16.422
+  },
+  {
+   "name": "Alei",
+   "ipa": "ale̞",
+   "meaning": "Alode village",
+   "rank": 14,
+   "population": 0.057,
+   "lon": 98.956,
+   "lat": -18.564
+  }
+ ]
+}

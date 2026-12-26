@@ -1,0 +1,134 @@
+{
+ "country": "Welenu Fana",
+ "language": "fanian",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Phārruwai",
+   "ipa": "pha˨ruwai",
+   "meaning": "ready well",
+   "rank": 1,
+   "population": 0.8,
+   "lon": 70.336,
+   "lat": -21.748
+  },
+  {
+   "name": "Lyirrou",
+   "ipa": "lʲirou",
+   "meaning": "village",
+   "rank": 2,
+   "population": 0.4,
+   "lon": 61.749,
+   "lat": -20.998
+  },
+  {
+   "name": "'ī'khā",
+   "ipa": "ʔi˨ʔxa˨",
+   "meaning": "shell field",
+   "rank": 3,
+   "population": 0.267,
+   "lon": 69.288,
+   "lat": -20.169
+  },
+  {
+   "name": "'uhii'inyi'inya",
+   "ipa": "ʔuhiːʔinʲiʔinʲa",
+   "meaning": "cliff house",
+   "rank": 4,
+   "population": 0.2,
+   "lon": 66.853,
+   "lat": -24.338
+  },
+  {
+   "name": "Nlakwifqí",
+   "ipa": "nlakʷift͡ɕi˦",
+   "meaning": "little Long Ruto market",
+   "rank": 5,
+   "population": 0.16,
+   "lon": 72.298,
+   "lat": -22.478
+  },
+  {
+   "name": "Qo",
+   "ipa": "t͡ɕo",
+   "meaning": "temple",
+   "rank": 6,
+   "population": 0.133,
+   "lon": 69.694,
+   "lat": -24.269
+  },
+  {
+   "name": "'ux'khā",
+   "ipa": "ʔuɕʔxa˨",
+   "meaning": "rapids field",
+   "rank": 7,
+   "population": 0.114,
+   "lon": 63.712,
+   "lat": -19.323
+  },
+  {
+   "name": "Polouwai",
+   "ipa": "polouwai",
+   "meaning": "elephant well",
+   "rank": 8,
+   "population": 0.1,
+   "lon": 66.184,
+   "lat": -19.645
+  },
+  {
+   "name": "Wu'nyaonyish",
+   "ipa": "wuʔnʲaonʲiʃ",
+   "meaning": "blossom bridge",
+   "rank": 9,
+   "population": 0.089,
+   "lon": 71.833,
+   "lat": -20.007
+  },
+  {
+   "name": "Hififrró",
+   "ipa": "hififro˦",
+   "meaning": "bee city",
+   "rank": 10,
+   "population": 0.08,
+   "lon": 67.842,
+   "lat": -18.607
+  },
+  {
+   "name": "'īsh'nyaonyish",
+   "ipa": "ʔi˨ʃʔnʲaonʲiʃ",
+   "meaning": "important bridge",
+   "rank": 11,
+   "population": 0.073,
+   "lon": 62.281,
+   "lat": -18.222
+  },
+  {
+   "name": "Nyihalyirrou",
+   "ipa": "nʲihalʲirou",
+   "meaning": "arid village",
+   "rank": 12,
+   "population": 0.067,
+   "lon": 64.263,
+   "lat": -21.38
+  },
+  {
+   "name": "Uwai",
+   "ipa": "uwai",
+   "meaning": "well",
+   "rank": 13,
+   "population": 0.062,
+   "lon": 68.051,
+   "lat": -22.657
+  },
+  {
+   "name": "Rjafrró",
+   "ipa": "rʲafro˦",
+   "meaning": "Byzaruso city",
+   "rank": 14,
+   "population": 0.057,
+   "lon": 64.878,
+   "lat": -17.515
+  }
+ ]
+}

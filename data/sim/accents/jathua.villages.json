@@ -1,0 +1,134 @@
+{
+ "country": "Jathua",
+ "language": "jathuan",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Gbi",
+   "ipa": "ɡ͡bi",
+   "meaning": "temple",
+   "rank": 1,
+   "population": 0.8,
+   "lon": 99.534,
+   "lat": -11.31
+  },
+  {
+   "name": "Lyoxiemrray",
+   "ipa": "ljɔɕiemraj",
+   "meaning": "tall well",
+   "rank": 2,
+   "population": 0.4,
+   "lon": 95.425,
+   "lat": -7.3
+  },
+  {
+   "name": "Myimyanuhora",
+   "ipa": "mʲimʲanuhɔɾa",
+   "meaning": "stream hill",
+   "rank": 3,
+   "population": 0.267,
+   "lon": 96.125,
+   "lat": -5.104
+  },
+  {
+   "name": "Iwagbi",
+   "ipa": "iwaɡ͡bi",
+   "meaning": "stone temple",
+   "rank": 4,
+   "population": 0.2,
+   "lon": 93.84,
+   "lat": -2.36
+  },
+  {
+   "name": "Miyeirrye",
+   "ipa": "mije̞rje",
+   "meaning": "little Zinata bridge",
+   "rank": 5,
+   "population": 0.16,
+   "lon": 92.295,
+   "lat": -10.047
+  },
+  {
+   "name": "Empyei",
+   "ipa": "empje̞",
+   "meaning": "field",
+   "rank": 6,
+   "population": 0.133,
+   "lon": 97.055,
+   "lat": -2.734
+  },
+  {
+   "name": "Anmyeinq'yei",
+   "ipa": "anmje̞ɴʔje̞",
+   "meaning": "quietness wall",
+   "rank": 7,
+   "population": 0.114,
+   "lon": 96.91,
+   "lat": -11.75
+  },
+  {
+   "name": "Einq'yei",
+   "ipa": "e̞ɴʔje̞",
+   "meaning": "wall",
+   "rank": 8,
+   "population": 0.1,
+   "lon": 100.601,
+   "lat": -8.748
+  },
+  {
+   "name": "Leijemrray",
+   "ipa": "le̞ʑemraj",
+   "meaning": "hawk well",
+   "rank": 9,
+   "population": 0.089,
+   "lon": 92.619,
+   "lat": -8.058
+  },
+  {
+   "name": "Gbeighip",
+   "ipa": "ɡ͡be̞ɣip",
+   "meaning": "village",
+   "rank": 10,
+   "population": 0.08,
+   "lon": 93.27,
+   "lat": -5.253
+  },
+  {
+   "name": "Iagbi",
+   "ipa": "iaɡ͡bi",
+   "meaning": "frost temple",
+   "rank": 11,
+   "population": 0.073,
+   "lon": 98.895,
+   "lat": -3.169
+  },
+  {
+   "name": "Mwempyei",
+   "ipa": "mwempje̞",
+   "meaning": "slow field",
+   "rank": 12,
+   "population": 0.067,
+   "lon": 99.462,
+   "lat": -5.384
+  },
+  {
+   "name": "Gbaweirrye",
+   "ipa": "ɡ͡bawe̞rje",
+   "meaning": "chicken bridge",
+   "rank": 13,
+   "population": 0.062,
+   "lon": 93.39,
+   "lat": -12.485
+  },
+  {
+   "name": "Dra'agbi",
+   "ipa": "ɖaʔaɡ͡bi",
+   "meaning": "fat (adj) temple",
+   "rank": 14,
+   "population": 0.057,
+   "lon": 94.377,
+   "lat": -9.093
+  }
+ ]
+}

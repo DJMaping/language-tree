@@ -1,0 +1,125 @@
+{
+ "country": "Pelan",
+ "language": "lycroan",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "Lialanì",
+   "ipa": "lialani˥",
+   "meaning": "Inerina house",
+   "rank": 2,
+   "population": 1.62,
+   "lon": -21.573,
+   "lat": 44.721
+  },
+  {
+   "name": "Nepyial",
+   "ipa": "nipjial",
+   "meaning": "market",
+   "rank": 3,
+   "population": 1.08,
+   "lon": -22.852,
+   "lat": 45.482
+  },
+  {
+   "name": "Haki",
+   "ipa": "haki",
+   "meaning": "Ta temple",
+   "rank": 4,
+   "population": 0.81,
+   "lon": -20.972,
+   "lat": 43.545
+  },
+  {
+   "name": "Piki",
+   "ipa": "piki",
+   "meaning": "Valnt temple",
+   "rank": 5,
+   "population": 0.648,
+   "lon": -23.348,
+   "lat": 44.891
+  },
+  {
+   "name": "Kũhàki",
+   "ipa": "kũha˥ki",
+   "meaning": "fly (insect) temple",
+   "rank": 6,
+   "population": 0.54,
+   "lon": -20.12,
+   "lat": 44.44
+  },
+  {
+   "name": "Nuki",
+   "ipa": "nuki",
+   "meaning": "goat temple",
+   "rank": 7,
+   "population": 0.463,
+   "lon": -21.74,
+   "lat": 46.113
+  },
+  {
+   "name": "Leikìki",
+   "ipa": "le̞ki˥ki",
+   "meaning": "heavy temple",
+   "rank": 8,
+   "population": 0.405,
+   "lon": -23.396,
+   "lat": 46.047
+  },
+  {
+   "name": "Hyiyaryi",
+   "ipa": "hjijarji",
+   "meaning": "crocodile bridge",
+   "rank": 9,
+   "population": 0.36,
+   "lon": -19.809,
+   "lat": 43.278
+  },
+  {
+   "name": "T'ompyei",
+   "ipa": "tʼompje̞",
+   "meaning": "sap field",
+   "rank": 10,
+   "population": 0.324,
+   "lon": -20.329,
+   "lat": 45.415
+  },
+  {
+   "name": "Màki",
+   "ipa": "ma˥ki",
+   "meaning": "Byzaruso temple",
+   "rank": 11,
+   "population": 0.295,
+   "lon": -21.415,
+   "lat": 45.35
+  },
+  {
+   "name": "Klipuki",
+   "ipa": "klipuki",
+   "meaning": "fox temple",
+   "rank": 12,
+   "population": 0.27,
+   "lon": -20.628,
+   "lat": 42.966
+  },
+  {
+   "name": "Kimàampyei",
+   "ipa": "kimaː˥mpje̞",
+   "meaning": "little ant field",
+   "rank": 13,
+   "population": 0.249,
+   "lon": -21.519,
+   "lat": 44.042
+  },
+  {
+   "name": "Nrakànipyial",
+   "ipa": "nraka˥nipjial",
+   "meaning": "scorpion market",
+   "rank": 14,
+   "population": 0.231,
+   "lon": -22.45,
+   "lat": 44.858
+  }
+ ]
+}

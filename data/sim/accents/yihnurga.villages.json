@@ -1,0 +1,134 @@
+{
+ "country": "Yihnurga",
+ "language": "yihnurdan",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Besharempye",
+   "ipa": "beʃarempje",
+   "meaning": "north field",
+   "rank": 1,
+   "population": 0.8,
+   "lon": -137.341,
+   "lat": -23.33
+  },
+  {
+   "name": "Wi",
+   "ipa": "wi",
+   "meaning": "hill",
+   "rank": 2,
+   "population": 0.4,
+   "lon": -142.689,
+   "lat": -20.484
+  },
+  {
+   "name": "Dakẽmaraka",
+   "ipa": "dakẽmaraka",
+   "meaning": "southern well",
+   "rank": 3,
+   "population": 0.267,
+   "lon": -130.389,
+   "lat": -23.888
+  },
+  {
+   "name": "Inempye",
+   "ipa": "inempje",
+   "meaning": "loud field",
+   "rank": 4,
+   "population": 0.2,
+   "lon": -145.867,
+   "lat": -23.557
+  },
+  {
+   "name": "Nlakyeri",
+   "ipa": "nlakjeri",
+   "meaning": "of or like Long Ruto house",
+   "rank": 5,
+   "population": 0.16,
+   "lon": -133.31,
+   "lat": -19.524
+  },
+  {
+   "name": "Sho",
+   "ipa": "ʃo",
+   "meaning": "house",
+   "rank": 6,
+   "population": 0.133,
+   "lon": -140.42,
+   "lat": -25.391
+  },
+  {
+   "name": "Dodiledii",
+   "ipa": "dodiledii",
+   "meaning": "direction village",
+   "rank": 7,
+   "population": 0.114,
+   "lon": -134.534,
+   "lat": -25.995
+  },
+  {
+   "name": "Kashori",
+   "ipa": "kaʃori",
+   "meaning": "crocodile house",
+   "rank": 8,
+   "population": 0.1,
+   "lon": -137.428,
+   "lat": -19.603
+  },
+  {
+   "name": "Lawi",
+   "ipa": "lawi",
+   "meaning": "of or like fog hill",
+   "rank": 9,
+   "population": 0.089,
+   "lon": -138.413,
+   "lat": -29.686
+  },
+  {
+   "name": "Binikẽmaraka",
+   "ipa": "binikẽmaraka",
+   "meaning": "deep well",
+   "rank": 10,
+   "population": 0.08,
+   "lon": -130.601,
+   "lat": -21.03
+  },
+  {
+   "name": "Ero",
+   "ipa": "ero",
+   "meaning": "field",
+   "rank": 11,
+   "population": 0.073,
+   "lon": -144.403,
+   "lat": -28.056
+  },
+  {
+   "name": "Ledii",
+   "ipa": "ledii",
+   "meaning": "village",
+   "rank": 12,
+   "population": 0.067,
+   "lon": -127.113,
+   "lat": -20.613
+  },
+  {
+   "name": "Awyoka",
+   "ipa": "awjoka",
+   "meaning": "short temple",
+   "rank": 13,
+   "population": 0.062,
+   "lon": -140.13,
+   "lat": -22.34
+  },
+  {
+   "name": "Kraresho",
+   "ipa": "krareʃo",
+   "meaning": "Coratana house",
+   "rank": 14,
+   "population": 0.057,
+   "lon": -134.512,
+   "lat": -28.701
+  }
+ ]
+}

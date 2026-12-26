@@ -20,7 +20,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createProject } from '../js/engine/project.js';
 import { familyInputs } from './world.js';
-import { syllabify, shapeOf } from '../js/engine/phonology/phonotactics.js';
+import { syllabify } from '../js/engine/phonology/phonotactics.js';
 import { isVowel } from '../js/engine/features.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');

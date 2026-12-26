@@ -1,0 +1,134 @@
+{
+ "country": "Cloja",
+ "language": "standard-dahen",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Rryèi",
+   "ipa": "rje˨",
+   "meaning": "bridge",
+   "rank": 1,
+   "population": 0.8,
+   "lon": 23.676,
+   "lat": -15.193
+  },
+  {
+   "name": "Iyrahqī",
+   "ipa": "ijɾaht͡ɕi˦",
+   "meaning": "sea market",
+   "rank": 2,
+   "population": 0.4,
+   "lon": 23.576,
+   "lat": -15.036
+  },
+  {
+   "name": "Qosyū",
+   "ipa": "t͡ɕosʲu˦",
+   "meaning": "temple",
+   "rank": 3,
+   "population": 0.267,
+   "lon": 24.521,
+   "lat": -14.876
+  },
+  {
+   "name": "Ki",
+   "ipa": "ki",
+   "meaning": "temple",
+   "rank": 4,
+   "population": 0.2,
+   "lon": 23.459,
+   "lat": -15.021
+  },
+  {
+   "name": "Āywarqàrya",
+   "ipa": "a˦jwaɾt͡ɕa˨rʲa",
+   "meaning": "camel wall",
+   "rank": 5,
+   "population": 0.16,
+   "lon": 24.37,
+   "lat": -14.959
+  },
+  {
+   "name": "Uryèirri",
+   "ipa": "urʲe˨ri",
+   "meaning": "little desert house",
+   "rank": 6,
+   "population": 0.133,
+   "lon": 24.438,
+   "lat": -14.91
+  },
+  {
+   "name": "Triqotū",
+   "ipa": "tɾit͡ɕotu˦",
+   "meaning": "fishing net temple",
+   "rank": 7,
+   "population": 0.114,
+   "lon": 23.502,
+   "lat": -15.113
+  },
+  {
+   "name": "Taryafyèi",
+   "ipa": "tarʲaɸʲe˨",
+   "meaning": "fence",
+   "rank": 8,
+   "population": 0.1,
+   "lon": 24.328,
+   "lat": -14.88
+  },
+  {
+   "name": "Akoqī",
+   "ipa": "akot͡ɕi˦",
+   "meaning": "little hill market",
+   "rank": 9,
+   "population": 0.089,
+   "lon": 23.593,
+   "lat": -15.27
+  },
+  {
+   "name": "Hepih",
+   "ipa": "həpih",
+   "meaning": "road",
+   "rank": 10,
+   "population": 0.08,
+   "lon": 23.662,
+   "lat": -15.266
+  },
+  {
+   "name": "Waoqòkhèip",
+   "ipa": "waot͡ɕo˨khe˨p",
+   "meaning": "sticky village",
+   "rank": 11,
+   "population": 0.073,
+   "lon": 23.588,
+   "lat": -14.972
+  },
+  {
+   "name": "Khèip",
+   "ipa": "khe˨p",
+   "meaning": "village",
+   "rank": 12,
+   "population": 0.067,
+   "lon": 23.611,
+   "lat": -15.09
+  },
+  {
+   "name": "Hataryaonyisy",
+   "ipa": "hatarʲaonʲisʲ",
+   "meaning": "Bary bridge",
+   "rank": 13,
+   "population": 0.062,
+   "lon": 23.618,
+   "lat": -15.161
+  },
+  {
+   "name": "Rrwõtaryaonyisy",
+   "ipa": "rwõtarʲaonʲisʲ",
+   "meaning": "Dau bridge",
+   "rank": 14,
+   "population": 0.057,
+   "lon": 24.564,
+   "lat": -14.924
+  }
+ ]
+}

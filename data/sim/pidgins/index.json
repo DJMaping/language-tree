@@ -1,0 +1,164 @@
+{
+  "_readme": "The proposed trade pidgins (data/sim/pidgins/<id>.json each), for the Views window (Contact > Trade pidgins). Proposals only.",
+  "pidgins": [
+    {
+      "id": "qianzo-trade-pidgin",
+      "name": "Qianzo Trade Pidgin",
+      "city": "Qianzo",
+      "from": 1650,
+      "until": 1700,
+      "stage": "jargon",
+      "lexiconType": "one lexifier",
+      "lexifier": "dahen",
+      "words": 200,
+      "inputs": [
+        "Dahen",
+        "Ayrean",
+        "Trian",
+        "Hujan"
+      ],
+      "laterCreole": null,
+      "x": 631,
+      "y": 328
+    },
+    {
+      "id": "varnai-trade-pidgin",
+      "name": "Varnai Trade Pidgin",
+      "city": "Varnai",
+      "from": 25,
+      "until": 535,
+      "stage": "expanded",
+      "lexiconType": "mixed",
+      "lexifier": "ashonic",
+      "words": 341,
+      "inputs": [
+        "Ashonic",
+        "Osnealan",
+        "Proto-Zanalaric",
+        "Tyrnotean"
+      ],
+      "laterCreole": null,
+      "x": 37,
+      "y": 285
+    },
+    {
+      "id": "kharim-trade-pidgin",
+      "name": "Kharim Trade Pidgin",
+      "city": "Kharim",
+      "from": 955,
+      "until": 1700,
+      "stage": "expanded",
+      "lexiconType": "one lexifier",
+      "lexifier": "sadainite",
+      "words": 341,
+      "inputs": [
+        "Sadainite",
+        "Pelugrotoan",
+        "Galcan",
+        "Isnti"
+      ],
+      "laterCreole": null,
+      "x": 854,
+      "y": 328
+    },
+    {
+      "id": "dhamasol-trade-pidgin",
+      "name": "Dhamasol Trade Pidgin",
+      "city": "Dhamasol",
+      "from": -160,
+      "until": 80,
+      "stage": "stable",
+      "lexiconType": "one lexifier",
+      "lexifier": "threch",
+      "words": 300,
+      "inputs": [
+        "Threch",
+        "Etolic",
+        "Old Feylau",
+        "Shrewa"
+      ],
+      "laterCreole": null,
+      "x": 704,
+      "y": 224
+    },
+    {
+      "id": "morzelka-trade-pidgin",
+      "name": "Morzelka Trade Pidgin",
+      "city": "Morzelka",
+      "from": -200,
+      "until": -145,
+      "stage": "jargon",
+      "lexiconType": "one lexifier",
+      "lexifier": "proto-kino",
+      "words": 200,
+      "inputs": [
+        "Proto-Kino",
+        "Ancient Misosn",
+        "Casan",
+        "Etolic"
+      ],
+      "laterCreole": null,
+      "x": 670,
+      "y": 285
+    },
+    {
+      "id": "tirzovik-trade-pidgin",
+      "name": "Tirzovik Trade Pidgin",
+      "city": "Tirzovik",
+      "from": -1000,
+      "until": -310,
+      "stage": "expanded",
+      "lexiconType": "one lexifier",
+      "lexifier": "saetnde",
+      "words": 341,
+      "inputs": [
+        "Saetnde",
+        "Kastini-Ururo",
+        "Aram"
+      ],
+      "laterCreole": null,
+      "x": 608,
+      "y": 177
+    },
+    {
+      "id": "chavira-trade-pidgin",
+      "name": "Chavira Trade Pidgin",
+      "city": "Chavira",
+      "from": 800,
+      "until": 865,
+      "stage": "jargon",
+      "lexiconType": "one lexifier",
+      "lexifier": "old-iroan",
+      "words": 200,
+      "inputs": [
+        "Old Iroan",
+        "Hian-Liahou",
+        "Shrewa",
+        "Middle Bayudaiar"
+      ],
+      "laterCreole": null,
+      "x": 731,
+      "y": 278
+    },
+    {
+      "id": "silka-trade-pidgin",
+      "name": "Silka Trade Pidgin",
+      "city": "Silka",
+      "from": 1585,
+      "until": 1700,
+      "stage": "stable",
+      "lexiconType": "one lexifier",
+      "lexifier": "trian",
+      "words": 300,
+      "inputs": [
+        "Trian",
+        "Dahen",
+        "Fanian",
+        "Lycroan"
+      ],
+      "laterCreole": null,
+      "x": 730,
+      "y": 329
+    }
+  ]
+}

@@ -63,6 +63,7 @@ import { wordToIpa, wordToIpaStressed } from '../features.js';
 import { repairHiatus, syllabify } from '../phonology/phonotactics.js';
 import { isParadigmEntry, parseCellId, cellIdOf, isIrregularClass, isMoodCellEntry, stemTail } from './paradigm.js';
 import { evolveLexicon } from '../soundchange/apply.js';
+import { dict } from '../own.js';
 
 // ---------------------------------------------------------------------------
 // The clines
@@ -171,8 +172,8 @@ function lossPressure(years, rate) {
  * three to five cases (31% of Andah's genera against 11% of Earth's) and
  * almost none kept six or more (6% against 32%).
  */
-const TYPE_RENEWAL = { agglutinative: 1.6, polysynthetic: 2, fusional: 0.8, isolating: 0.5 };
-const TYPE_LOSS = { agglutinative: 0.35, polysynthetic: 0.35, fusional: 1.4, isolating: 1 };
+const TYPE_RENEWAL = dict({ agglutinative: 1.6, polysynthetic: 2, fusional: 0.8, isolating: 0.5 });
+const TYPE_LOSS = dict({ agglutinative: 0.35, polysynthetic: 0.35, fusional: 1.4, isolating: 1 });
 const typeOf = (state) => state.paradigm?.categories?.type ?? null;
 
 // ---------------------------------------------------------------------------

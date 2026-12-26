@@ -57,6 +57,7 @@ import { classOf } from './lexicon/roots.js';
 import { CORE_LOAN_CEILING } from './lexicon/replacement.js';
 import { wordToIpa, isVowel } from './features.js';
 import { derive } from './rng.js';
+import { arrivalOf } from './contact-time.js';
 import { repairHiatus, repairClusters, syllabify, isLegalOnset, isLegalCoda } from './phonology/phonotactics.js';
 
 /** The relative ease with which each word class is borrowed. */
@@ -71,6 +72,23 @@ export const BORROWABILITY = { n: 1.0, adj: 0.45, v: 0.4, adv: 0.2, num: 0.1, ad
  */
 /** Basic meanings a contact of strength 1 takes, relative to a superstrate (makeLoans). */
 const CORE_TAKE = { superstrate: 1, loan: 1.2, substrate: 0.5, areal: 0.2 };
+/**
+ * Words come from many sources (DJ, 18 Dec 2026: "most of words in English
+ * come from all different languages ... the words all appear in one big go
+ * instead of slow additions"). Earth's measure is the World Loanword Database
+ * (Haspelmath & Tadmor 2009, 41 languages): loans are 31.2% of nouns, 15.2%
+ * of adjectives and adverbs, 14.0% of verbs, and 5% of the 200 least
+ * borrowable meanings. Measured over the 177 living languages (19 Dec 2026)
+ * the engine gave a median of 7.5% of nouns, 2.2% of verbs: a third of
+ * Earth's. Each contact now brings this many times the words it did, which
+ * gives nouns 21%, verbs 10%, adjectives 12% (mean) and a median language of
+ * 5,460 words (was 4,861): two-thirds of Earth's mean. 5.5 ran the measuring
+ * script out of memory, so this is held where every build still fits.
+ */
+export const LEXICAL_SCALE = 3.5;
+
+/** How readily a word made with one of the donor's endings is taken, against a plain word. */
+const MADE = 0.15;
 
 export const CONTACT_KINDS = {
     substrate: {
@@ -311,7 +329,9 @@ export function selectLoans(donorState, kind, rng, count, strength = 1, coreWant
 
     const chosen = [];
     const seen = new Set();
-    const weight = (x) => (BORROWABILITY[x.pos] ?? 0.05) * byField(x);
+    // what a borrower takes is words, not a language's ways of making them: English took French noble and
+    // nobility, never a "little nobility" or "the act of closing"
+    const weight = (x) => (BORROWABILITY[x.pos] ?? 0.05) * byField(x) * (x.derivedFrom ? MADE : 1);
     if (opts.stable) {
         /**
          * Each meaning by a draw of its own (`stable`, the wider pass of
@@ -364,6 +384,19 @@ export function selectLoans(donorState, kind, rng, count, strength = 1, coreWant
     return chosen;
 }
 
+/** A state without its relic and learned-grammar words, each word a relic displaced given back (makeLoans). */
+function asNeighboursKnow(st) {
+    if (!st?.entries?.some((e) => e.beforeRelic || e.loan?.relic || e.faith?.grammar)) return st;
+    const entries = [];
+    for (const e of st.entries) {
+        if (e.loan?.relic || e.faith?.grammar) continue;
+        if (!e.beforeRelic) { entries.push(e); continue; }
+        const { beforeRelic, retiredGloss, replacedBy, ...rest } = e;
+        entries.push({ ...rest, retired: false, gloss: beforeRelic.gloss, rank: beforeRelic.rank });
+    }
+    return { ...st, entries };
+}
+
 /**
  * Build the loanwords a contact event delivers.
  *
@@ -372,6 +405,13 @@ export function selectLoans(donorState, kind, rng, count, strength = 1, coreWant
  * @param borrowing       { id, fromId, toId, year, label, kind }
  */
 export function makeLoans(donorState, recipientState, borrowing, rng) {
+    /**
+     * Both languages as a neighbour knows them: without the dead dialects' words and the holy languages'
+     * learned ones, and with each word a relic displaced as it was (lexicon/relics.js relicWins). They are
+     * no evidence, and no neighbour's loans move for them: every pass below sees what it saw without them.
+     */
+    donorState = asNeighboursKnow(donorState);
+    recipientState = asNeighboursKnow(recipientState);
     /**
      * The wider vocabulary (lexicon/wider.js) is lent apart: the older words
      * are chosen exactly as before, from the older words only, and the wider
@@ -397,18 +437,29 @@ export function makeLoans(donorState, recipientState, borrowing, rng) {
     const species = [];
     for (const d of donorState.entries) {
         if (!d.species || d.retired || d.paradigm || lacks.has(d.gloss)) continue;
-        if (!derive(String(borrowing.id), 'species', d.gloss).bool(Math.min(0.9, 0.5 * strength))) continue;
-        const form = adapt(d.form, recipientState);
+        if (!derive(String(borrowing.id), 'species', d.gloss).bool(Math.min(0.9, 0.5 * strength) * (borrowing.share ?? 1))) continue;
+        const arrives = arrivalOf(borrowing, d.gloss, d.pos);
+        const form = adapt(d.form, soundsThen(recipientState, arrives));
         if (!form?.length) continue;
         lacks.add(d.gloss);
         species.push({
             id: `loan:${borrowing.id}:${d.id}`, form, ipa: wordToIpa(form), gloss: d.gloss, pos: d.pos, domain: d.domain, core: false,
             rank: d.rank, zipf: 0, class: classOf(form, d.pos), syllables: syllabify(form, recipientState.phonotactics).length, irregular: false, derivedFrom: null,
-            loan: { from: borrowing.fromId, borrowingId: borrowing.id, kind: borrowing.kind || 'loan', strength, year: borrowing.year, label: borrowing.label, donorForm: d.ipa, adapted: wordToIpa(form) !== d.ipa },
-            enteredAt: borrowing.year, species: { ...d.species, how: 'contact' }, wider: true,
+            loan: { from: borrowing.fromId, borrowingId: borrowing.id, kind: borrowing.kind || 'loan', strength, year: arrives, label: borrowing.label, donorForm: d.ipa, adapted: wordToIpa(form) !== d.ipa },
+            enteredAt: arrives, species: { ...d.species, how: 'contact' }, wider: true,
         });
     }
     return [...older, ...wider.map((l) => ({ ...l, wider: true })), ...species];
+}
+
+/**
+ * The borrower as it sounded when a word arrived (`later`: its sounds every
+ * so often along the contact, where they changed; project.js contactEvent).
+ */
+function soundsThen(recipientState, year) {
+    let then = recipientState;
+    for (const x of recipientState.later || []) if (x.year <= year) then = x;
+    return then === recipientState ? recipientState : { ...recipientState, inventory: then.inventory };
 }
 
 function loansFrom(donorState, recipientState, borrowing, rng, opts = {}) {
@@ -421,7 +472,9 @@ function loansFrom(donorState, recipientState, borrowing, rng, opts = {}) {
      * more than an order of magnitude, so one arrow is not like another.
      */
     const strength = borrowing.strength != null ? Math.max(0, Math.min(5, borrowing.strength)) : 1;
-    const count = Math.max(1, Math.round(recipientState.entries.length * spec.rate * strength));
+    // and its share of the words where the language lives through a part of the contact (contact-time.js acrossStages)
+    const part = borrowing.share ?? 1;
+    const count = Math.max(1, Math.round(recipientState.entries.length * spec.rate * LEXICAL_SCALE * strength * part));
     /**
      * Basic words, to Earth's measure (DJ, 22 Oct 2026: "Earth's range"): a
      * typical contact takes about 1% of the borrower's basic meanings, the
@@ -437,7 +490,7 @@ function loansFrom(donorState, recipientState, borrowing, rng, opts = {}) {
     const native = new Set(core.map((e) => `${e.gloss}|${e.pos}`));
     const loaned = core.length ? core.filter((e) => e.loan).length / core.length : 0;
     const room = Math.max(0, 1 - loaned / CORE_LOAN_CEILING);
-    const take = (CORE_TAKE[kind] ?? 0) * 0.01 * Math.pow(strength, 1.5) * core.length;
+    const take = (CORE_TAKE[kind] ?? 0) * 0.01 * Math.pow(strength, 1.5) * core.length * part;
     const words = selectLoans(donorState, kind, rng, count, strength, Math.round(take / 0.5), opts);
     const kept = foreignSounds(words, recipientState, kind, strength, rng);
     // which of the loans for a basic meaning win at once: `take` of them at most, fewer as the room runs out
@@ -445,8 +498,10 @@ function loansFrom(donorState, recipientState, borrowing, rng, opts = {}) {
     const wins = new Set(eligible.slice(0, Math.round(take * room)));
 
     return words.map((w) => {
-        const form = adapt(w.form, recipientState, kept);
         const gloss = w.retiredGloss ?? w.restrictedFrom ?? w.gloss;
+        // the year this word came, along the contact (contact-time.js)
+        const arrives = arrivalOf(borrowing, gloss, w.pos);
+        const form = adapt(w.form, soundsThen(recipientState, arrives), kept);
         const displaces = wins.has(w.id);
         return {
             id: `loan:${borrowing.id}:${w.id}`,
@@ -472,7 +527,7 @@ function loansFrom(donorState, recipientState, borrowing, rng, opts = {}) {
                 borrowingId: borrowing.id,
                 kind,
                 strength,
-                year: borrowing.year,
+                year: arrives,
                 label: borrowing.label || spec.label,
                 donorForm: w.ipa,
                 adapted: wordToIpa(form) !== w.ipa,
@@ -480,7 +535,7 @@ function loansFrom(donorState, recipientState, borrowing, rng, opts = {}) {
                 // foreign sounds this contact left in the language (foreignSounds)
                 sounds: kept.size && form.some((ph) => kept.has(ph.ipa)) ? [...new Set(form.filter((ph) => kept.has(ph.ipa)).map((ph) => ph.ipa))] : undefined,
             },
-            enteredAt: borrowing.year,
+            enteredAt: arrives,
         };
     });
 }
@@ -524,7 +579,10 @@ export function strata(entries, changeSetsByYear = []) {
         if (!byEvent.has(key)) {
             byEvent.set(key, { ...e.loan, words: [], rulesEscaped: [] });
         }
-        byEvent.get(key).words.push(e);
+        const s = byEvent.get(key);
+        s.words.push(e);
+        // a contact's words come over generations: the layer is dated by its first
+        if (e.loan.year != null && (s.year == null || e.loan.year < s.year)) s.year = e.loan.year;
     }
     for (const s of byEvent.values()) {
         // Every change dated before the loan arrived is one it escaped — and

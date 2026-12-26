@@ -1,0 +1,134 @@
+{
+ "country": "New Kizura",
+ "language": "kizuran-estijan",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Nliki",
+   "ipa": "nliki",
+   "meaning": "great nut temple",
+   "rank": 1,
+   "population": 0.8,
+   "lon": 120.581,
+   "lat": 68.691
+  },
+  {
+   "name": "Hed'irìh",
+   "ipa": "heɗiri˥h",
+   "meaning": "little hare house",
+   "rank": 2,
+   "population": 0.4,
+   "lon": 130.62,
+   "lat": 69.798
+  },
+  {
+   "name": "Iynworchi",
+   "ipa": "ijnwo̞rt͡ʃi",
+   "meaning": "cat fence",
+   "rank": 3,
+   "population": 0.267,
+   "lon": 129.592,
+   "lat": 67.305
+  },
+  {
+   "name": "Finkki",
+   "ipa": "finkki",
+   "meaning": "widespread temple",
+   "rank": 4,
+   "population": 0.2,
+   "lon": 120.895,
+   "lat": 70.798
+  },
+  {
+   "name": "Kuslòhnrkin",
+   "ipa": "kuslo˥ɳkin",
+   "meaning": "mouse garden",
+   "rank": 5,
+   "population": 0.16,
+   "lon": 127.893,
+   "lat": 71.651
+  },
+  {
+   "name": "Àwyayi",
+   "ipa": "a˥wjaji",
+   "meaning": "comparable house",
+   "rank": 6,
+   "population": 0.133,
+   "lon": 132.979,
+   "lat": 65.631
+  },
+  {
+   "name": "Ki",
+   "ipa": "ki",
+   "meaning": "temple",
+   "rank": 7,
+   "population": 0.114,
+   "lon": 136.76,
+   "lat": 70.465
+  },
+  {
+   "name": "Mwoffishid'su",
+   "ipa": "mwo̞ffiʃiɗsu",
+   "meaning": "cloud village",
+   "rank": 8,
+   "population": 0.1,
+   "lon": 126.043,
+   "lat": 68.995
+  },
+  {
+   "name": "Shilesinrqyi",
+   "ipa": "ʃilesiɳqji",
+   "meaning": "powder snow wall",
+   "rank": 9,
+   "population": 0.089,
+   "lon": 115.551,
+   "lat": 69.554
+  },
+  {
+   "name": "Nuwèyayi",
+   "ipa": "nuwe˥jaji",
+   "meaning": "path house",
+   "rank": 10,
+   "population": 0.08,
+   "lon": 124.775,
+   "lat": 67.115
+  },
+  {
+   "name": "Ria",
+   "ipa": "ria",
+   "meaning": "bridge",
+   "rank": 11,
+   "population": 0.073,
+   "lon": 134.161,
+   "lat": 69.604
+  },
+  {
+   "name": "Shid'su",
+   "ipa": "ʃiɗsu",
+   "meaning": "village",
+   "rank": 12,
+   "population": 0.067,
+   "lon": 125.991,
+   "lat": 70.303
+  },
+  {
+   "name": "Xeknàripyil",
+   "ipa": "ɕekna˥ripjil",
+   "meaning": "moisture market",
+   "rank": 13,
+   "population": 0.062,
+   "lon": 128.606,
+   "lat": 66.132
+  },
+  {
+   "name": "Shyoroshi",
+   "ipa": "ʃjo̞ro̞ʃi",
+   "meaning": "Casna temple",
+   "rank": 14,
+   "population": 0.057,
+   "lon": 132.012,
+   "lat": 68.45
+  }
+ ]
+}

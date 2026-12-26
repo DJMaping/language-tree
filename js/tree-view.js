@@ -32,7 +32,7 @@ function elbowH(x1, y1, x2, y2) {
 // pos maps id -> { x: box center, y: box top } in screen px for hit-testing.
 export function renderTree(svg, ctx) {
     const {
-        model, layout, view, selected, multi, marquee, hoverId,
+        model, layout, view, selected, multi, marquee,
         highlight, filterSet, scrub, reparent, w, h,
     } = ctx;
     const multiSet = multi && multi.size ? multi : null;

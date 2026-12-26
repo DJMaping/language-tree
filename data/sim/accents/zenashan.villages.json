@@ -1,0 +1,125 @@
+{
+ "country": "Zenashan",
+ "language": "zenashan",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "Shixòhdu",
+   "ipa": "ʃiɕo˥du",
+   "meaning": "Abuon temple",
+   "rank": 2,
+   "population": 1.045,
+   "lon": 68.31,
+   "lat": 16.682
+  },
+  {
+   "name": "Yemxòhdu",
+   "ipa": "jəmɕo˥du",
+   "meaning": "weak temple",
+   "rank": 3,
+   "population": 0.697,
+   "lon": 69.392,
+   "lat": 16.811
+  },
+  {
+   "name": "Khyekhchi",
+   "ipa": "kʰʲəxt͡ʃi",
+   "meaning": "slope temple",
+   "rank": 4,
+   "population": 0.522,
+   "lon": 68.092,
+   "lat": 15.518
+  },
+  {
+   "name": "Lyeryanglyaru",
+   "ipa": "lʲərʲaŋlʲaru",
+   "meaning": "Coratana village",
+   "rank": 5,
+   "population": 0.418,
+   "lon": 69.006,
+   "lat": 16.074
+  },
+  {
+   "name": "Shiryìx",
+   "ipa": "ʃirʲi˥ɕ",
+   "meaning": "Abuon bridge",
+   "rank": 6,
+   "population": 0.348,
+   "lon": 68.738,
+   "lat": 15.599
+  },
+  {
+   "name": "Òlyaru",
+   "ipa": "o̞˥lʲaru",
+   "meaning": "flea village",
+   "rank": 7,
+   "population": 0.299,
+   "lon": 70.591,
+   "lat": 15.86
+  },
+  {
+   "name": "Chàfxòhdu",
+   "ipa": "t͡ʃa˥fɕo˥du",
+   "meaning": "Slin temple",
+   "rank": 8,
+   "population": 0.261,
+   "lon": 70.34,
+   "lat": 16.51
+  },
+  {
+   "name": "Fichi",
+   "ipa": "fit͡ʃi",
+   "meaning": "different temple",
+   "rank": 9,
+   "population": 0.232,
+   "lon": 69.921,
+   "lat": 15.756
+  },
+  {
+   "name": "Fakhulyaru",
+   "ipa": "faxulʲaru",
+   "meaning": "octopus village",
+   "rank": 10,
+   "population": 0.209,
+   "lon": 68.845,
+   "lat": 16.488
+  },
+  {
+   "name": "Chi",
+   "ipa": "t͡ʃi",
+   "meaning": "temple",
+   "rank": 11,
+   "population": 0.19,
+   "lon": 69.871,
+   "lat": 16.534
+  },
+  {
+   "name": "Xwakharyìx",
+   "ipa": "ɕwaxarʲi˥ɕ",
+   "meaning": "caves collectively bridge",
+   "rank": 12,
+   "population": 0.174,
+   "lon": 69.77,
+   "lat": 17.159
+  },
+  {
+   "name": "Xòhtu",
+   "ipa": "ɕo˥du",
+   "meaning": "temple",
+   "rank": 13,
+   "population": 0.161,
+   "lon": 67.986,
+   "lat": 16.062
+  },
+  {
+   "name": "Nachi",
+   "ipa": "nat͡ʃi",
+   "meaning": "side temple",
+   "rank": 14,
+   "population": 0.149,
+   "lon": 68.895,
+   "lat": 17.054
+  }
+ ]
+}

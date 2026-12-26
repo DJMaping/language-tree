@@ -1,0 +1,116 @@
+{
+ "country": "Selaja",
+ "language": "selajan",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 2,
+ "villages": [
+  {
+   "name": "Zhaphphawi",
+   "ipa": "ʒapʰpʰawi",
+   "meaning": "black hill",
+   "rank": 3,
+   "population": 1.097,
+   "lon": 147.103,
+   "lat": -41.01
+  },
+  {
+   "name": "Kyikahigwǫ",
+   "ipa": "kjikahiɡʷɔ",
+   "meaning": "hot village",
+   "rank": 4,
+   "population": 0.823,
+   "lon": 144.516,
+   "lat": -38.345
+  },
+  {
+   "name": "Ifnihigwǫ",
+   "ipa": "ifnihiɡʷɔ",
+   "meaning": "rat village",
+   "rank": 5,
+   "population": 0.658,
+   "lon": 143.126,
+   "lat": -40.306
+  },
+  {
+   "name": "Neyi",
+   "ipa": "neji",
+   "meaning": "helpful city",
+   "rank": 6,
+   "population": 0.548,
+   "lon": 144.099,
+   "lat": -42.138
+  },
+  {
+   "name": "Yi",
+   "ipa": "ji",
+   "meaning": "city",
+   "rank": 7,
+   "population": 0.47,
+   "lon": 143.542,
+   "lat": -36.618
+  },
+  {
+   "name": "Hizhayi",
+   "ipa": "hiʒaji",
+   "meaning": "small city",
+   "rank": 8,
+   "population": 0.411,
+   "lon": 146.249,
+   "lat": -43.662
+  },
+  {
+   "name": "Nizhǫlhigwǫ",
+   "ipa": "niʒɔlhiɡʷɔ",
+   "meaning": "gorge village",
+   "rank": 9,
+   "population": 0.366,
+   "lon": 144.781,
+   "lat": -40.993
+  },
+  {
+   "name": "Zhihigwǫ",
+   "ipa": "ʒihiɡʷɔ",
+   "meaning": "animal village",
+   "rank": 10,
+   "population": 0.329,
+   "lon": 142.035,
+   "lat": -42.24
+  },
+  {
+   "name": "Wahiwi",
+   "ipa": "wahiwi",
+   "meaning": "raw hill",
+   "rank": 11,
+   "population": 0.299,
+   "lon": 148.962,
+   "lat": -43.885
+  },
+  {
+   "name": "Zhwǫha",
+   "ipa": "ʒwɔha",
+   "meaning": "fence",
+   "rank": 12,
+   "population": 0.274,
+   "lon": 143.104,
+   "lat": -39.052
+  },
+  {
+   "name": "Mizhayi",
+   "ipa": "miʒaji",
+   "meaning": "heavy city",
+   "rank": 13,
+   "population": 0.253,
+   "lon": 141.964,
+   "lat": -35.044
+  },
+  {
+   "name": "Siwa",
+   "ipa": "siwa",
+   "meaning": "heat field",
+   "rank": 14,
+   "population": 0.235,
+   "lon": 145.567,
+   "lat": -41.588
+  }
+ ]
+}

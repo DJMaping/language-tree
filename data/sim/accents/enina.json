@@ -1,0 +1,302 @@
+{
+ "country": "Enina",
+ "language": "lycroan",
+ "languageName": "Lycroan",
+ "otherOfficial": [],
+ "year": 1765,
+ "seed": "lycroan|0|Enina|accents",
+ "model": "gravity diffusion from a big town (Trudgill 1974); coast shortens distance; isogloss = edge between neighbouring land cells that differ",
+ "changes": [
+  {
+   "n": 1,
+   "label": "syncope (loss of a medial unstressed vowel)",
+   "shareOfBasicWords": 0.041,
+   "placesWithIt": 0.75,
+   "example": {
+    "gloss": "Atavala",
+    "standard": "iihina",
+    "local": "iihna"
+   }
+  },
+  {
+   "n": 2,
+   "label": "a consonant before another takes on its sound (C1C2 > C2C2)",
+   "shareOfBasicWords": 0.115,
+   "placesWithIt": 0.5833333333333334,
+   "example": {
+    "gloss": "father",
+    "standard": "riyãmpwòh",
+    "local": "riyãppwòh"
+   }
+  },
+  {
+   "n": 3,
+   "label": "weakening of final stops",
+   "shareOfBasicWords": 0.099,
+   "placesWithIt": 0.5833333333333334,
+   "example": {
+    "gloss": "when",
+    "standard": "t'òhlip'",
+    "local": "t'òhlif"
+   }
+  },
+  {
+   "n": 4,
+   "label": "j > ʝ word-initially",
+   "shareOfBasicWords": 0.045,
+   "placesWithIt": 0.25,
+   "example": {
+    "gloss": "meat",
+    "standard": "yilyi",
+    "local": "yhilyi"
+   }
+  },
+  {
+   "n": 5,
+   "label": "apocope (loss of the final unstressed vowel)",
+   "shareOfBasicWords": 0.16,
+   "placesWithIt": 0.4166666666666667,
+   "example": {
+    "gloss": "all",
+    "standard": "hali",
+    "local": "hal"
+   }
+  },
+  {
+   "n": 6,
+   "label": "intervocalic voicing",
+   "shareOfBasicWords": 0.257,
+   "placesWithIt": 0.4166666666666667,
+   "example": {
+    "gloss": "four",
+    "standard": "t'ikã",
+    "local": "t'igã"
+   }
+  }
+ ],
+ "groups": [
+  {
+   "id": 0,
+   "name": "North accent",
+   "colour": "#0072B2",
+   "changes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "cellShare": 0.2857142857142857,
+   "towns": [
+    "Ki"
+   ]
+  },
+  {
+   "id": 1,
+   "name": "South accent",
+   "colour": "#E69F00",
+   "changes": [
+    1,
+    2
+   ],
+   "cellShare": 0.14285714285714285,
+   "towns": [
+    "Ninòhnipyial"
+   ]
+  },
+  {
+   "id": 2,
+   "name": "South (2) accent",
+   "colour": "#009E73",
+   "changes": [
+    1,
+    2,
+    3
+   ],
+   "cellShare": 0.14285714285714285,
+   "towns": [
+    "Nayryi"
+   ]
+  },
+  {
+   "id": 3,
+   "name": "South (3) accent",
+   "colour": "#CC79A7",
+   "changes": [
+    1
+   ],
+   "cellShare": 0.14285714285714285,
+   "towns": [
+    "Màknì"
+   ]
+  },
+  {
+   "id": 4,
+   "name": "North-east accent",
+   "colour": "#D55E00",
+   "changes": [
+    3,
+    5,
+    6
+   ],
+   "cellShare": 0.14285714285714285,
+   "towns": [
+    "Kap'inipyial"
+   ]
+  },
+  {
+   "id": 5,
+   "name": "North-east (2) accent",
+   "colour": "#56B4E9",
+   "changes": [],
+   "cellShare": 0.14285714285714285,
+   "towns": []
+  }
+ ],
+ "towns": [
+  {
+   "name": "Ki",
+   "invented": true,
+   "population": 0.8,
+   "capital": false,
+   "lon": 129.687,
+   "lat": 34.421,
+   "group": 0,
+   "changes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "name": "Nayryi",
+   "invented": true,
+   "population": 0.4,
+   "capital": false,
+   "lon": 131.162,
+   "lat": 22.349,
+   "group": 2,
+   "changes": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "Màknì",
+   "invented": true,
+   "population": 0.267,
+   "capital": false,
+   "lon": 131.27,
+   "lat": 22.242,
+   "group": 3,
+   "changes": [
+    1
+   ]
+  },
+  {
+   "name": "Ninòhnipyial",
+   "invented": true,
+   "population": 0.2,
+   "capital": false,
+   "lon": 131.154,
+   "lat": 22.117,
+   "group": 1,
+   "changes": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Kap'inipyial",
+   "invented": true,
+   "population": 0.16,
+   "capital": false,
+   "lon": 135.717,
+   "lat": 30.199,
+   "group": 4,
+   "changes": [
+    3,
+    5,
+    6
+   ]
+  }
+ ],
+ "isoglosses": [
+  {
+   "change": 1,
+   "label": "syncope (loss of a medial unstressed vowel)",
+   "edges": 0
+  },
+  {
+   "change": 2,
+   "label": "a consonant before another takes on its sound (C1C2 > C2C2)",
+   "edges": 1
+  },
+  {
+   "change": 3,
+   "label": "weakening of final stops",
+   "edges": 2
+  },
+  {
+   "change": 4,
+   "label": "j > ʝ word-initially",
+   "edges": 0
+  },
+  {
+   "change": 5,
+   "label": "apocope (loss of the final unstressed vowel)",
+   "edges": 0
+  },
+  {
+   "change": 6,
+   "label": "intervocalic voicing",
+   "edges": 0
+  }
+ ],
+ "bundles": {
+  "edges": 0,
+  "changesInvolved": []
+ },
+ "cells": [
+  {
+   "lon": 129.588,
+   "lat": 34.392,
+   "group": 0
+  },
+  {
+   "lon": 129.743,
+   "lat": 34.392,
+   "group": 0
+  },
+  {
+   "lon": 131.14,
+   "lat": 22.128,
+   "group": 1
+  },
+  {
+   "lon": 131.14,
+   "lat": 22.283,
+   "group": 2
+  },
+  {
+   "lon": 131.295,
+   "lat": 22.283,
+   "group": 3
+  },
+  {
+   "lon": 133.469,
+   "lat": 27.872,
+   "group": 5
+  },
+  {
+   "lon": 135.642,
+   "lat": 30.201,
+   "group": 4
+  }
+ ]
+}

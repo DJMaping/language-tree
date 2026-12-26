@@ -15,7 +15,7 @@ import { projectFor, configFor, stateAtYear } from '../lang-project.js';
 import { loadScripts, scriptOf, writePassage, SCRIPTS_CHANGED } from '../engine/script/use.js';
 import { wordsWithNames } from '../engine/text/places.js';
 import { wordSvg } from '../engine/script/write.js';
-import { translate } from '../engine/text/translate.js';
+import { translate } from '../rust.js';
 import { sayButton } from '../speech.js';
 
 let SCRIPTS = null;
@@ -80,7 +80,7 @@ export async function render(el, ctx) {
         const project = projectFor(model, node.id, presentYear);
         const year = Math.min(state.year, presentYear);
         const st = stateAtYear(project, node.id, year) || project.stateOf(node.id);
-        const sc = scriptOf(SCRIPTS, node.id, year, (x) => model.byId.get(x)?.parentId);
+        const sc = scriptOf(SCRIPTS, node.id, year, (x) => model.byId.get(x)?.parentId, st);
         const t = translate(st, state.text);
         if (!sc) {
             out.innerHTML = `<div class="views-empty">In ${yr(year)} ${esc(node.name)} was not yet written: no script had reached it. It would have been said:</div>${t.sentences.map((x) => `<p><b>${esc(x.spelling)}</b> /${esc(x.ipa)}/ ${sayButton(x.ipa, 'Hear it', st)}</p>`).join('')}`;

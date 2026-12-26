@@ -1,0 +1,125 @@
+{
+ "country": "Iareva",
+ "language": "verstian",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "Èhmpyei",
+   "ipa": "e˥mpje̞",
+   "meaning": "field",
+   "rank": 2,
+   "population": 2.055,
+   "lon": -121.338,
+   "lat": -44.894
+  },
+  {
+   "name": "Hahyalwèhmpyei",
+   "ipa": "hahjalwe˥mpje̞",
+   "meaning": "low field",
+   "rank": 3,
+   "population": 1.37,
+   "lon": -92.468,
+   "lat": -63.859
+  },
+  {
+   "name": "Hehehkoaraku",
+   "ipa": "heːko̞ːraku",
+   "meaning": "worm garden",
+   "rank": 4,
+   "population": 1.028,
+   "lon": -94.895,
+   "lat": -56.718
+  },
+  {
+   "name": "Dùyweinq'yei",
+   "ipa": "du˥jwe̞ɴʔje̞",
+   "meaning": "efficiency wall",
+   "rank": 5,
+   "population": 0.822,
+   "lon": -102.24,
+   "lat": -61.849
+  },
+  {
+   "name": "Rèimyunadoaruku",
+   "ipa": "re̞˥mʲunado̞ːruku",
+   "meaning": "hemp hill",
+   "rank": 6,
+   "population": 0.685,
+   "lon": -114.576,
+   "lat": -64.74
+  },
+  {
+   "name": "Yèikeinadoaruku",
+   "ipa": "je̞˥ke̞nado̞ːruku",
+   "meaning": "willow hill",
+   "rank": 7,
+   "population": 0.587,
+   "lon": -109.677,
+   "lat": -46.882
+  },
+  {
+   "name": "Lèhmpyei",
+   "ipa": "le˥mpje̞",
+   "meaning": "place of flower field",
+   "rank": 8,
+   "population": 0.514,
+   "lon": -112.059,
+   "lat": -51.755
+  },
+  {
+   "name": "Nèhru",
+   "ipa": "ne˥ru",
+   "meaning": "fossil village",
+   "rank": 9,
+   "population": 0.457,
+   "lon": -101.226,
+   "lat": -52.313
+  },
+  {
+   "name": "Dùluru",
+   "ipa": "du˥luru",
+   "meaning": "flame city",
+   "rank": 10,
+   "population": 0.411,
+   "lon": -123.646,
+   "lat": -52.493
+  },
+  {
+   "name": "Hyeiki",
+   "ipa": "hje̞ki",
+   "meaning": "temple",
+   "rank": 11,
+   "population": 0.374,
+   "lon": -109.922,
+   "lat": -57.494
+  },
+  {
+   "name": "Ru",
+   "ipa": "ru",
+   "meaning": "village",
+   "rank": 12,
+   "population": 0.343,
+   "lon": -130.281,
+   "lat": -62.876
+  },
+  {
+   "name": "Koarèitu",
+   "ipa": "ko̞ːre̞˥tu",
+   "meaning": "house",
+   "rank": 13,
+   "population": 0.316,
+   "lon": -101.048,
+   "lat": -58.789
+  },
+  {
+   "name": "Pyanulutunyaa",
+   "ipa": "pʲanulutunjaː",
+   "meaning": "rye field",
+   "rank": 14,
+   "population": 0.294,
+   "lon": -107.788,
+   "lat": -53.483
+  }
+ ]
+}

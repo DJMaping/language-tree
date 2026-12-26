@@ -1,0 +1,116 @@
+{
+ "country": "Genaire",
+ "language": "emaran",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 2,
+ "villages": [
+  {
+   "name": "Ipëkëkìp",
+   "ipa": "ipəkəki˥p",
+   "meaning": "little dust village",
+   "rank": 3,
+   "population": 0.51,
+   "lon": -62.601,
+   "lat": 55.511
+  },
+  {
+   "name": "Lyeiki",
+   "ipa": "lje̞ki",
+   "meaning": "brave temple",
+   "rank": 4,
+   "population": 0.383,
+   "lon": -69.075,
+   "lat": 52.84
+  },
+  {
+   "name": "Nyiiniap",
+   "ipa": "njiːniap",
+   "meaning": "fire road",
+   "rank": 5,
+   "population": 0.306,
+   "lon": -76.387,
+   "lat": 49.388
+  },
+  {
+   "name": "Nanì",
+   "ipa": "nani˥",
+   "meaning": "house",
+   "rank": 6,
+   "population": 0.255,
+   "lon": -52.627,
+   "lat": 61.243
+  },
+  {
+   "name": "Ë'yei",
+   "ipa": "əʔje̞",
+   "meaning": "wall",
+   "rank": 7,
+   "population": 0.219,
+   "lon": -43.664,
+   "lat": 68.288
+  },
+  {
+   "name": "Miik'ìknìna",
+   "ipa": "miːkʔi˥kni˥na",
+   "meaning": "berry city",
+   "rank": 8,
+   "population": 0.191,
+   "lon": -73.607,
+   "lat": 45.238
+  },
+  {
+   "name": "Ahu",
+   "ipa": "ahu",
+   "meaning": "well",
+   "rank": 9,
+   "population": 0.17,
+   "lon": -62.089,
+   "lat": 58.774
+  },
+  {
+   "name": "Yaki",
+   "ipa": "jaki",
+   "meaning": "short temple",
+   "rank": 10,
+   "population": 0.153,
+   "lon": -50.903,
+   "lat": 64.509
+  },
+  {
+   "name": "Myeikëkìp",
+   "ipa": "mje̞kəki˥p",
+   "meaning": "Zinata village",
+   "rank": 11,
+   "population": 0.139,
+   "lon": -84.879,
+   "lat": 46.936
+  },
+  {
+   "name": "Ëmampyei",
+   "ipa": "əmampje̞",
+   "meaning": "grassland field",
+   "rank": 12,
+   "population": 0.128,
+   "lon": -70.426,
+   "lat": 48.193
+  },
+  {
+   "name": "Konìnyë",
+   "ipa": "ko̞ni˥njə",
+   "meaning": "weather bridge",
+   "rank": 13,
+   "population": 0.118,
+   "lon": -55.546,
+   "lat": 56.776
+  },
+  {
+   "name": "Pnakmiap",
+   "ipa": "pnakmiap",
+   "meaning": "softness road",
+   "rank": 14,
+   "population": 0.109,
+   "lon": -89.285,
+   "lat": 45.082
+  }
+ ]
+}

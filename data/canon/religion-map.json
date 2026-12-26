@@ -1,0 +1,1058 @@
+{
+ "_readme": "The people of each faith per state, from DJ's religion map (andah-atlas data/religion_map_by_state.json), kept by scripts/build-script-history.js for a copy without the atlas. Do not edit: it is rewritten whenever the atlas is found.",
+ "states": {
+  "Acetoa": {
+   "people": {
+    "Cuetl": 0.858,
+    "Thimoruun": 0.142
+   }
+  },
+  "Acrana": {
+   "people": {
+    "Omitztli": 0.8489,
+    "Kayamuya": 0.1459,
+    "Kelhari Veth": 0.0034,
+    "Vimanu": 0.0017
+   }
+  },
+  "Aetintio": {
+   "people": {
+    "Doxis": 1
+   }
+  },
+  "Ahokini": {
+   "people": {
+    "Imarel Suun": 0.9994,
+    "Karmav Liao": 0.0006
+   }
+  },
+  "Amcha": {
+   "people": {
+    "Anakalli": 1
+   }
+  },
+  "Andsaudare": {
+   "people": {
+    "Doxis": 1
+   }
+  },
+  "Anymna": {
+   "people": {
+    "Selvaeth": 0.9873,
+    "Doxis": 0.0127
+   }
+  },
+  "Aplasia": {
+   "people": {
+    "Anakalli": 1
+   }
+  },
+  "Arbiya": {
+   "people": {
+    "Anakalli": 1
+   }
+  },
+  "Areoix Lie": {
+   "people": {
+    "Cuetl": 0.9742,
+    "Thimoruun": 0.0239,
+    "Kelhari Veth": 0.0019
+   }
+  },
+  "Ashain": {
+   "people": {
+    "Imarel Suun": 1
+   }
+  },
+  "Astye": {
+   "people": {
+    "Doxis": 1
+   }
+  },
+  "Baluyde": {
+   "people": {
+    "Thurvael": 1
+   }
+  },
+  "Byllu": {
+   "people": {
+    "Anuthipa": 0.5042,
+    "Thessovai": 0.4958
+   }
+  },
+  "Candenat": {
+   "people": {
+    "Oruun": 0.8869,
+    "Imarel Suun": 0.1086,
+    "Cuetl": 0.0037,
+    "None": 0.0007
+   }
+  },
+  "Canldives": {
+   "people": {
+    "Doxis": 1
+   }
+  },
+  "Chaenia": {
+   "people": {
+    "Doxis": 0.7895,
+    "Thessovai": 0.2105
+   }
+  },
+  "Cloja": {
+   "people": {
+    "Suyuwira": 1
+   }
+  },
+  "Crila Republic": {
+   "people": {
+    "Doxis": 1
+   }
+  },
+  "Cruthi Anoso": {
+   "people": {
+    "Anakalli": 1
+   }
+  },
+  "Curata": {
+   "people": {
+    "Anakalli": 1
+   }
+  },
+  "Dahe": {
+   "people": {
+    "Suyuwira": 0.996,
+    "Doxis": 0.004
+   }
+  },
+  "Danocia": {
+   "people": {
+    "Thimoruun": 1
+   }
+  },
+  "Darewa": {
+   "people": {
+    "Thimoruun": 0.923,
+    "Anakalli": 0.0769
+   }
+  },
+  "Desaki": {
+   "people": {
+    "Karmav Liao": 0.9999,
+    "Paramaran": 0.0001
+   }
+  },
+  "Deschon": {
+   "people": {
+    "Imarel Suun": 0.9676,
+    "Thessovai": 0.0182,
+    "None": 0.0136,
+    "Oruun": 0.0005
+   }
+  },
+  "Disal Nila": {
+   "people": {
+    "Doxis": 0.9963,
+    "Anakalli": 0.003,
+    "Kelhari Veth": 0.0007
+   }
+  },
+  "Dual Cenryia": {
+   "people": {
+    "Thessovai": 0.9888,
+    "Anuthipa": 0.0109,
+    "Doxis": 0.0003
+   }
+  },
+  "Ealdorii": {
+   "people": {
+    "Kelhari Veth": 0.9936,
+    "Omitztli": 0.0031,
+    "Cuetl": 0.0021,
+    "Kayamuya": 0.0005,
+    "Vimanu": 0.0004,
+    "Thimoruun": 0.0002
+   }
+  },
+  "Easuhura": {
+   "people": {
+    "Doxis": 1
+   }
+  },
+  "Eldavpir": {
+   "people": {
+    "Thimoruun": 0.6986,
+    "Cuetl": 0.3013
+   }
+  },
+  "Eldjo": {
+   "people": {
+    "Anakalli": 0.7549,
+    "Kelhari Veth": 0.2449,
+    "Thimoruun": 0.0002
+   }
+  },
+  "Elja and Munusia": {
+   "people": {
+    "Doxis": 1
+   }
+  },
+  "Emara": {
+   "people": {
+    "Anakalli": 0.9908,
+    "Therameth": 0.0047,
+    "Doxis": 0.0045
+   }
+  },
+  "Eparia": {
+   "people": {
+    "Anuthipa": 0.9977,
+    "Doxis": 0.0023
+   }
+  },
+  "Erkizil": {
+   "people": {
+    "Thurvael": 0.9063,
+    "Rhov": 0.0933,
+    "None": 0.0004
+   }
+  },
+  "Estijan": {
+   "people": {
+    "Thimoruun": 0.9937,
+    "Cuetl": 0.0049,
+    "None": 0.0014
+   }
+  },
+  "Etirha": {
+   "people": {
+    "Anakalli": 0.9988,
+    "None": 0.0009,
+    "Doxis": 0.0003
+   }
+  },
+  "Etretes": {
+   "people": {
+    "Doxis": 0.7837,
+    "Anuthipa": 0.1541,
+    "Suyuwira": 0.0622
+   }
+  },
+  "Exilium": {
+   "people": {
+    "Anuthipa": 0.963,
+    "Thessovai": 0.037
+   }
+  },
+  "Far Lands": {
+   "people": {
+    "Karmav Liao": 0.7762,
+    "None": 0.2218,
+    "Bhavandi": 0.002
+   }
+  },
+  "Feio Lie": {
+   "people": {
+    "Cuetl": 0.9332,
+    "Thimoruun": 0.0668
+   }
+  },
+  "Fermori": {
+   "people": {
+    "Thimoruun": 0.9996,
+    "Anakalli": 0.0003
+   }
+  },
+  "Finae": {
+   "people": {
+    "Tavessi": 0.9417,
+    "Doxis": 0.0482,
+    "Selvaeth": 0.0101
+   }
+  },
+  "Fincen": {
+   "people": {
+    "Anakalli": 1
+   }
+  },
+  "Fire Coast": {
+   "people": {
+    "Imarel Suun": 1
+   }
+  },
+  "Gaeiya": {
+   "people": {
+    "Anakalli": 1
+   }
+  },
+  "Galca": {
+   "people": {
+    "Thessovai": 0.9848,
+    "Anakalli": 0.0152
+   }
+  },
+  "Genaire": {
+   "people": {
+    "Anakalli": 0.9988,
+    "Doxis": 0.0012
+   }
+  },
+  "Grazail": {
+   "people": {
+    "Thimoruun": 0.9631,
+    "Anakalli": 0.0369
+   }
+  },
+  "Guise": {
+   "people": {
+    "Anakalli": 0.9961,
+    "Kelhari Veth": 0.0039
+   }
+  },
+  "Haiza": {
+   "people": {
+    "Doxis": 0.8767,
+    "None": 0.1233
+   }
+  },
+  "Heiso": {
+   "people": {
+    "Cuetl": 0.9945,
+    "Thimoruun": 0.0055
+   }
+  },
+  "Hiwush": {
+   "people": {
+    "Doxis": 1
+   }
+  },
+  "Hkuqo": {
+   "people": {
+    "Kayamuya": 0.9653,
+    "Anuthipa": 0.0296,
+    "Cuetl": 0.0044,
+    "Kelhari Veth": 0.0007
+   }
+  },
+  "Hyelen": {
+   "people": {
+    "Anakalli": 0.9979,
+    "Karmav Liao": 0.0021
+   }
+  },
+  "Iainoa": {
+   "people": {
+    "Doxis": 1
+   }
+  },
+  "Iareva": {
+   "people": {
+    "Karmav Liao": 0.9806,
+    "None": 0.0194
+   }
+  },
+  "Ihner": {
+   "people": {
+    "Passanu Dera": 0.8646,
+    "Doxis": 0.1354
+   }
+  },
+  "Ikzen": {
+   "people": {
+    "Thimoruun": 0.7029,
+    "Cuetl": 0.2354,
+    "Kelhari Veth": 0.0383,
+    "None": 0.0234
+   }
+  },
+  "Ilicuhe": {
+   "people": {
+    "Doxis": 1
+   }
+  },
+  "Inania": {
+   "people": {
+    "Thessovai": 0.949,
+    "Imarel Suun": 0.0263,
+    "Zovael Karesh": 0.0191,
+    "None": 0.0056
+   }
+  },
+  "Inrea": {
+   "people": {
+    "Anuthipa": 0.7707,
+    "Anakalli": 0.2293
+   }
+  },
+  "Iquir": {
+   "people": {
+    "Cuetl": 0.8007,
+    "Oruun": 0.1977,
+    "Thimoruun": 0.0016
+   }
+  },
+  "Isari": {
+   "people": {
+    "Doxis": 1
+   }
+  },
+  "Isnti": {
+   "people": {
+    "Thessovai": 0.9527,
+    "Zovael Karesh": 0.0472
+   }
+  },
+  "Isuibul": {
+   "people": {
+    "Doxis": 1
+   }
+  },
+  "Jathua": {
+   "people": {
+    "Imarel Suun": 0.3729,
+    "Oruun": 0.3046,
+    "Doxis": 0.227,
+    "Thessovai": 0.0913,
+    "None": 0.0042
+   }
+  },
+  "Jau": {
+   "people": {
+    "Cuetl": 0.5013,
+    "Oruun": 0.2618,
+    "Kayamuya": 0.2362,
+    "Doxis": 0.0007
+   }
+  },
+  "Jshain": {
+   "people": {
+    "Doxis": 0.8652,
+    "Kayamuya": 0.1348
+   }
+  },
+  "Kaastini": {
+   "people": {
+    "Suyuwira": 0.5221,
+    "Anuthipa": 0.4779
+   }
+  },
+  "Koruch": {
+   "people": {
+    "Thimoruun": 1
+   }
+  },
+  "Kusierna": {
+   "people": {
+    "Anuthipa": 1
+   }
+  },
+  "Laselteh": {
+   "people": {
+    "Thimoruun": 0.9988,
+    "Anakalli": 0.0006,
+    "None": 0.0005
+   }
+  },
+  "Lasri": {
+   "people": {
+    "Doxis": 1
+   }
+  },
+  "Letan": {
+   "people": {
+    "Doxis": 1
+   }
+  },
+  "Lieri": {
+   "people": {
+    "Thessovai": 0.9966,
+    "Zovael Karesh": 0.0021,
+    "Doxis": 0.0013
+   }
+  },
+  "Lycroa": {
+   "people": {
+    "Therameth": 0.9914,
+    "Anakalli": 0.0039,
+    "Thimoruun": 0.0023,
+    "Kelhari Veth": 0.0013,
+    "Doxis": 0.0011
+   }
+  },
+  "Lydroa": {
+   "people": {
+    "Thimoruun": 0.7625,
+    "Anakalli": 0.2372,
+    "Doxis": 0.0001
+   }
+  },
+  "Maalle": {
+   "people": {
+    "Doxis": 0.9947,
+    "Anakalli": 0.0027,
+    "None": 0.0025
+   }
+  },
+  "Mendereide": {
+   "people": {
+    "Doxis": 1
+   }
+  },
+  "Merela Sta": {
+   "people": {
+    "Anakalli": 1
+   }
+  },
+  "Mesjan Hyaa": {
+   "people": {
+    "Karmav Liao": 0.9917,
+    "None": 0.0074,
+    "Anakalli": 0.001
+   }
+  },
+  "Metndria": {
+   "people": {
+    "Anakalli": 1
+   }
+  },
+  "Migoku": {
+   "people": {
+    "Doxis": 0.5422,
+    "None": 0.2182,
+    "Passanu Dera": 0.2073,
+    "Anakalli": 0.0324
+   }
+  },
+  "Myla": {
+   "people": {
+    "Selvaeth": 0.9394,
+    "Tavessi": 0.0488,
+    "Anakalli": 0.0119
+   }
+  },
+  "New Kizura": {
+   "people": {
+    "Thimoruun": 1
+   }
+  },
+  "New Misos": {
+   "people": {
+    "Doxis": 0.9917,
+    "Anakalli": 0.0083
+   }
+  },
+  "Nheyes Si": {
+   "people": {
+    "Anakalli": 1
+   }
+  },
+  "Nia": {
+   "people": {
+    "Doxis": 0.9974,
+    "None": 0.002,
+    "Kelhari Veth": 0.0004,
+    "Anakalli": 0.0002
+   }
+  },
+  "Niretui and Anulan": {
+   "people": {
+    "Kelhari Veth": 1
+   }
+  },
+  "Niul Spijan": {
+   "people": {
+    "Thimoruun": 1
+   }
+  },
+  "North Ayre": {
+   "people": {
+    "Doxis": 1
+   }
+  },
+  "Ocaun": {
+   "people": {
+    "Anuthipa": 0.8239,
+    "Anakalli": 0.1633,
+    "Thessovai": 0.0117,
+    "Doxis": 0.0011
+   }
+  },
+  "Ohtina": {
+   "people": {
+    "Doxis": 1
+   }
+  },
+  "Onphello": {
+   "people": {
+    "Doxis": 0.9998,
+    "Selvaeth": 0.0002
+   }
+  },
+  "Oscairia": {
+   "people": {
+    "Doxis": 0.8737,
+    "None": 0.0779,
+    "Passanu Dera": 0.0268,
+    "Suyuwira": 0.0216
+   }
+  },
+  "Othya": {
+   "people": {
+    "Oruun": 0.6214,
+    "Imarel Suun": 0.3742,
+    "None": 0.0044
+   }
+  },
+  "Otiiric": {
+   "people": {
+    "Thessovai": 1
+   }
+  },
+  "Oyreain": {
+   "people": {
+    "Doxis": 1
+   }
+  },
+  "Ozinia": {
+   "people": {
+    "Thessovai": 1
+   }
+  },
+  "Palina": {
+   "people": {
+    "Anakalli": 1
+   }
+  },
+  "Peka": {
+   "people": {
+    "Kelhari Veth": 0.999,
+    "Doxis": 0.001
+   }
+  },
+  "Pelan": {
+   "people": {
+    "Anakalli": 1
+   }
+  },
+  "Pelines": {
+   "people": {
+    "Oruun": 0.5765,
+    "Anakalli": 0.2607,
+    "Imarel Suun": 0.1597,
+    "None": 0.0031
+   }
+  },
+  "Pelugrotoa": {
+   "people": {
+    "Zovael Karesh": 0.952,
+    "Thessovai": 0.0356,
+    "Anuthipa": 0.0124
+   }
+  },
+  "Pha Hii": {
+   "people": {
+    "Suyuwira": 1
+   }
+  },
+  "Phuris": {
+   "people": {
+    "Thurvael": 0.8111,
+    "Anakalli": 0.1889
+   }
+  },
+  "Praesyu": {
+   "people": {
+    "Kelhari Veth": 0.9903,
+    "Doxis": 0.0059,
+    "Omitztli": 0.0022,
+    "Therameth": 0.0012,
+    "Anakalli": 0.0005
+   }
+  },
+  "Prstreula": {
+   "people": {
+    "Doxis": 1
+   }
+  },
+  "Pruim Fijan": {
+   "people": {
+    "Suyuwira": 0.6773,
+    "Doxis": 0.3227
+   }
+  },
+  "Prystr Hii": {
+   "people": {
+    "Suyuwira": 1
+   }
+  },
+  "Quidic": {
+   "people": {
+    "Karmav Liao": 0.7652,
+    "Thurvael": 0.1965,
+    "Rhov": 0.0203,
+    "None": 0.0146,
+    "Imarel Suun": 0.0034
+   }
+  },
+  "Raledria": {
+   "people": {
+    "Anakalli": 0.9993,
+    "Doxis": 0.0007
+   }
+  },
+  "Reerica": {
+   "people": {
+    "Anakalli": 0.9374,
+    "None": 0.0418,
+    "Thimoruun": 0.0208
+   }
+  },
+  "Rethern": {
+   "people": {
+    "Therameth": 1
+   }
+  },
+  "Rijan bu": {
+   "people": {
+    "Imarel Suun": 1
+   }
+  },
+  "Rinew": {
+   "people": {
+    "Anakalli": 1
+   }
+  },
+  "Rkmepuia": {
+   "people": {
+    "Anakalli": 1
+   }
+  },
+  "Rtesania": {
+   "people": {
+    "Thessovai": 1
+   }
+  },
+  "Ruylku": {
+   "people": {
+    "Doxis": 0.9914,
+    "None": 0.0086
+   }
+  },
+  "Saa": {
+   "people": {
+    "Thimoruun": 0.9894,
+    "Cuetl": 0.0106
+   }
+  },
+  "Sadain": {
+   "people": {
+    "Anuthipa": 0.9378,
+    "Imarel Suun": 0.0622
+   }
+  },
+  "Sanagara": {
+   "people": {
+    "Suyuwira": 1
+   }
+  },
+  "Sattle": {
+   "people": {
+    "Cuetl": 0.819,
+    "Oruun": 0.1477,
+    "Thimoruun": 0.0331,
+    "Kelhari Veth": 0.0002
+   }
+  },
+  "Selaja": {
+   "people": {
+    "Anuthipa": 0.9992,
+    "Imarel Suun": 0.0008
+   }
+  },
+  "Seytinemas": {
+   "people": {
+    "Doxis": 0.6381,
+    "Thessovai": 0.3599,
+    "Zovael Karesh": 0.002
+   }
+  },
+  "Shinam": {
+   "people": {
+    "None": 0.5989,
+    "Doxis": 0.4011
+   }
+  },
+  "Shomjind": {
+   "people": {
+    "Thurvael": 1
+   }
+  },
+  "Siana": {
+   "people": {
+    "Anakalli": 0.9861,
+    "Therameth": 0.0127,
+    "Thimoruun": 0.0012
+   }
+  },
+  "Sivoso": {
+   "people": {
+    "Thessovai": 0.8804,
+    "Doxis": 0.1196
+   }
+  },
+  "Slyiaduun": {
+   "people": {
+    "Doxis": 0.9811,
+    "Anakalli": 0.0189
+   }
+  },
+  "Stinebar": {
+   "people": {
+    "Doxis": 1
+   }
+  },
+  "Suenan": {
+   "people": {
+    "Suyuwira": 0.9989,
+    "Anuthipa": 0.0011
+   }
+  },
+  "Sunsokua": {
+   "people": {
+    "Imarel Suun": 0.9465,
+    "Anuthipa": 0.0535
+   }
+  },
+  "Taing": {
+   "people": {
+    "Thessovai": 0.9873,
+    "Zovael Karesh": 0.0127
+   }
+  },
+  "Taniduna": {
+   "people": {
+    "Oruun": 0.6437,
+    "Doxis": 0.316,
+    "Thessovai": 0.0262,
+    "Kayamuya": 0.0086,
+    "Imarel Suun": 0.0055
+   }
+  },
+  "Taoisia": {
+   "people": {
+    "Doxis": 0.5744,
+    "Thessovai": 0.4256
+   }
+  },
+  "Taval": {
+   "people": {
+    "Doxis": 1
+   }
+  },
+  "Terressin": {
+   "people": {
+    "Cuetl": 0.9994,
+    "Thimoruun": 0.0006
+   }
+  },
+  "Tomscilus": {
+   "people": {
+    "Doxis": 1
+   }
+  },
+  "Tonder": {
+   "people": {
+    "Kelhari Veth": 0.868,
+    "Thimoruun": 0.132
+   }
+  },
+  "Trian": {
+   "people": {
+    "Doxis": 0.996,
+    "Thessovai": 0.004
+   }
+  },
+  "Tvecoca": {
+   "people": {
+    "Doxis": 1
+   }
+  },
+  "Ucrua": {
+   "people": {
+    "Doxis": 0.9876,
+    "None": 0.0124
+   }
+  },
+  "Ukhdari": {
+   "people": {
+    "Kelhari Veth": 0.9946,
+    "Cuetl": 0.003,
+    "Kayamuya": 0.0021,
+    "Doxis": 0.0003
+   }
+  },
+  "Umarcia": {
+   "people": {
+    "Doxis": 1
+   }
+  },
+  "Umendel": {
+   "people": {
+    "Thimoruun": 0.5083,
+    "Cuetl": 0.4917
+   }
+  },
+  "United Delet": {
+   "people": {
+    "Doxis": 1
+   }
+  },
+  "United Mihili": {
+   "people": {
+    "Bhavandi": 0.813,
+    "Paramaran": 0.135,
+    "Selvaeth": 0.0304,
+    "Thurvael": 0.0183,
+    "Karmav Liao": 0.0032
+   }
+  },
+  "Urbiqu": {
+   "people": {
+    "Thimoruun": 0.875,
+    "Kelhari Veth": 0.125
+   }
+  },
+  "Uularin": {
+   "people": {
+    "Anakalli": 0.9306,
+    "Thimoruun": 0.0692,
+    "Doxis": 0.0002
+   }
+  },
+  "Vayvele": {
+   "people": {
+    "Anuthipa": 0.958,
+    "Imarel Suun": 0.042
+   }
+  },
+  "Veelmit": {
+   "people": {
+    "Anakalli": 0.4761,
+    "Kelhari Veth": 0.3228,
+    "None": 0.188,
+    "Doxis": 0.013
+   }
+  },
+  "Verste": {
+   "people": {
+    "Karmav Liao": 0.9954,
+    "Bhavandi": 0.0041,
+    "Imarel Suun": 0.0005
+   }
+  },
+  "Verusa": {
+   "people": {
+    "Anakalli": 0.9949,
+    "Thimoruun": 0.005
+   }
+  },
+  "Vesozata": {
+   "people": {
+    "Anuthipa": 0.9795,
+    "Doxis": 0.0204
+   }
+  },
+  "Viussi": {
+   "people": {
+    "Oruun": 0.7376,
+    "Thimoruun": 0.2233,
+    "None": 0.0359,
+    "Cuetl": 0.0018,
+    "Anakalli": 0.0009,
+    "Imarel Suun": 0.0005
+   }
+  },
+  "Volver": {
+   "people": {
+    "Anakalli": 0.5506,
+    "Selvaeth": 0.4129,
+    "Karmav Liao": 0.0365
+   }
+  },
+  "Walporein": {
+   "people": {
+    "Doxis": 1
+   }
+  },
+  "Welenu Fana": {
+   "people": {
+    "Doxis": 0.715,
+    "Passanu Dera": 0.2425,
+    "Suyuwira": 0.0421,
+    "None": 0.0004
+   }
+  },
+  "Western Migoku": {
+   "people": {
+    "Passanu Dera": 0.771,
+    "None": 0.2202,
+    "Doxis": 0.0088
+   }
+  },
+  "Wundry": {
+   "people": {
+    "Selvaeth": 0.6431,
+    "Thurvael": 0.2943,
+    "Doxis": 0.0625
+   }
+  },
+  "Yaxuto": {
+   "people": {
+    "Anakalli": 1
+   }
+  },
+  "Yihnurda": {
+   "people": {
+    "Thurvael": 0.7872,
+    "Bhavandi": 0.17,
+    "Karmav Liao": 0.0405,
+    "Selvaeth": 0.0022
+   }
+  },
+  "Yoprioq": {
+   "people": {
+    "Imarel Suun": 0.5098,
+    "None": 0.4887,
+    "Doxis": 0.0014
+   }
+  },
+  "Yutnitu": {
+   "people": {
+    "Doxis": 1
+   }
+  },
+  "Zenashan": {
+   "people": {
+    "Vimanu": 0.9713,
+    "Kelhari Veth": 0.0259,
+    "Kayamuya": 0.0028
+   }
+  },
+  "Zhanshe": {
+   "people": {
+    "Selvaeth": 0.9164,
+    "Karmav Liao": 0.0743,
+    "Thurvael": 0.0085,
+    "Bhavandi": 0.0005,
+    "Doxis": 0.0002
+   }
+  },
+  "Ztesh": {
+   "people": {
+    "Thurvael": 0.9258,
+    "Selvaeth": 0.0609,
+    "Karmav Liao": 0.0133
+   }
+  }
+ }
+}

@@ -1,0 +1,116 @@
+{
+ "country": "Yaxuto",
+ "language": "ioithin",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 2,
+ "villages": [
+  {
+   "name": "Wesesu",
+   "ipa": "wəsəsu",
+   "meaning": "market",
+   "rank": 3,
+   "population": 1.17,
+   "lon": 39.413,
+   "lat": 38.417
+  },
+  {
+   "name": "Sit'wi",
+   "ipa": "sitʼwi",
+   "meaning": "field",
+   "rank": 4,
+   "population": 0.877,
+   "lon": 41.555,
+   "lat": 38.727
+  },
+  {
+   "name": "Iwaye",
+   "ipa": "iwajə",
+   "meaning": "land house",
+   "rank": 5,
+   "population": 0.702,
+   "lon": 39.292,
+   "lat": 40.399
+  },
+  {
+   "name": "Wiwesesu",
+   "ipa": "wiwəsəsu",
+   "meaning": "stone market",
+   "rank": 6,
+   "population": 0.585,
+   "lon": 38.846,
+   "lat": 37.591
+  },
+  {
+   "name": "Sipeshi",
+   "ipa": "sipəʃi",
+   "meaning": "dust temple",
+   "rank": 7,
+   "population": 0.501,
+   "lon": 40.714,
+   "lat": 39.584
+  },
+  {
+   "name": "Ineryë",
+   "ipa": "inərjɜ",
+   "meaning": "thing for freezing bridge",
+   "rank": 8,
+   "population": 0.439,
+   "lon": 38.155,
+   "lat": 38.718
+  },
+  {
+   "name": "Shi",
+   "ipa": "ʃi",
+   "meaning": "temple",
+   "rank": 9,
+   "population": 0.39,
+   "lon": 41.93,
+   "lat": 35.913
+  },
+  {
+   "name": "Kunnushi",
+   "ipa": "kunnuʃi",
+   "meaning": "colour temple",
+   "rank": 10,
+   "population": 0.351,
+   "lon": 40.977,
+   "lat": 36.435
+  },
+  {
+   "name": "Nayeishi",
+   "ipa": "naje̞ʃi",
+   "meaning": "cove temple",
+   "rank": 11,
+   "population": 0.319,
+   "lon": 39.289,
+   "lat": 39.47
+  },
+  {
+   "name": "Sheisawesesu",
+   "ipa": "ʃe̞sawəsəsu",
+   "meaning": "short market",
+   "rank": 12,
+   "population": 0.292,
+   "lon": 40.59,
+   "lat": 40.472
+  },
+  {
+   "name": "Knasit'wi",
+   "ipa": "knasitʼwi",
+   "meaning": "necessary field",
+   "rank": 13,
+   "population": 0.27,
+   "lon": 42.857,
+   "lat": 37.884
+  },
+  {
+   "name": "Nusharìra",
+   "ipa": "nuʃari˥ra",
+   "meaning": "paw city",
+   "rank": 14,
+   "population": 0.251,
+   "lon": 40.125,
+   "lat": 37.297
+  }
+ ]
+}

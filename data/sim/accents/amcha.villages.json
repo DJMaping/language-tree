@@ -1,0 +1,134 @@
+{
+ "country": "Amcha",
+ "language": "amchan",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Zaka",
+   "ipa": "zaka",
+   "meaning": "Nol bridge",
+   "rank": 1,
+   "population": 0.8,
+   "lon": 124.647,
+   "lat": -51.761
+  },
+  {
+   "name": "Nulyaki",
+   "ipa": "nuljaki",
+   "meaning": "Lando temple",
+   "rank": 2,
+   "population": 0.4,
+   "lon": 126.094,
+   "lat": -50.092
+  },
+  {
+   "name": "Lixarulil",
+   "ipa": "liɕarulil",
+   "meaning": "leaf house",
+   "rank": 3,
+   "population": 0.267,
+   "lon": 120.955,
+   "lat": -50.51
+  },
+  {
+   "name": "Fë",
+   "ipa": "fɨ",
+   "meaning": "village",
+   "rank": 4,
+   "population": 0.2,
+   "lon": 120.025,
+   "lat": -51.773
+  },
+  {
+   "name": "Sharuki",
+   "ipa": "ʃaruki",
+   "meaning": "heron temple",
+   "rank": 5,
+   "population": 0.16,
+   "lon": 121.056,
+   "lat": -53.918
+  },
+  {
+   "name": "Rini",
+   "ipa": "rini",
+   "meaning": "fence",
+   "rank": 6,
+   "population": 0.133,
+   "lon": 130.589,
+   "lat": -48.849
+  },
+  {
+   "name": "Rulil",
+   "ipa": "rulil",
+   "meaning": "house",
+   "rank": 7,
+   "population": 0.114,
+   "lon": 128.766,
+   "lat": -50.824
+  },
+  {
+   "name": "Ri",
+   "ipa": "ri",
+   "meaning": "house",
+   "rank": 8,
+   "population": 0.1,
+   "lon": 128.519,
+   "lat": -49.412
+  },
+  {
+   "name": "Ipkuffy",
+   "ipa": "ipkuffɨ",
+   "meaning": "yellow village",
+   "rank": 9,
+   "population": 0.089,
+   "lon": 130.951,
+   "lat": -50.431
+  },
+  {
+   "name": "Hrapyka",
+   "ipa": "hrapɨka",
+   "meaning": "earth bridge",
+   "rank": 10,
+   "population": 0.08,
+   "lon": 124.67,
+   "lat": -53.514
+  },
+  {
+   "name": "Mururulil",
+   "ipa": "mururulil",
+   "meaning": "shade house",
+   "rank": 11,
+   "population": 0.073,
+   "lon": 133.735,
+   "lat": -50.644
+  },
+  {
+   "name": "Dulurini",
+   "ipa": "dulurini",
+   "meaning": "slow fence",
+   "rank": 12,
+   "population": 0.067,
+   "lon": 123.676,
+   "lat": -50.412
+  },
+  {
+   "name": "Friluri",
+   "ipa": "friluri",
+   "meaning": "forest house",
+   "rank": 13,
+   "population": 0.062,
+   "lon": 132.923,
+   "lat": -48.902
+  },
+  {
+   "name": "Mumyify",
+   "ipa": "mumʲifɨ",
+   "meaning": "pepper village",
+   "rank": 14,
+   "population": 0.057,
+   "lon": 122.518,
+   "lat": -52.655
+  }
+ ]
+}

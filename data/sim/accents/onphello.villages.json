@@ -1,0 +1,134 @@
+{
+ "country": "Onphello",
+ "language": "onphellan",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Akwnul",
+   "ipa": "akʷnul",
+   "meaning": "viable market",
+   "rank": 1,
+   "population": 0.8,
+   "lon": -96.992,
+   "lat": -21.368
+  },
+  {
+   "name": "Chāpqìesh",
+   "ipa": "t͡ʃa˥pt͡ɕi˦ʃ",
+   "meaning": "rough fence",
+   "rank": 2,
+   "population": 0.4,
+   "lon": -86.697,
+   "lat": -24.668
+  },
+  {
+   "name": "Nūkra",
+   "ipa": "nu˥kra",
+   "meaning": "goats collectively city",
+   "rank": 3,
+   "population": 0.267,
+   "lon": -101.752,
+   "lat": -21.864
+  },
+  {
+   "name": "Qāp",
+   "ipa": "t͡ɕa˥p",
+   "meaning": "field",
+   "rank": 4,
+   "population": 0.2,
+   "lon": -94.243,
+   "lat": -21.08
+  },
+  {
+   "name": "Tāhkwūpqìesh",
+   "ipa": "ta˥hkʷu˥pt͡ɕi˦ʃ",
+   "meaning": "one who rots fence",
+   "rank": 5,
+   "population": 0.16,
+   "lon": -98.215,
+   "lat": -22.503
+  },
+  {
+   "name": "Tūurī",
+   "ipa": "tuː˥ri˥",
+   "meaning": "wave house",
+   "rank": 6,
+   "population": 0.133,
+   "lon": -90.134,
+   "lat": -24.335
+  },
+  {
+   "name": "Nruyānul",
+   "ipa": "nruja˥nul",
+   "meaning": "Lando market",
+   "rank": 7,
+   "population": 0.114,
+   "lon": -95.111,
+   "lat": -21.71
+  },
+  {
+   "name": "Māhtō",
+   "ipa": "ma˥hto˥",
+   "meaning": "well",
+   "rank": 8,
+   "population": 0.1,
+   "lon": -93.17,
+   "lat": -21.56
+  },
+  {
+   "name": "Kìeshìehōsh",
+   "ipa": "ki˦ʃi˦ho˥ʃ",
+   "meaning": "efficiency wall",
+   "rank": 9,
+   "population": 0.089,
+   "lon": -87.37,
+   "lat": -25.407
+  },
+  {
+   "name": "Ūhrī",
+   "ipa": "u˥hri˥",
+   "meaning": "pollen house",
+   "rank": 10,
+   "population": 0.08,
+   "lon": -91.578,
+   "lat": -23.084
+  },
+  {
+   "name": "Hōsh",
+   "ipa": "ho˥ʃ",
+   "meaning": "wall",
+   "rank": 11,
+   "population": 0.073,
+   "lon": -100.36,
+   "lat": -21.916
+  },
+  {
+   "name": "Myenul",
+   "ipa": "mjenul",
+   "meaning": "Zinata market",
+   "rank": 12,
+   "population": 0.067,
+   "lon": -84.31,
+   "lat": -24.046
+  },
+  {
+   "name": "Līpyenrhye",
+   "ipa": "li˥pjeɳhje",
+   "meaning": "little maize wall",
+   "rank": 13,
+   "population": 0.062,
+   "lon": -95.737,
+   "lat": -20.845
+  },
+  {
+   "name": "Yākrī",
+   "ipa": "ja˥kri˥",
+   "meaning": "Egezya house",
+   "rank": 14,
+   "population": 0.057,
+   "lon": -98.835,
+   "lat": -21.591
+  }
+ ]
+}

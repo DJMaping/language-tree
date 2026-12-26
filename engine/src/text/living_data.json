@@ -1,0 +1,659 @@
+{
+ "COURTS": [
+  {
+   "id": "whole",
+   "share": 0.2,
+   "name": "A court language of its own",
+   "earth": "Thai, Javanese, Tibetan",
+   "note": "the ruler’s body, food, sleep and speech all have words nobody else is given"
+  },
+  {
+   "id": "foreign",
+   "share": 0.25,
+   "name": "The court borrows its words",
+   "earth": "English after 1066, Russian in the 1700s",
+   "note": "the fine word is the foreign one"
+  },
+  {
+   "id": "old",
+   "share": 0.25,
+   "name": "The court speaks as people used to",
+   "earth": "the court Japanese of the palace women, the law French and \"oyez\" of England",
+   "note": "it keeps words and sounds the street has dropped"
+  },
+  {
+   "id": "titles",
+   "share": 0.3,
+   "name": "Only the titles differ",
+   "earth": "most of Europe",
+   "note": "the ruler is addressed from below, and everything else is plain speech"
+  }
+ ],
+ "DOINGS": [
+  [
+   "eat",
+   [
+    "feast",
+    "taste (v)",
+    "swallow"
+   ]
+  ],
+  [
+   "drink",
+   [
+    "taste (v)",
+    "swallow"
+   ]
+  ],
+  [
+   "sleep",
+   [
+    "rest",
+    "dream",
+    "lie (down)"
+   ]
+  ],
+  [
+   "say",
+   [
+    "tell",
+    "announce",
+    "command",
+    "speak"
+   ]
+  ],
+  [
+   "see",
+   [
+    "look",
+    "watch"
+   ]
+  ],
+  [
+   "hear",
+   [
+    "listen",
+    "obey"
+   ]
+  ],
+  [
+   "give",
+   [
+    "offer",
+    "reward",
+    "gift"
+   ]
+  ],
+  [
+   "walk",
+   [
+    "march",
+    "travel",
+    "wander"
+   ]
+  ],
+  [
+   "want",
+   [
+    "need"
+   ]
+  ],
+  [
+   "know",
+   [
+    "understand",
+    "learn",
+    "wisdom"
+   ]
+  ],
+  [
+   "angry",
+   [
+    "anger"
+   ]
+  ],
+  [
+   "house",
+   [
+    "palace",
+    "castle"
+   ]
+  ],
+  [
+   "food",
+   [
+    "feast",
+    "meal"
+   ]
+  ],
+  [
+   "child",
+   [
+    "heir",
+    "prince",
+    "offspring"
+   ]
+  ],
+  [
+   "wife",
+   [
+    "queen",
+    "bride"
+   ]
+  ],
+  [
+   "word",
+   [
+    "command",
+    "speech",
+    "law"
+   ]
+  ]
+ ],
+ "BODY": [
+  "eye",
+  "hand",
+  "foot",
+  "face",
+  "head",
+  "mouth"
+ ],
+ "PICTURES": {
+  "ruler": [
+   [
+    [
+     "big",
+     "house"
+    ],
+    "great house",
+    "Egyptian pr-ʿā, Pharaoh"
+   ],
+   [
+    [
+     "high",
+     "gate"
+    ],
+    "high gate",
+    "the Ottoman Sublime Porte; Japanese mikado, \"honourable gate\""
+   ],
+   [
+    [
+     "sky",
+     "son"
+    ],
+    "son of the sky",
+    "Chinese tianzi, the Son of Heaven"
+   ]
+  ],
+  "you": [
+   [
+    [
+     "foot",
+     "dust"
+    ],
+    "the dust of the feet",
+    "Thai, \"the dust beneath the royal feet\""
+   ],
+   [
+    [
+     "step",
+     "foot"
+    ],
+    "the foot of the steps",
+    "Chinese bixia, \"beneath the steps\""
+   ],
+   [
+    [
+     "big",
+     "shadow"
+    ],
+    "the great shadow",
+    "the Persian and Mughal \"shadow of God\""
+   ]
+  ],
+  "I": [
+   [
+    [
+     "slave"
+    ],
+    "slave",
+    "Persian bande, Malay sahaya"
+   ],
+   [
+    [
+     "servant"
+    ],
+    "servant",
+    "Thai and Vietnamese forms for \"I\" meaning servant"
+   ],
+   [
+    [
+     "foot",
+     "dust"
+    ],
+    "the dust of the feet",
+    "courtly Urdu khaksar, \"dust-like\""
+   ]
+  ],
+  "die": [
+   [
+    [
+     "sky",
+     "go"
+    ],
+    "go to the sky",
+    "Thai, of a king: \"go to heaven\""
+   ],
+   [
+    [
+     "mountain",
+     "fall"
+    ],
+    "a mountain falls",
+    "Chinese beng, of an emperor"
+   ],
+   [
+    [
+     "sun",
+     "fall"
+    ],
+    "the sun falls",
+    "the sun-kings of Egypt, whose death was a joining with the sun"
+   ],
+   [
+    [
+     "sleep"
+    ],
+    "sleep",
+    "the \"falling asleep\" of Christian kings"
+   ]
+  ],
+  "face": [
+   [
+    [
+     "sky",
+     "face"
+    ],
+    "the sky’s face",
+    "Chinese tianyan, \"heaven’s countenance\""
+   ],
+   [
+    [
+     "sun",
+     "face"
+    ],
+    "the sun’s face",
+    "Persian royal poetry"
+   ]
+  ]
+ },
+ "OLD_CALENDARS": [
+  {
+   "id": "farm",
+   "share": 0.35,
+   "name": "the farm’s year",
+   "earth": "Old English Thrimilce, Weodmonath and Blotmonath; the vintage month of the French Republic"
+  },
+  {
+   "id": "faith",
+   "share": 0.2,
+   "name": "the temple’s year",
+   "earth": "Babylonian Tammuz, a god’s month; the Latvian month of souls"
+  },
+  {
+   "id": "rulers",
+   "share": 0.2,
+   "name": "gods, rulers, then numbers",
+   "earth": "January for the god of doors, March for the god of war, July and August for two rulers, September to December plain seven to ten"
+  },
+  {
+   "id": "numbered",
+   "share": 0.25,
+   "name": "numbers all through",
+   "earth": "Chinese and Vietnamese, \"one moon, two moon\""
+  }
+ ],
+ "OLD_MONTHS": {
+  "farm": [
+   "wolf",
+   "mud",
+   "plough",
+   "seed",
+   "milk",
+   "sheep",
+   "hay",
+   "harvest",
+   "fruit",
+   "wine",
+   "blood",
+   "feast"
+  ],
+  "farmWet": [
+   "harvest",
+   "dry",
+   "fire",
+   "plough",
+   "seed",
+   "rain",
+   "flood",
+   "grass",
+   "fish",
+   "fruit",
+   "wind",
+   "feast"
+  ],
+  "faith": [
+   "god",
+   "light",
+   "fire",
+   "holy",
+   "flower",
+   "sun",
+   "temple",
+   "water",
+   "priest",
+   "ancestor",
+   "soul",
+   "festival"
+  ],
+  "rulers": [
+   "gate",
+   "clean",
+   "war",
+   "flower",
+   "mother",
+   "queen",
+   "king",
+   "holy",
+   "seven",
+   "eight",
+   "nine",
+   "ten"
+  ]
+ },
+ "THOUGHTS": [
+  [
+   "to do something pointless",
+   [
+    "coast",
+    "He carries water to the sea.",
+    "Spanish llevar agua al mar"
+   ],
+   [
+    "dry",
+    "He sells sand in the desert.",
+    "the same picture is told of the Sahara"
+   ],
+   [
+    "tropical",
+    "He carries wood to the forest.",
+    "Latin in silvam ligna ferre (Horace)"
+   ],
+   [
+    "cold",
+    "He sells snow in the winter.",
+    "a cousin of English coals to Newcastle"
+   ],
+   [
+    null,
+    "He carries water to the well.",
+    "Finnish kantaa vettä kaivoon"
+   ]
+  ],
+  [
+   "to work hard for nothing",
+   [
+    "coast",
+    "He catches the wind in a net.",
+    "Latin reti ventos venari, in Erasmus’s Adages"
+   ],
+   [
+    "dry",
+    "He ploughs the sand.",
+    "English plough the sands, Latin arare litus"
+   ],
+   [
+    null,
+    "He ploughs the water.",
+    "Greek and Latin: to plough the sea"
+   ]
+  ],
+  [
+   "never",
+   [
+    "coast",
+    "When the fish climbs the tree.",
+    "Turkish balık kavağa çıkınca, \"when the fish climbs the poplar\""
+   ],
+   [
+    "tropical",
+    "When the cat has horns.",
+    "Malay menunggu kucing bertanduk"
+   ],
+   [
+    null,
+    "When the frog has hair.",
+    "Spanish cuando las ranas críen pelo"
+   ]
+  ],
+  [
+   "to be in real trouble",
+   [
+    "coast",
+    "The water is at his neck.",
+    "German das Wasser steht ihm bis zum Hals"
+   ],
+   [
+    "tropical",
+    "The water is at his neck.",
+    "German das Wasser steht ihm bis zum Hals"
+   ],
+   [
+    "cold",
+    "He walks on thin ice.",
+    "English and Russian"
+   ],
+   [
+    "dry",
+    "His well is dry.",
+    "English until the well runs dry"
+   ]
+  ],
+  [
+   "old news",
+   [
+    "cold",
+    "It is the snow of yesterday.",
+    "German Schnee von gestern"
+   ],
+   [
+    null,
+    "It is old bread.",
+    "Dutch oude koek, \"old cake\""
+   ]
+  ],
+  [
+   "to make a first friendly move",
+   [
+    "cold",
+    "She broke the ice.",
+    "Latin scindere glaciem, in Erasmus; English, German, Russian"
+   ]
+  ],
+  [
+   "to refuse to see a danger",
+   [
+    "dry",
+    "He hides his head in the sand.",
+    "told of the ostrich from Rome to China"
+   ]
+  ],
+  [
+   "to pay critics no heed",
+   [
+    "dry",
+    "The dog barks but the camel walks.",
+    "Arabic, Turkish and Persian: the dogs bark, the caravan passes"
+   ]
+  ],
+  [
+   "the work is safely done",
+   [
+    "coast",
+    "The ship is in the harbour.",
+    "Norwegian i havn, \"in harbour\""
+   ]
+  ],
+  [
+   "false grief",
+   [
+    "tropical",
+    "The crocodile cries.",
+    "crocodile tears, from Greek and Latin into most of Europe, and Arabic and Swahili"
+   ]
+  ],
+  [
+   "everything is going well",
+   [
+    "coast",
+    "The wind is behind him.",
+    "French avoir le vent en poupe"
+   ]
+  ],
+  [
+   "more than anyone can count",
+   [
+    "dry",
+    "They are like the sand.",
+    "Hebrew, \"as the sand of the sea\""
+   ],
+   [
+    "coast",
+    "They are like the sand.",
+    "Hebrew, \"as the sand of the sea\""
+   ],
+   [
+    "tropical",
+    "They are like the leaves of the forest.",
+    "Homer, \"as many as the leaves\""
+   ],
+   [
+    null,
+    "They are like the stars.",
+    "Hebrew and Greek"
+   ]
+  ],
+  [
+   "a complete surprise",
+   [
+    null,
+    "The thunder came from the blue sky.",
+    "Latin (Horace), German, Russian and Italian"
+   ]
+  ],
+  [
+   "it is raining hard",
+   [
+    "tropical",
+    "The river falls from the sky.",
+    "a cousin of French il tombe des cordes"
+   ],
+   [
+    null,
+    "The frogs fall from the sky.",
+    "Polish leje żabami"
+   ]
+  ]
+ ],
+ "LIKE": {
+  "p": "spin",
+  "b": "bin",
+  "t": "stop",
+  "d": "dog",
+  "k": "skin",
+  "ɡ": "go",
+  "m": "man",
+  "n": "no",
+  "ŋ": "sing",
+  "f": "fan",
+  "v": "van",
+  "s": "sun",
+  "z": "zoo",
+  "ʃ": "ship",
+  "ʒ": "measure",
+  "θ": "thin",
+  "ð": "this",
+  "h": "hat",
+  "l": "leg",
+  "ɹ": "red",
+  "j": "yes",
+  "w": "wet",
+  "t͡ʃ": "chip",
+  "d͡ʒ": "jam",
+  "i": "machine",
+  "u": "rule",
+  "e": "café",
+  "e̞": "bed",
+  "ɛ": "bed",
+  "a": "father",
+  "ɑ": "father",
+  "o": "go, cut short",
+  "o̞": "got",
+  "ɔ": "thought",
+  "ə": "about",
+  "ɪ": "bit",
+  "ʊ": "book",
+  "ʌ": "cup",
+  "æ": "cat"
+ },
+ "HOW": {
+  "x": "ch in Scottish loch",
+  "ɣ": "a voiced ch, as in Greek gamma",
+  "ʔ": "the catch in uh-oh",
+  "ɾ": "the quick t of American water",
+  "r": "a rolled r",
+  "ɲ": "ny in canyon",
+  "ʎ": "lli in million",
+  "c": "k said further forward, almost ky",
+  "q": "k said at the back of the throat",
+  "ɸ": "f with both lips",
+  "β": "v with both lips",
+  "y": "ee with rounded lips",
+  "ø": "e with rounded lips",
+  "ɯ": "oo with spread lips",
+  "ɨ": "between ee and oo",
+  "χ": "a rough ch at the back of the throat",
+  "ʁ": "a French r",
+  "ħ": "a breathy h from the throat",
+  "t͡s": "ts in cats",
+  "d͡z": "ds in beds",
+  "ɬ": "Welsh ll"
+ },
+ "ORDER": {
+  "SVO": "doer, action, thing, as in English",
+  "SOV": "doer, thing, action: the verb comes last, as in Japanese and Turkish",
+  "VSO": "action, doer, thing: the verb comes first, as in Irish and Welsh",
+  "VOS": "action, thing, doer, as in Malagasy",
+  "OVS": "thing, action, doer, a rare order",
+  "OSV": "thing, doer, action, the rarest order"
+ },
+ "POLAR": {
+  "particle-final": "has a small word at its end",
+  "particle-initial": "has a small word at its start",
+  "particle-second": "has a small word after its first word",
+  "verb-suffix": "puts an ending on the verb",
+  "inversion": "puts the verb first, as in English “is he?”"
+ },
+ "NOT": {
+  "before": "a word before the verb",
+  "after": "a word after the verb",
+  "prefix": "a piece on the front of the verb",
+  "suffix": "an ending on the verb",
+  "double": "two words, one on each side of the verb, as in French",
+  "aux": "a verb of its own, which takes the endings"
+ },
+ "STRESS": {
+  "moraicTrochee": "Lean on the second-to-last syllable if it is long or ends in a consonant, otherwise on the one before it, as in Latin.",
+  "iambic": "Lean on every second beat, counting from the start of the word."
+ }
+}

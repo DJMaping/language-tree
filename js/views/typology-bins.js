@@ -97,13 +97,48 @@ export const FEATURES = {
         earthCounts: { none: 181, 'affix or clitic': 131, 'separate particle': 65, 'part of the tense system': 24, 'modal morpheme': 7, mixed: 10 } },
 };
 
+/**
+ * Features known only for the languages spoken in 1765, from one pass over them (andah-engine measures,
+ * data/sim/measures/languages.json; DJ's map ideas 9, 10 and 20 and language idea 17, 21 Dec 2026). Earth's side is
+ * data/canon/earth-measures.json. Apart from FEATURES because the older views read every language that ever lived.
+ */
+export const LIVING_FEATURES = {
+    base: { label: 'Number base', wals: '131A', values: ['decimal', 'hybrid vigesimal-decimal', 'pure vigesimal', 'other base', 'body parts', 'restricted'] },
+    colourTerms: { label: 'Basic colour words', wals: '133A', values: ['3-4', '5', '6', '7', '8', '9-10', '11'] },
+    speechRate: { label: 'Speech speed (syllables a second)', wals: null, values: ['under 5.5', '5.5-6.5', '6.5-7.5', '7.5 and over'],
+        note: 'an estimate: people everywhere pass on about 39 bits a second, so a language that packs more into each syllable is spoken slower (Coup\u00e9 and others 2019). The middle Andah language is set to Earth\u2019s mean, 6.6. Earth\u2019s run from about 5 (Thai, Vietnamese) to 8 (Japanese, Spanish)' },
+    kinship: { label: 'Kinship words', wals: null, values: ['Hawaiian', 'Iroquois', 'Eskimo', 'Sudanese', 'Omaha', 'Crow'],
+        note: 'Earth\u2019s dots are 937 societies of Murdock\u2019s Ethnographic Atlas. Each language\u2019s own words are in Views > Words & names > Kinship' },
+};
+const featureOf = (key) => FEATURES[key] ?? LIVING_FEATURES[key];
+
+/** Earth's mean speech rate, syllables a second (Coupé, Oh, Dediu & Pellegrino 2019, 17 languages). */
+const EARTH_RATE = 6.63;
+
+/** measures/languages.json with each language's speech rate worked out against the rest. */
+export function speechRates(measures) {
+    const bits = Object.values(measures).map((m) => m.bits).filter((b) => b > 0).sort((a, b) => a - b);
+    const mid = bits[Math.floor(bits.length / 2)];
+    return new Map(Object.entries(measures).filter(([, m]) => m.bits > 0).map(([id, m]) => [id, (EARTH_RATE * mid) / m.bits]));
+}
+
+/** A living language's value for one of LIVING_FEATURES. */
+export function livingValue(key, m, rate) {
+    if (!m) return null;
+    if (key === 'base') return m.base;
+    if (key === 'kinship') return m.kinship;
+    if (key === 'colourTerms') { const n = m.colours; return n <= 4 ? '3-4' : n <= 8 ? String(n) : n <= 10 ? '9-10' : '11'; }
+    if (key === 'speechRate') return rate == null ? null : rate < 5.5 ? 'under 5.5' : rate < 6.5 ? '5.5-6.5' : rate < 7.5 ? '6.5-7.5' : '7.5 and over';
+    return null;
+}
+
 /** Scales that run from less to more get a ramp; the rest get distinct hues. */
-const ORDINAL = new Set(['tone', 'vowels', 'consonants', 'syllables', 'cases', 'genders', 'classifiers', 'evidentials', 'syllableStructure']);
+const ORDINAL = new Set(['tone', 'vowels', 'consonants', 'syllables', 'cases', 'genders', 'classifiers', 'evidentials', 'syllableStructure', 'colourTerms', 'speechRate']);
 const NOMINAL_HUES = [210, 25, 130, 285, 50, 340, 175];
 
 /** A value's colour as [hue, saturation %, lightness %], or null. */
 export function valueHsl(feature, value) {
-    const values = FEATURES[feature].values;
+    const values = featureOf(feature).values;
     const i = values.indexOf(value);
     if (i < 0) return null;
     if (feature === 'aspirates' || feature === 'rounded' || feature === 'nasalVowels') return value === 'present' ? [15, 70, 52] : [210, 30, 72];

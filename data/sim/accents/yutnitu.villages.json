@@ -1,0 +1,134 @@
+{
+ "country": "Yutnitu",
+ "language": "verusan",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Hyuhinyë",
+   "ipa": "hjuhinjɜ",
+   "meaning": "reed bridge",
+   "rank": 1,
+   "population": 0.8,
+   "lon": 12.733,
+   "lat": 0.77
+  },
+  {
+   "name": "Lifanyë",
+   "ipa": "lifanjɜ",
+   "meaning": "snowdrift bridge",
+   "rank": 2,
+   "population": 0.4,
+   "lon": 12.451,
+   "lat": 0.693
+  },
+  {
+   "name": "Làwehhu",
+   "ipa": "la˥wəhhu",
+   "meaning": "cock market",
+   "rank": 3,
+   "population": 0.267,
+   "lon": 12.997,
+   "lat": 0.63
+  },
+  {
+   "name": "Nyë",
+   "ipa": "njɜ",
+   "meaning": "bridge",
+   "rank": 4,
+   "population": 0.2,
+   "lon": 11.999,
+   "lat": 0.741
+  },
+  {
+   "name": "Fyianelhaye",
+   "ipa": "fjianəlhajə",
+   "meaning": "crocodile house",
+   "rank": 5,
+   "population": 0.16,
+   "lon": 12.504,
+   "lat": 0.824
+  },
+  {
+   "name": "Nì",
+   "ipa": "ni˥",
+   "meaning": "house",
+   "rank": 6,
+   "population": 0.133,
+   "lon": 12.566,
+   "lat": 0.713
+  },
+  {
+   "name": "Nakhaye",
+   "ipa": "nakhajə",
+   "meaning": "pig house",
+   "rank": 7,
+   "population": 0.114,
+   "lon": 12.923,
+   "lat": 0.753
+  },
+  {
+   "name": "Nwëhyeinyë",
+   "ipa": "nwɜhje̞njɜ",
+   "meaning": "millet bridge",
+   "rank": 8,
+   "population": 0.1,
+   "lon": 12.839,
+   "lat": 0.836
+  },
+  {
+   "name": "Haye",
+   "ipa": "hajə",
+   "meaning": "house",
+   "rank": 9,
+   "population": 0.089,
+   "lon": 12.849,
+   "lat": 0.644
+  },
+  {
+   "name": "Fnùnyë",
+   "ipa": "fnu˥njɜ",
+   "meaning": "Samvor bridge",
+   "rank": 10,
+   "population": 0.08,
+   "lon": 11.859,
+   "lat": 0.769
+  },
+  {
+   "name": "Nìkwehhu",
+   "ipa": "ni˥kwəhhu",
+   "meaning": "stream market",
+   "rank": 11,
+   "population": 0.073,
+   "lon": 11.92,
+   "lat": 0.688
+  },
+  {
+   "name": "Wessu",
+   "ipa": "wəhhu",
+   "meaning": "market",
+   "rank": 12,
+   "population": 0.067,
+   "lon": 12.63,
+   "lat": 0.784
+  },
+  {
+   "name": "Himewehhu",
+   "ipa": "himəwəhhu",
+   "meaning": "heron market",
+   "rank": 13,
+   "population": 0.062,
+   "lon": 13.049,
+   "lat": 0.803
+  },
+  {
+   "name": "Noyewehhu",
+   "ipa": "no̞jəwəhhu",
+   "meaning": "Bovana market",
+   "rank": 14,
+   "population": 0.057,
+   "lon": 12.967,
+   "lat": 0.526
+  }
+ ]
+}

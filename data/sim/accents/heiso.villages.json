@@ -1,0 +1,116 @@
+{
+ "country": "Heiso",
+ "language": "arten",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 2,
+ "villages": [
+  {
+   "name": "'emularrari",
+   "ipa": "ʔe̞mularaɾi",
+   "meaning": "seed market",
+   "rank": 3,
+   "population": 0.527,
+   "lon": 100.937,
+   "lat": 48.238
+  },
+  {
+   "name": "P'ahirrepa",
+   "ipa": "pʼahire̞pa",
+   "meaning": "Samvor city",
+   "rank": 4,
+   "population": 0.395,
+   "lon": 101.099,
+   "lat": 43.635
+  },
+  {
+   "name": "Lumuyehi",
+   "ipa": "lumuje̞hi",
+   "meaning": "fence",
+   "rank": 5,
+   "population": 0.316,
+   "lon": 98.118,
+   "lat": 47.426
+  },
+  {
+   "name": "Tumu",
+   "ipa": "tumu",
+   "meaning": "village",
+   "rank": 6,
+   "population": 0.263,
+   "lon": 99.823,
+   "lat": 46.921
+  },
+  {
+   "name": "Ma'wirrepa",
+   "ipa": "maʔwire̞pa",
+   "meaning": "Fireja city",
+   "rank": 7,
+   "population": 0.226,
+   "lon": 99.13,
+   "lat": 44.856
+  },
+  {
+   "name": "'wasa",
+   "ipa": "ʔwaʃa",
+   "meaning": "garden",
+   "rank": 8,
+   "population": 0.198,
+   "lon": 98.46,
+   "lat": 42.36
+  },
+  {
+   "name": "Hamp'alarrarriha",
+   "ipa": "hampʼalarariha",
+   "meaning": "of or like wolf field",
+   "rank": 9,
+   "population": 0.176,
+   "lon": 99.036,
+   "lat": 49.605
+  },
+  {
+   "name": "Ilurriwalasha",
+   "ipa": "iluriwalaʃa",
+   "meaning": "deaf road",
+   "rank": 10,
+   "population": 0.158,
+   "lon": 102.693,
+   "lat": 49.222
+  },
+  {
+   "name": "Perriwalasha",
+   "ipa": "pe̞riwalaʃa",
+   "meaning": "rock road",
+   "rank": 11,
+   "population": 0.144,
+   "lon": 96.778,
+   "lat": 42.753
+  },
+  {
+   "name": "T'ùra",
+   "ipa": "tʼuɾa",
+   "meaning": "hill",
+   "rank": 12,
+   "population": 0.132,
+   "lon": 98.141,
+   "lat": 43.796
+  },
+  {
+   "name": "Shapahrrari",
+   "ipa": "ʃapahraɾi",
+   "meaning": "ground market",
+   "rank": 13,
+   "population": 0.122,
+   "lon": 96.52,
+   "lat": 48.355
+  },
+  {
+   "name": "'arriwalasha",
+   "ipa": "ʔariwalaʃa",
+   "meaning": "red road",
+   "rank": 14,
+   "population": 0.113,
+   "lon": 97.714,
+   "lat": 46.009
+  }
+ ]
+}

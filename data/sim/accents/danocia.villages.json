@@ -1,0 +1,134 @@
+{
+ "country": "Danocia",
+ "language": "estijan",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Impehehra",
+   "ipa": "impe̞ːra",
+   "meaning": "pig city",
+   "rank": 1,
+   "population": 0.8,
+   "lon": 65.234,
+   "lat": 70.441
+  },
+  {
+   "name": "Xësharia",
+   "ipa": "ɕəʃaria",
+   "meaning": "cat bridge",
+   "rank": 2,
+   "population": 0.4,
+   "lon": 82.805,
+   "lat": 63.72
+  },
+  {
+   "name": "Yëmria",
+   "ipa": "jəmria",
+   "meaning": "weakness bridge",
+   "rank": 3,
+   "population": 0.267,
+   "lon": 67.269,
+   "lat": 63.839
+  },
+  {
+   "name": "D'sòhohrìh",
+   "ipa": "ɗsoː˥ri˥h",
+   "meaning": "frog house",
+   "rank": 4,
+   "population": 0.2,
+   "lon": 69.022,
+   "lat": 67.367
+  },
+  {
+   "name": "Lachyënòhfròhx",
+   "ipa": "lat͡ʃjəno˥fro˥ɕ",
+   "meaning": "air fence",
+   "rank": 5,
+   "population": 0.16,
+   "lon": 76.546,
+   "lat": 61.326
+  },
+  {
+   "name": "Kàshi",
+   "ipa": "ka˥ʃi",
+   "meaning": "locust temple",
+   "rank": 6,
+   "population": 0.133,
+   "lon": 80.734,
+   "lat": 66.324
+  },
+  {
+   "name": "Ria",
+   "ipa": "ria",
+   "meaning": "bridge",
+   "rank": 7,
+   "population": 0.114,
+   "lon": 74.413,
+   "lat": 65.691
+  },
+  {
+   "name": "Nàshi",
+   "ipa": "na˥ʃi",
+   "meaning": "edge temple",
+   "rank": 8,
+   "population": 0.1,
+   "lon": 71.115,
+   "lat": 61.411
+  },
+  {
+   "name": "Shyonworchi",
+   "ipa": "ʃjo̞nwo̞rt͡ʃi",
+   "meaning": "tree fence",
+   "rank": 9,
+   "population": 0.089,
+   "lon": 62.88,
+   "lat": 66.396
+  },
+  {
+   "name": "Fahshëmpyësh",
+   "ipa": "fahʃəmpjəʃ",
+   "meaning": "Ta field",
+   "rank": 10,
+   "population": 0.08,
+   "lon": 73.345,
+   "lat": 58.307
+  },
+  {
+   "name": "Khèrslòhnrkën",
+   "ipa": "khe˥rslo˥ɳkən",
+   "meaning": "garlic garden",
+   "rank": 11,
+   "population": 0.073,
+   "lon": 88.937,
+   "lat": 65.09
+  },
+  {
+   "name": "Sorukshèf",
+   "ipa": "so̞rukʃe˥f",
+   "meaning": "stallion city",
+   "rank": 12,
+   "population": 0.067,
+   "lon": 77.489,
+   "lat": 63.292
+  },
+  {
+   "name": "Linkshid'su",
+   "ipa": "linkʃiɗsu",
+   "meaning": "eclipse village",
+   "rank": 13,
+   "population": 0.062,
+   "lon": 70.691,
+   "lat": 64.957
+  },
+  {
+   "name": "Nirisha",
+   "ipa": "niriʃa",
+   "meaning": "small bridge",
+   "rank": 14,
+   "population": 0.057,
+   "lon": 73.55,
+   "lat": 62.682
+  }
+ ]
+}

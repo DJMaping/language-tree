@@ -1,0 +1,134 @@
+{
+ "country": "Shomjind",
+ "language": "shomjindian",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Ropyomo",
+   "ipa": "ropjomo",
+   "meaning": "Bovana garden",
+   "rank": 1,
+   "population": 0.8,
+   "lon": -122.219,
+   "lat": -2.022
+  },
+  {
+   "name": "Irakẽmarake",
+   "ipa": "irakẽmarake",
+   "meaning": "dull well",
+   "rank": 2,
+   "population": 0.4,
+   "lon": -122.904,
+   "lat": -4.531
+  },
+  {
+   "name": "Ero",
+   "ipa": "ero",
+   "meaning": "field",
+   "rank": 3,
+   "population": 0.267,
+   "lon": -122.282,
+   "lat": -1.475
+  },
+  {
+   "name": "Domoke",
+   "ipa": "domoke",
+   "meaning": "bright temple",
+   "rank": 4,
+   "population": 0.2,
+   "lon": -122.559,
+   "lat": -2.971
+  },
+  {
+   "name": "Nokero",
+   "ipa": "nokero",
+   "meaning": "beetle field",
+   "rank": 5,
+   "population": 0.16,
+   "lon": -122.075,
+   "lat": -3.851
+  },
+  {
+   "name": "Taraiwi",
+   "ipa": "taraiwi",
+   "meaning": "birch hill",
+   "rank": 6,
+   "population": 0.133,
+   "lon": -122.334,
+   "lat": -2.666
+  },
+  {
+   "name": "Enoke",
+   "ipa": "enoke",
+   "meaning": "place temple",
+   "rank": 7,
+   "population": 0.114,
+   "lon": -122.722,
+   "lat": -5.125
+  },
+  {
+   "name": "Viroledii",
+   "ipa": "viroledii",
+   "meaning": "glacier village",
+   "rank": 8,
+   "population": 0.1,
+   "lon": -121.838,
+   "lat": -1.761
+  },
+  {
+   "name": "Myakekẽmarake",
+   "ipa": "mjakekẽmarake",
+   "meaning": "hay well",
+   "rank": 9,
+   "population": 0.089,
+   "lon": -122.047,
+   "lat": 0.184
+  },
+  {
+   "name": "Kakpyero",
+   "ipa": "kakpjero",
+   "meaning": "latitude field",
+   "rank": 10,
+   "population": 0.08,
+   "lon": -122.173,
+   "lat": 1.631
+  },
+  {
+   "name": "Emo",
+   "ipa": "emo",
+   "meaning": "cow garden",
+   "rank": 11,
+   "population": 0.073,
+   "lon": -122.336,
+   "lat": -4.36
+  },
+  {
+   "name": "Kẽmarake",
+   "ipa": "kẽmarake",
+   "meaning": "well",
+   "rank": 12,
+   "population": 0.067,
+   "lon": -122.66,
+   "lat": -3.743
+  },
+  {
+   "name": "Yoke",
+   "ipa": "joke",
+   "meaning": "radical temple",
+   "rank": 13,
+   "population": 0.062,
+   "lon": -122.039,
+   "lat": -0.551
+  },
+  {
+   "name": "Rariwi",
+   "ipa": "rariwi",
+   "meaning": "transparent hill",
+   "rank": 14,
+   "population": 0.057,
+   "lon": -122.007,
+   "lat": -2.379
+  }
+ ]
+}

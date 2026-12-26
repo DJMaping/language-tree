@@ -1,0 +1,134 @@
+{
+ "country": "Cruthi Anoso",
+ "language": "amchan",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Nalfy",
+   "ipa": "nalfɨ",
+   "meaning": "snow village",
+   "rank": 1,
+   "population": 0.8,
+   "lon": 119.1,
+   "lat": -63.817
+  },
+  {
+   "name": "Ri",
+   "ipa": "ri",
+   "meaning": "house",
+   "rank": 2,
+   "population": 0.4,
+   "lon": 119.224,
+   "lat": -64.145
+  },
+  {
+   "name": "Rykyyka",
+   "ipa": "rɨkjɨka",
+   "meaning": "rain bridge",
+   "rank": 3,
+   "population": 0.267,
+   "lon": 119.236,
+   "lat": -63.954
+  },
+  {
+   "name": "Riri",
+   "ipa": "riri",
+   "meaning": "house",
+   "rank": 4,
+   "population": 0.2,
+   "lon": 119.285,
+   "lat": -64.035
+  },
+  {
+   "name": "Dulufy",
+   "ipa": "dulufɨ",
+   "meaning": "slow village",
+   "rank": 5,
+   "population": 0.16,
+   "lon": 119.321,
+   "lat": -64.102
+  },
+  {
+   "name": "Hrulariri",
+   "ipa": "hrulariri",
+   "meaning": "sap house",
+   "rank": 6,
+   "population": 0.133,
+   "lon": 119.199,
+   "lat": -63.895
+  },
+  {
+   "name": "'rakrufy",
+   "ipa": "ʔrakrufɨ",
+   "meaning": "wave village",
+   "rank": 7,
+   "population": 0.114,
+   "lon": 119.162,
+   "lat": -64.006
+  },
+  {
+   "name": "Dalrulil",
+   "ipa": "dalrulil",
+   "meaning": "natural house",
+   "rank": 8,
+   "population": 0.1,
+   "lon": 119.075,
+   "lat": -63.927
+  },
+  {
+   "name": "Kilyriri",
+   "ipa": "kilɨriri",
+   "meaning": "island house",
+   "rank": 9,
+   "population": 0.089,
+   "lon": 119.106,
+   "lat": -64.068
+  },
+  {
+   "name": "Dika",
+   "ipa": "dika",
+   "meaning": "long bridge",
+   "rank": 10,
+   "population": 0.08,
+   "lon": 118.99,
+   "lat": -63.857
+  },
+  {
+   "name": "Pyazika",
+   "ipa": "pʲazika",
+   "meaning": "Nordelo bridge",
+   "rank": 11,
+   "population": 0.073,
+   "lon": 119.335,
+   "lat": -63.907
+  },
+  {
+   "name": "Yamwyri",
+   "ipa": "jamwɨri",
+   "meaning": "of or like moon house",
+   "rank": 12,
+   "population": 0.067,
+   "lon": 119.162,
+   "lat": -64.11
+  },
+  {
+   "name": "Rulyrulil",
+   "ipa": "rulɨrulil",
+   "meaning": "bat (animal) house",
+   "rank": 13,
+   "population": 0.062,
+   "lon": 119.314,
+   "lat": -63.979
+  },
+  {
+   "name": "Shiki",
+   "ipa": "ʃiki",
+   "meaning": "vulture temple",
+   "rank": 14,
+   "population": 0.057,
+   "lon": 119.109,
+   "lat": -63.864
+  }
+ ]
+}

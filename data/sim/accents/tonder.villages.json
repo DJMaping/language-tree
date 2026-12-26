@@ -1,0 +1,134 @@
+{
+ "country": "Tonder",
+ "language": "duhmi",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Feshehshrunken",
+   "ipa": "fe̞ʃe̞hʃɾunke̞n",
+   "meaning": "of or like heat garden",
+   "rank": 1,
+   "population": 0.8,
+   "lon": 54.988,
+   "lat": 32.299
+  },
+  {
+   "name": "Ke",
+   "ipa": "ke̞",
+   "meaning": "temple",
+   "rank": 2,
+   "population": 0.4,
+   "lon": 54.162,
+   "lat": 32.916
+  },
+  {
+   "name": "Nakurki",
+   "ipa": "nakuɾki",
+   "meaning": "great ice temple",
+   "rank": 3,
+   "population": 0.267,
+   "lon": 55.809,
+   "lat": 31.858
+  },
+  {
+   "name": "Ninishi",
+   "ipa": "niniʃi",
+   "meaning": "smooth temple",
+   "rank": 4,
+   "population": 0.2,
+   "lon": 53.874,
+   "lat": 32.483
+  },
+  {
+   "name": "Iyishi",
+   "ipa": "ijiʃi",
+   "meaning": "rapids temple",
+   "rank": 5,
+   "population": 0.16,
+   "lon": 54.222,
+   "lat": 31.676
+  },
+  {
+   "name": "Farreke",
+   "ipa": "fare̞ke̞",
+   "meaning": "Grunanea temple",
+   "rank": 6,
+   "population": 0.133,
+   "lon": 54.604,
+   "lat": 31.886
+  },
+  {
+   "name": "Hiirreki",
+   "ipa": "hiire̞ki",
+   "meaning": "place of stem temple",
+   "rank": 7,
+   "population": 0.114,
+   "lon": 54.813,
+   "lat": 31.617
+  },
+  {
+   "name": "Himarreshrunken",
+   "ipa": "himare̞ʃɾunke̞n",
+   "meaning": "possible garden",
+   "rank": 8,
+   "population": 0.1,
+   "lon": 55.318,
+   "lat": 31.696
+  },
+  {
+   "name": "Rreke",
+   "ipa": "re̞ke̞",
+   "meaning": "habitat temple",
+   "rank": 9,
+   "population": 0.089,
+   "lon": 54.543,
+   "lat": 32.699
+  },
+  {
+   "name": "Shi",
+   "ipa": "ʃi",
+   "meaning": "temple",
+   "rank": 10,
+   "population": 0.08,
+   "lon": 54.265,
+   "lat": 32.388
+  },
+  {
+   "name": "Thuhashi",
+   "ipa": "tʰuhaʃi",
+   "meaning": "goose temple",
+   "rank": 11,
+   "population": 0.073,
+   "lon": 55.483,
+   "lat": 32.114
+  },
+  {
+   "name": "Ki",
+   "ipa": "ki",
+   "meaning": "temple",
+   "rank": 12,
+   "population": 0.067,
+   "lon": 53.935,
+   "lat": 32.141
+  },
+  {
+   "name": "Shrunken",
+   "ipa": "ʃɾunke̞n",
+   "meaning": "garden",
+   "rank": 13,
+   "population": 0.062,
+   "lon": 54.962,
+   "lat": 31.969
+  },
+  {
+   "name": "Nyaneke",
+   "ipa": "njane̞ke̞",
+   "meaning": "coal temple",
+   "rank": 14,
+   "population": 0.057,
+   "lon": 54.987,
+   "lat": 32.62
+  }
+ ]
+}

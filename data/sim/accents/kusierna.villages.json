@@ -1,0 +1,125 @@
+{
+ "country": "Kusierna",
+ "language": "kusiernian",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "Hubrife",
+   "ipa": "hubrife",
+   "meaning": "duck village",
+   "rank": 2,
+   "population": 0.955,
+   "lon": 66.203,
+   "lat": -55.867
+  },
+  {
+   "name": "Halika",
+   "ipa": "halika",
+   "meaning": "Alode bridge",
+   "rank": 3,
+   "population": 0.637,
+   "lon": 61.906,
+   "lat": -52.71
+  },
+  {
+   "name": "'re'nyeshakri",
+   "ipa": "ʔreʔnjeʃakri",
+   "meaning": "left (side)ness house",
+   "rank": 4,
+   "population": 0.477,
+   "lon": 66.34,
+   "lat": -50.612
+  },
+  {
+   "name": "Rye",
+   "ipa": "rje",
+   "meaning": "bridge",
+   "rank": 5,
+   "population": 0.382,
+   "lon": 71.537,
+   "lat": -54.356
+  },
+  {
+   "name": "Rini",
+   "ipa": "rini",
+   "meaning": "fence",
+   "rank": 6,
+   "population": 0.318,
+   "lon": 69.912,
+   "lat": -59.979
+  },
+  {
+   "name": "Shne'ye",
+   "ipa": "ʃneʔje",
+   "meaning": "wall",
+   "rank": 7,
+   "population": 0.273,
+   "lon": 69.262,
+   "lat": -52.307
+  },
+  {
+   "name": "Kaluhrye",
+   "ipa": "kaluhrje",
+   "meaning": "place of island bridge",
+   "rank": 8,
+   "population": 0.239,
+   "lon": 59.17,
+   "lat": -51.075
+  },
+  {
+   "name": "Rulil",
+   "ipa": "rulil",
+   "meaning": "house",
+   "rank": 9,
+   "population": 0.212,
+   "lon": 75.825,
+   "lat": -54.271
+  },
+  {
+   "name": "Xumurulil",
+   "ipa": "ɕumurulil",
+   "meaning": "fast house",
+   "rank": 10,
+   "population": 0.191,
+   "lon": 72.663,
+   "lat": -57.323
+  },
+  {
+   "name": "Shakri",
+   "ipa": "ʃakri",
+   "meaning": "house",
+   "rank": 11,
+   "population": 0.174,
+   "lon": 67.34,
+   "lat": -47.839
+  },
+  {
+   "name": "Nweyekh",
+   "ipa": "nwejex",
+   "meaning": "dove hill",
+   "rank": 12,
+   "population": 0.159,
+   "lon": 74.874,
+   "lat": -59.979
+  },
+  {
+   "name": "Makwurini",
+   "ipa": "makwurini",
+   "meaning": "white fence",
+   "rank": 13,
+   "population": 0.147,
+   "lon": 65.76,
+   "lat": -53.442
+  },
+  {
+   "name": "Beyyeyekh",
+   "ipa": "bejjejex",
+   "meaning": "big hill",
+   "rank": 14,
+   "population": 0.136,
+   "lon": 69.198,
+   "lat": -57.985
+  }
+ ]
+}

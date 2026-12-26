@@ -1,0 +1,134 @@
+{
+ "country": "Prstreula",
+ "language": "alqiran",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Khayeryia",
+   "ipa": "kʰajerʲia",
+   "meaning": "upper bridge",
+   "rank": 1,
+   "population": 0.8,
+   "lon": -56.564,
+   "lat": 14.121
+  },
+  {
+   "name": "'ihxi",
+   "ipa": "ʔihɕi",
+   "meaning": "importantness market",
+   "rank": 2,
+   "population": 0.4,
+   "lon": -55.046,
+   "lat": 8.399
+  },
+  {
+   "name": "Fox",
+   "ipa": "foɕ",
+   "meaning": "garden",
+   "rank": 3,
+   "population": 0.267,
+   "lon": -56.679,
+   "lat": 8.58
+  },
+  {
+   "name": "Lyeryforyafi",
+   "ipa": "lʲerʲforʲafi",
+   "meaning": "sea fence",
+   "rank": 4,
+   "population": 0.2,
+   "lon": -56.672,
+   "lat": 5.989
+  },
+  {
+   "name": "Gyasyafox",
+   "ipa": "ɟasʲafoɕ",
+   "meaning": "necessary garden",
+   "rank": 5,
+   "population": 0.16,
+   "lon": -56.207,
+   "lat": 13.125
+  },
+  {
+   "name": "Xi",
+   "ipa": "ɕi",
+   "meaning": "market",
+   "rank": 6,
+   "population": 0.133,
+   "lon": -53.63,
+   "lat": 3.37
+  },
+  {
+   "name": "Hukhwxi",
+   "ipa": "huxʷɕi",
+   "meaning": "great willow market",
+   "rank": 7,
+   "population": 0.114,
+   "lon": -55.358,
+   "lat": 9.542
+  },
+  {
+   "name": "Ryëryahryoryih",
+   "ipa": "rʲərʲahrʲorʲih",
+   "meaning": "kind bridge",
+   "rank": 8,
+   "population": 0.1,
+   "lon": -55.43,
+   "lat": 5.057
+  },
+  {
+   "name": "Iaryiaryia",
+   "ipa": "iarʲiarʲia",
+   "meaning": "place of mule bridge",
+   "rank": 9,
+   "population": 0.089,
+   "lon": -56.716,
+   "lat": 4.559
+  },
+  {
+   "name": "Eyaryia",
+   "ipa": "ejarʲia",
+   "meaning": "place of animal bridge",
+   "rank": 10,
+   "population": 0.08,
+   "lon": -57.923,
+   "lat": 13.666
+  },
+  {
+   "name": "Qhoxalyryoryih",
+   "ipa": "qʰoɕalʲrʲorʲih",
+   "meaning": "region bridge",
+   "rank": 11,
+   "population": 0.073,
+   "lon": -57.418,
+   "lat": 15.576
+  },
+  {
+   "name": "D'owohryihi",
+   "ipa": "ɗowohrʲihi",
+   "meaning": "great fly (insect) house",
+   "rank": 12,
+   "population": 0.067,
+   "lon": -55.987,
+   "lat": 18.98
+  },
+  {
+   "name": "Mafaryia",
+   "ipa": "mafarʲia",
+   "meaning": "Byzaruso bridge",
+   "rank": 13,
+   "population": 0.062,
+   "lon": -54.208,
+   "lat": 2.327
+  },
+  {
+   "name": "Hikhi",
+   "ipa": "hikʰi",
+   "meaning": "of or like fish temple",
+   "rank": 14,
+   "population": 0.057,
+   "lon": -54.635,
+   "lat": 4.149
+  }
+ ]
+}

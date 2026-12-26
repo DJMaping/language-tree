@@ -1,0 +1,4527 @@
+{
+  "_readme": "A PROPOSED creole for DJ to approve; nothing here is on the chart. See ../index.html. Derived from the sim's proposal and the word engine's 1765 states of stand-in parents (the sim's own languages have no words).",
+  "bornProposed": 1050,
+  "centuries": 6,
+  "chartEntry": {
+    "born": 1050,
+    "bornCirca": true,
+    "dateBasis": "placeholder",
+    "died": 1500,
+    "diedCirca": true,
+    "id": "teeneval-creole",
+    "kind": "creole",
+    "name": "Teeneval Creole",
+    "notes": "PROPOSAL from the sim (andah-sim), not canon. A creole formed on the coast near Teeneval (a colony) where Lhicurai (Lhicurai, the Ankusano-Elaian people) met a forager-246 language (sim-30731) (Anymnan). Words: 90% from the lexifier, 10% from the substrate; sounds simplified, no inflection, SVO with preverbal particles. Dates are placeholders.",
+    "parentId": "lhicurai",
+    "relation": "branch"
+  },
+  "diedProposed": 1500,
+  "grammar": {
+    "adjective": "precedes the noun (substrate order)",
+    "adpositions": "postpositions, from the lexifier's",
+    "copula": "none before adjectives and nouns (stative predicates are bare); a locative copula from 'stay'",
+    "definiteness": "definite marker from 'that/this' (kawa), placed after the noun (the substrate puts its demonstrative after)",
+    "inflection": "none: no case, no gender, no agreement, no tense endings; the parents' paradigms are dropped (lexifier was: fusional, 3 tenses, substrate: agglutinative)",
+    "orderSources": {
+      "fromLexifier": [
+        "words",
+        "adpositions",
+        "TMA particles"
+      ],
+      "fromSubstrate": [
+        "noun phrase order (demonstrative, adjective, possessor)",
+        "10% of the words"
+      ]
+    },
+    "plural": "bare noun; a plural may be marked by the lexifier's 'they' (rekama) after the noun, as in Haitian 'yo'",
+    "possessor": "precedes the possessed noun (substrate order)",
+    "pronouns": [
+      {
+        "form": "razha",
+        "gloss": "I"
+      },
+      {
+        "form": "lii",
+        "gloss": "you (sg)"
+      },
+      {
+        "form": "re",
+        "gloss": "he"
+      },
+      {
+        "form": "rakalurii",
+        "gloss": "we"
+      },
+      {
+        "form": "pinal",
+        "gloss": "you (pl)"
+      },
+      {
+        "form": "rekama",
+        "gloss": "they"
+      }
+    ],
+    "questions": "yes-no by intonation, no inversion; content words stay in place",
+    "serialVerbs": "a second verb may carry direction or giving (go, give, take), as in many Atlantic and Pacific creoles",
+    "tma": [
+      {
+        "clineNote": "Earth: a 'finish' word turning into this marker is the attested cline",
+        "form": "onwir",
+        "grownFrom": "Lhicurai 'finish'",
+        "ipa": "onwir",
+        "meaning": "completive: the action is done",
+        "source": "lexifier",
+        "tag": "PFV"
+      },
+      {
+        "clineNote": "Earth: a 'go' word turning into this marker is the attested cline",
+        "form": "mudu",
+        "grownFrom": "Lhicurai 'go'",
+        "ipa": "mudu",
+        "meaning": "future / irrealis",
+        "source": "lexifier",
+        "tag": "FUT"
+      },
+      {
+        "clineNote": "Earth: a 'stay' word turning into this marker is the attested cline",
+        "form": "dayawi",
+        "grownFrom": "Lhicurai 'stay'",
+        "ipa": "dajawi",
+        "meaning": "progressive / locative copula",
+        "source": "lexifier",
+        "tag": "PROG"
+      },
+      {
+        "clineNote": "Earth: a 'not' word turning into this marker is the attested cline",
+        "form": "alu",
+        "grownFrom": "Lhicurai 'not'",
+        "ipa": "alu",
+        "meaning": "negation, before the verb",
+        "source": "lexifier",
+        "tag": "NEG"
+      },
+      {
+        "clineNote": "Earth: a 'want' word turning into this marker is the attested cline",
+        "form": "niranalakul",
+        "grownFrom": "Lhicurai 'want'",
+        "ipa": "niranalakul",
+        "meaning": "wanting, before the verb",
+        "source": "lexifier",
+        "tag": "DES"
+      }
+    ],
+    "tone": "none (McWhorter: creoles lack tone; neither parent's tone is kept)",
+    "wordOrder": "SVO (every creole here: the creole prototype; APiCS codes about 61% of its 76 languages as exclusively SVO)"
+  },
+  "id": "teeneval-creole",
+  "inventory": {
+    "codas": [
+      "j",
+      "l",
+      "m",
+      "n",
+      "r"
+    ],
+    "consonants": [
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "r",
+        "manner": "trill",
+        "place": "alveolar",
+        "spelling": "r",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "k",
+        "manner": "stop",
+        "place": "velar",
+        "spelling": "k",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "l",
+        "manner": "approximant",
+        "place": "alveolar",
+        "spelling": "l",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "n",
+        "manner": "nasal",
+        "place": "alveolar",
+        "spelling": "n",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "d",
+        "manner": "stop",
+        "place": "alveolar",
+        "spelling": "d",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "m",
+        "manner": "nasal",
+        "place": "bilabial",
+        "spelling": "m",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "j",
+        "manner": "approximant",
+        "place": "palatal",
+        "spelling": "y",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "w",
+        "manner": "approximant",
+        "place": "labiovelar",
+        "spelling": "w",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "t",
+        "manner": "stop",
+        "place": "alveolar",
+        "spelling": "t",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "p",
+        "manner": "stop",
+        "place": "bilabial",
+        "spelling": "p",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": false,
+        "ipa": "ʒ",
+        "manner": "fricative",
+        "place": "postalveolar",
+        "spelling": "zh",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": false,
+        "ipa": "b",
+        "manner": "stop",
+        "place": "bilabial",
+        "spelling": "b",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": false,
+        "ipa": "v",
+        "manner": "fricative",
+        "place": "labiodental",
+        "spelling": "v",
+        "voiced": true
+      }
+    ],
+    "lexifierSize": {
+      "consonants": 14,
+      "vowels": 11
+    },
+    "shared": {
+      "consonants": 10,
+      "vowels": 5
+    },
+    "substrateSize": {
+      "consonants": 17,
+      "vowels": 22
+    },
+    "syllable": "(C)V(C), codas only nasals, liquids and s; no clusters; no tone, length or nasal vowels",
+    "vowels": [
+      {
+        "back": 1.0,
+        "height": 5.0,
+        "ipa": "a",
+        "round": false,
+        "spelling": "a"
+      },
+      {
+        "back": 1.0,
+        "height": 2.0,
+        "ipa": "e",
+        "round": false,
+        "spelling": "e"
+      },
+      {
+        "back": 1.0,
+        "height": 1.0,
+        "ipa": "i",
+        "round": false,
+        "spelling": "i"
+      },
+      {
+        "back": 3.0,
+        "height": 2.0,
+        "ipa": "o",
+        "round": true,
+        "spelling": "o"
+      },
+      {
+        "back": 3.0,
+        "height": 1.0,
+        "ipa": "u",
+        "round": true,
+        "spelling": "u"
+      }
+    ]
+  },
+  "kind": "colony",
+  "km2": 44823.0,
+  "name": "Teeneval Creole",
+  "near": "Teeneval",
+  "parents": {
+    "lexifier": {
+      "chartParent": "lhicurai",
+      "how": "named on the chart",
+      "people": "Ankusano-Elaian",
+      "proposalName": "Lhicurai",
+      "standIn": "lhicurai",
+      "standInName": "Lhicurai",
+      "x": null,
+      "y": null
+    },
+    "substrate": {
+      "chartParent": null,
+      "how": "forager-246 has no chart relative; its words are invented here on the sounds of anymnan (Enorva), the nearest chart language",
+      "invented": true,
+      "people": "forager-246",
+      "proposalName": "a forager-246 language (sim-30731)",
+      "standIn": "anymnan",
+      "standInName": "Anymnan"
+    }
+  },
+  "proposal": 5,
+  "sentences": [
+    {
+      "creole": "uwa kawa ani daruwamo kawa",
+      "english": "The child gives the bird.",
+      "gloss": "child DEF give bird DEF",
+      "note": "plain SVO, no inflection, no agreement",
+      "words": [
+        {
+          "form": "uwa",
+          "gloss": "child"
+        },
+        {
+          "form": "kawa",
+          "gloss": "DEF"
+        },
+        {
+          "form": "ani",
+          "gloss": "give"
+        },
+        {
+          "form": "daruwamo",
+          "gloss": "bird"
+        },
+        {
+          "form": "kawa",
+          "gloss": "DEF"
+        }
+      ]
+    },
+    {
+      "creole": "kazharawudaru kawa onwir zhekali ta",
+      "english": "The woman knew a fish.",
+      "gloss": "woman DEF PFV know fish",
+      "note": "completive particle before the verb, from the lexifier's word 'finish'",
+      "words": [
+        {
+          "form": "kazharawudaru",
+          "gloss": "woman"
+        },
+        {
+          "form": "kawa",
+          "gloss": "DEF"
+        },
+        {
+          "form": "onwir",
+          "gloss": "PFV"
+        },
+        {
+          "form": "zhekali",
+          "gloss": "know"
+        },
+        {
+          "form": "ta",
+          "gloss": "fish"
+        }
+      ]
+    },
+    {
+      "creole": "rakalurii mudu mudu rereki",
+      "english": "We will go to the fire.",
+      "gloss": "we FUT go fire",
+      "note": "future particle from 'go'; the verb 'go' carries direction, no preposition needed (a serial verb)",
+      "words": [
+        {
+          "form": "rakalurii",
+          "gloss": "we"
+        },
+        {
+          "form": "mudu",
+          "gloss": "FUT"
+        },
+        {
+          "form": "mudu",
+          "gloss": "go"
+        },
+        {
+          "form": "rereki",
+          "gloss": "fire"
+        }
+      ]
+    },
+    {
+      "creole": "rekama alu dayawi luzhelvi",
+      "english": "They are not sleeping.",
+      "gloss": "they NEG PROG sleep",
+      "note": "negation, then the progressive, then the bare verb; no agreement with 'they'",
+      "words": [
+        {
+          "form": "rekama",
+          "gloss": "they"
+        },
+        {
+          "form": "alu",
+          "gloss": "NEG"
+        },
+        {
+          "form": "dayawi",
+          "gloss": "PROG"
+        },
+        {
+          "form": "luzhelvi",
+          "gloss": "sleep"
+        }
+      ]
+    },
+    {
+      "creole": "dara para kawa ani ekapal kawa alyo",
+      "english": "The big dog gives the person water.",
+      "gloss": "big dog DEF give person DEF water",
+      "note": "adjective precedes the noun, following the substrate's order; the object follows the verb with no case",
+      "words": [
+        {
+          "form": "dara",
+          "gloss": "big"
+        },
+        {
+          "form": "para",
+          "gloss": "dog"
+        },
+        {
+          "form": "kawa",
+          "gloss": "DEF"
+        },
+        {
+          "form": "ani",
+          "gloss": "give"
+        },
+        {
+          "form": "ekapal",
+          "gloss": "person"
+        },
+        {
+          "form": "kawa",
+          "gloss": "DEF"
+        },
+        {
+          "form": "alyo",
+          "gloss": "water"
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "byDomain": {
+      "action": {
+        "lexifier": 34,
+        "substrate": 3
+      },
+      "agriculture": {
+        "lexifier": 1,
+        "substrate": 0
+      },
+      "animal": {
+        "lexifier": 5,
+        "substrate": 1
+      },
+      "body": {
+        "lexifier": 26,
+        "substrate": 2
+      },
+      "cognition": {
+        "lexifier": 2,
+        "substrate": 1
+      },
+      "colour": {
+        "lexifier": 5,
+        "substrate": 0
+      },
+      "dwelling": {
+        "lexifier": 1,
+        "substrate": 1
+      },
+      "food": {
+        "lexifier": 5,
+        "substrate": 0
+      },
+      "grammar": {
+        "lexifier": 12,
+        "substrate": 2
+      },
+      "kinship": {
+        "lexifier": 5,
+        "substrate": 0
+      },
+      "motion": {
+        "lexifier": 12,
+        "substrate": 1
+      },
+      "nature": {
+        "lexifier": 5,
+        "substrate": 4
+      },
+      "perception": {
+        "lexifier": 4,
+        "substrate": 0
+      },
+      "person": {
+        "lexifier": 9,
+        "substrate": 0
+      },
+      "plant": {
+        "lexifier": 9,
+        "substrate": 1
+      },
+      "quality": {
+        "lexifier": 18,
+        "substrate": 3
+      },
+      "quantity": {
+        "lexifier": 10,
+        "substrate": 0
+      },
+      "society": {
+        "lexifier": 2,
+        "substrate": 0
+      },
+      "space": {
+        "lexifier": 7,
+        "substrate": 0
+      },
+      "speech": {
+        "lexifier": 5,
+        "substrate": 1
+      },
+      "time": {
+        "lexifier": 6,
+        "substrate": 0
+      },
+      "tool": {
+        "lexifier": 1,
+        "substrate": 0
+      },
+      "trade": {
+        "lexifier": 1,
+        "substrate": 0
+      },
+      "weather": {
+        "lexifier": 5,
+        "substrate": 0
+      }
+    },
+    "fromLexifier": 190,
+    "fromSubstrate": 20,
+    "lexifierShare": 0.9047619047619048,
+    "openSyllableWordShare": 0.9666666666666667,
+    "substrateShare": 0.09523809523809523,
+    "substrateWeightUsed": 0.16,
+    "words": 210
+  },
+  "words": [
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0338",
+        "ipa": "õnnwir",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 6,
+        "protoForm": "θonnosir",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "finish",
+      "ipa": "onwir",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "onwir",
+      "steps": [
+        "õ > o (length, nasality, tone lost)",
+        "nn > n"
+      ]
+    },
+    {
+      "domain": "time",
+      "from": {
+        "entry": "r0542",
+        "ipa": "kadur",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 1,
+        "protoForm": "kador",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "already",
+      "ipa": "kadur",
+      "pos": "adv",
+      "source": "lexifier",
+      "spelling": "kadur",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0270",
+        "ipa": "mudu",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "mudu",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "go",
+      "ipa": "mudu",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "mudu",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0102",
+        "ipa": "bariɡuk",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 7,
+        "protoForm": "varikavok",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "come",
+      "ipa": "bariku",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "bariku",
+      "steps": [
+        "ɡ > k",
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "cognition",
+      "from": {
+        "entry": "r0595",
+        "ipa": "nirãnalakul",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 5,
+        "protoForm": "niranlaskusul",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "want",
+      "ipa": "niranalakul",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "niranalakul",
+      "steps": [
+        "ã > a (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0724",
+        "ipa": "djawi",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 10,
+        "protoForm": "retiθuvih",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "stay",
+      "ipa": "dajawi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "dayawi",
+      "steps": [
+        "a epenthesis in the cluster dj"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0109+INTENS",
+        "ipa": "aravi",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 2,
+        "protoForm": "araʃvi",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "live",
+      "ipa": "aravi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "aravi",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "loan:h-057:r0122+INTENS@-3492",
+        "ipa": "emrore",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "emrore",
+        "protoStage": "lhicurai"
+      },
+      "gloss": "sit",
+      "ipa": "emrore",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "emrore",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "loan:sim:superstrate:anymnan:lhicurai:1400:cmp:r0286+r0139",
+        "ipa": "ani",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "ani",
+        "protoStage": "lhicurai"
+      },
+      "gloss": "give",
+      "ipa": "ani",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "ani",
+      "steps": []
+    },
+    {
+      "domain": "speech",
+      "from": {
+        "entry": "r0127",
+        "ipa": "riʒe",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 4,
+        "protoForm": "rihke",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "say",
+      "ipa": "riʒe",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "rizhe",
+      "steps": []
+    },
+    {
+      "domain": "perception",
+      "from": {
+        "entry": "r0124+INTENS@-1170",
+        "ipa": "kevi",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "kevi",
+        "protoStage": "lhicurai"
+      },
+      "gloss": "see",
+      "ipa": "kevi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "kevi",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0094",
+        "ipa": "kalekala",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 1,
+        "protoForm": "klekla",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "eat",
+      "ipa": "kalekala",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "kalekala",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0100+INTENS@956",
+        "ipa": "luʒelvi",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "sleep",
+      "ipa": "luʒelvi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "luzhelvi",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0092",
+        "ipa": "weda",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 1,
+        "protoForm": "weta",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "bite",
+      "ipa": "weda",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "weda",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0606",
+        "ipa": "pãnaraleʒaʒi",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 5,
+        "protoForm": "panralekaki",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "make",
+      "ipa": "panaraleʒaʒi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "panaralezhazhi",
+      "steps": [
+        "ã > a (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "loan:h-057:r0296",
+        "ipa": "arĩnkro",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "arĩnkro",
+        "protoStage": "lhicurai"
+      },
+      "gloss": "take",
+      "ipa": "arinokoro",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "arinokoro",
+      "steps": [
+        "ĩ > i (length, nasality, tone lost)",
+        "o epenthesis in the cluster nkr",
+        "o epenthesis in the cluster nkr"
+      ]
+    },
+    {
+      "domain": "cognition",
+      "from": {
+        "entry": null,
+        "ipa": "t͡ʃət͡ɕali",
+        "language": "a forager-246 language (sim-30731)",
+        "name": "a forager-246 language (sim-30731)",
+        "note": "invented on the sounds of Anymnan (the substrate has no words in the project)"
+      },
+      "gloss": "know",
+      "ipa": "ʒekali",
+      "pos": "v",
+      "source": "substrate-invented",
+      "spelling": "zhekali",
+      "steps": [
+        "t͡ʃ > ʒ",
+        "ə > e",
+        "t͡ɕ > k"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0008",
+        "ipa": "alu",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 4,
+        "protoForm": "sul",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "not",
+      "ipa": "alu",
+      "pos": "neg",
+      "source": "lexifier",
+      "spelling": "alu",
+      "steps": []
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0006",
+        "ipa": "kawa",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "kawa",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "that",
+      "ipa": "kawa",
+      "pos": "dem",
+      "source": "lexifier",
+      "spelling": "kawa",
+      "steps": []
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0020",
+        "ipa": "u",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 4,
+        "protoForm": "θo",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "this",
+      "ipa": "u",
+      "pos": "dem",
+      "source": "lexifier",
+      "spelling": "u",
+      "steps": []
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0022",
+        "ipa": "raʒa",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 3,
+        "protoForm": "raka",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "I",
+      "ipa": "raʒa",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "razha",
+      "steps": []
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0024",
+        "ipa": "lii",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 2,
+        "protoForm": "lisi",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "you (sg)",
+      "ipa": "lii",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "lii",
+      "steps": []
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0011",
+        "ipa": "rek",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "rek",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "he",
+      "ipa": "re",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "re",
+      "steps": [
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0013",
+        "ipa": "rakalurii",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 2,
+        "protoForm": "raklorii",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "we",
+      "ipa": "rakalurii",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "rakalurii",
+      "steps": []
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0018",
+        "ipa": "pinal",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "pinal",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "you (pl)",
+      "ipa": "pinal",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "pinal",
+      "steps": []
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "cmp:r0011+r0019",
+        "ipa": "rekma",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "rekma",
+        "protoStage": "lhicurai"
+      },
+      "gloss": "they",
+      "ipa": "rekama",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "rekama",
+      "steps": [
+        "a epenthesis in the cluster km"
+      ]
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0047+AUG",
+        "ipa": "kaʒarawudaru",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 4,
+        "protoForm": "kakarawotaru",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "woman",
+      "ipa": "kaʒarawudaru",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "kazharawudaru",
+      "steps": []
+    },
+    {
+      "domain": "society",
+      "from": {
+        "entry": "loan:h-057:r0678",
+        "ipa": "ekapal",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "ekapal",
+        "protoStage": "lhicurai"
+      },
+      "gloss": "person",
+      "ipa": "ekapal",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ekapal",
+      "steps": []
+    },
+    {
+      "domain": "kinship",
+      "from": {
+        "entry": "r0025",
+        "ipa": "uwa",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 5,
+        "protoForm": "θosa",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "child",
+      "ipa": "uwa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "uwa",
+      "steps": []
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "cmp:r0244+r0040",
+        "ipa": "para",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 2,
+        "protoForm": "nupara",
+        "protoStage": "sakernlesi"
+      },
+      "gloss": "dog",
+      "ipa": "para",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "para",
+      "steps": []
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0041",
+        "ipa": "ta",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "ta",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "fish",
+      "ipa": "ta",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ta",
+      "steps": []
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "loan:h-057:r0145+DIM",
+        "ipa": "aljo",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "aljo",
+        "protoStage": "lhicurai"
+      },
+      "gloss": "water",
+      "ipa": "aljo",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "alyo",
+      "steps": []
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": null,
+        "ipa": "rerəʈi",
+        "language": "a forager-246 language (sim-30731)",
+        "name": "a forager-246 language (sim-30731)",
+        "note": "invented on the sounds of Anymnan (the substrate has no words in the project)"
+      },
+      "gloss": "fire",
+      "ipa": "rereki",
+      "pos": "n",
+      "source": "substrate-invented",
+      "spelling": "rereki",
+      "steps": [
+        "ə > e",
+        "ʈ > k"
+      ]
+    },
+    {
+      "domain": "dwelling",
+      "from": {
+        "entry": null,
+        "ipa": "niʈut͡ʃa",
+        "language": "a forager-246 language (sim-30731)",
+        "name": "a forager-246 language (sim-30731)",
+        "note": "invented on the sounds of Anymnan (the substrate has no words in the project)"
+      },
+      "gloss": "house",
+      "ipa": "nikuʒa",
+      "pos": "n",
+      "source": "substrate-invented",
+      "spelling": "nikuzha",
+      "steps": [
+        "ʈ > k",
+        "t͡ʃ > ʒ"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0033",
+        "ipa": "dara",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 2,
+        "protoForm": "dar",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "big",
+      "ipa": "dara",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "dara",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0196",
+        "ipa": "buno",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 4,
+        "protoForm": "vonos",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "good",
+      "ipa": "buno",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "buno",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0044+ADJDIM",
+        "ipa": "de",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 3,
+        "protoForm": "deʃa",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "small",
+      "ipa": "de",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "de",
+      "steps": []
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0249~bird",
+        "ipa": "daruwamo",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 3,
+        "protoForm": "druwamos",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "bird",
+      "ipa": "daruwamo",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "daruwamo",
+      "steps": []
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": null,
+        "ipa": "ɳori",
+        "language": "a forager-246 language (sim-30731)",
+        "name": "a forager-246 language (sim-30731)",
+        "note": "invented on the sounds of Anymnan (the substrate has no words in the project)"
+      },
+      "gloss": "and",
+      "ipa": "nori",
+      "pos": "conj",
+      "source": "substrate-invented",
+      "spelling": "nori",
+      "steps": [
+        "ɳ > n"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0208",
+        "ipa": "lja",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 5,
+        "protoForm": "lihaʃu",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "in",
+      "ipa": "laja",
+      "pos": "adp",
+      "source": "lexifier",
+      "spelling": "laya",
+      "steps": [
+        "a epenthesis in the cluster lj"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0223",
+        "ipa": "kati",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 5,
+        "protoForm": "kesarti",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "at",
+      "ipa": "kati",
+      "pos": "adp",
+      "source": "lexifier",
+      "spelling": "kati",
+      "steps": []
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0220",
+        "ipa": "nũmawimu",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 3,
+        "protoForm": "numwimo",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "with",
+      "ipa": "numawimu",
+      "pos": "adp",
+      "source": "lexifier",
+      "spelling": "numawimu",
+      "steps": [
+        "ũ > u (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0748",
+        "ipa": "muɡu",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 2,
+        "protoForm": "moku",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "for",
+      "ipa": "muku",
+      "pos": "adp",
+      "source": "lexifier",
+      "spelling": "muku",
+      "steps": [
+        "ɡ > k"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": null,
+        "ipa": "pata",
+        "language": "a forager-246 language (sim-30731)",
+        "name": "a forager-246 language (sim-30731)",
+        "note": "invented on the sounds of Anymnan (the substrate has no words in the project)"
+      },
+      "gloss": "who",
+      "ipa": "pata",
+      "pos": "interrog",
+      "source": "substrate-invented",
+      "spelling": "pata",
+      "steps": []
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "cmp:r0223+r0021",
+        "ipa": "katju",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "what",
+      "ipa": "katuju",
+      "pos": "interrog",
+      "source": "lexifier",
+      "spelling": "katuyu",
+      "steps": [
+        "u epenthesis in the cluster tj"
+      ]
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0003",
+        "ipa": "idakararu",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 2,
+        "protoForm": "idakraro",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "where",
+      "ipa": "idakararu",
+      "pos": "interrog",
+      "source": "lexifier",
+      "spelling": "idakararu",
+      "steps": []
+    },
+    {
+      "domain": "time",
+      "from": {
+        "entry": "r0004",
+        "ipa": "maraʒe",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 8,
+        "protoForm": "marvakhe",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "when",
+      "ipa": "maraʒe",
+      "pos": "interrog",
+      "source": "lexifier",
+      "spelling": "marazhe",
+      "steps": []
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0000",
+        "ipa": "e",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 2,
+        "protoForm": "ʃe",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "two",
+      "ipa": "e",
+      "pos": "num",
+      "source": "lexifier",
+      "spelling": "e",
+      "steps": []
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0002",
+        "ipa": "kje",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 3,
+        "protoForm": "kise",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "one",
+      "ipa": "keje",
+      "pos": "num",
+      "source": "lexifier",
+      "spelling": "keye",
+      "steps": [
+        "e epenthesis in the cluster kj"
+      ]
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0005",
+        "ipa": "ra",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "ra",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "four",
+      "ipa": "ra",
+      "pos": "num",
+      "source": "lexifier",
+      "spelling": "ra",
+      "steps": []
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0007",
+        "ipa": "taro",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 3,
+        "protoForm": "tros",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "there",
+      "ipa": "taro",
+      "pos": "adv",
+      "source": "lexifier",
+      "spelling": "taro",
+      "steps": []
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0009",
+        "ipa": "di",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 3,
+        "protoForm": "ji",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "how",
+      "ipa": "di",
+      "pos": "interrog",
+      "source": "lexifier",
+      "spelling": "di",
+      "steps": []
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0010",
+        "ipa": "aruk",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 3,
+        "protoForm": "sarok",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "all",
+      "ipa": "aru",
+      "pos": "quant",
+      "source": "lexifier",
+      "spelling": "aru",
+      "steps": [
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0014",
+        "ipa": "ut",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 3,
+        "protoForm": "sot",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "some",
+      "ipa": "u",
+      "pos": "quant",
+      "source": "lexifier",
+      "spelling": "u",
+      "steps": [
+        "final t lost"
+      ]
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0015",
+        "ipa": "ku",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "ku",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "many",
+      "ipa": "ku",
+      "pos": "quant",
+      "source": "lexifier",
+      "spelling": "ku",
+      "steps": []
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0016",
+        "ipa": "bara",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 3,
+        "protoForm": "var",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "three",
+      "ipa": "bara",
+      "pos": "num",
+      "source": "lexifier",
+      "spelling": "bara",
+      "steps": []
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0017",
+        "ipa": "arju",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 3,
+        "protoForm": "harivuh",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "here",
+      "ipa": "arju",
+      "pos": "adv",
+      "source": "lexifier",
+      "spelling": "aryu",
+      "steps": []
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0023",
+        "ipa": "ni",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "ni",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "few",
+      "ipa": "ni",
+      "pos": "quant",
+      "source": "lexifier",
+      "spelling": "ni",
+      "steps": []
+    },
+    {
+      "domain": "kinship",
+      "from": {
+        "entry": "r0029",
+        "ipa": "nala",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 1,
+        "protoForm": "nla",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "wife",
+      "ipa": "nala",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "nala",
+      "steps": []
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0030",
+        "ipa": "wanu",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 1,
+        "protoForm": "wano",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "five",
+      "ipa": "wanu",
+      "pos": "num",
+      "source": "lexifier",
+      "spelling": "wanu",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0031",
+        "ipa": "uʒa",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 8,
+        "protoForm": "soveka",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "narrow",
+      "ipa": "uʒa",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "uzha",
+      "steps": []
+    },
+    {
+      "domain": "kinship",
+      "from": {
+        "entry": "r0032",
+        "ipa": "ararõ",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 7,
+        "protoForm": "ʃrarevon",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "father",
+      "ipa": "araro",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "araro",
+      "steps": [
+        "õ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0035",
+        "ipa": "ka",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "ka",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "thick",
+      "ipa": "ka",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "ka",
+      "steps": []
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0038",
+        "ipa": "rak",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "rak",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "man (male)",
+      "ipa": "ra",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ra",
+      "steps": [
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "kinship",
+      "from": {
+        "entry": "r0042",
+        "ipa": "trijak",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 3,
+        "protoForm": "tirivak",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "mother",
+      "ipa": "tirija",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "tiriya",
+      "steps": [
+        "i epenthesis in the cluster tr",
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "kinship",
+      "from": {
+        "entry": "r0049",
+        "ipa": "kwa",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 3,
+        "protoForm": "kwafa",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "husband",
+      "ipa": "kawa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "kawa",
+      "steps": [
+        "a epenthesis in the cluster kw"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0050",
+        "ipa": "bunu",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 2,
+        "protoForm": "vono",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "leaf",
+      "ipa": "bunu",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "bunu",
+      "steps": []
+    },
+    {
+      "domain": "tool",
+      "from": {
+        "entry": "r0055",
+        "ipa": "mi",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "mi",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "rope",
+      "ipa": "mi",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "mi",
+      "steps": []
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0065",
+        "ipa": "kili",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "kili",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "root",
+      "ipa": "kili",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "kili",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0067",
+        "ipa": "maribi",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 2,
+        "protoForm": "mripi",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "tail",
+      "ipa": "maribi",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "maribi",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0073",
+        "ipa": "ilõnararar",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 3,
+        "protoForm": "hilonrarar",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "feather",
+      "ipa": "ilonararar",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ilonararar",
+      "steps": [
+        "õ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": null,
+        "ipa": "lot͡ʃat͡ɕa",
+        "language": "a forager-246 language (sim-30731)",
+        "name": "a forager-246 language (sim-30731)",
+        "note": "invented on the sounds of Anymnan (the substrate has no words in the project)"
+      },
+      "gloss": "neck",
+      "ipa": "loʒaka",
+      "pos": "n",
+      "source": "substrate-invented",
+      "spelling": "lozhaka",
+      "steps": [
+        "t͡ʃ > ʒ",
+        "t͡ɕ > k"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": null,
+        "ipa": "dəʈa",
+        "language": "a forager-246 language (sim-30731)",
+        "name": "a forager-246 language (sim-30731)",
+        "note": "invented on the sounds of Anymnan (the substrate has no words in the project)"
+      },
+      "gloss": "liver",
+      "ipa": "deka",
+      "pos": "n",
+      "source": "substrate-invented",
+      "spelling": "deka",
+      "steps": [
+        "ə > e",
+        "ʈ > k"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0082",
+        "ipa": "baja",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 1,
+        "protoForm": "vaja",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "drink",
+      "ipa": "baja",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "baya",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": null,
+        "ipa": "t͡ʃot͡ɕo",
+        "language": "a forager-246 language (sim-30731)",
+        "name": "a forager-246 language (sim-30731)",
+        "note": "invented on the sounds of Anymnan (the substrate has no words in the project)"
+      },
+      "gloss": "suck",
+      "ipa": "ʒoko",
+      "pos": "v",
+      "source": "substrate-invented",
+      "spelling": "zhoko",
+      "steps": [
+        "t͡ʃ > ʒ",
+        "t͡ɕ > k"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0087",
+        "ipa": "raɡukara",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 3,
+        "protoForm": "rakokra",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "tongue",
+      "ipa": "rakukara",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "rakukara",
+      "steps": [
+        "ɡ > k"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0093",
+        "ipa": "ak",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 2,
+        "protoForm": "sak",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "mouth",
+      "ipa": "a",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "a",
+      "steps": [
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0098",
+        "ipa": "aruru",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 5,
+        "protoForm": "surro",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "guts",
+      "ipa": "aruru",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "aruru",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0099",
+        "ipa": "munur",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 1,
+        "protoForm": "monur",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "leg",
+      "ipa": "munur",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "munur",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": null,
+        "ipa": "t͡ɕidu",
+        "language": "a forager-246 language (sim-30731)",
+        "name": "a forager-246 language (sim-30731)",
+        "note": "invented on the sounds of Anymnan (the substrate has no words in the project)"
+      },
+      "gloss": "fly",
+      "ipa": "kidu",
+      "pos": "v",
+      "source": "substrate-invented",
+      "spelling": "kidu",
+      "steps": [
+        "t͡ɕ > k"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0108",
+        "ipa": "kawuji",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 2,
+        "protoForm": "kwoji",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "kill",
+      "ipa": "kawuji",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "kawuyi",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0110",
+        "ipa": "ledara",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 2,
+        "protoForm": "redra",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "hit",
+      "ipa": "ledara",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "ledara",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0111",
+        "ipa": "juranu",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 9,
+        "protoForm": "siʃoranu",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "lie (down)",
+      "ipa": "juranu",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "yuranu",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0112",
+        "ipa": "riruʒira",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 6,
+        "protoForm": "rirrokira",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "die",
+      "ipa": "riruʒira",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "riruzhira",
+      "steps": []
+    },
+    {
+      "domain": "perception",
+      "from": {
+        "entry": "r0117",
+        "ipa": "kuwa",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "kuwa",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "hear",
+      "ipa": "kuwa",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "kuwa",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0118",
+        "ipa": "bjut",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 5,
+        "protoForm": "vifot",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "stab",
+      "ipa": "buju",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "buyu",
+      "steps": [
+        "u epenthesis in the cluster bj",
+        "final t lost"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0123",
+        "ipa": "mebaradida",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 1,
+        "protoForm": "meparadita",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "swim",
+      "ipa": "mebaradida",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "mebaradida",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0125",
+        "ipa": "rire",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "rire",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "flow",
+      "ipa": "rire",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "rire",
+      "steps": []
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0126",
+        "ipa": "ã",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 3,
+        "protoForm": "han",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "star",
+      "ipa": "a",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "a",
+      "steps": [
+        "ã > a (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0133",
+        "ipa": "karali",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "karali",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "hold",
+      "ipa": "karali",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "karali",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0134",
+        "ipa": "manira",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "manira",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "float",
+      "ipa": "manira",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "manira",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0141",
+        "ipa": "nawa",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 7,
+        "protoForm": "nuvaθa",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "throw",
+      "ipa": "nawa",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "nawa",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0145",
+        "ipa": "tiiʒimire",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 5,
+        "protoForm": "tisikimire",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "squeeze",
+      "ipa": "tiiʒimire",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "tiizhimire",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0148",
+        "ipa": "baktareʒira",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 6,
+        "protoForm": "faktrekira",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "rub",
+      "ipa": "bakatareʒira",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "bakatarezhira",
+      "steps": [
+        "a epenthesis in the cluster kt"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": null,
+        "ipa": "duhejo",
+        "language": "a forager-246 language (sim-30731)",
+        "name": "a forager-246 language (sim-30731)",
+        "note": "invented on the sounds of Anymnan (the substrate has no words in the project)"
+      },
+      "gloss": "ash",
+      "ipa": "duʒejo",
+      "pos": "n",
+      "source": "substrate-invented",
+      "spelling": "duzheyo",
+      "steps": [
+        "h > ʒ"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": null,
+        "ipa": "nunə",
+        "language": "a forager-246 language (sim-30731)",
+        "name": "a forager-246 language (sim-30731)",
+        "note": "invented on the sounds of Anymnan (the substrate has no words in the project)"
+      },
+      "gloss": "sand",
+      "ipa": "nune",
+      "pos": "n",
+      "source": "substrate-invented",
+      "spelling": "nune",
+      "steps": [
+        "ə > e"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0164",
+        "ipa": "nuwũ",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 3,
+        "protoForm": "nowun",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "burn",
+      "ipa": "nuwu",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "nuwu",
+      "steps": [
+        "ũ > u (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0171",
+        "ipa": "benak",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 2,
+        "protoForm": "fenak",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "smoke",
+      "ipa": "bena",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "bena",
+      "steps": [
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "weather",
+      "from": {
+        "entry": "r0172",
+        "ipa": "taralikareʒa",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 4,
+        "protoForm": "tralikreka",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "fog",
+      "ipa": "taralikareʒa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "taralikarezha",
+      "steps": []
+    },
+    {
+      "domain": "colour",
+      "from": {
+        "entry": "r0173",
+        "ipa": "bãmkilu",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 3,
+        "protoForm": "vamkilo",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "red",
+      "ipa": "bamkilu",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "bamkilu",
+      "steps": [
+        "ã > a (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "weather",
+      "from": {
+        "entry": "r0174",
+        "ipa": "marii",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "marii",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "rain",
+      "ipa": "marii",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "marii",
+      "steps": []
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0177",
+        "ipa": "karuɡuʒi",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 5,
+        "protoForm": "krokuki",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "right (side)",
+      "ipa": "karukuʒi",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "karukuzhi",
+      "steps": [
+        "ɡ > k"
+      ]
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0179",
+        "ipa": "bak",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 6,
+        "protoForm": "vaθok",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "far",
+      "ipa": "ba",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "ba",
+      "steps": [
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "time",
+      "from": {
+        "entry": "r0183",
+        "ipa": "uʒĩ",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 5,
+        "protoForm": "ukin",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "day",
+      "ipa": "uʒi",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "uzhi",
+      "steps": [
+        "ĩ > i (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0184",
+        "ipa": "udaru",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 6,
+        "protoForm": "θotaroh",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "straight",
+      "ipa": "udaru",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "udaru",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": null,
+        "ipa": "ʈuwut͡ʃu",
+        "language": "a forager-246 language (sim-30731)",
+        "name": "a forager-246 language (sim-30731)",
+        "note": "invented on the sounds of Anymnan (the substrate has no words in the project)"
+      },
+      "gloss": "dull",
+      "ipa": "kuwuʒu",
+      "pos": "adj",
+      "source": "substrate-invented",
+      "spelling": "kuwuzhu",
+      "steps": [
+        "ʈ > k",
+        "t͡ʃ > ʒ"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": null,
+        "ipa": "nixʷutə",
+        "language": "a forager-246 language (sim-30731)",
+        "name": "a forager-246 language (sim-30731)",
+        "note": "invented on the sounds of Anymnan (the substrate has no words in the project)"
+      },
+      "gloss": "full",
+      "ipa": "niʒute",
+      "pos": "adj",
+      "source": "substrate-invented",
+      "spelling": "nizhute",
+      "steps": [
+        "xʷ > ʒ",
+        "ə > e"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0201",
+        "ipa": "pedĩnararuk",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 4,
+        "protoForm": "pevadinraruk",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "because",
+      "ipa": "pedinararu",
+      "pos": "conj",
+      "source": "lexifier",
+      "spelling": "pedinararu",
+      "steps": [
+        "ĩ > i (length, nasality, tone lost)",
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0203",
+        "ipa": "lira",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "lira",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "if",
+      "ipa": "lira",
+      "pos": "conj",
+      "source": "lexifier",
+      "spelling": "lira",
+      "steps": []
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0235~animal",
+        "ipa": "dainu",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 5,
+        "protoForm": "javino",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "animal",
+      "ipa": "dainu",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "dainu",
+      "steps": []
+    },
+    {
+      "domain": "time",
+      "from": {
+        "entry": "r0262~year",
+        "ipa": "tuʒa",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 4,
+        "protoForm": "toka",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "year",
+      "ipa": "tuʒa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "tuzha",
+      "steps": []
+    },
+    {
+      "domain": "speech",
+      "from": {
+        "entry": "cmp:r0127+loan:sim:superstrate:onphellan:lhicurai:1300:r0574",
+        "ipa": "riʒeni",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "riʒeni",
+        "protoStage": "lhicurai"
+      },
+      "gloss": "answer",
+      "ipa": "riʒeni",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "rizheni",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0083+DIM",
+        "ipa": "awa",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 2,
+        "protoForm": "ʃawa",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "back",
+      "ipa": "awa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "awa",
+      "steps": []
+    },
+    {
+      "domain": "perception",
+      "from": {
+        "entry": "cmp:r0124+INTENS@-1170+loan:sim:superstrate:onphellan:lhicurai:1200:r0250~bad",
+        "ipa": "kevjak",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "bad",
+      "ipa": "kevaja",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "kevaya",
+      "steps": [
+        "a epenthesis in the cluster vj",
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0051+DIM",
+        "ipa": "aka",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 2,
+        "protoForm": "saksa",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "bark",
+      "ipa": "aka",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "aka",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "cmp:r0059+COLL+r0097+DIM@1268",
+        "ipa": "tja",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "tja",
+        "protoStage": "lhicurai"
+      },
+      "gloss": "belly",
+      "ipa": "taja",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "taya",
+      "steps": [
+        "a epenthesis in the cluster tj"
+      ]
+    },
+    {
+      "domain": "colour",
+      "from": {
+        "entry": "r0191+ADJDIM@-486",
+        "ipa": "drajara",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 2,
+        "protoForm": "drajarʃa",
+        "protoStage": "lhicurai"
+      },
+      "gloss": "black",
+      "ipa": "darajara",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "darayara",
+      "steps": [
+        "a epenthesis in the cluster dr"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0068+DIM@-2782",
+        "ipa": "alija",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "alija",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "blood",
+      "ipa": "alija",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "aliya",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0086+INTENS",
+        "ipa": "kunii",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 4,
+        "protoForm": "ksonivi",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "blow",
+      "ipa": "kunii",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "kunii",
+      "steps": []
+    },
+    {
+      "domain": "colour",
+      "from": {
+        "entry": "cmp:r0165~blue+r0165~blue",
+        "ipa": "dudu",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "dudu",
+        "protoStage": "lhicurai"
+      },
+      "gloss": "blue",
+      "ipa": "dudu",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "dudu",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "cmp:r0053+r0074+DIM@-2750",
+        "ipa": "wura",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "wura",
+        "protoStage": "sakernlesi"
+      },
+      "gloss": "bone",
+      "ipa": "wura",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "wura",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0096+DIM@-2637",
+        "ipa": "reʒaʒa",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 2,
+        "protoForm": "reɡaɡa",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "breast",
+      "ipa": "reʒaʒa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "rezhazha",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0091+INTENS@-1300",
+        "ipa": "dĩvi",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "dĩvi",
+        "protoStage": "lhicurai"
+      },
+      "gloss": "breathe",
+      "ipa": "divi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "divi",
+      "steps": [
+        "ĩ > i (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "trade",
+      "from": {
+        "entry": "cmp:r0289+loan:h-057:r0282",
+        "ipa": "kebwi",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "buy",
+      "ipa": "kebiwi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "kebiwi",
+      "steps": [
+        "i epenthesis in the cluster bw"
+      ]
+    },
+    {
+      "domain": "speech",
+      "from": {
+        "entry": null,
+        "ipa": "luwə",
+        "language": "a forager-246 language (sim-30731)",
+        "name": "a forager-246 language (sim-30731)",
+        "note": "invented on the sounds of Anymnan (the substrate has no words in the project)"
+      },
+      "gloss": "call",
+      "ipa": "luwe",
+      "pos": "v",
+      "source": "substrate-invented",
+      "spelling": "luwe",
+      "steps": [
+        "ə > e"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": null,
+        "ipa": "t͡ɕinope",
+        "language": "a forager-246 language (sim-30731)",
+        "name": "a forager-246 language (sim-30731)",
+        "note": "invented on the sounds of Anymnan (the substrate has no words in the project)"
+      },
+      "gloss": "correct",
+      "ipa": "kinope",
+      "pos": "adj",
+      "source": "substrate-invented",
+      "spelling": "kinope",
+      "steps": [
+        "t͡ɕ > k"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0114+INTENS",
+        "ipa": "rwi",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 2,
+        "protoForm": "ruvi",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "cut",
+      "ipa": "riwi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "riwi",
+      "steps": [
+        "i epenthesis in the cluster rw"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0107+INTENS@-2589",
+        "ipa": "kalwi",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 4,
+        "protoForm": "kluvovi",
+        "protoStage": "sakernlesi"
+      },
+      "gloss": "dig",
+      "ipa": "kalwi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "kalwi",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0188+ADJDIM@-551",
+        "ipa": "wa",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 3,
+        "protoForm": "ljuʃa",
+        "protoStage": "lhicurai"
+      },
+      "gloss": "dirty",
+      "ipa": "wa",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "wa",
+      "steps": []
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0168+DIM",
+        "ipa": "urija",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 1,
+        "protoForm": "orija",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "dust",
+      "ipa": "urija",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "uriya",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "cmp:r0093+r0061+DIM@1297",
+        "ipa": "aknalka",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "aknalka",
+        "protoStage": "lhicurai"
+      },
+      "gloss": "ear",
+      "ipa": "akanalka",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "akanalka",
+      "steps": [
+        "a epenthesis in the cluster kn"
+      ]
+    },
+    {
+      "domain": "food",
+      "from": {
+        "entry": "r0054+AUG",
+        "ipa": "naluru",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 2,
+        "protoForm": "nloru",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "egg",
+      "ipa": "naluru",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "naluru",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0070+DIM@-1495",
+        "ipa": "baʒitarja",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 1,
+        "protoForm": "vaʒitarja",
+        "protoStage": "sakernlesi"
+      },
+      "gloss": "eye",
+      "ipa": "baʒitarja",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "bazhitarya",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "cmp:r0251+loan:sim:superstrate:onphellan:lhicurai:1300:r0135",
+        "ipa": "ruki",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "ruki",
+        "protoStage": "lhicurai"
+      },
+      "gloss": "fall",
+      "ipa": "ruki",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "ruki",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0066+DIM",
+        "ipa": "amera",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 2,
+        "protoForm": "ʃamera",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "fat",
+      "ipa": "amera",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "amera",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0713+cmp:r0115+r0116+INTENS@-2540",
+        "ipa": "petʒe",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "fight",
+      "ipa": "peteʒe",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "petezhe",
+      "steps": [
+        "e epenthesis in the cluster tʒ"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0078+DIM@-1463",
+        "ipa": "dena",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 1,
+        "protoForm": "ʒena",
+        "protoStage": "sakernlesi"
+      },
+      "gloss": "fingernail",
+      "ipa": "dena",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "dena",
+      "steps": []
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": null,
+        "ipa": "daɳukʷa",
+        "language": "a forager-246 language (sim-30731)",
+        "name": "a forager-246 language (sim-30731)",
+        "note": "invented on the sounds of Anymnan (the substrate has no words in the project)"
+      },
+      "gloss": "flower",
+      "ipa": "danuka",
+      "pos": "n",
+      "source": "substrate-invented",
+      "spelling": "danuka",
+      "steps": [
+        "ɳ > n",
+        "kʷ > k"
+      ]
+    },
+    {
+      "domain": "food",
+      "from": {
+        "entry": "cmp:loan:sim:superstrate:onphellan:lhicurai:1200:r0052+PRIV+loan:h-057:loan:h-032:r0660",
+        "ipa": "kjala",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "kjala",
+        "protoStage": "lhicurai"
+      },
+      "gloss": "food",
+      "ipa": "kajala",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "kayala",
+      "steps": [
+        "a epenthesis in the cluster kj"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "cmp:r0064+DIM@-2815+r0081+DIM@-2702",
+        "ipa": "bãvjãntara",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 2,
+        "protoForm": "vãvjãntra",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "foot",
+      "ipa": "bavajantara",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "bavayantara",
+      "steps": [
+        "ã > a (length, nasality, tone lost)",
+        "ã > a (length, nasality, tone lost)",
+        "a epenthesis in the cluster vj"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0062+DIM",
+        "ipa": "marwa",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 8,
+        "protoForm": "morveθa",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "forest",
+      "ipa": "marwa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "marwa",
+      "steps": []
+    },
+    {
+      "domain": "weather",
+      "from": {
+        "entry": "r0138+INTENS@-1040",
+        "ipa": "wumuvi",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "wumuvi",
+        "protoStage": "lhicurai"
+      },
+      "gloss": "freeze",
+      "ipa": "wumuvi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "wumuvi",
+      "steps": []
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0058+COLL",
+        "ipa": "lukawa",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 5,
+        "protoForm": "lokwofa",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "fruit",
+      "ipa": "lukawa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "lukawa",
+      "steps": []
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0063+COLL",
+        "ipa": "tija",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 5,
+        "protoForm": "tisifa",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "grass",
+      "ipa": "tija",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "tiya",
+      "steps": []
+    },
+    {
+      "domain": "colour",
+      "from": {
+        "entry": "cmp:r0165~blue+r0165",
+        "ipa": "dudu",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "dudu",
+        "protoStage": "lhicurai"
+      },
+      "gloss": "green",
+      "ipa": "dudu",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "dudu",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0071+DIM",
+        "ipa": "duʒa",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 3,
+        "protoForm": "duka",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "hair",
+      "ipa": "duʒa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "duzha",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0085+DIM",
+        "ipa": "bara",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 6,
+        "protoForm": "napaʃura",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "hand",
+      "ipa": "bara",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "bara",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0056+DIM@-2863",
+        "ipa": "kija",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 2,
+        "protoForm": "ksija",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "head",
+      "ipa": "kija",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "kiya",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0090+DIM@-1333",
+        "ipa": "tarulja",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "tarulja",
+        "protoStage": "sakernlesi"
+      },
+      "gloss": "heart",
+      "ipa": "tarulja",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "tarulya",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:r0036+ABSTRACT+r0045+ADJDIM@-1821",
+        "ipa": "lwakʒãmarija",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 1,
+        "protoForm": "lawakuʒãmarija",
+        "protoStage": "lhicurai"
+      },
+      "gloss": "heavy",
+      "ipa": "lawakaʒamarija",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "lawakazhamariya",
+      "steps": [
+        "ã > a (length, nasality, tone lost)",
+        "a epenthesis in the cluster lw",
+        "a epenthesis in the cluster kʒ"
+      ]
+    },
+    {
+      "domain": "dwelling",
+      "from": {
+        "entry": "cmp:loan:sim:superstrate:onphellan:lhicurai:1300:r0273+r0695",
+        "ipa": "mari",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "mari",
+        "protoStage": "lhicurai"
+      },
+      "gloss": "home",
+      "ipa": "mari",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "mari",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0053+COLL",
+        "ipa": "wu",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 4,
+        "protoForm": "wofa",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "horn",
+      "ipa": "wu",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "wu",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0115+INTENS",
+        "ipa": "etvi",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 2,
+        "protoForm": "ʃetvi",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "hunt",
+      "ipa": "etivi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "etivi",
+      "steps": [
+        "i epenthesis in the cluster tv"
+      ]
+    },
+    {
+      "domain": "weather",
+      "from": {
+        "entry": "r0153+AUG@-909",
+        "ipa": "uʒiju",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "uʒiju",
+        "protoStage": "sakernlesi"
+      },
+      "gloss": "ice",
+      "ipa": "uʒiju",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "uzhiyu",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0095+COLL",
+        "ipa": "rudakva",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 3,
+        "protoForm": "rotakfa",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "knee",
+      "ipa": "rudakava",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "rudakava",
+      "steps": [
+        "a epenthesis in the cluster kv"
+      ]
+    },
+    {
+      "domain": "time",
+      "from": {
+        "entry": "cmp:loan:h-057:r0250+r0703",
+        "ipa": "ai",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "late",
+      "ipa": "ai",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "ai",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0079+INTENS",
+        "ipa": "wi",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 3,
+        "protoForm": "mihuvi",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "laugh",
+      "ipa": "wi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "wi",
+      "steps": []
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0192+ADJDIM",
+        "ipa": "kija",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 4,
+        "protoForm": "kiviʃa",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "left (side)",
+      "ipa": "kija",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "kiya",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0036+ADJDIM@-1919",
+        "ipa": "lwa",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 3,
+        "protoForm": "lwaʃaʃa",
+        "protoStage": "lhicurai"
+      },
+      "gloss": "long",
+      "ipa": "lawa",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "lawa",
+      "steps": [
+        "a epenthesis in the cluster lw"
+      ]
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": null,
+        "ipa": "ruhi",
+        "language": "a forager-246 language (sim-30731)",
+        "name": "a forager-246 language (sim-30731)",
+        "note": "invented on the sounds of Anymnan (the substrate has no words in the project)"
+      },
+      "gloss": "louse",
+      "ipa": "ruʒi",
+      "pos": "n",
+      "source": "substrate-invented",
+      "spelling": "ruzhi",
+      "steps": [
+        "h > ʒ"
+      ]
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "cmp:r0022+r0027+DIM@814",
+        "ipa": "rʒalja",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 1,
+        "protoForm": "raʒalja",
+        "protoStage": "lhicurai"
+      },
+      "gloss": "man (human)",
+      "ipa": "raʒalja",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "razhalya",
+      "steps": [
+        "a epenthesis in the cluster rʒ"
+      ]
+    },
+    {
+      "domain": "food",
+      "from": {
+        "entry": "r0057+DIM",
+        "ipa": "dlakara",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 7,
+        "protoForm": "rikalkara",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "meat",
+      "ipa": "dalakara",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "dalakara",
+      "steps": [
+        "a epenthesis in the cluster dl"
+      ]
+    },
+    {
+      "domain": "speech",
+      "from": {
+        "entry": "cmp:loan:sim:superstrate:onphellan:lhicurai:1200:r0202+DIM@77+loan:sim:superstrate:onphellan:lhicurai:1300:r0679",
+        "ipa": "tjitri",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "tjitri",
+        "protoStage": "lhicurai"
+      },
+      "gloss": "music",
+      "ipa": "tijitiri",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "tiyitiri",
+      "steps": [
+        "i epenthesis in the cluster tj",
+        "i epenthesis in the cluster tr"
+      ]
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0176+ADJDIM@-2266",
+        "ipa": "djare",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 6,
+        "protoForm": "ɡjareʃʃa",
+        "protoStage": "sakernlesi"
+      },
+      "gloss": "near",
+      "ipa": "dajare",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "dayare",
+      "steps": [
+        "a epenthesis in the cluster dj"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0185+ADJDIM@-2250",
+        "ipa": "bjukaiwwa",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 6,
+        "protoForm": "vjokkaiwoʃa",
+        "protoStage": "sakernlesi"
+      },
+      "gloss": "new",
+      "ipa": "bujukaiwa",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "buyukaiwa",
+      "steps": [
+        "ww > w",
+        "u epenthesis in the cluster bj"
+      ]
+    },
+    {
+      "domain": "time",
+      "from": {
+        "entry": "r0189+COLL+DIM@1212",
+        "ipa": "narwa",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "narwa",
+        "protoStage": "lhicurai"
+      },
+      "gloss": "night",
+      "ipa": "narwa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "narwa",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0064+DIM@-2815",
+        "ipa": "bã",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 1,
+        "protoForm": "vã",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "nose",
+      "ipa": "ba",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ba",
+      "steps": [
+        "ã > a (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0012+ADJDIM@-2992",
+        "ipa": "pura",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 3,
+        "protoForm": "purãʃa",
+        "protoStage": "sakernlesi"
+      },
+      "gloss": "other",
+      "ipa": "pura",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "pura",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0147+INTENS@1070",
+        "ipa": "bãnarakulvi",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "play",
+      "ipa": "banarakulvi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "banarakulvi",
+      "steps": [
+        "ã > a (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "speech",
+      "from": {
+        "entry": "cmp:loan:sim:superstrate:onphellan:lhicurai:1200:r0202+DIM@77+r0743",
+        "ipa": "tjitmu",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "please",
+      "ipa": "tijitumu",
+      "pos": "part",
+      "source": "lexifier",
+      "spelling": "tiyitumu",
+      "steps": [
+        "i epenthesis in the cluster tj",
+        "u epenthesis in the cluster tm"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": null,
+        "ipa": "het͡ɕujə",
+        "language": "a forager-246 language (sim-30731)",
+        "name": "a forager-246 language (sim-30731)",
+        "note": "invented on the sounds of Anymnan (the substrate has no words in the project)"
+      },
+      "gloss": "pull",
+      "ipa": "ʒekuje",
+      "pos": "v",
+      "source": "substrate-invented",
+      "spelling": "zhekuye",
+      "steps": [
+        "h > ʒ",
+        "t͡ɕ > k",
+        "ə > e"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0135+INTENS@-1105",
+        "ipa": "lĩmaravi",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 3,
+        "protoForm": "lĩmaraʃavi",
+        "protoStage": "lhicurai"
+      },
+      "gloss": "push",
+      "ipa": "limaravi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "limaravi",
+      "steps": [
+        "ĩ > i (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:r0197+ADJDIM+loan:h-057:loan:h-032:r0742",
+        "ipa": "kawa",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "quiet",
+      "ipa": "kawa",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "kawa",
+      "steps": []
+    },
+    {
+      "domain": "agriculture",
+      "from": {
+        "entry": "cmp:loan:sim:superstrate:onphellan:lhicurai:1200:r0244+r0245",
+        "ipa": "muka",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "muka",
+        "protoStage": "lhicurai"
+      },
+      "gloss": "rice",
+      "ipa": "muka",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "muka",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0182+ADJDIM@1155",
+        "ipa": "arwa",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "round",
+      "ipa": "arwa",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "arwa",
+      "steps": []
+    },
+    {
+      "domain": "food",
+      "from": {
+        "entry": "loan:h-057:r0172+COLL",
+        "ipa": "aluk",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "aluk",
+        "protoStage": "lhicurai"
+      },
+      "gloss": "salt",
+      "ipa": "alu",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "alu",
+      "steps": [
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0113+INTENS@1013",
+        "ipa": "karuʒavi",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "scratch",
+      "ipa": "karuʒavi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "karuzhavi",
+      "steps": []
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": null,
+        "ipa": "t͡ʃələ",
+        "language": "a forager-246 language (sim-30731)",
+        "name": "a forager-246 language (sim-30731)",
+        "note": "invented on the sounds of Anymnan (the substrate has no words in the project)"
+      },
+      "gloss": "sea",
+      "ipa": "ʒele",
+      "pos": "n",
+      "source": "substrate-invented",
+      "spelling": "zhele",
+      "steps": [
+        "t͡ʃ > ʒ",
+        "ə > e",
+        "ə > e"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "cmp:r0065+cmp:r0072+PRIV+r0072+DIM",
+        "ipa": "kiljara",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "kiljara",
+        "protoStage": "sakernlesi"
+      },
+      "gloss": "seed",
+      "ipa": "kiljara",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "kilyara",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0131+INTENS@-2444",
+        "ipa": "iʒi",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 4,
+        "protoForm": "iɡevi",
+        "protoStage": "sakernlesi"
+      },
+      "gloss": "sew",
+      "ipa": "iʒi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "izhi",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0178+ADJDIM@1126",
+        "ipa": "kura",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "sharp",
+      "ipa": "kura",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "kura",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0028+ADJDIM@843",
+        "ipa": "awja",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "short",
+      "ipa": "awaja",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "awaya",
+      "steps": [
+        "a epenthesis in the cluster wj"
+      ]
+    },
+    {
+      "domain": "speech",
+      "from": {
+        "entry": "cmp:r0592+r0142",
+        "ipa": "wkija",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 1,
+        "protoForm": "wakija",
+        "protoStage": "lhicurai"
+      },
+      "gloss": "sing",
+      "ipa": "wikija",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "wikiya",
+      "steps": [
+        "i epenthesis in the cluster wk"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "cmp:r0076+PLACE+r0059+DIM",
+        "ipa": "ikruta",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 3,
+        "protoForm": "ikrota",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "skin",
+      "ipa": "ikuruta",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ikuruta",
+      "steps": [
+        "u epenthesis in the cluster kr"
+      ]
+    },
+    {
+      "domain": "perception",
+      "from": {
+        "entry": "r0106+INTENS@-1267",
+        "ipa": "ridikvi",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "ridikvi",
+        "protoStage": "lhicurai"
+      },
+      "gloss": "smell",
+      "ipa": "ridikivi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "ridikivi",
+      "steps": [
+        "i epenthesis in the cluster kv"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:r0033+r0195+ADJDIM@-2218",
+        "ipa": "drawa",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 1,
+        "protoForm": "darawa",
+        "protoStage": "lhicurai"
+      },
+      "gloss": "smooth",
+      "ipa": "darawa",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "darawa",
+      "steps": [
+        "a epenthesis in the cluster dr"
+      ]
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0034+DIM@-2976",
+        "ipa": "malura",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 2,
+        "protoForm": "mlora",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "snake",
+      "ipa": "malura",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "malura",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0075+INTENS@-2734",
+        "ipa": "rubwi",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 3,
+        "protoForm": "robovi",
+        "protoStage": "sakernlesi"
+      },
+      "gloss": "spit",
+      "ipa": "rubiwi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "rubiwi",
+      "steps": [
+        "i epenthesis in the cluster bw"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": null,
+        "ipa": "titime",
+        "language": "a forager-246 language (sim-30731)",
+        "name": "a forager-246 language (sim-30731)",
+        "note": "invented on the sounds of Anymnan (the substrate has no words in the project)"
+      },
+      "gloss": "split",
+      "ipa": "titime",
+      "pos": "v",
+      "source": "substrate-invented",
+      "spelling": "titime",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0104+INTENS@-2605",
+        "ipa": "bekalavi",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 4,
+        "protoForm": "veklaʃvi",
+        "protoStage": "sakernlesi"
+      },
+      "gloss": "stand",
+      "ipa": "bekalavi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "bekalavi",
+      "steps": []
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0052+AUG",
+        "ipa": "raidjudu",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 3,
+        "protoForm": "ravitivudu",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "stick",
+      "ipa": "raidujudu",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "raiduyudu",
+      "steps": [
+        "u epenthesis in the cluster dj"
+      ]
+    },
+    {
+      "domain": "food",
+      "from": {
+        "entry": "cmp:loan:sim:superstrate:onphellan:lhicurai:1200:r0152+loan:sim:superstrate:anymnan:lhicurai:1400:r0915",
+        "ipa": "ʒatip",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "ʒatip",
+        "protoStage": "lhicurai"
+      },
+      "gloss": "sugar",
+      "ipa": "ʒati",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "zhati",
+      "steps": [
+        "final p lost"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0132+DIM@-1137",
+        "ipa": "riida",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "riida",
+        "protoStage": "sakernlesi"
+      },
+      "gloss": "sun",
+      "ipa": "riida",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "riida",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0143+INTENS@-2411",
+        "ipa": "rakalakvi",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 2,
+        "protoForm": "rakklakvi",
+        "protoStage": "sakernlesi"
+      },
+      "gloss": "swell",
+      "ipa": "rakalakivi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "rakalakivi",
+      "steps": [
+        "i epenthesis in the cluster kv"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0039+ADJDIM@-1886",
+        "ipa": "udariradurwa",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 3,
+        "protoForm": "udariraduruʃa",
+        "protoStage": "lhicurai"
+      },
+      "gloss": "thin",
+      "ipa": "udariradurwa",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "udariradurwa",
+      "steps": []
+    },
+    {
+      "domain": "cognition",
+      "from": {
+        "entry": "cmp:loan:sim:superstrate:onphellan:lhicurai:1300:r0103+AGENT+r0680",
+        "ipa": "tipi",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "tipi",
+        "protoStage": "lhicurai"
+      },
+      "gloss": "thing",
+      "ipa": "tipi",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "tipi",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0149+INTENS@-2379",
+        "ipa": "irekvi",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 2,
+        "protoForm": "ʃirekvi",
+        "protoStage": "sakernlesi"
+      },
+      "gloss": "tie",
+      "ipa": "irekivi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "irekivi",
+      "steps": [
+        "i epenthesis in the cluster kv"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0089+DIM@-2669",
+        "ipa": "laʒawa",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 3,
+        "protoForm": "laɡwa",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "tooth",
+      "ipa": "laʒawa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "lazhawa",
+      "steps": []
+    },
+    {
+      "domain": "society",
+      "from": {
+        "entry": "cmp:loan:sim:superstrate:onphellan:lhicurai:1200:r0224+loan:sim:superstrate:onphellan:lhicurai:1300:r0654",
+        "ipa": "tnika",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "tnika",
+        "protoStage": "lhicurai"
+      },
+      "gloss": "town",
+      "ipa": "tinika",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "tinika",
+      "steps": [
+        "i epenthesis in the cluster tn"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0060+AUG",
+        "ipa": "kimanu",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "kimanu",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "tree",
+      "ipa": "kimanu",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "kimanu",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:loan:h-057:loan:h-032:r0115+INSTRUMENT+r0688",
+        "ipa": "ruwka",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "try",
+      "ipa": "ruwaka",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "ruwaka",
+      "steps": [
+        "a epenthesis in the cluster wk"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0144+INTENS",
+        "ipa": "driwi",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 8,
+        "protoForm": "kakiruvi",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "turn",
+      "ipa": "diriwi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "diriwi",
+      "steps": [
+        "i epenthesis in the cluster dr"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0088+INTENS",
+        "ipa": "arari",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 7,
+        "protoForm": "θarrevi",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "vomit",
+      "ipa": "arari",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "arari",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0105+INTENS",
+        "ipa": "nãnawi",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 4,
+        "protoForm": "nanuvi",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "walk",
+      "ipa": "nanawi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "nanawi",
+      "steps": [
+        "ã > a (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:r0033+r0180+ADJDIM@1325",
+        "ipa": "drarma",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "warm",
+      "ipa": "dararma",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "dararma",
+      "steps": [
+        "a epenthesis in the cluster dr"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0129+INTENS",
+        "ipa": "kawjuvi",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 7,
+        "protoForm": "kwisoʃvi",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "wash",
+      "ipa": "kawujuvi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "kawuyuvi",
+      "steps": [
+        "u epenthesis in the cluster wj"
+      ]
+    },
+    {
+      "domain": "colour",
+      "from": {
+        "entry": "cmp:r0165+r0150",
+        "ipa": "du",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 4,
+        "protoForm": "dosu",
+        "protoStage": "sakernlesi"
+      },
+      "gloss": "white",
+      "ipa": "du",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "du",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0043+ADJDIM@-2944",
+        "ipa": "draka",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 7,
+        "protoForm": "ɡarkaʃa",
+        "protoStage": "sakernlesi"
+      },
+      "gloss": "wide",
+      "ipa": "daraka",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "daraka",
+      "steps": [
+        "a epenthesis in the cluster dr"
+      ]
+    },
+    {
+      "domain": "weather",
+      "from": {
+        "entry": "cmp:r0155+r0167",
+        "ipa": "ijapu",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "ijapu",
+        "protoStage": "sakernlesi"
+      },
+      "gloss": "wind",
+      "ipa": "ijapu",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "iyapu",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "cmp:r0071+r0077+AUG@-2718",
+        "ipa": "dukku",
+        "language": "lhicurai",
+        "name": "Lhicurai",
+        "parentSteps": 0,
+        "protoForm": "dukku",
+        "protoStage": "sakernlesi"
+      },
+      "gloss": "wing",
+      "ipa": "duku",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "duku",
+      "steps": [
+        "kk > k"
+      ]
+    }
+  ],
+  "x": 159.89285278320312,
+  "y": 254.92857360839844
+}

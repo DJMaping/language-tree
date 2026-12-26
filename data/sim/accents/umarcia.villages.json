@@ -1,0 +1,125 @@
+{
+ "country": "Umarcia",
+ "language": "alqiran",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "Yękhwlohryia",
+   "ipa": "jɛxʷlo̞rʲia",
+   "meaning": "without wind bridge",
+   "rank": 2,
+   "population": 1.43,
+   "lon": -33.418,
+   "lat": 0.175
+  },
+  {
+   "name": "'iryaa",
+   "ipa": "ʔirʲaa",
+   "meaning": "Plagn city",
+   "rank": 3,
+   "population": 0.953,
+   "lon": -31.007,
+   "lat": -1.327
+  },
+  {
+   "name": "Ulahfox",
+   "ipa": "ulahfoɕ",
+   "meaning": "little cow garden",
+   "rank": 4,
+   "population": 0.715,
+   "lon": -35.278,
+   "lat": -3.782
+  },
+  {
+   "name": "Ukhworyihi",
+   "ipa": "uxʷorʲihi",
+   "meaning": "great willow house",
+   "rank": 5,
+   "population": 0.572,
+   "lon": -33.618,
+   "lat": -1.352
+  },
+  {
+   "name": "Woryiryafi",
+   "ipa": "worʲirʲafi",
+   "meaning": "weakness fence",
+   "rank": 6,
+   "population": 0.477,
+   "lon": -28.194,
+   "lat": -0.314
+  },
+  {
+   "name": "'wa'ufryia",
+   "ipa": "ʔwaʔufrʲia",
+   "meaning": "naturalness bridge",
+   "rank": 7,
+   "population": 0.409,
+   "lon": -33.822,
+   "lat": -3.715
+  },
+  {
+   "name": "Ryaa",
+   "ipa": "rʲaa",
+   "meaning": "city",
+   "rank": 8,
+   "population": 0.357,
+   "lon": -26.621,
+   "lat": 0.623
+  },
+  {
+   "name": "Xirohfox",
+   "ipa": "ɕiro̞foɕ",
+   "meaning": "Arechi garden",
+   "rank": 9,
+   "population": 0.318,
+   "lon": -35.227,
+   "lat": -2.435
+  },
+  {
+   "name": "Rëryęfaryihi",
+   "ipa": "rərʲɛfarʲihi",
+   "meaning": "pale house",
+   "rank": 10,
+   "population": 0.286,
+   "lon": -35.123,
+   "lat": 0.974
+  },
+  {
+   "name": "Ryakhwokhi",
+   "ipa": "rʲaxʷokʰi",
+   "meaning": "eagle temple",
+   "rank": 11,
+   "population": 0.26,
+   "lon": -30.875,
+   "lat": -2.809
+  },
+  {
+   "name": "Ulyafox",
+   "ipa": "ulʲafoɕ",
+   "meaning": "little cow garden",
+   "rank": 12,
+   "population": 0.238,
+   "lon": -32.948,
+   "lat": -2.361
+  },
+  {
+   "name": "Xamyiryoryih",
+   "ipa": "ɕamʲirʲorʲih",
+   "meaning": "breeze bridge",
+   "rank": 13,
+   "population": 0.22,
+   "lon": -31.592,
+   "lat": -0.223
+  },
+  {
+   "name": "Ryafi",
+   "ipa": "rʲafi",
+   "meaning": "fence",
+   "rank": 14,
+   "population": 0.204,
+   "lon": -29.277,
+   "lat": -1.8
+  }
+ ]
+}

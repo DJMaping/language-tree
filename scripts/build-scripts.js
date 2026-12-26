@@ -3,6 +3,10 @@
  * step 3: the Alzurian line end to end, for DJ to judge).
  *
  *   node scripts/build-scripts.js          -> data/scripts.json
+ *   node scripts/build-scripts.js --only nemila[,...]
+ *                                          put these stages into data/scripts.json and leave every other as it is
+ *                                          (the scripts are kept while the words change, data/scripts-keep.json);
+ *                                          a stage's parents must be in the list too
  *
  * Each stage is the stage before it under a few dated changes to its shapes
  * (js/engine/script/evolve.js) or a new people taking it up by the first
@@ -386,6 +390,24 @@ const DAHEN = [
         changes: [['print', 'the full forms kept in the modern face: Sanagara did not cut its signs down as Dahe did', 'Taiwan and Hong Kong kept the traditional characters; Japan cut only a few']] },
 ];
 
+/**
+ * The sixth invention: Nemila (DJ, 22 Dec 2026, "Yes, Nemila from about
+ * 1150"), the script Iainoan had before Passonin, named with the language's
+ * own word for writing. A people with no scripted neighbour draws its own,
+ * word-signs that also stand for syllables, cut in wood and stone for the
+ * temples and the tribute, as the Maya script and Rongorongo were. Tavalan
+ * rule ends it: Kallimethra brings Passonin from 1440, the two are written
+ * side by side, and the last Nemila is cut about 1590 (`until`), as the last
+ * Maya books were written some generations after the conquest.
+ */
+const NEMILA = [
+    { id: 'nemila', name: 'Nemila script', year: 1150, until: 1590, lang: 'iainoan', op: 'invent', type: 'logosyllabic', ductus: 'incised', direction: 'ttb', vary: 0.05, byUse: true, separator: 'none',
+        note: 'the Iainoan word for writing; cut in wood and stone for the temples and the tribute (DJ, 22 Dec 2026). Written beside Passonin from 1440, given up about 1590',
+        after: [['simplify', { maxStrokes: 7 }]],
+        afterChanges: [['rebus', 'each sign read for its first syllable as well as its word, so that names and endings could be written', 'the Maya syllable signs, most of them cut down from word-signs'],
+            ['incised', 'the outlines of the pictures cut with a point in wood and stone, in columns, each curve a few short cuts', 'Rongorongo, cut in wood with a shark\'s tooth or obsidian; the glyphs of the Maya stelae']] },
+];
+
 const USERS = {
     'ema-mod': [{ lang: 'lastnu', from: 1700, note: 'Lastnu writes with the script of southern Ayuma (DJ, 28 Oct 2026)' }],
     'lyc-old': [{ lang: 'hadan', from: 800, note: 'Hadan uses the Lycroan script (DJ, 30 Oct 2026)' }],
@@ -527,7 +549,10 @@ const STEP = {
 
 const stages = new Map();
 const NEUTRAL = { aspect: 1, slant: 0, round: 0, headline: false, tall: 0 };
-for (const spec of [...LINE, ...QUIAN, ...OWN, ...AREOIX, ...ESTIJAN, ...DAHEN, ...COUNTRIES]) {
+const onlyAt = process.argv.indexOf('--only');
+const ONLY = onlyAt > 0 ? new Set(process.argv[onlyAt + 1].split(',')) : null;
+for (const spec of [...LINE, ...QUIAN, ...OWN, ...AREOIX, ...NEMILA, ...ESTIJAN, ...DAHEN, ...COUNTRIES]) {
+    if (ONLY && !ONLY.has(spec.id)) continue;
     const state = stateInWorld(spec.lang, spec.stateYear ?? spec.year);
     if (!state) { console.error(`${spec.id}: no state for ${spec.lang} in ${spec.year}`); continue; }
     const rng = derive(SEED, spec.id);
@@ -562,6 +587,7 @@ for (const spec of [...LINE, ...QUIAN, ...OWN, ...AREOIX, ...ESTIJAN, ...DAHEN, 
     let stage;
     if (spec.op === 'invent') {
         stage = inventScript({ id: spec.id, name: spec.name, year: spec.year, state, rng, ductus: spec.ductus, direction: spec.direction, frame: spec.frame, vary: spec.vary, byUse: spec.byUse });
+        if (spec.type) stage.type = spec.type;   // signs read for their sounds from the start
     } else {
         const parent = stages.get(spec.parent);
         if (!parent) { console.error(`${spec.id}: no parent ${spec.parent}`); continue; }
@@ -687,7 +713,7 @@ for (const spec of [...LINE, ...QUIAN, ...OWN, ...AREOIX, ...ESTIJAN, ...DAHEN, 
      * dots), then the space, which medieval scribes introduced and print
      * fixed.
      */
-    stage.separator = spec.year >= 700 || typed ? 'space' : stage.ductus === 'chisel' || stage.ductus === 'stylus' ? 'dot' : 'none';
+    stage.separator = spec.separator ?? (spec.year >= 700 || typed ? 'space' : stage.ductus === 'chisel' || stage.ductus === 'stylus' ? 'dot' : 'none');
     /**
      * Numerals: tallies for one to four, as every early script had them;
      * five, ten, a hundred and a thousand by the first letter of the word
@@ -729,7 +755,7 @@ for (const spec of [...LINE, ...QUIAN, ...OWN, ...AREOIX, ...ESTIJAN, ...DAHEN, 
     }
     stage.numerals = numerals.map((n) => ({ ...n, glyph: typed ? typeset(n.glyph, { maxStrokes: 6 }) : n.glyph }));
     stage.note = spec.note ?? null;
-    stage.users = [{ lang: spec.lang, from: spec.year }, ...(USERS[spec.id] || [])];
+    stage.users = [{ lang: spec.lang, from: spec.year, ...(spec.until ? { until: spec.until } : {}) }, ...(USERS[spec.id] || [])];
     stages.set(spec.id, stage);
     console.log(`${spec.id.padEnd(14)} ${String(spec.year).padStart(6)}  ${stage.type.padEnd(13)} ${stage.direction.padEnd(4)} ${stage.ductus.padEnd(8)} ${String(stage.signs.length).padStart(3)} signs  ${byId.get(spec.lang)?.name ?? spec.lang}`);
 }
@@ -745,7 +771,7 @@ for (const spec of [...LINE, ...QUIAN, ...OWN, ...AREOIX, ...ESTIJAN, ...DAHEN, 
  * are faces of one Latin script. A change of line is a change of script
  * (build-script-history.js).
  */
-const OP = new Map([...LINE, ...QUIAN, ...OWN, ...AREOIX, ...ESTIJAN, ...DAHEN, ...COUNTRIES].map((sp) => [sp.id, sp.op]));
+const OP = new Map([...LINE, ...QUIAN, ...OWN, ...AREOIX, ...NEMILA, ...ESTIJAN, ...DAHEN, ...COUNTRIES].map((sp) => [sp.id, sp.op]));
 for (const st of stages.values()) {
     let s = st;
     while (s.parent && !['invent', 'adopt', 'logo-adopt'].includes(OP.get(s.id)) && !(OP.get(s.id) === 'logo' && !stages.get(s.parent))) s = stages.get(s.parent);
@@ -780,27 +806,62 @@ for (const s of stages.values()) {
         if (!l) { freshSigns += 1; return x; }
         lockedSigns += 1;
         const glyph = l.d ? decodeStrokes(l.d) : { strokes: l.s };
-        return { ...x, glyph, lockedAs: k, ...(l.u ? { upper: { strokes: l.u } } : {}) };
+        return { ...x, glyph, lockedAs: k, engine: { glyph: x.glyph, upper: x.upper }, ...(l.u ? { upper: { strokes: l.u } } : {}) };
     });
+    /*
+     * Twins inside the lock itself: two keys locked with one shape, the second
+     * a sound the stage did not have when it was locked (ema-mod's s:ɡ held
+     * the shape of s:k, myl's s:d that of s:ɗ, since the first lock, unseen
+     * until the words gave the stage both sounds, 20 Dec 2026). The letter
+     * made from another (`splitFrom`) gives its locked shape up for the
+     * engine's, which carries its mark (k with a ring above, ɗ with a dot
+     * above), as G came from C with a bar; the base keeps its lock. Twins
+     * neither of which was made from another are left as the lock has them.
+     */
+    if (!s.logographic) {
+        const twins = new Map();
+        for (const x of s.signs) if (L.signs[x.lockedAs] && !x.own) {
+            const k = JSON.stringify(x.glyph.strokes);
+            if (!twins.has(k)) twins.set(k, []);
+            twins.get(k).push(x);
+        }
+        for (const group of twins.values()) {
+            if (group.length < 2 || !group.some((x) => !x.splitFrom)) continue;
+            for (const x of group) {
+                if (!x.splitFrom) continue;
+                x.glyph = x.engine.glyph;
+                if (x.engine.upper) x.upper = x.engine.upper; else delete x.upper;
+                x.unlocked = true; lockedSigns -= 1; freshSigns += 1;
+                console.log(`  ${s.id}: ${x.lockedAs} was locked in the shape of another letter; drawn as the engine made it`);
+            }
+        }
+    }
     // a sign drawn afresh beside locked ones must still be told from them: where it matches one, it takes a mark of its own
     // (the telling-apart step ran before the lock, so a new ʃ in Kaalian print came out the shape of the locked a, 30 Oct 2026)
     if (!s.logographic) {
         const ticks = [[[0.8, 0.12], [0.9, 0.24]], [[0.1, 0.12], [0.2, 0.24]], [[0.45, 0.02], [0.55, 0.02]], [[0.86, 0.86], [0.96, 0.96]]];
         s.signs = s.signs.map((x, i) => {
-            if (L.signs[x.lockedAs] || x.own) return x;
+            if ((L.signs[x.lockedAs] && !x.unlocked) || x.own) return x;
             let g = x.glyph, n = 0;
             while (n < ticks.length && s.signs.some((y, j) => j !== i && y.glyph && similarity(g, y.glyph) >= 0.97)) g = { strokes: [...g.strokes, { pts: ticks[n++], curve: false, closed: false, mark: true }] };
             return g === x.glyph ? x : { ...x, glyph: g };
         });
     }
-    for (const x of s.signs) delete x.lockedAs;
+    for (const x of s.signs) { delete x.lockedAs; delete x.engine; delete x.unlocked; }
     if (s.marks && L.marks) for (const [v, m] of Object.entries(s.marks)) if (L.marks[v]) m.glyph = { strokes: L.marks[v] };
     // and a vowel mark made afresh is told from the locked ones the same way: turned over, else given a tick
     if (s.marks && L.marks) {
         const key = (g) => JSON.stringify(g.strokes.map((t) => t.pts.map(([x, y]) => [Math.round(x * 50), Math.round(y * 50)])));
-        const seen = new Set(Object.entries(s.marks).filter(([v]) => L.marks[v]).map(([, m]) => key(m.glyph)));
+        // DJ's own marks (set below) stay his; of two marks locked in one shape, the longer vowel (iː˥ beside iː) is told from the other
+        const mineM = OWN_HAND[s.id]?.marks || {};
+        const seen = new Set(Object.keys(mineM).filter((v) => s.marks[v]).map((v) => key({ strokes: mineM[v].s })));
+        const kept = new Set();
+        for (const [v, m] of Object.entries(s.marks).filter(([u]) => L.marks[u] && !mineM[u]).sort(([a], [b]) => [...a].length - [...b].length || (a < b ? -1 : a > b ? 1 : 0))) {
+            if (seen.has(key(m.glyph))) { console.log(`  ${s.id}: the mark for ${v} was locked in the shape of another; told apart`); continue; }
+            seen.add(key(m.glyph)); kept.add(v);
+        }
         for (const [v, m] of Object.entries(s.marks)) {
-            if (L.marks[v]) continue;
+            if (kept.has(v) || mineM[v]) continue;
             if (seen.has(key(m.glyph))) {
                 const ys = m.glyph.strokes.flatMap((t) => t.pts.map((q) => q[1])), lo = Math.min(...ys), hi = Math.max(...ys);
                 m.glyph = { strokes: m.glyph.strokes.map((t) => ({ ...t, pts: t.pts.map(([x, y]) => [x, lo + hi - y]) })) };
@@ -849,5 +910,13 @@ const out = {
         numerals: (s.numerals || []).map((n) => ({ value: n.value, origin: n.origin, path: toPath(n.glyph, s.ductus, 100), box: inkBox(n.glyph), strokes: round2(n.glyph.strokes), ...(n.own ? { own: true } : {}) })),
     })),
 };
+if (ONLY) {
+    // the stages asked for go into the file in their places, the rest stay as they are
+    const was = JSON.parse(fs.readFileSync(path.join(root, 'data/scripts.json'), 'utf8'));
+    const made = new Map(out.stages.map((s) => [s.id, s]));
+    out.stages = [...was.stages.map((s) => { const m = made.get(s.id); made.delete(s.id); return m || s; }), ...made.values()];
+    const at = new Map([...OP.keys()].map((id, i) => [id, i]));
+    out.stages.sort((a, b) => at.get(a.id) - at.get(b.id));
+}
 fs.writeFileSync(path.join(root, 'data/scripts.json'), JSON.stringify(out));
 console.log(`Wrote data/scripts.json: ${out.stages.length} stages.`);

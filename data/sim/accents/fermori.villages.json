@@ -1,0 +1,125 @@
+{
+ "country": "Fermori",
+ "language": "fermorian",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "Nrìyejera",
+   "ipa": "nri˥jed͡ʒera",
+   "meaning": "plain city",
+   "rank": 2,
+   "population": 0.52,
+   "lon": 51.162,
+   "lat": 48.066
+  },
+  {
+   "name": "Àmshìshìph",
+   "ipa": "a˥mʃi˥ʃi˥ɸ",
+   "meaning": "dullness village",
+   "rank": 3,
+   "population": 0.347,
+   "lon": 44.944,
+   "lat": 47.985
+  },
+  {
+   "name": "Shëmp",
+   "ipa": "ʃəmp",
+   "meaning": "field",
+   "rank": 4,
+   "population": 0.26,
+   "lon": 48.821,
+   "lat": 46.651
+  },
+  {
+   "name": "Shìlùfjera",
+   "ipa": "ʃi˥lu˥fd͡ʒera",
+   "meaning": "little island city",
+   "rank": 5,
+   "population": 0.208,
+   "lon": 47.292,
+   "lat": 46.997
+  },
+  {
+   "name": "Syekhjera",
+   "ipa": "sjexd͡ʒera",
+   "meaning": "slope city",
+   "rank": 6,
+   "population": 0.173,
+   "lon": 52.704,
+   "lat": 46.379
+  },
+  {
+   "name": "Xolarea",
+   "ipa": "ɕo̞larea",
+   "meaning": "channel bridge",
+   "rank": 7,
+   "population": 0.149,
+   "lon": 47.9,
+   "lat": 48.551
+  },
+  {
+   "name": "Ràfsàshëmp",
+   "ipa": "ra˥fsa˥ʃəmp",
+   "meaning": "scorpion field",
+   "rank": 8,
+   "population": 0.13,
+   "lon": 49.907,
+   "lat": 50.34
+  },
+  {
+   "name": "Kumyìkhìlu",
+   "ipa": "kumʲi˥xi˥lu",
+   "meaning": "pea fence",
+   "rank": 9,
+   "population": 0.116,
+   "lon": 48.162,
+   "lat": 50.3
+  },
+  {
+   "name": "Ra",
+   "ipa": "ra",
+   "meaning": "city",
+   "rank": 10,
+   "population": 0.104,
+   "lon": 50.161,
+   "lat": 47.247
+  },
+  {
+   "name": "Qaslòhnrk",
+   "ipa": "qaslo˥ɳk",
+   "meaning": "Midulan garden",
+   "rank": 11,
+   "population": 0.095,
+   "lon": 49.349,
+   "lat": 49.307
+  },
+  {
+   "name": "Chràshì",
+   "ipa": "t͡ʃra˥ʃi˥",
+   "meaning": "sheep temple",
+   "rank": 12,
+   "population": 0.087,
+   "lon": 51.041,
+   "lat": 49.327
+  },
+  {
+   "name": "Yeirì",
+   "ipa": "je̞ri˥",
+   "meaning": "frost house",
+   "rank": 13,
+   "population": 0.08,
+   "lon": 52.989,
+   "lat": 47.822
+  },
+  {
+   "name": "Rìknworchì",
+   "ipa": "ri˥knwo̞rt͡ʃi˥",
+   "meaning": "fin fence",
+   "rank": 14,
+   "population": 0.074,
+   "lon": 48.787,
+   "lat": 47.715
+  }
+ ]
+}

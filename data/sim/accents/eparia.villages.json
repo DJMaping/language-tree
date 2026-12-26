@@ -1,0 +1,125 @@
+{
+ "country": "Eparia",
+ "language": "vesozatan",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "Plei'raki",
+   "ipa": "ple̞ʔraki",
+   "meaning": "different temple",
+   "rank": 2,
+   "population": 0.615,
+   "lon": 88.286,
+   "lat": -41.206
+  },
+  {
+   "name": "Nalalxu",
+   "ipa": "nalalɕu",
+   "meaning": "great shadow temple",
+   "rank": 3,
+   "population": 0.41,
+   "lon": 88.674,
+   "lat": -40.49
+  },
+  {
+   "name": "Tixaki",
+   "ipa": "tiɕaki",
+   "meaning": "soft temple",
+   "rank": 4,
+   "population": 0.307,
+   "lon": 87.631,
+   "lat": -38.689
+  },
+  {
+   "name": "Fux",
+   "ipa": "fuɕ",
+   "meaning": "garden",
+   "rank": 5,
+   "population": 0.246,
+   "lon": 85.472,
+   "lat": -38.508
+  },
+  {
+   "name": "Hiheifux",
+   "ipa": "hihe̞fuɕ",
+   "meaning": "stony desert garden",
+   "rank": 6,
+   "population": 0.205,
+   "lon": 85.725,
+   "lat": -36.587
+  },
+  {
+   "name": "Guriliru",
+   "ipa": "ɡuriliru",
+   "meaning": "flax village",
+   "rank": 7,
+   "population": 0.176,
+   "lon": 88.786,
+   "lat": -38.842
+  },
+  {
+   "name": "Xeilyufrulil",
+   "ipa": "ɕe̞ljufrulil",
+   "meaning": "little water house",
+   "rank": 8,
+   "population": 0.154,
+   "lon": 88.219,
+   "lat": -39.555
+  },
+  {
+   "name": "Xakhmuki",
+   "ipa": "ɕaxmuki",
+   "meaning": "lightning temple",
+   "rank": 9,
+   "population": 0.137,
+   "lon": 87.855,
+   "lat": -37.735
+  },
+  {
+   "name": "Ufafrunih",
+   "ipa": "ufafrunih",
+   "meaning": "predominantness bridge",
+   "rank": 10,
+   "population": 0.123,
+   "lon": 87.472,
+   "lat": -40.772
+  },
+  {
+   "name": "Shafashakri",
+   "ipa": "ʃafaʃakri",
+   "meaning": "ram house",
+   "rank": 11,
+   "population": 0.112,
+   "lon": 85.609,
+   "lat": -37.609
+  },
+  {
+   "name": "Puhhifux",
+   "ipa": "puhhifuɕ",
+   "meaning": "of or like reed garden",
+   "rank": 12,
+   "population": 0.102,
+   "lon": 88.927,
+   "lat": -38.128
+  },
+  {
+   "name": "Uxaw",
+   "ipa": "uɕaw",
+   "meaning": "road",
+   "rank": 13,
+   "population": 0.095,
+   "lon": 86.585,
+   "lat": -37.567
+  },
+  {
+   "name": "Ruheixu",
+   "ipa": "ruhe̞ɕu",
+   "meaning": "pine temple",
+   "rank": 14,
+   "population": 0.088,
+   "lon": 87.232,
+   "lat": -39.688
+  }
+ ]
+}

@@ -8,6 +8,7 @@
 
 import { BOX_W, BOX_H, GUTTER_W } from './layout.js';
 import { renderAxisParts } from './axis.js';
+import { marksSvg } from './wiki-history.js';
 
 const esc = s => String(s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -35,6 +36,38 @@ const HANDLE_MIN_SCALE = 0.8;
  * high enough that the 284-node chart does not turn back into 284 labels.
  */
 const LANDMARK_MIN_DESCENDANTS = 25;
+
+/** Living languages with this many first-language speakers (millions) are named in the overview too. */
+const LANDMARK_MIN_SPEAKERS = 15;
+
+/**
+ * Which languages the zoomed-out chart names: the family roots and large
+ * branches, and the big living languages (the ones anybody is looking for).
+ * The biggest choose first, and a name that would lie over one already placed
+ * is left to the hover card, so zooming in brings out more of them.
+ */
+function overviewLabels(model, box, filtered, w, h) {
+    const wanted = [];
+    for (const l of model.languages) {
+        const b = box.get(l.id);
+        if (!b || b.x < 0 || b.x > w || b.y < 0 || b.y > h + 20 || filtered(l)) continue;
+        const speakers = l.died == null ? l.speakers?.l1 ?? 0 : 0;
+        const kin = model.descendantsOf(l.id).size;
+        if (!l.parentId || kin >= LANDMARK_MIN_DESCENDANTS || speakers >= LANDMARK_MIN_SPEAKERS) {
+            wanted.push({ l, b, rank: speakers + kin });
+        }
+    }
+    wanted.sort((a, z) => z.rank - a.rank);
+    const taken = [], out = new Set();
+    for (const { l, b } of wanted) {
+        const half = (l.name.length * 6.4 + 8) / 2;
+        const r = [b.x - half, b.y - 18, b.x + half, b.y - 4];
+        if (taken.some((t) => r[0] < t[2] && r[2] > t[0] && r[1] < t[3] && r[3] > t[1])) continue;
+        taken.push(r);
+        out.add(l.id);
+    }
+    return out;
+}
 
 // Name truncation via canvas text measurement (SVG has no native ellipsis).
 const measure = document.createElement('canvas').getContext('2d');
@@ -188,8 +221,7 @@ export function langBoxSvg(l, b, ctx) {
          * constant readable size on screen however far out the zoom goes, which
          * is the whole reason it stays legible when the box does not.
          */
-        const descendants = model.descendantsOf(l.id).size;
-        const landmark = !l.parentId || descendants >= LANDMARK_MIN_DESCENDANTS;
+        const landmark = ctx.labels ? ctx.labels.has(l.id) : !l.parentId || model.descendantsOf(l.id).size >= LANDMARK_MIN_DESCENDANTS;
         const label = landmark
             ? `<text class="dense-label" x="${BOX_W / 2}" y="${-7 / bs}" ` +
               `style="font-size:${(11 / bs).toFixed(1)}px">${esc(displayName)}</text>`
@@ -471,6 +503,7 @@ export function render(svg, ctx) {
     const boxCtx = {
         model, bs, bw, hiddenCounts, selLang, multiSet, hlSet,
         langGhosted, langFiltered, bornOf, diedOf, reorder, reparent, scrubYear,
+        labels: bs < DENSE_SCALE ? overviewLabels(model, box, langFiltered, w, h) : null,
     };
     let boxes = '';
     for (const l of model.languages) {
@@ -478,6 +511,20 @@ export function render(svg, ctx) {
         if (!b) continue;
         if (b.y > h + 120 || b.y + bh < -120 || b.x - bw / 2 > w + 60 || b.x + bw / 2 < GUTTER_W - 60) continue;
         boxes += langBoxSvg(l, b, boxCtx);
+    }
+
+    // The wiki's conquests, settlements and independences beside the languages
+    // they touched (js/wiki-history.js), drawn over the boxes.
+    if (ctx.wikiMarks && !drag && !reorder && !reparent) {
+        let marks = '';
+        for (const [id, list] of ctx.wikiMarks) {
+            const l = model.byId.get(id), b = box.get(id);
+            if (!l || !b || b.x - bw / 2 > w + 60 || b.x + bw / 2 < GUTTER_W - 60) continue;
+            const cls = (hlSet && !hlSet.has(id)) || langGhosted(l) || langFiltered(l) ? ' class="wk-dim"' : '';
+            const svgMarks = marksSvg(list, { x: b.x, boxRight: b.x + bw / 2, top: b.y + bh, bottom: screenY(diedOf(l) ?? presentYear ?? l.born), screenY, height: h, scale: bs, selected: id === selLang, langId: id });
+            if (svgMarks) marks += `<g${cls}>${svgMarks}</g>`;
+        }
+        boxes += marks;
     }
 
     // --- interaction overlays -------------------------------------------------

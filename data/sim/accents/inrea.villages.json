@@ -1,0 +1,134 @@
+{
+ "country": "Inrea",
+ "language": "inrean",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Safe",
+   "ipa": "safe",
+   "meaning": "Nol village",
+   "rank": 1,
+   "population": 0.8,
+   "lon": 111.078,
+   "lat": -50.278
+  },
+  {
+   "name": "Rirulyl",
+   "ipa": "rirulɨl",
+   "meaning": "bad house",
+   "rank": 2,
+   "population": 0.4,
+   "lon": 103.79,
+   "lat": -51.279
+  },
+  {
+   "name": "Rumyriny",
+   "ipa": "rumɨrinɨ",
+   "meaning": "goose fence",
+   "rank": 3,
+   "population": 0.267,
+   "lon": 106.793,
+   "lat": -50.668
+  },
+  {
+   "name": "Rimiriny",
+   "ipa": "rimirinɨ",
+   "meaning": "quiet fence",
+   "rank": 4,
+   "population": 0.2,
+   "lon": 103.69,
+   "lat": -49.672
+  },
+  {
+   "name": "Halyrulyl",
+   "ipa": "halɨrulɨl",
+   "meaning": "Alode house",
+   "rank": 5,
+   "population": 0.16,
+   "lon": 110.276,
+   "lat": -52.951
+  },
+  {
+   "name": "Gwylarygwa",
+   "ipa": "ɡʷɨlarɨɡʷa",
+   "meaning": "fast bridge",
+   "rank": 6,
+   "population": 0.133,
+   "lon": 114.241,
+   "lat": -50.832
+  },
+  {
+   "name": "Fariny",
+   "ipa": "farinɨ",
+   "meaning": "delta fence",
+   "rank": 7,
+   "population": 0.114,
+   "lon": 106.797,
+   "lat": -52.635
+  },
+  {
+   "name": "Lurulyl",
+   "ipa": "lurulɨl",
+   "meaning": "hole house",
+   "rank": 8,
+   "population": 0.1,
+   "lon": 116.649,
+   "lat": -51.022
+  },
+  {
+   "name": "Firyfe",
+   "ipa": "firɨfe",
+   "meaning": "Byzaruso village",
+   "rank": 9,
+   "population": 0.089,
+   "lon": 117.558,
+   "lat": -52.668
+  },
+  {
+   "name": "Halyriny",
+   "ipa": "halɨrinɨ",
+   "meaning": "Alode fence",
+   "rank": 10,
+   "population": 0.08,
+   "lon": 112.768,
+   "lat": -52.316
+  },
+  {
+   "name": "Rehnygwa",
+   "ipa": "rehnɨɡʷa",
+   "meaning": "brave bridge",
+   "rank": 11,
+   "population": 0.073,
+   "lon": 101.148,
+   "lat": -50.42
+  },
+  {
+   "name": "Rigwa",
+   "ipa": "riɡʷa",
+   "meaning": "bad bridge",
+   "rank": 12,
+   "population": 0.067,
+   "lon": 108.594,
+   "lat": -49.784
+  },
+  {
+   "name": "Gwunyriny",
+   "ipa": "ɡʷunɨrinɨ",
+   "meaning": "gourd fence",
+   "rank": 13,
+   "population": 0.062,
+   "lon": 109.42,
+   "lat": -51.336
+  },
+  {
+   "name": "Pyle'yryrulyl",
+   "ipa": "pɨleʔɨrɨrulɨl",
+   "meaning": "different house",
+   "rank": 14,
+   "population": 0.057,
+   "lon": 115.182,
+   "lat": -52.311
+  }
+ ]
+}

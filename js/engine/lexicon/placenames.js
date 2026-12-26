@@ -45,9 +45,10 @@ import { wordToIpa } from '../features.js';
 import { repairHiatus, repairClusters, syllabify } from '../phonology/phonotactics.js';
 import { coiningState } from './names.js';
 import { carryForward, lineageOf } from './toponyms.js';
+import { dict } from '../own.js';
 
 /** The words each kind of head is made of: the first the language has (Old English tūn, "fence", made farmsteads). */
-const HEAD_WORDS = {
+const HEAD_WORDS = dict({
     farmstead: ['farm', 'yard', 'fence', 'courtyard'], village: ['village'], homestead: ['home', 'house'], house: ['house', 'hut', 'shelter', 'inn'],
     fort: ['fortress', 'castle', 'tower', 'wall'], town: ['town', 'city'], market: ['market', 'square (town)'], church: ['temple', 'church', 'shrine', 'chapel'],
     enclosure: ['fence', 'yard', 'wall'], place: ['place', 'land'], palace: ['palace'], mill: ['mill'], garden: ['garden', 'vineyard', 'orchard'],
@@ -57,13 +58,13 @@ const HEAD_WORDS = {
     island: ['island'], bay: ['bay', 'lagoon'], wood: ['forest', 'grove', 'wood'], rock: ['rock', 'stone', 'cliff'], cape: ['point (place)', 'head', 'nose'],
     gate: ['gate', 'door'], pass: ['pass (mountain)', 'gate'], lake: ['lake', 'pond'], marsh: ['marsh', 'swamp'], shore: ['shore', 'beach', 'coast'],
     land: ['land', 'country'], end: ['end', 'head'], road: ['road'], fair: ['peace', 'fortune', 'happiness', 'joy'],
-};
+});
 // real head kinds that are another shape here, or another kind
-const HEAD_SAME = { virtue: 'fair', holy: 'church', estate: 'farmstead', view: 'hill', small: null, of: null, having: null, people: null };
+const HEAD_SAME = dict({ virtue: 'fair', holy: 'church', estate: 'farmstead', view: 'hill', small: null, of: null, having: null, people: null });
 const WATERY = new Set(['mouth', 'ford', 'bridge', 'port', 'stream', 'valley', 'spring', 'dam', 'lake', 'bay', 'shore', 'island', 'marsh']);
 
 /** The words each kind of modifier is made of. */
-const MOD_WORDS = {
+const MOD_WORDS = dict({
     new: ['new'], old: ['old'], big: ['big', 'great'], small: ['small', 'little'], upper: ['upper', 'high'], lower: ['lower', 'low'], middle: ['middle'],
     high: ['high'], long: ['long'], broad: ['wide', 'broad'], deep: ['deep'], cold: ['cold'], warm: ['warm', 'hot'], dry: ['dry'], free: ['free', 'freedom'],
     fair: ['beautiful', 'good', 'bright', 'rich', 'sweet', 'peace', 'fortune'], north: ['north'], south: ['south'], east: ['east'], west: ['west'],
@@ -80,9 +81,9 @@ const MOD_WORDS = {
     fort: ['fortress', 'castle', 'tower'], farmstead: ['yard', 'fence'], market: ['market'], sun: ['sun', 'moon', 'star', 'sunshine'],
     number: ['two', 'three', 'seven', 'nine'], commemorative: ['victory', 'freedom', 'peace'], virtue: ['peace', 'fortune', 'happiness', 'hope (n)'],
     view: ['beautiful', 'bright'],
-};
+});
 // a modifier the reader can't place (three in four on Earth): whose it was, which river, or an old word
-const NAME_FROM = { founder: 0.55, river: 0.25, word: 0.2 };
+const NAME_FROM = dict({ founder: 0.55, river: 0.25, word: 0.2 });
 const OLD_WORDS = ['head', 'horn', 'tooth', 'stone', 'wall', 'gate', 'bridge', 'mill', 'well', 'fire', 'smoke', 'cloud', 'wind', 'snow', 'ice', 'sun', 'moon',
     'star', 'shadow', 'boat', 'bell', 'dog', 'cat', 'bird', 'snake', 'frog', 'mouse', 'spirit', 'giant', 'stranger', 'guest'];
 const RIVER_QUALITY = ['white', 'black', 'red', 'green', 'yellow', 'blue', 'grey', 'big', 'long', 'wide', 'deep', 'cold', 'clear (sky)', 'bright', 'dark', 'swift', 'slow', 'quiet', 'sweet', 'bitter', 'muddy', 'little'];
@@ -92,7 +93,7 @@ const PEOPLE_WORDS = ['people', 'clan', 'tribe', 'family', 'son'];
  * Real towns named the same way, the commonest readings of names that are
  * certain (no guesses): what each made name is shown beside.
  */
-const LIKE = {
+const LIKE = dict({
     'new+town': 'Newton, Neustadt, Yenişehir', 'new+village': 'Neudorf, Yeniköy, Nowa Wieś', 'new+fort': 'Newcastle, Newbury, Neuburg, Novgorod',
     'new+farmstead': 'Newton, Nyby', 'new+port': 'Newport, Neuhafen', 'new+house': 'Newhouse, Neuhaus', 'new+homestead': 'Newnham, Neuheim',
     'old+town': 'Altstadt, Eskişehir', 'old+fort': 'Aldborough, Altenburg, Starogard', 'old+village': 'Altdorf, Eskiköy',
@@ -121,8 +122,8 @@ const LIKE = {
     'name+village': 'Grimsby (“Grímr’s village”), Arnavutköy', 'name+field': 'Sheffield, Bielefeld', 'name+hill': 'Tekirdağ, Sancaktepe', 'name+spring': 'Aïn Témouchent',
     'name+cape': 'Ras al-Khaimah', 'name+church': 'Deir ez-Zor', 'name+market': 'Souk Ahras, Adapazarı', 'name+house': 'Dar Bouazza, Bayt Lahia',
     'name+valley': 'Wadi Musa (“Moses’ valley”)', 'name+shore': 'Luoyang (“north bank of the Luo”)', 'name+port': 'Portsmouth', 'name+island': 'Stockholm',
-};
-const LIKE_HEAD = {
+});
+const LIKE_HEAD = dict({
     farmstead: 'Brighton, Luton', village: 'Derby, Düsseldorf, Kafr el-Sheikh', homestead: 'Birmingham, Mannheim', house: 'Mühlhausen, Bayt Lahia',
     fort: 'Salzburg, Gloucester, Akhisar', town: 'Hyderabad, Neustadt, Shahr-e Kord', market: 'Chipping Norton, Köping, Souk Ahras', church: 'Axminster, Kirkby, Deir ez-Zor',
     clearing: 'Oakley, Wernigerode', field: 'Sheffield, Bielefeld, Toyota', plain: 'Bornova, Narashino', ford: 'Oxford, Erfurt, Tianjin', bridge: 'Cambridge, Innsbruck, Brugge',
@@ -133,16 +134,16 @@ const LIKE_HEAD = {
     fair: 'Dar es Salaam (“abode of peace”), Xi’an (“western peace”)', camp: 'Daying (“big camp”)', place: 'Bristol (“bridge place”), Padstow',
     palace: 'Saray (“palace”), Ksar el-Kebir', garden: 'Baumgarten (“tree garden”), Weingarten', mill: 'Milton (“mill farm”), Mühlhausen', enclosure: 'Tamworth, Worthing',
     dwelling: 'Norwich, Ipswich', pass: 'Shimonoseki (“lower barrier”)', ruin: 'Ören (“ruin”)',
-};
-const LIKE_SIMPLEX = {
+});
+const LIKE_SIMPLEX = dict({
     spring: 'Wells, Çeşme (“fountain”)', fort: 'Bury, Kale (“fort”), Al Burj (“the tower”)', clearing: 'Leigh', place: 'Stoke', stream: 'El Oued (“the river”)',
     gate: 'Al Bab (“the gate”)', hill: 'At Tall (“the hill”)', port: 'La Marsa (“the harbour”)', house: 'Konak (“mansion”)', town: 'Medina (“the town”)',
     island: 'Shima (“island”), Holm (“islet”)',
-};
-const LIKE_SHAPE = {
+});
+const LIKE_SHAPE = dict({
     possessive: 'Ivanovo (“Ivan’s”), Petrovka', nature: 'Berezovka (“birch place”), Robledo (“oak grove”), Çamlı (“with pines”)', people: 'Hastings (“Hæsta’s people”), Reading, Beni Suef', saint: 'St Albans, San Sebastián, Sidi Bel Abbès',
     again: 'Great Yarmouth, Nizhny Novgorod, Aşağı Karaman', simplex: 'Bath, Wells, Kale (“fort”)', person: 'Lázaro Cárdenas, Emiliano Zapata',
-};
+});
 
 /** The country's naming habit: the two Earth traditions nearest its language in grammar, mixed 70:30. */
 export function namingHabit(real, state, rng, primary = null) {
@@ -209,9 +210,9 @@ const capital = (s) => s.replace(/\p{L}/u, (c) => c.toUpperCase());
  * taken off, the letters English lacks given their nearest (ŋ ng, ð th, ʃ sh),
  * the apostrophes and glottal stops dropped, a letter never three times running.
  */
-const ENGLISH_LETTERS = { 'ŋ': 'ng', 'ð': 'th', 'þ': 'th', 'θ': 'th', 'ʃ': 'sh', 'ʒ': 'zh', 'æ': 'ae', 'ø': 'o', 'œ': 'oe', 'ß': 'ss', 'ł': 'l', 'đ': 'd',
+const ENGLISH_LETTERS = dict({ 'ŋ': 'ng', 'ð': 'th', 'þ': 'th', 'θ': 'th', 'ʃ': 'sh', 'ʒ': 'zh', 'æ': 'ae', 'ø': 'o', 'œ': 'oe', 'ß': 'ss', 'ł': 'l', 'đ': 'd',
     'ħ': 'h', 'ı': 'i', 'ɛ': 'e', 'ɔ': 'o', 'ə': 'e', 'ɨ': 'i', 'ʉ': 'u', 'ɯ': 'u', 'ɑ': 'a', 'ɐ': 'a', 'χ': 'kh', 'ɣ': 'gh', 'ʁ': 'r', 'ɾ': 'r', 'ɹ': 'r',
-    'ʎ': 'ly', 'ɲ': 'ny', 'ʋ': 'v', 'β': 'v', 'ɸ': 'f', 'ç': 'h', 'ɟ': 'j', 'ɡ': 'g', 'ɫ': 'l', 'ɬ': 'hl', 'ʂ': 'sh', 'ʐ': 'zh', 'ɕ': 'sh', 'ʑ': 'zh' };
+    'ʎ': 'ly', 'ɲ': 'ny', 'ʋ': 'v', 'β': 'v', 'ɸ': 'f', 'ç': 'h', 'ɟ': 'j', 'ɡ': 'g', 'ɫ': 'l', 'ɬ': 'hl', 'ʂ': 'sh', 'ʐ': 'zh', 'ɕ': 'sh', 'ʑ': 'zh' });
 export function englishName(name) {
     const words = String(name).replace(/[()]/g, ' ').split(/\s+/).map((w) => {
         let x = [...w.toLowerCase()].map((c) => ENGLISH_LETTERS[c] ?? c).join('');

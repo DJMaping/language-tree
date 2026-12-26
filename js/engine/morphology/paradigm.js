@@ -36,6 +36,7 @@
 import { wordToIpa, wordToIpaStressed, isVowel } from '../features.js';
 import { repairHiatus, syllabify } from '../phonology/phonotactics.js';
 import { genderOfClass } from './gender.js';
+import { dict } from '../own.js';
 
 // ---------------------------------------------------------------------------
 // Categories
@@ -50,7 +51,7 @@ import { genderOfClass } from './gender.js';
  * packs several categories into one unanalysable ending (Latin *-īs* is
  * genitive AND singular AND third-declension).
  */
-export const MORPH_TYPES = {
+export const MORPH_TYPES = dict({
     // No inflection at all: an isolating verb no more agrees with its subject
     // than a Mandarin one does (it had a present tense and three person
     // endings, so Standard Dahen said pʰau, pʰa, pʰaʃ for "I, he, they blow").
@@ -74,9 +75,9 @@ export const MORPH_TYPES = {
         cases: ['ABS', 'ERG', 'GEN', 'DAT', 'LOC', 'INS'], numbers: ['SG', 'DU', 'PL'], tenses: ['PRS', 'PST', 'FUT'],
         note: 'Whole clauses inside a word: the verb marks its subject and its object, and takes common objects into itself (morphology/incorporation.js). Inuktitut, Mohawk, Chukchi.',
     },
-};
+});
 
-export const CASE_NOTES = {
+export const CASE_NOTES = dict({
     NOM: 'nominative — the subject', ACC: 'accusative — the object',
     ERG: 'ergative — the agent of a transitive verb', ABS: 'absolutive — the subject of an intransitive, and the object of a transitive',
     GEN: 'genitive — possession', DAT: 'dative — the recipient',
@@ -86,10 +87,10 @@ export const CASE_NOTES = {
     TRA: 'translative — becoming', VOC: 'vocative — addressing someone',
     ADE: 'adessive — on, at', ABE: 'abessive — without', SUP: 'superessive — on top of',
     INE: 'inessive — inside',
-};
+});
 
 /** The default morphology for a family that has not declared one. */
-export const DEFAULT_MORPHOLOGY = {
+export const DEFAULT_MORPHOLOGY = dict({
     type: 'agglutinative',
     alignment: 'nom-acc',
     cases: null,      // null → take the type's default
@@ -103,7 +104,7 @@ export const DEFAULT_MORPHOLOGY = {
      * one: -s).
      */
     persons: ['1SG', '2SG', '3SG', '1PL', '2PL', '3PL'],
-};
+});
 
 /** Resolve a config into a concrete category inventory. */
 export function resolveCategories(config = {}) {

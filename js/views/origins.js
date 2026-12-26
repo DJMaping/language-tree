@@ -21,10 +21,13 @@ export async function render(el, ctx) {
     state.core ??= false;
     state.share ??= false;
     state.group ??= 'line';
-    const names = model.languages.map((l) => `${l.name} (${l.id})`);
+    // a name alone, its id added only where two languages share the name
+    const shared = new Set(model.languages.map((l) => l.name).filter((n, i, a) => a.indexOf(n) !== i));
+    const shown = (l) => (shared.has(l.name) ? `${l.name} (${l.id})` : l.name);
+    const names = model.languages.map(shown);
     el.innerHTML = `
       <div class="views-controls">
-        <label>Language <input list="or-langs" id="or-lang" value="${esc(`${model.byId.get(state.lang)?.name} (${state.lang})`)}" style="width:260px"></label>
+        <label>Language <input list="or-langs" id="or-lang" value="${esc(model.byId.get(state.lang) ? shown(model.byId.get(state.lang)) : '')}" style="width:260px"></label>
         <datalist id="or-langs">${names.map((n) => `<option value="${esc(n)}">`).join('')}</datalist>
         <label><input type="checkbox" id="or-core"${state.core ? ' checked' : ''}> basic vocabulary only</label>
         <label><input type="checkbox" id="or-share"${state.share ? ' checked' : ''}> as shares</label>
@@ -34,8 +37,8 @@ export async function render(el, ctx) {
       <div class="views-split"><div class="views-main" id="or-main"><div class="hint">Working out the vocabulary…</div></div><div class="views-side" id="or-side"></div></div>`;
     const rerender = () => render(el, ctx);
     el.querySelector('#or-lang').addEventListener('change', (e) => {
-        const m = /\(([^()]+)\)$/.exec(e.target.value);
-        if (m && model.byId.has(m[1])) { state.lang = m[1]; state.pick = null; rerender(); }
+        const l = model.languages.find((x) => shown(x) === e.target.value.trim());
+        if (l) { state.lang = l.id; state.pick = null; rerender(); }
     });
     el.querySelectorAll('[data-or]').forEach((b) => b.addEventListener('click', () => { state.lang = b.dataset.or; state.pick = null; rerender(); }));
     el.querySelector('#or-core').addEventListener('change', (e) => { state.core = e.target.checked; rerender(); });

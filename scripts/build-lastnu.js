@@ -131,7 +131,9 @@ const formOf = (pos, r) => (pos === 'n' ? withEnding(r, ENDINGS.n) : pos === 'ad
 const CONTENT = new Set(['n', 'v', 'adj', 'adv']);
 
 // ── the dictionary ───────────────────────────────────────────────────────────
-const liveOf = (st) => st.entries.filter((e) => !e.retired && !e.paradigm && e.form?.length && !String(e.id).startsWith('modern:') && e.domain !== 'modern');
+const liveOf = (st) => st.entries.filter((e) => !e.retired && !e.paradigm && e.form?.length && !String(e.id).startsWith('modern:') && e.domain !== 'modern'
+    // (a loan narrowed to one kind of the thing, "house (grand)", is no meaning of its own: lexicon/settle.js)
+    && e.settled?.fate !== 'narrowed');
 const byGlossOf = new Map(sources.map((s) => { const m = new Map(); for (const e of liveOf(s.state)) if (!m.has(e.gloss) || (e.core && !m.get(e.gloss).core)) m.set(e.gloss, e); return [s.id, m]; }));
 const glosses = [...byGlossOf.get(base.id).keys()];
 for (const s of others) for (const gl of byGlossOf.get(s.id).keys()) if (!byGlossOf.get(base.id).has(gl) && !glosses.includes(gl)) glosses.push(gl);
@@ -239,7 +241,7 @@ for (const [gloss, w] of Object.entries(words)) {
     entries.push({ id: `lastnu:modern:${gloss}`, gloss, pos: 'n', ipa: w.ipa, root: w.ipa, core: false, domain: 'modern', rank: 400, from: w.from, sourceIpa: w.sourceIpa ?? null, class: 'n1', road: w.road });
 }
 
-// ── the grammar as the app's translator reads it (js/engine/text/translate.js) ──
+// ── the grammar as the app's translator reads it (engine/src/text/translate) ──
 const exemplar = (cls) => entries.find((e) => e.class === cls && e.core) || entries.find((e) => e.class === cls);
 const PERSONS = ['1SG', '2SG', '3SG', '1PL', '2PL', '3PL'];
 const nEx = exemplar('n1'), vEx = exemplar('v1');

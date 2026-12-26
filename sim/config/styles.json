@@ -1,0 +1,116 @@
+{
+  "_readme": "How a ruling people spreads its language. L: to ordinary people over centuries (Latin, Arabic). M: rules, but the people keep their speech (Mongols). S: settlers move in and largely replace the locals (Spanish in the Americas). T: traders and ports only. 'dj' are DJ's own answers (18 Dec 2026). 'guess' are Claude's, for civilisations DJ did not name; anything in neither gets a style inferred from its record (sim.rs: infer_style). 'byLegend' keys are legend names on the yearly maps (data/history/civs.json); 'byNation' keys are countries located through their canon cities (data/canon/cities.json): a state on a yearly map that holds one of that country's cities takes its style.",
+  "byLegend": {
+    "Arten": {
+      "style": "L",
+      "from": "dj"
+    },
+    "Artoix Lie": {
+      "style": "L",
+      "from": "dj (Areoix Lie / Arten)"
+    },
+    "Ukhdari": {
+      "style": "L",
+      "from": "dj"
+    },
+    "Ealdorii": {
+      "style": "L",
+      "from": "dj (Ealdorii / Yethran)"
+    },
+    "Vestorian": {
+      "style": "L",
+      "from": "dj"
+    },
+    "Dahe": {
+      "style": "L",
+      "from": "dj (Dahe / Dahlii)"
+    },
+    "Trian": {
+      "style": "M",
+      "from": "dj"
+    },
+    "Passonians": {
+      "style": "T",
+      "from": "dj"
+    },
+    "Emaran": {
+      "style": "S",
+      "from": "dj (Emara's colonies)"
+    },
+    "Easuhuran": {
+      "style": "M",
+      "from": "guess"
+    },
+    "Elaian": {
+      "style": "T",
+      "from": "guess"
+    },
+    "Huan": {
+      "style": "M",
+      "from": "guess"
+    },
+    "Aksalshai": {
+      "style": "M",
+      "from": "guess"
+    },
+    "Sursian": {
+      "style": "M",
+      "from": "guess"
+    },
+    "Valossians": {
+      "style": "S",
+      "from": "guess: the colonists' state in the middle continent after Taval's colonies won independence (wiki: late 16th century); DJ: Taval in the middle continent is S"
+    }
+  },
+  "byNation": {
+    "Areoix Lie": {
+      "style": "L",
+      "from": "dj"
+    },
+    "Ukhdari": {
+      "style": "L",
+      "from": "dj"
+    },
+    "Ealdorii": {
+      "style": "L",
+      "from": "dj"
+    },
+    "Dahe": {
+      "style": "L",
+      "from": "dj"
+    },
+    "Sivoso": {
+      "style": "L",
+      "from": "dj"
+    },
+    "Trian": {
+      "style": "M",
+      "from": "dj"
+    },
+    "Inania": {
+      "style": "M",
+      "from": "dj (Inanian)"
+    },
+    "Vesozata": {
+      "style": "S",
+      "from": "dj (Vesozara: the peoples before were mostly killed off and assimilated)"
+    },
+    "Taval": {
+      "style": "S",
+      "from": "dj"
+    },
+    "Emara": {
+      "style": "S",
+      "from": "dj"
+    },
+    "Desaki": {
+      "style": "M",
+      "southStyle": "S",
+      "from": "dj (Ast-Desaki / Ast-Kauria: M in the north of the continent, S/L in the south); the north/south line is the country's capital row, a guess"
+    }
+  },
+  "unplaced": {
+    "Kuwana": "T (dj), but no canon city locates it",
+    "Miden / Vermmiaq / Creau": "M (dj), but no canon city locates them"
+  }
+}

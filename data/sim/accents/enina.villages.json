@@ -1,0 +1,53 @@
+{
+ "country": "Enina",
+ "language": "lycroan",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Ki",
+   "ipa": "ki",
+   "meaning": "temple",
+   "rank": 1,
+   "population": 0.8,
+   "lon": 129.687,
+   "lat": 34.421
+  },
+  {
+   "name": "Nayryi",
+   "ipa": "najrji",
+   "meaning": "great driftwood bridge",
+   "rank": 2,
+   "population": 0.4,
+   "lon": 131.162,
+   "lat": 22.349
+  },
+  {
+   "name": "Màknì",
+   "ipa": "ma˥kni˥",
+   "meaning": "swan house",
+   "rank": 3,
+   "population": 0.267,
+   "lon": 131.27,
+   "lat": 22.242
+  },
+  {
+   "name": "Ninòhnipyial",
+   "ipa": "nino̞˥nipjial",
+   "meaning": "sticky market",
+   "rank": 4,
+   "population": 0.2,
+   "lon": 131.154,
+   "lat": 22.117
+  },
+  {
+   "name": "Kap'inipyial",
+   "ipa": "kapʼinipjial",
+   "meaning": "emission market",
+   "rank": 5,
+   "population": 0.16,
+   "lon": 135.717,
+   "lat": 30.199
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "_readme": "Language academies (DJ, 21 Dec 2026). `founded` years are Claude's proposals except where `by` says otherwise. kind: purist (replaces foreign words with its own), prestige (its own word first, a foreign one admitted where there is none), standard (one written norm for many countries), spelling (fixes the spelling). Shown by js/views/academies.js; changes no word.",
+ "academies": [
+  { "id": "estijan", "lang": "estijan", "name": "Estijan Academy", "founded": 1670, "by": "DJ, 21 Dec 2026: the latter 1600s, once Estijan had become very nationalistic", "kind": "purist", "since": 1500, "earth": "The Turkish Language Association (1932), which replaced Arabic and Persian words with Turkish ones; Shishkov's circle at the Russian Academy, who fought French words." },
+  { "id": "emara", "lang": "emaran", "name": "Emaran Academy", "founded": 1400, "kind": "prestige", "since": 1500, "earth": "The Académie française (1635): an official dictionary, and French words put forward against English ones." },
+  { "id": "taval", "lang": "alqiran", "name": "Tavalan Academy", "founded": 1460, "kind": "standard", "since": 1300, "earth": "The Real Academia Española (1713), joined with its former colonies' academies in one association (1951)." },
+  { "id": "raledria", "lang": "raledrian", "name": "Raledrian Board of the National Tongue", "founded": 1660, "kind": "spelling", "earth": "Norway's spelling reforms of 1907 and 1917, which moved written Norwegian away from Danish step by step." },
+  { "id": "lastnu", "lang": "lastnu", "name": "Lastnu Academy", "founded": 1700, "kind": "guardian", "earth": "The Akademio de Esperanto, which guards the fixed core of the language." }
+ ],
+ "without": { "lang": "standard-dahen", "name": "Dahe", "since": 1650, "note": "Dahe has no academy, so foreign words come in as they are and Dahen lends as freely as it borrows. English never had one either." }
+}

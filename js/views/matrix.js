@@ -6,6 +6,7 @@
  */
 
 import { esc } from '../views.js';
+import { loanDonor } from './word-groups.js';
 
 export function render(el, ctx) {
     const { views, model, doc, state } = ctx;
@@ -13,7 +14,9 @@ export function render(el, ctx) {
     state.living ??= true;
     state.min ??= 1;
     state.fam ??= '*';
-    const famOf = (id) => views.languages[id]?.family ?? '?';
+    // views.json names a family by its root's id; show and sort by its name
+    const famName = new Map((doc.families || []).map((f) => [f.rootId, f.name]));
+    const famOf = (id) => { const r = views.languages[id]?.family; return famName.get(r) ?? model.byId.get(r)?.name ?? '?'; };
     const famOrder = (doc.families || []).map((f) => f.name);
     const order = new Map();
     let k = 0;
@@ -29,7 +32,8 @@ export function render(el, ctx) {
         if (state.living && (!isLeaf(id) || model.byId.get(id)?.died != null)) continue;
         L.ids.forEach((rid, g) => {
             if (!rid || !rid.startsWith('loan:')) return;
-            const donor = rid.slice(5);
+            const donor = loanDonor(rid, model);
+            if (!donor) return;
             const key = state.group === 'family' ? famOf(donor) : donor;
             ((loans[id] ??= {})[key] ??= []).push(g);
         });

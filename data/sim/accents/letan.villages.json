@@ -1,0 +1,134 @@
+{
+ "country": "Letan",
+ "language": "sianan",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Hyolyë",
+   "ipa": "hjo̞ljɜ",
+   "meaning": "pond bridge",
+   "rank": 1,
+   "population": 0.8,
+   "lon": -76.777,
+   "lat": -8.796
+  },
+  {
+   "name": "'òhèi",
+   "ipa": "ʔo̞˥he̞˥",
+   "meaning": "hill",
+   "rank": 2,
+   "population": 0.4,
+   "lon": -77.029,
+   "lat": -8.545
+  },
+  {
+   "name": "Lòhlalì",
+   "ipa": "lo̞˥hlali˥",
+   "meaning": "Arna house",
+   "rank": 3,
+   "population": 0.267,
+   "lon": -79.097,
+   "lat": -7.562
+  },
+  {
+   "name": "Awoxihwò",
+   "ipa": "awo̞ɕihwo̞˥",
+   "meaning": "little animal field",
+   "rank": 4,
+   "population": 0.2,
+   "lon": -79.037,
+   "lat": -7.662
+  },
+  {
+   "name": "Èit'xahp'ih",
+   "ipa": "e̞˥tʼɕahpʼih",
+   "meaning": "marsh road",
+   "rank": 5,
+   "population": 0.16,
+   "lon": -76.754,
+   "lat": -8.683
+  },
+  {
+   "name": "Lyë",
+   "ipa": "ljɜ",
+   "meaning": "bridge",
+   "rank": 6,
+   "population": 0.133,
+   "lon": -76.921,
+   "lat": -8.595
+  },
+  {
+   "name": "Xealulì",
+   "ipa": "ɕealuli˥",
+   "meaning": "western house",
+   "rank": 7,
+   "population": 0.114,
+   "lon": -76.792,
+   "lat": -8.607
+  },
+  {
+   "name": "Hinrèixihwò",
+   "ipa": "hiɳe̞˥ɕihwo̞˥",
+   "meaning": "great millet field",
+   "rank": 8,
+   "population": 0.1,
+   "lon": -77.436,
+   "lat": -8.392
+  },
+  {
+   "name": "Xà'ilì",
+   "ipa": "ɕa˥ʔili˥",
+   "meaning": "little termite house",
+   "rank": 9,
+   "population": 0.089,
+   "lon": -78.982,
+   "lat": -7.59
+  },
+  {
+   "name": "Pipuhp'ih",
+   "ipa": "pipuhpʼih",
+   "meaning": "bamboo road",
+   "rank": 10,
+   "population": 0.08,
+   "lon": -76.612,
+   "lat": -8.654
+  },
+  {
+   "name": "Nlà'hp'ih",
+   "ipa": "nla˥ʔhpʼih",
+   "meaning": "Long Ruto road",
+   "rank": 11,
+   "population": 0.073,
+   "lon": -77.067,
+   "lat": -8.696
+  },
+  {
+   "name": "Xihwò",
+   "ipa": "ɕihwo̞˥",
+   "meaning": "field",
+   "rank": 12,
+   "population": 0.067,
+   "lon": -77.485,
+   "lat": -8.502
+  },
+  {
+   "name": "Nèit'u'òhèi",
+   "ipa": "ne̞˥tʼuʔo̞˥he̞˥",
+   "meaning": "eagle hill",
+   "rank": 13,
+   "population": 0.062,
+   "lon": -76.873,
+   "lat": -8.694
+  },
+  {
+   "name": "I''òhèi",
+   "ipa": "iʔʔo̞˥he̞˥",
+   "meaning": "main hill",
+   "rank": 14,
+   "population": 0.057,
+   "lon": -77.369,
+   "lat": -8.477
+  }
+ ]
+}

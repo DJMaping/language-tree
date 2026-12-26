@@ -118,3 +118,53 @@ export function dateWords(state, customs, { day, month, year }) {
     const order = customs.dateOrder.split('').map((k) => parts[k]);
     return { spelling: order.map((p) => p.spelling).join(' '), ipa: order.map((p) => p.ipa).join(' '), order: customs.dateOrder, parts, signs: order.flatMap((p) => p.signs || []) };
 }
+
+/**
+ * The other calendar (DJ, 21 Dec 2026, language idea 18: months from gods,
+ * harvests and rulers). Beside the months of the weather most peoples had, or
+ * have, another set: the farm's (Bede's Old English year: Thrimilce when the
+ * cows are milked three times a day, Weed month, Blood month for the autumn
+ * slaughter; Vendemiaire, the grape harvest), a church's or temple's
+ * (Babylonian Tammuz, a god's; Latvian Velu menesis, the month of souls), the
+ * Roman kind with a door god, a war god, two rulers and then plain numbers,
+ * or numbers all through (Chinese, Vietnamese). A family keeps one, drawn
+ * from its seed; the shares are a guess, not a count.
+ */
+export const OLD_CALENDARS = [
+    { id: 'farm', share: 0.35, name: 'the farm\u2019s year', earth: 'Old English Thrimilce, Weodmonath and Blotmonath; the vintage month of the French Republic' },
+    { id: 'faith', share: 0.2, name: 'the temple\u2019s year', earth: 'Babylonian Tammuz, a god\u2019s month; the Latvian month of souls' },
+    { id: 'rulers', share: 0.2, name: 'gods, rulers, then numbers', earth: 'January for the god of doors, March for the god of war, July and August for two rulers, September to December plain seven to ten' },
+    { id: 'numbered', share: 0.25, name: 'numbers all through', earth: 'Chinese and Vietnamese, "one moon, two moon"' },
+];
+export const OLD_MONTHS = {
+    farm: ['wolf', 'mud', 'plough', 'seed', 'milk', 'sheep', 'hay', 'harvest', 'fruit', 'wine', 'blood', 'feast'],
+    // two rains and two harvests where it never freezes
+    farmWet: ['harvest', 'dry', 'fire', 'plough', 'seed', 'rain', 'flood', 'grass', 'fish', 'fruit', 'wind', 'feast'],
+    faith: ['god', 'light', 'fire', 'holy', 'flower', 'sun', 'temple', 'water', 'priest', 'ancestor', 'soul', 'festival'],
+    rulers: ['gate', 'clean', 'war', 'flower', 'mother', 'queen', 'king', 'holy', 'seven', 'eight', 'nine', 'ten'],
+};
+
+/** The family's other calendar: { kind, months }, each month as monthNames gives it. */
+export function oldMonths(state, familySeed, { tropical = false } = {}) {
+    const { by, say, compound } = wordsOf(state);
+    const moon = by.get('moon') || by.get('month');
+    let x = derive(familySeed, 'old-calendar').float(0, 1);
+    const kind = OLD_CALENDARS.find((c) => (x -= c.share) < 0) || OLD_CALENDARS.at(-1);
+    const modFirst = state.syntax?.adjective !== 'NAdj';
+    const list = kind.id === 'farm' && tropical ? OLD_MONTHS.farmWet : OLD_MONTHS[kind.id];
+    const months = ENGLISH_MONTHS.map((english, i) => {
+        // eleven and twelve are said as two words, so a numbered month is a phrase, not a compound
+        if (kind.id === 'numbered') {
+            const n = numberWords(state, i + 1);
+            if (!n || !moon) return { english, meaning: `moon ${i + 1}`, missing: true };
+            const forms = modFirst ? [...n.forms, moon.form] : [moon.form, ...n.forms];
+            const signs = [{ form: moon.form, concept: moon.gloss }];
+            return { english, meaning: `moon ${i + 1}`, ...say(forms), signs: modFirst ? [...n.signs, ...signs] : [...signs, ...n.signs] };
+        }
+        const e = by.get(list[i]);
+        if (!e || !moon) return { english, meaning: `${list[i]} moon`, missing: true };
+        const pair = modFirst ? [e, moon] : [moon, e];
+        return { english, meaning: `${list[i]} moon`, ...say([compound(...pair)]), signs: pair.map((x) => ({ form: x.form, concept: x.gloss })) };
+    });
+    return { kind, months };
+}

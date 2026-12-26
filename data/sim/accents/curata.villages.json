@@ -1,0 +1,125 @@
+{
+ "country": "Curata",
+ "language": "emaran",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "Nàhnania",
+   "ipa": "na˥hnania",
+   "meaning": "Abuon bridge",
+   "rank": 2,
+   "population": 1.62,
+   "lon": -42.363,
+   "lat": 41.184
+  },
+  {
+   "name": "Hiklakëkìp",
+   "ipa": "hiklakəki˥p",
+   "meaning": "straight village",
+   "rank": 3,
+   "population": 1.08,
+   "lon": -43.065,
+   "lat": 40.365
+  },
+  {
+   "name": "Walap",
+   "ipa": "walap",
+   "meaning": "eruption road",
+   "rank": 4,
+   "population": 0.81,
+   "lon": -45.076,
+   "lat": 41.429
+  },
+  {
+   "name": "Nia",
+   "ipa": "nia",
+   "meaning": "bridge",
+   "rank": 5,
+   "population": 0.648,
+   "lon": -43.761,
+   "lat": 41.507
+  },
+  {
+   "name": "Kmaampakëkìp",
+   "ipa": "kmaampakəki˥p",
+   "meaning": "place of dove village",
+   "rank": 6,
+   "population": 0.54,
+   "lon": -46.993,
+   "lat": 40.907
+  },
+  {
+   "name": "Pàhaap",
+   "ipa": "pa˥haap",
+   "meaning": "quiet road",
+   "rank": 7,
+   "population": 0.463,
+   "lon": -44.17,
+   "lat": 40.789
+  },
+  {
+   "name": "Nakàlahu",
+   "ipa": "naka˥lahu",
+   "meaning": "of or like shell well",
+   "rank": 8,
+   "population": 0.405,
+   "lon": -47.912,
+   "lat": 40.48
+  },
+  {
+   "name": "Leinonia",
+   "ipa": "le̞no̞nia",
+   "meaning": "Casna bridge",
+   "rank": 9,
+   "population": 0.36,
+   "lon": -44.567,
+   "lat": 42.391
+  },
+  {
+   "name": "Ipaknria",
+   "ipa": "ipakɳia",
+   "meaning": "apple village",
+   "rank": 10,
+   "population": 0.324,
+   "lon": -46.067,
+   "lat": 41.475
+  },
+  {
+   "name": "Nanì",
+   "ipa": "nani˥",
+   "meaning": "house",
+   "rank": 11,
+   "population": 0.295,
+   "lon": -46.92,
+   "lat": 41.644
+  },
+  {
+   "name": "Ulap",
+   "ipa": "ulap",
+   "meaning": "blossom road",
+   "rank": 12,
+   "population": 0.27,
+   "lon": -41.834,
+   "lat": 42.006
+  },
+  {
+   "name": "Nopëmpyei",
+   "ipa": "no̞pəmpje̞",
+   "meaning": "Bovana field",
+   "rank": 13,
+   "population": 0.249,
+   "lon": -45.524,
+   "lat": 42.108
+  },
+  {
+   "name": "Hiyanyë",
+   "ipa": "hijanjə",
+   "meaning": "Inerina bridge",
+   "rank": 14,
+   "population": 0.231,
+   "lon": -42.013,
+   "lat": 40.256
+  }
+ ]
+}

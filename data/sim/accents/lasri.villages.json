@@ -1,0 +1,134 @@
+{
+ "country": "Lasri",
+ "language": "alqiran",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "'ikhi",
+   "ipa": "ʔikʰi",
+   "meaning": "middle temple",
+   "rank": 1,
+   "population": 0.8,
+   "lon": -59.642,
+   "lat": 41.069
+  },
+  {
+   "name": "Xi",
+   "ipa": "ɕi",
+   "meaning": "market",
+   "rank": 2,
+   "population": 0.4,
+   "lon": -59.029,
+   "lat": 39.807
+  },
+  {
+   "name": "Uyaxfox",
+   "ipa": "ujaɕfoɕ",
+   "meaning": "little lion garden",
+   "rank": 3,
+   "population": 0.267,
+   "lon": -59.212,
+   "lat": 40.57
+  },
+  {
+   "name": "Holwaryihi",
+   "ipa": "holwarʲihi",
+   "meaning": "blizzard house",
+   "rank": 4,
+   "population": 0.2,
+   "lon": -60.069,
+   "lat": 40.306
+  },
+  {
+   "name": "Thyękhwfokhi",
+   "ipa": "θʲɛxʷfokʰi",
+   "meaning": "sky temple",
+   "rank": 5,
+   "population": 0.16,
+   "lon": -60.221,
+   "lat": 39.827
+  },
+  {
+   "name": "Nia'inryoryih",
+   "ipa": "niaʔinrʲorʲih",
+   "meaning": "mouse bridge",
+   "rank": 6,
+   "population": 0.133,
+   "lon": -58.23,
+   "lat": 39.898
+  },
+  {
+   "name": "Khi",
+   "ipa": "kʰi",
+   "meaning": "temple",
+   "rank": 7,
+   "population": 0.114,
+   "lon": -59.262,
+   "lat": 39.323
+  },
+  {
+   "name": "Ryialyfox",
+   "ipa": "rʲialʲfoɕ",
+   "meaning": "offshore garden",
+   "rank": 8,
+   "population": 0.1,
+   "lon": -59.655,
+   "lat": 39.878
+  },
+  {
+   "name": "Ryihi",
+   "ipa": "rʲihi",
+   "meaning": "house",
+   "rank": 9,
+   "population": 0.089,
+   "lon": -58.864,
+   "lat": 41.212
+  },
+  {
+   "name": "Xakhwohryihi",
+   "ipa": "ɕaxʷo̞rʲihi",
+   "meaning": "broken house",
+   "rank": 10,
+   "population": 0.08,
+   "lon": -58.668,
+   "lat": 39.083
+  },
+  {
+   "name": "Syelohryafi",
+   "ipa": "sʲelo̞rʲafi",
+   "meaning": "camel fence",
+   "rank": 11,
+   "population": 0.073,
+   "lon": -59.836,
+   "lat": 41.575
+  },
+  {
+   "name": "Phohryafi",
+   "ipa": "pʰohrʲafi",
+   "meaning": "reed fence",
+   "rank": 12,
+   "population": 0.067,
+   "lon": -58.068,
+   "lat": 39.324
+  },
+  {
+   "name": "Ryëhuxi",
+   "ipa": "rʲəhuɕi",
+   "meaning": "berry market",
+   "rank": 13,
+   "population": 0.062,
+   "lon": -58.556,
+   "lat": 40.396
+  },
+  {
+   "name": "Rëryęfaxi",
+   "ipa": "rərʲɛfaɕi",
+   "meaning": "pale market",
+   "rank": 14,
+   "population": 0.057,
+   "lon": -58.551,
+   "lat": 39.551
+  }
+ ]
+}

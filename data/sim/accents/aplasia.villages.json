@@ -1,0 +1,134 @@
+{
+ "country": "Aplasia",
+ "language": "aplasian-creole",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Rerìhshaye",
+   "ipa": "rəri˥hʃajə",
+   "meaning": "corner house",
+   "rank": 1,
+   "population": 0.8,
+   "lon": -23.738,
+   "lat": 19.199
+  },
+  {
+   "name": "Weshshu",
+   "ipa": "wəʃʃu",
+   "meaning": "market",
+   "rank": 2,
+   "population": 0.4,
+   "lon": -23.918,
+   "lat": 18.704
+  },
+  {
+   "name": "Rì",
+   "ipa": "ri˥",
+   "meaning": "house",
+   "rank": 3,
+   "population": 0.267,
+   "lon": -23.416,
+   "lat": 17.822
+  },
+  {
+   "name": "Hashaye",
+   "ipa": "haʃajə",
+   "meaning": "top house",
+   "rank": 4,
+   "population": 0.2,
+   "lon": -23.612,
+   "lat": 18.408
+  },
+  {
+   "name": "Huworì",
+   "ipa": "huwo̞ri˥",
+   "meaning": "flower house",
+   "rank": 5,
+   "population": 0.16,
+   "lon": -23.322,
+   "lat": 19.152
+  },
+  {
+   "name": "Shaye",
+   "ipa": "ʃajə",
+   "meaning": "house",
+   "rank": 6,
+   "population": 0.133,
+   "lon": -24.589,
+   "lat": 19.707
+  },
+  {
+   "name": "Ni'shashaye",
+   "ipa": "niʔʃaʃajə",
+   "meaning": "sharp house",
+   "rank": 7,
+   "population": 0.114,
+   "lon": -23.305,
+   "lat": 18.687
+  },
+  {
+   "name": "Shaimyeishaye",
+   "ipa": "ʃaimje̞ʃajə",
+   "meaning": "of or like Zinata house",
+   "rank": 8,
+   "population": 0.1,
+   "lon": -23.192,
+   "lat": 18.173
+  },
+  {
+   "name": "Rà'eweshshu",
+   "ipa": "ra˥ʔəwəʃʃu",
+   "meaning": "area market",
+   "rank": 9,
+   "population": 0.089,
+   "lon": -21.966,
+   "lat": 18.65
+  },
+  {
+   "name": "Ki",
+   "ipa": "ʔi",
+   "meaning": "temple",
+   "rank": 10,
+   "population": 0.08,
+   "lon": -22.243,
+   "lat": 18.876
+  },
+  {
+   "name": "P'ã'i",
+   "ipa": "pʼãʔi",
+   "meaning": "bull temple",
+   "rank": 11,
+   "population": 0.073,
+   "lon": -22.94,
+   "lat": 18.654
+  },
+  {
+   "name": "Ni'sharye",
+   "ipa": "niʔʃarjə",
+   "meaning": "sharp bridge",
+   "rank": 12,
+   "population": 0.067,
+   "lon": -24.233,
+   "lat": 19.186
+  },
+  {
+   "name": "Shwòweshshu",
+   "ipa": "ʃwo̞˥wəʃʃu",
+   "meaning": "important market",
+   "rank": 13,
+   "population": 0.062,
+   "lon": -22.503,
+   "lat": 18.36
+  },
+  {
+   "name": "'ãmperì",
+   "ipa": "ʔãmpəri˥",
+   "meaning": "dark house",
+   "rank": 14,
+   "population": 0.057,
+   "lon": -22.822,
+   "lat": 19.094
+  }
+ ]
+}

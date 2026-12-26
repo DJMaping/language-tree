@@ -1,0 +1,134 @@
+{
+ "country": "Peka",
+ "language": "fravala",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Khhi",
+   "ipa": "kʰi",
+   "meaning": "temple",
+   "rank": 1,
+   "population": 0.8,
+   "lon": -8.654,
+   "lat": 31.081
+  },
+  {
+   "name": "Hyëkwona",
+   "ipa": "hjɜkwo̞na",
+   "meaning": "frost temple",
+   "rank": 2,
+   "population": 0.4,
+   "lon": -8.956,
+   "lat": 32.077
+  },
+  {
+   "name": "Magorarisra",
+   "ipa": "maɡo̞rariʂa",
+   "meaning": "dirty bridge",
+   "rank": 3,
+   "population": 0.267,
+   "lon": -9.267,
+   "lat": 31.782
+  },
+  {
+   "name": "Chi",
+   "ipa": "t͡ʃi",
+   "meaning": "temple",
+   "rank": 4,
+   "population": 0.2,
+   "lon": -8.071,
+   "lat": 32.312
+  },
+  {
+   "name": "Risra",
+   "ipa": "riʂa",
+   "meaning": "bridge",
+   "rank": 5,
+   "population": 0.16,
+   "lon": -9.056,
+   "lat": 30.858
+  },
+  {
+   "name": "Chaigurisra",
+   "ipa": "t͡ʃaiɡuriʂa",
+   "meaning": "friendly bridge",
+   "rank": 6,
+   "population": 0.133,
+   "lon": -9.916,
+   "lat": 30.513
+  },
+  {
+   "name": "Shirisra",
+   "ipa": "ʃiriʂa",
+   "meaning": "forest bridge",
+   "rank": 7,
+   "population": 0.114,
+   "lon": -9.378,
+   "lat": 31.391
+  },
+  {
+   "name": "Shikhhi",
+   "ipa": "ʃikʰi",
+   "meaning": "forest temple",
+   "rank": 8,
+   "population": 0.1,
+   "lon": -8.636,
+   "lat": 32.414
+  },
+  {
+   "name": "Larisra",
+   "ipa": "lariʂa",
+   "meaning": "hot bridge",
+   "rank": 9,
+   "population": 0.089,
+   "lon": -8.419,
+   "lat": 32.868
+  },
+  {
+   "name": "Larakhhi",
+   "ipa": "larakʰi",
+   "meaning": "cock temple",
+   "rank": 10,
+   "population": 0.08,
+   "lon": -8.498,
+   "lat": 32.015
+  },
+  {
+   "name": "Kwona",
+   "ipa": "kwo̞na",
+   "meaning": "temple",
+   "rank": 11,
+   "population": 0.073,
+   "lon": -8.606,
+   "lat": 33.402
+  },
+  {
+   "name": "Shokhhi",
+   "ipa": "ʃo̞kʰi",
+   "meaning": "pond temple",
+   "rank": 12,
+   "population": 0.067,
+   "lon": -8.643,
+   "lat": 30.635
+  },
+  {
+   "name": "Lagëkwona",
+   "ipa": "laɡɜkwo̞na",
+   "meaning": "air temple",
+   "rank": 13,
+   "population": 0.062,
+   "lon": -9.124,
+   "lat": 32.756
+  },
+  {
+   "name": "Rasra",
+   "ipa": "raʂa",
+   "meaning": "city",
+   "rank": 14,
+   "population": 0.057,
+   "lon": -8.809,
+   "lat": 31.512
+  }
+ ]
+}

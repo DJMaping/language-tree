@@ -1,7 +1,7 @@
 /**
  * Longer texts (DJ, 31 Oct 2026): a news report, a letter home, the north wind and the sun, a folk tale,
  * a proclamation, a treaty, a match report and a law of the market, in plain English the translator reads (one clause or
- * two to a sentence, as text/translate.js takes them), to be set in any
+ * two to a sentence, as the translator takes them), to be set in any
  * language and script as a printed page.
  *
  * The only names in them are canon ones filled in when a text is set: the
@@ -9,6 +9,8 @@
  * gazetteer), so nothing here invents a place. A text with a name it cannot
  * fill leaves the sentence out.
  */
+
+import { own } from '../own.js';
 
 export const TEXTS = [
     {
@@ -102,7 +104,7 @@ export const TEXTS = [
 
 /** A text with its names filled: { title, paragraphs } or null where a name it needs is missing. */
 export function fillText(text, names) {
-    const fill = (s) => s.replace(/\{(\w+)\}/g, (m, k) => names[k] ?? m);
+    const fill = (s) => s.replace(/\{(\w+)\}/g, (m, k) => own(names, k) ?? m);
     const title = fill(text.title);
     const paragraphs = text.paragraphs.map(fill).filter((p) => !/\{\w+\}/.test(p));
     if (/\{\w+\}/.test(title)) return { title: text.name, paragraphs };

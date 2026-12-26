@@ -121,6 +121,7 @@ for (const f of families) {
     };
     const leafCounts = [];
     const leafSeries = [];
+    const perLeaf = [];
     const toneLevels = new Set();
 
     for (const leaf of leaves) {
@@ -161,6 +162,25 @@ for (const f of families) {
         }
         const carriers = new Set(live.map((e) => e.gloss));
         w.orphans += coreGlosses.filter((g) => !carriers.has(g)).length;
+
+        // One row per living leaf, for the Earth report (scripts/lang-earth-report.js):
+        // borrowing by part of speech (WOLD's nouns / verbs / adjectives), of the
+        // modern world's words, and how many meanings the dictionary carries.
+        // The modern words (about half borrowed by design, lexicon/modern.js)
+        // are their own row: in WOLD's list they are one field of 24.
+        const loanShare = (xs) => (xs.length ? pct(xs.filter((e) => e.loan).length, xs.length) : null);
+        const inherited = core.filter((e) => !e.loan && !e.compoundOf && !e.derivedFrom && st.histories.get(e.id));
+        const old = live.filter((e) => !e.modern);
+        perLeaf.push({
+            id: leaf.id, generated: !!leaf.generated,
+            loanAll: loanShare(old), loanN: loanShare(old.filter((e) => e.pos === 'n')),
+            loanV: loanShare(old.filter((e) => e.pos === 'v')), loanAdj: loanShare(old.filter((e) => e.pos === 'adj')),
+            loanModern: loanShare(live.filter((e) => e.modern)),
+            meanings: carriers.size,
+            coreHomo: pct(core.filter((e) => byForm.get(e.ipa) > 1).length, core.length),
+            lexHomo: pct(live.filter((e) => byForm.get(e.ipa) > 1).length, live.length),
+            irregular: pct(inherited.filter((e) => st.histories.get(e.id).steps.some(isIrregularStep)).length, inherited.length),
+        });
 
         leafCounts.push(inventoryCounts(st.inventory, st.entries));
         leafSeries.push(seriesOf(st.inventory));
@@ -244,6 +264,7 @@ for (const f of families) {
         learnedIdentical,
         foreignArrows: foreign.length,
         foreignWords,
+        perLeaf,
     };
 }
 const deriveSecs = ((Date.now() - started) / 1000).toFixed(0);

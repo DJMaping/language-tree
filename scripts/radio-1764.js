@@ -2,8 +2,8 @@
  * The 1764 FLLA World Cup final on the radio (2 Nov 2026, an experiment: the
  * languages put to work outside the app). Emara 1-2 Easuhura at the Tirna
  * National Stadium, 11 July 1764, called in a feed's language: each line of
- * commentary translated (js/engine/text/translate.js), said by the app's
- * synthesizer (js/engine/speech/synth.js), over a crowd, whistles and chants
+ * commentary translated (engine/src/text/translate), said by the app's
+ * synthesizer (engine/src/speech/synth.rs), over a crowd, whistles and chants
  * made from noise and the same voice, the commentator through a radio's band.
  *
  * Canon (the wiki's 1764 FLLA World Cup page): the teams, the ground, the crowd
@@ -26,9 +26,8 @@ import crypto from 'crypto';
 import { spawnSync } from 'child_process';
 import { fileURLToPath } from 'url';
 import { stateInWorld } from './world.js';
-import { translate } from '../js/engine/text/translate.js';
-import { speak, wav, RATE } from '../js/engine/speech/synth.js';
-import { withStress } from '../js/engine/speech/stress.js';
+import { translate } from '../js/rust.js';
+import { speak, wav, RATE, withStress } from '../js/rust.js';
 
 const args = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const AI = process.argv.includes('--ai');
@@ -141,7 +140,6 @@ function chorus(ipa, at, { voices = 14, lo = 105, hi = 270, spread = 0.12, gain 
   }
 }
 const cheer = (at, big = 1) => { swell(at, 0.7 + 0.3 * big, 0.25, 2.5 + 3 * big, 3 + 2 * big); chorus(AI ? 'ˈjɛː' : 'ˈɛːɛːɛːɛːɛːɛː', at, { voices: 18, gain: 0.09 * big, hold: 2.2, lift: 5 }); chorus(AI ? 'ˈhɛː' : 'ˈaːaːaːaːaː', at + 0.3, { voices: 14, gain: 0.07 * big, hold: 1.8, lift: 4 }); };
-const groan = (at) => { swell(at, 0.5, 0.3, 1.2, 2); chorus(AI ? 'ˈɔː' : 'ˈɔːɔːɔːɔː', at, { voices: 16, lo: 95, hi: 190, gain: 0.09, rate: 0.8, hold: 1.2, lift: -3 }); };
 const gasp = (at) => { swell(at, 0.55, 0.15, 0.6, 1.2); chorus(AI ? 'ˈuː' : 'ˈuːuːoː', at, { voices: 14, gain: 0.08, hold: 0.7, lift: 2 }); };
 function chant(name, at, times = 3) {
   // the name in the crowd's mouth, clapped twice between (a beat of 0.45 s)
@@ -303,7 +301,6 @@ crowdBed();
 const hp = biquad('hp', 260), lp = biquad('lp', 3600), chp = biquad('hp', 120);
 const vb = new Float32Array(end), cb = new Float32Array(end);
 for (let i = 0; i < end; i++) { vb[i] = lp(hp(voice[i])); cb[i] = chp(crowd[i]); }
-const rms = (a) => { let ss = 0, n = 0; for (const v of a) if (v) { ss += v * v; n++; } return Math.sqrt(ss / (n || 1)); };
 const out = new Float32Array(end);
 let env = 0;
 for (let i = 0; i < end; i++) {
@@ -313,7 +310,6 @@ for (let i = 0; i < end; i++) {
   const duck = 1 - 0.7 * Math.min(1, env * 6);
   out[i] = vb[i] * 0.9 + cb[i] * 0.32 * duck;
 }
-let ss = 0; for (const v of out) ss += v * v;
 const k = 4;
 const fadeIn = RATE * 1.5, fadeOut = RATE * 2.5;
 for (let i = 0; i < end; i++) out[i] = Math.tanh(out[i] * k) * 0.85 * Math.min(1, i / fadeIn, (end - 1 - i) / fadeOut);

@@ -1,0 +1,125 @@
+{
+ "country": "Kaastini",
+ "language": "kaastini",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "Qosyú",
+   "ipa": "t͡ɕosʲu˦",
+   "meaning": "temple",
+   "rank": 2,
+   "population": 0.525,
+   "lon": 53.154,
+   "lat": -48.004
+  },
+  {
+   "name": "Ryaoryih",
+   "ipa": "rʲaorʲih",
+   "meaning": "bridge",
+   "rank": 3,
+   "population": 0.35,
+   "lon": 50.343,
+   "lat": -43.467
+  },
+  {
+   "name": "Haró",
+   "ipa": "haro˦",
+   "meaning": "city",
+   "rank": 4,
+   "population": 0.263,
+   "lon": 56.072,
+   "lat": -46.97
+  },
+  {
+   "name": "Aalyirou",
+   "ipa": "aːlʲirou",
+   "meaning": "clean village",
+   "rank": 5,
+   "population": 0.21,
+   "lon": 50.416,
+   "lat": -47.44
+  },
+  {
+   "name": "Ósyaqí",
+   "ipa": "o˦sʲat͡ɕi˦",
+   "meaning": "dependent market",
+   "rank": 6,
+   "population": 0.175,
+   "lon": 61.777,
+   "lat": -44.313
+  },
+  {
+   "name": "Thyámyihye",
+   "ipa": "tʰʲa˦mʲihje",
+   "meaning": "angry hill",
+   "rank": 7,
+   "population": 0.15,
+   "lon": 49.579,
+   "lat": -45.37
+  },
+  {
+   "name": "Qhóhúkhqārya",
+   "ipa": "t͡ɕho˦hu˦xt͡ɕa˨rʲa",
+   "meaning": "volcanic wall",
+   "rank": 8,
+   "population": 0.131,
+   "lon": 58.226,
+   "lat": -45.714
+  },
+  {
+   "name": "Qārya",
+   "ipa": "t͡ɕa˨rʲa",
+   "meaning": "wall",
+   "rank": 9,
+   "population": 0.117,
+   "lon": 58.019,
+   "lat": -43.633
+  },
+  {
+   "name": "Thyíqaafâró",
+   "ipa": "tʰʲi˦t͡ɕaːfa˥ro˦",
+   "meaning": "soft city",
+   "rank": 10,
+   "population": 0.105,
+   "lon": 60.279,
+   "lat": -42.873
+  },
+  {
+   "name": "Ryehīfox",
+   "ipa": "rʲehi˨foɕ",
+   "meaning": "buffalo garden",
+   "rank": 11,
+   "population": 0.095,
+   "lon": 62.107,
+   "lat": -41.136
+  },
+  {
+   "name": "Lyahóo'ākhā",
+   "ipa": "lʲahoː˦ʔa˨xa˨",
+   "meaning": "Alerae field",
+   "rank": 12,
+   "population": 0.088,
+   "lon": 52.806,
+   "lat": -44.331
+  },
+  {
+   "name": "Wayityākhā",
+   "ipa": "wajitʲa˨xa˨",
+   "meaning": "tired field",
+   "rank": 13,
+   "population": 0.081,
+   "lon": 59.533,
+   "lat": -48.296
+  },
+  {
+   "name": "Ukhyuryaoryih",
+   "ipa": "uxjurʲaorʲih",
+   "meaning": "little slope bridge",
+   "rank": 14,
+   "population": 0.075,
+   "lon": 51.135,
+   "lat": -41.64
+  }
+ ]
+}

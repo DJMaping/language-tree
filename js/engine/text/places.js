@@ -24,21 +24,22 @@
 
 import { fromIpa, parseWord } from '../features.js';
 import { nearest } from '../contact.js';
+import { dict } from '../own.js';
 
 /**
  * Two of DJ's city sheets spell their country unlike the atlas and the map's
  * outlines (sheet name: atlas name).
  */
-export const STATE_ALIAS = { Praesy: 'Praesyu', Yihnurga: 'Yihnurda' };
+export const STATE_ALIAS = dict({ Praesy: 'Praesyu', Yihnurga: 'Yihnurda' });
 
 /** The English words in canon names, and the meanings they are put into. */
-export const ENGLISH = {
+export const ENGLISH = dict({
     new: ['new'], old: ['old'], port: ['harbour', 'port'], fort: ['fortress', 'fort', 'castle'],
     saint: ['holy'], st: ['holy'], east: ['east'], west: ['west'], north: ['north'], south: ['south'],
     upper: ['upper', 'above', 'up'], lower: ['lower', 'below', 'down'], lake: ['lake'], mount: ['mountain'],
     cape: ['cape'], bay: ['bay'], city: ['city', 'town'], island: ['island'], islands: ['island'],
     the: [], of: [],
-};
+});
 /** The English words that are adjectives, set after the noun where the language puts adjectives after. */
 const ADJECTIVES = new Set(['new', 'old', 'saint', 'st', 'east', 'west', 'north', 'south', 'upper', 'lower']);
 
@@ -335,7 +336,7 @@ export function modelFromJson(j) {
 
 /**
  * A translation's words with each name read in the language's sounds, for
- * the script (translate.js gives a name no sounds of its own): the words to
+ * the script (the translator gives a name no sounds of its own): the words to
  * hand to script/use.js writePassage. Readers are made once per state.
  */
 const READERS = new WeakMap();

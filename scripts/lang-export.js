@@ -14,8 +14,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createProject } from '../js/engine/project.js';
 import { familyInputs } from './world.js';
-import { lexiconCsv, polyglotPgd, grammarSketch, stageJson } from '../js/engine/export/formats.js';
-import { changeSetToLexurgy } from '../js/engine/export/lexurgy.js';
+import { exportFiles, toLexurgy } from '../js/rust.js';
 import { scriptOf, writePassage } from '../js/engine/script/use.js';
 import { hydrate } from '../js/engine/script/strokes.js';
 import { SENTENCES, renderSentence } from '../js/engine/text/sentence.js';
@@ -153,26 +152,27 @@ for (const node of targets) {
     const base = path.join(outDir, slug(node.name));
     const wrote = [];
 
-    if (want('sketch')) {
-        fs.writeFileSync(`${base}.md`, `${grammarSketch(state, { name: node.name, lineage })}${writingSection(node, state)}${placesSection(node)}\n`);
+    const made = exportFiles(state, ['md', 'csv', 'pgd', 'json'].filter((f) => want(f === 'md' ? 'sketch' : f)), { name: node.name, lineage });
+    if (made.md != null) {
+        fs.writeFileSync(`${base}.md`, `${made.md}${writingSection(node, state)}${placesSection(node)}\n`);
         wrote.push('md');
     }
-    if (want('csv')) {
-        fs.writeFileSync(`${base}.csv`, lexiconCsv(state, { includeArchaic: true }));
+    if (made.csv != null) {
+        fs.writeFileSync(`${base}.csv`, made.csv);
         wrote.push('csv');
     }
-    if (want('pgd')) {
-        fs.writeFileSync(`${base}.pgd`, Buffer.from(polyglotPgd(state, { name: node.name })));
+    if (made.pgd != null) {
+        fs.writeFileSync(`${base}.pgd`, Buffer.from(made.pgd));
         wrote.push('pgd');
     }
-    if (want('json')) {
-        fs.writeFileSync(`${base}.json`, stageJson(state));
+    if (made.json != null) {
+        fs.writeFileSync(`${base}.json`, made.json);
         wrote.push('json');
     }
     if (want('lsc') && state.changeSet) {
         const parent = state.founding ?? project.stateOf(state.parentId);
         if (parent) {
-            fs.writeFileSync(`${base}.lsc`, changeSetToLexurgy(state.changeSet, parent, { name: node.name }));
+            fs.writeFileSync(`${base}.lsc`, toLexurgy(state.changeSet, parent, node.name));
             wrote.push('lsc');
         }
     }

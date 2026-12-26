@@ -1,0 +1,134 @@
+{
+ "country": "Baluyde",
+ "language": "lhicurai",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Lyerkẽmarak",
+   "ipa": "ljerkẽmarak",
+   "meaning": "inland well",
+   "rank": 1,
+   "population": 0.8,
+   "lon": -123.117,
+   "lat": -7.153
+  },
+  {
+   "name": "Nitileru",
+   "ipa": "nitileru",
+   "meaning": "beach field",
+   "rank": 2,
+   "population": 0.4,
+   "lon": -122.745,
+   "lat": -6.424
+  },
+  {
+   "name": "Enepye",
+   "ipa": "enepje",
+   "meaning": "place road",
+   "rank": 3,
+   "population": 0.267,
+   "lon": -123.288,
+   "lat": -6.833
+  },
+  {
+   "name": "Arakekip",
+   "ipa": "arakekip",
+   "meaning": "little pig village",
+   "rank": 4,
+   "population": 0.2,
+   "lon": -123.387,
+   "lat": -7.942
+  },
+  {
+   "name": "Eyiluk",
+   "ipa": "ejiluk",
+   "meaning": "lowness temple",
+   "rank": 5,
+   "population": 0.16,
+   "lon": -123.054,
+   "lat": -7.7
+  },
+  {
+   "name": "Kawema",
+   "ipa": "kawema",
+   "meaning": "hen village",
+   "rank": 6,
+   "population": 0.133,
+   "lon": -123.216,
+   "lat": -8.624
+  },
+  {
+   "name": "Kẽnvumu",
+   "ipa": "kẽnvumu",
+   "meaning": "hidden garden",
+   "rank": 7,
+   "population": 0.114,
+   "lon": -123.401,
+   "lat": -8.84
+  },
+  {
+   "name": "Tayot",
+   "ipa": "tajot",
+   "meaning": "little buffalo wall",
+   "rank": 8,
+   "population": 0.1,
+   "lon": -122.946,
+   "lat": -6.656
+  },
+  {
+   "name": "Eru",
+   "ipa": "eru",
+   "meaning": "old field",
+   "rank": 9,
+   "population": 0.089,
+   "lon": -123.373,
+   "lat": -8.258
+  },
+  {
+   "name": "Idimu",
+   "ipa": "idimu",
+   "meaning": "spark garden",
+   "rank": 10,
+   "population": 0.08,
+   "lon": -122.854,
+   "lat": -6.895
+  },
+  {
+   "name": "Kmapye",
+   "ipa": "kmapje",
+   "meaning": "little ant road",
+   "rank": 11,
+   "population": 0.073,
+   "lon": -123.535,
+   "lat": -9.032
+  },
+  {
+   "name": "Ki",
+   "ipa": "ki",
+   "meaning": "temple",
+   "rank": 12,
+   "population": 0.067,
+   "lon": -122.698,
+   "lat": -7.174
+  },
+  {
+   "name": "Wi",
+   "ipa": "wi",
+   "meaning": "hill",
+   "rank": 13,
+   "population": 0.062,
+   "lon": -123.101,
+   "lat": -7.436
+  },
+  {
+   "name": "Ryekot",
+   "ipa": "rjekot",
+   "meaning": "happy wall",
+   "rank": 14,
+   "population": 0.057,
+   "lon": -123.183,
+   "lat": -6.498
+  }
+ ]
+}

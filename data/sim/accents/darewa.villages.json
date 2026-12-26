@@ -1,0 +1,125 @@
+{
+ "country": "Darewa",
+ "language": "hadan",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "Rī",
+   "ipa": "ri˥",
+   "meaning": "house",
+   "rank": 2,
+   "population": 1.285,
+   "lon": 54.056,
+   "lat": 36.777
+  },
+  {
+   "name": "Nufyāfshīshīp",
+   "ipa": "nufja˥fʃi˥ʃi˥p",
+   "meaning": "snake village",
+   "rank": 3,
+   "population": 0.857,
+   "lon": 55.381,
+   "lat": 33.154
+  },
+  {
+   "name": "Nwūrīh",
+   "ipa": "nwu˥ri˥h",
+   "meaning": "wetness house",
+   "rank": 4,
+   "population": 0.642,
+   "lon": 47.19,
+   "lat": 36.051
+  },
+  {
+   "name": "Rathōhqrei",
+   "ipa": "raθo˥qre̞",
+   "meaning": "ram bridge",
+   "rank": 5,
+   "population": 0.514,
+   "lon": 53.151,
+   "lat": 38.751
+  },
+  {
+   "name": "Than'ye",
+   "ipa": "θanʔje",
+   "meaning": "wall",
+   "rank": 6,
+   "population": 0.428,
+   "lon": 51.828,
+   "lat": 33.601
+  },
+  {
+   "name": "D'opyeinworshī",
+   "ipa": "ɗo̞pʲe̞nwo̞rʃi˥",
+   "meaning": "shallow fence",
+   "rank": 7,
+   "population": 0.367,
+   "lon": 51.654,
+   "lat": 36.508
+  },
+  {
+   "name": "Lenkshīd'thu",
+   "ipa": "lenkʃi˥ɗθu",
+   "meaning": "eclipse village",
+   "rank": 8,
+   "population": 0.321,
+   "lon": 46.885,
+   "lat": 33.715
+  },
+  {
+   "name": "Nrīhfurei",
+   "ipa": "nri˥hfure̞",
+   "meaning": "stone bridge",
+   "rank": 9,
+   "population": 0.286,
+   "lon": 49.942,
+   "lat": 38.496
+  },
+  {
+   "name": "Shathothan'ye",
+   "ipa": "ʃaθo̞θanʔje",
+   "meaning": "square wall",
+   "rank": 10,
+   "population": 0.257,
+   "lon": 56.339,
+   "lat": 37.537
+  },
+  {
+   "name": "Syēkshī",
+   "ipa": "sje˥kʃi˥",
+   "meaning": "willow temple",
+   "rank": 11,
+   "population": 0.234,
+   "lon": 53.731,
+   "lat": 34.586
+  },
+  {
+   "name": "Chārīra",
+   "ipa": "t͡ʃa˥ri˥ra",
+   "meaning": "stable (steady) city",
+   "rank": 12,
+   "population": 0.214,
+   "lon": 45.197,
+   "lat": 35.542
+  },
+  {
+   "name": "Shīd'thu",
+   "ipa": "ʃi˥ɗθu",
+   "meaning": "village",
+   "rank": 13,
+   "population": 0.198,
+   "lon": 47.299,
+   "lat": 39.207
+  },
+  {
+   "name": "Xashāfthlōhnrkein",
+   "ipa": "ɕaʃa˥fθlo˥ɳke̞n",
+   "meaning": "place of cat garden",
+   "rank": 14,
+   "population": 0.184,
+   "lon": 48.532,
+   "lat": 32.546
+  }
+ ]
+}

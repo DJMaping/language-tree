@@ -1,0 +1,134 @@
+{
+ "country": "Fire Coast",
+ "language": "ashani",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Kí̃maraká",
+   "ipa": "kĩ˦maraka˦",
+   "meaning": "well",
+   "rank": 1,
+   "population": 0.8,
+   "lon": 117.415,
+   "lat": -4.002
+  },
+  {
+   "name": "Maraishúká",
+   "ipa": "maraiʃu˦ka˦",
+   "meaning": "secret temple",
+   "rank": 2,
+   "population": 0.4,
+   "lon": 117.232,
+   "lat": -3.134
+  },
+  {
+   "name": "Larimu",
+   "ipa": "larimu",
+   "meaning": "Landiy garden",
+   "rank": 3,
+   "population": 0.267,
+   "lon": 115.502,
+   "lat": -2.137
+  },
+  {
+   "name": "Kákūshúká",
+   "ipa": "ka˦ku˨ʃu˦ka˦",
+   "meaning": "canopy temple",
+   "rank": 4,
+   "population": 0.2,
+   "lon": 115.862,
+   "lat": -3.215
+  },
+  {
+   "name": "Nararaliyi",
+   "ipa": "nararaliji",
+   "meaning": "scale (fish) village",
+   "rank": 5,
+   "population": 0.16,
+   "lon": 116.218,
+   "lat": -2.531
+  },
+  {
+   "name": "Shékālawi",
+   "ipa": "ʃe˦ka˨lawi",
+   "meaning": "safe hill",
+   "rank": 6,
+   "population": 0.133,
+   "lon": 116.768,
+   "lat": -3.66
+  },
+  {
+   "name": "Kárishú",
+   "ipa": "ka˦riʃu˦",
+   "meaning": "fox house",
+   "rank": 7,
+   "population": 0.114,
+   "lon": 117.91,
+   "lat": -2.795
+  },
+  {
+   "name": "Luwi",
+   "ipa": "luwi",
+   "meaning": "bee hill",
+   "rank": 8,
+   "population": 0.1,
+   "lon": 118.484,
+   "lat": -3.763
+  },
+  {
+   "name": "Sháháliyi",
+   "ipa": "ʃa˦ha˦liji",
+   "meaning": "upper village",
+   "rank": 9,
+   "population": 0.089,
+   "lon": 115.073,
+   "lat": -0.072
+  },
+  {
+   "name": "Lashsháshúká",
+   "ipa": "laʃʃa˦ʃu˦ka˦",
+   "meaning": "plain temple",
+   "rank": 10,
+   "population": 0.08,
+   "lon": 117.296,
+   "lat": -2.434
+  },
+  {
+   "name": "Pārusharu",
+   "ipa": "pa˨ruʃaru",
+   "meaning": "weakness field",
+   "rank": 11,
+   "population": 0.073,
+   "lon": 116.55,
+   "lat": -2.019
+  },
+  {
+   "name": "Shúháliyi",
+   "ipa": "ʃu˦ha˦liji",
+   "meaning": "cloudy village",
+   "rank": 12,
+   "population": 0.067,
+   "lon": 115.833,
+   "lat": -1.058
+  },
+  {
+   "name": "Tátēishúká",
+   "ipa": "ta˦te˨ʃu˦ka˦",
+   "meaning": "savanna temple",
+   "rank": 13,
+   "population": 0.062,
+   "lon": 118.51,
+   "lat": -3.065
+  },
+  {
+   "name": "Shásháliyi",
+   "ipa": "ʃa˦ʃa˦liji",
+   "meaning": "bark village",
+   "rank": 14,
+   "population": 0.057,
+   "lon": 116.542,
+   "lat": -1.413
+  }
+ ]
+}

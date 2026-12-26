@@ -1,0 +1,125 @@
+{
+ "country": "Eldjo",
+ "language": "lycroan",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "Ki",
+   "ipa": "ki",
+   "meaning": "temple",
+   "rank": 2,
+   "population": 0.625,
+   "lon": 53.726,
+   "lat": 29.944
+  },
+  {
+   "name": "Rye",
+   "ipa": "rji",
+   "meaning": "bridge",
+   "rank": 3,
+   "population": 0.417,
+   "lon": 54.311,
+   "lat": 28.59
+  },
+  {
+   "name": "T'eikàmpyei",
+   "ipa": "tʼe̞ka˥mpje̞",
+   "meaning": "storm field",
+   "rank": 4,
+   "population": 0.313,
+   "lon": 52.813,
+   "lat": 31.102
+  },
+  {
+   "name": "Pikiryi",
+   "ipa": "pikirji",
+   "meaning": "frost bridge",
+   "rank": 5,
+   "population": 0.25,
+   "lon": 51.913,
+   "lat": 29.002
+  },
+  {
+   "name": "Halùunipyial",
+   "ipa": "haluː˥nipjial",
+   "meaning": "little island market",
+   "rank": 6,
+   "population": 0.208,
+   "lon": 53.868,
+   "lat": 31.654
+  },
+  {
+   "name": "Akki",
+   "ipa": "akki",
+   "meaning": "spring (water) temple",
+   "rank": 7,
+   "population": 0.179,
+   "lon": 52.748,
+   "lat": 32.183
+  },
+  {
+   "name": "Nì",
+   "ipa": "ni˥",
+   "meaning": "house",
+   "rank": 8,
+   "population": 0.156,
+   "lon": 55.433,
+   "lat": 30.889
+  },
+  {
+   "name": "Nepyial",
+   "ipa": "nipjial",
+   "meaning": "market",
+   "rank": 9,
+   "population": 0.139,
+   "lon": 52.248,
+   "lat": 30.247
+  },
+  {
+   "name": "Nompyei",
+   "ipa": "nompje̞",
+   "meaning": "sandbar field",
+   "rank": 10,
+   "population": 0.125,
+   "lon": 54.238,
+   "lat": 29.382
+  },
+  {
+   "name": "Lyarknipyial",
+   "ipa": "ljarknipjial",
+   "meaning": "smooth market",
+   "rank": 11,
+   "population": 0.114,
+   "lon": 55.098,
+   "lat": 30.242
+  },
+  {
+   "name": "Lĩki",
+   "ipa": "lĩki",
+   "meaning": "Ibuda temple",
+   "rank": 12,
+   "population": 0.104,
+   "lon": 52.688,
+   "lat": 28.416
+  },
+  {
+   "name": "Nlwaniryi",
+   "ipa": "nlwanirji",
+   "meaning": "without otter bridge",
+   "rank": 13,
+   "population": 0.096,
+   "lon": 55.859,
+   "lat": 31.53
+  },
+  {
+   "name": "Rwòhmiki",
+   "ipa": "rwo̞˥miki",
+   "meaning": "Dau temple",
+   "rank": 14,
+   "population": 0.089,
+   "lon": 54.093,
+   "lat": 30.855
+  }
+ ]
+}

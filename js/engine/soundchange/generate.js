@@ -38,6 +38,8 @@ import { applyDelta, parseWord, wordToIpa } from '../features.js';
 import { markStress } from '../phonology/phonotactics.js';
 import { planReplacements } from '../lexicon/replacement.js';
 import { planColexification } from '../lexicon/colexify.js';
+import { planColourGrowth, keepColoursOnStage } from '../lexicon/colour.js';
+import { planBaseShift } from '../lexicon/numbase.js';
 import { planShifts, planWiderShifts } from '../lexicon/semantics.js';
 import { WIDER_SHIFTS } from '../lexicon/wider.js';
 import { planLevellings } from '../morphology/analogy.js';
@@ -140,7 +142,7 @@ function hasEffect(rule, probe, pt) {
  * Inflected forms are left out of the count. Case syncretism by sound change
  * is how case systems collapse, and that collapse is meant to happen.
  */
-const FUNCTIONAL_LOAD_SCALE = 0.006;
+const FUNCTIONAL_LOAD_SCALE = 0.003;
 
 /**
  * The typology gate (DJ, 15 Oct 2026: tune toward Earth). Measured against
@@ -729,6 +731,19 @@ export function generateChangeSet(edge, parentState, rng, opts = {}) {
         from: edge.from, to: edge.to, rate, wider: true, rngFor: (key) => derive(rng.seedLabel, 'colexify-wider', key),
         exclude: new Set(replacements.flatMap((r) => [r.from, r.to]).filter(Boolean)),
     }));
+    // a colour beyond the language's Berlin and Kay stage getting a word of its own (lexicon/colour.js),
+    // and twenties giving way to tens under contact (lexicon/numbase.js), each on streams of their own
+    const planned = new Set(replacements.flatMap((r) => [r.from, r.to]).filter(Boolean));
+    replacements.push(...planColourGrowth({ ...parentState, entries: everyWord }, (key) => derive(rng.seedLabel, 'colour-stage', key), {
+        from: edge.from, to: edge.to, rate, exclude: planned,
+    }));
+    replacements.push(...planBaseShift({ ...parentState, entries: everyWord }, derive(rng.seedLabel, 'number-base'), {
+        from: edge.from, to: edge.to, rate, wear: edge.contact?.wear ?? 0, exclude: planned,
+    }));
+    // (and the derived colours kept on their stage: a covered colour is not replaced on its own, and follows its broad term)
+    const onStage = keepColoursOnStage(replacements, everyWord);
+    replacements.length = 0;
+    replacements.push(...onStage);
     replacements.sort((x, y) => x.year - y.year);
 
     /**

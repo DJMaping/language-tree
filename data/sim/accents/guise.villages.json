@@ -1,0 +1,134 @@
+{
+ "country": "Guise",
+ "language": "emaran",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Kònrnaknìnyë",
+   "ipa": "ko˥ɳnakni˥njə",
+   "meaning": "boar bridge",
+   "rank": 1,
+   "population": 0.8,
+   "lon": -10.549,
+   "lat": 30.382
+  },
+  {
+   "name": "Nënònanì",
+   "ipa": "nəno˥nani˥",
+   "meaning": "sparrow house",
+   "rank": 2,
+   "population": 0.4,
+   "lon": -10.353,
+   "lat": 30.595
+  },
+  {
+   "name": "Pwònanyë",
+   "ipa": "pwo̞˥nanjə",
+   "meaning": "Raeda bridge",
+   "rank": 3,
+   "population": 0.267,
+   "lon": -11.474,
+   "lat": 30.322
+  },
+  {
+   "name": "Hmùhonìna",
+   "ipa": "hmu˥ho̞ni˥na",
+   "meaning": "without dust city",
+   "rank": 4,
+   "population": 0.2,
+   "lon": -10.747,
+   "lat": 30.498
+  },
+  {
+   "name": "Ëmpyei",
+   "ipa": "əmpje̞",
+   "meaning": "field",
+   "rank": 5,
+   "population": 0.16,
+   "lon": -10.779,
+   "lat": 30.225
+  },
+  {
+   "name": "Waknyë",
+   "ipa": "waknjə",
+   "meaning": "hay bridge",
+   "rank": 6,
+   "population": 0.133,
+   "lon": -10.953,
+   "lat": 30.388
+  },
+  {
+   "name": "Ap",
+   "ipa": "ap",
+   "meaning": "road",
+   "rank": 7,
+   "population": 0.114,
+   "lon": -11.311,
+   "lat": 30.5
+  },
+  {
+   "name": "Ik'aania",
+   "ipa": "ikʔaːnia",
+   "meaning": "gourd bridge",
+   "rank": 8,
+   "population": 0.1,
+   "lon": -10.909,
+   "lat": 30.617
+  },
+  {
+   "name": "Pënìpknria",
+   "ipa": "pəni˥pkɳia",
+   "meaning": "space village",
+   "rank": 9,
+   "population": 0.089,
+   "lon": -11.515,
+   "lat": 30.131
+  },
+  {
+   "name": "Uhyaakëkìp",
+   "ipa": "uhjaːkəki˥p",
+   "meaning": "little storm village",
+   "rank": 10,
+   "population": 0.08,
+   "lon": -10.548,
+   "lat": 30.161
+  },
+  {
+   "name": "Nwinap",
+   "ipa": "nwinap",
+   "meaning": "of or like blossom road",
+   "rank": 11,
+   "population": 0.073,
+   "lon": -11.162,
+   "lat": 29.965
+  },
+  {
+   "name": "Pialaknria",
+   "ipa": "pialakɳia",
+   "meaning": "of or like snow village",
+   "rank": 12,
+   "population": 0.067,
+   "lon": -11.298,
+   "lat": 29.835
+  },
+  {
+   "name": "Mòlo'yei",
+   "ipa": "mo˥lo̞ʔje̞",
+   "meaning": "without swan wall",
+   "rank": 13,
+   "population": 0.062,
+   "lon": -11.384,
+   "lat": 29.991
+  },
+  {
+   "name": "Nyë",
+   "ipa": "njə",
+   "meaning": "bridge",
+   "rank": 14,
+   "population": 0.057,
+   "lon": -10.381,
+   "lat": 30.269
+  }
+ ]
+}

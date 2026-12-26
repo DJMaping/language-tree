@@ -1,0 +1,125 @@
+{
+ "country": "Iainoa",
+ "language": "iainoan",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "Jeiteilyeine",
+   "ipa": "ʑe̞te̞lʲe̞ne",
+   "meaning": "cove wall",
+   "rank": 2,
+   "population": 1.92,
+   "lon": -42.771,
+   "lat": -4.455
+  },
+  {
+   "name": "Manatute",
+   "ipa": "manatute",
+   "meaning": "sparrow garden",
+   "rank": 3,
+   "population": 1.28,
+   "lon": -42.293,
+   "lat": -5.685
+  },
+  {
+   "name": "Hapanyei",
+   "ipa": "hapanʲe̞",
+   "meaning": "sick house",
+   "rank": 4,
+   "population": 0.96,
+   "lon": -41.337,
+   "lat": -4.352
+  },
+  {
+   "name": "Nyeinetute",
+   "ipa": "nʲe̞netute",
+   "meaning": "big garden",
+   "rank": 5,
+   "population": 0.768,
+   "lon": -37.721,
+   "lat": -4.898
+  },
+  {
+   "name": "Lanetute",
+   "ipa": "lanetute",
+   "meaning": "pig garden",
+   "rank": 6,
+   "population": 0.64,
+   "lon": -41.338,
+   "lat": -6.292
+  },
+  {
+   "name": "Nyeimatute",
+   "ipa": "nʲe̞matute",
+   "meaning": "clean garden",
+   "rank": 7,
+   "population": 0.549,
+   "lon": -38.411,
+   "lat": -6.357
+  },
+  {
+   "name": "Hanenyeena",
+   "ipa": "hanenʲeːna",
+   "meaning": "distance temple",
+   "rank": 8,
+   "population": 0.48,
+   "lon": -35.116,
+   "lat": -6.906
+  },
+  {
+   "name": "Tute",
+   "ipa": "tute",
+   "meaning": "garden",
+   "rank": 9,
+   "population": 0.427,
+   "lon": -35.784,
+   "lat": -3.411
+  },
+  {
+   "name": "Mananyei",
+   "ipa": "mananʲe̞",
+   "meaning": "sparrow house",
+   "rank": 10,
+   "population": 0.384,
+   "lon": -39.6,
+   "lat": -5.88
+  },
+  {
+   "name": "Penanyei",
+   "ipa": "penanʲe̞",
+   "meaning": "ripe house",
+   "rank": 11,
+   "population": 0.349,
+   "lon": -43.998,
+   "lat": -5.369
+  },
+  {
+   "name": "Nyeena",
+   "ipa": "nʲeːna",
+   "meaning": "temple",
+   "rank": 12,
+   "population": 0.32,
+   "lon": -43.816,
+   "lat": -7.368
+  },
+  {
+   "name": "Tayunyei",
+   "ipa": "tajunʲe̞",
+   "meaning": "landlocked house",
+   "rank": 13,
+   "population": 0.295,
+   "lon": -38.813,
+   "lat": -5.05
+  },
+  {
+   "name": "Amyutute",
+   "ipa": "amʲutute",
+   "meaning": "driftwood garden",
+   "rank": 14,
+   "population": 0.274,
+   "lon": -37.299,
+   "lat": -3.415
+  }
+ ]
+}

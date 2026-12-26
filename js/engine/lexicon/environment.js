@@ -16,8 +16,9 @@
  */
 
 import { generateLexicon } from './roots.js';
+import { dict } from '../own.js';
 
-export const ENV_WORDS = {
+export const ENV_WORDS = dict({
     cold: [['powder snow', 'n'], ['wet snow', 'n'], ['snowdrift', 'n'], ['sleet', 'n'], ['icicle', 'n'], ['thin ice', 'n'],
         ['frozen ground', 'n'], ['snowshoe', 'n'], ['fur cloak', 'n'], ['first frost', 'n'], ['meltwater', 'n'], ['winter dark', 'n']],
     polar: [['sea ice', 'n'], ['ice field', 'n'], ['midnight sun', 'n'], ['snow house', 'n']],
@@ -27,8 +28,8 @@ export const ENV_WORDS = {
         ['mudslide', 'n'], ['stilt house', 'n']],
     coast: [['tide pool', 'n'], ['sandbar', 'n'], ['cove', 'n'], ['lagoon', 'n'], ['surf', 'n'], ['driftwood', 'n'],
         ['fishing net', 'n'], ['sea wind', 'n'], ['low tide', 'n'], ['high tide', 'n'], ['seaweed', 'n'], ['shipwreck', 'n']],
-};
-const DOMAIN = { cold: 'weather', polar: 'weather', dry: 'nature', tropical: 'weather', coast: 'nature' };
+});
+const DOMAIN = dict({ cold: 'weather', polar: 'weather', dry: 'nature', tropical: 'weather', coast: 'nature' });
 
 /** The fine words for a set of flags, as concepts (after every other: swadesh.js conceptList). */
 export function environmentConcepts(flags) {

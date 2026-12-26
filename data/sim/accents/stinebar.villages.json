@@ -1,0 +1,17 @@
+{
+ "country": "Stinebar",
+ "language": "easuhuran",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Waahu",
+   "ipa": "waːhu",
+   "meaning": "market",
+   "rank": 1,
+   "population": 0.8,
+   "lon": 31.107,
+   "lat": -39.582
+  }
+ ]
+}

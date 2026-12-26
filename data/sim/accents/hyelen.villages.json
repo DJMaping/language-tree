@@ -1,0 +1,134 @@
+{
+ "country": "Hyelen",
+ "language": "hyelenian",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Nīs",
+   "ipa": "ni˥s",
+   "meaning": "house",
+   "rank": 1,
+   "population": 0.8,
+   "lon": -78.42,
+   "lat": -43.16
+  },
+  {
+   "name": "Kohërës",
+   "ipa": "koheres",
+   "meaning": "bridge",
+   "rank": 2,
+   "population": 0.4,
+   "lon": -82.921,
+   "lat": -38.65
+  },
+  {
+   "name": "Fāmkàkh",
+   "ipa": "fa˥mka˨x",
+   "meaning": "bottom fence",
+   "rank": 3,
+   "population": 0.267,
+   "lon": -76.546,
+   "lat": -43.144
+  },
+  {
+   "name": "Rishèskàkh",
+   "ipa": "riʃe˨ska˨x",
+   "meaning": "impossible fence",
+   "rank": 4,
+   "population": 0.2,
+   "lon": -83.836,
+   "lat": -39.328
+  },
+  {
+   "name": "Sasāxnīs",
+   "ipa": "sasa˥ɕni˥s",
+   "meaning": "green house",
+   "rank": 5,
+   "population": 0.16,
+   "lon": -79.287,
+   "lat": -39.724
+  },
+  {
+   "name": "Fāatràsh",
+   "ipa": "faː˥ʈa˨ʃ",
+   "meaning": "pollen temple",
+   "rank": 6,
+   "population": 0.133,
+   "lon": -78.817,
+   "lat": -41.724
+  },
+  {
+   "name": "Rusë",
+   "ipa": "ruse",
+   "meaning": "market",
+   "rank": 7,
+   "population": 0.114,
+   "lon": -77.005,
+   "lat": -45.509
+  },
+  {
+   "name": "Kiikàkh",
+   "ipa": "kiːka˨x",
+   "meaning": "young fence",
+   "rank": 8,
+   "population": 0.1,
+   "lon": -77.51,
+   "lat": -44.386
+  },
+  {
+   "name": "Līkhruse",
+   "ipa": "li˥xruse",
+   "meaning": "camel market",
+   "rank": 9,
+   "population": 0.089,
+   "lon": -77.642,
+   "lat": -41.745
+  },
+  {
+   "name": "Tràsh",
+   "ipa": "ʈa˨ʃ",
+   "meaning": "temple",
+   "rank": 10,
+   "population": 0.08,
+   "lon": -81.526,
+   "lat": -38.723
+  },
+  {
+   "name": "Fāsruse",
+   "ipa": "fa˥sruse",
+   "meaning": "crab market",
+   "rank": 11,
+   "population": 0.073,
+   "lon": -80.198,
+   "lat": -40.307
+  },
+  {
+   "name": "Tàhnīs",
+   "ipa": "ta˨hni˥s",
+   "meaning": "edge house",
+   "rank": 12,
+   "population": 0.067,
+   "lon": -78.466,
+   "lat": -40.706
+  },
+  {
+   "name": "Hakèruse",
+   "ipa": "hake˨ruse",
+   "meaning": "rapids market",
+   "rank": 13,
+   "population": 0.062,
+   "lon": -80.478,
+   "lat": -39.399
+  },
+  {
+   "name": "Eserushèkhtràsh",
+   "ipa": "eseruʃe˨xʈa˨ʃ",
+   "meaning": "horizon temple",
+   "rank": 14,
+   "population": 0.057,
+   "lon": -76.428,
+   "lat": -44.726
+  }
+ ]
+}

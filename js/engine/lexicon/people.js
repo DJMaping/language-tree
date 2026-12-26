@@ -23,6 +23,13 @@
  *   order         the family name first (China, Japan, Korea, Hungary) where
  *                 the language puts a possessor before its noun, most often;
  *                 "son of" before or after the father as the possessor goes.
+ *
+ * Since 19 Dec 2026 a language's own customs (lexicon/naming.js customsOf:
+ * descent, the second name, order, bynames, marriage, inherited down the
+ * tree and spread by contact) can be merged over these: `second` then
+ * decides the second name, `parent` whose name a child carries, and
+ * `marriage` a married woman's name. Without them makePeople names as it
+ * always did (the place-name builds rely on that).
  */
 
 import { wordToIpa } from '../features.js';
@@ -109,6 +116,49 @@ export function makePeople(state, customs, { count = 20, sex = 'mixed', year = 1
         const e = rng.pick(kind === 'trade' ? trades : kind === 'place' ? places : nicks);
         return e ? name(clip(e.form, 3), `${kind === 'trade' ? 'the' : kind === 'place' ? 'of the' : 'the'} ${e.gloss}`) : parentName(rng, false);
     };
+    // a mother's name ("daughter of Tamar"), or both parents' (Spanish two surnames)
+    const kinOf = (female) => (female ? daughter : son);
+    const lineName = (rng, female, whose) => {
+        if (whose === 'father') return parentName(rng, female);
+        const mother = givenName(rng, true);
+        const w = kinOf(female);
+        const kin = w ? clip(w.form, 1) : null;
+        const m = kin ? name(customs.possessorFirst ? join(mother.form, kin) : join(kin, mother.form), `${female ? 'daughter' : 'son'} of ${mother.spelling} (“${mother.meaning}”, the mother)`) : { ...mother, meaning: `child of ${mother.spelling}, the mother` };
+        if (whose === 'mother') return m;
+        const f = parentName(rng, female);
+        return name(join(f.form, m.form), `${f.meaning} and ${m.meaning}`);
+    };
+    // a clan's name: an animal, a place or a forebear, as Earth's clans are named (the Wolf clan, Clan Donald)
+    const clanName = (rng) => {
+        const kind = rng.pick(['animal', 'animal', 'place', 'forebear']);
+        if (kind === 'forebear') { const p = givenName(rng, false); return name(p.form, `the clan of ${p.spelling} (“${p.meaning}”)`); }
+        const e = rng.pick(kind === 'animal' ? heads : places);
+        return e ? name(clip(e.form, 3), `the ${e.gloss} clan`) : parentName(rng, false);
+    };
+    // a family or clan name, by the line the custom follows; both lines joined where descent runs both ways
+    const lineFamily = (rng, clan) => {
+        const one = () => (clan ? clanName(rng) : familyName(rng));
+        if (customs.parent !== 'both') return one();
+        const a = one(), b = one();
+        return name(join(a.form, b.form), `${a.meaning}, and ${b.meaning} (the mother's)`);
+    };
+    const modern = (rng, female) => {
+        let second = null;
+        if (customs.second === 'inherited') second = lineFamily(rng, false);
+        else if (customs.second === 'clan') second = lineFamily(rng, true);
+        else if (customs.second === 'parent') second = lineName(rng, female, customs.parent);
+        else if (customs.byname && rng.bool(0.3) && trades.length) { const e = rng.pick(trades); second = name(clip(e.form, 3), `the ${e.gloss} (a byname)`); }
+        // marriage: a married woman's (or, where the husband takes it, a married man's) family name
+        const named = ['inherited', 'clan'].includes(customs.second);
+        let married = null;
+        const r2 = derive(seed, 'married', rng.next());
+        if (named && second && r2.bool(0.4) && ((female && ['husband', 'both'].includes(customs.marriage)) || (!female && customs.marriage === 'wife'))) {
+            const spouse = lineFamily(r2, customs.second === 'clan');
+            married = customs.marriage === 'both' ? name(join(second.form, spouse.form), `${second.meaning}, joined to her husband's ${spouse.meaning}`)
+                : { ...spouse, meaning: `${spouse.meaning}, ${female ? "her husband's" : "his wife's"} (born ${second.spelling})` };
+        }
+        return married || second;
+    };
     const out = [];
     const seen = new Set();
     for (let i = 0; out.length < count && i < count * 8; i++) {
@@ -116,10 +166,11 @@ export function makePeople(state, customs, { count = 20, sex = 'mixed', year = 1
         const female = sex === 'women' || (sex === 'mixed' && rng.bool(0.5));
         const given = givenName(rng, female);
         let second = null;
-        if (customs.family === 'inherited' && year >= SURNAMES_FROM) second = familyName(rng);
+        if (customs.second) second = modern(rng, female);
+        else if (customs.family === 'inherited' && year >= SURNAMES_FROM) second = familyName(rng);
         else if (customs.family === 'parent' || customs.family === 'inherited') second = parentName(rng, female);
         else if (rng.bool(0.3) && trades.length) { const e = rng.pick(trades); second = name(clip(e.form, 3), `the ${e.gloss} (a byname)`); }
-        const parts = second ? (customs.familyFirst && customs.family === 'inherited' ? [second, given] : [given, second]) : [given];
+        const parts = second ? (customs.familyFirst && (customs.second ? ['inherited', 'clan'].includes(customs.second) : customs.family === 'inherited') ? [second, given] : [given, second]) : [given];
         const full = parts.map((p) => p.spelling).join(' ');
         // no two people with one name, nor (in the first tries) one given name twice
         if (seen.has(full) || (i < count * 4 && seen.has(`given:${given.spelling}`))) continue;

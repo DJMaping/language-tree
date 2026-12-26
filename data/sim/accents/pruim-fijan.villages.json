@@ -1,0 +1,134 @@
+{
+ "country": "Pruim Fijan",
+ "language": "standard-dahen",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Hepih",
+   "ipa": "həpih",
+   "meaning": "road",
+   "rank": 1,
+   "population": 0.8,
+   "lon": 59.812,
+   "lat": -15.152
+  },
+  {
+   "name": "Èirrotaryaonyisy",
+   "ipa": "e˨rotarʲaonʲisʲ",
+   "meaning": "onion bridge",
+   "rank": 2,
+   "population": 0.4,
+   "lon": 60.859,
+   "lat": -18.407
+  },
+  {
+   "name": "Chītàkhà",
+   "ipa": "t͡ʃi˦ta˨xa˨",
+   "meaning": "tree field",
+   "rank": 3,
+   "population": 0.267,
+   "lon": 60.79,
+   "lat": -17.267
+  },
+  {
+   "name": "Syorarri",
+   "ipa": "sʲoɾari",
+   "meaning": "camel house",
+   "rank": 4,
+   "population": 0.2,
+   "lon": 60.758,
+   "lat": -15.015
+  },
+  {
+   "name": "Riytaryafyèi",
+   "ipa": "ɾijtarʲaɸʲe˨",
+   "meaning": "of or like nut fence",
+   "rank": 5,
+   "population": 0.16,
+   "lon": 60.767,
+   "lat": -16.359
+  },
+  {
+   "name": "Taryaifwaqàrya",
+   "ipa": "tarʲaiɸwat͡ɕa˨rʲa",
+   "meaning": "hole wall",
+   "rank": 6,
+   "population": 0.133,
+   "lon": 60.188,
+   "lat": -15.761
+  },
+  {
+   "name": "Taryitarya",
+   "ipa": "tarʲitarʲa",
+   "meaning": "house",
+   "rank": 7,
+   "population": 0.114,
+   "lon": 59.771,
+   "lat": -18.441
+  },
+  {
+   "name": "Qī",
+   "ipa": "t͡ɕi˦",
+   "meaning": "market",
+   "rank": 8,
+   "population": 0.1,
+   "lon": 61.464,
+   "lat": -17.674
+  },
+  {
+   "name": "Kiarrikhrri",
+   "ipa": "kiarixri",
+   "meaning": "strength house",
+   "rank": 9,
+   "population": 0.089,
+   "lon": 61.025,
+   "lat": -19.1
+  },
+  {
+   "name": "Tàkhà",
+   "ipa": "ta˨xa˨",
+   "meaning": "field",
+   "rank": 10,
+   "population": 0.08,
+   "lon": 59.922,
+   "lat": -16.455
+  },
+  {
+   "name": "Hutyarri",
+   "ipa": "hutʲari",
+   "meaning": "mare house",
+   "rank": 11,
+   "population": 0.073,
+   "lon": 59.46,
+   "lat": -17.38
+  },
+  {
+   "name": "Hiqēhtàkhà",
+   "ipa": "hit͡ɕe˦ta˨xa˨",
+   "meaning": "rare field",
+   "rank": 12,
+   "population": 0.067,
+   "lon": 62.161,
+   "lat": -17.192
+  },
+  {
+   "name": "Tèipyèihqī",
+   "ipa": "te˨pje˨ht͡ɕi˦",
+   "meaning": "little deer market",
+   "rank": 13,
+   "population": 0.062,
+   "lon": 59.306,
+   "lat": -14.435
+  },
+  {
+   "name": "Uriwqī",
+   "ipa": "uɾiwt͡ɕi˦",
+   "meaning": "wind market",
+   "rank": 14,
+   "population": 0.057,
+   "lon": 61.62,
+   "lat": -18.684
+  }
+ ]
+}

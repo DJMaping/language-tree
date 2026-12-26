@@ -38,6 +38,7 @@ import { wordToIpa, isVowel } from '../features.js';
 import { repairHiatus, repairClusters, syllabify, isLegalOnset } from '../phonology/phonotactics.js';
 import { evolveWord } from '../soundchange/apply.js';
 import { spellEntry } from '../phonology/romanise.js';
+import { dict } from '../own.js';
 
 /**
  * The sound changes a name meets between the language that coined it and a
@@ -123,7 +124,7 @@ export function wearName(form) {
  * kinship, animals and the divine — which is why so many languages have a name
  * meaning "bear" or "wolf" or "gift of god".
  */
-const NAME_SOURCES = {
+const NAME_SOURCES = dict({
     settlement: {
         head: ['dwelling'],
         /**
@@ -163,7 +164,7 @@ const NAME_SOURCES = {
         modifier: ['quality', 'colour', 'religion'],
         note: 'Bernard = "bear-hard"; Theodore = "god-gift"; the dithematic pattern is Indo-European-wide',
     },
-};
+});
 
 /** Pick lexemes usable as name elements, preferring short, common, concrete words. */
 function elementsFor(state, domains, glosses) {

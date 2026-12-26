@@ -1,0 +1,125 @@
+{
+ "country": "Fincen",
+ "language": "emaran",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "'ukki",
+   "ipa": "ʔukki",
+   "meaning": "wolf temple",
+   "rank": 2,
+   "population": 0.755,
+   "lon": -49.351,
+   "lat": 41.717
+  },
+  {
+   "name": "Ëmpyei",
+   "ipa": "əmpje̞",
+   "meaning": "field",
+   "rank": 3,
+   "population": 0.503,
+   "lon": -51.621,
+   "lat": 40.075
+  },
+  {
+   "name": "T'okëkìp",
+   "ipa": "tʼo̞kəki˥p",
+   "meaning": "sap village",
+   "rank": 4,
+   "population": 0.378,
+   "lon": -48.371,
+   "lat": 40.452
+  },
+  {
+   "name": "T'upìlnìna",
+   "ipa": "tʼupi˥lni˥na",
+   "meaning": "horse city",
+   "rank": 5,
+   "population": 0.302,
+   "lon": -52.743,
+   "lat": 39.847
+  },
+  {
+   "name": "T'it'woki",
+   "ipa": "tʼitʼwo̞ki",
+   "meaning": "swamp forest temple",
+   "rank": 6,
+   "population": 0.252,
+   "lon": -55.631,
+   "lat": 41.402
+  },
+  {
+   "name": "Hyaahu",
+   "ipa": "hjaahu",
+   "meaning": "frost well",
+   "rank": 7,
+   "population": 0.216,
+   "lon": -53.627,
+   "lat": 40.628
+  },
+  {
+   "name": "Knulkëkìp",
+   "ipa": "knulkəki˥p",
+   "meaning": "Genie village",
+   "rank": 8,
+   "population": 0.189,
+   "lon": -50.109,
+   "lat": 40.677
+  },
+  {
+   "name": "Napanìnyë",
+   "ipa": "napani˥njə",
+   "meaning": "rat bridge",
+   "rank": 9,
+   "population": 0.168,
+   "lon": -54.421,
+   "lat": 42.474
+  },
+  {
+   "name": "Hnaiknria",
+   "ipa": "hnaikɳia",
+   "meaning": "Siva village",
+   "rank": 10,
+   "population": 0.151,
+   "lon": -50.6,
+   "lat": 41.517
+  },
+  {
+   "name": "Yënrnia",
+   "ipa": "jəɳnia",
+   "meaning": "deep bridge",
+   "rank": 11,
+   "population": 0.137,
+   "lon": -50.346,
+   "lat": 42.307
+  },
+  {
+   "name": "Hnëyèiki",
+   "ipa": "hnəje̞˥ki",
+   "meaning": "left (side)ness temple",
+   "rank": 12,
+   "population": 0.126,
+   "lon": -52.775,
+   "lat": 41.309
+  },
+  {
+   "name": "Hiyaknria",
+   "ipa": "hijakɳia",
+   "meaning": "Inerina village",
+   "rank": 13,
+   "population": 0.116,
+   "lon": -54.612,
+   "lat": 41.023
+  },
+  {
+   "name": "Ipakkëkìp",
+   "ipa": "ipakkəki˥p",
+   "meaning": "spring (water) village",
+   "rank": 14,
+   "population": 0.108,
+   "lon": -51.934,
+   "lat": 40.83
+  }
+ ]
+}

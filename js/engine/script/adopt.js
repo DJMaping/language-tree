@@ -272,7 +272,7 @@ function nearestSign(sound, signs, features) {
 /** The engine's own features: the distance contact.js uses when a borrower hears a foreign sound. */
 const PLACES = ['bilabial', 'labiodental', 'dental', 'alveolar', 'postalveolar', 'retroflex', 'alveolopalatal', 'palatal', 'velar', 'labiovelar', 'uvular', 'pharyngeal', 'glottal'];
 const MANNERS = ['stop', 'affricate', 'fricative', 'nasal', 'trill', 'tap', 'approximant'];
-function featureDist(a, b) {
+export function featureDist(a, b) {
     if (a.type !== b.type) return 100;
     if (a.type === 'V') return Math.abs(a.f.height - b.f.height) * 1.4 + Math.abs(a.f.back - b.f.back) * 1.2 + (a.f.round === b.f.round ? 0 : 1);
     return Math.abs(PLACES.indexOf(a.f.place) - PLACES.indexOf(b.f.place)) * 0.8 + Math.abs(MANNERS.indexOf(a.f.manner) - MANNERS.indexOf(b.f.manner)) * 1.3
@@ -299,7 +299,7 @@ function soundDist(a, b) {
  * stretched up or down (Latin j from i, the long s).
  */
 const dot = (cx, cy) => ({ pts: [[cx - 0.035, cy], [cx, cy - 0.035], [cx + 0.035, cy], [cx, cy + 0.035]], curve: true, closed: true });
-const MARKS = [
+export const MARKS = [
     { label: 'a dot above', apply: (g) => glyph([...g.strokes, dot(0.5, 0.05)]) },
     { label: 'a dot below', apply: (g) => glyph([...g.strokes, dot(0.5, 0.95)]) },
     { label: 'a bar above', apply: (g) => glyph([...g.strokes, { pts: [[0.25, 0.04], [0.75, 0.04]] }]) },

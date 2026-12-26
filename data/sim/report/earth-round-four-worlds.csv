@@ -1,0 +1,540 @@
+feature,code,world,distance
+"Basic word order",round two,default,20
+"Morphological type",round two,default,29
+"Alignment of case marking",round two,default,12
+"Tone",round two,default,16
+"Vowel qualities",round two,default,13
+"Consonant inventory",round two,default,25
+"Front rounded vowels",round two,default,7
+"Voicing contrast",round two,default,9
+"Uvular consonants",round two,default,6
+"Ejectives and implosives",round two,default,5
+"Lateral consonants",round two,default,14
+"Velar nasal (ŋ)",round two,default,20
+"Nasal vowels",round two,default,11
+"Syllable structure",round two,default,16
+"Fixed stress",round two,default,17
+"Common consonants missing",round two,default,11
+"Uncommon consonants",round two,default,9
+"Adpositions",round two,default,12
+"Genitive and noun",round two,default,11
+"Adjective and noun",round two,default,9
+"Relative clause and noun",round two,default,8
+"Question particle position",round two,default,18
+"Negative morpheme",round two,default,22
+"Yes-no questions",round two,default,5
+"Prefixing and suffixing",round two,default,26
+"Past tense",round two,default,11
+"Future tense",round two,default,4
+"Tense and aspect affixes",round two,default,15
+"Pronoun subjects",round two,default,21
+"Person marked on the verb",round two,default,15
+""Hand" and "arm"",round two,default,3
+""Finger" and "hand"",round two,default,3
+"Green and blue",round two,default,17
+"Red and yellow",round two,default,15
+"Number of cases",round two,default,10
+"Number of genders",round two,default,14
+"Numeral classifiers",round two,default,8
+"Numeral and noun",round two,default,12
+"Demonstrative and noun",round two,default,6
+"Inclusive and exclusive "we"",round two,default,4
+"Polite "you"",round two,default,4
+"Suppletion by tense or aspect",round two,default,7
+"Definite articles",round two,default,7
+"Indefinite articles",round two,default,11
+"Imperative",round two,default,10
+"Prohibitive ("don't")",round two,default,11
+"Optative",round two,default,0
+"Evidentials",round two,default,11
+"How evidentials are marked",round two,default,17
+"Basic word order",round two,seed 2,13
+"Morphological type",round two,seed 2,20
+"Alignment of case marking",round two,seed 2,15
+"Tone",round two,seed 2,24
+"Vowel qualities",round two,seed 2,20
+"Consonant inventory",round two,seed 2,19
+"Front rounded vowels",round two,seed 2,5
+"Voicing contrast",round two,seed 2,18
+"Uvular consonants",round two,seed 2,39
+"Ejectives and implosives",round two,seed 2,19
+"Lateral consonants",round two,seed 2,10
+"Velar nasal (ŋ)",round two,seed 2,13
+"Nasal vowels",round two,seed 2,8
+"Syllable structure",round two,seed 2,15
+"Fixed stress",round two,seed 2,22
+"Common consonants missing",round two,seed 2,7
+"Uncommon consonants",round two,seed 2,5
+"Adpositions",round two,seed 2,15
+"Genitive and noun",round two,seed 2,8
+"Adjective and noun",round two,seed 2,20
+"Relative clause and noun",round two,seed 2,21
+"Question particle position",round two,seed 2,15
+"Negative morpheme",round two,seed 2,14
+"Yes-no questions",round two,seed 2,12
+"Prefixing and suffixing",round two,seed 2,21
+"Past tense",round two,seed 2,4
+"Future tense",round two,seed 2,9
+"Tense and aspect affixes",round two,seed 2,18
+"Pronoun subjects",round two,seed 2,28
+"Person marked on the verb",round two,seed 2,20
+""Hand" and "arm"",round two,seed 2,8
+""Finger" and "hand"",round two,seed 2,3
+"Green and blue",round two,seed 2,10
+"Red and yellow",round two,seed 2,8
+"Number of cases",round two,seed 2,12
+"Number of genders",round two,seed 2,16
+"Numeral classifiers",round two,seed 2,10
+"Numeral and noun",round two,seed 2,13
+"Demonstrative and noun",round two,seed 2,5
+"Inclusive and exclusive "we"",round two,seed 2,7
+"Polite "you"",round two,seed 2,11
+"Suppletion by tense or aspect",round two,seed 2,4
+"Definite articles",round two,seed 2,20
+"Indefinite articles",round two,seed 2,15
+"Imperative",round two,seed 2,16
+"Prohibitive ("don't")",round two,seed 2,11
+"Optative",round two,seed 2,0
+"Evidentials",round two,seed 2,4
+"How evidentials are marked",round two,seed 2,4
+"Basic word order",round two,seed 3,10
+"Morphological type",round two,seed 3,24
+"Alignment of case marking",round two,seed 3,5
+"Tone",round two,seed 3,17
+"Vowel qualities",round two,seed 3,6
+"Consonant inventory",round two,seed 3,21
+"Front rounded vowels",round two,seed 3,3
+"Voicing contrast",round two,seed 3,10
+"Uvular consonants",round two,seed 3,13
+"Ejectives and implosives",round two,seed 3,10
+"Lateral consonants",round two,seed 3,16
+"Velar nasal (ŋ)",round two,seed 3,17
+"Nasal vowels",round two,seed 3,19
+"Syllable structure",round two,seed 3,20
+"Fixed stress",round two,seed 3,36
+"Common consonants missing",round two,seed 3,10
+"Uncommon consonants",round two,seed 3,16
+"Adpositions",round two,seed 3,9
+"Genitive and noun",round two,seed 3,3
+"Adjective and noun",round two,seed 3,5
+"Relative clause and noun",round two,seed 3,6
+"Question particle position",round two,seed 3,13
+"Negative morpheme",round two,seed 3,25
+"Yes-no questions",round two,seed 3,6
+"Prefixing and suffixing",round two,seed 3,21
+"Past tense",round two,seed 3,5
+"Future tense",round two,seed 3,2
+"Tense and aspect affixes",round two,seed 3,11
+"Pronoun subjects",round two,seed 3,17
+"Person marked on the verb",round two,seed 3,5
+""Hand" and "arm"",round two,seed 3,14
+""Finger" and "hand"",round two,seed 3,3
+"Green and blue",round two,seed 3,6
+"Red and yellow",round two,seed 3,8
+"Number of cases",round two,seed 3,10
+"Number of genders",round two,seed 3,32
+"Numeral classifiers",round two,seed 3,26
+"Numeral and noun",round two,seed 3,8
+"Demonstrative and noun",round two,seed 3,10
+"Inclusive and exclusive "we"",round two,seed 3,5
+"Polite "you"",round two,seed 3,15
+"Suppletion by tense or aspect",round two,seed 3,4
+"Definite articles",round two,seed 3,14
+"Indefinite articles",round two,seed 3,31
+"Imperative",round two,seed 3,12
+"Prohibitive ("don't")",round two,seed 3,14
+"Optative",round two,seed 3,10
+"Evidentials",round two,seed 3,12
+"How evidentials are marked",round two,seed 3,25
+"Basic word order",round two,seed 4,11
+"Morphological type",round two,seed 4,29
+"Alignment of case marking",round two,seed 4,23
+"Tone",round two,seed 4,13
+"Vowel qualities",round two,seed 4,12
+"Consonant inventory",round two,seed 4,29
+"Front rounded vowels",round two,seed 4,5
+"Voicing contrast",round two,seed 4,16
+"Uvular consonants",round two,seed 4,10
+"Ejectives and implosives",round two,seed 4,25
+"Lateral consonants",round two,seed 4,10
+"Velar nasal (ŋ)",round two,seed 4,8
+"Nasal vowels",round two,seed 4,6
+"Syllable structure",round two,seed 4,11
+"Fixed stress",round two,seed 4,11
+"Common consonants missing",round two,seed 4,10
+"Uncommon consonants",round two,seed 4,11
+"Adpositions",round two,seed 4,8
+"Genitive and noun",round two,seed 4,5
+"Adjective and noun",round two,seed 4,7
+"Relative clause and noun",round two,seed 4,5
+"Question particle position",round two,seed 4,13
+"Negative morpheme",round two,seed 4,19
+"Yes-no questions",round two,seed 4,10
+"Prefixing and suffixing",round two,seed 4,15
+"Past tense",round two,seed 4,20
+"Future tense",round two,seed 4,19
+"Tense and aspect affixes",round two,seed 4,9
+"Pronoun subjects",round two,seed 4,21
+"Person marked on the verb",round two,seed 4,15
+""Hand" and "arm"",round two,seed 4,1
+""Finger" and "hand"",round two,seed 4,2
+"Green and blue",round two,seed 4,4
+"Red and yellow",round two,seed 4,6
+"Number of cases",round two,seed 4,15
+"Number of genders",round two,seed 4,22
+"Numeral classifiers",round two,seed 4,25
+"Numeral and noun",round two,seed 4,8
+"Demonstrative and noun",round two,seed 4,3
+"Inclusive and exclusive "we"",round two,seed 4,7
+"Polite "you"",round two,seed 4,15
+"Suppletion by tense or aspect",round two,seed 4,6
+"Definite articles",round two,seed 4,19
+"Indefinite articles",round two,seed 4,25
+"Imperative",round two,seed 4,16
+"Prohibitive ("don't")",round two,seed 4,12
+"Optative",round two,seed 4,6
+"Evidentials",round two,seed 4,8
+"How evidentials are marked",round two,seed 4,15
+"Basic word order",round two,seed 5,13
+"Morphological type",round two,seed 5,23
+"Alignment of case marking",round two,seed 5,14
+"Tone",round two,seed 5,19
+"Vowel qualities",round two,seed 5,11
+"Consonant inventory",round two,seed 5,24
+"Front rounded vowels",round two,seed 5,5
+"Voicing contrast",round two,seed 5,16
+"Uvular consonants",round two,seed 5,10
+"Ejectives and implosives",round two,seed 5,26
+"Lateral consonants",round two,seed 5,14
+"Velar nasal (ŋ)",round two,seed 5,20
+"Nasal vowels",round two,seed 5,9
+"Syllable structure",round two,seed 5,17
+"Fixed stress",round two,seed 5,18
+"Common consonants missing",round two,seed 5,11
+"Uncommon consonants",round two,seed 5,18
+"Adpositions",round two,seed 5,11
+"Genitive and noun",round two,seed 5,7
+"Adjective and noun",round two,seed 5,6
+"Relative clause and noun",round two,seed 5,9
+"Question particle position",round two,seed 5,15
+"Negative morpheme",round two,seed 5,20
+"Yes-no questions",round two,seed 5,12
+"Prefixing and suffixing",round two,seed 5,26
+"Past tense",round two,seed 5,6
+"Future tense",round two,seed 5,12
+"Tense and aspect affixes",round two,seed 5,17
+"Pronoun subjects",round two,seed 5,23
+"Person marked on the verb",round two,seed 5,21
+""Hand" and "arm"",round two,seed 5,15
+""Finger" and "hand"",round two,seed 5,6
+"Green and blue",round two,seed 5,3
+"Red and yellow",round two,seed 5,13
+"Number of cases",round two,seed 5,14
+"Number of genders",round two,seed 5,21
+"Numeral classifiers",round two,seed 5,7
+"Numeral and noun",round two,seed 5,7
+"Demonstrative and noun",round two,seed 5,29
+"Inclusive and exclusive "we"",round two,seed 5,6
+"Polite "you"",round two,seed 5,12
+"Suppletion by tense or aspect",round two,seed 5,7
+"Definite articles",round two,seed 5,13
+"Indefinite articles",round two,seed 5,12
+"Imperative",round two,seed 5,34
+"Prohibitive ("don't")",round two,seed 5,22
+"Optative",round two,seed 5,6
+"Evidentials",round two,seed 5,3
+"How evidentials are marked",round two,seed 5,14
+"Basic word order",round three,default,18
+"Morphological type",round three,default,28
+"Alignment of case marking",round three,default,12
+"Tone",round three,default,21
+"Vowel qualities",round three,default,10
+"Consonant inventory",round three,default,26
+"Front rounded vowels",round three,default,6
+"Voicing contrast",round three,default,5
+"Uvular consonants",round three,default,7
+"Ejectives and implosives",round three,default,7
+"Lateral consonants",round three,default,15
+"Velar nasal (ŋ)",round three,default,26
+"Nasal vowels",round three,default,10
+"Syllable structure",round three,default,13
+"Fixed stress",round three,default,17
+"Common consonants missing",round three,default,11
+"Uncommon consonants",round three,default,13
+"Adpositions",round three,default,15
+"Genitive and noun",round three,default,10
+"Adjective and noun",round three,default,12
+"Relative clause and noun",round three,default,7
+"Question particle position",round three,default,13
+"Negative morpheme",round three,default,24
+"Yes-no questions",round three,default,3
+"Prefixing and suffixing",round three,default,33
+"Past tense",round three,default,11
+"Future tense",round three,default,1
+"Tense and aspect affixes",round three,default,13
+"Pronoun subjects",round three,default,25
+"Person marked on the verb",round three,default,18
+""Hand" and "arm"",round three,default,5
+""Finger" and "hand"",round three,default,7
+"Green and blue",round three,default,17
+"Red and yellow",round three,default,13
+"Number of cases",round three,default,14
+"Number of genders",round three,default,15
+"Numeral classifiers",round three,default,8
+"Numeral and noun",round three,default,27
+"Demonstrative and noun",round three,default,3
+"Inclusive and exclusive "we"",round three,default,10
+"Polite "you"",round three,default,7
+"Suppletion by tense or aspect",round three,default,7
+"Definite articles",round three,default,12
+"Indefinite articles",round three,default,16
+"Imperative",round three,default,15
+"Prohibitive ("don't")",round three,default,11
+"Optative",round three,default,1
+"Evidentials",round three,default,10
+"How evidentials are marked",round three,default,14
+"Basic word order",round three,seed 2,13
+"Morphological type",round three,seed 2,14
+"Alignment of case marking",round three,seed 2,15
+"Tone",round three,seed 2,21
+"Vowel qualities",round three,seed 2,23
+"Consonant inventory",round three,seed 2,19
+"Front rounded vowels",round three,seed 2,6
+"Voicing contrast",round three,seed 2,15
+"Uvular consonants",round three,seed 2,38
+"Ejectives and implosives",round three,seed 2,19
+"Lateral consonants",round three,seed 2,15
+"Velar nasal (ŋ)",round three,seed 2,15
+"Nasal vowels",round three,seed 2,14
+"Syllable structure",round three,seed 2,15
+"Fixed stress",round three,seed 2,22
+"Common consonants missing",round three,seed 2,7
+"Uncommon consonants",round three,seed 2,13
+"Adpositions",round three,seed 2,16
+"Genitive and noun",round three,seed 2,7
+"Adjective and noun",round three,seed 2,21
+"Relative clause and noun",round three,seed 2,18
+"Question particle position",round three,seed 2,19
+"Negative morpheme",round three,seed 2,13
+"Yes-no questions",round three,seed 2,14
+"Prefixing and suffixing",round three,seed 2,14
+"Past tense",round three,seed 2,4
+"Future tense",round three,seed 2,9
+"Tense and aspect affixes",round three,seed 2,19
+"Pronoun subjects",round three,seed 2,20
+"Person marked on the verb",round three,seed 2,20
+""Hand" and "arm"",round three,seed 2,14
+""Finger" and "hand"",round three,seed 2,4
+"Green and blue",round three,seed 2,10
+"Red and yellow",round three,seed 2,9
+"Number of cases",round three,seed 2,21
+"Number of genders",round three,seed 2,16
+"Numeral classifiers",round three,seed 2,10
+"Numeral and noun",round three,seed 2,14
+"Demonstrative and noun",round three,seed 2,7
+"Inclusive and exclusive "we"",round three,seed 2,8
+"Polite "you"",round three,seed 2,8
+"Suppletion by tense or aspect",round three,seed 2,7
+"Definite articles",round three,seed 2,16
+"Indefinite articles",round three,seed 2,25
+"Imperative",round three,seed 2,13
+"Prohibitive ("don't")",round three,seed 2,7
+"Optative",round three,seed 2,3
+"Evidentials",round three,seed 2,4
+"How evidentials are marked",round three,seed 2,2
+"Basic word order",round three,seed 3,14
+"Morphological type",round three,seed 3,29
+"Alignment of case marking",round three,seed 3,5
+"Tone",round three,seed 3,19
+"Vowel qualities",round three,seed 3,5
+"Consonant inventory",round three,seed 3,16
+"Front rounded vowels",round three,seed 3,3
+"Voicing contrast",round three,seed 3,10
+"Uvular consonants",round three,seed 3,11
+"Ejectives and implosives",round three,seed 3,18
+"Lateral consonants",round three,seed 3,17
+"Velar nasal (ŋ)",round three,seed 3,20
+"Nasal vowels",round three,seed 3,16
+"Syllable structure",round three,seed 3,16
+"Fixed stress",round three,seed 3,36
+"Common consonants missing",round three,seed 3,10
+"Uncommon consonants",round three,seed 3,16
+"Adpositions",round three,seed 3,10
+"Genitive and noun",round three,seed 3,5
+"Adjective and noun",round three,seed 3,6
+"Relative clause and noun",round three,seed 3,8
+"Question particle position",round three,seed 3,14
+"Negative morpheme",round three,seed 3,25
+"Yes-no questions",round three,seed 3,5
+"Prefixing and suffixing",round three,seed 3,24
+"Past tense",round three,seed 3,5
+"Future tense",round three,seed 3,12
+"Tense and aspect affixes",round three,seed 3,11
+"Pronoun subjects",round three,seed 3,30
+"Person marked on the verb",round three,seed 3,8
+""Hand" and "arm"",round three,seed 3,15
+""Finger" and "hand"",round three,seed 3,6
+"Green and blue",round three,seed 3,8
+"Red and yellow",round three,seed 3,6
+"Number of cases",round three,seed 3,11
+"Number of genders",round three,seed 3,32
+"Numeral classifiers",round three,seed 3,20
+"Numeral and noun",round three,seed 3,4
+"Demonstrative and noun",round three,seed 3,12
+"Inclusive and exclusive "we"",round three,seed 3,26
+"Polite "you"",round three,seed 3,1
+"Suppletion by tense or aspect",round three,seed 3,12
+"Definite articles",round three,seed 3,23
+"Indefinite articles",round three,seed 3,24
+"Imperative",round three,seed 3,12
+"Prohibitive ("don't")",round three,seed 3,16
+"Optative",round three,seed 3,11
+"Evidentials",round three,seed 3,10
+"How evidentials are marked",round three,seed 3,22
+"Basic word order",round four,default,15
+"Morphological type",round four,default,31
+"Alignment of case marking",round four,default,12
+"Tone",round four,default,20
+"Vowel qualities",round four,default,9
+"Consonant inventory",round four,default,27
+"Front rounded vowels",round four,default,6
+"Voicing contrast",round four,default,8
+"Uvular consonants",round four,default,6
+"Ejectives and implosives",round four,default,6
+"Lateral consonants",round four,default,16
+"Velar nasal (ŋ)",round four,default,26
+"Nasal vowels",round four,default,5
+"Syllable structure",round four,default,14
+"Fixed stress",round four,default,17
+"Common consonants missing",round four,default,11
+"Uncommon consonants",round four,default,12
+"Adpositions",round four,default,16
+"Genitive and noun",round four,default,9
+"Adjective and noun",round four,default,12
+"Relative clause and noun",round four,default,4
+"Question particle position",round four,default,15
+"Negative morpheme",round four,default,25
+"Yes-no questions",round four,default,6
+"Prefixing and suffixing",round four,default,29
+"Past tense",round four,default,11
+"Future tense",round four,default,5
+"Tense and aspect affixes",round four,default,12
+"Pronoun subjects",round four,default,25
+"Person marked on the verb",round four,default,19
+""Hand" and "arm"",round four,default,5
+""Finger" and "hand"",round four,default,10
+"Green and blue",round four,default,9
+"Red and yellow",round four,default,14
+"Number of cases",round four,default,12
+"Number of genders",round four,default,14
+"Numeral classifiers",round four,default,4
+"Numeral and noun",round four,default,27
+"Demonstrative and noun",round four,default,9
+"Inclusive and exclusive "we"",round four,default,11
+"Polite "you"",round four,default,7
+"Suppletion by tense or aspect",round four,default,1
+"Definite articles",round four,default,17
+"Indefinite articles",round four,default,17
+"Imperative",round four,default,15
+"Prohibitive ("don't")",round four,default,11
+"Optative",round four,default,1
+"Evidentials",round four,default,10
+"How evidentials are marked",round four,default,13
+"Basic word order",round four,seed 2,14
+"Morphological type",round four,seed 2,16
+"Alignment of case marking",round four,seed 2,15
+"Tone",round four,seed 2,22
+"Vowel qualities",round four,seed 2,24
+"Consonant inventory",round four,seed 2,18
+"Front rounded vowels",round four,seed 2,6
+"Voicing contrast",round four,seed 2,16
+"Uvular consonants",round four,seed 2,38
+"Ejectives and implosives",round four,seed 2,18
+"Lateral consonants",round four,seed 2,16
+"Velar nasal (ŋ)",round four,seed 2,16
+"Nasal vowels",round four,seed 2,11
+"Syllable structure",round four,seed 2,14
+"Fixed stress",round four,seed 2,22
+"Common consonants missing",round four,seed 2,7
+"Uncommon consonants",round four,seed 2,14
+"Adpositions",round four,seed 2,17
+"Genitive and noun",round four,seed 2,7
+"Adjective and noun",round four,seed 2,22
+"Relative clause and noun",round four,seed 2,17
+"Question particle position",round four,seed 2,18
+"Negative morpheme",round four,seed 2,12
+"Yes-no questions",round four,seed 2,13
+"Prefixing and suffixing",round four,seed 2,14
+"Past tense",round four,seed 2,4
+"Future tense",round four,seed 2,9
+"Tense and aspect affixes",round four,seed 2,21
+"Pronoun subjects",round four,seed 2,20
+"Person marked on the verb",round four,seed 2,19
+""Hand" and "arm"",round four,seed 2,14
+""Finger" and "hand"",round four,seed 2,3
+"Green and blue",round four,seed 2,6
+"Red and yellow",round four,seed 2,8
+"Number of cases",round four,seed 2,20
+"Number of genders",round four,seed 2,15
+"Numeral classifiers",round four,seed 2,10
+"Numeral and noun",round four,seed 2,11
+"Demonstrative and noun",round four,seed 2,6
+"Inclusive and exclusive "we"",round four,seed 2,8
+"Polite "you"",round four,seed 2,10
+"Suppletion by tense or aspect",round four,seed 2,12
+"Definite articles",round four,seed 2,17
+"Indefinite articles",round four,seed 2,23
+"Imperative",round four,seed 2,12
+"Prohibitive ("don't")",round four,seed 2,8
+"Optative",round four,seed 2,3
+"Evidentials",round four,seed 2,4
+"How evidentials are marked",round four,seed 2,2
+"Basic word order",round four,seed 3,12
+"Morphological type",round four,seed 3,25
+"Alignment of case marking",round four,seed 3,5
+"Tone",round four,seed 3,19
+"Vowel qualities",round four,seed 3,5
+"Consonant inventory",round four,seed 3,16
+"Front rounded vowels",round four,seed 3,3
+"Voicing contrast",round four,seed 3,12
+"Uvular consonants",round four,seed 3,11
+"Ejectives and implosives",round four,seed 3,15
+"Lateral consonants",round four,seed 3,19
+"Velar nasal (ŋ)",round four,seed 3,19
+"Nasal vowels",round four,seed 3,11
+"Syllable structure",round four,seed 3,15
+"Fixed stress",round four,seed 3,36
+"Common consonants missing",round four,seed 3,10
+"Uncommon consonants",round four,seed 3,16
+"Adpositions",round four,seed 3,9
+"Genitive and noun",round four,seed 3,2
+"Adjective and noun",round four,seed 3,5
+"Relative clause and noun",round four,seed 3,9
+"Question particle position",round four,seed 3,15
+"Negative morpheme",round four,seed 3,25
+"Yes-no questions",round four,seed 3,6
+"Prefixing and suffixing",round four,seed 3,24
+"Past tense",round four,seed 3,5
+"Future tense",round four,seed 3,18
+"Tense and aspect affixes",round four,seed 3,8
+"Pronoun subjects",round four,seed 3,25
+"Person marked on the verb",round four,seed 3,7
+""Hand" and "arm"",round four,seed 3,16
+""Finger" and "hand"",round four,seed 3,5
+"Green and blue",round four,seed 3,4
+"Red and yellow",round four,seed 3,7
+"Number of cases",round four,seed 3,8
+"Number of genders",round four,seed 3,32
+"Numeral classifiers",round four,seed 3,23
+"Numeral and noun",round four,seed 3,3
+"Demonstrative and noun",round four,seed 3,8
+"Inclusive and exclusive "we"",round four,seed 3,28
+"Polite "you"",round four,seed 3,6
+"Suppletion by tense or aspect",round four,seed 3,16
+"Definite articles",round four,seed 3,17
+"Indefinite articles",round four,seed 3,17
+"Imperative",round four,seed 3,13
+"Prohibitive ("don't")",round four,seed 3,12
+"Optative",round four,seed 3,10
+"Evidentials",round four,seed 3,10
+"How evidentials are marked",round four,seed 3,22

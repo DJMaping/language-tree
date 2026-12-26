@@ -1,0 +1,134 @@
+{
+ "country": "Taing",
+ "language": "taingesez",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Ei",
+   "ipa": "ɛ",
+   "meaning": "village",
+   "rank": 1,
+   "population": 0.8,
+   "lon": 107.03,
+   "lat": -34.577
+  },
+  {
+   "name": "Pushaki",
+   "ipa": "puʃakiː",
+   "meaning": "mushroom temple",
+   "rank": 2,
+   "population": 0.4,
+   "lon": 105.129,
+   "lat": -31.421
+  },
+  {
+   "name": "Se",
+   "ipa": "sɛ",
+   "meaning": "water village",
+   "rank": 3,
+   "population": 0.267,
+   "lon": 109.831,
+   "lat": -34.606
+  },
+  {
+   "name": "Ramearwempye",
+   "ipa": "ramearwempjɛ",
+   "meaning": "dangerous field",
+   "rank": 4,
+   "population": 0.2,
+   "lon": 106.369,
+   "lat": -33.693
+  },
+  {
+   "name": "Swempye",
+   "ipa": "swempjɛ",
+   "meaning": "hard field",
+   "rank": 5,
+   "population": 0.16,
+   "lon": 107.313,
+   "lat": -33.154
+  },
+  {
+   "name": "Rëlewhye",
+   "ipa": "rəlɛwhjɛ",
+   "meaning": "snow wall",
+   "rank": 6,
+   "population": 0.133,
+   "lon": 108.806,
+   "lat": -35.94
+  },
+  {
+   "name": "Sulaki",
+   "ipa": "sulakiː",
+   "meaning": "donkey temple",
+   "rank": 7,
+   "population": 0.114,
+   "lon": 107.842,
+   "lat": -33.919
+  },
+  {
+   "name": "Meshaki",
+   "ipa": "mɛʃakiː",
+   "meaning": "wolf temple",
+   "rank": 8,
+   "population": 0.1,
+   "lon": 107.061,
+   "lat": -32.17
+  },
+  {
+   "name": "Aaseshaki",
+   "ipa": "aːseʃakiː",
+   "meaning": "ready temple",
+   "rank": 9,
+   "population": 0.089,
+   "lon": 105.343,
+   "lat": -34.773
+  },
+  {
+   "name": "Harushaki",
+   "ipa": "haruʃakiː",
+   "meaning": "Odva temple",
+   "rank": 10,
+   "population": 0.08,
+   "lon": 105.859,
+   "lat": -32.918
+  },
+  {
+   "name": "Iyempye",
+   "ipa": "iːjempjɛ",
+   "meaning": "star field",
+   "rank": 11,
+   "population": 0.073,
+   "lon": 106.47,
+   "lat": -35.499
+  },
+  {
+   "name": "Eiwhyei",
+   "ipa": "ɛwhjɛ",
+   "meaning": "wall",
+   "rank": 12,
+   "population": 0.067,
+   "lon": 106.468,
+   "lat": -30.691
+  },
+  {
+   "name": "Re",
+   "ipa": "rɛ",
+   "meaning": "dark village",
+   "rank": 13,
+   "population": 0.062,
+   "lon": 109.01,
+   "lat": -33.928
+  },
+  {
+   "name": "Rese",
+   "ipa": "rese",
+   "meaning": "fence",
+   "rank": 14,
+   "population": 0.057,
+   "lon": 104.37,
+   "lat": -35.495
+  }
+ ]
+}

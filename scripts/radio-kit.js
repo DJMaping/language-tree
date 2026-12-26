@@ -23,9 +23,8 @@ import crypto from 'crypto';
 import { spawnSync } from 'child_process';
 import { fileURLToPath } from 'url';
 import { stateInWorld } from './world.js';
-import { translate } from '../js/engine/text/translate.js';
-import { wav, RATE } from '../js/engine/speech/synth.js';
-import { withStress } from '../js/engine/speech/stress.js';
+import { translate } from '../js/rust.js';
+import { wav, RATE, withStress } from '../js/rust.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const AI_DIR = path.join(ROOT, 'data', 'cache', 'speech', 'radio');
@@ -285,7 +284,6 @@ export function callMatch(s, m, { side = null } = {}) {
         s.goal(g.scorer, { ours });
         count[g.team] += 1;
         if (theirs) s.say('No, no.', { mood: 3 });
-        const [a, b] = [count[m.home], count[m.away]];
         s.say(scoreLine(g.team, count[g.team], other, count[other]), { mood: ours ? 2 : theirs ? 3 : 1, gap: 1.2 });
         s.chant(g.team, s.clock - 0.5, 2);
         s.pause(3.6);

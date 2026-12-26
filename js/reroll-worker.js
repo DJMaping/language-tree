@@ -8,10 +8,16 @@
  * rollOf): the language derived with it, nothing saved.
  */
 
-import { loadLangConfigs, projectFor } from './lang-project.js';
-import { buildModel } from './model.js';
-import { spellEntry } from './engine/phonology/romanise.js';
-import { SENTENCES, renderSentence } from './engine/text/sentence.js';
+// The imports load the Rust engine, which takes a moment, and a message that arrives meanwhile would be lost: they
+// are held until the handler below is set.
+const held = [];
+self.onmessage = (e) => held.push(e);
+const [{ loadLangConfigs, projectFor }, { setRustWanted }, { buildModel }, { spellEntry }, { SENTENCES, renderSentence }] = await Promise.all([
+    import('./lang-project.js'), import('./rust-project.js'), import('./model.js'), import('./engine/phonology/romanise.js'), import('./engine/text/sentence.js'),
+]);
+
+// each roll is a chart no store was made for: the JS engine, with its sound changes kept by signature, is quicker here
+setRustWanted(false);
 
 self.onmessage = async (e) => {
     const { doc, id, presentYear, rolls, glosses } = e.data;
@@ -52,3 +58,5 @@ self.onmessage = async (e) => {
     }
     self.postMessage({ id, done: true });
 };
+
+held.splice(0).forEach((e) => self.onmessage(e));

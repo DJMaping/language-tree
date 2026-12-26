@@ -1,0 +1,125 @@
+{
+ "country": "Rtesania",
+ "language": "inanian",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "Mealeirrwepamearru",
+   "ipa": "meale̞rwepamearu",
+   "meaning": "chemical house",
+   "rank": 2,
+   "population": 0.52,
+   "lon": 103.519,
+   "lat": -14.795
+  },
+  {
+   "name": "Rrearreirrarwei",
+   "ipa": "reare̞rarʷe̞",
+   "meaning": "strange wall",
+   "rank": 3,
+   "population": 0.347,
+   "lon": 103.098,
+   "lat": -15.855
+  },
+  {
+   "name": "Rrepamearru",
+   "ipa": "repamearu",
+   "meaning": "dark house",
+   "rank": 4,
+   "population": 0.26,
+   "lon": 102.263,
+   "lat": -15.352
+  },
+  {
+   "name": "Pakuka",
+   "ipa": "pakuka",
+   "meaning": "elephant bridge",
+   "rank": 5,
+   "population": 0.208,
+   "lon": 99.844,
+   "lat": -15.053
+  },
+  {
+   "name": "Llarrei",
+   "ipa": "llare̞",
+   "meaning": "road",
+   "rank": 6,
+   "population": 0.173,
+   "lon": 100.918,
+   "lat": -16.692
+  },
+  {
+   "name": "Esepamearru",
+   "ipa": "esepamearu",
+   "meaning": "pink house",
+   "rank": 7,
+   "population": 0.149,
+   "lon": 100.114,
+   "lat": -16.216
+  },
+  {
+   "name": "Sęwewarra",
+   "ipa": "sɛːwewara",
+   "meaning": "hard hill",
+   "rank": 8,
+   "population": 0.13,
+   "lon": 105.794,
+   "lat": -16.81
+  },
+  {
+   "name": "Kahapekepapa",
+   "ipa": "kahapekepapa",
+   "meaning": "rain field",
+   "rank": 9,
+   "population": 0.116,
+   "lon": 99.162,
+   "lat": -15.934
+  },
+  {
+   "name": "Sahuka",
+   "ipa": "sahuka",
+   "meaning": "Bary bridge",
+   "rank": 10,
+   "population": 0.104,
+   "lon": 104.216,
+   "lat": -16.753
+  },
+  {
+   "name": "Seawarra",
+   "ipa": "seawara",
+   "meaning": "Abuon hill",
+   "rank": 11,
+   "population": 0.095,
+   "lon": 101.037,
+   "lat": -15.206
+  },
+  {
+   "name": "Lerrepamearru",
+   "ipa": "lerepamearu",
+   "meaning": "deep house",
+   "rank": 12,
+   "population": 0.087,
+   "lon": 105.344,
+   "lat": -16.028
+  },
+  {
+   "name": "Saxeirrarwei",
+   "ipa": "saɕe̞rarʷe̞",
+   "meaning": "moth wall",
+   "rank": 13,
+   "population": 0.08,
+   "lon": 102.272,
+   "lat": -16.853
+  },
+  {
+   "name": "Esahelerra",
+   "ipa": "esahelera",
+   "meaning": "pink market",
+   "rank": 14,
+   "population": 0.074,
+   "lon": 106.547,
+   "lat": -17.411
+  }
+ ]
+}

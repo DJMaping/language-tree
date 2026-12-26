@@ -1,0 +1,9845 @@
+{
+  "_readme": "A PROPOSED trade pidgin for DJ to approve; nothing here is on the chart. Made by the word engine's pidgin maker (js/engine/contact/pidgin.js; Rust engine/src/contact/pidgin.rs, the same output) from its input languages as they were at the port's middle year. See ports.json for the method.",
+  "port": {
+    "id": "chavira-trade-pidgin",
+    "name": "Chavira Trade Pidgin",
+    "city": "Chavira",
+    "nation": "Haiza",
+    "x": 731,
+    "y": 278,
+    "from": 800,
+    "until": 865,
+    "year": 832,
+    "bornCirca": true,
+    "diedCirca": true,
+    "dateBasis": "derived from the sea contacts on DJ's yearly maps; a proposal",
+    "endsBecause": "the sea contact that fed it ends",
+    "inputs": [
+      {
+        "id": "old-iroan",
+        "name": "Old Iroan",
+        "family": "Alzuria-Ayuman",
+        "host": true,
+        "weight": 1.204,
+        "towns": 0.204,
+        "size": 1.807
+      },
+      {
+        "id": "hian-liahou",
+        "name": "Hian-Liahou",
+        "family": "Dahen-Kino",
+        "host": false,
+        "weight": 0.701,
+        "towns": 0,
+        "lasts": 1,
+        "size": 0.701,
+        "km": 128,
+        "contact": [
+          800,
+          865
+        ]
+      },
+      {
+        "id": "shrewa",
+        "name": "Shrewa",
+        "family": "Shrewa",
+        "host": false,
+        "weight": 0.421,
+        "towns": 0,
+        "lasts": 1,
+        "size": 0.421,
+        "km": 412,
+        "contact": [
+          775,
+          905
+        ]
+      },
+      {
+        "id": "middle-bayudaiar",
+        "name": "Middle Bayudaiar",
+        "family": "Arten",
+        "host": false,
+        "weight": 0.374,
+        "towns": 0,
+        "lasts": 1,
+        "size": 0.374,
+        "km": 502,
+        "contact": [
+          800,
+          905
+        ]
+      }
+    ],
+    "score": 16.52,
+    "century": 800,
+    "laneShare1700": 0.1789,
+    "nearCreoleProposal": null
+  },
+  "id": "chavira-trade-pidgin",
+  "name": "Chavira Trade Pidgin",
+  "from": 800,
+  "until": 865,
+  "years": 65,
+  "stage": "jargon",
+  "lexiconType": "one lexifier",
+  "lexifier": "old-iroan",
+  "inputs": [
+    {
+      "id": "old-iroan",
+      "name": "Old Iroan",
+      "family": "Alzuria-Ayuman",
+      "host": true,
+      "weight": 1.204,
+      "share": 0.44592592592592595,
+      "words": 147,
+      "order": "VOS"
+    },
+    {
+      "id": "hian-liahou",
+      "name": "Hian-Liahou",
+      "family": "Dahen-Kino",
+      "host": false,
+      "weight": 0.701,
+      "share": 0.25962962962962965,
+      "words": 27,
+      "order": "SOV"
+    },
+    {
+      "id": "shrewa",
+      "name": "Shrewa",
+      "family": "Shrewa",
+      "host": false,
+      "weight": 0.421,
+      "share": 0.15592592592592594,
+      "words": 20,
+      "order": "VSO"
+    },
+    {
+      "id": "middle-bayudaiar",
+      "name": "Middle Bayudaiar",
+      "family": "Arten",
+      "host": false,
+      "weight": 0.374,
+      "share": 0.13851851851851854,
+      "words": 6,
+      "order": "SOV"
+    }
+  ],
+  "inventory": {
+    "consonants": [
+      "b",
+      "f",
+      "h",
+      "j",
+      "k",
+      "l",
+      "m",
+      "n",
+      "p",
+      "r",
+      "s",
+      "t",
+      "w",
+      "x",
+      "ɕ",
+      "ɸ"
+    ],
+    "vowels": [
+      "a",
+      "e",
+      "i",
+      "o",
+      "u",
+      "ə"
+    ],
+    "syllable": "(C)(C)V(C)",
+    "codas": [
+      "j",
+      "l",
+      "m",
+      "n",
+      "r",
+      "s",
+      "w"
+    ],
+    "lexifierSizes": {
+      "consonants": 42,
+      "vowels": 17
+    }
+  },
+  "grammar": {
+    "order": "SVO",
+    "orderWhy": "the languages disagree; SVO, the commonest pidgin order (APiCS)",
+    "adjective": "NAdj",
+    "demonstrative": "DemN",
+    "adposition": "postposition",
+    "possession": "noun, then the general preposition fa, then the possessor (Tok Pisin haus bilong man)",
+    "inflection": "none: no case, gender, agreement or tense endings; every word has one form",
+    "negation": "kearo before the verb",
+    "tense": "none: time is told by words like yesterday and tomorrow",
+    "plural": "none, or erle before the noun",
+    "copula": "none: \"this boat big\"",
+    "questions": "yes-no by rising intonation alone; question words stay where the answer would be (Tok Pisin yu laik wanem?)",
+    "pronouns": [
+      {
+        "gloss": "I",
+        "ipa": "ɕe",
+        "form": "she"
+      },
+      {
+        "gloss": "you (sg)",
+        "ipa": "neale",
+        "form": "neale"
+      },
+      {
+        "gloss": "he",
+        "ipa": "sraro",
+        "form": "sraro"
+      },
+      {
+        "gloss": "we",
+        "ipa": "ɕe erle",
+        "form": "she erle",
+        "analytic": true
+      },
+      {
+        "gloss": "you (pl)",
+        "ipa": "neale erle",
+        "form": "neale erle",
+        "analytic": true
+      },
+      {
+        "gloss": "they",
+        "ipa": "sraro erle",
+        "form": "sraro erle",
+        "analytic": true
+      }
+    ],
+    "multifunctional": [
+      {
+        "word": "fa",
+        "senses": [
+          "at",
+          "in",
+          "with",
+          "from",
+          "towards",
+          "for",
+          "about"
+        ],
+        "note": "one general preposition (Russenorsk po, Tok Pisin long, Chinook Jargon kopa)"
+      },
+      {
+        "word": "peal",
+        "senses": [
+          "speak",
+          "talk",
+          "say",
+          "tell",
+          "word",
+          "language"
+        ],
+        "note": "talk, say, word and language in one word (Chinook Jargon wawa)"
+      },
+      {
+        "word": "hawhari",
+        "senses": [
+          "make",
+          "do"
+        ],
+        "note": "do, make and work in one word (Chinook Jargon mamook)"
+      },
+      {
+        "word": "keshano",
+        "senses": [
+          "big",
+          "very",
+          "much"
+        ],
+        "note": "big, very and much in one word (Chinook Jargon hyas)"
+      },
+      {
+        "word": "kepel",
+        "senses": [
+          "good",
+          "correct",
+          "beautiful"
+        ],
+        "note": "good, right and pretty in one word (Chinook Jargon kloshe)"
+      },
+      {
+        "word": "keare",
+        "senses": [
+          "go",
+          "walk",
+          "travel",
+          "leave"
+        ],
+        "note": "go, walk, travel and leave in one word (Chinook Jargon klatawa)"
+      },
+      {
+        "word": "shehu",
+        "senses": [
+          "give",
+          "gift"
+        ],
+        "note": "give and gift in one word (Chinook Jargon potlatch)"
+      },
+      {
+        "word": "nakhe",
+        "senses": [
+          "man (human)",
+          "person",
+          "people",
+          "man (male)"
+        ],
+        "note": "man, person and people in one word (Tok Pisin man)"
+      }
+    ],
+    "reduplication": null
+  },
+  "words": [
+    {
+      "gloss": "I",
+      "senses": [
+        "I"
+      ],
+      "pos": "pron",
+      "domain": "person",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "I",
+        "ipa": "ɕe",
+        "segs": [
+          "ɕ",
+          "e"
+        ]
+      },
+      "ipa": "ɕe",
+      "segs": [
+        "ɕ",
+        "e"
+      ],
+      "form": "she",
+      "steps": []
+    },
+    {
+      "gloss": "you (sg)",
+      "senses": [
+        "you (sg)"
+      ],
+      "pos": "pron",
+      "domain": "person",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "you (sg)",
+        "ipa": "nʲealʲe",
+        "segs": [
+          "nʲ",
+          "e",
+          "a",
+          "lʲ",
+          "e"
+        ]
+      },
+      "ipa": "neale",
+      "segs": [
+        "n",
+        "e",
+        "a",
+        "l",
+        "e"
+      ],
+      "form": "neale",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        },
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        }
+      ]
+    },
+    {
+      "gloss": "he",
+      "senses": [
+        "he"
+      ],
+      "pos": "pron",
+      "domain": "person",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "he",
+        "ipa": "srʲa˥ro",
+        "segs": [
+          "s",
+          "rʲ",
+          "a˥",
+          "r",
+          "o"
+        ]
+      },
+      "ipa": "sraro",
+      "segs": [
+        "s",
+        "r",
+        "a",
+        "r",
+        "o"
+      ],
+      "form": "sraro",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "sound",
+          "from": "a˥",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "we",
+      "senses": [
+        "we"
+      ],
+      "pos": "pron",
+      "domain": "person",
+      "from": "middle-bayudaiar",
+      "source": {
+        "lang": "middle-bayudaiar",
+        "gloss": "we",
+        "ipa": "hoɾopinna",
+        "segs": [
+          "h",
+          "o",
+          "ɾ",
+          "o",
+          "p",
+          "i",
+          "n",
+          "n",
+          "a"
+        ]
+      },
+      "ipa": "horo",
+      "segs": [
+        "h",
+        "o",
+        "r",
+        "o"
+      ],
+      "form": "horo",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ɾ",
+          "to": "r"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "pinna"
+        }
+      ]
+    },
+    {
+      "gloss": "you (pl)",
+      "senses": [
+        "you (pl)"
+      ],
+      "pos": "pron",
+      "domain": "person",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "you (pl)",
+        "ipa": "kʰe˥θ",
+        "segs": [
+          "kʰ",
+          "e˥",
+          "θ"
+        ]
+      },
+      "ipa": "kefe",
+      "segs": [
+        "k",
+        "e",
+        "f",
+        "e"
+      ],
+      "form": "kefe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "k"
+        },
+        {
+          "kind": "sound",
+          "from": "e˥",
+          "to": "e"
+        },
+        {
+          "kind": "sound",
+          "from": "θ",
+          "to": "f"
+        },
+        {
+          "kind": "final vowel",
+          "at": 3,
+          "v": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "they",
+      "senses": [
+        "they"
+      ],
+      "pos": "pron",
+      "domain": "person",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "they",
+        "ipa": "nrʲaao",
+        "segs": [
+          "n",
+          "rʲ",
+          "a",
+          "a",
+          "o"
+        ]
+      },
+      "ipa": "nraao",
+      "segs": [
+        "n",
+        "r",
+        "a",
+        "a",
+        "o"
+      ],
+      "form": "nraao",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        }
+      ]
+    },
+    {
+      "gloss": "this",
+      "senses": [
+        "this"
+      ],
+      "pos": "dem",
+      "domain": "grammar",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "this",
+        "ipa": "kʰɕarɕ",
+        "segs": [
+          "kʰ",
+          "ɕ",
+          "a",
+          "r",
+          "ɕ"
+        ]
+      },
+      "ipa": "kaɕar",
+      "segs": [
+        "k",
+        "a",
+        "ɕ",
+        "a",
+        "r"
+      ],
+      "form": "kashar",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "k"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "a"
+        },
+        {
+          "kind": "final vowel",
+          "at": 5,
+          "v": "a"
+        },
+        {
+          "kind": "final vowel",
+          "at": 7,
+          "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "aɕa"
+        }
+      ]
+    },
+    {
+      "gloss": "that",
+      "senses": [
+        "that"
+      ],
+      "pos": "dem",
+      "domain": "grammar",
+      "from": "hian-liahou",
+      "source": {
+        "lang": "hian-liahou",
+        "gloss": "that",
+        "ipa": "eʔwe",
+        "segs": [
+          "e",
+          "ʔ",
+          "w",
+          "e"
+        ]
+      },
+      "ipa": "ehewe",
+      "segs": [
+        "e",
+        "h",
+        "e",
+        "w",
+        "e"
+      ],
+      "form": "ehewe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ʔ",
+          "to": "h"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 2,
+          "v": "e"
+        },
+        {
+          "kind": "homophony avoided",
+          "note": "Old Iroan's word sounded like another pidgin word"
+        }
+      ]
+    },
+    {
+      "gloss": "here",
+      "senses": [
+        "here"
+      ],
+      "pos": "adv",
+      "domain": "space",
+      "from": "hian-liahou",
+      "source": {
+        "lang": "hian-liahou",
+        "gloss": "here",
+        "ipa": "ʔʃe",
+        "segs": [
+          "ʔ",
+          "ʃ",
+          "e"
+        ]
+      },
+      "ipa": "heɕe",
+      "segs": [
+        "h",
+        "e",
+        "ɕ",
+        "e"
+      ],
+      "form": "heshe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ʔ",
+          "to": "h"
+        },
+        {
+          "kind": "sound",
+          "from": "ʃ",
+          "to": "ɕ"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "there",
+      "senses": [
+        "there"
+      ],
+      "pos": "adv",
+      "domain": "space",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "there",
+        "ipa": "sʲearʲe̞˥",
+        "segs": [
+          "sʲ",
+          "e",
+          "a",
+          "rʲ",
+          "e̞˥"
+        ]
+      },
+      "ipa": "seare",
+      "segs": [
+        "s",
+        "e",
+        "a",
+        "r",
+        "e"
+      ],
+      "form": "seare",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "sʲ",
+          "to": "s"
+        },
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "sound",
+          "from": "e̞˥",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "who",
+      "senses": [
+        "who"
+      ],
+      "pos": "interrog",
+      "domain": "grammar",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "who",
+        "ipa": "kʰʷo",
+        "segs": [
+          "kʰʷ",
+          "o"
+        ]
+      },
+      "ipa": "ko",
+      "segs": [
+        "k",
+        "o"
+      ],
+      "form": "ko",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰʷ",
+          "to": "k"
+        }
+      ]
+    },
+    {
+      "gloss": "what",
+      "senses": [
+        "what"
+      ],
+      "pos": "interrog",
+      "domain": "grammar",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "what",
+        "ipa": "kʰãnrʲearʲawa˥r",
+        "segs": [
+          "kʰ",
+          "ã",
+          "n",
+          "rʲ",
+          "e",
+          "a",
+          "rʲ",
+          "a",
+          "w",
+          "a˥",
+          "r"
+        ]
+      },
+      "ipa": "kanre",
+      "segs": [
+        "k",
+        "a",
+        "n",
+        "r",
+        "e"
+      ],
+      "form": "kanre",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "k"
+        },
+        {
+          "kind": "sound",
+          "from": "ã",
+          "to": "a"
+        },
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "sound",
+          "from": "a˥",
+          "to": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "arawar"
+        }
+      ]
+    },
+    {
+      "gloss": "where",
+      "senses": [
+        "where"
+      ],
+      "pos": "interrog",
+      "domain": "space",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "where",
+        "ipa": "rʲarʲe",
+        "segs": [
+          "rʲ",
+          "a",
+          "rʲ",
+          "e"
+        ]
+      },
+      "ipa": "rare",
+      "segs": [
+        "r",
+        "a",
+        "r",
+        "e"
+      ],
+      "form": "rare",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        }
+      ]
+    },
+    {
+      "gloss": "when",
+      "senses": [
+        "when"
+      ],
+      "pos": "interrog",
+      "domain": "time",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "when",
+        "ipa": "dɕealʲeβear",
+        "segs": [
+          "d",
+          "ɕ",
+          "e",
+          "a",
+          "lʲ",
+          "e",
+          "β",
+          "e",
+          "a",
+          "r"
+        ]
+      },
+      "ipa": "teɕe",
+      "segs": [
+        "t",
+        "e",
+        "ɕ",
+        "e"
+      ],
+      "form": "teshe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "d",
+          "to": "t"
+        },
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        },
+        {
+          "kind": "sound",
+          "from": "β",
+          "to": "ɸ"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 6,
+          "kept": 2,
+          "lost": "aleɸear"
+        }
+      ]
+    },
+    {
+      "gloss": "how",
+      "senses": [
+        "how"
+      ],
+      "pos": "interrog",
+      "domain": "grammar",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "how",
+        "ipa": "kʰʷosʲa",
+        "segs": [
+          "kʰʷ",
+          "o",
+          "sʲ",
+          "a"
+        ]
+      },
+      "ipa": "kosa",
+      "segs": [
+        "k",
+        "o",
+        "s",
+        "a"
+      ],
+      "form": "kosa",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰʷ",
+          "to": "k"
+        },
+        {
+          "kind": "sound",
+          "from": "sʲ",
+          "to": "s"
+        }
+      ]
+    },
+    {
+      "gloss": "not",
+      "senses": [
+        "not"
+      ],
+      "pos": "neg",
+      "domain": "grammar",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "not",
+        "ipa": "kʰearo˥",
+        "segs": [
+          "kʰ",
+          "e",
+          "a",
+          "r",
+          "o˥"
+        ]
+      },
+      "ipa": "kearo",
+      "segs": [
+        "k",
+        "e",
+        "a",
+        "r",
+        "o"
+      ],
+      "form": "kearo",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "k"
+        },
+        {
+          "kind": "sound",
+          "from": "o˥",
+          "to": "o"
+        }
+      ]
+    },
+    {
+      "gloss": "all",
+      "senses": [
+        "all"
+      ],
+      "pos": "quant",
+      "domain": "quantity",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "all",
+        "ipa": "ɕue",
+        "segs": [
+          "ɕ",
+          "u",
+          "e"
+        ]
+      },
+      "ipa": "ɕue",
+      "segs": [
+        "ɕ",
+        "u",
+        "e"
+      ],
+      "form": "shue",
+      "steps": []
+    },
+    {
+      "gloss": "many",
+      "senses": [
+        "many"
+      ],
+      "pos": "quant",
+      "domain": "quantity",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "many",
+        "ipa": "erlʲe",
+        "segs": [
+          "e",
+          "r",
+          "lʲ",
+          "e"
+        ]
+      },
+      "ipa": "erle",
+      "segs": [
+        "e",
+        "r",
+        "l",
+        "e"
+      ],
+      "form": "erle",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        }
+      ]
+    },
+    {
+      "gloss": "some",
+      "senses": [
+        "some"
+      ],
+      "pos": "quant",
+      "domain": "quantity",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "some",
+        "ipa": "ha˥",
+        "segs": [
+          "h",
+          "a˥"
+        ]
+      },
+      "ipa": "ha",
+      "segs": [
+        "h",
+        "a"
+      ],
+      "form": "ha",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "a˥",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "few",
+      "senses": [
+        "few"
+      ],
+      "pos": "quant",
+      "domain": "quantity",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "few",
+        "ipa": "ear",
+        "segs": [
+          "e",
+          "a",
+          "r"
+        ]
+      },
+      "ipa": "ear",
+      "segs": [
+        "e",
+        "a",
+        "r"
+      ],
+      "form": "ear",
+      "steps": []
+    },
+    {
+      "gloss": "other",
+      "senses": [
+        "other"
+      ],
+      "pos": "adj",
+      "domain": "quantity",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "other",
+        "ipa": "kʰesuɣear",
+        "segs": [
+          "kʰ",
+          "e",
+          "s",
+          "u",
+          "ɣ",
+          "e",
+          "a",
+          "r"
+        ]
+      },
+      "ipa": "kesu",
+      "segs": [
+        "k",
+        "e",
+        "s",
+        "u"
+      ],
+      "form": "kesu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "k"
+        },
+        {
+          "kind": "sound",
+          "from": "ɣ",
+          "to": "x"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "xear"
+        }
+      ]
+    },
+    {
+      "gloss": "one",
+      "senses": [
+        "one"
+      ],
+      "pos": "num",
+      "domain": "quantity",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "one",
+        "ipa": "ɕo",
+        "segs": [
+          "ɕ",
+          "o"
+        ]
+      },
+      "ipa": "ɕo",
+      "segs": [
+        "ɕ",
+        "o"
+      ],
+      "form": "sho",
+      "steps": []
+    },
+    {
+      "gloss": "two",
+      "senses": [
+        "two"
+      ],
+      "pos": "num",
+      "domain": "quantity",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "two",
+        "ipa": "nʲa",
+        "segs": [
+          "nʲ",
+          "a"
+        ]
+      },
+      "ipa": "na",
+      "segs": [
+        "n",
+        "a"
+      ],
+      "form": "na",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        }
+      ]
+    },
+    {
+      "gloss": "three",
+      "senses": [
+        "three"
+      ],
+      "pos": "num",
+      "domain": "quantity",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "three",
+        "ipa": "nʲasʲa",
+        "segs": [
+          "nʲ",
+          "a",
+          "sʲ",
+          "a"
+        ]
+      },
+      "ipa": "nasa",
+      "segs": [
+        "n",
+        "a",
+        "s",
+        "a"
+      ],
+      "form": "nasa",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        },
+        {
+          "kind": "sound",
+          "from": "sʲ",
+          "to": "s"
+        }
+      ]
+    },
+    {
+      "gloss": "four",
+      "senses": [
+        "four"
+      ],
+      "pos": "num",
+      "domain": "quantity",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "four",
+        "ipa": "doɣã",
+        "segs": [
+          "d",
+          "o",
+          "ɣ",
+          "ã"
+        ]
+      },
+      "ipa": "toxa",
+      "segs": [
+        "t",
+        "o",
+        "x",
+        "a"
+      ],
+      "form": "tokha",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "d",
+          "to": "t"
+        },
+        {
+          "kind": "sound",
+          "from": "ɣ",
+          "to": "x"
+        },
+        {
+          "kind": "sound",
+          "from": "ã",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "five",
+      "senses": [
+        "five"
+      ],
+      "pos": "num",
+      "domain": "quantity",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "five",
+        "ipa": "pouβaa",
+        "segs": [
+          "p",
+          "o",
+          "u",
+          "β",
+          "a",
+          "a"
+        ]
+      },
+      "ipa": "pou",
+      "segs": [
+        "p",
+        "o",
+        "u"
+      ],
+      "form": "pou",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "β",
+          "to": "ɸ"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "ɸaa"
+        }
+      ]
+    },
+    {
+      "gloss": "big",
+      "senses": [
+        "big",
+        "very",
+        "much"
+      ],
+      "pos": "adj",
+      "domain": "quality",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "big",
+        "ipa": "kʰeɕano",
+        "segs": [
+          "kʰ",
+          "e",
+          "ɕ",
+          "a",
+          "n",
+          "o"
+        ]
+      },
+      "ipa": "keɕano",
+      "segs": [
+        "k",
+        "e",
+        "ɕ",
+        "a",
+        "n",
+        "o"
+      ],
+      "form": "keshano",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "k"
+        }
+      ]
+    },
+    {
+      "gloss": "small",
+      "senses": [
+        "small"
+      ],
+      "pos": "adj",
+      "domain": "quality",
+      "from": "hian-liahou",
+      "source": {
+        "lang": "hian-liahou",
+        "gloss": "small",
+        "ipa": "fi˨lʲa",
+        "segs": [
+          "f",
+          "i˨",
+          "lʲ",
+          "a"
+        ]
+      },
+      "ipa": "fila",
+      "segs": [
+        "f",
+        "i",
+        "l",
+        "a"
+      ],
+      "form": "fila",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        },
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        }
+      ]
+    },
+    {
+      "gloss": "good",
+      "senses": [
+        "good",
+        "correct",
+        "beautiful"
+      ],
+      "pos": "adj",
+      "domain": "perception",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "good",
+        "ipa": "kʰeplʲẽ̞jex",
+        "segs": [
+          "kʰ",
+          "e",
+          "p",
+          "lʲ",
+          "ẽ̞",
+          "j",
+          "e",
+          "x"
+        ]
+      },
+      "ipa": "kepel",
+      "segs": [
+        "k",
+        "e",
+        "p",
+        "e",
+        "l"
+      ],
+      "form": "kepel",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "k"
+        },
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        },
+        {
+          "kind": "sound",
+          "from": "ẽ̞",
+          "to": "e"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 3,
+          "v": "e"
+        },
+        {
+          "kind": "final vowel",
+          "at": 9,
+          "v": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "ejexe"
+        }
+      ]
+    },
+    {
+      "gloss": "bad",
+      "senses": [
+        "bad"
+      ],
+      "pos": "adj",
+      "domain": "perception",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "bad",
+        "ipa": "kʰaɣemãnlana",
+        "segs": [
+          "kʰ",
+          "a",
+          "ɣ",
+          "e",
+          "m",
+          "ã",
+          "n",
+          "l",
+          "a",
+          "n",
+          "a"
+        ]
+      },
+      "ipa": "kaxem",
+      "segs": [
+        "k",
+        "a",
+        "x",
+        "e",
+        "m"
+      ],
+      "form": "kakhem",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "k"
+        },
+        {
+          "kind": "sound",
+          "from": "ɣ",
+          "to": "x"
+        },
+        {
+          "kind": "sound",
+          "from": "ã",
+          "to": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "anlana"
+        }
+      ]
+    },
+    {
+      "gloss": "man (human)",
+      "senses": [
+        "man (human)",
+        "person",
+        "people",
+        "man (male)"
+      ],
+      "pos": "n",
+      "domain": "person",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "man (human)",
+        "ipa": "nʲaɣekɕo",
+        "segs": [
+          "nʲ",
+          "a",
+          "ɣ",
+          "e",
+          "k",
+          "ɕ",
+          "o"
+        ]
+      },
+      "ipa": "naxe",
+      "segs": [
+        "n",
+        "a",
+        "x",
+        "e"
+      ],
+      "form": "nakhe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        },
+        {
+          "kind": "sound",
+          "from": "ɣ",
+          "to": "x"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 5,
+          "v": "o"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "koɕo"
+        }
+      ]
+    },
+    {
+      "gloss": "woman",
+      "senses": [
+        "woman"
+      ],
+      "pos": "n",
+      "domain": "person",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "woman",
+        "ipa": "ealʲearʲe˥fu",
+        "segs": [
+          "e",
+          "a",
+          "lʲ",
+          "e",
+          "a",
+          "rʲ",
+          "e˥",
+          "f",
+          "u"
+        ]
+      },
+      "ipa": "eal",
+      "segs": [
+        "e",
+        "a",
+        "l"
+      ],
+      "form": "eal",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        },
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "sound",
+          "from": "e˥",
+          "to": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 6,
+          "kept": 2,
+          "lost": "earefu"
+        }
+      ]
+    },
+    {
+      "gloss": "child",
+      "senses": [
+        "child"
+      ],
+      "pos": "n",
+      "domain": "kinship",
+      "from": "shrewa",
+      "source": {
+        "lang": "shrewa",
+        "gloss": "child",
+        "ipa": "wi",
+        "segs": [
+          "w",
+          "i"
+        ]
+      },
+      "ipa": "wi",
+      "segs": [
+        "w",
+        "i"
+      ],
+      "form": "wi",
+      "steps": []
+    },
+    {
+      "gloss": "eat",
+      "senses": [
+        "eat"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "eat",
+        "ipa": "mezoɣʷo",
+        "segs": [
+          "m",
+          "e",
+          "z",
+          "o",
+          "ɣʷ",
+          "o"
+        ]
+      },
+      "ipa": "mesoxo",
+      "segs": [
+        "m",
+        "e",
+        "s",
+        "o",
+        "x",
+        "o"
+      ],
+      "form": "mesokho",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "z",
+          "to": "s"
+        },
+        {
+          "kind": "sound",
+          "from": "ɣʷ",
+          "to": "x"
+        }
+      ]
+    },
+    {
+      "gloss": "drink",
+      "senses": [
+        "drink"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "hian-liahou",
+      "source": {
+        "lang": "hian-liahou",
+        "gloss": "drink",
+        "ipa": "ʔoːhi˨",
+        "segs": [
+          "ʔ",
+          "oː",
+          "h",
+          "i˨"
+        ]
+      },
+      "ipa": "hohi",
+      "segs": [
+        "h",
+        "o",
+        "h",
+        "i"
+      ],
+      "form": "hohi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ʔ",
+          "to": "h"
+        },
+        {
+          "kind": "sound",
+          "from": "oː",
+          "to": "o"
+        },
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "see",
+      "senses": [
+        "see"
+      ],
+      "pos": "v",
+      "domain": "perception",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "see",
+        "ipa": "kʰʷuɕearʲẽ̞ntuɣeβa˥rʲe",
+        "segs": [
+          "kʰʷ",
+          "u",
+          "ɕ",
+          "e",
+          "a",
+          "rʲ",
+          "ẽ̞",
+          "n",
+          "t",
+          "u",
+          "ɣ",
+          "e",
+          "β",
+          "a˥",
+          "rʲ",
+          "e"
+        ]
+      },
+      "ipa": "kuɕe",
+      "segs": [
+        "k",
+        "u",
+        "ɕ",
+        "e"
+      ],
+      "form": "kushe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰʷ",
+          "to": "k"
+        },
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "sound",
+          "from": "ẽ̞",
+          "to": "e"
+        },
+        {
+          "kind": "sound",
+          "from": "ɣ",
+          "to": "x"
+        },
+        {
+          "kind": "sound",
+          "from": "β",
+          "to": "ɸ"
+        },
+        {
+          "kind": "sound",
+          "from": "a˥",
+          "to": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 8,
+          "kept": 2,
+          "lost": "arentuxeɸare"
+        }
+      ]
+    },
+    {
+      "gloss": "come",
+      "senses": [
+        "come"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "come",
+        "ipa": "sʲezʲearʲarʲe",
+        "segs": [
+          "sʲ",
+          "e",
+          "zʲ",
+          "e",
+          "a",
+          "rʲ",
+          "a",
+          "rʲ",
+          "e"
+        ]
+      },
+      "ipa": "sese",
+      "segs": [
+        "s",
+        "e",
+        "s",
+        "e"
+      ],
+      "form": "sese",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "sʲ",
+          "to": "s"
+        },
+        {
+          "kind": "sound",
+          "from": "zʲ",
+          "to": "s"
+        },
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "arare"
+        }
+      ]
+    },
+    {
+      "gloss": "give",
+      "senses": [
+        "give",
+        "gift"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "hian-liahou",
+      "source": {
+        "lang": "hian-liahou",
+        "gloss": "give",
+        "ipa": "t͡ɕəʔu˦",
+        "segs": [
+          "t͡ɕ",
+          "ə",
+          "ʔ",
+          "u˦"
+        ]
+      },
+      "ipa": "ɕəhu",
+      "segs": [
+        "ɕ",
+        "ə",
+        "h",
+        "u"
+      ],
+      "form": "shehu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "t͡ɕ",
+          "to": "ɕ"
+        },
+        {
+          "kind": "sound",
+          "from": "ʔ",
+          "to": "h"
+        },
+        {
+          "kind": "sound",
+          "from": "u˦",
+          "to": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "water",
+      "senses": [
+        "water"
+      ],
+      "pos": "n",
+      "domain": "nature",
+      "from": "hian-liahou",
+      "source": {
+        "lang": "hian-liahou",
+        "gloss": "water",
+        "ipa": "uhnʲa",
+        "segs": [
+          "u",
+          "h",
+          "nʲ",
+          "a"
+        ]
+      },
+      "ipa": "uhana",
+      "segs": [
+        "u",
+        "h",
+        "a",
+        "n",
+        "a"
+      ],
+      "form": "uhana",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 2,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "fish",
+      "senses": [
+        "fish"
+      ],
+      "pos": "n",
+      "domain": "animal",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "fish",
+        "ipa": "nwe˥fu",
+        "segs": [
+          "n",
+          "w",
+          "e˥",
+          "f",
+          "u"
+        ]
+      },
+      "ipa": "nwefu",
+      "segs": [
+        "n",
+        "w",
+        "e",
+        "f",
+        "u"
+      ],
+      "form": "nwefu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "e˥",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "day",
+      "senses": [
+        "day"
+      ],
+      "pos": "n",
+      "domain": "time",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "day",
+        "ipa": "ɕəhu˥fu",
+        "segs": [
+          "ɕ",
+          "ə",
+          "h",
+          "u˥",
+          "f",
+          "u"
+        ]
+      },
+      "ipa": "ɕəhufu",
+      "segs": [
+        "ɕ",
+        "ə",
+        "h",
+        "u",
+        "f",
+        "u"
+      ],
+      "form": "shehufu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˥",
+          "to": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "night",
+      "senses": [
+        "night"
+      ],
+      "pos": "n",
+      "domain": "time",
+      "from": "hian-liahou",
+      "source": {
+        "lang": "hian-liahou",
+        "gloss": "night",
+        "ipa": "nəɸʲiːʔa˦",
+        "segs": [
+          "n",
+          "ə",
+          "ɸʲ",
+          "iː",
+          "ʔ",
+          "a˦"
+        ]
+      },
+      "ipa": "nəɸiha",
+      "segs": [
+        "n",
+        "ə",
+        "ɸ",
+        "i",
+        "h",
+        "a"
+      ],
+      "form": "nefiha",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ɸʲ",
+          "to": "ɸ"
+        },
+        {
+          "kind": "sound",
+          "from": "iː",
+          "to": "i"
+        },
+        {
+          "kind": "sound",
+          "from": "ʔ",
+          "to": "h"
+        },
+        {
+          "kind": "sound",
+          "from": "a˦",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "name",
+      "senses": [
+        "name"
+      ],
+      "pos": "n",
+      "domain": "speech",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "name",
+        "ipa": "baβjearʲe˥fu",
+        "segs": [
+          "b",
+          "a",
+          "β",
+          "j",
+          "e",
+          "a",
+          "rʲ",
+          "e˥",
+          "f",
+          "u"
+        ]
+      },
+      "ipa": "baɸej",
+      "segs": [
+        "b",
+        "a",
+        "ɸ",
+        "e",
+        "j"
+      ],
+      "form": "bafey",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "β",
+          "to": "ɸ"
+        },
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "sound",
+          "from": "e˥",
+          "to": "e"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 3,
+          "v": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 6,
+          "kept": 2,
+          "lost": "earefu"
+        }
+      ]
+    },
+    {
+      "gloss": "at",
+      "senses": [
+        "at",
+        "in",
+        "with",
+        "from",
+        "towards",
+        "for",
+        "about"
+      ],
+      "pos": "adp",
+      "domain": "grammar",
+      "from": "hian-liahou",
+      "source": {
+        "lang": "hian-liahou",
+        "gloss": "at",
+        "ipa": "fa˦",
+        "segs": [
+          "f",
+          "a˦"
+        ]
+      },
+      "ipa": "fa",
+      "segs": [
+        "f",
+        "a"
+      ],
+      "form": "fa",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "a˦",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "and",
+      "senses": [
+        "and"
+      ],
+      "pos": "conj",
+      "domain": "grammar",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "and",
+        "ipa": "fearʲaβa",
+        "segs": [
+          "f",
+          "e",
+          "a",
+          "rʲ",
+          "a",
+          "β",
+          "a"
+        ]
+      },
+      "ipa": "fear",
+      "segs": [
+        "f",
+        "e",
+        "a",
+        "r"
+      ],
+      "form": "fear",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "sound",
+          "from": "β",
+          "to": "ɸ"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "aɸa"
+        }
+      ]
+    },
+    {
+      "gloss": "buy",
+      "senses": [
+        "buy"
+      ],
+      "pos": "v",
+      "domain": "trade",
+      "from": "shrewa",
+      "source": {
+        "lang": "shrewa",
+        "gloss": "buy",
+        "ipa": "fe",
+        "segs": [
+          "f",
+          "e"
+        ]
+      },
+      "ipa": "fe",
+      "segs": [
+        "f",
+        "e"
+      ],
+      "form": "fe",
+      "steps": []
+    },
+    {
+      "gloss": "sell",
+      "senses": [
+        "sell"
+      ],
+      "pos": "v",
+      "domain": "trade",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "sell",
+        "ipa": "meɕasʲearoβolbe",
+        "segs": [
+          "m",
+          "e",
+          "ɕ",
+          "a",
+          "sʲ",
+          "e",
+          "a",
+          "r",
+          "o",
+          "β",
+          "o",
+          "l",
+          "b",
+          "e"
+        ]
+      },
+      "ipa": "meɕas",
+      "segs": [
+        "m",
+        "e",
+        "ɕ",
+        "a",
+        "s"
+      ],
+      "form": "meshas",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "sʲ",
+          "to": "s"
+        },
+        {
+          "kind": "sound",
+          "from": "β",
+          "to": "ɸ"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 7,
+          "kept": 2,
+          "lost": "earoɸolbe"
+        }
+      ]
+    },
+    {
+      "gloss": "trade",
+      "senses": [
+        "trade"
+      ],
+      "pos": "v",
+      "domain": "trade",
+      "from": "shrewa",
+      "source": {
+        "lang": "shrewa",
+        "gloss": "trade",
+        "ipa": "fit͡ɕat͡ɕsu",
+        "segs": [
+          "f",
+          "i",
+          "t͡ɕ",
+          "a",
+          "t͡ɕ",
+          "s",
+          "u"
+        ]
+      },
+      "ipa": "fiɕa",
+      "segs": [
+        "f",
+        "i",
+        "ɕ",
+        "a"
+      ],
+      "form": "fisha",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "t͡ɕ",
+          "to": "ɕ"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 5,
+          "v": "u"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "ɕusu"
+        }
+      ]
+    },
+    {
+      "gloss": "pay",
+      "senses": [
+        "pay"
+      ],
+      "pos": "v",
+      "domain": "trade",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "pay",
+        "ipa": "sʲealozurʲẽ̞ŋ",
+        "segs": [
+          "sʲ",
+          "e",
+          "a",
+          "l",
+          "o",
+          "z",
+          "u",
+          "rʲ",
+          "ẽ̞",
+          "ŋ"
+        ]
+      },
+      "ipa": "seal",
+      "segs": [
+        "s",
+        "e",
+        "a",
+        "l"
+      ],
+      "form": "seal",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "sʲ",
+          "to": "s"
+        },
+        {
+          "kind": "sound",
+          "from": "z",
+          "to": "s"
+        },
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "sound",
+          "from": "ẽ̞",
+          "to": "e"
+        },
+        {
+          "kind": "sound",
+          "from": "ŋ",
+          "to": "k"
+        },
+        {
+          "kind": "final vowel",
+          "at": 10,
+          "v": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 6,
+          "kept": 2,
+          "lost": "osureke"
+        }
+      ]
+    },
+    {
+      "gloss": "price",
+      "senses": [
+        "price"
+      ],
+      "pos": "n",
+      "domain": "trade",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "price",
+        "ipa": "rʲenõmp",
+        "segs": [
+          "rʲ",
+          "e",
+          "n",
+          "õ",
+          "m",
+          "p"
+        ]
+      },
+      "ipa": "renom",
+      "segs": [
+        "r",
+        "e",
+        "n",
+        "o",
+        "m"
+      ],
+      "form": "renom",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "sound",
+          "from": "õ",
+          "to": "o"
+        },
+        {
+          "kind": "final vowel",
+          "at": 5,
+          "v": "o"
+        },
+        {
+          "kind": "final vowel",
+          "at": 7,
+          "v": "o"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "opo"
+        }
+      ]
+    },
+    {
+      "gloss": "money",
+      "senses": [
+        "money"
+      ],
+      "pos": "n",
+      "domain": "trade",
+      "from": "hian-liahou",
+      "source": {
+        "lang": "hian-liahou",
+        "gloss": "money",
+        "ipa": "eho",
+        "segs": [
+          "e",
+          "h",
+          "o"
+        ]
+      },
+      "ipa": "eho",
+      "segs": [
+        "e",
+        "h",
+        "o"
+      ],
+      "form": "eho",
+      "steps": []
+    },
+    {
+      "gloss": "market",
+      "senses": [
+        "market"
+      ],
+      "pos": "n",
+      "domain": "trade",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "market",
+        "ipa": "roβjeaɬe",
+        "segs": [
+          "r",
+          "o",
+          "β",
+          "j",
+          "e",
+          "a",
+          "ɬ",
+          "e"
+        ]
+      },
+      "ipa": "roɸej",
+      "segs": [
+        "r",
+        "o",
+        "ɸ",
+        "e",
+        "j"
+      ],
+      "form": "rofey",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "β",
+          "to": "ɸ"
+        },
+        {
+          "kind": "sound",
+          "from": "ɬ",
+          "to": "s"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 3,
+          "v": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "ease"
+        }
+      ]
+    },
+    {
+      "gloss": "merchant",
+      "senses": [
+        "merchant"
+      ],
+      "pos": "n",
+      "domain": "trade",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "merchant",
+        "ipa": "kʰe˥x",
+        "segs": [
+          "kʰ",
+          "e˥",
+          "x"
+        ]
+      },
+      "ipa": "kexe",
+      "segs": [
+        "k",
+        "e",
+        "x",
+        "e"
+      ],
+      "form": "kekhe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "k"
+        },
+        {
+          "kind": "sound",
+          "from": "e˥",
+          "to": "e"
+        },
+        {
+          "kind": "final vowel",
+          "at": 3,
+          "v": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "gold",
+      "senses": [
+        "gold"
+      ],
+      "pos": "n",
+      "domain": "trade",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "gold",
+        "ipa": "ɕeɕomĩnrje",
+        "segs": [
+          "ɕ",
+          "e",
+          "ɕ",
+          "o",
+          "m",
+          "ĩ",
+          "n",
+          "r",
+          "j",
+          "e"
+        ]
+      },
+      "ipa": "ɕeɕom",
+      "segs": [
+        "ɕ",
+        "e",
+        "ɕ",
+        "o",
+        "m"
+      ],
+      "form": "sheshom",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ĩ",
+          "to": "i"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "inrje"
+        }
+      ]
+    },
+    {
+      "gloss": "silver",
+      "senses": [
+        "silver"
+      ],
+      "pos": "n",
+      "domain": "trade",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "silver",
+        "ipa": "nʲeeso˥r",
+        "segs": [
+          "nʲ",
+          "e",
+          "e",
+          "s",
+          "o˥",
+          "r"
+        ]
+      },
+      "ipa": "neesor",
+      "segs": [
+        "n",
+        "e",
+        "e",
+        "s",
+        "o",
+        "r"
+      ],
+      "form": "neesor",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        },
+        {
+          "kind": "sound",
+          "from": "o˥",
+          "to": "o"
+        }
+      ]
+    },
+    {
+      "gloss": "debt",
+      "senses": [
+        "debt"
+      ],
+      "pos": "n",
+      "domain": "trade",
+      "from": "hian-liahou",
+      "source": {
+        "lang": "hian-liahou",
+        "gloss": "debt",
+        "ipa": "rareraɸo",
+        "segs": [
+          "r",
+          "a",
+          "r",
+          "e",
+          "r",
+          "a",
+          "ɸ",
+          "o"
+        ]
+      },
+      "ipa": "rarer",
+      "segs": [
+        "r",
+        "a",
+        "r",
+        "e",
+        "r"
+      ],
+      "form": "rarer",
+      "steps": [
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "aɸo"
+        }
+      ]
+    },
+    {
+      "gloss": "boat",
+      "senses": [
+        "boat"
+      ],
+      "pos": "n",
+      "domain": "tool",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "boat",
+        "ipa": "kʰearu˥",
+        "segs": [
+          "kʰ",
+          "e",
+          "a",
+          "r",
+          "u˥"
+        ]
+      },
+      "ipa": "kearu",
+      "segs": [
+        "k",
+        "e",
+        "a",
+        "r",
+        "u"
+      ],
+      "form": "kearu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "k"
+        },
+        {
+          "kind": "sound",
+          "from": "u˥",
+          "to": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "sail",
+      "senses": [
+        "sail"
+      ],
+      "pos": "n",
+      "domain": "tool",
+      "from": "hian-liahou",
+      "source": {
+        "lang": "hian-liahou",
+        "gloss": "sail",
+        "ipa": "t͡ɕɕu˦ʃo",
+        "segs": [
+          "t͡ɕ",
+          "ɕ",
+          "u˦",
+          "ʃ",
+          "o"
+        ]
+      },
+      "ipa": "ɕuɕuɕo",
+      "segs": [
+        "ɕ",
+        "u",
+        "ɕ",
+        "u",
+        "ɕ",
+        "o"
+      ],
+      "form": "shushusho",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "t͡ɕ",
+          "to": "ɕ"
+        },
+        {
+          "kind": "sound",
+          "from": "u˦",
+          "to": "u"
+        },
+        {
+          "kind": "sound",
+          "from": "ʃ",
+          "to": "ɕ"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "u"
+        },
+        {
+          "kind": "homophony avoided",
+          "note": "Old Iroan's word sounded like another pidgin word"
+        }
+      ]
+    },
+    {
+      "gloss": "oar",
+      "senses": [
+        "oar"
+      ],
+      "pos": "n",
+      "domain": "tool",
+      "from": "shrewa",
+      "source": {
+        "lang": "shrewa",
+        "gloss": "oar",
+        "ipa": "d͡ʒiɾo̞",
+        "segs": [
+          "d͡ʒ",
+          "i",
+          "ɾ",
+          "o̞"
+        ]
+      },
+      "ipa": "ɕiro",
+      "segs": [
+        "ɕ",
+        "i",
+        "r",
+        "o"
+      ],
+      "form": "shiro",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "d͡ʒ",
+          "to": "ɕ"
+        },
+        {
+          "kind": "sound",
+          "from": "ɾ",
+          "to": "r"
+        },
+        {
+          "kind": "sound",
+          "from": "o̞",
+          "to": "o"
+        }
+      ]
+    },
+    {
+      "gloss": "ship",
+      "senses": [
+        "ship"
+      ],
+      "pos": "n",
+      "domain": "craft",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "ship",
+        "ipa": "buθnof",
+        "segs": [
+          "b",
+          "u",
+          "θ",
+          "n",
+          "o",
+          "f"
+        ]
+      },
+      "ipa": "bufon",
+      "segs": [
+        "b",
+        "u",
+        "f",
+        "o",
+        "n"
+      ],
+      "form": "bufon",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "θ",
+          "to": "f"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 3,
+          "v": "o"
+        },
+        {
+          "kind": "final vowel",
+          "at": 7,
+          "v": "o"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "ofo"
+        }
+      ]
+    },
+    {
+      "gloss": "cloth",
+      "senses": [
+        "cloth"
+      ],
+      "pos": "n",
+      "domain": "craft",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "cloth",
+        "ipa": "fe̞˥ɸ",
+        "segs": [
+          "f",
+          "e̞˥",
+          "ɸ"
+        ]
+      },
+      "ipa": "feɸe",
+      "segs": [
+        "f",
+        "e",
+        "ɸ",
+        "e"
+      ],
+      "form": "fefe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "e̞˥",
+          "to": "e"
+        },
+        {
+          "kind": "final vowel",
+          "at": 3,
+          "v": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "knife",
+      "senses": [
+        "knife"
+      ],
+      "pos": "n",
+      "domain": "tool",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "knife",
+        "ipa": "ɕanʲaru˥x",
+        "segs": [
+          "ɕ",
+          "a",
+          "nʲ",
+          "a",
+          "r",
+          "u˥",
+          "x"
+        ]
+      },
+      "ipa": "ɕanar",
+      "segs": [
+        "ɕ",
+        "a",
+        "n",
+        "a",
+        "r"
+      ],
+      "form": "shanar",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        },
+        {
+          "kind": "sound",
+          "from": "u˥",
+          "to": "u"
+        },
+        {
+          "kind": "final vowel",
+          "at": 7,
+          "v": "u"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "uxu"
+        }
+      ]
+    },
+    {
+      "gloss": "pot",
+      "senses": [
+        "pot"
+      ],
+      "pos": "n",
+      "domain": "tool",
+      "from": "hian-liahou",
+      "source": {
+        "lang": "hian-liahou",
+        "gloss": "pot",
+        "ipa": "tʰʲe˦",
+        "segs": [
+          "tʰʲ",
+          "e˦"
+        ]
+      },
+      "ipa": "te",
+      "segs": [
+        "t",
+        "e"
+      ],
+      "form": "te",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "tʰʲ",
+          "to": "t"
+        },
+        {
+          "kind": "sound",
+          "from": "e˦",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "bag",
+      "senses": [
+        "bag"
+      ],
+      "pos": "n",
+      "domain": "tool",
+      "from": "shrewa",
+      "source": {
+        "lang": "shrewa",
+        "gloss": "bag",
+        "ipa": "boni",
+        "segs": [
+          "b",
+          "o",
+          "n",
+          "i"
+        ]
+      },
+      "ipa": "boni",
+      "segs": [
+        "b",
+        "o",
+        "n",
+        "i"
+      ],
+      "form": "boni",
+      "steps": []
+    },
+    {
+      "gloss": "basket",
+      "senses": [
+        "basket"
+      ],
+      "pos": "n",
+      "domain": "tool",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "basket",
+        "ipa": "kʰearʲa˥w",
+        "segs": [
+          "kʰ",
+          "e",
+          "a",
+          "rʲ",
+          "a˥",
+          "w"
+        ]
+      },
+      "ipa": "kearaw",
+      "segs": [
+        "k",
+        "e",
+        "a",
+        "r",
+        "a",
+        "w"
+      ],
+      "form": "kearaw",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "k"
+        },
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "sound",
+          "from": "a˥",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "iron",
+      "senses": [
+        "iron"
+      ],
+      "pos": "n",
+      "domain": "craft",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "iron",
+        "ipa": "ɳasʲearoβa",
+        "segs": [
+          "ɳ",
+          "a",
+          "sʲ",
+          "e",
+          "a",
+          "r",
+          "o",
+          "β",
+          "a"
+        ]
+      },
+      "ipa": "nase",
+      "segs": [
+        "n",
+        "a",
+        "s",
+        "e"
+      ],
+      "form": "nase",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ɳ",
+          "to": "n"
+        },
+        {
+          "kind": "sound",
+          "from": "sʲ",
+          "to": "s"
+        },
+        {
+          "kind": "sound",
+          "from": "β",
+          "to": "ɸ"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "aroɸa"
+        }
+      ]
+    },
+    {
+      "gloss": "copper",
+      "senses": [
+        "copper"
+      ],
+      "pos": "n",
+      "domain": "craft",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "copper",
+        "ipa": "fealʲamusʲaf",
+        "segs": [
+          "f",
+          "e",
+          "a",
+          "lʲ",
+          "a",
+          "m",
+          "u",
+          "sʲ",
+          "a",
+          "f"
+        ]
+      },
+      "ipa": "feal",
+      "segs": [
+        "f",
+        "e",
+        "a",
+        "l"
+      ],
+      "form": "feal",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        },
+        {
+          "kind": "sound",
+          "from": "sʲ",
+          "to": "s"
+        },
+        {
+          "kind": "final vowel",
+          "at": 10,
+          "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 6,
+          "kept": 2,
+          "lost": "amusafa"
+        }
+      ]
+    },
+    {
+      "gloss": "oil",
+      "senses": [
+        "oil"
+      ],
+      "pos": "n",
+      "domain": "food",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "oil",
+        "ipa": "rʲe̞˥ɕ",
+        "segs": [
+          "rʲ",
+          "e̞˥",
+          "ɕ"
+        ]
+      },
+      "ipa": "reɕe",
+      "segs": [
+        "r",
+        "e",
+        "ɕ",
+        "e"
+      ],
+      "form": "reshe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "sound",
+          "from": "e̞˥",
+          "to": "e"
+        },
+        {
+          "kind": "final vowel",
+          "at": 3,
+          "v": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "honey",
+      "senses": [
+        "honey"
+      ],
+      "pos": "n",
+      "domain": "food",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "honey",
+        "ipa": "do",
+        "segs": [
+          "d",
+          "o"
+        ]
+      },
+      "ipa": "to",
+      "segs": [
+        "t",
+        "o"
+      ],
+      "form": "to",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "d",
+          "to": "t"
+        }
+      ]
+    },
+    {
+      "gloss": "wine",
+      "senses": [
+        "wine"
+      ],
+      "pos": "n",
+      "domain": "food",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "wine",
+        "ipa": "lʲaβulʲa˥ɕ",
+        "segs": [
+          "lʲ",
+          "a",
+          "β",
+          "u",
+          "lʲ",
+          "a˥",
+          "ɕ"
+        ]
+      },
+      "ipa": "laɸul",
+      "segs": [
+        "l",
+        "a",
+        "ɸ",
+        "u",
+        "l"
+      ],
+      "form": "laful",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        },
+        {
+          "kind": "sound",
+          "from": "β",
+          "to": "ɸ"
+        },
+        {
+          "kind": "sound",
+          "from": "a˥",
+          "to": "a"
+        },
+        {
+          "kind": "final vowel",
+          "at": 7,
+          "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "aɕa"
+        }
+      ]
+    },
+    {
+      "gloss": "bread",
+      "senses": [
+        "bread"
+      ],
+      "pos": "n",
+      "domain": "food",
+      "from": "hian-liahou",
+      "source": {
+        "lang": "hian-liahou",
+        "gloss": "bread",
+        "ipa": "axiː˨",
+        "segs": [
+          "a",
+          "x",
+          "iː˨"
+        ]
+      },
+      "ipa": "axi",
+      "segs": [
+        "a",
+        "x",
+        "i"
+      ],
+      "form": "akhi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "iː˨",
+          "to": "i"
+        },
+        {
+          "kind": "homophony avoided",
+          "note": "Old Iroan's word sounded like another pidgin word"
+        }
+      ]
+    },
+    {
+      "gloss": "grain",
+      "senses": [
+        "grain"
+      ],
+      "pos": "n",
+      "domain": "agriculture",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "grain",
+        "ipa": "mofelʲerʲaβo",
+        "segs": [
+          "m",
+          "o",
+          "f",
+          "e",
+          "lʲ",
+          "e",
+          "rʲ",
+          "a",
+          "β",
+          "o"
+        ]
+      },
+      "ipa": "mofel",
+      "segs": [
+        "m",
+        "o",
+        "f",
+        "e",
+        "l"
+      ],
+      "form": "mofel",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        },
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "sound",
+          "from": "β",
+          "to": "ɸ"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "eraɸo"
+        }
+      ]
+    },
+    {
+      "gloss": "rice",
+      "senses": [
+        "rice"
+      ],
+      "pos": "n",
+      "domain": "agriculture",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "rice",
+        "ipa": "mofealʲearʲaβo",
+        "segs": [
+          "m",
+          "o",
+          "f",
+          "e",
+          "a",
+          "lʲ",
+          "e",
+          "a",
+          "rʲ",
+          "a",
+          "β",
+          "o"
+        ]
+      },
+      "ipa": "mofe",
+      "segs": [
+        "m",
+        "o",
+        "f",
+        "e"
+      ],
+      "form": "mofe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        },
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "sound",
+          "from": "β",
+          "to": "ɸ"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 7,
+          "kept": 2,
+          "lost": "alearaɸo"
+        }
+      ]
+    },
+    {
+      "gloss": "food",
+      "senses": [
+        "food"
+      ],
+      "pos": "n",
+      "domain": "food",
+      "from": "hian-liahou",
+      "source": {
+        "lang": "hian-liahou",
+        "gloss": "food",
+        "ipa": "hwohi˦",
+        "segs": [
+          "h",
+          "w",
+          "o",
+          "h",
+          "i˦"
+        ]
+      },
+      "ipa": "hwohi",
+      "segs": [
+        "h",
+        "w",
+        "o",
+        "h",
+        "i"
+      ],
+      "form": "hwohi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "i˦",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "friend",
+      "senses": [
+        "friend"
+      ],
+      "pos": "n",
+      "domain": "society",
+      "from": "shrewa",
+      "source": {
+        "lang": "shrewa",
+        "gloss": "friend",
+        "ipa": "roro",
+        "segs": [
+          "r",
+          "o",
+          "r",
+          "o"
+        ]
+      },
+      "ipa": "roro",
+      "segs": [
+        "r",
+        "o",
+        "r",
+        "o"
+      ],
+      "form": "roro",
+      "steps": []
+    },
+    {
+      "gloss": "stranger",
+      "senses": [
+        "stranger"
+      ],
+      "pos": "n",
+      "domain": "society",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "stranger",
+        "ipa": "farʲahoʒearʲe",
+        "segs": [
+          "f",
+          "a",
+          "rʲ",
+          "a",
+          "h",
+          "o",
+          "ʒ",
+          "e",
+          "a",
+          "rʲ",
+          "e"
+        ]
+      },
+      "ipa": "fara",
+      "segs": [
+        "f",
+        "a",
+        "r",
+        "a"
+      ],
+      "form": "fara",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "sound",
+          "from": "ʒ",
+          "to": "ɕ"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 6,
+          "kept": 2,
+          "lost": "hoɕeare"
+        }
+      ]
+    },
+    {
+      "gloss": "chief",
+      "senses": [
+        "chief"
+      ],
+      "pos": "n",
+      "domain": "society",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "chief",
+        "ipa": "wa",
+        "segs": [
+          "w",
+          "a"
+        ]
+      },
+      "ipa": "wa",
+      "segs": [
+        "w",
+        "a"
+      ],
+      "form": "wa",
+      "steps": []
+    },
+    {
+      "gloss": "thief",
+      "senses": [
+        "thief"
+      ],
+      "pos": "n",
+      "domain": "society",
+      "from": "shrewa",
+      "source": {
+        "lang": "shrewa",
+        "gloss": "thief",
+        "ipa": "t͡ɕafi",
+        "segs": [
+          "t͡ɕ",
+          "a",
+          "f",
+          "i"
+        ]
+      },
+      "ipa": "ɕafi",
+      "segs": [
+        "ɕ",
+        "a",
+        "f",
+        "i"
+      ],
+      "form": "shafi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "t͡ɕ",
+          "to": "ɕ"
+        }
+      ]
+    },
+    {
+      "gloss": "house",
+      "senses": [
+        "house"
+      ],
+      "pos": "n",
+      "domain": "dwelling",
+      "from": "shrewa",
+      "source": {
+        "lang": "shrewa",
+        "gloss": "house",
+        "ipa": "d͡ʒi",
+        "segs": [
+          "d͡ʒ",
+          "i"
+        ]
+      },
+      "ipa": "ɕi",
+      "segs": [
+        "ɕ",
+        "i"
+      ],
+      "form": "shi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "d͡ʒ",
+          "to": "ɕ"
+        }
+      ]
+    },
+    {
+      "gloss": "village",
+      "senses": [
+        "village"
+      ],
+      "pos": "n",
+      "domain": "dwelling",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "village",
+        "ipa": "kʰeɣeβa",
+        "segs": [
+          "kʰ",
+          "e",
+          "ɣ",
+          "e",
+          "β",
+          "a"
+        ]
+      },
+      "ipa": "kexeɸa",
+      "segs": [
+        "k",
+        "e",
+        "x",
+        "e",
+        "ɸ",
+        "a"
+      ],
+      "form": "kekhefa",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "k"
+        },
+        {
+          "kind": "sound",
+          "from": "ɣ",
+          "to": "x"
+        },
+        {
+          "kind": "sound",
+          "from": "β",
+          "to": "ɸ"
+        }
+      ]
+    },
+    {
+      "gloss": "town",
+      "senses": [
+        "town"
+      ],
+      "pos": "n",
+      "domain": "society",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "town",
+        "ipa": "kʰa",
+        "segs": [
+          "kʰ",
+          "a"
+        ]
+      },
+      "ipa": "ka",
+      "segs": [
+        "k",
+        "a"
+      ],
+      "form": "ka",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "k"
+        }
+      ]
+    },
+    {
+      "gloss": "island",
+      "senses": [
+        "island"
+      ],
+      "pos": "n",
+      "domain": "nature",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "island",
+        "ipa": "kʰaβealou",
+        "segs": [
+          "kʰ",
+          "a",
+          "β",
+          "e",
+          "a",
+          "l",
+          "o",
+          "u"
+        ]
+      },
+      "ipa": "kaɸe",
+      "segs": [
+        "k",
+        "a",
+        "ɸ",
+        "e"
+      ],
+      "form": "kafe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "k"
+        },
+        {
+          "kind": "sound",
+          "from": "β",
+          "to": "ɸ"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "alou"
+        }
+      ]
+    },
+    {
+      "gloss": "coast",
+      "senses": [
+        "coast"
+      ],
+      "pos": "n",
+      "domain": "nature",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "coast",
+        "ipa": "heahofaol",
+        "segs": [
+          "h",
+          "e",
+          "a",
+          "h",
+          "o",
+          "f",
+          "a",
+          "o",
+          "l"
+        ]
+      },
+      "ipa": "hea",
+      "segs": [
+        "h",
+        "e",
+        "a"
+      ],
+      "form": "hea",
+      "steps": [
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "hofaol"
+        }
+      ]
+    },
+    {
+      "gloss": "want",
+      "senses": [
+        "want"
+      ],
+      "pos": "v",
+      "domain": "cognition",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "want",
+        "ipa": "nʲarʲa˥r",
+        "segs": [
+          "nʲ",
+          "a",
+          "rʲ",
+          "a˥",
+          "r"
+        ]
+      },
+      "ipa": "narar",
+      "segs": [
+        "n",
+        "a",
+        "r",
+        "a",
+        "r"
+      ],
+      "form": "narar",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        },
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "sound",
+          "from": "a˥",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "have",
+      "senses": [
+        "have"
+      ],
+      "pos": "v",
+      "domain": "grammar",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "have",
+        "ipa": "ru˥",
+        "segs": [
+          "r",
+          "u˥"
+        ]
+      },
+      "ipa": "ru",
+      "segs": [
+        "r",
+        "u"
+      ],
+      "form": "ru",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˥",
+          "to": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "make",
+      "senses": [
+        "make",
+        "do"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "middle-bayudaiar",
+      "source": {
+        "lang": "middle-bayudaiar",
+        "gloss": "make",
+        "ipa": "haɴʔaɾi",
+        "segs": [
+          "h",
+          "a",
+          "ɴ",
+          "ʔ",
+          "a",
+          "ɾ",
+          "i"
+        ]
+      },
+      "ipa": "hawhari",
+      "segs": [
+        "h",
+        "a",
+        "w",
+        "h",
+        "a",
+        "r",
+        "i"
+      ],
+      "form": "hawhari",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ɴ",
+          "to": "w"
+        },
+        {
+          "kind": "sound",
+          "from": "ʔ",
+          "to": "h"
+        },
+        {
+          "kind": "sound",
+          "from": "ɾ",
+          "to": "r"
+        }
+      ]
+    },
+    {
+      "gloss": "finish",
+      "senses": [
+        "finish"
+      ],
+      "pos": "v",
+      "domain": "grammar",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "finish",
+        "ipa": "afeɸ",
+        "segs": [
+          "a",
+          "f",
+          "e",
+          "ɸ"
+        ]
+      },
+      "ipa": "afeɸe",
+      "segs": [
+        "a",
+        "f",
+        "e",
+        "ɸ",
+        "e"
+      ],
+      "form": "afefe",
+      "steps": [
+        {
+          "kind": "final vowel",
+          "at": 4,
+          "v": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "already",
+      "senses": [
+        "already"
+      ],
+      "pos": "adv",
+      "domain": "time",
+      "from": "shrewa",
+      "source": {
+        "lang": "shrewa",
+        "gloss": "already",
+        "ipa": "wobjalɸo̞",
+        "segs": [
+          "w",
+          "o",
+          "b",
+          "j",
+          "a",
+          "l",
+          "ɸ",
+          "o̞"
+        ]
+      },
+      "ipa": "wobaj",
+      "segs": [
+        "w",
+        "o",
+        "b",
+        "a",
+        "j"
+      ],
+      "form": "wobay",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "o̞",
+          "to": "o"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 3,
+          "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "alɸo"
+        }
+      ]
+    },
+    {
+      "gloss": "go",
+      "senses": [
+        "go",
+        "walk",
+        "travel",
+        "leave"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "go",
+        "ipa": "kʰearʲe",
+        "segs": [
+          "kʰ",
+          "e",
+          "a",
+          "rʲ",
+          "e"
+        ]
+      },
+      "ipa": "keare",
+      "segs": [
+        "k",
+        "e",
+        "a",
+        "r",
+        "e"
+      ],
+      "form": "keare",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "k"
+        },
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        }
+      ]
+    },
+    {
+      "gloss": "carry",
+      "senses": [
+        "carry"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "carry",
+        "ipa": "dʲearo˥",
+        "segs": [
+          "dʲ",
+          "e",
+          "a",
+          "r",
+          "o˥"
+        ]
+      },
+      "ipa": "tearo",
+      "segs": [
+        "t",
+        "e",
+        "a",
+        "r",
+        "o"
+      ],
+      "form": "tearo",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "dʲ",
+          "to": "t"
+        },
+        {
+          "kind": "sound",
+          "from": "o˥",
+          "to": "o"
+        }
+      ]
+    },
+    {
+      "gloss": "bring",
+      "senses": [
+        "bring"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "bring",
+        "ipa": "ho",
+        "segs": [
+          "h",
+          "o"
+        ]
+      },
+      "ipa": "ho",
+      "segs": [
+        "h",
+        "o"
+      ],
+      "form": "ho",
+      "steps": []
+    },
+    {
+      "gloss": "take",
+      "senses": [
+        "take"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "shrewa",
+      "source": {
+        "lang": "shrewa",
+        "gloss": "take",
+        "ipa": "wo̞fa",
+        "segs": [
+          "w",
+          "o̞",
+          "f",
+          "a"
+        ]
+      },
+      "ipa": "wofa",
+      "segs": [
+        "w",
+        "o",
+        "f",
+        "a"
+      ],
+      "form": "wofa",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "o̞",
+          "to": "o"
+        }
+      ]
+    },
+    {
+      "gloss": "put",
+      "senses": [
+        "put"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "put",
+        "ipa": "kʰealʲa",
+        "segs": [
+          "kʰ",
+          "e",
+          "a",
+          "lʲ",
+          "a"
+        ]
+      },
+      "ipa": "keala",
+      "segs": [
+        "k",
+        "e",
+        "a",
+        "l",
+        "a"
+      ],
+      "form": "keala",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "k"
+        },
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        }
+      ]
+    },
+    {
+      "gloss": "wait",
+      "senses": [
+        "wait"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "wait",
+        "ipa": "feɣenʲaɣa",
+        "segs": [
+          "f",
+          "e",
+          "ɣ",
+          "e",
+          "nʲ",
+          "a",
+          "ɣ",
+          "a"
+        ]
+      },
+      "ipa": "fexen",
+      "segs": [
+        "f",
+        "e",
+        "x",
+        "e",
+        "n"
+      ],
+      "form": "fekhen",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ɣ",
+          "to": "x"
+        },
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "axa"
+        }
+      ]
+    },
+    {
+      "gloss": "stay",
+      "senses": [
+        "stay"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "stay",
+        "ipa": "lʲaɕuru˥x",
+        "segs": [
+          "lʲ",
+          "a",
+          "ɕ",
+          "u",
+          "r",
+          "u˥",
+          "x"
+        ]
+      },
+      "ipa": "laɕur",
+      "segs": [
+        "l",
+        "a",
+        "ɕ",
+        "u",
+        "r"
+      ],
+      "form": "lashur",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        },
+        {
+          "kind": "sound",
+          "from": "u˥",
+          "to": "u"
+        },
+        {
+          "kind": "final vowel",
+          "at": 7,
+          "v": "u"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "uxu"
+        }
+      ]
+    },
+    {
+      "gloss": "speak",
+      "senses": [
+        "speak",
+        "talk",
+        "say",
+        "tell",
+        "word",
+        "language"
+      ],
+      "pos": "v",
+      "domain": "speech",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "speak",
+        "ipa": "pealʲaɕar",
+        "segs": [
+          "p",
+          "e",
+          "a",
+          "lʲ",
+          "a",
+          "ɕ",
+          "a",
+          "r"
+        ]
+      },
+      "ipa": "peal",
+      "segs": [
+        "p",
+        "e",
+        "a",
+        "l"
+      ],
+      "form": "peal",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "aɕar"
+        }
+      ]
+    },
+    {
+      "gloss": "yes",
+      "senses": [
+        "yes"
+      ],
+      "pos": "part",
+      "domain": "grammar",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "yes",
+        "ipa": "frʲẽ̞jeje",
+        "segs": [
+          "f",
+          "rʲ",
+          "ẽ̞",
+          "j",
+          "e",
+          "j",
+          "e"
+        ]
+      },
+      "ipa": "frejeje",
+      "segs": [
+        "f",
+        "r",
+        "e",
+        "j",
+        "e",
+        "j",
+        "e"
+      ],
+      "form": "freyeye",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "sound",
+          "from": "ẽ̞",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "no",
+      "senses": [
+        "no"
+      ],
+      "pos": "part",
+      "domain": "grammar",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "no",
+        "ipa": "sʲẽ̞nlu˥r",
+        "segs": [
+          "sʲ",
+          "ẽ̞",
+          "n",
+          "l",
+          "u˥",
+          "r"
+        ]
+      },
+      "ipa": "senlur",
+      "segs": [
+        "s",
+        "e",
+        "n",
+        "l",
+        "u",
+        "r"
+      ],
+      "form": "senlur",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "sʲ",
+          "to": "s"
+        },
+        {
+          "kind": "sound",
+          "from": "ẽ̞",
+          "to": "e"
+        },
+        {
+          "kind": "sound",
+          "from": "u˥",
+          "to": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "why",
+      "senses": [
+        "why"
+      ],
+      "pos": "interrog",
+      "domain": "grammar",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "why",
+        "ipa": "fa˥ɣe",
+        "segs": [
+          "f",
+          "a˥",
+          "ɣ",
+          "e"
+        ]
+      },
+      "ipa": "faxe",
+      "segs": [
+        "f",
+        "a",
+        "x",
+        "e"
+      ],
+      "form": "fakhe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "a˥",
+          "to": "a"
+        },
+        {
+          "kind": "sound",
+          "from": "ɣ",
+          "to": "x"
+        }
+      ]
+    },
+    {
+      "gloss": "now",
+      "senses": [
+        "now"
+      ],
+      "pos": "adv",
+      "domain": "time",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "now",
+        "ipa": "kʰe˥ɸ",
+        "segs": [
+          "kʰ",
+          "e˥",
+          "ɸ"
+        ]
+      },
+      "ipa": "keɸe",
+      "segs": [
+        "k",
+        "e",
+        "ɸ",
+        "e"
+      ],
+      "form": "kefe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "k"
+        },
+        {
+          "kind": "sound",
+          "from": "e˥",
+          "to": "e"
+        },
+        {
+          "kind": "final vowel",
+          "at": 3,
+          "v": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "today",
+      "senses": [
+        "today"
+      ],
+      "pos": "adv",
+      "domain": "time",
+      "from": "hian-liahou",
+      "source": {
+        "lang": "hian-liahou",
+        "gloss": "today",
+        "ipa": "emo",
+        "segs": [
+          "e",
+          "m",
+          "o"
+        ]
+      },
+      "ipa": "emo",
+      "segs": [
+        "e",
+        "m",
+        "o"
+      ],
+      "form": "emo",
+      "steps": []
+    },
+    {
+      "gloss": "tomorrow",
+      "senses": [
+        "tomorrow"
+      ],
+      "pos": "adv",
+      "domain": "time",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "tomorrow",
+        "ipa": "lʲeaa",
+        "segs": [
+          "lʲ",
+          "e",
+          "a",
+          "a"
+        ]
+      },
+      "ipa": "leaa",
+      "segs": [
+        "l",
+        "e",
+        "a",
+        "a"
+      ],
+      "form": "leaa",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        }
+      ]
+    },
+    {
+      "gloss": "yesterday",
+      "senses": [
+        "yesterday"
+      ],
+      "pos": "adv",
+      "domain": "time",
+      "from": "middle-bayudaiar",
+      "source": {
+        "lang": "middle-bayudaiar",
+        "gloss": "yesterday",
+        "ipa": "niɾiniɾuta",
+        "segs": [
+          "n",
+          "i",
+          "ɾ",
+          "i",
+          "n",
+          "i",
+          "ɾ",
+          "u",
+          "t",
+          "a"
+        ]
+      },
+      "ipa": "nirin",
+      "segs": [
+        "n",
+        "i",
+        "r",
+        "i",
+        "n"
+      ],
+      "form": "nirin",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ɾ",
+          "to": "r"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "iruta"
+        }
+      ]
+    },
+    {
+      "gloss": "again",
+      "senses": [
+        "again"
+      ],
+      "pos": "adv",
+      "domain": "time",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "again",
+        "ipa": "kʰeɣarʲe˥ɕ",
+        "segs": [
+          "kʰ",
+          "e",
+          "ɣ",
+          "a",
+          "rʲ",
+          "e˥",
+          "ɕ"
+        ]
+      },
+      "ipa": "kexar",
+      "segs": [
+        "k",
+        "e",
+        "x",
+        "a",
+        "r"
+      ],
+      "form": "kekhar",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "k"
+        },
+        {
+          "kind": "sound",
+          "from": "ɣ",
+          "to": "x"
+        },
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "sound",
+          "from": "e˥",
+          "to": "e"
+        },
+        {
+          "kind": "final vowel",
+          "at": 7,
+          "v": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "eɕe"
+        }
+      ]
+    },
+    {
+      "gloss": "soon",
+      "senses": [
+        "soon"
+      ],
+      "pos": "adv",
+      "domain": "time",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "soon",
+        "ipa": "fje",
+        "segs": [
+          "f",
+          "j",
+          "e"
+        ]
+      },
+      "ipa": "fje",
+      "segs": [
+        "f",
+        "j",
+        "e"
+      ],
+      "form": "fye",
+      "steps": []
+    },
+    {
+      "gloss": "more",
+      "senses": [
+        "more"
+      ],
+      "pos": "quant",
+      "domain": "quantity",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "more",
+        "ipa": "faɣe˥ɸ",
+        "segs": [
+          "f",
+          "a",
+          "ɣ",
+          "e˥",
+          "ɸ"
+        ]
+      },
+      "ipa": "faxeɸe",
+      "segs": [
+        "f",
+        "a",
+        "x",
+        "e",
+        "ɸ",
+        "e"
+      ],
+      "form": "fakhefe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ɣ",
+          "to": "x"
+        },
+        {
+          "kind": "sound",
+          "from": "e˥",
+          "to": "e"
+        },
+        {
+          "kind": "final vowel",
+          "at": 5,
+          "v": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "enough",
+      "senses": [
+        "enough"
+      ],
+      "pos": "quant",
+      "domain": "quantity",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "enough",
+        "ipa": "nrʲa˥",
+        "segs": [
+          "n",
+          "rʲ",
+          "a˥"
+        ]
+      },
+      "ipa": "nra",
+      "segs": [
+        "n",
+        "r",
+        "a"
+      ],
+      "form": "nra",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "sound",
+          "from": "a˥",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "ten",
+      "senses": [
+        "ten"
+      ],
+      "pos": "num",
+      "domain": "quantity",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "ten",
+        "ipa": "kʰenʲajar",
+        "segs": [
+          "kʰ",
+          "e",
+          "nʲ",
+          "a",
+          "j",
+          "a",
+          "r"
+        ]
+      },
+      "ipa": "kenajar",
+      "segs": [
+        "k",
+        "e",
+        "n",
+        "a",
+        "j",
+        "a",
+        "r"
+      ],
+      "form": "kenayar",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "k"
+        },
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        }
+      ]
+    },
+    {
+      "gloss": "hundred",
+      "senses": [
+        "hundred"
+      ],
+      "pos": "num",
+      "domain": "quantity",
+      "from": "middle-bayudaiar",
+      "source": {
+        "lang": "middle-bayudaiar",
+        "gloss": "hundred",
+        "ipa": "nanwompi",
+        "segs": [
+          "n",
+          "a",
+          "n",
+          "w",
+          "o",
+          "m",
+          "p",
+          "i"
+        ]
+      },
+      "ipa": "nanwompi",
+      "segs": [
+        "n",
+        "a",
+        "n",
+        "w",
+        "o",
+        "m",
+        "p",
+        "i"
+      ],
+      "form": "nanwompi",
+      "steps": []
+    },
+    {
+      "gloss": "arrive",
+      "senses": [
+        "arrive"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "arrive",
+        "ipa": "kʰa˥ɸ",
+        "segs": [
+          "kʰ",
+          "a˥",
+          "ɸ"
+        ]
+      },
+      "ipa": "kaɸa",
+      "segs": [
+        "k",
+        "a",
+        "ɸ",
+        "a"
+      ],
+      "form": "kafa",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "k"
+        },
+        {
+          "kind": "sound",
+          "from": "a˥",
+          "to": "a"
+        },
+        {
+          "kind": "final vowel",
+          "at": 3,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "return",
+      "senses": [
+        "return"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "hian-liahou",
+      "source": {
+        "lang": "hian-liahou",
+        "gloss": "return",
+        "ipa": "pʰəʔa˨hi˨",
+        "segs": [
+          "pʰ",
+          "ə",
+          "ʔ",
+          "a˨",
+          "h",
+          "i˨"
+        ]
+      },
+      "ipa": "pəhahi",
+      "segs": [
+        "p",
+        "ə",
+        "h",
+        "a",
+        "h",
+        "i"
+      ],
+      "form": "pehahi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "pʰ",
+          "to": "p"
+        },
+        {
+          "kind": "sound",
+          "from": "ʔ",
+          "to": "h"
+        },
+        {
+          "kind": "sound",
+          "from": "a˨",
+          "to": "a"
+        },
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "long",
+      "senses": [
+        "long"
+      ],
+      "pos": "adj",
+      "domain": "quality",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "long",
+        "ipa": "kʰĩnrʲar",
+        "segs": [
+          "kʰ",
+          "ĩ",
+          "n",
+          "rʲ",
+          "a",
+          "r"
+        ]
+      },
+      "ipa": "kinrar",
+      "segs": [
+        "k",
+        "i",
+        "n",
+        "r",
+        "a",
+        "r"
+      ],
+      "form": "kinrar",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "k"
+        },
+        {
+          "kind": "sound",
+          "from": "ĩ",
+          "to": "i"
+        },
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        }
+      ]
+    },
+    {
+      "gloss": "wide",
+      "senses": [
+        "wide"
+      ],
+      "pos": "adj",
+      "domain": "quality",
+      "from": "shrewa",
+      "source": {
+        "lang": "shrewa",
+        "gloss": "wide",
+        "ipa": "rwo̞so̞",
+        "segs": [
+          "r",
+          "w",
+          "o̞",
+          "s",
+          "o̞"
+        ]
+      },
+      "ipa": "rwoso",
+      "segs": [
+        "r",
+        "w",
+        "o",
+        "s",
+        "o"
+      ],
+      "form": "rwoso",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "o̞",
+          "to": "o"
+        }
+      ]
+    },
+    {
+      "gloss": "thick",
+      "senses": [
+        "thick"
+      ],
+      "pos": "adj",
+      "domain": "quality",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "thick",
+        "ipa": "kʰeɕfo",
+        "segs": [
+          "kʰ",
+          "e",
+          "ɕ",
+          "f",
+          "o"
+        ]
+      },
+      "ipa": "keɕofo",
+      "segs": [
+        "k",
+        "e",
+        "ɕ",
+        "o",
+        "f",
+        "o"
+      ],
+      "form": "keshofo",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "k"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 3,
+          "v": "o"
+        }
+      ]
+    },
+    {
+      "gloss": "heavy",
+      "senses": [
+        "heavy"
+      ],
+      "pos": "adj",
+      "domain": "quality",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "heavy",
+        "ipa": "kʰehe˥",
+        "segs": [
+          "kʰ",
+          "e",
+          "h",
+          "e˥"
+        ]
+      },
+      "ipa": "kehe",
+      "segs": [
+        "k",
+        "e",
+        "h",
+        "e"
+      ],
+      "form": "kehe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "k"
+        },
+        {
+          "kind": "sound",
+          "from": "e˥",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "short",
+      "senses": [
+        "short"
+      ],
+      "pos": "adj",
+      "domain": "quality",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "short",
+        "ipa": "kʰeɕa",
+        "segs": [
+          "kʰ",
+          "e",
+          "ɕ",
+          "a"
+        ]
+      },
+      "ipa": "keɕa",
+      "segs": [
+        "k",
+        "e",
+        "ɕ",
+        "a"
+      ],
+      "form": "kesha",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "k"
+        }
+      ]
+    },
+    {
+      "gloss": "narrow",
+      "senses": [
+        "narrow"
+      ],
+      "pos": "adj",
+      "domain": "quality",
+      "from": "shrewa",
+      "source": {
+        "lang": "shrewa",
+        "gloss": "narrow",
+        "ipa": "mi",
+        "segs": [
+          "m",
+          "i"
+        ]
+      },
+      "ipa": "mi",
+      "segs": [
+        "m",
+        "i"
+      ],
+      "form": "mi",
+      "steps": []
+    },
+    {
+      "gloss": "thin",
+      "senses": [
+        "thin"
+      ],
+      "pos": "adj",
+      "domain": "quality",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "thin",
+        "ipa": "kʰeallʲa",
+        "segs": [
+          "kʰ",
+          "e",
+          "a",
+          "l",
+          "lʲ",
+          "a"
+        ]
+      },
+      "ipa": "kealla",
+      "segs": [
+        "k",
+        "e",
+        "a",
+        "l",
+        "l",
+        "a"
+      ],
+      "form": "kealla",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "k"
+        },
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        }
+      ]
+    },
+    {
+      "gloss": "wife",
+      "senses": [
+        "wife"
+      ],
+      "pos": "n",
+      "domain": "kinship",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "wife",
+        "ipa": "rʲeɣe˥fu",
+        "segs": [
+          "rʲ",
+          "e",
+          "ɣ",
+          "e˥",
+          "f",
+          "u"
+        ]
+      },
+      "ipa": "rexefu",
+      "segs": [
+        "r",
+        "e",
+        "x",
+        "e",
+        "f",
+        "u"
+      ],
+      "form": "rekhefu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "sound",
+          "from": "ɣ",
+          "to": "x"
+        },
+        {
+          "kind": "sound",
+          "from": "e˥",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "husband",
+      "senses": [
+        "husband"
+      ],
+      "pos": "n",
+      "domain": "kinship",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "husband",
+        "ipa": "rəlosʲe˥fu",
+        "segs": [
+          "r",
+          "ə",
+          "l",
+          "o",
+          "sʲ",
+          "e˥",
+          "f",
+          "u"
+        ]
+      },
+      "ipa": "rəlos",
+      "segs": [
+        "r",
+        "ə",
+        "l",
+        "o",
+        "s"
+      ],
+      "form": "relos",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "sʲ",
+          "to": "s"
+        },
+        {
+          "kind": "sound",
+          "from": "e˥",
+          "to": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "efu"
+        }
+      ]
+    },
+    {
+      "gloss": "mother",
+      "senses": [
+        "mother"
+      ],
+      "pos": "n",
+      "domain": "kinship",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "mother",
+        "ipa": "heaɬfe˥fu",
+        "segs": [
+          "h",
+          "e",
+          "a",
+          "ɬ",
+          "f",
+          "e˥",
+          "f",
+          "u"
+        ]
+      },
+      "ipa": "heas",
+      "segs": [
+        "h",
+        "e",
+        "a",
+        "s"
+      ],
+      "form": "heas",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ɬ",
+          "to": "s"
+        },
+        {
+          "kind": "sound",
+          "from": "e˥",
+          "to": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "fefu"
+        }
+      ]
+    },
+    {
+      "gloss": "father",
+      "senses": [
+        "father"
+      ],
+      "pos": "n",
+      "domain": "kinship",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "father",
+        "ipa": "nʲarʲafearũmp",
+        "segs": [
+          "nʲ",
+          "a",
+          "rʲ",
+          "a",
+          "f",
+          "e",
+          "a",
+          "r",
+          "ũ",
+          "m",
+          "p"
+        ]
+      },
+      "ipa": "nara",
+      "segs": [
+        "n",
+        "a",
+        "r",
+        "a"
+      ],
+      "form": "nara",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        },
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "sound",
+          "from": "ũ",
+          "to": "u"
+        },
+        {
+          "kind": "final vowel",
+          "at": 10,
+          "v": "u"
+        },
+        {
+          "kind": "final vowel",
+          "at": 12,
+          "v": "u"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 7,
+          "kept": 2,
+          "lost": "fearumupu"
+        }
+      ]
+    },
+    {
+      "gloss": "animal",
+      "senses": [
+        "animal"
+      ],
+      "pos": "n",
+      "domain": "animal",
+      "from": "hian-liahou",
+      "source": {
+        "lang": "hian-liahou",
+        "gloss": "animal",
+        "ipa": "uhja",
+        "segs": [
+          "u",
+          "h",
+          "j",
+          "a"
+        ]
+      },
+      "ipa": "uhaja",
+      "segs": [
+        "u",
+        "h",
+        "a",
+        "j",
+        "a"
+      ],
+      "form": "uhaya",
+      "steps": [
+        {
+          "kind": "cluster broken",
+          "at": 2,
+          "v": "a"
+        },
+        {
+          "kind": "homophony avoided",
+          "note": "Old Iroan's word sounded like another pidgin word"
+        }
+      ]
+    },
+    {
+      "gloss": "bird",
+      "senses": [
+        "bird"
+      ],
+      "pos": "n",
+      "domain": "animal",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "bird",
+        "ipa": "kʰaawe",
+        "segs": [
+          "kʰ",
+          "a",
+          "a",
+          "w",
+          "e"
+        ]
+      },
+      "ipa": "kaawe",
+      "segs": [
+        "k",
+        "a",
+        "a",
+        "w",
+        "e"
+      ],
+      "form": "kaawe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "k"
+        }
+      ]
+    },
+    {
+      "gloss": "dog",
+      "senses": [
+        "dog"
+      ],
+      "pos": "n",
+      "domain": "animal",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "dog",
+        "ipa": "fjefe˥fu",
+        "segs": [
+          "f",
+          "j",
+          "e",
+          "f",
+          "e˥",
+          "f",
+          "u"
+        ]
+      },
+      "ipa": "fjefefu",
+      "segs": [
+        "f",
+        "j",
+        "e",
+        "f",
+        "e",
+        "f",
+        "u"
+      ],
+      "form": "fyefefu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "e˥",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "louse",
+      "senses": [
+        "louse"
+      ],
+      "pos": "n",
+      "domain": "animal",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "louse",
+        "ipa": "rʲa˥xe˥fu",
+        "segs": [
+          "rʲ",
+          "a˥",
+          "x",
+          "e˥",
+          "f",
+          "u"
+        ]
+      },
+      "ipa": "raxefu",
+      "segs": [
+        "r",
+        "a",
+        "x",
+        "e",
+        "f",
+        "u"
+      ],
+      "form": "rakhefu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "sound",
+          "from": "a˥",
+          "to": "a"
+        },
+        {
+          "kind": "sound",
+          "from": "e˥",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "snake",
+      "senses": [
+        "snake"
+      ],
+      "pos": "n",
+      "domain": "animal",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "snake",
+        "ipa": "fe˥fu",
+        "segs": [
+          "f",
+          "e˥",
+          "f",
+          "u"
+        ]
+      },
+      "ipa": "fefu",
+      "segs": [
+        "f",
+        "e",
+        "f",
+        "u"
+      ],
+      "form": "fefu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "e˥",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "worm",
+      "senses": [
+        "worm"
+      ],
+      "pos": "n",
+      "domain": "animal",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "worm",
+        "ipa": "nlu˥xe˥fu",
+        "segs": [
+          "n",
+          "l",
+          "u˥",
+          "x",
+          "e˥",
+          "f",
+          "u"
+        ]
+      },
+      "ipa": "nluxefu",
+      "segs": [
+        "n",
+        "l",
+        "u",
+        "x",
+        "e",
+        "f",
+        "u"
+      ],
+      "form": "nlukhefu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "u˥",
+          "to": "u"
+        },
+        {
+          "kind": "sound",
+          "from": "e˥",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "tree",
+      "senses": [
+        "tree"
+      ],
+      "pos": "n",
+      "domain": "plant",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "tree",
+        "ipa": "kʰesʲe˥fu",
+        "segs": [
+          "kʰ",
+          "e",
+          "sʲ",
+          "e˥",
+          "f",
+          "u"
+        ]
+      },
+      "ipa": "kesefu",
+      "segs": [
+        "k",
+        "e",
+        "s",
+        "e",
+        "f",
+        "u"
+      ],
+      "form": "kesefu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "k"
+        },
+        {
+          "kind": "sound",
+          "from": "sʲ",
+          "to": "s"
+        },
+        {
+          "kind": "sound",
+          "from": "e˥",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "forest",
+      "senses": [
+        "forest"
+      ],
+      "pos": "n",
+      "domain": "plant",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "forest",
+        "ipa": "ʑəsʲe˥fu",
+        "segs": [
+          "ʑ",
+          "ə",
+          "sʲ",
+          "e˥",
+          "f",
+          "u"
+        ]
+      },
+      "ipa": "ɕəsefu",
+      "segs": [
+        "ɕ",
+        "ə",
+        "s",
+        "e",
+        "f",
+        "u"
+      ],
+      "form": "shesefu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ʑ",
+          "to": "ɕ"
+        },
+        {
+          "kind": "sound",
+          "from": "sʲ",
+          "to": "s"
+        },
+        {
+          "kind": "sound",
+          "from": "e˥",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "stick",
+      "senses": [
+        "stick"
+      ],
+      "pos": "n",
+      "domain": "plant",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "stick",
+        "ipa": "kʰamomp",
+        "segs": [
+          "kʰ",
+          "a",
+          "m",
+          "o",
+          "m",
+          "p"
+        ]
+      },
+      "ipa": "kamom",
+      "segs": [
+        "k",
+        "a",
+        "m",
+        "o",
+        "m"
+      ],
+      "form": "kamom",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "k"
+        },
+        {
+          "kind": "final vowel",
+          "at": 5,
+          "v": "o"
+        },
+        {
+          "kind": "final vowel",
+          "at": 7,
+          "v": "o"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "opo"
+        }
+      ]
+    },
+    {
+      "gloss": "fruit",
+      "senses": [
+        "fruit"
+      ],
+      "pos": "n",
+      "domain": "plant",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "fruit",
+        "ipa": "arjaɣearf",
+        "segs": [
+          "a",
+          "r",
+          "j",
+          "a",
+          "ɣ",
+          "e",
+          "a",
+          "r",
+          "f"
+        ]
+      },
+      "ipa": "arja",
+      "segs": [
+        "a",
+        "r",
+        "j",
+        "a"
+      ],
+      "form": "arya",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ɣ",
+          "to": "x"
+        },
+        {
+          "kind": "final vowel",
+          "at": 8,
+          "v": "a"
+        },
+        {
+          "kind": "final vowel",
+          "at": 10,
+          "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 6,
+          "kept": 2,
+          "lost": "xearafa"
+        }
+      ]
+    },
+    {
+      "gloss": "seed",
+      "senses": [
+        "seed"
+      ],
+      "pos": "n",
+      "domain": "plant",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "seed",
+        "ipa": "ʑu˥f",
+        "segs": [
+          "ʑ",
+          "u˥",
+          "f"
+        ]
+      },
+      "ipa": "ɕufu",
+      "segs": [
+        "ɕ",
+        "u",
+        "f",
+        "u"
+      ],
+      "form": "shufu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ʑ",
+          "to": "ɕ"
+        },
+        {
+          "kind": "sound",
+          "from": "u˥",
+          "to": "u"
+        },
+        {
+          "kind": "final vowel",
+          "at": 3,
+          "v": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "leaf",
+      "senses": [
+        "leaf"
+      ],
+      "pos": "n",
+      "domain": "plant",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "leaf",
+        "ipa": "səɕe˥fu",
+        "segs": [
+          "s",
+          "ə",
+          "ɕ",
+          "e˥",
+          "f",
+          "u"
+        ]
+      },
+      "ipa": "səɕefu",
+      "segs": [
+        "s",
+        "ə",
+        "ɕ",
+        "e",
+        "f",
+        "u"
+      ],
+      "form": "seshefu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "e˥",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "root",
+      "senses": [
+        "root"
+      ],
+      "pos": "n",
+      "domain": "plant",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "root",
+        "ipa": "nʲarʲeknʲex",
+        "segs": [
+          "nʲ",
+          "a",
+          "rʲ",
+          "e",
+          "k",
+          "nʲ",
+          "e",
+          "x"
+        ]
+      },
+      "ipa": "nare",
+      "segs": [
+        "n",
+        "a",
+        "r",
+        "e"
+      ],
+      "form": "nare",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        },
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 5,
+          "v": "e"
+        },
+        {
+          "kind": "final vowel",
+          "at": 9,
+          "v": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "kenexe"
+        }
+      ]
+    },
+    {
+      "gloss": "bark",
+      "senses": [
+        "bark"
+      ],
+      "pos": "n",
+      "domain": "plant",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "bark",
+        "ipa": "kʰe˥fu",
+        "segs": [
+          "kʰ",
+          "e˥",
+          "f",
+          "u"
+        ]
+      },
+      "ipa": "kefu",
+      "segs": [
+        "k",
+        "e",
+        "f",
+        "u"
+      ],
+      "form": "kefu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "k"
+        },
+        {
+          "kind": "sound",
+          "from": "e˥",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "flower",
+      "senses": [
+        "flower"
+      ],
+      "pos": "n",
+      "domain": "plant",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "flower",
+        "ipa": "lʲe˥fu",
+        "segs": [
+          "lʲ",
+          "e˥",
+          "f",
+          "u"
+        ]
+      },
+      "ipa": "lefu",
+      "segs": [
+        "l",
+        "e",
+        "f",
+        "u"
+      ],
+      "form": "lefu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        },
+        {
+          "kind": "sound",
+          "from": "e˥",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "grass",
+      "senses": [
+        "grass"
+      ],
+      "pos": "n",
+      "domain": "plant",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "grass",
+        "ipa": "lələjealʲe˥fu",
+        "segs": [
+          "l",
+          "ə",
+          "l",
+          "ə",
+          "j",
+          "e",
+          "a",
+          "lʲ",
+          "e˥",
+          "f",
+          "u"
+        ]
+      },
+      "ipa": "lələj",
+      "segs": [
+        "l",
+        "ə",
+        "l",
+        "ə",
+        "j"
+      ],
+      "form": "leley",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        },
+        {
+          "kind": "sound",
+          "from": "e˥",
+          "to": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 6,
+          "kept": 2,
+          "lost": "ealefu"
+        }
+      ]
+    },
+    {
+      "gloss": "rope",
+      "senses": [
+        "rope"
+      ],
+      "pos": "n",
+      "domain": "tool",
+      "from": "shrewa",
+      "source": {
+        "lang": "shrewa",
+        "gloss": "rope",
+        "ipa": "wo̞nʃi",
+        "segs": [
+          "w",
+          "o̞",
+          "n",
+          "ʃ",
+          "i"
+        ]
+      },
+      "ipa": "wonɕi",
+      "segs": [
+        "w",
+        "o",
+        "n",
+        "ɕ",
+        "i"
+      ],
+      "form": "wonshi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "o̞",
+          "to": "o"
+        },
+        {
+          "kind": "sound",
+          "from": "ʃ",
+          "to": "ɕ"
+        }
+      ]
+    },
+    {
+      "gloss": "skin",
+      "senses": [
+        "skin"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "skin",
+        "ipa": "faβjemu",
+        "segs": [
+          "f",
+          "a",
+          "β",
+          "j",
+          "e",
+          "m",
+          "u"
+        ]
+      },
+      "ipa": "faɸej",
+      "segs": [
+        "f",
+        "a",
+        "ɸ",
+        "e",
+        "j"
+      ],
+      "form": "fafey",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "β",
+          "to": "ɸ"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 3,
+          "v": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "emu"
+        }
+      ]
+    },
+    {
+      "gloss": "meat",
+      "senses": [
+        "meat"
+      ],
+      "pos": "n",
+      "domain": "food",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "meat",
+        "ipa": "nʲaɕealʲe",
+        "segs": [
+          "nʲ",
+          "a",
+          "ɕ",
+          "e",
+          "a",
+          "lʲ",
+          "e"
+        ]
+      },
+      "ipa": "naɕe",
+      "segs": [
+        "n",
+        "a",
+        "ɕ",
+        "e"
+      ],
+      "form": "nashe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        },
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "ale"
+        }
+      ]
+    },
+    {
+      "gloss": "blood",
+      "senses": [
+        "blood"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "hian-liahou",
+      "source": {
+        "lang": "hian-liahou",
+        "gloss": "blood",
+        "ipa": "ʔnʲiːʔa˦",
+        "segs": [
+          "ʔ",
+          "nʲ",
+          "iː",
+          "ʔ",
+          "a˦"
+        ]
+      },
+      "ipa": "hiniha",
+      "segs": [
+        "h",
+        "i",
+        "n",
+        "i",
+        "h",
+        "a"
+      ],
+      "form": "hiniha",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ʔ",
+          "to": "h"
+        },
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        },
+        {
+          "kind": "sound",
+          "from": "iː",
+          "to": "i"
+        },
+        {
+          "kind": "sound",
+          "from": "a˦",
+          "to": "a"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "bone",
+      "senses": [
+        "bone"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "bone",
+        "ipa": "ljenʲe˥fu",
+        "segs": [
+          "l",
+          "j",
+          "e",
+          "nʲ",
+          "e˥",
+          "f",
+          "u"
+        ]
+      },
+      "ipa": "ljenefu",
+      "segs": [
+        "l",
+        "j",
+        "e",
+        "n",
+        "e",
+        "f",
+        "u"
+      ],
+      "form": "lyenefu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        },
+        {
+          "kind": "sound",
+          "from": "e˥",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "fat",
+      "senses": [
+        "fat"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "fat",
+        "ipa": "nʲasoɣʷof",
+        "segs": [
+          "nʲ",
+          "a",
+          "s",
+          "o",
+          "ɣʷ",
+          "o",
+          "f"
+        ]
+      },
+      "ipa": "naso",
+      "segs": [
+        "n",
+        "a",
+        "s",
+        "o"
+      ],
+      "form": "naso",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        },
+        {
+          "kind": "sound",
+          "from": "ɣʷ",
+          "to": "x"
+        },
+        {
+          "kind": "final vowel",
+          "at": 7,
+          "v": "o"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "xofo"
+        }
+      ]
+    },
+    {
+      "gloss": "egg",
+      "senses": [
+        "egg"
+      ],
+      "pos": "n",
+      "domain": "food",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "egg",
+        "ipa": "ʑafohaɣe˥fu",
+        "segs": [
+          "ʑ",
+          "a",
+          "f",
+          "o",
+          "h",
+          "a",
+          "ɣ",
+          "e˥",
+          "f",
+          "u"
+        ]
+      },
+      "ipa": "ɕafo",
+      "segs": [
+        "ɕ",
+        "a",
+        "f",
+        "o"
+      ],
+      "form": "shafo",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ʑ",
+          "to": "ɕ"
+        },
+        {
+          "kind": "sound",
+          "from": "ɣ",
+          "to": "x"
+        },
+        {
+          "kind": "sound",
+          "from": "e˥",
+          "to": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "haxefu"
+        }
+      ]
+    },
+    {
+      "gloss": "horn",
+      "senses": [
+        "horn"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "shrewa",
+      "source": {
+        "lang": "shrewa",
+        "gloss": "horn",
+        "ipa": "muwa",
+        "segs": [
+          "m",
+          "u",
+          "w",
+          "a"
+        ]
+      },
+      "ipa": "muwa",
+      "segs": [
+        "m",
+        "u",
+        "w",
+        "a"
+      ],
+      "form": "muwa",
+      "steps": []
+    },
+    {
+      "gloss": "tail",
+      "senses": [
+        "tail"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "tail",
+        "ipa": "kʰasʲearonʲahaɕa˥x",
+        "segs": [
+          "kʰ",
+          "a",
+          "sʲ",
+          "e",
+          "a",
+          "r",
+          "o",
+          "nʲ",
+          "a",
+          "h",
+          "a",
+          "ɕ",
+          "a˥",
+          "x"
+        ]
+      },
+      "ipa": "kase",
+      "segs": [
+        "k",
+        "a",
+        "s",
+        "e"
+      ],
+      "form": "kase",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "k"
+        },
+        {
+          "kind": "sound",
+          "from": "sʲ",
+          "to": "s"
+        },
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        },
+        {
+          "kind": "sound",
+          "from": "a˥",
+          "to": "a"
+        },
+        {
+          "kind": "final vowel",
+          "at": 14,
+          "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 8,
+          "kept": 2,
+          "lost": "aronahaɕaxa"
+        }
+      ]
+    },
+    {
+      "gloss": "feather",
+      "senses": [
+        "feather"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "hian-liahou",
+      "source": {
+        "lang": "hian-liahou",
+        "gloss": "feather",
+        "ipa": "uʔəːlua",
+        "segs": [
+          "u",
+          "ʔ",
+          "əː",
+          "l",
+          "u",
+          "a"
+        ]
+      },
+      "ipa": "uhəl",
+      "segs": [
+        "u",
+        "h",
+        "ə",
+        "l"
+      ],
+      "form": "uhel",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ʔ",
+          "to": "h"
+        },
+        {
+          "kind": "sound",
+          "from": "əː",
+          "to": "ə"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "ua"
+        }
+      ]
+    },
+    {
+      "gloss": "hair",
+      "senses": [
+        "hair"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "hair",
+        "ipa": "nʲaurme",
+        "segs": [
+          "nʲ",
+          "a",
+          "u",
+          "r",
+          "m",
+          "e"
+        ]
+      },
+      "ipa": "naurme",
+      "segs": [
+        "n",
+        "a",
+        "u",
+        "r",
+        "m",
+        "e"
+      ],
+      "form": "naurme",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        }
+      ]
+    },
+    {
+      "gloss": "head",
+      "senses": [
+        "head"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "head",
+        "ipa": "lʲa˥ɣe˥fu",
+        "segs": [
+          "lʲ",
+          "a˥",
+          "ɣ",
+          "e˥",
+          "f",
+          "u"
+        ]
+      },
+      "ipa": "laxefu",
+      "segs": [
+        "l",
+        "a",
+        "x",
+        "e",
+        "f",
+        "u"
+      ],
+      "form": "lakhefu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        },
+        {
+          "kind": "sound",
+          "from": "a˥",
+          "to": "a"
+        },
+        {
+          "kind": "sound",
+          "from": "ɣ",
+          "to": "x"
+        },
+        {
+          "kind": "sound",
+          "from": "e˥",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "ear",
+      "senses": [
+        "ear"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "ear",
+        "ipa": "nʲaro˥ɕ",
+        "segs": [
+          "nʲ",
+          "a",
+          "r",
+          "o˥",
+          "ɕ"
+        ]
+      },
+      "ipa": "naroɕo",
+      "segs": [
+        "n",
+        "a",
+        "r",
+        "o",
+        "ɕ",
+        "o"
+      ],
+      "form": "narosho",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        },
+        {
+          "kind": "sound",
+          "from": "o˥",
+          "to": "o"
+        },
+        {
+          "kind": "final vowel",
+          "at": 5,
+          "v": "o"
+        }
+      ]
+    },
+    {
+      "gloss": "eye",
+      "senses": [
+        "eye"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "eye",
+        "ipa": "nʲeenʲa˥rʲe˥fu",
+        "segs": [
+          "nʲ",
+          "e",
+          "e",
+          "nʲ",
+          "a˥",
+          "rʲ",
+          "e˥",
+          "f",
+          "u"
+        ]
+      },
+      "ipa": "neen",
+      "segs": [
+        "n",
+        "e",
+        "e",
+        "n"
+      ],
+      "form": "neen",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        },
+        {
+          "kind": "sound",
+          "from": "a˥",
+          "to": "a"
+        },
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "sound",
+          "from": "e˥",
+          "to": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "arefu"
+        }
+      ]
+    },
+    {
+      "gloss": "nose",
+      "senses": [
+        "nose"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "shrewa",
+      "source": {
+        "lang": "shrewa",
+        "gloss": "nose",
+        "ipa": "haɸu",
+        "segs": [
+          "h",
+          "a",
+          "ɸ",
+          "u"
+        ]
+      },
+      "ipa": "haɸu",
+      "segs": [
+        "h",
+        "a",
+        "ɸ",
+        "u"
+      ],
+      "form": "hafu",
+      "steps": []
+    },
+    {
+      "gloss": "mouth",
+      "senses": [
+        "mouth"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "mouth",
+        "ipa": "nʲau",
+        "segs": [
+          "nʲ",
+          "a",
+          "u"
+        ]
+      },
+      "ipa": "nau",
+      "segs": [
+        "n",
+        "a",
+        "u"
+      ],
+      "form": "nau",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        }
+      ]
+    },
+    {
+      "gloss": "tooth",
+      "senses": [
+        "tooth"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "middle-bayudaiar",
+      "source": {
+        "lang": "middle-bayudaiar",
+        "gloss": "tooth",
+        "ipa": "tomehoninita",
+        "segs": [
+          "t",
+          "o",
+          "m",
+          "e",
+          "h",
+          "o",
+          "n",
+          "i",
+          "n",
+          "i",
+          "t",
+          "a"
+        ]
+      },
+      "ipa": "tome",
+      "segs": [
+        "t",
+        "o",
+        "m",
+        "e"
+      ],
+      "form": "tome",
+      "steps": [
+        {
+          "kind": "clipped",
+          "syllables": 6,
+          "kept": 2,
+          "lost": "honinita"
+        }
+      ]
+    },
+    {
+      "gloss": "tongue",
+      "senses": [
+        "tongue"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "shrewa",
+      "source": {
+        "lang": "shrewa",
+        "gloss": "tongue",
+        "ipa": "hebbe",
+        "segs": [
+          "h",
+          "e",
+          "b",
+          "b",
+          "e"
+        ]
+      },
+      "ipa": "hebebe",
+      "segs": [
+        "h",
+        "e",
+        "b",
+        "e",
+        "b",
+        "e"
+      ],
+      "form": "hebebe",
+      "steps": [
+        {
+          "kind": "cluster broken",
+          "at": 3,
+          "v": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "fingernail",
+      "senses": [
+        "fingernail"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "fingernail",
+        "ipa": "nʲlarʲe˥",
+        "segs": [
+          "nʲ",
+          "l",
+          "a",
+          "rʲ",
+          "e˥"
+        ]
+      },
+      "ipa": "nlare",
+      "segs": [
+        "n",
+        "l",
+        "a",
+        "r",
+        "e"
+      ],
+      "form": "nlare",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        },
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "sound",
+          "from": "e˥",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "foot",
+      "senses": [
+        "foot"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "foot",
+        "ipa": "nʲaɣearoː˥",
+        "segs": [
+          "nʲ",
+          "a",
+          "ɣ",
+          "e",
+          "a",
+          "r",
+          "oː˥"
+        ]
+      },
+      "ipa": "naxear",
+      "segs": [
+        "n",
+        "a",
+        "x",
+        "e",
+        "a",
+        "r"
+      ],
+      "form": "nakhear",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        },
+        {
+          "kind": "sound",
+          "from": "ɣ",
+          "to": "x"
+        },
+        {
+          "kind": "sound",
+          "from": "oː˥",
+          "to": "o"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 3,
+          "lost": "o"
+        }
+      ]
+    },
+    {
+      "gloss": "leg",
+      "senses": [
+        "leg"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "middle-bayudaiar",
+      "source": {
+        "lang": "middle-bayudaiar",
+        "gloss": "leg",
+        "ipa": "hatitianiaɾji",
+        "segs": [
+          "h",
+          "a",
+          "t",
+          "i",
+          "t",
+          "i",
+          "a",
+          "n",
+          "i",
+          "a",
+          "ɾ",
+          "j",
+          "i"
+        ]
+      },
+      "ipa": "hati",
+      "segs": [
+        "h",
+        "a",
+        "t",
+        "i"
+      ],
+      "form": "hati",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ɾ",
+          "to": "r"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 7,
+          "kept": 2,
+          "lost": "tianiarji"
+        }
+      ]
+    },
+    {
+      "gloss": "knee",
+      "senses": [
+        "knee"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "hian-liahou",
+      "source": {
+        "lang": "hian-liahou",
+        "gloss": "knee",
+        "ipa": "uɕo˦ʃo",
+        "segs": [
+          "u",
+          "ɕ",
+          "o˦",
+          "ʃ",
+          "o"
+        ]
+      },
+      "ipa": "uɕoɕo",
+      "segs": [
+        "u",
+        "ɕ",
+        "o",
+        "ɕ",
+        "o"
+      ],
+      "form": "ushosho",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "o˦",
+          "to": "o"
+        },
+        {
+          "kind": "sound",
+          "from": "ʃ",
+          "to": "ɕ"
+        }
+      ]
+    },
+    {
+      "gloss": "hand",
+      "senses": [
+        "hand"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "hand",
+        "ipa": "rʲesnʲe̞˥f",
+        "segs": [
+          "rʲ",
+          "e",
+          "s",
+          "nʲ",
+          "e̞˥",
+          "f"
+        ]
+      },
+      "ipa": "resnefe",
+      "segs": [
+        "r",
+        "e",
+        "s",
+        "n",
+        "e",
+        "f",
+        "e"
+      ],
+      "form": "resnefe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        },
+        {
+          "kind": "sound",
+          "from": "e̞˥",
+          "to": "e"
+        },
+        {
+          "kind": "final vowel",
+          "at": 6,
+          "v": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "wing",
+      "senses": [
+        "wing"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "wing",
+        "ipa": "rʲe˥f",
+        "segs": [
+          "rʲ",
+          "e˥",
+          "f"
+        ]
+      },
+      "ipa": "refe",
+      "segs": [
+        "r",
+        "e",
+        "f",
+        "e"
+      ],
+      "form": "refe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "sound",
+          "from": "e˥",
+          "to": "e"
+        },
+        {
+          "kind": "final vowel",
+          "at": 3,
+          "v": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "belly",
+      "senses": [
+        "belly"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "belly",
+        "ipa": "fĩɳʈeɣẽ̞ŋ",
+        "segs": [
+          "f",
+          "ĩ",
+          "ɳ",
+          "ʈ",
+          "e",
+          "ɣ",
+          "ẽ̞",
+          "ŋ"
+        ]
+      },
+      "ipa": "finke",
+      "segs": [
+        "f",
+        "i",
+        "n",
+        "k",
+        "e"
+      ],
+      "form": "finke",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ĩ",
+          "to": "i"
+        },
+        {
+          "kind": "sound",
+          "from": "ɳ",
+          "to": "n"
+        },
+        {
+          "kind": "sound",
+          "from": "ʈ",
+          "to": "k"
+        },
+        {
+          "kind": "sound",
+          "from": "ɣ",
+          "to": "x"
+        },
+        {
+          "kind": "sound",
+          "from": "ẽ̞",
+          "to": "e"
+        },
+        {
+          "kind": "sound",
+          "from": "ŋ",
+          "to": "k"
+        },
+        {
+          "kind": "final vowel",
+          "at": 8,
+          "v": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "xeke"
+        }
+      ]
+    },
+    {
+      "gloss": "guts",
+      "senses": [
+        "guts"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "hian-liahou",
+      "source": {
+        "lang": "hian-liahou",
+        "gloss": "guts",
+        "ipa": "ulʲəfi˦",
+        "segs": [
+          "u",
+          "lʲ",
+          "ə",
+          "f",
+          "i˦"
+        ]
+      },
+      "ipa": "uləfi",
+      "segs": [
+        "u",
+        "l",
+        "ə",
+        "f",
+        "i"
+      ],
+      "form": "ulefi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        },
+        {
+          "kind": "sound",
+          "from": "i˦",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "neck",
+      "senses": [
+        "neck"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "neck",
+        "ipa": "nʲasʲeɣe",
+        "segs": [
+          "nʲ",
+          "a",
+          "sʲ",
+          "e",
+          "ɣ",
+          "e"
+        ]
+      },
+      "ipa": "nasexe",
+      "segs": [
+        "n",
+        "a",
+        "s",
+        "e",
+        "x",
+        "e"
+      ],
+      "form": "nasekhe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        },
+        {
+          "kind": "sound",
+          "from": "sʲ",
+          "to": "s"
+        },
+        {
+          "kind": "sound",
+          "from": "ɣ",
+          "to": "x"
+        }
+      ]
+    },
+    {
+      "gloss": "back",
+      "senses": [
+        "back"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "back",
+        "ipa": "e˥fu",
+        "segs": [
+          "e˥",
+          "f",
+          "u"
+        ]
+      },
+      "ipa": "efu",
+      "segs": [
+        "e",
+        "f",
+        "u"
+      ],
+      "form": "efu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "e˥",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "breast",
+      "senses": [
+        "breast"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "breast",
+        "ipa": "sʲe˥fu",
+        "segs": [
+          "sʲ",
+          "e˥",
+          "f",
+          "u"
+        ]
+      },
+      "ipa": "sefu",
+      "segs": [
+        "s",
+        "e",
+        "f",
+        "u"
+      ],
+      "form": "sefu",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "sʲ",
+          "to": "s"
+        },
+        {
+          "kind": "sound",
+          "from": "e˥",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "heart",
+      "senses": [
+        "heart"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "shrewa",
+      "source": {
+        "lang": "shrewa",
+        "gloss": "heart",
+        "ipa": "hojit͡ɕʃo̞",
+        "segs": [
+          "h",
+          "o",
+          "j",
+          "i",
+          "t͡ɕ",
+          "ʃ",
+          "o̞"
+        ]
+      },
+      "ipa": "hoji",
+      "segs": [
+        "h",
+        "o",
+        "j",
+        "i"
+      ],
+      "form": "hoyi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "t͡ɕ",
+          "to": "ɕ"
+        },
+        {
+          "kind": "sound",
+          "from": "ʃ",
+          "to": "ɕ"
+        },
+        {
+          "kind": "sound",
+          "from": "o̞",
+          "to": "o"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 5,
+          "v": "o"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "ɕoɕo"
+        }
+      ]
+    },
+    {
+      "gloss": "liver",
+      "senses": [
+        "liver"
+      ],
+      "pos": "n",
+      "domain": "body",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "liver",
+        "ipa": "nʲe˥ɕ",
+        "segs": [
+          "nʲ",
+          "e˥",
+          "ɕ"
+        ]
+      },
+      "ipa": "neɕe",
+      "segs": [
+        "n",
+        "e",
+        "ɕ",
+        "e"
+      ],
+      "form": "neshe",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "nʲ",
+          "to": "n"
+        },
+        {
+          "kind": "sound",
+          "from": "e˥",
+          "to": "e"
+        },
+        {
+          "kind": "final vowel",
+          "at": 3,
+          "v": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "bite",
+      "senses": [
+        "bite"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "bite",
+        "ipa": "ɕausfearʲe",
+        "segs": [
+          "ɕ",
+          "a",
+          "u",
+          "s",
+          "f",
+          "e",
+          "a",
+          "rʲ",
+          "e"
+        ]
+      },
+      "ipa": "ɕaus",
+      "segs": [
+        "ɕ",
+        "a",
+        "u",
+        "s"
+      ],
+      "form": "shaus",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "feare"
+        }
+      ]
+    },
+    {
+      "gloss": "suck",
+      "senses": [
+        "suck"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "suck",
+        "ipa": "rəlʲa˥r",
+        "segs": [
+          "r",
+          "ə",
+          "lʲ",
+          "a˥",
+          "r"
+        ]
+      },
+      "ipa": "rəlar",
+      "segs": [
+        "r",
+        "ə",
+        "l",
+        "a",
+        "r"
+      ],
+      "form": "relar",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        },
+        {
+          "kind": "sound",
+          "from": "a˥",
+          "to": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "spit",
+      "senses": [
+        "spit"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "spit",
+        "ipa": "forʲeː",
+        "segs": [
+          "f",
+          "o",
+          "rʲ",
+          "eː"
+        ]
+      },
+      "ipa": "fore",
+      "segs": [
+        "f",
+        "o",
+        "r",
+        "e"
+      ],
+      "form": "fore",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "sound",
+          "from": "eː",
+          "to": "e"
+        }
+      ]
+    },
+    {
+      "gloss": "vomit",
+      "senses": [
+        "vomit"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "hian-liahou",
+      "source": {
+        "lang": "hian-liahou",
+        "gloss": "vomit",
+        "ipa": "wəlʲehi˨",
+        "segs": [
+          "w",
+          "ə",
+          "lʲ",
+          "e",
+          "h",
+          "i˨"
+        ]
+      },
+      "ipa": "wəlehi",
+      "segs": [
+        "w",
+        "ə",
+        "l",
+        "e",
+        "h",
+        "i"
+      ],
+      "form": "welehi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        },
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "blow",
+      "senses": [
+        "blow"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "blow",
+        "ipa": "frʲʷeje",
+        "segs": [
+          "f",
+          "rʲʷ",
+          "e",
+          "j",
+          "e"
+        ]
+      },
+      "ipa": "freje",
+      "segs": [
+        "f",
+        "r",
+        "e",
+        "j",
+        "e"
+      ],
+      "form": "freye",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "rʲʷ",
+          "to": "r"
+        }
+      ]
+    },
+    {
+      "gloss": "breathe",
+      "senses": [
+        "breathe"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "breathe",
+        "ipa": "ʑalʲedʲearʲe",
+        "segs": [
+          "ʑ",
+          "a",
+          "lʲ",
+          "e",
+          "dʲ",
+          "e",
+          "a",
+          "rʲ",
+          "e"
+        ]
+      },
+      "ipa": "ɕale",
+      "segs": [
+        "ɕ",
+        "a",
+        "l",
+        "e"
+      ],
+      "form": "shale",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ʑ",
+          "to": "ɕ"
+        },
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        },
+        {
+          "kind": "sound",
+          "from": "dʲ",
+          "to": "t"
+        },
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "teare"
+        }
+      ]
+    },
+    {
+      "gloss": "laugh",
+      "senses": [
+        "laugh"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "shrewa",
+      "source": {
+        "lang": "shrewa",
+        "gloss": "laugh",
+        "ipa": "haχo̞",
+        "segs": [
+          "h",
+          "a",
+          "χ",
+          "o̞"
+        ]
+      },
+      "ipa": "haxo",
+      "segs": [
+        "h",
+        "a",
+        "x",
+        "o"
+      ],
+      "form": "hakho",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "χ",
+          "to": "x"
+        },
+        {
+          "kind": "sound",
+          "from": "o̞",
+          "to": "o"
+        }
+      ]
+    },
+    {
+      "gloss": "hear",
+      "senses": [
+        "hear"
+      ],
+      "pos": "v",
+      "domain": "perception",
+      "from": "hian-liahou",
+      "source": {
+        "lang": "hian-liahou",
+        "gloss": "hear",
+        "ipa": "t͡ɕu˦hi˨",
+        "segs": [
+          "t͡ɕ",
+          "u˦",
+          "h",
+          "i˨"
+        ]
+      },
+      "ipa": "ɕuhi",
+      "segs": [
+        "ɕ",
+        "u",
+        "h",
+        "i"
+      ],
+      "form": "shuhi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "t͡ɕ",
+          "to": "ɕ"
+        },
+        {
+          "kind": "sound",
+          "from": "u˦",
+          "to": "u"
+        },
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "know",
+      "senses": [
+        "know"
+      ],
+      "pos": "v",
+      "domain": "cognition",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "know",
+        "ipa": "kʰʷoβo˥rʲe",
+        "segs": [
+          "kʰʷ",
+          "o",
+          "β",
+          "o˥",
+          "rʲ",
+          "e"
+        ]
+      },
+      "ipa": "koɸore",
+      "segs": [
+        "k",
+        "o",
+        "ɸ",
+        "o",
+        "r",
+        "e"
+      ],
+      "form": "kofore",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰʷ",
+          "to": "k"
+        },
+        {
+          "kind": "sound",
+          "from": "β",
+          "to": "ɸ"
+        },
+        {
+          "kind": "sound",
+          "from": "o˥",
+          "to": "o"
+        },
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        }
+      ]
+    },
+    {
+      "gloss": "think",
+      "senses": [
+        "think"
+      ],
+      "pos": "v",
+      "domain": "cognition",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "think",
+        "ipa": "fealʲearʲe",
+        "segs": [
+          "f",
+          "e",
+          "a",
+          "lʲ",
+          "e",
+          "a",
+          "rʲ",
+          "e"
+        ]
+      },
+      "ipa": "feale",
+      "segs": [
+        "f",
+        "e",
+        "a",
+        "l",
+        "e"
+      ],
+      "form": "feale",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        },
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 3,
+          "lost": "are"
+        }
+      ]
+    },
+    {
+      "gloss": "smell",
+      "senses": [
+        "smell"
+      ],
+      "pos": "v",
+      "domain": "perception",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "smell",
+        "ipa": "sʲekfaerrʲe",
+        "segs": [
+          "sʲ",
+          "e",
+          "k",
+          "f",
+          "a",
+          "e",
+          "r",
+          "rʲ",
+          "e"
+        ]
+      },
+      "ipa": "seka",
+      "segs": [
+        "s",
+        "e",
+        "k",
+        "a"
+      ],
+      "form": "seka",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "sʲ",
+          "to": "s"
+        },
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 3,
+          "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "faerre"
+        }
+      ]
+    },
+    {
+      "gloss": "fear",
+      "senses": [
+        "fear"
+      ],
+      "pos": "v",
+      "domain": "cognition",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "fear",
+        "ipa": "frʲeβa",
+        "segs": [
+          "f",
+          "rʲ",
+          "e",
+          "β",
+          "a"
+        ]
+      },
+      "ipa": "freɸa",
+      "segs": [
+        "f",
+        "r",
+        "e",
+        "ɸ",
+        "a"
+      ],
+      "form": "frefa",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "sound",
+          "from": "β",
+          "to": "ɸ"
+        }
+      ]
+    },
+    {
+      "gloss": "sleep",
+      "senses": [
+        "sleep"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "sleep",
+        "ipa": "kʰfãŋ",
+        "segs": [
+          "kʰ",
+          "f",
+          "ã",
+          "ŋ"
+        ]
+      },
+      "ipa": "kafaka",
+      "segs": [
+        "k",
+        "a",
+        "f",
+        "a",
+        "k",
+        "a"
+      ],
+      "form": "kafaka",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "k"
+        },
+        {
+          "kind": "sound",
+          "from": "ã",
+          "to": "a"
+        },
+        {
+          "kind": "sound",
+          "from": "ŋ",
+          "to": "k"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "a"
+        },
+        {
+          "kind": "final vowel",
+          "at": 5,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "live",
+      "senses": [
+        "live"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "live",
+        "ipa": "rərʲebha˥r",
+        "segs": [
+          "r",
+          "ə",
+          "rʲ",
+          "e",
+          "b",
+          "h",
+          "a˥",
+          "r"
+        ]
+      },
+      "ipa": "rəre",
+      "segs": [
+        "r",
+        "ə",
+        "r",
+        "e"
+      ],
+      "form": "rere",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "sound",
+          "from": "a˥",
+          "to": "a"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 5,
+          "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "bahar"
+        }
+      ]
+    },
+    {
+      "gloss": "die",
+      "senses": [
+        "die"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "hian-liahou",
+      "source": {
+        "lang": "hian-liahou",
+        "gloss": "die",
+        "ipa": "uwoː",
+        "segs": [
+          "u",
+          "w",
+          "oː"
+        ]
+      },
+      "ipa": "uwo",
+      "segs": [
+        "u",
+        "w",
+        "o"
+      ],
+      "form": "uwo",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "oː",
+          "to": "o"
+        },
+        {
+          "kind": "homophony avoided",
+          "note": "Old Iroan's word sounded like another pidgin word"
+        }
+      ]
+    },
+    {
+      "gloss": "kill",
+      "senses": [
+        "kill"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "kill",
+        "ipa": "kʰjarʲe",
+        "segs": [
+          "kʰ",
+          "j",
+          "a",
+          "rʲ",
+          "e"
+        ]
+      },
+      "ipa": "kjare",
+      "segs": [
+        "k",
+        "j",
+        "a",
+        "r",
+        "e"
+      ],
+      "form": "kyare",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "k"
+        },
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        }
+      ]
+    },
+    {
+      "gloss": "fight",
+      "senses": [
+        "fight"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "hian-liahou",
+      "source": {
+        "lang": "hian-liahou",
+        "gloss": "fight",
+        "ipa": "lʲtʰʲi˨",
+        "segs": [
+          "lʲ",
+          "tʰʲ",
+          "i˨"
+        ]
+      },
+      "ipa": "liti",
+      "segs": [
+        "l",
+        "i",
+        "t",
+        "i"
+      ],
+      "form": "liti",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        },
+        {
+          "kind": "sound",
+          "from": "tʰʲ",
+          "to": "t"
+        },
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "hunt",
+      "senses": [
+        "hunt"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "hunt",
+        "ipa": "kʰlʲafõnrʲe",
+        "segs": [
+          "kʰ",
+          "lʲ",
+          "a",
+          "f",
+          "õ",
+          "n",
+          "rʲ",
+          "e"
+        ]
+      },
+      "ipa": "klafonre",
+      "segs": [
+        "k",
+        "l",
+        "a",
+        "f",
+        "o",
+        "n",
+        "r",
+        "e"
+      ],
+      "form": "klafonre",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "k"
+        },
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        },
+        {
+          "kind": "sound",
+          "from": "õ",
+          "to": "o"
+        },
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        }
+      ]
+    },
+    {
+      "gloss": "hit",
+      "senses": [
+        "hit"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "hian-liahou",
+      "source": {
+        "lang": "hian-liahou",
+        "gloss": "hit",
+        "ipa": "hfo˨",
+        "segs": [
+          "h",
+          "f",
+          "o˨"
+        ]
+      },
+      "ipa": "hofo",
+      "segs": [
+        "h",
+        "o",
+        "f",
+        "o"
+      ],
+      "form": "hofo",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "o˨",
+          "to": "o"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "o"
+        }
+      ]
+    },
+    {
+      "gloss": "cut",
+      "senses": [
+        "cut"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "cut",
+        "ipa": "dulʲasʲealm",
+        "segs": [
+          "d",
+          "u",
+          "lʲ",
+          "a",
+          "sʲ",
+          "e",
+          "a",
+          "l",
+          "m"
+        ]
+      },
+      "ipa": "tulas",
+      "segs": [
+        "t",
+        "u",
+        "l",
+        "a",
+        "s"
+      ],
+      "form": "tulas",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "d",
+          "to": "t"
+        },
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        },
+        {
+          "kind": "sound",
+          "from": "sʲ",
+          "to": "s"
+        },
+        {
+          "kind": "final vowel",
+          "at": 8,
+          "v": "a"
+        },
+        {
+          "kind": "final vowel",
+          "at": 10,
+          "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 6,
+          "kept": 2,
+          "lost": "ealama"
+        }
+      ]
+    },
+    {
+      "gloss": "split",
+      "senses": [
+        "split"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "split",
+        "ipa": "nũnrʲe",
+        "segs": [
+          "n",
+          "ũ",
+          "n",
+          "rʲ",
+          "e"
+        ]
+      },
+      "ipa": "nunre",
+      "segs": [
+        "n",
+        "u",
+        "n",
+        "r",
+        "e"
+      ],
+      "form": "nunre",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ũ",
+          "to": "u"
+        },
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        }
+      ]
+    },
+    {
+      "gloss": "stab",
+      "senses": [
+        "stab"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "stab",
+        "ipa": "pjahĩ",
+        "segs": [
+          "p",
+          "j",
+          "a",
+          "h",
+          "ĩ"
+        ]
+      },
+      "ipa": "pjahi",
+      "segs": [
+        "p",
+        "j",
+        "a",
+        "h",
+        "i"
+      ],
+      "form": "pyahi",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ĩ",
+          "to": "i"
+        }
+      ]
+    },
+    {
+      "gloss": "scratch",
+      "senses": [
+        "scratch"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "shrewa",
+      "source": {
+        "lang": "shrewa",
+        "gloss": "scratch",
+        "ipa": "lərujepwo̞",
+        "segs": [
+          "l",
+          "ə",
+          "r",
+          "u",
+          "j",
+          "e",
+          "p",
+          "w",
+          "o̞"
+        ]
+      },
+      "ipa": "ləruj",
+      "segs": [
+        "l",
+        "ə",
+        "r",
+        "u",
+        "j"
+      ],
+      "form": "leruy",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "o̞",
+          "to": "o"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 7,
+          "v": "o"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "epowo"
+        }
+      ]
+    },
+    {
+      "gloss": "dig",
+      "senses": [
+        "dig"
+      ],
+      "pos": "v",
+      "domain": "action",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "dig",
+        "ipa": "kʰfaru˥",
+        "segs": [
+          "kʰ",
+          "f",
+          "a",
+          "r",
+          "u˥"
+        ]
+      },
+      "ipa": "kafaru",
+      "segs": [
+        "k",
+        "a",
+        "f",
+        "a",
+        "r",
+        "u"
+      ],
+      "form": "kafaru",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "k"
+        },
+        {
+          "kind": "sound",
+          "from": "u˥",
+          "to": "u"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "swim",
+      "senses": [
+        "swim"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "swim",
+        "ipa": "bhãɳʈal",
+        "segs": [
+          "b",
+          "h",
+          "ã",
+          "ɳ",
+          "ʈ",
+          "a",
+          "l"
+        ]
+      },
+      "ipa": "bahankal",
+      "segs": [
+        "b",
+        "a",
+        "h",
+        "a",
+        "n",
+        "k",
+        "a",
+        "l"
+      ],
+      "form": "bahankal",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ã",
+          "to": "a"
+        },
+        {
+          "kind": "sound",
+          "from": "ɳ",
+          "to": "n"
+        },
+        {
+          "kind": "sound",
+          "from": "ʈ",
+          "to": "k"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "a"
+        }
+      ]
+    },
+    {
+      "gloss": "fly",
+      "senses": [
+        "fly"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "fly",
+        "ipa": "həθjarr",
+        "segs": [
+          "h",
+          "ə",
+          "θ",
+          "j",
+          "a",
+          "r",
+          "r"
+        ]
+      },
+      "ipa": "həfaj",
+      "segs": [
+        "h",
+        "ə",
+        "f",
+        "a",
+        "j"
+      ],
+      "form": "hefay",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "θ",
+          "to": "f"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 3,
+          "v": "a"
+        },
+        {
+          "kind": "final vowel",
+          "at": 7,
+          "v": "a"
+        },
+        {
+          "kind": "final vowel",
+          "at": 9,
+          "v": "a"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 5,
+          "kept": 2,
+          "lost": "arara"
+        }
+      ]
+    },
+    {
+      "gloss": "lie (down)",
+      "senses": [
+        "lie (down)"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "lie (down)",
+        "ipa": "kʰnorʲe",
+        "segs": [
+          "kʰ",
+          "n",
+          "o",
+          "rʲ",
+          "e"
+        ]
+      },
+      "ipa": "konore",
+      "segs": [
+        "k",
+        "o",
+        "n",
+        "o",
+        "r",
+        "e"
+      ],
+      "form": "konore",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "k"
+        },
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "o"
+        }
+      ]
+    },
+    {
+      "gloss": "sit",
+      "senses": [
+        "sit"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "shrewa",
+      "source": {
+        "lang": "shrewa",
+        "gloss": "sit",
+        "ipa": "luqi",
+        "segs": [
+          "l",
+          "u",
+          "q",
+          "i"
+        ]
+      },
+      "ipa": "luki",
+      "segs": [
+        "l",
+        "u",
+        "k",
+        "i"
+      ],
+      "form": "luki",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "q",
+          "to": "k"
+        }
+      ]
+    },
+    {
+      "gloss": "stand",
+      "senses": [
+        "stand"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "stand",
+        "ipa": "kʰenlʲẽ̞nrʲe",
+        "segs": [
+          "kʰ",
+          "e",
+          "n",
+          "lʲ",
+          "ẽ̞",
+          "n",
+          "rʲ",
+          "e"
+        ]
+      },
+      "ipa": "kenlenre",
+      "segs": [
+        "k",
+        "e",
+        "n",
+        "l",
+        "e",
+        "n",
+        "r",
+        "e"
+      ],
+      "form": "kenlenre",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "kʰ",
+          "to": "k"
+        },
+        {
+          "kind": "sound",
+          "from": "lʲ",
+          "to": "l"
+        },
+        {
+          "kind": "sound",
+          "from": "ẽ̞",
+          "to": "e"
+        },
+        {
+          "kind": "sound",
+          "from": "rʲ",
+          "to": "r"
+        }
+      ]
+    },
+    {
+      "gloss": "turn",
+      "senses": [
+        "turn"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "old-iroan",
+      "source": {
+        "lang": "old-iroan",
+        "gloss": "turn",
+        "ipa": "aɕaɣʷu˥r",
+        "segs": [
+          "a",
+          "ɕ",
+          "a",
+          "ɣʷ",
+          "u˥",
+          "r"
+        ]
+      },
+      "ipa": "aɕaxur",
+      "segs": [
+        "a",
+        "ɕ",
+        "a",
+        "x",
+        "u",
+        "r"
+      ],
+      "form": "ashakhur",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "ɣʷ",
+          "to": "x"
+        },
+        {
+          "kind": "sound",
+          "from": "u˥",
+          "to": "u"
+        }
+      ]
+    },
+    {
+      "gloss": "fall",
+      "senses": [
+        "fall"
+      ],
+      "pos": "v",
+      "domain": "motion",
+      "from": "hian-liahou",
+      "source": {
+        "lang": "hian-liahou",
+        "gloss": "fall",
+        "ipa": "tʰʲxelohi˨",
+        "segs": [
+          "tʰʲ",
+          "x",
+          "e",
+          "l",
+          "o",
+          "h",
+          "i˨"
+        ]
+      },
+      "ipa": "texel",
+      "segs": [
+        "t",
+        "e",
+        "x",
+        "e",
+        "l"
+      ],
+      "form": "tekhel",
+      "steps": [
+        {
+          "kind": "sound",
+          "from": "tʰʲ",
+          "to": "t"
+        },
+        {
+          "kind": "sound",
+          "from": "i˨",
+          "to": "i"
+        },
+        {
+          "kind": "cluster broken",
+          "at": 1,
+          "v": "e"
+        },
+        {
+          "kind": "clipped",
+          "syllables": 4,
+          "kept": 2,
+          "lost": "ohi"
+        }
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "english": "I give you fish.",
+      "words": [
+        {
+          "form": "she",
+          "ipa": "ɕe",
+          "gloss": "I"
+        },
+        {
+          "form": "shehu",
+          "ipa": "ɕəhu",
+          "gloss": "give"
+        },
+        {
+          "form": "neale",
+          "ipa": "neale",
+          "gloss": "you (sg)"
+        },
+        {
+          "form": "nwefu",
+          "ipa": "nwefu",
+          "gloss": "fish"
+        }
+      ],
+      "form": "she shehu neale nwefu.",
+      "ipa": "ɕe ɕəhu neale nwefu",
+      "gloss": "I give you (sg) fish"
+    },
+    {
+      "english": "Do you want cloth?",
+      "words": [
+        {
+          "form": "neale",
+          "ipa": "neale",
+          "gloss": "you (sg)"
+        },
+        {
+          "form": "narar",
+          "ipa": "narar",
+          "gloss": "want"
+        },
+        {
+          "form": "fefe",
+          "ipa": "feɸe",
+          "gloss": "cloth"
+        }
+      ],
+      "form": "neale narar fefe?",
+      "ipa": "neale narar feɸe?",
+      "gloss": "you (sg) want cloth"
+    },
+    {
+      "english": "This boat is big.",
+      "words": [
+        {
+          "form": "kashar",
+          "ipa": "kaɕar",
+          "gloss": "this"
+        },
+        {
+          "form": "kearu",
+          "ipa": "kearu",
+          "gloss": "boat"
+        },
+        {
+          "form": "keshano",
+          "ipa": "keɕano",
+          "gloss": "big"
+        }
+      ],
+      "form": "kashar kearu keshano.",
+      "ipa": "kaɕar kearu keɕano",
+      "gloss": "this boat big"
+    },
+    {
+      "english": "The man did not see the ship.",
+      "words": [
+        {
+          "form": "nakhe",
+          "ipa": "naxe",
+          "gloss": "man (human)"
+        },
+        {
+          "form": "kearo",
+          "ipa": "kearo",
+          "gloss": "not"
+        },
+        {
+          "form": "kushe",
+          "ipa": "kuɕe",
+          "gloss": "see"
+        },
+        {
+          "form": "bufon",
+          "ipa": "bufon",
+          "gloss": "ship"
+        }
+      ],
+      "form": "nakhe kearo kushe bufon.",
+      "ipa": "naxe kearo kuɕe bufon",
+      "gloss": "man (human) not see ship"
+    },
+    {
+      "english": "Tomorrow we go to the market.",
+      "words": [
+        {
+          "form": "leaa",
+          "ipa": "leaa",
+          "gloss": "tomorrow"
+        },
+        {
+          "form": "she erle",
+          "ipa": "ɕe erle",
+          "gloss": "we"
+        },
+        {
+          "form": "keare",
+          "ipa": "keare",
+          "gloss": "go"
+        },
+        {
+          "form": "rofey",
+          "ipa": "roɸej",
+          "gloss": "market"
+        },
+        {
+          "form": "fa",
+          "ipa": "fa",
+          "gloss": "to"
+        }
+      ],
+      "form": "leaa she erle keare rofey fa.",
+      "ipa": "leaa ɕe erle keare roɸej fa",
+      "gloss": "tomorrow we go market to"
+    },
+    {
+      "english": "What do you want?",
+      "words": [
+        {
+          "form": "neale",
+          "ipa": "neale",
+          "gloss": "you (sg)"
+        },
+        {
+          "form": "narar",
+          "ipa": "narar",
+          "gloss": "want"
+        },
+        {
+          "form": "kanre",
+          "ipa": "kanre",
+          "gloss": "what"
+        }
+      ],
+      "form": "neale narar kanre?",
+      "ipa": "neale narar kanre?",
+      "gloss": "you (sg) want what"
+    },
+    {
+      "english": "Give me water.",
+      "words": [
+        {
+          "form": "shehu",
+          "ipa": "ɕəhu",
+          "gloss": "give"
+        },
+        {
+          "form": "she",
+          "ipa": "ɕe",
+          "gloss": "I"
+        },
+        {
+          "form": "uhana",
+          "ipa": "uhana",
+          "gloss": "water"
+        }
+      ],
+      "form": "shehu she uhana.",
+      "ipa": "ɕəhu ɕe uhana",
+      "gloss": "give I water"
+    },
+    {
+      "english": "The price is good.",
+      "words": [
+        {
+          "form": "renom",
+          "ipa": "renom",
+          "gloss": "price"
+        },
+        {
+          "form": "kepel",
+          "ipa": "kepel",
+          "gloss": "good"
+        }
+      ],
+      "form": "renom kepel.",
+      "ipa": "renom kepel",
+      "gloss": "price good"
+    }
+  ],
+  "leaves": [
+    {
+      "lang": "old-iroan",
+      "loans": [
+        {
+          "gloss": "buy",
+          "form": "fe",
+          "ipa": "fe",
+          "origin": "shrewa"
+        },
+        {
+          "gloss": "trade",
+          "form": "fisha",
+          "ipa": "fiɕa",
+          "origin": "shrewa"
+        },
+        {
+          "gloss": "money",
+          "form": "eho",
+          "ipa": "eho",
+          "origin": "hian-liahou"
+        },
+        {
+          "gloss": "debt",
+          "form": "rarer",
+          "ipa": "rarer",
+          "origin": "hian-liahou"
+        },
+        {
+          "gloss": "sail",
+          "form": "shushusho",
+          "ipa": "ɕuɕuɕo",
+          "origin": "hian-liahou"
+        },
+        {
+          "gloss": "oar",
+          "form": "shiro",
+          "ipa": "ɕiro",
+          "origin": "shrewa"
+        },
+        {
+          "gloss": "pot",
+          "form": "te",
+          "ipa": "te",
+          "origin": "hian-liahou"
+        },
+        {
+          "gloss": "bag",
+          "form": "boni",
+          "ipa": "boni",
+          "origin": "shrewa"
+        }
+      ]
+    },
+    {
+      "lang": "hian-liahou",
+      "loans": [
+        {
+          "gloss": "buy",
+          "form": "fe",
+          "ipa": "fe",
+          "origin": "shrewa"
+        },
+        {
+          "gloss": "sell",
+          "form": "meshas",
+          "ipa": "meɕas",
+          "origin": "old-iroan"
+        },
+        {
+          "gloss": "trade",
+          "form": "fisha",
+          "ipa": "fiɕa",
+          "origin": "shrewa"
+        },
+        {
+          "gloss": "pay",
+          "form": "seal",
+          "ipa": "seal",
+          "origin": "old-iroan"
+        },
+        {
+          "gloss": "price",
+          "form": "renom",
+          "ipa": "renom",
+          "origin": "old-iroan"
+        },
+        {
+          "gloss": "market",
+          "form": "rofey",
+          "ipa": "roɸej",
+          "origin": "old-iroan"
+        },
+        {
+          "gloss": "merchant",
+          "form": "kekhe",
+          "ipa": "kexe",
+          "origin": "old-iroan"
+        },
+        {
+          "gloss": "gold",
+          "form": "sheshom",
+          "ipa": "ɕeɕom",
+          "origin": "old-iroan"
+        }
+      ]
+    },
+    {
+      "lang": "shrewa",
+      "loans": [
+        {
+          "gloss": "sell",
+          "form": "meshas",
+          "ipa": "meɕas",
+          "origin": "old-iroan"
+        },
+        {
+          "gloss": "pay",
+          "form": "seal",
+          "ipa": "seal",
+          "origin": "old-iroan"
+        },
+        {
+          "gloss": "price",
+          "form": "renom",
+          "ipa": "renom",
+          "origin": "old-iroan"
+        },
+        {
+          "gloss": "money",
+          "form": "eho",
+          "ipa": "eho",
+          "origin": "hian-liahou"
+        },
+        {
+          "gloss": "market",
+          "form": "rofey",
+          "ipa": "roɸej",
+          "origin": "old-iroan"
+        },
+        {
+          "gloss": "merchant",
+          "form": "kekhe",
+          "ipa": "kexe",
+          "origin": "old-iroan"
+        },
+        {
+          "gloss": "gold",
+          "form": "sheshom",
+          "ipa": "ɕeɕom",
+          "origin": "old-iroan"
+        },
+        {
+          "gloss": "silver",
+          "form": "neesor",
+          "ipa": "neesor",
+          "origin": "old-iroan"
+        }
+      ]
+    },
+    {
+      "lang": "middle-bayudaiar",
+      "loans": [
+        {
+          "gloss": "buy",
+          "form": "fe",
+          "ipa": "fe",
+          "origin": "shrewa"
+        },
+        {
+          "gloss": "sell",
+          "form": "meshas",
+          "ipa": "meɕas",
+          "origin": "old-iroan"
+        },
+        {
+          "gloss": "trade",
+          "form": "fisha",
+          "ipa": "fiɕa",
+          "origin": "shrewa"
+        },
+        {
+          "gloss": "pay",
+          "form": "seal",
+          "ipa": "seal",
+          "origin": "old-iroan"
+        },
+        {
+          "gloss": "price",
+          "form": "renom",
+          "ipa": "renom",
+          "origin": "old-iroan"
+        },
+        {
+          "gloss": "money",
+          "form": "eho",
+          "ipa": "eho",
+          "origin": "hian-liahou"
+        },
+        {
+          "gloss": "market",
+          "form": "rofey",
+          "ipa": "roɸej",
+          "origin": "old-iroan"
+        },
+        {
+          "gloss": "merchant",
+          "form": "kekhe",
+          "ipa": "kexe",
+          "origin": "old-iroan"
+        }
+      ]
+    }
+  ],
+  "laterCreole": null,
+  "creolesNearby": []
+}

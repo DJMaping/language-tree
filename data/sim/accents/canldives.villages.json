@@ -1,0 +1,134 @@
+{
+ "country": "Canldives",
+ "language": "alqiran",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Lyakhweiryihi",
+   "ipa": "lʲaxʷe̞rʲihi",
+   "meaning": "air house",
+   "rank": 1,
+   "population": 0.8,
+   "lon": 44.53,
+   "lat": -12.399
+  },
+  {
+   "name": "Gyelryaa",
+   "ipa": "ɟelrʲaa",
+   "meaning": "lamb city",
+   "rank": 2,
+   "population": 0.4,
+   "lon": 43.519,
+   "lat": -11.721
+  },
+  {
+   "name": "Myęryihi",
+   "ipa": "mʲɛrʲihi",
+   "meaning": "grape house",
+   "rank": 3,
+   "population": 0.267,
+   "lon": 43.495,
+   "lat": -11.938
+  },
+  {
+   "name": "Ixoryia",
+   "ipa": "iɕorʲia",
+   "meaning": "maize bridge",
+   "rank": 4,
+   "population": 0.2,
+   "lon": 43.71,
+   "lat": -12.459
+  },
+  {
+   "name": "Thyękhwfokhi",
+   "ipa": "θʲɛxʷfokʰi",
+   "meaning": "sky temple",
+   "rank": 5,
+   "population": 0.16,
+   "lon": 45.208,
+   "lat": -13.055
+  },
+  {
+   "name": "Tihakhi",
+   "ipa": "tihakʰi",
+   "meaning": "rock temple",
+   "rank": 6,
+   "population": 0.133,
+   "lon": 44.317,
+   "lat": -12.325
+  },
+  {
+   "name": "Ryękharyaa",
+   "ipa": "rʲɛkʰarʲaa",
+   "meaning": "tropical city",
+   "rank": 7,
+   "population": 0.114,
+   "lon": 44.71,
+   "lat": -12.333
+  },
+  {
+   "name": "Phafox",
+   "ipa": "pʰafoɕ",
+   "meaning": "readyness garden",
+   "rank": 8,
+   "population": 0.1,
+   "lon": 43.386,
+   "lat": -12.039
+  },
+  {
+   "name": "Naruryryia",
+   "ipa": "narurʲrʲia",
+   "meaning": "Rvnia bridge",
+   "rank": 9,
+   "population": 0.089,
+   "lon": 45.397,
+   "lat": -12.946
+  },
+  {
+   "name": "Ngiryeiryoryih",
+   "ipa": "ŋirʲe̞rʲorʲih",
+   "meaning": "plain bridge",
+   "rank": 10,
+   "population": 0.08,
+   "lon": 43.276,
+   "lat": -11.662
+  },
+  {
+   "name": "Naxi",
+   "ipa": "naɕi",
+   "meaning": "Atavala market",
+   "rank": 11,
+   "population": 0.073,
+   "lon": 44.439,
+   "lat": -12.221
+  },
+  {
+   "name": "Lyaryęryaa",
+   "ipa": "lʲarʲɛrʲaa",
+   "meaning": "lazy city",
+   "rank": 12,
+   "population": 0.067,
+   "lon": 43.849,
+   "lat": -12.368
+  },
+  {
+   "name": "Swohfox",
+   "ipa": "swo̞foɕ",
+   "meaning": "pond garden",
+   "rank": 13,
+   "population": 0.062,
+   "lon": 43.36,
+   "lat": -11.822
+  },
+  {
+   "name": "Faaryaa",
+   "ipa": "faarʲaa",
+   "meaning": "quiet city",
+   "rank": 14,
+   "population": 0.057,
+   "lon": 43.457,
+   "lat": -11.427
+  }
+ ]
+}

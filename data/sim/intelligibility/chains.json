@@ -1,0 +1,257 @@
+[
+  {
+    "chain": [
+      {
+        "id": "eosl",
+        "name": "Eosl"
+      },
+      {
+        "id": "heoan",
+        "name": "Heoan"
+      },
+      {
+        "id": "hkuqoan",
+        "name": "Hkuqoan"
+      },
+      {
+        "id": "misosn",
+        "name": "Misosn"
+      },
+      {
+        "id": "acranan",
+        "name": "Acranan"
+      },
+      {
+        "id": "paditoran",
+        "name": "Paditoran"
+      },
+      {
+        "id": "ukhdari",
+        "name": "Ukhdari"
+      }
+    ],
+    "components_at_50": 3,
+    "ends_mean_pct": 27.700000762939453,
+    "family": "Alzuria-Ayuman",
+    "hops": 6,
+    "languages": 46,
+    "links": [
+      72.5,
+      51.599998474121094,
+      51.400001525878906,
+      52.5,
+      51.79999923706055,
+      58.29999923706055
+    ]
+  },
+  {
+    "chain": [
+      {
+        "id": "hozutuxepi",
+        "name": "Hozutuxepi"
+      },
+      {
+        "id": "pifanobi",
+        "name": "Pifanobi"
+      },
+      {
+        "id": "bewilojega",
+        "name": "Bewilojega"
+      }
+    ],
+    "components_at_50": 2,
+    "ends_mean_pct": 47.900001525878906,
+    "family": "Amnant",
+    "hops": 2,
+    "languages": 5,
+    "links": [
+      60.099998474121094,
+      63.70000076293945
+    ]
+  },
+  {
+    "chain": [
+      {
+        "id": "sursian",
+        "name": "Sursian"
+      },
+      {
+        "id": "ashani",
+        "name": "Ashani"
+      },
+      {
+        "id": "sunsokuan",
+        "name": "Sunsokuan"
+      }
+    ],
+    "components_at_50": 3,
+    "ends_mean_pct": 45.70000076293945,
+    "family": "Ankusano-Elaian",
+    "hops": 2,
+    "languages": 10,
+    "links": [
+      60.400001525878906,
+      72.30000305175781
+    ]
+  },
+  {
+    "chain": [
+      {
+        "id": "arten",
+        "name": "Arten"
+      },
+      {
+        "id": "yetyialo-asturian",
+        "name": "Yetyialò Asturian"
+      },
+      {
+        "id": "hunakwe-taldi",
+        "name": "Hunakwe Taldi"
+      },
+      {
+        "id": "bayudaiar",
+        "name": "Bayudaiar"
+      }
+    ],
+    "components_at_50": 1,
+    "ends_mean_pct": 38.099998474121094,
+    "family": "Arten",
+    "hops": 3,
+    "languages": 24,
+    "links": [
+      56.79999923706055,
+      56.400001525878906,
+      50.79999923706055
+    ]
+  },
+  {
+    "chain": [
+      {
+        "id": "amchan",
+        "name": "Amchan"
+      },
+      {
+        "id": "vesozatan",
+        "name": "Vesozatan"
+      },
+      {
+        "id": "seytinemasi",
+        "name": "Seytinemasi"
+      }
+    ],
+    "components_at_50": 1,
+    "ends_mean_pct": 48.29999923706055,
+    "family": "Casa-Mahean",
+    "hops": 2,
+    "languages": 18,
+    "links": [
+      69.9000015258789,
+      54.0
+    ]
+  },
+  {
+    "chain": [
+      {
+        "id": "agai",
+        "name": "Agai"
+      },
+      {
+        "id": "oucuo",
+        "name": "Oucuo"
+      },
+      {
+        "id": "khela",
+        "name": "Khela"
+      },
+      {
+        "id": "hian",
+        "name": "Hian"
+      },
+      {
+        "id": "oulaonese",
+        "name": "Oulaonese"
+      }
+    ],
+    "components_at_50": 4,
+    "ends_mean_pct": 32.400001525878906,
+    "family": "Dahen-Kino",
+    "hops": 4,
+    "languages": 64,
+    "links": [
+      92.4000015258789,
+      50.70000076293945,
+      52.599998474121094,
+      54.900001525878906
+    ]
+  },
+  {
+    "components_at_50": 2,
+    "family": "Irasumi",
+    "languages": 3
+  },
+  {
+    "components_at_50": 1,
+    "family": "Kuhn",
+    "languages": 5
+  },
+  {
+    "components_at_50": 1,
+    "family": "Pyrru-Kanqer",
+    "languages": 4
+  },
+  {
+    "chain": [
+      {
+        "id": "mylanese",
+        "name": "Mylanese"
+      },
+      {
+        "id": "hehu-tauber",
+        "name": "Hehu Tauber"
+      },
+      {
+        "id": "hyelenian",
+        "name": "Hyelenian"
+      }
+    ],
+    "components_at_50": 1,
+    "ends_mean_pct": 44.900001525878906,
+    "family": "Tabber-Nij",
+    "hops": 2,
+    "languages": 7,
+    "links": [
+      53.900001525878906,
+      67.5
+    ]
+  },
+  {
+    "chain": [
+      {
+        "id": "duhmi",
+        "name": "Duhmi"
+      },
+      {
+        "id": "loghmi",
+        "name": "Loghmi"
+      },
+      {
+        "id": "lyeiryal-ikzen",
+        "name": "Lyeiryal Ikzen"
+      }
+    ],
+    "components_at_50": 2,
+    "ends_mean_pct": 48.599998474121094,
+    "family": "Tainabide",
+    "hops": 2,
+    "languages": 6,
+    "links": [
+      54.400001525878906,
+      87.4000015258789
+    ]
+  },
+  {
+    "components_at_50": 1,
+    "family": "Zanalaric",
+    "languages": 10
+  }
+]

@@ -1,0 +1,4909 @@
+{
+  "_readme": "A PROPOSED creole for DJ to approve; nothing here is on the chart. See ../index.html. Derived from the sim's proposal and the word engine's 1765 states of stand-in parents (the sim's own languages have no words).",
+  "bornProposed": 1450,
+  "centuries": 2,
+  "chartEntry": {
+    "born": 1450,
+    "bornCirca": true,
+    "dateBasis": "placeholder",
+    "died": 1500,
+    "diedCirca": true,
+    "extraParents": [
+      {
+        "id": "mihkose-sursian",
+        "role": "substrate",
+        "weight": 0.72
+      }
+    ],
+    "id": "altorg-trade-pidgin",
+    "kind": "pidgin",
+    "name": "Altorg Trade Pidgin",
+    "notes": "PROPOSAL from the sim (andah-sim), not canon. A trade pidgin formed on the coast near Altorg (a trading coast) where Pre-Sianan (Sianan, the Alzuria-Ayuman people) met Rowili (Mihkose Sursian). Words: 85% from the lexifier, 15% from the substrate; sounds simplified, no inflection, SVO with preverbal particles. Dates are placeholders.",
+    "parentId": "sianan",
+    "relation": "branch",
+    "secondaryParentId": "mihkose-sursian"
+  },
+  "diedProposed": 1500,
+  "grammar": {
+    "adjective": "precedes the noun (substrate order)",
+    "adpositions": "prepositions, from the lexifier's",
+    "copula": "none before adjectives and nouns (stative predicates are bare); a locative copula from 'stay'",
+    "definiteness": "definite marker from 'that/this' (lowo), placed before the noun (the substrate puts its demonstrative before)",
+    "inflection": "none: no case, no gender, no agreement, no tense endings; the parents' paradigms are dropped (lexifier was: agglutinative, 3 tenses, substrate: fusional)",
+    "orderSources": {
+      "fromLexifier": [
+        "words",
+        "adpositions",
+        "TMA particles"
+      ],
+      "fromSubstrate": [
+        "noun phrase order (demonstrative, adjective, possessor)",
+        "15% of the words"
+      ]
+    },
+    "plural": "bare noun; a plural may be marked by the lexifier's 'they' (nolowo) after the noun, as in Haitian 'yo'",
+    "possessor": "follows the possessed noun (substrate order)",
+    "pronouns": [
+      {
+        "form": "i'a",
+        "gloss": "I"
+      },
+      {
+        "form": "nolo",
+        "gloss": "you (sg)"
+      },
+      {
+        "form": "la",
+        "gloss": "he"
+      },
+      {
+        "form": "i",
+        "gloss": "we"
+      },
+      {
+        "form": "i'i",
+        "gloss": "you (pl)"
+      },
+      {
+        "form": "nolowo",
+        "gloss": "they"
+      }
+    ],
+    "questions": "yes-no by intonation, no inversion; content words stay in place",
+    "serialVerbs": "a second verb may carry direction or giving (go, give, take), as in many Atlantic and Pacific creoles",
+    "tma": [
+      {
+        "clineNote": "Earth: a 'finish' word turning into this marker is the attested cline",
+        "form": "ehi",
+        "grownFrom": "Sianan 'finish'",
+        "ipa": "ehi",
+        "meaning": "completive: the action is done",
+        "source": "lexifier",
+        "tag": "PFV"
+      },
+      {
+        "clineNote": "Earth: a 'go' word turning into this marker is the attested cline",
+        "form": "'ili",
+        "grownFrom": "Sianan 'go'",
+        "ipa": "ʔili",
+        "meaning": "future / irrealis",
+        "source": "lexifier",
+        "tag": "FUT"
+      },
+      {
+        "clineNote": "Earth: a 'stay' word turning into this marker is the attested cline",
+        "form": "lalu",
+        "grownFrom": "Sianan 'stay'",
+        "ipa": "lalu",
+        "meaning": "progressive / locative copula",
+        "source": "lexifier",
+        "tag": "PROG"
+      },
+      {
+        "clineNote": "Earth: a 'not' word turning into this marker is the attested cline",
+        "form": "'o",
+        "grownFrom": "Sianan 'not'",
+        "ipa": "ʔo",
+        "meaning": "negation, before the verb",
+        "source": "lexifier",
+        "tag": "NEG"
+      },
+      {
+        "clineNote": "Earth: a 'want' word turning into this marker is the attested cline",
+        "form": "nala",
+        "grownFrom": "Sianan 'want'",
+        "ipa": "nala",
+        "meaning": "wanting, before the verb",
+        "source": "lexifier",
+        "tag": "DES"
+      }
+    ],
+    "tone": "none (McWhorter: creoles lack tone; neither parent's tone is kept)",
+    "wordOrder": "SVO (every creole here: the creole prototype; APiCS codes about 61% of its 76 languages as exclusively SVO)"
+  },
+  "id": "altorg-trade-pidgin",
+  "inventory": {
+    "codas": [
+      "j",
+      "l",
+      "m",
+      "n",
+      "ɳ",
+      "ɴ"
+    ],
+    "consonants": [
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "l",
+        "manner": "approximant",
+        "place": "alveolar",
+        "spelling": "l",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "j",
+        "manner": "approximant",
+        "place": "palatal",
+        "spelling": "y",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "n",
+        "manner": "nasal",
+        "place": "alveolar",
+        "spelling": "n",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "w",
+        "manner": "approximant",
+        "place": "labiovelar",
+        "spelling": "w",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "m",
+        "manner": "nasal",
+        "place": "bilabial",
+        "spelling": "m",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "p",
+        "manner": "stop",
+        "place": "bilabial",
+        "spelling": "p",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "ʃ",
+        "manner": "fricative",
+        "place": "postalveolar",
+        "spelling": "sh",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": false,
+        "ipa": "ʔ",
+        "manner": "stop",
+        "place": "glottal",
+        "spelling": "'",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": false,
+        "ipa": "h",
+        "manner": "fricative",
+        "place": "glottal",
+        "spelling": "h",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": false,
+        "ipa": "ɳ",
+        "manner": "nasal",
+        "place": "retroflex",
+        "spelling": "n",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": false,
+        "ipa": "ɕ",
+        "manner": "fricative",
+        "place": "alveolopalatal",
+        "spelling": "sh",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": false,
+        "ipa": "q",
+        "manner": "stop",
+        "place": "uvular",
+        "spelling": "k",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": false,
+        "ipa": "ɴ",
+        "manner": "nasal",
+        "place": "uvular",
+        "spelling": "?",
+        "voiced": true
+      }
+    ],
+    "lexifierSize": {
+      "consonants": 15,
+      "vowels": 22
+    },
+    "shared": {
+      "consonants": 7,
+      "vowels": 5
+    },
+    "substrateSize": {
+      "consonants": 14,
+      "vowels": 15
+    },
+    "syllable": "(C)V(C), codas only nasals, liquids and s; no clusters; no tone, length or nasal vowels",
+    "vowels": [
+      {
+        "back": 1.0,
+        "height": 5.0,
+        "ipa": "a",
+        "round": false,
+        "spelling": "a"
+      },
+      {
+        "back": 1.0,
+        "height": 2.0,
+        "ipa": "e",
+        "round": false,
+        "spelling": "e"
+      },
+      {
+        "back": 1.0,
+        "height": 1.0,
+        "ipa": "i",
+        "round": false,
+        "spelling": "i"
+      },
+      {
+        "back": 3.0,
+        "height": 3.0,
+        "ipa": "o",
+        "round": true,
+        "spelling": "o"
+      },
+      {
+        "back": 3.0,
+        "height": 1.0,
+        "ipa": "u",
+        "round": true,
+        "spelling": "u"
+      }
+    ]
+  },
+  "kind": "trade",
+  "km2": 5996.0,
+  "name": "Altorg Trade Pidgin",
+  "near": "Altorg",
+  "parents": {
+    "lexifier": {
+      "chartParent": "sianan",
+      "how": "the 1765 language of Mangiwa (nearest canon town of Alzuria-Ayuman to where the sim put Pre-Sianan)",
+      "people": "Alzuria-Ayuman",
+      "proposalName": "Pre-Sianan",
+      "standIn": "sianan",
+      "standInName": "Sianan",
+      "x": 617.5097045898438,
+      "y": 163.86422729492188
+    },
+    "substrate": {
+      "chartParent": "mihkose-sursian",
+      "how": "the 1765 language of Sakitho (Ankusano-Elaian), the nearest town of that people to the creole",
+      "invented": false,
+      "people": "Ankusano-Elaian",
+      "proposalName": "Rowili",
+      "standIn": "mihkose-sursian",
+      "standInName": "Mihkose Sursian"
+    }
+  },
+  "proposal": 14,
+  "sentences": [
+    {
+      "creole": "lowo neho palaha lowo la",
+      "english": "The child finds the bird.",
+      "gloss": "DEF child find DEF bird",
+      "note": "plain SVO, no inflection, no agreement",
+      "words": [
+        {
+          "form": "lowo",
+          "gloss": "DEF"
+        },
+        {
+          "form": "neho",
+          "gloss": "child"
+        },
+        {
+          "form": "palaha",
+          "gloss": "find"
+        },
+        {
+          "form": "lowo",
+          "gloss": "DEF"
+        },
+        {
+          "form": "la",
+          "gloss": "bird"
+        }
+      ]
+    },
+    {
+      "creole": "lowo il ehi nalawashi nu",
+      "english": "The woman knew a fish.",
+      "gloss": "DEF woman PFV know fish",
+      "note": "completive particle before the verb, from the lexifier's word 'finish'",
+      "words": [
+        {
+          "form": "lowo",
+          "gloss": "DEF"
+        },
+        {
+          "form": "il",
+          "gloss": "woman"
+        },
+        {
+          "form": "ehi",
+          "gloss": "PFV"
+        },
+        {
+          "form": "nalawashi",
+          "gloss": "know"
+        },
+        {
+          "form": "nu",
+          "gloss": "fish"
+        }
+      ]
+    },
+    {
+      "creole": "i 'ili 'ili hili",
+      "english": "We will go to the fire.",
+      "gloss": "we FUT go fire",
+      "note": "future particle from 'go'; the verb 'go' carries direction, no preposition needed (a serial verb)",
+      "words": [
+        {
+          "form": "i",
+          "gloss": "we"
+        },
+        {
+          "form": "'ili",
+          "gloss": "FUT"
+        },
+        {
+          "form": "'ili",
+          "gloss": "go"
+        },
+        {
+          "form": "hili",
+          "gloss": "fire"
+        }
+      ]
+    },
+    {
+      "creole": "nolowo 'o lalu 'ala",
+      "english": "They are not sleeping.",
+      "gloss": "they NEG PROG sleep",
+      "note": "negation, then the progressive, then the bare verb; no agreement with 'they'",
+      "words": [
+        {
+          "form": "nolowo",
+          "gloss": "they"
+        },
+        {
+          "form": "'o",
+          "gloss": "NEG"
+        },
+        {
+          "form": "lalu",
+          "gloss": "PROG"
+        },
+        {
+          "form": "'ala",
+          "gloss": "sleep"
+        }
+      ]
+    },
+    {
+      "creole": "lowo 'onowo noha hala lowo kenisheli e'owo",
+      "english": "The big dog gives the person water.",
+      "gloss": "DEF big dog give DEF person water",
+      "note": "adjective precedes the noun, following the substrate's order; the object follows the verb with no case",
+      "words": [
+        {
+          "form": "lowo",
+          "gloss": "DEF"
+        },
+        {
+          "form": "'onowo",
+          "gloss": "big"
+        },
+        {
+          "form": "noha",
+          "gloss": "dog"
+        },
+        {
+          "form": "hala",
+          "gloss": "give"
+        },
+        {
+          "form": "lowo",
+          "gloss": "DEF"
+        },
+        {
+          "form": "kenisheli",
+          "gloss": "person"
+        },
+        {
+          "form": "e'owo",
+          "gloss": "water"
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "byDomain": {
+      "action": {
+        "lexifier": 30,
+        "substrate": 4
+      },
+      "animal": {
+        "lexifier": 5,
+        "substrate": 3
+      },
+      "body": {
+        "lexifier": 22,
+        "substrate": 3
+      },
+      "cognition": {
+        "lexifier": 5,
+        "substrate": 1
+      },
+      "colour": {
+        "lexifier": 6,
+        "substrate": 0
+      },
+      "dwelling": {
+        "lexifier": 1,
+        "substrate": 0
+      },
+      "food": {
+        "lexifier": 2,
+        "substrate": 3
+      },
+      "grammar": {
+        "lexifier": 12,
+        "substrate": 2
+      },
+      "kinship": {
+        "lexifier": 7,
+        "substrate": 0
+      },
+      "motion": {
+        "lexifier": 11,
+        "substrate": 1
+      },
+      "nature": {
+        "lexifier": 11,
+        "substrate": 3
+      },
+      "perception": {
+        "lexifier": 3,
+        "substrate": 1
+      },
+      "person": {
+        "lexifier": 9,
+        "substrate": 0
+      },
+      "plant": {
+        "lexifier": 7,
+        "substrate": 3
+      },
+      "quality": {
+        "lexifier": 22,
+        "substrate": 3
+      },
+      "quantity": {
+        "lexifier": 8,
+        "substrate": 0
+      },
+      "society": {
+        "lexifier": 1,
+        "substrate": 1
+      },
+      "space": {
+        "lexifier": 4,
+        "substrate": 2
+      },
+      "speech": {
+        "lexifier": 3,
+        "substrate": 0
+      },
+      "time": {
+        "lexifier": 4,
+        "substrate": 1
+      },
+      "tool": {
+        "lexifier": 1,
+        "substrate": 0
+      },
+      "weather": {
+        "lexifier": 4,
+        "substrate": 1
+      }
+    },
+    "fromLexifier": 178,
+    "fromSubstrate": 32,
+    "lexifierShare": 0.8476190476190476,
+    "openSyllableWordShare": 0.9095238095238095,
+    "substrateShare": 0.1523809523809524,
+    "substrateWeightUsed": 0.18,
+    "words": 210
+  },
+  "words": [
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0328",
+        "ipa": "ehipʼ",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 12,
+        "protoForm": "ahvibmo",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "finish",
+      "ipa": "ehi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "ehi",
+      "steps": [
+        "pʼ > p",
+        "final p lost"
+      ]
+    },
+    {
+      "domain": "time",
+      "from": {
+        "entry": "r0544",
+        "ipa": "ʔlo̞hla˥",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 15,
+        "protoForm": "korvorani",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "already",
+      "ipa": "ʔolohala",
+      "pos": "adv",
+      "source": "lexifier",
+      "spelling": "'olohala",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster ʔl",
+        "a epenthesis in the cluster hl"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0258",
+        "ipa": "ʔli",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 9,
+        "protoForm": "tir",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "go",
+      "ipa": "ʔili",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "'ili",
+      "steps": [
+        "i epenthesis in the cluster ʔl"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0118+INTENS@-3578",
+        "ipa": "hla",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 8,
+        "protoForm": "siearare",
+        "protoStage": "saetnde"
+      },
+      "gloss": "come",
+      "ipa": "hala",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "hala",
+      "steps": [
+        "a epenthesis in the cluster hl"
+      ]
+    },
+    {
+      "domain": "cognition",
+      "from": {
+        "entry": "r0595",
+        "ipa": "nla˥",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 7,
+        "protoForm": "narara",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "want",
+      "ipa": "nala",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "nala",
+      "steps": [
+        "a epenthesis in the cluster nl"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0702",
+        "ipa": "lalu˥ʔ",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 9,
+        "protoForm": "laʃuruka",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "stay",
+      "ipa": "lalu",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "lalu",
+      "steps": [
+        "final ʔ lost"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0100+INTENS",
+        "ipa": "lealepʼa˥",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 18,
+        "protoForm": "rerbhare",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "live",
+      "ipa": "lealepa",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "lealepa",
+      "steps": [
+        "pʼ > p"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0122+INTENS@-3492",
+        "ipa": "emlwo̞",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 12,
+        "protoForm": "he̞mro̞re",
+        "protoStage": "saetnde"
+      },
+      "gloss": "sit",
+      "ipa": "emolowo",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "emolowo",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster mlw",
+        "o epenthesis in the cluster mlw"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0136+INTENS",
+        "ipa": "hala˥",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 14,
+        "protoForm": "ʒasalere",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "give",
+      "ipa": "hala",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "hala",
+      "steps": []
+    },
+    {
+      "domain": "speech",
+      "from": {
+        "entry": "r0148",
+        "ipa": "ʔhaʔ",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 11,
+        "protoForm": "kifatri",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "say",
+      "ipa": "ʔaha",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "'aha",
+      "steps": [
+        "a epenthesis in the cluster ʔh",
+        "final ʔ lost"
+      ]
+    },
+    {
+      "domain": "perception",
+      "from": {
+        "entry": "r0120+INTENS",
+        "ipa": "ʔwealeʔuʔji˥",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 31,
+        "protoForm": "kuʒrenzukibire",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "see",
+      "ipa": "ʔewealeʔuʔiji",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "'eweale'u'iyi",
+      "steps": [
+        "e epenthesis in the cluster ʔw",
+        "i epenthesis in the cluster ʔj"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0076+INTENS@-4574",
+        "ipa": "mjo̞˥ʔ",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 5,
+        "protoForm": "mjo˥kre",
+        "protoStage": "saetnde"
+      },
+      "gloss": "eat",
+      "ipa": "mojo",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "moyo",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster mj",
+        "final ʔ lost"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0612+cmp:r0128+r0106",
+        "ipa": "ʔlahʔ",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 7,
+        "protoForm": "kəlafaŋk",
+        "protoStage": "saetnde"
+      },
+      "gloss": "sleep",
+      "ipa": "ʔala",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "'ala",
+      "steps": [
+        "a epenthesis in the cluster ʔl",
+        "final hʔ lost"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0084+INTENS@-4403",
+        "ipa": "hwo̞h",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 6,
+        "protoForm": "sawo̞fre",
+        "protoStage": "saetnde"
+      },
+      "gloss": "bite",
+      "ipa": "howo",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "howo",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster hw",
+        "final h lost"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0606",
+        "ipa": "pãnaraleʃaʃi",
+        "language": "mihkose-sursian",
+        "name": "Mihkose Sursian",
+        "parentSteps": 6,
+        "protoForm": "panralekaki",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "make",
+      "ipa": "panalaleʃaʃi",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "panalaleshashi",
+      "steps": [
+        "ã > a (length, nasality, tone lost)",
+        "r > l"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0299",
+        "ipa": "kumuriʃak",
+        "language": "mihkose-sursian",
+        "name": "Mihkose Sursian",
+        "parentSteps": 8,
+        "protoForm": "kosomurikak",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "take",
+      "ipa": "qumuliʃa",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "kumulisha",
+      "steps": [
+        "k > q",
+        "r > l",
+        "k > q",
+        "final q lost"
+      ]
+    },
+    {
+      "domain": "cognition",
+      "from": {
+        "entry": "r0121+INTENS@-1202",
+        "ipa": "trawafi",
+        "language": "mihkose-sursian",
+        "name": "Mihkose Sursian",
+        "parentSteps": 1,
+        "protoForm": "trawavi",
+        "protoStage": "mihkose-sursian"
+      },
+      "gloss": "know",
+      "ipa": "nalawaʃi",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "nalawashi",
+      "steps": [
+        "t > n",
+        "r > l",
+        "f > ʃ",
+        "a epenthesis in the cluster nl"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0023",
+        "ipa": "ʔo̞˥",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 9,
+        "protoForm": "kore",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "not",
+      "ipa": "ʔo",
+      "pos": "neg",
+      "source": "lexifier",
+      "spelling": "'o",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0009",
+        "ipa": "lwo̞",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 3,
+        "protoForm": "ro",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "that",
+      "ipa": "lowo",
+      "pos": "dem",
+      "source": "lexifier",
+      "spelling": "lowo",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster lw"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0017",
+        "ipa": "lje",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 8,
+        "protoForm": "rit͡ʃe",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "this",
+      "ipa": "leje",
+      "pos": "dem",
+      "source": "lexifier",
+      "spelling": "leye",
+      "steps": [
+        "e epenthesis in the cluster lj"
+      ]
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "cmp:r0012+r0006",
+        "ipa": "iʔa",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 1,
+        "protoForm": "ika",
+        "protoStage": "vestorian"
+      },
+      "gloss": "I",
+      "ipa": "iʔa",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "i'a",
+      "steps": []
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0015",
+        "ipa": "nlo̞",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 8,
+        "protoForm": "nilen",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "you (sg)",
+      "ipa": "nolo",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "nolo",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster nl"
+      ]
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0016",
+        "ipa": "lã",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 11,
+        "protoForm": "ranbon",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "he",
+      "ipa": "la",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "la",
+      "steps": [
+        "ã > a (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0012",
+        "ipa": "i",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 7,
+        "protoForm": "jin",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "we",
+      "ipa": "i",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "i",
+      "steps": []
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "cmp:r0012+r0003",
+        "ipa": "iʔi˥",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 1,
+        "protoForm": "iki˥",
+        "protoStage": "sianan"
+      },
+      "gloss": "you (pl)",
+      "ipa": "iʔi",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "i'i",
+      "steps": []
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0022",
+        "ipa": "nlwo̞",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 9,
+        "protoForm": "nravavaom",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "they",
+      "ipa": "nolowo",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "nolowo",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster nlw",
+        "o epenthesis in the cluster nlw"
+      ]
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0036+DIM@-5258",
+        "ipa": "i˥lh",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 3,
+        "protoForm": "i˥lfu",
+        "protoStage": "saetnde"
+      },
+      "gloss": "woman",
+      "ipa": "il",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "il",
+      "steps": [
+        "final h lost"
+      ]
+    },
+    {
+      "domain": "society",
+      "from": {
+        "entry": "loan:sim:areal:anymnan:mihkose-sursian:1600:r0675",
+        "ipa": "keniʃelip",
+        "language": "mihkose-sursian",
+        "name": "Mihkose Sursian",
+        "parentSteps": 0,
+        "protoForm": "keniʃelip",
+        "protoStage": "mihkose-sursian"
+      },
+      "gloss": "person",
+      "ipa": "qeniʃeli",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "kenisheli",
+      "steps": [
+        "k > q",
+        "final p lost"
+      ]
+    },
+    {
+      "domain": "kinship",
+      "from": {
+        "entry": "r0028+AUG@-5400",
+        "ipa": "neho̞˥",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 9,
+        "protoForm": "naɕoː˥",
+        "protoStage": "saetnde"
+      },
+      "gloss": "child",
+      "ipa": "neho",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "neho",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "cmp:r0241~animal+r0037",
+        "ipa": "nəha",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 3,
+        "protoForm": "nufa",
+        "protoStage": "southern-saetnde"
+      },
+      "gloss": "dog",
+      "ipa": "noha",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "noha",
+      "steps": [
+        "ə > o"
+      ]
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0038",
+        "ipa": "nu",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 7,
+        "protoForm": "nuŋri",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "fish",
+      "ipa": "nu",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "nu",
+      "steps": []
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "loan:h-006:r0129+DIM@-812",
+        "ipa": "eʔwo̞",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 1,
+        "protoForm": "eʔo̞",
+        "protoStage": "vestorian"
+      },
+      "gloss": "water",
+      "ipa": "eʔowo",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "e'owo",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster ʔw"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "cmp:loan:sim:areal:classical-bewilojega:saetnde:-500:r0167+cmp:r0146+r0162",
+        "ipa": "hhili",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 4,
+        "protoForm": "hihiri",
+        "protoStage": "vestorian"
+      },
+      "gloss": "fire",
+      "ipa": "hili",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "hili",
+      "steps": [
+        "hh > h"
+      ]
+    },
+    {
+      "domain": "dwelling",
+      "from": {
+        "entry": "r0254",
+        "ipa": "li˥",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 4,
+        "protoForm": "rihi",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "house",
+      "ipa": "li",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "li",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0033+ADJDIM@-5343",
+        "ipa": "ʔnwo̞",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 4,
+        "protoForm": "kino̞",
+        "protoStage": "saetnde"
+      },
+      "gloss": "big",
+      "ipa": "ʔonowo",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "'onowo",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster ʔnw",
+        "o epenthesis in the cluster ʔnw"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "loan:h-006:r0195",
+        "ipa": "ɳo̞˥hwo̞",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 2,
+        "protoForm": "ɳo˥ho̞",
+        "protoStage": "vestorian"
+      },
+      "gloss": "good",
+      "ipa": "ɳohowo",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "nohowo",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "o̞ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster hw"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:r0626+cmp:r0033+r0046+ADJDIM@208",
+        "ipa": "ʔetʼlwo̞ni",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 4,
+        "protoForm": "kətʼlwo̞ni",
+        "protoStage": "sianan"
+      },
+      "gloss": "small",
+      "ipa": "ʔenolowoni",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "'enolowoni",
+      "steps": [
+        "tʼ > n",
+        "o̞ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster nlw",
+        "o epenthesis in the cluster nlw"
+      ]
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0229~bird",
+        "ipa": "la˥ʔ",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 5,
+        "protoForm": "ratu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "bird",
+      "ipa": "la",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "la",
+      "steps": [
+        "final ʔ lost"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0208",
+        "ipa": "hi˥ʔ",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 10,
+        "protoForm": "suhita",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "and",
+      "ipa": "hi",
+      "pos": "conj",
+      "source": "lexifier",
+      "spelling": "hi",
+      "steps": [
+        "final ʔ lost"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "cmp:r0216+r0206",
+        "ipa": "hlahwo̞",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 2,
+        "protoForm": "frafwo̞",
+        "protoStage": "sianan"
+      },
+      "gloss": "in",
+      "ipa": "halahowo",
+      "pos": "adp",
+      "source": "lexifier",
+      "spelling": "halahowo",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "a epenthesis in the cluster hl",
+        "o epenthesis in the cluster hw"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0210",
+        "ipa": "ʔhmaʔhje",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 19,
+        "protoForm": "kvomaaksinezaz",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "at",
+      "ipa": "ʔahamaʔeheje",
+      "pos": "adp",
+      "source": "lexifier",
+      "spelling": "'ahama'eheye",
+      "steps": [
+        "a epenthesis in the cluster ʔhm",
+        "a epenthesis in the cluster ʔhm",
+        "e epenthesis in the cluster ʔhj",
+        "e epenthesis in the cluster ʔhj"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0220",
+        "ipa": "nũmawimu",
+        "language": "mihkose-sursian",
+        "name": "Mihkose Sursian",
+        "parentSteps": 3,
+        "protoForm": "numwimo",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "with",
+      "ipa": "numawimu",
+      "pos": "adp",
+      "source": "substrate",
+      "spelling": "numawimu",
+      "steps": [
+        "ũ > u (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0734",
+        "ipa": "leʔeʔo̞˥",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 15,
+        "protoForm": "laktori",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "for",
+      "ipa": "leʔeʔo",
+      "pos": "adp",
+      "source": "lexifier",
+      "spelling": "le'e'o",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0005",
+        "ipa": "ʔwo̞",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 7,
+        "protoForm": "kod",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "who",
+      "ipa": "ʔowo",
+      "pos": "interrog",
+      "source": "lexifier",
+      "spelling": "'owo",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster ʔw"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0019",
+        "ipa": "ʔlawi˥",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 18,
+        "protoForm": "tanrerawira",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "what",
+      "ipa": "ʔalawi",
+      "pos": "interrog",
+      "source": "lexifier",
+      "spelling": "'alawi",
+      "steps": [
+        "a epenthesis in the cluster ʔl"
+      ]
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0021",
+        "ipa": "la˥",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 9,
+        "protoForm": "raren",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "where",
+      "ipa": "la",
+      "pos": "interrog",
+      "source": "lexifier",
+      "spelling": "la",
+      "steps": []
+    },
+    {
+      "domain": "time",
+      "from": {
+        "entry": "r0002",
+        "ipa": "tʼhlipʼ",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 17,
+        "protoForm": "dd͡ʒiribri",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "when",
+      "ipa": "nihili",
+      "pos": "interrog",
+      "source": "lexifier",
+      "spelling": "nihili",
+      "steps": [
+        "tʼ > n",
+        "pʼ > p",
+        "i epenthesis in the cluster nhl",
+        "i epenthesis in the cluster nhl",
+        "final p lost"
+      ]
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0000",
+        "ipa": "ʔwo̞h",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 8,
+        "protoForm": "toʃ",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "here",
+      "ipa": "ʔowo",
+      "pos": "adv",
+      "source": "lexifier",
+      "spelling": "'owo",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster ʔw",
+        "final h lost"
+      ]
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0001",
+        "ipa": "hla",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 6,
+        "protoForm": "valai",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "all",
+      "ipa": "hala",
+      "pos": "quant",
+      "source": "lexifier",
+      "spelling": "hala",
+      "steps": [
+        "a epenthesis in the cluster hl"
+      ]
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0010",
+        "ipa": "tʼeʔa",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 18,
+        "protoForm": "dotaŋra",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "four",
+      "ipa": "neʔa",
+      "pos": "num",
+      "source": "lexifier",
+      "spelling": "ne'a",
+      "steps": [
+        "tʼ > n"
+      ]
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0018",
+        "ipa": "li",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 0,
+        "protoForm": "li",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "many",
+      "ipa": "li",
+      "pos": "quant",
+      "source": "lexifier",
+      "spelling": "li",
+      "steps": []
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0029",
+        "ipa": "laʔ",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 15,
+        "protoForm": "levanzan",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "man (male)",
+      "ipa": "la",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "la",
+      "steps": [
+        "final ʔ lost"
+      ]
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0031",
+        "ipa": "pup",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 9,
+        "protoForm": "poavupavazas",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "five",
+      "ipa": "pu",
+      "pos": "num",
+      "source": "lexifier",
+      "spelling": "pu",
+      "steps": [
+        "final p lost"
+      ]
+    },
+    {
+      "domain": "kinship",
+      "from": {
+        "entry": "r0047",
+        "ipa": "leʔĩ˥",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 12,
+        "protoForm": "rikima",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "wife",
+      "ipa": "leʔi",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "le'i",
+      "steps": [
+        "ĩ > i (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0063+COLL",
+        "ipa": "tija",
+        "language": "mihkose-sursian",
+        "name": "Mihkose Sursian",
+        "parentSteps": 5,
+        "protoForm": "tisifa",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "grass",
+      "ipa": "nija",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "niya",
+      "steps": [
+        "t > n"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0060",
+        "ipa": "nena˥",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 11,
+        "protoForm": "niinari",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "eye",
+      "ipa": "nena",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "nena",
+      "steps": []
+    },
+    {
+      "domain": "food",
+      "from": {
+        "entry": "r0057+DIM",
+        "ipa": "ʃlakara",
+        "language": "mihkose-sursian",
+        "name": "Mihkose Sursian",
+        "parentSteps": 7,
+        "protoForm": "rikalkara",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "meat",
+      "ipa": "ʃalaqala",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "shalakala",
+      "steps": [
+        "k > q",
+        "r > l",
+        "a epenthesis in the cluster ʃl"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0078",
+        "ipa": "hje̞˥",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 12,
+        "protoForm": "voreha",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "spit",
+      "ipa": "heje",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "heye",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "e epenthesis in the cluster hj"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0087",
+        "ipa": "hlitʼ",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 11,
+        "protoForm": "dalidsa",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "breathe",
+      "ipa": "hilin",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "hilin",
+      "steps": [
+        "tʼ > n",
+        "i epenthesis in the cluster hl"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0094",
+        "ipa": "nena",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 13,
+        "protoForm": "nisnabo",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "vomit",
+      "ipa": "nena",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "nena",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0105",
+        "ipa": "pwi˥",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 6,
+        "protoForm": "puwini",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "hit",
+      "ipa": "piwi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "piwi",
+      "steps": [
+        "i epenthesis in the cluster pw"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0121",
+        "ipa": "haʔʔa",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 11,
+        "protoForm": "vatikazam",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "fight",
+      "ipa": "haʔa",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "ha'a",
+      "steps": [
+        "ʔʔ > ʔ"
+      ]
+    },
+    {
+      "domain": "cognition",
+      "from": {
+        "entry": "r0134",
+        "ipa": "pʼla",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 13,
+        "protoForm": "bhohrarah",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "count",
+      "ipa": "pala",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "pala",
+      "steps": [
+        "pʼ > p",
+        "a epenthesis in the cluster pl"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0139",
+        "ipa": "qlanih",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 12,
+        "protoForm": "qalanivre",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "rub",
+      "ipa": "qalani",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "kalani",
+      "steps": [
+        "a epenthesis in the cluster ql",
+        "final h lost"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0143",
+        "ipa": "pʼlala",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 17,
+        "protoForm": "baŋlarados",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "swell",
+      "ipa": "palala",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "palala",
+      "steps": [
+        "pʼ > p",
+        "a epenthesis in the cluster pl"
+      ]
+    },
+    {
+      "domain": "colour",
+      "from": {
+        "entry": "r0157",
+        "ipa": "maʔ",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 8,
+        "protoForm": "matouvo",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "white",
+      "ipa": "ma",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "ma",
+      "steps": [
+        "final ʔ lost"
+      ]
+    },
+    {
+      "domain": "weather",
+      "from": {
+        "entry": "r0158",
+        "ipa": "ljɜʔ",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 9,
+        "protoForm": "rikiva",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "rain",
+      "ipa": "laja",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "laya",
+      "steps": [
+        "ɜ > a",
+        "a epenthesis in the cluster lj",
+        "final ʔ lost"
+      ]
+    },
+    {
+      "domain": "colour",
+      "from": {
+        "entry": "r0170",
+        "ipa": "ipʔu˥p",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 10,
+        "protoForm": "ipriɡupu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "yellow",
+      "ipa": "ipuʔu",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "ipu'u",
+      "steps": [
+        "u epenthesis in the cluster pʔ",
+        "final p lost"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0204",
+        "ipa": "ha˥h",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 11,
+        "protoForm": "ʒafan",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "because",
+      "ipa": "ha",
+      "pos": "conj",
+      "source": "lexifier",
+      "spelling": "ha",
+      "steps": [
+        "final h lost"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0203",
+        "ipa": "lira",
+        "language": "mihkose-sursian",
+        "name": "Mihkose Sursian",
+        "parentSteps": 0,
+        "protoForm": "lira",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "if",
+      "ipa": "lila",
+      "pos": "conj",
+      "source": "substrate",
+      "spelling": "lila",
+      "steps": [
+        "r > l"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0239~tree",
+        "ipa": "ʔjo̞",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 6,
+        "protoForm": "tisao",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "tree",
+      "ipa": "ʔojo",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "'oyo",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster ʔj"
+      ]
+    },
+    {
+      "domain": "perception",
+      "from": {
+        "entry": "r0267~bad",
+        "ipa": "ʔeʔĩmla",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 20,
+        "protoForm": "ɡakismanlanea",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "bad",
+      "ipa": "ʔeʔimla",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "'e'imla",
+      "steps": [
+        "ĩ > i (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "loan:sim:areal:rterrider:saetnde:-800:r0227",
+        "ipa": "wehʔwa",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 6,
+        "protoForm": "wesikuha",
+        "protoStage": "saetnde"
+      },
+      "gloss": "animal",
+      "ipa": "wehaʔawa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "weha'awa",
+      "steps": [
+        "a epenthesis in the cluster hʔw",
+        "a epenthesis in the cluster hʔw"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0096+DIM~arm",
+        "ipa": "lje̞˥he",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 16,
+        "protoForm": "resnefu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "arm",
+      "ipa": "lejehe",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "leyehe",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "e epenthesis in the cluster lj"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "cmp:loan:sim:areal:classical-bewilojega:saetnde:-500:r0167+r0169+DIM@-2638",
+        "ipa": "hʔũɳh",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 6,
+        "protoForm": "hikuɳf",
+        "protoStage": "vestorian"
+      },
+      "gloss": "ash",
+      "ipa": "huʔuɳ",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "hu'un",
+      "steps": [
+        "ũ > u (length, nasality, tone lost)",
+        "u epenthesis in the cluster hʔ",
+        "final h lost"
+      ]
+    },
+    {
+      "domain": "kinship",
+      "from": {
+        "entry": "cmp:r0034+DIM@-5315+r0694",
+        "ipa": "ilhha",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "baby",
+      "ipa": "ilha",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ilha",
+      "steps": [
+        "hh > h"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "cmp:r0201+r0081+AUG@-861",
+        "ipa": "ʔa˥na",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 1,
+        "protoForm": "ka˥na",
+        "protoStage": "sianan"
+      },
+      "gloss": "back",
+      "ipa": "ʔana",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "'ana",
+      "steps": []
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0071+DIM@-4688",
+        "ipa": "ʔjɜh",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 6,
+        "protoForm": "kiifu",
+        "protoStage": "saetnde"
+      },
+      "gloss": "bark",
+      "ipa": "ʔaja",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "'aya",
+      "steps": [
+        "ɜ > a",
+        "a epenthesis in the cluster ʔj",
+        "final h lost"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0088+COLL",
+        "ipa": "hiʔʔjiʔ",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 24,
+        "protoForm": "vinzikentu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "belly",
+      "ipa": "hiʔiji",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "hi'iyi",
+      "steps": [
+        "ʔʔ > ʔ",
+        "i epenthesis in the cluster ʔj",
+        "final ʔ lost"
+      ]
+    },
+    {
+      "domain": "colour",
+      "from": {
+        "entry": "r0195+ADJDIM@-2040",
+        "ipa": "ʔleʔlaje",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 12,
+        "protoForm": "kirakealaθje̞",
+        "protoStage": "saetnde"
+      },
+      "gloss": "black",
+      "ipa": "ʔeleʔalaje",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "'ele'alaye",
+      "steps": [
+        "e epenthesis in the cluster ʔl",
+        "a epenthesis in the cluster ʔl"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0068+DIM@-2782",
+        "ipa": "alija",
+        "language": "mihkose-sursian",
+        "name": "Mihkose Sursian",
+        "parentSteps": 0,
+        "protoForm": "alija",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "blood",
+      "ipa": "alija",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "aliya",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0085+INTENS@-4375",
+        "ipa": "tʼle",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 7,
+        "protoForm": "d͡ʒe̞re",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "blow",
+      "ipa": "nele",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "nele",
+      "steps": [
+        "tʼ > n",
+        "e epenthesis in the cluster nl"
+      ]
+    },
+    {
+      "domain": "colour",
+      "from": {
+        "entry": "r0195+ADJDIM@-2040~blue",
+        "ipa": "ʔleʔlaje",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 12,
+        "protoForm": "kirakealaθje̞",
+        "protoStage": "saetnde"
+      },
+      "gloss": "blue",
+      "ipa": "ʔeleʔalaje",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "'ele'alaye",
+      "steps": [
+        "e epenthesis in the cluster ʔl",
+        "a epenthesis in the cluster ʔl"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0053+AUG@-165",
+        "ipa": "nealjeʔ",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 4,
+        "protoForm": "nəljeʔ",
+        "protoStage": "sianan"
+      },
+      "gloss": "bone",
+      "ipa": "nealje",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "nealye",
+      "steps": [
+        "final ʔ lost"
+      ]
+    },
+    {
+      "domain": "kinship",
+      "from": {
+        "entry": "cmp:r0044+ADJZ+r0682",
+        "ipa": "ʔajela",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "boy",
+      "ipa": "ʔajela",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "'ayela",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0089+DIM@-4318",
+        "ipa": "hwo̞he",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 9,
+        "protoForm": "so̞fu",
+        "protoStage": "saetnde"
+      },
+      "gloss": "breast",
+      "ipa": "howohe",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "howohe",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster hw"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0164",
+        "ipa": "nuwũ",
+        "language": "mihkose-sursian",
+        "name": "Mihkose Sursian",
+        "parentSteps": 3,
+        "protoForm": "nowun",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "burn",
+      "ipa": "nuwu",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "nuwu",
+      "steps": [
+        "ũ > u (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0112+CAUS+r0608",
+        "ipa": "ljeʔljɜ",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "close",
+      "ipa": "lejeʔalaja",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "leye'alaya",
+      "steps": [
+        "ɜ > a",
+        "e epenthesis in the cluster lj",
+        "a epenthesis in the cluster ʔlj",
+        "a epenthesis in the cluster ʔlj"
+      ]
+    },
+    {
+      "domain": "weather",
+      "from": {
+        "entry": "loan:sim:superstrate:onphellan:mihkose-sursian:1300:r0172+DIM@-389",
+        "ipa": "nijit",
+        "language": "mihkose-sursian",
+        "name": "Mihkose Sursian",
+        "parentSteps": 0,
+        "protoForm": "nijit",
+        "protoStage": "mihkose-sursian"
+      },
+      "gloss": "cloud",
+      "ipa": "nijin",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "niyin",
+      "steps": [
+        "t > n"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:r0747+r0194+ADJDIM@-2068",
+        "ipa": "maʔlwo̞",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 1,
+        "protoForm": "maklwo̞",
+        "protoStage": "sianan"
+      },
+      "gloss": "cold",
+      "ipa": "maʔolowo",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "ma'olowo",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster ʔlw",
+        "o epenthesis in the cluster ʔlw"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:r0046+r0190",
+        "ipa": "iʔje̞˥ʔ",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 1,
+        "protoForm": "ikje̞˥k",
+        "protoStage": "saetnde"
+      },
+      "gloss": "correct",
+      "ipa": "iʔeje",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "i'eye",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "e epenthesis in the cluster ʔj",
+        "final ʔ lost"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0116+INTENS@-3634",
+        "ipa": "tʼulilm",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 5,
+        "protoForm": "ɗulailmre",
+        "protoStage": "saetnde"
+      },
+      "gloss": "cut",
+      "ipa": "nulil",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "nulil",
+      "steps": [
+        "tʼ > n",
+        "final m lost"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:r0043+ADJDIM@-236+r0747",
+        "ipa": "ʔlwema",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "dangerous",
+      "ipa": "ʔelewema",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "'elewema",
+      "steps": [
+        "e epenthesis in the cluster ʔlw",
+        "e epenthesis in the cluster ʔlw"
+      ]
+    },
+    {
+      "domain": "time",
+      "from": {
+        "entry": "loan:sim:areal:classical-bewilojega:saetnde:-400:r0183",
+        "ipa": "pupeweal",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 6,
+        "protoForm": "pupewili",
+        "protoStage": "saetnde"
+      },
+      "gloss": "day",
+      "ipa": "pupeweal",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "pupeweal",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "loan:h-006:r0123",
+        "ipa": "tʼwo̞",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 1,
+        "protoForm": "tʼo̞",
+        "protoStage": "vestorian"
+      },
+      "gloss": "die",
+      "ipa": "nowo",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "nowo",
+      "steps": [
+        "tʼ > n",
+        "o̞ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster nw"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:r0176+ADJDIM+r0723",
+        "ipa": "ʔnuhi",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "different",
+      "ipa": "ʔunuhi",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "'unuhi",
+      "steps": [
+        "u epenthesis in the cluster ʔn"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0612+r0115+INTENS",
+        "ipa": "ʔlahu˥",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 3,
+        "protoForm": "kəlafu˥",
+        "protoStage": "saetnde"
+      },
+      "gloss": "dig",
+      "ipa": "ʔalahu",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "'alahu",
+      "steps": [
+        "a epenthesis in the cluster ʔl"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:r0727+r0183+ADJDIM@-2353",
+        "ipa": "laʔmaʔ",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 1,
+        "protoForm": "lakmak",
+        "protoStage": "sianan"
+      },
+      "gloss": "dirty",
+      "ipa": "laʔama",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "la'ama",
+      "steps": [
+        "a epenthesis in the cluster ʔm",
+        "final ʔ lost"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0082",
+        "ipa": "faja",
+        "language": "mihkose-sursian",
+        "name": "Mihkose Sursian",
+        "parentSteps": 1,
+        "protoForm": "vaja",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "drink",
+      "ipa": "ʃaja",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "shaya",
+      "steps": [
+        "f > ʃ"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:cmp:r0033+r0046+r0177+ADJDIM",
+        "ipa": "niʔ",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 3,
+        "protoForm": "nikjə",
+        "protoStage": "southern-saetnde"
+      },
+      "gloss": "dry",
+      "ipa": "ni",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "ni",
+      "steps": [
+        "final ʔ lost"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0192+ADJDIM",
+        "ipa": "ʔa",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 7,
+        "protoForm": "tihaza",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "dull",
+      "ipa": "ʔa",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "'a",
+      "steps": []
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "loan:sim:superstrate:onphellan:mihkose-sursian:1300:r0153+COLL",
+        "ipa": "kjal",
+        "language": "mihkose-sursian",
+        "name": "Mihkose Sursian",
+        "parentSteps": 0,
+        "protoForm": "kjal",
+        "protoStage": "mihkose-sursian"
+      },
+      "gloss": "dust",
+      "ipa": "qajal",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "kayal",
+      "steps": [
+        "k > q",
+        "a epenthesis in the cluster qj"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0065+DIM",
+        "ipa": "la˥h",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 10,
+        "protoForm": "roʃafu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "ear",
+      "ipa": "la",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "la",
+      "steps": [
+        "final h lost"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "cmp:loan:sim:areal:classical-bewilojega:saetnde:-500:r0167+r0171+DIM@-2609",
+        "ipa": "hilp",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 1,
+        "protoForm": "hila˥p",
+        "protoStage": "sianan"
+      },
+      "gloss": "earth",
+      "ipa": "hil",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "hil",
+      "steps": [
+        "final p lost"
+      ]
+    },
+    {
+      "domain": "food",
+      "from": {
+        "entry": "r0054+AUG",
+        "ipa": "naluru",
+        "language": "mihkose-sursian",
+        "name": "Mihkose Sursian",
+        "parentSteps": 2,
+        "protoForm": "nloru",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "egg",
+      "ipa": "nalulu",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "nalulu",
+      "steps": [
+        "r > l"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "cmp:r0537+r0129+INTENS@-3321",
+        "ipa": "hlapʼ",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 5,
+        "protoForm": "ɕlapʼamrə",
+        "protoStage": "southern-saetnde"
+      },
+      "gloss": "fall",
+      "ipa": "hala",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "hala",
+      "steps": [
+        "pʼ > p",
+        "a epenthesis in the cluster hl",
+        "final p lost"
+      ]
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0179",
+        "ipa": "fak",
+        "language": "mihkose-sursian",
+        "name": "Mihkose Sursian",
+        "parentSteps": 6,
+        "protoForm": "vaθok",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "far",
+      "ipa": "ʃa",
+      "pos": "adj",
+      "source": "substrate",
+      "spelling": "sha",
+      "steps": [
+        "f > ʃ",
+        "k > q",
+        "final q lost"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0062+AUG@-226",
+        "ipa": "nehwo̞ʔ",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 7,
+        "protoForm": "nəho̞kəf",
+        "protoStage": "vestorian"
+      },
+      "gloss": "fat",
+      "ipa": "nehowo",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "nehowo",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster hw",
+        "final ʔ lost"
+      ]
+    },
+    {
+      "domain": "kinship",
+      "from": {
+        "entry": "r0027+DIM",
+        "ipa": "lehãmpo̞˥h",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 21,
+        "protoForm": "raferunpofu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "father",
+      "ipa": "lehampo",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "lehampo",
+      "steps": [
+        "ã > a (length, nasality, tone lost)",
+        "o̞ > o (length, nasality, tone lost)",
+        "final h lost"
+      ]
+    },
+    {
+      "domain": "cognition",
+      "from": {
+        "entry": "cmp:r0594+r0124+INTENS@-3464",
+        "ipa": "ʔupʼ",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 4,
+        "protoForm": "kupʼjərə",
+        "protoStage": "southern-saetnde"
+      },
+      "gloss": "fear",
+      "ipa": "ʔu",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "'u",
+      "steps": [
+        "pʼ > p",
+        "final p lost"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0054+DIM@-4945",
+        "ipa": "ʔli˥lh",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 6,
+        "protoForm": "kari˥lfu",
+        "protoStage": "saetnde"
+      },
+      "gloss": "feather",
+      "ipa": "ʔilil",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "'ilil",
+      "steps": [
+        "i epenthesis in the cluster ʔl",
+        "final h lost"
+      ]
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "cmp:r0018+cmp:r0014+r0024",
+        "ipa": "lhi",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 3,
+        "protoForm": "lihi",
+        "protoStage": "vestorian"
+      },
+      "gloss": "few",
+      "ipa": "lihi",
+      "pos": "quant",
+      "source": "lexifier",
+      "spelling": "lihi",
+      "steps": [
+        "i epenthesis in the cluster lh"
+      ]
+    },
+    {
+      "domain": "cognition",
+      "from": {
+        "entry": "cmp:r0134+r0604",
+        "ipa": "pʼlaha",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "find",
+      "ipa": "palaha",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "palaha",
+      "steps": [
+        "pʼ > p",
+        "a epenthesis in the cluster pl"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "cmp:r0089+PLACE+r0098+DIM@-4090",
+        "ipa": "ho̞˥hli˥h",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "fingernail",
+      "ipa": "hohili",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "hohili",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "i epenthesis in the cluster hl",
+        "final h lost"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "cmp:r0542+r0149+INTENS@-2979",
+        "ipa": "ʔipʼla",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 2,
+        "protoForm": "kipʼra",
+        "protoStage": "sianan"
+      },
+      "gloss": "float",
+      "ipa": "ʔipala",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "'ipala",
+      "steps": [
+        "pʼ > p",
+        "a epenthesis in the cluster pl"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0141+INTENS",
+        "ipa": "hana˥",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 11,
+        "protoForm": "vavoŋare",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "flow",
+      "ipa": "hana",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "hana",
+      "steps": []
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "cmp:r0051+r0072+AUG@-74",
+        "ipa": "nehluwo̞",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 4,
+        "protoForm": "nəɕluwo̞",
+        "protoStage": "sianan"
+      },
+      "gloss": "flower",
+      "ipa": "nehuluwo",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "nehuluwo",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "u epenthesis in the cluster hl"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "cmp:r0542+cmp:r0537+r0108+INTENS",
+        "ipa": "ʔihlala˥",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 3,
+        "protoForm": "kiɕlara˥",
+        "protoStage": "sianan"
+      },
+      "gloss": "fly",
+      "ipa": "ʔihalala",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "'ihalala",
+      "steps": [
+        "a epenthesis in the cluster hl"
+      ]
+    },
+    {
+      "domain": "weather",
+      "from": {
+        "entry": "cmp:r0501+r0150",
+        "ipa": "uhje",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 3,
+        "protoForm": "ufəje̞",
+        "protoStage": "saetnde"
+      },
+      "gloss": "fog",
+      "ipa": "uheje",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "uheye",
+      "steps": [
+        "e epenthesis in the cluster hj"
+      ]
+    },
+    {
+      "domain": "food",
+      "from": {
+        "entry": "cmp:r0029+ADJZ+r0660",
+        "ipa": "leʔa˥ha",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "food",
+      "ipa": "leʔaha",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "le'aha",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0082+DIM@-4460",
+        "ipa": "ʔlo̞˥h",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 9,
+        "protoForm": "kearo˥hfu",
+        "protoStage": "saetnde"
+      },
+      "gloss": "foot",
+      "ipa": "ʔolo",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "'olo",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster ʔl",
+        "final h lost"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0062+DIM",
+        "ipa": "mrawa",
+        "language": "mihkose-sursian",
+        "name": "Mihkose Sursian",
+        "parentSteps": 9,
+        "protoForm": "morveθa",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "forest",
+      "ipa": "malawa",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "malawa",
+      "steps": [
+        "r > l",
+        "a epenthesis in the cluster ml"
+      ]
+    },
+    {
+      "domain": "weather",
+      "from": {
+        "entry": "r0132+INTENS@-3264",
+        "ipa": "nle",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 6,
+        "protoForm": "ne̞hre",
+        "protoStage": "saetnde"
+      },
+      "gloss": "freeze",
+      "ipa": "nele",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "nele",
+      "steps": [
+        "e epenthesis in the cluster nl"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0059+AUG",
+        "ipa": "nlja˥ʔ",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 10,
+        "protoForm": "narjatir",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "fruit",
+      "ipa": "nalaja",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "nalaya",
+      "steps": [
+        "a epenthesis in the cluster nlj",
+        "a epenthesis in the cluster nlj",
+        "final ʔ lost"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0190+ADJDIM@921",
+        "ipa": "iʃiʃa",
+        "language": "mihkose-sursian",
+        "name": "Mihkose Sursian",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "full",
+      "ipa": "iʃiʃa",
+      "pos": "adj",
+      "source": "substrate",
+      "spelling": "ishisha",
+      "steps": []
+    },
+    {
+      "domain": "society",
+      "from": {
+        "entry": "cmp:r0202+r0691",
+        "ipa": "majẽ̞˥ʔaʔ",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "game",
+      "ipa": "majeʔa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "maye'a",
+      "steps": [
+        "ẽ̞ > e (length, nasality, tone lost)",
+        "final ʔ lost"
+      ]
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0239",
+        "ipa": "daʃi",
+        "language": "mihkose-sursian",
+        "name": "Mihkose Sursian",
+        "parentSteps": 4,
+        "protoForm": "daki",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "goat",
+      "ipa": "naʃi",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "nashi",
+      "steps": [
+        "d > n"
+      ]
+    },
+    {
+      "domain": "colour",
+      "from": {
+        "entry": "r0195+ADJDIM@-2040~green",
+        "ipa": "ʔleʔlaje",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 12,
+        "protoForm": "kirakealaθje̞",
+        "protoStage": "saetnde"
+      },
+      "gloss": "green",
+      "ipa": "ʔeleʔalaje",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "'ele'alaye",
+      "steps": [
+        "e epenthesis in the cluster ʔl",
+        "a epenthesis in the cluster ʔl"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "cmp:r0215+r0099+DIM@-4062",
+        "ipa": "ʔʔi˥h",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 5,
+        "protoForm": "kuki˥f",
+        "protoStage": "vestorian"
+      },
+      "gloss": "guts",
+      "ipa": "ʔi",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "'i",
+      "steps": [
+        "ʔʔ > ʔ",
+        "final h lost"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0070+AUG",
+        "ipa": "nũ˥",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 11,
+        "protoForm": "navurmin",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "hair",
+      "ipa": "nu",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "nu",
+      "steps": [
+        "ũ > u (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0096+DIM",
+        "ipa": "lje̞˥he",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 16,
+        "protoForm": "resnefu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "hand",
+      "ipa": "lejehe",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "leyehe",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "e epenthesis in the cluster lj"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:r0284+loan:h-006:r0704",
+        "ipa": "pʼwo̞ɕa",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "happy",
+      "ipa": "powoɕa",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "powosha",
+      "steps": [
+        "pʼ > p",
+        "o̞ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster pw"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "cmp:r0065+AUG+r0067",
+        "ipa": "nlo̞lʔ",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 1,
+        "protoForm": "nlo̞la˥ʔ",
+        "protoStage": "sianan"
+      },
+      "gloss": "head",
+      "ipa": "nolol",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "nolol",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster nl",
+        "final ʔ lost"
+      ]
+    },
+    {
+      "domain": "perception",
+      "from": {
+        "entry": "r0117+INTENS@-3606",
+        "ipa": "hĩmp",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 5,
+        "protoForm": "ɕimpre",
+        "protoStage": "saetnde"
+      },
+      "gloss": "hear",
+      "ipa": "him",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "him",
+      "steps": [
+        "ĩ > i (length, nasality, tone lost)",
+        "final p lost"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0086+AUG@-155",
+        "ipa": "neala",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 5,
+        "protoForm": "nəra",
+        "protoStage": "sianan"
+      },
+      "gloss": "heart",
+      "ipa": "neala",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "neala",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:cmp:r0288+r0025+r0030+ADJDIM@-972",
+        "ipa": "ʃhaʔi˥",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 1,
+        "protoForm": "ʃəhaʔi˥",
+        "protoStage": "sianan"
+      },
+      "gloss": "heavy",
+      "ipa": "ʃahaʔi",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "shaha'i",
+      "steps": [
+        "a epenthesis in the cluster ʃh"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0612+r0130",
+        "ipa": "ʔlala˥",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 3,
+        "protoForm": "kəlara˥",
+        "protoStage": "southern-saetnde"
+      },
+      "gloss": "hold",
+      "ipa": "ʔalala",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "'alala",
+      "steps": [
+        "a epenthesis in the cluster ʔl"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0053+COLL",
+        "ipa": "wu",
+        "language": "mihkose-sursian",
+        "name": "Mihkose Sursian",
+        "parentSteps": 4,
+        "protoForm": "wofa",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "horn",
+      "ipa": "wu",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "wu",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:r0276~weak+r0727",
+        "ipa": "pa˥la",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "hot",
+      "ipa": "pala",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "pala",
+      "steps": []
+    },
+    {
+      "domain": "time",
+      "from": {
+        "entry": "r0672",
+        "ipa": "ɡũni",
+        "language": "mihkose-sursian",
+        "name": "Mihkose Sursian",
+        "parentSteps": 6,
+        "protoForm": "rikunni",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "hour",
+      "ipa": "quni",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "kuni",
+      "steps": [
+        "ɡ > q",
+        "ũ > u (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "cmp:r0005+r0004",
+        "ipa": "ʔwo̞ha",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 2,
+        "protoForm": "ko̞ha",
+        "protoStage": "vestorian"
+      },
+      "gloss": "how",
+      "ipa": "ʔowoha",
+      "pos": "interrog",
+      "source": "lexifier",
+      "spelling": "'owoha",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster ʔw"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0612+r0123",
+        "ipa": "ʔlah",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 4,
+        "protoForm": "kəlafo̞l",
+        "protoStage": "saetnde"
+      },
+      "gloss": "hunt",
+      "ipa": "ʔala",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "'ala",
+      "steps": [
+        "a epenthesis in the cluster ʔl",
+        "final h lost"
+      ]
+    },
+    {
+      "domain": "kinship",
+      "from": {
+        "entry": "r0044+DIM@-5144",
+        "ipa": "ʔah",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 4,
+        "protoForm": "kafu",
+        "protoStage": "saetnde"
+      },
+      "gloss": "husband",
+      "ipa": "ʔa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "'a",
+      "steps": [
+        "final h lost"
+      ]
+    },
+    {
+      "domain": "weather",
+      "from": {
+        "entry": "cmp:r0501+r0156+DIM",
+        "ipa": "uʔlo̞˥h",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 2,
+        "protoForm": "uklo̞˥f",
+        "protoStage": "sianan"
+      },
+      "gloss": "ice",
+      "ipa": "uʔolo",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "u'olo",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster ʔl",
+        "final h lost"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0612+r0119+INTENS@-3549",
+        "ipa": "ʔlajl",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 4,
+        "protoForm": "kəlaje̞rə",
+        "protoStage": "saetnde"
+      },
+      "gloss": "kill",
+      "ipa": "ʔalaj",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "'alay",
+      "steps": [
+        "a epenthesis in the cluster ʔl",
+        "final l lost"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0083+DIM@-4432",
+        "ipa": "pʼjeʔ",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 9,
+        "protoForm": "ɓaːje̞ke̞sfu",
+        "protoStage": "saetnde"
+      },
+      "gloss": "knee",
+      "ipa": "peje",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "peye",
+      "steps": [
+        "pʼ > p",
+        "e epenthesis in the cluster pj",
+        "final ʔ lost"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "cmp:cmp:r0673+r0151+AUG@-2951+loan:sim:areal:classical-bewilojega:saetnde:-500:r0167",
+        "ipa": "ĩnjɜhhi",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "lake",
+      "ipa": "injahi",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "inyahi",
+      "steps": [
+        "ĩ > i (length, nasality, tone lost)",
+        "ɜ > a",
+        "hh > h"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0090+INTENS@-4290",
+        "ipa": "hãmp",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 5,
+        "protoForm": "sampre",
+        "protoStage": "saetnde"
+      },
+      "gloss": "laugh",
+      "ipa": "ham",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "ham",
+      "steps": [
+        "ã > a (length, nasality, tone lost)",
+        "final p lost"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0066+DIM@-4774",
+        "ipa": "hiih",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 4,
+        "protoForm": "siifu",
+        "protoStage": "saetnde"
+      },
+      "gloss": "leaf",
+      "ipa": "hii",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "hii",
+      "steps": [
+        "final h lost"
+      ]
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0192",
+        "ipa": "kii",
+        "language": "mihkose-sursian",
+        "name": "Mihkose Sursian",
+        "parentSteps": 1,
+        "protoForm": "kivi",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "left (side)",
+      "ipa": "qii",
+      "pos": "adj",
+      "source": "substrate",
+      "spelling": "kii",
+      "steps": [
+        "k > q"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0075+COLL",
+        "ipa": "ʔlwo̞ʔ",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 10,
+        "protoForm": "tadoltu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "leg",
+      "ipa": "ʔolowo",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "'olowo",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster ʔlw",
+        "o epenthesis in the cluster ʔlw",
+        "final ʔ lost"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "cmp:r0108+r0103",
+        "ipa": "lawo̞",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 7,
+        "protoForm": "θearano̞",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "lie (down)",
+      "ipa": "lawo",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "lawo",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0093+DIM",
+        "ipa": "hja˥h",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 11,
+        "protoForm": "zidafu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "liver",
+      "ipa": "haja",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "haya",
+      "steps": [
+        "a epenthesis in the cluster hj",
+        "final h lost"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0048+ADJDIM@-5059",
+        "ipa": "ʔnla",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 4,
+        "protoForm": "kinra",
+        "protoStage": "saetnde"
+      },
+      "gloss": "long",
+      "ipa": "ʔanala",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "'anala",
+      "steps": [
+        "a epenthesis in the cluster ʔnl",
+        "a epenthesis in the cluster ʔnl"
+      ]
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "cmp:r0227+r0048",
+        "ipa": "ruki",
+        "language": "mihkose-sursian",
+        "name": "Mihkose Sursian",
+        "parentSteps": 1,
+        "protoForm": "roki",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "louse",
+      "ipa": "luqi",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "luki",
+      "steps": [
+        "r > l",
+        "k > q"
+      ]
+    },
+    {
+      "domain": "cognition",
+      "from": {
+        "entry": "cmp:r0134+r0594",
+        "ipa": "pʼlaʔu",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "love",
+      "ipa": "palaʔu",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "pala'u",
+      "steps": [
+        "pʼ > p",
+        "a epenthesis in the cluster pl"
+      ]
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0042+AUG@-935",
+        "ipa": "neʔeʔhwo̞",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 8,
+        "protoForm": "nəkəkso̞",
+        "protoStage": "southern-saetnde"
+      },
+      "gloss": "man (human)",
+      "ipa": "neʔeʔohowo",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ne'e'ohowo",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster ʔhw",
+        "o epenthesis in the cluster ʔhw"
+      ]
+    },
+    {
+      "domain": "food",
+      "from": {
+        "entry": "cmp:cmp:r0288+r0025+r0665",
+        "ipa": "ʃəhahla",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "meal",
+      "ipa": "ʃohahala",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "shohahala",
+      "steps": [
+        "ə > o",
+        "a epenthesis in the cluster hl"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "loan:sim:superstrate:anymnan:mihkose-sursian:1500:r0133+AUG",
+        "ipa": "mut",
+        "language": "mihkose-sursian",
+        "name": "Mihkose Sursian",
+        "parentSteps": 0,
+        "protoForm": "mut",
+        "protoStage": "mihkose-sursian"
+      },
+      "gloss": "moon",
+      "ipa": "mun",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "mun",
+      "steps": [
+        "t > n"
+      ]
+    },
+    {
+      "domain": "kinship",
+      "from": {
+        "entry": "r0034+DIM@-5315",
+        "ipa": "ilh",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 5,
+        "protoForm": "hile̞hfu",
+        "protoStage": "saetnde"
+      },
+      "gloss": "mother",
+      "ipa": "il",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "il",
+      "steps": [
+        "final h lost"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0159+DIM@-2837",
+        "ipa": "ʔmjeh",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 6,
+        "protoForm": "kamje̞fu",
+        "protoStage": "saetnde"
+      },
+      "gloss": "mountain",
+      "ipa": "ʔemeje",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "'emeye",
+      "steps": [
+        "e epenthesis in the cluster ʔmj",
+        "e epenthesis in the cluster ʔmj",
+        "final h lost"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0093",
+        "ipa": "ak",
+        "language": "mihkose-sursian",
+        "name": "Mihkose Sursian",
+        "parentSteps": 2,
+        "protoForm": "sak",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "mouth",
+      "ipa": "a",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "a",
+      "steps": [
+        "k > q",
+        "final q lost"
+      ]
+    },
+    {
+      "domain": "speech",
+      "from": {
+        "entry": "cmp:r0558+r0218+DIM@-1897",
+        "ipa": "hlupʼ",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 3,
+        "protoForm": "hlupʼa˥f",
+        "protoStage": "vestorian"
+      },
+      "gloss": "name",
+      "ipa": "hulu",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "hulu",
+      "steps": [
+        "pʼ > p",
+        "u epenthesis in the cluster hl",
+        "final p lost"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:r0642+r0045+ADJDIM@-5116",
+        "ipa": "ljejʔi",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 1,
+        "protoForm": "ljejeʔi",
+        "protoStage": "sianan"
+      },
+      "gloss": "narrow",
+      "ipa": "lejejʔi",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "leyey'i",
+      "steps": [
+        "e epenthesis in the cluster lj"
+      ]
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0179+ADJDIM",
+        "ipa": "ʔlo̞lji˥ʔ",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 17,
+        "protoForm": "tiarorslisiki",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "near",
+      "ipa": "ʔololji",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "'ololyi",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster ʔl",
+        "final ʔ lost"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0095+DIM@-4176",
+        "ipa": "heʔjɜh",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 11,
+        "protoForm": "sikiufu",
+        "protoStage": "saetnde"
+      },
+      "gloss": "neck",
+      "ipa": "heʔaja",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "he'aya",
+      "steps": [
+        "ɜ > a",
+        "a epenthesis in the cluster ʔj",
+        "final h lost"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0186+ADJDIM@-2267",
+        "ipa": "ʔhepo̞˥l",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 9,
+        "protoForm": "kifupo˥l",
+        "protoStage": "saetnde"
+      },
+      "gloss": "new",
+      "ipa": "ʔehepol",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "'ehepol",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "e epenthesis in the cluster ʔh"
+      ]
+    },
+    {
+      "domain": "time",
+      "from": {
+        "entry": "r0198+DIM",
+        "ipa": "ʔeʔho̞˥he",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 21,
+        "protoForm": "toksaorfu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "night",
+      "ipa": "ʔeʔohohe",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "'e'ohohe",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster ʔh"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0055+DIM",
+        "ipa": "ʃe̞˥h",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 9,
+        "protoForm": "hefu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "nose",
+      "ipa": "ʃe",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "she",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "final h lost"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:r0626+cmp:r0324+r0182+ADJDIM@-2381",
+        "ipa": "tʼlwo̞ljeʔlu˥ʔ",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "old",
+      "ipa": "nolowoljeʔulu",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "nolowolye'ulu",
+      "steps": [
+        "tʼ > n",
+        "o̞ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster nlw",
+        "o epenthesis in the cluster nlw",
+        "u epenthesis in the cluster ʔl",
+        "final ʔ lost"
+      ]
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "cmp:r0007+r0014",
+        "ipa": "nahwo̞",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 1,
+        "protoForm": "naho̞",
+        "protoStage": "vestorian"
+      },
+      "gloss": "one",
+      "ipa": "nahowo",
+      "pos": "num",
+      "source": "lexifier",
+      "spelling": "nahowo",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster hw"
+      ]
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0011+ADJDIM",
+        "ipa": "ʔju˥ʔ",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 10,
+        "protoForm": "tisuter",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "other",
+      "ipa": "ʔuju",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "'uyu",
+      "steps": [
+        "u epenthesis in the cluster ʔj",
+        "final ʔ lost"
+      ]
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "cmp:r0032+COLL+AUG@-620+r0240",
+        "ipa": "nlaʔlaʔ",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "pig",
+      "ipa": "nalaʔala",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "nala'ala",
+      "steps": [
+        "a epenthesis in the cluster nl",
+        "a epenthesis in the cluster ʔl",
+        "final ʔ lost"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0125+INTENS@-3435",
+        "ipa": "hihh",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 6,
+        "protoForm": "sifisre",
+        "protoStage": "saetnde"
+      },
+      "gloss": "play",
+      "ipa": "hi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "hi",
+      "steps": [
+        "hh > h",
+        "final h lost"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0612+cmp:r0623+r0138",
+        "ipa": "ʔlahjaje",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 8,
+        "protoForm": "kəlafje̞rje̞",
+        "protoStage": "saetnde"
+      },
+      "gloss": "pull",
+      "ipa": "ʔalahajaje",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "'alahayaye",
+      "steps": [
+        "a epenthesis in the cluster ʔl",
+        "a epenthesis in the cluster hj"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0612+r0140",
+        "ipa": "ʔlahh",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 6,
+        "protoForm": "kəlafisf",
+        "protoStage": "saetnde"
+      },
+      "gloss": "push",
+      "ipa": "ʔala",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "'ala",
+      "steps": [
+        "hh > h",
+        "a epenthesis in the cluster ʔl",
+        "final h lost"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:r0033+ADJDIM@-5343+r0742",
+        "ipa": "ʔnwo̞ha",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "quiet",
+      "ipa": "ʔonowoha",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "'onowoha",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster ʔnw",
+        "o epenthesis in the cluster ʔnw"
+      ]
+    },
+    {
+      "domain": "colour",
+      "from": {
+        "entry": "r0154+ADJDIM@-2894",
+        "ipa": "ʔhu",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 4,
+        "protoForm": "kisu",
+        "protoStage": "saetnde"
+      },
+      "gloss": "red",
+      "ipa": "ʔuhu",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "'uhu",
+      "steps": [
+        "u epenthesis in the cluster ʔh"
+      ]
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "loan:h-006:r0189",
+        "ipa": "wuʔa",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 0,
+        "protoForm": "wuʔa",
+        "protoStage": "vestorian"
+      },
+      "gloss": "right (side)",
+      "ipa": "wuʔa",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "wu'a",
+      "steps": []
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "loan:sim:superstrate:anymnan:mihkose-sursian:1500:cmp:r0233+r0163+DIM@-585",
+        "ipa": "lamjajti",
+        "language": "mihkose-sursian",
+        "name": "Mihkose Sursian",
+        "parentSteps": 0,
+        "protoForm": "lamjajti",
+        "protoStage": "mihkose-sursian"
+      },
+      "gloss": "river",
+      "ipa": "lamjajni",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "lamyayni",
+      "steps": [
+        "t > n"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0065",
+        "ipa": "kili",
+        "language": "mihkose-sursian",
+        "name": "Mihkose Sursian",
+        "parentSteps": 0,
+        "protoForm": "kili",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "root",
+      "ipa": "qili",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "kili",
+      "steps": [
+        "k > q"
+      ]
+    },
+    {
+      "domain": "tool",
+      "from": {
+        "entry": "r0063+AUG",
+        "ipa": "na˥",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 6,
+        "protoForm": "narar",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "rope",
+      "ipa": "na",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "na",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:r0324+cmp:r0626+r0191+ADJDIM@-2153",
+        "ipa": "ljetʼlwo̞ʔuw",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "rotten",
+      "ipa": "lejenolowoʔu",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "leyenolowo'u",
+      "steps": [
+        "tʼ > n",
+        "o̞ > o (length, nasality, tone lost)",
+        "e epenthesis in the cluster lj",
+        "o epenthesis in the cluster nlw",
+        "o epenthesis in the cluster nlw",
+        "final w lost"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0193+ADJDIM@-2097",
+        "ipa": "ʔnali˥p",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 6,
+        "protoForm": "kiŋahali˥p",
+        "protoStage": "saetnde"
+      },
+      "gloss": "round",
+      "ipa": "ʔanali",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "'anali",
+      "steps": [
+        "a epenthesis in the cluster ʔn",
+        "final p lost"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0547",
+        "ipa": "kuniʃdũti",
+        "language": "mihkose-sursian",
+        "name": "Mihkose Sursian",
+        "parentSteps": 7,
+        "protoForm": "koniʃduntes",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "run",
+      "ipa": "quniʃununi",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "kunishununi",
+      "steps": [
+        "k > q",
+        "d > n",
+        "ũ > u (length, nasality, tone lost)",
+        "t > n",
+        "u epenthesis in the cluster ʃn"
+      ]
+    },
+    {
+      "domain": "food",
+      "from": {
+        "entry": "cmp:r0158+loan:sim:superstrate:anymnan:mihkose-sursian:1500:r0152",
+        "ipa": "ilaʃa",
+        "language": "mihkose-sursian",
+        "name": "Mihkose Sursian",
+        "parentSteps": 0,
+        "protoForm": "ilaʃa",
+        "protoStage": "mihkose-sursian"
+      },
+      "gloss": "salt",
+      "ipa": "ilaʃa",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "ilasha",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0612+r0109+INTENS@-3834",
+        "ipa": "ʔlal",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 6,
+        "protoForm": "kəlara˥rə",
+        "protoStage": "saetnde"
+      },
+      "gloss": "scratch",
+      "ipa": "ʔalal",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "'alal",
+      "steps": [
+        "a epenthesis in the cluster ʔl"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "cmp:r0673+r0167+DIM@-2695",
+        "ipa": "ila˥h",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 2,
+        "protoForm": "iula˥f",
+        "protoStage": "vestorian"
+      },
+      "gloss": "sea",
+      "ipa": "ila",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ila",
+      "steps": [
+        "final h lost"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0051+DIM",
+        "ipa": "hu˥h",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 9,
+        "protoForm": "diufu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "seed",
+      "ipa": "hu",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "hu",
+      "steps": [
+        "final h lost"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0126+INTENS",
+        "ipa": "lo̞jo̞˥",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 21,
+        "protoForm": "roxanŋiore",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "sew",
+      "ipa": "lojo",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "loyo",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:r0324+r0197+ADJDIM@-1983",
+        "ipa": "ljeʔha",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "sharp",
+      "ipa": "lejeʔaha",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "leye'aha",
+      "steps": [
+        "e epenthesis in the cluster lj",
+        "a epenthesis in the cluster ʔh"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0028",
+        "ipa": "awi",
+        "language": "mihkose-sursian",
+        "name": "Mihkose Sursian",
+        "parentSteps": 2,
+        "protoForm": "sawi",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "short",
+      "ipa": "awi",
+      "pos": "adj",
+      "source": "substrate",
+      "spelling": "awi",
+      "steps": []
+    },
+    {
+      "domain": "speech",
+      "from": {
+        "entry": "cmp:r0591+r0144",
+        "ipa": "i˥ʔhu",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 4,
+        "protoForm": "θi˥ksu",
+        "protoStage": "saetnde"
+      },
+      "gloss": "sing",
+      "ipa": "iʔuhu",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "i'uhu",
+      "steps": [
+        "u epenthesis in the cluster ʔh"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0074+DIM@-4631",
+        "ipa": "hajẽ̞˥mh",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 4,
+        "protoForm": "faje̞˥mfu",
+        "protoStage": "saetnde"
+      },
+      "gloss": "skin",
+      "ipa": "hajem",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "hayem",
+      "steps": [
+        "ẽ̞ > e (length, nasality, tone lost)",
+        "final h lost"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "cmp:r0673+cmp:loan:sim:areal:classical-bewilojega:saetnde:-500:r0167+r0174+DIM@-2524",
+        "ipa": "ihʃe̞˥ʔ",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 1,
+        "protoForm": "iuhəʃe̞˥ʔ",
+        "protoStage": "sianan"
+      },
+      "gloss": "sky",
+      "ipa": "iheʃe",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "iheshe",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "e epenthesis in the cluster hʃ",
+        "final ʔ lost"
+      ]
+    },
+    {
+      "domain": "perception",
+      "from": {
+        "entry": "r0106+INTENS@-1267",
+        "ipa": "ridikfi",
+        "language": "mihkose-sursian",
+        "name": "Mihkose Sursian",
+        "parentSteps": 1,
+        "protoForm": "ridikvi",
+        "protoStage": "mihkose-sursian"
+      },
+      "gloss": "smell",
+      "ipa": "liniqiʃi",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "linikishi",
+      "steps": [
+        "r > l",
+        "d > n",
+        "k > q",
+        "f > ʃ",
+        "i epenthesis in the cluster qʃ"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "cmp:r0673+r0151+AUG@-2951",
+        "ipa": "ĩnjɜh",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 5,
+        "protoForm": "iunəf",
+        "protoStage": "vestorian"
+      },
+      "gloss": "smoke",
+      "ipa": "inja",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "inya",
+      "steps": [
+        "ĩ > i (length, nasality, tone lost)",
+        "ɜ > a",
+        "final h lost"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:r0033+r0195+ADJDIM@-2218",
+        "ipa": "drakjuʃa",
+        "language": "mihkose-sursian",
+        "name": "Mihkose Sursian",
+        "parentSteps": 1,
+        "protoForm": "darakjuʃa",
+        "protoStage": "mihkose-sursian"
+      },
+      "gloss": "smooth",
+      "ipa": "nalaqujuʃa",
+      "pos": "adj",
+      "source": "substrate",
+      "spelling": "nalakuyusha",
+      "steps": [
+        "d > n",
+        "r > l",
+        "k > q",
+        "a epenthesis in the cluster nl",
+        "u epenthesis in the cluster qj"
+      ]
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0034+DIM@-2976",
+        "ipa": "malura",
+        "language": "mihkose-sursian",
+        "name": "Mihkose Sursian",
+        "parentSteps": 2,
+        "protoForm": "mlora",
+        "protoStage": "proto-ankusano-elaian"
+      },
+      "gloss": "snake",
+      "ipa": "malula",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "malula",
+      "steps": [
+        "r > l"
+      ]
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "cmp:r0018+r0020",
+        "ipa": "lia",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 0,
+        "protoForm": "lia",
+        "protoStage": "sianan"
+      },
+      "gloss": "some",
+      "ipa": "lia",
+      "pos": "quant",
+      "source": "lexifier",
+      "spelling": "lia",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0612+cmp:r0119+r0114",
+        "ipa": "ʔlajnu˥",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 2,
+        "protoForm": "kəlaje̞nu˥",
+        "protoStage": "saetnde"
+      },
+      "gloss": "split",
+      "ipa": "ʔalajnu",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "'alaynu",
+      "steps": [
+        "a epenthesis in the cluster ʔl"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0131+INTENS@-3293",
+        "ipa": "ahh",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 8,
+        "protoForm": "hasfuχre",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "squeeze",
+      "ipa": "a",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "a",
+      "steps": [
+        "hh > h",
+        "final h lost"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0110+INTENS",
+        "ipa": "lehluill",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 13,
+        "protoForm": "lafruilre",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "stab",
+      "ipa": "lehuluil",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "lehuluil",
+      "steps": [
+        "ll > l",
+        "u epenthesis in the cluster hl"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "cmp:r0537+r0113+INTENS@-3720",
+        "ipa": "hlaja",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 10,
+        "protoForm": "ɕlaŋrje̞ŋrə",
+        "protoStage": "southern-saetnde"
+      },
+      "gloss": "stand",
+      "ipa": "halaja",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "halaya",
+      "steps": [
+        "a epenthesis in the cluster hl"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "cmp:r0673+r0127+DIM@-3378",
+        "ipa": "ilahh",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 5,
+        "protoForm": "iurasfə",
+        "protoStage": "saetnde"
+      },
+      "gloss": "star",
+      "ipa": "ila",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ila",
+      "steps": [
+        "hh > h",
+        "final h lost"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0056+DIM",
+        "ipa": "ʔmwõ̞mpe",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 13,
+        "protoForm": "kamonfu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "stick",
+      "ipa": "ʔomowompe",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "'omowompe",
+      "steps": [
+        "õ̞ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster ʔmw",
+        "o epenthesis in the cluster ʔmw"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:r0324+r0180+ADJDIM@-2410",
+        "ipa": "ljeʔla",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 1,
+        "protoForm": "ljekla",
+        "protoStage": "sianan"
+      },
+      "gloss": "straight",
+      "ipa": "lejeʔala",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "leye'ala",
+      "steps": [
+        "e epenthesis in the cluster lj",
+        "a epenthesis in the cluster ʔl"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0077+INTENS",
+        "ipa": "leala˥",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 14,
+        "protoForm": "ralre",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "suck",
+      "ipa": "leala",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "leala",
+      "steps": []
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "loan:h-006:r0139+DIM",
+        "ipa": "epu",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 0,
+        "protoForm": "epu",
+        "protoStage": "vestorian"
+      },
+      "gloss": "sun",
+      "ipa": "epu",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "epu",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "cmp:r0258+cmp:r0149+r0101",
+        "ipa": "ʔlipʼ",
+        "language": "sianan",
+        "name": "Sianan",
+        "parentSteps": 7,
+        "protoForm": "kəripʼans",
+        "protoStage": "saetnde"
+      },
+      "gloss": "swim",
+      "ipa": "ʔili",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "'ili",
+      "steps": [
+        "pʼ > p",
+        "i epenthesis in the cluster ʔl",
+        "final p lost"
+      ]
+    }
+  ],
+  "x": 161.5,
+  "y": 307.0
+}

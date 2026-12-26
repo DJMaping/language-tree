@@ -1,0 +1,4728 @@
+{
+  "_readme": "A PROPOSED creole for DJ to approve; nothing here is on the chart. See ../index.html. Derived from the sim's proposal and the word engine's 1765 states of stand-in parents (the sim's own languages have no words).",
+  "bornProposed": 1550,
+  "centuries": 2,
+  "chartEntry": {
+    "born": 1550,
+    "bornCirca": true,
+    "dateBasis": "placeholder",
+    "died": 1600,
+    "diedCirca": true,
+    "extraParents": [
+      {
+        "id": "ayrean",
+        "role": "substrate",
+        "weight": 0.72
+      }
+    ],
+    "id": "kebenta-trade-pidgin",
+    "kind": "pidgin",
+    "name": "Kebenta Trade Pidgin",
+    "notes": "PROPOSAL from the sim (andah-sim), not canon. A trade pidgin formed on the coast near Kebenta (a trading coast) where Verusan (Verusan, the Alzuria-Ayuman people) met Pre-Sanagaran (Ayrean). Words: 89% from the lexifier, 11% from the substrate; sounds simplified, no inflection, SVO with preverbal particles. Dates are placeholders.",
+    "parentId": "verusan",
+    "relation": "branch",
+    "secondaryParentId": "ayrean"
+  },
+  "diedProposed": 1600,
+  "grammar": {
+    "adjective": "precedes the noun (substrate order)",
+    "adpositions": "prepositions, from the lexifier's",
+    "copula": "none before adjectives and nouns (stative predicates are bare); a locative copula from 'stay'",
+    "definiteness": "definite marker from 'that/this' (no), placed before the noun (the substrate puts its demonstrative before)",
+    "inflection": "none: no case, no gender, no agreement, no tense endings; the parents' paradigms are dropped (lexifier was: agglutinative, 4 tenses, substrate: polysynthetic)",
+    "orderSources": {
+      "fromLexifier": [
+        "words",
+        "adpositions",
+        "TMA particles"
+      ],
+      "fromSubstrate": [
+        "noun phrase order (demonstrative, adjective, possessor)",
+        "11% of the words"
+      ]
+    },
+    "plural": "bare noun; a plural may be marked by the lexifier's 'they' (nano) after the noun, as in Haitian 'yo'",
+    "possessor": "follows the possessed noun (substrate order)",
+    "pronouns": [
+      {
+        "form": "ha",
+        "gloss": "I"
+      },
+      {
+        "form": "nili",
+        "gloss": "you (sg)"
+      },
+      {
+        "form": "nam",
+        "gloss": "he"
+      },
+      {
+        "form": "i",
+        "gloss": "we"
+      },
+      {
+        "form": "ihi",
+        "gloss": "you (pl)"
+      },
+      {
+        "form": "nano",
+        "gloss": "they"
+      }
+    ],
+    "questions": "yes-no by intonation, no inversion; content words stay in place",
+    "serialVerbs": "a second verb may carry direction or giving (go, give, take), as in many Atlantic and Pacific creoles",
+    "tma": [
+      {
+        "clineNote": "Earth: a 'finish' word turning into this marker is the attested cline",
+        "form": "afi",
+        "grownFrom": "Verusan 'finish'",
+        "ipa": "əfi",
+        "meaning": "completive: the action is done",
+        "source": "lexifier",
+        "tag": "PFV"
+      },
+      {
+        "clineNote": "Earth: a 'go' word turning into this marker is the attested cline",
+        "form": "kani",
+        "grownFrom": "Verusan 'go'",
+        "ipa": "kəni",
+        "meaning": "future / irrealis",
+        "source": "lexifier",
+        "tag": "FUT"
+      },
+      {
+        "clineNote": "Earth: a 'stay' word turning into this marker is the attested cline",
+        "form": "lanu",
+        "grownFrom": "Verusan 'stay'",
+        "ipa": "lanu",
+        "meaning": "progressive / locative copula",
+        "source": "lexifier",
+        "tag": "PROG"
+      },
+      {
+        "clineNote": "Earth: a 'not' word turning into this marker is the attested cline",
+        "form": "ko",
+        "grownFrom": "Verusan 'not'",
+        "ipa": "ko",
+        "meaning": "negation, before the verb",
+        "source": "lexifier",
+        "tag": "NEG"
+      },
+      {
+        "clineNote": "Earth: a 'want' word turning into this marker is the attested cline",
+        "form": "nana",
+        "grownFrom": "Verusan 'want'",
+        "ipa": "nəna",
+        "meaning": "wanting, before the verb",
+        "source": "lexifier",
+        "tag": "DES"
+      }
+    ],
+    "tone": "none (McWhorter: creoles lack tone; neither parent's tone is kept)",
+    "wordOrder": "SVO (every creole here: the creole prototype; APiCS codes about 61% of its 76 languages as exclusively SVO)"
+  },
+  "id": "kebenta-trade-pidgin",
+  "inventory": {
+    "codas": [
+      "j",
+      "l",
+      "m",
+      "n",
+      "ɳ"
+    ],
+    "consonants": [
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "n",
+        "manner": "nasal",
+        "place": "alveolar",
+        "spelling": "n",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "h",
+        "manner": "fricative",
+        "place": "glottal",
+        "spelling": "h",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "l",
+        "manner": "approximant",
+        "place": "alveolar",
+        "spelling": "l",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "j",
+        "manner": "approximant",
+        "place": "palatal",
+        "spelling": "y",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "f",
+        "manner": "fricative",
+        "place": "labiodental",
+        "spelling": "f",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "k",
+        "manner": "stop",
+        "place": "velar",
+        "spelling": "k",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "m",
+        "manner": "nasal",
+        "place": "bilabial",
+        "spelling": "m",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "p",
+        "manner": "stop",
+        "place": "bilabial",
+        "spelling": "p",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "w",
+        "manner": "approximant",
+        "place": "labiovelar",
+        "spelling": "w",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "ɕ",
+        "manner": "fricative",
+        "place": "alveolopalatal",
+        "spelling": "sh",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": true,
+        "ipa": "ɳ",
+        "manner": "nasal",
+        "place": "retroflex",
+        "spelling": "n",
+        "voiced": true
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": false,
+        "ipa": "ʔ",
+        "manner": "stop",
+        "place": "glottal",
+        "spelling": "'",
+        "voiced": false
+      },
+      {
+        "inLexifier": true,
+        "inSubstrate": false,
+        "ipa": "q",
+        "manner": "stop",
+        "place": "uvular",
+        "spelling": "k",
+        "voiced": false
+      }
+    ],
+    "lexifierSize": {
+      "consonants": 18,
+      "vowels": 12
+    },
+    "shared": {
+      "consonants": 11,
+      "vowels": 6
+    },
+    "substrateSize": {
+      "consonants": 20,
+      "vowels": 13
+    },
+    "syllable": "(C)V(C), codas only nasals, liquids and s; no clusters; no tone, length or nasal vowels",
+    "vowels": [
+      {
+        "back": 1.0,
+        "height": 5.0,
+        "ipa": "a",
+        "round": false,
+        "spelling": "a"
+      },
+      {
+        "back": 1.0,
+        "height": 3.0,
+        "ipa": "e",
+        "round": false,
+        "spelling": "e"
+      },
+      {
+        "back": 1.0,
+        "height": 1.0,
+        "ipa": "i",
+        "round": false,
+        "spelling": "i"
+      },
+      {
+        "back": 3.0,
+        "height": 3.0,
+        "ipa": "o",
+        "round": true,
+        "spelling": "o"
+      },
+      {
+        "back": 3.0,
+        "height": 1.0,
+        "ipa": "u",
+        "round": true,
+        "spelling": "u"
+      },
+      {
+        "back": 2.0,
+        "height": 3.0,
+        "ipa": "ə",
+        "round": false,
+        "spelling": "a"
+      }
+    ]
+  },
+  "kind": "trade",
+  "km2": 5941.0,
+  "name": "Kebenta Trade Pidgin",
+  "near": "Kebenta",
+  "parents": {
+    "lexifier": {
+      "chartParent": "verusan",
+      "how": "named on the chart",
+      "people": "Alzuria-Ayuman",
+      "proposalName": "Verusan",
+      "standIn": "verusan",
+      "standInName": "Verusan",
+      "x": null,
+      "y": null
+    },
+    "substrate": {
+      "chartParent": "ayrean",
+      "how": "the 1765 language of Kebenta (Irasumi), the nearest town of that people to the creole",
+      "invented": false,
+      "people": "Irasumi",
+      "proposalName": "Pre-Sanagaran",
+      "standIn": "ayrean",
+      "standInName": "Ayrean"
+    }
+  },
+  "proposal": 15,
+  "sentences": [
+    {
+      "creole": "no ilfa kapon no nufa",
+      "english": "The woman knows the dog.",
+      "gloss": "DEF woman know DEF dog",
+      "note": "plain SVO, no inflection, no agreement",
+      "words": [
+        {
+          "form": "no",
+          "gloss": "DEF"
+        },
+        {
+          "form": "ilfa",
+          "gloss": "woman"
+        },
+        {
+          "form": "kapon",
+          "gloss": "know"
+        },
+        {
+          "form": "no",
+          "gloss": "DEF"
+        },
+        {
+          "form": "nufa",
+          "gloss": "dog"
+        }
+      ]
+    },
+    {
+      "creole": "no hahianapal afi wanakuhiyina she",
+      "english": "The person saw a bird.",
+      "gloss": "DEF person PFV see bird",
+      "note": "completive particle before the verb, from the lexifier's word 'finish'",
+      "words": [
+        {
+          "form": "no",
+          "gloss": "DEF"
+        },
+        {
+          "form": "hahianapal",
+          "gloss": "person"
+        },
+        {
+          "form": "afi",
+          "gloss": "PFV"
+        },
+        {
+          "form": "wanakuhiyina",
+          "gloss": "see"
+        },
+        {
+          "form": "she",
+          "gloss": "bird"
+        }
+      ]
+    },
+    {
+      "creole": "i kani kani hayahaya",
+      "english": "We will go to the house.",
+      "gloss": "we FUT go house",
+      "note": "future particle from 'go'; the verb 'go' carries direction, no preposition needed (a serial verb)",
+      "words": [
+        {
+          "form": "i",
+          "gloss": "we"
+        },
+        {
+          "form": "kani",
+          "gloss": "FUT"
+        },
+        {
+          "form": "kani",
+          "gloss": "go"
+        },
+        {
+          "form": "hayahaya",
+          "gloss": "house"
+        }
+      ]
+    },
+    {
+      "creole": "nano ko lanu lafan",
+      "english": "They are not sleeping.",
+      "gloss": "they NEG PROG sleep",
+      "note": "negation, then the progressive, then the bare verb; no agreement with 'they'",
+      "words": [
+        {
+          "form": "nano",
+          "gloss": "they"
+        },
+        {
+          "form": "ko",
+          "gloss": "NEG"
+        },
+        {
+          "form": "lanu",
+          "gloss": "PROG"
+        },
+        {
+          "form": "lafan",
+          "gloss": "sleep"
+        }
+      ]
+    },
+    {
+      "creole": "no kono nun hala no nasho sheleyo",
+      "english": "The big fish gives the child water.",
+      "gloss": "DEF big fish give DEF child water",
+      "note": "adjective precedes the noun, following the substrate's order; the object follows the verb with no case",
+      "words": [
+        {
+          "form": "no",
+          "gloss": "DEF"
+        },
+        {
+          "form": "kono",
+          "gloss": "big"
+        },
+        {
+          "form": "nun",
+          "gloss": "fish"
+        },
+        {
+          "form": "hala",
+          "gloss": "give"
+        },
+        {
+          "form": "no",
+          "gloss": "DEF"
+        },
+        {
+          "form": "nasho",
+          "gloss": "child"
+        },
+        {
+          "form": "sheleyo",
+          "gloss": "water"
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "byDomain": {
+      "action": {
+        "lexifier": 29,
+        "substrate": 3
+      },
+      "animal": {
+        "lexifier": 5,
+        "substrate": 2
+      },
+      "body": {
+        "lexifier": 26,
+        "substrate": 1
+      },
+      "cognition": {
+        "lexifier": 5,
+        "substrate": 1
+      },
+      "colour": {
+        "lexifier": 5,
+        "substrate": 0
+      },
+      "dwelling": {
+        "lexifier": 3,
+        "substrate": 0
+      },
+      "food": {
+        "lexifier": 2,
+        "substrate": 2
+      },
+      "grammar": {
+        "lexifier": 14,
+        "substrate": 0
+      },
+      "kinship": {
+        "lexifier": 5,
+        "substrate": 1
+      },
+      "motion": {
+        "lexifier": 12,
+        "substrate": 2
+      },
+      "nature": {
+        "lexifier": 10,
+        "substrate": 2
+      },
+      "perception": {
+        "lexifier": 4,
+        "substrate": 0
+      },
+      "person": {
+        "lexifier": 9,
+        "substrate": 0
+      },
+      "plant": {
+        "lexifier": 5,
+        "substrate": 5
+      },
+      "quality": {
+        "lexifier": 22,
+        "substrate": 0
+      },
+      "quantity": {
+        "lexifier": 10,
+        "substrate": 0
+      },
+      "society": {
+        "lexifier": 2,
+        "substrate": 0
+      },
+      "space": {
+        "lexifier": 8,
+        "substrate": 0
+      },
+      "speech": {
+        "lexifier": 2,
+        "substrate": 1
+      },
+      "time": {
+        "lexifier": 5,
+        "substrate": 0
+      },
+      "tool": {
+        "lexifier": 1,
+        "substrate": 0
+      },
+      "trade": {
+        "lexifier": 0,
+        "substrate": 1
+      },
+      "weather": {
+        "lexifier": 3,
+        "substrate": 2
+      }
+    },
+    "fromLexifier": 187,
+    "fromSubstrate": 23,
+    "lexifierShare": 0.8904761904761904,
+    "openSyllableWordShare": 0.9238095238095239,
+    "substrateShare": 0.10952380952380958,
+    "substrateWeightUsed": 0.18,
+    "words": 210
+  },
+  "words": [
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0328",
+        "ipa": "əfipʼ",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 10,
+        "protoForm": "ahvibmo",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "finish",
+      "ipa": "əfi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "afi",
+      "steps": [
+        "pʼ > p",
+        "final p lost"
+      ]
+    },
+    {
+      "domain": "time",
+      "from": {
+        "entry": "r0544",
+        "ipa": "kəno̞fəna˥",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 14,
+        "protoForm": "korvorani",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "already",
+      "ipa": "kənofəna",
+      "pos": "adv",
+      "source": "lexifier",
+      "spelling": "kanofana",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0258",
+        "ipa": "kəni",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 9,
+        "protoForm": "tir",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "go",
+      "ipa": "kəni",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "kani",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0118+INTENS@-3578",
+        "ipa": "hənanə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 6,
+        "protoForm": "siearare",
+        "protoStage": "saetnde"
+      },
+      "gloss": "come",
+      "ipa": "hənanə",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "hanana",
+      "steps": []
+    },
+    {
+      "domain": "cognition",
+      "from": {
+        "entry": "r0595",
+        "ipa": "nəna˥",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 8,
+        "protoForm": "narara",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "want",
+      "ipa": "nəna",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "nana",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0702",
+        "ipa": "lanu˥k",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 9,
+        "protoForm": "laʃuruka",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "stay",
+      "ipa": "lanu",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "lanu",
+      "steps": [
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0100+INTENS",
+        "ipa": "nənəpʼʲa˥",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 15,
+        "protoForm": "rerbhare",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "live",
+      "ipa": "nənəpa",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "nanapa",
+      "steps": [
+        "pʼʲ > p"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0122+INTENS@-3492",
+        "ipa": "əmno̞nə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 5,
+        "protoForm": "he̞mro̞re",
+        "protoStage": "saetnde"
+      },
+      "gloss": "sit",
+      "ipa": "əmnonə",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "amnona",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0136+INTENS",
+        "ipa": "hala˥",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 14,
+        "protoForm": "ʒasalere",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "give",
+      "ipa": "hala",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "hala",
+      "steps": []
+    },
+    {
+      "domain": "speech",
+      "from": {
+        "entry": "r0148",
+        "ipa": "fak",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 10,
+        "protoForm": "kifatri",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "say",
+      "ipa": "fa",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "fa",
+      "steps": [
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "perception",
+      "from": {
+        "entry": "r0120+INTENS",
+        "ipa": "wənəkuhji˥nə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 27,
+        "protoForm": "kuʒrenzukibire",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "see",
+      "ipa": "wənəkuhijinə",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "wanakuhiyina",
+      "steps": [
+        "i epenthesis in the cluster hj"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0076+INTENS@-4574",
+        "ipa": "mjo̞˥nə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 6,
+        "protoForm": "mjo˥kre",
+        "protoStage": "saetnde"
+      },
+      "gloss": "eat",
+      "ipa": "mojonə",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "moyona",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster mj"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0612+cmp:r0128+r0106",
+        "ipa": "lfank",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 5,
+        "protoForm": "kɜlafank",
+        "protoStage": "saetnde"
+      },
+      "gloss": "sleep",
+      "ipa": "lafan",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "lafan",
+      "steps": [
+        "a epenthesis in the cluster lf",
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0098+INTENS@-1447",
+        "ipa": "fəʃal",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 0,
+        "protoForm": "fəʃal",
+        "protoStage": "ayrean"
+      },
+      "gloss": "bite",
+      "ipa": "fəɕal",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "fashal",
+      "steps": [
+        "ʃ > ɕ"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0609",
+        "ipa": "kəlo̞nkəja",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 10,
+        "protoForm": "kolonkajavi",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "make",
+      "ipa": "kəlonkəja",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "kalonkaya",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "loan:sim:areal:classical-bewilojega:saetnde:-500:r0276",
+        "ipa": "ji",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 1,
+        "protoForm": "pji",
+        "protoStage": "saetnde"
+      },
+      "gloss": "take",
+      "ipa": "ji",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "yi",
+      "steps": []
+    },
+    {
+      "domain": "cognition",
+      "from": {
+        "entry": "r0107",
+        "ipa": "kəpo̞˥n",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 11,
+        "protoForm": "koaponwi",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "know",
+      "ipa": "kəpon",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "kapon",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0023",
+        "ipa": "ko̞˥",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 8,
+        "protoForm": "kore",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "not",
+      "ipa": "ko",
+      "pos": "neg",
+      "source": "lexifier",
+      "spelling": "ko",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0009",
+        "ipa": "no̞",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 2,
+        "protoForm": "ro",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "that",
+      "ipa": "no",
+      "pos": "dem",
+      "source": "lexifier",
+      "spelling": "no",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0017",
+        "ipa": "nje̞",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 7,
+        "protoForm": "rit͡ʃe",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "this",
+      "ipa": "neje",
+      "pos": "dem",
+      "source": "lexifier",
+      "spelling": "neye",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "e epenthesis in the cluster nj"
+      ]
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0006",
+        "ipa": "ha",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 11,
+        "protoForm": "kaʃoi",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "I",
+      "ipa": "ha",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "ha",
+      "steps": []
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0015",
+        "ipa": "nli˥",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 7,
+        "protoForm": "nilen",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "you (sg)",
+      "ipa": "nili",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "nili",
+      "steps": [
+        "i epenthesis in the cluster nl"
+      ]
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0016",
+        "ipa": "nam",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 9,
+        "protoForm": "ranbon",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "he",
+      "ipa": "nam",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "nam",
+      "steps": []
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0012",
+        "ipa": "i",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 7,
+        "protoForm": "jin",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "we",
+      "ipa": "i",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "i",
+      "steps": []
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "cmp:r0012+r0003",
+        "ipa": "ihi˥",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 1,
+        "protoForm": "iʃi˥",
+        "protoStage": "verusan"
+      },
+      "gloss": "you (pl)",
+      "ipa": "ihi",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "ihi",
+      "steps": []
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0022",
+        "ipa": "nəno̞",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 9,
+        "protoForm": "nravavaom",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "they",
+      "ipa": "nəno",
+      "pos": "pron",
+      "source": "lexifier",
+      "spelling": "nano",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0036+DIM@-5258",
+        "ipa": "i˥lfə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 3,
+        "protoForm": "i˥lfu",
+        "protoStage": "saetnde"
+      },
+      "gloss": "woman",
+      "ipa": "ilfə",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ilfa",
+      "steps": []
+    },
+    {
+      "domain": "society",
+      "from": {
+        "entry": "r0678",
+        "ipa": "həhianəpʲa˥l",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 16,
+        "protoForm": "ʃakserepela",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "person",
+      "ipa": "həhianəpal",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "hahianapal",
+      "steps": [
+        "pʲ > p"
+      ]
+    },
+    {
+      "domain": "kinship",
+      "from": {
+        "entry": "r0028+AUG@-5400",
+        "ipa": "nəɕo̞˥",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 5,
+        "protoForm": "naɕoː˥",
+        "protoStage": "saetnde"
+      },
+      "gloss": "child",
+      "ipa": "nəɕo",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "nasho",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "cmp:r0241~animal+r0037",
+        "ipa": "nufa",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 0,
+        "protoForm": "nufa",
+        "protoStage": "northern-saetnde"
+      },
+      "gloss": "dog",
+      "ipa": "nufa",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "nufa",
+      "steps": []
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0038",
+        "ipa": "nun",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 5,
+        "protoForm": "nuŋri",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "fish",
+      "ipa": "nun",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "nun",
+      "steps": []
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0145+DIM",
+        "ipa": "ɕle̞jo̞˥f",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 16,
+        "protoForm": "denlivofu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "water",
+      "ipa": "ɕelejo",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "sheleyo",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "o̞ > o (length, nasality, tone lost)",
+        "e epenthesis in the cluster ɕl",
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0169+DIM@-2460",
+        "ipa": "tʰʃaɸə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 8,
+        "protoForm": "daʃaba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "fire",
+      "ipa": "naɕafə",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "nashafa",
+      "steps": [
+        "tʰ > n",
+        "ʃ > ɕ",
+        "ɸ > f",
+        "a epenthesis in the cluster nɕ"
+      ]
+    },
+    {
+      "domain": "dwelling",
+      "from": {
+        "entry": "cmp:loan:sim:areal:classical-bewilojega:saetnde:200:r0274+loan:sim:areal:classical-bewilojega:saetnde:0:r0274",
+        "ipa": "hjəhjə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 1,
+        "protoForm": "hajəhajə",
+        "protoStage": "verusan"
+      },
+      "gloss": "house",
+      "ipa": "həjəhəjə",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "hayahaya",
+      "steps": [
+        "ə epenthesis in the cluster hj",
+        "ə epenthesis in the cluster hj"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0033+ADJDIM@-5343",
+        "ipa": "kno̞",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 2,
+        "protoForm": "kino̞",
+        "protoStage": "saetnde"
+      },
+      "gloss": "big",
+      "ipa": "kono",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "kono",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster kn"
+      ]
+    },
+    {
+      "domain": "perception",
+      "from": {
+        "entry": "r0231~good",
+        "ipa": "pʲialk",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 13,
+        "protoForm": "padelkvi",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "good",
+      "ipa": "pial",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "pial",
+      "steps": [
+        "pʲ > p",
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:r0626+cmp:r0033+r0046",
+        "ipa": "lo̞ni",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 2,
+        "protoForm": "tʼɜlo̞ni",
+        "protoStage": "saetnde"
+      },
+      "gloss": "small",
+      "ipa": "loni",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "loni",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0228~bird",
+        "ipa": "ʃe",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 10,
+        "protoForm": "siɡi",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "bird",
+      "ipa": "ɕe",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "she",
+      "steps": [
+        "ʃ > ɕ"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0208",
+        "ipa": "hi˥k",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 10,
+        "protoForm": "suhita",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "and",
+      "ipa": "hi",
+      "pos": "conj",
+      "source": "lexifier",
+      "spelling": "hi",
+      "steps": [
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0206",
+        "ipa": "fo̞",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 2,
+        "protoForm": "vo",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "in",
+      "ipa": "fo",
+      "pos": "adp",
+      "source": "lexifier",
+      "spelling": "fo",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0210",
+        "ipa": "fəmʲahəje̞",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 19,
+        "protoForm": "kvomaaksinezaz",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "at",
+      "ipa": "fəmahəje",
+      "pos": "adp",
+      "source": "lexifier",
+      "spelling": "famahaye",
+      "steps": [
+        "mʲ > m",
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0216",
+        "ipa": "fəna",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 14,
+        "protoForm": "varbea",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "with",
+      "ipa": "fəna",
+      "pos": "adp",
+      "source": "lexifier",
+      "spelling": "fana",
+      "steps": []
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0734",
+        "ipa": "ləko̞˥",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 12,
+        "protoForm": "laktori",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "for",
+      "ipa": "ləko",
+      "pos": "adp",
+      "source": "lexifier",
+      "spelling": "lako",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0005",
+        "ipa": "ko̞",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 5,
+        "protoForm": "kod",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "who",
+      "ipa": "ko",
+      "pos": "interrog",
+      "source": "lexifier",
+      "spelling": "ko",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0019",
+        "ipa": "kənianəwi˥",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 16,
+        "protoForm": "tanrerawira",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "what",
+      "ipa": "kənianəwi",
+      "pos": "interrog",
+      "source": "lexifier",
+      "spelling": "kanianawi",
+      "steps": []
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0021",
+        "ipa": "na˥",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 9,
+        "protoForm": "raren",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "where",
+      "ipa": "na",
+      "pos": "interrog",
+      "source": "lexifier",
+      "spelling": "na",
+      "steps": []
+    },
+    {
+      "domain": "time",
+      "from": {
+        "entry": "r0002",
+        "ipa": "həlipʼ",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 19,
+        "protoForm": "dd͡ʒiribri",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "when",
+      "ipa": "həli",
+      "pos": "interrog",
+      "source": "lexifier",
+      "spelling": "hali",
+      "steps": [
+        "pʼ > p",
+        "final p lost"
+      ]
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0000",
+        "ipa": "ko̞h",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 6,
+        "protoForm": "toʃ",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "here",
+      "ipa": "ko",
+      "pos": "adv",
+      "source": "lexifier",
+      "spelling": "ko",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "final h lost"
+      ]
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0001",
+        "ipa": "falə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 5,
+        "protoForm": "valai",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "all",
+      "ipa": "falə",
+      "pos": "quant",
+      "source": "lexifier",
+      "spelling": "fala",
+      "steps": []
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0010",
+        "ipa": "tʼəhan",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 15,
+        "protoForm": "dotaŋra",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "four",
+      "ipa": "nəhan",
+      "pos": "num",
+      "source": "lexifier",
+      "spelling": "nahan",
+      "steps": [
+        "tʼ > n"
+      ]
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0014",
+        "ipa": "ho̞",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 9,
+        "protoForm": "ʒot",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "one",
+      "ipa": "ho",
+      "pos": "num",
+      "source": "lexifier",
+      "spelling": "ho",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0018",
+        "ipa": "li",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 0,
+        "protoForm": "li",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "many",
+      "ipa": "li",
+      "pos": "quant",
+      "source": "lexifier",
+      "spelling": "li",
+      "steps": []
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0020",
+        "ipa": "a",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 3,
+        "protoForm": "hahna",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "some",
+      "ipa": "a",
+      "pos": "quant",
+      "source": "lexifier",
+      "spelling": "a",
+      "steps": []
+    },
+    {
+      "domain": "kinship",
+      "from": {
+        "entry": "r0027",
+        "ipa": "nafənump",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 12,
+        "protoForm": "raferunpo",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "father",
+      "ipa": "nafənum",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "nafanum",
+      "steps": [
+        "final p lost"
+      ]
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0029",
+        "ipa": "laʔ",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 15,
+        "protoForm": "levanzan",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "man (male)",
+      "ipa": "la",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "la",
+      "steps": [
+        "final ʔ lost"
+      ]
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0031",
+        "ipa": "pupə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 10,
+        "protoForm": "poavupavazas",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "five",
+      "ipa": "pupə",
+      "pos": "num",
+      "source": "lexifier",
+      "spelling": "pupa",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0043",
+        "ipa": "lwe̞",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 3,
+        "protoForm": "luzee",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "wide",
+      "ipa": "lewe",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "lewe",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "e epenthesis in the cluster lw"
+      ]
+    },
+    {
+      "domain": "kinship",
+      "from": {
+        "entry": "r0043+AUG",
+        "ipa": "tʰɸekʃenə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 19,
+        "protoForm": "debitlukedhani",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "wife",
+      "ipa": "nefekeɕenə",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "nefekeshena",
+      "steps": [
+        "tʰ > n",
+        "ɸ > f",
+        "ʃ > ɕ",
+        "e epenthesis in the cluster nf",
+        "e epenthesis in the cluster kɕ"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0053",
+        "ipa": "lje̞ʔ",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 12,
+        "protoForm": "lenʃa",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "bone",
+      "ipa": "leje",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "leye",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "e epenthesis in the cluster lj",
+        "final ʔ lost"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0060",
+        "ipa": "nəna˥",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 8,
+        "protoForm": "niinari",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "eye",
+      "ipa": "nəna",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "nana",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0062",
+        "ipa": "ho̞kəf",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 8,
+        "protoForm": "zokof",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "fat",
+      "ipa": "hokə",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "hoka",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "food",
+      "from": {
+        "entry": "r0064",
+        "ipa": "hɜljə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 12,
+        "protoForm": "ʃilsa",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "meat",
+      "ipa": "həljə",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "halya",
+      "steps": [
+        "ɜ > ə"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0067",
+        "ipa": "la˥k",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 2,
+        "protoForm": "laka",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "head",
+      "ipa": "la",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "la",
+      "steps": [
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0068",
+        "ipa": "kəno̞na",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 17,
+        "protoForm": "tasrosnaxaʃa",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "tail",
+      "ipa": "kənona",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "kanona",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0078",
+        "ipa": "fje̞˥",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 11,
+        "protoForm": "voreha",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "spit",
+      "ipa": "feje",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "feye",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "e epenthesis in the cluster fj"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0087",
+        "ipa": "ɕlitʼ",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 10,
+        "protoForm": "dalidsa",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "breathe",
+      "ipa": "ɕilin",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "shilin",
+      "steps": [
+        "tʼ > n",
+        "i epenthesis in the cluster ɕl"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0094",
+        "ipa": "nəna",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 10,
+        "protoForm": "nisnabo",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "vomit",
+      "ipa": "nəna",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "nana",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0105",
+        "ipa": "wi˥",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 7,
+        "protoForm": "puwini",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "hit",
+      "ipa": "wi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "wi",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0121",
+        "ipa": "fakəha",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 13,
+        "protoForm": "vatikazam",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "fight",
+      "ipa": "fakəha",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "fakaha",
+      "steps": []
+    },
+    {
+      "domain": "cognition",
+      "from": {
+        "entry": "r0134",
+        "ipa": "pʼənanə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 11,
+        "protoForm": "bhohrarah",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "count",
+      "ipa": "pənanə",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "panana",
+      "steps": [
+        "pʼ > p"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0139",
+        "ipa": "qalənif",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 11,
+        "protoForm": "qalanivre",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "rub",
+      "ipa": "qaləni",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "kalani",
+      "steps": [
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0143",
+        "ipa": "pʼʲanləna",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 16,
+        "protoForm": "baŋlarados",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "swell",
+      "ipa": "panləna",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "panlana",
+      "steps": [
+        "pʼʲ > p"
+      ]
+    },
+    {
+      "domain": "weather",
+      "from": {
+        "entry": "r0158",
+        "ipa": "nəhjə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 10,
+        "protoForm": "rikiva",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "rain",
+      "ipa": "nəhəjə",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "nahaya",
+      "steps": [
+        "ə epenthesis in the cluster hj"
+      ]
+    },
+    {
+      "domain": "colour",
+      "from": {
+        "entry": "r0170",
+        "ipa": "ipənəku˥p",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 10,
+        "protoForm": "ipriɡupu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "yellow",
+      "ipa": "ipənəku",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "ipanaku",
+      "steps": [
+        "final p lost"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "r0204",
+        "ipa": "ha˥f",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 10,
+        "protoForm": "ʒafan",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "because",
+      "ipa": "ha",
+      "pos": "conj",
+      "source": "lexifier",
+      "spelling": "ha",
+      "steps": [
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "loan:h-043:loan:h-010:r0245~tree",
+        "ipa": "nəmap",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 0,
+        "protoForm": "nəmap",
+        "protoStage": "ayrean"
+      },
+      "gloss": "tree",
+      "ipa": "nəma",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "nama",
+      "steps": [
+        "final p lost"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0258~die",
+        "ipa": "kəni",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 9,
+        "protoForm": "tir",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "die",
+      "ipa": "kəni",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "kani",
+      "steps": []
+    },
+    {
+      "domain": "time",
+      "from": {
+        "entry": "r0268~year",
+        "ipa": "nəna˥k",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 5,
+        "protoForm": "narku",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "year",
+      "ipa": "nəna",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "nana",
+      "steps": [
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "loan:h-043:loan:h-010:r0242~animal",
+        "ipa": "ka",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 0,
+        "protoForm": "ka",
+        "protoStage": "ayrean"
+      },
+      "gloss": "animal",
+      "ipa": "ka",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "ka",
+      "steps": []
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0169+DIM@-2638",
+        "ipa": "kuɳfə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 3,
+        "protoForm": "kuɳfu",
+        "protoStage": "saetnde"
+      },
+      "gloss": "ash",
+      "ipa": "kuɳfə",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "kunfa",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0081+AUG@-861",
+        "ipa": "na",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 0,
+        "protoForm": "na",
+        "protoStage": "northern-saetnde"
+      },
+      "gloss": "back",
+      "ipa": "na",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "na",
+      "steps": []
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0071+DIM@-4688",
+        "ipa": "hjɜfə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 7,
+        "protoForm": "kiifu",
+        "protoStage": "saetnde"
+      },
+      "gloss": "bark",
+      "ipa": "həjəfə",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "hayafa",
+      "steps": [
+        "ɜ > ə",
+        "ə epenthesis in the cluster hj"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0088+COLL",
+        "ipa": "fiʔəhje̞nk",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 22,
+        "protoForm": "vinzikentu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "belly",
+      "ipa": "fiʔəhejen",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "fi'aheyen",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "e epenthesis in the cluster hj",
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "colour",
+      "from": {
+        "entry": "r0195+ADJDIM@-2040",
+        "ipa": "kənəkəlaje̞",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 7,
+        "protoForm": "kirakealaθje̞",
+        "protoStage": "saetnde"
+      },
+      "gloss": "black",
+      "ipa": "kənəkəlaje",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "kanakalaye",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0061+COLL",
+        "ipa": "fəhje̞˥k",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 12,
+        "protoForm": "vaketu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "blood",
+      "ipa": "fəheje",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "faheye",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "e epenthesis in the cluster hj",
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0077+INTENS",
+        "ipa": "fəʃa",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 6,
+        "protoForm": "vuɡa",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "blow",
+      "ipa": "fəɕa",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "fasha",
+      "steps": [
+        "ʃ > ɕ"
+      ]
+    },
+    {
+      "domain": "colour",
+      "from": {
+        "entry": "r0163+ADJDIM@-2780~blue",
+        "ipa": "kəkakə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 6,
+        "protoForm": "kikakah",
+        "protoStage": "saetnde"
+      },
+      "gloss": "blue",
+      "ipa": "kəkakə",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "kakaka",
+      "steps": []
+    },
+    {
+      "domain": "kinship",
+      "from": {
+        "entry": "cmp:r0044+DIM@-5144+r0682",
+        "ipa": "hafəna",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "boy",
+      "ipa": "hafəna",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "hafana",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0089+DIM@-4318",
+        "ipa": "ho̞fə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 4,
+        "protoForm": "so̞fu",
+        "protoStage": "saetnde"
+      },
+      "gloss": "breast",
+      "ipa": "hofə",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "hofa",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0612+r0153+INTENS@-2922",
+        "ipa": "lanju˥lnə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 4,
+        "protoForm": "kɜlarju˥lrɜ",
+        "protoStage": "saetnde"
+      },
+      "gloss": "burn",
+      "ipa": "lanjulnə",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "lanyulna",
+      "steps": []
+    },
+    {
+      "domain": "dwelling",
+      "from": {
+        "entry": "cmp:r0254+r0656",
+        "ipa": "ni˥ha",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "chair",
+      "ipa": "niha",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "niha",
+      "steps": []
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "cmp:r0226+r0235",
+        "ipa": "a˥mhawə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "chicken",
+      "ipa": "amhawə",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "amhawa",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:cmp:r0033+r0046+r0194+ADJDIM@-2068",
+        "ipa": "nilo̞",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 1,
+        "protoForm": "niklo̞",
+        "protoStage": "northern-saetnde"
+      },
+      "gloss": "cold",
+      "ipa": "nilo",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "nilo",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:r0046+r0190+ADJDIM@-65",
+        "ipa": "hihje̞˥k",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 3,
+        "protoForm": "kikje̞˥k",
+        "protoStage": "northern-saetnde"
+      },
+      "gloss": "correct",
+      "ipa": "hiheje",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "hiheye",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "e epenthesis in the cluster hj",
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0116+INTENS@-3634",
+        "ipa": "tʼulilmnə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 6,
+        "protoForm": "ɗulailmre",
+        "protoStage": "saetnde"
+      },
+      "gloss": "cut",
+      "ipa": "nuliləmənə",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "nulilamana",
+      "steps": [
+        "tʼ > n",
+        "ə epenthesis in the cluster lmn",
+        "ə epenthesis in the cluster lmn"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0612+r0115+INTENS",
+        "ipa": "lafu˥",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 2,
+        "protoForm": "kɜlafu˥",
+        "protoStage": "saetnde"
+      },
+      "gloss": "dig",
+      "ipa": "lafu",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "lafu",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:r0324+r0183+ADJDIM@-2353",
+        "ipa": "lje̞mk",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 2,
+        "protoForm": "lje̞kmak",
+        "protoStage": "low-verusan"
+      },
+      "gloss": "dirty",
+      "ipa": "lejem",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "leyem",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "e epenthesis in the cluster lj",
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0092+INTENS@-4233",
+        "ipa": "kunə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 4,
+        "protoForm": "kure",
+        "protoStage": "saetnde"
+      },
+      "gloss": "drink",
+      "ipa": "kunə",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "kuna",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:r0324+cmp:cmp:r0033+r0046+r0177+ADJDIM",
+        "ipa": "lje̞nihjə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 1,
+        "protoForm": "lje̞niʃjə",
+        "protoStage": "verusan"
+      },
+      "gloss": "dry",
+      "ipa": "lejenihəjə",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "leyenihaya",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "e epenthesis in the cluster lj",
+        "ə epenthesis in the cluster hj"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:r0324+r0192+ADJDIM",
+        "ipa": "lje̞ha",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 3,
+        "protoForm": "lje̞ka",
+        "protoStage": "vulime"
+      },
+      "gloss": "dull",
+      "ipa": "lejeha",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "leyeha",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "e epenthesis in the cluster lj"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0055",
+        "ipa": "ʃlupp",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 10,
+        "protoForm": "d͡ʒanlonbor",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "ear",
+      "ipa": "ɕulu",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "shulu",
+      "steps": [
+        "ʃ > ɕ",
+        "pp > p",
+        "u epenthesis in the cluster ɕl",
+        "final p lost"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0154+DIM",
+        "ipa": "mujuppə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 12,
+        "protoForm": "mujedorba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "earth",
+      "ipa": "mujupə",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "muyupa",
+      "steps": [
+        "pp > p"
+      ]
+    },
+    {
+      "domain": "food",
+      "from": {
+        "entry": "r0074+DIM@-2766",
+        "ipa": "wuppə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 6,
+        "protoForm": "wolba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "egg",
+      "ipa": "wupə",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "wupa",
+      "steps": [
+        "pp > p"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0129",
+        "ipa": "ɕiːnə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 14,
+        "protoForm": "ritelina",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "fall",
+      "ipa": "ɕinə",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "shina",
+      "steps": [
+        "iː > i (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0187+ADJDIM@-639",
+        "ipa": "kənu",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 2,
+        "protoForm": "kɜru",
+        "protoStage": "northern-saetnde"
+      },
+      "gloss": "far",
+      "ipa": "kənu",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "kanu",
+      "steps": []
+    },
+    {
+      "domain": "cognition",
+      "from": {
+        "entry": "cmp:r0594+r0124+INTENS@-3464",
+        "ipa": "kjənə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 4,
+        "protoForm": "kupʼjɜrɜ",
+        "protoStage": "northern-saetnde"
+      },
+      "gloss": "fear",
+      "ipa": "kəjənə",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "kayana",
+      "steps": [
+        "ə epenthesis in the cluster kj"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0054+DIM@-4945",
+        "ipa": "ni˥lfə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 6,
+        "protoForm": "kari˥lfu",
+        "protoStage": "saetnde"
+      },
+      "gloss": "feather",
+      "ipa": "nilfə",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "nilfa",
+      "steps": []
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "cmp:r0014+r0024",
+        "ipa": "hi",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 1,
+        "protoForm": "si",
+        "protoStage": "northern-saetnde"
+      },
+      "gloss": "few",
+      "ipa": "hi",
+      "pos": "quant",
+      "source": "lexifier",
+      "spelling": "hi",
+      "steps": []
+    },
+    {
+      "domain": "cognition",
+      "from": {
+        "entry": "cmp:loan:sim:areal:classical-bewilojega:saetnde:100:r0120+AGENT+r0604",
+        "ipa": "tʼənuɕa",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "find",
+      "ipa": "nənuɕa",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "nanusha",
+      "steps": [
+        "tʼ > n"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0098+DIM@-4090",
+        "ipa": "li˥fə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 4,
+        "protoForm": "liː˥fu",
+        "protoStage": "saetnde"
+      },
+      "gloss": "fingernail",
+      "ipa": "lifə",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "lifa",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "cmp:r0258~die+r0149+INTENS@-2979",
+        "ipa": "ninə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 4,
+        "protoForm": "kɜripʼarɜ",
+        "protoStage": "saetnde"
+      },
+      "gloss": "float",
+      "ipa": "ninə",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "nina",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0141+INTENS",
+        "ipa": "fana˥",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 10,
+        "protoForm": "vavoŋare",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "flow",
+      "ipa": "fana",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "fana",
+      "steps": []
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "cmp:r0051+r0072",
+        "ipa": "ɕulo̞",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 1,
+        "protoForm": "ɕiulo̞",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "flower",
+      "ipa": "ɕulo",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "shulo",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "cmp:r0258+cmp:r0537+r0108+INTENS",
+        "ipa": "kniɕlana˥",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 1,
+        "protoForm": "kəniɕlana˥",
+        "protoStage": "verusan"
+      },
+      "gloss": "fly",
+      "ipa": "kiniɕalana",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "kinishalana",
+      "steps": [
+        "i epenthesis in the cluster kn",
+        "a epenthesis in the cluster ɕl"
+      ]
+    },
+    {
+      "domain": "weather",
+      "from": {
+        "entry": "r0160+DIM@944",
+        "ipa": "uneɸə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 0,
+        "protoForm": "uneɸə",
+        "protoStage": "ayrean"
+      },
+      "gloss": "fog",
+      "ipa": "unefə",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "unefa",
+      "steps": [
+        "ɸ > f"
+      ]
+    },
+    {
+      "domain": "food",
+      "from": {
+        "entry": "r0664",
+        "ipa": "tʰuɸə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 14,
+        "protoForm": "dhadupi",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "food",
+      "ipa": "nufə",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "nufa",
+      "steps": [
+        "tʰ > n",
+        "ɸ > f"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0082+DIM@-4460",
+        "ipa": "kəno̞˥fə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 7,
+        "protoForm": "kearo˥hfu",
+        "protoStage": "saetnde"
+      },
+      "gloss": "foot",
+      "ipa": "kənofə",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "kanofa",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "cmp:loan:sim:areal:rterrider:saetnde:-700:r0054+PLACE+r0050",
+        "ipa": "nwihi",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 1,
+        "protoForm": "nwihai",
+        "protoStage": "verusan"
+      },
+      "gloss": "forest",
+      "ipa": "niwihi",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "niwihi",
+      "steps": [
+        "i epenthesis in the cluster nw"
+      ]
+    },
+    {
+      "domain": "weather",
+      "from": {
+        "entry": "r0142",
+        "ipa": "u",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 12,
+        "protoForm": "ɡetu",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "freeze",
+      "ipa": "u",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "u",
+      "steps": []
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0058",
+        "ipa": "ʃweː",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 7,
+        "protoForm": "ɡewen",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "fruit",
+      "ipa": "ɕewe",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "shewe",
+      "steps": [
+        "ʃ > ɕ",
+        "eː > e (length, nasality, tone lost)",
+        "e epenthesis in the cluster ɕw"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "cmp:r0073+PRIV+r0070+DIM@-2815",
+        "ipa": "kʰməɸɸə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 1,
+        "protoForm": "kʰeməɸaɸə",
+        "protoStage": "ayrean"
+      },
+      "gloss": "grass",
+      "ipa": "kəməfə",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "kamafa",
+      "steps": [
+        "kʰ > k",
+        "ɸ > f",
+        "ɸ > f",
+        "ff > f",
+        "ə epenthesis in the cluster km"
+      ]
+    },
+    {
+      "domain": "colour",
+      "from": {
+        "entry": "r0163+ADJDIM@-2780",
+        "ipa": "kəhakə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 9,
+        "protoForm": "kikakah",
+        "protoStage": "saetnde"
+      },
+      "gloss": "green",
+      "ipa": "kəhakə",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "kahaka",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0099+DIM@-4062",
+        "ipa": "hi˥fə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 7,
+        "protoForm": "ki˥hfu",
+        "protoStage": "saetnde"
+      },
+      "gloss": "guts",
+      "ipa": "hifə",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "hifa",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0070+AUG",
+        "ipa": "nu˥m",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 9,
+        "protoForm": "navurmin",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "hair",
+      "ipa": "num",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "num",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0096+DIM",
+        "ipa": "nje̞˥fə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 12,
+        "protoForm": "resnefu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "hand",
+      "ipa": "nejefə",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "neyefa",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "e epenthesis in the cluster nj"
+      ]
+    },
+    {
+      "domain": "perception",
+      "from": {
+        "entry": "r0117+INTENS@-3606",
+        "ipa": "ɕimnə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 5,
+        "protoForm": "ɕimpre",
+        "protoStage": "saetnde"
+      },
+      "gloss": "hear",
+      "ipa": "ɕimnə",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "shimna",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "cmp:r0065+COLL+r0086",
+        "ipa": "na˥na",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 1,
+        "protoForm": "na˥kna",
+        "protoStage": "low-verusan"
+      },
+      "gloss": "heart",
+      "ipa": "nana",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "nana",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0030+ADJDIM@-972",
+        "ipa": "hi˥",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 3,
+        "protoForm": "ki˥",
+        "protoStage": "northern-saetnde"
+      },
+      "gloss": "heavy",
+      "ipa": "hi",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "hi",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0612+cmp:loan:sim:areal:classical-bewilojega:saetnde:-500:r0276+r0130",
+        "ipa": "klajna˥",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 1,
+        "protoForm": "kəlajina˥",
+        "protoStage": "low-verusan"
+      },
+      "gloss": "hold",
+      "ipa": "kalajna",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "kalayna",
+      "steps": [
+        "a epenthesis in the cluster kl"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0052+DIM",
+        "ipa": "ɕəha˥f",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 12,
+        "protoForm": "datafu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "horn",
+      "ipa": "ɕəha",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "shaha",
+      "steps": [
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "cmp:r0005+r0004",
+        "ipa": "ko̞ha",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 0,
+        "protoForm": "ko̞ha",
+        "protoStage": "verusan"
+      },
+      "gloss": "how",
+      "ipa": "koha",
+      "pos": "interrog",
+      "source": "lexifier",
+      "spelling": "koha",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0612+r0123",
+        "ipa": "laflo̞",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 2,
+        "protoForm": "kɜlaflo̞",
+        "protoStage": "saetnde"
+      },
+      "gloss": "hunt",
+      "ipa": "lafolo",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "lafolo",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "o epenthesis in the cluster fl"
+      ]
+    },
+    {
+      "domain": "kinship",
+      "from": {
+        "entry": "r0044+DIM@-5144",
+        "ipa": "hafə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 6,
+        "protoForm": "kafu",
+        "protoStage": "saetnde"
+      },
+      "gloss": "husband",
+      "ipa": "hafə",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "hafa",
+      "steps": []
+    },
+    {
+      "domain": "weather",
+      "from": {
+        "entry": "r0156+DIM",
+        "ipa": "kəlo̞˥f",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 13,
+        "protoForm": "tolfu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "ice",
+      "ipa": "kəlo",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "kalo",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "grammar",
+      "from": {
+        "entry": "cmp:r0216+r0209",
+        "ipa": "fnana",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 1,
+        "protoForm": "fənana",
+        "protoStage": "verusan"
+      },
+      "gloss": "if",
+      "ipa": "fanana",
+      "pos": "conj",
+      "source": "lexifier",
+      "spelling": "fanana",
+      "steps": [
+        "a epenthesis in the cluster fn"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0612+r0119+INTENS@-3549",
+        "ipa": "lajnə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 4,
+        "protoForm": "kɜlaje̞rɜ",
+        "protoStage": "saetnde"
+      },
+      "gloss": "kill",
+      "ipa": "lajnə",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "layna",
+      "steps": []
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0083+DIM@-4432",
+        "ipa": "je̞kəhfə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 8,
+        "protoForm": "ɓaːje̞ke̞sfu",
+        "protoStage": "saetnde"
+      },
+      "gloss": "knee",
+      "ipa": "jekəhəfə",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "yekahafa",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "ə epenthesis in the cluster hf"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "cmp:r0162+r0160+AUG@-2809",
+        "ipa": "ninfo̞",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 5,
+        "protoForm": "nrinəfo̞",
+        "protoStage": "saetnde"
+      },
+      "gloss": "lake",
+      "ipa": "ninfo",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ninfo",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "time",
+      "from": {
+        "entry": "cmp:r0250+r0704",
+        "ipa": "haa",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "late",
+      "ipa": "haa",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "haa",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0090+INTENS@-4290",
+        "ipa": "hamnə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 6,
+        "protoForm": "sampre",
+        "protoStage": "saetnde"
+      },
+      "gloss": "laugh",
+      "ipa": "hamnə",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "hamna",
+      "steps": []
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0062",
+        "ipa": "ʃeː",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 2,
+        "protoForm": "sen",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "leaf",
+      "ipa": "ɕe",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "she",
+      "steps": [
+        "ʃ > ɕ",
+        "eː > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0185+ADJDIM@-2296",
+        "ipa": "kəfənif",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 5,
+        "protoForm": "kifearif",
+        "protoStage": "saetnde"
+      },
+      "gloss": "left (side)",
+      "ipa": "kəfəni",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "kafani",
+      "steps": [
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0075+COLL",
+        "ipa": "lo̞k",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 9,
+        "protoForm": "tadoltu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "leg",
+      "ipa": "lo",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "lo",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "cmp:r0108+r0103",
+        "ipa": "nano̞",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 4,
+        "protoForm": "θearano̞",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "lie (down)",
+      "ipa": "nano",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "nano",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0093+DIM",
+        "ipa": "hja˥f",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 10,
+        "protoForm": "zidafu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "liver",
+      "ipa": "haja",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "haya",
+      "steps": [
+        "a epenthesis in the cluster hj",
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0048+ADJDIM@-5059",
+        "ipa": "kəna",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 5,
+        "protoForm": "kinra",
+        "protoStage": "saetnde"
+      },
+      "gloss": "long",
+      "ipa": "kəna",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "kana",
+      "steps": []
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0032+COLL+AUG@-620",
+        "ipa": "nənak",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 2,
+        "protoForm": "nɜrak",
+        "protoStage": "northern-saetnde"
+      },
+      "gloss": "louse",
+      "ipa": "nəna",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "nana",
+      "steps": [
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "person",
+      "from": {
+        "entry": "r0042+AUG@-935",
+        "ipa": "nəkəho̞",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 3,
+        "protoForm": "nɜkɜkso̞",
+        "protoStage": "northern-saetnde"
+      },
+      "gloss": "man (human)",
+      "ipa": "nəkəho",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "nakaho",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "trade",
+      "from": {
+        "entry": "r0652",
+        "ipa": "meːmeʃə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 15,
+        "protoForm": "minmudhedaʃu",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "money",
+      "ipa": "memeɕə",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "memesha",
+      "steps": [
+        "eː > e (length, nasality, tone lost)",
+        "ʃ > ɕ"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0133+DIM",
+        "ipa": "fəmu˥f",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 7,
+        "protoForm": "viamufu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "moon",
+      "ipa": "fəmu",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "famu",
+      "steps": [
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "kinship",
+      "from": {
+        "entry": "r0034+DIM@-5315",
+        "ipa": "iləfə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 4,
+        "protoForm": "hile̞hfu",
+        "protoStage": "saetnde"
+      },
+      "gloss": "mother",
+      "ipa": "iləfə",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ilafa",
+      "steps": []
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "cmp:r0673+loan:sim:areal:classical-bewilojega:vulime:600:r0170",
+        "ipa": "ihihle̞",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 1,
+        "protoForm": "iuhihle̞",
+        "protoStage": "verusan"
+      },
+      "gloss": "mountain",
+      "ipa": "ihihele",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ihihele",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "e epenthesis in the cluster hl"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0091+COLL",
+        "ipa": "fu˥k",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 4,
+        "protoForm": "vutu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "mouth",
+      "ipa": "fu",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "fu",
+      "steps": [
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "speech",
+      "from": {
+        "entry": "r0218+DIM@-1897",
+        "ipa": "pʼʲa˥fə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 6,
+        "protoForm": "ɓaː˥fu",
+        "protoStage": "saetnde"
+      },
+      "gloss": "name",
+      "ipa": "pafə",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "pafa",
+      "steps": [
+        "pʼʲ > p"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0045+ADJDIM@-5116",
+        "ipa": "ki",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 4,
+        "protoForm": "kihi",
+        "protoStage": "saetnde"
+      },
+      "gloss": "narrow",
+      "ipa": "ki",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "ki",
+      "steps": []
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0179+ADJDIM",
+        "ipa": "kəno̞lji˥k",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 17,
+        "protoForm": "tiarorslisiki",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "near",
+      "ipa": "kənolji",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "kanolyi",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0095+DIM@-4176",
+        "ipa": "əhhjɜfə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 11,
+        "protoForm": "sikiufu",
+        "protoStage": "saetnde"
+      },
+      "gloss": "neck",
+      "ipa": "əhəjəfə",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ahayafa",
+      "steps": [
+        "ɜ > ə",
+        "hh > h",
+        "ə epenthesis in the cluster hj"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "loan:sim:areal:classical-bewilojega:saetnde:400:r0198+ADJDIM@-116",
+        "ipa": "pəhiwə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 4,
+        "protoForm": "pakiwe̞",
+        "protoStage": "saetnde"
+      },
+      "gloss": "new",
+      "ipa": "pəhiwə",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "pahiwa",
+      "steps": []
+    },
+    {
+      "domain": "time",
+      "from": {
+        "entry": "loan:sim:areal:classical-bewilojega:saetnde:200:r0185",
+        "ipa": "ɳjəwnu",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 1,
+        "protoForm": "ɳje̞wnu",
+        "protoStage": "saetnde"
+      },
+      "gloss": "night",
+      "ipa": "ɳəjəwunu",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "nayawunu",
+      "steps": [
+        "ə epenthesis in the cluster ɳj",
+        "u epenthesis in the cluster wn"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0055+DIM",
+        "ipa": "je̞˥f",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 5,
+        "protoForm": "hefu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "nose",
+      "ipa": "je",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "ye",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:r0723+cmp:cmp:r0033+r0046+r0182+ADJDIM@-2381",
+        "ipa": "fnink",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 4,
+        "protoForm": "finikru˥k",
+        "protoStage": "northern-saetnde"
+      },
+      "gloss": "old",
+      "ipa": "finin",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "finin",
+      "steps": [
+        "i epenthesis in the cluster fn",
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "r0011+ADJDIM",
+        "ipa": "hju˥k",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 12,
+        "protoForm": "tisuter",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "other",
+      "ipa": "huju",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "huyu",
+      "steps": [
+        "u epenthesis in the cluster hj",
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0125+INTENS@-3435",
+        "ipa": "hifəhnə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 5,
+        "protoForm": "sifisre",
+        "protoStage": "saetnde"
+      },
+      "gloss": "play",
+      "ipa": "hifəhənə",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "hifahana",
+      "steps": [
+        "ə epenthesis in the cluster hn"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0612+cmp:r0623+r0138",
+        "ipa": "lafjanje̞",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 5,
+        "protoForm": "kɜlafje̞rje̞",
+        "protoStage": "saetnde"
+      },
+      "gloss": "pull",
+      "ipa": "lafajanje",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "lafayanye",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "a epenthesis in the cluster fj"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0612+r0140",
+        "ipa": "lfihf",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 6,
+        "protoForm": "kɜlafisf",
+        "protoStage": "saetnde"
+      },
+      "gloss": "push",
+      "ipa": "lifi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "lifi",
+      "steps": [
+        "i epenthesis in the cluster lf",
+        "final hf lost"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:r0048+ADJDIM@-5059+r0742",
+        "ipa": "kənafa",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "quiet",
+      "ipa": "kənafa",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "kanafa",
+      "steps": []
+    },
+    {
+      "domain": "colour",
+      "from": {
+        "entry": "r0154+ADJDIM@-2894",
+        "ipa": "khu",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 3,
+        "protoForm": "kisu",
+        "protoStage": "saetnde"
+      },
+      "gloss": "red",
+      "ipa": "kuhu",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "kuhu",
+      "steps": [
+        "u epenthesis in the cluster kh"
+      ]
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "r0196+ADJDIM",
+        "ipa": "kəha˥k",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 9,
+        "protoForm": "titata",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "right (side)",
+      "ipa": "kəha",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "kaha",
+      "steps": [
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "r0164+DIM@-2752",
+        "ipa": "nəhhjɜfə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 9,
+        "protoForm": "raskiifu",
+        "protoStage": "saetnde"
+      },
+      "gloss": "river",
+      "ipa": "nəhəjəfə",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "nahayafa",
+      "steps": [
+        "ɜ > ə",
+        "hh > h",
+        "ə epenthesis in the cluster hj"
+      ]
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "cmp:r0277+r0155+DIM@-2866",
+        "ipa": "ɕpʼʲifə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 13,
+        "protoForm": "ɕapʼifɜ",
+        "protoStage": "saetnde"
+      },
+      "gloss": "road",
+      "ipa": "ɕipifə",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "shipifa",
+      "steps": [
+        "pʼʲ > p",
+        "i epenthesis in the cluster ɕp"
+      ]
+    },
+    {
+      "domain": "dwelling",
+      "from": {
+        "entry": "cmp:r0254+loan:sim:areal:classical-bewilojega:vulime:700:r0671",
+        "ipa": "ni˥hawi",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "room",
+      "ipa": "nihawi",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "nihawi",
+      "steps": []
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0057+DIM@-2879",
+        "ipa": "ʃnuɸə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 8,
+        "protoForm": "d͡ʒanuba",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "root",
+      "ipa": "ɕunufə",
+      "pos": "n",
+      "source": "substrate",
+      "spelling": "shunufa",
+      "steps": [
+        "ʃ > ɕ",
+        "ɸ > f",
+        "u epenthesis in the cluster ɕn"
+      ]
+    },
+    {
+      "domain": "tool",
+      "from": {
+        "entry": "r0063+AUG",
+        "ipa": "na˥",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 6,
+        "protoForm": "narar",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "rope",
+      "ipa": "na",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "na",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "loan:sim:areal:classical-bewilojega:saetnde:100:r0182",
+        "ipa": "hətʼu",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 1,
+        "protoForm": "hitʼu",
+        "protoStage": "saetnde"
+      },
+      "gloss": "rotten",
+      "ipa": "hənu",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "hanu",
+      "steps": [
+        "tʼ > n"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0193+ADJDIM@-2097",
+        "ipa": "kənali˥p",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 6,
+        "protoForm": "kiŋahali˥p",
+        "protoStage": "saetnde"
+      },
+      "gloss": "round",
+      "ipa": "kənali",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "kanali",
+      "steps": [
+        "final p lost"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "cmp:r0137+INTENS+r0542",
+        "ipa": "aku˥hi",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "run",
+      "ipa": "akuhi",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "akuhi",
+      "steps": []
+    },
+    {
+      "domain": "food",
+      "from": {
+        "entry": "loan:sim:areal:classical-bewilojega:saetnde:200:r0160",
+        "ipa": "həɳku",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 1,
+        "protoForm": "haɳku",
+        "protoStage": "saetnde"
+      },
+      "gloss": "salt",
+      "ipa": "həɳku",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "hanku",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0612+r0109+INTENS@-3834",
+        "ipa": "lanə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 5,
+        "protoForm": "kɜlara˥rɜ",
+        "protoStage": "saetnde"
+      },
+      "gloss": "scratch",
+      "ipa": "lanə",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "lana",
+      "steps": []
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0051+DIM",
+        "ipa": "ɕu˥f",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 7,
+        "protoForm": "diufu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "seed",
+      "ipa": "ɕu",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "shu",
+      "steps": [
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:cmp:r0033+r0046+r0197+ADJDIM@-1983",
+        "ipa": "niha",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 2,
+        "protoForm": "niksa",
+        "protoStage": "northern-saetnde"
+      },
+      "gloss": "sharp",
+      "ipa": "niha",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "niha",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:r0288+r0025+ADJDIM@1244",
+        "ipa": "kəje̞ha",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 0,
+        "protoForm": "kəje̞ha",
+        "protoStage": "verusan"
+      },
+      "gloss": "short",
+      "ipa": "kəjeha",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "kayeha",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "speech",
+      "from": {
+        "entry": "cmp:r0136+r0133",
+        "ipa": "enɸa",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 1,
+        "protoForm": "enəɸa",
+        "protoStage": "ayrean"
+      },
+      "gloss": "sing",
+      "ipa": "enfa",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "enfa",
+      "steps": [
+        "ɸ > f"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0074+DIM@-4631",
+        "ipa": "faje̞˥mfə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 3,
+        "protoForm": "faje̞˥mfu",
+        "protoStage": "saetnde"
+      },
+      "gloss": "skin",
+      "ipa": "fajemfə",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "fayemfa",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "cmp:r0162+r0174+DIM@-2524",
+        "ipa": "nijfə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 7,
+        "protoForm": "nrije̞˥kfɜ",
+        "protoStage": "northern-saetnde"
+      },
+      "gloss": "sky",
+      "ipa": "nijfə",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "niyfa",
+      "steps": []
+    },
+    {
+      "domain": "perception",
+      "from": {
+        "entry": "r0104+INTENS@-3919",
+        "ipa": "hjəfanə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 7,
+        "protoForm": "sje̞kfaire",
+        "protoStage": "saetnde"
+      },
+      "gloss": "smell",
+      "ipa": "həjəfanə",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "hayafana",
+      "steps": [
+        "ə epenthesis in the cluster hj"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "cmp:r0162+r0151+AUG@-2951",
+        "ipa": "nnəfjə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 8,
+        "protoForm": "nrinəfjɜ",
+        "protoStage": "northern-saetnde"
+      },
+      "gloss": "smoke",
+      "ipa": "nəfəjə",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "nafaya",
+      "steps": [
+        "nn > n",
+        "ə epenthesis in the cluster fj"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:r0025+r0188",
+        "ipa": "hana˥k",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 2,
+        "protoForm": "sara˥k",
+        "protoStage": "saetnde"
+      },
+      "gloss": "smooth",
+      "ipa": "hana",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "hana",
+      "steps": [
+        "final k lost"
+      ]
+    },
+    {
+      "domain": "animal",
+      "from": {
+        "entry": "r0035+DIM@-5286",
+        "ipa": "fje̞fə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 3,
+        "protoForm": "fje̞fu",
+        "protoStage": "saetnde"
+      },
+      "gloss": "snake",
+      "ipa": "fejefə",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "feyefa",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "e epenthesis in the cluster fj"
+      ]
+    },
+    {
+      "domain": "weather",
+      "from": {
+        "entry": "r0168+AUG",
+        "ipa": "nla˥",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 9,
+        "protoForm": "nabeli",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "snow",
+      "ipa": "nala",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "nala",
+      "steps": [
+        "a epenthesis in the cluster nl"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "cmp:r0612+cmp:r0119+r0114",
+        "ipa": "lajnu˥",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 2,
+        "protoForm": "kɜlaje̞nu˥",
+        "protoStage": "saetnde"
+      },
+      "gloss": "split",
+      "ipa": "lajnu",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "laynu",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0110+INTENS",
+        "ipa": "ləfənuiln",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 9,
+        "protoForm": "lafruilre",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "stab",
+      "ipa": "ləfənuil",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "lafanuil",
+      "steps": [
+        "final n lost"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "cmp:r0537+r0113+INTENS@-3720",
+        "ipa": "ɕlanje̞nə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 3,
+        "protoForm": "ɕlanrje̞nrɜ",
+        "protoStage": "northern-saetnde"
+      },
+      "gloss": "stand",
+      "ipa": "ɕalanjenə",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "shalanyena",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "a epenthesis in the cluster ɕl"
+      ]
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "cmp:r0673+r0127+DIM@-3378",
+        "ipa": "inahfə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 4,
+        "protoForm": "iurasfɜ",
+        "protoStage": "saetnde"
+      },
+      "gloss": "star",
+      "ipa": "inahəfə",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "inahafa",
+      "steps": [
+        "ə epenthesis in the cluster hf"
+      ]
+    },
+    {
+      "domain": "plant",
+      "from": {
+        "entry": "r0056+DIM",
+        "ipa": "mo̞mpə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 10,
+        "protoForm": "kamonfu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "stick",
+      "ipa": "mompə",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "mompa",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:cmp:r0033+r0046+r0180+ADJDIM@-2410",
+        "ipa": "nkəla",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 12,
+        "protoForm": "nikɜla",
+        "protoStage": "saetnde"
+      },
+      "gloss": "straight",
+      "ipa": "nəkəla",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "nakala",
+      "steps": [
+        "ə epenthesis in the cluster nk"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0077+INTENS",
+        "ipa": "ləla˥",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 10,
+        "protoForm": "ralre",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "suck",
+      "ipa": "ləla",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "lala",
+      "steps": []
+    },
+    {
+      "domain": "nature",
+      "from": {
+        "entry": "cmp:r0162+r0146",
+        "ipa": "nənih",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 5,
+        "protoForm": "nrisin",
+        "protoStage": "saetnde"
+      },
+      "gloss": "sun",
+      "ipa": "nəni",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "nani",
+      "steps": [
+        "final h lost"
+      ]
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0123+INTENS@-2605",
+        "ipa": "ʃanə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 8,
+        "protoForm": "vwaʃare",
+        "protoStage": "oyreains"
+      },
+      "gloss": "swim",
+      "ipa": "ɕanə",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "shana",
+      "steps": [
+        "ʃ > ɕ"
+      ]
+    },
+    {
+      "domain": "space",
+      "from": {
+        "entry": "cmp:r0000+r0008",
+        "ipa": "ko̞hha˥",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 0,
+        "protoForm": "ko̞hha˥",
+        "protoStage": "verusan"
+      },
+      "gloss": "there",
+      "ipa": "koha",
+      "pos": "adv",
+      "source": "lexifier",
+      "spelling": "koha",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)",
+        "hh > h"
+      ]
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "r0026+ADJDIM@-5429",
+        "ipa": "fa",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 3,
+        "protoForm": "kifa",
+        "protoStage": "saetnde"
+      },
+      "gloss": "thick",
+      "ipa": "fa",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "fa",
+      "steps": []
+    },
+    {
+      "domain": "quality",
+      "from": {
+        "entry": "cmp:r0025+r0041",
+        "ipa": "hləla",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 4,
+        "protoForm": "saləla",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "thin",
+      "ipa": "hələla",
+      "pos": "adj",
+      "source": "lexifier",
+      "spelling": "halala",
+      "steps": [
+        "ə epenthesis in the cluster hl"
+      ]
+    },
+    {
+      "domain": "cognition",
+      "from": {
+        "entry": "r0115+INTENS",
+        "ipa": "fmeɕanə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 18,
+        "protoForm": "vumiredataro",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "think",
+      "ipa": "femeɕanə",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "femeshana",
+      "steps": [
+        "e epenthesis in the cluster fm"
+      ]
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "cmp:r0007+r0013",
+        "ipa": "naha",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 3,
+        "protoForm": "naka",
+        "protoStage": "northern-saetnde"
+      },
+      "gloss": "three",
+      "ipa": "naha",
+      "pos": "num",
+      "source": "lexifier",
+      "spelling": "naha",
+      "steps": []
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0146+INTENS",
+        "ipa": "fuʃə",
+        "language": "ayrean",
+        "name": "Ayrean",
+        "parentSteps": 9,
+        "protoForm": "vafod͡ʒe",
+        "protoStage": "proto-irasumi"
+      },
+      "gloss": "throw",
+      "ipa": "fuɕə",
+      "pos": "v",
+      "source": "substrate",
+      "spelling": "fusha",
+      "steps": [
+        "ʃ > ɕ"
+      ]
+    },
+    {
+      "domain": "action",
+      "from": {
+        "entry": "r0142+INTENS@-3065",
+        "ipa": "nəhifnəlnə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 9,
+        "protoForm": "rikifnilre",
+        "protoStage": "saetnde"
+      },
+      "gloss": "tie",
+      "ipa": "nəhifənəlnə",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "nahifanalna",
+      "steps": [
+        "ə epenthesis in the cluster fn"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0079+DIM@-4517",
+        "ipa": "hje̞˥fə",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 5,
+        "protoForm": "sje̞˥kfu",
+        "protoStage": "saetnde"
+      },
+      "gloss": "tongue",
+      "ipa": "hejefə",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "heyefa",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "e epenthesis in the cluster hj"
+      ]
+    },
+    {
+      "domain": "body",
+      "from": {
+        "entry": "r0080+DIM",
+        "ipa": "hukəhe̞pʼənhilf",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 20,
+        "protoForm": "zukatebhentilfu",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "tooth",
+      "ipa": "hukəhepənhil",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "hukahepanhil",
+      "steps": [
+        "e̞ > e (length, nasality, tone lost)",
+        "pʼ > p",
+        "final f lost"
+      ]
+    },
+    {
+      "domain": "society",
+      "from": {
+        "entry": "cmp:loan:sim:areal:classical-bewilojega:saetnde:200:r0207+r0662",
+        "ipa": "uha",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 0,
+        "protoForm": null,
+        "protoStage": null
+      },
+      "gloss": "town",
+      "ipa": "uha",
+      "pos": "n",
+      "source": "lexifier",
+      "spelling": "uha",
+      "steps": []
+    },
+    {
+      "domain": "motion",
+      "from": {
+        "entry": "r0137+INTENS",
+        "ipa": "aku˥",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 9,
+        "protoForm": "aʃakure",
+        "protoStage": "proto-alzuria-ayuman"
+      },
+      "gloss": "turn",
+      "ipa": "aku",
+      "pos": "v",
+      "source": "lexifier",
+      "spelling": "aku",
+      "steps": []
+    },
+    {
+      "domain": "quantity",
+      "from": {
+        "entry": "cmp:r0014+r0007",
+        "ipa": "ho̞na",
+        "language": "verusan",
+        "name": "Verusan",
+        "parentSteps": 1,
+        "protoForm": "so̞na",
+        "protoStage": "kidobu-vulime"
+      },
+      "gloss": "two",
+      "ipa": "hona",
+      "pos": "num",
+      "source": "lexifier",
+      "spelling": "hona",
+      "steps": [
+        "o̞ > o (length, nasality, tone lost)"
+      ]
+    }
+  ],
+  "x": 574.75,
+  "y": 310.75
+}

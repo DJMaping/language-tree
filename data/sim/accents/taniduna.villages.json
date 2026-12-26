@@ -1,0 +1,116 @@
+{
+ "country": "Taniduna",
+ "language": "emaran",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 2,
+ "villages": [
+  {
+   "name": "Ëkyeinyë",
+   "ipa": "əkje̞njə",
+   "meaning": "loud bridge",
+   "rank": 3,
+   "population": 1.883,
+   "lon": 89.507,
+   "lat": -9.585
+  },
+  {
+   "name": "Ap",
+   "ipa": "ap",
+   "meaning": "road",
+   "rank": 4,
+   "population": 1.413,
+   "lon": 86.591,
+   "lat": 1.484
+  },
+  {
+   "name": "Nìnyë",
+   "ipa": "ni˥njə",
+   "meaning": "bridge",
+   "rank": 5,
+   "population": 1.13,
+   "lon": 84.556,
+   "lat": -4.997
+  },
+  {
+   "name": "Nia",
+   "ipa": "nia",
+   "meaning": "bridge",
+   "rank": 6,
+   "population": 0.942,
+   "lon": 89.194,
+   "lat": -6.418
+  },
+  {
+   "name": "Kmìkëmnày",
+   "ipa": "kmi˥kəmna˥j",
+   "meaning": "pea well",
+   "rank": 7,
+   "population": 0.807,
+   "lon": 81.506,
+   "lat": -3.186
+  },
+  {
+   "name": "Wëyaahu",
+   "ipa": "wəjaahu",
+   "meaning": "preys collectively well",
+   "rank": 8,
+   "population": 0.706,
+   "lon": 87.265,
+   "lat": -10.682
+  },
+  {
+   "name": "Ulomnày",
+   "ipa": "ulo̞mna˥j",
+   "meaning": "flower well",
+   "rank": 9,
+   "population": 0.628,
+   "lon": 88.98,
+   "lat": -1.392
+  },
+  {
+   "name": "Hyeikë'yei",
+   "ipa": "hje̞kəʔje̞",
+   "meaning": "slope wall",
+   "rank": 10,
+   "population": 0.565,
+   "lon": 92.069,
+   "lat": -1.576
+  },
+  {
+   "name": "Pihiahu",
+   "ipa": "pihiahu",
+   "meaning": "frost well",
+   "rank": 11,
+   "population": 0.514,
+   "lon": 81.877,
+   "lat": 2.176
+  },
+  {
+   "name": "Kilòkëkìp",
+   "ipa": "kilo˥kəki˥p",
+   "meaning": "islands collectively village",
+   "rank": 12,
+   "population": 0.471,
+   "lon": 91.483,
+   "lat": -12.485
+  },
+  {
+   "name": "Këpaanyë",
+   "ipa": "kəpaːnjə",
+   "meaning": "clean bridge",
+   "rank": 13,
+   "population": 0.435,
+   "lon": 86.933,
+   "lat": -2.948
+  },
+  {
+   "name": "Ipnìna",
+   "ipa": "ipni˥na",
+   "meaning": "little dust city",
+   "rank": 14,
+   "population": 0.404,
+   "lon": 92.134,
+   "lat": -6.42
+  }
+ ]
+}

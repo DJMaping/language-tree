@@ -1,0 +1,125 @@
+{
+ "country": "Lydroa",
+ "language": "lydroan",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "Siushid'su",
+   "ipa": "siuʃiɗsu",
+   "meaning": "land village",
+   "rank": 2,
+   "population": 0.87,
+   "lon": 56.74,
+   "lat": 38.549
+  },
+  {
+   "name": "Hyeirsàkra",
+   "ipa": "hje̞rsa˥kra",
+   "meaning": "little hare city",
+   "rank": 3,
+   "population": 0.58,
+   "lon": 54.552,
+   "lat": 38.524
+  },
+  {
+   "name": "Xashaxab'yàh",
+   "ipa": "ɕaʃaɕaɓja˥h",
+   "meaning": "cat road",
+   "rank": 4,
+   "population": 0.435,
+   "lon": 56.386,
+   "lat": 40.284
+  },
+  {
+   "name": "Narìkria",
+   "ipa": "nari˥kria",
+   "meaning": "great stream bridge",
+   "rank": 5,
+   "population": 0.348,
+   "lon": 54.346,
+   "lat": 42.124
+  },
+  {
+   "name": "Nòhthròhx",
+   "ipa": "no˥θro˥ɕ",
+   "meaning": "fence",
+   "rank": 6,
+   "population": 0.29,
+   "lon": 50.437,
+   "lat": 40.975
+  },
+  {
+   "name": "Shi",
+   "ipa": "ʃi",
+   "meaning": "temple",
+   "rank": 7,
+   "population": 0.249,
+   "lon": 51.32,
+   "lat": 42.708
+  },
+  {
+   "name": "Rëràseingqyei",
+   "ipa": "rɘra˥se̞ŋqje̞",
+   "meaning": "middle wall",
+   "rank": 8,
+   "population": 0.217,
+   "lon": 49.544,
+   "lat": 42.948
+  },
+  {
+   "name": "Nareipyeil",
+   "ipa": "nare̞pje̞l",
+   "meaning": "Atavala market",
+   "rank": 9,
+   "population": 0.193,
+   "lon": 53.304,
+   "lat": 40.291
+  },
+  {
+   "name": "Seingqyei",
+   "ipa": "se̞ŋqje̞",
+   "meaning": "wall",
+   "rank": 10,
+   "population": 0.174,
+   "lon": 55.592,
+   "lat": 41.345
+  },
+  {
+   "name": "Hyeshid'su",
+   "ipa": "hjeʃiɗsu",
+   "meaning": "frost village",
+   "rank": 11,
+   "population": 0.158,
+   "lon": 54.511,
+   "lat": 39.687
+  },
+  {
+   "name": "Thanliarìh",
+   "ipa": "θanliari˥h",
+   "meaning": "cruel house",
+   "rank": 12,
+   "population": 0.145,
+   "lon": 53.861,
+   "lat": 44.246
+  },
+  {
+   "name": "Nrayàksan'ye",
+   "ipa": "nraja˥ksanʔje",
+   "meaning": "great fruit wall",
+   "rank": 13,
+   "population": 0.134,
+   "lon": 52.192,
+   "lat": 41.114
+  },
+  {
+   "name": "Sheithnaseingqyei",
+   "ipa": "ʃe̞θnase̞ŋqje̞",
+   "meaning": "moss wall",
+   "rank": 14,
+   "population": 0.124,
+   "lon": 50.534,
+   "lat": 39.843
+  }
+ ]
+}

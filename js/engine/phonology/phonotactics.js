@@ -354,6 +354,22 @@ export function repairHiatus(segments, pt) {
     const licensed = new Set(pt?.nucleus?.diphthongs || []);
     const licensesLength = pt?.nucleus?.longVowels !== false;
     let out = absorbGlides(segments);
+    /**
+     * THE MINIMAL WORD (19 Dec 2026, DJ: "change as much as you want"). A
+     * word with no consonant left is not cut down to one vowel: the two
+     * vowels are kept apart by a glide instead, /j/ after a front vowel and
+     * /w/ after a round or back one (Spanish "leer" [leˈjeɾ]). Languages very widely
+     * keep words above a minimum size (Hawaiian, Japanese and the Bantu
+     * languages lengthen or pad what would fall below it). Without this, a
+     * language that turned f, θ and ʃ into h and then lost h sat a dozen or
+     * more words on one bare vowel: Ocunese /e/ was "dull", "buy", "autumn",
+     * "look" and eleven more. The word grows by one segment at most, and only
+     * when it has no consonant at all, so it cannot grow without limit.
+     */
+    if (out.length >= 2 && out.every(isVowel) && !(out.length === 2 && licensed.has(out[0].ipa + out[1].ipa))) {
+        const a = out[0];
+        return [a, a.f.round || a.f.back === 3 ? WGLIDE : JGLIDE, ...out.slice(1)];
+    }
 
     for (let pass = 0; pass < 4; pass++) {
         let changed = false;

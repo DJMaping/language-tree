@@ -1,0 +1,125 @@
+{
+ "country": "Grazail",
+ "language": "estijan",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "Xorìsënrqyë",
+   "ipa": "ɕo̞ri˥səɳqjə",
+   "meaning": "Arechi wall",
+   "rank": 2,
+   "population": 0.52,
+   "lon": -2.615,
+   "lat": 49.323
+  },
+  {
+   "name": "Lirëpyël",
+   "ipa": "lirəpjəl",
+   "meaning": "Alerae market",
+   "rank": 3,
+   "population": 0.347,
+   "lon": -2.825,
+   "lat": 43.794
+  },
+  {
+   "name": "Kshèf",
+   "ipa": "kʃe˥f",
+   "meaning": "city",
+   "rank": 4,
+   "population": 0.26,
+   "lon": -3.021,
+   "lat": 50.817
+  },
+  {
+   "name": "Himarëpyël",
+   "ipa": "himarəpjəl",
+   "meaning": "grassland market",
+   "rank": 5,
+   "population": 0.208,
+   "lon": -4.75,
+   "lat": 50.073
+  },
+  {
+   "name": "Xeknària",
+   "ipa": "ɕekna˥ria",
+   "meaning": "moisture bridge",
+   "rank": 6,
+   "population": 0.173,
+   "lon": -4.309,
+   "lat": 48.54
+  },
+  {
+   "name": "Lashehilyi",
+   "ipa": "laʃehilji",
+   "meaning": "air house",
+   "rank": 7,
+   "population": 0.149,
+   "lon": -1.168,
+   "lat": 49.842
+  },
+  {
+   "name": "Hinehehshi",
+   "ipa": "hine̞ːʃi",
+   "meaning": "thing for freezing temple",
+   "rank": 8,
+   "population": 0.13,
+   "lon": -9.485,
+   "lat": 49.873
+  },
+  {
+   "name": "Frëfnyëmslòhnrkën",
+   "ipa": "frəfnjəmslo˥ɳkən",
+   "meaning": "left (side)ness garden",
+   "rank": 9,
+   "population": 0.116,
+   "lon": -2.633,
+   "lat": 45.972
+  },
+  {
+   "name": "Sënrqyë",
+   "ipa": "səɳqjə",
+   "meaning": "wall",
+   "rank": 10,
+   "population": 0.104,
+   "lon": -7.588,
+   "lat": 50.117
+  },
+  {
+   "name": "Ilyi",
+   "ipa": "ilji",
+   "meaning": "nut house",
+   "rank": 11,
+   "population": 0.095,
+   "lon": -2.394,
+   "lat": 48.221
+  },
+  {
+   "name": "Ra",
+   "ipa": "ra",
+   "meaning": "city",
+   "rank": 12,
+   "population": 0.087,
+   "lon": -6.065,
+   "lat": 49.385
+  },
+  {
+   "name": "Rëpyël",
+   "ipa": "rəpjəl",
+   "meaning": "market",
+   "rank": 13,
+   "population": 0.08,
+   "lon": -3.96,
+   "lat": 44.357
+  },
+  {
+   "name": "Xab'yàf",
+   "ipa": "ɕapja˥f",
+   "meaning": "road",
+   "rank": 14,
+   "population": 0.074,
+   "lon": -2.224,
+   "lat": 47.038
+  }
+ ]
+}

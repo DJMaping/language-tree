@@ -1,0 +1,116 @@
+{
+ "country": "Ucrua",
+ "language": "hujan",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 2,
+ "villages": [
+  {
+   "name": "Leiphharyihi",
+   "ipa": "le̞pʰarʲihi",
+   "meaning": "maize house",
+   "rank": 3,
+   "population": 1.297,
+   "lon": 64.925,
+   "lat": -4.681
+  },
+  {
+   "name": "Haryaa",
+   "ipa": "harʲaa",
+   "meaning": "fly (insect) city",
+   "rank": 4,
+   "population": 0.973,
+   "lon": 65.836,
+   "lat": -2.379
+  },
+  {
+   "name": "Wiwwohryia",
+   "ipa": "wiwwo̞rʲia",
+   "meaning": "thunder bridge",
+   "rank": 5,
+   "population": 0.778,
+   "lon": 68.993,
+   "lat": -0.883
+  },
+  {
+   "name": "Ohkkohkeikiphh",
+   "ipa": "o̞kko̞ke̞kipʰ",
+   "meaning": "slow village",
+   "rank": 6,
+   "population": 0.648,
+   "lon": 66.686,
+   "lat": -6.766
+  },
+  {
+   "name": "Myakhwohchi",
+   "ipa": "mʲaxʷo̞kʰi",
+   "meaning": "swan temple",
+   "rank": 7,
+   "population": 0.556,
+   "lon": 66.748,
+   "lat": -0.832
+  },
+  {
+   "name": "Charyiryia",
+   "ipa": "kʰarʲirʲia",
+   "meaning": "sheep bridge",
+   "rank": 8,
+   "population": 0.486,
+   "lon": 70.405,
+   "lat": -4.022
+  },
+  {
+   "name": "Chi",
+   "ipa": "kʰi",
+   "meaning": "temple",
+   "rank": 9,
+   "population": 0.432,
+   "lon": 71.23,
+   "lat": -5.901
+  },
+  {
+   "name": "Aswẽimphhyei",
+   "ipa": "aswẽ̞mpʰje̞",
+   "meaning": "river field",
+   "rank": 10,
+   "population": 0.389,
+   "lon": 69.341,
+   "lat": -5.02
+  },
+  {
+   "name": "D'ihẽimphhyei",
+   "ipa": "ɗihẽ̞mpʰje̞",
+   "meaning": "little sap field",
+   "rank": 11,
+   "population": 0.354,
+   "lon": 66.509,
+   "lat": -3.857
+  },
+  {
+   "name": "Mwohryaki",
+   "ipa": "mwo̞rʲaki",
+   "meaning": "lightning temple",
+   "rank": 12,
+   "population": 0.324,
+   "lon": 63.478,
+   "lat": -6.375
+  },
+  {
+   "name": "Liyeiryaa",
+   "ipa": "lije̞rʲaa",
+   "meaning": "of or like nut city",
+   "rank": 13,
+   "population": 0.299,
+   "lon": 72.886,
+   "lat": -2.415
+  },
+  {
+   "name": "Maphhkeikiphh",
+   "ipa": "mapʰke̞kipʰ",
+   "meaning": "shark village",
+   "rank": 14,
+   "population": 0.278,
+   "lon": 71.799,
+   "lat": -0.722
+  }
+ ]
+}

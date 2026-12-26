@@ -1491,6 +1491,29 @@ export const CATALOGUE = [
         }),
     },
     {
+        /**
+         * Ejectives and implosives lose their glottalic airstream. Without a
+         * way out every series ever made stayed: 60% of Andah's genera had
+         * ejectives or implosives against WALS 7A's 28%
+         * (scripts/lang-earth-report.js, 19 Dec 2026). Earth loses them as it
+         * loses aspiration: Proto-Tai *ʔb *ʔd are plain b d in Thai and Lao
+         * (Li 1977, A Handbook of Comparative Tai), and the Proto-Semitic
+         * emphatics, ejective in Ethiopian Semitic, fell together with the
+         * plain stops in Modern Hebrew (ṭ > t, q > k). Where gain and loss
+         * balance, the share holding a series is gain / (gain + loss): 1.3
+         * (glottalisation 1, implosivisation 0.3) against 2.5 is about a
+         * third, the glottal stop that glottalisation needs pulling it lower.
+         */
+        id: 'deglottalisation', category: 'lenition', weight: 2.5,
+        applies: (inv) => inv.consonants.some((c) => c.f.glottalised),
+        build: () => ({
+            label: 'the ejectives and implosives become plain stops',
+            a: { type: 'C', glottalised: true }, b: { delta: { glottalised: false } },
+            env: {},
+            analogue: 'Proto-Tai *ʔb *ʔd became plain b d in Thai and Lao; the Proto-Semitic emphatics, ejective in Amharic, merged with t and k in Modern Hebrew',
+        }),
+    },
+    {
         id: 'deaffrication', category: 'lenition', weight: 3,
         applies: (inv) => inv.consonants.some((c) => c.f.manner === 'affricate'),
         build: (inv, rng) => {
@@ -1595,7 +1618,7 @@ export const CONSONANT_EFFECT = {
     'intervocalic-voicing': 1, 'flapping': 1, 'palatalisation': 1, 'initial-fortition': 1,
     'nasal-place-assimilation': 1, 'intervocalic-spirantisation': 1,
     'labialisation': 1, 'secondary-palatalisation': 1, 'glottalisation': 1, 'retroflexion': 1, 'uvularisation': 1,
-    'deaffrication': -1, 'debuccalisation': -1, 'consonant-merger': -1, 'h-loss': -1, 'deaspiration': -1,
+    'deaffrication': -1, 'debuccalisation': -1, 'consonant-merger': -1, 'h-loss': -1, 'deaspiration': -1, 'deglottalisation': -1,
     'voicing-merger': -1, 'place-merger': -1,
     'fricative-devoicing': -1, 'liquid-merger': -1, 'velar-nasal-merger': -1, 'lateral-fricativisation': 1,
     'glide-coalescence': 1, 'uvular-spirantisation': 1,

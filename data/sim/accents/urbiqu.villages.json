@@ -1,0 +1,134 @@
+{
+ "country": "Urbiqu",
+ "language": "seljan",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Xánasanhyi",
+   "ipa": "ɕa˥nasanhji",
+   "meaning": "Coratana wall",
+   "rank": 1,
+   "population": 0.8,
+   "lon": 65.855,
+   "lat": 31.338
+  },
+  {
+   "name": "Sònih",
+   "ipa": "so̞˨nih",
+   "meaning": "trunk house",
+   "rank": 2,
+   "population": 0.4,
+   "lon": 68.049,
+   "lat": 37.221
+  },
+  {
+   "name": "Anarkyip",
+   "ipa": "anaɾkjip",
+   "meaning": "fly (insect) city",
+   "rank": 3,
+   "population": 0.267,
+   "lon": 65.044,
+   "lat": 35.711
+  },
+  {
+   "name": "Nariikxisna",
+   "ipa": "naɾiikɕisna",
+   "meaning": "great nut city",
+   "rank": 4,
+   "population": 0.2,
+   "lon": 59.909,
+   "lat": 30.368
+  },
+  {
+   "name": "Kxis",
+   "ipa": "kɕis",
+   "meaning": "village",
+   "rank": 5,
+   "population": 0.16,
+   "lon": 69.184,
+   "lat": 28.196
+  },
+  {
+   "name": "Homyki",
+   "ipa": "ho̞mʲki",
+   "meaning": "temple",
+   "rank": 6,
+   "population": 0.133,
+   "lon": 61.933,
+   "lat": 38.719
+  },
+  {
+   "name": "Nápymyũxi",
+   "ipa": "na˥pʲmjũɕi",
+   "meaning": "artificial temple",
+   "rank": 7,
+   "population": 0.114,
+   "lon": 62.75,
+   "lat": 33.914
+  },
+  {
+   "name": "Xixanih",
+   "ipa": "ɕiɕanih",
+   "meaning": "correctness house",
+   "rank": 8,
+   "population": 0.1,
+   "lon": 62.414,
+   "lat": 30.933
+  },
+  {
+   "name": "Syaski",
+   "ipa": "sjaski",
+   "meaning": "sun temple",
+   "rank": 9,
+   "population": 0.089,
+   "lon": 56.673,
+   "lat": 30.888
+  },
+  {
+   "name": "Nrũnih",
+   "ipa": "nɾũnih",
+   "meaning": "of or like worm house",
+   "rank": 10,
+   "population": 0.08,
+   "lon": 61.39,
+   "lat": 35.913
+  },
+  {
+   "name": "Sàyak",
+   "ipa": "saː˨jak",
+   "meaning": "hill",
+   "rank": 11,
+   "population": 0.073,
+   "lon": 58.605,
+   "lat": 32.83
+  },
+  {
+   "name": "Syanikyip",
+   "ipa": "sjanikjip",
+   "meaning": "Siva city",
+   "rank": 12,
+   "population": 0.067,
+   "lon": 67.868,
+   "lat": 34.655
+  },
+  {
+   "name": "Sanhyi",
+   "ipa": "sanhji",
+   "meaning": "wall",
+   "rank": 13,
+   "population": 0.062,
+   "lon": 68.737,
+   "lat": 30.373
+  },
+  {
+   "name": "Sànhyi",
+   "ipa": "sa˨nhji",
+   "meaning": "wall",
+   "rank": 14,
+   "population": 0.057,
+   "lon": 57.894,
+   "lat": 35.484
+  }
+ ]
+}

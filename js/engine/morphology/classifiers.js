@@ -57,13 +57,14 @@
 import { wordToIpa } from '../features.js';
 import { syllabify } from '../phonology/phonotactics.js';
 import { ANIMATE_GLOSSES } from './gender.js';
+import { dict } from '../own.js';
 
 /**
  * The classes, the nouns each grows from (commonest path first) and how often
  * a system has one (Allan 1977; Aikhenvald 2000: animacy first, then shape,
  * then function).
  */
-export const CLASSIFIER_CLASSES = {
+export const CLASSIFIER_CLASSES = dict({
     GEN: { label: 'general', sources: ['thing', 'piece', 'fruit', 'grain'], weight: 0,
         attested: 'Mandarin 个 gè, once "bamboo stalk"; Malay buah "fruit"; Turkish tane "grain"; Vietnamese cái "thing"' },
     HUM: { label: 'people', sources: ['person', 'man (male)', 'mouth', 'name'], weight: 1,
@@ -82,14 +83,14 @@ export const CLASSIFIER_CLASSES = {
         attested: 'Mandarin 把 bǎ "grasp" for knives, chairs and keys; Thai khan "handle, stalk" for carts, spoons and umbrellas' },
     BLD: { label: 'buildings and places', sources: ['back', 'house', 'roof'], weight: 0.35,
         attested: 'Thai lăng "back" for houses; Mandarin 座 zuò "seat" for buildings, bridges and mountains' },
-};
+});
 export const CLASSIFIER_LABELS = Object.fromEntries(Object.entries(CLASSIFIER_CLASSES).map(([k, v]) => [k, v.label]));
 
 /** How a system's use is spoken of. */
-export const CLASSIFIER_USE = {
+export const CLASSIFIER_USE = dict({
     optional: 'optional, as Turkish tane and Persian tā',
     obligatory: 'obligatory, as in Mandarin, Thai and Japanese',
-};
+});
 
 /**
  * How likely a family is to start with a system, by its type (proto stage):
@@ -101,14 +102,14 @@ export const CLASSIFIER_USE = {
  * (Persian, Armenian, Romani) and a few an obligatory one (Bengali, Assamese).
  * Gender makes one rarer: Persian and Armenian have no gender.
  */
-export const CLASSIFIER_RATES = {
+export const CLASSIFIER_RATES = dict({
     isolating: { none: 0.3, optional: 0.2, obligatory: 0.5 },
     agglutinative: { none: 0.72, optional: 0.14, obligatory: 0.14 },
     fusional: { none: 0.78, optional: 0.18, obligatory: 0.04 },
     polysynthetic: { none: 0.84, optional: 0.08, obligatory: 0.08 },
-};
+});
 /** How often the classifier is an ending on the numeral (Japanese san-bon), by type. */
-const BOUND_RATE = { isolating: 0, agglutinative: 0.5, polysynthetic: 0.6, fusional: 0.3 };
+const BOUND_RATE = dict({ isolating: 0, agglutinative: 0.5, polysynthetic: 0.6, fusional: 0.3 });
 
 // --- which noun takes which ---------------------------------------------------------
 
@@ -125,13 +126,13 @@ const TOOL_NOUNS = new Set(['knife', 'axe', 'sword', 'bow', 'hammer', 'saw', 'pl
 const BUILDING_NOUNS = new Set(['house', 'village', 'city', 'town', 'temple', 'wall', 'bridge', 'tower', 'palace', 'castle', 'mountain',
     'hill', 'island', 'school', 'shop', 'market', 'room', 'home', 'tomb', 'fort', 'hut', 'tent', 'well', 'harbour', 'country']);
 /** Two homes, the commoner first: a table is flat in Mandarin (zhāng) and counted like an animal, a thing with legs, in Thai (tua). */
-const BORDERLINE = {
+const BORDERLINE = dict({
     fish: ['ANI', 'LONG'], snake: ['LONG', 'ANI'], worm: ['LONG', 'ANI'], eel: ['LONG', 'ANI'],
     table: ['FLAT', 'ANI'], bed: ['FLAT', 'ANI'], chair: ['TOOL', 'ANI'], tree: ['PLANT', 'LONG'], spear: ['LONG', 'TOOL'],
     bow: ['TOOL', 'LONG'], boat: ['TOOL', 'LONG'], ship: ['TOOL', 'BLD'], river: ['LONG', 'BLD'], road: ['LONG', 'BLD'],
     mountain: ['BLD', 'ROUND'], hill: ['BLD', 'ROUND'], island: ['BLD', 'ROUND'], cup: ['ROUND', 'TOOL'], pot: ['ROUND', 'TOOL'],
     door: ['FLAT', 'TOOL'], wheel: ['ROUND', 'TOOL'], letter: ['FLAT', 'ROUND'], head: ['ROUND', 'ANI'],
-};
+});
 /** Units in themselves, counted without a classifier (Mandarin sān tiān, "three days"). */
 const UNITS = new Set(['day', 'night', 'year', 'month', 'week', 'hour', 'moment', 'season', 'winter', 'summer']);
 
@@ -310,11 +311,11 @@ export function buildClassifierSystem(entries, spec, phonotactics, rng, { seed, 
 /** Per thousand years, scaled by the branch rate. */
 // (isolating faster, optional ones kept longer, 30 Oct 2026: 81% of the isolating Dahen line had none, where Chinese, Vietnamese
 // and Thai all count with them; Andah 89% without against WALS 55A's 65%)
-const RISE = { isolating: 0.45, agglutinative: 0.035, polysynthetic: 0.03, fusional: 0.012 };
-const TO_OBLIGATORY = { isolating: 0.3, agglutinative: 0.08, polysynthetic: 0.08, fusional: 0.04 };
+const RISE = dict({ isolating: 0.45, agglutinative: 0.035, polysynthetic: 0.03, fusional: 0.012 });
+const TO_OBLIGATORY = dict({ isolating: 0.3, agglutinative: 0.08, polysynthetic: 0.08, fusional: 0.04 });
 const TO_OPTIONAL = 0.06;
 const LOSE_OPTIONAL = 0.07;
-const GROW = { obligatory: 1, optional: 0.2 };
+const GROW = dict({ obligatory: 1, optional: 0.2 });
 const CLASS_LOSS = 0.05;
 const MAX_CLASSES = 9;
 const STEP = 250;

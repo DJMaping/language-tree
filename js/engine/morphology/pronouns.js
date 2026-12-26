@@ -36,14 +36,15 @@ import { repairHiatus, syllabify } from '../phonology/phonotactics.js';
 import { isParadigmEntry, parseCellId, cellIdOf } from './paradigm.js';
 import { reduce } from './grammaticalisation.js';
 import { subjectAgreement } from './type-measure.js';
+import { dict } from '../own.js';
 
 /** Where a polite "you" comes from, how often (Helmbrecht's sample, roughly) and the verb it takes. */
-export const POLITE_STRATEGIES = {
+export const POLITE_STRATEGIES = dict({
     plural: { label: 'the plural "you"', from: 'you (pl)', person: '2PL', weight: 0.45, attested: 'French vous, Russian вы, Turkish siz, Finnish te' },
     noun: { label: 'a noun of respect', from: null, person: '3SG', weight: 0.3, attested: 'Spanish usted from vuestra merced "your grace", Portuguese você, Polish pan "lord", Thai khun' },
     they: { label: '"they"', from: 'they', person: '3PL', weight: 0.15, attested: 'German Sie, Danish De' },
     she: { label: '"she"', from: 'she', person: '3SG', weight: 0.1, attested: 'Italian Lei, once "Your Lordship" (Vostra Signoria)' },
-};
+});
 /** The nouns a polite pronoun grows from, commonest first. */
 const RESPECT_NOUNS = ['lord', 'honour', 'elder', 'teacher', 'chief', 'guest'];
 
@@ -134,11 +135,11 @@ export function buildPronounSystem(entries, spec, rng) {
  * Andah's person endings wore away with nothing to renew them: a third of
  * its languages could not tell their persons apart.
  */
-export const SUBJECT_HOSTS = {
+export const SUBJECT_HOSTS = dict({
     verb: { label: 'on the verb', attested: 'French je, tu, il, unstressed and never apart from the verb' },
     aux: { label: 'on the tense word before the verb', attested: 'Hausa naa "I (perfective)", kaa "you"; the subject markers of the Oceanic and Kwa languages' },
     second: { label: 'after the first word of the clause', attested: 'Warlpiri ngaju ka-rna "I (present)-1SG"; Polish my-śmy byli; the second-position clitics of Uto-Aztecan' },
-};
+});
 /**
  * Per thousand years. A matter of centuries where endings wore away: French
  * pronouns turned obligatory clitics in the 1300s and 1400s, as the endings
@@ -148,10 +149,10 @@ export const SUBJECT_HOSTS = {
  * position (Polish -śmy is becoming an ending). At 0.35 and 0.4, 22% of
  * Andah was left with worn agreement and obligatory pronouns (Earth 12%).
  */
-const CLITIC_RISE = { worn: 0.8, isolating: 0.12 };
-const CLITIC_FUSE = { verb: 0.8, aux: 0.05, second: 0.15 };
+const CLITIC_RISE = dict({ worn: 0.8, isolating: 0.12 });
+const CLITIC_FUSE = dict({ verb: 0.8, aux: 0.05, second: 0.15 });
 const CLITIC_LOST = 0.05;
-const PERSON_GLOSS = { '1SG': 'I', '2SG': 'you (sg)', '3SG': 'he', '1PL': 'we', '2PL': 'you (pl)', '3PL': 'they' };
+const PERSON_GLOSS = dict({ '1SG': 'I', '2SG': 'you (sg)', '3SG': 'he', '1PL': 'we', '2PL': 'you (pl)', '3PL': 'they' });
 
 /** What a subject pronoun leans on: the first word where the order is free, else the verb or, without endings, the tense word. */
 function hostFor(state, rng) {

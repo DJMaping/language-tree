@@ -1,0 +1,208 @@
+language,id,family,score,score_type_weighted,sonorant_share,open_syllable_share,cluster_syllable_share,guttural_share,mean_syllables,words
+"Shomjindian",shomjindian,"Proto-Ankusano-Elaian",97.0,96.6,0.8188,0.9777,0.0620,0.0000,3.17,4582
+"Cenryi",cenryi,"Proto-Casa-Mahean",94.8,93.7,0.7710,0.9862,0.0131,0.0001,3.23,4594
+"Ashani",ashani,"Proto-Ankusano-Elaian",93.8,92.5,0.7627,0.9941,0.0132,0.0000,3.60,4578
+"Iainoan",iainoan,"Proto-Isu-Omelic",93.3,91.6,0.8161,0.9361,0.0610,0.0000,3.01,4542
+"Inanian",inanian,"Proto-Casa-Mahean",93.2,92.4,0.7614,0.9819,0.0080,0.0001,3.28,4601
+"Sunsokuan",sunsokuan,"Proto-Ankusano-Elaian",92.9,91.8,0.7598,0.9920,0.0148,0.0000,3.77,7904
+"Ozinian",ozinian,"Proto-Casa-Mahean",92.4,91.3,0.7595,0.9883,0.0155,0.0001,3.28,4594
+"Taingesez",taingesez,"Proto-Casa-Mahean",92.3,91.2,0.7738,0.9789,0.0318,0.0001,3.18,5428
+"Jiloth Inanian",jiloth-inanian,"Proto-Casa-Mahean",90.6,90.2,0.7583,0.9909,0.0291,0.0001,3.26,4686
+"Otiirican",otiirican,"Proto-Casa-Mahean",90.3,89.4,0.7705,0.9610,0.0310,0.0001,3.10,5286
+"Yihnurdan",yihnurdan,"Proto-Ankusano-Elaian",90.0,89.9,0.7874,0.9665,0.0625,0.0000,3.33,5466
+"Lierin",lierin,"Proto-Casa-Mahean",89.3,88.2,0.7616,0.9875,0.0423,0.0001,3.29,4597
+"Galcan",galcan,"Proto-Casa-Mahean",87.6,85.2,0.8270,0.9337,0.1093,0.0062,2.94,5318
+"Quidican",quidican,"Proto-Ankusano-Elaian",86.6,85.3,0.7690,0.9987,0.0032,0.0455,3.77,6477
+"Othyan",othyan,"Proto-Arten",86.1,85.2,0.7744,0.9938,0.0032,0.0508,3.48,5449
+"Ẽina Iainoan",eina-iainoan,"Proto-Isu-Omelic",84.9,84.5,0.8150,0.9287,0.1191,0.0006,2.91,4546
+"Sursian",sursian,"Proto-Ankusano-Elaian",84.6,84.3,0.7941,0.9101,0.0797,0.0000,3.10,4970
+"Sanagaran",sanagaran,"Proto-Irasumi",84.2,83.1,0.7430,0.9786,0.0391,0.0056,2.95,6029
+"Aksalshai",aksalshai,"Proto-Ankusano-Elaian",84.0,83.0,0.7567,0.9985,0.0030,0.0466,3.70,6575
+"Acranan",acranan,"Proto-Alzuria-Ayuman",83.4,84.4,0.7520,0.9433,0.0195,0.0159,3.13,5427
+"Verstian",verstian,"Proto-Zanalaric",82.4,81.7,0.7653,0.9366,0.0637,0.0036,3.18,5697
+"Lhicurai",lhicurai,"Proto-Ankusano-Elaian",80.9,79.9,0.7852,0.8882,0.0815,0.0000,3.03,6976
+"Hyinil",hyinil,"Proto-Arten",80.4,80.5,0.7761,0.9819,0.0027,0.0741,3.40,4554
+"Mwunwu",mwunwu,"Proto-Arten",79.8,78.9,0.7827,0.9754,0.0260,0.0665,3.40,4549
+"Laugwala",laugwala,"Proto-Arten",79.7,78.6,0.7817,0.9763,0.0283,0.0651,3.41,4548
+"Trenz",trenz,"Trenz",79.4,77.3,0.7392,0.9925,0.0206,0.0400,2.43,4405
+"Iquirian",iquirian,"Proto-Arten",79.1,78.4,0.7803,0.9749,0.0265,0.0673,3.37,4566
+"Isnti",isnti,"Proto-Casa-Mahean",78.6,77.8,0.7762,0.9237,0.0874,0.0118,3.20,5496
+"Kiesian",kiesian,"Proto-Casa-Mahean",78.6,78.4,0.7676,0.9014,0.0619,0.0116,3.27,4859
+"Mihkose Sursian",mihkose-sursian,"Proto-Ankusano-Elaian",77.6,77.5,0.7589,0.8939,0.0712,0.0000,3.16,6338
+"Qai Pauzuia",qai-pauzuia,"Proto-Dahen-Kino",77.4,75.7,0.7410,0.9328,0.0573,0.0076,2.36,4658
+"Asturian",asturian,"Proto-Arten",76.5,76.1,0.7605,0.9931,0.0166,0.0740,3.54,4544
+"Eldjan",eldjan,"Proto-Alzuria-Ayuman",76.4,76.2,0.7537,0.9583,0.0726,0.0233,3.50,6430
+"Jathuan",jathuan,"Proto-Arten",76.4,76.0,0.7877,0.9556,0.0354,0.0739,3.23,5532
+"Aiisaran",aiisaran,"Proto-Alzuria-Ayuman",76.1,75.5,0.7511,0.9612,0.0447,0.0397,3.36,5636
+"Suenan",suenan,"Proto-Irasumi",75.4,74.7,0.6968,0.9577,0.0121,0.0137,3.15,4732
+"Fravala",fravala,"Proto-Alzuria-Ayuman",75.2,75.1,0.7436,0.9628,0.0691,0.0238,3.57,5962
+"Canldivese",canldivese,"Proto-Alzuria-Ayuman",74.2,73.9,0.7613,0.9543,0.0408,0.0571,3.22,5722
+"Feian",feian,"Proto-Arten",74.0,74.1,0.7457,0.9864,0.0122,0.0723,3.53,7533
+"Tybardan",tybardan,"Proto-Alzuria-Ayuman",73.5,73.2,0.7481,0.9523,0.0756,0.0278,3.46,6850
+"Reawuhiah Jathuan",reawuhiah-jathuan,"Proto-Arten",73.5,73.6,0.7819,0.9754,0.0263,0.0943,3.38,4547
+"Terressin",terressin,"Proto-Arten",73.5,73.5,0.7321,0.9849,0.0090,0.0646,3.50,7121
+"Hikorai Munagu",hikorai-munagu,"Proto-Arten",73.4,74.0,0.8247,0.9797,0.0381,0.1263,3.15,4550
+"Khweham",khweham,"Proto-Arten",73.4,73.7,0.7845,0.9821,0.0241,0.1007,3.41,4548
+"Inrean",inrean,"Proto-Casa-Mahean",73.0,72.5,0.7605,0.9099,0.0976,0.0127,3.10,4609
+"Qai Qi",qai-qi,"Proto-Dahen-Kino",73.0,71.7,0.7423,0.9473,0.0555,0.0350,2.40,4656
+"Eosl",eosl,"Proto-Alzuria-Ayuman",72.5,72.7,0.7882,0.9342,0.1005,0.0460,2.98,9163
+"Bespi",bespi,"Proto-Arten",72.0,72.7,0.8014,0.9775,0.0210,0.1216,3.29,4552
+"Huouo",huouo,"Proto-Dahen-Kino",71.7,69.5,0.7428,0.9308,0.0501,0.0387,2.37,4655
+"Bayudaiar",bayudaiar,"Proto-Arten",71.6,71.4,0.7511,0.9835,0.0311,0.0762,3.61,8258
+"Amchan",amchan,"Proto-Casa-Mahean",70.2,69.9,0.7815,0.9096,0.1411,0.0180,2.80,5396
+"Wan",wan,"Proto-Dahen-Kino",69.9,67.5,0.7266,0.9313,0.0482,0.0337,2.38,4658
+"Shianese",shianese,"Proto-Dahen-Kino",69.7,67.6,0.7220,0.9463,0.0436,0.0387,2.40,4654
+"Gyua Dahen",gyua-dahen,"Proto-Dahen-Kino",69.3,67.1,0.7141,0.9347,0.0426,0.0302,2.61,5416
+"Paditoran",paditoran,"Proto-Alzuria-Ayuman",69.2,68.8,0.7381,0.9420,0.0921,0.0253,3.37,6563
+"Raumwo Iquirian",raumwo-iquirian,"Proto-Arten",69.1,70.5,0.7972,0.9840,0.0297,0.1284,3.23,4547
+"Faigan",faigan,"Proto-Dahen-Kino",69.0,67.7,0.7020,0.9368,0.0292,0.0295,2.84,8894
+"Meau Sattlean",meau-sattlean,"Proto-Arten",68.9,69.7,0.7845,0.9754,0.0289,0.1156,3.39,4550
+"Pha Hii Dialect",pha-hii-dialect,"Proto-Dahen-Kino",68.2,67.1,0.7205,0.9487,0.0441,0.0446,2.41,4657
+"Lauham",lauham,"Proto-Arten",66.9,66.3,0.7872,0.9245,0.0297,0.1084,3.04,4548
+"Atirhan Dahen",atirhan-dahen,"Proto-Dahen-Kino",66.6,64.8,0.7151,0.9188,0.0410,0.0385,2.49,6407
+"Zayliabao",zayliabao,"Proto-Dahen-Kino",66.4,65.3,0.7359,0.9298,0.0866,0.0348,2.30,4656
+"New Xuandai",new-xuandai,"Proto-Dahen-Kino",66.3,63.7,0.7239,0.9340,0.0647,0.0390,2.38,4656
+"Metndrian Alqiran",metndrian-alqiran,"Proto-Alzuria-Ayuman",65.0,66.2,0.7605,0.9234,0.1162,0.0431,3.12,7768
+"Mahana Arten",mahana-arten,"Proto-Arten",64.2,64.7,0.7202,0.9956,0.0366,0.0838,3.45,4546
+"Arten",arten,"Proto-Arten",64.1,65.3,0.7321,0.9837,0.0355,0.0908,3.27,4881
+"Secssu",secssu,"Proto-Dahen-Kino",63.7,63.5,0.6993,0.9643,0.0149,0.0692,2.39,4673
+"Heoan",heoan,"Proto-Alzuria-Ayuman",63.6,63.3,0.7980,0.9105,0.1080,0.0820,2.98,9374
+"Urbiqu",urbiqu,"Proto-Tainabide",63.5,62.1,0.7531,0.9334,0.0890,0.0630,3.30,5979
+"Xia",xia,"Proto-Dahen-Kino",62.7,61.4,0.7164,0.9234,0.0449,0.0565,2.34,4653
+"Xuqilinese",xuqilinese,"Proto-Dahen-Kino",62.4,59.3,0.7276,0.9556,0.1181,0.0363,2.23,4658
+"Duhmi",duhmi,"Proto-Tainabide",61.5,60.0,0.7548,0.9185,0.0851,0.0703,3.26,5509
+"Anymnan",anymnan,"Proto-Pyrru-Kanqer",61.0,63.5,0.7395,0.7927,0.1050,0.0023,2.49,6771
+"Hujan",hujan,"Proto-Alzuria-Ayuman",61.0,61.4,0.7434,0.9217,0.0803,0.0666,3.35,8417
+"Haizan",haizan,"Proto-Alzuria-Ayuman",60.9,61.0,0.7478,0.9057,0.0946,0.0565,3.29,9070
+"Haowou",haowou,"Proto-Dahen-Kino",60.9,58.2,0.7307,0.9409,0.1175,0.0411,2.23,4658
+"Wuhou",wuhou,"Proto-Dahen-Kino",60.6,57.1,0.7326,0.9281,0.1218,0.0371,2.22,4659
+"Rkmepuii Emaran",rkmepuii-emaran,"Proto-Alzuria-Ayuman",60.4,64.0,0.7604,0.8267,0.1267,0.0228,2.61,9687
+"Tsjinai",tsjinai,"Proto-Dahen-Kino",60.2,56.0,0.7306,0.9241,0.1217,0.0357,2.22,4659
+"Pounai",pounai,"Proto-Dahen-Kino",60.2,58.0,0.7226,0.9226,0.0891,0.0473,2.33,4653
+"Misosn",misosn,"Proto-Alzuria-Ayuman",59.6,60.8,0.7431,0.9401,0.0996,0.0679,3.32,5066
+"Qai Min",qai-min,"Proto-Dahen-Kino",59.2,55.1,0.7323,0.9194,0.1248,0.0383,2.20,4658
+"Tanidunan",tanidunan,"Proto-Arten",58.9,58.5,0.7695,0.8933,0.1059,0.0738,3.00,4560
+"Southwestern Dahen",southwestern-dahen,"Proto-Dahen-Kino",58.4,57.6,0.7070,0.9157,0.0954,0.0356,2.43,6932
+"Gweham",gweham,"Proto-Arten",58.3,57.8,0.7784,0.8972,0.0625,0.1105,2.92,4544
+"Zhaobiann",zhaobiann,"Proto-Dahen-Kino",57.7,54.2,0.7214,0.9713,0.1642,0.0313,2.17,4658
+"Northeastern Dahen",northeastern-dahen,"Proto-Dahen-Kino",56.8,56.7,0.7050,0.9292,0.1157,0.0341,2.44,5419
+"Trian",trian,"Proto-Casa-Mahean",56.1,55.6,0.7293,0.9035,0.1888,0.0067,2.98,6616
+"Rakoka",rakoka,"Proto-Alzuria-Ayuman",55.9,57.3,0.7404,0.7802,0.1018,0.0237,2.52,5167
+"Qai Zhao",qai-zhao,"Proto-Dahen-Kino",55.5,51.9,0.7232,0.9686,0.1667,0.0400,2.16,4656
+"Lycroan",lycroan,"Proto-Alzuria-Ayuman",55.3,59.5,0.7754,0.8291,0.1570,0.0422,2.49,6449
+"Hkuqoan",hkuqoan,"Proto-Alzuria-Ayuman",55.2,54.5,0.7627,0.9093,0.1450,0.0672,3.26,11954
+"Hehu Tauber",hehu-tauber,"Proto-Tabber-Nij",55.0,57.7,0.6726,0.7347,0.0204,0.0000,3.11,4728
+"Biorundi",biorundi,"Biorundi",54.7,58.2,0.6965,0.6898,0.0154,0.0087,2.66,4488
+"Hiliyite",hiliyite,"Proto-Amnant",54.7,55.8,0.6874,0.7745,0.0695,0.0000,2.60,5829
+"Garlls",garlls,"Garlls",54.6,49.3,0.7327,0.9311,0.1030,0.0761,2.08,4489
+"Kaastini",kaastini,"Proto-Dahen-Kino",53.8,50.2,0.7015,0.8631,0.0388,0.0656,2.15,6863
+"Sadainite",sadainite,"Proto-Kuhn",53.8,52.8,0.7122,0.8589,0.1186,0.0269,2.76,5053
+"Vayvelean",vayvelean,"Proto-Kuhn",52.5,51.9,0.7041,0.8631,0.1244,0.0240,2.88,5655
+"Hiwushi",hiwushi,"Proto-Alzuria-Ayuman",52.3,52.4,0.7359,0.7816,0.1213,0.0252,2.73,15069
+"Verusan",verusan,"Proto-Alzuria-Ayuman",52.2,55.4,0.7356,0.7976,0.1144,0.0351,2.70,5910
+"Yetyialò Asturian",yetyialo-asturian,"Proto-Arten",51.8,52.5,0.7481,0.8859,0.0603,0.1112,3.06,4554
+"Yeevu Hyian",yeevu-hyian,"Proto-Zanalaric",51.7,52.9,0.7220,0.7336,0.1145,0.0026,2.51,4576
+"Hwewēi Kaastini",hwewei-kaastini,"Proto-Dahen-Kino",51.1,46.8,0.6947,0.8464,0.0287,0.0718,2.04,5664
+"Danocian",danocian,"Proto-Alzuria-Ayuman",50.9,51.5,0.7338,0.7769,0.0949,0.0432,2.76,8660
+"Yhyeevu Iarevan",yhyeevu-iarevan,"Proto-Zanalaric",50.4,51.3,0.7423,0.7257,0.1490,0.0033,2.53,4579
+"Tauber",tauber,"Proto-Tabber-Nij",50.0,52.4,0.6731,0.7022,0.0174,0.0132,3.02,5766
+"Ayrean",ayrean,"Proto-Irasumi",49.9,54.5,0.6942,0.8271,0.1256,0.0134,2.62,5392
+"Desakian",desakian,"Proto-Zanalaric",49.6,50.5,0.7346,0.7247,0.1435,0.0028,2.58,4696
+"Healderem",healderem,"Proto-Alzuria-Ayuman",49.3,49.9,0.7364,0.7664,0.1310,0.0282,2.76,13118
+"Yerural Iarevan",yerural-iarevan,"Proto-Zanalaric",48.4,49.3,0.7442,0.7100,0.1567,0.0037,2.50,4578
+"Kusiernian",kusiernian,"Proto-Casa-Mahean",48.2,46.9,0.7369,0.8734,0.2032,0.0297,2.80,5535
+"Ururo",ururo,"Proto-Dahen-Kino",48.0,43.1,0.6903,0.8670,0.0669,0.0674,2.04,5130
+"Baleen",baleen,"Proto-Dahen-Kino",47.9,48.7,0.6858,0.9472,0.0636,0.0945,2.28,5656
+"Rnerwy",rnerwy,"Proto-Alzuria-Ayuman",47.6,55.7,0.7568,0.7858,0.1740,0.0353,2.38,5064
+"Uularin",uularin,"Proto-Alzuria-Ayuman",47.3,48.9,0.7387,0.7870,0.1458,0.0377,2.74,9359
+"Ocunese",ocunese,"Proto-Kuhn",47.2,46.6,0.6999,0.8505,0.1424,0.0292,2.77,5447
+"Jshainian",jshainian,"Proto-Alzuria-Ayuman",46.6,48.1,0.7415,0.7470,0.0835,0.0654,2.63,6100
+"Rozoans",rozoans,"Proto-Alzuria-Ayuman",46.5,46.9,0.7341,0.7766,0.1290,0.0434,2.70,15055
+"Delare",delare,"Proto-Alzuria-Ayuman",46.3,46.8,0.7349,0.7613,0.1486,0.0284,2.72,13118
+"Ealdorii",ealdorii,"Proto-Alzuria-Ayuman",46.2,46.7,0.7363,0.7708,0.1437,0.0363,2.85,10828
+"Ukhdari",ukhdari,"Proto-Alzuria-Ayuman",45.9,47.3,0.7237,0.7285,0.1032,0.0350,2.78,7566
+"Eute",eute,"Proto-Alzuria-Ayuman",45.8,50.1,0.7497,0.7279,0.1253,0.0451,2.40,5702
+"Hunakwe Taldi",hunakwe-taldi,"Proto-Arten",45.1,47.5,0.7677,0.9138,0.1361,0.1243,2.98,4567
+"Ilarara Desakian",ilarara-desakian,"Proto-Zanalaric",44.3,45.4,0.7277,0.7262,0.1753,0.0026,2.52,4606
+"Vesozatan",vesozatan,"Proto-Casa-Mahean",44.3,43.5,0.7317,0.8602,0.2110,0.0334,2.67,6442
+"High Verusan",high-verusan,"Proto-Alzuria-Ayuman",44.0,47.5,0.7336,0.7914,0.1590,0.0420,2.63,5908
+"Toroait",toroait,"Proto-Tabber-Nij",44.0,46.7,0.6647,0.6863,0.0400,0.0138,2.98,5267
+"Hyelenian",hyelenian,"Proto-Tabber-Nij",43.8,47.0,0.6520,0.7003,0.0152,0.0235,3.12,4503
+"Sivosan",sivosan,"Proto-Casa-Mahean",42.8,43.0,0.7278,0.8882,0.1997,0.0537,3.19,4590
+"Exilian",exilian,"Proto-Casa-Mahean",42.3,42.2,0.7388,0.8923,0.2639,0.0294,2.79,4608
+"Heisan",heisan,"Proto-Arten",42.1,44.1,0.7297,0.7525,0.0814,0.0786,2.74,6034
+"Kizuran Estijan",kizuran-estijan,"Proto-Alzuria-Ayuman",41.8,43.6,0.7171,0.7905,0.1362,0.0507,2.82,7143
+"Bewilojega",bewilojega,"Proto-Amnant",41.8,42.7,0.6576,0.8452,0.1625,0.0033,3.19,5347
+"Fermorian",fermorian,"Proto-Alzuria-Ayuman",41.5,43.5,0.7423,0.7653,0.1495,0.0573,2.68,9265
+"Isarian",isarian,"Proto-Alzuria-Ayuman",40.6,43.5,0.7008,0.7194,0.0452,0.0696,2.68,4627
+"Yeszeu",yeszeu,"Proto-Dahen-Kino",39.5,36.0,0.6888,0.8342,0.0974,0.0748,1.92,5664
+"Dorimian",dorimian,"Proto-Pyrru-Kanqer",39.4,44.1,0.6773,0.7196,0.1173,0.0126,2.45,5917
+"Finaean",finaean,"Proto-Pyrru-Kanqer",39.4,43.6,0.6803,0.7331,0.1228,0.0169,2.40,5524
+"Syrceall",syrceall,"Proto-Alzuria-Ayuman",39.3,43.0,0.7187,0.7918,0.1760,0.0410,2.68,5919
+"Hadan",hadan,"Proto-Alzuria-Ayuman",39.1,41.2,0.7139,0.7819,0.1397,0.0551,2.72,8782
+"Hyian",hyian,"Proto-Zanalaric",38.7,40.2,0.6920,0.7159,0.1587,0.0032,2.47,4576
+"Koruch",koruch,"Proto-Alzuria-Ayuman",38.6,40.9,0.7212,0.7640,0.1407,0.0565,2.66,6935
+"Mihilian",mihilian,"Proto-Zanalaric",38.2,39.2,0.7352,0.7172,0.1579,0.0438,2.52,4585
+"Taoisian",taoisian,"Proto-Alzuria-Ayuman",37.9,42.4,0.7237,0.6920,0.1385,0.0373,2.48,5666
+"Onphellan",onphellan,"Proto-Pyrru-Kanqer",37.4,42.2,0.6814,0.7102,0.1309,0.0138,2.35,5361
+"Ikzen",ikzen,"Proto-Tainabide",37.3,37.4,0.7049,0.7523,0.1553,0.0355,2.91,6746
+"Panerira Desakian",panerira-desakian,"Proto-Zanalaric",37.0,40.1,0.7229,0.7055,0.2106,0.0037,2.44,4577
+"Lydroan",lydroan,"Proto-Alzuria-Ayuman",36.6,38.4,0.7131,0.7553,0.1526,0.0488,2.75,7942
+"Selajan",selajan,"Proto-Kuhn",35.3,42.9,0.6756,0.8397,0.1672,0.0434,2.87,4926
+"Kwan",kwan,"Proto-Dahen-Kino",35.3,37.1,0.6751,0.9489,0.1186,0.1105,2.14,4664
+"Seljan",seljan,"Proto-Tainabide",35.3,35.2,0.7327,0.6140,0.1799,0.0052,2.29,8327
+"Iroan",iroan,"Proto-Alzuria-Ayuman",34.8,36.3,0.7283,0.7481,0.1292,0.0810,2.89,8298
+"Loghmi",loghmi,"Proto-Tainabide",34.6,35.2,0.6952,0.7499,0.1422,0.0462,2.85,5029
+"Ioithin",ioithin,"Proto-Alzuria-Ayuman",34.6,41.5,0.7293,0.7711,0.2086,0.0449,2.43,5905
+"Elenin",elenin,"Proto-Alzuria-Ayuman",34.0,34.9,0.7519,0.7891,0.1571,0.1036,2.63,13117
+"Lyeiryal Ikzen",lyeiryal-ikzen,"Proto-Tainabide",33.4,34.6,0.6911,0.7534,0.1413,0.0499,2.87,4604
+"Kaalsite",kaalsite,"Proto-Alzuria-Ayuman",33.4,35.3,0.7288,0.7719,0.1883,0.0620,2.69,10877
+"Zenashan",zenashan,"Proto-Alzuria-Ayuman",31.5,36.1,0.6980,0.6499,0.1062,0.0477,2.28,5267
+"Koamontol",koamontol,"Proto-Dahen-Kino",31.4,31.7,0.6744,0.9435,0.1529,0.1056,2.12,4662
+"Silin",silin,"Proto-Dahen-Kino",28.4,25.5,0.7019,0.8114,0.1779,0.0812,1.98,6257
+"Iarevan",iarevan,"Proto-Zanalaric",28.3,32.1,0.7313,0.7287,0.2180,0.0544,2.46,4579
+"Mylanese",mylanese,"Proto-Tabber-Nij",27.8,29.2,0.6935,0.7419,0.1722,0.0550,2.58,6265
+"Divopaneyi",divopaneyi,"Proto-Amnant",27.8,30.8,0.6953,0.5417,0.1466,0.0000,2.36,4935
+"Aplasian Creole",aplasian-creole,"Proto-Alzuria-Ayuman",26.0,31.3,0.7152,0.8512,0.1407,0.1396,2.70,5675
+"Pelugrotoan",pelugrotoan,"Proto-Ankusano-Elaian",25.7,30.3,0.7207,0.6177,0.1798,0.0393,2.21,4999
+"Pifanobi",pifanobi,"Proto-Amnant",24.9,27.2,0.6891,0.5338,0.1546,0.0000,2.37,5311
+"Oscairian",oscairian,"Proto-Dahen-Kino",24.0,20.9,0.6804,0.8074,0.1602,0.0915,2.00,5876
+"Hian",hian,"Proto-Dahen-Kino",23.7,20.8,0.6724,0.8105,0.1490,0.0933,1.96,5703
+"Seytinemasi",seytinemasi,"Proto-Casa-Mahean",23.6,26.0,0.7050,0.5983,0.2260,0.0012,2.43,5468
+"Rickeic",rickeic,"Proto-Dahen-Kino",23.6,21.5,0.6738,0.8325,0.1420,0.1071,1.95,5689
+"Ersuckl",ersuckl,"Proto-Alzuria-Ayuman",22.3,32.2,0.6943,0.7123,0.2396,0.0310,2.18,5461
+"Hozutuxepi",hozutuxepi,"Proto-Amnant",21.6,22.4,0.6362,0.6170,0.1529,0.0000,2.54,5290
+"Liahou",liahou,"Proto-Dahen-Kino",21.4,18.5,0.6699,0.8105,0.1537,0.0990,1.95,5701
+"Migokan",migokan,"Proto-Dahen-Kino",20.8,17.8,0.6865,0.8084,0.1914,0.0934,1.93,5589
+"Oulaonese",oulaonese,"Proto-Dahen-Kino",20.2,16.7,0.6757,0.8088,0.1744,0.0966,1.96,5693
+"Fijani",fijani,"Proto-Dahen-Kino",19.6,15.8,0.6796,0.8055,0.1986,0.0874,1.93,5755
+"Kon Danua",kon-danua,"Proto-Dahen-Kino",19.4,17.3,0.6606,0.8015,0.1601,0.0931,2.02,5907
+"Shinamese",shinamese,"Proto-Dahen-Kino",19.3,17.3,0.6761,0.8091,0.1835,0.0961,1.90,5602
+"Vekura Ocunese",vekura-ocunese,"Proto-Kuhn",18.9,26.3,0.6506,0.8386,0.2492,0.0481,2.67,4545
+"Cakka-Qiowa",cakka-qiowa,"Proto-Dahen-Kino",17.1,15.1,0.6610,0.8298,0.2044,0.0882,2.07,5528
+"Fanian",fanian,"Proto-Dahen-Kino",16.8,14.7,0.6687,0.7963,0.1786,0.0990,1.91,5478
+"Xin Kuriang",xin-kuriang,"Proto-Dahen-Kino",16.4,15.2,0.6564,0.7928,0.1659,0.0964,2.01,5906
+"Jeha",jeha,"Proto-Dahen-Kino",14.4,14.1,0.6553,0.7767,0.1712,0.0954,1.99,5915
+"Hria",hria,"Proto-Dahen-Kino",14.3,14.0,0.6558,0.7769,0.1716,0.0962,1.99,5920
+"Khela",khela,"Proto-Dahen-Kino",14.3,12.9,0.6569,0.7708,0.1716,0.0952,1.97,5915
+"Shianwu",shianwu,"Proto-Dahen-Kino",7.1,4.1,0.6522,0.7988,0.2047,0.1145,1.80,4662
+"Haouo",haouo,"Proto-Dahen-Kino",6.9,4.2,0.6513,0.7963,0.2042,0.1137,1.81,4662
+"Kammai",kammai,"Proto-Dahen-Kino",6.5,4.7,0.6436,0.7915,0.1909,0.1151,1.80,4662
+"Oucuo",oucuo,"Proto-Dahen-Kino",6.5,3.8,0.6511,0.7948,0.2057,0.1141,1.80,4662
+"Troyssau",troyssau,"Proto-Dahen-Kino",6.3,3.3,0.6500,0.7949,0.2060,0.1141,1.80,4662
+"Lirali",lirali,"Proto-Dahen-Kino",6.3,3.2,0.6532,0.7358,0.1812,0.1101,1.85,4663
+"Ashi Ywa",ashi-ywa,"Proto-Dahen-Kino",6.1,2.1,0.6416,0.7193,0.1590,0.1076,1.87,4661
+"Jotoro",jotoro,"Proto-Dahen-Kino",6.1,3.9,0.6484,0.7946,0.2085,0.1119,1.84,4727
+"Sianan",sianan,"Proto-Alzuria-Ayuman",6.0,17.4,0.7175,0.7285,0.2290,0.1368,2.23,5461
+"Tivela",tivela,"Proto-Dahen-Kino",5.7,1.9,0.6445,0.7193,0.1642,0.1091,1.86,4661
+"Zaahr",zaahr,"Proto-Dahen-Kino",5.6,0.8,0.6501,0.7890,0.2130,0.1107,1.79,4666
+"Beluue",beluue,"Proto-Dahen-Kino",4.9,2.5,0.6457,0.7994,0.2074,0.1170,1.80,4663
+"Ywa",ywa,"Proto-Dahen-Kino",4.9,0.0,0.6464,0.7217,0.1801,0.1058,1.87,4662
+"Ginupun",ginupun,"Proto-Dahen-Kino",4.6,1.0,0.6494,0.7860,0.2146,0.1127,1.79,4666
+"Vass",vass,"Proto-Dahen-Kino",4.3,1.0,0.6461,0.7929,0.2188,0.1114,1.83,4721
+"Liuro",liuro,"Proto-Dahen-Kino",3.7,0.0,0.6470,0.7853,0.2151,0.1145,1.79,4664
+"Tanglea",tanglea,"Proto-Dahen-Kino",3.6,1.4,0.6442,0.7908,0.2134,0.1152,1.80,4666
+"Gngikzara Mylanese",gngikzara-mylanese,"Proto-Tabber-Nij",2.8,5.6,0.6591,0.5739,0.1986,0.0625,2.42,4587
+"Dalalëru Mylanese",dalaleru-mylanese,"Proto-Tabber-Nij",2.8,5.9,0.6592,0.5737,0.2016,0.0612,2.40,4512
+"Geroai",geroai,"Proto-Dahen-Kino",2.5,0.0,0.6458,0.7856,0.2203,0.1157,1.78,4662
+"Agai",agai,"Proto-Dahen-Kino",2.4,0.0,0.6456,0.7829,0.2212,0.1143,1.79,4663

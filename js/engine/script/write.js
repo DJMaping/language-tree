@@ -96,8 +96,13 @@ export function writeWord(stage, form, concept = null, pt = null, { capital = fa
         return out;
     }
     const sounds = form.map((p) => ({ ipa: base(p.ipa), vowel: p.type === 'V' }));
+    // a sound this language spells with two letters (adapt.js): sh for ʃ
+    const spell = (ipa) => {
+        const parts = !bySound.has(ipa) && stage.digraphs?.[ipa.replace(/[ʲʷʰʼ̃ː]/gu, '')];
+        return parts ? parts.map((q) => ({ sign: bySound.get(q) || nearestBy(q, bySound), reading: ipa })) : [{ sign: bySound.get(ipa) || nearestBy(ipa, bySound), reading: ipa }];
+    };
     if (stage.type === 'abjad') {
-        for (const s of sounds) if (!s.vowel) out.push({ sign: bySound.get(s.ipa) || nearestBy(s.ipa, bySound), reading: s.ipa });
+        for (const s of sounds) if (!s.vowel) out.push(...spell(s.ipa));
     } else if (stage.type === 'abugida') {
         for (let i = 0; i < sounds.length; i++) {
             const s = sounds[i];
@@ -111,7 +116,7 @@ export function writeWord(stage, form, concept = null, pt = null, { capital = fa
             }
         }
     } else {
-        for (const s of sounds) out.push({ sign: bySound.get(s.ipa) || nearestBy(s.ipa, bySound), reading: s.ipa });
+        for (const s of sounds) out.push(...spell(s.ipa));
     }
     out = out.filter((x) => x.sign);
     if (capital && out.length && out[0].sign.upperPath) out[0] = { ...out[0], capital: true };

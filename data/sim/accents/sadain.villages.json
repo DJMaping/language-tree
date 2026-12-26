@@ -1,0 +1,116 @@
+{
+ "country": "Sadain",
+ "language": "sadainite",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 2,
+ "villages": [
+  {
+   "name": "Higwoh",
+   "ipa": "hiɡʷo̞",
+   "meaning": "village",
+   "rank": 3,
+   "population": 1.337,
+   "lon": 133.145,
+   "lat": -32.055
+  },
+  {
+   "name": "Hohramadwohha",
+   "ipa": "ho̞ramadwo̞ha",
+   "meaning": "independent fence",
+   "rank": 4,
+   "population": 1.002,
+   "lon": 133.232,
+   "lat": -35.873
+  },
+  {
+   "name": "Haralhigwoh",
+   "ipa": "haralhiɡʷo̞",
+   "meaning": "landlocked village",
+   "rank": 5,
+   "population": 0.802,
+   "lon": 136.538,
+   "lat": -33.377
+  },
+  {
+   "name": "Rahalhigwoh",
+   "ipa": "rahalhiɡʷo̞",
+   "meaning": "colour village",
+   "rank": 6,
+   "population": 0.668,
+   "lon": 133.072,
+   "lat": -36.874
+  },
+  {
+   "name": "Zhapara",
+   "ipa": "ʒapara",
+   "meaning": "blue city",
+   "rank": 7,
+   "population": 0.573,
+   "lon": 136.24,
+   "lat": -34.024
+  },
+  {
+   "name": "Ihayi",
+   "ipa": "ihaji",
+   "meaning": "gourd city",
+   "rank": 8,
+   "population": 0.501,
+   "lon": 133.524,
+   "lat": -33.69
+  },
+  {
+   "name": "Yekehigwoh",
+   "ipa": "jekehiɡʷo̞",
+   "meaning": "willow village",
+   "rank": 9,
+   "population": 0.446,
+   "lon": 135.677,
+   "lat": -32.657
+  },
+  {
+   "name": "Tthirayi",
+   "ipa": "t̪ʰiraji",
+   "meaning": "beak city",
+   "rank": 10,
+   "population": 0.401,
+   "lon": 135.417,
+   "lat": -33.648
+  },
+  {
+   "name": "Diswayi",
+   "ipa": "diswaji",
+   "meaning": "Bary city",
+   "rank": 11,
+   "population": 0.365,
+   "lon": 134.059,
+   "lat": -36.202
+  },
+  {
+   "name": "Wohdwohha",
+   "ipa": "wo̞dwo̞ha",
+   "meaning": "near fence",
+   "rank": 12,
+   "population": 0.334,
+   "lon": 133.808,
+   "lat": -35.311
+  },
+  {
+   "name": "Thohrihrira",
+   "ipa": "θo̞rihrira",
+   "meaning": "pear city",
+   "rank": 13,
+   "population": 0.308,
+   "lon": 134.145,
+   "lat": -33.068
+  },
+  {
+   "name": "Dwiyalwa",
+   "ipa": "dwijalwa",
+   "meaning": "tired field",
+   "rank": 14,
+   "population": 0.286,
+   "lon": 134.905,
+   "lat": -32.774
+  }
+ ]
+}

@@ -10,7 +10,8 @@
  * about a second and a half, but you only ever pay for the chain you look at.
  */
 
-import { createProject, stateAtYear, cognateSet, diffStages } from './engine/project.js';
+import { createProject, stateAtYear } from './engine/project.js';
+import { rustWanted, prepareRust, rustReady, rustProjectFor } from './rust-project.js';
 import { parseWord } from './engine/features.js';
 import { buildRomanisation } from './engine/phonology/romanise.js';
 
@@ -30,7 +31,7 @@ let DOMESTICATION = null;
 // where each language lives (scripts/build-environment.js) and its faith (scripts/build-script-history.js)
 let ENVIRONMENT = null;
 let FAITHS = null;
-let configsLoaded = false;
+let DIALECTS = null;
 
 /**
  * Projects are keyed by WHAT THEIR FAMILY IS: the family's own languages, the
@@ -125,10 +126,24 @@ export async function loadLangConfigs() {
         const res = await fetch(DATA('canon/environment.json'), { cache: 'no-store' });
         if (res.ok) ENVIRONMENT = await res.json();
     } catch { /* no climate data: no fine words of the land */ }
+    // how much of each language's land is high ground (sim/, andah-sim export), for the ejectives' lean
+    try {
+        const res = await fetch(DATA('history/ground.json'), { cache: 'no-store' });
+        if (res.ok && ENVIRONMENT) ENVIRONMENT = { ...ENVIRONMENT, ground: (await res.json()).languages || {} };
+    } catch { /* no ground data: no lean from it */ }
+    // where each language is centred (sim/), for how far a trade language's modern words reach
+    try {
+        const res = await fetch(DATA('history/positions.json'), { cache: 'no-store' });
+        if (res.ok && ENVIRONMENT) ENVIRONMENT = { ...ENVIRONMENT, positions: (await res.json()).languages || {} };
+    } catch { /* no positions: trade words go through contact only */ }
     try {
         const res = await fetch(DATA('history/script-history.json'), { cache: 'no-store' });
         if (res.ok) FAITHS = (await res.json()).faiths || null;
     } catch { /* no faiths: no faith words */ }
+    try {
+        const res = await fetch(DATA('history/dialects.json'), { cache: 'no-store' });
+        if (res.ok) DIALECTS = await res.json();
+    } catch { /* no old dialects: none leaves words in its standard (lexicon/relics.js) */ }
     let pinned = [];
     try {
         const res = await fetch(DATA('lang/index.json'), { cache: 'no-store' });
@@ -140,11 +155,11 @@ export async function loadLangConfigs() {
             if (res.ok) SIDECARS[rootId] = await res.json();
         } catch { /* unreadable pin: the family regenerates */ }
     }));
-    configsLoaded = true;
+    // the Rust engine, when asked for (?rust=1): js/rust-project.js
+    if (rustWanted()) await prepareRust();
     return CONFIGS;
 }
 
-export const configsAreLoaded = () => configsLoaded;
 /**
  * A family's config is keyed by its root's ORIGINAL id, which a renamed root
  * keeps as `uid`; so a rename no longer disconnects the family from its config.
@@ -190,7 +205,6 @@ function lastnuProjectFor(model) {
     }
     return lastnuProject;
 }
-export const configuredFamilies = () => Object.keys(CONFIGS);
 
 /** Walk to the family root of a language. (model.familyRootOf is a Map of the same.) */
 export function familyRootOf(model, langId) {
@@ -225,6 +239,12 @@ export function projectFor(model, langId, presentYear, { shallow = false } = {})
     }
 
     const tree = model.languages.filter((l) => familyRootOf(model, l.id) === rootId);
+    if (!shallow && rustReady()) {
+        const project = rustProjectFor(model, rootId, presentYear, config, tree);
+        projects.set(cacheKey, project);
+        while (projects.size > PROJECTS_KEPT) projects.delete(projects.keys().next().value);
+        return project;
+    }
     // the family's name for its stored derivations, as the scripts name it (scripts/world.js familyOfLang): its id where configured, else its first id
     const familyKey = CONFIGS[rootId] ? rootId : keyOfRoot(model, rootId);
     // the language's own line fetched at once (its stores and its ancestors'), the rest as the engine asks
@@ -243,6 +263,7 @@ export function projectFor(model, langId, presentYear, { shallow = false } = {})
         domestication: DOMESTICATION,
         environment: ENVIRONMENT,
         faiths: FAITHS,
+        dialects: DIALECTS,
         // Contact from another family: that family's project, as the donor stood
         // then. One step of contact only (see scripts/world.js): a shallow
         // project, the donor's, resolves no foreign contact of its own.
@@ -332,7 +353,7 @@ function saveGenerated() {
 }
 setInterval(() => { if (unsaved.size) saveGenerated(); }, 20000);
 
-export { stateAtYear, cognateSet, diffStages };
+export { stateAtYear };
 
 /**
  * Living sister languages to compare a stage against.

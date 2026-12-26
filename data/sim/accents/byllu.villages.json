@@ -1,0 +1,134 @@
+{
+ "country": "Byllu",
+ "language": "kiesian",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Fut'qaki",
+   "ipa": "futʼt͡ɕaki",
+   "meaning": "bee temple",
+   "rank": 1,
+   "population": 0.8,
+   "lon": 112.216,
+   "lat": -35.708
+  },
+  {
+   "name": "Nuyëfe",
+   "ipa": "nujəfɛ",
+   "meaning": "fog city",
+   "rank": 2,
+   "population": 0.4,
+   "lon": 109.786,
+   "lat": -38.228
+  },
+  {
+   "name": "Chyerarrini",
+   "ipa": "kʰjɛɾarini",
+   "meaning": "area fence",
+   "rank": 3,
+   "population": 0.267,
+   "lon": 116.721,
+   "lat": -36.773
+  },
+  {
+   "name": "Fe",
+   "ipa": "fɛ",
+   "meaning": "city",
+   "rank": 4,
+   "population": 0.2,
+   "lon": 111.159,
+   "lat": -40.204
+  },
+  {
+   "name": "Fimarrarrirrini",
+   "ipa": "fimararirini",
+   "meaning": "fox fence",
+   "rank": 5,
+   "population": 0.16,
+   "lon": 117.147,
+   "lat": -32.938
+  },
+  {
+   "name": "Cha",
+   "ipa": "kʰa",
+   "meaning": "bridge",
+   "rank": 6,
+   "population": 0.133,
+   "lon": 114.602,
+   "lat": -34.564
+  },
+  {
+   "name": "Ikyërri",
+   "ipa": "ikjəri",
+   "meaning": "loud house",
+   "rank": 7,
+   "population": 0.114,
+   "lon": 118.233,
+   "lat": -35.457
+  },
+  {
+   "name": "Farramarrurri",
+   "ipa": "faramaruri",
+   "meaning": "dangerous house",
+   "rank": 8,
+   "population": 0.1,
+   "lon": 118.693,
+   "lat": -37.796
+  },
+  {
+   "name": "Amaliki",
+   "ipa": "amaliki",
+   "meaning": "frog temple",
+   "rank": 9,
+   "population": 0.089,
+   "lon": 115.485,
+   "lat": -38.654
+  },
+  {
+   "name": "Kukëkib",
+   "ipa": "kukəkib",
+   "meaning": "mouse village",
+   "rank": 10,
+   "population": 0.08,
+   "lon": 113.924,
+   "lat": -37.078
+  },
+  {
+   "name": "Rrini",
+   "ipa": "rini",
+   "meaning": "fence",
+   "rank": 11,
+   "population": 0.073,
+   "lon": 110.059,
+   "lat": -36.103
+  },
+  {
+   "name": "Sharrarri",
+   "ipa": "ʃarari",
+   "meaning": "proud house",
+   "rank": 12,
+   "population": 0.067,
+   "lon": 112.328,
+   "lat": -38.232
+  },
+  {
+   "name": "Churrife",
+   "ipa": "kʰurifɛ",
+   "meaning": "flax village",
+   "rank": 13,
+   "population": 0.062,
+   "lon": 113.584,
+   "lat": -39.478
+  },
+  {
+   "name": "Hukkalirrirrini",
+   "ipa": "hukkaliririni",
+   "meaning": "centre fence",
+   "rank": 14,
+   "population": 0.057,
+   "lon": 118.72,
+   "lat": -33.679
+  }
+ ]
+}

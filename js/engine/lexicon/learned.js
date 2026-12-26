@@ -170,8 +170,16 @@ export function markLearned(loans, borrowing) {
  * changes nothing anyone could hear. Keeping them gave Alzuria-Ayuman 1,920
  * "learned" words indistinguishable from the native ones, each a second entry
  * with the same form and meaning.
+ *
+ * And a contact that goes on into the language's next stage (contact-time.js
+ * acrossStages) does not bring again a word its earlier part brought: it is
+ * one contact, and gave Kaalsite two words for stomach 73 years apart.
  */
 export function dropAlreadyBorrowed(loans, existingEntries, borrowing) {
+    if (borrowing?.wordsOnly && loans.length) {
+        const brought = new Set((existingEntries || []).filter((e) => e.loan?.from === borrowing.fromId).map(sourceRootOf));
+        loans = loans.filter((e) => { const key = sourceRootOf(e); return !key || !brought.has(key); });
+    }
     if (!borrowing?.learned || !loans.length) return loans;
     const held = new Set();
     const nativeForm = new Map();

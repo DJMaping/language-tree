@@ -1,0 +1,134 @@
+{
+ "country": "Taoisia",
+ "language": "taoisian",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Learhlukyèi",
+   "ipa": "learhlukje̞˥",
+   "meaning": "ocean garden",
+   "rank": 1,
+   "population": 0.8,
+   "lon": 91.93,
+   "lat": -14.018
+  },
+  {
+   "name": "Ulì",
+   "ipa": "uli˥",
+   "meaning": "thunder house",
+   "rank": 2,
+   "population": 0.4,
+   "lon": 97.948,
+   "lat": -14.583
+  },
+  {
+   "name": "Nèihwokì",
+   "ipa": "ne̞˥hwo̞ki˥",
+   "meaning": "berry temple",
+   "rank": 3,
+   "population": 0.267,
+   "lon": 85.711,
+   "lat": -10.049
+  },
+  {
+   "name": "'wanu",
+   "ipa": "ʔwanu",
+   "meaning": "garden",
+   "rank": 4,
+   "population": 0.2,
+   "lon": 88.844,
+   "lat": -17.486
+  },
+  {
+   "name": "Xeiche",
+   "ipa": "ɕe̞t͡ʃe",
+   "meaning": "wild temple",
+   "rank": 5,
+   "population": 0.16,
+   "lon": 86.578,
+   "lat": -16.476
+  },
+  {
+   "name": "Ra",
+   "ipa": "ra",
+   "meaning": "city",
+   "rank": 6,
+   "population": 0.133,
+   "lon": 97.496,
+   "lat": -12.414
+  },
+  {
+   "name": "'omyìrìh",
+   "ipa": "ʔo̞mʲi˥ri˥h",
+   "meaning": "river house",
+   "rank": 7,
+   "population": 0.114,
+   "lon": 100.488,
+   "lat": -13.04
+  },
+  {
+   "name": "Ngrehf'wanu",
+   "ipa": "ŋrehfʔwanu",
+   "meaning": "stone garden",
+   "rank": 8,
+   "population": 0.1,
+   "lon": 95.195,
+   "lat": -16.307
+  },
+  {
+   "name": "Rara",
+   "ipa": "rara",
+   "meaning": "Arna city",
+   "rank": 9,
+   "population": 0.089,
+   "lon": 95.465,
+   "lat": -14.473
+  },
+  {
+   "name": "Lì",
+   "ipa": "li˥",
+   "meaning": "house",
+   "rank": 10,
+   "population": 0.08,
+   "lon": 85.527,
+   "lat": -6.809
+  },
+  {
+   "name": "D'ubyeelì",
+   "ipa": "ɗubʲeeli˥",
+   "meaning": "deer house",
+   "rank": 11,
+   "population": 0.073,
+   "lon": 87.304,
+   "lat": -12.029
+  },
+  {
+   "name": "Nekìkh'wanu",
+   "ipa": "neki˥xʔwanu",
+   "meaning": "full garden",
+   "rank": 12,
+   "population": 0.067,
+   "lon": 86.019,
+   "lat": -18.731
+  },
+  {
+   "name": "Syèiklì",
+   "ipa": "sʲe̞˥kli˥",
+   "meaning": "willow house",
+   "rank": 13,
+   "population": 0.062,
+   "lon": 83.644,
+   "lat": -6.553
+  },
+  {
+   "name": "Fokì",
+   "ipa": "fo̞ki˥",
+   "meaning": "Alode temple",
+   "rank": 14,
+   "population": 0.057,
+   "lon": 89.505,
+   "lat": -14.271
+  }
+ ]
+}

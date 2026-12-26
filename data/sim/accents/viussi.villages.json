@@ -1,0 +1,125 @@
+{
+ "country": "Viussi",
+ "language": "emaran",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "T'ninananì",
+   "ipa": "tʼninanani˥",
+   "meaning": "of or like thorn house",
+   "rank": 2,
+   "population": 0.585,
+   "lon": 104.696,
+   "lat": 5.73
+  },
+  {
+   "name": "Iit'hi",
+   "ipa": "iːtʼhi",
+   "meaning": "temple",
+   "rank": 3,
+   "population": 0.39,
+   "lon": 105.58,
+   "lat": 1.625
+  },
+  {
+   "name": "Akkàkknria",
+   "ipa": "akka˥kkɳia",
+   "meaning": "hawk village",
+   "rank": 4,
+   "population": 0.292,
+   "lon": 103.648,
+   "lat": 4.428
+  },
+  {
+   "name": "Këkàkëkìp",
+   "ipa": "kəka˥kəki˥p",
+   "meaning": "correctness village",
+   "rank": 5,
+   "population": 0.234,
+   "lon": 104.316,
+   "lat": 1.673
+  },
+  {
+   "name": "Wahunìna",
+   "ipa": "wahuni˥na",
+   "meaning": "rivers collectively city",
+   "rank": 6,
+   "population": 0.195,
+   "lon": 99.942,
+   "lat": 1.509
+  },
+  {
+   "name": "Nìkahu",
+   "ipa": "ni˥kahu",
+   "meaning": "stream well",
+   "rank": 7,
+   "population": 0.167,
+   "lon": 107.41,
+   "lat": 3.805
+  },
+  {
+   "name": "Hnaiahu",
+   "ipa": "hnaiahu",
+   "meaning": "Siva well",
+   "rank": 8,
+   "population": 0.146,
+   "lon": 102.698,
+   "lat": 2.848
+  },
+  {
+   "name": "Ki",
+   "ipa": "ki",
+   "meaning": "temple",
+   "rank": 9,
+   "population": 0.13,
+   "lon": 106.192,
+   "lat": 6.3
+  },
+  {
+   "name": "Nyë",
+   "ipa": "njə",
+   "meaning": "bridge",
+   "rank": 10,
+   "population": 0.117,
+   "lon": 107.153,
+   "lat": 0.758
+  },
+  {
+   "name": "Këpaania",
+   "ipa": "kəpaːnia",
+   "meaning": "clean bridge",
+   "rank": 11,
+   "population": 0.106,
+   "lon": 106.624,
+   "lat": 4.816
+  },
+  {
+   "name": "Liikki",
+   "ipa": "liːkki",
+   "meaning": "eclipse temple",
+   "rank": 12,
+   "population": 0.097,
+   "lon": 104.853,
+   "lat": 3.22
+  },
+  {
+   "name": "Hihanìna",
+   "ipa": "hihani˥na",
+   "meaning": "dull city",
+   "rank": 13,
+   "population": 0.09,
+   "lon": 106.214,
+   "lat": 3.704
+  },
+  {
+   "name": "Pwakhaki",
+   "ipa": "pwakhaki",
+   "meaning": "humid temple",
+   "rank": 14,
+   "population": 0.084,
+   "lon": 101.605,
+   "lat": 1.57
+  }
+ ]
+}

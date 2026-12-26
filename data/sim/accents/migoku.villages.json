@@ -1,0 +1,134 @@
+{
+ "country": "Migoku",
+ "language": "migokan",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Waiqkwi",
+   "ipa": "wait͡ɕkʷi",
+   "meaning": "squirrel temple",
+   "rank": 1,
+   "population": 0.8,
+   "lon": 73.683,
+   "lat": -12.194
+  },
+  {
+   "name": "Pá'irroshew'ye",
+   "ipa": "pa˦ʔiroʃewʔje",
+   "meaning": "tiger wall",
+   "rank": 2,
+   "population": 0.4,
+   "lon": 79.678,
+   "lat": -12.628
+  },
+  {
+   "name": "Kwrrulqo",
+   "ipa": "kʷrult͡ɕo",
+   "meaning": "Genie temple",
+   "rank": 3,
+   "population": 0.267,
+   "lon": 75.821,
+   "lat": -19.748
+  },
+  {
+   "name": "Fooqlya",
+   "ipa": "foːt͡ɕlʲa",
+   "meaning": "pig wall",
+   "rank": 4,
+   "population": 0.2,
+   "lon": 80.2,
+   "lat": -15.868
+  },
+  {
+   "name": "Lakwkwi",
+   "ipa": "lakʷkʷi",
+   "meaning": "weakness temple",
+   "rank": 5,
+   "population": 0.16,
+   "lon": 77.752,
+   "lat": -17.435
+  },
+  {
+   "name": "Tyhúkwi",
+   "ipa": "tʲhu˦kʷi",
+   "meaning": "fierce temple",
+   "rank": 6,
+   "population": 0.133,
+   "lon": 82.662,
+   "lat": -15.93
+  },
+  {
+   "name": "Frroo'nyaonyish",
+   "ipa": "froːʔnʲaonʲiʃ",
+   "meaning": "parrot bridge",
+   "rank": 7,
+   "population": 0.114,
+   "lon": 77.251,
+   "lat": -15.118
+  },
+  {
+   "name": "Kwūfrró",
+   "ipa": "kʷu˨fro˦",
+   "meaning": "edge city",
+   "rank": 8,
+   "population": 0.1,
+   "lon": 73.59,
+   "lat": -18.426
+  },
+  {
+   "name": "Lyelyamrray",
+   "ipa": "lʲelʲamraj",
+   "meaning": "humble well",
+   "rank": 9,
+   "population": 0.089,
+   "lon": 73.103,
+   "lat": -15.346
+  },
+  {
+   "name": "Qúshkwa'nyaonyish",
+   "ipa": "t͡ɕu˦ʃkʷaʔnʲaonʲiʃ",
+   "meaning": "paw bridge",
+   "rank": 10,
+   "population": 0.08,
+   "lon": 81.218,
+   "lat": -17.52
+  },
+  {
+   "name": "Tyhí'khā",
+   "ipa": "tʲhi˦ʔxa˨",
+   "meaning": "oasis field",
+   "rank": 11,
+   "population": 0.073,
+   "lon": 76.177,
+   "lat": -12.541
+  },
+  {
+   "name": "Kwrrol'khā",
+   "ipa": "kʷrolʔxa˨",
+   "meaning": "Genie field",
+   "rank": 12,
+   "population": 0.067,
+   "lon": 81.682,
+   "lat": -13.333
+  },
+  {
+   "name": "Wuakhlyerrou",
+   "ipa": "wuaxlʲerou",
+   "meaning": "sure village",
+   "rank": 13,
+   "population": 0.062,
+   "lon": 71.538,
+   "lat": -13.208
+  },
+  {
+   "name": "Aakw'inyaphī",
+   "ipa": "aːkʷʔinʲaɸi˨",
+   "meaning": "tops collectively fence",
+   "rank": 14,
+   "population": 0.057,
+   "lon": 75.488,
+   "lat": -17.108
+  }
+ ]
+}

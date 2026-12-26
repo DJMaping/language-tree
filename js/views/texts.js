@@ -14,7 +14,7 @@ import { esc } from '../views.js';
 import { projectFor, configFor, stateAtYear } from '../lang-project.js';
 import { loadScripts, scriptOf, writePassage, SCRIPTS_CHANGED } from '../engine/script/use.js';
 import { wordSvg } from '../engine/script/write.js';
-import { translate } from '../engine/text/translate.js';
+import { translate } from '../rust.js';
 import { TEXTS, fillText } from '../engine/text/texts.js';
 import { readerJson, readerFrom, readName } from '../engine/text/places.js';
 import { loadGazetteer } from './places.js';
@@ -70,7 +70,7 @@ export function namesFor(gaz, model, langId, country) {
 }
 
 /** Lines of written words, each no longer than `run`, as the inscriptions set them. */
-function setLines(stage, words, size, run) {
+export function setLines(stage, words, size, run) {
     const vertical = stage.direction === 'ttb';
     const lines = [];
     let cur = [], len = 0;
@@ -186,7 +186,7 @@ export async function render(el, ctx) {
         const node = [...line].reverse().find((n) => (n.born ?? -Infinity) <= year) ?? line[0];
         const project = projectFor(model, node.id, presentYear);
         const st = stateAtYear(project, node.id, year) || project.stateOf(node.id);
-        const sc = scriptOf(SCRIPTS, node.id, year, (x) => model.byId.get(x)?.parentId);
+        const sc = scriptOf(SCRIPTS, node.id, year, (x) => model.byId.get(x)?.parentId, st);
         const names = namesFor(gaz, model, lang.id, state.country);
         const text = state.kind === 'own'
             ? { title: null, paragraphs: state.own.split(/\n\s*\n/).map((p) => p.replace(/\s+/g, ' ').trim()).filter(Boolean) }

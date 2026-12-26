@@ -1,0 +1,134 @@
+{
+ "country": "Aetintio",
+ "language": "alqiran",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Ryaryaaryoryih",
+   "ipa": "rʲarʲaarʲorʲih",
+   "meaning": "bright bridge",
+   "rank": 1,
+   "population": 0.8,
+   "lon": -60.929,
+   "lat": 40.115
+  },
+  {
+   "name": "Toryaa",
+   "ipa": "torʲaa",
+   "meaning": "great sea city",
+   "rank": 2,
+   "population": 0.4,
+   "lon": -62.633,
+   "lat": 40.112
+  },
+  {
+   "name": "Fox",
+   "ipa": "foɕ",
+   "meaning": "garden",
+   "rank": 3,
+   "population": 0.267,
+   "lon": -61.729,
+   "lat": 40.439
+  },
+  {
+   "name": "Ixokhi",
+   "ipa": "iɕokʰi",
+   "meaning": "maize temple",
+   "rank": 4,
+   "population": 0.2,
+   "lon": -61.675,
+   "lat": 39.817
+  },
+  {
+   "name": "Rohifryihi",
+   "ipa": "rohifrʲihi",
+   "meaning": "staleness house",
+   "rank": 5,
+   "population": 0.16,
+   "lon": -63.316,
+   "lat": 40.354
+  },
+  {
+   "name": "Wuhixi",
+   "ipa": "wuhiɕi",
+   "meaning": "deer market",
+   "rank": 6,
+   "population": 0.133,
+   "lon": -63.608,
+   "lat": 40.64
+  },
+  {
+   "name": "Sihikhi",
+   "ipa": "sihikʰi",
+   "meaning": "farness temple",
+   "rank": 7,
+   "population": 0.114,
+   "lon": -63.29,
+   "lat": 39.695
+  },
+  {
+   "name": "Xëfaryia",
+   "ipa": "ɕəfarʲia",
+   "meaning": "foal bridge",
+   "rank": 8,
+   "population": 0.1,
+   "lon": -62.243,
+   "lat": 40.266
+  },
+  {
+   "name": "Khikhwyęryoryih",
+   "ipa": "kʰixʷjɛrʲorʲih",
+   "meaning": "rather alive bridge",
+   "rank": 9,
+   "population": 0.089,
+   "lon": -60.368,
+   "lat": 40.077
+  },
+  {
+   "name": "Huhuxi",
+   "ipa": "huhuɕi",
+   "meaning": "great continent market",
+   "rank": 10,
+   "population": 0.08,
+   "lon": -61.384,
+   "lat": 40.053
+  },
+  {
+   "name": "Ryayaryafi",
+   "ipa": "rʲajarʲafi",
+   "meaning": "acid fence",
+   "rank": 11,
+   "population": 0.073,
+   "lon": -60.714,
+   "lat": 39.819
+  },
+  {
+   "name": "Rëryęfakhi",
+   "ipa": "rərʲɛfakʰi",
+   "meaning": "pale temple",
+   "rank": 12,
+   "population": 0.067,
+   "lon": -62.871,
+   "lat": 39.801
+  },
+  {
+   "name": "Holwaryaa",
+   "ipa": "holwarʲaa",
+   "meaning": "blizzard city",
+   "rank": 13,
+   "population": 0.062,
+   "lon": -61.259,
+   "lat": 39.708
+  },
+  {
+   "name": "I'ofkhi",
+   "ipa": "iʔofkʰi",
+   "meaning": "freshness temple",
+   "rank": 14,
+   "population": 0.057,
+   "lon": -62.441,
+   "lat": 39.71
+  }
+ ]
+}

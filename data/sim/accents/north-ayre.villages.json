@@ -1,0 +1,125 @@
+{
+ "country": "North Ayre",
+ "language": "ayrean",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "Weeyëna",
+   "ipa": "weːjəna",
+   "meaning": "locusts collectively city",
+   "rank": 2,
+   "population": 0.72,
+   "lon": 18.064,
+   "lat": -18.266
+  },
+  {
+   "name": "Shaa",
+   "ipa": "ʃaː",
+   "meaning": "garden",
+   "rank": 3,
+   "population": 0.48,
+   "lon": 22.987,
+   "lat": -20.837
+  },
+  {
+   "name": "Pekëkiph",
+   "ipa": "pekəkiːɸ",
+   "meaning": "Nordelo village",
+   "rank": 4,
+   "population": 0.36,
+   "lon": 18.897,
+   "lat": -18.622
+  },
+  {
+   "name": "Chee",
+   "ipa": "kʰeː",
+   "meaning": "village",
+   "rank": 5,
+   "population": 0.288,
+   "lon": 17.108,
+   "lat": -17.896
+  },
+  {
+   "name": "Fnachee",
+   "ipa": "fnakʰeː",
+   "meaning": "nut village",
+   "rank": 6,
+   "population": 0.24,
+   "lon": 15.151,
+   "lat": -15.968
+  },
+  {
+   "name": "Këkiph",
+   "ipa": "kəkiːɸ",
+   "meaning": "village",
+   "rank": 7,
+   "population": 0.206,
+   "lon": 11.42,
+   "lat": -11.338
+  },
+  {
+   "name": "Nawnushayëkh",
+   "ipa": "nawnuʃajəx",
+   "meaning": "frog hill",
+   "rank": 8,
+   "population": 0.18,
+   "lon": 14.346,
+   "lat": -16.362
+  },
+  {
+   "name": "Kashlũnkyë",
+   "ipa": "kaʃlũnkjə",
+   "meaning": "paw garden",
+   "rank": 9,
+   "population": 0.16,
+   "lon": 9.445,
+   "lat": -10.796
+  },
+  {
+   "name": "Shanokëkiph",
+   "ipa": "ʃano̞ːkəkiːɸ",
+   "meaning": "onion village",
+   "rank": 10,
+   "population": 0.144,
+   "lon": 19.827,
+   "lat": -19.362
+  },
+  {
+   "name": "Lyëchee",
+   "ipa": "ljəkʰeː",
+   "meaning": "brave village",
+   "rank": 11,
+   "population": 0.131,
+   "lon": 15.434,
+   "lat": -16.397
+  },
+  {
+   "name": "Wunshachi",
+   "ipa": "wunʃakʰiː",
+   "meaning": "same temple",
+   "rank": 12,
+   "population": 0.12,
+   "lon": 15.642,
+   "lat": -17.132
+  },
+  {
+   "name": "Ãngmishaa",
+   "ipa": "ãŋmiːʃaː",
+   "meaning": "quietness garden",
+   "rank": 13,
+   "population": 0.111,
+   "lon": 16.599,
+   "lat": -17.775
+  },
+  {
+   "name": "Nëshushlũnkyë",
+   "ipa": "nəʃuʃlũnkjə",
+   "meaning": "ethical garden",
+   "rank": 14,
+   "population": 0.103,
+   "lon": 20.423,
+   "lat": -19.234
+  }
+ ]
+}

@@ -70,14 +70,37 @@ export function makeZoomable(targets, state, key, onChange = null) {
     }, { passive: false });
     box.addEventListener('dblclick', (e) => { e.preventDefault(); zoomAt(...local(e), 2); });
 
+    // two fingers pinch (touch screens); the browser's own pinch is off over a map (css)
+    const fingers = new Map();
+    let pinch = null;
+    const spread = () => {
+        const [a, b] = [...fingers.values()];
+        const [x, y] = local({ clientX: (a.x + b.x) / 2, clientY: (a.y + b.y) / 2 });
+        return { d: Math.hypot(a.x - b.x, a.y - b.y), x, y };
+    };
+
     // drag to move; a drag is not a click
     let drag = null, moved = false;
     box.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'touch' && !e.target.closest('.zoom-bar')) {
+            if (e.isPrimary) { fingers.clear(); pinch = null; }
+            fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+            if (fingers.size === 2) { pinch = spread(); drag = null; moved = true; return; }
+        }
         if (e.button !== 0 || z.k <= 1.001 || e.target.closest('.zoom-bar')) return;
         drag = { x: e.clientX, y: e.clientY, zx: z.x, zy: z.y, id: e.pointerId };
         moved = false;
     });
     box.addEventListener('pointermove', (e) => {
+        if (fingers.has(e.pointerId)) fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pinch && fingers.size === 2) {
+            const now = spread();
+            z.x += now.x - pinch.x;
+            z.y += now.y - pinch.y;
+            if (pinch.d > 0 && now.d > 0) zoomAt(now.x, now.y, now.d / pinch.d);
+            pinch = now;
+            return;
+        }
         if (!drag || e.pointerId !== drag.id) return;
         const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
         if (!moved && Math.hypot(dx, dy) < 4) return;
@@ -86,7 +109,7 @@ export function makeZoomable(targets, state, key, onChange = null) {
         z.y = drag.zy + dy;
         apply();
     });
-    const end = () => { drag = null; box.classList.remove('dragging'); };
+    const end = (e) => { fingers.delete(e.pointerId); pinch = null; drag = null; box.classList.remove('dragging'); };
     box.addEventListener('pointerup', end);
     box.addEventListener('pointercancel', end);
     box.addEventListener('click', (e) => {

@@ -14,7 +14,7 @@
 
 import { esc } from '../views.js';
 import { projectFor, configFor } from '../lang-project.js';
-import { shownGloss } from '../engine/lexicon/relabel.js';
+import { shownGloss } from '../gloss.js';
 import { parseWord } from '../engine/features.js';
 import { loadScripts, scriptOf, SCRIPTS_CHANGED } from '../engine/script/use.js';
 import { writeWord } from '../engine/script/write.js';
@@ -26,7 +26,7 @@ window.addEventListener(SCRIPTS_CHANGED, () => { SCRIPTS = null; });
 const yr = (y) => (y < 0 ? `${-y} BFA` : `${y} AFA`);
 
 export function render(el, ctx) {
-    const { model, presentYear, state } = ctx;
+    const { model, state } = ctx;
     const living = model.languages
         .filter((l) => l.died == null && !l.diverged && !l.generated && configFor(model.familyRootOf.get(l.id), model) && !model.languages.some((x) => x.parentId === l.id && x.relation === 'stage'))
         .sort((a, b) => a.name.localeCompare(b.name));
@@ -106,7 +106,9 @@ function biography(out, el, ctx, lang) {
         if (!SCRIPTS?.stages?.length) return '';
         const n = nodeAt(y);
         let sc = null;
-        try { sc = scriptOf(SCRIPTS, n.id, y, (x) => model.byId.get(x)?.parentId); } catch { sc = null; }
+        // the script as that age's language had fitted it to its sounds (adapt.js)
+        let nst = null; try { nst = project.stateOf(n.id); } catch { nst = null; }
+        try { sc = scriptOf(SCRIPTS, n.id, y, (x) => model.byId.get(x)?.parentId, nst); } catch { sc = null; }
         if (!sc) return '<div class="hint">not yet written</div>';
         try {
             const w = writeWord(sc.stage, parseWord(formAt(y)), entry.gloss, st.phonotactics, { domain: entry.domain });

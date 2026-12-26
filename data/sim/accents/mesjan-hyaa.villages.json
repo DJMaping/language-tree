@@ -1,0 +1,134 @@
+{
+ "country": "Mesjan Hyaa",
+ "language": "hyian",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 0,
+ "villages": [
+  {
+   "name": "Ratrakǫrèit",
+   "ipa": "ratrakɔːre̞˥t",
+   "meaning": "land house",
+   "rank": 1,
+   "population": 0.8,
+   "lon": -86.82,
+   "lat": -52.988
+  },
+  {
+   "name": "Zàkkǫrèit",
+   "ipa": "za˥kkɔːre̞˥t",
+   "meaning": "east house",
+   "rank": 2,
+   "population": 0.4,
+   "lon": -82.26,
+   "lat": -42.569
+  },
+  {
+   "name": "Zatruk",
+   "ipa": "zatruk",
+   "meaning": "hill",
+   "rank": 3,
+   "population": 0.267,
+   "lon": -81.295,
+   "lat": -48.373
+  },
+  {
+   "name": "Pyazulkǫrèit",
+   "ipa": "pʲazulkɔːre̞˥t",
+   "meaning": "rye house",
+   "rank": 4,
+   "population": 0.2,
+   "lon": -89.136,
+   "lat": -46.659
+  },
+  {
+   "name": "Koarak",
+   "ipa": "kɔːrak",
+   "meaning": "garden",
+   "rank": 5,
+   "population": 0.16,
+   "lon": -87.856,
+   "lat": -39.197
+  },
+  {
+   "name": "Kǫratralru",
+   "ipa": "kɔːratralru",
+   "meaning": "square village",
+   "rank": 6,
+   "population": 0.133,
+   "lon": -100.202,
+   "lat": -46.447
+  },
+  {
+   "name": "Shèihkǫrak",
+   "ipa": "ʃe̞˥hkɔːrak",
+   "meaning": "useful garden",
+   "rank": 7,
+   "population": 0.114,
+   "lon": -91.963,
+   "lat": -50.238
+  },
+  {
+   "name": "Elru",
+   "ipa": "elru",
+   "meaning": "snow house city",
+   "rank": 8,
+   "population": 0.1,
+   "lon": -95.853,
+   "lat": -44.119
+  },
+  {
+   "name": "Koarèit",
+   "ipa": "kɔːre̞˥t",
+   "meaning": "house",
+   "rank": 9,
+   "population": 0.089,
+   "lon": -105.907,
+   "lat": -46.534
+  },
+  {
+   "name": "Tùyru",
+   "ipa": "tu˥jru",
+   "meaning": "efficiency city",
+   "rank": 10,
+   "population": 0.08,
+   "lon": -87.261,
+   "lat": -57.296
+  },
+  {
+   "name": "Hàmykǫrèit",
+   "ipa": "ha˥mʲkɔːre̞˥t",
+   "meaning": "orange (colour) house",
+   "rank": 11,
+   "population": 0.073,
+   "lon": -100.211,
+   "lat": -41.802
+  },
+  {
+   "name": "Pyetuzyaa",
+   "ipa": "pʲetuzjaː",
+   "meaning": "Valnt field",
+   "rank": 12,
+   "population": 0.067,
+   "lon": -77.694,
+   "lat": -45.237
+  },
+  {
+   "name": "Elzètuzyaa",
+   "ipa": "elze˥tuzjaː",
+   "meaning": "powder snow field",
+   "rank": 13,
+   "population": 0.062,
+   "lon": -90.812,
+   "lat": -42.397
+  },
+  {
+   "name": "Ru",
+   "ipa": "ru",
+   "meaning": "city",
+   "rank": 14,
+   "population": 0.057,
+   "lon": -97.805,
+   "lat": -50.174
+  }
+ ]
+}

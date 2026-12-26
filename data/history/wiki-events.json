@@ -1,0 +1,1613 @@
+{
+ "_readme": "The wiki's dated history, for the marks on the tree and the panel's 'What happened to its speakers' (js/wiki-history.js). events: conquests, occupations and settlements from the wiki pages named, tidied from data/history-draft.json (made by scripts/build-history-draft.js); `when` is the date as the page gives it, year and endYear where it is drawn. colonies: years of independence from DJ's Colonial Assignments board; when rule began is not recorded there, so it is not drawn. Edit by hand. Changes no word: the engine does not read it.",
+ "events": [
+  {
+   "id": "dahen-bone-script-first-attested",
+   "label": "Dahen bone script first attested",
+   "year": -1400,
+   "when": "about 1400 BFA",
+   "page": "Dahe",
+   "from": [],
+   "to": [
+    "old-dahen"
+   ],
+   "kind": "other"
+  },
+  {
+   "id": "nasucisans-settle-ecossi",
+   "label": "Nasucisans settle Ecossi",
+   "year": -900,
+   "when": "900 BFA",
+   "page": "Easuhura",
+   "from": [
+    "nasucisan"
+   ],
+   "to": [
+    "ecossian"
+   ],
+   "kind": "settlement"
+  },
+  {
+   "id": "ukhdari-conquest-of-alzuria-under-golden-the-great",
+   "label": "Ukhdari conquest of Alzuria, under Golden the Great",
+   "year": -556,
+   "when": "556 BFA",
+   "page": "Alzuria (region)",
+   "from": [
+    "proto-ukhdari"
+   ],
+   "to": [
+    "ancient-kaalsite",
+    "classical-ealdorii"
+   ],
+   "kind": "conquest"
+  },
+  {
+   "id": "ukardarian-occupation-of-areoix-lie",
+   "label": "Ukardarian occupation of Areoix Lie",
+   "year": -480,
+   "when": "480 BFA",
+   "page": "Timeline of Arten history",
+   "from": [
+    "classical-ukhdari"
+   ],
+   "to": [
+    "ancient-bayudaiar"
+   ],
+   "kind": "conquest"
+  },
+  {
+   "id": "ecossians-settle-emara-among-the-carth-tribes",
+   "label": "Ecossians settle Emara among the Carth tribes",
+   "year": -450,
+   "when": "450 BFA",
+   "page": "Emara",
+   "from": [
+    "carth"
+   ],
+   "to": [
+    "ecossian"
+   ],
+   "kind": "settlement"
+  },
+  {
+   "id": "arten-empire-of-des-abres-in-alzuria",
+   "label": "Arten Empire of Des Abres in Alzuria",
+   "year": -215,
+   "endYear": -78,
+   "when": "215 to 78 BFA",
+   "page": "Timeline of Arten history",
+   "from": [
+    "arten"
+   ],
+   "to": [
+    "classical-ealdorii"
+   ],
+   "kind": "conquest"
+  },
+  {
+   "id": "dehlan-standardises-the-dahen-script",
+   "label": "Dehlan standardises the Dahen script",
+   "year": -207,
+   "when": "207 BFA",
+   "page": "Dahe",
+   "from": [],
+   "to": [
+    "middle-dahen"
+   ],
+   "kind": "other"
+  },
+  {
+   "id": "ealdorii-annexes-hkuqo",
+   "label": "Ealdorii annexes Hkuqo",
+   "year": -200,
+   "endYear": -101,
+   "when": "2nd century BFA",
+   "page": "Hkuqo",
+   "from": [
+    "classical-ealdorii"
+   ],
+   "to": [
+    "threch"
+   ],
+   "kind": "conquest"
+  },
+  {
+   "id": "dehlan-subdues-the-jathian-tribes",
+   "label": "Dehlan subdues the Jathian tribes",
+   "year": -200,
+   "when": "about 200 BFA",
+   "page": "Dahe",
+   "from": [
+    "upper-dahen"
+   ],
+   "to": [
+    "north-jathian",
+    "south-jathian"
+   ],
+   "kind": "conquest"
+  },
+  {
+   "id": "first-ealdorii-empire-over-alzuria",
+   "label": "First Ealdorii Empire over Alzuria",
+   "year": -180,
+   "when": "about 180 BFA",
+   "page": "Alzuria (region)",
+   "from": [
+    "classical-ealdorii"
+   ],
+   "to": [
+    "ancient-kaalsite",
+    "classical-ukhdari"
+   ],
+   "kind": "conquest"
+  },
+  {
+   "id": "vestorian-conquest-of-emara",
+   "label": "Vestorian conquest of Emara",
+   "year": -100,
+   "endYear": -1,
+   "when": "1st century BFA",
+   "page": "Emara",
+   "from": [
+    "vestorian"
+   ],
+   "to": [
+    "ecossian"
+   ],
+   "kind": "conquest"
+  },
+  {
+   "id": "vestorians-annex-ilicuhe",
+   "label": "Vestorians annex Ilicuhe",
+   "year": -50,
+   "when": "mid 1st century BFA",
+   "page": "Ilicuhe",
+   "from": [
+    "vestorian"
+   ],
+   "to": [
+    "classical-easuhuran"
+   ],
+   "kind": "conquest"
+  },
+  {
+   "id": "almaglean-empire-over-areoix-lie",
+   "label": "Almaglean Empire over Areoix Lie",
+   "year": 189,
+   "endYear": 522,
+   "when": "189 to 522 AFA",
+   "page": "Almaglean Empire",
+   "from": [
+    "almaglean"
+   ],
+   "to": [
+    "old-bayudaiar"
+   ],
+   "kind": "conquest"
+  },
+  {
+   "id": "alqir-empire-controls-hkuqo",
+   "label": "Alqir Empire controls Hkuqo",
+   "year": 200,
+   "endYear": 799,
+   "when": "3rd to 8th century AFA",
+   "page": "Hkuqo",
+   "from": [
+    "cappn"
+   ],
+   "to": [
+    "west-yaela"
+   ],
+   "kind": "conquest"
+  },
+  {
+   "id": "pha-li-campaigns-into-kaastini",
+   "label": "Pha-Li campaigns into Kaastini",
+   "year": 249,
+   "endYear": 375,
+   "when": "249 to 375 AFA",
+   "page": "Dahe",
+   "from": [
+    "dahen"
+   ],
+   "to": [
+    "cutrans"
+   ],
+   "kind": "conquest"
+  },
+  {
+   "id": "escaran-conquest-of-easuhura",
+   "label": "Escaran conquest of Easuhura",
+   "year": 524,
+   "when": "524 AFA",
+   "page": "Easuhura",
+   "from": [
+    "escaran"
+   ],
+   "to": [
+    "old-easuhuran"
+   ],
+   "kind": "conquest"
+  },
+  {
+   "id": "yethran-conquest-of-alzuria",
+   "label": "Yethran conquest of Alzuria",
+   "year": 600,
+   "endYear": 699,
+   "when": "7th century AFA",
+   "page": "Alzuria (region)",
+   "from": [
+    "yethran"
+   ],
+   "to": [
+    "old-ealdorii",
+    "old-ukhdari",
+    "old-kaalsite"
+   ],
+   "kind": "conquest"
+  },
+  {
+   "id": "the-uvei-kingdom-adopts-something-from-the-yethran-empire-th",
+   "label": "The Uvei kingdom adopts something from the Yethran Empire (the page leaves it blank)",
+   "year": 842,
+   "when": "842 AFA",
+   "page": "Estijan",
+   "from": [
+    "yethran"
+   ],
+   "to": [
+    "old-estijan"
+   ],
+   "kind": "other"
+  },
+  {
+   "id": "kaastinial-conquest-of-dahe",
+   "label": "Kaastinial conquest of Dahe",
+   "year": 1050,
+   "when": "from 1050 AFA",
+   "page": "Dahe",
+   "from": [
+    "kaastini"
+   ],
+   "to": [
+    "dahen",
+    "fekunza-dahen"
+   ],
+   "kind": "conquest"
+  },
+  {
+   "id": "kaastinial-invasion-of-areoix-lie",
+   "label": "Kaastinial invasion of Areoix Lie",
+   "year": 1087,
+   "endYear": 1090,
+   "when": "1087 to 1090 AFA",
+   "page": "Timeline of Arten history",
+   "from": [
+    "kaastini"
+   ],
+   "to": [
+    "middle-bayudaiar"
+   ],
+   "kind": "conquest"
+  },
+  {
+   "id": "kaastini-invasion-of-alzuria-breaks-up-the-alqir-empire",
+   "label": "Kaastini invasion of Alzuria breaks up the Alqir Empire",
+   "year": 1100,
+   "when": "about 1100 AFA",
+   "page": "Hkuqo",
+   "from": [
+    "kaastini"
+   ],
+   "to": [
+    "west-yaela",
+    "evhalis-alqiran",
+    "middle-ealdorii"
+   ],
+   "kind": "conquest"
+  },
+  {
+   "id": "a-dahen-community-grows-in-chayek-easuhura",
+   "label": "A Dahen community grows in Chayek, Easuhura",
+   "year": 1200,
+   "endYear": 1299,
+   "when": "1200s AFA",
+   "page": "Demographics of the Easuhura",
+   "from": [
+    "fekunza-dahen"
+   ],
+   "to": [
+    "early-moderneasuhuran"
+   ],
+   "kind": "settlement"
+  },
+  {
+   "id": "tavalans-reach-atirha-and-settle-at-peka",
+   "label": "Tavalans reach Atirha and settle at Peka",
+   "year": 1240,
+   "when": "1240 AFA",
+   "page": "Etirha",
+   "from": [
+    "evhalis-alqiran"
+   ],
+   "to": [],
+   "kind": "settlement"
+  },
+  {
+   "id": "emaran-renaissance-under-lycroan-rule",
+   "label": "Emaran Renaissance under Lycroan rule",
+   "year": 1300,
+   "endYear": 1399,
+   "when": "14th century AFA",
+   "page": "Emara",
+   "from": [
+    "middle-lycroan"
+   ],
+   "to": [
+    "middle-emaran"
+   ],
+   "kind": "other"
+  },
+  {
+   "id": "tavalan-colonisation-of-new-ayre",
+   "label": "Tavalan colonisation of New Ayre",
+   "year": 1333,
+   "endYear": 1585,
+   "when": "1333 to 1585 AFA",
+   "page": "Taval",
+   "from": [
+    "alqiran"
+   ],
+   "to": [
+    "iainoan"
+   ],
+   "kind": "settlement"
+  },
+  {
+   "id": "dahlii-conquest-of-the-baleens",
+   "label": "Dahlii conquest of the Baleens",
+   "year": 1400,
+   "when": "about 1400 AFA",
+   "page": "Dahe",
+   "from": [
+    "standard-dahen"
+   ],
+   "to": [
+    "baleen"
+   ],
+   "kind": "conquest"
+  },
+  {
+   "id": "estijan-makes-danocia-a-tributary",
+   "label": "Estijan makes Danocia a tributary",
+   "year": 1519,
+   "when": "1519 AFA",
+   "page": "Danocia",
+   "from": [
+    "estijan"
+   ],
+   "to": [
+    "danocian",
+    "koruchi"
+   ],
+   "kind": "conquest"
+  },
+  {
+   "id": "seniaaii-occupation-of-emara",
+   "label": "Seniaaii occupation of Emara",
+   "year": 1532,
+   "endYear": 1556,
+   "when": "1532 to 1556 AFA",
+   "page": "Gaeiya",
+   "from": [
+    "seniaaii"
+   ],
+   "to": [
+    "emaran"
+   ],
+   "kind": "conquest"
+  },
+  {
+   "id": "estijan-conquers-ikzen-after-the-treaty-of-brimasha",
+   "label": "Estijan conquers Ikzen after the Treaty of Brimasha",
+   "year": 1556,
+   "endYear": 1741,
+   "when": "1556 AFA, until 1741",
+   "page": "Ikzen",
+   "from": [
+    "estijan"
+   ],
+   "to": [
+    "seljan",
+    "ikzen"
+   ],
+   "kind": "conquest"
+  },
+  {
+   "id": "dahe-invades-and-occupies-kaastini",
+   "label": "Dahe invades and occupies Kaastini",
+   "year": 1681,
+   "endYear": 1695,
+   "when": "1681 AFA, until 1695",
+   "page": "Dahe",
+   "from": [
+    "standard-dahen"
+   ],
+   "to": [
+    "kaastini"
+   ],
+   "kind": "conquest"
+  },
+  {
+   "id": "easuhura-and-merela-sta-occupy-dahe-under-the-treaty-of-free",
+   "label": "Easuhura and Merela Sta occupy Dahe under the Treaty of Freedom",
+   "year": 1695,
+   "endYear": 1700,
+   "when": "1695 to 1700 AFA",
+   "page": "Dahe",
+   "from": [
+    "easuhuran",
+    "ersuckl"
+   ],
+   "to": [
+    "standard-dahen"
+   ],
+   "kind": "conquest"
+  },
+  {
+   "id": "the-huan-collapses-and-estijan-loses-its-standing-in-ealdori",
+   "label": "The Huan collapses and Estijan loses its standing in Ealdorii",
+   "year": 1740,
+   "when": "1740 AFA",
+   "page": "Ealdorii",
+   "from": [
+    "estijan"
+   ],
+   "to": [
+    "ealdorii"
+   ],
+   "kind": "other"
+  }
+ ],
+ "colonies": [
+  {
+   "colony": "Chaenia",
+   "power": "Emara",
+   "year": 1231,
+   "from": [
+    "emaran"
+   ],
+   "to": []
+  },
+  {
+   "colony": "Gaeiya",
+   "power": "Emara",
+   "year": 1540,
+   "from": [
+    "emaran"
+   ],
+   "to": []
+  },
+  {
+   "colony": "Metndria",
+   "power": "Phuris",
+   "year": 1592,
+   "from": [],
+   "to": [
+    "metndrian-alqiran"
+   ]
+  },
+  {
+   "colony": "Fincen",
+   "power": "Raledria",
+   "year": 1615,
+   "from": [
+    "emaran"
+   ],
+   "to": []
+  },
+  {
+   "colony": "Canldives",
+   "power": "Taval",
+   "year": 1620,
+   "from": [
+    "alqiran"
+   ],
+   "to": [
+    "canldivese"
+   ]
+  },
+  {
+   "colony": "Pha Hii",
+   "power": "Emara",
+   "year": 1621,
+   "from": [
+    "emaran"
+   ],
+   "to": [
+    "dahen"
+   ]
+  },
+  {
+   "colony": "Prystr Hii",
+   "power": "Easuhura",
+   "year": 1621,
+   "from": [
+    "easuhuran"
+   ],
+   "to": [
+    "dahen"
+   ]
+  },
+  {
+   "colony": "Jshain",
+   "power": "Emara",
+   "year": 1625,
+   "from": [
+    "emaran"
+   ],
+   "to": [
+    "jshainian"
+   ]
+  },
+  {
+   "colony": "Erkizil",
+   "power": "Ashain",
+   "year": 1630,
+   "from": [
+    "ashani"
+   ],
+   "to": [
+    "aksalshai"
+   ]
+  },
+  {
+   "colony": "Etirha",
+   "power": "Merela Sta",
+   "year": 1647,
+   "from": [
+    "ersuckl"
+   ],
+   "to": []
+  },
+  {
+   "colony": "Grazail",
+   "power": "Laselteh",
+   "year": 1647,
+   "from": [
+    "estijan"
+   ],
+   "to": []
+  },
+  {
+   "colony": "Sattle",
+   "power": "Lycroa",
+   "year": 1661,
+   "from": [
+    "lycroan"
+   ],
+   "to": [
+    "sattlean"
+   ],
+   "endYear": 1666,
+   "note": "DJ, 21 Dec 2026: a colony for a decade or two, independent in the Great Imperial War."
+  },
+  {
+   "colony": "Curata",
+   "power": "Raledria",
+   "year": 1688,
+   "from": [
+    "emaran"
+   ],
+   "to": []
+  },
+  {
+   "colony": "Ahokini",
+   "power": "Ashain",
+   "year": 1695,
+   "from": [
+    "ashani"
+   ],
+   "to": []
+  },
+  {
+   "colony": "Anymna",
+   "power": "Emara",
+   "year": 1695,
+   "from": [
+    "emaran"
+   ],
+   "to": [
+    "anymnan"
+   ]
+  },
+  {
+   "colony": "Kaastini",
+   "power": "Dahe",
+   "year": 1695,
+   "from": [
+    "dahen"
+   ],
+   "to": [
+    "kaastini"
+   ]
+  },
+  {
+   "colony": "Kusierna",
+   "power": "Easuhura",
+   "year": 1695,
+   "from": [
+    "easuhuran"
+   ],
+   "to": [
+    "kusiernian"
+   ]
+  },
+  {
+   "colony": "Onphello",
+   "power": "Emara",
+   "year": 1695,
+   "from": [
+    "emaran"
+   ],
+   "to": [
+    "onphellan"
+   ]
+  },
+  {
+   "colony": "Otiiric",
+   "power": "Lycroa",
+   "year": 1695,
+   "from": [
+    "lycroan"
+   ],
+   "to": [
+    "otiirican"
+   ]
+  },
+  {
+   "colony": "Quidic",
+   "power": "Ashain",
+   "year": 1695,
+   "from": [
+    "ashani"
+   ],
+   "to": [
+    "quidican"
+   ]
+  },
+  {
+   "colony": "Sadain",
+   "power": "Emara",
+   "year": 1695,
+   "from": [
+    "emaran"
+   ],
+   "to": [
+    "sadainite"
+   ]
+  },
+  {
+   "colony": "Selaja",
+   "power": "Ashain",
+   "year": 1695,
+   "from": [
+    "ashani"
+   ],
+   "to": [
+    "selajan"
+   ]
+  },
+  {
+   "colony": "Sunsokua",
+   "power": "Ashain",
+   "year": 1695,
+   "from": [
+    "ashani"
+   ],
+   "to": [
+    "sunsokuan"
+   ]
+  },
+  {
+   "colony": "Vayvele",
+   "power": "Ashain",
+   "year": 1695,
+   "from": [
+    "ashani"
+   ],
+   "to": [
+    "vayvelean"
+   ]
+  },
+  {
+   "colony": "Verste",
+   "power": "Emara",
+   "year": 1695,
+   "from": [
+    "emaran"
+   ],
+   "to": [
+    "verstian"
+   ]
+  },
+  {
+   "colony": "Vesozata",
+   "power": "Easuhura",
+   "year": 1695,
+   "from": [
+    "easuhuran"
+   ],
+   "to": [
+    "vesozatan"
+   ]
+  },
+  {
+   "colony": "Wundry",
+   "power": "Siana",
+   "year": 1695,
+   "from": [
+    "sianan"
+   ],
+   "to": [
+    "dorimian"
+   ]
+  },
+  {
+   "colony": "Yihnurda",
+   "power": "Emara",
+   "year": 1695,
+   "from": [
+    "emaran"
+   ],
+   "to": [
+    "yihnurdan"
+   ]
+  },
+  {
+   "colony": "Baluyde",
+   "power": "Emara",
+   "year": 1700,
+   "from": [
+    "emaran"
+   ],
+   "to": [
+    "lhicurai"
+   ]
+  },
+  {
+   "colony": "Finae",
+   "power": "Emara",
+   "year": 1701,
+   "from": [
+    "emaran"
+   ],
+   "to": [
+    "finaean"
+   ]
+  },
+  {
+   "colony": "Nheyes Si",
+   "power": "Emara",
+   "year": 1701,
+   "from": [
+    "emaran"
+   ],
+   "to": [
+    "toroait"
+   ]
+  },
+  {
+   "colony": "Taing",
+   "power": "Emara",
+   "year": 1701,
+   "from": [
+    "emaran"
+   ],
+   "to": [
+    "taingesez"
+   ]
+  },
+  {
+   "colony": "Trian",
+   "power": "Emara",
+   "year": 1701,
+   "from": [
+    "emaran"
+   ],
+   "to": [
+    "trian"
+   ]
+  },
+  {
+   "colony": "Etretes",
+   "power": "Emara",
+   "year": 1702,
+   "from": [
+    "emaran"
+   ],
+   "to": [
+    "trian"
+   ]
+  },
+  {
+   "colony": "Ilicuhe",
+   "power": "Easuhura",
+   "year": 1702,
+   "from": [
+    "easuhuran"
+   ],
+   "to": []
+  },
+  {
+   "colony": "Rtesania",
+   "power": "Inania",
+   "year": 1702,
+   "from": [
+    "inanian"
+   ],
+   "to": []
+  },
+  {
+   "colony": "Myla",
+   "power": "Emara",
+   "year": 1703,
+   "from": [
+    "emaran"
+   ],
+   "to": [
+    "mylanese"
+   ]
+  },
+  {
+   "colony": "Far Lands",
+   "power": "Emara",
+   "year": 1704,
+   "from": [
+    "emaran"
+   ],
+   "to": [
+    "verstian",
+    "desakian"
+   ]
+  },
+  {
+   "colony": "Phuris",
+   "power": "Emara",
+   "year": 1704,
+   "from": [
+    "emaran"
+   ],
+   "to": []
+  },
+  {
+   "colony": "Galca",
+   "power": "Emara",
+   "year": 1705,
+   "from": [
+    "emaran"
+   ],
+   "to": [
+    "galcan"
+   ]
+  },
+  {
+   "colony": "Genaire",
+   "power": "Emara",
+   "year": 1705,
+   "from": [
+    "emaran"
+   ],
+   "to": []
+  },
+  {
+   "colony": "Seytinemas",
+   "power": "Emara",
+   "year": 1705,
+   "from": [
+    "emaran"
+   ],
+   "to": [
+    "seytinemasi"
+   ]
+  },
+  {
+   "colony": "Volver",
+   "power": "Emara",
+   "year": 1705,
+   "from": [
+    "emaran"
+   ],
+   "to": [
+    "tauber"
+   ]
+  },
+  {
+   "colony": "Zhanshe",
+   "power": "Emara",
+   "year": 1705,
+   "from": [
+    "emaran"
+   ],
+   "to": [
+    "mylanese"
+   ]
+  },
+  {
+   "colony": "Byllu",
+   "power": "Emara",
+   "year": 1707,
+   "from": [
+    "emaran"
+   ],
+   "to": [
+    "kiesian"
+   ]
+  },
+  {
+   "colony": "Taoisia",
+   "power": "Siana",
+   "year": 1707,
+   "from": [
+    "sianan"
+   ],
+   "to": [
+    "taoisian"
+   ]
+  },
+  {
+   "colony": "Ztesh",
+   "power": "Emara",
+   "year": 1707,
+   "from": [
+    "emaran"
+   ],
+   "to": [
+    "sursian"
+   ]
+  },
+  {
+   "colony": "Isnti",
+   "power": "Emara",
+   "year": 1708,
+   "from": [
+    "emaran"
+   ],
+   "to": [
+    "isnti"
+   ]
+  },
+  {
+   "colony": "Ocaun",
+   "power": "Easuhura",
+   "year": 1709,
+   "from": [
+    "easuhuran"
+   ],
+   "to": [
+    "ocunese"
+   ]
+  },
+  {
+   "colony": "Fire Coast",
+   "power": "Ashain",
+   "year": 1710,
+   "from": [
+    "ashani"
+   ],
+   "to": []
+  },
+  {
+   "colony": "Oscairia",
+   "power": "Easuhura",
+   "year": 1710,
+   "from": [
+    "easuhuran"
+   ],
+   "to": [
+    "oscairian"
+   ]
+  },
+  {
+   "colony": "Othya",
+   "power": "Emara",
+   "year": 1710,
+   "from": [
+    "emaran"
+   ],
+   "to": [
+    "othyan"
+   ]
+  },
+  {
+   "colony": "Pruim Fijan",
+   "power": "Lycroa",
+   "year": 1710,
+   "from": [
+    "lycroan"
+   ],
+   "to": [
+    "dahen",
+    "fijani"
+   ]
+  },
+  {
+   "colony": "Yutnitu",
+   "power": "Verusa",
+   "year": 1710,
+   "from": [
+    "verusan"
+   ],
+   "to": []
+  },
+  {
+   "colony": "Deschon",
+   "power": "Emara",
+   "year": 1711,
+   "from": [
+    "emaran"
+   ],
+   "to": [
+    "taldi"
+   ]
+  },
+  {
+   "colony": "Ihner",
+   "power": "Emara",
+   "year": 1711,
+   "from": [
+    "emaran"
+   ],
+   "to": [
+    "haizan"
+   ]
+  },
+  {
+   "colony": "Yoprioq",
+   "power": "Emara",
+   "year": 1711,
+   "from": [
+    "emaran"
+   ],
+   "to": []
+  },
+  {
+   "colony": "Haiza",
+   "power": "Emara",
+   "year": 1712,
+   "from": [
+    "emaran"
+   ],
+   "to": [
+    "haizan"
+   ]
+  },
+  {
+   "colony": "Jathua",
+   "power": "Emara",
+   "year": 1712,
+   "from": [
+    "emaran"
+   ],
+   "to": [
+    "jathuan"
+   ]
+  },
+  {
+   "colony": "Ruylku",
+   "power": "Emara",
+   "year": 1712,
+   "from": [
+    "emaran"
+   ],
+   "to": [
+    "silin"
+   ]
+  },
+  {
+   "colony": "Saa",
+   "power": "Estijan",
+   "year": 1712,
+   "from": [
+    "estijan"
+   ],
+   "to": []
+  },
+  {
+   "colony": "Ucrua",
+   "power": "Emara",
+   "year": 1712,
+   "from": [
+    "emaran"
+   ],
+   "to": [
+    "hujan"
+   ]
+  },
+  {
+   "colony": "Umendel",
+   "power": "Estijan",
+   "year": 1712,
+   "from": [
+    "estijan"
+   ],
+   "to": []
+  },
+  {
+   "colony": "Welenu Fana",
+   "power": "Easuhura",
+   "year": 1712,
+   "from": [
+    "easuhuran"
+   ],
+   "to": [
+    "fanian"
+   ]
+  },
+  {
+   "colony": "Reerica",
+   "power": "Emara",
+   "year": 1713,
+   "from": [
+    "emaran"
+   ],
+   "to": []
+  },
+  {
+   "colony": "Rijan bu",
+   "power": "Emara",
+   "year": 1713,
+   "from": [
+    "emaran"
+   ],
+   "to": []
+  },
+  {
+   "colony": "Amcha",
+   "power": "Easuhura",
+   "year": 1714,
+   "from": [
+    "easuhuran"
+   ],
+   "to": [
+    "amchan"
+   ]
+  },
+  {
+   "colony": "Disal Nila",
+   "power": "Easuhura",
+   "year": 1714,
+   "from": [
+    "easuhuran"
+   ],
+   "to": []
+  },
+  {
+   "colony": "North Ayre",
+   "power": "Easuhura",
+   "year": 1714,
+   "from": [
+    "easuhuran"
+   ],
+   "to": [
+    "ayrean"
+   ]
+  },
+  {
+   "colony": "Acetoa",
+   "power": "Areoix Lie",
+   "year": 1715,
+   "from": [
+    "arten"
+   ],
+   "to": []
+  },
+  {
+   "colony": "Feio Lie",
+   "power": "Areoix Lie",
+   "year": 1715,
+   "from": [
+    "arten"
+   ],
+   "to": [
+    "terressin",
+    "feian"
+   ]
+  },
+  {
+   "colony": "Jau",
+   "power": "Areoix Lie",
+   "year": 1715,
+   "from": [
+    "arten"
+   ],
+   "to": [
+    "terressin"
+   ]
+  },
+  {
+   "colony": "Pelines",
+   "power": "Emara",
+   "year": 1715,
+   "from": [
+    "emaran"
+   ],
+   "to": [
+    "munagu"
+   ]
+  },
+  {
+   "colony": "Shinam",
+   "power": "Emara",
+   "year": 1715,
+   "from": [
+    "emaran"
+   ],
+   "to": [
+    "shinamese"
+   ]
+  },
+  {
+   "colony": "Taniduna",
+   "power": "Emara",
+   "year": 1715,
+   "from": [
+    "emaran"
+   ],
+   "to": []
+  },
+  {
+   "colony": "Terressin",
+   "power": "Areoix Lie",
+   "year": 1715,
+   "from": [
+    "arten"
+   ],
+   "to": [
+    "terressin"
+   ]
+  },
+  {
+   "colony": "Viussi",
+   "power": "Emara",
+   "year": 1715,
+   "from": [
+    "emaran"
+   ],
+   "to": []
+  },
+  {
+   "colony": "Veelmit",
+   "power": "Emara",
+   "year": 1716,
+   "from": [
+    "emaran"
+   ],
+   "to": []
+  },
+  {
+   "colony": "Guise",
+   "power": "Emara",
+   "year": 1717,
+   "from": [
+    "emaran"
+   ],
+   "to": []
+  },
+  {
+   "colony": "Oyreain",
+   "power": "Siana",
+   "year": 1717,
+   "from": [
+    "sianan"
+   ],
+   "to": []
+  },
+  {
+   "colony": "Sanagara",
+   "power": "Dahe",
+   "year": 1717,
+   "from": [
+    "dahen"
+   ],
+   "to": [
+    "sanagaran"
+   ]
+  },
+  {
+   "colony": "Aplasia",
+   "power": "Emara",
+   "year": 1718,
+   "from": [
+    "emaran"
+   ],
+   "to": [
+    "aplasian-creole"
+   ]
+  },
+  {
+   "colony": "Candenat",
+   "power": "Emara",
+   "year": 1719,
+   "from": [
+    "emaran"
+   ],
+   "to": []
+  },
+  {
+   "colony": "Migoku",
+   "power": "Emara",
+   "year": 1719,
+   "from": [
+    "emaran"
+   ],
+   "to": [
+    "migokan"
+   ]
+  },
+  {
+   "colony": "Stinebar",
+   "power": "Easuhura",
+   "year": 1722,
+   "from": [
+    "easuhuran"
+   ],
+   "to": []
+  },
+  {
+   "colony": "Eparia",
+   "power": "Acrana",
+   "year": 1724,
+   "from": [
+    "acranan"
+   ],
+   "to": [
+    "vesozatan"
+   ]
+  },
+  {
+   "colony": "Ukhdari",
+   "power": "Areoix Lie",
+   "year": 1725,
+   "from": [
+    "arten"
+   ],
+   "to": [
+    "ukhdari"
+   ]
+  },
+  {
+   "colony": "Rethern",
+   "power": "Lycroa",
+   "year": 1727,
+   "from": [
+    "lycroan"
+   ],
+   "to": []
+  },
+  {
+   "colony": "Walporein",
+   "power": "Easuhura",
+   "year": 1727,
+   "from": [
+    "easuhuran"
+   ],
+   "to": []
+  },
+  {
+   "colony": "Rinew",
+   "power": "Emara",
+   "year": 1728,
+   "from": [
+    "emaran"
+   ],
+   "to": []
+  },
+  {
+   "colony": "Tvecoca",
+   "power": "Taval",
+   "year": 1731,
+   "from": [
+    "alqiran"
+   ],
+   "to": []
+  },
+  {
+   "colony": "Arbiya",
+   "power": "Raledria",
+   "year": 1732,
+   "from": [
+    "emaran"
+   ],
+   "to": [
+    "lycroan"
+   ]
+  },
+  {
+   "colony": "Western Migoku",
+   "power": "Migoku",
+   "year": 1732,
+   "from": [
+    "migokan"
+   ],
+   "to": [
+    "rickeic"
+   ]
+  },
+  {
+   "colony": "Elja and Munusia",
+   "power": "Easuhura",
+   "year": 1734,
+   "from": [
+    "easuhuran"
+   ],
+   "to": []
+  },
+  {
+   "colony": "Isuibul",
+   "power": "Taval",
+   "year": 1734,
+   "from": [
+    "alqiran"
+   ],
+   "to": [
+    "emaran"
+   ]
+  },
+  {
+   "colony": "Koruch",
+   "power": "Estijan",
+   "year": 1738,
+   "from": [
+    "estijan"
+   ],
+   "to": [
+    "koruch"
+   ]
+  },
+  {
+   "colony": "Trevilla",
+   "power": "Easuhura",
+   "year": 1739,
+   "from": [
+    "easuhuran"
+   ],
+   "to": []
+  },
+  {
+   "colony": "Danocia",
+   "power": "Estijan",
+   "year": 1740,
+   "from": [
+    "estijan"
+   ],
+   "to": [
+    "danocian"
+   ]
+  },
+  {
+   "colony": "Darewa",
+   "power": "Estijan",
+   "year": 1740,
+   "from": [
+    "estijan"
+   ],
+   "to": [
+    "hadan"
+   ]
+  },
+  {
+   "colony": "Eldavpir",
+   "power": "Estijan",
+   "year": 1740,
+   "from": [
+    "estijan"
+   ],
+   "to": []
+  },
+  {
+   "colony": "Enina",
+   "power": "Estijan",
+   "year": 1740,
+   "from": [
+    "estijan"
+   ],
+   "to": [
+    "lycroan"
+   ]
+  },
+  {
+   "colony": "Fermori",
+   "power": "Estijan",
+   "year": 1740,
+   "from": [
+    "estijan"
+   ],
+   "to": [
+    "fermorian"
+   ]
+  },
+  {
+   "colony": "Heiso",
+   "power": "Estijan",
+   "year": 1740,
+   "from": [
+    "estijan"
+   ],
+   "to": [
+    "arten",
+    "heisan"
+   ]
+  },
+  {
+   "colony": "Lydroa",
+   "power": "Estijan",
+   "year": 1740,
+   "from": [
+    "estijan"
+   ],
+   "to": [
+    "lydroan"
+   ]
+  },
+  {
+   "colony": "Niretui and Anulan",
+   "power": "Estijan",
+   "year": 1740,
+   "from": [
+    "estijan"
+   ],
+   "to": []
+  },
+  {
+   "colony": "Niul Spijan",
+   "power": "Estijan",
+   "year": 1740,
+   "from": [
+    "estijan"
+   ],
+   "to": []
+  },
+  {
+   "colony": "Urbiqu",
+   "power": "Estijan",
+   "year": 1740,
+   "from": [
+    "estijan"
+   ],
+   "to": [
+    "seljan"
+   ]
+  },
+  {
+   "colony": "Uularin",
+   "power": "Estijan",
+   "year": 1740,
+   "from": [
+    "estijan"
+   ],
+   "to": []
+  },
+  {
+   "colony": "Ikzen",
+   "power": "Estijan",
+   "year": 1741,
+   "from": [
+    "estijan"
+   ],
+   "to": [
+    "seljan"
+   ]
+  },
+  {
+   "colony": "Peka",
+   "power": "Praesyu",
+   "year": 1763,
+   "from": [
+    "fravala"
+   ],
+   "to": []
+  }
+ ]
+}

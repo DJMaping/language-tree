@@ -1,0 +1,472 @@
+{
+ "DEVICES": {
+  "tonal": {
+   "name": "Tone-patterned verse",
+   "earth": "Chinese regulated verse (jintishi), Vietnamese luật thơ",
+   "mark": "○ a syllable without a high tone, ● a high tone"
+  },
+  "quantitative": {
+   "name": "Quantitative verse",
+   "earth": "Greek and Latin hexameter, the Sanskrit śloka, Arabic ʿarūḍ",
+   "mark": "– a heavy syllable (a long vowel, or a closed syllable), ⏑ a light one"
+  },
+  "alliterative": {
+   "name": "Alliterative verse",
+   "earth": "Old English Beowulf, the Old Norse Eddas, the Old Saxon Heliand, the Finnish Kalevala",
+   "mark": "/ a stressed syllable, x an unstressed one, | the break between the half-lines; the staves that alliterate are in bold"
+  },
+  "syllabic": {
+   "name": "Syllabic verse",
+   "earth": "the French alexandrine, Polish syllabic verse, the Spanish romance, Japanese waka",
+   "mark": "the syllables counted, set apart by ·"
+  },
+  "accentual": {
+   "name": "Accentual verse",
+   "earth": "English and German ballad metre",
+   "mark": "/ a beat (a stressed syllable), x an unstressed one"
+  },
+  "parallel": {
+   "name": "Parallel verse",
+   "earth": "Biblical Hebrew and Ugaritic verse, Maya couplets (Popol Vuh), Rotinese ritual speech",
+   "mark": "the paired words of each couplet, one line beneath the other"
+  }
+ },
+ "SOURCES": [
+  "Allen, W. S. 1973. Accent and Rhythm: Prosodic Features of Latin and Greek. Cambridge University Press.",
+  "Attridge, D. 1982. The Rhythms of English Poetry. Longman.",
+  "Berlin, A. 1985. The Dynamics of Biblical Parallelism. Indiana University Press.",
+  "Fabb, N. 2015. What is Poetry? Language and Memory in the Poems of the World. Cambridge University Press.",
+  "Fabb, N. and Halle, M. 2008. Meter in Poetry: A New Theory. Cambridge University Press.",
+  "Fox, J. J. 1977. Roman Jakobson and the comparative study of parallelism. In Roman Jakobson: Echoes of His Scholarship. Peter de Ridder. (and Explorations in Semantic Parallelism, ANU Press, 2014.)",
+  "Hanson, K. and Kiparsky, P. 1996. A parametric theory of poetic meter. Language 72: 287-335.",
+  "Jakobson, R. 1966. Grammatical parallelism and its Russian facet. Language 42: 399-429.",
+  "Kiparsky, P. 1968. Metrics and morphophonemics in the Kalevala. In Studies Presented to Roman Jakobson by His Students. Slavica.",
+  "Liu, J. J. Y. 1962. The Art of Chinese Poetry. University of Chicago Press.",
+  "Lowth, R. 1753. De sacra poesi Hebraeorum praelectiones academicae. Oxford.",
+  "Macdonell, A. A. 1927. A Sanskrit Grammar for Students, 3rd ed., appendix II (metre). Oxford University Press.",
+  "Minkova, D. 2003. Alliteration and Sound Change in Early English. Cambridge University Press.",
+  "Sievers, E. 1893. Altgermanische Metrik. Niemeyer.",
+  "Tedlock, D. 1983. The Spoken Word and the Work of Interpretation. University of Pennsylvania Press."
+ ],
+ "RHYME": {
+  "distinct": 40,
+  "chance": 0.03
+ },
+ "TONAL_SHARE": 0.1,
+ "LONG_SHARE": 0.05,
+ "PARALLEL_SHARE": 0.25,
+ "THEMES": [
+  {
+   "id": "lament",
+   "title": "A lament",
+   "nouns": [
+    "king",
+    "warrior",
+    "mother",
+    "son",
+    "friend",
+    "house",
+    "hall",
+    "fire",
+    "grave",
+    "night"
+   ],
+   "verbs": [
+    [
+     "sleep",
+     "sleeps"
+    ],
+    [
+     "die",
+     "dies"
+    ],
+    [
+     "weep",
+     "weeps"
+    ],
+    [
+     "fall",
+     "falls"
+    ],
+    [
+     "go",
+     "goes"
+    ],
+    [
+     "lie",
+     "lies"
+    ]
+   ],
+   "adjs": [
+    "cold",
+    "dark",
+    "old",
+    "empty",
+    "silent",
+    "long"
+   ]
+  },
+  {
+   "id": "sea",
+   "title": "The sea",
+   "nouns": [
+    "sea",
+    "wave",
+    "ship",
+    "wind",
+    "bird",
+    "shore",
+    "star",
+    "fish",
+    "sail",
+    "storm"
+   ],
+   "verbs": [
+    [
+     "rise",
+     "rises"
+    ],
+    [
+     "fall",
+     "falls"
+    ],
+    [
+     "cry",
+     "cries"
+    ],
+    [
+     "sleep",
+     "sleeps"
+    ],
+    [
+     "come",
+     "comes"
+    ],
+    [
+     "go",
+     "goes"
+    ],
+    [
+     "fly",
+     "flies"
+    ]
+   ],
+   "adjs": [
+    "cold",
+    "deep",
+    "dark",
+    "wide",
+    "grey",
+    "wild"
+   ]
+  },
+  {
+   "id": "seasons",
+   "title": "The year turns",
+   "nouns": [
+    "sun",
+    "moon",
+    "rain",
+    "river",
+    "tree",
+    "flower",
+    "snow",
+    "field",
+    "leaf",
+    "grass"
+   ],
+   "verbs": [
+    [
+     "rise",
+     "rises"
+    ],
+    [
+     "shine",
+     "shines"
+    ],
+    [
+     "fall",
+     "falls"
+    ],
+    [
+     "grow",
+     "grows"
+    ],
+    [
+     "sleep",
+     "sleeps"
+    ],
+    [
+     "die",
+     "dies"
+    ],
+    [
+     "come",
+     "comes"
+    ]
+   ],
+   "adjs": [
+    "bright",
+    "green",
+    "white",
+    "warm",
+    "cold",
+    "young"
+   ]
+  },
+  {
+   "id": "gods",
+   "title": "Praise of the gods",
+   "nouns": [
+    "god",
+    "sky",
+    "fire",
+    "king",
+    "mountain",
+    "sun",
+    "star",
+    "thunder",
+    "spirit",
+    "light"
+   ],
+   "verbs": [
+    [
+     "shine",
+     "shines"
+    ],
+    [
+     "burn",
+     "burns"
+    ],
+    [
+     "rise",
+     "rises"
+    ],
+    [
+     "speak",
+     "speaks"
+    ],
+    [
+     "sing",
+     "sings"
+    ],
+    [
+     "see",
+     "sees"
+    ],
+    [
+     "live",
+     "lives"
+    ]
+   ],
+   "adjs": [
+    "high",
+    "strong",
+    "bright",
+    "great",
+    "old",
+    "holy"
+   ]
+  },
+  {
+   "id": "war",
+   "title": "The battle",
+   "nouns": [
+    "warrior",
+    "sword",
+    "shield",
+    "horse",
+    "spear",
+    "king",
+    "enemy",
+    "blood",
+    "army",
+    "field"
+   ],
+   "verbs": [
+    [
+     "fall",
+     "falls"
+    ],
+    [
+     "die",
+     "dies"
+    ],
+    [
+     "run",
+     "runs"
+    ],
+    [
+     "fight",
+     "fights"
+    ],
+    [
+     "cry",
+     "cries"
+    ],
+    [
+     "break",
+     "breaks"
+    ],
+    [
+     "fly",
+     "flies"
+    ]
+   ],
+   "adjs": [
+    "red",
+    "strong",
+    "sharp",
+    "black",
+    "brave",
+    "proud"
+   ]
+  }
+ ],
+ "DYADS": [
+  {
+   "a": "sun",
+   "b": "moon",
+   "v": [
+    [
+     "rise",
+     "rises"
+    ],
+    [
+     "shine",
+     "shines"
+    ]
+   ],
+   "adj": [
+    "bright",
+    "white"
+   ]
+  },
+  {
+   "a": "sky",
+   "b": "earth",
+   "v": [
+    [
+     "weep",
+     "weeps"
+    ],
+    [
+     "sleep",
+     "sleeps"
+    ]
+   ],
+   "adj": [
+    "high",
+    "wide"
+   ]
+  },
+  {
+   "a": "day",
+   "b": "night",
+   "v": [
+    [
+     "come",
+     "comes"
+    ],
+    [
+     "go",
+     "goes"
+    ]
+   ],
+   "adj": [
+    "long",
+    "dark"
+   ]
+  },
+  {
+   "a": "mother",
+   "b": "father",
+   "v": [
+    [
+     "weep",
+     "weeps"
+    ],
+    [
+     "sleep",
+     "sleeps"
+    ]
+   ],
+   "adj": [
+    "old",
+    "tired"
+   ]
+  },
+  {
+   "a": "mountain",
+   "b": "river",
+   "v": [
+    [
+     "stand",
+     "stands"
+    ],
+    [
+     "run",
+     "runs"
+    ]
+   ],
+   "adj": [
+    "high",
+    "deep"
+   ]
+  },
+  {
+   "a": "hand",
+   "b": "foot",
+   "v": [
+    [
+     "work",
+     "works"
+    ],
+    [
+     "walk",
+     "walks"
+    ]
+   ],
+   "adj": [
+    "strong",
+    "tired"
+   ]
+  },
+  {
+   "a": "stone",
+   "b": "tree",
+   "v": [
+    [
+     "stand",
+     "stands"
+    ],
+    [
+     "fall",
+     "falls"
+    ]
+   ],
+   "adj": [
+    "hard",
+    "old"
+   ]
+  },
+  {
+   "a": "king",
+   "b": "people",
+   "v": [
+    [
+     "speak",
+     "speaks"
+    ],
+    [
+     "listen",
+     "listens"
+    ]
+   ],
+   "adj": [
+    "great",
+    "glad"
+   ]
+  }
+ ]
+}

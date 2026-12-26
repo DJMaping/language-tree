@@ -1,0 +1,125 @@
+{
+ "country": "Pha Hii",
+ "language": "standard-dahen",
+ "note": "Invented places for the accent map; NOT canon. Poisson-disc inside the outline, rank-size populations (millions), named by the language (names.js generateName).",
+ "canonTowns": 1,
+ "villages": [
+  {
+   "name": "Hwoqū",
+   "ipa": "hwot͡ɕu˦",
+   "meaning": "garden",
+   "rank": 2,
+   "population": 1.325,
+   "lon": 46.854,
+   "lat": -35.913
+  },
+  {
+   "name": "Syāsyàqotū",
+   "ipa": "sʲa˦sʲa˨t͡ɕotu˦",
+   "meaning": "cotton temple",
+   "rank": 3,
+   "population": 0.883,
+   "lon": 46.978,
+   "lat": -35.948
+  },
+  {
+   "name": "Nyritõrryèi",
+   "ipa": "nʲɾitõrje˨",
+   "meaning": "rainbow bridge",
+   "rank": 4,
+   "population": 0.662,
+   "lon": 46.833,
+   "lat": -36.041
+  },
+  {
+   "name": "Ikhhepih",
+   "ipa": "ixhəpih",
+   "meaning": "frosts collectively road",
+   "rank": 5,
+   "population": 0.53,
+   "lon": 46.655,
+   "lat": -36.043
+  },
+  {
+   "name": "Mrriftàkhà",
+   "ipa": "mriɸta˨xa˨",
+   "meaning": "hole field",
+   "rank": 6,
+   "population": 0.442,
+   "lon": 46.81,
+   "lat": -35.817
+  },
+  {
+   "name": "Afotaryaonyisy",
+   "ipa": "aɸotarʲaonʲisʲ",
+   "meaning": "great branch bridge",
+   "rank": 7,
+   "population": 0.379,
+   "lon": 46.726,
+   "lat": -35.96
+  },
+  {
+   "name": "Kusyā̃qotū",
+   "ipa": "kusʲã˦t͡ɕotu˦",
+   "meaning": "melon temple",
+   "rank": 8,
+   "population": 0.331,
+   "lon": 46.689,
+   "lat": -36.169
+  },
+  {
+   "name": "Qìmyẽiqotū",
+   "ipa": "t͡ɕi˨mʲẽt͡ɕotu˦",
+   "meaning": "toad temple",
+   "rank": 9,
+   "population": 0.294,
+   "lon": 46.66,
+   "lat": -36.111
+  },
+  {
+   "name": "Hepih",
+   "ipa": "həpih",
+   "meaning": "road",
+   "rank": 10,
+   "population": 0.265,
+   "lon": 46.913,
+   "lat": -36.069
+  },
+  {
+   "name": "Wasyàqosyū",
+   "ipa": "wasʲa˨t͡ɕosʲu˦",
+   "meaning": "fair temple",
+   "rank": 11,
+   "population": 0.241,
+   "lon": 46.885,
+   "lat": -35.983
+  },
+  {
+   "name": "Oknyawai",
+   "ipa": "oknʲawai",
+   "meaning": "oyster well",
+   "rank": 12,
+   "population": 0.221,
+   "lon": 46.788,
+   "lat": -36.138
+  },
+  {
+   "name": "Rri",
+   "ipa": "ri",
+   "meaning": "house",
+   "rank": 13,
+   "population": 0.204,
+   "lon": 46.734,
+   "lat": -36.095
+  },
+  {
+   "name": "Èiworyuwai",
+   "ipa": "e˨worʲuwai",
+   "meaning": "place of weakness well",
+   "rank": 14,
+   "population": 0.189,
+   "lon": 46.887,
+   "lat": -35.855
+  }
+ ]
+}
