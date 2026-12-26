@@ -43,7 +43,21 @@
     "consonantTarget": 25,
     "consonantTargetNote": "Sinitic (DJ, 13 Oct 2026): Mandarin has about 22 consonants, Cantonese 19, Middle Chinese more; kept out of the thinning by hand.",
     "standardisedAt": -207,
-    "standardisedAtBy": "wiki: Dahe (the Dehlan standardisation of the Dahen script, 207 BFA)"
+    "standardisedAtBy": "wiki: Dahe (the Dehlan standardisation of the Dahen script, 207 BFA)",
+    "areas": {
+      "lirali": {"since":1500,"demonstrative":"DemN"},
+      "tivela": {"since":1500,"demonstrative":"DemN"},
+      "baleen": {"since":1500,"demonstrative":"DemN"},
+      "troyssau": {"since":1500,"demonstrative":"DemN"},
+      "liuro": {"since":1500,"demonstrative":"DemN"},
+      "ginupun": {"since":1500,"demonstrative":"DemN"},
+      "beluue": {"since":1500,"demonstrative":"DemN"},
+      "agai": {"since":1500,"negation":"double"},
+      "northeastern-dahen": {"since":1500,"copula":"verb"},
+      "hian": {"since":1500,"copula":"verb"},
+      "liahou": {"since":1500,"copula":"verb"},
+      "secssu": {"since":1500,"demonstrative":"DemN"}
+    }
   },
 
   "_provisional_note": "The five families below are PROVISIONAL and untuned. They exist so that a change made for Dahen-Kino can be measured against families it must not damage — tuning six shared catalogue templates against a sample of one is overfitting whatever shape the code takes. Every setting here is an engine default, not a lore decision: the transcription reading is auto-detected from each family's own names, stress is the cross-linguistic default, and no segments are withheld. DJ should review each of these at the same two gates Dahen-Kino went through (mined profile, then proto spec) before treating any of the output as canon.",
@@ -79,7 +93,27 @@
       "casesBy": "scripts/assign-cases.js"
     },
     "consonantTarget": 26,
-    "consonantTargetNote": "Claude's pick, 15 Oct 2026 (DJ: \"you pick\"): the big canon families stay near what their names use, the small ones go Polynesian-sized, so the families together come near Earth's spread (WALS 1A). Change freely."
+    "consonantTargetNote": "Claude's pick, 15 Oct 2026 (DJ: \"you pick\"): the big canon families stay near what their names use, the small ones go Polynesian-sized, so the families together come near Earth's spread (WALS 1A). Change freely.",
+    "areas": {
+      "iroan": {"since":1500,"order":"SOV","demonstrative":"DemN","headFinal":true},
+      "hujan": {"since":1500,"demonstrative":"DemN"},
+      "canldivese": {"since":1500,"copula":"verb","adjectivePredicate":"verbal"},
+      "eosl": {"since":1500,"order":"SOV","headFinal":true},
+      "hkuqoan": {"since":1500,"order":"SOV","headFinal":true},
+      "acranan": {"since":1500,"numeral":"NNum","demonstrative":"DemN"},
+      "rozoans": {"since":1500,"numeral":"NNum"},
+      "ersuckl": {"since":1500,"numeral":"NNum"},
+      "ioithin": {"since":1500,"numeral":"NNum"},
+      "easuhuran": {"since":1500,"demonstrative":"DemN"},
+      "ukhdari": {"since":1500,"copula":"zero","adjectivePredicate":"verbal"},
+      "paditoran": {"since":1500,"copula":"zero"},
+      "aiisaran": {"since":1500,"adjectivePredicate":"verbal"},
+      "ealdorii": {"since":1500,"adjectivePredicate":"verbal"},
+      "tybardan": {"since":1500,"adjectivePredicate":"verbal"},
+      "fravala": {"since":1500,"adjectivePredicate":"verbal"},
+      "sianan": {"since":1500,"existential":"be"},
+      "aplasian-creole": {"since":1500,"copula":"zero"}
+    }
   },
 
   "proto-arten": {
@@ -92,7 +126,16 @@
       "casesBy": "scripts/assign-cases.js"
     },
     "consonantTarget": 22,
-    "consonantTargetNote": "Claude's pick, 15 Oct 2026 (DJ: \"you pick\"): the big canon families stay near what their names use, the small ones go Polynesian-sized, so the families together come near Earth's spread (WALS 1A). Change freely."
+    "consonantTargetNote": "Claude's pick, 15 Oct 2026 (DJ: \"you pick\"): the big canon families stay near what their names use, the small ones go Polynesian-sized, so the families together come near Earth's spread (WALS 1A). Change freely.",
+    "areas": {
+      "terressin": {"since":1500,"numeral":"NumN","copula":"verb","adjectivePredicate":"copula"},
+      "feian": {"since":1500,"numeral":"NumN","copula":"verb"},
+      "bayudaiar": {"since":1500,"negation":"after"},
+      "yetyialo-asturian": {"since":1500,"negation":"after"},
+      "othyan": {"since":1500,"copula":"verb","adjectivePredicate":"copula"},
+      "arten": {"since":1500,"adjectivePredicate":"copula"},
+      "hunakwe-taldi": {"since":1500,"existential":"be"}
+    }
   },
 
   "proto-amnant": {
@@ -141,7 +184,12 @@
       "casesBy": "scripts/assign-cases.js"
     },
     "consonantTarget": 15,
-    "consonantTargetNote": "Claude's pick, 15 Oct 2026 (DJ: \"you pick\"): the big canon families stay near what their names use, the small ones go Polynesian-sized, so the families together come near Earth's spread (WALS 1A). Change freely."
+    "consonantTargetNote": "Claude's pick, 15 Oct 2026 (DJ: \"you pick\"): the big canon families stay near what their names use, the small ones go Polynesian-sized, so the families together come near Earth's spread (WALS 1A). Change freely.",
+    "areas": {
+      "loghmi": {"since":1500,"copula":"zero"},
+      "urbiqu": {"since":1500,"adjectivePredicate":"verbal"},
+      "ikzen": {"since":1500,"existential":"be"}
+    }
   },
 
   "proto-quaians": {
@@ -179,7 +227,19 @@
       "casesBy": "scripts/assign-cases.js"
     },
     "consonantTarget": 26,
-    "consonantTargetNote": "Claude's pick, 15 Oct 2026 (DJ: \"you pick\"): the big canon families stay near what their names use, the small ones go Polynesian-sized, so the families together come near Earth's spread (WALS 1A). Change freely."
+    "consonantTargetNote": "Claude's pick, 15 Oct 2026 (DJ: \"you pick\"): the big canon families stay near what their names use, the small ones go Polynesian-sized, so the families together come near Earth's spread (WALS 1A). Change freely.",
+    "areas": {
+      "taingesez": {"since":1500,"numeral":"NumN","existential":"be"},
+      "otiirican": {"since":1500,"copula":"verb"},
+      "kusiernian": {"since":1500,"order":"VSO","numeral":"NNum","headFinal":false},
+      "sivosan": {"since":1500,"numeral":"NumN"},
+      "trian": {"since":1500,"numeral":"NumN"},
+      "jiloth-inanian": {"since":1500,"numeral":"NumN"},
+      "vesozatan": {"since":1500,"demonstrative":"DemN"},
+      "ozinian": {"since":1500,"copula":"verb"},
+      "inanian": {"since":1500,"adjectivePredicate":"verbal","existential":"be"},
+      "seytinemasi": {"since":1500,"existential":"be"}
+    }
   },
 
   "proto-irasumi": {
@@ -196,7 +256,12 @@
       "casesBy": "scripts/assign-cases.js"
     },
     "consonantTarget": 21,
-    "consonantTargetNote": "Claude's pick, 15 Oct 2026 (DJ: \"you pick\"): the big canon families stay near what their names use, the small ones go Polynesian-sized, so the families together come near Earth's spread (WALS 1A). Change freely."
+    "consonantTargetNote": "Claude's pick, 15 Oct 2026 (DJ: \"you pick\"): the big canon families stay near what their names use, the small ones go Polynesian-sized, so the families together come near Earth's spread (WALS 1A). Change freely.",
+    "areas": {
+      "suenan": {"since":1500,"numeral":"NNum"},
+      "sanagaran": {"since":1500,"adjectivePredicate":"verbal","existential":"be"},
+      "ayrean": {"since":1500,"genitive":"GenN","existential":"be"}
+    }
   },
 
   "proto-ankusano-elaian": {
@@ -216,7 +281,13 @@
       "casesBy": "scripts/assign-cases.js"
     },
     "consonantTarget": 16,
-    "consonantTargetNote": "Claude's pick, 15 Oct 2026 (DJ: \"you pick\"): the big canon families stay near what their names use, the small ones go Polynesian-sized, so the families together come near Earth's spread (WALS 1A). Change freely."
+    "consonantTargetNote": "Claude's pick, 15 Oct 2026 (DJ: \"you pick\"): the big canon families stay near what their names use, the small ones go Polynesian-sized, so the families together come near Earth's spread (WALS 1A). Change freely.",
+    "areas": {
+      "sunsokuan": {"since":1500,"negation":"after","locative":"stand"},
+      "sursian": {"since":1500,"numeral":"NumN","copula":"pronoun"},
+      "lhicurai": {"since":1500,"copula":"pronoun","existential":"be"},
+      "mihkose-sursian": {"since":1500,"existential":"be"}
+    }
   },
 
   "proto-isu-omelic": {
@@ -237,7 +308,11 @@
       "casesBy": "scripts/assign-cases.js"
     },
     "consonantTarget": 11,
-    "consonantTargetNote": "Claude's pick, 15 Oct 2026 (DJ: \"you pick\"): the big canon families stay near what their names use, the small ones go Polynesian-sized, so the families together come near Earth's spread (WALS 1A). Change freely."
+    "consonantTargetNote": "Claude's pick, 15 Oct 2026 (DJ: \"you pick\"): the big canon families stay near what their names use, the small ones go Polynesian-sized, so the families together come near Earth's spread (WALS 1A). Change freely.",
+    "areas": {
+      "iainoan": {"since":1500,"demonstrative":"NDem"},
+      "eina-iainoan": {"since":1500,"copula":"zero","adjectivePredicate":"verbal"}
+    }
   },
 
   "proto-zanalaric": {
@@ -257,7 +332,14 @@
       "casesBy": "scripts/assign-cases.js"
     },
     "consonantTarget": 12,
-    "consonantTargetNote": "Claude's pick, 15 Oct 2026 (DJ: \"you pick\"): the big canon families stay near what their names use, the small ones go Polynesian-sized, so the families together come near Earth's spread (WALS 1A). Change freely."
+    "consonantTargetNote": "Claude's pick, 15 Oct 2026 (DJ: \"you pick\"): the big canon families stay near what their names use, the small ones go Polynesian-sized, so the families together come near Earth's spread (WALS 1A). Change freely.",
+    "areas": {
+      "mihilian": {"since":1500,"demonstrative":"DemN"},
+      "ilarara-desakian": {"since":1500,"numeral":"NumN"},
+      "verstian": {"since":1500,"demonstrative":"NDem"},
+      "yerural-iarevan": {"since":1500,"existential":"be"},
+      "hyian": {"since":1500,"locative":"live"}
+    }
   },
 
   "proto-pyrru-kanqer": {
@@ -274,7 +356,10 @@
       "casesBy": "scripts/assign-cases.js"
     },
     "consonantTarget": 20,
-    "consonantTargetNote": "Claude's pick, 15 Oct 2026 (DJ: \"you pick\"): the big canon families stay near what their names use, the small ones go Polynesian-sized, so the families together come near Earth's spread (WALS 1A). Change freely."
+    "consonantTargetNote": "Claude's pick, 15 Oct 2026 (DJ: \"you pick\"): the big canon families stay near what their names use, the small ones go Polynesian-sized, so the families together come near Earth's spread (WALS 1A). Change freely.",
+    "areas": {
+      "dorimian": {"since":1500,"numeral":"NumN","adjectivePredicate":"copula"}
+    }
   },
 
   "proto-tabber-nij": {
@@ -301,7 +386,14 @@
       "casesBy": "scripts/assign-cases.js"
     },
     "consonantTarget": 22,
-    "consonantTargetNote": "Claude's pick, 15 Oct 2026 (DJ: \"you pick\"): the big canon families stay near what their names use, the small ones go Polynesian-sized, so the families together come near Earth's spread (WALS 1A). Change freely."
+    "consonantTargetNote": "Claude's pick, 15 Oct 2026 (DJ: \"you pick\"): the big canon families stay near what their names use, the small ones go Polynesian-sized, so the families together come near Earth's spread (WALS 1A). Change freely.",
+    "areas": {
+      "hyelenian": {"since":1500,"order":"SOV","genitive":"NGen","adjectivePredicate":"copula","headFinal":true},
+      "toroait": {"since":1500,"demonstrative":"NDem","negation":"before","existential":"be"},
+      "mylanese": {"since":1500,"adjectivePredicate":"copula","locative":"live"},
+      "tauber": {"since":1500,"adjectivePredicate":"copula"},
+      "hehu-tauber": {"since":1500,"adjectivePredicate":"copula","existential":"be"}
+    }
   },
 
   "proto-kuhn": {
@@ -323,7 +415,14 @@
       "casesBy": "scripts/assign-cases.js"
     },
     "consonantTarget": 21,
-    "consonantTargetNote": "Claude's pick, 15 Oct 2026 (DJ: \"you pick\"): the big canon families stay near what their names use, the small ones go Polynesian-sized, so the families together come near Earth's spread (WALS 1A). Change freely."
+    "consonantTargetNote": "Claude's pick, 15 Oct 2026 (DJ: \"you pick\"): the big canon families stay near what their names use, the small ones go Polynesian-sized, so the families together come near Earth's spread (WALS 1A). Change freely.",
+    "areas": {
+      "sadainite": {"since":1500,"order":"SVO","numeral":"NumN","existential":"be","locative":"stand","headFinal":false},
+      "ocunese": {"since":1500,"numeral":"NumN","adjectivePredicate":"verbal"},
+      "vekura-ocunese": {"since":1500,"numeral":"NumN"},
+      "selajan": {"since":1500,"negation":"after"},
+      "vayvelean": {"since":1500,"adjectivePredicate":"verbal","locative":"stand"}
+    }
   },
 
   "unwosian": {
