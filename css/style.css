@@ -1688,3 +1688,42 @@ kbd { font: 600 10.5px/1 var(--sans); color: var(--muted); background: #2a2d33; 
 .sp-earth { max-width: 70em; }
 .sp-split .views-side { flex: 0 0 340px; }
 .sp-form { white-space: nowrap; text-align: right; }
+
+/* The simulation's maps you can click (js/views/sim-map.js) */
+.sm-tools { display: flex; gap: 14px; align-items: center; margin-bottom: 6px; }
+.sm-stage { max-width: 1400px; }
+.sm-pic { position: relative; }
+.sm-pic img { width: 100%; display: block; image-rendering: pixelated; border-radius: 4px; }
+.sm-pic svg:not(.sm-labels) { position: static; }
+.hist-stage svg.sm-labels text.town { fill: #ffe7a8; stroke: #1b1b1b; }
+.sm-stage .sm-labels circle { fill: #1b1b1b; stroke: #fff; }
+.sm-stage .sm-labels .pin { fill: none; stroke: var(--accent); }
+.sm-card { position: absolute; top: 8px; width: 270px; max-height: calc(100% - 16px); overflow: auto; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px 10px; font-size: 13px; line-height: 1.5; box-shadow: var(--shadow-pop); z-index: 2; }
+.sm-card h4 { margin: 0 0 4px; }
+.sm-card b { font-weight: 600; }
+.sm-past { margin-top: 8px; }
+.sm-past .now { font-weight: 600; }
+.sm-close { float: right; border: 0; background: none; color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer; }
+
+/* The wiki's history beside the languages (js/wiki-history.js) */
+.wk { cursor: pointer; }
+.wk path { fill: var(--wk, var(--accent)); stroke: var(--bg); stroke-width: 1.5; }
+.wk-span { stroke: var(--wk, var(--accent)); stroke-width: 5; stroke-opacity: 0.45; }
+.wk-settlement { --wk: var(--fam-2); }
+.wk-independence { --wk: var(--text); }
+.wk-other { --wk: var(--muted); }
+.wk-label { font: 600 11px var(--sans); fill: var(--text); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
+.wk:hover path { stroke: var(--text); }
+.wk-dim { opacity: 0.2; }
+
+/* Guess the language (js/views/guess.js) */
+.gu-card { max-width: 1100px; }
+.gu-words { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin: 12px 0 16px; }
+.gu-word { background: var(--bg-soft); border: 1px solid var(--border-soft); border-radius: 6px; padding: 10px 12px; }
+.gu-script { min-height: 40px; }
+.gu-script svg { fill: currentColor; max-width: 100%; }
+.gu-ipa { font-family: var(--serif); font-size: 17px; }
+.gu-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.gu-choices .btn { justify-content: center; padding: 10px; font-size: 15px; }
+.gu-choices .btn.gu-right { border-color: var(--correct-border); box-shadow: inset 0 0 0 1px var(--correct-border); opacity: 1; }
+.gu-choices .btn.gu-wrong { border-color: var(--wrong-border); box-shadow: inset 0 0 0 1px var(--wrong-border); opacity: 1; }

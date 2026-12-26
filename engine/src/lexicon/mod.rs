@@ -49,3 +49,5 @@ pub mod holy_grammar;
 // --- lexicon/slang (export-slang.mjs) ---
 pub mod slang;
 pub mod kinship;
+pub mod academy;
+pub mod court;

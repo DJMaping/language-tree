@@ -229,3 +229,47 @@ pub fn date_words(st: &StateView, customs: &CalendarCustoms, day: f64, month: f6
     }
     Some(DateWords { spelling: spelling.join(" "), ipa: ipa.join(" "), order: customs.date_order.clone(), d, m, y, signs })
 }
+
+/// `oldMonths(state, familySeed, {tropical})`: the family's other calendar, `{kind, months}`.
+pub fn old_months(st: &StateView, family_seed: &dyn JsStr, tropical: bool) -> Value {
+    let by = words_by(st.entries);
+    let moon = by.get("moon").or_else(|| by.get("month")).copied();
+    let kinds = crate::text::living::data()["OLD_CALENDARS"].as_array().unwrap();
+    let mut x = derive_js(&[family_seed, &"old-calendar"]).float(0.0, 1.0);
+    let kind = kinds.iter().find(|c| { x -= c["share"].as_f64().unwrap(); x < 0.0 }).unwrap_or(&kinds[kinds.len() - 1]);
+    let id = kind["id"].as_str().unwrap();
+    let mod_first = st.mod_first();
+    let list = &crate::text::living::data()["OLD_MONTHS"][if id == "farm" && tropical { "farmWet" } else { id }];
+    let months: Vec<Value> = ENGLISH_MONTHS.iter().enumerate().map(|(i, english)| {
+        let mut o = serde_json::Map::new();
+        o.insert("english".into(), json!(english));
+        let mut put = |meaning: String, said: Option<(Said, Vec<Sign>)>| {
+            o.insert("meaning".into(), json!(meaning));
+            match said {
+                Some((s, signs)) => { said_value(&mut o, &s); o.insert("signs".into(), signs_value(&signs)); }
+                None => { o.insert("missing".into(), Value::Bool(true)); }
+            }
+        };
+        let sign = |e: &Entry| Sign { form: e.form.clone(), concept: e.gloss.clone() };
+        if id == "numbered" {
+            // eleven and twelve are said as two words, so a numbered month is a phrase, not a compound
+            let said = number_words(st, (i + 1) as f64).zip(moon).map(|(n, moon)| {
+                let (mut forms, mut signs) = (n.said.forms, n.signs);
+                let at = if mod_first { forms.len() } else { 0 };
+                forms.insert(at, moon.form.clone());
+                signs.insert(if mod_first { signs.len() } else { 0 }, sign(moon));
+                (say(st, forms), signs)
+            });
+            put(format!("moon {}", i + 1), said);
+        } else {
+            let g = list[i].as_str().unwrap();
+            let said = by.get(g).copied().zip(moon).map(|(e, moon)| {
+                let (a, b) = if mod_first { (e, moon) } else { (moon, e) };
+                (say(st, vec![compound(&st.pt, &a.form, &b.form)]), vec![sign(a), sign(b)])
+            });
+            put(format!("{g} moon"), said);
+        }
+        Value::Object(o)
+    }).collect();
+    json!({"kind": kind, "months": months})
+}

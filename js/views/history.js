@@ -5,25 +5,30 @@
  * languages (suggested contact, for DJ to approve), where the map and the
  * tree disagree on dates, and the Paint.NET keyframes.
  *
- * Everything here is read from data/cache/years/, which
- * scripts/build-years.py writes (npm run years). Edits go back through the
- * server (/api/history/*) and the chart's own save.
+ * What people speak comes from the simulation: data/sim/timeline/, which
+ * `andah-sim timeline steered` writes (sim/src/timeline.rs), a map a century.
+ * The rulers' layer, the tables and the older way of working out the people's
+ * languages are read from data/cache/years/, which scripts/build-years.py
+ * writes (npm run years). Edits go back through the server (/api/history/*)
+ * and the chart's own save.
  */
 
 import { WRITING, writingValue, writingRgb } from './writing-layers.js';
+import { CHANGE_VALUES, changeChoices, changeRgb, changeValue } from './change-map.js';
 import { esc, keyColor } from '../views.js';
 import { FEATURES, andahValue, valueHsl } from './typology-bins.js';
 import { makeZoomable } from './zoom.js';
 import { scriptOf, SCRIPTS_CHANGED } from '../engine/script/use.js';
 
 const BASE = 'data/cache/years/';
+const SIM = 'data/sim/timeline/';
 const W = 2000, H = 1000;   // the working grid: names, areas and arrows are placed on it
 let IW = W, IH = H;          // the pictures, twice as sharp since 15 Oct 2026 (meta.image)
 // sea, empty land and the three greys of lost speech, for the app's dark ground (display only: the
 // keyframe files keep the build's own colours)
 const SPECIAL_RGB = { 0: [22, 28, 38], 1: [40, 43, 49], 2: [82, 86, 94], 3: [70, 74, 82], 4: [60, 64, 72] };
 
-let store = null;   // { frames, contacts, clashes, civs, decisions, scripts }
+let store = null;   // { frames, sim, contacts, clashes, civs, decisions, scripts }
 // the script history rebuilt (a veto applied in the Scripts window): the script map reads it again, the rest stays
 window.addEventListener(SCRIPTS_CHANGED, async () => {
     if (!store) return;
@@ -49,17 +54,29 @@ async function getJson(url) {
 
 async function load(force = false) {
     if (store && !force) return store;
-    const [frames, contacts, clashes, civs, decisions, weights, scriptHistory] = await Promise.all([
-        getJson(`${BASE}frames.json`), getJson(`${BASE}contacts.json`), getJson(`${BASE}clashes.json`),
+    const [frames, sim, contacts, clashes, civs, decisions, weights, scriptHistory] = await Promise.all([
+        getJson(`${BASE}frames.json`), getJson(`${SIM}frames.json`).catch(() => null), getJson(`${BASE}contacts.json`), getJson(`${BASE}clashes.json`),
         getJson('data/history/civs.json'), fetch('/api/history/decisions').then((r) => r.json()).catch(() => ({ decisions: {} })),
         getJson('data/history/contact.json').catch(() => ({ map: [], veto: [] })),
         getJson('data/history/script-history.json').catch(() => null),
     ]);
-    store = { frames, contacts: contacts.contacts, clashes: clashes.clashes, civs: civs.civs, decisions: decisions.decisions || {},
+    frames.meta.base = BASE;
+    if (sim) sim.meta.base = SIM;
+    store = { frames, sim, contacts: contacts.contacts, clashes: clashes.clashes, civs: civs.civs, decisions: decisions.decisions || {},
         auto: [...(weights.map || []), ...(weights.borders || [])], veto: new Set(weights.veto || []),
         // the script history with its own index of the stages: what each language wrote in each year (use.js scriptOf)
         scripts: scriptHistory?.stages ? { stages: scriptHistory.stages, history: scriptHistory, lines: scriptHistory.lines || {} } : null };
     return store;
+}
+
+/** The frames a layer is drawn from: the simulation for what people speak, the yearly maps for the rest. */
+const framesOf = (S, state) => (state.layer === 'sim' ? S.sim : S.frames);
+
+/** The map nearest a year. */
+function nearestYear(years, year) {
+    let best = 0;
+    years.forEach((y, k) => { if (Math.abs(y - year) < Math.abs(years[best] - year)) best = k; });
+    return best;
 }
 
 /** The sea a little further on each era: DJ's "depends on the era". km. */
@@ -71,8 +88,20 @@ function seaReach(year, scale) {
 /** What a language wrote in a year, from the script history (null where it wrote nothing, or there is no history). */
 function scriptIn(langId, year) {
     if (!store?.scripts || !langId) return null;
-    try { return scriptOf(store.scripts, langId, year, (id) => modelRef?.byId.get(id)?.parentId); } catch { return null; }
+    try {
+        const sc = scriptOf(store.scripts, langId, year, (id) => modelRef?.byId.get(id)?.parentId);
+        const beside = sc && store.scripts.history?.languages?.[langId]?.find((e) => e.year === sc.since)?.beside;
+        return beside ? { ...sc, beside } : sc;
+    } catch { return null; }
 }
+
+/** The dated sound changes, read only when a map of one is asked for. */
+let changes = null;
+async function loadChanges() {
+    if (!changes) { const r = await fetch('data/sim/measures/sound-changes.json', { cache: 'no-store' }); if (r.ok) changes = await r.json(); }
+    return changes;
+}
+const changeOptions = (state) => (changes ? changeChoices(changes).map(([kind, list]) => `<optgroup label="${esc(kind)}">${list.map(([i, name, n]) => `<option value="${i}"${i === (state.change ?? 0) ? ' selected' : ''}>${esc(name)} (${n})</option>`).join('')}</optgroup>`).join('') : '');
 
 export async function render(el, ctx) {
     modelRef = ctx.model;
@@ -80,23 +109,25 @@ export async function render(el, ctx) {
     state.mode ??= 'map';
     state.colour ??= 'language';
     // One layer at a time (DJ, 15 Oct 2026: "don't merge the maps ... only show one of the two").
-    if (state.layer !== 'lang') state.layer = 'common';
     state.labels ??= true;
     state.speed ??= 6;
     state.seaScale ??= 1;
     el.innerHTML = '<div class="hint">Loading the yearly maps…</div>';
     let S;
+    if (ctx.state.colour === 'change' && !await loadChanges()) ctx.state.colour = 'language';
     try { S = await load(); } catch (e) { el.innerHTML = `<div class="views-empty">${esc(e.message)}</div>`; return; }
-    const years = S.frames.meta.years;
-    // asked for a year (a switch in the Scripts window): the yearly map nearest it
-    if (state.year != null) { let best = 0; years.forEach((y, k) => { if (Math.abs(y - state.year) < Math.abs(years[best] - state.year)) best = k; }); state.i = best; delete state.year; }
+    if (!['sim', 'common', 'lang'].includes(state.layer)) state.layer = 'sim';
+    if (state.layer === 'sim' && !S.sim) state.layer = 'common';
+    const years = framesOf(S, state).meta.years;
+    // asked for a year (a switch in the Scripts window): the map nearest it
+    if (state.year != null) { state.i = nearestYear(years, state.year); delete state.year; }
     state.i ??= years.length - 1;
 
     const modes = [['map', 'Map'], ['civs', `Civilisations (${Object.keys(S.civs).length})`], ['contacts', 'Border suggestions'],
         ['clashes', `Clashes (${S.clashes.filter((c) => c.kind !== 'never-on-map').length})`], ['keyframes', 'Keyframes']];
     el.innerHTML = `
       <div class="views-controls hist-modes">${modes.map(([k, t]) => `<button class="views-tab${state.mode === k ? ' on' : ''}" data-mode="${k}">${esc(t)}</button>`).join('')}
-        <span class="hint">built ${esc(S.frames.meta.built.replace('T', ' '))}</span>
+        <span class="hint">yearly maps built ${esc(S.frames.meta.built.replace('T', ' '))}</span>
         <button class="btn" id="hist-rebuild" title="Rerun the languages stage after changing civilisations, keyframes or the chart (about 8 minutes)">Apply changes</button>
       </div>
       <div id="hist-body"></div>`;
@@ -129,7 +160,7 @@ function stop() { if (timer) { clearTimeout(timer); timer = null; } }
 
 function renderMap(body, ctx, S) {
     const { state } = ctx;
-    const F = S.frames;
+    const F = framesOf(S, state);
     const years = F.meta.years;
     [IW, IH] = F.meta.image || [W, H];
     body.innerHTML = `
@@ -141,9 +172,10 @@ function renderMap(body, ctx, S) {
         <button class="btn" id="h-next" title="On one map">›</button>
         <b id="h-year" class="hist-year"></b>
         <label>Speed <select id="h-speed">${[2, 4, 6, 10, 15].map((v) => `<option${v === state.speed ? ' selected' : ''}>${v}</option>`).join('')}</select> maps/s</label>
-        <label title="Commoners: what ordinary people speak, from your keyframes (1765 is your family map). Rulers: the civilisations on your yearly maps and their languages.">Layer <select id="h-layer">
-          <option value="common"${state.layer === 'common' ? ' selected' : ''}>commoners (what people speak)</option>
+        <label title="People: what ordinary people speak, from the simulation, a map a century (1765 and Ayuma in 1565 are your own maps). Rulers: the civilisations on your yearly maps and their languages. Old method: what people speak as it was worked out before the simulation.">Layer <select id="h-layer">
+          ${S.sim ? `<option value="sim"${state.layer === 'sim' ? ' selected' : ''}>people (what they speak)</option>` : ''}
           <option value="lang"${state.layer === 'lang' ? ' selected' : ''}>rulers (the civilisations)</option>
+          <option value="common"${state.layer === 'common' ? ' selected' : ''}>people, the old method</option>
         </select></label>
         <label>Colour <select id="h-colour">
           <option value="language"${state.colour === 'language' ? ' selected' : ''}>by language (related = similar)</option>
@@ -154,8 +186,10 @@ function renderMap(body, ctx, S) {
           <optgroup label="Typology, as each language stood then">${Object.entries(FEATURES).map(([k, f]) => `<option value="t:${k}"${state.colour === `t:${k}` ? ' selected' : ''}>${esc(f.label)}</option>`).join('')}</optgroup>
           <option value="word"${state.colour === 'word' ? ' selected' : ''}>a word (word map)</option>
           <option value="sound"${state.colour === 'sound' ? ' selected' : ''}>a sound (sound map)</option>
+          <option value="change"${state.colour === 'change' ? ' selected' : ''}>a sound change (where it had happened)</option>
         </select></label>
         <label id="h-sound-l"${state.colour === 'sound' ? '' : ' hidden'}>Sound <select id="h-sound">${soundChoices(ctx.views).map(([ph, n]) => `<option value="${esc(ph)}"${ph === state.sound ? ' selected' : ''}>/${esc(ph)}/ (${n})</option>`).join('')}</select></label>
+        <label id="h-change-l"${state.colour === 'change' ? '' : ' hidden'}>Change <select id="h-change">${changeOptions(state)}</select></label>
         <label id="h-word-l"${state.colour === 'word' ? '' : ' hidden'}>Word <select id="h-word">${ctx.views.glosses.map((g, i) => `<option value="${i}"${i === state.word ? ' selected' : ''}>${esc(g)}</option>`).join('')}</select></label>
         <label title="Lines where the colour's category changes: isoglosses for a feature or a word"><input type="checkbox" id="h-iso"${state.iso ? ' checked' : ''}> isoglosses</label>
         <input list="h-find-list" id="h-find" placeholder="Find a language…" title="Type a language: the map goes to a year it is spoken, selects it and zooms onto it" style="width:170px">
@@ -231,7 +265,16 @@ function renderMap(body, ctx, S) {
     slider.addEventListener('input', () => { stop(); body.querySelector('#h-play').textContent = '▶'; show(+slider.value); });
     body.querySelector('#h-speed').addEventListener('change', (e) => { state.speed = +e.target.value; });
     body.querySelector('#h-colour').addEventListener('change', (e) => { state.colour = e.target.value; shownYear = null; show(state.i); });
-    body.querySelector('#h-layer').addEventListener('change', (e) => { state.layer = e.target.value; show(state.i); });
+    body.querySelector('#h-layer').addEventListener('change', (e) => {
+        // each layer has its own years: the same date on the other's maps, or the nearest to it
+        stop();
+        const year = years[state.i];
+        state.layer = e.target.value;
+        state.i = nearestYear(framesOf(S, state).meta.years, year);
+        if (state.sel && !Object.values(framesOf(S, state).langs).some((l) => l.id === state.sel)) state.sel = null;
+        shownYear = null;
+        renderMap(body, ctx, S);
+    });
     body.querySelector('#h-word').addEventListener('change', (e) => { state.word = +e.target.value; show(state.i); });
     body.querySelector('#h-iso').addEventListener('change', (e) => { state.iso = e.target.checked; show(state.i); });
     const findBox = () => body.querySelector('#h-find');
@@ -271,11 +314,20 @@ function renderMap(body, ctx, S) {
             await findLanguage(lineage(ctx.model, id));
         }, 0);
     }
-    body.querySelector('#h-colour').addEventListener('change', () => {
+    body.querySelector('#h-colour').addEventListener('change', async () => {
+        body.querySelector('#h-change-l').hidden = state.colour !== 'change';
+        if (state.colour === 'change' && !changes) {
+            if (!await loadChanges()) { alert('The sound changes are missing: run andah-engine measures.'); return; }
+            state.change ??= 0;
+            body.querySelector('#h-change').innerHTML = changeOptions(state);
+            shownYear = null;
+            show(state.i);
+        }
         body.querySelector('#h-word-l').hidden = state.colour !== 'word';
         body.querySelector('#h-sound-l').hidden = state.colour !== 'sound';
         if (state.colour === 'sound' && !state.sound) { state.sound = body.querySelector('#h-sound').value; show(state.i); }
     });
+    body.querySelector('#h-change').addEventListener('change', (e) => { state.change = +e.target.value; shownYear = null; show(state.i); });
     body.querySelector('#h-sound').addEventListener('change', (e) => { state.sound = e.target.value; show(state.i); });
     body.querySelector('#h-names').addEventListener('change', (e) => { state.labels = e.target.checked; show(state.i); });
     body.querySelector('#h-flows').addEventListener('change', (e) => { state.flows = e.target.checked; show(state.i); });
@@ -290,7 +342,7 @@ function renderMap(body, ctx, S) {
         const c = codeAt(e);
         let t = nameOf(F, c);
         if (t && state.colour === 'script' && F.langs[c]) {
-            const sc = scriptIn(F.langs[c].id, years[state.i]);
+            const sc = scriptIn(standIn(F.langs[c], years[state.i]), years[state.i]);
             t += sc ? ` · writes the ${sc.stage.name}${sc.since != null ? ` since ${label(sc.since)}` : ''}${sc.reason && sc.reason !== 'own' ? ` (${scriptHow(sc)})` : ''}` : ' · unwritten';
         }
         tip.hidden = !t;
@@ -344,6 +396,19 @@ async function decode(url, w, h) {
     return { off, og, data: og.getImageData(0, 0, w, h).data };
 }
 
+/** The sea by the picture's size, for frames drawn a pixel a cell (meta.coast): 1 where the yearly maps have water. */
+const coasts = new Map();
+function coastOf(F, w, h) {
+    if (!F.meta.coast) return null;
+    const key = `${w}x${h}`;
+    if (!coasts.has(key)) coasts.set(key, decode(F.meta.coast, w, h).then(({ data }) => {
+        const sea = new Uint8Array(w * h);
+        for (let p = 0, q = 0; p < sea.length; p++, q += 4) sea[p] = data[q] | data[q + 1] | data[q + 2] ? 0 : 1;
+        return sea;
+    }));
+    return coasts.get(key);
+}
+
 /**
  * What a colour mode says about a language: its typology value, or the root
  * its word for the chosen meaning comes from (a loan counts as its donor's).
@@ -352,12 +417,34 @@ async function decode(url, w, h) {
 /** How a language came by its script, for a tooltip or a legend. */
 function scriptHow(sc) {
     const who = modelRef?.byId.get(sc.via)?.name ?? sc.via;
-    return sc.reason === 'family' ? `the script of ${who}` : sc.reason === 'religion' ? `with ${who}` : sc.reason === 'rule' ? `under ${who}` : sc.reason === 'colony' ? `as its colonisers, ${who}` : sc.reason === 'state' ? `beside ${who}` : `from ${who}`;
+    const how = sc.reason === 'family' ? `the script of ${who}` : sc.reason === 'religion' ? `with ${who}` : sc.reason === 'rule' ? `under ${who}` : sc.reason === 'colony' ? `as its colonisers, ${who}` : sc.reason === 'state' ? `beside ${who}` : `from ${who}`;
+    // the script before it was a people's own and lived on beside it for a time (Nemila beside Passonin)
+    return sc.beside ? `${how}; both written from ${label(sc.beside)}` : how;
+}
+
+/** A language the simulation made, which the tree has not got. */
+const offChart = (id) => id.startsWith('sim-');
+
+/**
+ * The chart language whose words, script and grammar a language on the map has: itself, or for one the tree has not
+ * got its nearest relative there, as that one's line stood in the year. Null for older peoples, who have none.
+ */
+function standIn(L, year) {
+    if (!offChart(L.id)) return L.id;
+    let id = L.near;
+    for (let n = 0; year != null && id && n < 60; n++) {
+        const l = modelRef?.byId.get(id);
+        if (!l || l.born <= year || !l.parentId) break;
+        id = l.parentId;
+    }
+    return id ?? null;
 }
 
 function categoryOf(F, views, state, c, year = null) {
-    const L = F.langs[c];
-    if (!L) return null;
+    if (!F.langs[c]) return null;
+    const L = { id: standIn(F.langs[c], year) };
+    if (!L.id) return null;   // an older people with no relative on the tree
+    if (state.colour === 'change') return year != null && changes ? changeValue(changes, (id) => modelRef?.byId.get(id)?.parentId, (id) => modelRef?.byId.get(id)?.born, L.id, state.change ?? 0, year) : null;
     if (state.colour.startsWith('w:')) return year != null ? writingValue(state.colour.slice(2), scriptIn, L.id, year) : null;
     // the script: the line a language wrote in that year (kindred scripts share a line), or none
     if (state.colour === 'script') { const sc = year != null ? scriptIn(L.id, year) : null; return sc ? sc.stage.line : 'unwritten'; }
@@ -383,12 +470,13 @@ function soundChoices(views) {
 /**
  * One colour per script, kindred scripts alike: a hue band per invention
  * (the Alzurian scripts warm, the Quian green, the Dahen blue, the Arten
- * violet), the lines of one invention spread across its band by age.
+ * violet, Nemila cream), the lines of one invention spread across its band by age.
  */
-const SCRIPT_BANDS = { 'alz-proto': [320, 75], 'qu-proto': [90, 165], 'dah-proto': [195, 255], 'are-proto': [275, 310] };
+const SCRIPT_BANDS = { 'alz-proto': [320, 75], 'qu-proto': [90, 165], 'dah-proto': [195, 255], 'are-proto': [275, 310], nemila: [48, 48, 0.55, 0.84] };
 let scriptPalette = null;
 function scriptRgb(cat) {
-    if (cat === 'unwritten' || cat == null) return [92, 96, 104];
+    if (cat == null) return [66, 69, 76];
+    if (cat === 'unwritten') return [92, 96, 104];
     if (!scriptPalette) {
         scriptPalette = new Map();
         const lines = store?.scripts?.lines || {};
@@ -396,11 +484,11 @@ function scriptRgb(cat) {
         for (const [id, l] of Object.entries(lines)) (byRoot[l.root] = byRoot[l.root] || []).push([id, l.year]);
         for (const [root, arr] of Object.entries(byRoot)) {
             arr.sort((a, b) => a[1] - b[1]);
-            const [h0, h1] = SCRIPT_BANDS[root] || [30, 50];
+            const [h0, h1, sat = 0.5, light = 0.5] = SCRIPT_BANDS[root] || [30, 50];
             arr.forEach(([id], i) => {
                 const t = arr.length > 1 ? i / (arr.length - 1) : 0.5;
                 const h = (h0 + ((h1 - h0 + 360) % 360) * t) % 360;
-                scriptPalette.set(id, hsl(h, 0.5 + 0.15 * (i % 2), 0.5 + 0.08 * ((i >> 1) % 2)));
+                scriptPalette.set(id, hsl(h, sat + 0.15 * (i % 2), light + 0.08 * ((i >> 1) % 2)));
             });
         }
     }
@@ -409,6 +497,7 @@ function scriptRgb(cat) {
 
 function categoryRgb(state, cat) {
     if (state.colour === 'script') return scriptRgb(cat);
+    if (state.colour === 'change') return changeRgb(cat);
     if (state.colour.startsWith('w:')) return writingRgb(state.colour.slice(2), cat);
     if (cat == null) return [235, 235, 235];
     if (state.colour === 'sound') return String(cat).startsWith('has') ? [196, 74, 40] : [196, 210, 224];
@@ -423,11 +512,13 @@ function categoryRgb(state, cat) {
 async function drawFrame(g, F, year, state, fast = false, views = null) {
     const folder = state.layer === 'lang' ? 'lang' : 'common';
     const yi = F.meta.years.indexOf(year);
-    if (yi + 1 < F.meta.years.length) image(`${BASE}${folder}/${F.meta.years[yi + 1]}.png`);
+    if (yi + 1 < F.meta.years.length) image(`${F.meta.base}${folder}/${F.meta.years[yi + 1]}.png`);
     const w = fast ? W / 2 : IW, h = fast ? H / 2 : IH;
-    const { off, og, data: src } = await decode(`${BASE}${folder}/${year}.png`, w, h);
+    const { off, og, data: src } = await decode(`${F.meta.base}${folder}/${year}.png`, w, h);
     const n = w * h;
     const cs = new Uint32Array(n);
+    const sea = await coastOf(F, w, h);
+    if (sea) for (let p = 0, q = 0; p < n; p++, q += 4) if (sea[p]) src[q] = src[q + 1] = src[q + 2] = 0;
 
     if (state.colour === 'map') {
         for (let p = 0, q = 0; p < n; p++, q += 4) cs[p] = (src[q] << 16) | (src[q + 1] << 8) | src[q + 2];
@@ -436,14 +527,15 @@ async function drawFrame(g, F, year, state, fast = false, views = null) {
         // the zoom it is seen at: full size from the PC's Every Year folder,
         // the small copy in git where that folder is not.
         const el = g.canvas.parentElement.querySelector('#h-orig');
-        const small = `${BASE}orig/${year}.jpg`;
+        const own = store.frames.meta.years[nearestYear(store.frames.meta.years, year)];
+        const small = `${BASE}orig/${own}.jpg`;
         let ok = true;
         await new Promise((res) => {
             el.onload = res;
             el.onerror = () => {
                 if (el.src.endsWith(small)) { ok = false; res(); } else el.src = small;
             };
-            el.src = `/api/history/original/${year}`;
+            el.src = `/api/history/original/${own}`;
         });
         if (!ok) {   // no original anywhere (the view-only copy)
             el.hidden = true;
@@ -458,7 +550,7 @@ async function drawFrame(g, F, year, state, fast = false, views = null) {
     const L0 = F.meta.lang0;
     const selCode = state.sel ? Number(Object.keys(F.langs).find((k) => F.langs[k].id === state.sel)) : null;
     const table = new Map();
-    const byCategory = state.colour.startsWith('t:') || state.colour.startsWith('w:') || state.colour === 'word' || state.colour === 'sound' || state.colour === 'script';
+    const byCategory = state.colour.startsWith('t:') || state.colour.startsWith('w:') || state.colour === 'word' || state.colour === 'sound' || state.colour === 'change' || state.colour === 'script';
     const cats = new Map();
     const catOf = (c) => { if (!cats.has(c)) cats.set(c, byCategory ? categoryOf(F, views, state, c, year) : c); return cats.get(c); };
     const colourOf = (c) => {
@@ -476,16 +568,18 @@ async function drawFrame(g, F, year, state, fast = false, views = null) {
     if (origEl) origEl.hidden = true;
     const out = new ImageData(w, h);
     const d = out.data;
+    // frames drawn a pixel a cell have borders a cell wide: a thinner line falls between the screen's pixels in stripes
+    const b = F.meta.coast ? Math.max(1, Math.round(w / F.meta.cells)) : 1, bw = b * w, soft = F.meta.coast ? 0.72 : 0.55;
     let last = -1, rgb = null;
     for (let p = 0, q = 0; p < n; p++, q += 4) {
         const c = (src[q] << 16) | (src[q + 1] << 8) | src[q + 2];
         cs[p] = c;
         if (c !== last) { rgb = colourOf(c); last = c; }
         // a line where two languages meet (left or above differs)
-        const edge = c >= L0 && ((p % w && cs[p - 1] !== c && cs[p - 1] >= L0) || (p >= w && cs[p - w] !== c && cs[p - w] >= L0));
+        const edge = c >= L0 && ((p % w >= b && cs[p - b] !== c && cs[p - b] >= L0) || (p >= bw && cs[p - bw] !== c && cs[p - bw] >= L0));
         // an isogloss: where the category itself changes, a heavy dark line
-        const iso = state.iso && edge && ((p % w && cs[p - 1] !== c && catOf(cs[p - 1]) !== catOf(c)) || (p >= w && cs[p - w] !== c && catOf(cs[p - w]) !== catOf(c)));
-        const k = iso ? 0.1 : edge ? (byCategory ? 0.8 : 0.55) : 1;
+        const iso = state.iso && edge && ((p % w >= b && cs[p - b] !== c && catOf(cs[p - b]) !== catOf(c)) || (p >= bw && cs[p - bw] !== c && catOf(cs[p - bw]) !== catOf(c)));
+        const k = iso ? 0.1 : edge ? (byCategory ? 0.8 : soft) : 1;
         d[q] = rgb[0] * k; d[q + 1] = rgb[1] * k; d[q + 2] = rgb[2] * k; d[q + 3] = 255;
     }
     codes = fast ? null : cs;
@@ -546,7 +640,7 @@ function lineOf(model, id) {
 function flowSvg(ctx, S, year) {
     const { state, model } = ctx;
     if (!state.flows && !state.sugg && state.colour !== 'script') return '';
-    const F = S.frames;
+    const F = framesOf(S, state);
     const areas = layerAreas(F, year, state);
     const present = Object.entries(areas).filter(([c]) => F.langs[c]).map(([c, a]) => ({ id: F.langs[c].id, color: F.langs[c].color, px: a[0], x: a[1], y: a[2] }));
     const where = (id) => {
@@ -620,7 +714,7 @@ function drawLabels(svg, F, year, state, under = '', views = null) {
     const k = state.zoom?.hist?.k ?? 1;
     const items = [];
     for (const [c, [px, x, y, room]] of Object.entries(areas)) {
-        const word = state.colour === 'word' && F.langs[c] && views?.languages[F.langs[c].id]?.words[state.word ?? 0];
+        const word = state.colour === 'word' && F.langs[c] && views?.languages[standIn(F.langs[c], year)]?.words[state.word ?? 0];
         const name = word || (F.langs[c]?.name ?? (F.civs[c] ? `${F.civs[c].name}?` : null));
         if (!name || px * k * k < 120) continue;
         // sized in map units, so on screen a name is at most as big zoomed as not
@@ -634,8 +728,9 @@ function drawLabels(svg, F, year, state, under = '', views = null) {
 /** For a typology or word map: what each colour means, and how many languages. */
 function legendFor(el, ctx, S, year) {
     const { state, views } = ctx;
-    if (state.sel || !(state.colour.startsWith('t:') || state.colour.startsWith('w:') || state.colour === 'word' || state.colour === 'sound' || state.colour === 'script')) return;
-    const F = S.frames;
+    if (state.colour === 'change' && !changes) return;
+    if (state.sel || !(state.colour.startsWith('t:') || state.colour.startsWith('w:') || state.colour === 'word' || state.colour === 'sound' || state.colour === 'change' || state.colour === 'script')) return;
+    const F = framesOf(S, state);
     const areas = layerAreas(F, year, state);
     const tally = new Map();
     for (const [c, a] of Object.entries(areas)) {
@@ -644,23 +739,24 @@ function legendFor(el, ctx, S, year) {
         const t = tally.get(cat) || { km2: 0, langs: [], stages: new Map() };
         t.km2 += a[4];
         t.langs.push(c);
-        if (state.colour === 'script') { const sc = scriptIn(F.langs[c].id, year); if (sc) t.stages.set(sc.stage.name, (t.stages.get(sc.stage.name) || 0) + 1); }
+        if (state.colour === 'script') { const sc = scriptIn(standIn(F.langs[c], year), year); if (sc) t.stages.set(sc.stage.name, (t.stages.get(sc.stage.name) || 0) + 1); }
         tally.set(cat, t);
     }
     const w = state.colour.startsWith('w:') ? WRITING[state.colour.slice(2)] : null;
     if ((w || state.colour === 'script') && !store?.scripts) { el.innerHTML = '<div class="hint">data/history/script-history.json is missing: run  npm run scripts:history.</div>'; return; }
-    const order = w ? w.values : state.colour.startsWith('t:') ? FEATURES[state.colour.slice(2)].values : null;
+    const order = state.colour === 'change' ? CHANGE_VALUES : w ? w.values : state.colour.startsWith('t:') ? FEATURES[state.colour.slice(2)].values : null;
     const rows = [...tally.entries()].sort((a, b) => (order ? order.indexOf(a[0]) - order.indexOf(b[0]) : b[1].km2 - a[1].km2));
     const swatch = (cat) => `rgb(${categoryRgb(state, cat).join(',')})`;
-    const title = w ? `${w.label} in ${label(year)}` : state.colour === 'word' ? `"${views.glosses[state.word ?? 0]}" in ${label(year)}` : state.colour === 'sound' ? `/${state.sound}/ in ${label(year)}` : state.colour === 'script' ? `Scripts in ${label(year)}` : `${FEATURES[state.colour.slice(2)].label} in ${label(year)}`;
+    const change = state.colour === 'change' ? changes.changes[state.change ?? 0] : null;
+    const title = change ? `${change[0]}: had it happened by ${label(year)}?` : w ? `${w.label} in ${label(year)}` : state.colour === 'word' ? `"${views.glosses[state.word ?? 0]}" in ${label(year)}` : state.colour === 'sound' ? `/${state.sound}/ in ${label(year)}` : state.colour === 'script' ? `Scripts in ${label(year)}` : `${FEATURES[state.colour.slice(2)].label} in ${label(year)}`;
     const lines = store?.scripts?.lines || {};
     const catLabel = (cat, t) => state.colour === 'word'
-        ? t.langs.map((c) => views.languages[F.langs[c].id]?.words[state.word ?? 0]).filter((v, i, a) => a.indexOf(v) === i).slice(0, 4).join(', ') + (String(cat).startsWith('loan:') ? ` (from ${ctx.model.byId.get(String(cat).slice(5))?.name ?? '?'})` : '')
-        : state.colour === 'script' ? (cat === 'unwritten' ? 'unwritten' : (lines[cat]?.label ?? cat)) : (cat ?? 'no data');
+        ? t.langs.map((c) => views.languages[standIn(F.langs[c], year)]?.words[state.word ?? 0]).filter((v, i, a) => a.indexOf(v) === i).slice(0, 4).join(', ') + (String(cat).startsWith('loan:') ? ` (from ${ctx.model.byId.get(String(cat).slice(5))?.name ?? '?'})` : '')
+        : state.colour === 'script' ? (cat === 'unwritten' ? 'unwritten' : (lines[cat]?.label ?? cat ?? 'older peoples, nothing known')) : (cat ?? (state.layer === 'sim' ? 'older peoples, nothing known' : 'no data'));
     const stagesNote = (t) => (state.colour === 'script' && t.stages?.size ? `<br><small class="hint">${esc([...t.stages.entries()].sort((a, b) => b[1] - a[1]).map(([n]) => n).join(', '))}</small>` : '');
     el.innerHTML = `<h3>${esc(title)}</h3>
       <table class="kv-table">${rows.map(([cat, t]) => `<tr><td><i class="sw" style="background:${swatch(cat)}"></i>${esc(catLabel(cat, t))}${stagesNote(t)}</td><td class="num">${t.langs.length} lang.</td><td class="num">${Math.round(t.km2 / 1000).toLocaleString('en-GB')}k km²</td></tr>`).join('')}</table>
-      <div class="hint">${w ? esc(w.note) : state.colour === 'word' ? 'One colour per root: languages sharing a colour use words from the same source (cognates, or loans from the same donor).' : state.colour === 'script' ? 'Each language in the script it wrote that year (the script history: its own, its rulers\', its faith\'s, its mother\'s, a neighbour\'s); kindred scripts share a hue, and an arrow runs from each script to the ones made from it. Hover for since when and by what road.' : 'Each language as it stood in that year, measured as on the Typology maps.'} Tick isoglosses for the lines between them.</div>
+      <div class="hint">${change ? `A language has the change if it made it, or its mother had made it before it was born; lost peoples left no record. ${change[3] ? `On Earth: ${esc(change[3])}.` : ''}` : w ? esc(w.note) : state.colour === 'word' ? 'One colour per root: languages sharing a colour use words from the same source (cognates, or loans from the same donor).' : state.colour === 'script' ? 'Each language in the script it wrote that year (the script history: its own, its rulers\', its faith\'s, its mother\'s, a neighbour\'s); kindred scripts share a hue, and an arrow runs from each script to the ones made from it. Hover for since when and by what road.' : 'Each language as it stood in that year, measured as on the Typology maps.'} Tick isoglosses for the lines between them.${state.layer === 'sim' ? ' A language that is not on the tree is shown as its nearest relative there.' : ''}</div>
       <h4>Through history <span class="hint">share of the land in each category</span></h4>
       ${historyStream(ctx, S, year, swatch, order)}`;
 }
@@ -673,7 +769,7 @@ function legendFor(el, ctx, S, year) {
  */
 function historyStream(ctx, S, year, swatch, order, catFn = null) {
     const { state, views } = ctx;
-    const F = S.frames;
+    const F = framesOf(S, state);
     const cat_ = catFn || ((c, y) => categoryOf(F, views, state, c, y));
     const years = F.meta.years;
     const first = years.findIndex((y) => Object.keys(layerAreas(F, y, state)).some((c) => F.langs[c]));
@@ -702,7 +798,7 @@ function historyStream(ctx, S, year, swatch, order, catFn = null) {
     for (const c of shown) {
         const top = per.map((p, i) => base[i] + (p.m.get(c) || 0) / p.t);
         const d = `M${top.map((v, i) => `${X(i).toFixed(1)},${(Hd - v * Hd).toFixed(1)}`).join('L')}L${[...base].reverse().map((v, j) => `${X(ys.length - 1 - j).toFixed(1)},${(Hd - v * Hd).toFixed(1)}`).join('L')}Z`;
-        paths += `<path d="${d}" style="fill:${swatch(c)}"><title>${esc(state.colour === 'script' ? (c === 'unwritten' ? 'unwritten' : (store?.scripts?.lines?.[c]?.label ?? String(c))) : String(c ?? 'no data'))}</title></path>`;
+        paths += `<path d="${d}" style="fill:${swatch(c)}"><title>${esc(state.colour === 'script' ? (c === 'unwritten' ? 'unwritten' : (store?.scripts?.lines?.[c]?.label ?? c ?? 'not on the tree')) : String(c ?? 'no data'))}</title></path>`;
         top.forEach((v, i) => { base[i] = v; });
     }
     const now = ys.indexOf(year);
@@ -710,11 +806,18 @@ function historyStream(ctx, S, year, swatch, order, catFn = null) {
     return `<svg class="hist-stream" viewBox="0 -2 ${Wd} ${Hd + 16}">${paths}${now >= 0 ? `<line x1="${X(now)}" x2="${X(now)}" y1="0" y2="${Hd}" class="now"/>` : ''}${ticks}</svg>`;
 }
 
+/** The land a language's speakers rule in a year, km2: always from the yearly maps, the nearest one to that year. */
+function ruledKm2(id, year) {
+    const Y = store.frames;
+    const code = (Y.codeOf ??= new Map(Object.entries(Y.langs).map(([c, l]) => [l.id, c]))).get(id);
+    return Y.frames[Y.meta.years[nearestYear(Y.meta.years, year)]]?.areas?.[code]?.[4] ?? 0;
+}
+
 /** One language's land through the years: commoners (filled) and rulers (line). */
 function rangeChart(F, code, year) {
     const years = F.meta.years;
     const c = years.map((y) => F.frames[y]?.common?.[code]?.[4] ?? 0);
-    const r = years.map((y) => F.frames[y]?.areas?.[code]?.[4] ?? 0);
+    const r = years.map((y) => ruledKm2(F.langs[code].id, y));
     const on = years.map((_, i) => c[i] || r[i]);
     const i0 = Math.max(0, on.findIndex(Boolean) - 2), i1 = Math.min(years.length - 1, years.length - 1 - [...on].reverse().findIndex(Boolean) + 2);
     if (i0 >= i1) return '';
@@ -735,7 +838,7 @@ function rangeChart(F, code, year) {
 }
 
 function side(el, ctx, S, year) {
-    const F = S.frames;
+    const F = framesOf(S, ctx.state);
     const id = ctx.state.sel;
     const areas = layerAreas(F, year, ctx.state);
     const ranked = Object.entries(areas).filter(([c]) => F.langs[c]).sort((a, b) => b[1][4] - a[1][4]);
@@ -743,9 +846,9 @@ function side(el, ctx, S, year) {
     if (!id) {
         const kf = F.frames[year]?.keyframe;
         el.innerHTML = `<h3>${label(year)}</h3>
-          <div class="hint">${ranked.length} languages on the map${kf != null ? `; following the keyframe of ${label(kf)}` : ''}. Click a language.</div>
+          <div class="hint">${ranked.length} languages on the map${kf != null ? `; ${ctx.state.layer !== 'sim' ? `following the keyframe of ${label(kf)}` : kf === 1765 ? 'your own map' : 'Ayuma from your own map'}` : ''}. Click a language.</div>
           <table class="kv-table">${ranked.slice(0, 40).map(([c, [, , , , km2]]) => `<tr><td><i class="sw" style="background:${F.langs[c].color}"></i>${esc(F.langs[c].name)}</td><td class="num">${Math.round(km2 / 1000).toLocaleString('en-GB')}k km²</td></tr>`).join('')}</table>
-          <div class="hint">Grey land: peoples whose languages are lost (Advanced Culture, Embryonic Civilisation) or Homo sapiens without a culture.</div>
+          <div class="hint">${ctx.state.layer === 'sim' ? 'From the simulation. Languages that are not on the tree have invented names. Dark grey land: nobody lived there.' : 'Grey land: peoples whose languages are lost (Advanced Culture, Embryonic Civilisation) or Homo sapiens without a culture.'}</div>
           <h4>Families through history <span class="hint">share of the language-speaking land</span></h4>
           ${historyStream(ctx, S, year, (f) => `rgb(${familyRgb(F, f).join(',')})`, null, (c) => F.langs[c]?.family)}`;
         return;
@@ -756,12 +859,13 @@ function side(el, ctx, S, year) {
     const near = S.contacts.filter((c) => (c.a === id || c.b === id) && c.from <= year && year <= c.to && (c.kind === 'land' || c.kind === 'sea' || c.kind === 'lane'));
     const layered = S.contacts.filter((c) => (c.a === id || c.b === id) && c.from <= year && year <= c.to && (c.kind === 'superstrate' || c.kind === 'substrate'));
     const code = Object.keys(F.langs).find((k) => F.langs[k].id === id);
-    const km = (a) => (a ? `${Math.round(a[4] / 1000).toLocaleString('en-GB')}k km²` : 'none');
+    const km = (v) => (v ? `${Math.round(v / 1000).toLocaleString('en-GB')}k km²` : 'none');
     el.innerHTML = `<h3>${esc(L.name)}</h3>
       <div class="kv"><b>Family:</b> ${esc(L.family)}</div>
       ${node ? `<div class="kv"><b>On the tree:</b> ${node.born != null ? label(node.born) : '?'} – ${node.died != null ? label(node.died) : 'living'}</div>`
+        : offChart(id) ? '<div class="kv"><b>Not on the tree:</b> a language the simulation came up with; its name is invented.</div>'
         : '<div class="kv"><b>A lost language:</b> on the map only, not the tree (scripts/lost-languages.py; its name a placeholder in data/history/lost.json)</div>'}
-      <div class="kv"><b>In ${label(year)}:</b> commoners speak it on ${km(F.frames[year]?.common?.[code])}; its speakers rule ${km(F.frames[year]?.areas?.[code])}</div>
+      <div class="kv"><b>In ${label(year)}:</b> commoners speak it on ${km(F.frames[year]?.common?.[code]?.[4])}; its speakers rule ${km(ruledKm2(id, year))}</div>
       ${node ? `<div class="kv"><button class="linklike" data-focus-lang="${esc(id)}">Show it on the tree</button></div>` : ''}
       <h4>Its land through history</h4>
       ${rangeChart(F, code, year)}

@@ -6,6 +6,11 @@
 // Zero-dependency, same spirit as scripts/validate.js — just imports the shared
 // browser modules (they are DOM-free) and asserts against them.
 
+import fs from 'node:fs';
+import { changeValue } from '../js/views/change-map.js';
+import { ASKED, question, kmBetween, placePoints } from '../js/views/guess-pick.js';
+import { aliveInLine, marksOf } from '../js/wiki-history.js';
+import { runsOf, townName } from '../js/views/sim-map-data.js';
 import { rulings, oneWordFor } from '../js/engine/lexicon/academy.js';
 import { parseWord } from '../js/engine/features.js';
 import { validateDoc } from '../js/validate.js';
@@ -222,6 +227,65 @@ ok(modelOf([{ id: 'x', name: 'X', born: 1000, died: 1500, diverged: true, popula
     eq(by.get('tea').ruling, 'kept', 'with no word of its own the foreign one stays');
     eq(oneWordFor(st, ['king', 'abolish']).ipa, 'pata', 'two meanings on one sound are found');
     eq(oneWordFor(st, ['king', 'move']), null, 'and two sounds are not');
+}
+
+// --- One sound change on the map ------------------------------------------
+
+{
+    const data = { changes: [], languages: { mother: [[0, 100], [1, 900]], child: [[2, 1200]] } };
+    const parentOf = (id) => ({ child: 'mother' })[id], bornOf = (id) => ({ mother: 0, child: 500 })[id];
+    const at = (id, k, y) => changeValue(data, parentOf, bornOf, id, k, y);
+    eq(at('child', 0, 600), '300 to 1,000 years before', 'a daughter has what her mother did before she left');
+    eq(at('child', 1, 1500), 'not', 'and not what her mother did after');
+    eq(at('child', 2, 1100), 'not', 'a change yet to come has not happened');
+    eq(at('child', 2, 1300), 'in the last 300 years', 'and is recent once it has');
+    eq(at('nobody', 0, 1300), 'no record', 'an unmeasured language says so');
+}
+
+// --- the clickable maps ----------------------------------------------------
+
+{
+    eq(runsOf([{ year: 0, name: 'A' }, { year: 100, name: 'A' }, { year: 200, name: 'B' }, { year: 300, name: 'A' }]).map((r) => `${r.name} ${r.from}-${r.to}`).join(), 'A 0-100,B 200-200,A 300-300', 'centuries of one speech join, a return starts again');
+    const town = { names: [{ century: 100, name: 'Old' }, { century: 500, name: 'New' }] };
+    eq(townName(town, 0), null, 'a town has no name before its first');
+    eq(townName(town, 499)?.name, 'Old', 'a name holds until the next');
+    eq(townName(town, 500)?.name, 'New', 'and changes with it');
+}
+
+// --- the wiki's history on the tree ----------------------------------------
+
+{
+    const raw = (f) => JSON.parse(fs.readFileSync(new URL(`../data/${f}`, import.meta.url), 'utf8'));
+    const model = buildModel(raw('languages.json')), wiki = raw('history/wiki-events.json');
+    const ids = [...wiki.events, ...wiki.colonies].flatMap((e) => [...e.from, ...e.to]);
+    eq(ids.filter((id) => !model.byId.has(id)).join(), '', 'every language the wiki history names is on the chart');
+    eq([...wiki.events, ...wiki.colonies].filter((e) => e.endYear != null && e.endYear < e.year).length, 0, 'nothing ends before it begins');
+    const marks = marksOf(model, wiki);
+    eq([...marks].filter(([id, l]) => l.some((m) => model.byId.get(id).born > m.year)).length, 0, 'no language is marked before it was born');
+    eq(marks.get('old-ealdorii')?.some((m) => m.label === 'Yethran conquest of Alzuria'), true, 'the Yethran conquest stands on Old Ealdorii');
+    const line = buildModel({ config: {}, languages: [{ id: 'a', name: 'A', born: 0 }, { id: 'b', name: 'B', born: 500, parentId: 'a', relation: 'branch' }] });
+    eq(aliveInLine(line, 'b', 300), 'a', 'before a language was born its mother was spoken');
+    eq(aliveInLine(line, 'b', -10), null, 'and before her, nobody known');
+}
+
+// --- guess the language ----------------------------------------------------
+
+{
+    const pool = ['a1', 'a2', 'a3', 'a4', 'b1', 'b2', 'c1', 'd1', 'e1'].map((id) => ({ id, family: id[0] }));
+    let seed = 7;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    let fair = 0, kin = 0, hardA = 0;
+    const N = 300;
+    for (let i = 0; i < N; i++) {
+        const easy = question(pool, { glosses: ASKED, rnd }), hard = question(pool, { glosses: ASKED, hard: true, rnd });
+        if (easy.options.includes(easy.id) && new Set(easy.options.map((o) => o[0])).size === 4 && new Set(easy.glosses).size === 6) fair++;
+        if (hard.id[0] === 'a') { hardA++; if (hard.options.every((o) => o[0] === 'a')) kin++; }
+    }
+    eq(fair, N, 'an easy question has its answer among four families, and six different words');
+    eq(kin, hardA, 'a hard one keeps to the family');
+    eq(pool.some((p) => p.id === question(pool, { glosses: ASKED, recent: pool.slice(1).map((x) => x.id), rnd }).id && p.id !== 'a1'), false, 'a language asked lately waits');
+    eq(Math.round(kmBetween([0, 0], [90, 0])), 10008, 'a quarter of the way round');
+    eq([placePoints(0), placePoints(1733) > 45 && placePoints(1733) < 50, placePoints(15000)].join(), '100,true,0', 'points fall with distance');
 }
 
 // --- report ---------------------------------------------------------------

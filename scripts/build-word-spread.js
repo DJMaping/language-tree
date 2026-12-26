@@ -115,7 +115,7 @@ for (const g of keep) glosses[g] = { loans: loanCount.get(g) || 0, words: perGlo
 const out = {
     _readme: 'Built by scripts/build-word-spread.js for the Views window (Spread of words). words: [lang, ipa, kind, from, year, donorForm, firstForm, inherited, route].',
     generatedAt: new Date().toISOString(),
-    docHash: crypto.createHash('sha1').update(raw).digest('hex').slice(0, 12),
+    docHash: crypto.createHash('sha1').update(raw.replace(/\r/g, '')).digest('hex').slice(0, 12),
     presentYear: present,
     named: NAMED.filter((g) => glosses[g]),
     missingNamed: NAMED.filter((g) => !glosses[g]),

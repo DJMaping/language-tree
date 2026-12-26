@@ -15,3 +15,6 @@ pub mod proto_texts;
 // --- text/proverbs, text/poetry (export-verse.mjs) ---
 pub mod proverbs;
 pub mod poetry;
+pub mod living;
+pub mod land_sayings;
+pub mod lessons;

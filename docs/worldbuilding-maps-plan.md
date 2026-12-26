@@ -18,23 +18,23 @@ Order: maps whose data the history simulation already holds come first.
 | 1 | Bilingual zones | **done** (Views > Maps > Bilingual zones) | steered run: each cell's second speech community and its share |
 | 2 | Language borders against political borders | **done** (Views > Maps > Rulers and ruled) | steered run: `ruler` (whose state rules a cell) against `main` (what its people speak) |
 | 11 | Prestige: what the elite spoke against what commoners spoke | **done** (the same view: dots in the rulers' family) | the same two layers, side by side; shares a view with 2 |
-| 3 | Dialect continuums as gradients, through history | new | steered run: each cell's dialect position `d` (four numbers), drawn as a smooth colour |
-| 13 | Language refuges (mountains, islands, swamps) | new | steered run: places where an older people outlasted the stocks around it, against height, coast and terrain |
-| 14 | Migration arrows: where each family came from | new | steered run: each family's centre of mass century by century |
-| 19 | Ghost languages in place names | new | `data/sim/steered/lost-languages.json` + the gazetteer's name roots |
-| 7 | Liturgical language areas | new | religion maps (`data/canon/religion-map.json`) + holy languages (`data/sim/holy-languages.png`) |
+| 3 | Dialect continuums as gradients, through history | **done** (Maps > Dialect gradients) | steered run: each cell's dialect position `d` (four numbers), drawn as a smooth colour |
+| 13 | Language refuges (mountains, islands, swamps) | **done** (Maps > Refuges) | steered run: places where an older people outlasted the stocks around it, against height, coast and terrain |
+| 14 | Migration arrows: where each family came from | **done** (Maps > Migration arrows) | steered run: each family's centre of mass century by century |
+| 19 | Ghost languages in place names | **done** (Words & names > Place-name layers) | `data/sim/steered/lost-languages.json` + the gazetteer's name roots |
+| 7 | Liturgical language areas | **done** (Maps > Liturgical languages) | religion maps (`data/canon/religion-map.json`) + holy languages (`data/sim/holy-languages.png`) |
 | 18 | Lingua francas by century | **done** (Views > Maps > Lingua francas) | steered run contact + sea trade lanes; Lastnu from its date |
-| 12 | Isoglosses for one sound change | extend | Through time already draws isoglosses for a feature; add "one sound change" |
-| 4 | The word for "bread" (any word) across the world | exists | Through time > colour by one word, and Words & names > Spread of words. Add a one-click world map at 1765 |
-| 8 | Word order map | exists | Maps > Typology maps > Basic word order (1765). Extend: through time |
+| 12 | Isoglosses for one sound change | **done** (Through time > colour by a sound change) | Through time already draws isoglosses for a feature; add "one sound change" |
+| 4 | The word for "bread" (any word) across the world | **done** (Through time > a word) | Through time > colour by one word, and Words & names > Spread of words. Add a one-click world map at 1765 |
+| 8 | Word order map | **done** (Typology maps, and Through time by year) | Maps > Typology maps > Basic word order (1765). Extend: through time |
 | 16 | Gendered grammar map | exists | Typology maps > Number of genders |
-| 20 | Speech speed and syllable length | extend | Typology maps > Syllables per basic word; add syllable weight and a "speed" reading |
-| 9 | Number systems (base 10, 5, 20) | extend | the engine's numerals (Calendar & numbers); add as a typology map |
-| 10 | Colour terms | extend | Typology maps has green/blue and red/yellow; add a count of basic colour words |
-| 17 | Politeness levels | extend | Typology maps > Polite "you"; add how many registers |
-| 5 | Writing direction | new, after the script-map work | the scripts lock and script history (another thread is changing these now) |
-| 15 | Script family tree on the map | new, after the script-map work | the same |
-| 6 | Literacy rates by century | new, needs a model | states, scripts and printing (with language idea 12) |
+| 20 | Speech speed and syllable length | **done** (Typology maps > Speech speed) | Typology maps > Syllables per basic word; add syllable weight and a "speed" reading |
+| 9 | Number systems (base 10, 5, 20) | **done** (Typology maps > Number base) | the engine's numerals (Calendar & numbers); add as a typology map |
+| 10 | Colour terms | **done** (Typology maps > Basic colour words) | Typology maps has green/blue and red/yellow; add a count of basic colour words |
+| 17 | Politeness levels | **done** (Typology maps > Polite "you"; Court and street maps how each court speaks) | WALS 45A and `lexicon/court.js` |
+| 5 | Writing direction | **done** (Through time > Writing) | the scripts lock and script history (another thread is changing these now) |
+| 15 | Script family tree on the map | **done** (Through time > by script, with arrows) | the same |
+| 6 | Literacy rates by century | **done** (Through time > Writing > readers, an estimate) | states, scripts and printing (with language idea 12) |
 
 ## Language ideas
 
@@ -42,21 +42,21 @@ Order: maps whose data the history simulation already holds come first.
 |---|---|---|
 | 8 | Loanword maps (tea, salt, horse) | exists: Words & names > Spread of words |
 | 14 | Pidgins on trade routes | exists: Contact > Trade pidgins |
-| 18 | Calendar words (months from gods, harvests, rulers) | extend: Calendar & numbers |
-| 1 | City slang and youth speech around 1765 | extend: Slang & oaths |
-| 15 | Insults and honour culture by region | extend: Slang & oaths, plus a map |
-| 21 | A language-learning page | extend: Phrasebook and Profile sheet into lessons |
-| 9 | Place-name layers: one city's name through every language that held it | new (a map: the city's rulers century by century from the run, its name in each) |
-| 22 | Diaspora quarters in foreign ports | new (a map: ports from the run's sea contact) |
-| 19 | Dictionary of loans from dead languages | new (from each word's `loan` history) |
-| 4 | Royal and court registers | new |
-| 17 | Kinship terms by culture | new |
-| 16 | Idioms tied to local life | new (land from `data/canon/environment.json`, like Proverbs) |
-| 20 | Sound maps against climate and terrain | new (a map: sounds per language against `environment.json`) |
-| 13 | Language academies against loanwords | new (needs DJ: which countries had one) |
-| 11 | Writing materials shaping scripts | new, after the script-map work |
-| 12 | Calligraphy and print | new, after the script-map work |
-| 7 | Famous mistranslations | new (needs DJ's lore: wars, treaties, splits) |
+| 18 | Calendar words (months from gods, harvests, rulers) | **done** (Calendar & numbers, old month names) |
+| 1 | City slang and youth speech around 1765 | **done** (Slang & oaths; fast speech in Court and street) |
+| 15 | Insults and honour culture by region | **done** (Slang & oaths, with a map of where insults aim) |
+| 21 | A language-learning page | **done** (Texts & writing > Lessons) |
+| 9 | Place-name layers: one city's name through every language that held it | **done** (Place-name layers' side panel) |
+| 22 | Diaspora quarters in foreign ports | **done** (Contact > Foreign quarters) |
+| 19 | Dictionary of loans from dead languages | **done** (Loans from dead languages) |
+| 4 | Royal and court registers | **done** (One language > Court and street) |
+| 17 | Kinship terms by culture | **done** (Words & names > Kinship, and a map) |
+| 16 | Idioms tied to local life | **done** (in Proverbs) |
+| 20 | Sound maps against climate and terrain | **done** (Maps > Sounds and climate) |
+| 13 | Language academies against loanwords | **done** (Words & names) |
+| 11 | Writing materials shaping scripts | **done** (Through time > Writing > material) |
+| 12 | Calligraphy and print | **done** (Through time > Writing > material: brush, pen, print, modern type) |
+| 7 | Famous mistranslations | **done** (Texts & writing) |
 
 ## Everything else DJ settled (audit, 21 Dec 2026, evening)
 
@@ -133,7 +133,7 @@ Each is an `andah-sim <name> all` subcommand writing `data/sim/<name>/` every ce
 - **Alzuria-Ayuman counts in fives**: done (lang-config `numberBase: quinary`, both engines).
 - **Raledrian north and south dialects**: yes. Design below, for DJ.
 - **Raledrian national reform**: yes. Design below, for DJ.
-- **Evue's native script**: DJ doesn't know; proposal below.
+- **Evue's native script**: DJ doesn't know; Claude proposed Nemila, DJ said yes on 22 Dec; built, below.
 - **Academies**: DJ wants examples; Estijan has one for certain.
 - **Mistranslations**: Claude's choice, drop any that are generic.
 
@@ -145,11 +145,13 @@ DJ, 21 Dec 2026: not an event of 1549, but slow and in flux until the late 1600s
 
 Two Earth models. Spelling: Webster's American spelling (1828) and the Norwegian reforms of 1907 and 1917 wrote the nation's own speech and broke on purpose with the old shared spelling. Words: Turkey's Language Association (1932) and Nynorsk swapped words seen as foreign for native ones or coinages. The reform gives Raledrian (1) its own spelling rules where Emaran's are historical (silent letters dropped, one letter per sound), and (2) a list of everyday words that matched Emaran too closely, swapped for the Lycroan word or a native compound, each swap a dated step in the word's history. Written Raledrian ends further from Emaran than spoken Raledrian, as Bokmål and Danish do.
 
-### The native script near Evue (proposal)
-Name: **Nemila**, Iainoan *nəmiːla* "writing" (the engine's own word). Start: **c.1150 AFA**, a logo-syllabary cut into wood and stone for temple and tribute records, as the Maya script and Rongorongo were. It gives way to the Passonin script after Kallimethra and Tavalan rule (Iainoan writes Passonin from 1440 in the script history, the switch held by rule from 1460), and is out of use by c.1590, the 130-year rule and the Mayan precedent under Spain. Alternative: a script invented after contact by stimulus diffusion (Cherokee 1821, Vai 1830s), c.1600 AFA.
+### Nemila, the native script near Evue (built; DJ, 22 Dec 2026: "Yes, Nemila from about 1150")
+Name: **Nemila**, Iainoan *nəmiːla* "writing" (the engine's own word). 96 signs, a logo-syllabary cut in columns in wood and stone for temple and tribute records, as the Maya script and Rongorongo were. Iainoan writes it c.1150 to c.1590 AFA. Kallimethra brings the Passonin script from 1440 and Tavalan rule holds it, so both are written for 150 years (`beside: 1440` in the script history); the Mayan precedent under Spain. Hirvani Iainoan writes Nemila too, from 1325 until Passonin replaces it in 1460.
+
+Built as the stage `nemila` in `scripts/build-scripts.js` (`until` ends a script's use), with `node scripts/build-scripts.js --only nemila`, which leaves every other script as it is. Its signs are locked. No font: only faces of 1765 have one.
 
 ### Language academies (built: Views > Words & names)
-`js/views/academies.js`, `js/engine/lexicon/academy.js`, `data/history/academies.json`. JS only so far, no Rust port.
+`js/views/academies.js`, `js/engine/lexicon/academy.js`, `data/history/academies.json`. Rust port: `engine/src/lexicon/academy.rs`.
 
 | Academy | Founded (proposed) | What it does | Earth model |
 |---|---|---|---|
@@ -178,6 +180,6 @@ Checked and dropped: Emaran against Lycroan in 1549 has no inherited word whose 
 
 ## Open questions (DJ)
 1. Sattle: a colony, and of whom? (Phase B colonies and splits.)
-2. The native script near Evue: its name and start date? (Phase E script maps.)
+2. The native script near Evue: its name and start date? (Phase E script maps.) Answered: Nemila, c.1150-c.1590, built.
 3. Raledrian: separate north and south dialects? (Living dialects; the Lycroan north / Emaran south split already sits in its notes.)
 4. Raledrian "national reform" (own spelling, deliberate word swaps)? (Phase E, academies.)

@@ -70,7 +70,9 @@ import { render as renderPlaceLayers } from './views/placelayers.js';
 import { render as renderAcademies } from './views/academies.js';
 import { render as renderCourt } from './views/court.js';
 import { render as renderQuarters } from './views/quarters.js';
+import { render as renderClimate } from './views/climate.js';
 import { render as renderLessons } from './views/lessons.js';
+import { render as renderGuess } from './views/guess.js';
 import { render as renderKinship } from './views/kinship.js';
 import { render as renderDeadLoans } from './views/deadloans.js';
 import { render as renderMisreadings } from './views/misreadings.js';
@@ -94,9 +96,10 @@ const GROUP_ABOUT = {
 };
 
 export const TABS = [
-    { id: 'history', label: 'Through time', group: 'Maps', render: renderHistory, needs: ['views'], about: 'Every language on the map year by year, from DJ\u2019s yearly civilisation maps.' },
+    { id: 'history', label: 'Through time', group: 'Maps', render: renderHistory, needs: ['views'], about: 'What people spoke, century by century from the history simulation, and who ruled, from DJ\u2019s yearly civilisation maps.' },
     { id: 'map', label: 'Language map', group: 'Maps', render: renderMap, needs: ['shapes', 'atlas'], about: 'Who speaks what in each country in 1765, and its chief cities in its own language.' },
     { id: 'typology', label: 'Typology maps', group: 'Maps', render: renderTypology, needs: ['shapes', 'atlas', 'views', 'earthShapes', 'earth', 'measures', 'earthMeasures'], about: 'Word order, cases, tone, number bases, colour words, speech speed, kinship and more across Andah, with Earth beneath on the same scale.' },
+    { id: 'climate', label: 'Sounds and climate', group: 'Maps', render: renderClimate, needs: ['shapes', 'atlas', 'views', 'measures'], about: 'Whether hot, dry and cold lands sound different, as some claim of Earth.' },
     { id: 'drift', label: 'How different are they', group: 'Maps', render: renderDrift, needs: ['shapes', 'atlas', 'views'], about: 'Each living language coloured by how far its basic words and sounds have drifted from its mother or its proto-language, ranked, beside Earth\u2019s rates.' },
 { id: 'bilingual', label: 'Bilingual zones', group: 'Maps', render: renderBilingual, needs: [], about: 'Where people spoke two languages, century by century from 3000 BFA, from the history simulation.' },
     { id: 'lingua', label: 'Lingua francas', group: 'Maps', render: renderLingua, needs: [], about: 'The language strangers spoke to each other in, century by century from 3000 BFA to Lastnu.' },
@@ -134,13 +137,14 @@ export const TABS = [
     { id: 'places', label: 'Place names', group: 'Words & names', render: renderPlaces, needs: [], about: 'Every canon city read in its country\u2019s languages and written in their scripts.' },
     { id: 'name-meanings', label: 'Name meanings', group: 'Words & names', render: renderNameMeanings, needs: [], about: 'A country\u2019s canon town names split into a language\u2019s words of place, with wiki lines.' },
     { id: 'calendar', label: 'Calendar & numbers', group: 'Words & names', render: renderCalendar, needs: [], about: 'Months, days, dates and any number, said and written in the language.' },
-    { id: 'slang', label: 'Slang & oaths', group: 'Words & names', render: renderSlang, needs: [], about: 'What a language swears and talks slang with, in its own words: oaths, insults, minced oaths and street words, placed by Earth\u2019s swearing cultures.' },
-    { id: 'court', label: 'Court and street', group: 'One language', render: renderCourt, needs: [], about: 'How a language\u2019s ruler is spoken to and of, and the same language said in a hurry.' },
+    { id: 'slang', label: 'Slang & oaths', group: 'Words & names', render: renderSlang, needs: ['shapes', 'atlas'], about: 'What a language swears and talks slang with, in its own words: oaths, insults, minced oaths and street words, placed by Earth\u2019s swearing cultures.' },
+    { id: 'court', label: 'Court and street', group: 'One language', render: renderCourt, needs: ['shapes', 'atlas'], about: 'How a language\u2019s ruler is spoken to and of, and the same language said in a hurry.' },
     { id: 'kinship', label: 'Kinship', group: 'Words & names', render: renderKinship, needs: ['measures'], about: 'What a people calls its uncles, aunts and cousins, and which of Earth\u2019s six kinship systems that makes.' },
     { id: 'deadloans', label: 'Words from dead languages', group: 'Words & names', render: renderDeadLoans, needs: ['deadloans'], about: 'For each language no one speaks any more, the words living languages still have from it.' },
     { id: 'academies', label: 'Language academies', group: 'Words & names', render: renderAcademies, needs: [], about: 'Who guards each standard language and since when, the foreign words they would replace, and with what.' },
     { id: 'translator', label: 'Translator', group: 'Texts & writing', render: renderTranslator, needs: [], about: 'English into any language, in its own words, order and script, and read back again.' },
     { id: 'texts', label: 'Longer texts', group: 'Texts & writing', render: renderTexts, needs: [], about: 'A news report, a letter, a folk tale or your own English, printed as a page in the script.' },
+    { id: 'guess', label: 'Guess the language', group: 'One language', render: renderGuess, needs: ['shapes', 'atlas', 'views'], about: 'A game: hear and read a few words, then name the language or find it on the map.' },
     { id: 'lessons', label: 'Lessons', group: 'Texts & writing', render: renderLessons, needs: [], about: 'Learn any language in eight short lessons, with questions.' },
     { id: 'phrasebook', label: 'Phrasebook', group: 'Texts & writing', render: renderPhrasebook, needs: [], about: 'A traveller\u2019s phrasebook of any language, with the numbers, ready to print.' },
     { id: 'songs', label: 'Songs', group: 'Texts & writing', render: renderSongs, needs: [], about: 'Your English lyrics translated and sung by the AI voice, to a tune made for the words, over a band.' },
@@ -224,7 +228,7 @@ async function staleness() {
     if (!data.views?.docHash || !crypto?.subtle) return null;
     try {
         const text = await (await fetch('data/languages.json', { cache: 'no-store' })).text();
-        const buf = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(text));
+        const buf = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(text.replace(/\r/g, '')));
         const hex = [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 12);
         return hex !== data.views.docHash;
     } catch { return null; }

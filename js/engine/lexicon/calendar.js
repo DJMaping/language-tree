@@ -136,7 +136,7 @@ export const OLD_CALENDARS = [
     { id: 'rulers', share: 0.2, name: 'gods, rulers, then numbers', earth: 'January for the god of doors, March for the god of war, July and August for two rulers, September to December plain seven to ten' },
     { id: 'numbered', share: 0.25, name: 'numbers all through', earth: 'Chinese and Vietnamese, "one moon, two moon"' },
 ];
-const OLD_MONTHS = {
+export const OLD_MONTHS = {
     farm: ['wolf', 'mud', 'plough', 'seed', 'milk', 'sheep', 'hay', 'harvest', 'fruit', 'wine', 'blood', 'feast'],
     // two rains and two harvests where it never freezes
     farmWet: ['harvest', 'dry', 'fire', 'plough', 'seed', 'rain', 'flood', 'grass', 'fish', 'fruit', 'wind', 'feast'],

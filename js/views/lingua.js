@@ -7,6 +7,7 @@
  */
 
 import { esc } from '../views.js';
+import { mapHtml, mountMap } from './sim-map.js';
 
 let DATA = null;
 let timer = null;
@@ -43,6 +44,9 @@ export async function render(el, ctx) {
     const spans = new Map();
     years.forEach((y) => y.languages.forEach((l) => { const s = spans.get(l.name) || { l, years: [], most: 0 }; s.years.push(y.year); s.most = Math.max(s.most, l.learnedTowns); spans.set(l.name, s); }));
     const longest = [...spans.values()].filter((s) => s.l.id !== 'lastnu').sort((a, b) => b.years.length - a.years.length || b.most - a.most).slice(0, 14);
+    const picture = `<svg viewBox="0 0 1000 500" style="width:100%;display:block;border-radius:4px" role="img" aria-label="Map of lingua francas in ${yearLabel(Y.year)}">
+          <image href="data/sim/lingua/${esc(Y.file)}" width="1000" height="500" style="image-rendering:pixelated"/>${labels}
+        </svg>`;
     el.innerHTML = `
       <div class="views-controls">
         <button id="lf-play" class="linklike">${timer ? 'pause' : 'play'}</button>
@@ -51,9 +55,7 @@ export async function render(el, ctx) {
         <span class="hint">${lastnu ? 'Lastnu everywhere.' : `${Y.languages.length} lingua francas, used in ${Y.coveredTowns} of ${Y.allTowns} towns.`}</span>
       </div>
       <div class="views-main">
-        <svg viewBox="0 0 1000 500" style="width:100%;max-width:1400px;display:block;border-radius:4px" role="img" aria-label="Map of lingua francas in ${yearLabel(Y.year)}">
-          <image href="data/sim/lingua/${esc(Y.file)}" width="1000" height="500" style="image-rendering:pixelated"/>${labels}
-        </svg>
+        ${mapHtml(null, null, picture)}
         <div class="hint">Colour: the language strangers would have spoken to each other there. Solid where it is the people's own, striped where they learned it. Pale: no language did that job, or no town is near. This is an estimate from the history simulation's towns: people learn the language that opens the most conversations, near and big places count most, and a ruling people's language counts extra. Languages that split less than a few centuries ago still understand each other.</div>
         <div class="views-split">
           <div>
@@ -66,6 +68,7 @@ export async function render(el, ctx) {
           </div>
         </div>
       </div>`;
+    mountMap(el, ctx, { year: Y.year, key: 'lf', ownNames: true });
     const go = (i) => { state.k = i; render(el, ctx); };
     el.querySelector('#lf-year').addEventListener('input', (e) => go(+e.target.value));
     el.querySelector('#lf-play').addEventListener('click', () => {

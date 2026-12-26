@@ -8,6 +8,7 @@
  */
 
 import { esc } from '../views.js';
+import { mapHtml, mountMap } from './sim-map.js';
 
 let DATA = null;
 let timer = null;
@@ -44,7 +45,7 @@ export async function render(el, ctx) {
         <span class="hint">${Math.round(Y.refugeKm2).toLocaleString()} km² of refuges.</span>
       </div>
       <div class="views-main">
-        <img src="data/sim/refuges/${esc(Y.file)}" alt="Language refuges in ${yearLabel(Y.year)}" style="max-width:100%;image-rendering:pixelated;border-radius:4px">
+        ${mapHtml(`data/sim/refuges/${Y.file}`, `Language refuges in ${yearLabel(Y.year)}`)}
         <div class="hint">Strong colour, outlined: a refuge, a place whose people spoke the same language ${DATA.window} years before while at least ${Math.round(DATA.turnover * 100)}% of the land around it (about 330 km) changed speech. Faint: land that changed hands. Fainter: land that kept its speech without being surrounded. On Earth such pockets gather in mountains and on islands (Basque in the Pyrenees, the many languages of the Caucasus), and spread zones like the steppe have almost none.</div>
         <div class="views-split">
           <div>
@@ -61,6 +62,7 @@ export async function render(el, ctx) {
           </div>
         </div>
       </div>`;
+    mountMap(el, ctx, { year: Y.year, key: 'rf' });
     const go = (i) => { state.k = i; render(el, ctx); };
     el.querySelector('#rf-year').addEventListener('input', (e) => go(+e.target.value));
     el.querySelector('#rf-spark').addEventListener('click', (e) => { const i = e.target.getAttribute('data-k'); if (i != null) go(+i); });

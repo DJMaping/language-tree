@@ -132,7 +132,7 @@ pub struct Targets {
     pub fam_names: Vec<(String, String)>,
 }
 
-fn key_colours(chart: &Chart) -> Result<HashMap<[u8; 3], usize>> {
+pub fn key_colours(chart: &Chart) -> Result<HashMap<[u8; 3], usize>> {
     let v: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(root().join("data/language-maps/key.json"))?)?;
     let mut out = HashMap::new();
     if let Some(m) = v["languages"].as_object() {

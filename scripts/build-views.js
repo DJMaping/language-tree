@@ -106,7 +106,7 @@ if (PREVIOUS) {
 const out = {
     _readme: 'Built by scripts/build-views.js (npm run views) for the Views window. Regenerate after editing the chart; the window warns when it is stale.',
     generatedAt: new Date().toISOString(),
-    docHash: crypto.createHash('sha1').update(raw).digest('hex').slice(0, 12),
+    docHash: crypto.createHash('sha1').update(raw.replace(/\r/g, '')).digest('hex').slice(0, 12),
     // what each family was built from (scripts/fingerprint.js), so the next build can leave the unchanged ones alone
     ...(FINGERPRINTS ? { fingerprints: FINGERPRINTS } : {}),
     glosses: GLOSSES,

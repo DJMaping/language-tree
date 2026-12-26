@@ -28,6 +28,7 @@ import { fetchData, saveData, subscribeEvents, toast, downloadDoc, openPolyglot,
 import { showMenu, closeMenu } from './menu.js';
 import { initSearch, openSearch, isSearchOpen, closeSearch } from './search.js';
 import { initLost } from './lost-overlay.js';
+import { initWikiHistory, treeMarks } from './wiki-history.js';
 import { initViews, openViews, isViewsOpen, closeViews } from './views.js';
 import { exportSvg, exportPng } from './export.js';
 import { handleLangAction } from './lang-panel.js';
@@ -218,6 +219,7 @@ function requestRender() {
             highlight: state.highlight,
             filterSet: state.filterSet,
             scrub: state.scrub,
+            wikiMarks: tree ? null : treeMarks(state.model),
             pending: state.pending,
             handleDrag: state.handleDrag,
             linkDrag: state.linkDrag,
@@ -1913,6 +1915,8 @@ function onClick(e) {
     if (borEl) { select({ type: 'borrowing', id: borEl.getAttribute('data-borrow-id') }); return; }
     const evEl = e.target.closest?.('[data-event-id]');
     if (evEl) { select({ type: 'event', id: evEl.getAttribute('data-event-id') }); return; }
+    const wikiEl = e.target.closest?.('[data-wiki]');
+    if (wikiEl) { select({ type: 'lang', id: wikiEl.getAttribute('data-wiki') }); return; }
     select(null);
 }
 
@@ -2263,6 +2267,7 @@ async function boot() {
     wireEvents();
     initSearch({ getModel: () => state.model, focusLanguage });
     initLost({ button: document.getElementById('btn-lost'), host: els.viewport });
+    initWikiHistory({ button: document.getElementById('btn-wiki-history'), changed: () => { requestRender(); renderPanelNow(); } });
     initViews({ getModel: () => state.model, getDoc: () => state.doc, focusLanguage, saveDoc: (d) => saveFromUi(d) });
     // Language-engine configuration. Loaded before the first render so a node's
     // language appears immediately rather than popping in a moment later.
