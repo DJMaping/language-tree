@@ -11,11 +11,17 @@
  * Living languages first (the ones opened most), then their ancestors, then the rest; within that, a family at a
  * time per worker, so each worker's world stays on one family. `?warm=0` in the address turns it off (kept in
  * localStorage until `?warm=1`); `warmInfo()` in the console says how far it has got.
+ *
+ * A worker is replaced after a few languages. It keeps every state it worked out (the engine's memory never shrinks),
+ * and left alone one grew past 10 GB in five minutes and crashed the window. What it worked out is in the store, so
+ * the next one reads it back and loses nothing.
  */
 
 import { rustWanted, storeStampFor } from './rust-project.js';
 
 const DELAY_MS = 15000;
+const PER_WORKER = 10;      // languages before a worker is replaced
+const LINGER_MS = 8000;     // an old worker lives this long after its last language: it saves its stores 5 s later
 let timer = null;
 let run = null;          // { serial, workers, queue, done, failed, started, total }
 let serial = 0;
@@ -92,18 +98,27 @@ async function start(model, doc) {
     run = { serial: my, workers: [], queue, done: 0, failed: 0, started: performance.now(), total: queue.length };
     const r = run;
     const n = Math.min(workerCount(), queue.length);
-    for (let i = 0; i < n; i++) {
+    const spawn = (family) => {
         let w;
-        try { w = new Worker(new URL('./rust-warm-worker.js', import.meta.url), { type: 'module' }); } catch { break; }
+        try { w = new Worker(new URL('./rust-warm-worker.js', import.meta.url), { type: 'module' }); } catch { return false; }
         r.workers.push(w);
-        let family = null;
+        let given = 0;
+        const drop = () => { w.terminate(); r.workers = r.workers.filter((x) => x !== w); };
         const next = () => {
             if (run !== r) return;
             // stay on this worker's family while it has languages left, else take the next
             let k = family == null ? -1 : r.queue.findIndex((q) => q.family === family);
             if (k < 0) k = 0;
             const item = r.queue.splice(k, 1)[0];
-            if (!item) { w.terminate(); r.workers = r.workers.filter((x) => x !== w); return; }
+            if (!item) { drop(); return; }
+            // full: put it back and hand over to a fresh worker, once this one has saved what it has
+            if (given >= PER_WORKER) {
+                r.queue.splice(k, 0, item);
+                w.onmessage = null;
+                setTimeout(() => { if (run === r) { drop(); spawn(family); } }, LINGER_MS);
+                return;
+            }
+            given++;
             family = item.family;
             w.postMessage({ id: item.id });
         };
@@ -118,7 +133,9 @@ async function start(model, doc) {
             }
             next();
         };
-        w.onerror = () => { r.failed++; w.terminate(); r.workers = r.workers.filter((x) => x !== w); };
+        w.onerror = () => { r.failed++; drop(); };
         w.postMessage({ doc: plain, rev: model.rev, presentYear });
-    }
+        return true;
+    };
+    for (let i = 0; i < n && spawn(null); i++);
 }
