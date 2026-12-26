@@ -111,23 +111,32 @@ export function fateOf(protoState, st, e) {
  * -> { short, long } each { id, title, medium, en, proto: {sentences, ...}, daughters: [{ id, name, sentences, fates }], summary }
  */
 export function protoTexts(protoState, leaves, say) {
-    const make = (list) => {
+    // the first text of a list the proto can say whole
+    const pick = (list) => {
         for (const t of list) {
             let r;
             try { r = say(protoState, t.en); } catch { continue; }
             if (!r?.sentences?.length || r.missing?.size || r.missing?.length) continue;
-            const concepts = conceptsOf(protoState, r.sentences);
-            const daughters = leaves.map((d) => {
-                let dr = null;
-                try { dr = say(d.state, t.en); } catch { /* none */ }
-                const fates = concepts.map((c) => fateOf(protoState, d.state, c));
-                return { id: d.id, name: d.name, sentences: dr?.sentences ?? [], missing: dr ? [...(dr.missing || [])] : [], fates };
-            });
-            const total = daughters.reduce((a, d) => a + d.fates.length, 0) || 1;
-            const kept = daughters.reduce((a, d) => a + d.fates.filter((f) => f.status === 'kept').length, 0);
-            return { ...t, proto: { sentences: r.sentences, state: protoState }, concepts, daughters, keptShare: kept / total };
+            return { t, r, concepts: conceptsOf(protoState, r.sentences), daughters: [] };
         }
         return null;
     };
-    return { short: make(SHORT_TEXTS), long: make(LONG_TEXTS) };
+    const picked = [pick(SHORT_TEXTS), pick(LONG_TEXTS)];
+    // both texts from one daughter before the next: the translator holds only a few languages at once
+    for (const d of leaves) {
+        for (const p of picked) {
+            if (!p) continue;
+            let dr = null;
+            try { dr = say(d.state, p.t.en); } catch { /* none */ }
+            const fates = p.concepts.map((c) => fateOf(protoState, d.state, c));
+            p.daughters.push({ id: d.id, name: d.name, sentences: dr?.sentences ?? [], missing: dr ? [...(dr.missing || [])] : [], fates });
+        }
+    }
+    const [short, long] = picked.map((p) => {
+        if (!p) return null;
+        const total = p.daughters.reduce((a, d) => a + d.fates.length, 0) || 1;
+        const kept = p.daughters.reduce((a, d) => a + d.fates.filter((f) => f.status === 'kept').length, 0);
+        return { ...p.t, proto: { sentences: p.r.sentences, state: protoState }, concepts: p.concepts, daughters: p.daughters, keptShare: kept / total };
+    });
+    return { short, long };
 }

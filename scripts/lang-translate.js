@@ -14,7 +14,7 @@
 import fs from 'node:fs';
 import { createProject } from '../js/engine/project.js';
 import { familyInputs } from './world.js';
-import { translate, grammarNotes } from '../js/engine/text/translate.js';
+import { translate, grammarNotes } from '../js/rust.js';
 const doc = JSON.parse(fs.readFileSync('data/languages.json', 'utf8'));
 const configs = JSON.parse(fs.readFileSync('data/lang-config.json', 'utf8'));
 const by = new Map(doc.languages.map((l) => [l.id, l]));

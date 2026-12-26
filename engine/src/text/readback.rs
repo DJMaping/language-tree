@@ -142,7 +142,7 @@ pub fn form_index(st: &TState) -> Rc<FormIndex> {
         let list = forms.entry(k).or_default();
         if !list.iter().any(|r| r.entry.id == reading.entry.id && r.cell == reading.cell) { list.push(reading); }
     };
-    let rents: Vec<Rc<REntry>> = st.raw.iter().map(|j| Rc::new(REntry::of(j.clone()))).collect();
+    let rents: Vec<Rc<REntry>> = (0..st.raw.len()).map(|i| Rc::new(REntry::of(st.json(i)))).collect();
     for (i, e) in st.entries.iter().enumerate() {
         if e.retired() || (truthy(e.get("paradigm")) && !marker_entry(e)) || e.form.is_empty() { continue; }
         let base = st.spell_entry(e);
@@ -166,7 +166,7 @@ pub fn form_index(st: &TState) -> Rc<FormIndex> {
         let form = m.form.clone().unwrap();
         let spelling = m.said.as_ref().map(|s| s.spelling.clone()).unwrap_or_default();
         let english = m.english.clone().unwrap_or_else(|| "undefined".into());
-        let mut j = st.raw[mi].clone();
+        let mut j = st.json(mi);
         if let Value::Object(o) = &mut j {
             o.insert("id".into(), json!(format!("month:{}", i + 1)));
             o.insert("gloss".into(), json!(format!("{} ({})", english, m.meaning)));

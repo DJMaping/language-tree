@@ -9,7 +9,7 @@
 
 import { esc } from '../views.js';
 import { projectFor, configFor } from '../lang-project.js';
-import { translate } from '../engine/text/translate.js';
+import { translate } from '../rust.js';
 import { withStress } from '../rust.js';
 import { aiVoiceFor, engineChoice } from '../speech.js';
 

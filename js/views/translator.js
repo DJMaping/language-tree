@@ -11,8 +11,8 @@
 
 import { esc } from '../views.js';
 import { projectFor, configFor, stateAtYear } from '../lang-project.js';
-import { translate, analyseEnglish, grammarNotes } from '../engine/text/translate.js';
-import { readBack } from '../engine/text/readback.js';
+import { translate, analyseEnglish, grammarNotes } from '../rust.js';
+import { readBack } from '../rust.js';
 import { wordsWithNames } from '../engine/text/places.js';
 import { NEGATION, QUESTION } from '../engine/syntax/parameters.js';
 import { loadScripts, scriptOf, writePassage, wordSvg, SCRIPTS_CHANGED } from '../engine/script/use.js';

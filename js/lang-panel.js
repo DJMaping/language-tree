@@ -29,7 +29,7 @@ import { coinArchaicLayer } from './engine/lexicon/toponyms.js';
 import { derive } from './engine/rng.js';
 import { loadScripts, scriptOf, writePassage, wordSvg, forgetScripts, SCRIPTS_CHANGED } from './engine/script/use.js';
 import { shownGloss } from './gloss.js';
-import { translate, grammarNotes } from './engine/text/translate.js';
+import { translate, grammarNotes } from './rust.js';
 import { sayButton } from './speech.js';
 import { sayingsOf } from './engine/lexicon/idioms.js';
 import { markStress } from './engine/phonology/phonotactics.js';

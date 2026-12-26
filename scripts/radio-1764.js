@@ -26,7 +26,7 @@ import crypto from 'crypto';
 import { spawnSync } from 'child_process';
 import { fileURLToPath } from 'url';
 import { stateInWorld } from './world.js';
-import { translate } from '../js/engine/text/translate.js';
+import { translate } from '../js/rust.js';
 import { speak, wav, RATE, withStress } from '../js/rust.js';
 
 const args = process.argv.slice(2).filter((a) => !a.startsWith('--'));

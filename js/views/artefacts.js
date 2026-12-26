@@ -18,7 +18,7 @@ import { loadScripts, scriptOf, SCRIPTS_CHANGED } from '../engine/script/use.js'
 import { writeWord, wordSvg } from '../engine/script/write.js';
 import { readerJson, readerFrom, readName } from '../engine/text/places.js';
 import { spellEntry } from '../engine/phonology/romanise.js';
-import { translate } from '../engine/text/translate.js';
+import { translate } from '../rust.js';
 import { sayButton } from '../speech.js';
 
 let SCRIPTS = null, CURRENCIES = null;

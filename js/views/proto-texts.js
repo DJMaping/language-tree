@@ -11,7 +11,7 @@
 
 import { esc } from '../views.js';
 import { projectFor } from '../lang-project.js';
-import { translate } from '../engine/text/translate.js';
+import { translate } from '../rust.js';
 import { protoTexts } from '../engine/text/proto-texts.js';
 import { sayButton } from '../speech.js';
 

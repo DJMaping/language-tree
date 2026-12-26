@@ -21,7 +21,7 @@ const { hydrate } = await import('../js/engine/script/strokes.js');
 const { writeWord } = await import('../js/engine/script/write.js');
 const { scriptOf, writePassage } = await import('../js/engine/script/use.js');
 const { stateInWorld } = await import('./world.js');
-const { translate, analyseEnglish } = await import('../js/engine/text/translate.js');
+const { translate, analyseEnglish } = await import('../js/rust.js');
 
 let passed = 0, failed = 0;
 function ok(name, cond, detail = '') {
