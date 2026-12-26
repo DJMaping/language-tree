@@ -29,7 +29,7 @@ import { showMenu, closeMenu } from './menu.js';
 import { initSearch, openSearch, isSearchOpen, closeSearch } from './search.js';
 import { initLost } from './lost-overlay.js';
 import { initWikiHistory, treeMarks } from './wiki-history.js';
-import { initViews, openViews, isViewsOpen, closeViews } from './views.js';
+import { initViews, openViews, isViewsOpen, closeViews, parseHash } from './views.js';
 import { exportSvg, exportPng } from './export.js';
 import { handleLangAction } from './lang-panel.js';
 import { SCRIPTS_CHANGED } from './engine/script/use.js';
@@ -175,7 +175,12 @@ function recomputeLayout() {
         : computeLayout(state.model, state.collapsed);
 }
 
+// A phone-width window: the panel is a sheet over the foot of the chart, shut
+// until something is chosen, so the chart is what the app opens on.
+const narrow = window.matchMedia('(max-width: 700px)');
+
 function isPanelCollapsed() {
+    if (narrow.matches) return !state.selection;
     try { return localStorage.getItem(PANEL_KEY) === '1'; } catch { return false; }
 }
 
@@ -309,6 +314,7 @@ async function reload(reason) {
             history.redo.length = 0;
             stopPlay(); // playback's captured year bounds no longer match the doc
         }
+        document.body.classList.toggle('view-only', isViewOnly()); // css hides what only edits
         rebuild();
         if (reason === 'external') setStatus(`Reloaded from disk ${timeNow()}`);
         else if (reason === 'initial') setStatus(isViewOnly() ? 'View-only copy: changes are not saved' : `Loaded ${timeNow()}`);
@@ -840,6 +846,7 @@ function select(sel) {
     if (sel == null) state.selection = null;
     else if (typeof sel === 'string') state.selection = { type: 'lang', id: sel };
     else state.selection = sel;
+    if (narrow.matches) applyPanelCollapsed(!state.selection); // not saved: the desktop's own choice stands
     refreshHighlight();
     requestRender();
     renderPanelNow();
@@ -1510,6 +1517,8 @@ function finishLink(fromId) {
 
 let gesture = null;
 let suppressClick = false;
+// Fingers on the chart, for pinch zoom: pointerId -> last client position.
+const touches = new Map();
 // Manual double-click detection: native `dblclick` fires unreliably once a
 // pointer has been captured (setPointerCapture on the box gesture), so we time
 // two stationary taps on the same box ourselves.
@@ -1568,6 +1577,16 @@ function onPointerDown(e) {
     // a box or its ● handle is direct manipulation (move in time / branch).
     if (e.button !== 0) return;
     closeMenu();
+    if (e.pointerType === 'touch') {
+        if (e.isPrimary) touches.clear(); // a lost pointerup must not leave a ghost finger
+        touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (touches.size === 2) { startPinch(); els.svg.setPointerCapture(e.pointerId); return; }
+        if (touches.size > 2) return;
+    }
+    // A finger scrolls the chart wherever it lands. Dragging a box would move a
+    // language in time and save it, which a swipe must never do.
+    // A view-only copy has nothing to save, so a mouse drag pans there too.
+    const finger = e.pointerType === 'touch' || isViewOnly();
 
     const scrubEl = e.target.closest?.('[data-scrub]');
     const handleEl = e.target.closest?.('.branch-handle');
@@ -1582,6 +1601,8 @@ function onPointerDown(e) {
     if (linkHandleEl && !state.linkInto && !state.reparentFrom) {
         const { px, py } = vpPoint(e);
         gesture = { type: 'link-handle', toId: linkHandleEl.getAttribute('data-link-handle'), moved: false, startX: px, startY: py };
+    } else if (finger && !state.linkInto && !state.reparentFrom && !state.pending && !e.target.closest?.('[data-collapse]')) {
+        gesture = { type: 'pan', lastX: e.clientX, lastY: e.clientY, dist: 0, tapId: boxEl?.getAttribute('data-id') ?? null };
     } else if (handleEl && !state.linkInto && !state.reparentFrom) {
         const { px, py } = vpPoint(e);
         gesture = { type: 'handle', parentId: handleEl.getAttribute('data-handle'), moved: false, startX: px, startY: py };
@@ -1608,7 +1629,27 @@ function onPointerDown(e) {
     els.svg.setPointerCapture(e.pointerId);
 }
 
+function startPinch() {
+    // whatever the first finger had started is dropped, unsaved
+    state.drag = state.handleDrag = state.linkDrag = state.marquee = state.reorder = state.reparent = null;
+    hideReadout();
+    const [a, b] = [...touches.values()];
+    gesture = { type: 'pinch', dist: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+}
+
 function onPointerMove(e) {
+    if (touches.has(e.pointerId)) touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (gesture?.type === 'pinch') {
+        if (touches.size < 2) return;
+        const [a, b] = [...touches.values()];
+        const dist = Math.hypot(a.x - b.x, a.y - b.y), x = (a.x + b.x) / 2, y = (a.y + b.y) / 2;
+        const v = isTree() ? state.treeView : state.view;
+        v.panX += x - gesture.x; v.panY += y - gesture.y;
+        const r = els.viewport.getBoundingClientRect();
+        if (gesture.dist > 0 && dist > 0) zoomChart(x - r.left, y - r.top, dist / gesture.dist);
+        Object.assign(gesture, { dist, x, y });
+        return;
+    }
     if (!gesture) {
         const handleEl = e.target.closest?.('.branch-handle');
         const boxEl = e.target.closest?.('[data-id]');
@@ -1729,6 +1770,14 @@ function onPointerMove(e) {
 }
 
 async function onPointerUp(e) {
+    touches.delete(e.pointerId);
+    if (gesture?.type === 'pinch') {
+        // the finger still down goes on panning
+        const left = [...touches.values()][0];
+        gesture = left ? { type: 'pan', lastX: left.x, lastY: left.y, dist: 9, moved: true } : null;
+        suppressClick = !left;
+        return;
+    }
     if (!gesture) return;
     const g = gesture;
     gesture = null;
@@ -1740,6 +1789,13 @@ async function onPointerUp(e) {
     if (g.moved) suppressClick = true;
 
     if (g.type === 'scrub') { suppressClick = true; return; }
+
+    if (g.type === 'pan' && g.tapId && !g.moved) {
+        suppressClick = true; // chosen here; the capture hides the box from the click
+        clearMulti();
+        select({ type: 'lang', id: g.tapId });
+        return;
+    }
 
     if (g.type === 'marquee') {
         state.marquee = null;
@@ -2005,6 +2061,28 @@ function openCanvasMenu(cx, cy, year, px) {
 
 // --- events --------------------------------------------------------------
 
+/** Zoom the chart by `factor`, holding the point (px, py) of the viewport still. */
+function zoomChart(px, py, factor) {
+    if (isTree()) {
+        // Uniform zoom anchored on the point.
+        const tv = state.treeView;
+        const wx = (px - tv.panX) / tv.scale, wy = (py - tv.panY) / tv.scale;
+        tv.scale = clamp(tv.scale * factor, TREE_ZOOM_MIN, TREE_ZOOM_MAX);
+        tv.panX = px - wx * tv.scale;
+        tv.panY = py - wy * tv.scale;
+    } else {
+        const v = state.view;
+        const yearUnder = (py - v.panY) / yScaleNow();
+        const wxUnder = screenXToWorld(px);
+        v.pxPerYear = clamp(v.pxPerYear * factor, zoomFloor(), ZOOM_MAX);
+        v.panY = py - yearUnder * yScaleNow();
+        // Horizontal packing rescales with the zoom (boxScaleNow); re-anchor
+        // panX so the column under the point stays put, not the left gutter.
+        v.panX = px - GUTTER_W - (wxUnder - GUTTER_W) * boxScaleNow();
+    }
+    clampView(); persistViewSoon(); requestRender();
+}
+
 function wireEvents() {
     // Wheel: zoom the time axis anchored on the cursor (flight-cities-editor
     // formula, retargeted to pxPerYear); Shift or sideways delta pans X.
@@ -2015,33 +2093,12 @@ function wireEvents() {
         e.preventDefault();
         const r = els.viewport.getBoundingClientRect();
         const px = e.clientX - r.left, py = e.clientY - r.top;
-        if (isTree()) {
-            const tv = state.treeView;
-            if (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
-                tv.panX -= (e.deltaX || e.deltaY);
-            } else {
-                // Uniform zoom anchored on the cursor.
-                const wx = (px - tv.panX) / tv.scale, wy = (py - tv.panY) / tv.scale;
-                tv.scale = clamp(tv.scale * (e.deltaY < 0 ? 1.2 : 1 / 1.2), TREE_ZOOM_MIN, TREE_ZOOM_MAX);
-                tv.panX = px - wx * tv.scale;
-                tv.panY = py - wy * tv.scale;
-            }
+        if (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+            (isTree() ? state.treeView : state.view).panX -= (e.deltaX || e.deltaY);
             clampView(); persistViewSoon(); requestRender();
             return;
         }
-        if (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
-            state.view.panX -= (e.deltaX || e.deltaY);
-        } else {
-            const v = state.view;
-            const yearUnder = (py - v.panY) / yScaleNow();
-            const wxUnder = screenXToWorld(px);
-            v.pxPerYear = clamp(v.pxPerYear * (e.deltaY < 0 ? 1.2 : 1 / 1.2), zoomFloor(), ZOOM_MAX);
-            v.panY = py - yearUnder * yScaleNow();
-            // Horizontal packing rescales with the zoom (boxScaleNow); re-anchor
-            // panX so the column under the cursor stays put, not the left gutter.
-            v.panX = px - GUTTER_W - (wxUnder - GUTTER_W) * boxScaleNow();
-        }
-        clampView(); persistViewSoon(); requestRender();
+        zoomChart(px, py, e.deltaY < 0 ? 1.2 : 1 / 1.2);
     }, { passive: false });
 
     els.svg.addEventListener('pointerdown', onPointerDown);
@@ -2285,16 +2342,14 @@ boot();
  * own state; numbers and booleans are read as such.
  */
 (function openFromHash() {
-    const m = /^#views\/([\w-]+)(?:\?(.*))?$/.exec(location.hash);
-    if (!m) return;
-    const set = {};
-    for (const [k, v] of new URLSearchParams(m[2] || '')) set[k] = /^-?\d+$/.test(v) ? +v : v === 'true' ? true : v === 'false' ? false : v;
+    const at = parseHash(location.hash);
+    if (!at) return;
     // the app boots first (the chart, the yearly maps): keep trying for a minute, and a throw before it has booted is no error
     let tries = 0;
     const tick = () => {
         // not before the chart is in (a view opened sooner says "the chart has not loaded yet" and stays so)
         if (!state.model) { if (++tries < 400) setTimeout(tick, 300); return; }
-        try { openViews(m[1], set); } catch { /* not booted yet */ }
+        try { openViews(at.tab, at.set); } catch { /* not booted yet */ }
         if (!document.querySelector('.views-window') && ++tries < 200) setTimeout(tick, 300);
     };
     setTimeout(tick, 600);

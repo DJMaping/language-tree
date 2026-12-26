@@ -17,6 +17,8 @@
 
 import { voice, setVoice, speed, setSpeed, engineChoice, setEngine } from './speech.js';
 import { render as renderMap } from './views/map.js';
+import { render as renderCountry } from './views/countries.js';
+import { render as renderCompare } from './views/compare.js';
 import { render as renderTypology } from './views/typology.js';
 import { render as renderFamilies } from './views/families.js';
 import { render as renderRelatedness } from './views/relatedness.js';
@@ -97,6 +99,7 @@ const GROUP_ABOUT = {
 
 export const TABS = [
     { id: 'history', label: 'Through time', group: 'Maps', render: renderHistory, needs: ['views'], about: 'What people spoke, century by century from the history simulation, and who ruled, from DJ\u2019s yearly civilisation maps.' },
+    { id: 'country', label: 'Countries', group: 'Maps', render: renderCountry, needs: ['shapes', 'atlas', 'views'], about: 'A page for each country: who speaks what, words to hear, cities, money, neighbours and history.' },
     { id: 'map', label: 'Language map', group: 'Maps', render: renderMap, needs: ['shapes', 'atlas'], about: 'Who speaks what in each country in 1765, and its chief cities in its own language.' },
     { id: 'typology', label: 'Typology maps', group: 'Maps', render: renderTypology, needs: ['shapes', 'atlas', 'views', 'earthShapes', 'earth', 'measures', 'earthMeasures'], about: 'Word order, cases, tone, number bases, colour words, speech speed, kinship and more across Andah, with Earth beneath on the same scale.' },
     { id: 'climate', label: 'Sounds and climate', group: 'Maps', render: renderClimate, needs: ['shapes', 'atlas', 'views', 'measures'], about: 'Whether hot, dry and cold lands sound different, as some claim of Earth.' },
@@ -111,6 +114,7 @@ export const TABS = [
     { id: 'placelayers', label: 'Place-name layers', group: 'Words & names', render: renderPlaceLayers, needs: ['shapes'], about: 'Every town\u2019s 1765 name and where it came from: its own language, an older people it was taken over from, or a ghost from a language now lost.' },
     { id: 'eras', label: 'Era snapshots', group: 'Maps', render: renderEras, needs: [], about: 'The languages and families of any year, and a few of their words as they then stood.' },
     { id: 'families', label: 'Families', group: 'Families', render: renderFamilies, needs: ['views'], about: 'Every family side by side: speakers, languages living and dead, and its character.' },
+    { id: 'compare', label: 'Compare two', group: 'Families', render: renderCompare, needs: ['views'], about: 'Any two languages side by side: when they parted, what they still share, grammar, sounds and words.' },
     { id: 'relatedness', label: 'Measured relatedness', group: 'Families', render: renderRelatedness, needs: ['views'], about: 'What the words say about who is related to whom, beside the tree as drawn.' },
     { id: 'distances', label: 'Distance plots', group: 'Families', render: renderDistances, needs: ['views'], about: 'The languages placed by how alike their words are, and the network of their splits.' },
     { id: 'shapes', label: 'Tree shapes', group: 'Families', render: renderShapes, needs: [], about: 'A family drawn as a radial tree, a sunburst and a treemap of its speakers.' },
@@ -262,24 +266,68 @@ export function initViews(appApi) {
     host = document.getElementById('views');
     host.addEventListener('click', (e) => {
         const tab = e.target.closest('[data-view-tab]');
-        if (tab) { current = tab.getAttribute('data-view-tab'); draw(); return; }
+        if (tab) { current = tab.getAttribute('data-view-tab'); remember(); draw(); return; }
+        if (e.target.closest('[data-view-back]')) { window.history.back(); return; }
         if (e.target.closest('[data-view-close]')) { closeViews(); return; }
         const go = e.target.closest('[data-focus-lang]');
         if (go) { const id = go.getAttribute('data-focus-lang'); closeViews(); app.focusLanguage(id); }
     });
+    // Back and forward (the browser's, a phone's gesture, or the ← in the bar)
+    // walk the views visited, out to the chart and in again.
+    window.addEventListener('popstate', () => {
+        const at = parseHash(location.hash);
+        if (!at) { host.hidden = true; return; }
+        apply(at.tab, at.set);
+        host.hidden = false;
+        draw();
+    });
+}
+
+/**
+ * A view's address, #views/<tab>?key=value&...: the keys are the view's own
+ * state, numbers and booleans read as such. null for any other address.
+ */
+export function parseHash(hash) {
+    const m = /^#views\/([\w-]+)(?:\?(.*))?$/.exec(hash);
+    if (!m) return null;
+    const set = {};
+    for (const [k, v] of new URLSearchParams(m[2] || '')) set[k] = /^-?\d+$/.test(v) ? +v : v === 'true' ? true : v === 'false' ? false : v;
+    return { tab: m[1], set };
+}
+
+function apply(tab, set) {
+    if (tab) current = tab;
+    if (tab && set) Object.assign((tabState[tab] ??= {}), set);
+    if (set?.lang && SHARES_LANG.has(tab)) sharedLang = set.lang;
+}
+
+/** How many steps into the views this browser history entry is; 0 is the chart. */
+const depth = () => window.history.state?.views ?? 0;
+
+/** Add the view now showing to the browser's history. */
+function remember() {
+    const lang = SHARES_LANG.has(current) ? sharedLang ?? tabState[current]?.lang : null;
+    const country = current === 'country' ? tabState.country?.country : null;
+    const query = lang ? `?lang=${encodeURIComponent(lang)}` : country != null ? `?country=${encodeURIComponent(country)}` : '';
+    const url = `#views/${current}${query}`;
+    if (location.hash !== url) window.history.pushState({ views: depth() + 1 }, '', url);
 }
 
 export const isViewsOpen = () => !!host && !host.hidden;
 /** Open the Views window, optionally at a view with some of its state set (e.g. { find: languageId }). */
 export function openViews(tab, set = null) {
     if (!host) return;
-    if (tab) current = tab;
-    if (tab && set) Object.assign((tabState[tab] ??= {}), set);
-    if (set?.lang && SHARES_LANG.has(tab)) sharedLang = set.lang;
+    apply(tab, set);
     host.hidden = false;
+    remember();
     draw();
 }
-export function closeViews() { if (host) host.hidden = true; }
+export function closeViews() {
+    if (!host || host.hidden) return;
+    host.hidden = true;
+    // a new step, so Back returns to the view just left
+    if (parseHash(location.hash)) window.history.pushState(null, '', location.pathname + location.search);
+}
 
 /** The All views page: every group with what it is for, and each view with what it shows. */
 function renderHome(body) {
@@ -300,11 +348,13 @@ function renderHome(body) {
     if (!q) setTimeout(() => find.focus(), 0);
 }
 
+const backButton = () => (depth() > 1 ? '<button class="btn btn-icon" data-view-back title="Back to the view before" aria-label="Back">←</button>' : '');
+
 async function draw() {
     if (current === 'home') {
         host.innerHTML = `<div class="views-window">
       <div class="views-bar">
-        <b class="views-title">Views</b>
+        ${backButton()}<b class="views-title">Views</b>
         <button class="views-group on" data-view-tab="home">All views</button>
         ${GROUPS.map((g) => `<button class="views-group" data-view-tab="${lastInGroup[g] ?? TABS.find((t) => t.group === g).id}">${esc(g)}</button>`).join('')}
         <span class="views-stamp"></span>
@@ -319,7 +369,7 @@ async function draw() {
     lastInGroup[tab.group] = tab.id;
     host.innerHTML = `<div class="views-window">
       <div class="views-bar">
-        <b class="views-title">Views</b>
+        ${backButton()}<b class="views-title">Views</b>
         <button class="views-group" data-view-tab="home" title="Every view, with what it shows">All views</button>
         ${GROUPS.map((g) => `<button class="views-group${g === tab.group ? ' on' : ''}" data-view-tab="${lastInGroup[g] ?? TABS.find((t) => t.group === g).id}">${esc(g)}</button>`).join('')}
         <span class="views-stamp" id="views-stamp"></span>
