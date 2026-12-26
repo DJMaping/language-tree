@@ -138,7 +138,7 @@ const CONTACT_PARAMS = [
 ];
 const CONTACT_LABEL = {
     demonstrative: '"this" and "that" now stand', numeral: 'numerals now stand', polar: 'yes-no questions now marked',
-    adjective: 'adjectives now stand', question: 'the question particle now stands', genitive: 'the possessor now stands',
+    adjective: 'adjectives now stand', question: 'question words now stand', genitive: 'the possessor now stands',
     negation: '"not" now stands', comparative: 'comparison now built', adposition: 'adpositions now stand', relative: 'relative clauses now stand',
 };
 const CONTACT_ANALOGUE = {
@@ -314,6 +314,29 @@ export function planSyntaxChange(parentState, childCases, rng, { from, to, rate 
         current = { ...current, order: 'SVO', headFinal: false };
     }
 
+    // ── 1f. Object after the verb: SOV to SVO ──────────────────────────────
+    /**
+     * The commonest change of basic order on Earth (Gell-Mann and Ruhlen
+     * 2011): Latin to Romance, Old English to English, Old Chinese's heirs.
+     * Heavy and focused objects are put after the verb until that is the
+     * usual place, sooner where no case endings say which noun is which.
+     * Without it an SOV proto's whole family stayed SOV for five thousand
+     * years: 75% of Andah against WALS 81A's 41%. Its own stream.
+     */
+    if (current.order === 'SOV' && !events.some((e) => e.parameter === 'order')
+        && derive(rng.seedLabel, 'object-after-verb').bool(Math.min(0.6, ((childCases?.share ?? 0) < 0.5 ? 0.12 : 0.04) * (span / 1000) * rate))) {
+        events.push({
+            year: at(0.6),
+            parameter: 'order',
+            from: 'SOV',
+            to: 'SVO',
+            cause: 'object-postposing',
+            note: 'heavy and newly mentioned objects were put after the verb until that became their usual place',
+            analogue: 'Latin was verb-last and its descendants put the object after the verb; Old English moved the same way',
+        });
+        current = { ...current, order: 'SVO', headFinal: false };
+    }
+
     // ── 1c. Jespersen's cycle, and the question ────────────────────────────
     /**
      * Negation renews itself in a cycle (Jespersen 1917): a particle before
@@ -457,11 +480,14 @@ export function planSyntaxChange(parentState, childCases, rng, { from, to, rate 
         const expected = hf ? spec.ov : spec.vo, other = hf ? spec.vo : spec.ov;
         const usual = has === expected ? harmonicP(spec, hf) : 1 - harmonicP(spec, hf);
         // where an order can stand both ways for a while, a change starts there (below)
-        moves.push({ key, has, to: spec.mixed ? 'mixed' : has === expected ? other : expected, toward: has === expected ? other : expected, realign: has !== expected, p: (1 - usual) * 0.30 * (span / 1000) * rate });
+        moves.push({ key, has, to: spec.mixed ? 'mixed' : has === expected ? other : expected, toward: has === expected ? other : expected, realign: has !== expected, clash: has !== expected && usual < 0.25, p: (1 - usual) * 0.30 * (usual < 0.25 ? 4 : 1) * (span / 1000) * rate });
     }
     moves.sort((a, b) => b.p - a.p);
+    let realigned = 0;
     for (const m of moves) {
-        if (!rng.bool(Math.min(0.5, m.p))) continue;
+        // a second move only for an order that all but never goes with this word order, as after a change of it
+        if (realigned && !m.clash) continue;
+        if (!rng.bool(Math.min(m.clash ? 0.85 : 0.5, m.p))) continue;
         const label = CORRELATES[m.key].label;
         events.push({
             year: at(0.3 + rng.next() * 0.6),
@@ -477,10 +503,10 @@ export function planSyntaxChange(parentState, childCases, rng, { from, to, rate 
             analogue: m.to === 'mixed' ? 'Latin adjectives and possessors stood on either side of the noun; Romance settled them after it' : CORRELATES[m.key].note,
         });
         current = { ...current, [m.key]: m.to, ...(m.to === 'mixed' ? { [`${m.key}Was`]: m.has } : {}) };
-        // At most one realignment per edge. They are separate historical events
-        // and bundling them would reproduce exactly the "everything flips at
-        // once" picture that the whole module exists to avoid.
-        break;
+        // One ordinary realignment per edge, two where an order clashes. They are separate historical
+        // events and bundling them would reproduce exactly the "everything flips at once" picture that
+        // the whole module exists to avoid.
+        if (++realigned >= 2) break;
     }
 
     /**
@@ -497,9 +523,13 @@ export function planSyntaxChange(parentState, childCases, rng, { from, to, rate 
     for (const [key, spec] of Object.entries(CORRELATES)) {
         if (current[key] !== 'mixed' || !spec.mixed) continue;
         const P = harmonicP(spec, hf);
-        const r = 0.5 * 2 * 0.30 * P * (1 - P) * ((1 - spec.mixed) / spec.mixed) * rate;
+        // but where the old order was the odd one out for this word order, it is on its way out: it
+        // settles sooner and mostly for the harmonic one (or half a world's adpositions stayed in two minds)
+        const expected = hf ? spec.ov : spec.vo;
+        const leaving = current[`${key}Was`] !== undefined && current[`${key}Was`] !== expected;
+        const r = 0.5 * 2 * 0.30 * P * (1 - P) * ((1 - spec.mixed) / spec.mixed) * (leaving ? 3 : 1) * rate;
         if (!rng.bool(1 - Math.exp(-r * (span / 1000)))) continue;
-        const to = rng.bool(0.5) ? spec.ov : spec.vo;
+        const to = leaving ? (rng.bool(0.9) ? expected : hf ? spec.vo : spec.ov) : rng.bool(0.5) ? spec.ov : spec.vo;
         const was = orderOf(current, key);
         events.push({
             year: at(0.5 + rng.next() * 0.45),

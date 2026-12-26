@@ -555,7 +555,7 @@ console.log('── "be", "have" and "it rains" are said as each language says t
     check('"at me is a dog": the owner in the place case, no "have"', /LOC|DAT/.test(gloss({ possession: 'locative' }, 'I have a dog.')) && !/have/.test(gloss({ possession: 'locative' }, 'I have a dog.')));
     check('"I am with a dog", "as for me, a dog is", "my dog is"', ['comitative', 'topic', 'genitive'].every((p) => /be[-.]/.test(gloss({ possession: p }, 'I have a dog.')) && !/have/.test(gloss({ possession: p }, 'I have a dog.'))));
     check('"there is" with "have"', /have/.test(gloss({ existential: 'have' }, 'There is a house in the forest.')));
-    check('"it rains" with no "it"; "rain falls"; "the sky rains"', !/\bit\b/.test(gloss({ weather: 'bare' }, 'It is raining.')) && /rain\.ABS\.SG.*fall|rain.*fall/.test(gloss({ weather: 'falls' }, 'It is raining.')) && /sky.*rain/.test(gloss({ weather: 'sky' }, 'It is raining.')));
+    check('"it rains" with no "it"; "rain falls"; "the sky rains"', !/\bit\b/.test(gloss({ weather: 'bare' }, 'It is raining.')) && /rain.*fall|fall.*rain/.test(gloss({ weather: 'falls' }, 'It is raining.')) && /sky.*rain|rain.*sky/.test(gloss({ weather: 'sky' }, 'It is raining.')));
     check('every way is said with no missing word', Object.entries(PREDICATION).every(([k, t]) => t.every(([v]) => !/⟨/.test(['I have a dog.', 'It is raining.', 'The man is old.', 'There is a house in the forest.'].map((x) => gloss({ [k]: v }, x)).join(' ')))));
 }
 

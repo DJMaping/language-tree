@@ -77,7 +77,7 @@ export const CORRELATES = {
         note: 'The strongest correlate there is. Japanese and Turkish are postpositional, English and Thai prepositional. Persian is the well-known exception.',
     },
     genitive: {
-        ov: 'GenN', vo: 'NGen', strength: 0.80, p: { ov: 0.9, vo: 0.68 }, mixed: 0.08,
+        ov: 'GenN', vo: 'NGen', strength: 0.80, p: { ov: 0.94, vo: 0.77 }, mixed: 0.08,
         label: 'possessor and noun',
         note: 'Turkish "adam-ın ev-i" (man-GEN house-his) against French "la maison de l\'homme".',
     },
@@ -87,24 +87,24 @@ export const CORRELATES = {
         note: 'Japanese puts the clause first; English puts it second. Mandarin is SVO and puts it first, which is the standard counterexample.',
     },
     complementiser: {
-        ov: 'final', vo: 'initial', strength: 0.88,
+        ov: 'final', vo: 'initial', strength: 0.88, p: { ov: 0.68, vo: 0.99 },
         label: 'complementiser',
         note: 'Japanese "to" and Korean "-ko" close the clause; English "that" and Arabic "anna" open it.',
     },
     auxiliary: {
-        ov: 'VAux', vo: 'AuxV', strength: 0.85,
+        ov: 'VAux', vo: 'AuxV', strength: 0.85, p: { ov: 0.9, vo: 0.9 },
         label: 'auxiliary and verb',
         note: 'Auxiliaries pattern with the verb they govern, which is why they end up as suffixes in head-final languages and as particles in head-initial ones.',
     },
     comparative: {
-        ov: 'standard-marker-adjective', vo: 'adjective-marker-standard', strength: 0.76,
+        ov: 'standard-marker-adjective', vo: 'adjective-marker-standard', strength: 0.76, p: { ov: 0.95, vo: 0.97 },
         label: 'comparative',
         note: 'Japanese "Tokyo yori ookii" (Tokyo than big) against English "bigger than Tokyo".',
     },
     question: {
-        ov: 'final', vo: 'initial', strength: 0.70,
-        label: 'question particle',
-        note: 'Japanese "ka" and Mandarin "ma" close the sentence; polar question markers in head-initial languages tend to open it.',
+        ov: 'final', vo: 'initial', strength: 0.70, p: { ov: 0.81, vo: 0.38 },
+        label: 'question words',
+        note: 'WALS 93A: verb-final languages nearly all leave "what" where the answer would stand (Japanese); about two in five verb-object languages move it to the front (English).',
     },
     manner: {
         ov: 'AdvV', vo: 'VAdv', strength: 0.66,

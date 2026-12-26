@@ -182,7 +182,17 @@ pub fn area_changes(syntax: Option<&Map<String, Value>>, area: Option<&Value>, f
     // an area's way comes after anything the family had already done with that choice
     let year = |key: &str| done.iter().filter(|c| c.get("parameter").and_then(|p| p.as_str()) == Some(key))
         .filter_map(|c| c.get("year").and_then(|y| y.as_f64())).fold(jsmath::max(since, from), jsmath::max);
-    area.iter().filter(|(k, v)| k.as_str() != "since" && k.as_str() != "headFinal" && syntax.get(k.as_str()) != Some(v)).map(|(k, v)| {
+    let mut wanted = area.clone();
+    // verb before object all but rules out "that" closing its clause or "than" after the standard (Dryer; Greenberg 22)
+    if area.get("order").and_then(|o| o.as_str()).is_some_and(|o| o.starts_with('V') || o == "SVO") {
+        let has = |k: &str| syntax.get(k).and_then(|v| v.as_str()).map(str::to_owned);
+        if has("complementiser").as_deref() == Some("final") { wanted.insert("complementiser".into(), json!("initial")); }
+        if has("comparative").as_deref() == Some("standard-marker-adjective") { wanted.insert("comparative".into(), json!("adjective-marker-standard")); }
+    }
+    // nor does contact easily give a verb-object language postpositions, or the reverse (WALS 85A by 83A: 8% and 3%)
+    let vo = wanted.get("order").or_else(|| syntax.get("order")).and_then(|o| o.as_str()).is_some_and(|o| o.starts_with('V') || o == "SVO");
+    if wanted.get("adposition").and_then(|v| v.as_str()) == Some(if vo { "postposition" } else { "preposition" }) { wanted.remove("adposition"); }
+    wanted.iter().filter(|(k, v)| k.as_str() != "since" && k.as_str() != "headFinal" && syntax.get(k.as_str()) != Some(v)).map(|(k, v)| {
         let mut e = Map::new();
         e.insert("year".into(), json!(year(k)));
         e.insert("parameter".into(), json!(k));
