@@ -1003,6 +1003,7 @@ kbd {
 .views-empty { padding: 30px; color: var(--muted); }
 .views-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 8px; }
 .views-controls .hint { flex-basis: 100%; }
+.views-controls label, .views-controls select { max-width: 100%; min-width: 0; }
 .views-split { display: flex; gap: 14px; align-items: flex-start; }
 .views-main { flex: 3; min-width: 0; }
 .views-side { flex: 1; min-width: 240px; max-height: 76vh; overflow: auto; border-left: 1px solid var(--border-soft); padding-left: 12px; }
@@ -1543,6 +1544,10 @@ kbd { font: 600 10.5px/1 var(--sans); color: var(--muted); background: #2a2d33; 
 .pf-core { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 2px 12px; }
 .pf-w { display: inline-block; margin-right: 4px; vertical-align: middle; color: var(--text); }
 .pf-sent { margin: 6px 0; }
+.pf-lines { color: var(--text); margin-bottom: 2px; }
+.pf-lines svg { display: block; max-width: 100%; height: auto; }
+.pf-rtl svg { margin-left: auto; }
+.pf-columns { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 6px; }
 
 /* Word biography */
 .wb-head { margin: 4px 0 6px; font-size: 15px; }
@@ -1775,7 +1780,8 @@ kbd { font: 600 10.5px/1 var(--sans); color: var(--muted); background: #2a2d33; 
     .views-cols, .pf-cols, .wb-cols, .ca-cols { grid-template-columns: minmax(0, 1fr); }
     .views-home-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .views-card { padding: 10px; }
-    .views-table { display: block; overflow-x: auto; }
+    .views-table, table.ipa-c, table.ty-compare { display: block; overflow-x: auto; }
+    .word-row { flex-wrap: wrap; }
     .hist-time input[type=range], #sp-year { min-width: 140px; }
     /* under 16px, a phone zooms the whole page on a tap */
     input[type="text"], input[type="search"], input[type="number"], input:not([type]), select, textarea { font-size: 16px !important; max-width: 100%; }

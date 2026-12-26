@@ -20,6 +20,14 @@ import { languagePlaces } from './places.js';
 import { sayButton } from '../speech.js';
 import { translate, grammarNotes } from '../engine/text/translate.js';
 import { wordsWithNames } from '../engine/text/places.js';
+import { setLines } from './texts.js';
+
+/** A written sentence broken into lines that fit the window: a long one set on one line runs far off a phone. */
+function lined(stage, words, size) {
+    const vertical = stage.direction === 'ttb', rtl = stage.direction === 'rtl';
+    const run = vertical ? 320 : Math.max(240, Math.min(900, window.innerWidth - 60));
+    return `<div class="pf-lines${vertical ? ' pf-columns' : rtl ? ' pf-rtl' : ''}">${setLines(stage, words, size, run).map((l) => l.s).join('')}</div>`;
+}
 
 let SCRIPTS = null;
 window.addEventListener(SCRIPTS_CHANGED, () => { SCRIPTS = null; });
@@ -133,7 +141,7 @@ function sheetHtml(lang, model, presentYear, familyOf) {
     // a few sentences, written too
     const sentences = SENTENCES.slice(0, 4).map((s) => { try { return renderSentence(st, s); } catch { return null; } }).filter(Boolean).map((r) => {
         let written = '';
-        if (sc) { try { const w = writePassage(sc.stage, st, r.words); if (w.length) written = `<div class="pf-w">${wordSvg(sc.stage, w, 22)}</div>`; } catch { /* left out */ } }
+        if (sc) { try { const w = writePassage(sc.stage, st, r.words); if (w.length) written = lined(sc.stage, w, 22); } catch { /* left out */ } }
         return `<div class="pf-sent">${written}<b>${esc(r.spelling)}</b> <span class="ipa">/${esc(r.ipa)}/</span> ${sayButton(r.ipa, 'Hear it', st)}<br><span class="hint">${esc(r.english)}</span></div>`;
     });
 
@@ -143,7 +151,7 @@ function sheetHtml(lang, model, presentYear, familyOf) {
         try { x = translate(st, english).sentences[0]; } catch { return ''; }
         if (!x) return '';
         let written = '';
-        if (sc) { try { const w = writePassage(sc.stage, st, wordsWithNames(st, x.words)); if (w.length) written = `<div class="pf-w">${wordSvg(sc.stage, w, 18)}</div>`; } catch { /* left out */ } }
+        if (sc) { try { const w = writePassage(sc.stage, st, wordsWithNames(st, x.words)); if (w.length) written = lined(sc.stage, w, 18); } catch { /* left out */ } }
         return `<div class="pf-sent">${written}<b>${esc(x.spelling)}</b> ${sayButton(`${x.ipa}${x.spelling.endsWith('?') ? '?' : ''}`, 'Hear it', st)} <span class="hint">${esc(english)}</span></div>`;
     });
 
@@ -227,7 +235,7 @@ function printSheet(sheet, name) {
         .pf-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}.pf-signs{display:flex;flex-wrap:wrap;gap:4px}
         .pf-sign{display:inline-flex;flex-direction:column;align-items:center;width:34px}.pf-sign small{font-size:9px}
         .pf-core{display:grid;grid-template-columns:repeat(4,1fr);gap:2px 10px}.pf-w{display:inline-block;margin-right:4px;vertical-align:middle}
-        .pf-sent{margin:4px 0}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:2px 4px;text-align:left}
+        .pf-sent{margin:4px 0}.pf-lines svg{display:block;max-width:100%;height:auto}.pf-rtl svg{margin-left:auto}.pf-columns{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:6px}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:2px 4px;text-align:left}
         svg{color:#111;fill:currentColor}button{display:none}
       </style>${sheet.innerHTML}`);
     w.document.close();

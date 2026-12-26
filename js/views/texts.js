@@ -70,7 +70,7 @@ export function namesFor(gaz, model, langId, country) {
 }
 
 /** Lines of written words, each no longer than `run`, as the inscriptions set them. */
-function setLines(stage, words, size, run) {
+export function setLines(stage, words, size, run) {
     const vertical = stage.direction === 'ttb';
     const lines = [];
     let cur = [], len = 0;
