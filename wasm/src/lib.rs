@@ -520,6 +520,24 @@ pub fn call(name: &str, a: &Value) -> Result<Value, String> {
             let name = (0..6).find_map(|_| andah_engine::lexicon::names::generate_name(&st, &mut rng, a["kind"].as_str(), None));
             name.map_or(Value::Null, |n| json!({ "spelling": n.spelling, "ipa": n.ipa, "gloss": n.gloss }))
         }
+        // the command-line name tools (scripts/lang-names.js), by language id
+        "names.many" => {
+            let seed: Vec<&str> = a["seed"].as_array().ok_or("names.many: seed")?.iter().filter_map(|x| x.as_str()).collect();
+            let made = world_names::generated(&*world()?, str_of(a, "id")?, &seed, num_of(a, "count")?, a["kind"].as_str())?;
+            Value::Array(made.iter().map(|n| json!({ "spelling": n.spelling, "ipa": n.ipa, "etymology": n.etymology })).collect())
+        }
+        "names.coined" => {
+            let seed: Vec<&str> = a["seed"].as_array().ok_or("names.coined: seed")?.iter().filter_map(|x| x.as_str()).collect();
+            let made = world_names::coined(&*world()?, str_of(a, "id")?, str_of(a, "ancestor")?, &seed, num_of(a, "count")? as usize, a["kind"].as_str())?;
+            Value::Array(made.iter().map(|n| json!({ "spelling": n.spelling, "ipa": n.ipa, "coinedForm": andah_engine::features::word_to_ipa(&n.coined.form),
+                "etymology": n.coined.etymology, "steps": n.steps.iter().map(|s| s.to.clone()).collect::<Vec<_>>(), "opaque": n.opaque })).collect())
+        }
+        "names.identify" => {
+            let ids: Vec<String> = a["ids"].as_array().ok_or("names.identify: ids")?.iter().filter_map(|x| x.as_str().map(String::from)).collect();
+            let ranked = world_names::identify(&*world()?, str_of(a, "text")?, &ids)?;
+            Value::Array(ranked.iter().map(|r| json!({ "name": r.name, "score": r.score.score, "ipa": r.score.ipa, "reasons": r.score.reasons })).collect())
+        }
+        "names.sources" => andah_engine::lexicon::names::name_sources_value(),
         // the sound changes, contact and species worked out afresh, per family, for the JS engine's store
         "world.storeUpdates" => {
             let w = world()?;

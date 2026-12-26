@@ -17,10 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createProject } from '../js/engine/project.js';
-import { familyInputs } from './world.js';
-import { generateNames } from '../js/engine/lexicon/names.js';
-import { derive } from '../js/engine/rng.js';
+import { openRustWorld } from './rust-world.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const docPath = path.join(root, 'data/languages.json');
@@ -32,20 +29,12 @@ const byId = new Map(doc.languages.map((l) => [l.id, l]));
 const rootOf = (l) => { let c = l; while (c.parentId && byId.has(c.parentId)) c = byId.get(c.parentId); return c.id; };
 const label = (y) => (y >= 0 ? `${y} AFA` : `${-y} BFA`);
 
-const projects = new Map();
-function forge(lang, n, tag) {
-    const fam = rootOf(lang);
-    if (!configs[fam]) return [];
-    if (!projects.has(fam)) {
-        const tree = doc.languages.filter((l) => rootOf(l) === fam);
-        projects.set(fam, createProject({
-            tree, names: tree.map((l) => l.name),
-            config: { ...configs[fam], rootId: fam, presentYear: doc.config.presentYear },
-            ...familyInputs(fam), borrowings: doc.borrowings || [],
-        }));
-    }
-    const state = projects.get(fam).stateOf(lang.id);
-    const names = generateNames(state, derive('old-dialects', lang.id, tag), { kind: 'region', count: n * 6 });
+// opened only if a name has to be forged
+let world = null;
+async function forge(lang, n, tag) {
+    if (!configs[rootOf(lang)]) return [];
+    world ??= await openRustWorld();
+    const names = world.engine.call('names.many', { id: lang.id, seed: ['old-dialects', lang.id, tag], kind: 'region', count: n * 6 });
     // short, plain names read best beside the language's own
     return names.map((x) => x.spelling).filter((s) => s.length >= 3 && s.length <= 9);
 }
@@ -62,7 +51,7 @@ for (const e of Object.values(dial.languages)) {
     const parent = std.parentId && byId.has(std.parentId) ? byId.get(std.parentId) : std;
     const born = Math.round(Math.max((parent.born ?? -1e9) + 25, (std.born ?? 0) - 150) / 5) * 5;
     let forged = [];
-    if (todo.some((d) => !d.city)) forged = forge(std, todo.length, std.id);
+    if (todo.some((d) => !d.city)) forged = await forge(std, todo.length, std.id);
     for (const d of todo) {
         let place = d.city;
         if (!place) {
