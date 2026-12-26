@@ -51,3 +51,4 @@ pub mod slang;
 pub mod kinship;
 pub mod academy;
 pub mod court;
+pub mod world_names;

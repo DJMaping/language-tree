@@ -2,7 +2,7 @@
 
 People's names and town names for the 42 Ayuma cultures, made from the chart
 language each speaks in 1586 AFA (`ayuma-cultures.json`). Remake with
-`npm run victoria` (about 20 minutes).
+`npm run victoria` (about 3 minutes).
 
 | File in `out/` | What it is |
 |---|---|
