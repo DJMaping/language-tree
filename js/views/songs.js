@@ -10,7 +10,7 @@
 import { esc } from '../views.js';
 import { projectFor, configFor } from '../lang-project.js';
 import { translate } from '../engine/text/translate.js';
-import { withStress } from '../engine/speech/stress.js';
+import { withStress } from '../rust.js';
 import { aiVoiceFor, engineChoice } from '../speech.js';
 
 const SAMPLE = `The night is warm and the city sings.

@@ -18,6 +18,7 @@ const MATH = { js_exp: Math.exp, js_log: Math.log, js_log2: Math.log2, js_sin: M
 const enc = new TextEncoder();
 const dec = new TextDecoder();
 let bytesPromise = null;
+let modulePromise = null;   // compiled once however many instances are asked for
 
 async function wasmBytes() {
     const url = new URL('./engine.wasm', import.meta.url);
@@ -36,7 +37,7 @@ async function wasmBytes() {
  * synchronously, in the middle of a derivation.
  */
 export async function loadEngine({ bytes = null, math = 'host', read = null } = {}) {
-    const module = await WebAssembly.compile(bytes || await (bytesPromise ||= wasmBytes()));
+    const module = await (bytes ? WebAssembly.compile(bytes) : (modulePromise ||= (bytesPromise ||= wasmBytes()).then((b) => WebAssembly.compile(b))));
     let ex = null;
     let stages = new WeakMap();
     let nextStage = 0;

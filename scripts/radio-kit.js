@@ -24,8 +24,7 @@ import { spawnSync } from 'child_process';
 import { fileURLToPath } from 'url';
 import { stateInWorld } from './world.js';
 import { translate } from '../js/engine/text/translate.js';
-import { wav, RATE } from '../js/engine/speech/synth.js';
-import { withStress } from '../js/engine/speech/stress.js';
+import { wav, RATE, withStress } from '../js/rust.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const AI_DIR = path.join(ROOT, 'data', 'cache', 'speech', 'radio');

@@ -1,6 +1,6 @@
 /**
  * Spoken samples: one sentence in every living language, said by the built-in
- * formant synthesizer (js/engine/speech/synth.js, pure JS, run here in Node)
+ * formant synthesizer (engine/src/speech/synth.rs, run here in Node)
  * in the low voice, exactly as the app's ▶ says it (withStress marks each
  * word's beat first).
  *
@@ -15,8 +15,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { stateInWorld } from './world.js';
 import { translate } from '../js/engine/text/translate.js';
-import { speak, wav, RATE } from '../js/engine/speech/synth.js';
-import { withStress } from '../js/engine/speech/stress.js';
+import { speak, wav, RATE, withStress } from '../js/rust.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(root, 'data/sim/voices');

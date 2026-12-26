@@ -3,7 +3,7 @@
  * languages put to work outside the app). Emara 1-2 Easuhura at the Tirna
  * National Stadium, 11 July 1764, called in a feed's language: each line of
  * commentary translated (js/engine/text/translate.js), said by the app's
- * synthesizer (js/engine/speech/synth.js), over a crowd, whistles and chants
+ * synthesizer (engine/src/speech/synth.rs), over a crowd, whistles and chants
  * made from noise and the same voice, the commentator through a radio's band.
  *
  * Canon (the wiki's 1764 FLLA World Cup page): the teams, the ground, the crowd
@@ -27,8 +27,7 @@ import { spawnSync } from 'child_process';
 import { fileURLToPath } from 'url';
 import { stateInWorld } from './world.js';
 import { translate } from '../js/engine/text/translate.js';
-import { speak, wav, RATE } from '../js/engine/speech/synth.js';
-import { withStress } from '../js/engine/speech/stress.js';
+import { speak, wav, RATE, withStress } from '../js/rust.js';
 
 const args = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const AI = process.argv.includes('--ai');

@@ -12,6 +12,7 @@
 //! - `andah_host_math(on)`: the host's `Math` (1, the default) or the engine's transcriptions (0); see jsmath.rs.
 //!
 //! The module imports `math.js_exp`, `js_log`, `js_log2`, `js_sin`, `js_cos`, `js_atan2`, `js_acos`, `js_pow`.
+use andah_engine::speech::{stress, synth};
 use andah_engine::jsmath;
 use andah_engine::phonology::phonotactics::{syllabify, PtView};
 use andah_engine::phonology::romanise::Romanisation;
@@ -273,6 +274,12 @@ fn words_of(v: &Value) -> Vec<Vec<W>> {
 pub fn call(name: &str, a: &Value) -> Result<Value, String> {
     Ok(match name {
         "version" => json!({ "engine": "andah-engine", "version": env!("CARGO_PKG_VERSION"), "hostMath": host_math() }),
+        // speech/stress.js withStress and speech/synth.js speak (samples as numbers: each reads back as the same f32)
+        "speech.withStress" => json!(stress::with_stress(a["langId"].as_str(), pt_of(a.get("pt")).as_ref(), a["ipa"].as_str().unwrap_or(""))),
+        "speech.speak" => {
+            let n = |k: &str, d: f64| a.get(k).and_then(|x| x.as_f64()).unwrap_or(d);
+            json!(synth::speak(a["text"].as_str().unwrap_or(""), n("pitch", 120.0), n("rate", 1.0), n("scale", 1.0)))
+        }
         // {key, stage}: keep a stage for later calls, so a big one crosses once
         "write.setStage" => {
             let k = a.get("key").and_then(|k| k.as_str()).ok_or("write.setStage: key")?.to_string();

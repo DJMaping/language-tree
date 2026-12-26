@@ -6,12 +6,11 @@
  * Two voices say it. The AI voice (2 Nov 2026): Kokoro, a neural voice that
  * reads phonemes, run by the server (POST /api/speak, tools/voice/voice.py)
  * where it is set up, each recording kept so a word is made once. The classic
- * voice: js/engine/speech/synth.js, a formant synthesizer built in, used where
+ * voice: engine/src/speech/synth.rs, a formant synthesizer built in, used where
  * the AI voice is not set up or fails, and when chosen.
  */
 
-import { speak, RATE } from './engine/speech/synth.js';
-import { withStress } from './engine/speech/stress.js';
+import { speak, RATE, withStress } from './rust.js';
 
 let ctx = null;
 let playing = null;

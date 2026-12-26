@@ -77,7 +77,7 @@ mod living;
 
 pub const MODULES: &[&str] = &["rng", "features", "phonemes", "types", "script",
     // phonology + speech
-    "phonotactics", "profile", "inventory", "romanise", "tidy", "stress", "synth", "unicode",
+    "phonotactics", "profile", "inventory", "romanise", "tidy", "unicode",
     // morphology/gender, syntax/parameters, text/{english, name-meanings, phrasebook, texts}
     "gender",
     "parameters",
@@ -149,8 +149,6 @@ fn eval(module: &str, f: &str, args: &[Value], want: &Value) -> Result<Value, St
         "inventory" => phonology::inventory(f, args),
         "romanise" => phonology::romanise(f, args),
         "tidy" => phonology::tidy(f, args),
-        "stress" => phonology::stress(f, args),
-        "synth" => phonology::synth(f, args),
         "unicode" => phonology::unicode(f, args),
         // morphology/gender, syntax/parameters, text/{english, name-meanings, phrasebook, texts}
         "gender" => gender::eval(f, args),
