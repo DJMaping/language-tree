@@ -7,8 +7,8 @@ use crate::lexicon::names::{capitalise, coining_state, flag, generate_name, path
 use crate::phonology::phonotactics::{repair_clusters, repair_hiatus, PtView};
 use crate::rng::Rng;
 use crate::soundchange::apply::{evolve_word, pad_end16, WordCtx};
+use serde_json::{json, Map, Value};
 use crate::types::Ph;
-use serde_json::Value;
 
 /// How deep into the lineage each kind of name is coined (0 the root, 1 the modern stage), and how much it varies.
 pub struct Stratum { pub kind: &'static str, pub depth: f64, pub spread: f64, pub note: &'static str }
@@ -20,6 +20,11 @@ pub const STRATA: &[Stratum] = &[
     Stratum { kind: "settlement", depth: 0.55, spread: 0.35, note: "Settlements are founded, renamed and founded again, so town names spread across every stratum from the oldest to last century." },
     Stratum { kind: "person", depth: 0.95, spread: 0.08, note: "Personal names follow fashion and are re-coined constantly, so they sit in the current language." },
 ];
+
+/// STRATA as the app reads it: `{kind: {depth, spread, note}}`, in order.
+pub fn strata_value() -> Value {
+    Value::Object(STRATA.iter().map(|s| (s.kind.to_string(), json!({ "depth": s.depth, "spread": s.spread, "note": s.note }))).collect())
+}
 
 pub fn stratum(kind: &str) -> &'static Stratum { STRATA.iter().find(|s| s.kind == kind).unwrap_or(&STRATA[3]) }
 
@@ -182,6 +187,39 @@ pub fn coin_archaic_layer(project: &dyn Project, target_id: &str, rng: &mut Rng,
 }
 
 fn ancestor_name(n: &TopoName) -> String { n.ancestor_name.clone().unwrap_or_else(|| "undefined".into()) }
+
+pub fn steps(s: &[NameStep]) -> Value { Value::Array(s.iter().map(|s| json!({ "stageId": s.stage_id, "from": s.from, "to": s.to })).collect()) }
+
+pub fn opacity_out(o: &Opacity) -> Value {
+    json!({ "reading": o.reading, "opaque": o.opaque, "elements": o.elements.iter().map(|f| json!({
+        "gloss": f.gloss, "protoForm": f.proto_form, "modernReflex": f.modern_reflex, "recoverable": f.recoverable, "wordSurvives": f.word_survives,
+        "modernWord": f.modern_word, "displacedBy": f.displaced_by, "displacedAt": f.displaced_at })).collect::<Vec<_>>(), "note": o.note })
+}
+
+impl TopoName {
+    /// The JS's object, key by key; `form` says how a word's sounds are written.
+    pub fn to_value_with(&self, form: &dyn Fn(&[Ph]) -> Value) -> Value {
+    let n = self;
+    let mut st = Map::new();
+    st.insert("ancestorId".into(), json!(n.ancestor_id));
+    if let Some(a) = &n.ancestor_name { st.insert("ancestorName".into(), json!(a)); }
+    st.insert("depth".into(), json!(n.depth));
+    st.insert("note".into(), json!(n.note));
+    let mut o = Map::new();
+    o.insert("kind".into(), json!(n.kind));
+    o.insert("stratum".into(), Value::Object(st));
+    o.insert("coinedForm".into(), json!(n.coined_form));
+    o.insert("coinedSpelling".into(), json!(n.coined_spelling));
+    o.insert("coinedGloss".into(), json!(n.coined_gloss));
+    o.insert("elements".into(), Value::Array(n.elements.iter().map(|e| json!({ "id": e.id, "gloss": e.gloss, "form": form(&e.form) })).collect()));
+    o.insert("form".into(), form(&n.form));
+    o.insert("ipa".into(), json!(n.ipa));
+    o.insert("spelling".into(), json!(n.spelling));
+    o.insert("steps".into(), steps(&n.steps));
+    o.insert("opacity".into(), n.opacity.as_ref().map_or(Value::Null, opacity_out));
+    Value::Object(o)
+}
+}
 
 /// `describeName(name)`: the sentence the panel prints under a name.
 pub fn describe_name(n: &TopoName) -> String {

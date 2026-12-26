@@ -8,8 +8,7 @@
 
 import { esc } from '../views.js';
 import { projectFor, configFor } from '../lang-project.js';
-import { coinArchaicLayer, STRATA } from '../engine/lexicon/toponyms.js';
-import { derive } from '../engine/rng.js';
+import { nameLayer, STRATA } from '../rust.js';
 import { loadScripts, scriptOf, wordSvg, SCRIPTS_CHANGED } from '../engine/script/use.js';
 import { writeWord } from '../engine/script/write.js';
 import { parseWord } from '../engine/features.js';
@@ -47,7 +46,7 @@ export function render(el, ctx) {
         if (!out || !state.lang) return;
         try {
             const project = projectFor(model, state.lang, presentYear);
-            const names = coinArchaicLayer(project, state.lang, derive('name-forge', state.lang, state.kind, String(state.batch)), { count: 12, kinds: [state.kind] });
+            const names = nameLayer(project, model, state.lang, { seed: ['name-forge', state.lang, state.kind, String(state.batch)], count: 12, kinds: [state.kind] });
             // each name in the script the language writes (use.js), a name-sign where a word-sign script has none (write.js)
             if (!SCRIPTS) loadScripts().then((d) => { if (d && !SCRIPTS) { SCRIPTS = d; if (el.isConnected) render(el, ctx); } });
             const st = SCRIPTS ? project.stateOf(state.lang) : null;

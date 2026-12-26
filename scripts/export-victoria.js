@@ -80,7 +80,7 @@ for (const [culture, { language }] of Object.entries(list.cultures)) {
     }
     const towns = ask('names.places', {
         id: language, seed: ['victoria', culture, language], count: TOWNS, real: REAL, country: culture,
-        founders: { customs, count: 200, year: list.year, seed: `vic3|${culture}|founders` },
+        founders: { customs, count: 200, year: list.year, seed: `vic3|${culture}|founders|` },
     });
     results.push({ culture, language: node.name, men, women, families, towns });
     console.log(`${culture.padEnd(12)} ${node.name.padEnd(14)} ${men.size} men, ${women.size} women, ${families.size} family, ${towns.length} towns  e.g. ${[...men.keys()][0]} ${[...families.keys()][0] ?? ''}, ${towns[0]?.name ?? ''}`);

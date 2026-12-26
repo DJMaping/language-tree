@@ -109,3 +109,89 @@ export const memory = () => engine.memoryBytes();
 export const analyseEnglish = (english) => engine.call('analyseEnglish', { english });
 export const grammarNotes = (state) => engine.call('grammarNotes', { key: keyOf(state) });
 export const readBack = (state, text) => engine.call('readBack', { key: keyOf(state), text });
+
+// ── names (engine/src/lexicon/world_names.rs): people, place names, the archaic layer ──
+
+const NAMES_KEPT = 64;   // only the words and grammar go across, so these are far smaller than a translator's language
+const nameKeys = new WeakMap();
+let names = [], nextName = 1, namesIn = engine.instance();
+function nameKey(state) {
+    if (namesIn !== engine.instance()) { names = []; namesIn = engine.instance(); }
+    let key = nameKeys.get(state);
+    if (key != null && names.includes(key)) {
+        names.splice(names.indexOf(key), 1);
+    } else {
+        nameKeys.set(state, key ??= nextName++);
+        const { langId, phonotactics, romanisation, spellings, inventory, syntax, affixes } = state;
+        engine.call('names.load', { key, state: {
+            // no name is made from an inflected form (a paradigm cell), and they are most of a language's entries
+            ...plain({ langId, phonotactics, romanisation, inventory, syntax, affixes }), ...packed(state.entries.filter((e) => !e.paradigm)),
+            ...(spellings instanceof Map ? { spellings: [...spellings] } : {}),
+            nodeName: state.node?.name, paradigmType: state.paradigm?.categories?.type,
+        } });
+        while (names.length >= NAMES_KEPT) engine.call('names.drop', { key: names.shift() });
+    }
+    names.push(key);
+    return key;
+}
+
+/**
+ * A language's line, its states where each daughter left it, and its sound changes, sent over for Rust to coin along.
+ */
+function lineOf(project, model, id, { ends = false } = {}) {
+    const chain = [];
+    for (let n = model.byId.get(id); n; n = n.parentId ? model.byId.get(n.parentId) : null) chain.unshift(n);
+    const at = {}, changes = {}, states = {};
+    // for the archaic layer, each ancestor as it ended too: what became of its words is read against that
+    for (let i = 0; ends && i + 1 < chain.length; i++) {
+        const state = project.stateOf(chain[i].id);
+        if (state) states[chain[i].id] = nameKey(state);
+    }
+    for (let i = 0; i + 1 < chain.length; i++) {
+        const year = chain[i + 1].born;
+        const state = year == null ? null : project.lineageAtYear(chain[i].id, year);
+        if (state) at[`${chain[i].id}@${year}`] = nameKey(state);
+    }
+    for (const node of chain.slice(1)) {
+        const cs = project.changeSetOf(node.id);
+        if (cs) changes[node.id] = { childId: cs.childId, rules: plain(cs.rules) };
+    }
+    const target = project.stateOf(id);
+    // asked last, so the target is the newest kept and none of the line is let go before it is read
+    return { nodes: chain.map(({ id: n, parentId, born, name }) => ({ id: n, parentId, born, name })), states: target ? { ...states, [id]: nameKey(target) } : states, at, changes };
+}
+
+/**
+ * A language's naming customs as they stood in `year`: `{ customs, text }`, the family's custom with the language's
+ * own history over it (customs.history). `seedOf(id)` is a language's family seed, `genitiveOf(id)` its word order.
+ */
+export function namingFor(model, id, year, { seedOf, genitiveOf }) {
+    const seeds = Object.fromEntries(model.languages.map((l) => [l.id, seedOf(l.id)]));
+    const genitive = {};
+    for (;;) {
+        const out = engine.call('names.customsFrom', { languages: model.languages, borrowings: model.borrowings || [], seeds, genitive, id, year });
+        if (!out.need) return out;
+        for (const lang of out.need) genitive[lang] = genitiveOf(lang) ?? null;
+    }
+}
+
+export const peopleIn = (state, customs, { count, sex = 'mixed', year = 1765, seed }) =>
+    engine.call('names.peopleIn', { key: nameKey(state), customs, count, sex, year, seed });
+
+/** Town and river names of a language; founders, where given, are `count` people of each coining stage. */
+export const placesOf = (project, model, id, { seed, count, real, country, founders = null }) =>
+    engine.call('names.placesIn', { project: lineOf(project, model, id), id, seed, count, real, country, founders });
+
+/** How deep in the lineage each kind of name is coined, and what to say of it. */
+export const STRATA = engine.call('names.strata', {});
+
+/** The archaic layer: names coined along the lineage, oldest first. */
+export const nameLayer = (project, model, id, { seed, kinds, count }) => {
+    const t0 = performance.now(); const line = lineOf(project, model, id, { ends: true }); const t1 = performance.now();
+    const r = engine.call('names.layer', { project: line, id, seed, kinds, count });
+    globalThis.TIMING = (`TIMING ${id} line ${(t1 - t0).toFixed(0)} layer ${(performance.now() - t1).toFixed(0)} states ${Object.keys(line.states).length + Object.keys(line.at).length}`);
+    return r;
+};
+
+/** A name for one thing of a language, or null. */
+export const nameIn = (state, { seed, kind }) => engine.call('names.generate', { key: nameKey(state), seed, kind });

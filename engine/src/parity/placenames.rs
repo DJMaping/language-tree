@@ -81,7 +81,7 @@ pub fn eval(f: &str, a: &[Value]) -> Result<Value, String> {
                 Err(e) => json!({ "$throw": e }),
                 Ok(r) => json!({
                     "habit": r.habit.as_ref().map_or(Value::Null, |(t, rep)| json!({ "traditions": t.iter().map(|(n, s)| json!({ "name": n, "share": s })).collect::<Vec<_>>(), "repeats": rep })),
-                    "rivers": r.rivers.iter().map(|x| json!({ "name": x.name, "english": x.english, "ipa": x.ipa, "meaning": x.meaning, "coinedIn": x.coined_in, "coinedSpelling": x.coined_spelling })).collect::<Vec<_>>(),
+                    "rivers": r.rivers.iter().map(River::to_value).collect::<Vec<_>>(),
                     "names": r.names.iter().map(Place::to_value).collect::<Vec<_>>(),
                     "added": added, "after": after(&mut rng),
                 }),

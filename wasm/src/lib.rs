@@ -233,6 +233,14 @@ fn world() -> Result<std::rc::Rc<andah_engine::project::world::World>, String> {
 fn str_of<'a>(a: &'a Value, k: &str) -> Result<&'a str, String> { a[k].as_str().ok_or_else(|| format!("{k} must be a string")) }
 fn num_of(a: &Value, k: &str) -> Result<f64, String> { a[k].as_f64().ok_or_else(|| format!("{k} must be a number")) }
 
+thread_local! {
+    static NAMES: std::cell::RefCell<std::collections::HashMap<u64, std::rc::Rc<andah_engine::lexicon::names::NameState>>> = Default::default();
+}
+fn held_names(key: u64) -> Option<std::rc::Rc<andah_engine::lexicon::names::NameState>> { NAMES.with(|m| m.borrow().get(&key).cloned()) }
+fn names_of(a: &Value) -> Result<std::rc::Rc<andah_engine::lexicon::names::NameState>, String> {
+    a["key"].as_u64().and_then(held_names).ok_or_else(|| "names.load first".to_string())
+}
+
 /// The math functions by number, for `andah_math`: as scripts/jsmath-fuzz.mjs names them.
 pub const MATH_FNS: [&str; 13] = ["exp", "log", "log2", "pow", "sin", "cos", "atan2", "hypot", "hypot3", "hypot5", "acos", "sqrt", "round"];
 
@@ -451,6 +459,56 @@ pub fn call(name: &str, a: &Value) -> Result<Value, String> {
             };
             let made = world_names::places(&*world()?, str_of(a, "id")?, &seed, num_of(a, "count")?, &a["real"], a["country"].as_str(), founders)?;
             Value::Array(made.names.iter().map(|n| n.to_value()).collect())
+        }
+        // the same on states the app holds: "names.load" {key, state, founding?: key} then ops by key
+        "names.load" => {
+            let founding = a["founding"].as_u64().and_then(held_names);
+            let st = world_names::state_from(&a["state"], founding)?;
+            let key = num_of(a, "key")? as u64;
+            NAMES.with(|m| m.borrow_mut().insert(key, std::rc::Rc::new(st)));
+            Value::Null
+        }
+        "names.strata" => andah_engine::lexicon::toponyms::strata_value(),
+        "names.drop" => { NAMES.with(|m| m.borrow_mut().remove(&a["key"].as_u64().unwrap_or(0))); Value::Null }
+        "names.customsFrom" => {
+            let list = |k: &str| a[k].as_array().cloned().unwrap_or_default();
+            let model = andah_engine::lexicon::naming::NamingModel::from_values(&list("languages"), list("borrowings"));
+            match world_names::customs_from(&model, &list("languages"), &a["seeds"], &a["genitive"], str_of(a, "id")?, num_of(a, "year")?) {
+                Ok(c) => json!({ "text": andah_engine::lexicon::naming::describe_value(&c), "customs": c }),
+                Err(need) => json!({ "need": need }),
+            }
+        }
+        "names.peopleIn" => {
+            let st = names_of(a)?;
+            let people = world_names::people_in(&st, &a["customs"], num_of(a, "count")?, a["sex"].as_str(), num_of(a, "year")?, str_of(a, "seed")?)?;
+            Value::Array(people.iter().map(|p| p.to_value()).collect())
+        }
+        "names.placesIn" => {
+            let seed: Vec<&str> = a["seed"].as_array().ok_or("names.placesIn: seed")?.iter().filter_map(|x| x.as_str()).collect();
+            let project = world_names::Supplied::new(&a["project"], &held_names)?;
+            let f = &a["founders"];
+            let founders = if f.is_null() { None } else {
+                Some(world_names::Founders { customs: &f["customs"], count: num_of(f, "count")?, year: num_of(f, "year")?, seed: str_of(f, "seed")? })
+            };
+            let made = world_names::places_in(&project, str_of(a, "id")?, &seed, num_of(a, "count")?, &a["real"], a["country"].as_str(), founders)?;
+            json!({ "names": made.names.iter().map(|n| n.to_value()).collect::<Vec<_>>(), "rivers": made.rivers.iter().map(|r| r.to_value()).collect::<Vec<_>>() })
+        }
+        "names.layer" => {
+            let seed: Vec<&str> = a["seed"].as_array().ok_or("names.layer: seed")?.iter().filter_map(|x| x.as_str()).collect();
+            let project = world_names::Supplied::new(&a["project"], &held_names)?;
+            let kinds: Option<Vec<String>> = a["kinds"].as_array().map(|k| k.iter().filter_map(|x| x.as_str().map(String::from)).collect());
+            let mut rng = andah_engine::rng::derive(&seed);
+            let made = andah_engine::lexicon::toponyms::coin_archaic_layer(&project, str_of(a, "id")?, &mut rng, kinds.as_deref(), num_of(a, "count")?)?;
+            let form = |w: &[andah_engine::types::Ph]| serde_json::to_value(w).unwrap_or(Value::Null);
+            Value::Array(made.iter().map(|n| n.to_value_with(&form)).collect())
+        }
+        // a name for one thing: the first of up to six draws from one stream that gives a name
+        "names.generate" => {
+            let st = names_of(a)?;
+            let seed: Vec<&str> = a["seed"].as_array().ok_or("names.generate: seed")?.iter().filter_map(|x| x.as_str()).collect();
+            let mut rng = andah_engine::rng::derive(&seed);
+            let name = (0..6).find_map(|_| andah_engine::lexicon::names::generate_name(&st, &mut rng, a["kind"].as_str(), None));
+            name.map_or(Value::Null, |n| json!({ "spelling": n.spelling, "ipa": n.ipa, "gloss": n.gloss }))
         }
         // the sound changes, contact and species worked out afresh, per family, for the JS engine's store
         "world.storeUpdates" => {
