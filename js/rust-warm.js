@@ -29,13 +29,18 @@ export function warmWanted() {
     } catch { return true; }
 }
 
-/** How many workers: half the cores less one, at most 4, and one where memory is short (each holds up to ~2 GB). */
+/**
+ * How many workers: half the cores less one, at most 2, and one where memory is short. A worker is replaced after
+ * RECYCLE languages, so each stays near 2 GB; kept for the whole run it grew past 10 GB in five minutes and took
+ * the tab with it.
+ */
 function workerCount() {
     const cores = navigator.hardwareConcurrency || 2;
     const mem = navigator.deviceMemory || 8;
     if (mem <= 4) return 1;
-    return Math.max(1, Math.min(4, Math.floor(cores / 2) - 1));
+    return Math.max(1, Math.min(2, Math.floor(cores / 2) - 1));
 }
+const RECYCLE = 10;
 
 export const warmInfo = () => (run ? { total: run.total, done: run.done, failed: run.failed, left: run.queue.length, workers: run.workers.length, seconds: Math.round((performance.now() - run.started) / 1000) } : null);
 globalThis.warmInfo = warmInfo;
@@ -91,25 +96,28 @@ async function start(model, doc) {
     const plain = { languages: model.languages, borrowings: model.borrowings, events: model.events, groups: model.groups };
     run = { serial: my, workers: [], queue, done: 0, failed: 0, started: performance.now(), total: queue.length };
     const r = run;
-    const n = Math.min(workerCount(), queue.length);
-    for (let i = 0; i < n; i++) {
+    const spawn = (family) => {
         let w;
-        try { w = new Worker(new URL('./rust-warm-worker.js', import.meta.url), { type: 'module' }); } catch { break; }
+        try { w = new Worker(new URL('./rust-warm-worker.js', import.meta.url), { type: 'module' }); } catch { return; }
         r.workers.push(w);
-        let family = null;
+        let opened = 0;
+        const retire = () => { w.terminate(); r.workers = r.workers.filter((x) => x !== w); };
         const next = () => {
             if (run !== r) return;
+            // a worker's memory only grows: hand its place, and its family, to a fresh one
+            if (opened >= RECYCLE && r.queue.length) { retire(); spawn(family); return; }
             // stay on this worker's family while it has languages left, else take the next
             let k = family == null ? -1 : r.queue.findIndex((q) => q.family === family);
             if (k < 0) k = 0;
             const item = r.queue.splice(k, 1)[0];
-            if (!item) { w.terminate(); r.workers = r.workers.filter((x) => x !== w); return; }
+            if (!item) { retire(); return; }
             family = item.family;
+            opened++;
             w.postMessage({ id: item.id });
         };
         w.onmessage = (e) => {
             const m = e.data;
-            if ('ready' in m) { if (m.ready) next(); else w.terminate(); return; }
+            if ('ready' in m) { if (m.ready) next(); else retire(); return; }
             if (m.error) { r.failed++; console.warn(`Background deriving ${m.id}: ${m.error}`); }
             else {
                 r.done++;
@@ -118,7 +126,9 @@ async function start(model, doc) {
             }
             next();
         };
-        w.onerror = () => { r.failed++; w.terminate(); r.workers = r.workers.filter((x) => x !== w); };
+        w.onerror = () => { r.failed++; retire(); };
         w.postMessage({ doc: plain, rev: model.rev, presentYear });
-    }
+    };
+    const n = Math.min(workerCount(), queue.length);
+    for (let i = 0; i < n; i++) spawn(null);
 }
