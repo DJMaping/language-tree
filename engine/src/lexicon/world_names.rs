@@ -6,6 +6,7 @@ use crate::lexicon::calendar::StateView;
 use crate::lexicon::names::{Edge, NameState, Node, Project};
 use crate::lexicon::naming::{self, CustomsOpts, NamingModel};
 use crate::lexicon::people::{self, NamingCustoms, PeopleOpts, Person};
+use crate::lexicon::names::{coin_at, generate_names, identify_language, CoinedName, Identified, Name};
 use crate::lexicon::placenames::{entry_id, make_place_names, Founder, FormId, PlaceNames, PlaceOpts};
 use crate::project::state::{PState, F};
 use crate::project::world::World;
@@ -258,12 +259,14 @@ pub fn customs_from(model: &NamingModel, chart: &[Value], seeds: &Value, genitiv
     Ok(merged)
 }
 
+/// What a build of many countries adds: names already taken (grown by the call), a colony's homelands, a habit to follow.
+pub struct Across<'a> { pub taken: &'a mut crate::fx::IndexMap<String, String>, pub transfers: Option<&'a Value>, pub named_like: Option<&'a str> }
+
 /// `makePlaceNames` for one language: `count` of its town names, biggest first. `real` is data/real-toponymy.json.
-pub fn places(w: &World, id: &str, seed: &[&str], count: f64, real: &Value, country: Option<&str>, founders: Option<Founders>) -> Result<PlaceNames, String> {
+pub fn places(w: &World, id: &str, seed: &[&str], count: f64, real: &Value, country: Option<&str>, founders: Option<Founders>, across: Across) -> Result<PlaceNames, String> {
     let family = w.project_in_world(id).ok_or_else(|| format!("no language {id:?}"))?;
     let names = Names { family, states: RefCell::default(), failed: RefCell::default() };
     let mut rng = crate::rng::derive(seed);
-    let mut taken = Default::default();
     let failed: RefCell<Option<String>> = RefCell::default();
     let at = |st: &Rc<NameState>| match founders.as_ref().map(|f| founders_at(st, f)) {
         Some(Ok(list)) => list,
@@ -271,8 +274,44 @@ pub fn places(w: &World, id: &str, seed: &[&str], count: f64, real: &Value, coun
         None => vec![],
     };
     let made = make_place_names(&names, id, &mut rng, PlaceOpts {
-        count, real: Some(real).filter(|r| truthy(Some(*r))), taken: &mut taken, country,
-        founders_at: founders.is_some().then_some(&at as &dyn Fn(&Rc<NameState>) -> Vec<Founder>), transfers: None, named_like: None,
+        count, real: Some(real).filter(|r| truthy(Some(*r))), taken: across.taken, country,
+        founders_at: founders.is_some().then_some(&at as &dyn Fn(&Rc<NameState>) -> Vec<Founder>), transfers: across.transfers, named_like: across.named_like,
     })?;
     match names.failed.into_inner().or(failed.into_inner()) { Some(e) => Err(e), None => Ok(made) }
+}
+
+/// A language's family as the name functions walk it.
+fn family_names(w: &World, id: &str) -> Result<Names, String> {
+    let family = w.project_in_world(id).ok_or_else(|| format!("no language {id:?}"))?;
+    Ok(Names { family, states: RefCell::default(), failed: RefCell::default() })
+}
+fn checked<T>(names: &Names, v: T) -> Result<T, String> { match names.failed.borrow_mut().take() { Some(e) => Err(e), None => Ok(v) } }
+
+/// `generateNames` for one language from one stream.
+pub fn generated(w: &World, id: &str, seed: &[&str], count: f64, kind: Option<&str>) -> Result<Vec<Name>, String> {
+    let names = family_names(w, id)?;
+    let state = names.state_of(id);
+    let mut rng = crate::rng::derive(seed);
+    let out = state.map_or(vec![], |st| generate_names(&st, &mut rng, count, kind, None));
+    checked(&names, out)
+}
+
+/// Up to `count` names coined in `ancestor` and inherited into `id`, from one stream (six draws a name at most).
+pub fn coined(w: &World, id: &str, ancestor: &str, seed: &[&str], count: usize, kind: Option<&str>) -> Result<Vec<CoinedName>, String> {
+    let names = family_names(w, id)?;
+    let mut rng = crate::rng::derive(seed);
+    let mut out = vec![];
+    for _ in 0..count * 6 {
+        if out.len() >= count { break; }
+        if let Some(n) = coin_at(&names, id, ancestor, &mut rng, kind, None)? { out.push(n); }
+    }
+    checked(&names, out)
+}
+
+/// `identifyLanguage` among one family's languages.
+pub fn identify(w: &World, text: &str, ids: &[String]) -> Result<Vec<Identified>, String> {
+    let Some(first) = ids.first() else { return Ok(vec![]) };
+    let names = family_names(w, first)?;
+    let out = identify_language(text, &names, ids).0;
+    checked(&names, out)
 }

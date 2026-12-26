@@ -20,41 +20,24 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createProject } from '../js/engine/project.js';
-import { familyInputs } from './world.js';
-import { generateNames, coinAt, identifyLanguage, NAME_SOURCES } from '../js/engine/lexicon/names.js';
-import { derive } from '../js/engine/rng.js';
+import { openRustWorld } from './rust-world.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const doc = JSON.parse(fs.readFileSync(path.join(root, 'data/languages.json'), 'utf8'));
 const configs = JSON.parse(fs.readFileSync(path.join(root, 'data/lang-config.json'), 'utf8'));
 const byId = new Map(doc.languages.map((l) => [l.id, l]));
 const rootOf = (l) => { let c = l; while (c.parentId) c = byId.get(c.parentId); return c.id; };
+const world = await openRustWorld();
+const ask = (name, args) => world.engine.call(name, args);
 
 const args = process.argv.slice(2);
 const flag = (n) => args.includes(`--${n}`);
 const val = (n, d) => { const i = args.indexOf(`--${n}`); return i === -1 ? d : args[i + 1]; };
 const positional = args.filter((a, i) => !a.startsWith('--') && !(i > 0 && args[i - 1].startsWith('--') && !['--all'].includes(args[i - 1])));
 
-const projectCache = new Map();
-function projectForFamily(famRoot) {
-    if (projectCache.has(famRoot)) return projectCache.get(famRoot);
-    const tree = doc.languages.filter((l) => rootOf(l) === famRoot);
-    const p = createProject({
-        tree, names: tree.map((l) => l.name),
-        config: { ...configs[famRoot], rootId: famRoot, presentYear: doc.config.presentYear },
-        ...familyInputs(famRoot), borrowings: doc.borrowings || [],
-    });
-    projectCache.set(famRoot, p);
-    return p;
-}
-
 function findLanguage(nameOrId) {
     const l = doc.languages.find((x) => x.id === nameOrId || x.name.toLowerCase() === String(nameOrId).toLowerCase());
-    if (!l) return null;
-    const famRoot = rootOf(l);
-    if (!configs[famRoot]) return null;
-    return { node: l, famRoot, project: projectForFamily(famRoot) };
+    return l && configs[rootOf(l)] ? l : null;
 }
 
 // ---------------------------------------------------------------------------
@@ -65,25 +48,15 @@ if (flag('identify')) {
     if (!text) { console.error('Usage: --identify <name> [--family <root-id>]'); process.exit(1); }
 
     const famFilter = val('family');
-    const candidates = [];
+    const all = [];
+    console.log(`\nWhich language could have produced "${text}"?\n${'─'.repeat(64)}`);
     for (const famRoot of Object.keys(configs).filter((k) => !k.startsWith('_'))) {
         if (famFilter && famRoot !== famFilter) continue;
-        const project = projectForFamily(famRoot);
         const tree = doc.languages.filter((l) => rootOf(l) === famRoot);
         // Living leaves only — a name is compared against languages people speak.
-        for (const l of tree.filter((x) => !tree.some((y) => y.parentId === x.id))) {
-            candidates.push({ id: l.id, project });
-        }
+        const ids = tree.filter((x) => !tree.some((y) => y.parentId === x.id)).map((l) => l.id);
+        all.push(...ask('names.identify', { text, ids }));
     }
-
-    console.log(`\nWhich language could have produced "${text}"?\n${'─'.repeat(64)}`);
-    const perProject = new Map();
-    for (const c of candidates) {
-        if (!perProject.has(c.project)) perProject.set(c.project, []);
-        perProject.get(c.project).push(c.id);
-    }
-    const all = [];
-    for (const [project, ids] of perProject) all.push(...identifyLanguage(text, project, ids).ranked);
     all.sort((a, b) => b.score - a.score);
 
     for (const r of all.slice(0, 10)) {
@@ -110,11 +83,10 @@ if (!found) {
     process.exit(1);
 }
 
-const state = found.project.stateOf(found.node.id);
 const seedTag = val('seed', 'names');
 const count = Number(val('n', 20));
 
-console.log(`\n${found.node.name}   (${found.node.born}${found.node.died != null ? `–${found.node.died}` : '–now'})`);
+console.log(`\n${found.name}   (${found.born}${found.died != null ? `–${found.died}` : '–now'})`);
 console.log('═'.repeat(70));
 
 const coinedIn = val('coined-in');
@@ -123,34 +95,27 @@ if (coinedIn) {
     const ancestor = doc.languages.find((x) => x.name.toLowerCase() === coinedIn.toLowerCase() || x.id === coinedIn);
     if (!ancestor) { console.error(`No ancestor "${coinedIn}".`); process.exit(1); }
 
-    console.log(`Names coined in ${ancestor.name} and inherited into ${found.node.name}.`);
+    console.log(`Names coined in ${ancestor.name} and inherited into ${found.name}.`);
     console.log('A place name is coined once and then passed down: it undergoes every');
     console.log('later sound change but is never re-coined, so it preserves a shape the');
     console.log('living language has lost. This is why English has Winchester and Grimsby.\n');
 
-    const rng = derive(seedTag, found.node.id, `coined-${ancestor.id}`);
-    let shown = 0;
-    for (let i = 0; i < count * 6 && shown < count; i++) {
-        const n = coinAt(found.project, found.node.id, ancestor.id, rng, { kind: val('kind', 'settlement') });
-        if (!n) continue;
-        shown += 1;
+    for (const n of ask('names.coined', { id: found.id, ancestor: ancestor.id, seed: [seedTag, found.id, `coined-${ancestor.id}`], count, kind: val('kind', 'settlement') })) {
         console.log(`  ${n.spelling.padEnd(18)} /${n.ipa}/`);
         console.log(`      < ${ancestor.name} *${n.coinedForm}  "${n.etymology}"`);
-        if (n.steps.length) {
-            console.log(`      ${[n.coinedForm, ...n.steps.map((s) => s.to)].join(' > ')}`);
-        }
+        if (n.steps.length) console.log(`      ${[n.coinedForm, ...n.steps].join(' > ')}`);
         if (n.opaque) console.log('      (opaque — a speaker could no longer see the words it is made of)');
     }
     console.log();
     process.exit(0);
 }
 
-const kinds = flag('all') ? Object.keys(NAME_SOURCES) : [val('kind', 'settlement')];
+const sources = ask('names.sources', {});
+const kinds = flag('all') ? Object.keys(sources) : [val('kind', 'settlement')];
 for (const kind of kinds) {
-    const rng = derive(seedTag, found.node.id, kind);
-    const names = generateNames(state, rng, { kind, count: flag('all') ? 6 : count });
+    const names = ask('names.many', { id: found.id, seed: [seedTag, found.id, kind], kind, count: flag('all') ? 6 : count });
     if (!names.length) { console.log(`\n${kind}: (no suitable name elements in this lexicon)`); continue; }
-    console.log(`\n${kind.toUpperCase()}  — ${NAME_SOURCES[kind]?.note ?? ''}`);
+    console.log(`\n${kind.toUpperCase()}  — ${sources[kind]?.note ?? ''}`);
     console.log('─'.repeat(70));
     for (const n of names) {
         console.log(`  ${n.spelling.padEnd(18)} /${n.ipa}/`.padEnd(46) + `${n.etymology}`);

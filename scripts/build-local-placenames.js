@@ -13,10 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { projectInWorld, stateInWorld } from './world.js';
-import { makePlaceNames } from '../js/engine/lexicon/placenames.js';
-import { namingCustoms, makePeople } from '../js/engine/lexicon/people.js';
-import { derive } from '../js/engine/rng.js';
+import { openRustWorld } from './rust-world.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
@@ -56,28 +53,23 @@ for (const [country, langs] of Object.entries(byCountry)) {
 }
 console.log(`${jobs.length} pools to make`);
 const started = Date.now();
-const projects = new Map();
+const world = await openRustWorld();
+const ask = (name, args) => world.engine.call(name, args);
 for (const { country, lang, n, file } of jobs.sort((a, b) => a.lang.localeCompare(b.lang))) {
   const t = Date.now();
-  let project = projects.get(lang), now;
-  try {
-    if (!project) { project = projectInWorld(lang); projects.set(lang, project); }
-    now = stateInWorld(lang, 1765);
-  } catch (e) { console.log(`${country} / ${lang}: could not be derived (${e.message})`); continue; }
-  if (!project || !now) { console.log(`${country} / ${lang}: could not be derived`); continue; }
   const fam = rootOf(lang);
   const seed = configs[fam?.id]?.seed ?? configs[fam?.uid]?.seed ?? fam?.id ?? lang;
-  const customs = namingCustoms(seed, lang, now);
-  const foundersAt = (state) => makePeople(state, customs, { count: 300, seed: `founders:${country}:${lang}:${state.langId}` })
-    .map((p) => ({ form: p.given?.form, spelling: p.given?.spelling, family: p.family ? { spelling: p.family.spelling, ipa: p.family.ipa } : null }))
-    .filter((p) => p.form?.length);
   const count = Math.max(80, Math.min(1000, n * 4));
   let made;
   try {
-    made = makePlaceNames(project, lang, derive('placenames', country, lang), { count, real: REAL, taken, country, foundersAt, transfers: null, namedLike: null });
+    const customs = ask('names.familyCustoms', { seed, key: lang, genitive: ask('world.state', { id: lang, year: 1765, keys: ['syntax'] })?.syntax?.genitive ?? null });
+    made = ask('names.places', { id: lang, seed: ['placenames', country, lang], count, real: REAL, country,
+      founders: { customs, count: 300, year: 1765, seed: `founders:${country}:${lang}:` }, taken: Object.fromEntries(taken) });
   } catch (e) { console.log(`${country} / ${lang}: ${e.message}`); continue; }
-  const rows = made.names.map((r) => ({ country, language: now.node?.name ?? lang, ...r }));
+  for (const [name, where] of Object.entries(made.taken)) taken.set(name, where);
+  const language = byId.get(lang).name ?? lang;
+  const rows = made.names.map((r) => ({ country, language, ...r }));
   fs.writeFileSync(file, JSON.stringify({ country, language: lang, made: new Date().toISOString(), namedLike: made.habit?.traditions, rivers: made.rivers, names: rows }, null, 1));
-  console.log(`${country.padEnd(20)} ${(now.node?.name ?? lang).padEnd(22)} ${String(n).padStart(4)} cities ${String(rows.length).padStart(5)} names ${((Date.now() - t) / 1000).toFixed(1)} s  e.g. ${rows.slice(0, 4).map((r) => r.english || r.name).join(', ')}`);
+  console.log(`${country.padEnd(20)} ${language.padEnd(22)} ${String(n).padStart(4)} cities ${String(rows.length).padStart(5)} names ${((Date.now() - t) / 1000).toFixed(1)} s  e.g. ${rows.slice(0, 4).map((r) => r.english || r.name).join(', ')}`);
 }
 console.log(`Done in ${((Date.now() - started) / 1000).toFixed(0)} s`);

@@ -457,9 +457,19 @@ pub fn call(name: &str, a: &Value) -> Result<Value, String> {
             let founders = if f.is_null() { None } else {
                 Some(world_names::Founders { customs: &f["customs"], count: num_of(f, "count")?, year: num_of(f, "year")?, seed: str_of(f, "seed")? })
             };
-            let made = world_names::places(&*world()?, str_of(a, "id")?, &seed, num_of(a, "count")?, &a["real"], a["country"].as_str(), founders)?;
-            Value::Array(made.names.iter().map(|n| n.to_value()).collect())
+            let mut taken = a["taken"].as_object().into_iter().flatten().map(|(k, v)| (k.clone(), v.as_str().unwrap_or("").to_string())).collect::<andah_engine::fx::IndexMap<_, _>>();
+            let held = taken.len();
+            let across = world_names::Across { taken: &mut taken, transfers: Some(&a["transfers"]).filter(|t| !t.is_null()), named_like: a["namedLike"].as_str() };
+            let made = world_names::places(&*world()?, str_of(a, "id")?, &seed, num_of(a, "count")?, &a["real"], a["country"].as_str(), founders, across)?;
+            json!({
+                "habit": made.habit.map(|(mix, repeats)| json!({ "traditions": mix.iter().map(|(name, share)| json!({ "name": name, "share": share })).collect::<Vec<_>>(), "repeats": repeats })),
+                "names": made.names.iter().map(|n| n.to_value()).collect::<Vec<_>>(),
+                "rivers": made.rivers.iter().map(|r| r.to_value()).collect::<Vec<_>>(),
+                "taken": taken.iter().skip(held).map(|(k, v)| (k.clone(), json!(v))).collect::<serde_json::Map<_, _>>(),
+            })
         }
+        // the family's default naming custom for one language (`namingCustoms`)
+        "names.familyCustoms" => andah_engine::lexicon::people::naming_customs(&a["seed"] as &dyn andah_engine::js::JsStr, &a["key"] as &dyn andah_engine::js::JsStr, a["genitive"].as_str()).to_value(),
         // the same on states the app holds: "names.load" {key, state, founding?: key} then ops by key
         "names.load" => {
             let founding = a["founding"].as_u64().and_then(held_names);
@@ -510,6 +520,24 @@ pub fn call(name: &str, a: &Value) -> Result<Value, String> {
             let name = (0..6).find_map(|_| andah_engine::lexicon::names::generate_name(&st, &mut rng, a["kind"].as_str(), None));
             name.map_or(Value::Null, |n| json!({ "spelling": n.spelling, "ipa": n.ipa, "gloss": n.gloss }))
         }
+        // the command-line name tools (scripts/lang-names.js), by language id
+        "names.many" => {
+            let seed: Vec<&str> = a["seed"].as_array().ok_or("names.many: seed")?.iter().filter_map(|x| x.as_str()).collect();
+            let made = world_names::generated(&*world()?, str_of(a, "id")?, &seed, num_of(a, "count")?, a["kind"].as_str())?;
+            Value::Array(made.iter().map(|n| json!({ "spelling": n.spelling, "ipa": n.ipa, "etymology": n.etymology })).collect())
+        }
+        "names.coined" => {
+            let seed: Vec<&str> = a["seed"].as_array().ok_or("names.coined: seed")?.iter().filter_map(|x| x.as_str()).collect();
+            let made = world_names::coined(&*world()?, str_of(a, "id")?, str_of(a, "ancestor")?, &seed, num_of(a, "count")? as usize, a["kind"].as_str())?;
+            Value::Array(made.iter().map(|n| json!({ "spelling": n.spelling, "ipa": n.ipa, "coinedForm": andah_engine::features::word_to_ipa(&n.coined.form),
+                "etymology": n.coined.etymology, "steps": n.steps.iter().map(|s| s.to.clone()).collect::<Vec<_>>(), "opaque": n.opaque })).collect())
+        }
+        "names.identify" => {
+            let ids: Vec<String> = a["ids"].as_array().ok_or("names.identify: ids")?.iter().filter_map(|x| x.as_str().map(String::from)).collect();
+            let ranked = world_names::identify(&*world()?, str_of(a, "text")?, &ids)?;
+            Value::Array(ranked.iter().map(|r| json!({ "name": r.name, "score": r.score.score, "ipa": r.score.ipa, "reasons": r.score.reasons })).collect())
+        }
+        "names.sources" => andah_engine::lexicon::names::name_sources_value(),
         // the sound changes, contact and species worked out afresh, per family, for the JS engine's store
         "world.storeUpdates" => {
             let w = world()?;

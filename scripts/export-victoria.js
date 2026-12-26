@@ -78,7 +78,7 @@ for (const [culture, { language }] of Object.entries(list.cultures)) {
     if (families.size < FAMILY / 2) {
         for (const [s, m] of gather(language, { ...customs, second: 'parent', parent: 'father' }, 'men', FAMILY - families.size, `vic3|${culture}|parent`, list.year, (p) => p.family)) families.set(s, m);
     }
-    const towns = ask('names.places', {
+    const { names: towns } = ask('names.places', {
         id: language, seed: ['victoria', culture, language], count: TOWNS, real: REAL, country: culture,
         founders: { customs, count: 200, year: list.year, seed: `vic3|${culture}|founders|` },
     });
