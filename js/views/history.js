@@ -37,7 +37,6 @@ window.addEventListener(SCRIPTS_CHANGED, async () => {
 });
 let modelRef = null;   // the chart, for a language's parent (the script history follows the mother's script)
 let codes = null;   // Uint32Array of the frame on screen (the layer shown)
-let shownYear = null;
 let timer = null;
 let keyHandler = null;
 
@@ -150,7 +149,6 @@ async function rebuild(el, ctx) {
         if (!r.ok) alert(`The rebuild failed:\n${r.log || r.error}`);
     } catch (e) { alert(`The rebuild failed: ${e.message}`); }
     store = null;
-    shownYear = null;
     render(el, ctx);
 }
 
@@ -264,7 +262,7 @@ function renderMap(body, ctx, S) {
     body.querySelector('#h-next').addEventListener('click', () => { stop(); show(state.i + 1); });
     slider.addEventListener('input', () => { stop(); body.querySelector('#h-play').textContent = '▶'; show(+slider.value); });
     body.querySelector('#h-speed').addEventListener('change', (e) => { state.speed = +e.target.value; });
-    body.querySelector('#h-colour').addEventListener('change', (e) => { state.colour = e.target.value; shownYear = null; show(state.i); });
+    body.querySelector('#h-colour').addEventListener('change', (e) => { state.colour = e.target.value; show(state.i); });
     body.querySelector('#h-layer').addEventListener('change', (e) => {
         // each layer has its own years: the same date on the other's maps, or the nearest to it
         stop();
@@ -272,7 +270,6 @@ function renderMap(body, ctx, S) {
         state.layer = e.target.value;
         state.i = nearestYear(framesOf(S, state).meta.years, year);
         if (state.sel && !Object.values(framesOf(S, state).langs).some((l) => l.id === state.sel)) state.sel = null;
-        shownYear = null;
         renderMap(body, ctx, S);
     });
     body.querySelector('#h-word').addEventListener('change', (e) => { state.word = +e.target.value; show(state.i); });
@@ -320,14 +317,13 @@ function renderMap(body, ctx, S) {
             if (!await loadChanges()) { alert('The sound changes are missing: run andah-engine measures.'); return; }
             state.change ??= 0;
             body.querySelector('#h-change').innerHTML = changeOptions(state);
-            shownYear = null;
             show(state.i);
         }
         body.querySelector('#h-word-l').hidden = state.colour !== 'word';
         body.querySelector('#h-sound-l').hidden = state.colour !== 'sound';
         if (state.colour === 'sound' && !state.sound) { state.sound = body.querySelector('#h-sound').value; show(state.i); }
     });
-    body.querySelector('#h-change').addEventListener('change', (e) => { state.change = +e.target.value; shownYear = null; show(state.i); });
+    body.querySelector('#h-change').addEventListener('change', (e) => { state.change = +e.target.value; show(state.i); });
     body.querySelector('#h-sound').addEventListener('change', (e) => { state.sound = e.target.value; show(state.i); });
     body.querySelector('#h-names').addEventListener('change', (e) => { state.labels = e.target.checked; show(state.i); });
     body.querySelector('#h-flows').addEventListener('change', (e) => { state.flows = e.target.checked; show(state.i); });
@@ -358,7 +354,6 @@ function renderMap(body, ctx, S) {
         const c = codeAt(e);
         const L = F.langs[c];
         state.sel = L ? L.id : null;
-        shownYear = null;
         show(state.i);
     });
     show(state.i);
@@ -678,7 +673,7 @@ function flowSvg(ctx, S, year) {
     if (state.colour === 'script' && store?.scripts) {
         const { stages, lines } = store.scripts;
         const by = new Map(stages.map((s) => [s.id, s]));
-        for (const [id, l] of Object.entries(lines)) {
+        for (const id of Object.keys(lines)) {
             const first = stages.find((s) => s.line === id && by.get(s.parent)?.line !== id);
             const mother = by.get(first?.parent);
             if (!mother || first.year > year) continue;

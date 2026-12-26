@@ -10,7 +10,7 @@
  * about a second and a half, but you only ever pay for the chain you look at.
  */
 
-import { createProject, stateAtYear, cognateSet, diffStages } from './engine/project.js';
+import { createProject, stateAtYear } from './engine/project.js';
 import { rustWanted, prepareRust, rustReady, rustProjectFor } from './rust-project.js';
 import { parseWord } from './engine/features.js';
 import { buildRomanisation } from './engine/phonology/romanise.js';
@@ -32,7 +32,6 @@ let DOMESTICATION = null;
 let ENVIRONMENT = null;
 let FAITHS = null;
 let DIALECTS = null;
-let configsLoaded = false;
 
 /**
  * Projects are keyed by WHAT THEIR FAMILY IS: the family's own languages, the
@@ -158,11 +157,9 @@ export async function loadLangConfigs() {
     }));
     // the Rust engine, when asked for (?rust=1): js/rust-project.js
     if (rustWanted()) await prepareRust();
-    configsLoaded = true;
     return CONFIGS;
 }
 
-export const configsAreLoaded = () => configsLoaded;
 /**
  * A family's config is keyed by its root's ORIGINAL id, which a renamed root
  * keeps as `uid`; so a rename no longer disconnects the family from its config.
@@ -208,7 +205,6 @@ function lastnuProjectFor(model) {
     }
     return lastnuProject;
 }
-export const configuredFamilies = () => Object.keys(CONFIGS);
 
 /** Walk to the family root of a language. (model.familyRootOf is a Map of the same.) */
 export function familyRootOf(model, langId) {
@@ -357,7 +353,7 @@ function saveGenerated() {
 }
 setInterval(() => { if (unsaved.size) saveGenerated(); }, 20000);
 
-export { stateAtYear, cognateSet, diffStages };
+export { stateAtYear };
 
 /**
  * Living sister languages to compare a stage against.

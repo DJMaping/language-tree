@@ -23,7 +23,7 @@ import { spellEntry, orthographicDepth } from './engine/phonology/romanise.js';
 import { falseFriends } from './engine/lexicon/semantics.js';
 import { CORRELATES, FREEDOM, BASIC_ORDERS, coherence } from './engine/syntax/parameters.js';
 
-import { findDoublets, describeDoublet } from './engine/lexicon/doublets.js';
+import { findDoublets } from './engine/lexicon/doublets.js';
 import { colloquialForms, formalRegister, dialectVariants } from './engine/lexicon/register.js';
 import { coinArchaicLayer } from './engine/lexicon/toponyms.js';
 import { derive } from './engine/rng.js';

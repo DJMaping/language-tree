@@ -16,7 +16,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createProject } from '../js/engine/project.js';
 import { familyInputs } from './world.js';
-import { syllabify, shapeOf, markStress } from '../js/engine/phonology/phonotactics.js';
+import { syllabify, shapeOf } from '../js/engine/phonology/phonotactics.js';
 import { isVowel } from '../js/engine/features.js';
 import { formatParadigm, conflatedClasses, endingsOf } from '../js/engine/morphology/paradigm.js';
 import { formatErosion } from '../js/engine/morphology/erosion.js';

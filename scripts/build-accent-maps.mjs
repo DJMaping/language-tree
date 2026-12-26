@@ -65,7 +65,6 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // colour-blind-safe (Okabe-Ito) first six, then spare
 const PALETTE = ['#0072B2', '#E69F00', '#009E73', '#CC79A7', '#D55E00', '#56B4E9', '#999999'];
-const CHANGE_INK = ['#222', '#222', '#222', '#222', '#222', '#222'];
 
 // ---- geometry ----
 function inside(loops, x, y) {

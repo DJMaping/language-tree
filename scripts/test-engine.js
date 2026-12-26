@@ -12,9 +12,9 @@
 import { tidyLexicon } from '../js/engine/phonology/tidy.js';
 import { parseWord, wordToIpa, wordToIpaStressed, fromIpa, consonant, vowel, matches, applyDelta } from '../js/engine/features.js';
 import { derive, hashString } from '../js/engine/rng.js';
-import { markStress, syllabify, assignStress } from '../js/engine/phonology/phonotactics.js';
-import { applyRule, makeRule, formatRule } from '../js/engine/soundchange/rule.js';
-import { evolveWord, inventoryFromLexicon, diffInventories, trace } from '../js/engine/soundchange/apply.js';
+import { markStress, syllabify } from '../js/engine/phonology/phonotactics.js';
+import { applyRule, makeRule } from '../js/engine/soundchange/rule.js';
+import { evolveWord, inventoryFromLexicon, diffInventories } from '../js/engine/soundchange/apply.js';
 import { GRIMM_VERNER, GRIMM_CASES } from '../js/engine/soundchange/fixtures/grimm.js';
 import { LATIN_SPANISH_RULES, LATIN_SPANISH_CASES, ORDERING_PAIRS } from '../js/engine/soundchange/fixtures/latin-spanish.js';
 import { estimateUnseen, generateInventory, CONSONANT_PRIOR } from '../js/engine/phonology/inventory.js';

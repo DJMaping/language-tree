@@ -21,7 +21,6 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(root, 'data/sim/translator');
 const BIN = path.join(root, 'target/release/andah-translate' + (process.platform === 'win32' ? '.exe' : ''));
 const arg = (n, d = null) => { const k = process.argv.indexOf(n); return k >= 0 ? process.argv[k + 1] : d; };
-const flag = (n) => process.argv.includes(n);
 
 /** Six languages of six families (proto roots in brackets). */
 const DEFAULT_LANGS = ['arten', 'casan', 'standard-dahen', 'verstian', 'alqiran', 'ocunese'];
@@ -136,7 +135,7 @@ let analysisReport = null;
 
 // the analysis, JS against Rust (language independent)
 if (mode === 'rust') {
-    const r = run(BIN, ['--english', engFile, '--corpus', corpusFile, '--dump-analysis', path.join(OUT, 'analysis-rust.json')]);
+    run(BIN, ['--english', engFile, '--corpus', corpusFile, '--dump-analysis', path.join(OUT, 'analysis-rust.json')]);
     const js = JSON.parse(fs.readFileSync(analysisFile, 'utf8'));
     const rs = JSON.parse(fs.readFileSync(path.join(OUT, 'analysis-rust.json'), 'utf8'));
     let ok = 0; const bad = [];

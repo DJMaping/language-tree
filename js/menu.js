@@ -11,8 +11,6 @@ export function closeMenu() {
     return false;
 }
 
-export function isMenuOpen() { return closeCurrent != null; }
-
 // items: array of { label, run, danger?, disabled?, kbd?, hint? } or the string 'sep'.
 export function showMenu(clientX, clientY, items) {
     closeMenu();

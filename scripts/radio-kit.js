@@ -285,7 +285,6 @@ export function callMatch(s, m, { side = null } = {}) {
         s.goal(g.scorer, { ours });
         count[g.team] += 1;
         if (theirs) s.say('No, no.', { mood: 3 });
-        const [a, b] = [count[m.home], count[m.away]];
         s.say(scoreLine(g.team, count[g.team], other, count[other]), { mood: ours ? 2 : theirs ? 3 : 1, gap: 1.2 });
         s.chant(g.team, s.clock - 0.5, 2);
         s.pause(3.6);

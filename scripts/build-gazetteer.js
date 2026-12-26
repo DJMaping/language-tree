@@ -32,7 +32,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { createProject } from '../js/engine/project.js';
 import { familyInputs } from './world.js';
-import { spellEntry, buildRomanisation } from '../js/engine/phonology/romanise.js';
+import { buildRomanisation } from '../js/engine/phonology/romanise.js';
 import { syllabify } from '../js/engine/phonology/phonotactics.js';
 import { readerJson, readerFrom, readName, syllableBreaks, trigramModel, bitsPerLetter, soundModel, typicality, pairsJson, modelToJson, modelFromJson, ENGLISH, STATE_ALIAS } from '../js/engine/text/places.js';
 import { parseWord } from '../js/engine/features.js';

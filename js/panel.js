@@ -369,7 +369,6 @@ let workerBroken = typeof Worker === 'undefined';
 let modelSerial = 0;
 const modelIds = new WeakMap();
 let sentModel = null;
-let asked = 0;
 const ready = new Map();      // `${model}|${lang}|${view}` -> html
 // a save rewrote the scripts: the panels drawn with the old ones go, and the worker reads them again
 window.addEventListener(SCRIPTS_CHANGED, () => { ready.clear(); worker?.postMessage({ forgetScripts: true }); });
@@ -412,7 +411,6 @@ function langSectionsNow(model, l, presentYear) {
     if (workerBroken) return langSectionsNow(model, l, presentYear);
     const msg = { key, langId: l.id, presentYear, view: langViewState() };
     if (sentModel !== model) { msg.doc = { languages: model.languages, borrowings: model.borrowings, events: model.events, groups: model.groups }; msg.rev = model.rev; msg.rust = rustWanted(); sentModel = model; }
-    asked += 1;
     worker.postMessage(msg);
     // mark the box once it is in the page, so a late answer for another language is ignored
     queueMicrotask(() => { const box = document.getElementById('lang-sections'); if (box) { box.dataset.want = key; box.classList.add('lang-waiting'); } });

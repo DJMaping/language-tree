@@ -95,7 +95,6 @@ function stateOf(langId, year) {
     return states.get(key);
 }
 
-const isDescendant = (langId, anc) => { for (let c = byId.get(langId); c; c = byId.get(c.parentId)) if (c.id === anc) return true; return false; };
 /** When the lines of two chart languages parted: the later birth of the two branches below their last common ancestor (null: different families). */
 function partedAt(a, b) {
     const up = (id) => { const v = []; for (let c = byId.get(id); c; c = byId.get(c.parentId)) v.push(c); return v; };
@@ -142,7 +141,6 @@ const draw = (rng, pairs) => {
 /** A first name for a place, in the language as it stood. */
 function coinName(state, rng, big) {
     const words = wordsOf(state);
-    const heads = HEADS.filter(([g]) => words.has(g));
     const headOf = (list) => { const h = list.filter(([g]) => words.has(g)); return h.length ? words.get(draw(rng, h)) : null; };
     const adjFirst = state.syntax?.adjective !== 'NAdj';
     const ownerFirst = state.syntax?.genitive !== 'NGen';
